@@ -1511,7 +1511,10 @@ def test_in_an_audited_game_a_player_who_has_lost_is_removed_by_the_driver_not_b
     before.step(0, "act", {"because": "as players did", "mutations": [{"op": "life", "seat": 1, "delta": -40}, {"op": "eliminate", "seat": 1, "reason": "0 life"},
                                                                        {"op": "move", "obj": f"@{first}", "to": "stack"}]})
     rebuilt = Table.replay({**earlier.config, "mechanics": MECHANICS}, earlier.events)
-    assert rebuilt.game.seats[1].status == "eliminated" and rebuilt.game.to_dict() == {**earlier.game.to_dict(), "mechanics": MECHANICS}
+    state = rebuilt.game.to_dict()
+    for fact in state["facts"]:   # under the rules of today a fact also says when it happened; nothing else differs
+        del fact["step"], fact["turn_of"]
+    assert rebuilt.game.seats[1].status == "eliminated" and state == {**earlier.game.to_dict(), "mechanics": MECHANICS}
     free, other = started()                                             # with no auditor there is no driver to do it
     pass_until(free, other, "main1")
     other.step(0, "act", {"because": "x", "mutations": [{"op": "life", "seat": 1, "delta": -40}, {"op": "eliminate", "seat": 1, "reason": "0 life"}]})

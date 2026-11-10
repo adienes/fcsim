@@ -148,6 +148,9 @@ def draw(game: Game, seat: int, count: int = 1) -> list[Obj]:
             game.seats[seat].drew_from_empty = True
             break
         drawn.append(move(game, game.objects[library[0]], "hand"))
+        if rules.patterns_know_when(game):  # which card of this step it is for its drawer, as a cast says which spell of the turn
+            game.turn.draws[seat] = game.turn.draws.get(seat, 0) + 1
+            game.facts[-1]["nth"] = game.turn.draws[seat]
     if drawn:  # every draw, the turn's own included, is told to its seat and so reaches the full-information journal
         game.whispers.append([seat, "Drew " + ", ".join(obj.name for obj in drawn) + "."])
     return drawn

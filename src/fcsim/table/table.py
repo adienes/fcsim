@@ -50,7 +50,6 @@ _ALLOWED = {
     "contest": ("correction",),
 }
 _ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
-_UNSCRIPTABLE = re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I)
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log", "get_notes"})
 # What a seat may still do once its wake has ended: nothing here touches the game.
@@ -203,6 +202,8 @@ class Table:
             return value  # `tap: false` on an attacker is a flag; `tap: [handles]` in a payment is a list of cards
         kind = "c" if key in _OBJECT_KEYS else _OTHER_KEYS[key]
         internal = self.handles[seat].resolve(kind, value)
+        if internal is None:
+            internal = self._other_half(seat, kind, value)
         if internal is None and kind == "c" and isinstance(value, str):
             # A card's name where a handle belongs: players write it again and again. It is taken when it can mean only one thing.
             named = [o for o in self.game.objects.values() if o.addressable_by(seat) and o.face_known_to(seat) and o.name.casefold() == value.casefold()
@@ -213,8 +214,10 @@ class Table:
                 raise TableError("unknown_handle", f"{len(named)} cards you can point at are called {value!r}: "
                                  + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops._where(self.game, o)})" for o in named[:8]) + ". Use the handle.")
         if internal is None:
-            raise TableError("unknown_handle", f"{value!r} is not one of your handles for `{key}`. Handles come "
-                                               "from get_view and change when a card changes zones.")
+            ability = kind == "c" and any(item.id == self.handles[seat].resolve("s", value) for item in self.game.stack)
+            raise TableError("unknown_handle", f"{value!r} is an ability on the stack, which has no card: to take it off the stack use "
+                                               f"{{\"op\": \"counter\", \"item\": \"{value}\"}}." if ability else
+                             f"{value!r} is not one of your handles for `{key}`. Handles come from get_view and change when a card changes zones.")
         if kind == "c":
             obj = self.game.objects.get(internal)
             if obj is None or not obj.addressable_by(seat):
@@ -231,6 +234,17 @@ class Table:
                     else " Call get_view for current handles."
                 raise TableError("gone", f"{value!r} is no longer there: the card changed zones or was shuffled away.{where}")
         return internal
+
+    def _other_half(self, seat: int, kind: str, value) -> int | None:
+        """A spell on the stack is two things with a handle each, the stack item and its card, and a player names it by
+        either: its card where a stack item is asked for, its stack item where a card is. `move {obj: "s12", to:
+        "graveyard"}` for a countered spell was refused three times in one game."""
+        other = self.handles[seat].resolve("s" if kind == "c" else "c", value) if kind in ("c", "s") else None
+        if other is None:
+            return None
+        if kind == "c":
+            return next((item.obj for item in self.game.stack if item.id == other and item.obj in self.game.objects), None)
+        return next((item.id for item in self.game.stack if item.obj == other), None)
 
     # ---- execution, shared by live calls and replay ------------------------------------------
 
@@ -553,11 +567,9 @@ class Table:
             # has to be woken to resolve it. Anything else it needs is resolved by hand, as ever.
             if args.get("targets"):
                 raise TableError("bad_script", "A trigger with targets is resolved by hand: leave `script` out.")
-            named = _UNSCRIPTABLE.search(text.split(" (because ")[0])
+            named = scripts.unscriptable(text)
             if named:
-                # The vocabulary has no word for a target, the enchanted or equipped one, or a choice, and a script for such an
-                # ability can only guess: three of one game's five findings were such guesses resolved by the table.
-                self._refuse("bad_script", f"This ability speaks of \"{named[0]}\", which a script cannot name. Leave `script` out and "
+                self._refuse("bad_script", f"This ability speaks of \"{named}\", which a script cannot name. Leave `script` out and "
                                             "resolve the trigger by hand, choosing its targets.")
             if (wrong := scripts.problem(script)) is not None:
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
@@ -1056,13 +1068,28 @@ class Table:
             ledger.forget(game, {hook.get("source_id") for hook in args["hooks"]})
         for hook in args["hooks"]:
             source = game.objects.get(hook.get("source_id"))
-            entry = ledger.from_hook(hook, source, script_problem=scripts.problem, shaped=scripts.shaped)
+            entry = ledger.from_hook(hook, source, script_problem=scripts.problem, shaped=scripts.shaped, exceptions=rules.patterns_know_when(game))
             hook["script"] = scripts.shaped(hook.get("script"))  # the journal keeps the script as it was read
             if not any(ledger.same(entry, other) for other in game.ledger):
                 game.ledger.append(entry)
                 told.public.append(f"Ledger: {source.name}: {entry['text']}" + (
                     f" [the table applies it: {json.dumps(entry['adjust'])} on {json.dumps(entry['on'])}]" if ledger.expressed(entry) else ""))
         return told
+
+    def dry_run(self, seat: int, batches: list[list[dict]], *, because: str = "tried, not made") -> tuple[Table, list[str | None]]:
+        """Try lists of mutations without making them. Each is applied in turn to a copy of this table, as `seat`
+        would apply it with `act` while correcting the table, in `seat`'s own handles. Returns the copy as it then
+        stands and, for each list, why the table refused it, or None if it took it; a refused list changes nothing,
+        and the next is tried on what stands. Nothing of this table is changed, journalled or told to anyone."""
+        tried = copy.copy(self)
+        tried.game, tried.dice, tried.handles = copy.deepcopy(self.game), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
+        tried.events, tried.notes, tried._wakes, tried.on_event = list(self.events), dict(self.notes), {}, None
+        tried.game.control = Control.correction(seat, because, resume("advance"))  # the pen, for as long as the copy lasts
+        refused = []
+        for batch in batches:
+            result = tried.act(seat, "act", {"mutations": batch, "because": because})
+            refused.append(result["error"].get("message", "refused") if "error" in result else None)
+        return tried, refused
 
     def patch(self, batch: list[dict], because: str, *, _recorded: list | None = None) -> dict:
         """Repair the state going forward (a judge's remedy). Kills every open wake."""

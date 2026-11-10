@@ -33,8 +33,8 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A permanent's hooks follow it to a new controller.
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
-# 11: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 11
+# 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
+MECHANICS = 12
 
 
 class TableError(ValueError):
@@ -177,6 +177,7 @@ class Turn:
     damage_steps: int = 0      # combat damage steps dealt this combat: a first-strike step makes two
     struck_first: list[int] = field(default_factory=list)  # who dealt damage in this combat's first-strike step, if it had one
     casts: dict = field(default_factory=dict)  # spells cast this turn, by seat: "your second spell each turn"
+    draws: dict = field(default_factory=dict)  # cards drawn in this step, by seat: "except the first one they draw in each of their draw steps"
 
 
 class Resume(TypedDict, total=False):

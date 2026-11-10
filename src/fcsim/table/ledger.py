@@ -22,7 +22,7 @@ import re
 from dataclasses import dataclass
 from typing import TypedDict
 
-from . import triggers
+from . import rules, triggers
 from .model import Game, Obj, TableError
 
 
@@ -47,8 +47,12 @@ KINDS = ("hold", "step_trigger", "event_trigger", "static", "replacement")  # wh
 ADJUSTMENTS = ("plus", "times", "set")
 
 
-def _pattern(on) -> dict:
-    return {k: v for k, v in on.items() if isinstance(v, (str, int, bool, list))}
+def _pattern(on, *, exceptions: bool = True) -> dict:
+    """A hook's `on` as the ledger keeps it: plain values, and with `exceptions` the narrower pattern under `except`."""
+    kept = {k: v for k, v in on.items() if isinstance(v, (str, int, bool, list))}
+    if exceptions and isinstance(on.get("except"), dict) and (excepted := _pattern(on["except"], exceptions=False)):
+        kept["except"] = excepted
+    return kept
 
 
 def adjustment_problem(on, adjust) -> str | None:
@@ -65,14 +69,15 @@ def adjustment_problem(on, adjust) -> str | None:
     return None
 
 
-def from_hook(hook: dict, source: Obj, *, script_problem, shaped) -> Entry:
-    """An auditor's hook as a ledger entry. Validation happens here, at the boundary: what gets past is well formed."""
+def from_hook(hook: dict, source: Obj, *, script_problem, shaped, exceptions: bool = True) -> Entry:
+    """An auditor's hook as a ledger entry. Validation happens here, at the boundary: what gets past is well formed.
+    `exceptions` is False only to replay a journal from before a pattern could carry one (`rules.patterns_know_when`)."""
     if hook.get("kind") not in KINDS or source is None:
         raise TableError("bad_hook", f"A hook needs a kind ({', '.join(KINDS)}) and a source on the battlefield: {hook!r}")
     kind = hook["kind"]
     entry: Entry = {"kind": kind, "text": str(hook.get("text", "")), "source": source.id, "controller": hook.get("controller", source.controller)}
     if kind == "event_trigger" and isinstance(hook.get("on"), dict):
-        entry["on"] = _pattern(hook["on"])  # a pattern over facts: see `triggers`
+        entry["on"] = _pattern(hook["on"], exceptions=exceptions)  # a pattern over facts: see `triggers`
     if kind == "event_trigger" and "on" not in entry and hook.get("missed"):
         entry["missed"] = True  # text alone, and the table has failed to offer it: whoever describes the card next is asked for a pattern
     script = shaped(hook.get("script"))
@@ -85,7 +90,7 @@ def from_hook(hook: dict, source: Obj, *, script_problem, shaped) -> Entry:
         entry["step"], entry["whose"] = hook.get("step"), hook.get("whose", "each")
     elif kind == "replacement" and adjustment_problem(hook.get("on"), hook.get("adjust")) is None:
         # One the table cannot apply is kept as its text, and the table then leaves what it speaks of to the players.
-        entry["on"], entry["adjust"] = _pattern(hook["on"]), dict(hook["adjust"])
+        entry["on"], entry["adjust"] = _pattern(hook["on"], exceptions=exceptions), dict(hook["adjust"])
     return entry
 
 
@@ -219,6 +224,8 @@ def would(game: Game, concern: str, /, *, seat: int | None, amount: int | None, 
     matched against. `seat` is who it happens to (who draws, mills, gains or loses), or who controls what does it."""
     template = CONCERNS[concern].would or {}
     name = game.seats[seat].name if seat is not None else "something"
+    if concern == "draw" and seat is not None and rules.patterns_know_when(game):
+        more.setdefault("nth", game.turn.draws.get(seat, 0) + 1)  # which card of the step it would be, as the draw itself will record
     fact = triggers.fact(game, template["event"], name=name, controller=seat, obj=obj, **{k: v for k, v in template.items() if k != "event"}, **more)
     return {**fact, "kind_of": concern, "amount": amount}
 

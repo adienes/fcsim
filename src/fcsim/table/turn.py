@@ -57,7 +57,7 @@ def begin_turn(game: Game, seat: int) -> None:
     game.seats[seat].response_policy = "ask"  # a standing "pass for me" lasts until one's own next turn
     game.seats[seat].holds_for_end_step = False
     turn.active, turn.remaining, turn.passed = seat, list(STEPS), []
-    turn.land_plays, turn.attackers, turn.blockers, turn.damage_steps, turn.struck_first, turn.casts = 0, [], [], 0, [], {}
+    turn.land_plays, turn.attackers, turn.blockers, turn.damage_steps, turn.struck_first, turn.casts, turn.draws = 0, [], [], 0, [], {}, {}
     mana.empty_pools(game, entering=None)
     advance(game)
 
@@ -78,7 +78,8 @@ def _held(game: Game, step: str) -> str | None:
         return entry.get("text", "")
     if step not in _STEP_DOES or not rules.modifiers_apply(game) or game.seats[game.turn.active].status != "alive":
         return None
-    why = ledger.adjusted(game, ledger.would(game, "draw", seat=game.turn.active, amount=1)).unsure if step == "draw"         else ledger.reason(game, _STEP_DOES[step])
+    why = ledger.adjusted(game, ledger.would(game, "draw", seat=game.turn.active, amount=1)).unsure if step == "draw" \
+        else ledger.reason(game, _STEP_DOES[step])
     return f"{why}, which the table cannot apply: carry out the {step} step yourself" if why else None
 
 
@@ -156,7 +157,7 @@ def advance(game: Game) -> None:
                 return
             return _next_turn(game)
         step = turn.step = turn.remaining.pop(0)
-        turn.passed = []
+        turn.passed, turn.draws = [], {}
         mana.empty_pools(game, entering=step)
         if step in _HOLDABLE and (why := _held(game, step)) is not None:
             game.control = Control.held_step(turn.active, step, why)

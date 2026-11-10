@@ -61,3 +61,5 @@ countered_card_has_a_zone = _since(11, "countered_card_has_a_zone", "A spell tak
 table_applies_losses = _since(11, "table_applies_losses", "A player who has lost by a state-based action is removed by the table (once audited, "
                                                           "in a game with an auditor) and is given no priority meanwhile")
 cards_conserved = _since(11, "cards_conserved", "Nothing the table accepts leaves a card in no zone; a leaving player's spell that is another's card is exiled")
+patterns_know_when = _since(12, "patterns_know_when", "A trigger's pattern can say when: the step, whether the turn is its player's own, which card of the "
+                                                      "step a draw is, and an exception (`except`) for what fits a narrower pattern")

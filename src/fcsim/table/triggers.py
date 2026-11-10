@@ -9,9 +9,16 @@ such fact. A hook's `on` is a pattern over those facts, all of it data:
     {"event": "moved", "from": "library", "to": "graveyard", "not_type": "Land", "once": true}
 
 "enters", "dies", "milled", "discarded" and the rest are names for common patterns (ALIASES), not
-code. A condition no pattern can state ("your second spell each turn") stays what it always was:
-text on the ledger, which the auditor checks after the fact. A loose match is safe, since the
-controller declines a trigger that does not apply; a missing one is what the auditor is for.
+code. A pattern can also say when (`step`, and `active` for whether the one who did it is the player
+whose turn it is), which of several (`nth`: a caster's spell of the turn, a drawer's card of the step),
+and what it does not mean: `except` is a narrower pattern, and a fact that fits it does not trigger.
+
+    {"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": true, "nth": 1}}
+
+is "whenever an opponent draws a card except the first one they draw in each of their draw steps". A
+condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
+after the fact. A loose match is safe, since the controller declines a trigger that does not apply; a
+missing one is what the auditor is for.
 """
 
 from __future__ import annotations
@@ -28,7 +35,8 @@ Fact = TypedDict("Fact", {
     "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"
     "amount": int, "combat": bool, "to_player": int | None, "target_id": int | None,   # damage
     "delta": int, "kind": str,                     # life and counters; the kind of counter
-    "nth": int,                                    # cast: which spell of its caster's turn
+    "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step
+    "step": str, "turn_of": int,                   # when: the step it happened in, and whose turn it was
     "attachments": list[int],                      # what was attached to the object
 }, total=False)
 
@@ -115,7 +123,15 @@ def _fits(on: dict, fact: dict, hook: dict) -> bool:
         return False  # "whenever a player casts their second spell each turn": the table counts, so nobody has to
     if want.get("sign") and (want["sign"] == "gain") != (int(fact.get("delta") or 0) > 0):
         return False
-    return not want.get("min") or abs(int(fact.get("amount") or fact.get("delta") or 0)) >= int(want["min"])
+    if want.get("step") and fact.get("step") is not None and str(want["step"]) != fact["step"]:
+        return False
+    if "active" in want and actor is not None and fact.get("turn_of") is not None and bool(want["active"]) != (actor == fact["turn_of"]):
+        return False  # "in each of their draw steps": the one who did it is, or is not, the player whose turn it is
+    if want.get("min") and abs(int(fact.get("amount") or fact.get("delta") or 0)) < int(want["min"]):
+        return False
+    # An exception is the same pattern made narrower: what fits it is what the ability's text leaves out.
+    excepted = want.get("except")
+    return not (isinstance(excepted, dict) and excepted and _fits({**{k: v for k, v in on.items() if k != "except"}, **excepted}, fact, hook))
 
 
 def because(game: Game, fact: dict) -> str:
@@ -147,7 +163,8 @@ def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None,
     A face-down object is a nameless 2/2 creature to everyone, and so to the facts: its name went into the text of an
     opponent's waiting trigger ("because Big Secret entered"), and its types set off triggers nobody could have seen fire."""
     secret = obj is not None and obj.face_down and rules.face_down_is_secret(game)
+    when = {"step": game.turn.step, "turn_of": game.turn.active} if rules.patterns_know_when(game) else {}
     return {"event": event, "id": obj.id if obj is not None else None, "old_id": None, "name": "a face-down card" if secret else name,
             "type_line": ("Creature" if secret and obj.zone in ("battlefield", "stack") else "" if secret else obj.type_line) if obj is not None else "",
             "controller": controller, "was_controller": controller,
-            "token": bool(obj is not None and obj.token is not None), **more}
+            "token": bool(obj is not None and obj.token is not None), **when, **more}

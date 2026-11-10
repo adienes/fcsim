@@ -7,8 +7,8 @@ script for the same targeted trigger six times in a game and was refused six tim
 question mark each waiting trigger "script: yes" or "script: no" from `refusal`, and a script the table would refuse is
 left out of the call before it is made.
 
-The words that make an ability unscriptable are the table's own (`fcsim.table.table`); tests/test_triggers.py holds this
-module to what the table actually refuses.
+What makes an ability unscriptable is the table's own to say (`fcsim.table.scripts.unscriptable`); tests/test_triggers.py
+holds this module to what the table actually refuses.
 """
 
 from __future__ import annotations
@@ -16,10 +16,6 @@ from __future__ import annotations
 import re
 
 from ..table import scripts
-from ..table import table as _table
-
-# The table's own pattern, where it has one by this name; the same words otherwise.
-_UNSCRIPTABLE = getattr(_table, "_UNSCRIPTABLE", re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I))
 
 
 def refusal(text: str, script=None, targets=None) -> str | None:
@@ -27,9 +23,9 @@ def refusal(text: str, script=None, targets=None) -> str | None:
     `targets`, why it would refuse this script on this call."""
     if targets:
         return "a trigger with targets is resolved by hand"
-    named = _UNSCRIPTABLE.search(str(text).split(" (because ")[0])
+    named = scripts.unscriptable(text)
     if named:
-        return f"its text speaks of \"{named[0]}\", which a script cannot name"
+        return f"its text speaks of \"{named}\", which a script cannot name"
     if script is not None and (wrong := scripts.problem(scripts.shaped(script))) is not None:
         return f"that is not a script the table can run ({wrong})"
     return None

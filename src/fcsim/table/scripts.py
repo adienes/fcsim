@@ -36,6 +36,19 @@ _SHAPES = {  # operation -> the fields it must have, each with what it may hold
 }
 
 
+# What an ability's text may not speak of if a script is to resolve it: the vocabulary has no word for a target, for the
+# enchanted or equipped permanent, or for a choice, and a script for such an ability can only guess. Three of one game's
+# five findings were such guesses resolved by the table.
+_NO_WORD_FOR = re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I)
+
+
+def unscriptable(text: str) -> str | None:
+    """The word in a triggered ability's text that no script can stand for, or None if a script may resolve it. Only
+    the ability's own text is read: what set it off, which the table adds as "(because ...)", is no part of it."""
+    named = _NO_WORD_FOR.search(str(text).split(" (because ")[0])
+    return named[0] if named else None
+
+
 def shaped(script):
     """A script with each operation's name under `op`. Players and auditors write {"life": {"who": ..., "delta": -2}}
     as readily as {"op": "life", ...}: 38 of the first batch's 42 refused scripts were only that."""

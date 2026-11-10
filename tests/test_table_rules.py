@@ -102,3 +102,73 @@ def test_one_table_of_mutations_checks_arguments_suggests_names_and_writes_the_m
     assert all(any(line.startswith(name) for line in manual.splitlines()) for name in ops.MUTATIONS)
     assert "life {seat, delta?, set?}" in manual and "extra_combat\n" in manual
     assert {a.name for m in ops.MUTATIONS.values() for a in m.args} <= set(re.findall(r"[a-z_]+", manual))
+
+
+BOWMASTERS = {"kind": "event_trigger", "text": "Whenever an opponent draws a card except the first one they draw in each of their draw steps, ...",
+              "on": {"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": True, "nth": 1}}}
+
+
+def waiting_for(table: Table, seat: int) -> list[str]:
+    return [t["text"] for t in table.view(seat)["waiting_triggers"] if t["seat"] == seat]
+
+
+def with_bowmasters(mechanics: int | None = None) -> tuple[Table, ScriptedRunner]:
+    """Ann's first main phase, with Cat controlling a permanent that triggers on an opponent's draws, the turn's own excepted."""
+    from test_table_fixes import handle_of
+    table, runner = at_main(mechanics)
+    table.patch([{"op": "create_token", "controller": 2, "token": {"name": "Bowmasters", "types": "Creature"}}], "set up")
+    table.apply_hooks([{**BOWMASTERS, "handle": handle_of(table, "Bowmasters")}])
+    return table, runner
+
+
+def test_a_pattern_can_except_the_first_card_of_a_players_own_draw_step():
+    table, runner = with_bowmasters()
+    assert table.game.ledger[0]["on"]["except"] == {"step": "draw", "active": True, "nth": 1}
+    # A card drawn in a main phase is no draw-step draw: the trigger waits for Cat.
+    runner.step(0, "act", {"because": "a cantrip", "mutations": [{"op": "draw", "count": 1}]})
+    runner.step(0, "pass_priority")
+    assert table.expected() == [(2, "triggers")] and "(because a card was drawn)" in waiting_for(table, 2)[0]
+    runner.step(2, "skip_trigger", {"pending": table.view(2)["waiting_triggers"][0]["handle"], "because": "tested"})
+    # Bob's turn: the card he draws for the turn is the first of his draw step, and nothing is offered.
+    pass_until(table, runner, "upkeep", 1)
+    pass_until(table, runner, "draw", 1)
+    assert table.game.turn.draws == {1: 1} and table.game.pending_triggers == [] and table.expected() == [(1, "priority")]
+    # A second card in the same draw step is not the first, and another player's draw there is not "their" draw step.
+    runner.step(1, "act", {"because": "an extra draw", "mutations": [{"op": "draw", "count": 1}, {"op": "draw", "seat": 0, "count": 1, "because": "everyone draws"}]})
+    runner.step(1, "pass_priority")
+    assert table.expected() == [(2, "triggers")] and "[triggered 2 times]" in waiting_for(table, 2)[0]
+    assert replays(table)
+
+
+def test_a_journal_from_before_patterns_knew_when_replays_with_the_turns_own_draw_offered():
+    table, runner = with_bowmasters(mechanics=11)
+    assert "except" not in table.game.ledger[0]["on"] and "step" not in table.game.facts[0] if table.game.facts else True
+    pass_until(table, runner, "upkeep", 1)
+    runner.step(1, "pass_priority"), runner.step(2, "pass_priority"), runner.step(0, "pass_priority")
+    assert table.game.turn.step == "draw" and table.expected() == [(2, "triggers")] and table.game.turn.draws == {}     # as it was played then
+    assert replays(table)
+
+
+def test_a_spell_on_the_stack_is_named_by_its_stack_handle_or_its_card_and_a_dry_run_changes_nothing():
+    table, runner = at_main()
+    name = next(n for n in hand(table, 0) if "spell" in n)
+    runner.step(0, "cast", {"card": f"@{name}"})
+    item = table.view(0)["stack"][0]["handle"]
+    # The spell is taken off the stack by moving it, named by its stack handle where a card's handle belongs. First tried, not made.
+    events, before = len(table.events), table.game.to_dict()
+    tried, refused = table.dry_run(0, [[{"op": "move", "obj": item, "to": "graveyard"}], [{"op": "life", "seat": 9, "delta": 1}]])
+    assert refused[0] is None and "Seats are numbered" in refused[1] and tried.game.stack == [] and tried is not table
+    assert len(table.events) == events and table.game.to_dict() == before and len(table.game.stack) == 1
+    assert "ok" in table.act(0, "act", {"because": "it was countered", "mutations": [{"op": "move", "obj": item, "to": "graveyard"}]})
+    assert table.game.stack == [] and name in [c["name"] for c in table.view(0)["seats"][0]["graveyard"]]
+    # And the other way: a card's handle where the stack item is asked for.
+    again = next(n for n in hand(table, 0) if "spell" in n)
+    runner.step(0, "cast", {"card": f"@{again}"})
+    card = table.view(0)["stack"][0]["card"]
+    assert "ok" in table.act(0, "act", {"because": "Remand", "mutations": [{"op": "counter", "item": card, "to": "hand"}]}) and again in hand(table, 0)
+    # An ability on the stack has no card: the refusal says what to use.
+    runner.step(0, "add_trigger", {"text": "A made-up trigger."})
+    ability = table.view(0)["stack"][0]["handle"]
+    refusal = table.act(0, "act", {"because": "Stifle", "mutations": [{"op": "move", "obj": ability, "to": "graveyard"}]})["error"]
+    assert refusal["code"] == "unknown_handle" and '{"op": "counter", "item": "' + ability in refusal["message"]
+    assert replays(table)

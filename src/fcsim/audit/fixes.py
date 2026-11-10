@@ -2,17 +2,15 @@
 
 Most corrections are one or two changes the auditor can state exactly ("Zuko goes back to 25 life; the Orc Army back to
 one counter"), and each cost a full session of the player at fault to type in. A finding may carry such a fix as
-`fix_mutations`, in the vocabulary players use with `act`. Nothing here trusts it: the mutations are made on a copy of
-the table, by the seat that would make them, and only a fix the table accepts whole is ever offered.
+`fix_mutations`, in the vocabulary players use with `act`. Nothing here trusts it: the mutations are tried on a copy of
+the table, as the seat that would make them, and only a fix the table accepts whole is ever offered.
 """
 
 from __future__ import annotations
 
-import copy
 import re
 
 from ..table import Table
-from ..table.model import Control
 
 _HANDLE = re.compile(r"[cs]\d+")
 
@@ -29,29 +27,11 @@ def for_seat(table: Table, seat: int, value):
     return value
 
 
-def copy_of(table: Table) -> Table:
-    """A table to try something on: the same game, journalled nowhere."""
-    journal, table.on_event = table.on_event, None
-    try:
-        return copy.deepcopy(table)
-    finally:
-        table.on_event = journal
-
-
 def dry_run(table: Table, seat: int, fixes: list[list[dict]]) -> tuple[Table, list[str | None]]:
-    """Make each fix in turn, as `seat` correcting the table, on a copy. Returns the copy as it then stands and, for each
-    fix, why the table refused it or None if it took it; a refused fix changes nothing, and the next is tried on what stands."""
-    tried = copy_of(table)
-    if tried.game.control.kind == "audit":
-        tried.open_correction(seat, "a fix being tried")
-    else:  # outside a game's audit (the scenario suite): the seat is simply handed the pen for a correction
-        tried.game.control = Control("correction", [seat], {"finding": "a fix being tried", "resume": {}})
-    problems = []
-    for fix in fixes:
-        result = tried.act(seat, "act", {"mutations": for_seat(table, seat, fix), "because": "a fix being tried"}) \
-            if isinstance(fix, list) and fix else {"error": {"message": "it is not a list of mutations"}}
-        problems.append(result["error"].get("message", "refused") if "error" in result else None)
-    return tried, problems
+    """Make each fix in turn, as `seat` correcting the table, on a copy (`Table.dry_run`). Returns the copy as it then
+    stands and, for each fix, why the table refused it or None if it took it; a refused fix changes nothing, and the next
+    is tried on what stands."""
+    return table.dry_run(seat, [for_seat(table, seat, fix) for fix in fixes], because="a fix being tried")
 
 
 def unmet(table: Table, after: dict) -> list[str]:
