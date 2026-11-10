@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Callable
 
-from . import mana, mechanics, mutations, ops, scripts, triggers, turn
+from . import mana, mechanics, mutations, ops, rules, scripts, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
 from .views import Handles, obj_view, view
 
@@ -282,7 +282,7 @@ class Table:
             told.secretly([whispered_to], sentence)
         game.whispers = []
         turn.repair_after_elimination(game)
-        if game.mechanics >= 10:
+        if rules.last_triggers(game):
             turn.last_triggers(game)
         game.ledger[:] = [e for e in game.ledger if e.get("source") is None or e["source"] in game.objects]
         self.game, self.rev = game, self.rev + 1
@@ -533,7 +533,7 @@ class Table:
                          source_name=ops._named(source) if source else "a triggered ability", text=text,
                          targets=args.get("targets", []), script=script,
                          bound={"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})},
-                         given=bool(script) and game.mechanics >= 6)
+                         given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
         if game.control.kind == "triggers":
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
@@ -654,7 +654,7 @@ class Table:
             # Written into the recorded call, so that the journal says what was dealt without a reader redoing the sums.
             args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
         game.turn.damage_steps += 1
-        if game.mechanics >= 10 and game.turn.damage_steps == 1:
+        if rules.strikers_remembered(game) and game.turn.damage_steps == 1:
             game.turn.struck_first = proposal["strikers"] if proposal else \
                 sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
         for hit in args.get("assignments", []):
@@ -680,7 +680,7 @@ class Table:
                     if amount:
                         game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
                                                         target_id=victim.id, amount=amount, combat=True))
-                    if left == 0 and game.mechanics >= 5:
+                    if left == 0 and rules.loyalty_death(game):
                         mutations.move(game, victim, "graveyard")
                         told.public.append(f"{ops._named(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
                     continue
@@ -712,7 +712,7 @@ class Table:
             game.turn.remaining.insert(0, "combat_damage")
         if game.control.kind == "turn_action":  # unless a follow-up ended the game or asked a question
             turn.turn_action_done(game)
-        elif game.control.kind == "request" and game.mechanics >= 10:
+        elif game.control.kind == "request" and rules.question_ends_damage(game):
             # The damage is dealt. The pen used to come back here once the question was answered, to a step that could be
             # neither finished nor dealt again; now the step ends with the answer, and the attacker acts on it with priority.
             game.requests[-1]["return_to"]["detail"]["done"] = True
@@ -857,7 +857,7 @@ class Table:
         for entry in args["computed"]:
             if entry["id"] in game.objects:
                 game.objects[entry["id"]].computed = {k: entry[k] for k in ("power", "toughness", "because", "keywords") if k in entry} \
-                    | {"as_of": when} | ({"counted": mechanics.grown(game.objects[entry["id"]])} if game.mechanics >= 10 else {})
+                    | {"as_of": when} | ({"counted": mechanics.grown(game.objects[entry["id"]])} if rules.stamp_follows_counters(game) else {})
         return ops.Told()
 
     def queue_trigger(self, seat: int, text: str) -> dict:
@@ -946,7 +946,7 @@ class Table:
         told = ops.Told()
         if args.get("replace") is not None:
             game.ledger[:] = [e for e in game.ledger if e.get("source") != args["replace"]]
-        elif game.mechanics >= 2:
+        elif rules.hooks_are_one_set(game):
             # A permanent is described as a whole: what is written for it now replaces what it had. Norin the Wary,
             # described afresh each time it came back, had seven hooks for one ability.
             described = {hook.get("source_id") for hook in args["hooks"]}

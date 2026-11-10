@@ -16,6 +16,7 @@ controller declines a trigger that does not apply; a missing one is what the aud
 
 from __future__ import annotations
 
+from . import rules
 from .model import Game
 
 ALIASES: dict[str, dict] = {
@@ -132,7 +133,7 @@ def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None,
 
     A face-down object is a nameless 2/2 creature to everyone, and so to the facts: its name went into the text of an
     opponent's waiting trigger ("because Big Secret entered"), and its types set off triggers nobody could have seen fire."""
-    secret = obj is not None and obj.face_down and game.mechanics >= 10
+    secret = obj is not None and obj.face_down and rules.face_down_is_secret(game)
     return {"event": event, "id": obj.id if obj is not None else None, "old_id": None, "name": "a face-down card" if secret else name,
             "type_line": ("Creature" if secret and obj.zone in ("battlefield", "stack") else "" if secret else obj.type_line) if obj is not None else "",
             "controller": controller, "was_controller": controller,

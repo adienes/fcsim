@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from . import rules
 from .model import Game, Obj
 
 KEYWORDS = ("flying", "reach", "first strike", "double strike", "deathtouch", "trample", "lifelink", "vigilance",
@@ -84,7 +85,7 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
     first_step = bool(quick) and turn.damage_steps == 0
     # Who struck first is remembered, not worked out again from who is left: a first striker that killed its blocker and then
     # died or left took the regular damage step with it, and an unblocked attacker beside it dealt nothing (rule 510.4).
-    struck = set(turn.struck_first) if game.mechanics >= 10 else quick
+    struck = set(turn.struck_first) if rules.strikers_remembered(game) else quick
     if turn.damage_steps > (1 if struck else 0):
         return None  # this combat's damage has been dealt
 

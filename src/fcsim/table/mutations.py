@@ -7,7 +7,7 @@ here is that cards are conserved and hidden information only flows where a call 
 
 from __future__ import annotations
 
-from . import triggers
+from . import rules, triggers
 from .model import HIDDEN_ZONES, PUBLIC_ZONES, SEAT_ZONES, STEPS, Dice, Game, Obj, TableError
 
 ZONES = (*SEAT_ZONES, "battlefield", "stack")
@@ -90,7 +90,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
     elif to == "hand":
         # Everyone who saw the card go there still knows it is there, as with a library: a bounced commander is no
         # secret. To put one back during a correction, a player had to look through its owner's whole hand to find it.
-        obj.public, obj.known_by = obj.public and came_from in PUBLIC_ZONES, knew | {obj.owner}
+        remembered = rules.hand_remembers(game)  # before that, a hand forgot: a journal of then replays as it was played
+        obj.public, obj.known_by = remembered and obj.public and came_from in PUBLIC_ZONES, (knew if remembered else set()) | {obj.owner}
     else:  # library: whoever knew the card still knows where it is, until a shuffle
         placed = position in ("top", "bottom") or isinstance(position, int)
         obj.public, obj.known_by = False, (set(known_by) if known_by is not None else knew) if placed else set()
@@ -180,7 +181,7 @@ def control(game: Game, obj: Obj, seat: int) -> None:
     is, who its "you" and "opponent" are, whose step it holds. A stolen permanent's hooks used to stay with the player
     it was stolen from."""
     was, obj.controller = obj.controller, seat
-    for entry in game.ledger if game.mechanics >= 10 else ():
+    for entry in game.ledger if rules.hooks_follow_controller(game) else ():
         if entry.get("source") == obj.id:
             entry.update({key: seat for key in ("controller", "seat", "whose") if type(entry.get(key)) is int and entry[key] == was})
 
@@ -223,7 +224,7 @@ def insert_combat(game: Game) -> None:
     After the phase, not after the step. Put at the front of what remained of the turn, a combat made during combat (Great
     Train Heist cast with attackers declared, Hellkite Charger's attack trigger) cut the first combat off where it stood, and
     its blocks and damage were played after the second one, with the same attackers: a player died of damage dealt twice."""
-    at = _after_this_phase(game) if game.mechanics >= 6 else 0
+    at = _after_this_phase(game) if rules.combat_after_phase(game) else 0
     game.turn.remaining[at:at] = [*_COMBAT_PHASE, "main2"]
 
 

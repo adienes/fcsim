@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
+from . import rules
 from .model import Game, Obj, TableError
 
 COLORS = "WUBRG"
@@ -81,10 +82,10 @@ def empty_pools(game: Game, *, entering: str | None) -> None:
     firebending mana. Such mana is "held": left alone, said so once, and gone with the first step that ends
     after the effect has."""
     for seat in game.seats:
-        keeper = _keeper(game, seat.index) if game.mechanics >= 6 else None
+        keeper = _keeper(game, seat.index) if rules.keeper_holds_mana(game) else None
 
         def goes(floating: list, keeper=keeper) -> bool:
-            if floating[1] == "kept" and game.mechanics < 7:
+            if floating[1] == "kept" and not rules.kept_mana_needs_keeper(game):
                 return False
             if floating[1] in ("kept", "held"):
                 # No mana is kept for ever: it is always some permanent's doing (Kruphix, Omnath, Leyline Tyrant, Ozai), and it

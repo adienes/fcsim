@@ -6,7 +6,7 @@ trigger), a hook in the ledger says so and the step is handed to a seat instead.
 
 from __future__ import annotations
 
-from . import mana, mutations, triggers
+from . import mana, mutations, rules, triggers
 from .model import STEPS, Control, Dice, Game, StackItem, TableError
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
@@ -46,7 +46,7 @@ def keep(game: Game, seat: int, bottom: list[int]) -> None:
 
 def _first_turn(game: Game) -> None:
     """Everyone has kept: the game begins, with the first player still in it if the one chosen has already left."""
-    begin_turn(game, game.turn_order_from(game.turn.active)[0] if game.mechanics >= 10 else game.turn.active)
+    begin_turn(game, game.turn_order_from(game.turn.active)[0] if rules.concession_before_keeping(game) else game.turn.active)
 
 
 def begin_turn(game: Game, seat: int) -> None:
@@ -223,12 +223,12 @@ def _cleanup(game: Game) -> bool:
 def _queue_step_triggers(game: Game, step: str) -> None:
     active = game.seats[game.turn.active]
     rad = sum(n for kind, n in active.counters.items() if kind.lower().startswith("rad"))
-    if game.mechanics >= 1 and step == "main1" and rad > 0 and active.status == "alive":
+    if rules.rad_trigger(game) and step == "main1" and rad > 0 and active.status == "alive":
         # Rule 728.1: an ability with no source, so no permanent's hook can carry it. In the fourth pod a
         # player remembered it late and put it on the stack by hand.
         text = (f"Rad counters (rule 728.1): mill {rad} card(s), one for each of your rad counters; for each nonland card milled this way, "
                 "lose 1 life and remove one rad counter.")
-        if game.mechanics >= 9 and all(game.objects[i].type_line for i in active.library):
+        if rules.rad_by_table(game) and all(game.objects[i].type_line for i in active.library):
             # Nobody chooses anything in it, and once The Wise Mothman is out it comes up on nearly every turn: in the 72nd game 19 of
             # 30 wakes for triggers had rad counters in them, 18 minutes of the pilots' 50. The table knows which cards are lands.
             _stack_script(game, {"controller": active.index, "source": None, "text": text, "script": [{"op": "rad"}]},
@@ -238,14 +238,14 @@ def _queue_step_triggers(game: Game, step: str) -> None:
     due = [e for e in game.ledger if e.get("kind") == "delayed" and e.get("step") == step and e.get("whose", "any") in ("any", game.turn.active)]
     for entry in due:  # once: a delayed trigger is used up by the step it waited for
         game.ledger.remove(entry)
-        if game.mechanics >= 3 and entry.get("script") and game.seats[entry["controller"]].status == "alive":
+        if rules.scripts_resolve(game) and entry.get("script") and game.seats[entry["controller"]].status == "alive":
             _stack_script(game, entry, f"the {step} step began")
         elif game.seats[entry["controller"]].status == "alive":
             game.pending_triggers.append({"id": game.new_id(), "seat": entry["controller"], "text": entry.get("text", ""), "source": None})
     for entry in game.ledger:
         if entry.get("kind") == "step_trigger" and entry.get("step") == step \
                 and entry.get("whose", "each") in ("each", game.turn.active):
-            if game.mechanics >= 3 and entry.get("scripted") and entry.get("script"):
+            if rules.scripts_resolve(game) and entry.get("scripted") and entry.get("script"):
                 _stack_script(game, entry, f"the {step} step began")
                 continue
             game.pending_triggers.append({"id": game.new_id(), "seat": entry["controller"],
@@ -282,15 +282,15 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             fact["attachments"] = [o.id for o in game.objects.values() if o.attached_to is not None and o.attached_to == fact.get("id")]
         for hook in hooks:
             on = hook.get("on") or {}
-            if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=game.mechanics >= 5):
+            if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=rules.alternatives_alone(game)):
                 continue
             if not (on.get("event") or on.get("any_of")):
                 continue
             cause = triggers.because(game, fact)
-            if game.mechanics >= 3 and hook.get("scripted") and hook.get("script"):
+            if rules.scripts_resolve(game) and hook.get("scripted") and hook.get("script"):
                 _stack_script(game, hook, cause, fact)
                 continue
-            if on.get("once") or game.mechanics >= 2:
+            if on.get("once") or rules.triggers_grouped(game):
                 if id(hook) in fired:
                     # The same ability triggering again for something that happened together: one waiting item with a
                     # count, not an item each. Ten attackers made Norin the Wary's controller decline thirty offers.
@@ -311,9 +311,9 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
 def _state_based_actions(game: Game) -> None:
     """Rule 704.3: whenever a player would receive priority, the state-based actions the table applies itself, and then
     the triggers of everything that has happened since priority was last given."""
-    if game.mechanics >= 4:
+    if rules.sure_deaths(game):
         _state_based_deaths(game)
-    if game.mechanics >= 8:
+    if rules.commander_goes_home(game):
         _commanders_home(game)
     collect_triggers(game)
 
@@ -474,7 +474,7 @@ def _begin_resolution(game: Game) -> None:
 def _stays_face_down(game: Game, item: StackItem, to: str) -> bool:
     """A spell cast face down becomes a face-down permanent (rule 708.4); anywhere else it goes, it is turned up. It used
     to enter face up, its name in everyone's view, by either road off the stack."""
-    return game.mechanics >= 10 and to == "battlefield" and item.obj in game.objects and game.objects[item.obj].face_down
+    return rules.face_down_is_secret(game) and to == "battlefield" and item.obj in game.objects and game.objects[item.obj].face_down
 
 
 def finish_resolution(game: Game, card_to: str = "graveyard", enters: dict | None = None) -> None:
@@ -562,7 +562,7 @@ def repair_after_elimination(game: Game) -> None:
     alive = set(game.alive())
     for request in game.requests:
         request["waiting"][:] = [s for s in request["waiting"] if s in alive]
-    if control.kind == "setup" and game.mechanics >= 10:
+    if control.kind == "setup" and rules.concession_before_keeping(game):
         # Conceding before keeping left the table waiting for a keep that could not come; and when the last player still
         # deciding conceded, priority was given in a turn that had not begun, and the first player's turn was skipped.
         control.seats[:] = [s for s in control.seats if s in alive]

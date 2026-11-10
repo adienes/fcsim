@@ -5,7 +5,7 @@ from __future__ import annotations
 import difflib
 from dataclasses import dataclass, field
 
-from . import mana, mutations, triggers, turn
+from . import mana, mutations, rules, triggers, turn
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
 
 
@@ -69,7 +69,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
     match kind:
         case "move":
             for obj in _selected(game, dice, actor, op):
-                if op.get("to") == "stack" and obj.zone != "stack" and game.mechanics >= 6 and not by_table:
+                if op.get("to") == "stack" and obj.zone != "stack" and rules.cast_not_moved(game) and not by_table:
                     raise TableError("cast_it", f"{_named(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                                 "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                                 "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
@@ -81,12 +81,12 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                     before = obj.name
                 name, to = obj.name, op.get("to", "")
                 kept_out = bool(op.get("stay")) and actor == obj.owner  # to reanimate it, or to recast it from exile for less
-                replaced = obj.is_commander and to in ("hand", "library") and game.mechanics >= 8 and not kept_out
+                replaced = obj.is_commander and to in ("hand", "library") and rules.commander_goes_home(game) and not kept_out
                 to = "command" if replaced else to
                 moved = mutations.move(game, obj, to, position=op.get("position", "top"),
                                        controller=op.get("controller"), enters=op.get("enters"),
                                        face_down=bool(op.get("face_down")),
-                                       known_by=op.get("known_by") if not hidden_trip else None if game.mechanics >= 10
+                                       known_by=op.get("known_by") if not hidden_trip else None if rules.hidden_trip_keeps_knowledge(game)
                                        else [actor] if obj.zone == "library" else op.get("known_by"))
                 if moved is not None and moved.is_commander and kept_out:
                     moved.stays = True
@@ -275,7 +275,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
         case "eliminate":
             seat = _seat(game, op.get("seat"))
             loser = game.seats[seat]
-            if not by_table and game.gated and game.mechanics >= 6 and (
+            if not by_table and game.gated and rules.losers_not_removed_by_players(game) and (
                     loser.life <= 0 or loser.counters.get("poison", 0) >= 10 or loser.drew_from_empty or any(n >= 21 for n in loser.commander_damage.values())):
                 # Nothing brings a player back, so the driver has the turn so far audited before it removes one. In a whole game
                 # it never got the chance: each player at 0 life was removed by hand, in the same wake as the damage.

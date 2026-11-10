@@ -1,0 +1,41 @@
+"""The table's versioned rules: each is asked for by name, and an old journal replays under the rules of its day."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from test_table import hand, pass_until, seats
+from test_table_fixes import replays
+
+from fcsim.table import ScriptedRunner, Table, rules
+from fcsim.table.model import MECHANICS, Game, Seat
+
+
+def test_every_version_gate_is_a_named_rule_stated_once():
+    table = Path(rules.__file__).parent
+    compared = [f"{path.name}:{n}" for path in table.glob("*.py") if path.name != "rules.py"
+                for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if re.search(r"mechanics\s*[<>]=?\s*\d", line)]
+    assert compared == []
+    assert max(rules.VERSIONS.values()) == MECHANICS
+    old, new = Game(seats=[Seat(0, "Ann")], mechanics=7), Game(seats=[Seat(0, "Ann")], mechanics=MECHANICS)
+    assert not rules.commander_goes_home(old) and rules.commander_goes_home(new)
+    assert all(getattr(rules, name)(new) for name in rules.VERSIONS)
+    assert any("commander" in line for line in rules.brought(8))
+
+
+def test_a_hand_forgets_a_bounced_card_in_a_journal_from_before_it_remembered():
+    def bounced(mechanics: int) -> Table:
+        table = Table(seats(), seed=5, first=0, mechanics=mechanics)
+        runner = ScriptedRunner(table)
+        for seat in range(3):
+            runner.step(seat, "keep")
+        pass_until(table, runner, "main1")
+        name = hand(table, 0)[0]
+        runner.step(0, "act", {"because": "put into play and bounced", "mutations": [{"op": "move", "obj": f"@{name}", "to": "battlefield"}]})
+        runner.step(0, "act", {"because": "bounced", "mutations": [{"op": "move", "obj": f"@{name}", "to": "hand"}]})
+        assert replays(table)
+        return table
+    known = [c.get("name") for c in bounced(MECHANICS).view(1)["seats"][0]["hand"].get("known", [])]
+    assert len(known) == 1
+    assert "known" not in bounced(5).view(1)["seats"][0]["hand"]

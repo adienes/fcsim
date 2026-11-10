@@ -1,0 +1,57 @@
+"""The table's own rules, each with the version it came with.
+
+A journal replays under the rules it was played with (`Game.mechanics`), so everything the table does by itself is
+asked for here, by name: `rules.commander_goes_home(game)`. Each rule's version is stated once, in this file, and
+the code that carries a rule out never compares version numbers. `MECHANICS`, the current version, is one more than
+nothing: the highest version any rule below names.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from .model import Game
+
+Rule = Callable[[Game], bool]
+VERSIONS: dict[str, int] = {}  # every rule by name, for the tests and for anyone asking what a version brought
+
+
+def _since(version: int, name: str, doc: str) -> Rule:
+    def applies(game: Game) -> bool:
+        return game.mechanics >= version
+    applies.__name__, applies.__doc__ = name, f"{doc} (since version {version})"
+    VERSIONS[name] = version
+    return applies
+
+
+def brought(version: int) -> list[str]:
+    """What the given version added to the table's own rules, one sentence a rule."""
+    return [str(globals()[name].__doc__) for name, since in VERSIONS.items() if since == version]
+
+
+rad_trigger = _since(1, "rad_trigger", "The rad counter trigger (rule 728.1) is the table's to queue")
+hooks_are_one_set = _since(2, "hooks_are_one_set", "A permanent's hooks are one set, replaced when it is described again")
+triggers_grouped = _since(2, "triggers_grouped", "Identical triggers queued together are one waiting item with a count")
+scripts_resolve = _since(3, "scripts_resolve", "A trusted scripted trigger goes on the stack and resolves by itself")
+sure_deaths = _since(4, "sure_deaths", "A creature with lethal damage, or no toughness left, dies before anyone gets priority")
+alternatives_alone = _since(5, "alternatives_alone", "Where a hook lists alternatives they alone decide; the `event` beside them is no pattern")
+loyalty_death = _since(5, "loyalty_death", "A planeswalker dealt combat damage down to no loyalty is put into its owner's graveyard")
+given_script_must_act = _since(6, "given_script_must_act", "A script a player gave for one trigger that does nothing is no resolution")
+cast_not_moved = _since(6, "cast_not_moved", "A card gets onto the stack by being cast, never by a move")
+combat_after_phase = _since(6, "combat_after_phase", "An additional combat phase comes after the phase it was made in, not after the step")
+keeper_holds_mana = _since(6, "keeper_holds_mana", "A pool is left alone while a permanent of its owner's speaks of unspent mana")
+losers_not_removed_by_players = _since(6, "losers_not_removed_by_players",
+                                       "With an auditor, a player who lost by a state-based action is not removed by another player")
+hand_remembers = _since(6, "hand_remembers", "A card that goes to a hand stays known to everyone who knew it")
+kept_mana_needs_keeper = _since(7, "kept_mana_needs_keeper", "Mana \"kept\" goes with the first step that ends after nothing of its owner's keeps it")
+commander_goes_home = _since(8, "commander_goes_home", "A commander goes to the command zone however it left play (rule 903.9), unless its owner says it stays")
+rad_by_table = _since(9, "rad_by_table", "The table resolves rad counters itself when it knows every card in that library")
+last_triggers = _since(10, "last_triggers", "A permanent that leaves has its triggers matched before its hooks are dropped")
+strikers_remembered = _since(10, "strikers_remembered", "A combat remembers who struck first, so the regular damage step follows")
+stamp_follows_counters = _since(10, "stamp_follows_counters", "The auditor's stamp moves with +1/+1 and -1/-1 counters put on after it")
+face_down_is_secret = _since(10, "face_down_is_secret", "A spell cast face down enters face down, and a face-down object is nameless to the facts")
+hidden_trip_keeps_knowledge = _since(10, "hidden_trip_keeps_knowledge",
+                                     "A card moved between hidden zones is known to those who knew it, not to whoever moved it")
+hooks_follow_controller = _since(10, "hooks_follow_controller", "A permanent's hooks follow it to a new controller")
+concession_before_keeping = _since(10, "concession_before_keeping", "A player who concedes before keeping is not waited for")
+question_ends_damage = _since(10, "question_ends_damage", "A question asked as combat damage is dealt ends that step when answered")
