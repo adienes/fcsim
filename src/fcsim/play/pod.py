@@ -51,15 +51,22 @@ the finding instead and a judge decides. If another player breaks a rule in a wa
 raise it with `dispute`. Read a card with lookup_card before relying on what it \
 does, including opponents' cards, and look a rule up when you are unsure.
 - get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: look again after acting.
-- When you cast a spell you keep priority; pass priority to let it resolve. Unless you cast it \
-as "auto_permanent", the table later waits for you to resolve it: use resolve, as many times as \
-the effect needs, then finish_resolution.
+Cards are named by handles, which change whenever a card changes zones: the result of the call \
+that moved a card gives its new handle.
+- When you cast a spell, priority is passed for you, and the spell resolves if nobody responds. \
+Unless you cast it as "auto_permanent", the table then waits for you to resolve it: use resolve, \
+as many times as the effect needs, then finish_resolution.
 - Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.
-- Every tool call is a round trip of a few seconds, so chain what you would do next anyway: cast, \
-activate or add_trigger with "pass": true; resolve with "finish": true when those mutations are all \
-that is left; and end your turn with one pass_priority carrying until "cleanup", your notes and your \
-response policy.
+- Every tool call is a round trip of a few seconds, so one call does what you would do next anyway. \
+cast, activate and add_trigger pass priority for you once the spell or ability is on the stack: give \
+"pass": false only to hold priority and put something more on the stack above it. resolve takes \
+"finish": true when its mutations are all that is left, and "pass": true with it when you will let \
+the rest of the stack resolve. declare_attackers takes `pass`, or `until` "main2" when you have \
+nothing more to do in combat: the table then deals the damage it works out, and the attack is one \
+call. End your turn with one pass_priority carrying until "cleanup", your notes and your response policy.
+- The result of every call that changes the table gives the handles that are new: `moved` (each card \
+that changed zones, and where it now is), your `hand` and the `stack` when they changed, your \
+waiting triggers. Act on those; call get_view only for something they do not show.
 - On your own turn, do not pass one step at a time: use pass_priority with `until`, and when you \
 are finished use until "cleanup", which passes through the rest of your turn. The table passes \
 for you through your own upkeep and draw steps when nothing is waiting there.
@@ -75,9 +82,8 @@ You are woken only when the table needs you: on your own turn, when something is
 that you may respond to, to block, for a trigger or a question, or to correct an error. If you \
 are woken to respond and have no response, just pass priority. Your private notes are your only \
 memory between wakes. Every wake begins with a briefing: the table as it stands, with the handles \
-you need; your hand and the cards in play, with their text; and your notes. Act on it directly. \
-Call get_view only after you have changed the table and need fresh handles, and lookup_card only \
-for a card the briefing does not show. Update your notes with write_notes when your plans or your \
+you need; your hand and the cards in play, with their text; and your notes. Act on it directly, \
+and call lookup_card only for a card the briefing does not show. Update your notes with write_notes when your plans or your \
 read of the table change. When you pass priority and nobody responds, the same wake carries on: \
 the result says `carry_on` and shows the table again. A wake ends when the table stops waiting \
 for you: the result then says `wake`. When you end your turn tapped out, or hold nothing you would \
@@ -1082,6 +1088,12 @@ class _Pod:
                 # to keep was told it had priority, in its upkeep, and played a land there.
                 self.table.act(seat, "pass_priority")
                 continue
+            if kind == "combat_damage" and _plain_combat(self.table):
+                # Nothing has happened since the attack that could change how damage is dealt, and the sums
+                # are the table's: no session is opened for the attacker to say yes to them, and one that is
+                # open is not asked to.
+                if "error" not in self.table.act(seat, "combat_damage", {"as_proposed": True}):
+                    continue
             if seat == me:
                 return "yours"
             if kind in ("priority", "declare_blockers") and _cannot_act(self.table, seat, kind):
@@ -1089,11 +1101,6 @@ class _Pod:
                 continue
             if kind == "triggers" and seat != me and self.ask_about_triggers and self.waiting_triggers(seat):
                 continue
-            if kind == "combat_damage" and seat != me and _plain_combat(self.table):
-                # Nothing has happened since the attack that could change how damage is dealt, and the sums
-                # are the table's: no session is opened for the attacker to say yes to them.
-                if "error" not in self.table.act(seat, "combat_damage", {"as_proposed": True}):
-                    continue
             if kind == "declare_blockers" and self.refresh_before_blocks and self.stamped[0] != _characteristics_print(self.table):
                 if me is not None:
                     return "wake"  # the attacker's wake is over either way: somebody has to choose blocks

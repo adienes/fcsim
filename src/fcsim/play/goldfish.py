@@ -33,8 +33,9 @@ priority, and no card text. You carry out every rule and card effect yourself wi
 honestly and exactly, and a rules auditor reviews each of your turns afterwards. Read a card \
 with lookup_card before relying on what it does, and look a rule up when you are unsure.
 - get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: look again after acting.
-- When you cast a spell you keep priority. Pass priority to let it resolve. If you did not cast \
+Cards are named by handles, which change whenever a card changes zones: the result of the call \
+that moved a card gives its new handle (`moved`, `hand`, `stack`).
+- When you cast a spell, priority is passed for you and it resolves. If you did not cast \
 it as "auto_permanent", the table then waits for you to resolve it: use resolve, as many times \
 as the effect needs, then finish_resolution.
 - Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.

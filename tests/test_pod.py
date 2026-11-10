@@ -124,7 +124,8 @@ class ScriptedSeat:
                     and view["turn"]["step"] == "main1" and view["seats"][me]["command"] \
                     and len([c for c in view["battlefield"] if c["controller"] == me and not c["tapped"]]) >= 4 + 2 * sum(view["seats"][me]["commander_casts"].values()):
                 lands = [c["handle"] for c in view["battlefield"] if c["controller"] == me and not c["tapped"]][:4 + 2 * sum(view["seats"][me]["commander_casts"].values())]
-                result = tool("cast", card=view["seats"][me]["command"][0]["handle"], payment={"tap": lands}, resolves="auto_permanent")
+                result = tool("cast", card=view["seats"][me]["command"][0]["handle"], payment={"tap": lands}, resolves="auto_permanent",
+                              **({"pass": False} if self.with_trigger else {}))   # it holds priority only to put its made-up trigger above the spell
             elif self.with_trigger and waiting_for == "priority" and [i["kind"] for i in view["stack"]] == ["spell"]:
                 self.with_trigger = False
                 result = tool("add_trigger", text="Whenever you cast your commander, scry 1.")
@@ -236,7 +237,7 @@ def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(dat
         if w["kind"] == "priority":
             own_turn_wakes[(w["seat"], w["turn"])] = own_turn_wakes.get((w["seat"], w["turn"]), 0) + 1
     assert own_turn_wakes and set(own_turn_wakes.values()) == {1}
-    cast_turn = next(w for w in report["wakes"] if w["seat"] == 0 and w["kind"] == "priority" and w["tool_calls"] > 8)
+    cast_turn = next(w for w in report["wakes"] if w["seat"] == 0 and w["kind"] == "priority" and w["tool_calls"] > 6)   # two fewer than when a cast had to be passed by hand
     assert cast_turn["tool_errors"] == []                                  # land, commander, responses checked, and on to the end: one wake
     asked = [t for t in report["triage"] if t["about"] == "Talrand, Sky Summoner"]
     assert sorted(t["seat"] for t in asked) == [1, 2] and not any(t["respond"] for t in asked)   # both other seats, in one round

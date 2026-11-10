@@ -1,0 +1,94 @@
+"""The player's tools: one call does what the pilot would do next anyway, and says what handles are new."""
+
+from __future__ import annotations
+
+from fcsim.audit import build
+from fcsim.table import Table
+from fcsim.tools import SeatTools
+from fcsim.tools.player import PLAYER_TOOLS
+
+BOARD = {"id": "tools", "about": "", "battlefield": {"Ann": [{"card": "Forest", "count": 4}, "Grizzly Bears"]},
+         "hand": {"Ann": ["Runeclaw Bear", "Rampant Growth"]}, "script": [], "expect": {}}
+
+
+def seat_tools(scenario: dict = BOARD) -> tuple[Table, SeatTools, dict]:
+    table, runner = build(scenario)
+    tools = SeatTools(table, 0, table.open_wake(0))
+    return table, tools, {name: runner.handle(0, f"@{name}") for name in ("Forest", "Forest#2", "Forest#3", "Forest#4", "Grizzly Bears",
+                                                                          "Runeclaw Bear", "Rampant Growth")}
+
+
+def made(table: Table, since: int = 0) -> list[tuple]:
+    return [(e["seat"], e["tool"]) for e in table.events[since:] if e["seat"] is not None]
+
+
+def test_a_cast_passes_priority_by_default_and_the_journal_holds_both_calls():
+    table, tools, at = seat_tools()
+    start = len(table.events)
+    result = tools.call("r1", "cast", {"card": at["Runeclaw Bear"], "payment": {"tap": [at["Forest"], at["Forest#2"]]}, "resolves": "auto_permanent"})
+    assert result["ok"] and made(table, start) == [(0, "cast"), (0, "pass_priority")] and result["pen"]["seats"] == [1]
+    assert table.events[start]["args"].get("pass") is None and table.events[start + 1]["args"] == {}       # two explicit calls, as made by hand
+    assert [i["source"] for i in result["stack"]] == ["Runeclaw Bear"] and [c["name"] for c in result["hand"]] == ["Rampant Growth"]
+    assert any("casts Runeclaw Bear" in line for line in result["log"]) and any("passes priority" in line for line in result["log"])
+    assert tools.call("r1", "cast", {"card": at["Rampant Growth"]})["ok"] and len(table.events) == start + 2   # a repeated request acts once
+    # Nothing in the journal says a call was chained, so it replays as any other (test_pod's games, cast this way, check that they do).
+
+
+def test_a_cast_told_to_hold_priority_does_not_pass_and_a_mana_ability_never_does():
+    table, tools, at = seat_tools()
+    result = tools.call("r1", "cast", {"card": at["Runeclaw Bear"], "payment": {"tap": [at["Forest"], at["Forest#2"]]}, "pass": False})
+    assert made(table, len(table.events) - 1) == [(0, "cast")] and result["pen"] == {"kind": "priority", "seats": [0]} and "refused" not in result
+    start = len(table.events)
+    tools.call("r2", "activate", {"source": at["Forest#3"], "ability": "{T}: Add {G}.", "mana_ability": True})
+    assert made(table, start) == [(0, "activate")]
+    tools.call("r3", "add_trigger", {"text": "A made-up trigger."})
+    assert made(table, start) == [(0, "activate"), (0, "add_trigger"), (0, "pass_priority")]
+
+
+def test_a_pass_by_default_is_made_only_where_a_pass_comes_next():
+    """Inside a resolution a spell cast (cascade) waits on the stack: the table is still waiting for the resolution."""
+    table, tools, at = seat_tools()
+    tools.call("r1", "cast", {"card": at["Rampant Growth"], "payment": {"tap": [at["Forest"], at["Forest#2"]]}})
+    table.act(1, "pass_priority")
+    assert table.game.control.kind == "resolution"
+    start = len(table.events)
+    result = tools.call("r2", "cast", {"card": at["Runeclaw Bear"], "because": "a made-up effect has me cast it", "payment": {"note": "free"}})
+    assert result["ok"] and made(table, start) == [(0, "cast")] and "refused" not in result and result["resolving"]["source"] == "Rampant Growth"
+    # Finishing the resolution and passing is one call where three were made; what the table refuses of it is said, not hidden.
+    result = tools.call("r4", "resolve", {"mutations": [{"op": "life", "seat": 0, "delta": 0}], "finish": True, "pass": True})
+    assert made(table, start) == [(0, "cast"), (0, "resolve"), (0, "finish_resolution"), (0, "pass_priority")] and result["pen"]["seats"] == [1]
+    assert any(m["name"] == "Rampant Growth" and m["zone"] == "graveyard" for m in result["moved"])       # where the card went, and its new handle
+    assert tools.calls[-1] == {"tool": "resolve", "arguments": {"mutations": [{"op": "life", "seat": 0, "delta": 0}], "finish": True, "pass": True}, "error": None}
+
+
+def test_a_later_call_of_a_chain_that_is_refused_leaves_the_first_done_and_says_so():
+    table, tools, at = seat_tools()
+    tools.call("r1", "cast", {"card": at["Rampant Growth"], "payment": {"tap": [at["Forest"], at["Forest#2"]]}})
+    table.act(1, "pass_priority")
+    result = tools.call("r2", "resolve", {"mutations": [{"op": "life", "seat": 0, "delta": 1}], "pass": True})   # a pass with no finish is no pass
+    assert result["ok"] and table.game.control.kind == "resolution" and table.game.seats[0].life == 41
+    result = tools.call("r3", "finish_resolution", {"pass": True})
+    assert result["ok"] and made(table, len(table.events) - 2) == [(0, "finish_resolution"), (0, "pass_priority")]
+    assert tools.call("r4", "cast", {"card": "c999"}).get("error")                                           # the first refusal is returned as it is
+
+
+def test_an_attack_can_be_one_call_through_to_the_second_main_phase():
+    table, tools, at = seat_tools()
+    tools.call("r0", "pass_priority", {"until": "declare_attackers"})
+    while table.game.control.seats == [1]:
+        table.act(1, "pass_priority")
+    assert table.game.control.detail.get("action") == "declare_attackers"
+    start = len(table.events)
+    result = tools.call("r1", "declare_attackers", {"attacks": [{"attacker": at["Grizzly Bears"], "target": {"seat": 1}}], "until": "main2"})
+    assert result["ok"] and made(table, start) == [(0, "declare_attackers"), (0, "pass_priority")]
+    assert table.events[start]["args"].get("until") is None and table.events[start + 1]["args"] == {"until": "main2"}
+    assert table.game.seats[0].yield_to == {"turn": table.game.turn.number, "step": "main2"}
+
+
+def test_the_tool_descriptions_say_what_is_passed_by_default():
+    tools = {t["name"]: t for t in PLAYER_TOOLS}
+    for name in ("cast", "activate", "add_trigger"):
+        assert "priority is passed for you" in tools[name]["description"] and "false" in tools[name]["inputSchema"]["properties"]["pass"]["description"]
+    for name in ("declare_attackers", "combat_damage"):
+        assert {"pass", "until"} <= set(tools[name]["inputSchema"]["properties"])
+    assert "pass" in tools["finish_resolution"]["inputSchema"]["properties"] and "pass" in tools["resolve"]["inputSchema"]["properties"]
