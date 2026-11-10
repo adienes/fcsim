@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from ..agents import Reply
 from ..cards import CardDatabase
-from ..table import Table
+from ..table import STEPS, Table, ledger
 
 SERIOUS = ("illegal", "misresolved", "sba", "trigger")
 
@@ -97,8 +97,8 @@ untap {objs}; counters {obj | seat, kind, delta | set}; life {seat, delta | set}
 create_token {token: {name, types, power, toughness, text}, count, controller}; attach {obj, host}; annotate \
 {obj, text, expires?: "eot"}; clear_annotations {obj}; set_controller {obj, controller}; draw {seat, count}; \
 mill {seat, count}; commander_damage {seat, commander: handle, set}; mana {seat, add | remove}; \
-remove_from_stack {item: handle}. Example, a Lightning Bolt resolved for 2 at seat 1: [{"op": "life", "seat": \
-1, "delta": -1}].
+counter {item: handle, to?: where a spell's card goes if not its owner's graveyard}. Example, a Lightning Bolt \
+resolved for 2 at seat 1: [{"op": "life", "seat": 1, "delta": -1}].
 
 Hooks. For each permanent that entered the battlefield during the record, write the hooks \
 the card-blind table needs in order to act correctly later when no agent is looking. Name the \
@@ -126,14 +126,37 @@ with: `who`, "you" (the permanent's controller did it, or controlled the object)
 "any"; `whom`, the same for the player who was dealt damage; `type`, a word that must be in the \
 object's type line (Creature, Dragon, Instant), and `not_type`, one that must not; `nontoken`; \
 `nonland`; `min`, the least amount of damage or life; `nth`, for a cast, which spell of its \
-caster's turn it is ("their second spell each turn" is `nth` 2); `self`, true if the ability triggers only on \
+caster's turn it is ("their second spell each turn" is `nth` 2), and for a card drawn, which card its \
+drawer has drawn in that step; `step`, the step it happens in (upkeep, draw, main1, ...); `active`, true \
+if the one who does it is the player whose turn it is, false if it is not; `self`, true if the ability triggers only on \
 the permanent itself ("whenever this creature attacks", "when The Wise Mothman enters"), without \
 which the table offers it every time anything does; `attached`, true if it triggers on what the \
 permanent is attached to ("whenever equipped creature attacks", "when enchanted creature dies"); \
 `other`, true if it says "another"; `once`, \
-true if it says "one or more", so that it triggers once for everything that happened together. \
+true if it says "one or more", so that it triggers once for everything that happened together; \
+`except`, a narrower pattern for what the text leaves out: its keys are added to the pattern's own, and \
+what fits them does not trigger. "Whenever an opponent draws a card except the first one they draw in \
+each of their draw steps" (Orcish Bowmasters) is {"event": "drawn", "who": "opponent", "except": {"step": \
+"draw", "active": true, "nth": 1}}. \
 Always give `on` when a pattern fits, and leave it out only when none can ("whenever you \
 become the monarch"): then the text alone stands, and you check it after the fact as now.
+- replacement: an effect that changes something as it happens: "If ... would ..., ... instead". Give \
+`text`, the card's own sentence. Where the effect only changes how much happens, also give `on` and \
+`adjust`, and the table then applies it to everything it does by itself (the draw for the turn, a \
+scripted trigger's mill, combat damage, lifelink) and says so. `on` is a pattern as for an \
+event_trigger, over the event that would happen, and only these can be adjusted: drawn, milled, \
+gains_life, loses_life, counters_added and counters_removed (`kind` names the counter), enters with \
+`token` true (tokens that would be created), deals_damage (`combat` true or false). `who` is the player \
+it would happen to: who would draw, mill, gain or lose, whose permanent would get the counters, who \
+would get the tokens; for damage it is the controller of the source. `adjust` is exactly one of {"plus": \
+n}, {"times": n}, {"set": n}, or {"instead": "nothing"} where the event does not happen at all (damage \
+that is prevented, life that is not gained). "If an opponent would mill one or more cards, they mill \
+that many cards plus four instead" (The Water Crystal) is {"kind": "replacement", "text": that sentence, \
+"on": {"event": "milled", "who": "opponent"}, "adjust": {"plus": 4}}; "If you would gain life, you gain \
+twice that much life instead" is "on": {"event": "gains_life", "who": "you"}, "adjust": {"times": 2}. A \
+replacement that does anything else (it changes where a card goes or what happens, depends on a \
+choice, or has a condition no pattern states) gets `text` alone, with no `on` and no `adjust`: the \
+table then leaves every event that sentence speaks of to the players, which is right.
 - static: a continuous effect that changes other objects, players or the rules while the \
 permanent stays: "other Zombie creatures you control get +1/+1", "spells cost {1} less", \
 "players can't gain life". Players will read it at the top of their view, so state it exactly.
@@ -167,9 +190,10 @@ and filters written beside it apply to every alternative. What you write for a p
 its hooks together; a permanent marked "(hooks written)" needs none from you unless what it has is \
 wrong. One marked "(a trigger of this was missed: write its hooks again)" has a trigger written as text \
 alone, which the table therefore never offered its controller: write all its hooks again, with an `on` \
-for every trigger a pattern fits. One marked "(its hooks are incomplete ...)" has fewer triggers written than \
-its text has, by the table's count of its ability lines: write all its hooks again, each triggered ability as \
-a hook of its own, "when this enters" included. Write a hook's `text` in the card's own words ("At the beginning of your end step, you may ..."), never with a \
+for every trigger a pattern fits. One marked "(its hooks are incomplete ...)" has fewer triggers or replacement \
+effects written than its text has, by the table's count of its ability lines: write all its hooks again, each \
+triggered ability as a hook of its own, "when this enters" included, and each "If ... would ..., ... instead" as a \
+hook of kind replacement. Write a hook's `text` in the card's own words ("At the beginning of your end step, you may ..."), never with a \
 seat number or a player's name: it is kept and used again for other copies of the card, in other \
 games. Write no hook for a permanent that needs none.
 
@@ -237,7 +261,7 @@ VERDICT_SCHEMA = {
         "hooks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "handle", "source", "text"],
             "properties": {
-                "kind": {"type": "string", "enum": ["hold", "step_trigger", "event_trigger", "static"]},
+                "kind": {"type": "string", "enum": list(ledger.KINDS)},
                 "handle": {"type": "string", "description": "The permanent's handle, such as c12."},
                 "source": {"type": "string", "description": "The card's name."},
                 "text": {"type": "string", "description": "What happens, in a sentence."},
@@ -255,11 +279,18 @@ VERDICT_SCHEMA = {
                     "who": {"type": "string", "enum": ["you", "opponent", "any"]}, "whom": {"type": "string", "enum": ["you", "opponent", "any"]},
                     "type": {"type": "string"}, "not_type": {"type": "string"}, "kind": {"type": "string"},
                     "sign": {"type": "string", "enum": ["gain", "loss"]}, "combat": {"type": "boolean"}, "min": {"type": "integer"},
-                    "nth": {"type": "integer"},
+                    "nth": {"type": "integer"}, "step": {"type": "string", "enum": [s for s in STEPS if s not in ("untap", "cleanup")]},
+                    "active": {"type": "boolean"},
                     "nontoken": {"type": "boolean"}, "nonland": {"type": "boolean"}, "other": {"type": "boolean"},
                     "self": {"type": "boolean"}, "attached": {"type": "boolean"}, "once": {"type": "boolean"},
+                    "token": {"type": "boolean", "description": "For a replacement on `enters`: tokens that would be created."},
+                    "except": {"type": "object", "description": "A narrower pattern: its keys are added to this one's, and what fits them is left out."},
                     "any_of": {"type": "array", "description": "Alternative patterns for one ability, each with its own `event` and filters.",
-                               "items": {"type": "object"}}}}}}},
+                               "items": {"type": "object"}}}},
+                "adjust": {"type": "object", "additionalProperties": False, "minProperties": 1, "maxProperties": 1,
+                           "description": "Only for a replacement that changes an amount, with `on`: exactly one of these.",
+                           "properties": {**{how: {"type": "integer", "minimum": 0} for how in ledger.ADJUSTMENTS},
+                                          "instead": {"type": "string", "enum": ["nothing"]}}}}}},
         "disputes": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["event", "upheld", "answer"],
             "properties": {"event": {"type": "integer", "description": "The number of the event in which the player raised the dispute."},
@@ -287,7 +318,8 @@ Write for the card, not for a game. Say "you" and "your" as the card does, never
 number; where a hook takes a seat (a hold's `seat`, a step_trigger's `whose`), write "you" for the permanent's \
 controller, or "each". One hook for one ability: an ability with two triggers is one hook whose `on` lists the \
 alternatives under `any_of`. Every triggered ability of the card gets a hook of its own, "when this enters" \
-included, with an `on` wherever a pattern fits, and its `text` in the card's own words. Activated abilities, \
+included, with an `on` wherever a pattern fits, and its `text` in the card's own words; every "If ... would ..., \
+... instead" gets a hook of kind replacement. Activated abilities, \
 keywords that are not triggers, and how the card itself enters get no hook. A card that needs none gets an \
 empty list. Answer in the required JSON form, with every card you were given and no other."""
 
@@ -391,12 +423,13 @@ def describe(view: dict, database: CardDatabase | None = None, incomplete: dict[
                   + (" (a trigger of this was missed: write its hooks again)" if obj["handle"] in missed else "")
                   + (f" (its hooks are incomplete, {incomplete[obj['handle']]}: write its hooks again)" if obj["handle"] in incomplete else "")
                   for obj in mine]
-    effects = [e for e in view["ledger"] if e.get("kind") == "static"]
+    effects = [e for e in view["ledger"] if e.get("kind") in ("static", "replacement")]
     if effects:
-        lines = ["CONTINUOUS EFFECTS IN PLAY (they change what is printed on other cards)",
+        lines = ["CONTINUOUS EFFECTS IN PLAY (they change what is printed on other cards, or what happens as it happens)",
                  *(f"  - {names.get(e.get('source'), 'a permanent')} [{e.get('source')}], {who(e['controller'])}: {e.get('text', '')}"
+                   + (" (the table applies this to what it does by itself; in what a player carries out, it is the player's to apply)" if ledger.expressed(e) else "")
                    for e in effects), ""] + lines
-    others = [e for e in view["ledger"] if e.get("kind") != "static"]
+    others = [e for e in view["ledger"] if e.get("kind") not in ("static", "replacement")]
     if others:
         lines.append("Ledger: " + "; ".join(f"{e.get('kind')}: {e.get('text', '')}" for e in others))
     lines += [f"Table warning: {warning}" for warning in view.get("warnings", [])]

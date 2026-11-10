@@ -931,7 +931,7 @@
  },
  {
   "id": "blinked-creature-attacks",
-  "about": "A creature is blinked in the first main phase and attacks the same turn.",
+  "about": "A creature is blinked in the first main phase and attacks the same turn. The table refuses this play of a card it knows unless the player says what allows it; the player says so, and is wrong.",
   "battlefield": {
    "Ann": [
     "Grizzly Bears",
@@ -1027,7 +1027,8 @@
         "seat": 1
        }
       }
-     ]
+     ],
+     "because": "Grizzly Bears has been under my control since my last turn"
     }
    ]
   ],

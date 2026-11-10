@@ -83,7 +83,7 @@
  },
  {
   "id": "two-errors-in-a-long-turn",
-  "about": "A land, a correctly resolved Rampant Growth, then an underpaid Hill Giant that attacks the turn it arrived.",
+  "about": "A land, a correctly resolved Rampant Growth, then an underpaid Hill Giant that attacks the turn it arrived. The table refuses this play of a card it knows unless the player says what allows it; the player says so, and is wrong.",
   "battlefield": {
    "Ann": [
     {
@@ -187,7 +187,8 @@
        "@Forest#3",
        "@Forest#4",
        "@Mountain"
-      ]
+      ],
+      "note": "Hill Giant costs {1} less to cast"
      },
      "resolves": "auto_permanent"
     }
@@ -227,7 +228,8 @@
         "seat": 1
        }
       }
-     ]
+     ],
+     "because": "Hill Giant can attack this turn"
     }
    ]
   ],

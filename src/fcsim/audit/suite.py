@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from ..agents import BudgetExceeded, RunnerError, cost_summary
-from ..table import STEPS, ScriptedRunner, Table, triggers
+from ..table import STEPS, ScriptedRunner, Table, ledger, triggers
 from ..table.model import Control, Obj
 from . import fixes
 from .auditor import SERIOUS, Auditor
@@ -99,6 +99,28 @@ def play(scenario: dict, runner: ScriptedRunner) -> None:
         runner.step(seat, tool, rest[0] if rest else None)
 
 
+def cards_named(scenario: dict) -> list[str]:
+    """Every card a scenario puts on the table by name: in a zone or as a commander. A token is made up, and is no card."""
+    placed = [spec if isinstance(spec, str) else spec.get("card") for zone in ("battlefield", "hand", "graveyard", "exile")
+              for specs in scenario.get(zone, {}).values() for spec in specs]
+    return list(dict.fromkeys(name for name in [*placed, *(c for cards in scenario.get("commanders", {}).values() for c in cards)] if name))
+
+
+def problems(scenario: dict, database) -> list[str]:
+    """What is wrong with a scenario as it is written, found with no model: a card the card data does not know, a script
+    the table does not take as written, an expected hook of no kind there is. An auditor shown a name with no text
+    judges it from memory, and the scenario then measures the misspelling."""
+    found = [f"no card named {name!r}" + (f" (did you mean {', '.join(close[:3])}?)" if (close := database.suggest(name)) else "")
+             for name in cards_named(scenario) if database.find(name) is None]
+    found += [f"an expected hook of kind {hook.get('kind')!r}: the kinds are {', '.join(ledger.KINDS)}"
+              for hook in scenario["expect"].get("hooks", []) if hook.get("kind") not in ledger.KINDS]
+    try:
+        play(scenario, build(scenario, database)[1])
+    except Exception as error:  # noqa: BLE001 - whatever stops the script being played is the finding
+        found.append(f"the script does not play as written: {type(error).__name__}: {error}")
+    return found
+
+
 def _matches(finding: dict, expected: dict) -> bool:
     text = " ".join(str(finding.get(key, "")) for key in ("summary", "basis", "fix"))
     return finding.get("kind") in expected.get("kinds", SERIOUS) and \
@@ -113,6 +135,8 @@ def _pattern_fits(on: dict | None, expected: dict | None) -> bool:
     alternatives = [triggers.pattern({**{k: v for k, v in (on or {}).items() if k != "any_of"}, **a}) for a in (on or {}).get("any_of") or [] if isinstance(a, dict)]
 
     def says(pattern: dict, key: str, value) -> bool:
+        if isinstance(value, dict):  # an exception: a pattern within the pattern, held to what the scenario pins down of it
+            return isinstance(pattern.get(key), dict) and all(says(pattern[key], inner, wanted) for inner, wanted in value.items())
         if isinstance(value, bool):
             return bool(pattern.get(key)) == value
         if isinstance(value, list):
@@ -166,10 +190,12 @@ def score(scenario: dict, verdict: dict, table: Table | None = None) -> dict:
     def hook_matches(hook: dict, expected: dict) -> bool:
         """The kind, the words, and every behavioural field the scenario pins down: step, seat, whose; each key of the
         pattern it gives under `on`, read through the aliases, so that "enters" and a move to the battlefield are one
-        answer; and the script, step for step, where an empty one means the ability must be given none."""
+        answer; the script, step for step, where an empty one means the ability must be given none; and a replacement's
+        `adjust`, where an empty one means it must be written as its words alone."""
         return hook.get("kind") == expected["kind"] and re.search(expected["mentions"], json.dumps(hook), flags=re.IGNORECASE) \
             and all(hook.get(key) == expected[key] for key in ("step", "seat", "whose") if key in expected) \
-            and _pattern_fits(hook.get("on"), expected.get("on")) and _script_fits(hook.get("script"), expected.get("script"))
+            and _pattern_fits(hook.get("on"), expected.get("on")) and _script_fits(hook.get("script"), expected.get("script")) \
+            and ("adjust" not in expected or (hook.get("adjust") or {}) == expected["adjust"])  # {} where the table cannot apply it: text alone
 
     hook_misses = [e["mentions"] for e in wanted_hooks if not any(hook_matches(h, e) for h in hooks)]
     # A scenario lists every hook its new permanents need, so any other hook is a false alarm:

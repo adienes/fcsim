@@ -15,6 +15,7 @@ from datetime import date
 
 from .agents import BACKENDS, Budget, RunnerError, make_runner, seconds_until_reset
 from .audit import Auditor, build, load_scenarios, materials, play, run_suite
+from .audit import problems as audit_problems
 from .audit import render as render_report
 from .cards import CardDatabase, CardsError, read_decklist, resolve
 from .cards.database import default_data_dir
@@ -184,6 +185,7 @@ def _audit_parser(commands) -> None:
     audit_actions.add_parser("list", help="List the scenarios")
     shown = audit_actions.add_parser("show", help="Print what the auditor is shown for one scenario; no model call")
     shown.add_argument("scenario")
+    audit_actions.add_parser("check", help="Check every scenario as written: its cards are in the card data and its script plays; no model call")
     suite = audit_actions.add_parser("suite", help="Run scenarios through the auditor using a local model CLI login")
     suite.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
     suite.add_argument("--tier", choices=sorted({s["tier"] for s in load_scenarios()}), help="Run just this tier: a file of the suite")
@@ -507,6 +509,13 @@ def _audit(args: argparse.Namespace) -> int:
         print("\n".join(f"{s['tier']:<9}{s['id']:<36}{s['about']}" for s in scenarios))
         return 0
     database = CardDatabase()
+    if args.action == "check":
+        found = {s["id"]: audit_problems(s, database) for s in scenarios}
+        for s in scenarios:
+            print(f"  {'ok  ' if not found[s['id']] else 'BAD '}  {s['tier']:<9}{s['id']}" + "".join(f"\n          {p}" for p in found[s["id"]]))
+        bad = sum(1 for wrong in found.values() if wrong)
+        print(f"\n{len(scenarios) - bad} of {len(scenarios)} scenarios name only cards the card data has and play as written.")
+        return 1 if bad else 0
     if args.action == "show":
         scenario = next((s for s in scenarios if s["id"] == args.scenario), None)
         if scenario is None:

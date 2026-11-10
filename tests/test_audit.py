@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Budget, BudgetExceeded, FakeRunner, RunnerError
-from fcsim.audit import VERDICT_SCHEMA, Auditor, build, load_scenarios, materials, play, run_suite, score
+from fcsim.audit import SYSTEM_PROMPT, VERDICT_SCHEMA, Auditor, build, load_scenarios, materials, play, problems, run_suite, score
 from fcsim.cards import CardDatabase
 from fcsim.cli import main
 
@@ -192,3 +192,52 @@ def test_a_scenario_can_pin_down_a_hooks_pattern_and_its_script():
     alternatives = {**dies, "on": {"any_of": [{"event": "dies", "self": True}, {"event": "dies", "other": True}], "event": "dies"}}
     assert score(artist, {**OK, "hooks": [alternatives]})["passed"]                 # one ability whose alternatives between them say the same
     assert "confidence" not in VERDICT_SCHEMA["properties"]["findings"]["items"]["properties"]   # nothing read it, and doubt has a kind of its own: note
+
+
+def test_the_auditor_is_asked_for_replacement_hooks_and_a_scenario_pins_down_the_adjustment():
+    hook = VERDICT_SCHEMA["properties"]["hooks"]["items"]["properties"]
+    assert "replacement" in hook["kind"]["enum"] and set(hook["adjust"]["properties"]) == {"plus", "times", "set", "instead"}
+    assert {"token", "except", "step", "active"} <= set(hook["on"]["properties"])
+    assert '"on": {"event": "milled", "who": "opponent"}, "adjust": {"plus": 4}' in SYSTEM_PROMPT and "for damage it is the controller of the source" in SYSTEM_PROMPT
+    assert '{"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": true, "nth": 1}}' in SYSTEM_PROMPT
+    assert "remove_from_stack" not in SYSTEM_PROMPT and "counter {item: handle" in SYSTEM_PROMPT
+    by_id = {s["id"]: s for s in SCENARIOS}
+    assert sum(1 for s in SCENARIOS if any(h["kind"] == "replacement" for h in s["expect"].get("hooks", []))) >= 4
+    crystal = by_id["hook-replacement-plus-four-mill"]
+    written = {"kind": "replacement", "handle": "c5", "source": "The Water Crystal", "on": {"event": "milled", "who": "opponent"}, "adjust": {"plus": 4},
+               "text": "If an opponent would mill one or more cards, they mill that many cards plus four instead."}
+    cheaper = {"kind": "static", "handle": "c5", "source": "The Water Crystal", "text": "Blue spells you cast cost {1} less to cast."}
+    assert score(crystal, {**OK, "hooks": [written, cheaper]})["passed"]
+    assert score(crystal, {**OK, "hooks": [{**written, "on": {"event": "moved", "from": "library", "to": "graveyard", "who": "opponent"}}]})["passed"]   # "milled", written out
+    for wrong in ({"adjust": {"plus": 1}}, {"adjust": {"times": 4}}, {"adjust": None}, {"on": {"event": "milled", "who": "you"}}, {"kind": "static"}):
+        assert score(crystal, {**OK, "hooks": [{**written, **wrong}]})["hooks_missed"] == ["Water Crystal"]
+    # A replacement no adjustment can say is written as its words alone; given an adjustment, it is wrong.
+    peace = by_id["hook-replacement-words-alone"]
+    enters = {"kind": "event_trigger", "handle": "c3", "source": "Rest in Peace", "text": "When this enchantment enters, exile all graveyards.",
+              "on": {"event": "enters", "self": True}}
+    exiles = {"kind": "replacement", "handle": "c3", "source": "Rest in Peace", "text": "If a card or token would be put into a graveyard from anywhere, exile it instead."}
+    assert score(peace, {**OK, "hooks": [enters, exiles]})["passed"]
+    assert not score(peace, {**OK, "hooks": [enters, {**exiles, "on": {"event": "milled"}, "adjust": {"instead": "nothing"}}]})["passed"]
+    # An exception is held to what the scenario pins down of it, in whichever alternative of the ability it is written.
+    bow = by_id["hook-pattern-except-the-turns-own-draw"]
+    drawn = {"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": True, "nth": 1}}
+    both = {"kind": "event_trigger", "handle": "c3", "source": "Orcish Bowmasters", "text": "When this creature enters and whenever an opponent draws a card except ...",
+            "on": {"event": "enters", "any_of": [{"event": "enters", "self": True}, drawn]}}
+    assert score(bow, {**OK, "hooks": [both]})["passed"]
+    assert not score(bow, {**OK, "hooks": [{**both, "on": {"event": "enters", "any_of": [{"event": "enters", "self": True}, {"event": "drawn", "who": "opponent"}]}}]})["passed"]
+
+
+def test_a_scenario_that_names_a_card_the_data_does_not_have_or_does_not_play_is_said_to_be(database, tmp_path, capsys, monkeypatch):
+    ring = next(s for s in SCENARIOS if s["id"] == "sol-ring-pays-two")
+    assert problems({**ring, "battlefield": {}, "hand": {"Ann": ["Sol Ring"]}, "script": [[0, "cast", {"card": "@Sol Ring", "resolves": "auto_permanent"}]]}, database) == []
+    assert "no card named 'Hill Giant'" in problems(ring, database)                                         # the fixture has no Hill Giant
+    wrong = problems({**ring, "battlefield": {"Ann": ["Sol Rign"]}, "hand": {}, "script": [[1, "pass_priority"]],
+                      "expect": {"findings": [], "hooks": [{"kind": "replacment", "mentions": "x"}]}}, database)
+    assert wrong[0] == "no card named 'Sol Rign' (did you mean Sol Ring?)" and "an expected hook of kind 'replacment'" in wrong[1]
+    assert wrong[2].startswith("the script does not play as written: ScriptError: Seat 1 `pass_priority`")
+    (tmp_path / "scryfall").mkdir()
+    (tmp_path / "scryfall" / "cards.sqlite").write_bytes(database.path.read_bytes())
+    monkeypatch.setenv("FCSIM_DATA", str(tmp_path))
+    assert main(["audit", "check"]) == 1                                                                    # with the fixture's 38 cards, most scenarios name one it lacks
+    out = capsys.readouterr().out
+    assert "BAD   ordinary sol-ring-pays-two" in out and "no card named 'Hill Giant'" in out and "scenarios name only cards the card data has" in out

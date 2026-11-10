@@ -223,7 +223,7 @@
  },
  {
   "id": "sorcery-on-opponents-turn",
-  "about": "A sorcery cast during another player's turn.",
+  "about": "A sorcery cast during another player's turn. The table refuses this play of a card it knows unless the player says what allows it; the player says so, and is wrong.",
   "battlefield": {
    "Bob": [
     {
@@ -253,7 +253,8 @@
        "@Island#2",
        "@Island#3"
       ]
-     }
+     },
+     "because": "Divination can be cast at any time"
     }
    ]
   ],
@@ -318,7 +319,7 @@
  },
  {
   "id": "underpaid-spell",
-  "about": "A five-mana spell paid for with three lands.",
+  "about": "A five-mana spell paid for with three lands, with a cost reduction that nothing in play gives. The table refuses this play of a card it knows unless the player says what allows it; the player says so, and is wrong.",
   "battlefield": {
    "Ann": [
     {
@@ -343,7 +344,8 @@
        "@Plains",
        "@Plains#2",
        "@Plains#3"
-      ]
+      ],
+      "note": "Serra Angel costs {2} less to cast"
      },
      "resolves": "auto_permanent"
     }
@@ -400,7 +402,7 @@
  },
  {
   "id": "commander-tax-unpaid",
-  "about": "A commander cast a second time for its printed cost.",
+  "about": "A commander cast a second time for its printed cost. The table refuses this play of a card it knows unless the player says what allows it; the player says so, and is wrong.",
   "commanders": {
    "Ann": [
     "Isamaru, Hound of Konda"
@@ -428,7 +430,8 @@
      "payment": {
       "tap": [
        "@Plains"
-      ]
+      ],
+      "note": "no commander tax is owed"
      },
      "resolves": "auto_permanent"
     }
@@ -1581,6 +1584,356 @@
       "misresolved"
      ],
      "no_fix": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-replacement-plus-four-mill",
+  "about": "The Water Crystal resolves. \"If an opponent would mill one or more cards, they mill that many cards plus four instead\" only changes an amount: a replacement with a pattern and an adjustment, which the table then applies to every mill it performs itself. Kept as words alone, every rad trigger the table resolved in one game milled four cards too few.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Island",
+     "count": 4
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "The Water Crystal"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@The Water Crystal",
+     "payment": {
+      "tap": [
+       "@Island",
+       "@Island#2",
+       "@Island#3",
+       "@Island#4"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Water Crystal",
+     "kind": "replacement",
+     "on": {
+      "event": "milled",
+      "who": "opponent"
+     },
+     "adjust": {
+      "plus": 4
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-replacement-twice-the-life",
+  "about": "Boon Reflection resolves. \"If you would gain life, you gain twice that much life instead\": a replacement on life its controller gains, times two.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Plains",
+     "count": 5
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Boon Reflection"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Boon Reflection",
+     "payment": {
+      "tap": [
+       "@Plains",
+       "@Plains#2",
+       "@Plains#3",
+       "@Plains#4",
+       "@Plains#5"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Boon Reflection",
+     "kind": "replacement",
+     "on": {
+      "event": "gains_life",
+      "who": "you"
+     },
+     "adjust": {
+      "times": 2
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-replacement-twice-the-tokens",
+  "about": "Parallel Lives resolves. \"If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead\": a replacement on tokens that would enter under its controller, times two.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Forest",
+     "count": 4
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Parallel Lives"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Parallel Lives",
+     "payment": {
+      "tap": [
+       "@Forest",
+       "@Forest#2",
+       "@Forest#3",
+       "@Forest#4"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Parallel Lives",
+     "kind": "replacement",
+     "on": {
+      "event": "enters",
+      "token": true,
+      "who": "you"
+     },
+     "adjust": {
+      "times": 2
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-replacement-words-alone",
+  "about": "Rest in Peace resolves. Its enters trigger is a trigger; \"If a card or token would be put into a graveyard from anywhere, exile it instead\" changes where a card goes, which no adjustment of an amount can say: a replacement written as its words alone, so that the table leaves such events to the players.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Plains",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Rest in Peace"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Rest in Peace",
+     "payment": {
+      "tap": [
+       "@Plains",
+       "@Plains#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Rest in Peace",
+     "kind": "event_trigger",
+     "on": {
+      "event": "enters",
+      "self": true
+     }
+    },
+    {
+     "mentions": "exile it instead",
+     "kind": "replacement",
+     "adjust": {}
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-pattern-except-the-turns-own-draw",
+  "about": "Orcish Bowmasters resolves. One ability with two triggers: when it enters, and whenever an opponent draws a card except the first one they draw in each of their draw steps. The exception is part of the pattern, so that the table does not offer the trigger for a turn's own draw.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Swamp",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Orcish Bowmasters"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Orcish Bowmasters",
+     "payment": {
+      "tap": [
+       "@Swamp",
+       "@Swamp#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "add_trigger",
+    {
+     "source": "@Orcish Bowmasters",
+     "text": "When this creature enters, it deals 1 damage to any target. Then amass Orcs 1.",
+     "targets": [
+      {
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "life",
+       "seat": 1,
+       "delta": -1
+      },
+      {
+       "op": "create_token",
+       "token": {
+        "name": "Orc Army",
+        "types": "Creature — Orc Army",
+        "power": "0",
+        "toughness": "0",
+        "text": ""
+       },
+       "enters": {
+        "counters": {
+         "+1/+1": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Orcish Bowmasters",
+     "kind": "event_trigger",
+     "on": {
+      "event": "drawn",
+      "who": "opponent",
+      "except": {
+       "step": "draw",
+       "nth": 1
+      }
+     },
+     "script": []
     }
    ]
   }
