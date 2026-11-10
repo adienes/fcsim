@@ -832,6 +832,7 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
 
 def test_a_game_marked_void_from_an_event_is_played_on_only_from_before_the_mark(database, tmp_path):
     """`fcsim game void` writes void.json in a game's directory: {"from": an event or null, "because", "by", "at"}."""
+    from fcsim.table import Table
     budget = Budget(max_calls=400)
 
     def seats():
@@ -850,6 +851,17 @@ def test_a_game_marked_void_from_an_event_is_played_on_only_from_before_the_mark
     assert resumed["stopped"] is None and f"is marked void from event {mark}" in said[0] and f"taken up again from just after event {mark - 1}" in said[0]
     config = json.loads((directory / "config.json").read_text())
     assert config["resumed"][-1]["void"]["from"] == mark and config["resumed"][-1]["rewind_to"] == mark - 1      # the record says which mark the resume went back past
+    # The mark is still in the directory, and the line now played is not the one it marked: the journal shows the marked event
+    # taken back, so the game is taken up again like any other. A stop at the session limit would otherwise have ended it.
+    events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
+    assert mark in Table.undone(events) and len(events) > len(before.splitlines())
+    said.clear()
+    play_pod([], seats(), database, cycles=1, resume=directory, echo=said.append)
+    config = json.loads((directory / "config.json").read_text())
+    assert not any("marked void" in line for line in said) and "void" not in config["resumed"][-1] and len(config["resumed"]) == 2
+    (directory / "void.json").write_text(json.dumps({"from": mark + 2, "because": "marked again", "by": "andy", "at": "2026-11-10T13:00:00"}))
+    with pytest.raises(ValueError, match=f"is marked void from event {mark + 2} .marked again"):       # another mark is another question
+        play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None)
     (directory / "void.json").write_text(json.dumps({"from": None, "because": "a list was illegal", "by": "andy", "at": "2026-11-10T12:00:00"}))
     with pytest.raises(ValueError, match="is marked void as a whole .a list was illegal"):
         play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None, rewind_to=3)

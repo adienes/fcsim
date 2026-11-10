@@ -74,6 +74,8 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
 
     earlier = GameDirectory.open(resume) if resume else None
     void = earlier.read("void.json") if earlier and (earlier.path / "void.json").is_file() else None
+    if void is not None and void.get("from") in Table.undone(earlier.events()) and any(r.get("void") == void for r in earlier.read("config.json").get("resumed", [])):
+        void = None  # an earlier resume went back past this mark, and the journal shows the marked event taken back: what was played since is not what was marked
     if void is not None:
         # Somebody has marked the game void (`fcsim game void`): as a whole, or from an event on. What was played from there
         # counts for nothing, so it is not played on from; it may be taken up again from before the mark.
