@@ -197,8 +197,12 @@ class _Pod:
                  database: CardDatabase, cycles: int, rules: RulesReference | None, echo, *, earlier: dict | None = None,
                  audit_every: str = "turn", refresh_before_blocks: bool = True,
                  hook_library: str | Path | None = None, ask_about_triggers: bool = True, primers: list[str] | None = None,
-                 rewind_to: int | None = None, rewind_because: str = "", generic: str = "", background_audits: bool = True) -> None:
-        self.background_audits = background_audits
+                 rewind_to: int | None = None, rewind_because: str = "", generic: str = "", background_audits: bool = True,
+                 passive: frozenset[int] = frozenset(), context: str | None = None, told: str = "") -> None:
+        """`passive` are seats nobody plays: the driver keeps their hands, passes for them and declares nothing, and no
+        model is ever asked on their behalf (a goldfish). `context` tells the auditor and the judge what kind of game this
+        is, where it is not an ordinary pod; `told` is said to every seat that is played, about this game."""
+        self.background_audits, self.passive = background_audits, passive
         self.directory, self.table, self.names, self.decks, self.roles, self.database, self.cycles, self.rules = \
             directory, table, names, decks, roles, database, cycles, rules
         self.echo, self.earlier, self.audit_every, self.refresh_before_blocks, self.hook_library, self.ask_about_triggers = \
@@ -211,13 +215,14 @@ class _Pod:
         # not shorten it. On a resume the turn in progress (or just begun) is the first of the new rounds.
         game = self.table.game
         self.last_round = (game.seats[game.turn.active].turns_taken - 1 if self.earlier is not None else 0) + self.cycles
-        self.context = f"A {self.count}-player Commander game. Seats, in turn order: " + ", ".join(f"{name} (seat {i})" for i, name in enumerate(self.names)) + "."
+        self.context = context or f"A {self.count}-player Commander game. Seats, in turn order: " + ", ".join(f"{name} (seat {i})" for i, name in enumerate(self.names)) + "."
         self.auditor = Auditor(self.roles.auditor, self.database, context=self.context)
         self.refresher = Auditor(self.roles.of("refresh"), self.database, context=self.context)
         self.judge = Judge(self.roles.of("judge"), self.database, rules=self.rules, context=self.context)
         self.primers = primers or [""] * len(names)
         self.generic = generic
-        self.systems = [brief.system_prompt(seat, self.names, self.decks, self.primers, generic, self.database) for seat in range(self.count)]
+        self.systems = [None if seat in passive else brief.system_prompt(seat, self.names, self.decks, self.primers, generic, self.database, told=told)
+                        for seat in range(self.count)]
         self.current: dict = {}
         # Each seat's place in the log, so a wake can say what happened since its last one. After a
         # resume the players start from their notes and the board, not from the whole history again.
@@ -241,7 +246,7 @@ class _Pod:
                         self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), self.hooks.ready(obj))
                     except ValueError:
                         pass
-        listed = {card.name: card for deck in self.decks for card in [*deck.commanders, *(c for c, _ in deck.cards)]}
+        listed = {card.name: card for deck in self.decks if deck is not None for card in [*deck.commanders, *(c for c, _ in deck.cards)]}
         missing = self.hooks.undescribed(listed.values())
         if self.earlier is None:
             # Said before the first turn, because each of them is a trigger nobody is offered until the audit after it arrives.
@@ -467,7 +472,9 @@ class _Pod:
         the decisions are independent, and four sessions one after another took minutes before turn 1.
         A seat whose answer the table refuses gets an ordinary wake instead."""
         while self.table.game.control.kind == "setup":
-            deciding = list(self.table.game.control.seats)
+            for seat in [s for s in self.table.game.control.seats if s in self.passive]:
+                self.table.act(seat, "keep")
+            deciding = list(self.table.game.control.seats) if self.table.game.control.kind == "setup" else []
 
             def question(seat: int) -> str:
                 taken = self.table.game.seats[seat].mulligans
@@ -501,7 +508,8 @@ class _Pod:
         """A player has spoken to others by name. Each is asked at once, with no tools, what it says
         back, so that a deal can be struck before the speaker acts and not a round later."""
         game = self.table.game
-        asked = [s for s in dict.fromkeys(to) if isinstance(s, int) and 0 <= s < self.count and s != speaker and game.seats[s].status == "alive"]
+        asked = [s for s in dict.fromkeys(to) if isinstance(s, int) and 0 <= s < self.count and s != speaker and game.seats[s].status == "alive"
+                 and s not in self.passive]
         prompts = {seat: (f"{self.when()} {self.names[speaker]} has just said to you, at the table: \"{text}\" You are not acting now, only "
                           "talking. Say what serves you: agree, refuse, bargain, bluff, point at the real threat. Deals are not "
                           f"binding. Leave `reply` empty to stay silent.\n\n{self.news(seat)}\n\n{self.briefing(seat)}") for seat in asked}
@@ -674,7 +682,7 @@ class _Pod:
             the hook library with every trigger as a pattern; and combat declared without a `because` and
             dealt as the table worked it out."""
             tool, args = event["tool"], event["args"]
-            if event["seat"] is None or not event["public"] or tool in ("pass_priority", "say", "write_notes", "keep", "mulligan"):
+            if event["seat"] is None or event["seat"] in self.passive or not event["public"] or tool in ("pass_priority", "say", "write_notes", "keep", "mulligan"):
                 return True
             if event["lints"] or args.get("because"):
                 return False
@@ -989,6 +997,12 @@ class _Pod:
                         and obj.entered_turn == game.turn.number:
                     self.table.queue_trigger(obj.controller, f"{hook.get('text', '')} (because {obj.name} entered)")
 
+    def played_out(self) -> bool:
+        """Whether only seats nobody plays have turns left to take: a goldfish's last turn is nobody's to wait for."""
+        game = self.table.game
+        return game.turn.active in self.passive and all(s.turns_taken >= self.last_round for s in game.seats
+                                                         if s.index not in self.passive and s.status == "alive")
+
     def settle(self, me: int | None = None) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
@@ -997,7 +1011,7 @@ class _Pod:
         while True:
             self.rehook()
             game = self.table.game
-            if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round:
+            if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
                 return "over"
             lost = _must_lose(self.table)
             if lost and me is not None:
@@ -1024,6 +1038,10 @@ class _Pod:
             if not expected:
                 return "stuck"
             seat, kind = expected[0]
+            if seat in self.passive:
+                if _default_action(self.table, seat) is None:
+                    return "stuck"
+                continue
             quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw")
             if kind == "priority" and not game.stack and seat != game.turn.active:
                 # An empty stack on someone else's turn. Usually there is nothing to do and the driver
@@ -1032,7 +1050,7 @@ class _Pod:
                 if key not in self.windows:
                     waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed]
                     situation = {s: _window(self.table, s) for s in waiting}
-                    asked = [s for s in waiting if situation[s] and s != me]
+                    asked = [s for s in waiting if situation[s] and s != me and s not in self.passive]
                     self.windows.clear()
                     self.windows[key] = (self.window(asked, next(situation[s] for s in asked)) if asked else set()) | ({me} if situation.get(me) else set())
                 if seat in self.windows[key]:
@@ -1089,7 +1107,7 @@ class _Pod:
                     self.decisions.clear()
                     self.decisions.update(stack=signature, respond=set())
                 waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
-                asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.waived[s]
+                asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.waived[s] and s not in self.passive
                          and (_wants_asking(self.table, s) or self.big_turn(s))]
                 if asked:
                     self.decisions["respond"] |= {s for s, responds in self.triage(asked).items() if responds}
@@ -1100,6 +1118,13 @@ class _Pod:
             return "wake"
 
     def run(self) -> dict:
+        """Play the game and write its report."""
+        self.play()
+        return self.finish()
+
+    def play(self) -> dict:
+        """Schedule seats and audits until the game ends or its rounds are played. Returns the report so far: everything
+        but what `finish` writes and measures."""
         started = time.monotonic()
         self.background = ThreadPoolExecutor(max_workers=1) if self.audit_every == "turn" and self.background_audits else None
         with McpServer(self.tools_for) as server:
@@ -1168,6 +1193,10 @@ class _Pod:
             self.report["journal"] = f"DOES NOT REPLAY: {error}"
         self.directory.write("state.json", game.to_dict())
         self.directory.write("usage.json", self.report["usage"])
+        return self.report
+
+    def finish(self) -> dict:
+        """A pod's own report, and its scores against the rubric."""
         self.directory.write("report.json", self.report)
         self.directory.write("report.md", render(self.report))
         if self.count > 1:  # after the report is safe on disk: the scores need a replay of the whole journal

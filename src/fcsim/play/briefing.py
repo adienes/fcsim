@@ -409,7 +409,7 @@ def rule_zero(names: list[str], decks: list, primers: list[str], seat: int) -> s
     extra upkeeps can see Obeka's big turn coming."""
     said = []
     for other, (name, deck, primer) in enumerate(zip(names, decks, primers, strict=True)):
-        if other == seat:
+        if other == seat or deck is None:  # a seat nobody plays has no deck to speak of
             continue
         plan = re.search(r"^## Gameplan[^\n]*\n(.+?)(?=^## |\Z)", primer or "", re.S | re.M)
         commanders = " and ".join(c.name for c in deck.commanders)
@@ -428,7 +428,7 @@ def deck_reference(deck, database: CardDatabase | None = None) -> str:
     return "\n".join(lines)
 
 
-def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], generic: str, database: CardDatabase) -> str:
+def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], generic: str, database: CardDatabase, *, told: str = "") -> str:
     """Everything that stays the same for a seat through the game, in one text that opens every one of its sessions, so
     that the model's cache holds it: how the table works, the guides, what the others said of their decks, its list."""
     primer = primers[seat]
@@ -444,7 +444,7 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
     return (SYSTEM
             + (f"\n\nHOW TO PLAY COMMANDER WELL (what the pilots at this table have learned, whatever the deck. It is advice, not "
                f"orders)\n{generic}" if generic else "")
-            + f"\n\nTHIS GAME\nYou are {names[seat]} (seat {seat}), one of {len(names)} players. Seats, in turn order: {order}."
+            + f"\n\nTHIS GAME\nYou are {names[seat]} (seat {seat}), one of {len(names)} players. Seats, in turn order: {order}." + (f" {told}" if told else "")
             + (f"\n\nHOW THIS DECK LIKES TO BE PLAYED (guidance accepted from its earlier games. It is advice, not orders: check the "
                f"board and the cards as they are, and play to win)\n{primer}" if primer else "")
             + rule_zero(names, decks, primers, seat)
