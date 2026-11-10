@@ -2,9 +2,11 @@
 
 `play_pod` sets a game up, or takes one up again from its directory, and `Pod` plays it. The driver is four pieces
 around one `Sitting` (the game as they all see it): the `Scheduler` decides who is asked what, `Questions` asks what
-needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect, and `Sessions` opens a seat's wakes
-and makes its calls. What a player is told is in `briefing` and `memory`, what is known of each card's hooks in
-`hooklib`, and the report a game leaves in `report`.
+needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect (its findings through `Corrections`),
+and `Sessions` opens a seat's wakes and makes its calls. What a seat could do at a moment is worked out in `options`.
+What a player is told is in three modules, by when it is said: `manual` once, `briefing` at each wake, `moments` of the
+moment it is asked at; its notes are in `memory`, what is known of each card's hooks in `hooklib`, and the report a game
+leaves in `report`.
 """
 
 from __future__ import annotations
@@ -71,6 +73,21 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
+    void = earlier.read("void.json") if earlier and (earlier.path / "void.json").is_file() else None
+    if void is not None and void.get("from") in Table.undone(earlier.events()) and any(r.get("void") == void for r in earlier.read("config.json").get("resumed", [])):
+        void = None  # an earlier resume went back past this mark, and the journal shows the marked event taken back: what was played since is not what was marked
+    if void is not None:
+        # Somebody has marked the game void (`fcsim game void`): as a whole, or from an event on. What was played from there
+        # counts for nothing, so it is not played on from; it may be taken up again from before the mark.
+        marked = f"({void.get('because') or 'no reason given'}; marked by {void.get('by') or 'nobody named'}, {void.get('at') or 'at no time given'})"
+        since = void.get("from")
+        if since is None:
+            raise ValueError(f"{resume} is marked void as a whole {marked}: it is not played on.")
+        if rewind_to is None or rewind_to >= since:
+            raise ValueError(f"{resume} is marked void from event {since} {marked}: what was played from there on counts for nothing, and the game is not "
+                             f"played on from it. Take it up again from before the mark with --rewind-to and an event before {since}"
+                             + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
+        echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
     if earlier:
         deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.read("config.json")["seats"]))]
         primers = [(p.read_text(encoding="utf-8") if (p := earlier.path / "decks" / f"seat-{index}.primer.md").is_file() else "")
@@ -93,7 +110,8 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
         # journal down another path; the live data answers only for a name the game never pinned.
         table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
-        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles.record()}]})
+        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
+            "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
         return Pod(earlier, table, config["seats"], decks, roles, database, cycles, rules, echo,
                    earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                    audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
@@ -164,7 +182,7 @@ class Pod:
         self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks,
                                    ask_about_triggers=ask_about_triggers)
         self.sessions = Sessions(self.sitting, self.scheduler, self.questions)
-        self.questions.sessions = self.audits.sessions = self.sessions  # the two that may have to open a session for what they asked
+        self.questions.sessions = self.audits.corrections.sessions = self.sessions  # the two that may have to open a session for what they asked
 
     def run(self) -> dict:
         """Play the game and write its report."""
@@ -189,14 +207,14 @@ class Pod:
                             self.audits.last_audit(snapshot)
                         break
                     if why == "dispute":
-                        self.audits.adjudicate(snapshot[2])
+                        self.audits.corrections.adjudicate(snapshot[2])
                         continue
                     if why == "audit":
                         self.audits.settle_audit(wait=True)  # the turn before is judged first, and put right where it must be
-                        self.audits.audit(snapshot, defer=True)
-                        self.audits.release()  # a player who has lost, and still has once the turn is put right, is removed here by the table
-                        snapshot = self.audits.auditor.snapshot(table)
-                        directory.write("state.json", table.game.to_dict())
+                        if self.audits.audit(snapshot, defer=True):
+                            self.audits.release()  # a player who has lost, and still has once the turn is put right, is removed here by the table
+                            snapshot = self.audits.auditor.snapshot(table)
+                            directory.write("state.json", table.game.to_dict())
                         continue
                     if self.audits.settle_audit(wait=False):
                         continue  # a deferred verdict came and was put into effect; the table may be waiting on someone else now

@@ -6,7 +6,7 @@ import json
 
 import pytest
 from test_briefing import _place
-from test_hooks import OK, database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import OK, database, pod_by_hand, wherever_bound  # noqa: F401 - `database` is the fixture
 from test_plan import Scripted
 from test_tools import seat_tools
 
@@ -65,15 +65,15 @@ def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_wh
 
 
 def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(database, tmp_path):  # noqa: F811
-    from fcsim.play import briefing
+    from fcsim.play import moments
     pod = pod_by_hand(database, tmp_path)
     table = pod.sitting.table
     events = [{"n": 0, "seat": 1, "tool": "pass_priority", "step": "upkeep", "public": ["Pir passes priority."]}]
     table.events, kept = events, table.events
     table.game.turn.step = "draw"
-    assert "what the table did by itself as the draw step began" in briefing.set_off(table)
+    assert "what the table did by itself as the draw step began" in moments.set_off(table)
     table.events = [{"n": 0, "seat": 1, "tool": "act", "step": "draw", "public": ["Pir acts: draws two."]}]
-    assert briefing.set_off(table).startswith("What set them off: event 0 (Pir, act, draw step): Pir acts")
+    assert moments.set_off(table).startswith("What set them off: event 0 (Pir, act, draw step): Pir acts")
     table.events = kept
 
 
@@ -153,7 +153,7 @@ def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_
     def auditor(backend, **options):
         made.append({"backend": backend, **options})
         return FakeRunner([{"cards": [{"name": "Rhystic Study", "hooks": [study]}]}], options["budget"])    # it leaves Talrand out
-    monkeypatch.setattr(cli, "make_runner", auditor)
+    wherever_bound(monkeypatch, "make_runner", auditor)
     assert cli.main(["deck", "describe", str(tmp_path / "deck.txt")]) == 0
     said = capsys.readouterr().out
     assert "describing Talrand, Sky Summoner, Rhystic Study ..." in said and "1 of the 2 cards asked about are now in" in said and "1 needed nothing written" in said

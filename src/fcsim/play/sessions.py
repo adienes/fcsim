@@ -17,8 +17,8 @@ from ..mcp import McpServer
 from ..table import STEPS, Table
 from ..tools import STEP_TOOLS, SeatTools
 from ..tools import plan as plans
-from . import briefing as brief
-from .briefing import WHY, arithmetic, correction
+from . import moments
+from .moments import WHY, arithmetic, correction
 from .questions import Questions
 from .scheduler import Scheduler, default_action, wants_asking
 from .sitting import Sitting
@@ -70,6 +70,8 @@ class Sessions:
         first = _comes_first(table, me, name)
         if first is not None:
             return self.early(request_id, name, arguments, first, within)
+        if name == "skip_trigger" and (upheld := self.declined(me, arguments)) is not None:
+            return upheld, False
         # What it asks to be passed through, as the table stands before the call: remembered only from a seat's last call.
         asked = {"until": arguments["until"], "turn": table.game.turn.number, "stack": {item.id for item in table.game.stack},
                  "known": plans.known(table, me), "since": len(table.events)} if isinstance(arguments.get("until"), str) else None
@@ -94,6 +96,20 @@ class Sessions:
             self.settled(me)
         return result, back
 
+    def declined(self, me: int, arguments: dict) -> dict | None:
+        """A seat declines a waiting trigger in its session. One that an audit's finding put in front of it goes to the
+        judge first, with the seat's reason as its objection (`Corrections.declined`). Returns None where the decline is
+        to be made as asked, and otherwise what the seat is told in its place: the judge upheld the finding, and the
+        trigger still waits."""
+        table, corrections = self.sitting.table, self.scheduler.audits.corrections
+        pending = table.handles[me].resolve("t", arguments.get("pending"))
+        if pending is None or corrections.declined(me, pending, str(arguments.get("because") or "declined")) in (None, "overrule"):
+            return None
+        ruling = self.sitting.report["rulings"][-1]
+        return {"ok": True, "pen": {"kind": table.game.control.waits_for, "seats": table.game.control.seats},
+                "refused": f"The trigger was not declined. The auditor's finding put it in front of you, your reason went to the judge as your objection, and the "
+                           f"judge did not agree: {ruling['explanation']} The ruling is final: put the trigger on the stack with add_trigger."}
+
     def settled(self, me: int) -> bool:
         """After a call of the seat whose wake this is: if the pen has left it, do what needs no other player's full
         attention. Returns whether the pen left and came straight back (nobody responded), so that the wake carries on;
@@ -103,7 +119,7 @@ class Sessions:
         # A new session costs seconds of start-up and a fresh read of everything: if nobody responds and the pen comes
         # straight back, this wake simply carries on.
         try:
-            back = self.scheduler.settle(me) == "yours"
+            back = self.scheduler.settle(me, stays=self.current.get("ahead") not in (None, *_FOR_A_MAIN_PHASE)) == "yours"
         except RunnerError:
             back = False  # a failed respond-or-pass question; the main loop will meet it again and report it
         if not back:
@@ -123,7 +139,7 @@ class Sessions:
         if asked is None or game.control.kind != "priority" or game.control.seats != [me] or game.turn.number != asked["turn"] \
                 or asked["until"] not in STEPS or STEPS.index(game.turn.step) >= STEPS.index(asked["until"]):
             return None
-        if plans.known(table, me) - asked["known"] or any(event["random"] for event in table.events[asked["since"]:]):
+        if plans.known(table, me) - asked["known"] or plans.chance(table.events[asked["since"]:]):
             return None
         new = [item for item in game.stack if item.id not in asked["stack"]]
         if not new:
@@ -131,13 +147,15 @@ class Sessions:
         return "" if all(item.controller != me for item in new) and not wants_asking(table, me) else None
 
     def early(self, request_id: str, name: str, arguments: dict, first: tuple[str, dict], within: str | None) -> tuple[dict, bool]:
-        """A turn action asked for a step early: the call that brings its moment is made first, as an explicit call of its
-        own, and then the action. Where the driver deals the combat damage on the way, because nothing has happened since
-        the attack, damage asked for as the table proposes it has been dealt, and what is left of the call is its pass."""
+        """A call asked for a moment early (`_comes_first`): the call that brings its moment is made first, as an explicit
+        call of its own, and then the call itself. Where the driver deals the combat damage on the way, because nothing has
+        happened since the attack, damage asked for as the table proposes it has been dealt, and what is left of the call
+        is its pass."""
         table, me, before = self.sitting.table, self.current["seat"], len(self.sitting.table.events)
         led, back = self.one(f"{request_id}:first", *first, within=within or name)
-        rest = None
-        if "error" not in led and not self.current["ended"] and table.game.control.detail.get("action") == name:
+        control, rest = table.game.control, None
+        came = (control.kind == "resolution" and control.seats == [me]) if name == "resolve" else control.detail.get("action") == name
+        if "error" not in led and not self.current["ended"] and came:
             rest = name, arguments
         elif arguments.get("as_proposed") and any(e["tool"] == name and e["seat"] == me for e in table.events[before:]):
             onward = {"until": arguments["until"]} if arguments.get("until") else {} if arguments.get("pass") else None
@@ -156,7 +174,7 @@ class Sessions:
         if self.current["ended"]:
             # Ended by the driver with the pen still in this seat's hand only where a loss decides the game (`Scheduler.settle`).
             why = "The game stops here to be checked, because the losses the table has still to apply decide it." if self.sitting.holds_pen(me) \
-                else "The table is no longer waiting for you."
+                else self.gone(me)
             return {**result, "wake": f"{why} Stop calling tools and give your summary."} if "pen" in result or planned else result
         if not (back or planned):
             return result
@@ -176,7 +194,7 @@ class Sessions:
         """What the players this seat asked have answered and done, said once, as it goes on resolving (`briefing.answered`)."""
         new = {r["id"] for r in self.sitting.table.game.requests if r["from"] == me and r["status"] == "answered"} - self.heard
         self.heard |= new
-        return brief.answered(self.sitting.table, self.sitting.names, new) if new else ""
+        return moments.answered(self.sitting.table, self.sitting.names, new) if new else ""
 
     def plan(self, request_id: str, arguments: dict) -> dict:
         """A list of calls made one after another for the seat whose wake this is (see `tools.plan`)."""
@@ -186,10 +204,52 @@ class Sessions:
         if wrong is not None:
             record["error"] = "bad_plan"
             return {"error": {"code": "bad_plan", "message": f"That is not a plan: {wrong}. Nothing was done."}}
-        result = plans.run(self.sitting.table, me, steps, lambda index, tool, args: self.one(f"{request_id}:{index}", tool, args, within="plan")[0],
-                           lambda: not self.current["ended"])
+        def step(index: int, tool: str, args: dict) -> dict:
+            self.current["ahead"] = steps[index + 1]["tool"] if index + 1 < len(steps) else None  # what the plan does next, for `settled`
+            return self.one(f"{request_id}:{index}", tool, args, within="plan")[0]
+        result = plans.run(self.sitting.table, me, steps, step, lambda: not self.current["ended"])
+        self.current["ahead"] = None
         record["plan"] = result["plan"]
+        if self.current["ended"] and (kept := self.left_undone(request_id, steps, len(result["results"]))):
+            result = {**result, "kept": kept}
         return self.told(result, False, planned=True)
+
+    def gone(self, me: int) -> str:
+        """What a seat is told when the table has stopped waiting for it: whom it waits for now, and that an attack of its
+        own is not over. One pilot's pass to its combat damage ended its wake at the blocks, and it wrote that its "last
+        step, dealing combat damage, didn't happen ... probably because an opponent got priority during combat"."""
+        game = self.sitting.table.game
+        control = game.control
+        who = " and ".join(self.sitting.names[seat] for seat in control.seats)
+        attack = game.turn.active == me and game.turn.attackers and game.turn.step in ("declare_attackers", "declare_blockers")
+        return ("The table is no longer waiting for you" + (f": it is waiting for {who}{_WAITS.get(control.waits_for, '')}" if who else "") + "."
+                + (" Your attack is not over: you will be woken again for its damage, or once the table has dealt it." if attack else ""))
+
+    def left_undone(self, request_id: str, steps: list[dict], made: int) -> str:
+        """The wake is over and its plan has steps that were not made. What they said that needs no pen is done all the
+        same, and the result says so: the notes and the response policy of a last pass are recorded, as a player's last
+        act is often to save its notes; and a trigger of its own that it was about to put on the stack beside the ones the
+        table listed is put in front of it again, to be dealt with before anyone next receives priority. In one game a
+        plan that stopped at the blocks left its player without notes or a policy, twice, and one whose last listed trigger
+        took the pen with it left a trigger to be added a wake later, "at my next chance"."""
+        table, me, wake = self.sitting.table, self.current["seat"], self.current["wake"]
+        undone, kept = [(number, step["tool"], step.get("args") or {}) for number, step in enumerate(steps[made:], made + 1)], []
+        notes = next((args["text" if tool == "write_notes" else "notes"] for _, tool, args in reversed(undone)
+                      if tool in ("write_notes", "pass_priority") and isinstance(args.get("text" if tool == "write_notes" else "notes"), str)), None)
+        policy = next((args for _, tool, args in reversed(undone) if tool == "pass_priority" and args.get("policy")), None)
+        if notes is not None and "error" not in table.call(wake, f"{request_id}:notes", "write_notes", {"text": notes}):
+            kept.append("your notes were written")
+        if policy is not None and "error" not in table.call(wake, f"{request_id}:policy", "set_response_policy", {
+                "policy": policy["policy"], **({"hold_for_end_step": policy["hold_for_end_step"]} if "hold_for_end_step" in policy else {})}):
+            kept.append(f"your response policy was set to \"{policy['policy']}\"")
+        answered = made and steps[made - 1]["tool"] in ("add_trigger", "skip_trigger")
+        for number, tool, args in undone if answered and table.game.control.kind != "over" else ():
+            if tool != "add_trigger" or args.get("pending") is not None or not str(args.get("text") or "").strip():
+                break
+            source = table.game.objects.get(table.handles[me].resolve("c", args.get("source")) or -1)
+            table.queue_trigger(me, moments.planned_trigger(str(args["text"]).strip(), source.name if source is not None else "", number))
+            kept.append(f"the trigger of step {number} is put in front of you again, and the table waits for it before anyone next receives priority")
+        return "Of the steps not made: " + "; ".join(kept) + "." if kept else ""
 
     def wake(self, seat: int, kind: str, extra: str = "") -> None:
         """One session of this seat: its briefing, its tools, and the record of what it did. `kind` is why the table is
@@ -198,15 +258,22 @@ class Sessions:
         at, table = self.sitting, self.sitting.table
         token, handle = secrets.token_hex(16), table.open_wake(seat, kind)
         self.current.update(tools=SeatTools(table, seat, handle, database=at.database, rules=at.rules, opening=kind == "mulligan"), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0, shown=at.shown(seat), plans={}, passing=None)
+                       seat=seat, ended=False, replies=0, shown=at.shown(seat), plans={}, passing=None, ahead=None)
         game = table.game
         self.scheduler.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
             extra = correction(game.control.detail)
         if kind == "priority" and not extra and self.scheduler.arrived.get(seat):
-            extra = brief.arrival(self.scheduler.arrived.pop(seat))
+            extra = moments.arrival(self.scheduler.arrived.pop(seat))
         if kind == "request" and not extra:
-            extra = brief.asked(table, at.names, seat)
+            extra = moments.asked(table, at.names, seat)
+        if kind == "triggers" and not extra:
+            corrections = self.scheduler.audits.corrections
+            found = [t["handle"] for t in table.view(seat)["waiting_triggers"] if t["seat"] == seat and corrections.found(table.handles[seat].resolve("t", t["handle"]))]
+            # One the judge has already ruled on is the seat's to put on the stack, and it is told so.
+            ruled = [handle for handle in found if table.handles[seat].resolve("t", handle) in corrections.final]
+            extra = " ".join([WHY[kind], *([moments.found_missed([h for h in found if h not in ruled])] if set(found) - set(ruled) else []),
+                              *([f"The judge has ruled on [{'], ['.join(ruled)}], and the ruling is final: put it on the stack."] if ruled else [])])
         if kind == "resolution" and not extra and (heard := self.heard_back(seat)):
             extra = f"{WHY[kind]} {heard}"
         prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
@@ -251,15 +318,24 @@ class Sessions:
 
 # The turn actions a seat may ask for a step early, each with the steps of its own turn it may be asked from.
 _EARLY = {"declare_attackers": ("main1", "begin_combat"), "combat_damage": ("declare_attackers", "declare_blockers")}
+# The steps of a plan that are never made in an upkeep or a draw step: with one of them next, the driver passes on to the main phase as ever.
+_FOR_A_MAIN_PHASE = ("play_land", "declare_attackers")
+# What the table is waiting for another player to do, as a seat whose wake has ended is told it.
+_WAITS = {"priority": ", who has priority", "declare_blockers": " to declare blockers", "triggers": " to put a trigger on the stack",
+          "resolution": " to resolve a spell or ability", "request": " to answer a question", "combat_damage": " to deal combat damage"}
 
 
 def _comes_first(table: Table, seat: int, name: str) -> tuple[str, dict] | None:
-    """The call that must be made before this one, where a player asks for a turn action a step early and means both: an
-    attack declared from a main phase (seven of one game's eight calls refused for the pen were that), and the damage of
+    """The call that must be made before this one, where a player asks for something a moment early and means both: an
+    attack declared from a main phase (seven of one game's eight calls refused for the pen were that); the damage of
     an attack that something interrupted, asked for while its player still has priority before or after blocks (a pass
-    "until main2" stopped there for the damage, and the plan it was a step of went on into a refusal)."""
+    "until main2" stopped there for the damage, and the plan it was a step of went on into a refusal); and the resolution
+    of its own spell or ability, asked for while it is on top of the stack and its player has priority, which the pass
+    that lets it resolve comes before (three of one game's seven such refusals, each followed by that pass)."""
     game = table.game
-    if name in _EARLY and game.control.kind == "priority" and game.control.seats == [seat] and game.turn.active == seat \
-            and not game.stack and game.turn.step in _EARLY[name] and (name == "declare_attackers" or game.turn.attackers):
+    mine = game.control.kind == "priority" and game.control.seats == [seat]
+    if name in _EARLY and mine and game.turn.active == seat and not game.stack and game.turn.step in _EARLY[name] and (name == "declare_attackers" or game.turn.attackers):
         return "pass_priority", {"until": name}
+    if name == "resolve" and mine and game.stack and game.stack[-1].controller == seat:
+        return "pass_priority", {}
     return None

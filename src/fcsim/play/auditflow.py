@@ -1,9 +1,9 @@
-"""The audits of a game and what follows from them: hooks, numbers, missed triggers, corrections, disputes.
+"""The audits of a game: when one is asked, and what its verdict does to the table.
 
 An audit is asked for a stretch of play, at once or while the next turn is played, and its verdict is put into effect
-here: the hooks it wrote go to the table and to the hook library, a missed trigger is put in front of its controller, a
-finding with an exact fix is put to the seat as one question, and any other opens a correction, which the seat makes or
-contests before the judge. The hook library is kept here because audits are what write it.
+here: the hooks it wrote go to the table and to the hook library, the numbers it worked out are stamped on the
+permanents, and its findings go to `Corrections`, which puts a missed trigger in front of its controller and has every
+other finding corrected, contested or ruled on. The hook library is kept here because audits are what write it.
 """
 
 from __future__ import annotations
@@ -12,8 +12,9 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..audit import SERIOUS, Auditor, Judge, fixes
+from ..audit import SERIOUS, Auditor
 from ..table import Table
+from .corrections import Corrections
 from .hooklib import (
     HookLibrary, absolute, hook_key, library_key, names_a_player, needs_nothing_written, own_trigger, printed, relative, script_trusted,
 )
@@ -24,10 +25,9 @@ from .sitting import Sitting
 class AuditFlow:
     def __init__(self, sitting: Sitting, questions: Questions, *, hook_library: str | Path | None = None, background_audits: bool = True) -> None:
         self.sitting, self.questions, self.background_audits = sitting, questions, background_audits
-        self.sessions = None  # set by the driver: a correction that is contested, or has no exact fix, is made in a session
         self.auditor = Auditor(sitting.roles.auditor, sitting.database, context=sitting.context)
         self.refresher = Auditor(sitting.roles.of("refresh"), sitting.database, context=sitting.context)
-        self.judge = Judge(sitting.roles.of("judge"), sitting.database, rules=sitting.rules, context=sitting.context)
+        self.corrections = Corrections(sitting, questions)
         # What the auditor has written for each card so far, relative to its controller, so that another
         # copy of it, or the same card coming back, has its hooks from the moment it arrives and not from
         # the audit a turn later. In the second pod Wilhelt died, was recast, and missed his end-step trigger.
@@ -97,59 +97,67 @@ class AuditFlow:
         past = Table.replay(self.sitting.table.config, events[:since], card_lookup=self.sitting.table.card_lookup)
         return self.auditor.snapshot(past)
 
-    def audit(self, snapshot: tuple, *, defer: bool = False) -> None:
+    def audit(self, snapshot: tuple, *, defer: bool = False) -> bool:
         """The audit of everything since `snapshot`, at the checkpoint the table is stopped at; with `defer`, asked while
         the game goes on where it can be. An audit at which a player stands to be removed is never deferred, and is
         told so: the first game with such an audit had two findings that a player "has lost the game and is still
         listed as alive", and a correction opened for each that nobody could make. The auditor was looking at what
-        the table was about to do."""
-        losing = self.sitting.table.pending_losses()
-        defer = defer and not losing
-        gone = self.sitting.table.undone(self.sitting.table.events)
-        unit = [e for e in self.sitting.table.events[snapshot[2]:] if e["n"] not in gone]
+        the table was about to do.
 
-        def needs_no_audit(event: dict) -> bool:
-            """Nothing here for a rules check to find: talk and passing; and what the table itself has
-            verified, where the card involved needs nothing written down for later. That is a land or a
-            permanent spell the table accepted without a warning or a `because` (timing, zone and payment
-            checked), whose card either does nothing but tap for mana or have keywords, or is already in
-            the hook library with every trigger as a pattern; and combat declared without a `because` and
-            dealt as the table worked it out."""
-            tool, args = event["tool"], event["args"]
-            if event["seat"] is None or event["seat"] in self.sitting.passive or not event["public"] or tool in ("pass_priority", "say", "write_notes", "keep", "mulligan"):
-                return True
-            if event["lints"] or args.get("because"):
-                return False
-            if tool in ("declare_attackers", "declare_blockers"):
-                return True
-            if tool == "combat_damage":
-                return bool(args.get("as_proposed")) and not args.get("then")
-            named = re.search(r" plays (.+) from .+'s hand(?: \(|\.)", event["public"][0]) if tool == "play_land" else \
-                re.search(r" casts (.+?) from .+'s (?:hand|command)(?: targeting|,|\.| \[)", event["public"][0]) if tool == "cast" else None
-            card = self.sitting.database.find(named[1]) if named else None
-            if card is None or (tool == "cast" and (args.get("resolves") != "auto_permanent" or args.get("targets") or args.get("x") is not None
-                                                    or (args.get("payment") or {}).get("note"))):
-                return False
-            return needs_nothing_written(card, self.known_hooks)
-        if all(needs_no_audit(e) for e in unit):
-            return
+        Returns whether the checkpoint still stands, to be released by whoever asked. It does not where a player stood
+        to be removed by a finding the judge then did not uphold (`Corrections.before_a_loss`): the game has been taken
+        back to before what was done for the finding, the stretch is still to be audited, and play goes on from there."""
+        table = self.sitting.table
+        losing = table.pending_losses()
+        defer = defer and not losing
+        gone = table.undone(table.events)
+        unit = [e for e in table.events[snapshot[2]:] if e["n"] not in gone]
+        if losing and self.corrections.before_a_loss(unit, losing):
+            return False
+        if all(self.needs_no_audit(e) for e in unit):
+            return True
         actions = sum(1 for e in unit if e["seat"] is not None and e["tool"] not in ("pass_priority", "say", "write_notes", "set_response_policy"))
         note = ("The table is about to remove " + "; ".join(f"{self.sitting.names[seat]} ({reason})" for seat, reason in losing) + " from the game as a state-based "
                 "action. Nothing brings a player back, so the turn so far is checked first: say whether what led to it was played correctly. Do not "
                 "report that they are still in the game; that is what happens next.") if losing else ""
-        prompt, end, turn = self.auditor.prompt(self.sitting.table, snapshot, note=note, incomplete=self.incomplete()), len(self.sitting.table.events), self.sitting.table.game.turn.number
+        prompt, end, turn = self.auditor.prompt(table, snapshot, note=note, incomplete=self.incomplete()), len(table.events), table.game.turn.number
         if defer and self.can_defer():
             # Between turns, and nothing arrived this turn that the next may need described first: the next turn starts at
             # once, and the verdict is applied when it comes. An audit was a fifth of a game, every second of it waited for.
             self.pending = {"future": self.background.submit(self.auditor.ask, prompt), "snapshot": snapshot, "unit": unit, "end": end, "turn": turn}
             self.sitting.directory.append("audits.jsonl", {"kind": "deferred", "turn": turn, "events": [snapshot[2], end]})
             self.sitting.echo(f"         auditing {actions} actions while play goes on ...")
-            return
+            return True
         self.sitting.echo(f"         auditing {actions} actions ...")
         verdict, reply = self.auditor.ask(prompt)
         if defer and self.background is not None:
             verdict = {**verdict, "waited_for": self.undescribed()}  # what kept it from the background, for tuning that
         self.apply_verdict(verdict, reply, snapshot=snapshot, unit=unit, end=end, turn=turn, losing=losing)
+        return True
+
+    def needs_no_audit(self, event: dict) -> bool:
+        """Nothing here for a rules check to find: talk and passing; and what the table itself has
+        verified, where the card involved needs nothing written down for later. That is a land or a
+        permanent spell the table accepted without a warning or a `because` (timing, zone and payment
+        checked), whose card either does nothing but tap for mana or have keywords, or is already in
+        the hook library with every trigger as a pattern; and combat declared without a `because` and
+        dealt as the table worked it out."""
+        tool, args = event["tool"], event["args"]
+        if event["seat"] is None or event["seat"] in self.sitting.passive or not event["public"] or tool in ("pass_priority", "say", "write_notes", "keep", "mulligan"):
+            return True
+        if event["lints"] or args.get("because"):
+            return False
+        if tool in ("declare_attackers", "declare_blockers"):
+            return True
+        if tool == "combat_damage":
+            return bool(args.get("as_proposed")) and not args.get("then")
+        named = re.search(r" plays (.+) from .+'s hand(?: \(|\.)", event["public"][0]) if tool == "play_land" else \
+            re.search(r" casts (.+?) from .+'s (?:hand|command)(?: targeting|,|\.| \[)", event["public"][0]) if tool == "cast" else None
+        card = self.sitting.database.find(named[1]) if named else None
+        if card is None or (tool == "cast" and (args.get("resolves") != "auto_permanent" or args.get("targets") or args.get("x") is not None
+                                                or (args.get("payment") or {}).get("note"))):
+            return False
+        return needs_nothing_written(card, self.known_hooks)
 
     def can_defer(self) -> bool:
         """Whether this turn's audit can run while the next one is played: no permanent that arrived this turn is one the
@@ -305,54 +313,10 @@ class AuditFlow:
                     self.hooks.remember({blamed: self.known_hooks[blamed]})
         self.sitting.table.apply_computed(verdict.get("computed") or [])
         self.stamped = board_print(self.sitting.table)
-        actors = [e["seat"] for e in unit if e["seat"] is not None]
-        at_fault: dict[int, list[tuple[str, dict]]] = {}
         for finding in verdict.get("findings", []):
-            seat = finding.get("seat")
-            seat = seat if isinstance(seat, int) and 0 <= seat < self.sitting.count and self.sitting.table.game.seats[seat].status == "alive" else None
             if finding["kind"] == "trigger":
                 self.flag_missed(finding)
-            if finding["kind"] == "trigger" and seat is not None:
-                self.sitting.table.queue_trigger(seat, finding["summary"])
-            elif finding["kind"] in SERIOUS and finding["kind"] != "trigger":
-                seat = seat if seat is not None else (actors[-1] if actors else None)
-                if seat is not None:
-                    at_fault.setdefault(seat, []).append((f"{finding['summary']} Basis: {finding['basis']} What should happen: {finding['fix']}", finding))
-        if self.sitting.table.game.control.kind != "audit":
-            return  # the game is over: nothing can be put right, and the findings stand in the record
-        for answer in verdict.get("disputes") or []:
-            raised = self.sitting.table.events[answer["event"]] if 0 <= answer.get("event", -1) < len(self.sitting.table.events) else None
-            if raised is not None and raised["tool"] == "dispute":
-                self.sitting.table.answer_dispute(raised["seat"], answer["upheld"], answer["answer"])
-        for seat, problems in at_fault.items():
-            # A finding whose fix the auditor wrote as mutations the table accepts is put to the seat as one question, and made
-            # for it on a yes. Thirteen corrections in one game were thirteen sessions, most of them to type in what the
-            # auditor had already said exactly. Only what is contested, or has no such fix, opens a session.
-            given = [finding.get("fix_mutations") or None for _, finding in problems]
-            refused = fixes.dry_run(self.sitting.table, seat, [fix for fix in given if fix])[1] if any(given) else []
-            why = iter(refused)
-            exact = [(text, finding) for (text, finding), fix in zip(problems, given, strict=True) if fix and next(why) is None]
-            if any(refused):
-                record["fixes_refused"] = [r for r in refused if r]  # why a fix the auditor wrote was not offered
-            by_hand = [text for text, finding in problems if (text, finding) not in exact]
-            if exact and not self.questions.offer_fix(seat, exact):
-                by_hand = [text for text, _ in problems]
-            if self.sitting.table.game.control.kind == "correction":
-                self.correct(seat, snapshot[2])  # an accepted fix the table then refused: what is left of it is made by hand
-                by_hand = [text for text, finding in problems if (text, finding) not in exact]
-            if by_hand and self.sitting.table.game.control.kind == "audit":
-                self.sitting.table.open_correction(seat, " | ".join(by_hand))
-                self.correct(seat, snapshot[2])
-
-    def correct(self, seat: int, since: int) -> None:
-        """A correction is open for this seat: it is woken to make it or to contest it, and a contest is ruled on."""
-        self.sessions.wake(seat, "correction")
-        if self.sitting.table.game.control.kind == "dispute":
-            self.adjudicate(since)
-            if self.sitting.table.game.control.kind == "correction":
-                self.sessions.wake(seat, "correction")  # the judge agreed there was a problem: no appeal this time
-        if self.sitting.table.game.control.kind == "correction":
-            self.sitting.table.act(seat, "finish_step")
+        self.corrections.put_right(verdict, record, since=snapshot[2], unit=unit)
 
     def last_audit(self, snapshot: tuple) -> None:
         """The stretch that ended the game, checked like any other. It never was: the loop stopped the moment somebody had
@@ -384,19 +348,6 @@ class AuditFlow:
             if bare and obj.name.split(",")[0] in str(finding.get("summary", "")):
                 hooks = [{**{k: v for k, v in e.items() if k != "source"}, **({"missed": True} if e in bare else {})} for e in mine]
                 self.sitting.table.rewrite_hooks(self.sitting.table.handles[None].of("c", obj.id), hooks)
-
-    def adjudicate(self, since: int) -> None:
-        """A player has contested a finding. In the first real game nobody could, and two players gave
-        up a card each to a false alarm about the free mulligan."""
-        detail = dict(self.sitting.table.game.control.detail)
-        self.sitting.echo(f"         {self.sitting.names[detail['seat']]} contests the finding; the judge is ruling ...")
-        decision, reply = self.judge.rule(self.sitting.table, since)
-        self.sitting.table.rule(decision["decision"], decision["explanation"], ruling=decision.get("ruling", ""), fix=decision.get("fix", ""))
-        record = {"kind": "ruling", "turn": self.sitting.table.game.turn.number, "seat": detail["seat"], "finding": detail["finding"],
-                  "objection": detail["objection"], **decision, "seconds": round(reply.seconds, 1)}
-        self.sitting.report["rulings"].append(record)
-        self.sitting.directory.append("audits.jsonl", record)
-        self.sitting.echo(f"         the judge: {decision['decision']}. {decision['explanation']}")
 
     def refresh(self) -> None:
         """Work the creatures' power and toughness out again. Audits are a turn apart, and blocks are

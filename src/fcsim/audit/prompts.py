@@ -223,7 +223,9 @@ The table stamps these on the permanents, so that players do not each have to wo
 
 Disputes and rulings. A line in the record where a player disputes something is a request to \
 check it with particular care. Answer each under `disputes`: whether the player is right, and why, \
-in a sentence the table will read. If the player is right, also report the finding. RULINGS ALREADY \
+in a sentence the table will read. If the player is right, also report the finding. A dispute that is \
+about an earlier finding of the auditor's, and not about a player's play, is the judge's to answer: leave \
+it out. RULINGS ALREADY \
 MADE IN THIS GAME are a judge's decisions on appeal: they bind you, so never report again what a \
 ruling has settled.
 

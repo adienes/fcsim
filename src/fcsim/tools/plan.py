@@ -9,8 +9,8 @@ have been. The plan stops where its author would have stopped to think again:
 - at a step the table refuses (nothing after it is tried);
 - when the table is no longer waiting for the caller (another player responds, a question is asked, the turn is over);
 - after a step that showed something no later step could have been written knowing: a card the caller could not see
-  before (a draw, a look, a reveal, a mill, a search), a random outcome (a shuffle, a coin, a die), or another player
-  acting.
+  before and did not itself name (a draw, a look, a reveal, a mill), a random outcome (a coin, a die, a card taken at
+  random; not a shuffle, which shows nobody anything), or another player acting.
 
 All three are read from the table, with no knowledge of what any card does.
 """
@@ -60,13 +60,30 @@ def known(table: Table, seat: int) -> set[int]:
     return {obj.uid for obj in table.game.objects.values() if obj.face_known_to(seat)}
 
 
-def revealed(table: Table, seat: int, before: set[int], since: int) -> str | None:
-    """What the events since `since` showed this seat that it could not have planned on, in words, or None."""
+def chance(events: list[dict]) -> bool:
+    """Whether anything in these events was decided by chance where a player can see it: a die, a coin, a card taken at
+    random. A shuffle is recorded as chance as well, the order it left a library in, and tells nobody anything: five of
+    one game's 26 plans that stopped short stopped at a library searched and shuffled, with nothing new to decide on."""
+    return any(not isinstance(outcome, list) for event in events for outcome in event["random"])
+
+
+def _named(value) -> set[str]:
+    """Every word or phrase a step's arguments give, in lower case: a card its author named is no news to its author."""
+    if isinstance(value, dict):
+        return set().union(*map(_named, value.values())) if value else set()
+    if isinstance(value, list):
+        return set().union(*map(_named, value)) if value else set()
+    return {value.casefold()} if isinstance(value, str) else set()
+
+
+def revealed(table: Table, seat: int, before: set[int], since: int, named: set[str] | frozenset[str] = frozenset()) -> str | None:
+    """What the events since `since` showed this seat that it could not have planned on, in words, or None. `named` are
+    the cards the step itself asked for by name (a land searched for), which it did not need showing."""
     events = table.events[since:]
-    cards = [obj.name for obj in table.game.objects.values() if obj.token is None and obj.uid not in before and obj.face_known_to(seat)]
+    cards = [obj.name for obj in table.game.objects.values() if obj.token is None and obj.uid not in before and obj.face_known_to(seat) and obj.name.casefold() not in named]
     if cards:
         return "showed you " + ", ".join(cards[:6]) + (f" and {len(cards) - 6} more" if len(cards) > 6 else "")
-    if any(event["random"] for event in events):
+    if chance(events):
         return "had a random outcome"
     others = [event for event in events if _acted(event, seat)]
     if others:
@@ -75,7 +92,7 @@ def revealed(table: Table, seat: int, before: set[int], since: int) -> str | Non
 
 
 # What a step's result keeps when it is one of several: the rest is the table's echo of the call, told once at the end.
-_KEPT = ("error", "refused", "renamed", "moved", "private", "values", "lints", "shown", "waiting_triggers", "resolving", "replies", "script_ignored")
+_KEPT = ("error", "refused", "renamed", "moved", "private", "values", "lints", "shown", "waiting_triggers", "resolving", "replies", "script_ignored", "searched", "kept")
 
 
 def run(table: Table, seat: int, steps: list[dict], call: Callable[[int, str, dict], dict], waited_for: Callable[[], bool]) -> dict:
@@ -100,7 +117,9 @@ def run(table: Table, seat: int, steps: list[dict], call: Callable[[int, str, di
             stopped = f"{where} was made only in part"
         elif not waited_for():
             stopped = f"after {where} the table stopped waiting for you"
-        elif (why := revealed(table, seat, before, since)) is not None:
+        elif result.get("script_ignored"):
+            stopped = f"{where} went on the stack without its script, to be resolved by hand"
+        elif (why := revealed(table, seat, before, since, _named(step.get("args")))) is not None:
             stopped = f"{where} {why}: decide the rest knowing that"
         if stopped:
             break

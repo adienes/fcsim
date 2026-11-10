@@ -11,7 +11,7 @@ from __future__ import annotations
 from ..table import Table
 from ..table.ops import public_name
 from .auditflow import AuditFlow
-from .questions import Questions
+from .questions import Questions, aimed_at
 from .sitting import Sitting
 
 # What the driver does for a seat that is waited for and will not, or cannot, decide: the call that moves the game on.
@@ -43,11 +43,36 @@ class Scheduler:
         game = self.sitting.table.game
         if game.turn.active == seat or game.turn.casts.get(game.turn.active, 0) < 3 or self.nudged.get((game.turn.number, seat), 0) >= 2:
             return False
-        if not self.questions.instants(seat):
+        if not self.questions.could(seat).cast:
             return False
         self.nudged[(game.turn.number, seat)] = self.nudged.get((game.turn.number, seat), 0) + 1
         self.questions.overridden.add(seat)
         return True
+
+    def worth_asking(self, seats: list[int]) -> list[int]:
+        """Of the seats about to be asked whether they respond or act, those the question is put to: the others are
+        passed for unasked, each counted with the reason (`Questions.spared`) and not looked at again for this stack."""
+        asked, stack = [], self.sitting.table.game.stack
+        for seat in seats:
+            why = self.questions.spared(seat)
+            if why is None:
+                asked.append(seat)
+                continue
+            self.questions.spare(why)
+            self.questions.overridden.discard(seat)
+            if stack:
+                self.questions.waived[seat].add(stack[-1].id)
+        return asked
+
+    def forget(self) -> None:
+        """The game was taken back to an earlier event (`Corrections.undo`): what was asked and answered in the line of
+        play that is gone is forgotten, so that the same moments are asked about again as they come."""
+        self.decisions.clear()
+        self.windows.clear()
+        self.at_attack.clear()
+        self.nudged.clear()
+        self.questions.forget()
+        self.audits.corrections.rewound = False
 
     def played_out(self) -> bool:
         """Whether only seats nobody plays have turns left to take: a goldfish's last turn is nobody's to wait for."""
@@ -60,13 +85,18 @@ class Scheduler:
         game = self.sitting.table.game
         return len(game.alive()) - len(self.sitting.table.pending_losses()) < 2
 
-    def settle(self, me: int | None = None) -> str:
+    def settle(self, me: int | None = None, *, stays: bool = False) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
         "stuck", "audit" (the table waits at a checkpoint the audits have something to do at), "wake" (some seat
-        must decide), or "yours" when called from inside seat `me`'s wake and the pen has come back to it."""
+        must decide), or "yours" when called from inside seat `me`'s wake and the pen has come back to it.
+        With `stays`, `me` is in the middle of a plan whose next step may be meant for its upkeep or draw step, and is
+        not passed for there: one plan put its upkeep trigger on the stack, was passed through to its main phase as the
+        trigger resolved, and made the step it had written for the upkeep there."""
         table = self.sitting.table
         while True:
+            if self.audits.corrections.rewound:
+                self.forget()
             self.audits.rehook()
             game = table.game
             if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
@@ -101,7 +131,7 @@ class Scheduler:
                 if default_action(self.sitting.table, seat) is None:
                     return "stuck"
                 continue
-            quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw")
+            quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw") and not (stays and seat == me)
             if kind == "priority" and not game.stack and seat != game.turn.active:
                 # An empty stack on someone else's turn. Usually there is nothing to do and the driver
                 # passes; at the moments that matter the seats that could act are asked first, together.
@@ -109,7 +139,7 @@ class Scheduler:
                 if key not in self.windows:
                     waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed]
                     situation = {s: _window(self.sitting.table, s) for s in waiting}
-                    asked = [s for s in waiting if situation[s] and s != me and s not in self.sitting.passive]
+                    asked = self.worth_asking([s for s in waiting if situation[s] and s != me and s not in self.sitting.passive])
                     self.windows.clear()
                     self.windows[key] = (self.questions.window(asked, next(situation[s] for s in asked)) if asked else set()) | ({me} if situation.get(me) else set())
                 if seat in self.windows[key]:
@@ -148,8 +178,8 @@ class Scheduler:
                     continue
             if seat == me:
                 return "yours"
-            if kind in ("priority", "declare_blockers") and _cannot_act(self.sitting.table, seat, kind):
-                self.sitting.table.act(seat, _DEFAULTS[kind])  # an empty hand and nothing untapped; or nothing that could block
+            if kind == "declare_blockers" and _cannot_block(self.sitting.table, seat):
+                self.sitting.table.act(seat, _DEFAULTS[kind])
                 continue
             if kind == "triggers" and seat != me and self.ask_about_triggers and self.questions.waiting_triggers(seat):
                 continue
@@ -174,8 +204,8 @@ class Scheduler:
                 # was passed for while it was on the stack, and was asked when it had resolved and brought another creature.
                 attack = {s: told for s in waiting if (game.turn.number, s) not in self.at_attack and (told := _window(self.sitting.table, s))} \
                     if game.turn.step == "declare_attackers" else {}
-                asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
-                         and (wants_asking(self.sitting.table, s) or s in attack or self.big_turn(s))]
+                asked = self.worth_asking([s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
+                                           and (wants_asking(self.sitting.table, s) or s in attack or self.big_turn(s))])
                 self.at_attack |= {(game.turn.number, s) for s in asked if s in attack}
                 if asked:
                     self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked, attack).items() if responds}
@@ -208,8 +238,7 @@ def _window(table: Table, seat: int) -> str | None:
     Returns what to tell it about the moment."""
     game = table.game
     turn, me = game.turn, game.seats[seat]
-    mine = [game.objects[i] for i in game.battlefield if game.objects[i].controller == seat]
-    if me.response_policy == "pass_always" or not (me.hand or any(not obj.tapped for obj in mine)):
+    if me.response_policy == "pass_always":
         return None
 
     def named(target: dict) -> str:
@@ -236,26 +265,21 @@ def wants_asking(table: Table, seat: int) -> bool:
     """Whether to ask this seat if it responds to the top of the stack, given its standing policy."""
     game = table.game
     policy, top = game.seats[seat].response_policy, game.stack[-1]
-    at_me = any(t.get("seat") == seat or (t.get("obj") in game.objects and game.objects[t["obj"]].controller == seat) for t in top.targets)
     if policy == "pass_unless_targeted" or (policy == "ask" and top.kind == "triggered"):
         # A triggered ability that points at nothing of theirs: in the fifth pod that was most of 107 questions,
         # and nobody answered one. A player who holds a Stifle says so with the policy "ask_everything".
-        return at_me
+        return aimed_at(game, top, seat)
     return policy != "pass_always"
 
 
-def _cannot_act(table: Table, seat: int, kind: str) -> bool:
-    """True only when it is certain: for a response, no cards in hand and nothing untapped; for
-    blocks, no untapped permanent that is, or might be, a creature."""
+def _cannot_block(table: Table, seat: int) -> bool:
+    """True only when it is certain: no untapped permanent that is, or might be, a creature."""
     game = table.game
-    mine = [game.objects[i] for i in game.battlefield if game.objects[i].controller == seat and not game.objects[i].tapped]
-    if kind == "priority":
-        return bool(game.stack) and not game.seats[seat].hand and not mine
 
     def maybe_creature(obj) -> bool:
         info = table.card_lookup(obj.name) if table.card_lookup and obj.token is None and not obj.face_down else None
         return info is None or "Creature" in info.get("types", []) or bool(obj.annotations)
-    return not any(maybe_creature(obj) for obj in mine)
+    return not any(maybe_creature(game.objects[i]) for i in game.battlefield if game.objects[i].controller == seat and not game.objects[i].tapped)
 
 
 def default_action(table: Table, seat: int) -> str | None:

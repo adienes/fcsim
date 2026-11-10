@@ -1,3 +1,8 @@
+"""A pod game played by scripted seats through the real MCP server: what the driver schedules, asks, audits, corrects,
+stops at and takes up again. What is read from a game once it is played is in tests/test_pod_reports.py, and the command
+line around a game in tests/test_pod_cli.py; both use the seats and the fixtures defined here.
+"""
+
 from __future__ import annotations
 
 import json
@@ -11,6 +16,8 @@ import fcsim.play.auditflow as auditing
 import fcsim.play.questions as asking
 import fcsim.play.scheduler as scheduling
 import fcsim.play.sessions as waking
+from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
+
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
@@ -224,7 +231,7 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
         play_pod([], Roles(seats, FakeRunner([OK], budget)), database, resume=tmp_path)
 
 
-def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path):
+def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path, anyone_could_act):  # noqa: F811
 
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)]
@@ -253,26 +260,6 @@ def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(dat
     assert report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 1} and asking._TRIAGE["required"] == ["respond", "ask_again", "why"]
 
 
-def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_path):
-    from fcsim.cli import main
-    from fcsim.play.status import render, status
-    budget = Budget(max_calls=300)
-    wrong = {"kind": "illegal", "seat": 0, "summary": "Talrand paid no life", "basis": "test", "fix": "set life to 39", "confidence": "high"}
-    seats = [ScriptedSeat(budget, cast_commander=True, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)]
-    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 80, budget)), database,
-                      cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
-    seen = status(report["directory"])
-    assert seen["seats"] == ["Talrand", "Pir", "Thrasios"] and seen["standings"][0]["life"] == 39 and seen["winner"] is None
-    time = seen["time"]
-    assert time["wakes"] == len(report["wakes"]) and time["audits"] == len(report["audits"]) and time["triage_questions"] == 2
-    assert time["calls_by_tool"]["play_land"] == 15 and time["wakes_the_driver_finished"] == 0
-    assert seen["findings"] == [{"turn": 1, "kind": "illegal", "seat": 0, "summary": "Talrand paid no life"}]
-    assert sum(row["wakes"] for row in seen["by_turn"].values()) == time["wakes"]
-    text = render(seen)
-    assert "BY TABLE TURN" in text and "respond-or-pass questions (0 said respond)" in text and "Talrand" in text
-    assert main(["status", report["directory"]]) == 0 and main(["status", str(tmp_path)]) == 2
-
-
 def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_path):
     from fcsim.table import Table
     table = Table([{"name": n, "commanders": [], "library": ["Island"] * 40} for n in ("Ann", "Bob", "Cat")], seed=1, first=0)
@@ -297,46 +284,6 @@ def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_pat
         table.act(seat, {"priority": "pass_priority", "resolution": "finish_resolution", "declare_attackers": "declare_attackers",
                          "discard": "finish_step"}[kind])
     assert table.game.seats[1].response_policy == "ask" and table.game.seats[2].response_policy == "pass_always"   # reset on one's own turn only
-
-
-def test_summarize_condenses_each_round_once_and_writes_the_story(database, tmp_path):
-    from fcsim.play.narrative import summarize
-
-    class Writer:
-        """Stands in for the model: answers with text and records what it was asked."""
-        model, backend = "scripted", "fake"
-
-        def __init__(self):
-            self.asked, self.budget = [], Budget(max_calls=50)
-
-        def ask(self, system, prompt, **_):
-            self.budget.begin()
-            self.asked.append((system, prompt))
-            return Reply(data=None, text=f"An account ({len(self.asked)}).", cost_usd=0.01, seconds=0.1, model=self.model)
-
-    budget = Budget(max_calls=300)
-    game = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 60, budget)), database,
-                    cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
-    writer = Writer()
-    result = summarize(game["directory"], writer, database, style="recap", echo=lambda *_: None)
-    directory = Path(game["directory"])
-    written = (directory / "narrative.md").read_text()
-    assert result["rounds"] == 2 and written.startswith("An account (3).\n\n## Appendix")           # two rounds, then the story
-    from fcsim.play.rubric import measure
-    assert game["rounds"] == 2 and measure(directory)["rounds"] == 2   # the turn the cap stopped as it began is no round taken
-    assert "### Round 1\n\nAn account (1).\n\n### Round 2\n\nAn account (2).\n" in written and not (directory / "narrative").exists()
-    first = writer.asked[0][1]
-    assert first.startswith("ROUND 1 (table turns 1 to 3)") and "Pir plays Forest" in first and "[private to Pir: Drew" in first
-    assert "passes priority" not in first and "THE PLAYERS' OWN ACCOUNTS" in first and "- Pir (turn 1, priority): Played a land" in first
-    story_system, story_prompt = writer.asked[-1]
-    assert "A clear recap" in story_system and "4 to 10 rounds" in story_system
-    assert "THE POD" in story_prompt and "- Talrand: alive, 40 life; commander: Talrand, Sky Summoner" in story_prompt and "ROUND 2\nAn account (2)." in story_prompt
-    assert "MEASURED FROM THE LOG" in story_prompt and "unfinished    length" in story_prompt       # the judgement starts from numbers
-    again = Writer()
-    summarize(game["directory"], again, database, style="analysis", echo=lambda *_: None)
-    assert len(again.asked) == 2          # round 1 is reused; the last round of an unfinished game and the story are rewritten
-    with pytest.raises(ValueError, match="style"):
-        summarize(game["directory"], again, database, style="epic")
 
 
 def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_path):
@@ -386,7 +333,7 @@ def test_notes_and_a_response_policy_can_still_be_saved_after_a_wake_has_ended()
 
 
 @pytest.mark.parametrize("answer, questions", [({}, 4), ({"ask_again": True}, 4), ({"ask_again": False}, 2)])
-def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer, questions):
+def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer, questions, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     # Untargeted triggers are not asked about by default; these two players say they want to be ("ask_everything").
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage=answer, policy="ask_everything"),
@@ -402,7 +349,7 @@ def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer
     assert "2. Talrand's Talrand, Sky Summoner  (new since you were last asked)" in asked
 
 
-def test_a_triage_answer_can_set_a_standing_policy(database, tmp_path):
+def test_a_triage_answer_can_set_a_standing_policy(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage={"policy": "pass_always"}, policy="ask_everything"),
              ScriptedSeat(budget, policy="ask_everything")]
@@ -442,39 +389,6 @@ def test_power_and_toughness_are_worked_out_again_before_blocks(combat_game):
     assert "THIS TURN SO FAR" in asked[0]["prompt"] and "Talrand attacks" not in asked[0]["system"]
     blocking = next(p for p in seats[1].prompts if "declare blockers" in p)
     assert "NOW 4/4 (a test anthem" in blocking                                # the blocker reads the fresh numbers
-
-
-def test_a_game_is_scored_against_the_rubric_from_its_log(combat_game, database, capsys):
-    from fcsim.cli import main
-    from fcsim.play.rubric import measure
-
-    report = combat_game[0]
-    directory = Path(report["directory"])
-    scored = measure(directory)
-    assert scored == report["rubric"] == json.loads((directory / "rubric.json").read_text())
-    # A replay is handed what the table was told when the game was played, from the copy pinned in its directory:
-    # triggers are queued by card type, so without it a rebuilt game can leave the path its journal records.
-    from fcsim.play import pod
-    from fcsim.play.gamedir import GameDirectory
-    pinned = GameDirectory.open(directory).card_lookup()
-    assert pinned("Talrand, Sky Summoner") == pod.table_lookup(database)("Talrand, Sky Summoner") and pinned("A card nobody played") is None
-    talrand, pir, thrasios = scored["seats"]
-    # Both attacks were dealt by the table itself, from the auditor's 4/4 stamp: every combat, not only the game's first.
-    assert (talrand["attackers"], talrand["damage_to_players"], talrand["spells"], talrand["idle_turns"]) == (2, 8, 1, 1)
-    assert pir["attacked_by_others"] == 2 and pir["blockers"] == 0 and thrasios["spells"] == 0
-    assert (thrasios["turns"], thrasios["turns_from_third"], thrasios["idle_turns"]) == (6, 4, 4)   # lands and passes, all game
-    verdicts = {s["measure"]: s["verdict"] for s in scored["scores"]}
-    assert verdicts["length"] == "unfinished" and verdicts["participation"] == "bad" and verdicts["interaction"] == "bad"
-    assert verdicts["threat rotation"] == "mixed" and "ending" not in verdicts                    # only Pir was ever leaned on
-    assert "Thrasios" in next(s["finding"] for s in scored["scores"] if s["measure"] == "spotlight")
-    assert "## Against the rubric" in (directory / "report.md").read_text()
-    # Audited a turn at a time, the table stops only between turns: one release a turn, not one every time the pen moved.
-    events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
-    releases = [e for e in events if e["tool"] == "release"]
-    assert len(releases) == len({e["turn"] for e in releases}) and len(releases) >= report["turns_played"] - 1
-    assert json.loads((directory / "config.json").read_text())["table"]["gated"] == "turn"
-    assert main(["rubric", str(directory)]) == 0
-    assert "Thrasios did nothing on 4 of 4 turns" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("decision, life, failed", [("overrule", 40, 0), ("uphold", 39, 1)])
@@ -538,65 +452,6 @@ def test_a_players_dispute_is_put_to_the_auditor_and_answered_in_public(database
     assert "Disputes and rulings." in auditor.asked[0]["system"]
 
 
-def test_a_deck_is_reviewed_over_its_games_and_only_sound_swaps_are_offered(combat_game, database, tmp_path, capsys):
-    from fcsim.cli import main
-    from fcsim.play.cardlog import card_record
-    from fcsim.workshop.review import apply, review
-
-    report = combat_game[0]
-    record = card_record(report["directory"])
-    talrand = record["seats"][0]["cards"]
-    assert [r["name"] for r in talrand if r["seen_round"] == 0] == ["Island"] * 7 and record["rounds"] == report["rounds"]
-    commander = next(r for r in talrand if r["commander"])
-    assert (commander["played_round"], commander["times_cast"], commander["ended_in"], commander["seen_round"]) == (4, 1, "battlefield", None)
-    assert sum(1 for r in talrand if r["played_as"] == "land or put into play") == 6 and max(r["rounds_in_hand"] for r in talrand) >= 4
-
-    deck = tmp_path / "talrand.txt"
-    deck.write_text("98 Island\n1 Opt\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
-    proposed = [{"cut": "Island", "add": "counterspell", "reason": "No interaction.", "evidence": "Rounds 1 to 6: nothing but lands.", "expected_effect": "More interaction."},
-                {"cut": "Island", "add": "Cultivate", "reason": "Ramp.", "evidence": "-", "expected_effect": "-"},
-                {"cut": "Island", "add": "Black Lotus", "reason": "Speed.", "evidence": "-", "expected_effect": "-"},
-                {"cut": "Talrand, Sky Summoner", "add": "Rhystic Study", "reason": "-", "evidence": "-", "expected_effect": "-"},
-                {"cut": "Island", "add": "Opt", "reason": "-", "evidence": "-", "expected_effect": "-"},
-                {"cut": "Island", "add": "Conterspell of Doom", "reason": "-", "evidence": "-", "expected_effect": "-"},
-                {"cut": "Island", "add": "Time Warp", "reason": "One too many.", "evidence": "-", "expected_effect": "-"}]
-    draft = {"review": "## What happened\nStuck on two lands all game.", "causes": {"deck": "All lands.", "pilot": "Fine.", "pod": "Quiet.", "variance": "None."},
-             "lessons": ["Cast the commander sooner."], "swaps": proposed}
-    wrong = {"claim": "Stuck on two lands all game.", "record": "The turn-by-turn lines show a land played on every turn."}
-    reviewer = FakeRunner([draft, {"problems": [wrong]}, {**draft, "review": "## What happened\nLands, one a turn."}])
-    result = review(deck, [report["directory"]], reviewer, database, swaps=6, echo=lambda *_: None)
-    # The draft is checked against the record by a second pass, and written again when a claim does not hold.
-    assert result["corrected"] == [wrong] and [a["schema"]["required"][0] for a in reviewer.asked] == ["review", "problems", "review"]
-    assert "THE REVIEW TO CHECK" in reviewer.asked[1]["prompt"] and "Stuck on two lands" in reviewer.asked[1]["prompt"]
-    assert "A FACT-CHECK OF THAT DRAFT FOUND\n- You wrote: Stuck on two lands all game." in reviewer.asked[2]["prompt"]
-    assert [(s["cut"], s["add"]) for s in result["swaps"]] == [("Island", "Counterspell")]          # the Oracle name; the seventh was over the limit
-    assert len(result["refused"]) == 5 and "outside the commander's color identity" in result["refused"][0]
-    assert "not legal in Commander" in result["refused"][1] and "it is the commander" in result["refused"][2]
-    assert "already in the list" in result["refused"][3] and "no card named" in result["refused"][4]
-    asked = reviewer.asked[0]
-    assert "not the strongest deck" in asked["system"] and "6 at most" in asked["system"]
-    assert "round 4 (table turn 12): 3 lands; played Island; cast Talrand, Sky Summoner; attacked with 0" in asked["prompt"]
-    assert "instants with mana value 2 or less: 1 (Opt)" in asked["prompt"] and "100 cards; 98 lands" in asked["prompt"]
-    for heading in ("THE LIST", "THE LIST IN NUMBERS", "THIS SEAT TURN BY TURN", "MEASURED FROM THE LOG", "WHAT HAPPENED TO EACH CARD THE PILOT SAW", "THE GAME, ROUND BY ROUND",
-                    "WHAT THE PILOT SAID IT WAS DOING", "RULES FINDINGS ABOUT THIS SEAT", "this deck sat at seat 0 as Talrand"):
-        assert heading in asked["prompt"]
-    written = Path(result["review"])
-    assert written == tmp_path / "talrand.review.md" and "- [ ] cut **Island**, add **Counterspell**: No interaction." in written.read_text()
-    assert "Lands, one a turn." in written.read_text() and "## Fact check" in written.read_text() and "- Draft: Stuck on two lands" in written.read_text()
-    assert apply(deck, written, database)[1] == []                                                  # nothing is ticked yet
-    written.write_text(written.read_text().replace("- [ ] cut **Island**", "- [x] cut **Island**"))
-    assert main(["deck", "apply", str(deck), str(written), "-o", str(tmp_path / "next.txt")]) == 0
-    assert (tmp_path / "next.txt").read_text() == "97 Island\n1 Counterspell\n1 Opt\n\n1 Talrand, Sky Summoner\n"
-    assert deck.read_text().startswith("98 Island") and "cut Island, add Counterspell" in capsys.readouterr().out
-    with pytest.raises(ValueError, match="did not play in"):
-        other = tmp_path / "pirless.txt"
-        other.write_text("99 Forest\n\n1 Wilson, Refined Grizzly\n", encoding="utf-8")
-        review(other, [report["directory"]], reviewer, database, echo=lambda *_: None)
-    sound = FakeRunner([draft, {"problems": []}])
-    assert review(deck, [report["directory"]], sound, database, out=tmp_path / "second.md", echo=lambda *_: None)["corrected"] == []
-    assert "found nothing to correct" in (tmp_path / "second.md").read_text() and len(sound.asked) == 2
-
-
 def test_opening_hands_are_decided_together_and_a_game_always_starts(database, tmp_path):
     budget = Budget(max_calls=300)
     seats = [ScriptedSeat(budget, mulligans=2), ScriptedSeat(budget), ScriptedSeat(budget, mulligans=2, bottoms=False)]
@@ -612,7 +467,7 @@ def test_opening_hands_are_decided_together_and_a_game_always_starts(database, t
     assert sorted(w["seat"] for w in opening) == [0, 0, 0, 1, 2, 2, 2]            # three rounds of questions; Pir was asked once
 
 
-def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_stack_is_empty(database, tmp_path):
+def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_stack_is_empty(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=600)
     seats = [ScriptedSeat(budget, cast_commander=True, attack=1), ScriptedSeat(budget, cast_commander=True, acts=True),
              ScriptedSeat(budget, holds=True, acts=True)]
@@ -673,54 +528,6 @@ def test_a_player_spoken_to_by_name_answers_before_the_speaker_acts(database, tm
     assert "2 questions at the table (1 answered)" in render(status(report["directory"]))
     asked = next(p for p in seats[1].prompts if "has just said to you" in p)
     assert "You are not acting now, only talking." in asked and "YOUR HAND" in asked
-
-
-def test_several_games_are_reported_side_by_side_with_their_sample_size(combat_game, capsys, tmp_path):
-    from fcsim.cli import main
-    from fcsim.play.aggregate import aggregate
-
-    directory = combat_game[0]["directory"]
-    report = aggregate([directory, directory])
-    assert len(report["games"]) == 2 and report["verdicts"]["length"] == {"unfinished": 2} and report["verdicts"]["participation"] == {"bad": 2}
-    talrand = report["decks"]["Talrand"]
-    assert (talrand["games"], talrand["wins"], talrand["damage_to_players"], talrand["spells"]) == (2, 0, 16, 2)
-    assert report["cards"]["Talrand"]["Talrand, Sky Summoner"] == {"seen": 2, "played": 2, "rounds_held": 0, "stuck_at_end": 0}
-    assert main(["report", directory, "--deck", "thras"]) == 0
-    out = capsys.readouterr().out
-    assert "1 game(s). With so few" in out and "CARDS Thrasios saw" in out and "CARDS Talrand saw" not in out
-    broken = aggregate([directory, str(tmp_path / "no-such-game")])   # one game that cannot be read does not cost the report of the others
-    assert len(broken["games"]) == 1 and broken["unread"][0]["directory"] == "no-such-game"
-    from fcsim.play.aggregate import render as render_report
-    assert "COULD NOT BE READ and is in none of the numbers below" in render_report(broken)
-    pace = report["games"][0]["pace"]   # in the models' own time, so games played side by side compare
-    assert pace["table_turns"] >= 1 and pace["seconds_per_turn"] == round(pace["model_seconds"] / pace["table_turns"]) and "PACE" in out
-
-
-def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(combat_game, monkeypatch, capsys, tmp_path):
-    import subprocess
-
-    from fcsim import cli
-
-    commands = []
-
-    def fake_run(command, stdout=None, **_):
-        commands.append(command)
-        if command[3] == "report":   # the closing report is a child too, on the code as it is on disk by then
-            assert cli.main(command[3:]) == 0
-            return subprocess.CompletedProcess(command, 0, stdout=capsys.readouterr().out, stderr="")
-        stdout.write(f"turn 1 main1: ...\nEverything is in {combat_game[0]['directory']}\n")   # a child writes its progress to its own log
-        return subprocess.CompletedProcess(command, 0)
-    monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    monkeypatch.setattr(cli.time, "sleep", lambda _: None)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
-    out = str(tmp_path / "games")
-    assert cli.main(["pod", "a.txt", "b.txt", "--games", "3", "--parallel", "2", "--seed", "10", "--cycles", "8", "--effort", "medium", "--out", out]) == 0
-    tails = sorted(command[3:] for command in commands if command[3] == "pod")
-    assert tails == [["pod", "a.txt", "b.txt", "--cycles", "8", "--effort", "medium", "--out", out, "--seed", str(seed)] for seed in (10, 11, 12)]
-    assert [command[3:] for command in commands if command[3] == "report"] == [["report"] + [combat_game[0]["directory"]] * 3]
-    assert sorted(p.name for p in next((tmp_path / "games").glob("batch_*")).iterdir()) == ["game-1.log", "game-2.log", "game-3.log"]
-    out = capsys.readouterr().out
-    assert "game 3 of 3 (seed 12)" in out and "3 game(s). With so few" in out and "RUBRIC  how many games got each verdict" in out
 
 
 def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(database, tmp_path):
@@ -796,7 +603,7 @@ def test_the_seating_can_be_drawn_from_the_seed_as_well_as_who_goes_first(databa
     assert tuple(again["seats"]) in seatings                                                        # a seed repeats its seating
 
 
-def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everything(database, tmp_path):
+def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everything(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget), ScriptedSeat(budget, policy="ask_everything")]
     report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
@@ -852,27 +659,45 @@ def test_a_script_earns_its_trust_over_two_audits_and_is_then_left_alone(databas
     assert states == [(1, 1, [False]), (1, 2, [True]), (0, 2, [True])]
 
 
-@pytest.mark.parametrize("answer, life, stacked", [({"action": "script", "script": [{"op": "life", "who": "you", "delta": 1}]}, 41, True),
-                                                   ({"action": "decline"}, 40, False), ({"action": "wake"}, 40, True),
-                                                   ({"action": "script", "script": [{"op": "shuffle"}]}, 40, True)])
-def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database, tmp_path, answer, life, stacked):
+@pytest.mark.parametrize("answer, life, stacked, ruling", [({"action": "script", "script": [{"op": "life", "who": "you", "delta": 1}]}, 41, True, None),
+                                                           ({"action": "decline"}, 40, False, "overrule"), ({"action": "decline"}, 40, True, "uphold"),
+                                                           ({"action": "wake"}, 40, True, None), ({"action": "script", "script": [{"op": "shuffle"}]}, 40, True, None)])
+def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database, tmp_path, answer, life, stacked, ruling):
+    """The trigger here is one the auditor found missed. Declined, it is not the auditor's to say again that it was: the
+    seat's reason goes to the judge as its objection, and the trigger is declined only if the judge overrules the finding.
+    In one game a pilot declined a trigger its card did not have at that level, the auditor reported it missed, and the
+    pilot, asked again, put it on the stack for the auditor's reason: that decided the game."""
     budget = Budget(max_calls=200)
     seats = [ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True, triggers=answer)]
     trigger = {"kind": "trigger", "seat": 2, "summary": "Thrasios gains 1 life", "basis": "test", "fix": "put it on the stack", "confidence": "high"}
-    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget)), database,
+    judge = FakeRunner([{"decision": ruling, "explanation": "Read against the card.", "fix": "", "ruling": "Thrasios has no such trigger."}], budget)
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget), judge=judge), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["standings"][2]["life"] == life and report["journal"] == "replays to the same game"
     woken = [w for w in report["wakes"] if w["kind"] == "triggers"]
     log = (Path(report["directory"]) / "log.md").read_text()
     if answer["action"] == "script" and answer["script"][0]["op"] == "life":
         assert woken == [] and "to resolve by the script they gave" in log and "resolves by script: Thrasios is at 41 life." in log
-    elif answer["action"] == "decline":
+    elif ruling == "overrule":
         assert woken == [] and "Thrasios does not put a trigger on the stack" in log
-    else:   # it asked to be woken, or gave a script the table will not run: a session as before
+    else:   # it asked to be woken, gave a script the table will not run, or declined and the judge upheld the finding: a session
         assert len(woken) == 1
     assert ("Thrasios puts a trigger on the stack" in log) == stacked
     asked = [t for t in report["triage"] if t["about"] == "its waiting triggers"]
-    assert len(asked) == 1 and asked[0]["seat"] == 2
+    assert len(asked) == 1 and (asked[0]["seat"], asked[0]["question"]) == (2, "triggers")
+    assert Path(report["directory"], "events.jsonl").read_text().splitlines()[asked[0]["event"] - 1]       # the journal stood there when it was asked
+    # What the audit's record says was done for its finding: the event that put the trigger in front of its controller.
+    applied = report["audits"][0]["applied"]
+    events = [json.loads(line) for line in Path(report["directory"], "events.jsonl").read_text().splitlines()]
+    assert [(a["finding"], a["seat"], a["how"], events[a["event"]]["tool"]) for a in applied] == [(0, 2, "trigger", "queue_trigger")]
+    if ruling is None:
+        assert not judge.asked and report["rulings"] == []
+    else:
+        asked_of_judge = judge.asked[0]["prompt"]
+        assert "THE AUDITOR'S FINDING (about Thrasios)\nThrasios gains 1 life Basis: test" in asked_of_judge and "THE PLAYER'S OBJECTION\nscripted" in asked_of_judge
+        assert [(r["kind"], r["decision"], r["seat"]) for r in report["rulings"]] == [("ruling", ruling, 2)] and len(judge.asked) == 1
+        assert "Thrasios contests the auditor's finding: scripted The judge will rule." in log and f"The judge {ruling}" in log.replace("upholds", "uphold").replace("overrules", "overrule")
+        assert "- Thrasios has no such trigger." in seats[0].prompts[-1].split("THE JUDGE'S RULINGS IN THIS GAME")[1]     # it binds the rest of the game
 
 
 def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_game(database, tmp_path):
@@ -903,14 +728,14 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
     budget = Budget(max_calls=100)
     calls = {"n": 0}
 
-    real = scheduling._cannot_act
+    real = scheduling._window
 
-    def breaks_once(table, seat, kind):
+    def breaks_once(table, seat):
         calls["n"] += 1
         if calls["n"] == 3:
             raise KeyError("a planeswalker the arithmetic did not expect")
-        return real(table, seat, kind)
-    monkeypatch.setattr(scheduling, "_cannot_act", breaks_once)
+        return real(table, seat)
+    monkeypatch.setattr(scheduling, "_window", breaks_once)
     report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
@@ -919,110 +744,6 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
     monkeypatch.undo()
     resumed = play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=1, resume=directory, echo=lambda *_: None)
     assert resumed["stopped"] is None and resumed["turns_played"] >= 3                     # the journal had everything: the game goes on
-
-
-def test_a_deck_project_teaches_its_pilot_what_earlier_games_learned(combat_game, database, tmp_path):
-    from fcsim.cli import main
-    from fcsim.workshop.learn import learn
-    from fcsim.workshop.project import DeckProject, deck_argument
-
-    source = tmp_path / "talrand.txt"
-    source.write_text("99 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
-    assert main(["deck", "init", str(source), "--name", "talrand drakes", "--root", str(tmp_path / "decks")]) == 0
-    project = DeckProject(tmp_path / "decks" / "talrand-drakes")
-    assert project.primer() == "" and project.deck_id == "talrand-drakes"
-    assert deck_argument(project.path)[0] == project.list_path and deck_argument(project.path)[1].path == project.path and deck_argument(source) == (source, None)
-
-    game = combat_game[0]["directory"]
-    lesson = {"claim": "Cast Talrand, Sky Summoner as soon as you have four lands; attack from the turn after.", "kind": "commander_timing",
-              "cards": ["Talrand, Sky Summoner"], "evidence": "Round 4: cast on four Islands; rounds 5 and 6: attacked Pir."}
-    invented = {"claim": "Hold Counterspell for Pir's commander.", "kind": "interaction", "cards": ["Counterspell"], "evidence": "Round 3: Counterspell was cast."}
-    teacher = FakeRunner([{"lessons": [lesson, invented]}, {"problems": [{"claim": "Hold Counterspell for Pir's commander.", "record": "No Counterspell is in the list."}]}])
-    teacher.ask_text = None
-
-    class Writes(FakeRunner):
-        def ask(self, system, prompt, *, schema=None, **_):
-            if schema is None:   # the primer is prose, not JSON
-                self.asked.append({"system": system, "prompt": prompt, "schema": None})
-                return Reply(data=None, text="## Gameplan\nCast Talrand on four lands and attack.", cost_usd=0.01, seconds=0.1, model="fake")
-            return super().ask(system, prompt, schema=schema)
-    teacher = Writes(teacher.answers)
-    first = learn(project.path, [game], teacher, database, echo=lambda *_: None)
-    assert (first["added"], first["validated"], first["dropped"]) == (1, 0, 1)                      # the invented lesson never reaches the file
-    kept = project.lessons()
-    assert [(k["id"], k["status"], k["games"], k["stale"]) for k in kept] == [("L001", "tentative", [Path(game).name], False)]
-    assert "Cast Talrand on four lands" in project.primer() and "studied 1 game(s)" in (project.path / "CHANGELOG.md").read_text()
-    assert "[tentative, 1 game(s), commander_timing]" in teacher.asked[-1]["prompt"]
-    studied = teacher.asked[0]["prompt"]   # the learner starts from how the seat was piloted, which nobody has to guess at
-    assert "HOW THIS SEAT WAS PILOTED, MEASURED" in studied and "opening hand kept after 0 mulligan(s):" in studied and "Start from HOW THIS SEAT WAS PILOTED" in teacher.asked[0]["system"]
-
-    # the same games studied again are not a second witness; a different game is, and the lesson becomes validated
-    again = Writes([{"lessons": [lesson]}, {"problems": []}])
-    assert learn(project.path, [game], again, database, echo=lambda *_: None)["validated"] == 0
-    # a count that is off by one does not undo a lesson the record bears out: it is put right, and only what falls is dropped
-    counted = {"claim": "This list has about 98 Islands, so keep any hand.", "kind": "opening_hand", "cards": [], "evidence": "The list in numbers."}
-    fixer = Writes([{"lessons": [counted, invented]}, {"problems": [
-        {"lesson": 1, "claim": "about 98 Islands", "record": "THE LIST has 99 Islands.", "stands": True, "corrected": "This list has 99 Islands, so keep any hand."},
-        {"lesson": 2, "claim": "Hold Counterspell", "record": "No Counterspell is in the list.", "stands": False}]}])
-    fixed = learn(project.path, [game], fixer, database, echo=lambda *_: None)
-    assert (fixed["added"], fixed["dropped"]) == (1, 1) and "lessons, numbered" in fixer.asked[1]["system"]
-    assert [k["claim"] for k in project.lessons() if k["kind"] == "opening_hand"] == ["This list has 99 Islands, so keep any hand."]
-    assert "Put right by the fact check: THE LIST has 99 Islands." in project.lessons()[-1]["evidence"][0]
-    in_evidence = {"claim": "Cast Talrand before the second counter.", "kind": "sequencing", "cards": [], "evidence": "Round 3: it took 9 from three attackers."}
-    checker = Writes([{"lessons": [in_evidence]}, {"problems": [
-        {"lesson": 1, "claim": "took 9 from three attackers", "record": "It took 11.", "stands": True, "corrected": "Round 3: it took 11 from three attackers."}]}])
-    learn(project.path, [game], checker, database, echo=lambda *_: None)
-    assert any(k["claim"] == "Cast Talrand before the second counter." for k in project.lessons())      # the evidence was put right, not the advice
-    assert not any(k["claim"].startswith("Round 3:") for k in project.lessons())
-
-    class Rambles(Writes):   # a primer half again over its guide is asked for once more, with the count; one a third over is kept as it is
-        def ask(self, system, prompt, *, schema=None, **_):
-            if schema is None and "THE PRIMER YOU WROTE" not in prompt:
-                self.asked.append({"system": system, "prompt": prompt, "schema": None})
-                return Reply(data=None, text="## Gameplan\n" + "word " * 1000, cost_usd=0.01, seconds=0.1, model="fake")
-            return super().ask(system, prompt, schema=schema)
-    long = Rambles([{"lessons": [dict(lesson, claim="Hold Talrand until a counterspell is in hand.")]}, {"problems": []}])
-    assert learn(project.path, [game], long, database, echo=lambda *_: None)["primer_words"] < 20 and "It is 1002 words against a guide of 600" in long.asked[-1]["prompt"]
-    assert "Cast Talrand on four lands" in project.primer()
-
-    # learned from another game it comes back in other words: whoever wrote it was shown the record and says which lesson it restates
-    reworded = {"claim": "Get the commander down early, as soon as the fourth land is there.", "kind": "commander_timing", "cards": ["Talrand, Sky Summoner"],
-                "evidence": "another game", "same_as": "L001"}
-    assert "LESSONS ALREADY RECORDED" in again.asked[0]["prompt"] and "- L001 [tentative" in again.asked[0]["prompt"]
-    assert project.record([reworded], games=["another-game"], database=database) == {"added": 0, "validated": 1, "total": 4}
-    assert project.lessons()[0]["status"] == "validated" and project.lessons()[0]["games"] == [Path(game).name, "another-game"]
-
-    # the next game's pilot is told, and the game keeps exactly what it was told
-    budget = Budget(max_calls=60)
-    seats = [ScriptedSeat(budget) for _ in range(3)]
-    others = decks(tmp_path)[1:]
-    report = play_pod([project.path, *others], Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
-    directory = Path(report["directory"])
-    assert (directory / "decks" / "seat-0.primer.md").read_text().startswith("## Gameplan") and not (directory / "decks" / "seat-1.primer.md").exists()
-    config = json.loads((directory / "config.json").read_text())
-    assert config["projects"][0]["deck_id"] == "talrand-drakes" and config["projects"][1] is None and len(config["projects"][0]["guidance_hash"]) == 16
-    # a list revision keeps the identity and its lessons; a lesson about a card no longer in the list is flagged, not taught
-    project.list_path.write_text("99 Island\n\n1 Shorikai, Genesis Engine\n", encoding="utf-8")
-    project.record([], games=[], database=database)
-    assert project.lessons()[0]["stale"] is True
-
-
-def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(database, tmp_path, monkeypatch):
-    from fcsim import cli
-    from fcsim.workshop.project import DeckProject
-
-    source = tmp_path / "talrand.txt"
-    source.write_text("99 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
-    project = DeckProject.init(source, database, root=tmp_path / "decks", name="talrand")
-    drawn, played = [], {}
-    monkeypatch.setattr(cli, "random_commanders", lambda count, seed=None, exclude=(): drawn.append(exclude) or [])
-    monkeypatch.setattr(cli, "play_pod", lambda decks, *a, **k: played.update(decks=decks) or {"directory": str(tmp_path), "stopped": "stubbed"})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: database)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
-    (tmp_path / "report.md").write_text("stub", encoding="utf-8")
-    other = decks(tmp_path)[1]
-    cli.main(["pod", str(project.path), str(other), "--random-opponents", "2", "--seed", "3"])
-    assert drawn == [("Talrand, Sky Summoner", "Pir, Imaginative Rascal")] and played["decks"][0] == str(project.path)   # read from the project's list; the project goes on to the game
 
 
 def test_a_finding_at_a_scripted_resolution_that_is_in_no_library_stops_nothing(database, tmp_path):
@@ -1107,6 +828,43 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
         assert len({t["turn"] for t in seat["turns"]}) == len(seat["turns"])
     played = sum(1 for e in events if e["tool"] == "play_land" and e["n"] not in gone)
     assert sum(1 for turn in measure(directory)["turns"] if turn["land"]) == played <= lands_before + 3   # the scores count each land once
+
+
+def test_a_game_marked_void_from_an_event_is_played_on_only_from_before_the_mark(database, tmp_path):
+    """`fcsim game void` writes void.json in a game's directory: {"from": an event or null, "because", "by", "at"}."""
+    from fcsim.table import Table
+    budget = Budget(max_calls=400)
+
+    def seats():
+        return Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget))
+    report = play_pod(decks(tmp_path), seats(), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    directory = Path(report["directory"])
+    before = (directory / "events.jsonl").read_text()
+    mark = next(json.loads(line)["n"] for line in before.splitlines() if json.loads(line)["turn"] == 4)
+    (directory / "void.json").write_text(json.dumps({"from": mark, "because": "the audit of turn 4 was wrong", "by": "andy", "at": "2026-11-10T12:00:00"}))
+    for rewind_to in (None, mark, mark + 5):
+        with pytest.raises(ValueError, match=f"is marked void from event {mark} .the audit of turn 4 was wrong; marked by andy.*--rewind-to and an event before {mark}"):
+            play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None, rewind_to=rewind_to)
+    assert (directory / "events.jsonl").read_text() == before                     # refused before anything was touched
+    said = []
+    resumed = play_pod([], seats(), database, cycles=1, resume=directory, echo=said.append, rewind_to=mark - 1, rewind_because="the game was void from there")
+    assert resumed["stopped"] is None and f"is marked void from event {mark}" in said[0] and f"taken up again from just after event {mark - 1}" in said[0]
+    config = json.loads((directory / "config.json").read_text())
+    assert config["resumed"][-1]["void"]["from"] == mark and config["resumed"][-1]["rewind_to"] == mark - 1      # the record says which mark the resume went back past
+    # The mark is still in the directory, and the line now played is not the one it marked: the journal shows the marked event
+    # taken back, so the game is taken up again like any other. A stop at the session limit would otherwise have ended it.
+    events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
+    assert mark in Table.undone(events) and len(events) > len(before.splitlines())
+    said.clear()
+    play_pod([], seats(), database, cycles=1, resume=directory, echo=said.append)
+    config = json.loads((directory / "config.json").read_text())
+    assert not any("marked void" in line for line in said) and "void" not in config["resumed"][-1] and len(config["resumed"]) == 2
+    (directory / "void.json").write_text(json.dumps({"from": mark + 2, "because": "marked again", "by": "andy", "at": "2026-11-10T13:00:00"}))
+    with pytest.raises(ValueError, match=f"is marked void from event {mark + 2} .marked again"):       # another mark is another question
+        play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None)
+    (directory / "void.json").write_text(json.dumps({"from": None, "because": "a list was illegal", "by": "andy", "at": "2026-11-10T12:00:00"}))
+    with pytest.raises(ValueError, match="is marked void as a whole .a list was illegal"):
+        play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None, rewind_to=3)
 
 
 def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_audit_gives_it_a_pattern(database, tmp_path):
@@ -1204,48 +962,6 @@ def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_repo
 
 
 
-def test_a_game_stopped_by_the_session_limit_can_wait_for_the_reset_and_take_itself_up_again(combat_game, monkeypatch, capsys, tmp_path):
-    from fcsim import cli
-    directory = combat_game[0]["directory"]
-    begun = cli._rounds_begun(directory)
-    calls, slept = [], []
-    limit = "model error: Claude Code reported an error: You've hit your session limit · resets 3:30pm (America/New_York)"
-
-    def fake_play(decks, *_, cycles, resume, rewind_to, **__):
-        calls.append({"decks": list(decks), "cycles": cycles, "resume": resume, "rewind_to": rewind_to})
-        return {"directory": directory, "stopped": limit if len(calls) == 1 else None, "seats": ["Talrand", "Pir", "Thrasios"]}
-    monkeypatch.setattr(cli, "play_pod", fake_play)
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
-    monkeypatch.setattr(cli.time, "sleep", slept.append)
-    assert cli.main(["pod", "a.txt", "b.txt", "c.txt", "--cycles", "10", "--wait-for-limit"]) == 0
-    assert [c["resume"] for c in calls] == [None, directory] and calls[0]["cycles"] == 10 and calls[1]["cycles"] == 10 - (begun - 1)   # to the same round
-    assert calls[1]["decks"] == ["Talrand", "Pir", "Thrasios"] and len(slept) == 1 and 120 <= slept[0] <= 24 * 3600 + 120
-    assert "waiting" in capsys.readouterr().out
-    calls.clear()
-    assert cli.main(["pod", "a.txt", "b.txt", "c.txt", "--cycles", "10"]) == 1 and len(calls) == 1      # not asked to wait: it stops, as before
-
-
-def test_how_each_seat_was_piloted_is_measured_from_the_journal(combat_game):
-    """A deck that loses has not shown it is weak. What its pilot kept, left unused and held back is in the journal."""
-    from fcsim.play.pilotlog import pilot_record, render_pilot
-    record = pilot_record(combat_game[0]["directory"])
-    talrand, pir, thrasios = record["seats"]
-    assert [s["name"] for s in record["seats"]] == ["Talrand", "Pir", "Thrasios"]
-    assert talrand["kept"]["mulligans"] == 0 and len(talrand["kept"]["cards"]) == 7 and talrand["kept"]["lands"] == sum(1 for c in talrand["kept"]["cards"] if c in ("Island", "Forest"))
-    cast = [name for turn in talrand["turns"] for name in turn["cast"]]
-    assert "Talrand, Sky Summoner" in cast and sum(t["attacked_with"] for t in talrand["turns"]) >= 1          # it cast its commander and attacked with it
-    assert all(t["played_land"] == (not t.get("skipped_land", False)) for t in talrand["turns"][:2]) and talrand["turns"][0]["lands"] == 0
-    quiet = thrasios["totals"]                                                                                # the seat that only plays lands
-    assert quiet["turns_with_attackers_and_no_attack"] == 0 and sum(t["attacked_with"] for t in thrasios["turns"]) == 0
-    assert all("untapped_sources" in t for t in pir["turns"][:-1])                                            # every finished turn says what it left untapped
-    swung = [t for t in talrand["turns"] if t["attacked_with"]]                                               # and what attacking cost: who stayed home, what came back
-    assert swung and all(t["creatures_left_untapped"] == 0 and t["life_lost_before_next_turn"] >= 0 for t in swung if "creatures_left_untapped" in t)
-    assert talrand["totals"]["turns_ended_with_creatures_but_none_untapped"] >= 1
-    told = render_pilot(record, 0)
-    assert "opening hand kept after 0 mulligan(s):" in told and "could attack with" in told and "in all:" in told
-
-
 def test_the_mulligan_question_counts_the_hand_for_the_pilot(database, tmp_path):
     budget = Budget(max_calls=60)
     seats = [ScriptedSeat(budget) for _ in range(3)]
@@ -1255,43 +971,6 @@ def test_the_mulligan_question_counts_the_hand_for_the_pilot(database, tmp_path)
     lands = sum(1 for line in hand.splitlines() if line.startswith("- [") and ("] Island" in line or "] Forest" in line))
     assert f"Counted for you: {lands} land(s)" in asked and "the free mulligan is there to be used" in asked
     assert "Your commander costs {2}{U}{U}. This hand's mana makes U. In the whole list of 100, sources of each: U 99" in asked   # colours nobody can count at the table
-
-
-def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_played_can_be_taught(database, tmp_path, monkeypatch, capsys):
-    """The opponents' pilots met their decks as strangers every game, and a playtest is only as good as the table it is played at."""
-    from fcsim import cli
-    monkeypatch.chdir(tmp_path)
-    mine = decks(tmp_path)[0]
-    fetched, played, taught = [], [], []
-    monkeypatch.setattr(cli, "random_commanders", lambda count, seed=None, exclude=(): [{"name": "Pir, Imaginative Rascal", "slug": "pir-imaginative-rascal"}])
-    monkeypatch.setattr(cli, "average_deck", lambda name, page_slug=None: fetched.append(name) or "99 Forest\n\n1 Pir, Imaginative Rascal\n")
-    monkeypatch.setattr(cli, "play_pod", lambda given, *a, **k: played.append(list(given)) or {"directory": str(tmp_path), "stopped": "stubbed", "seats": []})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: database)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
-    (tmp_path / "report.md").write_text("stub", encoding="utf-8")
-    for _ in range(2):
-        cli.main(["pod", str(mine), "--random-opponents", "1", "--seed", "3"])
-    project = tmp_path / "decks" / "pir-imaginative-rascal"
-    assert (project / "current.txt").is_file() and (project / "primer.md").is_file() and fetched == ["Pir, Imaginative Rascal"]   # drawn again, it plays what it has
-    assert [given[1] for given in played] == [str(Path("decks") / "pir-imaginative-rascal")] * 2
-    games = []
-    for index, sat in enumerate(([{"deck_id": "pir-imaginative-rascal"}, None], [None, {"deck_id": "pir-imaginative-rascal"}, {"deck_id": "nobody-kept-this"}])):
-        games.append(tmp_path / f"game-{index}")
-        games[-1].mkdir()
-        (games[-1] / "config.json").write_text(json.dumps({"projects": sat}), encoding="utf-8")
-    monkeypatch.setattr(cli, "learn_lessons", lambda project, game_dirs, runner, db, **_: taught.append((project, list(game_dirs))) or {"added": 1})
-    monkeypatch.setattr(cli, "make_runner", lambda *a, **k: None)
-    assert cli.main(["deck", "learn", "all", *map(str, games)]) == 0
-    assert taught == [(str(Path("decks") / "pir-imaginative-rascal"), [str(g) for g in games])]      # from the games it sat in; a project that is gone teaches nobody
-    from fcsim.workshop import learn as learning
-    rewrites = []
-    monkeypatch.setattr(learning, "rewrite_generic", lambda guide, runner, **kw: rewrites.append(kw.get("why")))
-    monkeypatch.setattr(cli, "learn_lessons", lambda project, game_dirs, runner, db, **kw: taught.append(kw) or {"added": 1, "general_added": 1})
-    (tmp_path / "decks" / "zuko").mkdir(parents=True)
-    (tmp_path / "decks" / "zuko" / "deck.toml").write_text('id = "zuko"\n', encoding="utf-8")
-    (games[0] / "config.json").write_text(json.dumps({"projects": [{"deck_id": "pir-imaginative-rascal"}, {"deck_id": "zuko"}]}), encoding="utf-8")
-    assert cli.main(["deck", "learn", "all", *map(str, games)]) == 0
-    assert taught[-1] == {"rewrite_guide": False} and len(rewrites) == 1 and "for 2 deck(s)" in rewrites[0]      # once, after every deck
 
 
 def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(database, tmp_path):
@@ -1323,11 +1002,14 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
                 "test set-up: a Counterspell and two Islands for Pir")
     assert next(o for o in table.game.objects.values() if o.name == "Counterspell" and o.zone == "hand").owner == 1
     runner.step(0, "add_trigger", {"text": "Something that wins the game if it resolves."})
-    assert pod.questions.instants(1) == ["Counterspell"] and pod.questions.instants(2) == []
+    assert not pod.questions.could(1) and not pod.questions.could(2)               # a Counterspell counters a spell, and that is an ability
+    runner.step(0, "cast", {"card": "@Talrand, Sky Summoner", "payment": {"note": "paid for by this test"}, "because": "this test has it cast above the trigger"})
+    assert pod.questions.could(1).cast == ["Counterspell"] and not pod.questions.could(2)
+    assert pod.scheduler.worth_asking([1, 2]) == [1] and pod.sitting.report["spared"] == {"nothing it could do": 1}
     answers = pod.questions.triage([1, 2])
     assert answers == {1: False, 2: False}
     asked_full = [p for p in full[1].prompts if "is on top of the stack" in p]
-    assert asked_full and "You could cast now: Counterspell. It is Talrand's turn" in asked_full[0] and not quick[1].prompts
+    assert asked_full and "You could cast now: Counterspell. It is Talrand's turn" in asked_full[0] and "they have cast 1 spell(s)" in asked_full[0] and not quick[1].prompts
     assert quick[2].prompts and not full[2].prompts and "You could cast now" not in quick[2].prompts[0]
     assert pod.sitting.report["triage"][0]["holding"] == ["Counterspell"] and "holding" not in pod.sitting.report["triage"][1]
     assert not pod.scheduler.big_turn(1)                                                     # one spell is no big turn
@@ -1368,49 +1050,6 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
                       out_root=tmp_path / "games", echo=lambda *_: None, generic_guide=guide)
     game = Path(report["directory"])
     assert (game / "decks" / "generic.primer.md").read_text() == "## Opening hand\nUse the free mulligan." and json.loads((game / "config.json").read_text())["generic_hash"]
-
-
-def test_a_general_lesson_goes_to_the_guide_every_pilot_reads_and_another_deck_can_bear_it_out(combat_game, database, tmp_path):
-    from fcsim.workshop.learn import learn
-    from fcsim.workshop.project import DeckProject, GenericGuide
-
-    game = combat_game[0]["directory"]
-    projects = []
-    for name, (land, commander) in {"talrand": ("Island", "Talrand, Sky Summoner"), "pir": ("Forest", "Pir, Imaginative Rascal")}.items():
-        source = tmp_path / f"{name}.txt"
-        source.write_text(f"99 {land}\n\n1 {commander}\n", encoding="utf-8")
-        projects.append(DeckProject.init(source, database, root=tmp_path / "decks", name=name))
-    guide = GenericGuide(tmp_path / "decks")
-    guide.path.mkdir(parents=True)
-    (guide.path / "primer.md").write_text("## Attacking\nAttack the leader.\n", encoding="utf-8")
-
-    class Teacher(FakeRunner):
-        def ask(self, system, prompt, *, schema=None, **_):
-            self.budget.begin()
-            self.asked.append({"system": system, "prompt": prompt, "schema": schema})
-            if schema is None:   # a primer or the guide: prose
-                text = "## Keeping blockers\nCount the crack-back before an all-in attack." if "whatever deck it plays" in system else "## Gameplan\nDrakes."
-                return Reply(data=None, text=text, cost_usd=0.01, seconds=0.1, model="fake")
-            return super().ask(system, prompt, schema=schema)
-
-    crack = {"claim": "Before attacking with everything, count what the others can swing back with.", "kind": "combat", "cards": [],
-             "evidence": "Round 5: attacked with all, lost 20 before the next turn.", "general": True}
-    own = {"claim": "Cast Talrand on four lands.", "kind": "commander_timing", "cards": ["Talrand, Sky Summoner"], "evidence": "Round 4.", "general": False}
-    first = Teacher([{"piloting": [], "lessons": [crack, own]}, {"problems": []}])
-    result = learn(projects[0].path, [game], first, database, echo=lambda *_: None)
-    assert (result["added"], result["general_added"]) == (1, 1)
-    assert [k["claim"] for k in projects[0].lessons()] == ["Cast Talrand on four lands."]                     # the deck keeps its own
-    assert [(k["id"], k["status"], k["decks"]) for k in guide.lessons()] == [("G001", "tentative", ["talrand"])]
-    assert guide.primer() == "## Keeping blockers\nCount the crack-back before an all-in attack." and "rewritten from talrand" in (guide.path / "CHANGELOG.md").read_text()
-    assert "THE GENERAL GUIDE AS IT STANDS\n## Attacking\nAttack the leader." in first.asked[0]["prompt"]
-
-    again = {**crack, "claim": "Keep a blocker home when the table can swing back.", "same_as": "G001"}
-    second = Teacher([{"piloting": [], "lessons": [again]}, {"problems": []}])
-    result = learn(projects[1].path, [game], second, database, echo=lambda *_: None)
-    assert "GENERAL LESSONS ALREADY RECORDED\n- G001 [tentative, from 1 game(s) of 1 deck(s)" in second.asked[0]["prompt"]
-    assert result["general_validated"] == 0                                                                  # the same game is not a second witness
-    GenericGuide(tmp_path / "decks").record([again], games=["another-game"], deck_id="pir")
-    assert [(k["status"], k["decks"]) for k in guide.lessons()] == [("validated", ["talrand", "pir"])]         # another game, from another deck
 
 
 def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(combat_game):
@@ -1554,24 +1193,3 @@ def test_a_resumed_game_is_replayed_with_the_cards_as_it_pinned_them(database, t
     assert again["stopped"] is None and again["journal"] == "replays to the same game" and asked == []     # every name was in the game's own cards.json
     lookup = GameDirectory.open(report["directory"]).card_lookup(lambda name: {"types": ["Made up"]})
     assert "Land" in lookup("Island")["types"] and lookup("A card the game never pinned") == {"types": ["Made up"]}
-
-
-def test_nothing_keeps_the_machine_awake_unless_its_owner_asks(monkeypatch, tmp_path, capsys):
-    from fcsim import cli
-    spawned = []
-    monkeypatch.setattr(cli.subprocess, "Popen", lambda command, **_: spawned.append(command))
-    monkeypatch.setattr(cli.sys, "platform", "darwin")
-    monkeypatch.setattr(cli.shutil, "which", lambda name: f"/usr/bin/{name}")
-    monkeypatch.setattr(cli, "play_pod", lambda *a, **k: {"directory": str(tmp_path), "stopped": "stubbed"})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
-    monkeypatch.delenv("FCSIM_STAY_AWAKE", raising=False)
-    (tmp_path / "report.md").write_text("stub", encoding="utf-8")
-    cli.main(["pod", "a.txt", "b.txt"])
-    assert spawned == [] and "The machine may go to sleep while this runs" in capsys.readouterr().err and "--stay-awake" in cli.main.__globals__["_stay_awake"].__doc__
-    cli.main(["rubric", str(tmp_path)])                                # a command that asks no model says nothing about sleep
-    assert "sleep" not in capsys.readouterr().err
-    cli.main(["pod", "a.txt", "b.txt", "--stay-awake"])
-    assert [command[:2] for command in spawned] == [["caffeinate", "-i"]] and "may go to sleep" not in capsys.readouterr().err
-    monkeypatch.setenv("FCSIM_STAY_AWAKE", "1")
-    cli.main(["pod", "a.txt", "b.txt"])
-    assert len(spawned) == 2

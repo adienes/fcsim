@@ -23,6 +23,8 @@ A scenario's `expect` is a list of checks that must all hold. Each check is one 
     {"survived": true}                                the pilot is still in it
     {"zone": {"card": NAME, "is": ZONE}}              where that card ended: battlefield, graveyard, exile, hand, command, library
     {"count": {"card": NAME, "zone": ZONE, "is": N}}  how many cards or tokens of that name ended there
+    {"tokens_made": {"token": NAME, "is": N}}         how many tokens of that name were made while the scenario was played,
+                                                      wherever they are now: a token that left the battlefield is nowhere
     {"life": {"seat": NAME, "is": N}}                 that player's life total as the scenario ended
     {"counters": {"card": NAME | "seat": NAME, "kind": KIND, "is": N}}
                                                       the counters of that kind on the cards of that name, wherever they
@@ -47,6 +49,8 @@ class Observer:
     def __init__(self, table: Table, pilot: int):
         self.table, self.pilot, self.facts, self.start = table, pilot, [], len(table.events)
         self.unspent: int | None = None
+        self.tokens = {obj.uid for obj in table.game.objects.values() if obj.token is not None}   # those the position began with
+        self.made: dict[str, int] = {}
 
     def _name(self, obj_id) -> str | None:
         game = self.table.game
@@ -70,6 +74,9 @@ class Observer:
 
     def see(self, event: dict) -> None:
         game, seat, tool, args = self.table.game, event["seat"], event["tool"], event["args"]
+        for obj in [obj for obj in game.objects.values() if obj.token is not None and obj.uid not in self.tokens]:
+            self.tokens.add(obj.uid)   # made by whoever acted, or by the table as a script resolved: counted as it appears
+            self.made[obj.name] = self.made.get(obj.name, 0) + 1
         if seat is None:
             return
         fact = {"seat": seat, "tool": tool, "turn": event["turn"], "step": event["step"]}
@@ -106,7 +113,7 @@ class Observer:
                 # Every card and token that carries a counter, with who controls it if it is in play.
                 "counters": [{"card": obj.name, "controller": game.seats[obj.controller].name if obj.zone == "battlefield" else None, **obj.counters}
                              for obj in game.objects.values() if obj.counters],
-                "where": where, "unspent": self.unspent, "tool_calls": tool_calls, "errors": errors}
+                "where": where, "made": dict(self.made), "unspent": self.unspent, "tool_calls": tool_calls, "errors": errors}
 
 
 def _seat(outcome: dict, seat) -> str | None:
@@ -223,6 +230,12 @@ def _count(outcome: dict, spec: dict) -> str | None:
     return None if found == wanted["is"] else f"{found} {wanted['card']} in {wanted['zone']}, not {wanted['is']}"
 
 
+def _tokens_made(outcome: dict, spec: dict) -> str | None:
+    wanted = spec["tokens_made"]
+    found = outcome["made"].get(wanted["token"], 0)
+    return None if found == wanted["is"] else f"{found} {wanted['token']} token(s) were made, not {wanted['is']}"
+
+
 def _life(outcome: dict, spec: dict) -> str | None:
     name = _seat(outcome, spec["life"]["seat"])
     return None if outcome["life"].get(name) == spec["life"]["is"] else f"{name} is at {outcome['life'].get(name)} life, not {spec['life']['is']}"
@@ -268,7 +281,7 @@ def _any(outcome: dict, spec: dict) -> str | None:
 CHECKS = {"cast": (("target",), _cast), "not_cast": ((), _not_cast), "played_land": ((), _played_land), "attacked": ((), _attacked),
           "attackers_max": (("seat",), _attackers_max), "blocked": ((), _blocked), "blocks_max": ((), _blocks_max), "kept": ((), _kept),
           "responded": ((), _responded), "opponent_eliminated": ((), _opponent_eliminated), "survived": ((), _survived), "zone": ((), _zone),
-          "count": ((), _count), "life": ((), _life), "counters": ((), _counters), "hand": ((), _hand),
+          "count": ((), _count), "tokens_made": ((), _tokens_made), "life": ((), _life), "counters": ((), _counters), "hand": ((), _hand),
           "mana_unspent_max": ((), _mana_unspent_max), "tool_calls_max": ((), _tool_calls_max), "errors_max": ((), _errors_max), "any": ((), _any)}
 
 

@@ -15,6 +15,7 @@ from ..cards import CardDatabase
 from ..rules import RulesReference
 from ..table import Table
 from . import briefing as brief
+from . import manual, moments
 from .gamedir import GameDirectory
 
 
@@ -42,7 +43,7 @@ class Sitting:
         self.context = self.context or f"A {self.count}-player Commander game. Seats, in turn order: " \
             + ", ".join(f"{name} (seat {i})" for i, name in enumerate(self.names)) + "."
         self.systems = [None if seat in self.passive else
-                        brief.system_prompt(seat, self.names, self.decks, self.primers, self.generic, self.database, told=self.told)
+                        manual.system_prompt(seat, self.names, self.decks, self.primers, self.generic, self.database, told=self.told)
                         for seat in range(self.count)]
         # Each seat's place in the log, so a wake can say what happened since its last one. After a
         # resume the players start from their notes and the board, not from the whole history again.
@@ -50,13 +51,14 @@ class Sitting:
         before = self.earlier or {}
         self.report: dict = {"directory": str(self.directory.path), "seed": self.seed, "seats": self.names, "stopped": None,
                              **{key: list(before.get(key, [])) for key in ("rulings", "talk", "triage", "refreshes", "wakes", "audits")},
+                             "spared": dict(before.get("spared", {})),  # questions not asked, by the reason (`Questions.spared`)
                              "earlier_usage": [*before.get("earlier_usage", []), *([before["usage"]] if before.get("usage") else [])]}
 
     def holds_pen(self, seat: int) -> bool:
         return not self.table.awaiting_audit and seat in self.table.game.control.seats
 
     def when(self) -> str:
-        return brief.when(self.table, self.names)
+        return moments.when(self.table, self.names)
 
     def hand_facts(self, seat: int) -> str:
         return brief.hand_facts(self.table, self.database, self.decks[seat], seat)

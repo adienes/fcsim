@@ -169,7 +169,8 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
     outcome = {"pilot": 0, "names": ["Ann", "Bob"], "status": {"Ann": "alive", "Bob": "eliminated"}, "life": {"Ann": 12, "Bob": -1},
                "hand": {"Ann": 7, "Bob": 2}, "counters": [{"card": "Grizzly Bears", "controller": "Ann", "+1/+1": 2}, {"card": "Glory Seeker", "controller": "Ann", "+1/+1": 1},
                                                           {"card": "Profane Tutor", "controller": None, "time": 1}],
-               "where": {"Craw Wurm": ["graveyard"], "Zombie": ["battlefield", "battlefield"]}, "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
+               "where": {"Craw Wurm": ["graveyard"], "Zombie": ["battlefield", "battlefield"]}, "made": {"Zombie": 2, "Elemental": 1},
+               "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
                    {"seat": 0, "tool": "play_land", "turn": 3, "step": "main1", "card": "Forest"},
                    {"seat": 0, "tool": "cast", "turn": 3, "step": "main1", "card": "Swords to Plowshares", "responding": False,
                     "targets": [{"name": "Craw Wurm", "controller": "Bob"}]},
@@ -186,6 +187,7 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"counters": {"card": "Grizzly Bears", "kind": "+1/+1", "is": 2}}, {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 3}},
              {"counters": {"card": "Profane Tutor", "kind": "time", "is": 1}}, {"counters": {"card": "Craw Wurm", "kind": "+1/+1", "is": 0}},
              {"count": {"card": "Zombie", "zone": "battlefield", "is": 2}}, {"count": {"card": "Orc Army", "zone": "battlefield", "is": 0}},
+             {"tokens_made": {"token": "Elemental", "is": 1}}, {"tokens_made": {"token": "Treasure", "is": 0}},   # made, though it is nowhere now
              {"opponent_eliminated": 1}, {"attacked": {"seat": 1, "min_power": 6}}, {"attackers_max": 0, "seat": 0}]   # a seat by its number
     fails = [{"cast": "Counterspell"}, {"cast": "Swords to Plowshares", "target": "Hill Giant"}, {"cast": "Swords to Plowshares", "target": {"seat": "Bob"}},
              {"not_cast": "Swords to Plowshares"}, {"played_land": False}, {"played_land": "Plains"}, {"attacked": {"seat": "Bob", "min_power": 7}},
@@ -195,7 +197,7 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"tool_calls_max": 4}, {"errors_max": 0}, {"any": [[{"kept": True}], [{"blocks_max": 0}]]},
              {"life": {"seat": "Ann", "is": 14}}, {"hand": {"seat": "Ann", "max": 6}}, {"hand": {"seat": "Ann", "is": 8}},
              {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 2}}, {"counters": {"card": "Profane Tutor", "kind": "time", "is": 2}},
-             {"count": {"card": "Zombie", "zone": "battlefield", "is": 1}}]
+             {"count": {"card": "Zombie", "zone": "battlefield", "is": 1}}, {"tokens_made": {"token": "Zombie", "is": 1}}]
     assert {key for check in holds + fails for key in check if key in CHECKS} == set(CHECKS)    # every check of the vocabulary, both ways
     assert failed(outcome, holds) == []
     assert len(failed(outcome, fails)) == len(fails) and "Swords to Plowshares was cast at Craw Wurm, not at Hill Giant" in failed(outcome, fails)[1]
@@ -259,13 +261,18 @@ def test_a_pilot_asked_through_fakerunner_is_scored_from_the_table(database):
     result = run_scenario(scenario, passes, database)
     assert result["passed"] and "Bob's Arcane Signet is on top of the stack and you have priority" in passes.asked[0]["prompt"]
     assert "You could cast now: Counterspell" in passes.asked[0]["prompt"] and "\nYou are Ann (seat 0), one of 3 players." in passes.asked[0]["system"]
-    # The quick questions go to the runner a game would put them to, when one is given: here the window before blocks.
+    # The quick questions go to the runner a game would put them to, when one is given: here the window before blocks,
+    # which is put to a seat that holds Swords to Plowshares with white open.
+    quick = FakeRunner([{"act": False, "why": "nothing to do"}], Budget(max_calls=5, max_cost_usd=None))
+    result = run_scenario(BY_ID["answer-the-lethal-attacker"], FakeRunner([{}], Budget(max_calls=5, max_cost_usd=None)), database, quick=quick)
+    assert "Attackers have been declared: Blightsteel Colossus at Ann" in quick.asked[0]["prompt"] and not result["passed"] and result["questions"] == 1
+    assert result["said"] == ["nothing to do"]                                  # its own words, for whoever reads why a run went as it did
+    # A seat with nothing it could cast or activate is not asked whether it acts: it is woken for its blocks, and that is all.
     quick = FakeRunner([{"act": False, "why": "nothing to do"}], Budget(max_calls=5, max_cost_usd=None))
     main_runner = FakeRunner([{}], Budget(max_calls=5, max_cost_usd=None))   # a session with tools, in which it does nothing
     result = run_scenario(BY_ID["no-chump-at-forty"], main_runner, database, quick=quick)
-    assert "Attackers have been declared: Walking Corpse at Ann" in quick.asked[0]["prompt"] and "declare blockers" in main_runner.asked[0]["prompt"]
-    assert result["passed"] and result["forced"] == ["the driver chose `declare_blockers` by default"] and result["questions"] == 2
-    assert result["said"] == ["nothing to do"]                                  # its own words, for whoever reads why a run went as it did
+    assert not quick.asked and "declare blockers" in main_runner.asked[0]["prompt"]
+    assert result["passed"] and result["forced"] == ["the driver chose `declare_blockers` by default"] and result["questions"] == 1 and result["said"] == []
 
 
 def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path, capsys, monkeypatch):
@@ -287,7 +294,8 @@ def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path,
     assert main(["pilot-suite", "show", "lethal-plain", "--guide", "missing.md"]) == 2
     capsys.readouterr()
     made = []
-    monkeypatch.setattr("fcsim.cli.make_runner", lambda *a, **options: made.append(options) or Opener(options["budget"]))
+    from test_hooks import wherever_bound
+    wherever_bound(monkeypatch, "make_runner", lambda *a, **options: made.append(options) or Opener(options["budget"]))
     out = tmp_path / "report.json"
     assert main(["pilot-suite", "run", "--tier", "opening", "--only", "opening-no-land", "opening-all-lands", "--repeat", "2", "--effort", "high",
                  "--out", str(out), "--keep", str(tmp_path / "kept")]) == 0

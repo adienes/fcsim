@@ -32,6 +32,24 @@ def database(tmp_path_factory):
     return CardDatabase(path)
 
 
+def wherever_bound(monkeypatch, name: str, replacement) -> None:
+    """Replace a function of the library by its name in every module of the library that has it: where it is defined
+    and wherever it was imported by name. A test that patched `fcsim.cli.make_runner` held the command line to one module."""
+    import sys
+    for module in [found for key, found in list(sys.modules.items()) if key.split(".")[0] == "fcsim" and found is not None and name in vars(found)]:
+        monkeypatch.setattr(module, name, replacement)
+
+
+@pytest.fixture
+def anyone_could_act(monkeypatch):
+    """Every seat has something it could do at instant speed, as far as the driver can tell: for the tests of what is asked
+    and when, whose players hold lands and a commander. A seat the table shows nothing it could do is not asked at all
+    (tests/test_questions.py), and these tests are about the asking."""
+    import fcsim.play.questions as asking
+    from fcsim.play.options import Options
+    monkeypatch.setattr(asking, "options", lambda table, database, seat: Options(unsure=["whatever this test supposes"]))
+
+
 def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains: int = 1) -> Pod:
     """A driver over a fresh three-player table, hands kept, in the first player's first main phase; no model is asked anything."""
     lists = []
