@@ -50,6 +50,23 @@ def at_main(mechanics: int | None = None, **more) -> tuple[Table, ScriptedRunner
     return table, runner
 
 
+def test_a_journal_is_read_one_standing_event_at_a_time_with_the_table_before_and_after():
+    table, runner = at_main()
+    runner.step(0, "act", {"because": "kept", "mutations": [{"op": "life", "seat": 1, "delta": -1}]})
+    kept = len(table.events) - 1
+    runner.step(0, "act", {"because": "taken back", "mutations": [{"op": "life", "seat": 1, "delta": -10}]})
+    table.rewind(kept, "that was a mistake")
+    runner.step(0, "act", {"because": "after the rewind", "mutations": [{"op": "life", "seat": 1, "delta": -2}]})
+    seen = [(m.event["tool"], m.event["n"], m.table.game.seats[1].life, m.after().game.seats[1].life)
+            for m in Table.moments(table.config, table.events)]
+    assert [n for _, n, _, _ in seen] == [e["n"] for e in Table.standing(table.events)][1:]      # all but the setup, and never the abandoned line
+    assert seen[-3:] == [("act", kept, 40, 39), ("rewind", kept + 2, 39, 39), ("act", kept + 3, 39, 37)]   # a rewind is seen from where it went back to
+    befores = []
+    rebuilt = Table.replay(table.config, table.events, before=lambda t, e: befores.append((e["n"], t.game.seats[1].life)))
+    assert befores == [(n, before) for _, n, before, _ in seen] and rebuilt.game.to_dict() == table.game.to_dict()
+    assert not rebuilt._replaying and all(life != 29 for _, life in befores)
+
+
 def test_one_table_of_mutations_checks_arguments_suggests_names_and_writes_the_manual():
     from fcsim.table import ops
     table, _ = at_main()

@@ -3,6 +3,6 @@
 from . import rules
 from .model import STEPS, Game, TableError
 from .script import ScriptedRunner
-from .table import Table
+from .table import Moment, Table
 
-__all__ = ["STEPS", "Game", "ScriptedRunner", "Table", "TableError", "rules"]
+__all__ = ["STEPS", "Game", "Moment", "ScriptedRunner", "Table", "TableError", "rules"]

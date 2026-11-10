@@ -10,7 +10,7 @@ from __future__ import annotations
 import copy
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 from . import ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
@@ -1042,12 +1042,12 @@ class Table:
         self._kill_wakes()
         return result
 
-    def rewind(self, to_event: int, because: str, *, _recorded: list | None = None) -> dict:
+    def rewind(self, to_event: int, because: str, *, _recorded: list | None = None, _past: Table | None = None) -> dict:
         """Return to the state just after event `to_event`, then reshuffle the part of every
         library nobody knows, since rewound players may have seen cards they would draw again."""
         if not 0 <= to_event < len(self.events):
             raise TableError("bad_event", "There is no such event to rewind to.")
-        past = Table.replay(self.config, self.events[: to_event + 1], card_lookup=self.card_lookup)
+        past = _past or Table.replay(self.config, self.events[: to_event + 1], card_lookup=self.card_lookup)
 
         def run(game: Game):
             restored = copy.deepcopy(past.game)
@@ -1071,28 +1071,83 @@ class Table:
                 gone.update(range(event["args"]["to"] + 1, index))
         return gone
 
+    @classmethod
+    def standing(cls, events: list[dict]) -> list[dict]:
+        """The events of a journal that stand: all but the lines a later rewind took back. A rewind itself stands."""
+        gone = cls.undone(events)
+        return [event for event in events if event["n"] not in gone]
+
     def _kill_wakes(self) -> None:
         for wake in self._wakes.values():
             wake["alive"] = False
 
     @classmethod
-    def replay(cls, config: dict, events: list[dict], *, card_lookup=None, before=None) -> Table:
-        """Rebuild a table from its configuration and event log. `before(table, event)` is called
-        ahead of each event, for a reader that needs the table as it stood when the event happened."""
+    def moments(cls, config: dict, events: list[dict], *, card_lookup=None) -> Iterator[Moment]:
+        """Replay a journal one event that stands at a time: the one way to read what happened in a game together
+        with the state it happened in.
+
+            for moment in Table.moments(config, events, card_lookup=lookup):
+                before = moment.table.game.seats[0].life      # the table as it stood when the event happened
+                after = moment.after().game.seats[0].life     # the same game, with the event applied
+
+        Events a later rewind took back are replayed, since the journal must be, and never shown. A rewind is shown
+        with the table it went back to as its `table`, not the abandoned line it left: before a rewind the replayed
+        table still holds the life totals, hands and battlefield of plays that were taken back, and a reader that
+        looked there counted them. The setup event is not shown: there is no table before it."""
+        for stands, moment in cls._history(cls._begun(config, events, card_lookup), events):
+            if stands:
+                yield moment
+            moment.after()
+
+    @classmethod
+    def _begun(cls, config: dict, events: list[dict], card_lookup) -> Table:
         if not events or events[0]["tool"] != "setup":
             raise TableError("bad_log", "An event log starts with the setup event.")
         table = cls(config["seats"], seed=config["seed"], first=config["first"], gated=config.get("gated", False),
                     card_lookup=card_lookup, mechanics=config.get("mechanics", 0), _setup_random=events[0]["random"])
         table._replaying = True
-        gone = cls.undone(events) if before is not None else set()
-        for event in events[1:]:
-            if before is not None and event["n"] not in gone:  # a reader is not shown what was later taken back
-                before(table, event)
-            if event["tool"] == "patch":
-                table.patch(event["args"]["mutations"], event["args"]["because"], _recorded=event["random"])
-            elif event["tool"] == "rewind":
-                table.rewind(event["args"]["to"], event["args"]["because"], _recorded=event["random"])
-            else:
-                table._execute(event["seat"], event["tool"], event["args"], event["random"])
-        table._replaying = False
         return table
+
+    @classmethod
+    def _history(cls, table: Table, events: list[dict]) -> Iterator[tuple[bool, Moment]]:
+        """Every event after the setup with whether it stands, the caller applying each (`Moment.after`) before asking for the next."""
+        gone = cls.undone(events)
+        for event in events[1:]:
+            past = cls.replay(table.config, events[: event["args"]["to"] + 1], card_lookup=table.card_lookup) if event["tool"] == "rewind" else None
+            yield event["n"] not in gone, Moment(event, past or table, table, past)
+        table._replaying = False
+
+    def _replay_one(self, event: dict, past: Table | None) -> None:
+        if event["tool"] == "patch":
+            self.patch(event["args"]["mutations"], event["args"]["because"], _recorded=event["random"])
+        elif event["tool"] == "rewind":
+            self.rewind(event["args"]["to"], event["args"]["because"], _recorded=event["random"], _past=past)
+        else:
+            self._execute(event["seat"], event["tool"], event["args"], event["random"])
+
+    @classmethod
+    def replay(cls, config: dict, events: list[dict], *, card_lookup=None, before=None) -> Table:
+        """Rebuild a table from its configuration and event log. `before(table, event)` is called ahead of each
+        event that stands, with the table as `moments` gives it; a reader is better served by `moments` itself."""
+        table = cls._begun(config, events, card_lookup)
+        for stands, moment in cls._history(table, events):
+            if stands and before is not None:
+                before(moment.table, moment.event)
+            moment.after()
+        return table
+
+
+class Moment:
+    """One event of a journal and the table around it (see `Table.moments`). `table` is the table as it stood when
+    the event happened; `after()` applies the event and returns the table as it stood then. Both are the replay's own
+    table, not copies: read what you need from `table` before you call `after`."""
+
+    def __init__(self, event: dict, table: Table, replayed: Table, past: Table | None):
+        self.event, self.table, self._replayed, self._past, self._applied = event, table, replayed, past, False
+
+    def after(self) -> Table:
+        if not self._applied:
+            self._applied = True
+            self._replayed._replay_one(self.event, self._past)
+            self.table = self._replayed
+        return self._replayed
