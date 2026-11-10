@@ -17,6 +17,7 @@ from ..audit.auditor import card_reference
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
 from ..tools import scripting
+from . import memory
 
 SYSTEM = """\
 You are a player in a game of Magic: The Gathering (Commander) at a virtual table, played through tools. \
@@ -369,7 +370,9 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                       *(["", "CARDS NEW SINCE YOUR BRIEFING", cards] if again and cards else []),
                       *([] if again else ["", "CARDS IN PLAY (the battlefield, the stack, the command zones, and what can still be played from a "
                                           "graveyard or from exile; the other cards there are named under THE TABLE, and lookup_card has their text)",
-                                          cards or "(none)", "", "YOUR NOTES", table.notes[seat] or "(none yet)"])])
+                                          cards or "(none)", "", "WHAT EACH OPPONENT HAS DONE THIS GAME (the table's record of what everyone saw, "
+                                          "and of what you alone were shown)", *memory.opponents(table, seat),
+                                          "", "YOUR NOTES", table.notes[seat] or "(none yet)"])])
 
 
 # Calls that answer a waiting trigger or change nothing: what set the waiting triggers off is the last event before them.
