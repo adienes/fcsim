@@ -208,14 +208,15 @@ def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str
 
 def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, spell: Obj | None = None,
         lookup: Lookup | None, replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None,
-        at_once: bool = False) -> Paid:
+        at_once: bool = False, paid_for: dict) -> Paid:
     """Make the payment of a cast or an activation, `args["payment"]`, for `cost` (None where the table does not know
     it; `shown` is how the cost is written, for a refusal). `card` is what the table was told of a card being cast,
     `spell` that card and `others` the costs of the cards its player holds beside it. `source` is the permanent whose
     ability is activated, which an automatic payment does not tap for mana; with `ability`, the ability of it that is
     being activated as the card data has it (`activated`), the table pays what that costs beside mana too. `at_once`
     says the ability is a mana ability, resolved as it is activated: what it then does to its player (a Talisman's
-    damage) is done with the payment. The payment as it was made is left in `args`, for the journal."""
+    damage) is done with the payment. `paid_for` is what the journal says everything given up here was the doing of
+    (`triggers.cost_of`). The payment as it was made is left in `args`, for the journal."""
     payment = {"auto": True} if args.get("payment") == "auto" else dict(args.get("payment") or {})
     carries_out = rules.sources_pay(game)
     stray = [key for key in payment if key not in WRITTEN[:None if carries_out else 4]] if not replaying else []
@@ -300,7 +301,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
                              + ([f"sacrificing {', '.join(ops.public_name(o) for o in given)}"] if given else [])
                              + ([f"discarding {len(thrown)} card(s)"] if thrown else [])
                              + ([str(payment["note"])] if payment.get("note") else []))
-    with triggers.doing(game, {"kind": "cost", "of": name, "controller": seat}):
+    with triggers.doing(game, paid_for):
         result.told = _charge(game, seat, charges) + later
     return result
 

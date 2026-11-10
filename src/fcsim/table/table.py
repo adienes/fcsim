@@ -459,8 +459,10 @@ class Table(Answers, Host, Journal):
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
         cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
         others = self._kept_for(seat, game, cost, info, {obj.id}) if payment.automatic(args) and cost is not None else []
+        ahead = game.new_id() if rules.doings_recorded(game) else None  # the spell's place on the stack, named before it is paid for: what the payment gives up is laid to it
         made = payment.pay(game, seat, args, name=name, cost=cost, card=info, spell=obj, lookup=self.card_lookup,
-                           shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
+                           shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others,
+                           paid_for=triggers.cost_of("spell", "a face-down spell" if face_down else name, seat, item=ahead))
         paid = made.words
         lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
         if from_command:
@@ -469,7 +471,7 @@ class Table(Answers, Host, Journal):
         card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
         triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from})
-        item = StackItem(id=game.new_id(), kind="spell", controller=seat,
+        item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=card.id, targets=args.get("targets", []), x=args.get("x"),
                          modes=args.get("modes", []), payment=paid,
@@ -547,9 +549,10 @@ class Table(Answers, Host, Journal):
         mine = makes_mana and rules.sources_pay(game) and source.zone == "battlefield" and source.controller == seat
         ability = payment.activated(game, seat, source, text, self.card_lookup, makes_mana=makes_mana, replaying=self._replaying)
         read = ability is not None and rules.activations_pay(game)
+        ahead = game.new_id() if rules.doings_recorded(game) and not makes_mana else None  # as for a spell; a mana ability uses no stack
         made = payment.pay(game, seat, args, name=f"{ops.public_name(source)}'s ability", cost=mana.parse_cost(ability["price"]["mana"], x) if read else payment.stated(text, x),
                            shown=ability["cost"] if read else text.partition(":")[0], lookup=self.card_lookup, replaying=self._replaying, source=source, ability=ability,
-                           at_once=makes_mana)
+                           at_once=makes_mana, paid_for=triggers.cost_of("ability", ops.public_name(source), seat, item=ahead, text=text))
         label = f"{ops.public_name(source)}: {text}" + (f" ({made.words})" if made.words else "")
         unread = payment.unread(source, text) if ability is None and rules.activations_pay(game) else []
         if makes_mana:
@@ -569,7 +572,7 @@ class Table(Answers, Host, Journal):
                 lints.append(f"{ops.public_name(source)}'s level ability can be activated only as a sorcery (rule 716.2a), and this is not {self._name(seat)}'s main phase with "
                              "an empty stack.")
         # The card the ability came from, wherever paying its cost has sent it: a delayed trigger made as it resolves is about that card.
-        item = StackItem(id=game.new_id(), kind="activated", controller=seat, source=source.id,
+        item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
                          x=args.get("x"), payment=made.words, level=level)
         game.stack.append(item)

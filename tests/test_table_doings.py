@@ -81,7 +81,8 @@ def test_combat_damage_names_the_creature_that_dealt_it_and_what_died_of_the_com
 def test_a_cost_a_state_based_action_and_a_loss_each_say_what_they_were():
     table, runner = at([], ["Scalding Tarn"])
     runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
-    paid = {"kind": "cost", "of": "Scalding Tarn's ability", "controller": 0}
+    item = table.game.stack[-1]
+    paid = {"kind": "cost", "for": "ability", "source": "Scalding Tarn", "controller": 0, "item": item.id, "text": FETCH}
     assert [(f["event"], f.get("delta"), f.get("to"), f["cause"]) for f in facts(table)] == [("tapped", None, None, paid), ("life", -1, None, paid), ("moved", None, "graveyard", paid)]
     # A player at no life leaves by a state-based action, and the event says which rule and that they left.
     table, runner = started()
@@ -92,6 +93,20 @@ def test_a_cost_a_state_based_action_and_a_loss_each_say_what_they_were():
                                           "cause": {"kind": "state_based", "rule": "704.5a"}}]
     runner.step(2, "concede")
     assert [(f["name"], f["status"], f["reason"], f["cause"]) for f in facts(table, kind="left")] == [("Cat", "conceded", "conceded", None)] and replays(table)
+
+
+def test_what_is_given_up_to_cast_a_spell_is_laid_to_that_spell_by_the_number_its_resolution_carries():
+    from test_table_payment import position
+    table, runner = position(["Diabolic Intent"], ["Swamp", "Swamp", "Ornithopter"])
+    runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["@Ornithopter"]}})
+    spell = table.game.stack[-1]
+    given, put, cast = facts(table)
+    assert (given["name"], given["to"], given["cause"]) == ("Ornithopter", "graveyard", {"kind": "cost", "for": "spell", "source": "Diabolic Intent", "controller": 0, "item": spell.id})
+    assert (put["to"], put["cause"], cast["event"], cast["cause"]) == ("stack", None, "cast", None)
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "resolve", {"mutations": [{"op": "draw", "count": 1}]})
+    assert facts(table)[0]["cause"]["item"] == spell.id and facts(table)[0]["cause"]["kind"] == "spell" and replays(table)
 
 
 def test_a_commanders_way_home_and_a_correction_say_what_they_were():

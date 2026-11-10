@@ -225,7 +225,9 @@ def doing(game: Game, cause: dict | None):
         {"kind": "spell" | "activated" | "triggered", "source", "controller", "item", "text", and "x", "script": true}
                                                 the spell or ability that is resolving (`of_item`), by hand or by its script
         {"kind": "combat", "attackers": [names], and for one creature's damage "source", "controller", "commander"}
-        {"kind": "cost", "of": what was cast or activated, "controller"}
+        {"kind": "cost", "for": "spell" | "ability", "source", "controller", "item", and for an ability "text"}
+                                                given up or done to pay for that spell or ability (`cost_of`): `item` is the
+                                                one its own doings will name; a mana ability, which uses no stack, has none
         {"kind": "state_based", "rule": "704.5g"}   a state-based action, with its rule
         {"kind": "turn", "step": "draw"}            what the turn does by itself in a step
         {"kind": "setup"}                           opening hands and mulligans
@@ -247,6 +249,13 @@ def of_item(item, *, script: bool = False) -> dict:
     """A spell or ability, as what something was the doing of."""
     return {"kind": item.kind, "source": item.source_name, "controller": item.controller, "item": item.id, "text": item.text,
             **({"x": item.x} if item.x is not None else {}), **({"script": True} if script else {})}
+
+
+def cost_of(what: str, source: str, controller: int, *, item: int | None = None, text: str | None = None) -> dict:
+    """Paying for a spell or an ability ("spell" or "ability"), as what something was the doing of: `source` is the
+    spell's name, or the permanent or card whose ability it is; `item` the stack item it becomes, by the same number its
+    resolution's doings carry, so that what a player gave up to cast a spell is laid to that spell with nothing inferred."""
+    return {"kind": "cost", "for": what, "source": source, "controller": controller, **({"item": item} if item is not None else {}), **({"text": text} if text is not None else {})}
 
 
 def left(game: Game, seat: int, status: str, reason: str | None) -> None:
