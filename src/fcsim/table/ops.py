@@ -72,7 +72,8 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                     raise TableError("cast_it", f"{_named(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                                 "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                                 "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
-                before, origin, knew = _named(obj), _where(game, obj), {obj.owner} | obj.known_by
+                # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
+                before, origin, knew = _named(obj), _where(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
                 hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")
                 if op.get("reveal"):
                     obj.public = True
@@ -84,7 +85,8 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 moved = mutations.move(game, obj, to, position=op.get("position", "top"),
                                        controller=op.get("controller"), enters=op.get("enters"),
                                        face_down=bool(op.get("face_down")),
-                                       known_by=[actor] if hidden_trip and obj.zone == "library" else op.get("known_by"))
+                                       known_by=op.get("known_by") if not hidden_trip else None if game.mechanics >= 10
+                                       else [actor] if obj.zone == "library" else op.get("known_by"))
                 if moved is not None and moved.is_commander and kept_out:
                     moved.stays = True
                 seen = moved is not None and moved.public
@@ -100,7 +102,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             objs = _selected(game, dice, actor, op)
             for obj in objs:
                 if obj.tapped != (kind == "tap"):
-                    game.facts.append(triggers.fact("tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
+                    game.facts.append(triggers.fact(game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
                 obj.tapped = kind == "tap"
             told.public.append(f"{me} {kind}s {', '.join(_named(o) for o in objs)}.")
         case "counters":
@@ -110,7 +112,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 raise TableError("bad_counter", "Name the kind of counter, e.g. '+1/+1', 'loyalty', 'poison'.")
             value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
             on_object = isinstance(holder, Obj)
-            game.facts.append(triggers.fact("counters", name=_named(holder) if on_object else holder.name, obj=holder if on_object else None,
+            game.facts.append(triggers.fact(game, "counters", name=_named(holder) if on_object else holder.name, obj=holder if on_object else None,
                                             controller=holder.controller if on_object else holder.index, kind=name,
                                             delta=value - holder.counters.get(name, 0)))
             holder.counters[name] = value
@@ -123,7 +125,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             was = player.life
             player.life = int(op["set"]) if "set" in op else player.life + int(op.get("delta", 0))
             if player.life != was:
-                game.facts.append(triggers.fact("life", name=player.name, controller=player.index, delta=player.life - was))
+                game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=player.life - was))
             told.public.append(f"{player.name} is at {player.life} life{because}.")
         case "create_token":
             controller = _seat(game, op.get("controller", actor))
@@ -206,7 +208,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
         case "damage":
             obj = _selected(game, dice, actor, op)[0]
             obj.damage += _count(op, "amount")
-            game.facts.append(triggers.fact("damage", name="A source", controller=None, to="permanent", target_id=obj.id,
+            game.facts.append(triggers.fact(game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
                                             amount=_count(op, "amount"), combat=False))
             told.public.append(f"{_named(obj)} has {obj.damage} damage marked on it{because}.")
         case "draw":

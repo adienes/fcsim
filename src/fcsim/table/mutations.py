@@ -7,6 +7,7 @@ here is that cards are conserved and hidden information only flows where a call 
 
 from __future__ import annotations
 
+from . import triggers
 from .model import HIDDEN_ZONES, PUBLIC_ZONES, SEAT_ZONES, STEPS, Dice, Game, Obj, TableError
 
 ZONES = (*SEAT_ZONES, "battlefield", "stack")
@@ -70,9 +71,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
             other.attached_to = None
     game.stack[:] = [item for item in game.stack if item.obj != obj.id or to == "stack"]
     if obj.token is not None and to != "battlefield" and came_from == "battlefield":
-        game.facts.append({"event": "moved", "id": None, "old_id": old_id, "name": obj.name, "type_line": obj.type_line,
-                           "from": came_from, "to": to, "controller": was_controller, "was_controller": was_controller, "token": True,
-                           "attachments": attachments})
+        game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to,
+                                        attachments=attachments, **{"from": came_from}))
         del game.objects[obj.id]
         return None
 
@@ -109,9 +109,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         else:
             target.append(obj.id)
     renew(game, obj)
-    game.facts.append({"event": "moved", "id": obj.id, "old_id": old_id, "name": obj.name, "type_line": obj.type_line,
-                       "from": came_from, "to": to, "controller": obj.controller, "was_controller": was_controller,
-                       "token": obj.token is not None, "attachments": attachments})
+    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to,
+                                    was_controller=was_controller, attachments=attachments, **{"from": came_from}))
     return obj
 
 
@@ -172,8 +171,7 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
               attached_to=(enters or {}).get("attached_to"))
     game.objects[obj.id] = obj
     game.battlefield.append(obj.id)
-    game.facts.append({"event": "moved", "id": obj.id, "old_id": None, "name": obj.name, "type_line": obj.type_line, "from": None,
-                       "to": "battlefield", "controller": controller, "was_controller": controller, "token": True})
+    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None}))
     return obj
 
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 from test_table import combat_table, hand, pass_until, seats, spell_in_hand, started, to_damage
 
@@ -108,6 +110,51 @@ def test_counters_put_on_after_the_auditors_stamp_move_its_numbers():
                                                                     {"op": "damage", "obj": "@Bear", "amount": 2}]})
     runner.step(0, "pass_priority")
     assert old.view(1)["battlefield"] == [] and replays(old)
+
+
+@pytest.mark.parametrize("resolves", ["auto_permanent", "by hand"])
+def test_a_spell_cast_face_down_stays_a_secret_from_the_other_seats(resolves):
+    told = {"type_line": "Creature — Dragon", "types": ["Creature"], "keywords": [], "mana_value": 6, "mana_cost": "{4}{R}{R}"}
+    table = Table(seats(), seed=5, first=0, card_lookup=lambda name: told if "spell" in name else {"type_line": "Land", "produces": ["U"]})
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    table.patch([{"op": "create_token", "controller": 1, "token": {"name": "Watcher", "types": "Artifact"}}], "set up")
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, "Watcher"), "text": "Whenever a Dragon enters, gain 1.",
+                        "on": {"event": "enters", "type": "Dragon"}},
+                       {"kind": "event_trigger", "handle": handle_of(table, "Watcher"), "text": "Whenever a creature enters, gain 1.",
+                        "on": {"event": "enters", "type": "Creature"}}])
+    runner.step(0, "play_land", {"card": "@Island"})
+    secret = spell_in_hand(table, 0)
+    cast = runner.step(0, "cast", {"card": f"@{secret}", "face_down": True, "payment": {"tap": [handle_of(table, "Island", 0)]},
+                                   **({"resolves": "auto_permanent"} if resolves == "auto_permanent" else {})})
+    assert "lints" not in cast                       # "<name> has mana value 6" was a lint, and lints are in everyone's log
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    if resolves == "by hand":
+        runner.step(0, "finish_resolution", {"card_to": "battlefield"})
+    assert table.expected() == [(1, "triggers")]     # a face-down 2/2 is a creature entering, and no Dragon
+    assert [t["text"] for t in table.view(1)["waiting_triggers"]] == ["Whenever a creature enters, gain 1. (because a face-down card entered)"]
+    mine, theirs = table.view(0)["battlefield"][-1], table.view(1)["battlefield"][-1]
+    assert mine["name"] == secret and mine["face_down"] and theirs["face_down"] and "name" not in theirs
+    assert all(secret not in json.dumps([table.act(viewer, "get_log"), table.view(viewer)]) for viewer in (1, 2))
+    assert secret not in json.dumps(table.view(None)) and replays(table)
+
+
+def test_moving_a_card_within_a_library_shows_it_to_nobody():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    top = table.game.objects[table.game.seats[1].library[0]].name
+    moved = runner.step(0, "act", {"because": "an effect", "mutations": [{"op": "move", "because": "to the bottom", "to": "library", "position": "bottom",
+                                                                         "from": {"seat": 1, "zone": "library", "position": "top"}}]})
+    assert table.game.objects[table.game.seats[1].library[-1]].name == top
+    assert "shown" not in moved and "private" not in moved and "known" not in table.view(0)["seats"][1]["library"]
+    assert all(top not in json.dumps([table.view(viewer), table.act(viewer, "get_log")]) for viewer in (0, 1, 2)) and replays(table)
+    # Whoever looked at a card still knows it when it is put back somewhere else.
+    runner.step(0, "act", {"because": "scry", "mutations": [{"op": "look", "from": {"seat": 0, "zone": "library", "count": 1}}]})
+    runner.step(0, "act", {"because": "scry", "mutations": [{"op": "move", "from": {"seat": 0, "zone": "library"}, "to": "library", "position": "bottom"}]})
+    assert table.view(0)["seats"][0]["library"]["known"][0]["from_top"] == 31 and "known" not in table.view(1)["seats"][0]["library"]
 
 
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():

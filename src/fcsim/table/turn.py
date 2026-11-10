@@ -445,7 +445,7 @@ def _begin_resolution(game: Game) -> None:
     item: StackItem = game.stack.pop()
     game.turn.passed = []
     if item.auto_permanent and item.obj in game.objects:
-        mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller)
+        mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
         return grant_priority(game, game.turn.active)
     if item.script:
         from . import ops, scripts  # ops imports this module
@@ -465,11 +465,17 @@ def _begin_resolution(game: Game) -> None:
     game.control = Control("resolution", [item.controller])
 
 
+def _stays_face_down(game: Game, item: StackItem, to: str) -> bool:
+    """A spell cast face down becomes a face-down permanent (rule 708.4); anywhere else it goes, it is turned up. It used
+    to enter face up, its name in everyone's view, by either road off the stack."""
+    return game.mechanics >= 10 and to == "battlefield" and item.obj in game.objects and game.objects[item.obj].face_down
+
+
 def finish_resolution(game: Game, card_to: str = "graveyard", enters: dict | None = None) -> None:
     item: StackItem = game.resolution["item"]
     obj = game.objects.get(item.obj) if item.obj is not None else None
     if obj is not None and obj.zone == "stack":
-        mutations.move(game, obj, card_to, controller=item.controller, enters=enters)
+        mutations.move(game, obj, card_to, controller=item.controller, enters=enters, face_down=_stays_face_down(game, item, card_to))
     game.resolution = None
     game.requests[:] = [r for r in game.requests if r["status"] == "pending"]
     grant_priority(game, game.turn.active)

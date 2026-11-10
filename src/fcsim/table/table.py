@@ -400,7 +400,7 @@ class Table:
         paid = self._pay(game, seat, args.get("payment"))
         lints = []
         tapped = len((args.get("payment") or {}).get("tap", []))
-        if info and tapped and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
+        if info and tapped and not face_down and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
             lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
         if from_command:
             casts = game.seats[seat].commander_casts
@@ -410,9 +410,8 @@ class Table:
         cast_from = obj.zone
         card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
-        game.facts.append({"event": "cast", "id": card.id, "old_id": None, "name": name, "type_line": card.type_line, "from": cast_from,
-                           "nth": game.turn.casts[seat],
-                           "controller": seat, "was_controller": seat, "token": False})
+        game.facts.append(triggers.fact(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat],
+                                        **{"from": cast_from}))
         item = StackItem(id=game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=card.id, targets=args.get("targets", []), x=args.get("x"),
@@ -559,9 +558,7 @@ class Table:
             if attack.get("tap", True):
                 attacker.tapped = True
             game.turn.attackers.append({"attacker": attacker.id, "target": attack["target"]})
-            game.facts.append({"event": "attacks", "id": attacker.id, "old_id": None, "name": attacker.name,
-                               "type_line": attacker.type_line, "controller": seat, "was_controller": seat,
-                               "token": attacker.token is not None})
+            game.facts.append(triggers.fact(game, "attacks", name=attacker.name, controller=seat, obj=attacker))
             names.append(f"{ops._named(attacker)}{self._targets_text(game, [attack['target']]).replace(' targeting', ' at')}")
         turn.turn_action_done(game)
         return ops.Told(public=[f"{self._name(seat)} attacks with {', '.join(names) or 'nothing'}."]), lints
@@ -578,7 +575,7 @@ class Table:
                 raise TableError("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
                                             "`because` naming that effect; nothing has been declared.")
             game.turn.blockers.append({"blocker": blocker.id, "attacker": block["attacker"]})
-            game.facts.append(triggers.fact("blocks", name=blocker.name, controller=seat, obj=blocker))
+            game.facts.append(triggers.fact(game, "blocks", name=blocker.name, controller=seat, obj=blocker))
             names.append(f"{ops._named(blocker)} blocks {ops._named(mutations.get(game, block['attacker']))}")
         problem = mechanics.menace_problem(game, args.get("blocks", []), self.card_lookup) if self.card_lookup else None
         if problem and not args.get("because") and not self._replaying:
@@ -612,9 +609,9 @@ class Table:
                 player.life -= amount
                 told.public.append(f"{ops._named(source)} deals {amount} to {player.name} ({player.life} life).")
                 if amount:
-                    game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="player",
+                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="player",
                                                     to_player=player.index, amount=amount, combat=True))
-                    game.facts.append(triggers.fact("life", name=player.name, controller=player.index, delta=-amount))
+                    game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-amount))
                 if source.is_commander and amount:
                     ops.apply_op(game, self.dice, seat, {"op": "commander_damage", "seat": player.index,
                                                          "commander": source.id, "amount": amount}, told)
@@ -626,7 +623,7 @@ class Table:
                     victim.counters["loyalty"] = left
                     told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}, which has {left} loyalty left.")
                     if amount:
-                        game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="permanent",
+                        game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
                                                         target_id=victim.id, amount=amount, combat=True))
                     if left == 0 and game.mechanics >= 5:
                         mutations.move(game, victim, "graveyard")
@@ -634,13 +631,13 @@ class Table:
                     continue
                 victim.damage += amount
                 if amount:
-                    game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="permanent",
+                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
                                                     target_id=victim.id, amount=amount, combat=True))
                 told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}.")
         if proposal:
             for who, amount in proposal["gains"].items():
                 game.seats[who].life += amount
-                game.facts.append(triggers.fact("life", name=game.seats[who].name, controller=who, delta=amount))
+                game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
                 told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
             for obj_id in proposal["deaths"]:
                 dead = game.objects[obj_id]

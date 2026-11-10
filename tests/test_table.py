@@ -260,9 +260,13 @@ def observations(table: Table, viewer: int, results: list) -> str:
 def hidden_play(leak: bool, seed: int) -> list[str]:
     """Two games that differ only in what Ann (seat 0) cannot see: the names of Bob's and Cat's
     spells. Every seat makes the same random calls in both. Returns all Ann can observe in each:
-    her view, her log, the results of her own calls, and what happens when she guesses handles."""
+    her view, her log, the results of her own calls, and what happens when she guesses handles.
+    Ann has triggers that watch for anything entering or being cast, so what a waiting trigger says is in it too."""
     rng = random.Random(seed)
     games = [started(first=1, seed=seed)[0], started(first=1, seed=seed, prefix="other ")[0]]
+    for table in games:
+        table.game.ledger += [{"kind": "event_trigger", "on": {"event": event}, "controller": 0, "source": None, "text": f"Ann watches: {event}"}
+                              for event in ("enters", "cast")]
     seen: list[list] = [[], []]
     for _ in range(60):
         actor, kind = games[0].expected()[0]
@@ -282,11 +286,17 @@ def hidden_play(leak: bool, seed: int) -> list[str]:
                                                           {"op": "create_token", "token": {"name": "Spirit"}},
                                                           {"op": "roll", "sides": 6}]}),
             ("act", {"because": "guess", "mutations": [{"op": "tap", "objs": guess}]}),
+            ("cast", {"card": rng.choice(in_hand or guess), "face_down": True, "resolves": "auto_permanent"}),
+            ("act", {"because": "hidden", "mutations": [{"op": "move", "because": "to the bottom, unseen", "to": "library", "position": "bottom",
+                                                          "from": {"seat": rng.randrange(3), "zone": "library", "position": "top"}}]}),
         ]
+        if games[0].game.stack and rng.random() < 0.8:
+            menu = menu[:1]   # mostly, what is on the stack is let resolve
         if leak and actor != 0:
             menu = [("act", {"because": "leak", "mutations": [{"op": "mill", "count": 1}]})] + menu[:1]
         other = {"declare_attackers": "declare_attackers", "combat_damage": "combat_damage", "discard": "finish_step"}
-        tool, args = rng.choice(menu) if kind == "priority" else (other[kind], {})
+        waiting = [t["handle"] for t in games[0].view(actor)["waiting_triggers"] if t["seat"] == actor]
+        tool, args = rng.choice(menu) if kind == "priority" else ("skip_trigger", {"pending": waiting[0]}) if kind == "triggers" else (other[kind], {})
         probe = {"because": "probe", "mutations": [{"op": "tap", "objs": [f"c{rng.randint(1, 400)}"]}]}
         for index, table in enumerate(games):
             assert table.expected()[0] == (actor, kind)
