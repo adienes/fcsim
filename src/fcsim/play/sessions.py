@@ -14,16 +14,17 @@ import time
 from ..agents import RunnerError
 from ..agents.runner import Reply, transient
 from ..mcp import McpServer
-from ..table import Table
+from ..table import STEPS, Table
 from ..tools import STEP_TOOLS, SeatTools
 from ..tools import plan as plans
 from . import briefing as brief
 from .briefing import WHY, arithmetic, correction
 from .questions import Questions
-from .scheduler import Scheduler, default_action
+from .scheduler import Scheduler, default_action, wants_asking
 from .sitting import Sitting
 
 _REPLIES_PER_WAKE = 3
+_PASSES_ON = 12  # the most passes the driver makes again after one call: a turn has no more steps than that
 
 
 class Sessions:
@@ -64,35 +65,88 @@ class Sessions:
         """One call of the seat whose wake this is, and what needs no other player's full attention after it. Returns the
         result, and whether the pen left this seat and came straight back (nobody responded). Every call a player makes
         comes through here, a step of a plan included."""
-        tools, me = self.current["tools"], self.current["seat"]
-        first = _comes_first(self.sitting.table, me, name)
+        tools, me, table = self.current["tools"], self.current["seat"], self.sitting.table
+        first = _comes_first(table, me, name)
         if first is not None:
-            # Asked for a step early: the call that brings its moment is made first, as an explicit call of its own.
-            led, back = self.one(f"{request_id}:first", *first, within=within or name)
-            if "error" in led or self.current["ended"] or self.sitting.table.game.control.detail.get("action") != name:
-                return {**led, "refused": f"`{name}` was not made: `{first[0]}` was made first to reach it, and the table did not come to it."}, back
-            result, back = self.one(request_id, name, arguments, within=within)
-            return {**result, **({"log": [*led.get("log", []), *result.get("log", [])]} if "log" in result else {})}, back
+            return self.early(request_id, name, arguments, first, within)
+        # What it asks to be passed through, as the table stands before the call: remembered only from a seat's last call.
+        asked = {"until": arguments["until"], "turn": table.game.turn.number, "stack": {item.id for item in table.game.stack},
+                 "known": plans.known(table, me), "since": len(table.events)} if isinstance(arguments.get("until"), str) else None
         result = tools.call(request_id, name, arguments, within=within)
+        self.current["passing"] = asked if "error" not in result and not result.get("refused") else None
         if name == "say" and result.get("ok") and arguments.get("to") and self.current["replies"] < _REPLIES_PER_WAKE:
             self.current["replies"] += 1
             try:
                 result = {**result, "replies": self.questions.table_talk(me, str(arguments.get("text", "")), arguments["to"])}
             except RunnerError:
                 pass  # talk is a courtesy: a failed question must not cost the speaker its turn
-        back = False
-        if not self.sitting.holds_pen(me) and not self.current["ended"]:
-            # The pen has left this seat. A new session costs seconds of start-up and a fresh read of
-            # everything, so first do what needs no other player's full attention: if nobody responds
-            # and the pen comes straight back, this wake simply carries on.
-            try:
-                back = self.scheduler.settle(me) == "yours"
-            except RunnerError:
-                back = False  # a failed respond-or-pass question; the main loop will meet it again and report it
-            if not back:
-                self.sitting.table.close_wake(self.current["wake"])
-                self.current["ended"] = True
+        back = self.settled(me)
+        for again in range(_PASSES_ON):
+            if self.current["ended"] or not self.sitting.holds_pen(me) or (until := self.passing_on(me)) is None:
+                break
+            # The pass it asked for lapsed at something it has already answered for, and nothing new is there to decide: the
+            # pass is made again, as the explicit call it would have made. A second "pass until cleanup" was a round trip.
+            passed = table.call(self.current["wake"], f"{request_id}:on{again}", "pass_priority", {"until": until} if until else {})
+            if "error" in passed:
+                break
+            result, back = {**result, "log": [*result.get("log", []), *passed.get("log", [])], "pen": passed["pen"]}, True
+            self.settled(me)
         return result, back
+
+    def settled(self, me: int) -> bool:
+        """After a call of the seat whose wake this is: if the pen has left it, do what needs no other player's full
+        attention. Returns whether the pen left and came straight back (nobody responded), so that the wake carries on;
+        if it did not come back, the wake is over."""
+        if self.sitting.holds_pen(me) or self.current["ended"]:
+            return False
+        # A new session costs seconds of start-up and a fresh read of everything: if nobody responds and the pen comes
+        # straight back, this wake simply carries on.
+        try:
+            back = self.scheduler.settle(me) == "yours"
+        except RunnerError:
+            back = False  # a failed respond-or-pass question; the main loop will meet it again and report it
+        if not back:
+            self.sitting.table.close_wake(self.current["wake"])
+            self.current["ended"] = True
+        return back
+
+    def passing_on(self, me: int) -> str | None:
+        """The pen has come back to a seat whose last call asked to pass until a later step: that step, if the pass should
+        be made again without asking; "" for a single pass, where another player's spell or ability is on the stack and the
+        seat's own standing policy says it is not asked about such; None if the seat has something to decide. The table
+        drops an `until` as soon as anything is on the stack. What was there when the seat asked, it asked to pass
+        through; what another player has put there since, its policy answers for, as it does when no wake is open; a card
+        it had not seen, a random outcome, or something new of its own, it decides."""
+        asked, table = self.current.get("passing"), self.sitting.table
+        game = table.game
+        if asked is None or game.control.kind != "priority" or game.control.seats != [me] or game.turn.number != asked["turn"] \
+                or asked["until"] not in STEPS or STEPS.index(game.turn.step) >= STEPS.index(asked["until"]):
+            return None
+        if plans.known(table, me) - asked["known"] or any(event["random"] for event in table.events[asked["since"]:]):
+            return None
+        new = [item for item in game.stack if item.id not in asked["stack"]]
+        if not new:
+            return asked["until"]
+        return "" if all(item.controller != me for item in new) and not wants_asking(table, me) else None
+
+    def early(self, request_id: str, name: str, arguments: dict, first: tuple[str, dict], within: str | None) -> tuple[dict, bool]:
+        """A turn action asked for a step early: the call that brings its moment is made first, as an explicit call of its
+        own, and then the action. Where the driver deals the combat damage on the way, because nothing has happened since
+        the attack, damage asked for as the table proposes it has been dealt, and what is left of the call is its pass."""
+        table, me, before = self.sitting.table, self.current["seat"], len(self.sitting.table.events)
+        led, back = self.one(f"{request_id}:first", *first, within=within or name)
+        rest = None
+        if "error" not in led and not self.current["ended"] and table.game.control.detail.get("action") == name:
+            rest = name, arguments
+        elif arguments.get("as_proposed") and any(e["tool"] == name and e["seat"] == me for e in table.events[before:]):
+            onward = {"until": arguments["until"]} if arguments.get("until") else {} if arguments.get("pass") else None
+            if onward is None or self.current["ended"] or not self.sitting.holds_pen(me):
+                return led, back
+            rest = "pass_priority", onward
+        if rest is None:
+            return {**led, "refused": f"`{name}` was not made: `{first[0]}` was made first to reach it, and the table did not come to it."}, back
+        result, back = self.one(request_id, *rest, within=within)
+        return {**result, **({"log": [*led.get("log", []), *result.get("log", [])]} if "log" in result else {})}, back
 
     def told(self, result: dict, back: bool, *, planned: bool = False) -> dict:
         """A result as the player reads it: with the table as it now stands when the wake carries on (after a plan, or
@@ -135,7 +189,7 @@ class Sessions:
         at, table = self.sitting, self.sitting.table
         token, handle = secrets.token_hex(16), table.open_wake(seat, kind)
         self.current.update(tools=SeatTools(table, seat, handle, database=at.database, rules=at.rules, opening=kind == "mulligan"), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0, shown=at.shown(seat), plans={})
+                       seat=seat, ended=False, replies=0, shown=at.shown(seat), plans={}, passing=None)
         game = table.game
         self.scheduler.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
@@ -182,12 +236,17 @@ class Sessions:
         self.current.update(tools=None, token=None, wake=None)
 
 
+# The turn actions a seat may ask for a step early, each with the steps of its own turn it may be asked from.
+_EARLY = {"declare_attackers": ("main1", "begin_combat"), "combat_damage": ("declare_attackers", "declare_blockers")}
+
+
 def _comes_first(table: Table, seat: int, name: str) -> tuple[str, dict] | None:
-    """The call that must be made before this one, where a player asks for something a step early and means both. An
-    attack declared from a main phase is the one case the games show: seven of one game's eight calls refused for the pen
-    were `declare_attackers` made while the player still had priority in its main phase."""
+    """The call that must be made before this one, where a player asks for a turn action a step early and means both: an
+    attack declared from a main phase (seven of one game's eight calls refused for the pen were that), and the damage of
+    an attack that something interrupted, asked for while its player still has priority before or after blocks (a pass
+    "until main2" stopped there for the damage, and the plan it was a step of went on into a refusal)."""
     game = table.game
-    if name == "declare_attackers" and game.control.kind == "priority" and game.control.seats == [seat] and game.turn.active == seat \
-            and not game.stack and game.turn.step in ("main1", "begin_combat"):
-        return "pass_priority", {"until": "declare_attackers"}
+    if name in _EARLY and game.control.kind == "priority" and game.control.seats == [seat] and game.turn.active == seat \
+            and not game.stack and game.turn.step in _EARLY[name] and (name == "declare_attackers" or game.turn.attackers):
+        return "pass_priority", {"until": name}
     return None

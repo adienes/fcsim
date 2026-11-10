@@ -19,9 +19,9 @@ _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\"
 # The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
-State-based actions are yours to carry out, except what the table does itself: it removes a player who has lost, puts a commander into the command zone, and destroys a creature with lethal \
-damage or no toughness left when it knows the creature's numbers and nothing in play speaks of prevention, regeneration or \
-indestructibility: look before you move a creature that may already have gone."""
+State-based actions are yours to carry out, except what the table does itself (it removes a player who has lost, sends a commander \
+home, and destroys a creature with lethal damage when it knows the creature's numbers): look before you move a creature that may \
+already have gone."""
 
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
@@ -45,8 +45,9 @@ PLAYER_TOOLS = [
     _tool("lookup_card", "Oracle text, type, cost and official rulings for a card by name.", {"name": {"type": "string"}}, ("name",)),
     _tool("lookup_rule", "The Comprehensive Rules by rule number (\"117.3c\"), glossary term or search phrase.", {"query": {"type": "string"}}, ("query",)),
     _tool("pass_priority", "Pass priority. When every player passes in succession the top of the stack resolves, or with an empty stack "
-          "the game moves to the next step. `until` keeps passing for you up to that later step of this turn, stopping if anything goes "
-          "on the stack (through combat it attacks with nothing); \"cleanup\" ends your turn.",
+          "the game moves to the next step. `until` keeps passing for you up to that later step of this turn (through combat it attacks "
+          "with nothing; \"cleanup\" ends your turn): what is on the stack resolves on the way, and you are stopped only by something "
+          "new that is yours to decide.",
           {"until": _STEP,
            "notes": {"type": "string", "description": "Replace your notes first, as write_notes does."},
            "policy": {"type": "string", "enum": _POLICIES,
@@ -104,7 +105,8 @@ PLAYER_TOOLS = [
     _tool("declare_blockers", "Declare blockers; an empty list blocks nothing. A tapped blocker, and one without flying or reach against "
           "a flier, are refused unless `because` names the effect that allows it.",
           {"because": {"type": "string"}, "blocks": {"type": "array", "items": {"type": "object"}, "description": "Each is {\"blocker\": handle, \"attacker\": handle}."}}),
-    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage. The table shows what it worked out from each "
+    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage. Called with priority after your attack is "
+          "declared, it passes for you first to reach the step. The table shows what it worked out from each "
           "creature's power, toughness and keywords, and `as_proposed` true deals exactly that: it moves the creatures that die, gains "
           "lifelink life and handles a first-strike step. Give `assignments` yourself only when a card changes how this combat's damage "
           "works (prevention, protection, another division among blockers). The table updates life, marked damage and commander damage "
@@ -235,7 +237,12 @@ class SeatTools:
             result = {**result, "script_ignored": f"The trigger is on the stack without your script: {ignored}. Resolve it by hand when it resolves."}
         for suffix, tool, args, asked in steps if "error" not in result else []:
             pen = result.get("pen") or {}
-            if not asked and (pen.get("kind") != "priority" or self.seat not in (pen.get("seats") or [])):
+            if self.seat not in (pen.get("seats") or []):
+                # The pen has left this seat already: the table is passing for it up to a step it named before, or its part
+                # is over. A pass asked for here has nothing left to do, and is no refusal: `combat_damage` with `until`
+                # after a pass with the same `until` was told "made only in part", and the plan it was a step of stopped.
+                break
+            if not asked and pen.get("kind") != "priority":
                 break  # passed by default only where a pass is what comes next: not inside a resolution, nor with triggers waiting
             then = call(suffix, tool, args)
             if "error" in then:

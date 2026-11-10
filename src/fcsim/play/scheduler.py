@@ -166,7 +166,7 @@ class Scheduler:
                     self.decisions.update(stack=signature, respond=set())
                 waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
                 asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
-                         and (_wants_asking(self.sitting.table, s) or self.big_turn(s))]
+                         and (wants_asking(self.sitting.table, s) or self.big_turn(s))]
                 if asked:
                     self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked).items() if responds}
                 if seat not in self.decisions["respond"]:
@@ -222,7 +222,7 @@ def _window(table: Table, seat: int) -> str | None:
     return None
 
 
-def _wants_asking(table: Table, seat: int) -> bool:
+def wants_asking(table: Table, seat: int) -> bool:
     """Whether to ask this seat if it responds to the top of the stack, given its standing policy."""
     game = table.game
     policy, top = game.seats[seat].response_policy, game.stack[-1]

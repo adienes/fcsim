@@ -58,7 +58,8 @@ will see them.
 What the calls do, so that a plan can be written whole:
 - Handles. Cards are named by the handles in your briefing. A handle changes when its card changes zones. \
 A step that names your own card by the handle it had before an earlier step moved it still finds it, and \
-results give the new handles (`moved`, `renamed`).
+results give the new handles (`moved`, `renamed`). A card in a graveyard or in exile has no handle in your \
+briefing: name it by its name, which the table takes where only one card you can see is called that.
 - Priority. cast, activate and add_trigger pass priority for you once the spell or ability is on the \
 stack, and it resolves if nobody responds; "pass": false holds priority, to put something more above it. \
 When nobody responds the table comes straight back to you and the plan goes on.
@@ -69,9 +70,10 @@ you cards stops the plan there: look, then decide.
 - Costs. Pay by naming the permanents you tap in `payment`, and tap only what the cost needs. The briefing \
 lists what your mana can pay for, each with a payment that works.
 - Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \
-during combat: the table deals the damage it works out. Never pass one step at a time: pass_priority with \
-`until` goes straight to the step you name. The table passes for you through your own upkeep and draw \
-steps when nothing is waiting there.
+during combat: the table deals the damage it works out. If a trigger or a response interrupts the attack, \
+combat_damage with as_proposed and until "main2" finishes it from wherever combat stands. Never pass one \
+step at a time: pass_priority with `until` goes straight to the step you name. The table passes for you \
+through your own upkeep and draw steps when nothing is waiting there.
 - Triggers. Put your triggered abilities on the stack with add_trigger. The briefing lists the ones the \
 table has waiting for you, and says of each whether a `script` can resolve it for you. The table offers a \
 trigger on what it saw happen and cannot read a condition: check each one's own text against what happened, \

@@ -289,9 +289,9 @@ def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_pat
         table.act(table.expected()[0][0], "pass_priority")
     hand = table.view(0)["seats"][0]["hand"]["cards"]
     table.act(0, "cast", {"card": hand[0]["handle"], "targets": [{"seat": 2}]})
-    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
+    assert [scheduling.wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
     table.act(0, "cast", {"card": hand[1]["handle"], "targets": [{"seat": 1}]})
-    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
+    assert [scheduling.wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
     while table.game.turn.active == 0:
         seat, kind = table.expected()[0]
         table.act(seat, {"priority": "pass_priority", "resolution": "finish_resolution", "declare_attackers": "declare_attackers",
