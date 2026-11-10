@@ -68,7 +68,12 @@ class SimCard:
         if kind in ("land", "flex") and not colors:
             colors = frozenset({"C"})
         source = card.tap_source if kind in ("land", "flex", "rock", "dork") else None  # the one reading of what a card taps for
-        return cls(card.name, kind, int(card.mana_value), _pips(card), colors, amount=source["amount"] if source else 1,
+        amount = source["amount"] if source else 1
+        if source and kind in ("rock", "dork") and source["restriction"]:
+            # A rock whose mana pays only for some spells is counted for what it gives to any: nothing, for Myr Reservoir, and
+            # then it is no source in a shuffle that asks whether the deck's cards can be cast. A land is left at what it taps for.
+            kind, amount = (kind, source["unrestricted"]) if source["unrestricted"] else ("other", 1)
+        return cls(card.name, kind, int(card.mana_value), _pips(card), colors, amount=amount,
                    tapped=always_enters_tapped(text) or kind in ("dork", "ramp_spell"))
 
 

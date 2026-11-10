@@ -324,8 +324,32 @@ def test_what_a_card_taps_for_is_read_from_its_abilities(name, text, type_line, 
     assert (facts["produces"], facts["mana_amount"]) == ((list(expected[0]), expected[1]) if expected else ([], 1))   # what the table is told
 
 
+@pytest.mark.parametrize(("name", "text", "type_line", "produced", "amount", "unrestricted", "restriction"), [
+    ("Myr Reservoir", "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.\n{3}, {T}: Return target Myr card from your "
+                      "graveyard to your hand.", "Artifact", "C", 2, 0, "Spend this mana only to cast Myr spells or activate abilities of Myr."),
+    ("Jegantha, the Wellspring", "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.", "Legendary Creature — Elemental Elk", "WUBRG",
+     5, 0, "This mana can't be spent to pay generic mana costs."),
+    # One ability for anything and a bigger one for Lessons alone: two at most, one that pays for whatever is cast.
+    ("Hermitic Herbalist", "{T}: Add one mana of any color.\n{T}: Add two mana in any combination of colors. Spend this mana only to cast Lesson spells.",
+     "Creature — Human Druid", "WUBRG", 2, 1, "Spend this mana only to cast Lesson spells."),
+    ("Unclaimed Territory", "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature "
+                            "spell of the chosen type.", "Land", "WUBRGC", 1, 1, None),
+    ("Brass Infiniscope", "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain half X life, rounded down.",
+     "Artifact", "C", 2, 2, None),
+    ("Sol Ring", "{T}: Add {C}{C}.", "Artifact", "C", 2, 2, None),
+])
+def test_mana_that_pays_only_for_some_things_is_said_to(name, text, type_line, produced, amount, unrestricted, restriction):
+    card = _card(name, text, type_line=type_line, produced=produced)
+    source = card.tap_source
+    assert (source["amount"], source["unrestricted"], source["restriction"]) == (amount, unrestricted, restriction)
+    assert card.table_facts()["mana_restriction"] == restriction and card.table_facts()["mana_amount"] == amount   # generous still, and now it says so
+    assert restriction is None or restriction in [a["restriction"] for a in card.mana_abilities]
+    # The shuffle, which asks whether a deck's cards can be cast, counts a rock for the mana that pays for any of them.
+    sim = SimCard.of(card, frozenset("WUBRG"))
+    assert (sim.kind, sim.amount) == (("other", 1) if not unrestricted else (sim.kind, unrestricted if "Land" not in type_line else amount))
+
+
 def test_the_shuffle_reads_mana_the_same_way_and_not_an_opponents(database):
-    from fcsim.workshop import shuffle
     from fcsim.workshop.static import is_mana_source, produced_colors
     wub = frozenset("WUB")
     expanse = _card("Skycloud Expanse", "{1}, {T}: Add {W}{U}.", type_line="Land", produced="WU")
