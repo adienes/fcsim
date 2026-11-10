@@ -22,7 +22,8 @@ with power above zero that could be declared as an attacker, and a living oppone
 untapped creatures could block it. A creature with no power, one that is tapped or arrived this turn,
 and one that every opponent has a blocker for are none: whether to send those is the pilot's
 judgement, and no count is made of it. The board is read as it stood when attackers were declared,
-or, in a turn that declared none, at the last event before its combat was over.
+or, in a turn whose player passed through combat and declared none, as the turn's last event up to
+that step found it. Who attacked is compared by the creature, not by how many there were.
 
 What a card in hand could be paid with is asked on each of a seat's own turns of every nonland
 card it held as its main phase began, its commander in the command zone included: it was cast that
