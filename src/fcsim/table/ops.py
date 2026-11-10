@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 from dataclasses import dataclass, field
 
 from . import mana, mutations, triggers, turn
@@ -295,6 +296,15 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
         case "skip_step":
             mutations.skip_step(game, op.get("step", ""))
             told.public.append(f"The {op.get('step')} step will be skipped{because}.")
+        case "extra_step":
+            # "You get an additional upkeep step after this phase" (Obeka, Splitter of Seconds); "there is an additional end
+            # step". Players reached for extra_step and extra_upkeep 30 times in twelve games before there was one.
+            if op.get("seat", game.turn.active) != game.turn.active:
+                raise TableError("bad_step", f"A step is part of the turn it is in, and this is {_who(game, game.turn.active)}'s turn: leave "
+                                             "`seat` out. For a whole turn of another player's, use extra_turn.")
+            for _ in range(_count(op)):
+                mutations.insert_step(game, str(op.get("step", "")))
+            told.public.append(f"There will be {_count(op)} additional {op.get('step')} step(s) this turn{because}.")
         case "remove_from_stack":
             before = len(game.stack)
             game.stack[:] = [item for item in game.stack if item.id != op.get("item")]
@@ -306,13 +316,15 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                                           str(op.get("prompt", "")), op.get("options"))
             told.public.append(f"{me} asks {', '.join(_who(game, s) for s in request['waiting'])}: {request['prompt']}")
         case _:
-            raise TableError("unknown_op", f"Unknown mutation {kind!r}. See the tool description for the list.")
-
-
-_OPS = frozenset({"annotate", "attach", "clear_annotations", "commander_damage", "counters", "create_token", "damage", "delay", "designate", "mana",
-                  "discard_random", "draw", "eliminate", "end_turn", "extra_combat", "extra_turn", "face", "flip_coin", "life", "look",
-                  "mill", "move", "phase", "remove_from_stack", "request_choice", "reveal", "roll", "set_controller", "shuffle",
-                  "skip_step", "tap", "untap"})
+            # The refusal used to point at the tool description, and was met 43 times in twelve games, mostly for a name
+            # close to a real one (`add_mana`) or for something another mutation does (`extra_upkeep`).
+            tried = [str(kind)] if kind else [str(key) for key in op if key != "because"]
+            close = [name for word in tried for name in difflib.get_close_matches(word, sorted(_FIELDS), n=2, cutoff=0.5)
+                     + [name for name in sorted(_FIELDS) if name in word.split("_") and name != word]]
+            raise TableError("unknown_op", (f"There is no mutation called {kind!r}." if kind else "A mutation names what it does under `op`, and this "
+                                            f"one has none: {', '.join(tried) or 'it is empty'}.")
+                             + (f" Did you mean {' or '.join(f'`{name}`' for name in dict.fromkeys(close))}?" if close else "")
+                             + f" The mutations are: {', '.join(sorted(_FIELDS))}. Nothing was applied.")
 
 
 # What each mutation reads, besides `op` and `because`. A key outside it was being dropped without a word: in the 72nd game Zuko
@@ -339,7 +351,7 @@ _FIELDS = {
     "designate": ("key", "seat"),
     "commander_damage": ("seat", "commander", "amount", "set"),
     "eliminate": ("seat", "reason"),
-    "extra_turn": ("seat",), "extra_combat": (), "end_turn": (), "skip_step": ("step",),
+    "extra_turn": ("seat",), "extra_combat": (), "end_turn": (), "skip_step": ("step",), "extra_step": ("step", "count", "seat"),
     "remove_from_stack": ("item",),
     "request_choice": ("seats", "prompt", "options"),
 }
@@ -363,7 +375,7 @@ def _shaped(op: dict) -> dict:
         # {"op": "move", "move": {"obj": ...}, ...}: said twice, and meant once. What is at the top level stands.
         inner = op.get(op["op"])
         return {**inner, **{k: v for k, v in op.items() if k != op["op"]}} if isinstance(inner, dict) else op
-    named = [key for key in op if key in _OPS]
+    named = [key for key in op if key in _FIELDS]
     if len(named) != 1:
         return op
     inner = op[named[0]] if isinstance(op[named[0]], dict) else {}

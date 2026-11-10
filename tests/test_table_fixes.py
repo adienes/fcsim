@@ -307,6 +307,45 @@ def test_a_dead_handle_for_ones_own_card_is_followed_to_where_the_card_went():
     runner.step(0, "act", {"because": "x", "mutations": [{"op": "tap", "objs": [in_play]}]}, error="gone")
 
 
+def test_an_unknown_mutation_is_answered_with_the_ones_there_are_and_the_nearest():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+
+    def refused(mutation: dict) -> str:
+        return runner.step(0, "act", {"because": "x", "mutations": [mutation]}, error="unknown_op")["error"]["message"]
+    assert "Did you mean `mana`?" in refused({"op": "add_mana", "add": "RR"})
+    assert "`extra_step`" in refused({"op": "extra_upkeep"}) and "The mutations are: annotate, attach," in refused({"op": "extra_upkeep"})
+    assert "names what it does under `op`" in refused({"add_mana": "RR"}) and "`mana`" in refused({"add_mana": "RR"})
+    assert "Did you mean" not in refused({"op": "zzz"})
+
+
+def test_an_additional_step_comes_after_this_step_or_after_this_phase():
+    table, runner = started()
+    pass_until(table, runner, "begin_combat")
+    table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Clock"}}], "set up")
+    table.apply_hooks([{"kind": "step_trigger", "handle": handle_of(table, "Clock"), "step": "upkeep", "text": "upkeep trigger"}])
+    runner.step(0, "act", {"because": "Obeka", "mutations": [{"op": "extra_step", "step": "upkeep", "count": 2, "seat": 0}]})
+    runner.step(0, "act", {"because": "x", "mutations": [{"op": "extra_step", "step": "upkeep", "seat": 1}]}, error="bad_step")
+    runner.step(0, "act", {"because": "x", "mutations": [{"op": "extra_step", "step": "declare_attackers"}]}, error="bad_step")
+    assert table.game.turn.remaining[:7] == ["declare_attackers", "declare_blockers", "combat_damage", "end_combat", "upkeep", "upkeep", "main2"]
+    for _ in range(2):
+        while not (table.expected() == [(0, "triggers")] and table.game.turn.step == "upkeep"):
+            seat, kind = table.expected()[0]
+            runner.step(seat, {"priority": "pass_priority"}.get(kind, kind))
+        assert table.view(0)["waiting_triggers"][0]["text"] == "upkeep trigger"     # the step does what an upkeep does
+        runner.step(0, "skip_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"]})
+        runner.step(0, "pass_priority")
+    pass_until(table, runner, "end")
+    runner.step(0, "act", {"because": "an additional end step", "mutations": [{"extra_step": {"step": "end"}}]})
+    assert table.game.turn.remaining == ["end", "cleanup"] and replays(table)
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.game.turn.step == "end" and table.game.turn.remaining == ["cleanup"] and table.expected() == [(0, "priority")]
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.game.turn.step == "cleanup"
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])
