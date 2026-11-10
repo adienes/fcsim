@@ -188,7 +188,7 @@ def test_arguments_of_the_wrong_shape_are_refused_in_words_and_never_raise():
     assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": {"op": "draw"}})
     assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": ["draw a card"]})
     assert "it needs `card`, which is missing" in refused("play_land", {})
-    assert "invalid literal" in refused("act", {"because": "x", "mutations": [{"op": "life", "seat": 0, "delta": "two"}]})
+    assert "`life.delta` must be a whole number" in refused("act", {"because": "x", "mutations": [{"op": "life", "seat": 0, "delta": "two"}]})
     refused("cast", "my best spell")
     assert len(table.events) == events
     odd = [None, "x", 5, [1], {"x": 1}, [{"x": [1]}], {"seat": "Bob"}, True]

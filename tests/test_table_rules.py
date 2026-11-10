@@ -39,3 +39,30 @@ def test_a_hand_forgets_a_bounced_card_in_a_journal_from_before_it_remembered():
     known = [c.get("name") for c in bounced(MECHANICS).view(1)["seats"][0]["hand"].get("known", [])]
     assert len(known) == 1
     assert "known" not in bounced(5).view(1)["seats"][0]["hand"]
+
+
+def at_main(mechanics: int | None = None, **more) -> tuple[Table, ScriptedRunner]:
+    table = Table(seats(), seed=5, first=0, mechanics=mechanics, **more)
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    return table, runner
+
+
+def test_one_table_of_mutations_checks_arguments_suggests_names_and_writes_the_manual():
+    from fcsim.table import ops
+    table, _ = at_main()
+
+    def refused(mutation: dict) -> dict:
+        return table.act(0, "act", {"because": "x", "mutations": [mutation]})["error"]
+    assert refused({"op": "life", "seat": 0, "delta": 1, "amount": 2})["code"] == "unknown_field"
+    assert "needs `seat`" in refused({"op": "life", "delta": 1})["message"]
+    assert "`draw.count` must be a whole number" in refused({"op": "draw", "count": "two"})["message"]
+    assert "Did you mean `mana`" in refused({"op": "add_mana", "add": "R"})["message"]
+    # A card is named by where it is or by its handle, never by a `name` the table would have ignored.
+    assert "names cards by where they are" in refused({"op": "move", "from": {"seat": 0, "zone": "library", "name": "Island"}, "to": "hand"})["message"]
+    manual = ops.manual()
+    assert all(any(line.startswith(name) for line in manual.splitlines()) for name in ops.MUTATIONS)
+    assert "life {seat, delta?, set?}" in manual and "extra_combat\n" in manual
+    assert {a.name for m in ops.MUTATIONS.values() for a in m.args} <= set(re.findall(r"[a-z_]+", manual))
