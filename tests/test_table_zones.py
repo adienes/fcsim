@@ -8,6 +8,7 @@ import pytest
 from fcsim.table import ScriptedRunner, Table, mutations
 from test_table import pass_until, seats, spell_in_hand
 from test_table_fixes import replays
+from test_table_rules import at_main
 
 
 def countering(mechanics: int | None = None, **how) -> tuple[Table, ScriptedRunner, str]:
@@ -98,3 +99,34 @@ def test_a_leaving_players_spell_that_is_anothers_card_is_exiled():
     runner.step(0, "concede")
     assert not mutations.misplaced(table.game) and [c["name"] for c in table.view(1)["seats"][1]["exile"]] == [theirs]
     assert table.view(1)["stack"] == [] and replays(table)
+
+
+def test_a_graveyard_is_named_whole_by_place_and_needs_no_reason_since_everyone_sees_it():
+    """"Exile target player's graveyard" was a look at the table and a list of handles, or a card at a time by name."""
+    table, runner = at_main()
+    for seat, count in ((0, 2), (1, 3)):
+        table.patch([{"op": "mill", "seat": seat, "count": count}], "set up")
+    assert [len(seat.graveyard) for seat in table.game.seats[:2]] == [2, 3]
+    told = runner.step(0, "act", {"because": "A made-up effect: exile target player's graveyard.", "mutations": [{"op": "move", "from": {"seat": 1, "zone": "graveyard"}, "to": "exile"}]})
+    assert (len(table.game.seats[1].graveyard), len(table.game.seats[1].exile), len(table.game.seats[0].graveyard)) == (0, 3, 2) and len(told["log"]) == 4
+    runner.step(0, "act", {"because": "A made-up effect: shuffle your graveyard into your library.",
+                           "mutations": [{"op": "move", "from": {"zone": "graveyard"}, "to": "library", "position": "bottom"}, {"op": "shuffle"}]})    # one's own, where no seat is named
+    assert not table.game.seats[0].graveyard
+    refused = runner.step(0, "act", {"because": "x", "mutations": [{"op": "move", "from": {"seat": 1, "zone": "graveyard", "count": 1}, "to": "exile"}]}, error="bad_position")
+    assert "A graveyard named by place is all of it" in refused["error"]["message"]
+    assert runner.step(0, "act", {"because": "x", "mutations": [{"op": "move", "from": {"seat": 1, "zone": "exile"}, "to": "graveyard"}]}, error="bad_position")
+    # A place in a hidden zone of another player's still needs the effect that reaches into it, and one's own names no seat.
+    assert runner.step(0, "act", {"because": "x", "mutations": [{"op": "mill", "seat": 1, "count": 0}, {"op": "look", "from": {"seat": 1, "zone": "library", "count": 1}}]},
+                       error="because_required")
+    assert "ok" in runner.step(0, "act", {"because": "A made-up effect: look at the top card of your library.", "mutations": [{"op": "look", "from": {"zone": "library", "count": 1}}]})
+
+
+def test_a_journal_from_before_a_place_could_name_a_card_replays_with_the_top_card_taken():
+    """A key of a place that the table did not read was dropped without a word, and some journals hold a `name` there: they
+    replay as they were played, with the top card taken, and a live call under those rules is refused as it came to be."""
+    table, runner = at_main(mechanics=15)
+    top = table.game.objects[table.game.seats[0].library[0]].name
+    table.patch([{"op": "move", "from": {"seat": 0, "zone": "library", "name": "No Such Card"}, "to": "exile"}], "as a journal of then holds it")
+    assert [table.game.objects[i].name for i in table.game.seats[0].exile] == [top] and replays(table)
+    refused = runner.step(0, "act", {"because": "x", "mutations": [{"op": "move", "from": {"seat": 0, "zone": "library", "name": top}, "to": "hand"}]}, error="bad_position")
+    assert "A place has no `name`" in refused["error"]["message"]

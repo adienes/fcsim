@@ -88,3 +88,5 @@ owner_chooses_home = _since(15, "owner_chooses_home", "A commander another playe
 no_move_to_where_it_is = _since(15, "no_move_to_where_it_is", "A card moved to the graveyard it is already in stays as it is, and nothing is seen to happen")
 loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
                                                   "there says how many")
+names_search = _since(16, "names_search", "A place that names a card ({zone: \"library\", name}) is the cards of that name in the caller's own library, which is a "
+                                          "search of it; before, a name in a place was not read, and the top card was taken")

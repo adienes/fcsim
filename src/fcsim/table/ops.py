@@ -74,10 +74,10 @@ def _selected(game: Game, dice: Dice, actor: int, op: dict) -> list[Obj]:
     """The objects an op names: by handle (`obj`, `objs`) or by place (`from`)."""
     if "from" in op:
         where = op["from"]
-        if where.get("seat") != actor and not op.get("because"):
+        if where.get("seat", actor) != actor and where.get("zone", "library") in HIDDEN_ZONES and not op.get("because"):
             raise TableError("because_required", "Reaching into another player's hidden zone needs a "
                                                  "`because` naming the effect that allows it.")
-        return mutations.from_position(game, where, dice)
+        return mutations.from_position(game, where, dice, actor)
     ids = op.get("objs") if "objs" in op else [op["obj"]] if "obj" in op else None
     if not ids:
         raise TableError("no_object", f"`{op.get('op')}` needs `obj`, `objs`, or `from` (a position in a hidden zone).")
@@ -102,7 +102,7 @@ def _number(value) -> bool:
 KINDS: dict[str, tuple[str, Callable[[object], bool]]] = {
     "obj": ("handle", lambda v: _whole(v)),            # handles are resolved to ids before a mutation is read
     "objs": ("[handles]", lambda v: isinstance(v, list)),
-    "from": ("{seat, zone, position, count}", lambda v: isinstance(v, dict)),
+    "from": ("a place", lambda v: isinstance(v, dict)),
     "seat": ("seat", _whole),
     "seat?": ("seat | null", lambda v: v is None or _whole(v)),
     "seats": ("[seats]", lambda v: isinstance(v, list) and all(_whole(s) for s in v)),
@@ -174,13 +174,11 @@ class Step:
 
     def objects(self) -> list[Obj]:
         where = self.op.get("from")
-        stray = [key for key in where if key not in _PLACE] if isinstance(where, dict) and not self.by_table else []
+        stray = [key for key in where if key not in _PLACE[:None if rules.names_search(self.game) else -1]] if isinstance(where, dict) and not self.by_table else []
         if stray:
-            # {"from": {"seat": 2, "zone": "library", "name": "Island"}} took the top card of the library, whatever it was:
-            # Evolving Wilds put Casualties of War onto the battlefield.
-            raise TableError("bad_position", f"A place has no {', '.join(f'`{k}`' for k in stray)}: `from` takes {', '.join(_PLACE)}, and names cards "
-                                             "by where they are, not by what they are. To find a card in a library, `look` at the cards "
-                                             "there and move the one you want by its handle. Nothing was applied.")
+            # A key the table did not read was dropped without a word: {"from": {"seat": 2, "zone": "library", "name": "Island"}} took the
+            # top card of the library, whatever it was, and Evolving Wilds put Casualties of War onto the battlefield.
+            raise TableError("bad_position", f"A place has no {', '.join(f'`{k}`' for k in stray)}: `from` takes {', '.join(_PLACE)}. Nothing was applied.")
         return _selected(self.game, self.dice, self.actor, self.op)
 
     def seat(self, key: str = "seat", *, mine: bool = False) -> int:
@@ -194,7 +192,7 @@ class Step:
 MUTATIONS: dict[str, Mutation] = {}
 ALIASES: dict[str, str] = {}
 _SELECTED = ("obj", "objs", "from")
-_PLACE = ("seat", "zone", "position", "count")
+_PLACE = ("seat", "zone", "position", "count", "name")  # `name` last: a place could not name a card before `rules.names_search`
 
 
 def _arg(spec: str) -> Arg:
@@ -226,9 +224,10 @@ def manual() -> str:
     Written from the same table that checks a mutation's arguments, so it is never out of date."""
     lines = ["A mutation is one object in a list applied all at once or not at all: {\"op\": name, ...its arguments, \"because\"?: the "
              "effect}. A mutation marked * names objects: by handle with `obj` (one) or `objs` (several), or by place with `from`: {\"seat\": n, "
-             "\"zone\": \"library\", \"position\": \"top\" | \"bottom\", \"count\": k} or {\"seat\": n, \"zone\": \"hand\", \"position\": "
-             "\"random\", \"count\": k}. Reaching into another player's hand or library needs a `because` naming the effect. An argument "
-             "marked ? may be left out. The mutations:"]
+             "\"zone\": \"library\", \"position\": \"top\" | \"bottom\", \"count\": k}; {\"seat\": n, \"zone\": \"hand\", \"position\": "
+             "\"random\", \"count\": k}; {\"zone\": \"library\", \"name\": NAME, \"count\": k}, cards you search your own library for; {\"seat\": n, "
+             "\"zone\": \"graveyard\"}, all of a graveyard. Reaching into another player's hand or library needs a `because` naming the effect. An "
+             "argument marked ? may be left out. The mutations:"]
     for m in MUTATIONS.values():
         also = f" (also `{'`, `'.join(m.aliases)}`)" if m.aliases else ""
         lines.append(m.signature() + also + (f" - {m.doc}" if m.doc else ""))
@@ -314,7 +313,7 @@ def _beyond_its_own(game: Game, actor: int, op: dict) -> str | None:
     if not known.own:
         return f"`{known.name}` is not something done to one's own cards alone"
     if any(arg.kind in ("seat", "seat?") and op.get(arg.name) not in (None, actor) for arg in known.args) or \
-            (isinstance(op.get("from"), dict) and op["from"].get("seat") != actor):
+            (isinstance(op.get("from"), dict) and op["from"].get("seat", actor) != actor):
         return f"this `{known.name}` names another player"
     named = [game.objects[i] for i in (op.get("objs") or ([op["obj"]] if "obj" in op else [])) if i in game.objects]
     other = next((obj for obj in named if actor != (obj.controller if obj.zone == "battlefield" else obj.owner)), None)
@@ -620,7 +619,7 @@ mutation("reveal", "seat: a whole hand", "viewers", selects=True, own=True, doc=
 @mutation("discard_random", "seat", "count", own=True)
 def _discard_random(s: Step) -> None:
     seat = s.seat(mine=True)
-    picked = mutations.from_position(s.game, {"seat": seat, "zone": "hand", "position": "random", "count": amount_of(s.op)}, s.dice)
+    picked = mutations.from_position(s.game, {"seat": seat, "zone": "hand", "position": "random", "count": amount_of(s.op)}, s.dice, seat)
     gone = [mutations.move(s.game, obj, "graveyard") for obj in picked]
     s.say(f"{_who(s.game, seat)} discards {', '.join(o.name for o in gone) or 'nothing'} at random{s.because}.")
 

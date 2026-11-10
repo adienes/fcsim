@@ -95,8 +95,8 @@ def test_one_table_of_mutations_checks_arguments_suggests_names_and_writes_the_m
     assert "needs `seat`" in refused({"op": "life", "delta": 1})["message"]
     assert "`draw.count` must be a whole number" in refused({"op": "draw", "count": "two"})["message"]
     assert "Did you mean `mana`" in refused({"op": "add_mana", "add": "R"})["message"]
-    # A card is named by where it is or by its handle, never by a `name` the table would have ignored.
-    assert "names cards by where they are" in refused({"op": "move", "from": {"seat": 0, "zone": "library", "name": "Island"}, "to": "hand"})["message"]
+    # A place has the keys the table reads and no other: one it would have ignored is refused.
+    assert "A place has no `named`" in refused({"op": "move", "from": {"seat": 0, "zone": "library", "named": "Island"}, "to": "hand"})["message"]
     manual = ops.manual()
     assert all(any(line.startswith(name) for line in manual.splitlines()) for name in ops.MUTATIONS)
     assert "life {seat, delta?, set?}" in manual and "extra_combat\n" in manual

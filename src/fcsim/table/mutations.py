@@ -183,14 +183,29 @@ def draw(game: Game, seat: int, count: int = 1) -> list[Obj]:
     return drawn
 
 
-def from_position(game: Game, where: dict, dice: Dice) -> list[Obj]:
-    """Objects named by place rather than by handle: the top or bottom of a library, or cards
-    at random from a hand. This is how an effect reaches a zone the caller cannot see into."""
-    seat, zone, count = where["seat"], where.get("zone", "library"), int(where.get("count", 1))
-    if zone not in HIDDEN_ZONES or not 0 <= seat < len(game.seats) or count < 1:
-        raise TableError("bad_position", "Use {seat, zone: 'library', position: 'top'|'bottom', count} "
-                                         "or {seat, zone: 'hand', position: 'random', count}.")
+def from_position(game: Game, where: dict, dice: Dice, actor: int) -> list[Obj]:
+    """Objects named by place rather than by handle: the top or bottom of a library, or cards at random from a hand,
+    which is how an effect reaches a zone the caller cannot see into; the cards of a given name in the caller's own
+    library, which is a search of it; and a graveyard, whole. The place is `actor`'s own where it names no seat."""
+    seat, zone, count = where.get("seat", actor), where.get("zone", "library"), int(where.get("count", 1))
+    if zone not in (*HIDDEN_ZONES, "graveyard") or not isinstance(seat, int) or not 0 <= seat < len(game.seats) or count < 1:
+        raise TableError("bad_position", "Use {seat, zone: 'library', position: 'top'|'bottom', count}, {seat, zone: 'hand', position: 'random', count}, "
+                                         "{zone: 'library', name, count} for cards you search your own library for, or {seat, zone: 'graveyard'} for all of a graveyard.")
     cards = getattr(game.seats[seat], zone)
+    if zone == "graveyard":
+        if "position" in where or "count" in where or "name" in where:
+            raise TableError("bad_position", "A graveyard named by place is all of it: {seat, zone: 'graveyard'}. One card in it you name by its name or its handle.")
+        return [game.objects[obj_id] for obj_id in cards]
+    if "name" in where and rules.names_search(game):
+        # A search: the caller says what it is looking for, and the table finds it without showing the rest of the library.
+        named = [obj_id for obj_id in cards if game.objects[obj_id].name.casefold() == str(where["name"]).casefold()]
+        if zone != "library" or seat != actor or "position" in where:
+            raise TableError("bad_position", "A card is found by `name` only in your own library: {zone: 'library', name, count}. In another player's library or "
+                                             "hand, `look` at the cards and move the one you want by its handle. Nothing was applied.")
+        if len(named) < count:
+            raise TableError("not_in_library", f"Your library has {len(named) or 'no'} card{'' if len(named) == 1 else 's'} called {where['name']!r}"
+                                               + (f", and {count} were asked for" if named else "") + ". Nothing was applied.")
+        return [game.objects[obj_id] for obj_id in named[:count]]
     position = where.get("position", "top" if zone == "library" else "random")
     if zone == "library" and position in ("top", "bottom"):
         chosen = cards[:count] if position == "top" else cards[-count:]

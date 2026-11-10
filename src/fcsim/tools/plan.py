@@ -92,7 +92,7 @@ def revealed(table: Table, seat: int, before: set[int], since: int, named: set[s
 
 
 # What a step's result keeps when it is one of several: the rest is the table's echo of the call, told once at the end.
-_KEPT = ("error", "refused", "renamed", "moved", "private", "values", "lints", "shown", "waiting_triggers", "resolving", "replies", "script_ignored", "searched", "kept")
+_KEPT = ("error", "refused", "renamed", "moved", "private", "values", "lints", "shown", "waiting_triggers", "resolving", "replies", "script_ignored", "kept")
 
 
 def run(table: Table, seat: int, steps: list[dict], call: Callable[[int, str, dict], dict], waited_for: Callable[[], bool]) -> dict:

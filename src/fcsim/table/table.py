@@ -26,6 +26,7 @@ from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
                           "commander", "host", "bottom", "tap", "sacrifice", "discard"})
+_SEARCHES = ("obj", "objs")  # where a name can mean a card in the caller's own library: the objects of a mutation
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
 # The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
@@ -43,7 +44,7 @@ _SHAPES = {
     "assignments": (list, dict, 'a list like [{"source": "c1", "target": {"seat": 1}, "amount": 2}]'),
     "targets": (list, dict, 'a list like [{"seat": 1}], [{"object": "c1"}] or [{"stack_item": "s1"}]'),
     "target": (dict, None, 'an object: {"seat": 1} for a player or {"object": "c1"} for a permanent'),
-    "from": (dict, None, 'a place in a hidden zone, like {"seat": 0, "zone": "library", "position": "top", "count": 1}'),
+    "from": (dict, None, 'a place, like {"seat": 0, "zone": "library", "position": "top", "count": 1}'),
     "enters": (dict, None, 'an object like {"tapped": true, "counters": {"+1/+1": 1}}'),
     "token": (dict, None, 'an object like {"name": "Soldier", "types": "Creature — Soldier", "power": "1", "toughness": "1"}'),
     "seats": (list, int, "a list of seat numbers, like [0, 2]"), "viewers": (list, int, "a list of seat numbers, like [0, 2]"),
@@ -151,6 +152,7 @@ class Table(Answers, Host, Journal):
             if tool in _READ_ONLY:
                 return getattr(self, f"_{tool}")(seat, args)
             self._followed: dict[str, str] = {}
+            self._searched: set[int] = set()  # the cards of its own library a call has named so far: a second "Forest" is another Forest
             result = self._execute(seat, tool, self._resolve(seat, args))
             # A handle that had died was taken for the card it named: said, so that the caller uses the new one from here on.
             return result | ({"renamed": self._followed} if self._followed else {})
@@ -234,21 +236,16 @@ class Table(Answers, Host, Journal):
         internal = self.handles[seat].resolve(kind, value)
         if internal is None:
             internal = self._other_half(seat, kind, value)
-        if internal is None and kind == "c" and isinstance(value, str):
-            # A card's name where a handle belongs: players write it again and again. It is taken when it can mean only one thing.
-            named = [o for o in self.game.objects.values() if o.addressable_by(seat) and o.face_known_to(seat) and o.name.casefold() == value.casefold()
-                     and o.zone != "library"]
-            if len(named) == 1:
-                return named[0].id
-            if named:
-                raise TableError("unknown_handle", f"{len(named)} cards you can point at are called {value!r}: "
-                                 + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops.whereabouts(self.game, o)})" for o in named[:8]) + ". Use the handle.")
+        named_only = internal is None and kind == "c" and isinstance(value, str) and not re.fullmatch(r"[cstq]\d+", value)
+        if named_only:
+            internal = self._named(seat, value, key)
         if internal is None:
             ability = kind == "c" and any(item.id == self.handles[seat].resolve("s", value) for item in self.game.stack)
             raise TableError("unknown_handle", f"{value!r} is an ability on the stack, which has no card: to take it off the stack use "
                                                f"{{\"op\": \"counter\", \"item\": \"{value}\"}}." if ability else
+                             f"No card you can see is called {value!r}" + (", and none in your library" if key in _SEARCHES else "") + ". Nothing was done." if named_only else
                              f"{value!r} is not one of your handles for `{key}`. Handles come from get_view and change when a card changes zones.")
-        if kind == "c":
+        if kind == "c" and internal not in self._searched:  # a card searched for is one its player could not point at before
             obj = self.game.objects.get(internal)
             if obj is None or not obj.addressable_by(seat):
                 moved = mutations.successor(self.game, internal)
@@ -264,6 +261,28 @@ class Table(Answers, Host, Journal):
                     else " Call get_view for current handles."
                 raise TableError("gone", f"{value!r} is no longer there: the card changed zones or was shuffled away.{where}")
         return internal
+
+    def _named(self, seat: int, name: str, key: str | None) -> int | None:
+        """The card a name stands for where a handle belongs: players write it again and again, and it is taken when it can
+        mean only one thing. That is the one card of that name the seat can see. Where it can see several, a payment that
+        taps or sacrifices means the seat's own permanent, if it has one of that name: "Sol Ring" in a payment was refused
+        while two players each had one. Where it can see none, a mutation means a card of that name in the seat's own
+        library, the topmost the call has not named already: that is a search, and what an effect lets a player search for
+        is the auditor's to check, as ever. A fetch land was three round trips, the first a refusal and the second a list
+        of ninety cards, eight times in one game. None where no card is meant."""
+        game, same = self.game, name.casefold()
+        seen = [o for o in game.objects.values() if o.zone != "library" and o.addressable_by(seat) and o.face_known_to(seat) and o.name.casefold() == same]
+        if len(seen) > 1 and key in ("tap", "sacrifice"):
+            seen = [o for o in seen if o.zone == "battlefield" and o.controller == seat] or seen
+        if len(seen) == 1:
+            return seen[0].id
+        if seen:
+            raise TableError("unknown_handle", f"{len(seen)} cards you can point at are called {name!r}: "
+                             + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops.whereabouts(game, o)})" for o in seen[:8]) + ". Use the handle.")
+        found = next((i for i in game.seats[seat].library if key in _SEARCHES and i not in self._searched and game.objects[i].name.casefold() == same), None)
+        if found is not None:
+            self._searched.add(found)
+        return found
 
     def _other_half(self, seat: int, kind: str, value) -> int | None:
         """A spell on the stack is two things with a handle each, the stack item and its card, and a player names it by

@@ -183,7 +183,7 @@ def test_arguments_of_the_wrong_shape_are_refused_in_words_and_never_raise():
         return error["message"]
     assert "`payment` must be an object like {\"tap\"" in refused("cast", {"card": island, "payment": "tap my lands"})
     assert "`tap` must be a list of handles" in refused("cast", {"card": island, "payment": {"tap": island}})
-    assert "`from` must be a place in a hidden zone, like {\"seat\": 0" in refused(
+    assert "`from` must be a place, like {\"seat\": 0" in refused(
         "act", {"because": "x", "mutations": [{"op": "move", "from": "library", "to": "hand"}]})
     assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": {"op": "draw"}})
     assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": ["draw a card"]})

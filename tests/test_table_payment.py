@@ -434,3 +434,22 @@ def test_the_mana_ready_is_counted_by_colour_as_each_source_can_make_it():
     table, _ = position([], ["Simic Growth Chamber", "Izzet Signet", "Island"])
     ready = {table.game.objects[table.handles[0].resolve("c", source["card"])].name: (source["amount"], source["of_each"]) for source in table.mana_ready(0)}
     assert ready == {"Simic Growth Chamber": (2, {"U": 1, "G": 1}), "Izzet Signet": (1, {"U": 1, "R": 1}), "Island": (1, {"U": 1})}
+
+
+def test_a_name_in_a_payment_is_the_payers_own_permanent_where_several_players_have_one():
+    """"Sol Ring" in a payment's `tap` was called ambiguous while two players each had one, and the plan it was a step of was
+    refused: what a payment taps or sacrifices is its player's own. Anywhere else a name several cards share is nobody's to guess."""
+    table, runner = position(["Llanowar Elves", "Diabolic Intent"], ["Swamp", "Swamp", "Grizzly Bears"], treasures=1)
+    table.patch([{"op": "create_token", "controller": 1, "token": TREASURE}, {"op": "create_token", "controller": 1, "token": {"name": "Grizzly Bears", "types": "Creature — Bear"}}],
+                "another player has one of each")
+    assert sum(1 for c in table.view(0)["battlefield"] if c["name"] == "Treasure") == 2
+    cast(table, runner, "@Llanowar Elves", {"tap": ["Treasure"]})
+    assert [(c["name"], c["controller"]) for c in table.view(0)["battlefield"] if c["name"] == "Treasure"] == [("Treasure", 1)]     # Ann's was tapped and sacrificed, Bob's is there
+    result = runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["grizzly bears"]}})
+    assert any("Grizzly Bears is sacrificed" in line for line in result["log"])
+    assert [(c["name"], c["controller"]) for c in table.view(0)["battlefield"] if c["name"] == "Grizzly Bears"] == [("Grizzly Bears", 1)]
+    # Bob's is the only one left, and no payment of Ann's taps it; and a name two cards share is refused wherever it is no payment.
+    table.patch([{"op": "create_token", "controller": 0, "token": TREASURE, "count": 2}], "two more of Ann's")
+    assert runner.step(0, "activate", {"source": "@Llanowar Elves", "ability": "{T}: Add {G}.", "mana_ability": True, "payment": {"tap": ["Treasure"]}},
+                       error="unknown_handle")["error"]["message"].startswith("2 cards you can point at are called 'Treasure'")   # two of her own: which, she says
+    assert "3 cards you can point at" in runner.step(0, "resolve", {"mutations": [{"op": "tap", "obj": "Treasure"}]}, error="unknown_handle")["error"]["message"]

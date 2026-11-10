@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import copy
-
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
 from ..table import Table, ops
@@ -29,8 +27,7 @@ _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\"
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
 The table itself removes a player who has lost, sends a commander home and destroys a creature with lethal damage when it \
-knows its numbers: look before you move a creature that may already have gone. A `move` whose `from` is {"zone": "library", \
-"name": NAME, "count"?} searches your own library for you."""
+knows its numbers: look before you move a creature that may already have gone."""
 
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
@@ -215,11 +212,6 @@ class SeatTools:
         a later call the table refuses leaves what was done done, and the result says what was not (`refused`)."""
         call = lambda suffix, tool, args: self.table.call(self.wake, f"{request_id}{suffix}", tool, args)  # noqa: E731
         before = self._handles()
-        if name in ("resolve", "act") and (found := self._searched(call, name, arguments)):
-            if isinstance(found, dict):
-                return found
-            result = self._chained(request_id, name, arguments)
-            return result if "error" in result else {**result, "searched": f"The table looked through your library for {', '.join(found)} and took what you named."}
         if name == "pass_priority":
             notes, policy, hold = arguments.pop("notes", None), arguments.pop("policy", None), arguments.pop("hold_for_end_step", None)
             if notes is not None and "error" in (done := call(":notes", "write_notes", {"text": str(notes)})):
@@ -274,63 +266,6 @@ class SeatTools:
                                                                                      if k in result or k in then}}
         return self._enriched(result, before)
 
-    def _searched(self, call, name: str, arguments: dict) -> list[str] | dict:
-        """A search of the seat's own library, said as a `move` that names the card: by `from` {"zone": "library", "name":
-        ...}, or by `obj` where a card of that name is nowhere the seat can see but in its library. The look that finds the
-        card is made first, as the explicit call a player makes, and the name is written as the handle the card then has.
-        Returns the names found, having rewritten `arguments`; none if nothing was searched for; the refusal if a card
-        asked for is not there. A fetch land was three round trips, the first a refusal and the second a list of ninety
-        cards: eight times in one game."""
-        game, handles, me = self.table.game, self.table.handles[self.seat], self.seat
-        library = [game.objects[i] for i in game.seats[me].library]
-
-        def only_there(value) -> bool:
-            """Named, and to be found only in the library: a name the seat can see elsewhere is the table's to read."""
-            if not isinstance(value, str) or handles.resolve("c", value) is not None:
-                return False
-            seen = any(o.name.casefold() == value.casefold() and o.zone != "library" and o.addressable_by(me) and o.face_known_to(me) for o in game.objects.values())
-            return not seen and any(o.name.casefold() == value.casefold() for o in library)
-
-        def by_place(move: dict) -> bool:
-            where = move.get("from")
-            return isinstance(where, dict) and where.get("zone") == "library" and isinstance(where.get("name"), str) and where.get("seat", me) == me
-
-        def asked(move: dict) -> list[tuple[str, int]]:
-            """The cards a move asks the library for, each with how many of it."""
-            if by_place(move):
-                return [(move["from"]["name"], int(move["from"].get("count") or 1))]
-            return [(value, 1) for value in (move.get("obj"), *(move.get("objs") or [])) if only_there(value)]
-
-        def moves(mutations) -> list[dict]:
-            return [inner for m in mutations if isinstance(m, dict) for inner in [m if m.get("op") == "move" else m.get("move")] if isinstance(inner, dict)] \
-                if isinstance(mutations, list) else []
-        if not any(asked(move) for move in moves(arguments.get("mutations"))):
-            return []
-        looked = call(":search", name, {"mutations": [{"op": "look", "from": {"seat": me, "zone": "library", "position": "top", "count": len(library)}}],
-                                        **({"because": f"Searching my library: {arguments.get('because', '')}"[:400]} if name == "act" else {})})
-        if "error" in looked:
-            return looked
-        left, found = list(library), []
-        arguments["mutations"] = copy.deepcopy(arguments["mutations"])
-        for move in moves(arguments["mutations"]):
-            took: dict[str, list[str]] = {}
-            for wanted, count in asked(move):
-                cards = [o for o in left if o.name.casefold() == wanted.casefold()][:count]
-                if not cards:
-                    return {"error": {"code": "not_in_library", "message": f"You looked through your library, and no card called {wanted!r} is left in it. Nothing else was done."}}
-                left = [o for o in left if o not in cards]
-                took.setdefault(wanted.casefold(), []).extend(handles.of("c", o.id) for o in cards)
-                found.append(wanted)
-            if by_place(move):
-                del move["from"]
-                move["objs"] = [handle for taken in took.values() for handle in taken]
-                continue
-            for key in ("obj", "objs") if took else ():
-                values = move.get(key)
-                swapped = [took[v.casefold()].pop(0) if isinstance(v, str) and took.get(v.casefold()) else v for v in (values if isinstance(values, list) else [values])]
-                if key in move:
-                    move[key] = swapped if isinstance(values, list) else swapped[0]
-        return list(dict.fromkeys(found))
     def _handles(self) -> tuple:
         game = self.table.game
         return set(game.objects), list(game.seats[self.seat].hand), [item.id for item in game.stack]
