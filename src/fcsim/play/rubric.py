@@ -101,8 +101,11 @@ def measure(game_dir: str | Path) -> dict:
     before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
     over = game.control.kind == "over"
     out = {seat: {**gone, "life_at_start_of_turn": life_at_start.get(gone["turn"], [None] * count)[seat]} for seat, gone in leavers.out.items()}
-    # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken.
+    # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken,
+    # and no turn of its player's either. It was counted as one, and as a turn on which the seat did nothing.
     unplayed = not over and game.turn.number in turns and not turns[game.turn.number]["actions"] and not turns[game.turn.number]["land"]
+    if unplayed:
+        del turns[game.turn.number]
     rounds = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
     for index, row in enumerate(seats):
         own = [t for t in turns.values() if t["seat"] == index]
@@ -208,9 +211,10 @@ def render_markdown(result: dict) -> str:
 def render(result: dict) -> str:
     lines = [f"RUBRIC  {result['rounds']} rounds" + (f", won by {result['winner']}" if result["winner"] else "" if result["over"] else ", unfinished")]
     lines += [f"  {s['verdict']:<14}{s['measure']:<17}{s['finding']}" for s in result["scores"]]
+    wide = max(len(s["name"]) for s in result["seats"]) + 2
     lines += ["", f"  (land drops: in a seat's first {LAND_DROP_ROUNDS} turns, those missed with a land in hand / turns with no land to play)",
-              "  seat               turns  idle  land drops missed  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
-    lines += [f"  {s['name']:<18}{s['turns']:>6}{s['idle_turns']:>6}{str(s['land_drops_missed']) + ' / ' + str(s['turns_with_no_land_to_play']):>19}{s['spells']:>8}{s['attackers']:>11}"
+              f"  {'seat':<{wide}} turns  idle  land drops missed  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
+    lines += [f"  {s['name']:<{wide}}{s['turns']:>6}{s['idle_turns']:>6}{str(s['land_drops_missed']) + ' / ' + str(s['turns_with_no_land_to_play']):>19}{s['spells']:>8}{s['attackers']:>11}"
               f"{s['blockers']:>10}{s['damage_to_players']:>19}{s['aimed_at_others']:>17} / {s['aimed_at_by_others'] + s['attacked_by_others']:<9}"
               f"{s['left_in_round'] or '-':>14}" for s in result["seats"]]
     return "\n".join(lines)

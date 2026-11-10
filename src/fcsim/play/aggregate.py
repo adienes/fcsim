@@ -206,8 +206,9 @@ def render(report: dict, *, deck: str | None = None) -> str:
               for g in report["games"] for p in [g["pace"]]]
     lines += ["", "RUBRIC  how many games got each verdict"]
     lines += [f"  {measure_:<17}" + "  ".join(f"{verdict} {count}" for verdict, count in sorted(row.items())) for measure_, row in report["verdicts"].items()]
-    lines += ["", "DECKS   games  wins  turns  idle  spells  damage to players  aimed at others  at instant speed  left in round"]
-    lines += [f"  {name:<18}{d['games']:>3}{d['wins']:>6}{d['turns']:>7}{d['idle_turns']:>6}{d['spells']:>8}{d['damage_to_players']:>19}"
+    wide = max(map(len, report["decks"]), default=0) + 2   # the heads stand over their columns, and a long name pushes its row no further than the others
+    lines += ["", f"{'DECKS':<{wide + 2}}games  wins  turns  idle  spells  damage to players  aimed at others  at instant speed  left in round"]
+    lines += [f"  {name:<{wide}}{d['games']:>5}{d['wins']:>6}{d['turns']:>7}{d['idle_turns']:>6}{d['spells']:>8}{d['damage_to_players']:>19}"
               f"{d['aimed_at_others']:>17}{d['responses']:>18}  {', '.join(map(str, d['left_in_rounds'])) or '-'}" for name, d in report["decks"].items()]
     lines += _piloting(report.get("pilots", {})) + _wanting_a_colour(report["decks"], report.get("held", {}))
     for name, rows in report["cards"].items():

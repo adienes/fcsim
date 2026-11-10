@@ -19,7 +19,7 @@ def _call(tool: str, error: str | None = None, **more) -> dict:
 
 
 def _event(n: int, seat: int | None, tool: str, step: str, turn: int = 1, **args) -> dict:
-    return {"n": n, "seat": seat, "tool": tool, "args": args, "turn": turn, "step": step}
+    return {"n": n, "seat": seat, "tool": tool, "args": args, "turn": turn, "step": step, "round": 1 if turn else 0}
 
 
 @pytest.fixture
@@ -88,3 +88,26 @@ def test_a_record_from_before_plans_and_one_that_names_no_events_still_read(game
     assert "CALLS  3 round trips in 1 wakes" in text and "  plans: 0\n" in text and "in the journal" not in text
     assert main(["status", str(game)]) == 0 and "CALLS  3 round trips" in capsys.readouterr().out
     assert main(["status", str(game), "--json"]) == 0 and json.loads(capsys.readouterr().out)["calls"]["pairs"]["count"] == 2
+
+
+def _state(turn: int, active: int, turns_taken: list[int]) -> dict:
+    seats = [{"index": index, "name": name, "status": "alive", "life": 40, "hand": [], "commander_casts": {}, "turns_taken": taken}
+             for index, (name, taken) in enumerate(zip(("Ann", "Bob"), turns_taken))]
+    return {"turn": {"number": turn, "active": active}, "seats": seats, "objects": {}, "winner": None}
+
+
+def test_the_round_is_the_journals_own_and_standings_older_than_the_journal_say_so(game):
+    """A game stopped at its cap has begun a turn the journal has no event in: its first player has taken a turn more
+    than the round the last event was made in, and status called that the round."""
+    (game / "state.json").write_text(json.dumps(_state(3, ANN, [2, 1])), encoding="utf-8")
+    seen = status(game)
+    assert seen["at"] == {"round": 1, "table_turn": 2, "step": "main1"} and seen["standings_at_table_turn"] == 3
+    assert "round 1 (table turn 2), main1" in render(seen) and "the journal has gone on since" not in render(seen)
+    # While a game is played its saved state is a turn's end old.
+    (game / "state.json").write_text(json.dumps(_state(1, ANN, [1, 0])), encoding="utf-8")
+    assert "  (as the table stood when table turn 1 began; the journal has gone on since)" in render(status(game))
+    # A journal from before events carried their round: the active player's own turn number, from the saved state.
+    events = [{key: value for key, value in json.loads(line).items() if key != "round"} for line in (game / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    (game / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+    (game / "state.json").write_text(json.dumps(_state(2, BOB, [2, 1])), encoding="utf-8")
+    assert status(game)["at"]["round"] == 1

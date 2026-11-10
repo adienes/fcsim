@@ -155,8 +155,12 @@ def status(game_dir: str | Path) -> dict:
     calls = call_sequences(wakes, events, names)
     return {
         "directory": str(directory.path), "seats": names, "events": len(events),
-        "at": {"round": (max((s.get("turns_taken", 0) for s in state["seats"]), default=0) or "?") if state else "?",
+        # Where the journal stands, by its last event's own stamp. The round was once the most turns any seat had taken, which is a
+        # round later than the table's once a capped game has begun the turn it stopped at; a journal from before events
+        # carried their round says what its saved state says of the active player.
+        "at": {"round": last.get("round") or (state["seats"][state["turn"]["active"]].get("turns_taken") if state else None) or "?",
                "table_turn": last["turn"], "step": last["step"]},
+        "standings_at_table_turn": state["turn"]["number"] if state else None,
         "standings": [{"name": s["name"], "status": s["status"], "life": s["life"], "hand": len(s["hand"]),
                        "permanents": sum(1 for o in state["objects"].values() if o["zone"] == "battlefield" and o["controller"] == s["index"]),
                        "commander_casts": s["commander_casts"]} for s in state["seats"]] if state else [],
@@ -212,8 +216,11 @@ def render(report: dict) -> str:
     at, time = report["at"], report["time"]
     lines = [f"{report['directory']}", f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
              + (f"; winner: {report['winner']}" if report["winner"] else ""), ""]
-    lines += [f"  {s['name']:<18}{s['status']:<11}{s['life']:>4} life  {s['hand']} in hand  {s['permanents']:>2} permanents"
+    wide = max((len(s["name"]) for s in report["standings"]), default=0) + 2   # a name longer than its column ran into the word after it
+    lines += [f"  {s['name']:<{wide}}{s['status']:<11}{s['life']:>4} life  {s['hand']} in hand  {s['permanents']:>2} permanents"
               + (f"  commander cast x{sum(s['commander_casts'].values())}" if s["commander_casts"] else "") for s in report["standings"]]
+    if report["standings"] and report["standings_at_table_turn"] < at["table_turn"]:   # saved at each turn's end: a game being played is ahead of it
+        lines.append(f"  (as the table stood when table turn {report['standings_at_table_turn']} began; the journal has gone on since)")
     trips = f"{time['tool_calls']} tool calls" if time["calls_made"] == time["tool_calls"] else \
         (f"{time['tool_calls']} round trips for {time['calls_made']} calls ({time['plans']} plans made {time['calls_made_in_plans']} of them, "
          f"{time['plans_stopped_short']} stopped short)")
