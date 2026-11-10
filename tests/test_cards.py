@@ -439,3 +439,74 @@ def test_a_card_with_no_additional_cost_or_an_optional_one_has_none():
     from fcsim.cards.model import additional_cost
     assert additional_cost("Draw two cards.") is None and additional_cost("As an additional cost to cast this spell, you may sacrifice an artifact.") is None
     assert _card("Sol Ring", "{T}: Add {C}{C}.", type_line="Artifact").table_facts()["additional_cost"] is None
+
+
+STATION = "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at {n}+.)"
+# Each as `fcsim cards show` gives it.
+STRIATED = {
+    "Hearthhull, the Worldseed": dict(text=STATION.format(n=8) + "\n2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.\n8+ | Flying, vigilance, "
+                                      "haste\nWhenever you sacrifice a land, each opponent loses 2 life.", type_line="Legendary Artifact — Spacecraft", keywords=["Station"], power="6", toughness="7"),
+    "Exploration Broodship": dict(text=STATION.format(n=8) + "\n3+ | You may play an additional land on each of your turns.\n8+ | Flying\nOnce during each of your turns, you may cast a "
+                                  "permanent spell from your graveyard by sacrificing a land in addition to paying its other costs.", type_line="Artifact — Spacecraft", keywords=["Station"]),
+    "The Seriema": dict(text="When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\n" + STATION.format(n=7)
+                        + "\n7+ | Flying\nOther tapped legendary creatures you control have indestructible.", type_line="Legendary Artifact — Spacecraft", keywords=["Station"]),
+    "Uthros Research Craft": dict(text=STATION.format(n=12) + "\n3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.\n12+ | Flying\nThis "
+                                  "Spacecraft gets +1/+0 for each artifact you control.", type_line="Artifact — Spacecraft", keywords=["Station"]),
+    "Student of Warfare": dict(text="Level up {W} ({W}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 2-6\n3/3\nFirst strike\nLEVEL 7+\n4/4\nDouble strike",
+                               type_line="Creature — Human Knight", keywords=["First strike", "Level Up", "Double strike"], power="1", toughness="1"),
+    "Joraga Treespeaker": dict(text="Level up {1}{G} ({1}{G}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-4\n1/2\n{T}: Add {G}{G}.\nLEVEL 5+\n1/4\nElves you "
+                               "control have \"{T}: Add {G}{G}.\"", type_line="Creature — Elf Druid", keywords=["Level Up"], produced="G", power="1", toughness="1"),
+    "Hada Spy Patrol": dict(text="Level up {2}{U} ({2}{U}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-2\n2/2\nThis creature can't be blocked.\nLEVEL 3+\n3/3\n"
+                            "Shroud (This creature can't be the target of spells or abilities.)\nThis creature can't be blocked.", type_line="Creature — Human Rogue",
+                            keywords=["Shroud", "Level Up"], power="1", toughness="1"),
+    "Stormchaser's Talent": dict(text="(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a 1/1 blue and red Otter creature token with prowess.\n"
+                                 "{3}{U}: Level 2\nWhen this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.\n{5}{U}: Level 3\n"
+                                 "Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.", type_line="Enchantment — Class"),
+    "Diviner's Portent": dict(text="Roll a d20 and add the number of cards in your hand.\n1—14 | Draw X cards.\n15+ | Scry X, then draw X cards.", type_line="Instant", keywords=["Scry"]),
+}
+
+
+def striated(name: str):
+    return _card(name, **STRIATED[name])
+
+
+def test_a_levels_abilities_are_read_under_the_level_so_that_none_can_be_taken_for_one_the_card_always_has():
+    """In one game the auditor read Hearthhull's last line, printed after its 8+ station symbol, as an ability it always had
+    (rules 721.2 and 721.4 make it part of that level), and the finding decided the game, became a lesson and a hook."""
+    hearthhull = striated("Hearthhull, the Worldseed")
+    assert hearthhull.reading() == [
+        STATION.format(n=8), "With 2 or more charge counters on it, it has: \"{1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.\"",
+        "With 8 or more charge counters on it, it has: \"Flying, vigilance, haste\" and \"Whenever you sacrifice a land, each opponent loses 2 life.\""]
+    assert hearthhull.read == " ".join(hearthhull.reading()) and "\n8+ | Flying, vigilance, haste\nWhenever" in hearthhull.text      # the text code parses is as it was
+    assert striated("Exploration Broodship").reading()[1:] == [
+        "With 3 or more charge counters on it, it has: \"You may play an additional land on each of your turns.\"",
+        "With 8 or more charge counters on it, it has: \"Flying\" and \"Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in "
+        "addition to paying its other costs.\""]
+    seriema = striated("The Seriema").reading()        # what is printed before the first station symbol is treated normally (rule 721.4)
+    assert seriema[0].startswith("When The Seriema enters, search your library") and seriema[1] == STATION.format(n=7) and len(seriema) == 3
+    assert seriema[2] == "With 7 or more charge counters on it, it has: \"Flying\" and \"Other tapped legendary creatures you control have indestructible.\""
+    assert striated("Uthros Research Craft").reading()[1:] == [
+        "With 3 or more charge counters on it, it has: \"Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.\"",
+        "With 12 or more charge counters on it, it has: \"Flying\" and \"This Spacecraft gets +1/+0 for each artifact you control.\""]
+    # A leveler's level has its power and toughness too (rule 711.2), and a Class's level its bar (rule 716.2a).
+    assert striated("Student of Warfare").reading()[1:] == ["With 2 to 6 level counters on it, it is 3/3 and has: \"First strike\".",
+                                                            "With 7 or more level counters on it, it is 4/4 and has: \"Double strike\"."]
+    assert striated("Stormchaser's Talent").reading()[2:] == [
+        "{3}{U}: Level 2. At level 2 or greater, it has: \"When this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.\"",
+        "{5}{U}: Level 3. At level 3 or greater, it has: \"Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.\""]
+    portent = striated("Diviner's Portent")            # a die's table has lines that begin like a station symbol, and is no station card
+    assert portent.reading() == portent.text.splitlines() and "levels" not in portent.table_facts()
+
+
+def test_what_a_card_has_only_at_a_level_is_told_to_the_table_by_level_and_not_as_what_it_always_has():
+    student = striated("Student of Warfare").table_facts()
+    assert student["keywords"] == ["Level Up"] and (student["power"], student["toughness"]) == ("1", "1")
+    assert [(level["counter"], level["min"], level["max"], level["keywords"], level["power"], level["toughness"]) for level in student["levels"]] == [
+        ("level", 2, 6, ["First strike"], "3", "3"), ("level", 7, None, ["Double strike"], "4", "4")]
+    joraga = striated("Joraga Treespeaker")
+    assert joraga.mana_abilities == [] and joraga.tap_source is None and [a["text"] for a in joraga.table_facts()["levels"][0]["mana"]] == ["{T}: Add {G}{G}."]
+    patrol = striated("Hada Spy Patrol").table_facts()
+    assert not patrol["combat"]["unblockable"] and [level["combat"]["unblockable"] for level in patrol["levels"]] == [True, True] and patrol["keywords"] == ["Level Up"]
+    hearthhull = striated("Hearthhull, the Worldseed").table_facts()
+    assert [(level["counter"], level["min"], level["keywords"]) for level in hearthhull["levels"]] == [("charge", 2, []), ("charge", 8, ["Flying", "Vigilance", "Haste"])]
+    assert [level["counter"] for level in striated("Stormchaser's Talent").table_facts()["levels"]] == [None, None]      # a Class's level is no counter the table can count

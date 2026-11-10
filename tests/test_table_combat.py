@@ -400,3 +400,27 @@ def test_an_additional_combat_made_during_combat_comes_after_that_combat_not_in_
     pass_until(old, before, "declare_attackers")
     before.step(0, "act", {"because": "as it was", "mutations": [{"op": "extra_combat"}]})
     assert old.game.turn.remaining[:2] == ["begin_combat", "declare_attackers"]
+
+
+def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
+    """What a leveler or a station card has at a level reaches the table by level (`Card.table_facts`), and the table counts
+    the counters: the keywords Scryfall lists for a leveler were its keywords at no level at all."""
+    from test_cards import striated
+
+    from fcsim.table import mana, mechanics
+    cards = {**CARDS, **{name: striated(name).table_facts() for name in ("Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed")}}
+    table, runner = battle(["Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed"], ["Grizzly Bears"])
+    table.card_lookup = cards.get
+    student, joraga, patrol, hearthhull, bears = (next(o.id for o in table.game.objects.values() if o.name == name and o.zone == "battlefield")
+                                                  for name in ("Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed", "Grizzly Bears"))
+    at = lambda obj_id: table.game.objects[obj_id]  # noqa: E731
+    known = lambda obj_id: mechanics.stats(table.game, at(obj_id), table.card_lookup)  # noqa: E731
+    assert (known(student)["power"], known(student)["keywords"]) == (1, set()) and mana.ways(table.game, at(joraga), table.card_lookup) == []
+    assert mechanics.block_problem(table.game, at(bears), at(patrol), table.card_lookup) is None and known(hearthhull)["keywords"] == set()
+    table.patch([{"op": "counters", "obj": obj, "kind": kind, "set": n} for obj, kind, n in ((student, "level", 2), (joraga, "level", 1), (patrol, "level", 1), (hearthhull, "charge", 7))], "set up")
+    assert (known(student)["power"], known(student)["toughness"], known(student)["keywords"]) == (3, 3, {"first strike"})
+    assert [way["text"] for way in mana.ways(table.game, at(joraga), table.card_lookup)] == ["{T}: Add {G}{G}."] and sum(s["amount"] for s in table.mana_ready(0)) == 2
+    assert mechanics.block_problem(table.game, at(bears), at(patrol), table.card_lookup) == "Hada Spy Patrol can't be blocked."
+    assert known(hearthhull)["keywords"] == set()                                      # 7 charge counters: not the 8 its flying waits for
+    table.patch([{"op": "counters", "obj": student, "kind": "level", "set": 7}, {"op": "counters", "obj": hearthhull, "kind": "charge", "set": 8}], "set up")
+    assert (known(student)["power"], known(student)["keywords"]) == (4, {"double strike"}) and known(hearthhull)["keywords"] == {"flying", "vigilance", "haste"}

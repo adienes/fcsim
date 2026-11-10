@@ -54,7 +54,7 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
     `text`, its rules text, since nothing else says what a token's keywords are. Empty for a card the table was told nothing about."""
     if obj.face_down:
         return _FACE_DOWN
-    card = (lookup(obj.name) if lookup else None) or {}
+    card = _at_its_level((lookup(obj.name) if lookup else None) or {}, obj)
     if obj.token is None:
         return card
     token, text = obj.token, text_of(obj)
@@ -66,6 +66,23 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
     # A copy is the card it copies, and whatever its definition adds or changes.
     return {**card, **{key: value for key, value in mine.items() if value and key not in ("mana", "combat")}, "keywords": [*card.get("keywords", []), *mine["keywords"]],
             **({"mana": [*card.get("mana", []), *mine["mana"]]} if "mana" in card or mine["mana"] else {})}
+
+
+def _at_its_level(card: dict, obj: Obj) -> dict:
+    """A card with levels (`Card.table_facts`: a leveler, a station card) as it is with the counters on this permanent:
+    what it always has, and with it the keywords, mana abilities and combat facts of each level its counters reach, and
+    a leveler's power and toughness there. A level the table cannot count (a Class's) is never reached: what it gives
+    is its player's to say, as an effect on no card is."""
+    reached = [level for level in card.get("levels") or () if level["counter"] is not None and obj.zone == "battlefield"
+               and level["min"] <= obj.counters.get(level["counter"], 0) and (level["max"] is None or obj.counters.get(level["counter"], 0) <= level["max"])]
+    for level in reached:
+        combat, more = card.get("combat") or {}, level["combat"]
+        card = {**card, "keywords": [*card.get("keywords", []), *level["keywords"]], "mana": [*(card.get("mana") or []), *level["mana"]],
+                "combat": {**more, **{key: combat[key] or more[key] for key in ("cant_block", "unblockable", "as_counters") if key in combat},
+                           "toxic": combat.get("toxic", 0) + more["toxic"], "says": [*combat.get("says", []), *more["says"]], "others": [*combat.get("others", []), *more["others"]],
+                           "host": combat.get("host") or more["host"]},
+                **{key: level[key] for key in ("power", "toughness") if key in level}}
+    return card
 
 
 def keywords(known: dict, among) -> set[str]:

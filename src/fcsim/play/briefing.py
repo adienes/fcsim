@@ -410,7 +410,7 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
         face = found.front if found else None
         stats = f" {face.power}/{face.toughness}" if face and face.power is not None else ""
         hand.append(f"- [{card['handle']}] {card['name']}" + (f" {found.mana_cost} [{face.type_line}{stats}] "
-                                                               f"{' '.join(found.text.split())}" if found else ""))
+                                                               f"{found.read}" if found else ""))
     cards = card_reference([n for n in reference(table, database, seat, view) if not again or n not in known], database, rulings_per_card=0)
     waiting = [scripting.line(t) for t in view["waiting_triggers"] if t["seat"] == seat]
     asked = [f"- [{q['handle']}] from {names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
@@ -494,8 +494,7 @@ def deck_reference(deck, database: CardDatabase | None = None) -> str:
     for card, count in [(c, 1) for c in deck.commanders] + list(deck.cards):
         face = card.front
         stats = f" {face.power}/{face.toughness}" if face.power is not None else ""
-        text = " ".join(card.text.split())
-        lines.append(f"{count} {card.name} {card.mana_cost} [{face.type_line}{stats}] {text}")
+        lines.append(f"{count} {card.name} {card.mana_cost} [{face.type_line}{stats}] {card.read}")
     return "\n".join(lines)
 
 

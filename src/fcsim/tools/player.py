@@ -182,7 +182,7 @@ class SeatTools:
                 result = {"error": {"code": "unknown_card", "message": "No such card." + (f" Did you mean: {hint}?" if hint else "")}}
             else:
                 result = {"name": card.name, "mana_cost": card.mana_cost, "mana_value": card.mana_value,
-                          "faces": [{k: v for k, v in vars(face).items() if v not in (None, "")} for face in card.faces],
+                          "faces": [{k: v for k, v in {**vars(face), "oracle_text": "\n".join(card.reading(face))}.items() if v not in (None, "")} for face in card.faces],
                           "color_identity": list(card.color_identity), "rulings": self.database.rulings(card)[-8:]}
         elif name == "lookup_rule":
             try:

@@ -31,6 +31,15 @@ _ADDITIONAL = re.compile(r"As an additional cost to cast this spell, ([^.]*)\.")
 _COST_VERB = re.compile(r"(?:sacrifice|discard|pay|exile|reveal|tap|return|put|behold|blight|collect|choose|waterbend)\b")
 _HOW_MANY = {"a": 1, "an": 1, "x": 0, "all": 0, "any number of": 0, **_NUMBER_WORDS}  # X, "all" and "any number" can be none at all
 _COUNT = r"(?P<n>any number of|\w+)"
+# The three kinds of card whose text box is striated (rules 711, 716 and 721): everything printed from one level's marker to the next
+# is part of that level's static ability, and the card has it only at that level. Each marker is a whole line of the text
+# as the card data gives it, or begins one: "LEVEL 2-6" and "LEVEL 7+", then the level's power/toughness box on a line of
+# its own; "{3}{U}: Level 2"; "8+ | Flying". A d20 table has lines that begin like a station symbol, so a station card is
+# told by its keyword.
+_LEVEL_MARKERS = {"leveler": re.compile(r"LEVEL (?P<low>\d+)(?:-(?P<high>\d+)|\+)"), "class": re.compile(r"(?P<bar>.+: Level (?P<low>\d+))"),
+                  "station": re.compile(r"(?P<low>\d+)\+ \| (?P<first>.+)")}
+_LEVEL_COUNTERS = {"leveler": "level", "station": "charge"}   # a Class's level is a designation (rule 716.2b), not a counter
+_BOX = re.compile(r"(?P<power>[\d*+-]+)/(?P<toughness>[\d*+-]+)")
 
 
 @dataclass(frozen=True)
@@ -106,24 +115,80 @@ class Card:
         `mana_amount` are the short answer for whoever only asks what tapping it gives turn after turn
         (`tap_source`): nothing for a card that makes mana some other way. `additional_cost` is what
         casting it costs beside its mana, as ways a board can be checked for. `combat` is what a
-        permanent's text says of combat beyond its keywords (`combat_facts`)."""
+        permanent's text says of combat beyond its keywords (`combat_facts`).
+
+        All of that is what the card has at all times. What a leveler, a Class or a station card has
+        only at a level (`striations`) is in `levels`, each {"counter", "min", "max", "keywords", "mana",
+        "combat", and for a leveler's level its "power" and "toughness"}: `counter` is the kind of
+        counter that is counted ("level", "charge"), or None for a Class's level, which no counter shows."""
         source = self.tap_source or {"colors": [], "amount": 1}
+        plain, levels = self.striations(self.front)
+        always, inside = "\n".join(plain), "\n".join(line for level in levels for line in level["lines"])
+
+        def only_at_a_level(keyword: str) -> bool:
+            named = re.compile(rf"\b{re.escape(keyword)}\b", re.IGNORECASE)
+            return bool(named.search(inside)) and not named.search(always)
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
-                "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
+                "keywords": sorted(keyword for keyword in self.keywords if not only_at_a_level(keyword)),
+                "power": self.front.power, "toughness": self.front.toughness,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
                 "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text),
-                "combat": combat_facts(self.front.oracle_text, self.front.name) if self.is_permanent else None}
+                "combat": combat_facts(always, self.front.name) if self.is_permanent else None,
+                **({"levels": [{"counter": level["counter"], "min": level["min"], "max": level["max"], "keywords": _keywords_listed(level["lines"]),
+                                "mana": mana_abilities("\n".join(level["lines"]), produced_mana=self.produced_mana, name=self.front.name),
+                                "combat": combat_facts("\n".join(level["lines"]), self.front.name),
+                                **({"power": level["box"][0], "toughness": level["box"][1]} if level["box"] else {})} for level in levels]} if levels else {})}
+
+    def striations(self, face: Face) -> tuple[list[str], list[dict]]:
+        """A face's oracle text as the rules read a striated text box: the lines that are treated normally (rules 711.4,
+        716.3, 721.4: whatever is printed before the first level marker), and its levels in order, each {"counter",
+        "min", "max", "box", "bar", "lines"}. A level's `lines` are the abilities the card has only at that level;
+        `box` is a leveler's (power, toughness) there; `bar` a Class's level bar as printed. A card of no such
+        kind has every line and no levels. Hearthhull's last line, read as an ability it always has, decided a game."""
+        lines = face.oracle_text.splitlines()
+        kind = "station" if "Station" in self.keywords else "class" if "Class" in face.type_line.partition("—")[2].split() else "leveler"
+        marker = _LEVEL_MARKERS[kind]
+        plain, levels = [], []
+        for line in lines:
+            found = marker.fullmatch(line)
+            if found:
+                at = found.groupdict()
+                levels.append({"counter": _LEVEL_COUNTERS.get(kind), "min": int(at["low"]), "max": int(at["high"]) if at.get("high") else None,
+                               "box": None, "bar": at.get("bar"), "lines": [at["first"]] if at.get("first") else []})
+            elif levels and kind == "leveler" and not levels[-1]["lines"] and levels[-1]["box"] is None and (box := _BOX.fullmatch(line)):
+                levels[-1]["box"] = (box["power"], box["toughness"])
+            else:
+                (levels[-1]["lines"] if levels else plain).append(line)
+        return plain, levels
+
+    def reading(self, face: Face | None = None) -> list[str]:
+        """A face's oracle text (every face's, without one) as lines for a reader, a model above all: the text as
+        printed, except that each level of a striated card is one line that holds everything the level gives, so that
+        no ability of a level can be read as one the card always has. "With 8 or more charge counters on it, it has:
+        \"Flying, vigilance, haste\" and \"Whenever you sacrifice a land, each opponent loses 2 life.\"" Code that
+        parses a card reads `oracle_text`, which is left as the card data has it."""
+        if face is None:
+            return [line for each in self.faces for line in self.reading(each)]
+        plain, levels = self.striations(face)
+        return plain + [_level_said(level) for level in levels]
+
+    @property
+    def read(self) -> str:
+        """`reading`, every face, as one line: what a list of cards gives beside each name."""
+        return " ".join(" ".join(self.reading()).split())
 
     @property
     def mana_abilities(self) -> list[dict]:
         """The activated abilities of this card that add mana, read from its oracle text (`mana_abilities`):
         those of the front face, and of the land on the back of a modal card, which is played as itself.
+        One it has only at a level is not among them (`striations`; `table_facts` gives those by level).
 
         A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
         (Urborg, Yavimaya: "each land is a Swamp"), and is tapped for one mana of those colors."""
         faces = self.faces if self.layout == "modal_dfc" else self.faces[:1]
-        found = [ability for face in faces for ability in mana_abilities(face.oracle_text, face.type_line, self.produced_mana, name=face.name)]
-        return found or ([tapped_for(sorted(self.produced_mana))] if self.is_land and self.produced_mana else [])
+        found = [ability for face in faces for ability in mana_abilities("\n".join(self.striations(face)[0]), face.type_line, self.produced_mana, name=face.name)]
+        levelled = any(level["lines"] for face in faces for level in self.striations(face)[1])
+        return found or ([tapped_for(sorted(self.produced_mana))] if self.is_land and self.produced_mana and not levelled else [])
 
     @property
     def tap_source(self) -> dict | None:
@@ -198,6 +263,32 @@ class Card:
 
 def symbols(mana_cost: str) -> list[str]:
     return _SYMBOL.findall(mana_cost)
+
+
+def _level_said(level: dict) -> str:
+    """One level of a striated card as a sentence that holds all it gives (rules 711.2, 716.2a and 721.2a)."""
+    low, high = level["min"], level["max"]
+    has = [f'"{line}"' for line in level["lines"]]
+    gives = (" and ".join([", ".join(has[:-1]), has[-1]]) if len(has) > 1 else has[0]) if has else ""
+    gives += "" if not has or level["lines"][-1].endswith((".", '"', ")")) else "."
+    if level["bar"]:
+        return f"{level['bar']}. At level {low} or greater, it has: {gives}" if gives else f"{level['bar']}."
+    count = f"{low} or more" if high is None else f"exactly {low}" if high == low else f"{low} to {high}"
+    said = f"With {count} {level['counter']} counters on it, it "
+    if level["box"]:
+        return said + f"is {level['box'][0]}/{level['box'][1]}" + (f" and has: {gives}" if gives else ".")
+    return said + f"has: {gives}"
+
+
+def _keywords_listed(lines: list[str]) -> list[str]:
+    """The keywords a level's lines list by themselves ("Flying, vigilance, haste"): Scryfall names a leveler's among the
+    card's keywords and a station card's not at all, so they are read where they are printed."""
+    found = []
+    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in lines):
+        parts = [part.strip() for part in re.split(r"[,;]", line)]
+        if line and "." not in line and ":" not in line and all(0 < len(part.split()) <= 3 for part in parts):
+            found += [part.capitalize() for part in parts]
+    return found
 
 
 def _kinds(named: str, plural: bool) -> list[list[str]] | None:

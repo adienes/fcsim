@@ -144,6 +144,9 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
     assert f"You are {name} (seat {seat}), one of {len(scenario['seats'])} players" in shown and "HOW TO PLAY COMMANDER WELL" in shown and "Spend your mana." in shown
     assert "YOUR DECK (count, name, cost, type, text)" in shown and "YOUR HAND" in shown and "THE TABLE" in shown
     assert scenario["about"] not in shown and "lines" not in shown and '"expect"' not in shown   # nothing of the answer
+    if scenario["id"] == "drain-waits-for-the-station":   # the level's abilities under the level, in the list and among the cards in play, and nowhere as printed
+        assert shown.count("With 8 or more charge counters on it, it has: \"Flying, vigilance, haste\" and \"Whenever you sacrifice a land, each opponent loses 2 life.\"") >= 2
+        assert "8+ | Flying" not in shown
     if scenario["decision"] == "opening":
         assert "one question, no tools; the answer is keep" in text and "This is your opening hand, after 0 mulligan(s)." in text
         assert all(card if isinstance(card, str) else card["card"] in shown for card in scenario["hand"][name])
