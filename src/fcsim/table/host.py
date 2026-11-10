@@ -185,7 +185,8 @@ class Host:
             ledger.forget(game, {hook.get("source_id") for hook in args["hooks"]})
         for hook in args["hooks"]:
             source = game.objects.get(hook.get("source_id"))
-            entry = ledger.from_hook(hook, source, script_problem=scripts.problem, shaped=scripts.shaped, exceptions=rules.patterns_know_when(game))
+            entry = ledger.from_hook(hook, source, script_problem=lambda script: scripts.problem(script, says_more=rules.scripts_say_more(game)), shaped=scripts.shaped,
+                                     exceptions=rules.patterns_know_when(game))
             hook["script"] = scripts.shaped(hook.get("script"))  # the journal keeps the script as it was read
             if not any(ledger.same(entry, other) for other in game.ledger):
                 game.ledger.append(entry)

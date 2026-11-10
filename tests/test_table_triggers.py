@@ -413,6 +413,78 @@ def test_a_player_can_say_what_its_trigger_does_and_the_table_resolves_it():
     assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
 
 
+MAKER = "At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step."
+ELEMENTAL = [{"op": "create_token", "token": {"name": "Elemental", "types": "Creature — Elemental", "power": "2", "toughness": "1", "text": "Trample, haste"},
+              "enters": {"tapped": True, "counters": {"+1/+1": 1}}},
+             {"op": "counters", "on": "token", "kind": "+1/+1", "delta": 1},
+             {"op": "delay", "step": "end", "text": "Sacrifice the Elemental token.", "script": [{"op": "move", "what": "token", "to": "graveyard"}]}]
+
+
+def _maker(mechanics: int | None = None) -> tuple[Table, ScriptedRunner, str]:
+    table = Table(seats(), seed=5, first=0, mechanics=mechanics)
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    maker = spell_in_hand(table, 0)
+    runner.step(0, "act", {"because": "test set-up", "mutations": [{"op": "move", "obj": f"@{maker}", "to": "battlefield"}]})
+    return table, runner, maker
+
+
+@pytest.mark.parametrize("dies", [False, True])
+def test_a_script_names_the_token_it_made_and_never_the_permanent_that_made_it(dies):
+    """One pilot wrote "create a token; sacrifice it at the beginning of the next end step" as a delayed move of "self", the
+    one word a script had for a permanent: the token died in combat, and at the end step the table put the creature that
+    had made it into the graveyard. The token a script makes is "token", there and in what the script delays; the driver
+    refused a script for every such ability until the table had the word."""
+    from fcsim.table import scripts
+    from fcsim.tools import scripting
+    assert scripts.problem(ELEMENTAL) is None and scripting.refusal(MAKER, ELEMENTAL) is None and scripting.mark(MAKER) == "script: yes"
+    table, runner, maker = _maker()
+    done = runner.step(0, "add_trigger", {"source": f"@{maker}", "text": MAKER, "script": ELEMENTAL})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    token = next(c for c in table.view(0)["battlefield"] if c.get("name") == "Elemental")
+    assert token["tapped"] and token["counters"] == {"+1/+1": 2} and done["ok"]                  # entered as the script said, and the script's next step found it
+    assert [e["bound"]["tokens"] for e in table.game.ledger if e["kind"] == "delayed"] == [[table.game.objects[table.handles[0].resolve("c", token["handle"])].uid]]
+    if dies:
+        runner.step(0, "act", {"because": "A made-up effect destroys the token.", "mutations": [{"op": "move", "obj": token["handle"], "to": "graveyard"}]})
+    for _ in range(60):
+        seat, kind = table.expected()[0]
+        if table.game.turn.number == 2:
+            break
+        runner.step(seat, {"priority": "pass_priority", "declare_attackers": "declare_attackers", "discard": "finish_step"}.get(kind, kind))
+    names = [c.get("name") for c in table.view(0)["battlefield"]]
+    assert "Elemental" not in names and maker in names                                         # the token is gone either way, and its maker never is
+    assert _replays(table)
+
+
+def test_a_script_adds_mana_to_its_controllers_pool_for_as_long_as_it_says():
+    """A firebending script with a `mana` operation was not a script, and its trigger was resolved by hand each attack."""
+    from fcsim.table import scripts
+    fire = [{"op": "mana", "add": "RR", "until": "end_of_combat"}]
+    assert scripts.problem(fire) is None and scripts.problem(scripts.shaped([{"mana": {"add": "{R}{R}"}}])) is None
+    assert "is mana" in scripts.problem([{"op": "mana", "add": "two red"}]) and "is one of: step, end_of_combat" in scripts.problem([{"op": "mana", "add": "R", "until": "forever"}])
+    table, runner, bender = _maker()
+    runner.step(0, "add_trigger", {"source": f"@{bender}", "text": "Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)", "script": fire})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.view(1)["seats"][0]["mana_pool"] == "{R}{R}" and table.game.seats[0].pool == [["R", "end_of_combat"], ["R", "end_of_combat"]]
+    assert any("resolves by script" in line and "adds {R}{R} (until end of combat)" in line for line in table.events[-1]["public"]) and _replays(table)
+
+
+def test_a_hook_of_a_journal_from_before_scripts_said_more_keeps_no_script_that_says_it():
+    """A hook's script that the table could not run was not kept, and a journal of then holds such hooks: read under the
+    rules of then, they are still not kept, or a trigger nobody resolved by script in the game would be on its replay."""
+    for mechanics, kept in ((15, False), (None, True)):
+        table, runner, maker = _maker(mechanics)
+        handle = next(o["handle"] for o in table.view(None)["battlefield"] if o["name"] == maker)
+        table.apply_hooks([{"kind": "step_trigger", "handle": handle, "step": "begin_combat", "whose": 0, "text": MAKER, "script": ELEMENTAL, "scripted": True},
+                           {"kind": "event_trigger", "handle": handle, "on": {"event": "attacks", "self": True}, "text": "Firebending 1", "script": [{"mana": {"add": "R"}}]}])
+        assert ["script" in entry for entry in table.game.ledger] == [kept, kept] and _replays(table)
+    assert "is not one of" in __import__("fcsim.table.scripts", fromlist=["x"]).problem([{"op": "mana", "add": "R"}], says_more=False)
+
+
 def test_alternatives_alone_decide_whatever_event_is_written_beside_them():
     from fcsim.table import triggers
     zuko = {"event": "cast", "any_of": [{"event": "cast", "from": "exile", "who": "you"}, {"event": "moved", "from": "exile", "to": "battlefield", "who": "you"}]}

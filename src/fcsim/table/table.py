@@ -498,7 +498,7 @@ class Table(Answers, Host, Journal):
                          modes=args.get("modes", []), payment=paid,
                          auto_permanent=args.get("resolves") == "auto_permanent")
         game.stack.append(item)
-        self._targets(game, item)
+        triggers.aimed(game, item)
         turn.acted(game)
         told = ops.Told(public=[f"{self._name(seat)} casts {item.source_name} from {origin}"
                                 f"{ops.targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
@@ -543,13 +543,6 @@ class Table(Answers, Host, Journal):
         if casts:
             lints.append(f"Commander tax: {name} costs {{{2 * casts}}} more this time.")
         return lints
-
-    @staticmethod
-    def _targets(game: Game, item: StackItem) -> None:
-        """What a spell or ability just put on the stack targets, as facts a trigger can wait on ("whenever this creature
-        becomes the target of a spell"): `triggers.targeted_by`."""
-        if rules.targets_seen(game):
-            triggers.targeted_by(game, item.targets, controller=item.controller, by="spell" if item.kind == "spell" else "ability", source=item.source_name)
 
     @staticmethod
     def _declared(item: StackItem, *, hide_text: bool = False) -> str:
@@ -597,7 +590,7 @@ class Table(Answers, Host, Journal):
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
                          x=args.get("x"), payment=made.words, level=level)
         game.stack.append(item)
-        self._targets(game, item)
+        triggers.aimed(game, item)
         if game.control.kind == "priority":
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} activates {label}{ops.targets_text(game, item.targets)}"
@@ -624,7 +617,7 @@ class Table(Answers, Host, Journal):
             if named:
                 self._refuse("bad_script", f"This ability speaks of \"{named}\", which a script cannot name. Leave `script` out and "
                                             "resolve the trigger by hand, choosing its targets.")
-            if (wrong := scripts.problem(script)) is not None:
+            if (wrong := scripts.problem(script, says_more=rules.scripts_say_more(game))) is not None:
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
         bound = {"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})}
         about = source or next((o for o in game.objects.values() if bound["self"] is not None and o.uid == bound["self"] and o.public), None)
@@ -633,7 +626,7 @@ class Table(Answers, Host, Journal):
                          targets=args.get("targets", []), script=script, bound=bound,
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
-        self._targets(game, item)
+        triggers.aimed(game, item)
         lints = self._level_lints(game, seat, source, text)
         if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before

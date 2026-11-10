@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import difflib
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from . import ledger, mana, mutations, rules, triggers, turn
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
@@ -461,10 +461,9 @@ def _attach(s: Step) -> None:
 
 @mutation("mana", "add=text: \"RRG\"", "remove=text", "until=text: " + " | ".join(f'"{t}"' for t in mana.LIFETIMES), "keep=text", "colors=text", "seat", own=True,
           doc="mana made and not spent at once (firebending, a ritual, a mana ability activated by itself) goes into your mana pool, which "
-              "everyone sees; spend it with `pool` in a payment. It empties as the step ends unless `until` says an effect keeps it longer "
-              "(\"kept\": while a permanent of yours says unspent mana is not lost). `remove` takes mana out again. `keep` with `colors` "
-              "makes what is already in your pool last that long: \"until end of turn, you don't lose unspent red mana\" is {keep: "
-              "\"end_of_turn\", colors: \"R\"}.")
+              "everyone sees; a payment spends it with `pool`. It empties as the step ends unless `until` says an effect keeps it "
+              "(\"kept\": while a permanent of yours says unspent mana is not lost). `remove` takes mana out. `keep` with `colors` makes "
+              "what is in your pool last: \"until end of turn, you don't lose unspent red mana\" is {keep: \"end_of_turn\", colors: \"R\"}.")
 def _mana(s: Step) -> None:
     # Floating mana had nowhere to live: it was a note on a permanent, and the auditor twice caught it spent twice.
     op = s.op
@@ -740,6 +739,25 @@ def _counter(s: Step) -> None:
           + (" zone, as a commander may instead of " + to if home else "") + ".")
     if asked and turn.ask_home(game, s.actor, moved):
         s.say(f"{name} is {owner}'s commander: {owner} may put it into the command zone instead (rule 903.9b), and is asked.")
+
+
+@mutation("copy", "item!: stack handle", "targets=list: new ones, as for cast", "controller",
+          doc="a copy of a spell or ability, on the stack above it with its targets, modes and X. It is not cast, and you resolve it.")
+def _copy(s: Step) -> None:
+    # Rule 707.10. An unknown `copy` was tried in one game, and its player then resolved the original twice by hand.
+    game, op = s.game, s.op
+    item = next((i for i in game.stack if i.id == op.get("item")), None)
+    if item is None:
+        raise TableError("gone", "That stack item is no longer on the stack: only what is on the stack can be copied.")
+    controller = s.seat("controller", mine=True)
+    copy = replace(item, id=game.new_id(), controller=controller, obj=None, payment="", auto_permanent=False, bound=dict(item.bound),
+                               targets=[dict(target) for target in (op["targets"] if op.get("targets") is not None else item.targets)],
+                               modes=list(item.modes), script=list(item.script) if item.script else None)
+    game.stack.append(copy)
+    game.turn.passed = []  # something new is on the stack: everyone gets priority again
+    triggers.aimed(game, copy)
+    s.say(f"{s.me} copies {item.source_name} ({_who(game, item.controller)}){s.because}: the copy is on the stack"
+          + (f" under {_who(game, controller)}'s control" if controller != s.actor else "") + f"{targets_text(game, copy.targets)}.")
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list",

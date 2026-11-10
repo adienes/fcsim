@@ -382,12 +382,12 @@ def test_a_step_of_a_plan_written_for_the_upkeep_is_made_in_the_upkeep(database,
 
 def test_a_plan_stops_at_a_trigger_that_went_on_the_stack_without_its_script(database, tmp_path):  # noqa: F811
     pod, me, at, _ = main_phase(database, tmp_path)
-    text = "When this creature dies, create a 1/1 Saproling creature token. It gains haste until end of turn."
-    steps = [{"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": text, "script": [{"op": "create_token", "token": {"name": "Saproling"}, "count": 1}]}},
+    text = "When this creature dies, target opponent loses 1 life."
+    steps = [{"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": text, "script": [{"op": "life", "who": "each_opponent", "delta": -1}]}},
              {"tool": "pass_priority", "args": {"until": "cleanup"}}]
     runner = Scripted(lambda tool, _: tool("plan", steps=steps))
     wake = play(pod, me, runner)
     told = runner.results[0]
     assert told["plan"]["stopped"] == "step 1 (`add_trigger`) went on the stack without its script, to be resolved by hand" and not wake["tool_errors"]
-    assert 'its text speaks of the token it makes ("It"), which a script cannot name' in told["results"][0]["script_ignored"]
+    assert 'its text speaks of "target", which a script cannot name' in told["results"][0]["script_ignored"]
     assert told["pen"]["kind"] == "resolution" and "Your spell or ability is resolving" in told["carry_on"]

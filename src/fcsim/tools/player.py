@@ -12,12 +12,12 @@ _TARGETS = {"type": "array", "description": "Each is {\"object\": handle}, {\"se
 _HANDLES = {"type": "array", "items": _HANDLE}
 # A payment as `table.payment` takes it. What the table charged by itself and what it left owed come back in `log` and `lints`.
 _PAYMENT = {"type": ["string", "object"],
-            "description": "\"auto\": the table chooses what to tap; pay so unless you have a reason to choose. Or an object: `tap`, handles of "
-            "the permanents you tap, and `pool`, mana from your pool (\"RR\"), checked against the cost, colors included; `sacrifice` and "
-            "`discard`, handles of what you give up for an additional cost, which the table carries out (`auto` true beside them: it "
-            "chooses the mana); `note`, whatever else pays or changes the cost: the sums are then the auditor's. The table pays what a "
-            "mana ability costs beside the tap (a Treasure sacrificed, life, a Talisman's damage): never do that by hand as well. `log` "
-            "says what was charged, `lints` what is still yours to pay.",
+            "description": "\"auto\": the table chooses what to tap; pay so unless you have a reason to choose. Or an object: `tap`, the "
+            "permanents you tap, and `pool`, mana from your pool (\"RR\"), checked against the cost, colors included; `sacrifice` and "
+            "`discard`, what you give up for a cost, which the table carries out (`auto` true beside them: it chooses the mana); `note`, "
+            "whatever else pays or changes the cost: the sums are then the auditor's. The table pays what a mana ability costs beside the "
+            "tap (a Treasure sacrificed, life, a Talisman's damage): never do that by hand as well. `log` says what was charged, `lints` "
+            "what is still yours to pay.",
             "properties": {"tap": _HANDLES, "pool": {"type": "string"}, "sacrifice": _HANDLES, "discard": _HANDLES, "auto": {"type": "boolean"},
                            "note": {"type": "string"}}}
 _AS_CAST = {"targets": {"type": "array", "items": {"type": "object"}, "description": "As for cast."},
@@ -32,13 +32,13 @@ knows its numbers: look before you move a creature that may already have gone.""
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
     return {"name": name, "description": description,
-            "inputSchema": {"type": "object", "properties": properties or {}, "required": list(required)}}
+            "inputSchema": {"type": "object", "properties": properties or {}, **({"required": list(required)} if required else {})}}
 
 
 _BATCH = {"type": "array", "items": {"type": "object"}}  # a list of mutations, which `resolve` describes
 _STEP = {"type": "string", "enum": ["draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
                                     "combat_damage", "end_combat", "main2", "end", "cleanup"]}
-_HOLD = {"type": "boolean", "description": "Give false only to hold priority and put something more on the stack above this."}
+_HOLD = {"type": "boolean", "description": "false: hold priority, to put something more on the stack above this."}
 _THEN_PASS = {"type": "boolean", "description": "Pass priority straight after."}
 _THEN_UNTIL = {"type": "string", "enum": _STEP["enum"][4:], "description": "Pass straight after, and keep passing until this step."}
 _POLICIES = ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]
@@ -57,28 +57,30 @@ PLAYER_TOOLS = [
            "policy": {"type": "string", "enum": _POLICIES,
                       "description": "Set first what you are asked about on other players' turns, until your next turn begins. \"ask\" (the "
                       "default): every spell and activated ability, and a trigger that targets you or yours. \"ask_everything\": every "
-                      "trigger too. \"pass_unless_targeted\": only what targets you or yours. \"pass_always\": nothing (tapped out, or "
-                      "nothing to respond with). Blocks, triggers and questions always come to you."},
+                      "trigger too. \"pass_unless_targeted\": only what targets you or yours. \"pass_always\": nothing. Blocks, "
+                      "triggers and questions always come to you."},
            "hold_for_end_step": {"type": "boolean", "description": "With `policy`: you hold something for the end step of the turn before "
                                  "yours, and are given priority there."}}),
     _tool("play_land", "Play a land from your hand, or from anywhere else an effect lets you play it, with `because` naming that effect. "
           "It uses your land play for the turn.", {"card": _HANDLE, "enters": _ENTERS, "because": {"type": "string"}}, ("card",)),
     _tool("cast", "Cast a spell: it goes on the stack, and priority is passed for you so that it resolves if nobody responds. With "
           "`resolves` \"auto_permanent\" (only for a permanent that enters with nothing to decide: not tapped, no counters, choices or "
-          "copy) it enters by itself; otherwise the table waits for you to `resolve` it. A spell an effect has you cast while it "
-          "resolves (cascade) is cast with this too.",
+          "copy) it enters by itself; otherwise the table waits for you to `resolve` it.",
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
            "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": _HOLD,
            "because": {"type": "string", "description": "Only for a cast the table would not expect, naming the effect that allows it: "
                        "from anywhere but your hand or command zone (flashback, \"you may play it this turn\"); at instant speed for a "
-                       "card that is no instant and has no flash; while another spell resolves (the payment's `note` then says what is "
-                       "or is not paid)."}}, ("card",)),
-    _tool("activate", "Activate an ability of a permanent. A mana ability (`mana_ability` true) does not use the stack: the table taps or "
-          "sacrifices its source as the ability says, and adding the mana (the `mana` mutation) is yours. Anything else goes on the "
-          "stack, and priority is passed for you so that it resolves if nobody responds.",
-          {"source": _HANDLE, "ability": {"type": "string", "description": "The ability's text."}, **_AS_CAST,
+                       "card that is no instant and has no flash; while another spell resolves (cascade; the payment's `note` then says "
+                       "what is or is not paid)."}}, ("card",)),
+    _tool("activate", "Activate an ability, giving its text as printed. The table pays its own cost as the card states it (the tap or untap, "
+          "the sacrifice, exile or discard of its source, life, counters, loyalty): never pay that by hand as well. What the cost has you "
+          "choose goes in the payment: `sacrifice`, `discard`, and in `tap` what it has you tap. A "
+          "mana ability (`mana_ability` true) does not use the stack, and adding its mana (the `mana` mutation) is yours. Anything else "
+          "goes on the stack, and priority is passed for you so that it resolves if nobody responds; a Class's level ability resolves by "
+          "itself.",
+          {"source": _HANDLE, "ability": {"type": "string"}, **_AS_CAST,
            "x": {"type": "integer"}, "mana_ability": {"type": "boolean"}, "pass": _HOLD}, ("source", "ability")),
     _tool("add_trigger", "Put a triggered ability of yours on the stack. Once no other trigger of yours is waiting, priority is passed for "
           "you so that it resolves if nobody responds. For a trigger the table has waiting, give its handle in `pending`; one that says "
@@ -143,10 +145,8 @@ PLAYER_TOOLS = [
 STEP_TOOLS = frozenset(t["name"] for t in PLAYER_TOOLS) - {"get_view", "get_log", "lookup_card", "lookup_rule", "contest", "dispute", "concede"}
 PLAN = _tool("plan", "Everything you have decided to do, as one call: an ordered list of steps, each one of your other tools with its "
              "arguments, made one after another as if you had called them. It stops, and says where and why, at a step the table "
-             "refuses, when the table stops waiting for you, and after a step that showed you something new (a card you did not name, "
-             "a die, another player acting): the later steps were written without knowing it. Nothing after the stop is made (once "
-             "the table no longer waits for you, the `notes` and `policy` of a later step are still recorded): go on from the result "
-             "with a new plan.",
+             "refuses, when the table stops waiting for you, and after a step that showed you something new: the later steps were "
+             "written without knowing it. Nothing after the stop is made: go on from the result with a new plan.",
              {"steps": {"type": "array", "description": "In order, each {\"tool\": name, \"args\": {...}}.",
                         "items": {"type": "object", "properties": {"tool": {"type": "string", "enum": sorted(STEP_TOOLS)}, "args": {"type": "object"}},
                                   "required": ["tool"]}}}, ("steps",))

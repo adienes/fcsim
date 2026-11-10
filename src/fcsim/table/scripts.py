@@ -16,10 +16,11 @@ from __future__ import annotations
 
 import re
 
-from . import ledger, rules
+from . import ledger, mana, rules
 from .model import Game, TableError
 
-OBJECTS = ("self", "it", "each_creature_you_control", "each_other_creature_you_control")
+ONE = ("self", "it", "token")  # one permanent or card: the one the ability is on, the one that set it off, and what this script itself has made (one token or several)
+OBJECTS = (*ONE, "each_creature_you_control", "each_other_creature_you_control")
 PLAYERS = ("you", "each_opponent", "each_player", "its_controller", "that_player")
 AMOUNTS = ("that_many", "minus_that_many")  # what the trigger was about: the life lost or gained, the damage dealt, the counters put on
 STEPS = ("upkeep", "draw", "main1", "begin_combat", "end_combat", "main2", "end")
@@ -30,10 +31,21 @@ _SHAPES = {  # operation -> the fields it must have, each with what it may hold
     "draw": {"who": PLAYERS, "count": int},
     "mill": {"who": PLAYERS, "count": int},
     "create_token": {"token": dict, "count": int},
-    "move": {"what": ("self", "it"), "to": ZONES},
-    "tap": {"what": ("self", "it")}, "untap": {"what": ("self", "it")},
+    "mana": {"add": str},
+    "move": {"what": ONE, "to": ZONES},
+    "tap": {"what": ONE}, "untap": {"what": ONE},
     "delay": {"step": STEPS, "text": str, "script": list},
 }
+_MAY_HAVE = {"create_token": {"enters": dict}, "mana": {"until": mana.LIFETIMES}}  # operation -> the fields it may have besides
+# What a script could not say before `rules.scripts_say_more`, and a journal of then holds refused: these operations, fields and words.
+_SINCE_16 = {"ops": ("mana",), "fields": ("enters",), "words": ("token",)}
+
+
+def signatures() -> str:
+    """Every operation with its fields, as whoever writes a script is given them: "counters {on, kind, delta}; ...; mana
+    {add, until?}". Written from the table that checks a script, so that it names every operation there is."""
+    return "; ".join(f"{op} {{{', '.join([*('count?' if field == 'count' else field for field in shape), *(f'{field}?' for field in _MAY_HAVE.get(op, {}))])}}}"
+                     for op, shape in _SHAPES.items())
 
 
 # What an ability's text may not speak of if a script is to resolve it: the vocabulary has no word for a target, for the
@@ -70,26 +82,32 @@ def shaped(script):
     return out
 
 
-def problem(script) -> str | None:
-    """Why this is not a script the table will run, or None if it is one."""
+def problem(script, *, says_more: bool = True) -> str | None:
+    """Why this is not a script the table will run, or None if it is one. `says_more` is False only to read a hook of a
+    journal from before `rules.scripts_say_more`, where a script that used what has been added since was not kept."""
     if not isinstance(script, list) or not 1 <= len(script) <= 6:
         return "a script is a list of one to six operations"
+    ops = [op for op in _SHAPES if says_more or op not in _SINCE_16["ops"]]
     for step in script:
-        if not isinstance(step, dict) or step.get("op") not in _SHAPES:
-            return f"{step!r} is not one of: {', '.join(_SHAPES)}"
+        if not isinstance(step, dict) or step.get("op") not in ops:
+            return f"{step!r} is not one of: {', '.join(ops)}"
         shape = _SHAPES[step["op"]]
-        if set(step) - {"op", *shape, "whose"}:
-            return f"`{step['op']}` takes only {', '.join(shape)}"
-        for field, allowed in shape.items():
+        optional = {field: allowed for field, allowed in _MAY_HAVE.get(step["op"], {}).items() if says_more or field not in _SINCE_16["fields"]}
+        if set(step) - {"op", *shape, *optional, "whose"}:
+            return f"`{step['op']}` takes only {', '.join([*shape, *optional])}"
+        for field, allowed in [*shape.items(), *((field, allowed) for field, allowed in optional.items() if field in step)]:
             value = step.get(field, 1 if field == "count" else None)
             if isinstance(allowed, tuple):
+                allowed = tuple(word for word in allowed if says_more or word not in _SINCE_16["words"])
                 if value not in allowed:
                     return f"`{step['op']}.{field}` is one of: {', '.join(allowed)}"
             elif allowed is int and value in AMOUNTS and (field == "delta" or value == "that_many"):
                 continue  # "that player mills that many cards": the table saw how many, so nobody has to say
             elif not isinstance(value, allowed) or isinstance(value, bool):
                 return f"`{step['op']}.{field}` must be {allowed.__name__}" + (f", or one of: {', '.join(AMOUNTS)}" if allowed is int else "")
-        if step["op"] == "delay" and (nested := problem(step["script"])):
+        if step["op"] == "mana" and not mana.parse_mana(step["add"]):
+            return "`mana.add` is mana, such as \"RR\" or \"{R}{R}\""
+        if step["op"] == "delay" and (nested := problem(step["script"], says_more=says_more)):
             return f"in the delayed script: {nested}"
         if step["op"] == "delay" and any(s["op"] == "delay" for s in step["script"]):
             return "a delayed script cannot delay again"
@@ -97,6 +115,8 @@ def problem(script) -> str | None:
 
 
 def _objects(game: Game, who: str, controller: int, bound: dict) -> list:
+    if who == "token":  # what this script has made so far, or the script that delayed this one: "Sacrifice it at the beginning of the next end step"
+        return [o for o in game.objects.values() if o.uid in (bound.get("tokens") or [])]
     if who in ("self", "it"):
         uid = bound.get(who)
         return [o for o in game.objects.values() if o.uid == uid and uid is not None]
@@ -133,7 +153,9 @@ def _mutations(game: Game, step: dict, controller: int, bound: dict) -> list[dic
         found += [{"op": op, "seat": seat, **({"delta": step["delta"]} if op == "life" else {"count": step.get("count", 1)})}
                   for seat in _players(game, step["who"], controller, bound)]
     elif op == "create_token":
-        found.append({"op": "create_token", "token": step["token"], "count": step.get("count", 1), "controller": controller})
+        found.append({"op": "create_token", "token": step["token"], "count": step.get("count", 1), "controller": controller, **({"enters": step["enters"]} if step.get("enters") else {})})
+    elif op == "mana":
+        found.append({"op": "mana", "seat": controller, "add": step["add"], **({"until": step["until"]} if step.get("until") else {})})
     elif op in ("tap", "untap"):
         found += [{"op": op, "objs": [obj.id]} for obj in _objects(game, step["what"], controller, bound) if obj.zone == "battlefield"]
     elif op == "move":
@@ -182,6 +204,13 @@ def run(game: Game, script: list[dict], controller: int, bound: dict, apply) -> 
         if op == "delay":
             game.ledger.append(ledger.delayed(step=step["step"], whose=controller if step.get("whose") == "mine" else "any", controller=controller,
                                               text=step["text"], script=step["script"], bound=bound))
+        elif op == "create_token":  # what it makes is this script's "token" from here on, and that of a script it delays
+            before = set(game.objects)
+            for mutation in _mutations(game, step, controller, bound):
+                apply(mutation)
+            made = [obj.uid for obj_id, obj in game.objects.items() if obj_id not in before and obj.token is not None]
+            if made and rules.scripts_say_more(game):
+                bound["tokens"] = [*(bound.get("tokens") or []), *made]
         elif op == "rad":  # rule 728.1, which only the table puts on the stack (`problem` refuses it from anyone else)
             player, kinds = game.seats[controller], _rad_kinds(game, controller)
             if not kinds:

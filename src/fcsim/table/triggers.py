@@ -278,6 +278,13 @@ def happened(game: Game) -> list[dict]:
     return [{**found, "uid": uid, "cause": cause} for found, uid, cause in noted]
 
 
+def aimed(game: Game, item) -> None:
+    """A spell or an ability has just been put on the stack, cast, activated, triggered or copied: what it targets, as
+    facts a trigger can wait on ("whenever this creature becomes the target of a spell")."""
+    if rules.targets_seen(game):
+        targeted_by(game, item.targets, controller=item.controller, by="spell" if item.kind == "spell" else "ability", source=item.source_name)
+
+
 def targeted_by(game: Game, targets: list[dict], *, controller: int, by: str, source: str) -> None:
     """A spell or an ability was put on the stack with these targets: one fact for each of them (rule 115: a permanent,
     a player, a spell on the stack, a card in a graveyard or in exile). `controller` is who cast the spell or put the

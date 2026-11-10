@@ -90,3 +90,5 @@ loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as
                                                   "there says how many")
 names_search = _since(16, "names_search", "A place that names a card ({zone: \"library\", name}) is the cards of that name in the caller's own library, which is a "
                                           "search of it; before, a name in a place was not read, and the top card was taken")
+scripts_say_more = _since(16, "scripts_say_more", "A script can add mana to its controller's pool, say how a token it creates enters, and name the tokens it has "
+                                                  "made (\"token\"); before, a hook's script that said any of it was not kept")

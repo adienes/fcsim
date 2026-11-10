@@ -130,3 +130,34 @@ def test_a_journal_from_before_a_place_could_name_a_card_replays_with_the_top_ca
     assert [table.game.objects[i].name for i in table.game.seats[0].exile] == [top] and replays(table)
     refused = runner.step(0, "act", {"because": "x", "mutations": [{"op": "move", "from": {"seat": 0, "zone": "library", "name": top}, "to": "hand"}]}, error="bad_position")
     assert "A place has no `name`" in refused["error"]["message"]
+
+
+def test_a_spell_on_the_stack_is_copied_with_its_targets_and_the_copy_has_no_card():
+    """An unknown `copy` was tried in one game. A copy is put on the stack above what it copies, with its targets, its X and
+    its modes unless new targets are chosen; it is not cast, so no "whenever you cast" sees it, and it has no card to put
+    anywhere when it has resolved (rule 707.10)."""
+    table, runner = at_main()
+    bolt, answer = spell_in_hand(table, 0), spell_in_hand(table, 1)
+    runner.step(0, "cast", {"card": f"@{bolt}", "targets": [{"seat": 1}], "x": 3, "text": "Deals X damage to any target."})
+    runner.step(0, "pass_priority")
+    runner.step(1, "cast", {"card": f"@{answer}", "targets": [{"stack_item": f"${bolt}"}], "text": "Copy target instant or sorcery spell. You may choose new targets for the copy."})
+    for seat in (1, 2, 0):
+        runner.step(seat, "pass_priority")
+    casts = table.game.turn.casts.copy()
+    told = runner.step(1, "resolve", {"mutations": [{"op": "copy", "item": f"${bolt}", "targets": [{"seat": 0}]}]})
+    assert told["log"] == [f"Bob copies {bolt} (Ann): the copy is on the stack targeting Ann."] and table.game.turn.casts == casts
+    runner.step(1, "finish_resolution")
+    original, copy = table.game.stack
+    assert (copy.kind, copy.controller, copy.obj, copy.x, copy.targets, copy.text) == ("spell", 1, None, 3, [{"seat": 0}], original.text) and original.targets == [{"seat": 1}]
+    assert "card" not in table.view(1)["stack"][1] and "card" in table.view(1)["stack"][0]
+    assert [(f["event"], f["to_player"], f["controller"]) for f in table.events[-2]["facts"]] == [("targeted", 0, 1)]   # a fact a trigger can wait on, as a cast's target is
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.expected() == [(1, "resolution")]                                  # the copy is its controller's to resolve
+    runner.step(1, "resolve", {"mutations": [{"op": "life", "seat": 0, "delta": -3}]})
+    runner.step(1, "finish_resolution")
+    assert [item.id for item in table.game.stack] == [original.id] and table.game.seats[0].life == 37 and not mutations.misplaced(table.game) and replays(table)
+    # Without new targets it has the original's; and what is no longer on the stack cannot be copied.
+    again = runner.step(table.expected()[0][0], "act", {"because": "A made-up effect copies it.", "mutations": [{"op": "copy", "item": f"${bolt}"}]})
+    assert "targeting Bob" in again["log"][-1] and table.game.stack[-1].targets == [{"seat": 1}]
+    assert "copy {item: stack handle" in __import__("fcsim.table.ops", fromlist=["x"]).manual()

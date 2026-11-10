@@ -185,7 +185,8 @@ def test_the_script_vocabulary_a_player_is_given_is_stated_once_and_names_every_
     from fcsim.play import questions
     from fcsim.table import scripts
     from fcsim.tools import PLAYER_TOOLS
-    assert all(f"{op} {{" in scripting.VOCABULARY for op in scripts._SHAPES)
-    assert all(f'"{word}"' in scripting.VOCABULARY for word in ("self", "you", "each_opponent", "each_player", "that_player", "that_many", "minus_that_many"))
+    assert scripting.VOCABULARY.startswith(scripts.signatures())   # the operations and their fields are the table's own to list, from what checks a script
+    assert all("is not one of" not in scripts.problem([{"op": signature.split(" {")[0]}]) for signature in scripts.signatures().split("; "))
+    assert all(f'"{word}"' in scripting.VOCABULARY for word in ("self", "token", "you", "each_opponent", "each_player", "that_player", "that_many", "minus_that_many"))
     assert scripting.VOCABULARY in next(t for t in PLAYER_TOOLS if t["name"] == "add_trigger")["description"]
     assert "scripting.VOCABULARY" in __import__("inspect").getsource(questions.Questions.waiting_triggers)
