@@ -37,7 +37,7 @@ def render(report: dict) -> str:
         lines += ["", rubric.render_markdown(report["rubric"]).rstrip()]
     usage = report["usage"]
     lines += ["", "## Usage", "", (f"{report['wall_seconds'] / 60:.0f} minutes on the clock ({report['wall_seconds'] / max(report['turns_played'], 1):.0f} s a "
-                                     "table turn); " if report.get("wall_seconds") else "") + f"{usage['calls']} model calls, {usage['seconds']:.0f} seconds of model time, "
+                                     "table turn); " if "wall_seconds" in report else "") + f"{usage['calls']} model calls, {usage['seconds']:.0f} seconds of model time, "
               f"{cost_summary(usage)}.",
               "", "`log.md` has the play-by-play, table talk included."]
     if report["stopped"]:
