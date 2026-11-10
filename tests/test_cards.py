@@ -275,6 +275,17 @@ def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(da
     assert "Counterspell" in listed and "Opt" not in listed and "Swords" not in listed      # blue only, and not what it already has
 
 
+def test_a_second_search_does_not_parse_every_card_again(database, monkeypatch):
+    from fcsim.cards import model
+    from fcsim.cards.search import search
+    fresh, parsed = CardDatabase(database.path), []
+    real = model.Card.from_dict.__func__
+    monkeypatch.setattr(model.Card, "from_dict", classmethod(lambda cls, data: parsed.append(data["name"]) or real(cls, data)))
+    first = search("t:instant", fresh)
+    assert len(parsed) == 37
+    assert search("t:instant", fresh) == first and search("o:counter", fresh)["total"] >= 1 and len(parsed) == 37   # parsed once per database
+
+
 def _card(name, text, *, type_line="Artifact", cost="", produced=(), **more):
     from fcsim.cards.model import Card
     return Card.from_scryfall({"oracle_id": name, "name": name, "oracle_text": text, "type_line": type_line, "mana_cost": cost,

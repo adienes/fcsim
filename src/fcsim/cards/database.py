@@ -79,6 +79,8 @@ class CardDatabase:
         self._db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, check_same_thread=False)
         self._cache: dict[str, Card | None] = {}
         self._norms: list[str] | None = None
+        self._names: frozenset[str] | None = None
+        self._all: list[Card] | None = None
 
     def close(self) -> None:
         self._db.close()
@@ -100,9 +102,16 @@ class CardDatabase:
             self._cache[norm] = Card.from_dict(json.loads(row[0])) if row else None
         return self._cache[norm]
 
+    def all_cards(self) -> list[Card]:
+        """Every card in the database, parsed once for as long as this database is open: a search reads them all,
+        and whoever makes one search makes several."""
+        if self._all is None:
+            self._all = [Card.from_dict(json.loads(raw)) for (raw,) in self._db.execute("SELECT data FROM cards")]
+        return self._all
+
     def names(self) -> frozenset[str]:
         """Every card name and face name in the database, as printed: what a text can be searched for."""
-        if getattr(self, "_names", None) is None:
+        if self._names is None:
             faces = (face["name"] for (raw,) in self._db.execute("SELECT data FROM cards WHERE data LIKE '% // %'") for face in json.loads(raw)["faces"])
             self._names = frozenset([name for (name,) in self._db.execute("SELECT name FROM cards")] + list(faces))
         return self._names
