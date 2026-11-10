@@ -7,7 +7,7 @@ hooks of cards it is shown before a game (`DESCRIBE_SYSTEM`, `DESCRIBE_SCHEMA`).
 
 from __future__ import annotations
 
-from ..table import STEPS, ledger
+from ..table import STEPS, ledger, scripts
 
 SERIOUS = ("illegal", "misresolved", "sba", "trigger")
 
@@ -29,10 +29,19 @@ so in the same event: a permanent whose mana ability sacrifices it (a Treasure) 
 mana ability costs is paid; the damage a mana ability deals to its controller (a Talisman, a pain land) \
 is dealt when the payment needed the mana that costs it; the source of an activated mana ability is \
 tapped or sacrificed; and what the payment names as sacrificed or discarded is put into the graveyard. \
+The same holds for an activated ability's own cost, where the text the player gave names an ability \
+printed on the card: the table taps or untaps the source, sacrifices or exiles it, discards the card, pays \
+the life, takes the counters off it or puts them on (a planeswalker's loyalty too), and taps what the \
+payment names for a cost that has its player tap something. \
 Where the record shows none of these and no table warning speaks of one, the table found none due: that \
-is no error of the player's. One the player makes a second time by hand is an error. A cost the table \
-could not pay it leaves to the player, and says so in a "table warning" line of that event: check that \
-the player then paid it.
+is no error of the player's. One the player makes a second time by hand is an error. A cost or a part of \
+one that the table did not pay it leaves to the player, and says so in a "table warning" line of that \
+event: check that the player then paid it.
+- What else the table does by itself, and the record shows as its own doing: a planeswalker enters with \
+its printed loyalty; a suspended card's time counter comes off in its owner's upkeep by a trigger the \
+table puts on the stack and resolves, and when the last comes off a trigger waits for its owner, who \
+casts the card or declines; a Class's level ability resolves by the table, which then knows the level. \
+None of these is missing where the record shows it, and one a player makes again by hand is an error.
 - Mana made and not spent at \
 once is added to the player's mana pool with a `mana` mutation and shown on the board; the table \
 empties it as each step ends unless the mutation says the effect keeps it longer. Check that mana \
@@ -84,9 +93,12 @@ been put on the stack, and state-based actions nobody applied.
 
 Commander rules that are often misremembered. A commander that dies or is exiled does go to \
 the graveyard or to exile: its owner may then put it into the command zone as a state-based \
-action (rule 903.9a), so it has died, and abilities that trigger on it dying do trigger. Only a \
-move to its owner's hand or library is replaced (903.9b). The table makes both moves itself, and \
-a commander stays out of the command zone only where its owner said so when it was put there. A commander costs {2} more for each \
+action (rule 903.9a), so it has died, and abilities that trigger on it dying do trigger. A \
+move to its owner's hand or library its owner may replace with one to the command zone (903.9b). The table \
+makes the move from a graveyard or from exile itself, and replaces a move to hand or library that the \
+commander's own owner makes: it stays out of the command zone there only where its owner said so. Where \
+another player's effect puts a commander into its owner's hand or library, the card goes there, and the \
+record shows the table's question to its owner and the answer: either answer is legal. A commander costs {2} more for each \
 earlier time it was cast from the command zone (903.8). A player dealt 21 combat damage by the \
 same commander over the game loses (903.10a). Players start at 40 life.
 
@@ -137,7 +149,10 @@ controller the moment it does. The table sees only these things, and every condi
 over them: `moved` (a card or token changes zones: give `from` and `to`, each one of library, hand, \
 battlefield, graveyard, exile, stack, command), `cast`, `attacks`, `blocks`, `damage` (`combat` true \
 or false; `to` is "player" or "permanent"), `life` and `counters` (`sign` is "gain" or "loss"; \
-`kind` names the counter), `tapped`, `untapped`. Common patterns have names you may use as `event` \
+`kind` names the counter), `tapped`, `untapped`, `targeted` (a spell or ability was put on the stack with \
+a target, one event for each target: `to` is "permanent", "player", "spell" or "card"; `by` is "spell" or \
+"ability"; `who` is whoever cast or activated it; `whom` is the player targeted or the controller of what \
+was), `level` (a Class became a level: `nth` is the level). Common patterns have names you may use as `event` \
 instead: enters, leaves, dies, milled, discarded, drawn, exiled, returned_to_hand, \
 deals_combat_damage, gains_life, loses_life, counters_added, counters_removed. Narrow a pattern \
 with: `who`, "you" (the permanent's controller did it, or controlled the object), "opponent" or \
@@ -155,7 +170,14 @@ true if it says "one or more", so that it triggers once for everything that happ
 `except`, a narrower pattern for what the text leaves out: its keys are added to the pattern's own, and \
 what fits them does not trigger. "Whenever an opponent draws a card except the first one they draw in \
 each of their draw steps" (Orcish Bowmasters) is {"event": "drawn", "who": "opponent", "except": {"step": \
-"draw", "active": true, "nth": 1}}. \
+"draw", "active": true, "nth": 1}}. Ward is {"event": "targeted", "self": true, "who": "opponent"}. \
+"Whenever this creature attacks or becomes the target of a spell" is {"event": "attacks", "any_of": \
+[{"event": "attacks", "self": true}, {"event": "targeted", "self": true, "by": "spell"}]}. "Whenever a Dragon \
+you control becomes the target of a spell or ability an opponent controls" is {"event": "targeted", "to": \
+"permanent", "type": "Dragon", "whom": "you", "who": "opponent"}. "When this Class becomes level 2" is \
+{"event": "level", "self": true, "nth": 2}. A hook whose `text` is an ability its permanent has only at a \
+level (a leveler's, a Class's, a station card's) is matched only at that level, so write that `text` as the \
+card prints the ability. \
 Always give `on` when a pattern fits, and leave it out only when none can ("whenever you \
 become the monarch"): then the text alone stands, and you check it after the fact as now.
 - replacement: an effect that changes something as it happens: "If ... would ..., ... instead". Give \
@@ -183,11 +205,13 @@ whole effect can be written with the operations below, also give the hook a `scr
 puts the trigger on the stack and resolves it by itself, with nobody woken. Write one only when you \
 are certain; an ability with "may", "target", "choose", "up to", "if", "unless", X or "for each" gets \
 none, and nor does one whose effect needs any other operation. Operations, each an object with `op`: \
-counters {on, kind, delta}; life {who, delta}; draw {who, count}; mill {who, count}; create_token \
-{token: {name, types, power, toughness, text}, count}; move {what, to}; tap {what}; untap {what}; \
-delay {step, text, script} for "at the beginning of the next end step, ..." (its script may not \
-delay again; add "whose": "mine" for "your next ..."). `what` is "self" (this permanent) or "it" (the \
-object that caused the trigger); `on` is one of those, "each_creature_you_control", \
+""" + scripts.signatures() + """. `token` is {name, types, power, toughness, text}, and `enters` how it \
+enters ({"tapped": true}); `add` is mana ("RR"), and `until` how long it lasts where an effect keeps it past \
+the step ("end_of_combat", "end_of_turn"); delay is for "at the beginning of the next end step, ..." (its \
+script may not delay again; add "whose": "mine" for "your next ..."). `what` is "self" (this permanent), \
+"it" (the object that caused the trigger) or "token" (what this script has created: "create a token ... \
+sacrifice it at the beginning of the next end step" delays a move of "token", never of "self"); `on` is \
+one of those, "each_creature_you_control", \
 "each_other_creature_you_control", or a player; a player (`who`) is "you", "each_opponent", \
 "each_player", "its_controller" or "that_player" (whoever the trigger was about: the player who lost \
 the life, was dealt the damage, cast the spell); a `count` may be "that_many", and a `delta` \
@@ -294,8 +318,9 @@ VERDICT_SCHEMA = {
                            "description": "Only for a mandatory ability with no target and nothing to choose: its whole effect, in the table's operations."},
                 "on": {"type": "object", "additionalProperties": False, "required": ["event"], "properties": {
                     "event": {"type": "string", "description": "What the table sees (moved, cast, attacks, blocks, damage, life, counters, "
-                              "tapped, untapped) or the name of a common pattern (enters, dies, milled, gains_life, ...)."},
-                    "from": {"type": "string", "enum": _ZONES}, "to": {"type": "string", "enum": [*_ZONES, "player", "permanent"]},
+                              "tapped, untapped, targeted, level) or the name of a common pattern (enters, dies, milled, gains_life, ...)."},
+                    "from": {"type": "string", "enum": _ZONES}, "to": {"type": "string", "enum": [*_ZONES, "player", "permanent", "spell", "card"]},
+                    "by": {"type": "string", "enum": ["spell", "ability"], "description": "For `targeted`: what it became the target of."},
                     "who": {"type": "string", "enum": ["you", "opponent", "any"]}, "whom": {"type": "string", "enum": ["you", "opponent", "any"]},
                     "type": {"type": "string"}, "not_type": {"type": "string"}, "kind": {"type": "string"},
                     "sign": {"type": "string", "enum": ["gain", "loss"]}, "combat": {"type": "boolean"}, "min": {"type": "integer"},
@@ -341,8 +366,8 @@ alternatives under `any_of`. Every triggered ability of the card gets a hook of 
 included, with an `on` wherever a pattern fits, and its `text` in the card's own words; every "If ... would ..., \
 ... instead" gets a hook of kind replacement. A leveler, a Class and a station card are given with each level as \
 one line ("With 8 or more charge counters on it, it has: ..."), and have what that line gives only at that level: \
-the hook of an ability of a level begins its `text` with those words, because the table offers the trigger at \
-any level and its controller must be able to tell. Activated abilities, \
+the hook of an ability of a level has the ability as the card prints it for its `text`, and the table then \
+matches it only at that level. Activated abilities, \
 keywords that are not triggers, and how the card itself enters get no hook. A card that needs none gets an \
 empty list. Answer in the required JSON form, with every card you were given and no other."""
 

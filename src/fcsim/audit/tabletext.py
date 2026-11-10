@@ -29,6 +29,8 @@ def _object_line(obj: dict, names: dict[str, str], combat: dict[str, str], datab
         parts.append(combat[obj["handle"]])
     if obj.get("counters"):
         parts.append("counters: " + ", ".join(f"{n} {kind}" for kind, n in obj["counters"].items()))
+    if obj.get("level"):  # a Class's, which no counter shows: the table knows it once a level ability has resolved
+        parts.append(f"level {obj['level']}")
     if obj.get("damage"):
         parts.append(f"{obj['damage']} damage marked")
     if obj.get("attached_to"):

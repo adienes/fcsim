@@ -1,5 +1,5 @@
-"""What a seat is told the table does by itself is what the table does: each clause of the system prompt and of the
-`activate` tool that states it, held to the table with the card data's own reading of a card's text.
+"""What a seat and the auditor are told the table does by itself is what the table does: each clause of the system
+prompts and of the `activate` tool that states it, held to the table with the card data's own reading of a card's text.
 
 A sentence of a prompt is a promise nobody runs. The first whole game on the table's fourth round would have been
 played by pilots told that an activated ability's cost was theirs to pay and that a commander another player bounced
@@ -7,14 +7,23 @@ went to the command zone, neither of which was so any longer."""
 
 from __future__ import annotations
 
+import json
+import re
+
+from fcsim.audit import SYSTEM_PROMPT
+from fcsim.audit.auditor import record
+from fcsim.audit.prompts import DESCRIBE_SYSTEM, HOOK_KINDS
+from fcsim.audit.tabletext import describe
 from fcsim.play.manual import SYSTEM
 from fcsim.table import Table
 from fcsim.tools import SeatTools
 from fcsim.tools.player import PLAYER_TOOLS
 from test_table_activation import CLUE, FETCH, GUILD, MORE, PING, SEER, ZOMBIE, ZOMBIES, at, counters, graveyard
+from test_table import spell_in_hand
 from test_table_commander import in_play as with_a_commander_in_play
 from test_table_commander import where
 from test_table_payment import in_play, position, tapped
+from test_table_fixes import handle_of, with_tokens
 from test_table_suspend import everyone_passes, suspended, time, to_upkeep
 
 SAID = " ".join(SYSTEM.split())
@@ -121,3 +130,90 @@ def test_what_the_table_does_itself_among_the_state_based_actions_is_what_a_seat
     table, runner = with_a_commander_in_play()
     runner.step(0, "act", {"because": "A made-up bounce.", "mutations": [{"op": "move", "obj": "@Bob's Commander", "to": "hand"}]})
     assert where(table) == "hand" and table.expected() == [(1, "request")] and "You may put it into the command zone instead" in table.view(1)["questions"][-1]["prompt"]
+
+
+AUDITOR = " ".join(SYSTEM_PROMPT.split())
+
+
+def test_what_the_auditor_is_told_the_table_pays_and_does_is_in_the_record_as_the_tables_own_doing():
+    assert ("The same holds for an activated ability's own cost, where the text the player gave names an ability printed on the card: the table taps or untaps the "
+            "source, sacrifices or exiles it, discards the card, pays the life, takes the counters off it or puts them on (a planeswalker's loyalty too), and taps "
+            "what the payment names for a cost that has its player tap something.") in AUDITOR
+    assert "A cost or a part of one that the table did not pay it leaves to the player, and says so in a \"table warning\" line of that event" in AUDITOR
+    table, runner = at(["Renewed Faith"], ["Scalding Tarn", "Cryptbreaker", "Swamp", "Swamp"], later=True)
+    since = len(table.events)
+    runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
+    runner.step(0, "activate", {"source": "@Cryptbreaker", "ability": "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.", "payment": {"tap": ["@Swamp", "@Swamp#2"]}})
+    paid, owed = record(table, since)[0], record(table, since)[1:]
+    assert "Scalding Tarn is tapped for it. Ann pays 1 life for Scalding Tarn's ability (39 life). Scalding Tarn is sacrificed." in paid
+    assert "Cryptbreaker is tapped for it." in owed[0] and owed[1].startswith("    table warning: ") and "the payment names nothing to discard" in owed[1]
+    # What else the table does by itself is in the record as its own doing, in the words the auditor is given for each.
+    assert ("a planeswalker enters with its printed loyalty; a suspended card's time counter comes off in its owner's upkeep by a trigger the table puts on the stack "
+            "and resolves, and when the last comes off a trigger waits for its owner, who casts the card or declines; a Class's level ability resolves by the table, "
+            "which then knows the level.") in AUDITOR
+    table, runner = at(["Tezzeret the Seeker"], [])
+    entered = runner.step(0, "act", {"because": "A made-up effect puts it onto the battlefield.", "mutations": [{"op": "move", "obj": "@Tezzeret the Seeker", "to": "battlefield"}]})
+    assert "Tezzeret the Seeker enters with 4 loyalty counter(s) (rule 306.5b)." in entered["log"]
+    table, runner = suspended("Profane Tutor", 1)
+    assert any("The table puts Ann's trigger on the stack: Suspend (rule 702.62a)" in line for line in to_upkeep(table, runner, 0))
+    assert any("Profane Tutor (Ann) resolves by script: Profane Tutor now has 0 time counter(s)." in line for line in everyone_passes(table, runner))
+    assert table.expected() == [(0, "triggers")] and "the last time counter came off Profane Tutor" in table.view(0)["waiting_triggers"][0]["text"]
+    table, runner = position([], ["Tinkers' Guild", "Island"], cards={**MORE, **GUILD})
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{1}: Level 2", "payment": "auto"})
+    for seat in (0, 1, 2):
+        said = runner.step(seat, "pass_priority")
+    assert "Tinkers' Guild (Ann) has resolved: it is now level 2 (rule 716.2a)." in said["log"]
+    assert re.search(r"Tinkers' Guild \[c\d+\]; .*level 2", describe(table.view(None)))                 # and the board the auditor reads says which level it is
+
+
+def test_a_commander_another_player_moves_is_in_the_record_with_the_tables_question_and_its_owners_answer_as_the_auditor_is_told():
+    assert ("The table makes the move from a graveyard or from exile itself, and replaces a move to hand or library that the commander's own owner makes: it stays "
+            "out of the command zone there only where its owner said so. Where another player's effect puts a commander into its owner's hand or library, the card "
+            "goes there, and the record shows the table's question to its owner and the answer: either answer is legal.") in AUDITOR
+    table, runner = with_a_commander_in_play()
+    since = len(table.events)
+    runner.step(0, "act", {"because": "A made-up bounce.", "mutations": [{"op": "move", "obj": "@Bob's Commander", "to": "hand"}]})
+    runner.step(1, "answer", {"request": table.view(1)["questions"][-1]["handle"], "answer": "hand"})
+    told = "\n".join(record(table, since))
+    assert "Bob's Commander is Bob's commander: Bob may put it into the command zone instead (rule 903.9b), and is asked." in told and "Bob answers" in told and "'hand'" in told
+    assert where(table) == "hand"
+
+
+def test_the_patterns_the_auditor_is_given_for_a_target_and_for_a_level_are_patterns_the_table_matches():
+    """The four examples are taken from the prompt as they are printed there, written into the ledger as hooks, and
+    matched by the table against what it sees happen."""
+    said = " ".join(HOOK_KINDS.split())
+    assert "`targeted` (a spell or ability was put on the stack with a target, one event for each target:" in said and "`level` (a Class became a level: `nth` is the level)" in said
+    ward = json.loads(re.search(r"Ward is (\{.*?\})\. ", said)[1])
+    either = json.loads(re.search(r'"Whenever this creature attacks or becomes the target of a spell" is (\{.*?\]\})\. ', said)[1])
+    dragons = json.loads(re.search(r'target of a spell or ability an opponent controls" is (\{.*?\})\. ', said)[1])
+    level = json.loads(re.search(r'"When this Class becomes level 2" is (\{.*?\})\. ', said)[1])
+    table, runner = with_tokens((0, "Sphinx"), (0, "Goldspan"), (1, "Tamer"))
+    table.patch([{"op": "create_token", "controller": 1, "token": {"name": "Whelp", "types": "Creature — Dragon", "power": "1", "toughness": "1"}}], "a Dragon of Bob's")
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, name), "text": text, "on": on} for name, text, on in (
+        ("Sphinx", "Ward {2}", ward), ("Goldspan", "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.", either),
+        ("Tamer", "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, draw a card.", dragons))])
+    spell = spell_in_hand(table, 0)
+    runner.step(0, "cast", {"card": f"@{spell}", "targets": [{"object": "@Sphinx"}, {"object": "@Goldspan"}, {"object": "@Whelp"}, {"object": "@Tamer"}]})
+    runner.step(0, "pass_priority")
+    offered = sorted(t["text"].split(" (because ")[0] for t in table.view(None)["waiting_triggers"])
+    # Her own spell at her own Sphinx is no opponent's: ward does not trigger. The Dragon's does, and Bob's Tamer sees his Dragon, and not himself, targeted by an opponent.
+    assert offered == ["Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, draw a card.",
+                       "Whenever this creature attacks or becomes the target of a spell, create a Treasure token."]
+    table, runner = with_tokens((1, "Mage"), (0, "Sphinx"))
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, "Sphinx"), "text": "Ward {2}", "on": ward}])
+    runner.step(0, "pass_priority")
+    runner.step(1, "activate", {"source": "@Mage", "ability": "{0}: This creature deals 1 damage to any target.", "targets": [{"object": "@Sphinx"}]})
+    runner.step(1, "pass_priority")
+    assert [t["text"].split(" (because ")[0] for t in table.view(None)["waiting_triggers"]] == ["Ward {2}"]      # an opponent's ability at it: ward
+    # A Class's level, and a hook whose text is a level's ability, which the table matches only at that level as both prompts say.
+    assert "is matched only at that level, so write that `text` as the card prints the ability" in said
+    assert "has the ability as the card prints it for its `text`, and the table then matches it only at that level" in " ".join(DESCRIBE_SYSTEM.split())
+    table, runner = position([], ["Tinkers' Guild", "Island", "Island", "Island"], cards={**MORE, **GUILD})
+    table.apply_hooks([{"kind": "event_trigger", "source": "Tinkers' Guild", "text": "When this Class becomes level 2, draw a card.", "on": level},
+                       {"kind": "event_trigger", "source": "Tinkers' Guild", "on": {"event": "level", "self": True},
+                        "text": "When this Class becomes level 3, create a 1/1 colorless Thopter artifact creature token with flying."}])
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{1}: Level 2", "payment": "auto"})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert [t["text"].split(" (because ")[0] for t in table.view(0)["waiting_triggers"]] == ["When this Class becomes level 2, draw a card."]   # the level 3 line is not its yet
