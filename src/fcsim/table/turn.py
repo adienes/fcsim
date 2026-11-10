@@ -51,7 +51,7 @@ def begin_turn(game: Game, seat: int) -> None:
     game.seats[seat].response_policy = "ask"  # a standing "pass for me" lasts until one's own next turn
     game.seats[seat].holds_for_end_step = False
     turn.active, turn.remaining, turn.passed = seat, list(STEPS), []
-    turn.land_plays, turn.attackers, turn.blockers, turn.damage_steps, turn.casts = 0, [], [], 0, {}
+    turn.land_plays, turn.attackers, turn.blockers, turn.damage_steps, turn.struck_first, turn.casts = 0, [], [], 0, [], {}
     mana.empty_pools(game, entering=None)
     advance(game)
 
@@ -164,7 +164,7 @@ def _perform(game: Game, step: str) -> bool:
     if step == "begin_combat":
         # Every combat starts clean, an additional one too. The count of damage steps was never reset, so in
         # the fourth pod the table's arithmetic served the first combat of the game and refused all the rest.
-        turn.attackers, turn.blockers, turn.damage_steps = [], [], 0
+        turn.attackers, turn.blockers, turn.damage_steps, turn.struck_first = [], [], 0, []
     if step == "untap":
         for obj_id in game.battlefield:
             obj = game.objects[obj_id]
@@ -502,10 +502,17 @@ def answer(game: Game, seat: int, request_id: int, value) -> None:
     if request["waiting"]:
         game.control = Control("request", [request["waiting"][0]], {"request": request_id})
         return
-    request["status"] = "answered"
     if game.resolution:
         game.resolution["status"] = "open"
+    _answered(game, request)
+
+
+def _answered(game: Game, request: dict) -> None:
+    """Everyone asked has answered, or left: the pen goes back to where the question was asked from."""
+    request["status"] = "answered"
     game.control = Control(**request.pop("return_to"))
+    if game.control.kind == "turn_action" and game.control.detail.pop("done", False):
+        turn_action_done(game)  # the action the question was part of was complete but for the answer
 
 
 def turn_action_done(game: Game) -> None:
@@ -554,8 +561,7 @@ def repair_after_elimination(game: Game) -> None:
             if request["waiting"]:
                 game.control = Control("request", [request["waiting"][0]], control.detail)
             else:
-                request["status"] = "answered"
-                game.control = Control(**request.pop("return_to"))
+                _answered(game, request)
             return
         if control.kind == "turn_action":
             return turn_action_done(game)

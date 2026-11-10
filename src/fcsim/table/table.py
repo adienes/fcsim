@@ -593,12 +593,18 @@ class Table:
         if args.get("as_proposed"):
             proposal = mechanics.propose_damage(game, self.card_lookup)
             if proposal is None:
-                raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of a creature in it. "
-                                                "Give the assignments yourself.")
+                lacking = mechanics.unknown(game, self.card_lookup)
+                raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
+                                 f"{', '.join(ops._named(o) for o in lacking)}. Give the assignments yourself." if lacking else
+                                 "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
+                                 "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
             told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"]) + ":")
             # Written into the recorded call, so that the journal says what was dealt without a reader redoing the sums.
             args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
         game.turn.damage_steps += 1
+        if game.mechanics >= 10 and game.turn.damage_steps == 1:
+            game.turn.struck_first = proposal["strikers"] if proposal else \
+                sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
         for hit in args.get("assignments", []):
             source, amount = mutations.get(game, hit["source"]), ops._count(hit, "amount")
             if "seat" in hit["target"]:
@@ -654,6 +660,10 @@ class Table:
             game.turn.remaining.insert(0, "combat_damage")
         if game.control.kind == "turn_action":  # unless a follow-up ended the game or asked a question
             turn.turn_action_done(game)
+        elif game.control.kind == "request" and game.mechanics >= 10:
+            # The damage is dealt. The pen used to come back here once the question was answered, to a step that could be
+            # neither finished nor dealt again; now the step ends with the answer, and the attacker acts on it with priority.
+            game.requests[-1]["return_to"]["detail"]["done"] = True
         return told
 
     def affordable(self, seat: int) -> list[dict]:
@@ -795,7 +805,7 @@ class Table:
         for entry in args["computed"]:
             if entry["id"] in game.objects:
                 game.objects[entry["id"]].computed = {k: entry[k] for k in ("power", "toughness", "because", "keywords") if k in entry} \
-                    | {"as_of": when}
+                    | {"as_of": when} | ({"counted": mechanics.grown(game.objects[entry["id"]])} if game.mechanics >= 10 else {})
         return ops.Told()
 
     def queue_trigger(self, seat: int, text: str) -> dict:

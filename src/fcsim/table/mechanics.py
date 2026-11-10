@@ -25,10 +25,29 @@ def _number(value) -> int | None:
         return None
 
 
+def grown(obj: Obj) -> int:
+    """What the +1/+1 and -1/-1 counters on it add to its power and to its toughness."""
+    return obj.counters.get("+1/+1", 0) - obj.counters.get("-1/-1", 0)
+
+
+def stamp(obj: Obj) -> dict | None:
+    """The auditor's stamp as it reads now: its numbers, moved by the counters put on or taken off since it was made.
+    A stamp counted everything on the day; it was then read alone, and a 2/2 given three +1/+1 counters afterwards was
+    still a 2/2 to the table, which destroyed it for 2 damage."""
+    made = obj.computed
+    if not made or "counted" not in made:
+        return made
+    now, since = {k: v for k, v in made.items() if k != "counted"}, grown(obj) - made["counted"]
+    power, toughness = _number(made.get("power")), _number(made.get("toughness"))
+    if since and power is not None and toughness is not None:
+        now |= {"power": str(power + since), "toughness": str(toughness + since), "because": f"{made.get('because', '')}; {since:+d}/{since:+d} from counters since"}
+    return now
+
+
 def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> dict | None:
     """A creature's current power, toughness and combat keywords as far as the table can tell, or
     None when it cannot (a printed "*", a card it was told nothing about). The auditor's stamp, which
-    already counts everything, wins over the printed numbers plus counters."""
+    counted everything when it was made, wins over the printed numbers plus counters."""
     if obj.face_down:
         printed, keywords = {"power": 2, "toughness": 2}, set()
     elif obj.token is not None:
@@ -38,19 +57,18 @@ def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> 
     else:
         printed = (lookup(obj.name) if lookup else None) or {}
         keywords = {str(k).lower() for k in printed.get("keywords", [])}
-    stamp = obj.computed or {}
-    if stamp:
-        power, toughness = _number(stamp.get("power")), _number(stamp.get("toughness"))
-        keywords = {str(k).lower() for k in stamp["keywords"]} if isinstance(stamp.get("keywords"), list) else keywords
+    stamped = stamp(obj) or {}
+    if stamped:
+        power, toughness = _number(stamped.get("power")), _number(stamped.get("toughness"))
+        keywords = {str(k).lower() for k in stamped["keywords"]} if isinstance(stamped.get("keywords"), list) else keywords
     else:
         power, toughness = _number(printed.get("power")), _number(printed.get("toughness"))
         if power is not None and toughness is not None:
-            grown = obj.counters.get("+1/+1", 0) - obj.counters.get("-1/-1", 0)
-            power, toughness = power + grown, toughness + grown
+            power, toughness = power + grown(obj), toughness + grown(obj)
     if power is None or toughness is None:
         return None
     return {"power": max(power, 0), "toughness": toughness, "keywords": keywords & set(KEYWORDS),
-            "basis": f"the auditor's numbers as of {stamp['as_of']}" if stamp else "printed values and counters"}
+            "basis": f"the auditor's numbers as of {stamped['as_of']}" if stamped else "printed values and counters"}
 
 
 def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> dict | None:
@@ -58,30 +76,22 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
     the table does not know. Ids are internal; `needs_choice` lists attackers with several blockers,
     whose division of damage is their controller's to make (the default kills blockers in the order
     they were declared)."""
-    turn = game.turn
-    fighting: dict[int, dict] = {}
-    for entry in turn.attackers:
-        if entry["attacker"] in game.objects and game.objects[entry["attacker"]].zone == "battlefield":
-            fighting[entry["attacker"]] = {"target": entry["target"], "blockers": [], "blocked": False}
-    for entry in turn.blockers:
-        if entry["attacker"] in fighting:
-            fighting[entry["attacker"]]["blocked"] = True
-            if entry["blocker"] in game.objects and game.objects[entry["blocker"]].zone == "battlefield":
-                fighting[entry["attacker"]]["blockers"].append(entry["blocker"])
-    known = {}
-    for obj_id in [*fighting, *(b for f in fighting.values() for b in f["blockers"])]:
-        known[obj_id] = stats(game, game.objects[obj_id], lookup)
-        if known[obj_id] is None:
-            return None
+    turn, fighting = game.turn, _fighting(game)
+    known = {obj_id: stats(game, game.objects[obj_id], lookup) for obj_id in _in_combat(fighting)}
+    if None in known.values():
+        return None
     quick = {i for i, s in known.items() if s["keywords"] & {"first strike", "double strike"}}
     first_step = bool(quick) and turn.damage_steps == 0
-    if turn.damage_steps > (1 if quick else 0):
+    # Who struck first is remembered, not worked out again from who is left: a first striker that killed its blocker and then
+    # died or left took the regular damage step with it, and an unblocked attacker beside it dealt nothing (rule 510.4).
+    struck = set(turn.struck_first) if game.mechanics >= 10 else quick
+    if turn.damage_steps > (1 if struck else 0):
         return None  # this combat's damage has been dealt
 
     def deals(obj_id: int) -> bool:
         if first_step:
             return obj_id in quick
-        return obj_id not in quick or "double strike" in known[obj_id]["keywords"] if quick else True
+        return obj_id not in struck or "double strike" in known[obj_id]["keywords"]
 
     assignments, new_damage, touched, gains, needs_choice = [], {}, set(), {}, []
 
@@ -120,7 +130,31 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
               if obj_id in known and "indestructible" not in known[obj_id]["keywords"]  # a planeswalker or battle attacked is not a creature in combat
               and (obj_id in touched or game.objects[obj_id].damage + amount >= known[obj_id]["toughness"])]
     return {"assignments": assignments, "deaths": deaths, "gains": gains, "another_step": first_step, "needs_choice": needs_choice,
-            "first_strike_step": first_step, "basis": sorted({s["basis"] for s in known.values()})}
+            "first_strike_step": first_step, "strikers": sorted(quick) if first_step else [],
+            "basis": sorted({s["basis"] for s in known.values()})}
+
+
+def _fighting(game: Game) -> dict[int, dict]:
+    """Each attacker still on the battlefield, with what it attacks and the blockers still facing it."""
+    fighting: dict[int, dict] = {}
+    for entry in game.turn.attackers:
+        if entry["attacker"] in game.objects and game.objects[entry["attacker"]].zone == "battlefield":
+            fighting[entry["attacker"]] = {"target": entry["target"], "blockers": [], "blocked": False}
+    for entry in game.turn.blockers:
+        if entry["attacker"] in fighting:
+            fighting[entry["attacker"]]["blocked"] = True
+            if entry["blocker"] in game.objects and game.objects[entry["blocker"]].zone == "battlefield":
+                fighting[entry["attacker"]]["blockers"].append(entry["blocker"])
+    return fighting
+
+
+def _in_combat(fighting: dict[int, dict]) -> list[int]:
+    return [*fighting, *(b for f in fighting.values() for b in f["blockers"])]
+
+
+def unknown(game: Game, lookup: Callable[[str], dict | None] | None) -> list[Obj]:
+    """The creatures in this combat whose numbers the table lacks."""
+    return [game.objects[i] for i in _in_combat(_fighting(game)) if stats(game, game.objects[i], lookup) is None]
 
 
 _UNSURE = ("indestructible", "prevent", "regenerat", "can't be destroyed", "umbra armor", "totem armor", "damage can't", "instead")
