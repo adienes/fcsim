@@ -426,9 +426,10 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
     that the model's cache holds it: how the table works, the guides, what the others said of their decks, its list."""
     primer = primers[seat]
     if primer:
-        from ..workshop.project import cards_named  # the workshop reads games, so it is imported here and not at the top
+        from ..workshop.project import cards_meant, vocabulary  # the workshop reads games, so it is imported here and not at the top
         held = {name for card in [*decks[seat].commanders, *(c for c, _ in decks[seat].cards)] for name in (card.name, *(f.name for f in card.faces))}
-        gone = [name for name in cards_named(primer, database) if name not in held and " " in name]  # a one-word name is mostly just a word
+        # As the workshop reads a primer: a one-word name is a card only where it can hardly be a word, the general guide's words being words.
+        gone = [name for name in cards_meant(primer, database, common=vocabulary(generic)) if name not in held]
         if gone:  # a list revised since its primer was written: Zuko's named nine cards its pilot no longer had
             primer += ("\n\nThis guidance was written for an earlier list. It speaks of cards that are NOT in your deck now: "
                        + ", ".join(gone) + ". Ignore what it says of them; the list below is what you have.")

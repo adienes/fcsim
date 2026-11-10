@@ -287,6 +287,13 @@ def _named(text: str, database: CardDatabase) -> list[tuple[int, int, str]]:
     return found
 
 
+def vocabulary(guide: str) -> frozenset[str]:
+    """The words a general guide uses as words: every word it writes without a capital. A guide to playing well has the
+    vocabulary a primer is written in (ramp, lands, attacking, answers), and each of those is some card's name. What
+    it only ever writes with a capital (Farewell, Miirym) is a name, and is not among them."""
+    return frozenset(re.findall(r"(?<![\w'])[a-z]+(?![\w'])", guide))
+
+
 def cards_named(text: str, database: CardDatabase) -> list[str]:
     """The card names a text has in it, each once, in the order met (`_named`). A one-word name among them (Ramp, Lands,
     Attacking, X) is far more often a word of the sentence than the card: `cards_meant` tells the two apart."""
@@ -434,10 +441,8 @@ class GenericGuide:
         return read_lessons(self.path / "lessons.jsonl")
 
     def vocabulary(self) -> frozenset[str]:
-        """The words the guide uses as words: every word it writes without a capital. A guide to playing well has the
-        vocabulary a primer is written in (ramp, lands, attacking, answers), and each of those is some card's name. What
-        it only ever writes with a capital (Farewell, Miirym) is a name, and is not among them."""
-        return frozenset(re.findall(r"(?<![\w'])[a-z]+(?![\w'])", self.primer()))
+        """The words the guide uses as words (`vocabulary`)."""
+        return vocabulary(self.primer())
 
     def record(self, lessons: list[dict], *, games: list[str], deck_id: str) -> dict:
         known = self.lessons()
