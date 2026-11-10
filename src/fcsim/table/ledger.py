@@ -240,7 +240,7 @@ def _matching(game: Game, fact: dict) -> list[Entry]:
         on = entry["on"] if fact.get("amount") is not None else {k: v for k, v in entry["on"].items() if k != "min"}
         if on.get("token") and not fact.get("token"):
             continue
-        if triggers.matches(on, fact, entry, exceptions=rules.patterns_know_when(game)):
+        if triggers.matches(on, fact, entry, exceptions=rules.patterns_know_when(game), nowhere=rules.created_from_nowhere(game)):
             found.append(entry)
     return found
 

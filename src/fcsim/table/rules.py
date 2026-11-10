@@ -71,3 +71,4 @@ every_object_named = _since(13, "every_object_named", "A mutation that names sev
                                                       "changed the first and said nothing of the rest")
 delayed_knows_its_card = _since(13, "delayed_knows_its_card", "A delayed trigger remembers the card it was made about, which a script written for it calls \"self\"")
 scripts_return_the_dead = _since(13, "scripts_return_the_dead", "A script that returns a card to the battlefield finds it in a graveyard as well as in exile")
+created_from_nowhere = _since(14, "created_from_nowhere", "A token that is created comes from no zone, and fits no pattern that asks where a permanent came from")

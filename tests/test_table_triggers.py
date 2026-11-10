@@ -425,6 +425,35 @@ def test_alternatives_alone_decide_whatever_event_is_written_beside_them():
     assert triggers.matches(shared, mine_from_exile, hook) and not triggers.matches(shared, from_hand, hook)
 
 
+def test_a_created_token_did_not_come_from_exile():
+    """Game 0211, event 1081: two Treasures were created for Fire Lord Zuko's player, and the table put his "enters from exile" trigger on
+    the stack twice. A move's fact always says where from; None is a token made from nothing, and fits no pattern that names a zone."""
+    from fcsim.table import triggers
+    zuko = {"any_of": [{"event": "cast", "from": "exile", "who": "you"}, {"event": "moved", "from": "exile", "to": "battlefield", "who": "you"}]}
+    hook = {"controller": 0, "source": 7}
+    created = {"event": "moved", "from": None, "to": "battlefield", "controller": 0, "was_controller": 0, "type_line": "Artifact — Treasure", "id": 9, "old_id": None, "token": True}
+    assert not triggers.matches(zuko, created, hook) and triggers.matches(zuko, {**created, "from": "exile"}, hook)
+    assert triggers.matches(zuko, created, hook, nowhere=False)                        # how it was read, kept only to replay games recorded then
+    assert triggers.matches({"event": "moved", "to": "battlefield", "who": "you"}, created, hook)   # "whenever a permanent enters" still sees a token
+    treasures = {"because": "an effect makes two Treasures", "mutations": [{"op": "create_token", "token": {"name": "Treasure", "types": "Artifact — Treasure"}, "count": 2}]}
+
+    def asked_after_two_treasures(mechanics: int | None) -> list:
+        table = Table(seats(), seed=5, first=0, mechanics=mechanics, card_lookup=lambda name: {"type_line": "Instant"})
+        runner = ScriptedRunner(table)
+        for seat in range(3):
+            runner.step(seat, "keep")
+        pass_until(table, runner, "main1")
+        table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Fire Lord", "types": "Creature — Human Noble"}}], "set up")
+        lord = next(c["handle"] for c in table.view(None)["battlefield"] if c["name"] == "Fire Lord")
+        table.apply_hooks([{"kind": "event_trigger", "handle": lord, "source": "Fire Lord", "text": "Whenever a permanent you control enters from exile, you gain 1 life.", "on": zuko}])
+        runner.step(0, "act", treasures)
+        runner.step(0, "pass_priority")
+        return table.expected()
+
+    assert asked_after_two_treasures(None) == [(1, "priority")]
+    assert asked_after_two_treasures(13) == [(0, "triggers")]                        # a game recorded under the rules of the day before replays as it was played
+
+
 def test_a_script_written_with_its_operation_as_a_key_is_understood():
     from fcsim.table import scripts
     wizard = {"name": "Wizard", "types": "Creature — Wizard", "power": 0, "toughness": 1, "text": "Black."}

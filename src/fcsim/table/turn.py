@@ -303,7 +303,7 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
         for hook in hooks:
             on = hook.get("on") or {}
             if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=rules.alternatives_alone(game),
-                                                                           exceptions=rules.patterns_know_when(game)):
+                                                                           exceptions=rules.patterns_know_when(game), nowhere=rules.created_from_nowhere(game)):
                 continue
             if not (on.get("event") or on.get("any_of")):
                 continue

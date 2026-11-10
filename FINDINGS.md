@@ -327,3 +327,42 @@ open attack, 43 of them with no attack declared and 64 with an open attacker lef
 
 **Open**, and next: the suite's seven tiers and a whole game on this tree; R40's second ruling; and
 a Class's level, which no counter shows and the table therefore never counts.
+
+## 2026-11-10: the suite and one game on round three
+
+The 44 scenarios, once each, at medium effort: 42 passed (bookkeeping 8 of 9, turns 5 of 6, the
+five older tiers all), 66 tool calls, 319 s of model time, $6.00. The same 44 had scored 37 over
+the two earlier runs, on 78 tool calls. `spend-the-mana` is passed by paying with `"auto"`, and
+`attack-before-the-sacrifice` by attacking with the token the briefing listed as an open attack.
+
+Game 0211 (Fire Lord Zuko and Anhelo against Helga and Mr. House, drawn that morning; rules
+version 13, Opus 5.5 in every role, medium effort) was played to its end: Anhelo won in round 10,
+table turn 39, with Crackle with Power at X = 7 for 35 to each opponent. Every number is from
+`fcsim recap` and `fcsim status` on its directory:
+
+| | Game 0104 | Game 0211 |
+| --- | --- | --- |
+| On the clock | 34 min | 35 min |
+| Table turns | 36 | 39 |
+| Player wakes, and model time in them | 87, 1,763 s | 82, 1,790 s |
+| Round trips, and the calls they carried | 432 for 450 | 285 for 430 (98 plans made 239 of them, 26 stopped short) |
+| Wakes of one round trip | not counted then | 30 of 82 |
+| Wakes the driver had to finish | 2 | 0 |
+| Questions without tools, and how many said respond | 62, 6 (228 s) | 146, 8 (492 s) |
+| Audits, and findings held against play | 33, 5 | 35, 5 |
+| Model calls, and estimated usage | 188, $26.36 | 269, $33.07 |
+
+One game each, of different pods, so this is what happened and no rate. A third fewer round
+trips did not make the wakes shorter: the calls are the same calls, written in fewer messages, and
+a wake's time is its output. What rose is the questions without tools: 146, of which 138 were
+answered "pass", 18 of them about one permanent's repeated activation.
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| R45 | A token that was created fitted a pattern that asks where a permanent came from. | Game 0211, event 1081: two Treasures were created for Fire Lord Zuko's player and the table put his "whenever a permanent you control enters from exile" trigger on the stack twice; the pilot let both resolve, one was undone after a dispute, and the audit of turn 22 found each of Zuko's creatures one counter too many and 1 damage too much dealt. A move's fact says where from, and `None`, a token made from nothing, was read as "not told" and given the benefit of the doubt | **Fixed** (rules version 14): a created token fits no pattern that names a zone it came from; "whenever a permanent enters" still sees it |
+| R46 | An activated ability's own cost is not paid unless it is a mana ability. | Game 0211: Scalding Tarn was activated and stayed on the battlefield untapped (turn 3), and Windbrisk Heights was tapped for mana after its own `{W}, {T}` ability had been used without tapping it (turn 26). Two of the game's five findings, and the kind R37 was for mana | **Open**: `activate` is given the ability's text, and the reader that R41 built for mana abilities reads the same costs |
+| F36 | Seats that will pass are asked anyway. | Game 0211: 146 questions, 8 answered "respond"; 18 were about Fire Nation Turret's repeated activations and 10 about the declare-attackers window. 492 s of model time and most of the 81 model calls this game made over the last | **Open**: ask a seat only where the table shows it something it could do (mana ready or a card it could cast for nothing), and once for an ability activated again in the same turn |
+| F37 | A wake is ended while its player still has something to do. | Game 0211, in the pilots' own words: "The plan stopped right after the attack, so my notes didn't get written and my response setting ... didn't get set" (Anhelo, turn 15); "The table stopped waiting for me before I could add it" (Helga, turn 21, a draw trigger); "My last step, dealing combat damage, didn't happen: the table stopped waiting for me first" (Zuko, turn 38) | **Open** |
+| F38 | `tick-the-table-does-not-list` is failed in both runs: a suspended card's time counter is not taken off. | The pilot is asked about the listed upkeep trigger without tools, cannot add one there, and by its main phase the upkeep is over; in the second run its notes say "Profane Tutor suspended" | **Open**: the tick is rule 702.62 and depends on no card's text, so it is the table's, as rad counters are |
+| F39 | `flying-blocker-stays-home` asks for an attack a careful player would not make. | At 4 life the pilot kept a 2/2 home to block on the ground and did not send it at a player on 40, in both runs, with the open attack listed in the second | **Open**: the scenario needs stakes (the open player low enough to die to it) |
+| R47 | A triggered ability that waits on a spell's target is not offered. | Game 0211, turn 20: Arcane Denial targeted Goldspan Dragon and its "becomes the target of a spell" trigger was never put on the stack | **Open**: a pattern has no event for being targeted, though `cast` records its targets |

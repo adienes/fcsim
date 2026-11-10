@@ -77,26 +77,29 @@ def pattern(on: dict) -> dict:
     return merged
 
 
-def matches(on: dict, fact: dict, hook: dict, *, alternatives_alone: bool = True, exceptions: bool = True) -> bool:
+def matches(on: dict, fact: dict, hook: dict, *, alternatives_alone: bool = True, exceptions: bool = True, nowhere: bool = True) -> bool:
     """Whether the fact fits the hook's pattern, or any of the alternatives it lists under `any_of`
     ("whenever a player casts a spell or a creature attacks" is one ability, so one hook). Where there
     are alternatives they alone decide, each narrowed by the filters written beside them. An `event`
     beside them is ignored: the schema asks for one, and read as a pattern of its own it has no filters
     and matches everything, which made Fire Lord Zuko's "cast from exile" fire on every spell anyone
-    cast. `alternatives_alone` is False only to replay a game recorded while it was read that way, and `exceptions`
-    only to replay one from before a pattern could carry an exception (`rules.patterns_know_when`)."""
+    cast. `alternatives_alone` is False only to replay a game recorded while it was read that way, `exceptions`
+    only to replay one from before a pattern could carry an exception (`rules.patterns_know_when`), and `nowhere` only
+    to replay one in which a created token fitted a pattern that asks where a permanent came from (`rules.created_from_nowhere`)."""
     alternatives = [a for a in on.get("any_of") or [] if isinstance(a, dict)]
     if alternatives:
         shared = {k: v for k, v in on.items() if k not in ("any_of", "event")}
-        loose = not alternatives_alone and bool(on.get("event")) and _fits({**shared, "event": on["event"]}, fact, hook, exceptions)
-        return loose or any(_fits({**shared, **a}, fact, hook, exceptions) for a in alternatives)
-    return _fits(on, fact, hook, exceptions)
+        loose = not alternatives_alone and bool(on.get("event")) and _fits({**shared, "event": on["event"]}, fact, hook, exceptions, nowhere)
+        return loose or any(_fits({**shared, **a}, fact, hook, exceptions, nowhere) for a in alternatives)
+    return _fits(on, fact, hook, exceptions, nowhere)
 
 
-def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True) -> bool:
+def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True, nowhere: bool = True) -> bool:
     want = pattern(on)
     if not want.get("event") or want["event"] != fact.get("event"):
         return False
+    if nowhere and fact["event"] == "moved" and fact.get("from") is None and want.get("from") is not None:
+        return False  # a move always says where from, and None is a token created: two Treasures once "entered from exile" and set off Fire Lord Zuko twice
     for key in ("from", "to", "kind"):
         if want.get(key) is not None and fact.get(key) is not None and str(want[key]).lower() != str(fact[key]).lower():
             return False
@@ -132,7 +135,7 @@ def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True) -> bool:
         return False
     # An exception is the same pattern made narrower: what fits it is what the ability's text leaves out.
     excepted = want.get("except") if exceptions else None
-    return not (isinstance(excepted, dict) and excepted and _fits({**{k: v for k, v in on.items() if k != "except"}, **excepted}, fact, hook))
+    return not (isinstance(excepted, dict) and excepted and _fits({**{k: v for k, v in on.items() if k != "except"}, **excepted}, fact, hook, nowhere=nowhere))
 
 
 def because(game: Game, fact: dict) -> str:
