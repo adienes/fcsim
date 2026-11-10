@@ -40,7 +40,7 @@ _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", 
            "properties": {"act": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
 _REQUEST = {"type": "object", "additionalProperties": False, "required": ["answer", "why"],
             "properties": {"answer": {"type": "string", "description": "What you choose: one of the options, where options are given."},
-                           "mutations": {"type": "array", "items": {"type": "object"}, "description": "Your own part of what you chose, where you are told the table takes it."},
+                           "mutations": {"type": "array", "items": {"type": "object"}, "description": "What your choice has you do with what is yours: the table makes them as your own `act`, then answers."},
                            "wake": {"type": "boolean", "description": "true, with an empty answer, if you need your tools to decide or to carry it out."},
                            "why": {"type": "string", "description": "One short sentence."}}}
 

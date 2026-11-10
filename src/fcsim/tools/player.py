@@ -68,7 +68,7 @@ PLAYER_TOOLS = [
     _tool("cast", "Cast a spell: it goes on the stack, and priority is passed for you so that it resolves if nobody responds. With "
           "`resolves` \"auto_permanent\" (only for a permanent that enters with nothing to decide: not tapped, no counters, choices or "
           "copy) it enters by itself; otherwise the table waits for you to `resolve` it. A spell an effect has you cast while it "
-          "resolves (cascade) is cast with this too. Never move a card to the stack.",
+          "resolves (cascade) is cast with this too.",
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
@@ -296,26 +296,16 @@ class SeatTools:
         return result
 
 
-def acts_while_asked(table: Table, seat: int) -> bool:
-    """Whether the table takes an `act` from a seat while it waits for that seat's answer to a question, so that the seat
-    can carry out its own part of another player's effect. Asked the only way a caller can ask: with a call that says
-    nothing, which the table refuses either for the pen or for what is missing. Nothing is changed or journalled."""
-    return (table.act(seat, "act", {}).get("error") or {}).get("code") != "not_your_pen"
-
-
 def own_part_and_answer(call, table: Table, seat: int, arguments: dict) -> dict:
     """An answer to another player's question, and with it what the answer has this seat do with what is its own (a
     permanent sacrificed, a card discarded, life paid): `call(suffix, tool, args)` makes each as that seat's own explicit
-    call, the changes first, then the answer. In one game nine choices were answered in words; the player who had asked
-    was left to carry them out and could not name a card in another player's hand, so a discard was never made.
-    Changes the table refuses are told as they are and nothing is answered; where the table takes no change from a seat
-    it is asking, the answer is made without them and says so."""
+    call, the changes first as an `act`, which the table takes from a seat it is asking for what is that seat's own, then
+    the answer. In one game nine choices were answered in words; the player who had asked was left to carry them out and
+    could not name a card in another player's hand, so a discard was never made. Changes the table refuses are told as
+    they are, and nothing is answered."""
     mine = arguments.get("mutations")
     made: dict = {}
-    if mine and not acts_while_asked(table, seat):
-        made = {"mutations_not_made": "The table takes no change from you while it waits for your answer: say in your answer exactly what you chose, "
-                                      "and the player who asked carries it out."}
-    elif mine:
+    if mine:
         asked = next((q for q in table.view(seat)["questions"] if q["handle"] == arguments.get("request")), None)
         whose = f"{table.game.seats[asked['from']].name}'s question" if asked else "a question"
         made = call(":own", "act", {"mutations": mine, "because": f"My part of the answer to {whose}: {arguments.get('answer')}"[:400]})

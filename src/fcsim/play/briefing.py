@@ -14,9 +14,8 @@ import re
 
 from ..audit.tabletext import card_reference, describe
 from ..cards import CardDatabase
-from ..table import Table, mana, mechanics
+from ..table import Table, mana, mechanics, ops
 from ..tools import scripting
-from ..tools.player import acts_while_asked
 from . import memory
 
 SYSTEM = """\
@@ -302,16 +301,20 @@ def correction(detail: dict) -> str:
 
 def asked(table: Table, names: list[str], seat: int) -> str:
     """What a seat is told when another player's effect asks it to choose: that its own part of the effect is its own to
-    carry out as it answers, where the table takes a change from a seat it is asking (`acts_while_asked`). In one game
-    two players answered nine choices each in words, the player who had asked could not name a card in another's hand,
-    and a discard was found by the auditor a turn later."""
+    carry out as it answers, and exactly what the table lets it change meanwhile (`ops.apply_batch` with `own_only`: the
+    mutations the registry marks as a seat's own, on its own cards, permanents, life, counters and mana). In one game two
+    players answered nine choices each in words, the player who had asked could not name a card in another's hand, and
+    a discard was found by the auditor a turn later."""
     question = next((q for q in table.view(seat)["questions"] if q["waiting"][:1] == [seat]), None)
-    if question is None or not acts_while_asked(table, seat):
-        return WHY["request"] + " Say in your answer exactly what you choose, naming the cards it concerns: the player who asked carries it out."
+    if question is None:
+        return WHY["request"]
+    asker, own = names[question["from"]], ", ".join(name for name, known in ops.MUTATIONS.items() if known.own)
     return (f"{WHY['request']} Whatever your choice has you do with what is yours, you carry out yourself, now: give those changes as `mutations` "
-            f"with your answer. The table makes them as you answer, and {names[question['from']]} is told they are made. A permanent sacrificed "
+            f"with your answer. The table makes them as you answer, and {asker} is told they are made. A permanent sacrificed "
             "or a card discarded is {\"op\": \"move\", \"obj\": its handle, \"to\": \"graveyard\"}; life paid or lost is {\"op\": \"life\", \"seat\": "
-            f"{seat}, \"delta\": -3}}; a card shown is {{\"op\": \"reveal\", \"obj\": its handle}}. What the effect does to anybody else is not yours to do.")
+            f"{seat}, \"delta\": -3}}; a card shown is {{\"op\": \"reveal\", \"obj\": its handle}}. While you are asked you may change only what is "
+            f"yours (your own cards, the permanents you control, your life, your counters, your mana), with {own}: the table refuses anything "
+            f"else. What the effect does to anybody else is {asker}'s to do.")
 
 
 def answered(table: Table, names: list[str], requests: set[int]) -> str:

@@ -224,7 +224,7 @@ def mutation(name: str, *args: str, doc: str = "", aliases: tuple[str, ...] = ()
 def manual() -> str:
     """Every mutation with its arguments and what it is for, one to a line: the list a player's tool description gives.
     Written from the same table that checks a mutation's arguments, so it is never out of date."""
-    lines = ["A mutation is one object in a list that is applied all at once or not at all: {\"op\": name, ...its arguments, \"because\"?: the "
+    lines = ["A mutation is one object in a list applied all at once or not at all: {\"op\": name, ...its arguments, \"because\"?: the "
              "effect}. A mutation marked * names objects: by handle with `obj` (one) or `objs` (several), or by place with `from`: {\"seat\": n, "
              "\"zone\": \"library\", \"position\": \"top\" | \"bottom\", \"count\": k} or {\"seat\": n, \"zone\": \"hand\", \"position\": "
              "\"random\", \"count\": k}. Reaching into another player's hand or library needs a `because` naming the effect. An argument "
@@ -732,8 +732,8 @@ def _counter(s: Step) -> None:
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list",
-          doc="asks other players something an effect makes them choose. It must be last in its list; your wake then ends and you are "
-              "woken again with the answers.")
+          doc="asks other players something an effect makes them choose; each carries out its own part. It must be last in its list: "
+              "the answers come back in the result, or your wake ends and you are woken with them.")
 def _request_choice(s: Step) -> None:
     request = turn.request_choice(s.game, s.actor, [_seat(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")
