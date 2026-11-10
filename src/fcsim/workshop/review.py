@@ -17,7 +17,7 @@ from ..play.cardlog import card_record
 from ..play.pilotlog import pilot_record, render_pilot
 from ..play.cardlog import render as render_cards
 from ..play.gamedir import GameDirectory
-from ..play.goldfish import _deck_reference
+from ..play.briefing import deck_reference
 from ..play.narrative import _accounts_in
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
@@ -220,7 +220,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)} ({deck_path.name})\n{shape}",
         "THE LIST IN NUMBERS\n" + _list_numbers(deck),
-        "THE LIST (count, name, cost, type, text)\n" + _deck_reference(deck, database),
+        "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         *("=" * 60 + "\n" + _game_material(path, seat) for path, seat in games)])
     reply = runner.ask(SYSTEM.format(swaps=swaps), f"{materials}\n\nReview the deck. At most {swaps} swaps.", schema=SCHEMA)
     result, seconds, corrected = reply.data, reply.seconds, []

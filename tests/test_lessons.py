@@ -10,7 +10,7 @@ import pytest
 from fcsim.agents import Budget, FakeRunner, Reply
 from fcsim.cards import CardDatabase
 from fcsim.workshop.learn import GENERIC_SYSTEM, LESSON_CHECK, LESSONS_SCHEMA, PRIMER_SYSTEM, computed_notes, rewrite_generic
-from fcsim.workshop.project import (SEEN_ONCE, DeckProject, GenericGuide, cards_named, cited_games, mark_guide, merge_lessons, read_lessons,
+from fcsim.workshop.project import (SEEN_ONCE, DeckProject, GenericGuide, cards_meant, cards_named, cited_games, mark_guide, merge_lessons, read_lessons,
                                     reversal, standing)
 
 G31, G32, G33 = "2026-09-21_123655_pod-a_0031", "2026-09-21_123657_pod-b_0032", "2026-09-21_124814_pod-c_0033"
@@ -99,6 +99,31 @@ def test_a_primer_is_checked_for_cards_its_list_does_not_run(database, tmp_path)
     assert project.primer_problems(database, text) == ["Wrath of God", "Rhystic Study", "Time Warp"]
     (project.path / "primer.md").write_text("Cast Talrand, Sky Summoner. Demonic Tutor effects aside, draw with Opt.\n", encoding="utf-8")
     assert project.primer_problems(database) == ["Demonic Tutor"]
+
+
+def test_a_one_word_card_name_is_checked_where_it_can_only_be_the_card(database, tmp_path):
+    text = ("## Counterspell\n- Cultivate early. Hold Counterspell for the wrath, and never Armageddon. Opt, Rhystic Study or Island are fine.\n"
+            "- Make a Treasure. The Forest plan is slow: *Forest* first.\n")
+    assert cards_named(text, database) == ["Counterspell", "Cultivate", "Armageddon", "Opt", "Rhystic Study", "Island", "Forest"]
+    # A heading and a bullet's first word prove nothing; a capital mid-sentence does; a list is carried by the card in it.
+    assert cards_meant(text, database) == ["Counterspell", "Armageddon", "Opt", "Rhystic Study", "Island", "Forest"]
+    assert cards_meant(text, database, common=frozenset({"forest", "island"})) == ["Counterspell", "Armageddon", "Opt", "Rhystic Study", "Island"]
+    assert cards_meant("Cultivate, Opt and Sol Ring come first. Cultivate again. Opt.", database) == ["Cultivate", "Opt", "Sol Ring"]
+    assert cards_meant("Cultivate your board. Opt for the slow line.", database) == []                 # words, at the head of their sentences
+    # The card data has one-word "cards" no Commander deck can hold (theme cards called Dragons and Zuko, a playtest card called X).
+    odd = [{"oracle_id": name, "name": name, "type_line": "Card", "legalities": {"commander": legality}} for name, legality in (("Dragons", "not_legal"), ("Farewell", "legal"))]
+    CardDatabase.build(odd, tmp_path / "odd.sqlite", source="test", updated_at="")
+    assert cards_meant("Hold removal for the Dragons, and for Farewell.", CardDatabase(tmp_path / "odd.sqlite")) == ["Farewell"]
+    source = tmp_path / "talrand.txt"
+    source.write_text("1 Sol Ring\n1 Opt\n97 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
+    project = DeckProject.init(source, database, root=tmp_path / "decks", name="talrand")
+    assert project.primer_problems(database, text) == ["Counterspell", "Armageddon", "Rhystic Study", "Forest"]
+    # The general guide beside the project says which words are words: it writes "forest" without a capital, and "Armageddon" never.
+    guide = GenericGuide(tmp_path / "decks")
+    guide.path.mkdir()
+    (guide.path / "primer.md").write_text("- Keep a forest and an answer. Game 0031: Armageddon ended it.\n", encoding="utf-8")
+    assert {"forest", "answer", "ended"} <= guide.vocabulary() and not {"armageddon", "game", "keep"} & guide.vocabulary()
+    assert project.primer_problems(database, text) == ["Counterspell", "Armageddon", "Rhystic Study"]
 
 
 def test_the_guides_bullets_are_marked_from_the_record_and_not_by_their_writer(tmp_path):
