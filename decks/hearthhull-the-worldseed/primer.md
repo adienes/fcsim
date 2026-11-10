@@ -19,9 +19,9 @@ Ramp first. Hearthhull does nothing alone, and Station is sorcery-speed only —
 
 Station at every sorcery-speed opportunity with whatever you have. Counters persist and accumulate across turns; a 2/4 held back as a speculative blocker usually blocks nothing. Do not skip a 4-counter station to keep two small bodies untapped.
 
-At 2, pay {1}, tap, sacrifice a land: draw two and take an extra land drop. At 8 it gains flying, vigilance and haste. Get there fast.
+At 2, pay {1}, tap, sacrifice a land: draw two and take an extra land drop. At 8 it becomes a creature with flying, vigilance and haste, and its drain turns on. Get there fast.
 
-The drain clause has no station-level prefix: **from the moment Hearthhull is on the battlefield, at 0 counters as at 8, every land you sacrifice drains each opponent for 2.** A land sacrificed to pay a cost counts — Hearthhull's own ability, a Wooded Foothills activation, Cabaretti Courtyard, Roiling Regrowth's additional cost — and Mayhem Devil, Korvold, Mazirek and Titania all fire with it.
+The drain is part of the 8+ level: it is printed after the 8+ symbol, so Hearthhull has it only with eight or more charge counters, and below 8 a land you sacrifice drains nobody through Hearthhull. **At 8 or more, every land you sacrifice drains each opponent for 2.** A land sacrificed to pay a cost counts — Hearthhull's own ability, a Wooded Foothills activation, Cabaretti Courtyard, Roiling Regrowth's additional cost — and Mayhem Devil, Korvold, Mazirek and Titania fire on the sacrifice whatever Hearthhull's counters.
 
 Cast Baloth Prime and sacrifice a land the same turn: each sacrifice makes a Beast and removes a stun counter. The Beasts enter tapped, so they station next turn.
 
