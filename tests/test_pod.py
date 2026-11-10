@@ -167,7 +167,7 @@ def test_a_pod_game_schedules_seats_audits_and_acts_on_findings(database, tmp_pa
                "confidence": "high"}
     wrong = {"kind": "illegal", "seat": 0, "summary": "Talrand paid no life", "basis": "test", "fix": "set life to 39", "confidence": "high"}
     verdicts = [{"verdict": "findings", "findings": [trigger], "hooks": []}, {"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 60
-    report = play_pod(decks(tmp_path), seats, FakeRunner(verdicts, budget), database, cycles=2, seed=4,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner(verdicts, budget)), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None, background_audits=False)
     assert report["stopped"] is None and report["seats"] == ["Talrand", "Pir", "Thrasios"] and report["turns_played"] == 7
     assert report["wall_seconds"] >= 0 and "minutes on the clock" in (Path(report["directory"]) / "report.md").read_text()
@@ -195,7 +195,7 @@ def test_a_pod_game_schedules_seats_audits_and_acts_on_findings(database, tmp_pa
 
 def test_a_pod_game_stops_at_its_budget(database, tmp_path):
     budget = Budget(max_calls=4)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 9, budget), database,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 9, budget)), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert "limit of 4 model calls" in report["stopped"] and (Path(report["directory"]) / "report.md").exists()
 
@@ -204,11 +204,11 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
     from fcsim.play.gamedir import GameDirectory
     from fcsim.table import Table
     budget = Budget(max_calls=300)
-    first = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 60, budget), database,
+    first = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 60, budget)), database,
                      cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert first["turns_played"] == 4 and [s["permanents"] for s in first["standings"]] == [1, 1, 1]
     seats = [ScriptedSeat(budget) for _ in range(3)]
-    more = play_pod([], seats, FakeRunner([OK] * 60, budget), database, cycles=2, resume=first["directory"], echo=lambda *_: None)
+    more = play_pod([], Roles(seats, FakeRunner([OK] * 60, budget)), database, cycles=2, resume=first["directory"], echo=lambda *_: None)
     assert more["directory"] == first["directory"] and more["turns_played"] == 10 and more["stopped"] is None
     assert [s["permanents"] for s in more["standings"]] == [3, 3, 3]            # two more land drops each, on the same board
     assert len(more["wakes"]) > len(first["wakes"]) and more["wakes"][:len(first["wakes"])] == first["wakes"]
@@ -221,7 +221,7 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
     replayed = Table.replay(directory.read("config.json")["table"], events, card_lookup=_lookup(database)).game.to_dict()
     assert json.loads(json.dumps(replayed)) == directory.read("state.json")    # the saved state is the journal's state
     with pytest.raises(ValueError, match="not a game directory"):
-        play_pod([], seats, FakeRunner([OK], budget), database, resume=tmp_path)
+        play_pod([], Roles(seats, FakeRunner([OK], budget)), database, resume=tmp_path)
 
 
 def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path):
@@ -229,7 +229,7 @@ def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(dat
 
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 120, budget), database, cycles=5, seed=4,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None
     briefed = seats[1].prompts[1]
@@ -259,8 +259,7 @@ def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_p
     from fcsim.play.status import render, status
     budget = Budget(max_calls=300)
     wrong = {"kind": "illegal", "seat": 0, "summary": "Talrand paid no life", "basis": "test", "fix": "set life to 39", "confidence": "high"}
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget, cast_commander=True, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)],
-                      FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 80, budget), database,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)], FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 80, budget)), database,
                       cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     seen = status(report["directory"])
     assert seen["seats"] == ["Talrand", "Pir", "Thrasios"] and seen["standings"][0]["life"] == 39 and seen["winner"] is None
@@ -317,7 +316,7 @@ def test_summarize_condenses_each_round_once_and_writes_the_story(database, tmp_
             return Reply(data=None, text=f"An account ({len(self.asked)}).", cost_usd=0.01, seconds=0.1, model=self.model)
 
     budget = Budget(max_calls=300)
-    game = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 60, budget), database,
+    game = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 60, budget)), database,
                     cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     writer = Writer()
     result = summarize(game["directory"], writer, database, style="recap", echo=lambda *_: None)
@@ -367,7 +366,7 @@ def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_pat
             urllib.request.urlopen(request, timeout=10).read()
         return original(system, prompt, **kw)
     seats[1].ask = lose_life_then_play
-    report = play_pod(decks(tmp_path), seats, FakeRunner([{"verdict": "ok", "findings": [burn], "hooks": []}] * 40, budget), database,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "ok", "findings": [burn], "hooks": []}] * 40, budget)), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     log = (Path(report["directory"]) / "log.md").read_text()
     assert "The table applies a state-based action: Thrasios loses (0 life, rule 704.5a). Thrasios is out of the game." in log
@@ -394,7 +393,7 @@ def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer
     # Untargeted triggers are not asked about by default; these two players say they want to be ("ask_everything").
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage=answer, policy="ask_everything"),
              ScriptedSeat(budget, triage=answer, policy="ask_everything")]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 120, budget), database, cycles=5, seed=4,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 1}
     # Talrand's commander and a trigger above it: two other seats, asked once each, or once per item.
@@ -409,7 +408,7 @@ def test_a_triage_answer_can_set_a_standing_policy(database, tmp_path):
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage={"policy": "pass_always"}, policy="ask_everything"),
              ScriptedSeat(budget, policy="ask_everything")]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 120, budget), database, cycles=5, seed=4,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None
     assert [t["seat"] for t in report["triage"]].count(1) == 1 and [t["seat"] for t in report["triage"]].count(2) == 2
@@ -431,7 +430,7 @@ def combat_game(database, tmp_path_factory):
     budget = Budget(max_calls=500)
     seats = [ScriptedSeat(budget, cast_commander=True, attack=1), ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget)]
     auditor = Auditing([OK] * 150, budget)
-    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=6, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, auditor), database, cycles=6, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     return report, seats, auditor
 
 
@@ -490,8 +489,7 @@ def test_a_player_can_contest_a_finding_and_a_judge_rules(database, tmp_path, de
     auditor = FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 60, budget)
     judge = FakeRunner([{"decision": decision, "explanation": "Nothing in the record cost life.", "fix": "",
                          "ruling": "A land drop costs no life."}], budget)
-    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, background_audits=False,
-                      judge_runner=judge, rules=RulesReference(Path(__file__).resolve().parents[1] / "rules"))
+    report = play_pod(decks(tmp_path), Roles(seats, auditor, judge=judge), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, background_audits=False, rules=RulesReference(Path(__file__).resolve().parents[1] / "rules"))
     assert report["stopped"] is None and report["standings"][0]["life"] == life
     ruling = report["rulings"][0]
     assert (ruling["decision"], ruling["seat"], ruling["objection"][:17]) == (decision, 0, "I paid 1 life, as")
@@ -531,7 +529,7 @@ def test_a_players_dispute_is_put_to_the_auditor_and_answered_in_public(database
     budget = Budget(max_calls=300)
     seats = [ScriptedSeat(budget), ScriptedSeat(budget), ScriptedSeat(budget, disputes="Pir never paid for that Forest.")]
     auditor = Answering([OK] * 60, budget)
-    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, auditor), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None
     log = (Path(report["directory"]) / "log.md").read_text()
     assert "Thrasios disputes what was done: Pir never paid for that Forest. The auditor will answer at its next check." in log
@@ -603,7 +601,7 @@ def test_a_deck_is_reviewed_over_its_games_and_only_sound_swaps_are_offered(comb
 def test_opening_hands_are_decided_together_and_a_game_always_starts(database, tmp_path):
     budget = Budget(max_calls=300)
     seats = [ScriptedSeat(budget, mulligans=2), ScriptedSeat(budget), ScriptedSeat(budget, mulligans=2, bottoms=False)]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 60, budget), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 60, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None
     log = (Path(report["directory"]) / "log.md").read_text()
     assert log.count("Talrand mulligans") == 2 and "Talrand keeps 6 cards" in log and "Pir keeps 7 cards" in log
@@ -619,7 +617,7 @@ def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_
     budget = Budget(max_calls=600)
     seats = [ScriptedSeat(budget, cast_commander=True, attack=1), ScriptedSeat(budget, cast_commander=True, acts=True),
              ScriptedSeat(budget, holds=True, acts=True)]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 150, budget), database, cycles=6, seed=4, out_root=tmp_path / "games",
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 150, budget)), database, cycles=6, seed=4, out_root=tmp_path / "games",
                       echo=lambda *_: None)
     assert report["stopped"] is None
     events = [json.loads(line) for line in (Path(report["directory"]) / "events.jsonl").read_text().splitlines()]
@@ -656,7 +654,7 @@ def test_what_the_table_verified_and_needs_nothing_written_is_not_sent_to_the_au
 def test_a_turn_that_is_only_a_basic_land_is_not_sent_to_the_auditor(database, tmp_path):
     budget = Budget(max_calls=200)
     auditor = FakeRunner([OK] * 20, budget)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)], auditor, database,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)], auditor), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and len(report["audits"]) == 2 == len(auditor.asked)       # Pir's two turns, and nobody else's
     assert all("Pir acts: Tapping and untapping" in a["prompt"] for a in auditor.asked)
@@ -666,7 +664,7 @@ def test_a_player_spoken_to_by_name_answers_before_the_speaker_acts(database, tm
     budget = Budget(max_calls=200)
     seats = [ScriptedSeat(budget, asks="Pir, Thrasios: truce until Talrand's fliers are dealt with?"), ScriptedSeat(budget, answers="Deal, for two turns."),
              ScriptedSeat(budget, answers="")]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 20, budget), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None
     assert seats[0].heard == [[{"from": "Pir", "seat": 1, "text": "Deal, for two turns."}]]          # Thrasios stayed silent
     log = (Path(report["directory"]) / "log.md").read_text()
@@ -739,7 +737,7 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
 
     budget = Budget(max_calls=500)
     seats = [ScriptedSeat(budget, cast_commander=True, blinks=True), ScriptedSeat(budget), ScriptedSeat(budget)]
-    report = play_pod(decks(tmp_path), seats, HooksOnce([OK] * 150, budget), database, cycles=7, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, HooksOnce([OK] * 150, budget)), database, cycles=7, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 2}   # the second time with its tax paid
     events = [json.loads(line) for line in (Path(report["directory"]) / "events.jsonl").read_text().splitlines()]
     written = [e for e in events if e["tool"] == "hooks" and any("Talrand, Sky Summoner: Whenever you cast" in line for line in e["public"])]
@@ -749,13 +747,11 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
     assert [(entry["kind"], entry["controller"], entry["on"]["who"]) for entry in state["ledger"]] == [("event_trigger", 0, "you")]
     # What one game's auditor wrote is kept, relative to the controller, and the next game has it from the card's first arrival.
     library = tmp_path / "hooks.json"
-    first = play_pod(decks(tmp_path), [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)],
-                     HooksOnce([OK] * 150, budget), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    first = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], HooksOnce([OK] * 150, budget)), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     kept = json.loads(library.read_text())
     assert kept["Talrand, Sky Summoner"][0]["controller"] == "its controller" and first["stopped"] is None
     never = FakeRunner([OK] * 150, budget)   # this game's auditor writes no hooks at all
-    second = play_pod(decks(tmp_path), [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)],
-                      never, database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    second = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], never), database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     ledger = json.loads((Path(second["directory"]) / "state.json").read_text())["ledger"]
     assert [(entry["kind"], entry["on"]["event"]) for entry in ledger] == [("event_trigger", "cast")]
     # A known card's own "when this enters" is put in front of its controller as it arrives: the table had matched
@@ -763,8 +759,7 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
     kept["Talrand, Sky Summoner"].append({"kind": "event_trigger", "controller": "its controller", "text": "When Talrand enters, scry 1.",
                                          "on": {"event": "enters", "who": "you", "self": True}})
     library.write_text(json.dumps(kept))
-    third = play_pod(decks(tmp_path), [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)],
-                     FakeRunner([OK] * 150, budget), database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    third = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], FakeRunner([OK] * 150, budget)), database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     log = (Path(third["directory"]) / "log.md").read_text()
     assert log.count("A trigger is waiting for Talrand: When Talrand enters, scry 1. (because Talrand, Sky Summoner entered)") == 1
     assert log.count("Talrand puts a trigger on the stack") == 1 and "Pir plays Forest" in log and "does not put a trigger" not in log
@@ -788,13 +783,13 @@ def test_the_seating_can_be_drawn_from_the_seed_as_well_as_who_goes_first(databa
     seatings = set()
     for seed in (1, 2, 3, 4, 5, 6):
         budget = Budget(max_calls=60)
-        report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget), database, cycles=1, seed=seed,
+        report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=1, seed=seed,
                           out_root=tmp_path / "games", echo=lambda *_: None, shuffle_seats=True)
         seatings.add(tuple(report["seats"]))
         config = json.loads((Path(report["directory"]) / "config.json").read_text())
         assert [Path(d).stem.capitalize() for d in config["decks"]] == report["seats"]          # each deck sits where its name does
     assert len(seatings) >= 3 and all(sorted(s) == ["Pir", "Talrand", "Thrasios"] for s in seatings)
-    again = play_pod(decks(tmp_path), [ScriptedSeat(Budget(max_calls=60)) for _ in range(3)], FakeRunner([OK] * 20), database, cycles=1, seed=3,
+    again = play_pod(decks(tmp_path), Roles([ScriptedSeat(Budget(max_calls=60)) for _ in range(3)], FakeRunner([OK] * 20)), database, cycles=1, seed=3,
                      out_root=tmp_path / "games", echo=lambda *_: None, shuffle_seats=True)
     assert tuple(again["seats"]) in seatings                                                        # a seed repeats its seating
 
@@ -802,7 +797,7 @@ def test_the_seating_can_be_drawn_from_the_seed_as_well_as_who_goes_first(databa
 def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everything(database, tmp_path):
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget), ScriptedSeat(budget, policy="ask_everything")]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([OK] * 120, budget), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     about = [(t["seat"], t["about"]) for t in report["triage"]]
     assert (2, "a triggered ability") in about and (1, "a triggered ability") not in about        # Pir is asked about the spell only
     assert (1, "Talrand, Sky Summoner") in about and (2, "Talrand, Sky Summoner") in about
@@ -845,7 +840,7 @@ def test_a_script_earns_its_trust_over_two_audits_and_is_then_left_alone(databas
     for seed in (4, 9, 5):
         budget = Budget(max_calls=400)
         auditor = Describes([OK] * 150, budget)
-        report = play_pod(decks(tmp_path), [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], auditor, database,
+        report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], auditor), database,
                           cycles=6, seed=seed, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
         ledger = json.loads((Path(report["directory"]) / "state.json").read_text())["ledger"]
         kept = json.loads(library.read_text())["Talrand, Sky Summoner"][0]
@@ -862,7 +857,7 @@ def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database
     budget = Budget(max_calls=200)
     seats = [ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True, triggers=answer)]
     trigger = {"kind": "trigger", "seat": 2, "summary": "Thrasios gains 1 life", "basis": "test", "fix": "put it on the stack", "confidence": "high"}
-    report = play_pod(decks(tmp_path), seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget), database,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget)), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["standings"][2]["life"] == life and report["journal"] == "replays to the same game"
     woken = [w for w in report["wakes"] if w["kind"] == "triggers"]
@@ -914,13 +909,13 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
             raise KeyError("a planeswalker the arithmetic did not expect")
         return real(table, seat, kind)
     monkeypatch.setattr(scheduling, "_cannot_act", breaks_once)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget), database, cycles=2, seed=4,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     assert report["stopped"].startswith("internal error: KeyError") and "Traceback" in (directory / "error.txt").read_text()
     assert (directory / "report.md").is_file() and report["journal"] == "replays to the same game"
     monkeypatch.undo()
-    resumed = play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget), database, cycles=1, resume=directory, echo=lambda *_: None)
+    resumed = play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=1, resume=directory, echo=lambda *_: None)
     assert resumed["stopped"] is None and resumed["turns_played"] >= 3                     # the journal had everything: the game goes on
 
 
@@ -999,7 +994,7 @@ def test_a_deck_project_teaches_its_pilot_what_earlier_games_learned(combat_game
     budget = Budget(max_calls=60)
     seats = [ScriptedSeat(budget) for _ in range(3)]
     others = decks(tmp_path)[1:]
-    report = play_pod([project.path, *others], seats, FakeRunner([OK] * 20, budget), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod([project.path, *others], Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     assert (directory / "decks" / "seat-0.primer.md").read_text().startswith("## Gameplan") and not (directory / "decks" / "seat-1.primer.md").exists()
     config = json.loads((directory / "config.json").read_text())
@@ -1046,7 +1041,7 @@ def test_a_finding_at_a_scripted_resolution_that_is_in_no_library_stops_nothing(
              ScriptedSeat(budget, fidgets=True, triggers={"action": "script", "script": [{"op": "life", "who": "you", "delta": 1}]})]
     trigger = {"kind": "trigger", "seat": 2, "summary": "Thrasios gains 1 life", "basis": "test", "fix": "put it on the stack", "confidence": "high"}
     auditor = Blaming([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget)
-    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None,
+    report = play_pod(decks(tmp_path), Roles(seats, auditor), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None,
                       hook_library=tmp_path / "hooks.json")
     assert auditor.blamed and report["stopped"] is None and not (Path(report["directory"]) / "error.txt").exists()
 
@@ -1065,7 +1060,7 @@ def test_a_game_that_stopped_inside_an_audit_is_still_owed_that_audit_when_it_is
             raise KeyError("inside the audit, after the verdict and before the correction")
         return real(table)
     monkeypatch.setattr(auditing, "board_print", breaks_once)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}] + [OK] * 20, budget),
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}] + [OK] * 20, budget)),
                       database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     assert report["stopped"].startswith("internal error") and "correct" not in (directory / "log.md").read_text().lower()
@@ -1076,7 +1071,7 @@ def test_a_game_that_stopped_inside_an_audit_is_still_owed_that_audit_when_it_is
     assert not (directory / "audits.jsonl").is_file() or all(json.loads(line).get("kind") == "deferred" for line in (directory / "audits.jsonl").read_text().splitlines())
     monkeypatch.undo()
     auditor = FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}] + [OK] * 20, budget)
-    resumed = play_pod([], [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=1, resume=directory, echo=lambda *_: None)
+    resumed = play_pod([], Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor), database, cycles=1, resume=directory, echo=lambda *_: None)
     audits = [json.loads(line) for line in (directory / "audits.jsonl").read_text().splitlines() if "kind" not in json.loads(line)]
     assert resumed["stopped"] is None and audits[0]["events"][0] == began and "verdict_cut_short" not in resumed   # the same stretch, from the board as it stood then
     assert "what Talrand did was wrong" in (directory / "log.md").read_text()                   # and this time the correction is made
@@ -1089,14 +1084,14 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
     from fcsim.play.rubric import measure
     from fcsim.table import Table
     budget = Budget(max_calls=400)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=2, seed=4,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     events = GameDirectory.open(directory).events()
     back = next(e["n"] for e in events if e["turn"] == 4 and e["tool"] == "act")   # the second round has begun, and something in it needs an audit
     lands_before = sum(1 for e in events if e["tool"] == "play_land")
     auditor = FakeRunner([OK] * 40, budget)
-    resumed = play_pod([], [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=1, resume=directory, echo=lambda *_: None,
+    resumed = play_pod([], Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor), database, cycles=1, resume=directory, echo=lambda *_: None,
                        rewind_to=back, rewind_because="test")
     events = GameDirectory.open(directory).events()
     rewind = next(e for e in events if e["tool"] == "rewind")
@@ -1168,7 +1163,7 @@ def test_the_turn_so_far_is_audited_and_put_right_before_the_table_removes_a_pla
     still_here = {"kind": "sba", "seat": 0, "summary": "Talrand has lost the game and is still listed as alive", "basis": "704.5a", "fix": "remove Talrand", "confidence": "high"}
     last = {"verdict": "findings", "findings": [finding, still_here], "hooks": []} if held else {"verdict": "findings", "findings": [still_here], "hooks": []}
     auditor = FakeRunner([OK, last] + [OK] * 5, budget)
-    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=3, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), Roles(seats, auditor), database, cycles=3, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["winner"] == "Pir" and report["stopped"] is None and report["journal"] == "replays to the same game"
     assert "Tapping and untapping my land" in auditor.asked[1]["prompt"]          # the turn so far, read before anybody goes
     assert "WHY YOU ARE ASKED NOW\nThe table is about to remove Talrand (0 life, rule 704.5a); Thrasios (0 life, rule 704.5a)" in auditor.asked[1]["prompt"]
@@ -1252,7 +1247,7 @@ def test_how_each_seat_was_piloted_is_measured_from_the_journal(combat_game):
 def test_the_mulligan_question_counts_the_hand_for_the_pilot(database, tmp_path):
     budget = Budget(max_calls=60)
     seats = [ScriptedSeat(budget) for _ in range(3)]
-    play_pod(decks(tmp_path), seats, FakeRunner([OK] * 20, budget), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     asked = next(p for p in seats[0].prompts if "This is your opening hand" in p)
     hand = asked.split("YOUR HAND")[1].split("\n\n")[0]
     lands = sum(1 for line in hand.splitlines() if line.startswith("- [") and ("] Island" in line or "] Forest" in line))
@@ -1365,7 +1360,7 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
 
     guide = tmp_path / "generic.md"
     guide.write_text("## Opening hand\nUse the free mulligan.\n", encoding="utf-8")
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, Budget(max_calls=40)), database, cycles=1, seed=4,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, Budget(max_calls=40))), database, cycles=1, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None, generic_guide=guide)
     game = Path(report["directory"])
     assert (game / "decks" / "generic.primer.md").read_text() == "## Opening hand\nUse the free mulligan." and json.loads((game / "config.json").read_text())["generic_hash"]
@@ -1448,7 +1443,7 @@ def test_a_pilots_session_that_fails_on_the_apis_side_is_tried_again_or_woken_ag
 
     budget = Budget(max_calls=300)
     flaky = Flaky(budget)
-    report = play_pod(decks(tmp_path), [flaky, ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True)], FakeRunner([OK] * 40, budget),
+    report = play_pod(decks(tmp_path), Roles([flaky, ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True)], FakeRunner([OK] * 40, budget)),
                       database, cycles=3, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["journal"] == "replays to the same game" and slept == [30]
     failed = [w for w in report["wakes"] if w["seat"] == 0 and w["summary"].startswith("(The session failed after")]
@@ -1462,7 +1457,7 @@ def test_a_turns_audit_runs_while_the_next_is_played_and_its_verdict_is_applied_
     budget = Budget(max_calls=300)
     trigger = {"kind": "trigger", "seat": 2, "summary": "Thrasios's imaginary trigger", "basis": "test", "fix": "put it on the stack", "confidence": "high"}
     seats = [ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True)]
-    report = play_pod(decks(tmp_path), seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 60, budget), database,
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 60, budget)), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     checks = [json.loads(line) for line in (directory / "audits.jsonl").read_text().splitlines()]
@@ -1474,7 +1469,7 @@ def test_a_turns_audit_runs_while_the_next_is_played_and_its_verdict_is_applied_
 
     # A turn in which a permanent arrived that the auditor has never described is audited before the next begins.
     commanders = [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)]
-    report = play_pod(decks(tmp_path), commanders, FakeRunner([OK] * 80, Budget(max_calls=400)), database, cycles=4, seed=4,
+    report = play_pod(decks(tmp_path), Roles(commanders, FakeRunner([OK] * 80, Budget(max_calls=400))), database, cycles=4, seed=4,
                       out_root=tmp_path / "games-2", echo=lambda *_: None)                 # four lands for its commander by its fourth turn
     directory = Path(report["directory"])
     checks = [json.loads(line) for line in (directory / "audits.jsonl").read_text().splitlines()]
@@ -1487,7 +1482,7 @@ def test_a_turns_audit_runs_while_the_next_is_played_and_its_verdict_is_applied_
 
 def test_a_background_audit_whose_verdict_never_came_is_still_owed_on_resume(database, tmp_path):
     budget = Budget(max_calls=300)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None, background_audits=False)
     directory = Path(report["directory"])
     events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
@@ -1495,7 +1490,7 @@ def test_a_background_audit_whose_verdict_never_came_is_still_owed_on_resume(dat
     with (directory / "audits.jsonl").open("a", encoding="utf-8") as out:
         out.write(json.dumps({"kind": "deferred", "turn": events[acted]["turn"], "events": [acted, acted + 3]}) + "\n")
     auditor = FakeRunner([OK] * 40, budget)
-    play_pod([], [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=1, resume=directory, echo=lambda *_: None)
+    play_pod([], Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor), database, cycles=1, resume=directory, echo=lambda *_: None)
     assert f"event {acted} " in auditor.asked[0]["prompt"]                            # the resume audits from where the verdict was owed
 
 
@@ -1503,8 +1498,8 @@ def test_the_game_records_what_was_run_for_every_role_and_a_resume_adds_its_own(
     budget = Budget(max_calls=300)
     auditor = FakeRunner([OK] * 40, budget)
     auditor.effort = "medium"
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], auditor, database, cycles=1, seed=4, out_root=tmp_path / "games",
-                      echo=lambda *_: None, role_notes={"triage": "the players' model: no --triage-model was given"})
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], auditor, notes={"triage": "the players' model: no --triage-model was given"}), database, cycles=1, seed=4, out_root=tmp_path / "games",
+                      echo=lambda *_: None)
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     roles = config["roles"]
     assert roles["seats"] == [{"backend": "custom", "model": "scripted", "effort": None}] * 3 == roles["triage"]
@@ -1514,8 +1509,8 @@ def test_the_game_records_what_was_run_for_every_role_and_a_resume_adds_its_own(
     assert roles["bookkeeping"] == roles["seats"] and roles["refresh"] == roles["auditor"]
     judge = FakeRunner([OK] * 5, budget)
     judge.model = "another"
-    play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
-             echo=lambda *_: None, judge_runner=judge, triage_runners=[ScriptedSeat(budget) for _ in range(3)])
+    play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), judge=judge, triage=[ScriptedSeat(budget) for _ in range(3)]), database, cycles=1, resume=report["directory"],
+             echo=lambda *_: None)
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     assert config["roles"] == roles and len(config["resumed"]) == 1 and config["resumed"][0]["at_event"] > 0
     assert config["resumed"][0]["roles"]["judge"]["model"] == "another" and set(config["resumed"][0]["roles"]["notes"]) == {"bookkeeping", "refresh"}
@@ -1526,14 +1521,14 @@ def test_an_illegal_list_is_refused_unless_it_is_allowed_and_a_resumed_game_neve
     lists = decks(tmp_path)
     lists[1].write_text("103 Forest\n\n1 Pir, Imaginative Rascal\n", encoding="utf-8")          # 104 cards, as one deck's every game was played
     with pytest.raises(ValueError, match=r"Not a legal Commander deck: .*pir\.txt: The deck has 104 cards.*--allow-illegal"):
-        play_pod(lists, [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4, out_root=tmp_path / "games",
+        play_pod(lists, Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games",
                  echo=lambda *_: None)
     assert not (tmp_path / "games").exists()                                                      # refused before anything is written
-    report = play_pod(lists, [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4,
+    report = play_pod(lists, Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None, allow_illegal=True, shuffle_seats=True)
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     assert report["stopped"] is None and [bool(found) for found in config["deck_issues"]] == [name == "Pir" for name in config["seats"]]
-    again = play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
+    again = play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, resume=report["directory"],
                      echo=lambda *_: None)
     assert again["stopped"] is None
 
@@ -1542,7 +1537,7 @@ def test_a_resumed_game_is_replayed_with_the_cards_as_it_pinned_them(database, t
     from fcsim.play import pod
     from fcsim.play.gamedir import GameDirectory
     budget = Budget(max_calls=300)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4,
+    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     asked = []
 
@@ -1550,7 +1545,7 @@ def test_a_resumed_game_is_replayed_with_the_cards_as_it_pinned_them(database, t
         """The live card data after an update that would send the journal down another path: every card is now a creature."""
         return lambda name: asked.append(name) or {"mana_value": 9, "types": ["Creature"], "type_line": "Creature", "keywords": [], "mana_cost": "{9}"}
     monkeypatch.setattr(pod, "_lookup", changed)
-    again = play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
+    again = play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, resume=report["directory"],
                      echo=lambda *_: None)
     assert again["stopped"] is None and again["journal"] == "replays to the same game" and asked == []     # every name was in the game's own cards.json
     lookup = GameDirectory.open(report["directory"]).card_lookup(lambda name: {"types": ["Made up"]})

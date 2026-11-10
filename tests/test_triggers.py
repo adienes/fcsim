@@ -141,6 +141,29 @@ def test_cards_are_described_before_a_game_several_to_a_call_and_only_those_the_
     assert describe_cards(names, Auditor(FakeRunner([]), database), again)["asked"] == [] and again.undescribed(database.find(n) for n in names[:-1]) == []
 
 
+def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_library(database, tmp_path, capsys, monkeypatch):  # noqa: F811
+    from fcsim import cli
+    (tmp_path / "scryfall").mkdir()
+    (tmp_path / "scryfall" / "cards.sqlite").write_bytes(database.path.read_bytes())
+    monkeypatch.setenv("FCSIM_DATA", str(tmp_path))
+    (tmp_path / "deck.txt").write_text("98 Island\n1 Rhystic Study\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
+    study = {"kind": "event_trigger", "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.", "on": {"event": "cast", "who": "opponent"}}
+    made = []
+
+    def auditor(backend, **options):
+        made.append({"backend": backend, **options})
+        return FakeRunner([{"cards": [{"name": "Rhystic Study", "hooks": [study]}]}], options["budget"])    # it leaves Talrand out
+    monkeypatch.setattr(cli, "make_runner", auditor)
+    assert cli.main(["deck", "describe", str(tmp_path / "deck.txt")]) == 0
+    said = capsys.readouterr().out
+    assert "describing Talrand, Sky Summoner, Rhystic Study ..." in said and "1 of the 2 cards asked about are now in" in said and "1 needed nothing written" in said
+    assert "Left out by the auditor, to be written by the first audit that meets them: Talrand, Sky Summoner." in said
+    assert made[0]["effort"] == "medium" and made[0]["budget"].max_calls == 20                              # the auditor's effort, unless another is asked for
+    kept = json.loads((tmp_path / "hooks.json").read_text())                                                # where a game looks for them
+    assert set(kept) == {"Rhystic Study"} and kept["Rhystic Study"][0]["on"] == {"event": "cast", "who": "opponent"}
+    assert cli.main(["deck", "describe", str(tmp_path / "missing.txt")]) == 2
+
+
 def test_a_game_says_at_its_start_how_many_of_its_cards_the_hook_library_does_not_describe(database, tmp_path):  # noqa: F811
     pod = pod_by_hand(database, tmp_path)
     assert "Talrand, Sky Summoner" in pod.sitting.report["undescribed_cards"] and "Island" not in pod.sitting.report["undescribed_cards"]

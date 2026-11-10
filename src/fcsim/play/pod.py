@@ -16,7 +16,7 @@ import time
 import traceback
 from pathlib import Path
 
-from ..agents import BudgetExceeded, Roles, Runner, RunnerError
+from ..agents import BudgetExceeded, Roles, RunnerError
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
@@ -40,28 +40,22 @@ def _names(decks: list) -> list[str]:
     return names
 
 
-def play_pod(deck_paths: list[str | Path], runners: Roles | list[Runner], auditor_runner: Runner | None, database: CardDatabase, *, cycles: int = 3,
+def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase, *, cycles: int = 3,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
-             resume: str | Path | None = None, audit_every: str = "turn", triage_runners: list[Runner] | None = None,
-             refresh_before_blocks: bool = True, judge_runner: Runner | None = None, hook_library: str | Path | None = None,
-             shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
+             resume: str | Path | None = None, audit_every: str = "turn", refresh_before_blocks: bool = True,
+             hook_library: str | Path | None = None, shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
              generic_guide: str | Path | None = None, background_audits: bool = True, allow_illegal: bool = False,
-             role_notes: dict[str, str] | None = None, echo=lambda line: print(line, flush=True)) -> dict:
-    """Play up to `cycles` turns per seat. `runners` is the game's `Roles`: who plays each seat, who answers its quick
-    questions, who audits, who judges (see `fcsim.agents.roles`); share one Budget across them all to cap the whole game,
-    and pass None for `auditor_runner`. The older form, which the command line still uses, is a list in which `runners[i]`
-    pilots seat i, with `auditor_runner`, `triage_runners`, `judge_runner` and `role_notes` beside it: it is made into
-    the same Roles and goes when nothing calls it.
+             echo=lambda line: print(line, flush=True)) -> dict:
+    """Play up to `cycles` turns per seat. `roles` says who plays each seat, who answers its quick questions, who
+    audits, who judges and who works the numbers out before blocks (see `fcsim.agents.roles`): `roles.seats[i]`
+    pilots `deck_paths[i]`. Share one Budget across them all to cap the whole game.
 
     With `resume`, play `cycles` more rounds of the game in that directory: its journal is replayed
     into a table, the decks are the copies it kept, and players pick up from their notes.
     `audit_every` is "turn" (one audit of each whole turn, before the next begins) or "checkpoint"
     (an audit every time the pen moves after an action: stricter and several times slower).
-    `triage_runners[i]` answers seat i's respond-or-pass questions, if given: a cheaper or
-    lower-effort runner than the one that plays the seat. With `refresh_before_blocks` the auditor
-    works out current power and toughness before blockers are chosen, if the battlefield has
-    changed since it last did. `judge_runner` rules when a player contests an auditor's finding;
-    by default the auditor's runner does, as a separate call with the judge's own brief.
+    With `refresh_before_blocks` power and toughness are worked out again before blockers are chosen, if the
+    battlefield has changed since they last were.
     With `rewind_to`, a resumed game first returns to just after that event (the table's `rewind`: the
     abandoned line stays in the journal and nobody counts it), and whatever audit was owed there is made.
     `hook_library` is a JSON file of what auditors have written for each card in earlier games: a card
@@ -71,11 +65,10 @@ def play_pod(deck_paths: list[str | Path], runners: Roles | list[Runner], audito
     `generic_guide` is a file every pilot reads before its own deck's primer: how to play Commander well, whatever
     the deck (decks/_generic/primer.md); the game keeps the text it began with.
     With `shuffle_seats` the decks are seated in an order drawn from the seed, so that who sits to whose
-    left changes from game to game as well as who goes first; `runners[i]` still pilots `deck_paths[i]`.
+    left changes from game to game as well as who goes first; the roles of a seat go with its deck.
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
-    a resumed game is never refused. `role_notes` says, by role, anything about how a runner was chosen that the runner
-    cannot say itself ("triage": the players' model, no other having been asked for); config.json keeps it with the
-    backend, model and effort of every role."""
+    a resumed game is never refused. config.json keeps the backend, model and effort of every role, with what
+    `roles.notes` says of how each was chosen."""
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
@@ -96,8 +89,6 @@ def play_pod(deck_paths: list[str | Path], runners: Roles | list[Runner], audito
         if deck.unknown or not deck.commanders:
             raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
     names, count = _names(decks), len(decks)
-    roles = runners if isinstance(runners, Roles) else Roles(seats=list(runners), auditor=auditor_runner, triage=triage_runners, judge=judge_runner,
-                                                              notes=dict(role_notes or {}))
     if earlier:
         config, events = earlier.read("config.json"), earlier.events()
         # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old

@@ -158,8 +158,7 @@ def test_cli_selects_backends_and_shared_budget(monkeypatch, tmp_path, command, 
     (tmp_path / "report.md").write_text("Report")
     seen = []
     def play(*args, **kwargs):
-        seen.extend(args[1] if command == "pod" else [args[1]])
-        seen.append(args[2])
+        seen.extend([*args[1].seats, args[1].auditor] if command == "pod" else [args[1], args[2]])   # a pod is given its roles; a goldfish its pilot and its auditor
         return {"directory": str(tmp_path), "stopped": False}
     monkeypatch.setattr(cli, "goldfish" if command == "goldfish" else "play_pod", play)
     monkeypatch.setattr(cli, "CardDatabase", lambda: None)
@@ -172,6 +171,35 @@ def test_cli_selects_backends_and_shared_budget(monkeypatch, tmp_path, command, 
     assert seen[-1].backend == (auditor or backend)
     assert all(r.budget is seen[0].budget for r in seen)
     assert seen[0].budget.max_cost_usd == (40 if command == "pod" and cost else cost)
+
+
+def test_the_cli_builds_the_roles_of_a_game_from_its_options(monkeypatch, tmp_path):
+    from fcsim import cli
+    (tmp_path / "report.md").write_text("Report")
+    seen = {}
+    monkeypatch.setattr(cli, "play_pod", lambda decks, roles, database, **kwargs: seen.update(roles=roles, **kwargs) or {"directory": str(tmp_path), "stopped": False})
+    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
+    monkeypatch.setattr(cli, "RulesReference", lambda: None)
+    assert main(["pod", "a.txt", "b.txt", "--model", "big", "--effort", "high"]) == 0
+    roles = seen["roles"]
+    # Said nothing, a game runs as it always did: quick questions to the players' model at low effort, and nobody else stands apart.
+    assert [(r.model, r.effort) for r in roles.triage] == [("big", "low")] * 2 and roles.bookkeeping is None and roles.judge is None and roles.refresh is None
+    assert roles.notes == {"triage": "the players' model: no --triage-model was given"} and seen["background_audits"] is True
+    assert roles.record()["judge"] == roles.record()["auditor"] and roles.record()["notes"]["judge"] == "the auditor's runner"
+    assert all(r.budget is roles.auditor.budget for r in [*roles.seats, *roles.triage])
+    assert main(["pod", "a.txt", "b.txt", "c.txt", "--model", "big", "--effort", "high", "--bookkeeping-effort", "low", "--judge-model", "wise", "--judge-effort", "max",
+                 "--refresh-effort", "low", "--triage-model", "small", "--triage-backend", "codex", "--max-cost", "none", "--no-background-audits"]) == 0
+    roles = seen["roles"]
+    assert [(r.backend, r.model, r.effort) for r in roles.bookkeeping] == [("claude", "big", "low")] * 3                      # in part: the rest is the players'
+    assert (roles.judge.model, roles.judge.effort) == ("wise", "max") and (roles.refresh.model, roles.refresh.effort) == (roles.auditor.model, "low")
+    assert [(r.backend, r.model) for r in roles.triage] == [("codex", "small")] * 3 and seen["background_audits"] is False
+    assert roles.notes == {"bookkeeping": "the players' model: no --bookkeeping-model was given", "refresh": "the auditor's model: no --refresh-model was given"}
+    assert roles.seats[0].timeout == roles.bookkeeping[0].timeout == 1800 != roles.judge.timeout                               # whoever plays a wake has a turn's time
+    # A goldfish reads the hook library and can wait for each audit, as a pod can.
+    fished = {}
+    monkeypatch.setattr(cli, "goldfish", lambda *args, **kwargs: fished.update(kwargs) or {"directory": str(tmp_path), "stopped": False})
+    assert main(["goldfish", "deck.txt", "--no-background-audits"]) == 0
+    assert str(fished["hook_library"]).endswith("hooks.json") and fished["background_audits"] is False
 
 
 def test_cli_rejects_an_unenforceable_dollar_limit(capsys):

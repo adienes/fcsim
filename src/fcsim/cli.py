@@ -13,7 +13,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
-from .agents import BACKENDS, Budget, RunnerError, make_runner, seconds_until_reset
+from .agents import BACKENDS, Budget, Role, Roles, RunnerError, make_runner, seconds_until_reset
+from .agents.roles import STANDS_IN
+from .agents.runner import AUDIT_EFFORT
 from .audit import Auditor, build, load_scenarios, materials, play, run_suite
 from .audit import problems as audit_problems
 from .audit import render as render_report
@@ -69,6 +71,44 @@ def _model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_defau
     parser.set_defaults(default_max_cost=cost_default)
     parser.add_argument("--stay-awake", action="store_true", help="On macOS, keep the machine from idle sleep while this runs "
                         "(or set FCSIM_STAY_AWAKE=1). Off by default: whether the machine stays awake is its owner's decision")
+
+
+# The roles of a game besides its seats and its auditor (`agents.roles`): the options each has on the command line, and what it
+# answers. A role none of whose options is given is played by the role it stands in for.
+_ROLE_OPTIONS = {
+    "triage": (("backend", "model", "effort"), "the questions a seat is asked without tools: respond or pass, a window, a waiting trigger, table talk"),
+    "bookkeeping": (("model", "effort"), "a seat's wakes that carry out what is already decided: its triggers, a resolution, combat damage, a held step"),
+    "judge": (("backend", "model", "effort"), "the ruling on a contested finding"),
+    "refresh": (("model", "effort"), "power and toughness, worked out again before blocks"),
+}
+_ROLE_DEFAULTS = {("triage", "effort"): "low"}  # a yes or a no, asked two hundred times a game
+
+
+def _role_options(parser: argparse.ArgumentParser) -> None:
+    for role, (options, what) in _ROLE_OPTIONS.items():
+        whose = "the players'" if STANDS_IN[role] == "seat" else "the auditor's"
+        for option in options:
+            default = _ROLE_DEFAULTS.get((role, option))
+            parser.add_argument(f"--{role}-{option}", default=default, **({"choices": BACKENDS} if option == "backend" else {}),
+                                help=f"{'Reasoning effort' if option == 'effort' else option.capitalize()} for {what} (default: {default or whose})")
+
+
+def _roles(args: argparse.Namespace, seats: int, budget: Budget) -> Roles:
+    """The roles of a game as the command line gives them, all on one budget. A role none of whose options was given
+    is left out, and the role it stands in for plays it; one given in part takes the rest from that role, except that
+    a model belongs to its backend: on another backend it is that backend's default."""
+    table = {"seat": Role(args.backend, args.model, args.effort),
+             "auditor": Role(args.audit_backend or args.backend, args.audit_model, args.audit_effort)}
+    notes = {}
+    for role, (options, _) in _ROLE_OPTIONS.items():
+        base, given = table[STANDS_IN[role]], {option: getattr(args, f"{role}_{option}") for option in options}
+        if not any(given.values()):
+            continue
+        backend = given.get("backend") or base.backend
+        table[role] = Role(backend, given["model"] or (base.model if backend == base.backend else None), given["effort"] or base.effort)
+        if not given["model"] and backend == base.backend:
+            notes[role] = ("the players' model" if STANDS_IN[role] == "seat" else "the auditor's model") + f": no --{role}-model was given"
+    return Roles.build(table, seats, budget, notes=notes, timeout=1800)
 
 
 def _budget(args: argparse.Namespace) -> Budget:
@@ -167,6 +207,13 @@ def _deck_parser(commands) -> None:
     taught.add_argument("--root", default="decks", help="With `all`: where the projects are (default: decks)")
     taught.add_argument("--max-calls", type=int, default=6, help="Hard limit on model calls, for each project (default 6)")
     _model_options(taught, audited=False, cost_default=5.0)
+    described = deck_actions.add_parser("describe", help="Have the auditor write the table's hooks for a deck's cards before its first game, into the "
+                                        "hook library: only the cards the library does not describe yet (uses the model)")
+    described.add_argument("path", help="A decklist or a deck project")
+    described.add_argument("--library", help="The hook library to read and write (default: hooks.json in the data directory, which `pod` and `goldfish` use)")
+    described.add_argument("--batch", type=int, default=8, help="Cards to a model call (default 8)")
+    described.add_argument("--max-calls", type=int, default=20, help="Hard limit on model calls (default 20: a hundred cards are thirteen)")
+    _model_options(described, audited=False, cost_default=10.0)
     sampled = deck_actions.add_parser("random", help="Write EDHREC average decks for commanders drawn at random from its hundred most built")
     sampled.add_argument("--count", type=int, default=3, help="How many commanders (default 3)")
     sampled.add_argument("--seed", type=int, help="Seed for the draw")
@@ -223,6 +270,10 @@ def _pilot_suite_parser(commands) -> None:
     run.add_argument("--out", help="Also write the full report, with what each run did, to this JSON file")
 
 
+_NO_BACKGROUND = ("Wait for each turn's audit before the next turn begins. By default it is asked while the next turn is played, when nothing "
+                  "that arrived needs describing first, and its verdict is applied where a player would next have priority")
+
+
 def _play_parsers(commands) -> None:
     """The commands that play a game: goldfish and pod."""
     fish = commands.add_parser("goldfish", help="An agent pilots a deck alone, audited")
@@ -233,6 +284,7 @@ def _play_parsers(commands) -> None:
     _model_options(fish, audited=True, cost_default=15.0)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
+    fish.add_argument("--no-background-audits", action="store_true", help=_NO_BACKGROUND)
 
     pod = commands.add_parser("pod", help="A multiplayer game: one agent per deck, audited")
     pod.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (with --random-opponents, fewer). Who sits where and who goes first are "
@@ -246,8 +298,8 @@ def _play_parsers(commands) -> None:
     pod.add_argument("--because", default="", help="With --rewind-to: why, for the log")
     pod.add_argument("--audit-every", choices=["turn", "checkpoint"], default="turn",
                      help="Audit each whole turn (default), or every time the pen moves after an action (stricter, much slower)")
-    pod.add_argument("--triage-model", help="Model for respond-or-pass questions (default: the players' model)")
-    pod.add_argument("--triage-effort", default="low", help="Reasoning effort for respond-or-pass questions (default: low)")
+    _role_options(pod)
+    pod.add_argument("--no-background-audits", action="store_true", help=_NO_BACKGROUND)
     pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped (default 3)")
     pod.add_argument("--seed", type=int, help="Seed for the seating, the first player and every shuffle (default: drawn at random and recorded)")
     pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
@@ -495,8 +547,27 @@ def _deck_check(args: argparse.Namespace) -> int:
     return 0 if result["legal"] else 1
 
 
+def _deck_describe(args: argparse.Namespace) -> int:
+    from .play.hooklib import HookLibrary, describe_cards
+    from .workshop.project import deck_argument  # a deck given may be a project directory
+    database = CardDatabase()
+    deck = resolve(read_decklist(deck_argument(args.path)[0]), database)
+    if deck.unknown:
+        raise ValueError(f"{args.path} has cards the card data does not know: {', '.join(entry.name for entry in deck.unknown[:5])}. Run `fcsim deck check` on it first.")
+    library = HookLibrary(args.library or default_data_dir() / "hooks.json", database)
+    # The one who describes a card is the auditor, at the effort an audit is made with unless another is asked for.
+    runner = make_runner(args.backend, model=args.model, effort=args.effort or AUDIT_EFFORT, budget=_budget(args))
+    result = describe_cards([card.name for card in [*deck.commanders, *(c for c, _ in deck.cards)]], Auditor(runner, database), library,
+                            batch=args.batch, echo=lambda line: print(line, flush=True))
+    print(f"{len(result['written'])} of the {len(result['asked'])} cards asked about are now in {library.path}; {result['already']} needed nothing written."
+          + (f" Left out by the auditor, to be written by the first audit that meets them: {', '.join(n for n in result['asked'] if n not in result['written'])}."
+             if len(result["written"]) < len(result["asked"]) else "")
+          + (f" Still fewer hooks than their text has abilities: {', '.join(result['incomplete'])}." if result["incomplete"] else ""))
+    return 0
+
+
 _DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn,
-                 "random": _deck_random, "average": _deck_average}
+                 "describe": _deck_describe, "random": _deck_random, "average": _deck_average}
 
 
 def _deck(args: argparse.Namespace) -> int:
@@ -601,7 +672,8 @@ def _goldfish(args: argparse.Namespace) -> int:
     report = goldfish(args.deck, make_runner(args.backend, model=args.model, effort=args.effort, budget=budget, timeout=1800),
                       make_runner(args.audit_backend or args.backend, model=args.audit_model, effort=args.audit_effort,
                                   budget=budget), CardDatabase(),
-                      turns=args.turns, seed=args.seed, out_root=args.out, rules=rules)
+                      turns=args.turns, seed=args.seed, out_root=args.out, rules=rules,
+                      hook_library=default_data_dir() / "hooks.json", background_audits=not args.no_background_audits)
     with open(f"{report['directory']}/report.md", encoding="utf-8") as text:
         print("\n" + text.read())
     print(f"Everything is in {report['directory']}")
@@ -682,15 +754,9 @@ def _pod(args: argparse.Namespace) -> int:
     resume, cycles, rewind_to = args.resume, args.cycles, args.rewind_to if args.resume else None
     cap = _rounds_begun(resume) - 1 + cycles if resume else cycles   # the round the game is to end with, however often it is taken up again
     while True:
-        report = play_pod(args.decks, [make_runner(args.backend, model=args.model, effort=args.effort,
-                                                 budget=budget, timeout=1800) for _ in args.decks],
-                          make_runner(args.audit_backend or args.backend, model=args.audit_model, effort=args.audit_effort,
-                                      budget=budget), CardDatabase(), cycles=cycles,
+        report = play_pod(args.decks, _roles(args, len(args.decks), budget), CardDatabase(), cycles=cycles,
                           seed=args.seed, out_root=args.out, rules=rules, resume=resume, audit_every=args.audit_every,
-                          triage_runners=[make_runner(args.backend, model=args.triage_model or args.model, effort=args.triage_effort,
-                                                      budget=budget) for _ in args.decks],
-                          role_notes={} if args.triage_model else {"triage": "the players' model: no --triage-model was given"},
-                          allow_illegal=args.allow_illegal,
+                          allow_illegal=args.allow_illegal, background_audits=not args.no_background_audits,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
                           rewind_to=rewind_to, rewind_because=args.because, generic_guide=_GUIDE)
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None

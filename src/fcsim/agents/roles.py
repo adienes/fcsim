@@ -64,13 +64,13 @@ class Roles:
     @classmethod
     def build(cls, table: dict[str, Role | list[Role]], seats: int, budget: Budget, *, notes: dict[str, str] | None = None, **options) -> Roles:
         """Runners made from a table of role -> Role (or, for a role in PER_SEAT, a Role for each seat), all on one budget.
-        `seat` and `auditor` must be there; a role left out is played by the one it stands in for. `options` go to every
-        seat's runner (a timeout long enough for a turn)."""
+        `seat` and `auditor` must be there; a role left out is played by the one it stands in for. `options` go to the
+        runners that play a seat's wakes (a timeout long enough for a turn)."""
         def made(name: str):
             given = table.get(name)
             if given is None:
                 return None
-            more = options if name == "seat" else {}
+            more = options if name in ("seat", "bookkeeping") else {}
             if name in PER_SEAT:
                 return [role.runner(budget, **more) for role in (given if isinstance(given, list) else [given] * seats)]
             return given.runner(budget)
