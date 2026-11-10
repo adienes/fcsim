@@ -749,12 +749,34 @@ class Table:
         each with a payment ready to use, in the seat's own handles: {name, card, tap}."""
         if not self.card_lookup:
             return []
-        game, me, handles = self.game, self.game.seats[seat], self.handles[seat]
-        held = [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(game.objects[i].name, 0)) for i in me.command]
-        cards = [(game.objects[i].name, self.card_lookup(game.objects[i].name), tax) for i, tax in held]
+        game, handles = self.game, self.handles[seat]
+        held = self._held(seat)
         by_name = {game.objects[i].name: i for i, _ in reversed(held)}
         return [{"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped], **({"pool": floating} if floating else {})}
-                for name, tapped, floating in mana.affordable(game, seat, cards, self.card_lookup)]
+                for name, tapped, floating in mana.affordable(game, seat, self._costed(held), self.card_lookup)]
+
+    def _held(self, seat: int) -> list[tuple[int, int]]:
+        """The cards a seat could cast in the ordinary way, each with its commander tax: its hand and its command zone."""
+        me = self.game.seats[seat]
+        return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(self.game.objects[i].name, 0)) for i in me.command]
+
+    def _costed(self, held: list[tuple[int, int]]) -> list[tuple[str, dict | None, int]]:
+        return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
+
+    def mana_ready(self, seat: int) -> list[dict]:
+        """The mana `seat` could spend now, as `affordable` counts it: each untapped source as {"colors", "amount",
+        "card": its handle}, and each floating mana as {"colors", "amount": 1, "card": None, "floating": color}.
+        See `mana.ready` for what is left out (summoning-sick creatures, tokens, mana with a restriction)."""
+        return [{**{k: v for k, v in s.items() if k != "id"}, "colors": sorted(s["colors"], key=(mana.COLORS + "C").index),
+                 "card": self.handles[seat].of("c", s["id"]) if s["id"] is not None else None}
+                for s in mana.ready(self.game, seat, self.card_lookup)]
+
+    def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
+        """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by
+        name, commander tax included: see `mana.payable_together` for what "largest" means and what the search costs."""
+        if not self.card_lookup:
+            return []
+        return mana.payable_together(self.game, seat, self._costed(self._held(seat)), self.card_lookup, among=among)
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of

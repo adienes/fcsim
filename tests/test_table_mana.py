@@ -1,0 +1,66 @@
+"""What a seat's mana comes to and what it pays for together, asked of the table instead of worked out by its callers."""
+
+from __future__ import annotations
+
+import time
+
+from test_table import hand, pass_until, seats
+
+from fcsim.table import ScriptedRunner, Table, mana
+
+COSTS = ["{U}", "{1}{U}", "{2}", "{U}{U}", "{3}{U}", "{R}", "{1}", "{2}{U}"]
+
+
+def table_with(lands: int, told: dict) -> tuple[Table, list[str]]:
+    """Ann in her first main phase with `lands` Islands in play and her spells costed by `told` (or COSTS, in hand order)."""
+    facts: dict[str, dict] = {"Island": {"types": ["Land"], "produces": ["U"], "mana_amount": 1}, **told}
+    table = Table(seats(), seed=5, first=0, card_lookup=lambda name: facts.get(name))
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    spells = [name for name in hand(table, 0) if "spell" in name]
+    for name, cost in zip(spells, COSTS, strict=False):
+        facts.setdefault(name, {"types": ["Sorcery"], "mana_cost": cost})
+    islands = [i for i in table.game.seats[0].library if table.game.objects[i].name == "Island"][:lands]
+    table.patch([{"op": "move", "obj": i, "to": "battlefield"} for i in islands], "set up")
+    return table, spells
+
+
+def test_the_ready_mana_and_the_sets_of_cards_it_pays_for_together():
+    table, spells = table_with(3, {})
+    assert len(spells) >= 3
+    ready = table.mana_ready(0)
+    assert [(s["colors"], s["amount"]) for s in ready] == [(["U"], 1)] * 3 and all(s["card"] for s in ready)
+    names = {a["name"] for a in table.affordable(0)}
+    together = table.payable_together(0)
+    assert together and all(set(chosen) <= names for chosen in together)
+    cost = lambda name: mana.parse_cost(table.card_lookup(name)["mana_cost"])
+    for chosen in together:
+        assert sum(cost(n)[0] + len(cost(n)[1]) for n in chosen) <= 3                     # it fits in three Islands
+        for other in names - set(chosen):                                              # and nothing more could be added to it
+            assert mana.plan((sum(cost(n)[0] for n in [*chosen, other]), [p for n in [*chosen, other] for p in cost(n)[1]]),
+                             mana.ready(table.game, 0, table.card_lookup)) is None
+    assert not any(set(a) < set(b) for a in together for b in together)
+    table.act(0, "act", {"because": "a ritual", "mutations": [{"op": "mana", "add": "RR"}]})
+    assert [s.get("floating") for s in table.mana_ready(0)][-2:] == ["R", "R"]
+
+
+def test_mana_with_a_restriction_does_not_count_toward_what_is_affordable_but_is_not_refused_as_payment():
+    table, spells = table_with(1, {"Reservoir": {"types": ["Artifact"], "produces": ["C"], "mana_amount": 2, "mana_restricted": True}})
+    table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Reservoir", "types": "Artifact"}}], "set up")
+    rock = next(o for o in table.game.objects.values() if o.name == "Reservoir")
+    rock.token = None                                                                    # a card, as far as the table can tell
+    two = next(n for n in spells if table.card_lookup(n)["mana_cost"] == "{2}")
+    assert two not in {a["name"] for a in table.affordable(0)} and len(table.mana_ready(0)) == 1
+    assert len(mana.ready(table.game, 0, table.card_lookup, restricted=True)) == 2
+    assert mana.payment_problem(table.game, 0, table.card_lookup(two), [rock.id], lookup=table.card_lookup) is None
+
+
+def test_the_search_for_sets_is_bounded():
+    facts = {f"Ann spell {i}": {"types": ["Sorcery"], "mana_cost": "{1}"} for i in range(28)}
+    table, _ = table_with(12, facts)
+    table.patch([{"op": "draw", "seat": 0, "count": 20}], "a full grip")
+    began = time.perf_counter()
+    together = table.payable_together(0)
+    assert together and time.perf_counter() - began < 2

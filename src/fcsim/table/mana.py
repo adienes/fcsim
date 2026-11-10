@@ -9,6 +9,7 @@ are beyond it: a payment with a `note` is left to the auditor, as before.
 
 from __future__ import annotations
 
+import itertools
 import re
 from collections.abc import Callable
 
@@ -122,7 +123,8 @@ def source(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) ->
     told = (lookup(obj.name) if lookup and not obj.face_down else None) or {}
     if not told.get("produces"):
         return None
-    return {"colors": set(told["produces"]), "amount": int(told.get("mana_amount") or 1)}
+    return {"colors": set(told["produces"]), "amount": int(told.get("mana_amount") or 1),
+            **({"restricted": True} if told.get("mana_restricted") else {})}  # "spend this mana only to cast ...": see `ready`
 
 
 def pays(cost: tuple[int, list[set[str]]], sources: list[dict]) -> bool:
@@ -144,6 +146,8 @@ def plan(cost: tuple[int, list[set[str]]], sources: list[dict]) -> list[dict] | 
     """Which of `sources` to tap for the cost, or None if they cannot pay it. The least flexible
     sources go first, so that a land that makes any color is kept for later."""
     generic, colored = cost
+    if sum(s["amount"] for s in sources) < generic + len(colored):
+        return None  # every symbol takes at least one mana, however it is paid
     order = sorted(sources, key=lambda s: (len(s["colors"]), s["amount"]))
 
     def place(index: int, free: list[dict], used: list[dict], spare: int) -> list[dict] | None:
@@ -154,8 +158,11 @@ def plan(cost: tuple[int, list[set[str]]], sources: list[dict]) -> list[dict] | 
                     break
                 used, owed = [*used, source], owed - source["amount"]
             return used if owed <= 0 else None
+        tried = set()  # one Island is as good as another: a kind of source that failed here is not tried again
         for i, source in enumerate(free):
-            if source["colors"] & colored[index]:
+            kind = (frozenset(source["colors"]), source["amount"])
+            if source["colors"] & colored[index] and kind not in tried:
+                tried.add(kind)
                 found = place(index + 1, free[:i] + free[i + 1:], [*used, source], spare + source["amount"] - 1)
                 if found is not None:
                     return found
@@ -185,23 +192,61 @@ def payment_problem(game: Game, seat: int, told: dict | None, tapped: list[int],
     return (f"{told['mana_cost']}" + (f" plus {{{tax}}} commander tax" if tax else "") + f" cannot be paid with what you tapped ({made or 'nothing'}).")
 
 
-def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup) -> list[tuple[str, list[int]]]:
-    """Of `cards` (name, what the table was told, commander tax), those the seat's untapped mana
-    sources could pay for right now, before any cost changes, each with the permanents to tap for it."""
-    ready = []
+def ready(game: Game, seat: int, lookup, *, restricted: bool = False) -> list[dict]:
+    """The mana a seat could spend right now, as sources for `plan`: each untapped permanent of its own that taps for
+    mana ({"colors", "amount", "id"}), and each mana floating in its pool ({"colors", "amount": 1, "id": None,
+    "floating": color}). A creature that came under its control this turn without haste is not ready, and a token is
+    left out: a Treasure is sacrificed, not tapped, and that is its player's to decide.
+
+    A source whose mana may be spent only on some things (Myr Reservoir, Smokebraider) is left out unless
+    `restricted` is given: what it could pay for depends on the spell, which the table does not judge. The table
+    knows a source is one only if it is told (`mana_restricted` in what the lookup says of the card)."""
+    found = []
     for obj in (game.objects[i] for i in game.battlefield):
-        if obj.controller != seat or obj.tapped:
+        if obj.controller != seat or obj.tapped or obj.token is not None:
             continue
         made = source(game, obj, lookup)
-        told = (lookup(obj.name) if lookup and obj.token is None else None) or {}
+        told = (lookup(obj.name) if lookup else None) or {}
         sick = "Creature" in told.get("types", []) and obj.entered_turn == game.turn.number and "Haste" not in told.get("keywords", [])
-        if made and not sick and obj.token is None:  # a Treasure is not tapped for mana but sacrificed: left to the player
-            ready.append({**made, "id": obj.id})
-    ready += [{"colors": {m[0]}, "amount": 1, "id": None, "floating": m[0]} for m in game.seats[seat].pool]
-    found = []
+        if made and not sick and (restricted or not made.get("restricted")):
+            found.append({**made, "id": obj.id})
+    return found + [{"colors": {m[0]}, "amount": 1, "id": None, "floating": m[0]} for m in game.seats[seat].pool]
+
+
+def _cost_of(told: dict | None, tax: int) -> tuple[int, list[set[str]]] | None:
+    cost = parse_cost((told or {}).get("mana_cost") or "") if told and "Land" not in told.get("types", []) else None
+    return (cost[0] + tax, cost[1]) if cost is not None else None
+
+
+def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup) -> list[tuple[str, list[int], str]]:
+    """Of `cards` (name, what the table was told, commander tax), those the seat's ready mana could pay for right
+    now, before any cost changes, each with the permanents to tap for it and the floating mana to spend."""
+    sources, found = ready(game, seat, lookup), []
     for name, told, tax in cards:
-        cost = parse_cost((told or {}).get("mana_cost") or "") if told and "Land" not in told.get("types", []) else None
-        tapped = plan((cost[0] + tax, cost[1]), ready) if cost is not None else None
+        cost = _cost_of(told, tax)
+        tapped = plan(cost, sources) if cost is not None else None
         if tapped is not None:
             found.append((name, [s["id"] for s in tapped if s["id"] is not None], "".join(s["floating"] for s in tapped if s.get("floating"))))
     return found
+
+
+def payable_together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup, *, among: int = 10) -> list[list[str]]:
+    """The largest sets of `cards` (as for `affordable`) that the seat's ready mana could pay for together, each a list
+    of names: every set that can be paid for and is part of no larger one that can. A card that cannot be paid for
+    alone is in none, and a set of one is a card that fits with nothing else.
+
+    Exact for what the payment solver knows (`plan`, on the costs added together), which is costs as printed. The
+    search is every subset of the cards that can be paid for alone, largest first, so it is bounded by `among`: only
+    the first that many such cards are considered, 2**among plans at the very worst. With ten cards that is a few milliseconds, since a set too large for the mana is
+    dismissed by counting and `plan` tries one source of each kind; it can return as many as 252 sets, of which a caller shows a few."""
+    sources = ready(game, seat, lookup)
+    costs = [(name, cost) for name, told, tax in cards if (cost := _cost_of(told, tax)) is not None and plan(cost, sources) is not None][:among]
+    found: list[frozenset[int]] = []
+    for size in range(len(costs), 0, -1):
+        for chosen in itertools.combinations(range(len(costs)), size):
+            if any(set(chosen) <= larger for larger in found):
+                continue
+            together = (sum(costs[i][1][0] for i in chosen), [pip for i in chosen for pip in costs[i][1][1]])
+            if plan(together, sources) is not None:
+                found.append(frozenset(chosen))
+    return [[costs[i][0] for i in sorted(chosen)] for chosen in found]
