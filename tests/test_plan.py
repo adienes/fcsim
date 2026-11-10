@@ -167,3 +167,32 @@ def test_a_plan_repeated_over_the_wire_acts_once(database, tmp_path):  # noqa: F
     steps = [{"tool": "play_land", "args": {"card": at["land"]}}]
     first, events = call("7", "plan", {"steps": steps}), len(pod.sitting.table.events)
     assert first["plan"]["made"] == 1 and call("7", "plan", {"steps": steps}) == first and len(pod.sitting.table.events) == events
+
+
+def test_status_counts_a_plan_as_one_round_trip_and_its_steps_as_the_calls_made_and_still_reads_a_wake_from_before(tmp_path):
+    from fcsim.play.status import render, status
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (game / "events.jsonl").write_text(json.dumps({"n": 0, "tool": "setup", "turn": 3, "step": "main1"}) + "\n", encoding="utf-8")
+    wake = {"turn": 3, "kind": "priority", "summary": "", "tool_errors": [], "forced": None, "seconds": 10.0}
+    planned = {**wake, "seat": 0, "tool_calls": 2, "calls_made": 4, "calls": [
+        {"tool": "get_view", "arguments": {}, "error": None},
+        {"tool": "plan", "arguments": {"steps": []}, "error": None, "plan": {"steps": 4, "made": 3, "stopped": "step 3 (`cast`) was refused"}},
+        {"tool": "play_land", "arguments": {}, "error": None, "within": "plan"}, {"tool": "cast", "arguments": {}, "error": None, "within": "plan"},
+        {"tool": "cast", "arguments": {}, "error": "cannot_pay", "within": "plan"}]}
+    passed = {**wake, "seat": 0, "turn": 4, "tool_calls": 1, "calls_made": 1, "calls": [
+        {"tool": "plan", "arguments": {}, "error": None, "plan": {"steps": 1, "made": 1}}, {"tool": "pass_priority", "arguments": {}, "error": None, "within": "plan"}]}
+    before = {**wake, "seat": 1, "tool_calls": 3, "calls": [{"tool": "get_view", "arguments": {}, "error": None}, {"tool": "cast", "arguments": {}, "error": None},
+                                                             {"tool": "pass_priority", "arguments": {}, "error": None}]}   # every call a round trip, and no `calls_made`
+    (game / "transcript-seat-0.jsonl").write_text(json.dumps(planned) + "\n" + json.dumps(passed) + "\n", encoding="utf-8")
+    (game / "transcript-seat-1.jsonl").write_text(json.dumps(before) + "\n", encoding="utf-8")
+    time = status(game)["time"]
+    assert (time["wakes"], time["tool_calls"], time["calls_made"], time["plans"], time["calls_made_in_plans"], time["plans_stopped_short"]) == (3, 6, 8, 2, 4, 1)
+    assert time["calls_by_tool"] == {"cast": 3, "get_view": 2, "pass_priority": 2, "play_land": 1} and "plan" not in time["calls_by_tool"]
+    assert time["wakes_that_only_looked_and_passed"] == 1                         # the plan that only passed; a plan is no call of its own
+    assert status(game)["by_turn"][3] == {"wakes": 2, "seconds": 20.0, "tool_calls": 5, "calls_made": 7}
+    text = render(status(game))
+    assert "6 round trips for 8 calls (2 plans made 4 of them, 1 stopped short)" in text and "BY TABLE TURN  wakes, model seconds, round trips, calls made" in text
+    (game / "transcript-seat-0.jsonl").unlink()
+    assert "3 tool calls;" in render(status(game))                                # a game from before plans reads as it did
