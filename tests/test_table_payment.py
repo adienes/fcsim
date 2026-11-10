@@ -38,6 +38,10 @@ CARDS = {
     "Izzet Signet": facts("Izzet Signet", "{1}, {T}: Add {U}{R}.", cost="{2}", produced="UR"),
     "Simic Growth Chamber": facts("Simic Growth Chamber", "{T}: Add {G}{U}.", type_line="Land", produced="GU"),
     "Rest in Peace": facts("Rest in Peace", type_line="Enchantment", cost="{1}{W}"),
+    "Diabolic Intent": facts("Diabolic Intent", "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card, put that card into your "
+                             "hand, then shuffle.", type_line="Sorcery", cost="{1}{B}"),
+    "Tormenting Voice": facts("Tormenting Voice", "As an additional cost to cast this spell, discard a card.\nDraw two cards.", type_line="Sorcery", cost="{1}{R}"),
+    "Toxic Deluge": facts("Toxic Deluge", "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.", type_line="Sorcery", cost="{2}{B}"),
     "Path of Ancestry": facts("Path of Ancestry", "This land enters tapped.\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a "
                               "creature spell that shares a creature type with your commander, scry 1.", type_line="Land", produced="WUBRG"),
 }
@@ -284,6 +288,48 @@ def test_a_payment_with_a_note_is_settled_where_it_makes_the_printed_cost_and_ta
                                                                          "note": "Hollow U, Creativity U (1 damage to me), Indulgence colorless"}})
     assert table.game.seats[0].life == 39 and "lints" not in done
     table, runner = position(["Snap"], ["Island", "Lotus Petal"])
-    refused = runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Island"], "sacrifice": ["Lotus Petal"]}}, error="bad_arguments")
-    assert "it has no `sacrifice`" in refused["error"]["message"]
-    runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Island"], "paid": [], "owed": []}}, error="bad_arguments")        # the table's own record is not a player's to write
+    refused = runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Island", "@Lotus Petal"], "life": 2}}, error="bad_arguments")
+    assert "it has no `life`" in refused["error"]["message"]
+    runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Island", "@Lotus Petal"], "paid": [], "owed": []}}, error="bad_arguments")   # the table's own record is not a player's to write
+    runner.step(0, "cast", {"card": "@Snap", "payment": {"auto": True, "tap": ["@Island"]}}, error="bad_arguments")
+    runner.step(0, "cast", {"card": "@Snap", "payment": {"auto": True}})
+    assert in_play(table) == ["Island"] and replays(table)
+
+
+def test_an_additional_cost_named_in_the_payment_is_carried_out_and_held_to_the_card():
+    """Game 0104, event 1655: Deadly Dispute was cast with "additional cost: sacrifice Nine-Lives Familiar c206" in a note,
+    and the sacrifice was a second call. The card data gives the cost as ways a board can be checked for, so the table
+    can take the permanent its caster names and hold it to the kind and the number the card asks for."""
+    table, runner = position(["Diabolic Intent", "Tormenting Voice", "Opt", "Toxic Deluge"], ["Swamp", "Swamp", "Mountain", "Mountain", "Swamp", "Swamp", "Swamp", "Ornithopter", "Lotus Petal"])
+    refused = runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["@Lotus Petal"]}}, error="cannot_pay")
+    assert "costs \"sacrifice a creature\" beside its mana" in refused["error"]["message"]
+    runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["@Ornithopter", "@Lotus Petal"]}}, error="cannot_pay")
+    done = runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["@Ornithopter"]}})
+    assert done["log"] == ["Ann casts Diabolic Intent from Ann's hand, tapping Swamp, Swamp; sacrificing Ornithopter.", "Ornithopter is sacrificed."] and "lints" not in done
+    assert "Ornithopter" not in in_play(table) and [f["name"] for f in table.game.facts if f.get("from") == "battlefield"] == ["Ornithopter"]   # a "dies" trigger sees it
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "finish_resolution")
+    # A card discarded is another card in hand, and "pay X life" is the X declared.
+    runner.step(0, "cast", {"card": "@Tormenting Voice", "payment": {"tap": ["@Mountain", "@Mountain#2"], "discard": ["@Tormenting Voice"]}}, error="not_yours")
+    done = runner.step(0, "cast", {"card": "@Tormenting Voice", "payment": {"tap": ["@Mountain", "@Mountain#2"], "discard": ["@Opt"]}})
+    assert done["log"][1] == "Ann discards Opt." and "discarding 1 card(s)" in done["log"][0] and table.game.objects[table.game.seats[0].graveyard[0]].name == "Opt"
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "finish_resolution")
+    done = runner.step(0, "cast", {"card": "@Toxic Deluge", "x": 3, "payment": "auto"})
+    assert done["log"][1] == "Ann pays 3 life (37 life)." and table.game.seats[0].life == 37 and replays(table)
+
+
+def test_an_additional_cost_the_payment_does_not_name_is_left_to_the_player_and_said():
+    table, runner = position(["Diabolic Intent"], ["Swamp", "Swamp", "Ornithopter"])
+    done = runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "note": "sacrificing Ornithopter"}})
+    assert done["lints"] == ["Diabolic Intent also costs \"sacrifice a creature\", and the payment names nothing that pays it: name what you sacrifice or discard in the "
+                             "payment (`sacrifice`, `discard`), or carry the cost out yourself."] and "Ornithopter" in in_play(table)
+    # Before the table carried a cost out, a payment had no such keys; and an activation's cost is carried out the same way.
+    old, runner = position(["Diabolic Intent"], ["Swamp", "Swamp", "Ornithopter"], mechanics=12)
+    assert "it has no `sacrifice`" in runner.step(0, "cast", {"card": "@Diabolic Intent", "payment": {"tap": ["@Swamp", "@Swamp#2"], "sacrifice": ["@Ornithopter"]}},
+                                                  error="bad_arguments")["error"]["message"]
+    table, runner = position([], ["Swamp", "Ornithopter"])
+    done = runner.step(0, "activate", {"source": "@Swamp", "ability": "Sacrifice a creature: Draw a card.", "payment": {"sacrifice": ["@Ornithopter"]}})
+    assert done["log"] == ["Ann activates Swamp: Sacrifice a creature: Draw a card. (sacrificing Ornithopter).", "Ornithopter is sacrificed."] and replays(table)

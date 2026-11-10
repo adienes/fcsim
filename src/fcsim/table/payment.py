@@ -1,8 +1,10 @@
 """A payment: what a player taps and spends for a cost, whether that makes the cost, and what it costs besides.
 
-A payment is `{"tap": [permanents], "pool": "RR", "note": "..."}`, or the word "auto", for which the table chooses
-the permanents itself (`mana.plan`) and writes the payment it made into the call, so that the journal holds what
-was tapped and not how it was chosen. The table checks that what is tapped makes the cost, where it knows the cost
+A payment is `{"tap": [permanents], "pool": "RR", "note": "..."}`, or the word "auto" (or `"auto": true` in place of
+`tap` and `pool`), for which the table chooses the permanents itself (`mana.plan`) and writes the payment it made into
+the call, so that the journal holds what was tapped and not how it was chosen. With `sacrifice` and `discard` it names
+what is given up beside mana, which the table carries out and, for a spell whose additional cost the card data gives,
+holds to that cost. The table checks that what is tapped makes the cost, where it knows the cost
 and no note says something else pays or changes it. And since a mana ability can cost more than a tap, the table
 works out which ability each permanent was used for (`mana.settle`) and pays what it can verify as part of the same
 act: a Treasure is sacrificed, life is paid, a Talisman tapped for a color deals its damage. What it cannot verify it
@@ -21,7 +23,9 @@ from .told import Lookup
 
 
 _SYMBOLS = re.compile(r"(?:\{[^}]+\})+")
-_WRITTEN = ("tap", "pool", "note")  # what a player writes in a payment; `auto`, `paid` and `owed` are the table's own record of one it made
+# What a player writes in a payment, the last two since the table carries them out (`rules.sources_pay`); `paid`, `owed` and `later` are the
+# table's own record of the payment as it was made.
+_WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard")
 
 
 @dataclass
@@ -97,25 +101,29 @@ def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str
     return found[0]
 
 
-def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, lookup: Lookup | None,
-        replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None) -> Paid:
+def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, spell: Obj | None = None,
+        lookup: Lookup | None, replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None) -> Paid:
     """Make the payment of a cast or an activation, `args["payment"]`, for `cost` (None where the table does not know
-    it; `shown` is how the cost is written, for a refusal). `card` is what the table was told of a card being cast and
-    `others` the costs of the cards its player holds beside it. `source` is the permanent whose ability is activated,
-    which an automatic payment does not tap for mana; with `ability`, the mana ability of it that is being activated
-    (`ability_of`), the table pays what that costs beside mana too, the tap included. The payment as it was made is
-    left in `args`, for the journal."""
-    payment = args.get("payment") or {}
-    used: dict[int, dict] | None = None
-    stray = [key for key in payment if key not in _WRITTEN] if isinstance(payment, dict) and not replaying else []
+    it; `shown` is how the cost is written, for a refusal). `card` is what the table was told of a card being cast,
+    `spell` that card and `others` the costs of the cards its player holds beside it. `source` is the permanent whose
+    ability is activated, which an automatic payment does not tap for mana; with `ability`, the mana ability of it that
+    is being activated (`ability_of`), the table pays what that costs beside mana too, the tap included. The payment
+    as it was made is left in `args`, for the journal."""
+    payment = {"auto": True} if args.get("payment") == "auto" else dict(args.get("payment") or {})
+    carries_out = rules.sources_pay(game)
+    stray = [key for key in payment if key not in _WRITTEN[:None if carries_out else 4]] if not replaying else []
     if stray:
-        raise TableError("bad_arguments", f"A payment has `tap`, `pool` and `note`, or is the word \"auto\": it has no {', '.join(f'`{key}`' for key in stray)}. "
-                                          "Whatever else is paid, say in `note` and carry out yourself. Nothing was done.")
-    if payment == "auto":
+        raise TableError("bad_arguments", "A payment has `tap`, `pool` and `note`" + (", and `sacrifice` and `discard` for what is given up beside mana" if carries_out else "")
+                         + f", or is the word \"auto\": it has no {', '.join(f'`{key}`' for key in stray)}. Whatever else is paid, say in `note` and carry out yourself. "
+                         "Nothing was done.")
+    used: dict[int, dict] | None = None
+    if payment.get("auto") and not replaying:
+        if payment.get("tap") or payment.get("pool"):
+            raise TableError("bad_arguments", "A payment is \"auto\", for the table to choose what is tapped, or it names `tap` and `pool` itself: not both. Nothing was done.")
         chosen = _chosen(game, seat, name, cost, shown, card, lookup, list(others), source)
         used = {use.slot: use.way for use in chosen if use.way is not None}
         pool = "".join(use.floating for use in chosen if use.floating)
-        payment = {"tap": list(used), **({"pool": pool} if pool else {}), "auto": True}
+        payment |= {"tap": list(used), **({"pool": pool} if pool else {})}
     tapped = [_own(game, seat, i) for i in payment.get("tap", [])]
     for index, obj in enumerate(tapped):
         if obj.tapped or obj in tapped[:index]:
@@ -123,8 +131,9 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     floating = mana.parse_mana(payment["pool"]) if payment.get("pool") else []
     if floating is None:
         raise TableError("bad_mana", "`pool` is the floating mana you spend, such as \"RR\" or \"{R}{R}\".")
+    given, thrown = (_given_up(game, seat, payment, spell) if carries_out else ([], []))
     result = Paid()
-    if replaying and not (rules.sources_pay(game) and "paid" not in payment):
+    if replaying and not (carries_out and "paid" not in payment):
         charges, result.owed, later = payment.get("paid", []), list(payment.get("owed", [])), list(payment.get("later", []))  # a journal holds what was charged
     else:
         settled = mana.Settled(used=used) if used is not None else mana.settle(game, cost if tapped or floating else None, tapped, floating, lookup)
@@ -136,13 +145,16 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
             # as for any payment; where it does not, the table cannot tell what each permanent was tapped for.
             settled = mana.settle(game, None, tapped, floating, lookup)
         charges, later = [], []
-        if rules.sources_pay(game):
+        if carries_out:
             own = ability is not None and source is not None and source not in tapped
             if own and ability["taps"] and source.tapped and not replaying:
                 raise TableError("already_tapped", f"{source.name} is already tapped, and this ability taps it.")
             ways = settled.used | ({source.id: ability} if own else {})
             charges, result.owed = _charges(game, seat, [*tapped, *([source] if own else [])], ways, settled.unsure, lookup)
-            charges = [*([{"obj": source.id, "tap": True}] if own and ability["taps"] else []), *charges]
+            beside, unpaid = _additional(game, seat, name, (card or {}).get("additional_cost"), given, thrown, x=int(args.get("x") or 0),
+                                         refuse=not payment.get("note") and not replaying)
+            charges = [*([{"obj": source.id, "tap": True}] if own and ability["taps"] else []), *charges, *beside]
+            result.owed += unpaid
             later = [f"{_name(obj)}'s mana: {' '.join(ways[obj.id]['later'])}" for obj in [*tapped, *([source] if own else [])] if ways.get(obj.id, {}).get("later")]
             payment |= {"paid": charges, "owed": list(result.owed), **({"later": later} if later else {})} if charges or result.owed or later else {}
     if payment:
@@ -152,9 +164,56 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     mana.spend(game, seat, floating)
     result.words = "; ".join(([f"tapping {', '.join(_name(o) for o in tapped)}"] if tapped else [])
                              + ([f"spending {_mana(floating)} from their mana pool"] if floating else [])
+                             + ([f"sacrificing {', '.join(_name(o) for o in given)}"] if given else [])
+                             + ([f"discarding {len(thrown)} card(s)"] if thrown else [])
                              + ([str(payment["note"])] if payment.get("note") else []))
     result.told = _charge(game, seat, charges) + later
     return result
+
+
+def _given_up(game: Game, seat: int, payment: dict, spell: Obj | None) -> tuple[list[Obj], list[Obj]]:
+    """The permanents a payment says are sacrificed and the cards it says are discarded, each one its player's to give up."""
+    given, thrown = [_own(game, seat, i) for i in payment.get("sacrifice", [])], [mutations.get(game, i) for i in payment.get("discard", [])]
+    for obj in thrown:
+        if obj.zone != "hand" or obj.owner != seat or obj is spell:
+            raise TableError("not_yours", f"A card discarded for a cost is another card in your own hand, and {obj.name if obj.face_known_to(seat) else 'that'} is not.")
+    if len({obj.id for obj in [*given, *thrown]}) != len(given) + len(thrown):
+        raise TableError("bad_arguments", "A payment names each thing it gives up once.")
+    return given, thrown
+
+
+def _additional(game: Game, seat: int, name: str, cost: dict | None, given: list[Obj], thrown: list[Obj], *, x: int, refuse: bool) -> tuple[list[dict], list[str]]:
+    """What a payment gives up beside mana, as charges, and where the card data gives the additional cost of the spell
+    (`additional_cost`: the ways of paying it), whether that pays it. A cost that is life and nothing else is charged
+    unasked. A cost that what is named does not pay is refused where a kind or a number is wrong (with `refuse`: a note
+    may have changed it), and otherwise left to the player and said."""
+    owed, charges = [], [{"obj": obj.id, "discard": True} for obj in thrown]
+    kept = ledger.reason(game, "death")
+    for obj in given:
+        if kept and obj.token is None:  # where it goes is an effect's to say: see `_charges`
+            owed.append(f"{_name(obj)} is sacrificed for this, and the table has not moved it ({kept}): put it where it goes.")
+        else:
+            charges.append({"obj": obj.id, "sacrifice": True, "cost": True})
+    ways = (cost or {}).get("ways") or []
+
+    def met(way: dict) -> bool:
+        for key, objs in (("sacrifice", given), ("discard", thrown)):
+            if key in way:  # X, "all" and "any number of" are 0: whatever was named
+                return (way[key] == 0 or len(objs) == way[key]) and all(mana.of_a_kind("Creature" if obj.face_down else obj.type_line, way.get("types")) for obj in objs)
+        return False
+    if not ways or any(met(way) for way in ways):
+        return charges, owed
+    life = (ways[0]["life"] or x) if len(ways) == 1 and "life" in ways[0] else 0  # "pay X life" is the X its player declared
+    if life:
+        lost = ledger.adjusted(game, ledger.would(game, "life", seat=seat, amount=life, delta=-life))
+        if not lost.unsure:
+            return [*charges, {"life": lost.amount}], owed
+        return charges, [*owed, f"{name} also costs {life} life, which the table has not taken ({lost.unsure}): it is yours to pay."]
+    if refuse and ((given and any("sacrifice" in way for way in ways)) or (thrown and any("discard" in way for way in ways))):
+        raise TableError("cannot_pay", f"{name} costs \"{cost.get('text', '')}\" beside its mana, and what the payment gives up is not that: check how many and of "
+                                       "what kind. If something changes the cost, say what in the payment's `note`. Nothing was done.")
+    return charges, [*owed, f"{name} also costs \"{cost.get('text', '')}\", and the payment names nothing that pays it: name what you sacrifice or discard in the "
+                            "payment (`sacrifice`, `discard`), or carry the cost out yourself."]
 
 
 def _name(obj: Obj) -> str:
@@ -203,16 +262,16 @@ def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], u
 def _charge(game: Game, seat: int, charges: list[dict]) -> list[str]:
     """Make the charges of a payment (`_charges`), life and damage before any sacrifice, and say each in a sentence."""
     player, said = game.seats[seat], []
-    for charge in sorted(charges, key=lambda charge: bool(charge.get("sacrifice"))):
-        obj = mutations.get(game, charge["obj"])
-        name = _name(obj)
+    for charge in sorted(charges, key=lambda charge: bool(charge.get("sacrifice") or charge.get("discard"))):
+        obj = mutations.get(game, charge["obj"]) if "obj" in charge else None
+        name = _name(obj) if obj is not None else ""
         if charge.get("tap"):
             obj.tapped = True
             said.append(f"{name} is tapped for it.")
         if "life" in charge:
             player.life -= charge["life"]
             game.facts.append(triggers.fact(game, "life", name=player.name, controller=seat, delta=-charge["life"]))
-            said.append(f"{player.name} pays {charge['life']} life for {name}'s mana ({player.life} life).")
+            said.append(f"{player.name} pays {charge['life']} life" + (f" for {name}'s mana" if obj is not None else "") + f" ({player.life} life).")
         if "damage" in charge:
             player.life -= charge["loses"]
             game.facts.append(triggers.fact(game, "damage", name=obj.name, controller=obj.controller, obj=obj, amount=charge["damage"], combat=False,
@@ -223,5 +282,8 @@ def _charge(game: Game, seat: int, charges: list[dict]) -> list[str]:
                         + (": the payment needed the mana of the ability that says so." if charge.get("needed") else "."))
         if charge.get("sacrifice"):
             mutations.move(game, obj, "graveyard")
-            said.append(f"{name} is sacrificed for its mana.")
+            said.append(f"{name} is sacrificed" + ("." if charge.get("cost") else " for its mana."))
+        if charge.get("discard"):
+            mutations.move(game, obj, "graveyard")
+            said.append(f"{player.name} discards {obj.name}.")
     return said

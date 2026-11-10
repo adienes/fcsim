@@ -16,7 +16,7 @@ from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Sea
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
-                          "commander", "host", "bottom", "tap"})
+                          "commander", "host", "bottom", "tap", "sacrifice", "discard"})
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
 # The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
@@ -25,8 +25,9 @@ _WORDS = {"payment": ("auto",)}  # a word an argument may be in place of its sha
 _MUTATIONS = (list, dict, 'a list of mutations, each an object like {"op": "tap", "objs": ["c1"]}')
 _HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
 _SHAPES = {
-    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}, or "auto" for the table to choose what to tap'),
-    "payment.tap": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "sacrifice": ["c3"], "note": "what else pays or changes the cost"}, or "auto" for the '
+                            'table to choose what to tap'),
+    "payment.tap": _HANDLES, "payment.sacrifice": _HANDLES, "payment.discard": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
     "mutations": _MUTATIONS, "then": _MUTATIONS,
     "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
     "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
@@ -429,7 +430,7 @@ class Table:
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
         others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] if args.get("payment") == "auto" else []
-        made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, lookup=self.card_lookup,
+        made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, spell=obj, lookup=self.card_lookup,
                            shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
         paid = made.words
         lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
