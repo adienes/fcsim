@@ -64,6 +64,16 @@ class Scheduler:
                 self.questions.waived[seat].add(stack[-1].id)
         return asked
 
+    def forget(self) -> None:
+        """The game was taken back to an earlier event (`Corrections.undo`): what was asked and answered in the line of
+        play that is gone is forgotten, so that the same moments are asked about again as they come."""
+        self.decisions.clear()
+        self.windows.clear()
+        self.at_attack.clear()
+        self.nudged.clear()
+        self.questions.forget()
+        self.audits.corrections.rewound = False
+
     def played_out(self) -> bool:
         """Whether only seats nobody plays have turns left to take: a goldfish's last turn is nobody's to wait for."""
         game = self.sitting.table.game
@@ -85,6 +95,8 @@ class Scheduler:
         trigger resolved, and made the step it had written for the upkeep there."""
         table = self.sitting.table
         while True:
+            if self.audits.corrections.rewound:
+                self.forget()
             self.audits.rehook()
             game = table.game
             if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():

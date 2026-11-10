@@ -92,6 +92,12 @@ class Questions:
             return "an ability it let resolve, activated again"
         return None
 
+    def forget(self) -> None:
+        """What seats said of a line of play that a rewind has taken back counts for nothing in the game that goes on."""
+        self.waived, self.overridden = [set() for _ in range(self.sitting.count)], set()
+        self.put.clear()
+        self.let_by.clear()
+
     def spare(self, why: str) -> None:
         """Count a question that was not asked, and why: the report says how many each rule spared."""
         counts = self.sitting.report["spared"]

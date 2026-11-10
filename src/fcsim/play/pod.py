@@ -2,9 +2,10 @@
 
 `play_pod` sets a game up, or takes one up again from its directory, and `Pod` plays it. The driver is four pieces
 around one `Sitting` (the game as they all see it): the `Scheduler` decides who is asked what, `Questions` asks what
-needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect, and `Sessions` opens a seat's wakes
-and makes its calls. What a player is told is in `briefing` and `memory`, what is known of each card's hooks in
-`hooklib`, and the report a game leaves in `report`.
+needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect (its findings through `Corrections`),
+and `Sessions` opens a seat's wakes and makes its calls. What a seat could do at a moment is worked out in `options`,
+what a player is told is in `briefing` and `memory`, what is known of each card's hooks in `hooklib`, and the report a
+game leaves in `report`.
 """
 
 from __future__ import annotations
@@ -164,7 +165,7 @@ class Pod:
         self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks,
                                    ask_about_triggers=ask_about_triggers)
         self.sessions = Sessions(self.sitting, self.scheduler, self.questions)
-        self.questions.sessions = self.audits.sessions = self.sessions  # the two that may have to open a session for what they asked
+        self.questions.sessions = self.audits.corrections.sessions = self.sessions  # the two that may have to open a session for what they asked
 
     def run(self) -> dict:
         """Play the game and write its report."""
@@ -189,14 +190,14 @@ class Pod:
                             self.audits.last_audit(snapshot)
                         break
                     if why == "dispute":
-                        self.audits.adjudicate(snapshot[2])
+                        self.audits.corrections.adjudicate(snapshot[2])
                         continue
                     if why == "audit":
                         self.audits.settle_audit(wait=True)  # the turn before is judged first, and put right where it must be
-                        self.audits.audit(snapshot, defer=True)
-                        self.audits.release()  # a player who has lost, and still has once the turn is put right, is removed here by the table
-                        snapshot = self.audits.auditor.snapshot(table)
-                        directory.write("state.json", table.game.to_dict())
+                        if self.audits.audit(snapshot, defer=True):
+                            self.audits.release()  # a player who has lost, and still has once the turn is put right, is removed here by the table
+                            snapshot = self.audits.auditor.snapshot(table)
+                            directory.write("state.json", table.game.to_dict())
                         continue
                     if self.audits.settle_audit(wait=False):
                         continue  # a deferred verdict came and was put into effect; the table may be waiting on someone else now

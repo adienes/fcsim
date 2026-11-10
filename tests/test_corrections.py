@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 from test_briefing import _place
@@ -182,3 +183,116 @@ def test_a_checkpoint_is_nobodys_to_release_while_a_verdict_is_applied_and_a_gam
                   earlier={"wakes": []})
     owed = resumed.audits.owed()
     assert owed is not None and owed[2] == began and resumed.scheduler.settle() == "wake" and again.expected() == [(second, "correction")]
+
+
+DRAIN = {"text": "Whenever you sneeze, each opponent loses 1 life.", "script": [{"op": "life", "who": "each_opponent", "delta": -1}]}
+MISSED = "The trigger for the sneeze was never put on the stack: each opponent should have lost 1 life."
+
+
+def ruling(pod, decision: str) -> FakeRunner:
+    """The judge of this game, who will rule so, once."""
+    pod.audits.corrections.judge.runner = FakeRunner([{"decision": decision, "explanation": "The trigger resolved earlier in the turn, before the stretch the auditor read.",
+                                                       "ruling": ""}])
+    return pod.audits.corrections.judge.runner
+
+
+@pytest.mark.parametrize("decision", ["overrule", "uphold"])
+def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_ruled_on_again_before_it_ends_a_game(database, tmp_path, decision):  # noqa: F811
+    """A late audit of a turn's second stretch was not shown the first, reported as never put on the stack a trigger that
+    had resolved there, and the trigger queued for it took a player from 6 life to -3: that ended the game."""
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    victim, other = (me + 1) % 3, (me + 2) % 3
+    table.patch([{"op": "life", "seat": victim, "set": 2}], "set up")
+    # The first stretch of the turn: the trigger goes on the stack and resolves. It is audited, and nothing is found.
+    table.act(me, "add_trigger", dict(DRAIN))
+    for seat in (me, victim, other):
+        table.act(seat, "pass_priority")
+    assert table.game.seats[victim].life == 1 and "resolves by script" in " ".join(table.events[-1]["public"])
+    resolved = len(table.events) - 1
+    table.checkpoint()
+    table.release()
+    # The second stretch, and the late audit of it alone: the trigger is reported missing, and is put in front of its controller.
+    second = pod.audits.auditor.snapshot(table)
+    table.act(me, "act", {"mutations": [{"op": "life", "seat": me, "delta": 0}], "because": "something for the auditor to read"})
+    table.checkpoint()
+    verdict = {"verdict": "findings", "hooks": [], "findings": [{"kind": "trigger", "seat": me, "summary": MISSED, "basis": "its text", "fix": "Put it on the stack."}]}
+    script = {"triggers": lambda prompt: {"triggers": [{"pending": handle, "action": "script", "because": "as the auditor says", "script": DRAIN["script"]}
+                                                       for handle in re.findall(r"^- \[(t\d+)\]", prompt, re.M)]}}
+    pod.sitting.roles.seats[me] = Scripted(answers=script)
+    judge = ruling(pod, decision)
+    with pod.sessions.serving():
+        pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=second, unit=[], end=len(table.events), turn=1)
+        pod.audits.release()
+        queued = pod.sitting.report["audits"][-1]["queued"]
+        assert [(q["seat"], q["finding"].startswith(MISSED)) for q in queued] == [(me, True)] and table.expected() == [(me, "triggers")]
+        # Its controller puts it on the stack, it resolves, and the player it takes to 0 is not removed before the judge has read the whole turn.
+        assert pod.scheduler.settle() == "audit" and table.game.seats[victim].life == 0 and table.pending_losses() == [(victim, "0 life, rule 704.5a")]
+        stands = pod.audits.audit(second)
+    asked = judge.asked[0]
+    assert "One of its findings has now taken a player to the point of losing the game" in asked["system"] and asked["schema"]["properties"]["decision"]["enum"] == ["uphold", "overrule"]
+    assert f"THE AUDITOR'S FINDING (about {NAMES[me]})\n{MISSED}" in asked["prompt"] and f"the table is about to remove {NAMES[victim]} (0 life, rule 704.5a)" in asked["prompt"]
+    # The whole turn, from its first event: the resolution the auditor's stretch did not hold is there to be read.
+    whole = asked["prompt"].split("THE WHOLE TURN THE FINDING IS ABOUT, AND WHAT HAS BEEN DONE SINCE")[1].split("THE TABLE NOW")[0]
+    assert f"event {resolved} " in whole and whole.count("resolves by script") == 2 and resolved < second[2]
+    said = pod.sitting.report["rulings"][-1]
+    assert (said["kind"], said["decision"], said["seat"], said["losing"]) == ("second_ruling", decision, me, f"{NAMES[victim]} (0 life, rule 704.5a)")
+    assert json.loads((pod.sitting.directory.path / "audits.jsonl").read_text().splitlines()[-1 if decision == "overrule" else -2])["kind"] == "second_ruling"
+    if decision == "overrule":
+        # Undone: the game is back where the trigger waited, it is declined there, and nobody has lost. The stretch is still to be audited.
+        assert stands is False and table.game.seats[victim].life == 1 and table.pending_losses() == [] and not table.awaiting_audit
+        assert [e["tool"] for e in table.events[-2:]] == ["rewind", "skip_trigger"] and not table.game.pending_triggers
+        assert "the judge did not uphold the finding that this trigger had been missed" in table.events[-2]["public"][0]
+        assert pod.scheduler.settle() == "wake" and table.expected() == [(me, "priority")] and table.game.seats[victim].status == "alive"
+        assert "The table is rewound" in pod.sitting.news(victim)                 # every seat is told, and nothing of the line that is gone
+        assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
+    else:
+        assert stands is True and table.awaiting_audit
+        pod.audits.release()
+        assert table.game.seats[victim].status == "eliminated"
+    from fcsim.agents import Budget
+    from fcsim.play.report import render
+    report = render({**pod.sitting.report, "standings": [], "winner": None, "turns_played": 1, "usage": Budget().to_dict()})
+    assert f"1 looked at a second time before a player was removed (1 {decision})" in report and f"the judge ({decision}), asked before {NAMES[victim]}" in report
+
+
+def test_a_fix_or_a_correction_that_would_take_a_player_out_is_put_to_the_judge_and_not_made_if_it_is_not_upheld(database, tmp_path):  # noqa: F811
+    def at_the_audit(where, finding: dict, runner: Scripted, decision: str):
+        pod = pod_by_hand(database, tmp_path / where)
+        table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+        victim = (me + 1) % 3
+        table.patch([{"op": "life", "seat": victim, "set": 2}], "set up")
+        pod.sitting.roles.seats[me] = runner
+        judge = ruling(pod, decision)
+        snapshot = pod.audits.auditor.snapshot(table)
+        table.checkpoint()
+        verdict = {"verdict": "findings", "hooks": [], "findings": [
+            {"kind": "misresolved", "seat": me, "summary": "A drain was owed and not made.", "basis": "test", "fix": f"{NAMES[victim]} loses 2 life.", **finding(victim)}]}
+        with pod.sessions.serving():
+            pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=snapshot, unit=[], end=len(table.events), turn=1)
+        return pod, victim, judge
+
+    def exact(victim: int) -> dict:
+        return {"fix_mutations": [{"op": "life", "seat": victim, "delta": -2}]}
+
+    def by_hand(tool, prompt) -> None:
+        victim = (tool("get_view")["you"] + 1) % 3
+        tool("act", because="The drain I owed.", mutations=[{"op": "life", "seat": victim, "delta": -2}])
+        tool("finish_step")
+    # A fix the auditor wrote exactly, which the table would take: ruled on before anybody is asked to accept it.
+    runner = Scripted()
+    pod, victim, judge = at_the_audit("fix-overruled", exact, runner, "overrule")
+    assert pod.sitting.table.game.seats[victim].life == 2 and not runner.prompts and not pod.sitting.report["wakes"]       # not offered, and not made by hand either
+    assert "which have not been made yet" in judge.asked[0]["prompt"] and pod.sitting.report["rulings"][-1]["decision"] == "overrule"
+    pod, victim, judge = at_the_audit("fix-upheld", exact, runner := Scripted(), "uphold")
+    assert pod.sitting.table.game.seats[victim].life == 0 and len(runner.prompts) == 1 and len(judge.asked) == 1           # upheld: offered as ever, and accepted
+    # A correction made by hand: ruled on once it is made, and taken back by the table's own rewind if it is not upheld.
+    pod, victim, judge = at_the_audit("hand-overruled", lambda victim: {}, Scripted(by_hand), "overrule")
+    table = pod.sitting.table
+    assert table.game.seats[victim].life == 2 and table.awaiting_audit and table.events[-1]["tool"] == "rewind" and len(pod.sitting.report["wakes"]) == 1
+    assert "corrected the table as the finding asked" in judge.asked[0]["prompt"]
+    pod, victim, judge = at_the_audit("hand-upheld", lambda victim: {}, Scripted(by_hand), "uphold")
+    assert pod.sitting.table.game.seats[victim].life == 0 and pod.sitting.table.awaiting_audit and len(judge.asked) == 1
+    # A fix that takes nobody out of the game is nobody's to rule on.
+    pod, victim, judge = at_the_audit("harmless", lambda victim: {"fix_mutations": [{"op": "life", "seat": victim, "delta": -1}]}, Scripted(), "overrule")
+    assert pod.sitting.table.game.seats[victim].life == 1 and not judge.asked and not pod.sitting.report["rulings"]

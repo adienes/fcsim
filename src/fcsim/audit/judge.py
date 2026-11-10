@@ -1,8 +1,9 @@
-"""The judge: the appeal from the auditor. It is asked only when a player contests a finding.
+"""The judge: the appeal from the auditor, and the second look at a finding that decides a game.
 
-Like the auditor it sees public information only and is rebuilt for every call. It is given both
-sides, the stretch of play in question, the cards with their official rulings, and the text of
-every rule either side cited, so that a rule number cannot be bluffed.
+It is asked when a player contests a finding (`rule`), and when putting a finding into effect takes a player out of the
+game though nobody contested it (`review`). Like the auditor it sees public information only and is rebuilt for every
+call. It is given the finding, the play in question, the cards with their official rulings, and the text of every rule
+that was cited, so that a rule number cannot be bluffed.
 """
 
 from __future__ import annotations
@@ -16,12 +17,11 @@ from ..table import Table
 from .auditor import record, reference
 from .tabletext import describe
 
-SYSTEM = """\
+_WHO = """\
 You are the judge for a game of Magic: The Gathering (Commander) played by AI agents. You never \
-play and you never comment on strategy. A rules auditor checks each stretch of play. It has \
-reported a problem, and the player it concerns says the auditor is wrong. You decide, under the \
-Comprehensive Rules and the cards' oracle text, and your decision is final.
+play and you never comment on strategy. A rules auditor checks each stretch of play. """
 
+_TABLE = """\
 How this table works. The table is a virtual tabletop, not a rules engine: it enforces zones, \
 turn order, priority and hidden information, and knows no card text. Players carry out every \
 card effect themselves, as logged actions. A payment is announced by tapping permanents, by spending \
@@ -34,7 +34,22 @@ spent at once is in the player's mana pool, shown on the board, and the table em
 ends unless the effect that made it keeps it longer. Effects that live on no card are written as notes on a \
 permanent. What the table enforces is nobody's error: that cards are conserved, whose turn and \
 priority it is, and mulligans (in multiplayer the first mulligan is free, rule 103.5c). Hidden \
-cards appear as counts, and the table guarantees a player really had the cards they used.
+cards appear as counts, and the table guarantees a player really had the cards they used."""
+
+_RULING = """\
+`explanation` is two or three sentences for the table, quoting the text you relied on. `ruling` is \
+one sentence stating the point in general terms ("In multiplayer the first mulligan is free, so \
+a player who mulligans once keeps seven cards"). It is shown to every player and to the auditor \
+for the rest of the game, so that the same question is not argued twice; leave it empty if the \
+dispute was about what happened rather than about a rule.
+
+Answer in the required JSON form."""
+
+SYSTEM = _WHO + """It has \
+reported a problem, and the player it concerns says the auditor is wrong. You decide, under the \
+Comprehensive Rules and the cards' oracle text, and your decision is final.
+
+""" + _TABLE + """
 
 Neither side has standing with you: the auditor raises false alarms and players argue their own \
 corner. Go by what you can quote. RULES CITED gives the text of each rule number either side \
@@ -45,18 +60,35 @@ named, so check that it says what they claim. Decide:
 `fix`, as instructions the player can carry out now. Prefer a repair going forward over undoing \
 play, and the smallest one that puts the game right.
 
-`explanation` is two or three sentences for the table, quoting the text you relied on. `ruling` is \
-one sentence stating the point in general terms ("In multiplayer the first mulligan is free, so \
-a player who mulligans once keeps seven cards"). It is shown to every player and to the auditor \
-for the rest of the game, so that the same question is not argued twice; leave it empty if the \
-dispute was about what happened rather than about a rule.
+""" + _RULING
 
-Answer in the required JSON form."""
+# In one game a late audit read the second stretch of a turn without the first, reported as never put on the stack a
+# trigger that had resolved there, and the trigger then queued took a player from 6 life to -3 and ended the game.
+REVIEW = _WHO + """What it finds is put into effect: a trigger it says was missed is put in front of its \
+controller, an error it reports is corrected. One of its findings has now taken a player to the point of losing \
+the game, and nobody contested it. You look at it a second time before the player is removed, because nothing \
+brings a player back, and you decide under the Comprehensive Rules and the cards' oracle text. Your decision is final.
+
+""" + _TABLE + """
+
+The auditor raises false alarms, and it read one stretch of play: you are given the whole of the turn the \
+finding is about and everything since. Read all of it before you believe that something was missing: what the \
+auditor reported as never done may have been done before the stretch it read, and what it reported as wrong may \
+already have been put right. Go by what you can quote, and name the event you relied on. Decide:
+- uphold: the finding is right, and what was done for it was owed. It stands, and the player loses.
+- overrule: the finding is wrong, or what it asked for had already happened. What was done for it is undone, \
+and the game goes on from there.
+
+""" + _RULING
 
 DECISION_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["decision", "explanation", "fix", "ruling"],
     "properties": {"decision": {"type": "string", "enum": ["uphold", "overrule", "amend"]}, "explanation": {"type": "string"},
                    "fix": {"type": "string"}, "ruling": {"type": "string"}},
+}
+REVIEW_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["decision", "explanation", "ruling"],
+    "properties": {"decision": {"type": "string", "enum": ["uphold", "overrule"]}, "explanation": {"type": "string"}, "ruling": {"type": "string"}},
 }
 _RULE_NUMBER = re.compile(r"\b(\d{3}\.\d+[a-z]?)\b")
 
@@ -77,24 +109,39 @@ class Judge:
                 found.append(f"{number}: there is no rule with this number.")
         return found
 
+    def _materials(self, table: Table, since_event: int, played: str, *cited: str) -> list[str]:
+        """What both questions end with: the rules cited, the rulings so far, the play, the table and the cards."""
+        view, rules = table.view(None), self.cited(*cited)
+        rulings = [f"- (turn {r['turn']}) {r['text']}" for r in table.game.rulings]
+        return [*(["RULES CITED\n" + "\n".join(rules)] if rules else []),
+                *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
+                f"{played}\n" + "\n".join(record(table, since_event)),
+                "THE TABLE NOW\n" + describe(view, self.database),
+                "CARDS\n" + reference(table, view, self.database, since_event, also="\n".join(cited) + "\n"),
+                "Rule on the finding."]
+
     def rule(self, table: Table, since_event: int) -> tuple[dict, Reply]:
         """Decide the contested finding the table is waiting on. `since_event` is where the audited stretch began."""
-        detail, view = table.game.control.detail, table.view(None)
+        detail = table.game.control.detail
         if table.game.control.kind != "dispute":
             raise ValueError("No contested finding is waiting for a ruling.")
-        rulings = [f"- (turn {r['turn']}) {r['text']}" for r in table.game.rulings]
-        cited = self.cited(detail["finding"], detail["objection"])
         reply = self.runner.ask(SYSTEM, "\n\n".join([
             *([f"ABOUT THIS GAME\n{self.context}"] if self.context else []),
             f"THE AUDITOR'S FINDING (about {table.game.seats[detail['seat']].name})\n{detail['finding']}",
             f"THE PLAYER'S OBJECTION\n{detail['objection']}",
-            *(["RULES CITED\n" + "\n".join(cited)] if cited else []),
-            *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
-            "WHAT WAS DONE\n" + "\n".join(record(table, since_event)),
-            "THE TABLE NOW\n" + describe(view, self.database),
-            "CARDS\n" + reference(table, view, self.database, since_event, also=f"{detail['finding']}\n{detail['objection']}\n"),
-            "Rule on the finding."]), schema=DECISION_SCHEMA)
+            *self._materials(table, since_event, "WHAT WAS DONE", detail["finding"], detail["objection"])]), schema=DECISION_SCHEMA)
         decision = reply.data
         if decision["decision"] == "amend" and not decision.get("fix", "").strip():
             decision["decision"] = "uphold"  # a problem with no other fix on offer is the auditor's finding
         return decision, reply
+
+    def review(self, table: Table, finding: str, seat: int, since_event: int, done: str) -> tuple[dict, Reply]:
+        """Look a second time at a finding nobody contested, because what was done for it takes a player out of the game.
+        `since_event` is where the turn the finding is about began: the whole of it is given, and everything since.
+        `done` says what was done for the finding and who would lose by it."""
+        reply = self.runner.ask(REVIEW, "\n\n".join([
+            *([f"ABOUT THIS GAME\n{self.context}"] if self.context else []),
+            f"THE AUDITOR'S FINDING (about {table.game.seats[seat].name})\n{finding}",
+            f"WHAT WAS DONE FOR IT, AND WHY YOU ARE ASKED\n{done}",
+            *self._materials(table, since_event, "THE WHOLE TURN THE FINDING IS ABOUT, AND WHAT HAS BEEN DONE SINCE", finding)]), schema=REVIEW_SCHEMA)
+        return reply.data, reply
