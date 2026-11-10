@@ -248,7 +248,8 @@ def test_a_repeated_call_acts_once_and_a_closed_wake_cannot_act():
     table.close_wake(wake)
     assert table.call(wake, "call-2", "pass_priority")["error"]["code"] == "stale_wake"
     assert table.act(0, "cast", {"card": 12})["error"]["code"] == "unknown_handle"
-    assert table.act(0, "combat_damage", {"assignments": "nonsense"})["error"]["code"] == "not_your_pen"
+    assert table.act(0, "combat_damage", {"assignments": "nonsense"})["error"]["code"] == "bad_arguments"
+    assert table.act(0, "combat_damage", {"assignments": []})["error"]["code"] == "not_your_pen"
     assert table.act(0, "act", {"mutations": [{"op": "life"}], "because": "x"})["error"]["code"] == "bad_seat"
     assert len(table.events) == count + 1  # rejected calls change nothing
 

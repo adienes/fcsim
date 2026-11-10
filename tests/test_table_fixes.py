@@ -172,6 +172,40 @@ def test_a_stolen_permanents_hooks_follow_it_to_its_new_controller():
     assert stolen(9).expected() == [(1, "priority")]                                                  # as it was played
 
 
+def test_arguments_of_the_wrong_shape_are_refused_in_words_and_never_raise():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    island, events = runner.handle(0, "@Island"), len(table.events)
+
+    def refused(tool: str, args) -> str:
+        error = table.act(0, tool, args)["error"]
+        assert error["code"] == "bad_arguments" and "Error(" not in error["message"], error
+        return error["message"]
+    assert "`payment` must be an object like {\"tap\"" in refused("cast", {"card": island, "payment": "tap my lands"})
+    assert "`tap` must be a list of handles" in refused("cast", {"card": island, "payment": {"tap": island}})
+    assert "`from` must be a place in a hidden zone, like {\"seat\": 0" in refused(
+        "act", {"because": "x", "mutations": [{"op": "move", "from": "library", "to": "hand"}]})
+    assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": {"op": "draw"}})
+    assert "`mutations` must be a list of mutations" in refused("act", {"because": "x", "mutations": ["draw a card"]})
+    assert "it needs `card`, which is missing" in refused("play_land", {})
+    assert "invalid literal" in refused("act", {"because": "x", "mutations": [{"op": "life", "seat": 0, "delta": "two"}]})
+    refused("cast", "my best spell")
+    assert len(table.events) == events
+    odd = [None, "x", 5, [1], {"x": 1}, [{"x": [1]}], {"seat": "Bob"}, True]
+    for tool in ("cast", "play_land", "act", "activate", "add_trigger", "declare_attackers", "declare_blockers", "combat_damage", "answer",
+                 "resolve", "keep", "say", "get_log", "set_response_policy", "skip_trigger", "finish_resolution", "pass_priority"):
+        for key in ("card", "payment", "mutations", "targets", "attacks", "blocks", "assignments", "then", "source", "script", "pending",
+                    "bottom", "to", "since", "until", "x", "enters"):
+            for value in odd:
+                result = table.act(0, tool, {"because": "x", "text": "x", key: value})
+                assert "error" in result or result.get("ok") or "events" in result
+    for value in odd:   # and inside a mutation
+        for op in ("move", "tap", "counters", "life", "create_token", "attach", "mana", "look", "damage", "commander_damage", "request_choice"):
+            for key in ("obj", "objs", "from", "to", "seat", "kind", "delta", "token", "host", "add", "amount", "commander", "seats", "count"):
+                if table.game.control.kind == "priority":
+                    table.act(table.game.control.seats[0], "act", {"because": "x", "mutations": [{"op": op, key: value}]})
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])

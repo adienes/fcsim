@@ -8,6 +8,7 @@ outcome, so replaying the log rebuilds the same game.
 from __future__ import annotations
 
 import copy
+import json
 import re
 from collections.abc import Callable
 
@@ -19,6 +20,24 @@ _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker"
                           "commander", "host", "bottom", "tap"})
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
+# The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
+# A payment written as "tap my lands" or a `from` written as "library" used to surface as a bare internal error.
+_MUTATIONS = (list, dict, 'a list of mutations, each an object like {"op": "tap", "objs": ["c1"]}')
+_HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
+_SHAPES = {
+    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}'),
+    "payment.tap": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "mutations": _MUTATIONS, "then": _MUTATIONS,
+    "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
+    "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
+    "assignments": (list, dict, 'a list like [{"source": "c1", "target": {"seat": 1}, "amount": 2}]'),
+    "targets": (list, dict, 'a list like [{"seat": 1}], [{"object": "c1"}] or [{"stack_item": "s1"}]'),
+    "target": (dict, None, 'an object: {"seat": 1} for a player or {"object": "c1"} for a permanent'),
+    "from": (dict, None, 'a place in a hidden zone, like {"seat": 0, "zone": "library", "position": "top", "count": 1}'),
+    "enters": (dict, None, 'an object like {"tapped": true, "counters": {"+1/+1": 1}}'),
+    "token": (dict, None, 'an object like {"name": "Soldier", "types": "Creature — Soldier", "power": "1", "toughness": "1"}'),
+    "seats": (list, int, "a list of seat numbers, like [0, 2]"), "viewers": (list, int, "a list of seat numbers, like [0, 2]"),
+}
 # Which kinds of control let a seat call which tools. Tools not listed need no pen.
 _ALLOWED = {
     "mulligan": ("setup",), "keep": ("setup",),
@@ -122,9 +141,12 @@ class Table:
             return self._execute(seat, tool, self._resolve(seat, args))
         except TableError as error:
             return error.to_dict()
-        except (KeyError, TypeError, ValueError, IndexError) as error:
-            return TableError("bad_arguments", f"Could not read the arguments to `{tool}`: {error!r}. "
-                                               "Check the tool description.").to_dict()
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
+            missing = isinstance(error, KeyError) and error.args and isinstance(error.args[0], str)
+            what = f"it needs `{error.args[0]}`, which is missing" if missing else \
+                "one of them is not the kind of value the tool takes" + (f" ({error})" if type(error) is ValueError else "")
+            return TableError("bad_arguments", f"The table could not read the arguments to `{tool}`: {what}. Nothing was done. "
+                                               "Check the tool description for the shape of each argument.").to_dict()
 
     def view(self, viewer: int | None) -> dict:
         result = view(self.game, viewer, self.handles[viewer], self.rev)
@@ -164,6 +186,10 @@ class Table:
     def _resolve(self, seat: int, value, key: str | None = None):
         """Replace the caller's handles with internal ids, refusing anything they cannot point at."""
         if isinstance(value, dict):
+            for name, given in value.items():
+                kind, each, words = _SHAPES.get(f"{key}.{name}") or _SHAPES.get(name) or (object, None, "")
+                if given is not None and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
+                    raise TableError("bad_arguments", f"`{name}` must be {words}. You gave {json.dumps(given, default=str)[:80]}. Nothing was done.")
             return {_RENAMED.get(k, k): self._resolve(seat, v, _RENAMED.get(k, k)) for k, v in value.items()}
         if isinstance(value, list):
             return [self._resolve(seat, v, key) for v in value]
