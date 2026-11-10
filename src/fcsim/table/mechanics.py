@@ -108,7 +108,7 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
     they were declared). An assignment from a creature with infect or toxic says so: `infect`, for damage
     that is poison counters on a player and -1/-1 counters on a creature, and `poison`, the counters a player gets. `unsure` is every reason the table has not to trust these sums: an effect on the
     ledger it cannot apply, and what a card in this combat or in play says of combat damage."""
-    turn, fighting = game.turn, _fighting(game)
+    turn, fighting = game.turn, fights(game)
     known = {obj_id: stats(game, game.objects[obj_id], lookup) for obj_id in _in_combat(fighting)}
     if None in known.values():
         return None
@@ -194,7 +194,7 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
             "basis": sorted({s["basis"] for s in known.values()}), "changed": changed, "unsure": unsure}
 
 
-def _fighting(game: Game) -> dict[int, dict]:
+def fights(game: Game) -> dict[int, dict]:
     """Each attacker still on the battlefield, with what it attacks and the blockers still facing it."""
     fighting: dict[int, dict] = {}
     for entry in game.turn.attackers:
@@ -214,7 +214,7 @@ def _in_combat(fighting: dict[int, dict]) -> list[int]:
 
 def unknown(game: Game, lookup: Callable[[str], dict | None] | None) -> list[Obj]:
     """The creatures in this combat whose numbers the table lacks."""
-    return [game.objects[i] for i in _in_combat(_fighting(game)) if stats(game, game.objects[i], lookup) is None]
+    return [game.objects[i] for i in _in_combat(fights(game)) if stats(game, game.objects[i], lookup) is None]
 
 
 def menace_problem(game: Game, blocks: list[dict], lookup) -> str | None:

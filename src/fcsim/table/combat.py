@@ -83,6 +83,10 @@ def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | No
     """One combat damage step: the damage as the table worked it out or as the player assigns it, what follows
     from the table's own numbers (lifelink, deaths), the player's follow-up, and the end of the step."""
     _expect(game, "combat_damage")
+    if "assignments" not in args and not args.get("as_proposed") and mechanics.fights(game):
+        # A call with neither was taken to deal no damage and to end the step, with attackers standing.
+        refuse(replaying, "no_damage", "Attackers stand, and this call does not say what damage is dealt. Send `as_proposed`: true to deal what the table worked "
+                                       "out, or `assignments`: who deals how much to whom (an empty list if no damage at all is dealt). Nothing was done.")
     told = ops.Told()
     proposal = _take_proposal(game, args, told, lookup) if args.get("as_proposed") else None
     game.turn.damage_steps += 1
@@ -117,7 +121,7 @@ def _take_proposal(game: Game, args: dict, told: ops.Told, lookup: Lookup | None
         raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
                          f"{', '.join(ops.public_name(o) for o in lacking)}. Give the assignments yourself." if lacking else
                          "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
-                         "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
+                         "give the assignments yourself; if not, call combat_damage with `assignments`: [] to end the step.")
     told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"])
                        + (f" (changed as it is dealt: {'; '.join(proposal['changed'])})" if proposal["changed"] else "") + ":")
     args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])

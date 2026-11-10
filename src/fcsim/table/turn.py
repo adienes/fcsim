@@ -261,7 +261,7 @@ def _queue_step_triggers(game: Game, step: str) -> None:
         if rules.scripts_resolve(game) and entry.get("script") and game.seats[entry["controller"]].status == "alive":
             _stack_script(game, entry, f"the {step} step began")
         elif game.seats[entry["controller"]].status == "alive":
-            game.wait_for_trigger(entry["controller"], entry.get("text", ""))
+            game.wait_for_trigger(entry["controller"], entry.get("text", ""), **({"about": dict(entry["bound"])} if entry.get("bound") else {}))
     for entry in game.ledger:
         if entry.get("kind") == "step_trigger" and entry.get("step") == step \
                 and entry.get("whose", "each") in ("each", game.turn.active):

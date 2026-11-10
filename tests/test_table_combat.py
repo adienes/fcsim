@@ -173,6 +173,17 @@ def test_what_the_table_cannot_apply_hands_the_damage_to_the_players_and_names_t
     assert [b["source"] for b in table.bearing("combat")] == ["Doran, the Siege Tower"] and "assigns combat damage equal to its toughness" in table.proposed_damage(0)["unsure"][0]
 
 
+def test_a_damage_step_with_attackers_standing_has_to_say_what_is_dealt():
+    """A call with neither `as_proposed` nor `assignments` was taken to deal nothing, and ended the step."""
+    table, runner = battle(["Grizzly Bears"], [])
+    attack(table, runner, "Grizzly Bears")
+    block(table, runner)
+    refused = runner.step(0, "combat_damage", {}, error="no_damage")
+    assert "`as_proposed`: true" in refused["error"]["message"] and "`assignments`" in refused["error"]["message"] and table.expected() == [(0, "combat_damage")]
+    runner.step(0, "combat_damage", {"assignments": []})                         # said in so many words, no damage is a legal step: a Fog
+    assert table.game.seats[1].life == 40 and table.game.turn.step == "combat_damage" and table.expected() == [(0, "priority")] and replays(table)
+
+
 def test_the_card_data_reads_what_a_permanent_says_of_combat():
     read = lambda text, name="": {k: v for k, v in combat_facts(text, name).items() if v and k != "host"} | {f"host {k}": v for k, v in combat_facts(text, name)["host"].items() if v}
     assert read("This creature can't block and can't be blocked.") == {"cant_block": True, "unblockable": True}

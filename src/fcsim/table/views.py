@@ -7,7 +7,7 @@ they can tell apart, so neither an id nor its absence says anything about hidden
 from __future__ import annotations
 
 from .mechanics import stamp
-from .model import Game, Obj, StackItem
+from .model import PUBLIC_ZONES, Game, Obj, StackItem
 
 
 class Handles:
@@ -52,6 +52,9 @@ def obj_view(game: Game, obj: Obj, viewer: int | None, handles: Handles) -> dict
                            ("attached_to", handles.of("c", attached.id) if attached else None)):
             if value:
                 view[key] = value
+    elif obj.zone in PUBLIC_ZONES or obj.face_known_to(viewer):
+        # Counters and notes are shown wherever a card has them: a suspended card's time counters were in no view at all.
+        view |= {key: value for key, value in (("counters", obj.counters), ("annotations", obj.annotations)) if value}
     return view
 
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from collections.abc import Callable, Iterator
 
 from . import combat, costs, ledger, mana, mechanics, mutations, ops, payment, rules, scripts, state_based, triggers, turn
@@ -43,7 +44,9 @@ _SHAPES = {
 _ALLOWED = {
     "mulligan": ("setup",), "keep": ("setup",),
     "pass_priority": ("priority",), "play_land": ("priority",), "cast": ("priority", "resolution"),
-    "activate": ("priority", "resolution", "held_step"), "act": ("priority", "held_step", "turn_action", "correction"),
+    # A seat that is being asked a question may `act` too, on what is its own (`ops.apply_batch`, `own_only`): the card it
+    # says it discards and the life it says it pays are its own to give, and whoever asked cannot name a card in a hand it cannot see.
+    "activate": ("priority", "resolution", "held_step"), "act": ("priority", "held_step", "turn_action", "correction", "request"),
     "add_trigger": ("priority", "triggers"), "skip_trigger": ("triggers",),
     "resolve": ("resolution",), "finish_resolution": ("resolution",),
     "answer": ("request",), "finish_step": ("held_step", "turn_action", "correction"),
@@ -53,6 +56,8 @@ _ALLOWED = {
 _ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log"})
+# What the host, the auditor and the judge do to a table, each through a method of its own: never a seat's to call.
+_HOSTS = frozenset({"release", "checkpoint", "mechanics", "computed", "queue_trigger", "open_correction", "rule", "answer_dispute", "hooks"})
 # What a seat may still do once its wake has ended: nothing here touches the game.
 _AFTER_WAKE = frozenset({"write_notes", "set_response_policy", "get_view", "get_log"})
 # Calls that change nothing an auditor could judge. Every other seat call marks the table as unaudited.
@@ -134,13 +139,10 @@ class Table:
         """One call from a seat. Returns a result, or {"error": {code, message}}; never raises for
         anything an agent can get wrong."""
         try:
-            if not 0 <= seat < len(self.game.seats):
-                raise TableError("bad_seat", "No such seat.")
+            self._may_call(self.game, seat, tool, pen=False)  # the pen is asked for on the copy the call is made on
             args = dict(args or {})
             if tool in _READ_ONLY:
                 return getattr(self, f"_{tool}")(seat, args)
-            if self.game.seats[seat].status != "alive":
-                raise TableError("not_playing", "You are out of this game.")
             self._followed: dict[str, str] = {}
             result = self._execute(seat, tool, self._resolve(seat, args))
             # A handle that had died was taken for the card it named: said, so that the caller uses the new one from here on.
@@ -153,6 +155,29 @@ class Table:
                 "one of them is not the kind of value the tool takes" + (f" ({error})" if type(error) is ValueError else "")
             return TableError("bad_arguments", f"The table could not read the arguments to `{tool}`: {what}. Nothing was done. "
                                                "Check the tool description for the shape of each argument.").to_dict()
+
+    def refusal(self, seat: int, tool: str) -> dict | None:
+        """Why `seat` may not call `tool` now, as the error such a call would get ({"code", "message"}), or None if it
+        may: there is such a seat, it is still in the game, the tool is one a seat has, and the pen is held for it. It
+        asks who may call what, and nothing about a call's arguments, which can still be refused. Nothing is changed."""
+        try:
+            self._may_call(self.game, seat, tool)
+        except TableError as error:
+            return error.to_dict()["error"]
+        return None
+
+    def _may_call(self, game: Game, seat: int, tool: str, *, pen: bool = True) -> None:
+        """Raise the refusal a call of `tool` by `seat` meets before its arguments are read; with `pen`, the pen's too."""
+        if not isinstance(seat, int) or isinstance(seat, bool) or not 0 <= seat < len(game.seats):
+            raise TableError("bad_seat", "No such seat.")
+        if tool in _READ_ONLY:
+            return
+        if game.seats[seat].status != "alive":
+            raise TableError("not_playing", "You are out of this game.")
+        if tool in _HOSTS or not hasattr(self, f"_do_{tool}"):
+            raise TableError("unknown_tool", f"There is no tool called {tool!r}.")
+        if pen:
+            self._pen(game, seat, tool)
 
     def view(self, viewer: int | None) -> dict:
         result = view(self.game, viewer, self.handles[viewer], self.rev)
@@ -252,17 +277,20 @@ class Table:
             raise TableError("unknown_tool", f"There is no tool called {tool!r}.")
 
         def run(game: Game):
-            if tool in _ALLOWED:
-                control = game.control
-                if seat not in control.seats or control.kind not in _ALLOWED[tool]:
-                    holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
-                    raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
-                                                     f"for {holders} ({control.waits_for}). {self._open_to(game, seat)}")
+            if seat is not None:
+                self._pen(game, seat, tool)
             if self.gated and seat is not None and tool not in _NOT_AUDITABLE:
                 game.audit_pending = True
             return handler(game, seat, args)
 
         return self._commit(seat, tool, args, run, recorded)
+
+    def _pen(self, game: Game, seat: int, tool: str) -> None:
+        control = game.control
+        if tool in _ALLOWED and (seat not in control.seats or control.kind not in _ALLOWED[tool]):
+            holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
+            raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
+                                             f"for {holders} ({control.waits_for}). {self._open_to(game, seat)}")
 
     @staticmethod
     def _open_to(game: Game, seat: int | None) -> str:
@@ -506,16 +534,12 @@ class Table:
 
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None
-        waiting = None
-        if game.control.kind == "triggers":
-            if args.get("pending") is None:  # nine calls were lost to leaving this out when only one trigger could be meant
-                mine = [t for t in game.pending_triggers if t["seat"] == seat]
-                match = [t for t in mine if source is not None and t.get("source") == source.id] or (mine if len(mine) == 1 else [])
-                if len(match) != 1:
-                    raise TableError("pending_required", "Say which waiting trigger this is with `pending`, "
-                                                         "or decline it with skip_trigger.")
-                args["pending"] = match[0]["id"]
-            waiting = next((t for t in game.pending_triggers if t["id"] == args["pending"]), None)
+        waiting, answering = None, game.control.kind == "triggers"
+        if answering:
+            if args.get("pending") is None:  # which waiting trigger is meant, written into the call: a replay does not work it out again
+                args["pending"] = self._meant(game, seat, source, str(args.get("text") or ""))
+            waiting = next((t for t in game.pending_triggers if t["id"] == args["pending"]), None) if args["pending"] is not False else None
+            answering = args["pending"] is not False  # False: none of them, and this trigger goes on the stack beside the ones still waiting
             if source is None and waiting and waiting.get("source") in game.objects:
                 source = game.objects[waiting["source"]]  # the table knows what triggered: no need to say it again
         text = str(args.get("text") or (waiting or {}).get("text", ""))
@@ -531,15 +555,18 @@ class Table:
                                             "resolve the trigger by hand, choosing its targets.")
             if (wrong := scripts.problem(script)) is not None:
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
+        bound = {"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})}
+        about = source or next((o for o in game.objects.values() if bound["self"] is not None and o.uid == bound["self"] and o.public), None)
         item = StackItem(id=game.new_id(), kind="triggered", controller=seat, source=source.id if source else None,
-                         source_name=ops.public_name(source) if source else "a triggered ability", text=text,
-                         targets=args.get("targets", []), script=script,
-                         bound={"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})},
+                         source_name=ops.public_name(about) if about else "a triggered ability", text=text,
+                         targets=args.get("targets", []), script=script, bound=bound,
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
-        if game.control.kind == "triggers":
+        if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
             turn.trigger_handled(game, args["pending"], one_of_them=True)
+        elif game.control.kind == "triggers":
+            game.turn.passed = []  # the waiting triggers are still this seat's to put on the stack or decline
         else:
             # Put on the stack by hand before the table asked: the matching queued trigger is this one.
             turn.collect_triggers(game)
@@ -551,6 +578,28 @@ class Table:
         return ops.Told(public=[f"{self._name(seat)} puts a trigger on the stack ({item.source_name}): {text}"
                                 f"{ops.targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."])
 
+    @staticmethod
+    def _meant(game: Game, seat: int, source: Obj | None, text: str) -> int | bool:
+        """Which of a seat's waiting triggers a call that names none is for: its id, or False where it is for none of
+        them. A call that says nothing means the one that waits: nine calls were lost to leaving `pending` out when only
+        one trigger could be meant. But a call was taken for the one waiting trigger whatever source and text it gave,
+        and used it up; one that names another permanent, or whose words are about something else, is a trigger of its
+        own and goes on the stack beside it. Where it could be more than one of them, the seat has to say."""
+        def words(said: str) -> set[str]:
+            return set(re.findall(r"[a-z]{4,}", said.split(" (because ")[0].casefold()))
+
+        def could_be(waiting: dict) -> bool:
+            if source is not None and waiting.get("source") is not None:
+                return waiting["source"] == source.id  # both name a permanent: the same one, or not
+            if source is not None and source.name.casefold() in str(waiting.get("text", "")).casefold():
+                return True  # a waiting trigger with no permanent of its own (the auditor's, a delayed one) that names this one
+            mine, theirs = words(text), words(str(waiting.get("text", "")))
+            return not text and source is None or (bool(mine & theirs) and 2 * len(mine & theirs) >= min(len(mine), len(theirs)))
+        found = [t for t in game.pending_triggers if t["seat"] == seat and could_be(t)]
+        if len(found) > 1:
+            raise TableError("pending_required", "Say which waiting trigger this is with `pending`, or decline it with skip_trigger.")
+        return found[0]["id"] if found else False
+
     def _do_skip_trigger(self, game: Game, seat: int, args: dict):
         trigger = turn.trigger_handled(game, args["pending"])
         return ops.Told(public=[f"{self._name(seat)} does not put a trigger on the stack: {trigger['text']} "
@@ -559,7 +608,7 @@ class Table:
     def _do_act(self, game: Game, seat: int, args: dict):
         if not args.get("because"):
             raise TableError("because_required", "`act` needs a `because`: the rule or effect you are carrying out.")
-        told = ops.apply_batch(game, self.dice, seat, args.get("mutations"), replaying=self._replaying)
+        told = ops.apply_batch(game, self.dice, seat, args.get("mutations"), replaying=self._replaying, own_only=game.control.kind == "request")
         told.public.insert(0, f"{self._name(seat)} acts: {args['because']}")
         if game.control.kind == "priority" and seat in game.control.seats:
             turn.acted(game)
