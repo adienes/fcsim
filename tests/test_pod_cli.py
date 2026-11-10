@@ -5,17 +5,21 @@ game that waits for the session limit, and the machine left to sleep unless its 
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
+import sys
+import time
 from pathlib import Path
 
-from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
+from test_hooks import anyone_could_act, at_the_command_line, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 from test_pod import OK, ScriptedSeat, combat_game, database, decks  # noqa: F401 - `database` and `combat_game` are fixtures
+
+from fcsim import cli
+from fcsim.cli import shared
+from fcsim.cli.play import rounds_begun
 
 
 def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(combat_game, monkeypatch, capsys, tmp_path):  # noqa: F811
-    import subprocess
-
-    from fcsim import cli
-
     commands = []
 
     def fake_run(command, stdout=None, **_):
@@ -25,9 +29,9 @@ def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(comba
             return subprocess.CompletedProcess(command, 0, stdout=capsys.readouterr().out, stderr="")
         stdout.write(f"turn 1 main1: ...\nEverything is in {combat_game[0]['directory']}\n")   # a child writes its progress to its own log
         return subprocess.CompletedProcess(command, 0)
-    monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    monkeypatch.setattr(cli.time, "sleep", lambda _: None)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    at_the_command_line(monkeypatch, "stay_awake", lambda: None)
     out = str(tmp_path / "games")
     assert cli.main(["pod", "a.txt", "b.txt", "--games", "3", "--parallel", "2", "--seed", "10", "--cycles", "8", "--effort", "medium", "--out", out]) == 0
     tails = sorted(command[3:] for command in commands if command[3] == "pod")
@@ -39,17 +43,16 @@ def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(comba
 
 
 def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(database, tmp_path, monkeypatch):  # noqa: F811
-    from fcsim import cli
     from fcsim.workshop.project import DeckProject
 
     source = tmp_path / "talrand.txt"
     source.write_text("99 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
     project = DeckProject.init(source, database, root=tmp_path / "decks", name="talrand")
     drawn, played = [], {}
-    monkeypatch.setattr(cli, "random_commanders", lambda count, seed=None, exclude=(): drawn.append(exclude) or [])
-    monkeypatch.setattr(cli, "play_pod", lambda decks, *a, **k: played.update(decks=decks) or {"directory": str(tmp_path), "stopped": "stubbed"})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: database)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
+    at_the_command_line(monkeypatch, "random_commanders", lambda count, seed=None, exclude=(): drawn.append(exclude) or [])
+    at_the_command_line(monkeypatch, "play_pod", lambda decks, *a, **k: played.update(decks=decks) or {"directory": str(tmp_path), "stopped": "stubbed"})
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: database)
+    at_the_command_line(monkeypatch, "stay_awake", lambda: None)
     (tmp_path / "report.md").write_text("stub", encoding="utf-8")
     other = decks(tmp_path)[1]
     cli.main(["pod", str(project.path), str(other), "--random-opponents", "2", "--seed", "3"])
@@ -57,19 +60,18 @@ def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(da
 
 
 def test_a_game_stopped_by_the_session_limit_can_wait_for_the_reset_and_take_itself_up_again(combat_game, monkeypatch, capsys, tmp_path):  # noqa: F811
-    from fcsim import cli
     directory = combat_game[0]["directory"]
-    begun = cli._rounds_begun(directory)
+    begun = rounds_begun(directory)
     calls, slept = [], []
     limit = "model error: Claude Code reported an error: You've hit your session limit · resets 3:30pm (America/New_York)"
 
     def fake_play(decks, *_, cycles, resume, rewind_to, **__):
         calls.append({"decks": list(decks), "cycles": cycles, "resume": resume, "rewind_to": rewind_to})
         return {"directory": directory, "stopped": limit if len(calls) == 1 else None, "seats": ["Talrand", "Pir", "Thrasios"]}
-    monkeypatch.setattr(cli, "play_pod", fake_play)
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
-    monkeypatch.setattr(cli.time, "sleep", slept.append)
+    at_the_command_line(monkeypatch, "play_pod", fake_play)
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: None)
+    at_the_command_line(monkeypatch, "stay_awake", lambda: None)
+    monkeypatch.setattr(time, "sleep", slept.append)
     assert cli.main(["pod", "a.txt", "b.txt", "c.txt", "--cycles", "10", "--wait-for-limit"]) == 0
     assert [c["resume"] for c in calls] == [None, directory] and calls[0]["cycles"] == 10 and calls[1]["cycles"] == 10 - (begun - 1)   # to the same round
     assert calls[1]["decks"] == ["Talrand", "Pir", "Thrasios"] and len(slept) == 1 and 120 <= slept[0] <= 24 * 3600 + 120
@@ -80,15 +82,14 @@ def test_a_game_stopped_by_the_session_limit_can_wait_for_the_reset_and_take_its
 
 def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_played_can_be_taught(database, tmp_path, monkeypatch, capsys):  # noqa: F811
     """The opponents' pilots met their decks as strangers every game, and a playtest is only as good as the table it is played at."""
-    from fcsim import cli
     monkeypatch.chdir(tmp_path)
     mine = decks(tmp_path)[0]
     fetched, played, taught = [], [], []
-    monkeypatch.setattr(cli, "random_commanders", lambda count, seed=None, exclude=(): [{"name": "Pir, Imaginative Rascal", "slug": "pir-imaginative-rascal"}])
-    monkeypatch.setattr(cli, "average_deck", lambda name, page_slug=None: fetched.append(name) or "99 Forest\n\n1 Pir, Imaginative Rascal\n")
-    monkeypatch.setattr(cli, "play_pod", lambda given, *a, **k: played.append(list(given)) or {"directory": str(tmp_path), "stopped": "stubbed", "seats": []})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: database)
-    monkeypatch.setattr(cli, "_stay_awake", lambda: None)
+    at_the_command_line(monkeypatch, "random_commanders", lambda count, seed=None, exclude=(): [{"name": "Pir, Imaginative Rascal", "slug": "pir-imaginative-rascal"}])
+    at_the_command_line(monkeypatch, "average_deck", lambda name, page_slug=None: fetched.append(name) or "99 Forest\n\n1 Pir, Imaginative Rascal\n")
+    at_the_command_line(monkeypatch, "play_pod", lambda given, *a, **k: played.append(list(given)) or {"directory": str(tmp_path), "stopped": "stubbed", "seats": []})
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: database)
+    at_the_command_line(monkeypatch, "stay_awake", lambda: None)
     (tmp_path / "report.md").write_text("stub", encoding="utf-8")
     for _ in range(2):
         cli.main(["pod", str(mine), "--random-opponents", "1", "--seed", "3"])
@@ -116,17 +117,16 @@ def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_pl
 
 
 def test_nothing_keeps_the_machine_awake_unless_its_owner_asks(monkeypatch, tmp_path, capsys):
-    from fcsim import cli
     spawned = []
-    monkeypatch.setattr(cli.subprocess, "Popen", lambda command, **_: spawned.append(command))
-    monkeypatch.setattr(cli.sys, "platform", "darwin")
-    monkeypatch.setattr(cli.shutil, "which", lambda name: f"/usr/bin/{name}")
-    monkeypatch.setattr(cli, "play_pod", lambda *a, **k: {"directory": str(tmp_path), "stopped": "stubbed"})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
+    monkeypatch.setattr(subprocess, "Popen", lambda command, **_: spawned.append(command))
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}")
+    at_the_command_line(monkeypatch, "play_pod", lambda *a, **k: {"directory": str(tmp_path), "stopped": "stubbed"})
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: None)
     monkeypatch.delenv("FCSIM_STAY_AWAKE", raising=False)
     (tmp_path / "report.md").write_text("stub", encoding="utf-8")
     cli.main(["pod", "a.txt", "b.txt"])
-    assert spawned == [] and "The machine may go to sleep while this runs" in capsys.readouterr().err and "--stay-awake" in cli.main.__globals__["_stay_awake"].__doc__
+    assert spawned == [] and "The machine may go to sleep while this runs" in capsys.readouterr().err and "--stay-awake" in shared.stay_awake.__doc__
     cli.main(["rubric", str(tmp_path)])                                # a command that asks no model says nothing about sleep
     assert "sleep" not in capsys.readouterr().err
     cli.main(["pod", "a.txt", "b.txt", "--stay-awake"])

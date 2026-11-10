@@ -32,11 +32,19 @@ def database(tmp_path_factory):
     return CardDatabase(path)
 
 
-def wherever_bound(monkeypatch, name: str, replacement) -> None:
+def at_the_command_line(monkeypatch, name: str, replacement) -> None:
+    """Stand a fake where the command line names something (the card data, a game to be played): in whichever module of
+    `fcsim.cli` a command's function finds it, and nowhere else in the library."""
+    wherever_bound(monkeypatch, name, replacement, within="fcsim.cli")
+
+
+def wherever_bound(monkeypatch, name: str, replacement, *, within: str = "fcsim") -> None:
     """Replace a function of the library by its name in every module of the library that has it: where it is defined
-    and wherever it was imported by name. A test that patched `fcsim.cli.make_runner` held the command line to one module."""
+    and wherever it was imported by name. A test that patched `fcsim.cli.make_runner` held the command line to one module.
+    `within` is the package whose modules are meant: "fcsim.cli" stands a fake where the command line names something
+    (the card data, a game) and leaves it as it is for everything else."""
     import sys
-    for module in [found for key, found in list(sys.modules.items()) if key.split(".")[0] == "fcsim" and found is not None and name in vars(found)]:
+    for module in [found for key, found in list(sys.modules.items()) if (key == within or key.startswith(within + ".")) and found is not None and name in vars(found)]:
         monkeypatch.setattr(module, name, replacement)
 
 

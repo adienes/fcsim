@@ -6,6 +6,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from test_hooks import at_the_command_line
 
 from fcsim.agents import BOOKKEEPING, Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, Role, Roles, RunnerError, cost_summary, make_runner
 from fcsim.agents.codex import strict_schema, strip_optional_nulls
@@ -154,15 +155,14 @@ def test_optional_schema_fields_round_trip_without_null_hooks():
 @pytest.mark.parametrize("command", ["goldfish", "pod"])
 @pytest.mark.parametrize("backend,auditor,cost", [("claude", None, 15), ("codex", None, None), ("claude", "codex", None)])
 def test_cli_selects_backends_and_shared_budget(monkeypatch, tmp_path, command, backend, auditor, cost):
-    from fcsim import cli
     (tmp_path / "report.md").write_text("Report")
     seen = []
     def play(*args, **kwargs):
         seen.extend([*args[1].seats, args[1].auditor] if command == "pod" else [args[1], args[2]])   # a pod is given its roles; a goldfish its pilot and its auditor
         return {"directory": str(tmp_path), "stopped": False}
-    monkeypatch.setattr(cli, "goldfish" if command == "goldfish" else "play_pod", play)
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
-    monkeypatch.setattr(cli, "RulesReference", lambda: None)
+    at_the_command_line(monkeypatch, "goldfish" if command == "goldfish" else "play_pod", play)
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: None)
+    at_the_command_line(monkeypatch, "RulesReference", lambda: None)
     argv = [command, "deck.txt"] + (["other.txt"] if command == "pod" else []) + ["--backend", backend]
     if auditor:
         argv += ["--audit-backend", auditor]
@@ -174,12 +174,11 @@ def test_cli_selects_backends_and_shared_budget(monkeypatch, tmp_path, command, 
 
 
 def test_the_cli_builds_the_roles_of_a_game_from_its_options(monkeypatch, tmp_path):
-    from fcsim import cli
     (tmp_path / "report.md").write_text("Report")
     seen = {}
-    monkeypatch.setattr(cli, "play_pod", lambda decks, roles, database, **kwargs: seen.update(roles=roles, **kwargs) or {"directory": str(tmp_path), "stopped": False})
-    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
-    monkeypatch.setattr(cli, "RulesReference", lambda: None)
+    at_the_command_line(monkeypatch, "play_pod", lambda decks, roles, database, **kwargs: seen.update(roles=roles, **kwargs) or {"directory": str(tmp_path), "stopped": False})
+    at_the_command_line(monkeypatch, "CardDatabase", lambda: None)
+    at_the_command_line(monkeypatch, "RulesReference", lambda: None)
     assert main(["pod", "a.txt", "b.txt", "--model", "big", "--effort", "high"]) == 0
     roles = seen["roles"]
     # Said nothing, a game runs as it always did: quick questions to the players' model at low effort, and nobody else stands apart.
@@ -197,7 +196,7 @@ def test_the_cli_builds_the_roles_of_a_game_from_its_options(monkeypatch, tmp_pa
     assert roles.seats[0].timeout == roles.bookkeeping[0].timeout == 1800 != roles.judge.timeout                               # whoever plays a wake has a turn's time
     # A goldfish reads the hook library and can wait for each audit, as a pod can.
     fished = {}
-    monkeypatch.setattr(cli, "goldfish", lambda *args, **kwargs: fished.update(kwargs) or {"directory": str(tmp_path), "stopped": False})
+    at_the_command_line(monkeypatch, "goldfish", lambda *args, **kwargs: fished.update(kwargs) or {"directory": str(tmp_path), "stopped": False})
     assert main(["goldfish", "deck.txt", "--no-background-audits"]) == 0
     assert str(fished["hook_library"]).endswith("hooks.json") and fished["background_audits"] is False
 
@@ -261,9 +260,9 @@ def test_an_error_is_labelled_by_where_it_came_from(capsys, tmp_path):
     from fcsim.rules import RulesError
     assert main(["rubric", str(tmp_path / "no-such-game")]) == 2
     assert json.loads(capsys.readouterr().err)["error"]["code"] == "rubric_error"          # once every error was a cards_error
-    assert cli._error_code(CardsError("x"), "pod") == "cards_error" and cli._error_code(RulesError("x"), "pod") == "rules_error"
-    assert cli._error_code(RunnerError("x"), "pod") == "model_error" and cli._error_code(OSError("x"), "pod") == "pod_error"
-    assert set(cli._COMMANDS) == set(cli._parser()._subparsers._group_actions[0].choices)   # every command has its parser and its function
+    assert cli.error_code(CardsError("x"), "pod") == "cards_error" and cli.error_code(RulesError("x"), "pod") == "rules_error"
+    assert cli.error_code(RunnerError("x"), "pod") == "model_error" and cli.error_code(OSError("x"), "pod") == "pod_error"
+    assert set(cli.COMMANDS) == set(cli.parser()._subparsers._group_actions[0].choices)   # every command has its parser and its function
 
 
 def test_the_roles_of_a_game_are_one_table_and_a_role_left_out_is_played_by_the_one_it_stands_in_for():

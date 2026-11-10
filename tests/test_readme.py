@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.cli import _COMMANDS, _parser
+from fcsim.cli import COMMANDS, parser
 from fcsim.pilot import load_scenarios
 
 _WORDS = dict(enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()))
@@ -19,13 +19,13 @@ LINES = [line.split("#")[0].strip() for line in README.splitlines() if line.star
 @pytest.mark.parametrize("line", LINES)
 def test_every_fcsim_command_line_in_the_readme_parses(line):
     words = [re.sub(r"<[^>]+>", "x", word) for word in shlex.split(line)[3:]]
-    args = _parser().parse_args(words)     # an option or a command that is not there exits here
-    assert args.command in _COMMANDS
+    args = parser().parse_args(words)     # an option or a command that is not there exits here
+    assert args.command in COMMANDS
 
 
 def test_the_readme_names_every_command_and_counts_the_pilot_suite_as_it_is():
     assert len(LINES) >= 20
-    for command in _COMMANDS:
+    for command in COMMANDS:
         assert f"fcsim {command}" in README, command
     scenarios = load_scenarios()
     said = re.search(r"(\d+) scenarios in (\w+) tiers: ([^;]+);", README)
