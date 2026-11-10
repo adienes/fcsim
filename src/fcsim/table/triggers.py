@@ -16,8 +16,21 @@ controller declines a trigger that does not apply; a missing one is what the aud
 
 from __future__ import annotations
 
+from typing import TypedDict
+
 from . import rules
 from .model import Game
+
+# One thing the table saw happen, built only by `fact` below. Every fact has the first eight keys; the rest depend on the event.
+Fact = TypedDict("Fact", {
+    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped
+    "id": int | None, "old_id": int | None, "name": str, "type_line": str, "controller": int | None, "was_controller": int | None, "token": bool,
+    "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"
+    "amount": int, "combat": bool, "to_player": int | None, "target_id": int | None,   # damage
+    "delta": int, "kind": str,                     # life and counters; the kind of counter
+    "nth": int,                                    # cast: which spell of its caster's turn
+    "attachments": list[int],                      # what was attached to the object
+}, total=False)
 
 ALIASES: dict[str, dict] = {
     "cast": {"event": "cast"},
@@ -127,7 +140,7 @@ def because(game: Game, fact: dict) -> str:
     return f"{name} " + {"cast": "was cast", "attacks": "attacked", "blocks": "blocked", "tapped": "became tapped", "untapped": "untapped"}.get(fact["event"], fact["event"])
 
 
-def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None, **more) -> dict:
+def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None, **more) -> Fact:
     """One thing the table saw happen. Every fact has the same core, so a pattern never meets a missing key; `more` adds
     to it or replaces part of it (a move knows the id the object had, and who controlled it).
 

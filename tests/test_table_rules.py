@@ -67,6 +67,25 @@ def test_a_journal_is_read_one_standing_event_at_a_time_with_the_table_before_an
     assert not rebuilt._replaying and all(life != 29 for _, life in befores)
 
 
+def test_the_pen_and_what_waits_on_it_are_built_by_constructors_and_stay_plain_dicts_on_disk():
+    import pytest
+
+    from fcsim.table.model import Control, resume
+    assert Control.turn_action([1], "declare_blockers", waiting=[2]) == Control("turn_action", [1], {"action": "declare_blockers", "waiting": [2]})
+    assert Control.turn_action([0], "discard").detail == {"action": "discard"} and Control.priority(2).waits_for == "priority"
+    assert Control.audit(resume("give", 1)).detail == {"resume": {"do": "give", "seat": 1}}
+    held = Control.held_step(0, "draw", "an effect replaces it")
+    assert resume("restore", held=held) == {"do": "restore", "kind": "held_step", "seats": [0], "detail": {"step": "draw", "because": "an effect replaces it"}}
+    for wrong in (("give",), ("advance", 1), ("restore",), ("sideways",)):
+        with pytest.raises(ValueError):
+            resume(*wrong)
+    table, _ = at_main()
+    waiting = table.game.wait_for_trigger(1, "At the beginning of your upkeep, draw a card.")
+    assert waiting == {"id": waiting["id"], "seat": 1, "source": None, "text": "At the beginning of your upkeep, draw a card."}
+    asked = table.game.ask(0, [1, 2], "Pay {1}?", ["yes", "no"])
+    assert asked["return_to"] == {"kind": "priority", "seats": [0], "detail": {}} and asked["waiting"] == [1, 2] and asked["status"] == "pending"
+
+
 def test_one_table_of_mutations_checks_arguments_suggests_names_and_writes_the_manual():
     from fcsim.table import ops
     table, _ = at_main()

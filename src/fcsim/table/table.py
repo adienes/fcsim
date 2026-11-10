@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable, Iterator
 
 from . import ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
-from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
+from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, resume
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
@@ -125,7 +125,7 @@ class Table:
     def expected(self) -> list[tuple[int, str]]:
         """The seats the table is waiting for, and the kind of wake each needs."""
         control = self.game.control
-        kind = control.detail.get("action", control.kind)
+        kind = control.waits_for
         return [(seat, "mulligan" if kind == "setup" else kind) for seat in control.seats]
 
     # ---- seat calls --------------------------------------------------------------------------
@@ -245,7 +245,7 @@ class Table:
                 if seat not in control.seats or control.kind not in _ALLOWED[tool]:
                     holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
                     raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
-                                                     f"for {holders} ({control.detail.get('action', control.kind)}). {self._open_to(game, seat)}")
+                                                     f"for {holders} ({control.waits_for}). {self._open_to(game, seat)}")
             if self.gated and seat is not None and tool not in _NOT_AUDITABLE:
                 game.audit_pending = True
             return handler(game, seat, args)
@@ -255,7 +255,7 @@ class Table:
     @staticmethod
     def _open_to(game: Game, seat: int | None) -> str:
         """What a seat refused the pen can do now: met 46 times in twelve games by players who then tried something else."""
-        control, action = game.control, game.control.detail.get("action")
+        control, action = game.control, game.control.action
         if seat not in control.seats:
             return "There is nothing for you to do until you are woken again: stop here. (You may still `say` something or write your notes.)"
         fits = [t for t, kinds in _ALLOWED.items() if control.kind in kinds and (t == action or t not in _ACTIONS)
@@ -301,7 +301,7 @@ class Table:
             self.on_event(event)
         control = game.control
         result = {"ok": True, "rev": self.rev, "log": told.public,
-                  "pen": {"kind": control.detail.get("action", control.kind), "seats": control.seats}}
+                  "pen": {"kind": control.waits_for, "seats": control.seats}}
         if seat is not None:
             shown = [game.objects[i] for i in told.show if i in game.objects and game.objects[i].face_known_to(seat)]
             for key, value in (("private", told.private.get(seat)), ("values", told.values), ("lints", lints),
@@ -612,16 +612,16 @@ class Table:
         return ops.Told(public=[f"{self._name(seat)} answers {request['prompt']!r}: {args.get('answer')!r}"])
 
     def _do_finish_step(self, game: Game, seat: int, args: dict):
-        what = game.control.detail.get("step") or game.control.detail.get("action")
+        what = game.control.detail.get("step") or game.control.action
         if game.control.kind == "correction":
             turn.correction_done(game)
             return ops.Told(public=[f"{self._name(seat)} has finished correcting the table."])
         if game.control.kind == "held_step":
             turn.held_step_done(game)
-        elif game.control.detail.get("action") == "discard":
+        elif game.control.action == "discard":
             turn.turn_action_done(game)
         else:
-            raise TableError("not_finishable", f"Use `{game.control.detail.get('action')}` to complete this step.")
+            raise TableError("not_finishable", f"Use `{game.control.action}` to complete this step.")
         told = ops.Told(public=[f"{self._name(seat)} has finished the {what} step."])
         over = len(game.seats[seat].hand) - 7
         return told, ([f"{self._name(seat)} ends the turn with {over + 7} cards in hand."] if what == "discard" and over > 0 else [])
@@ -816,7 +816,7 @@ class Table:
         """This combat damage step as the table works it out, in `viewer`'s handles, with a line of
         text for each thing that would happen. None when it cannot, or no damage step is waiting."""
         game = self.game
-        if game.control.detail.get("action") != "combat_damage":
+        if game.control.action != "combat_damage":
             return None
         proposal = mechanics.propose_damage(game, self.card_lookup)
         if proposal is None:
@@ -833,8 +833,8 @@ class Table:
                 "needs_your_choice": [handles.of("c", i) for i in proposal["needs_choice"]]}
 
     def _expect_action(self, game: Game, action: str) -> None:
-        if game.control.detail.get("action") != action:
-            raise TableError("wrong_action", f"The table is waiting for `{game.control.detail.get('action')}`.")
+        if game.control.action != action:
+            raise TableError("wrong_action", f"The table is waiting for `{game.control.action}`.")
 
     def _do_concede(self, game: Game, seat: int, args: dict):
         mutations.eliminate(game, seat, "conceded")
@@ -905,12 +905,11 @@ class Table:
     def _do_checkpoint(self, game: Game, seat: None, args: dict):
         control = game.control
         if control.kind == "priority":
-            game.control = Control("audit", [], {"resume": {"do": "give", "seat": control.seats[0]}})
+            game.control = Control.audit(resume("give", control.seats[0]))
         elif rules.table_applies_losses(game) and control.kind in ("triggers", "turn_action", "held_step", "resolution", "request"):
             # A loss can be pending while somebody else holds the pen for something other than priority. Whoever held it
             # holds it again on release, unless they were the one to go.
-            game.control = Control("audit", [], {"resume": {"do": "restore", "kind": control.kind, "seats": list(control.seats),
-                                                            "detail": dict(control.detail)}})
+            game.control = Control.audit(resume("restore", held=control))
         else:
             raise TableError("not_now", "A checkpoint is called while a player holds the pen.")
         return ops.Told()
@@ -962,8 +961,7 @@ class Table:
         return self._execute(None, "queue_trigger", {"seat": seat, "text": text})
 
     def _do_queue_trigger(self, game: Game, seat: None, args: dict):
-        game.pending_triggers.append({"id": game.new_id(), "seat": ops._seat(game, args["seat"]), "text": str(args["text"]),
-                                      "source": None})
+        game.wait_for_trigger(ops._seat(game, args["seat"]), str(args["text"]))
         return ops.Told(public=[f"A trigger is waiting for {self._name(args['seat'])}: {args['text']}"])
 
     def open_correction(self, seat: int, finding: str) -> dict:

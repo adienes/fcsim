@@ -7,7 +7,7 @@ trigger), a hook in the ledger says so and the step is handed to a seat instead.
 from __future__ import annotations
 
 from . import ledger, mana, mutations, rules, triggers
-from .model import STEPS, Control, Dice, Game, StackItem, TableError
+from .model import STEPS, Control, Dice, Game, Request, Resume, StackItem, TableError, resume
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
 _HOLDABLE = frozenset({"untap", "draw", "cleanup"})
@@ -82,13 +82,13 @@ def _held(game: Game, step: str) -> str | None:
     return f"{why}, which the table cannot apply: carry out the {step} step yourself" if why else None
 
 
-def _gate(game: Game, resume: dict) -> bool:
+def _gate(game: Game, how: Resume) -> bool:
     """The audit checkpoint. If anything auditable has happened since the last one, stop here,
     before the next seat receives priority and before any mechanical step runs, and remember
     what to do when the driver releases the table. The driver decides what to audit and when."""
     if not game.audit_pending or game.gated == "turn":  # "turn": the only checkpoint is the one between turns
         return False
-    game.control = Control("audit", [], {"resume": resume})
+    game.control = Control.audit(how)
     return True
 
 
@@ -96,11 +96,11 @@ def open_correction(game: Game, seat: int, finding: str) -> None:
     """At a checkpoint, hand the pen to the seat an auditor finding is about, to put it right."""
     if game.control.kind != "audit":
         raise TableError("not_waiting", "Corrections are made at an audit checkpoint.")
-    game.control = Control("correction", [seat], {"finding": finding, "resume": game.control.detail["resume"]})
+    game.control = Control.correction(seat, finding, game.control.detail["resume"])
 
 
 def correction_done(game: Game) -> None:
-    game.control = Control("audit", [], {"resume": game.control.detail["resume"]})
+    game.control = Control.audit(game.control.detail["resume"])
 
 
 def contest(game: Game, seat: int, objection: str) -> None:
@@ -108,7 +108,7 @@ def contest(game: Game, seat: int, objection: str) -> None:
     detail = game.control.detail
     if detail.get("final"):
         raise TableError("ruling_final", "The judge has already ruled on this, and the ruling is final. Make the correction and call finish_step.")
-    game.control = Control("dispute", [], {"seat": seat, "finding": detail["finding"], "objection": objection, "resume": detail["resume"]})
+    game.control = Control.dispute(seat, detail["finding"], objection, detail["resume"])
 
 
 def ruled(game: Game, decision: str, fix: str) -> None:
@@ -118,48 +118,48 @@ def ruled(game: Game, decision: str, fix: str) -> None:
         raise TableError("not_waiting", "No contested finding is waiting for a ruling.")
     detail = game.control.detail
     if decision == "overrule":
-        game.control = Control("audit", [], {"resume": detail["resume"]})
+        game.control = Control.audit(detail["resume"])
     else:
         finding = fix if decision == "amend" and fix else detail["finding"] + (f" | The judge's instructions: {fix}" if fix else "")
-        game.control = Control("correction", [detail["seat"]], {"finding": finding, "resume": detail["resume"], "final": True})
+        game.control = Control.correction(detail["seat"], finding, detail["resume"], final=True)
 
 
 def release(game: Game) -> None:
     if game.control.kind != "audit":
         raise TableError("not_waiting", "The table is not waiting at an audit checkpoint.")
-    resume, game.audit_pending = game.control.detail["resume"], False
+    how, game.audit_pending = game.control.detail["resume"], False
     if rules.table_applies_losses(game):
         _losses(game)  # what led to them has now been checked: see `_losses`
         if game.control.kind == "over":
             return
-    if resume["do"] == "restore":
-        game.control = Control(resume["kind"], list(resume["seats"]), dict(resume["detail"]))  # whoever held the pen holds it again
-    elif resume["do"] == "next_turn":
+    if how["do"] == "restore":
+        game.control = Control(how["kind"], list(how["seats"]), dict(how["detail"]))  # whoever held the pen holds it again
+    elif how["do"] == "next_turn":
         _next_turn(game)
-    elif resume["do"] == "advance":
+    elif how["do"] == "advance":
         advance(game)
-    elif resume["do"] == "give" and not game.pending_triggers:
-        _give_priority(game, resume["seat"])
+    elif how["do"] == "give" and not game.pending_triggers:
+        _give_priority(game, how["seat"])
     else:
-        grant_priority(game, resume["seat"])
+        grant_priority(game, how["seat"])
 
 
 def advance(game: Game) -> None:
     """Run mechanical steps until some seat has to act."""
     while game.control.kind != "over":
-        if _gate(game, {"do": "advance"}):
+        if _gate(game, resume("advance")):
             return
         turn = game.turn
         if not turn.remaining:
             if game.gated:  # always stop between turns: hooks from this turn must exist before the next untap and upkeep
-                game.control = Control("audit", [], {"resume": {"do": "next_turn"}})
+                game.control = Control.audit(resume("next_turn"))
                 return
             return _next_turn(game)
         step = turn.step = turn.remaining.pop(0)
         turn.passed = []
         mana.empty_pools(game, entering=step)
         if step in _HOLDABLE and (why := _held(game, step)) is not None:
-            game.control = Control("held_step", [turn.active], {"step": step, "because": why})
+            game.control = Control.held_step(turn.active, step, why)
             return
         if _perform(game, step):
             return
@@ -202,18 +202,17 @@ def _perform(game: Game, step: str) -> bool:
         if _yielding(game, active):   # passing through combat means attacking with nothing
             turn.remaining[:] = [s for s in turn.remaining if s not in ("declare_blockers", "combat_damage")]
         else:
-            game.control = Control("turn_action", [active], {"action": "declare_attackers"})
+            game.control = Control.turn_action([active], "declare_attackers")
             return True
     elif step == "declare_blockers":
         defenders = [s for s in game.turn_order_from(active)
                      if any(a["target"].get("seat") == s or controller_of(game, a["target"]) == s
                             for a in turn.attackers)]
         if defenders:
-            game.control = Control("turn_action", defenders[:1], {"action": "declare_blockers",
-                                                                  "waiting": defenders[1:]})
+            game.control = Control.turn_action(defenders[:1], "declare_blockers", waiting=defenders[1:])
             return True
     elif step == "combat_damage":
-        game.control = Control("turn_action", [active], {"action": "combat_damage"})
+        game.control = Control.turn_action([active], "combat_damage")
         return True
     elif step == "cleanup":
         return _cleanup(game)
@@ -235,7 +234,7 @@ def _cleanup(game: Game) -> bool:
         obj.annotations = [a for a in obj.annotations if a.get("expires") != "eot"]
     game.ledger[:] = [e for e in game.ledger if e.get("expires") != "eot"]
     if len(game.seats[game.turn.active].hand) > 7 and game.control.detail.get("action") != "discard":
-        game.control = Control("turn_action", [game.turn.active], {"action": "discard"})
+        game.control = Control.turn_action([game.turn.active], "discard")
         return True
     return False
 
@@ -254,22 +253,21 @@ def _queue_step_triggers(game: Game, step: str) -> None:
             _stack_script(game, {"controller": active.index, "source": None, "text": text, "script": [{"op": "rad"}]},
                           "their first main phase began")
         else:
-            game.pending_triggers.append({"id": game.new_id(), "seat": active.index, "source": None, "text": text})
+            game.wait_for_trigger(active.index, text)
     due = [e for e in game.ledger if e.get("kind") == "delayed" and e.get("step") == step and e.get("whose", "any") in ("any", game.turn.active)]
     for entry in due:  # once: a delayed trigger is used up by the step it waited for
         game.ledger.remove(entry)
         if rules.scripts_resolve(game) and entry.get("script") and game.seats[entry["controller"]].status == "alive":
             _stack_script(game, entry, f"the {step} step began")
         elif game.seats[entry["controller"]].status == "alive":
-            game.pending_triggers.append({"id": game.new_id(), "seat": entry["controller"], "text": entry.get("text", ""), "source": None})
+            game.wait_for_trigger(entry["controller"], entry.get("text", ""))
     for entry in game.ledger:
         if entry.get("kind") == "step_trigger" and entry.get("step") == step \
                 and entry.get("whose", "each") in ("each", game.turn.active):
             if rules.scripts_resolve(game) and entry.get("scripted") and entry.get("script"):
                 _stack_script(game, entry, f"the {step} step began")
                 continue
-            game.pending_triggers.append({"id": game.new_id(), "seat": entry["controller"],
-                                          "text": entry.get("text", ""), "source": entry.get("source")})
+            game.wait_for_trigger(entry["controller"], entry.get("text", ""), entry.get("source"))
 
 
 def collect_triggers(game: Game) -> None:
@@ -321,11 +319,10 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
                         _describe(grouped[id(hook)], hook)
                     continue
                 fired.add(id(hook))
-            waiting = {"id": game.new_id(), "seat": hook["controller"], "source": hook.get("source"), "count": 1, "causes": [cause],
-                       "about": about(game, fact)}  # for a script its controller may give: "that player mills that many"
+            waiting = game.wait_for_trigger(hook["controller"], "", hook.get("source"), count=1, causes=[cause],
+                                            about=about(game, fact))  # for a script its controller may give: "that player mills that many"
             _describe(waiting, hook)
             grouped[id(hook)] = waiting
-            game.pending_triggers.append(waiting)
 
 
 def _losses(game: Game) -> None:
@@ -419,7 +416,7 @@ def _describe(waiting: dict, hook: dict) -> None:
 def grant_priority(game: Game, seat: int) -> None:
     """The priority checkpoint: waiting triggers go on the stack, in APNAP order, before anyone
     receives priority. (The audit of what just happened gates this too, once there is an auditor.)"""
-    if game.control.kind == "over" or _gate(game, {"do": "grant", "seat": seat}):
+    if game.control.kind == "over" or _gate(game, resume("grant", seat)):
         return
     _state_based_actions(game)
     if game.control.kind == "over":
@@ -427,7 +424,7 @@ def grant_priority(game: Game, seat: int) -> None:
     owed = {t["seat"] for t in game.pending_triggers}
     for candidate in game.turn_order_from(game.turn.active):
         if candidate in owed:
-            game.control = Control("triggers", [candidate], {"then": seat})
+            game.control = Control.triggers(candidate, then=seat)
             return
     game.pending_triggers.clear()  # any left belong to players who have gone
     _give_priority(game, game.turn_order_from(seat)[0])  # the seat itself, or the next living one in turn order
@@ -445,7 +442,7 @@ def _yielding(game: Game, seat: int) -> bool:
 
 
 def _give_priority(game: Game, seat: int) -> None:
-    if _gate(game, {"do": "give", "seat": seat}):
+    if _gate(game, resume("give", seat)):
         return
     _state_based_actions(game)
     if game.control.kind == "over":
@@ -454,7 +451,7 @@ def _give_priority(game: Game, seat: int) -> None:
         return grant_priority(game, seat)
     if rules.table_applies_losses(game) and (game.seats[seat].status != "alive" or _has_lost(game, seat)):
         return pass_priority(game, seat)  # nobody who has left, or who has lost and waits only for the audit, gets priority
-    game.control = Control("priority", [seat])
+    game.control = Control.priority(seat)
     if _yielding(game, seat):
         pass_priority(game, seat)
 
@@ -525,7 +522,7 @@ def _begin_resolution(game: Game) -> None:
                                   "so it is theirs to resolve by hand.")
         item.script = None
     game.resolution = {"item": item, "batches": 0, "status": "open"}
-    game.control = Control("resolution", [item.controller])
+    game.control = Control.resolution(item.controller)
 
 
 def _stays_face_down(game: Game, item: StackItem, to: str) -> bool:
@@ -544,18 +541,14 @@ def finish_resolution(game: Game, card_to: str = "graveyard", enters: dict | Non
     grant_priority(game, game.turn.active)
 
 
-def request_choice(game: Game, requester: int, seats: list[int], prompt: str, options: list | None) -> dict:
+def request_choice(game: Game, requester: int, seats: list[int], prompt: str, options: list | None) -> Request:
     order = [s for s in game.turn_order_from(game.turn.active) if s in seats]
     if not order:
         raise TableError("bad_request", "Name at least one living seat to ask.")
-    request = {"id": game.new_id(), "from": requester, "prompt": prompt, "options": options,
-               "waiting": order, "answers": {}, "status": "pending",
-               "return_to": {"kind": game.control.kind, "seats": list(game.control.seats),
-                             "detail": dict(game.control.detail)}}
-    game.requests.append(request)
+    request = game.ask(requester, order, prompt, options)
     if game.resolution:
         game.resolution["status"] = "suspended"
-    game.control = Control("request", [order[0]], {"request": request["id"]})
+    game.control = Control.request(order[0], request["id"])
     return request
 
 
@@ -569,7 +562,7 @@ def answer(game: Game, seat: int, request_id: int, value) -> None:
     request["waiting"].pop(0)
     request["waiting"][:] = [s for s in request["waiting"] if game.seats[s].status == "alive"]
     if request["waiting"]:
-        game.control = Control("request", [request["waiting"][0]], {"request": request_id})
+        game.control = Control.request(request["waiting"][0], request_id)
         return
     if game.resolution:
         game.resolution["status"] = "open"
@@ -589,10 +582,9 @@ def turn_action_done(game: Game) -> None:
     detail, turn = game.control.detail, game.turn
     action = detail["action"]
     if action == "declare_blockers" and detail.get("waiting"):
-        game.control = Control("turn_action", detail["waiting"][:1],
-                               {"action": "declare_blockers", "waiting": detail["waiting"][1:]})
+        game.control = Control.turn_action(detail["waiting"][:1], "declare_blockers", waiting=detail["waiting"][1:])
     elif action == "discard":
-        game.control = Control("turn_action", [], {"action": "discard"})  # marks the discard as done
+        game.control = Control.turn_action([], "discard")  # marks the discard as done
         if not _cleanup(game):
             advance(game)
     else:

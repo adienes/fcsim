@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import asdict, dataclass, field
+from typing import TypedDict
 
 STEPS = ("untap", "upkeep", "draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
          "combat_damage", "end_combat", "main2", "end", "cleanup")
@@ -178,12 +179,106 @@ class Turn:
     casts: dict = field(default_factory=dict)  # spells cast this turn, by seat: "your second spell each turn"
 
 
+class Resume(TypedDict, total=False):
+    """What the table does when an audit checkpoint is released."""
+    do: str                    # one of RESUMES
+    seat: int                  # give, grant: who was about to get priority
+    kind: str                  # restore: the pen as it was held when the checkpoint was called
+    seats: list[int]
+    detail: dict
+
+
+RESUMES = ("next_turn", "advance", "give", "grant", "restore")
+
+
+def resume(do: str, seat: int | None = None, held: Control | None = None) -> Resume:
+    """`give` hands `seat` priority; `grant` first puts waiting triggers on the stack; `advance` runs the turn on;
+    `next_turn` begins the next one; `restore` gives the pen back as `held` had it."""
+    if do not in RESUMES or (seat is None) != (do not in ("give", "grant")) or (held is None) != (do != "restore"):
+        raise ValueError(f"not a way to resume: {do!r}, {seat!r}, {held!r}")
+    return {"do": do, **({"seat": seat} if seat is not None else {}),
+            **({"kind": held.kind, "seats": list(held.seats), "detail": dict(held.detail)} if held is not None else {})}
+
+
+class Waiting(TypedDict, total=False):
+    """A trigger waiting for its controller to put it on the stack or decline it."""
+    id: int
+    seat: int
+    source: int | None         # the permanent whose ability it is, if one
+    text: str
+    count: int                 # how many times it triggered together
+    causes: list[str]
+    about: dict                # what a script's "it", "that_player" and "that_many" would stand for
+
+
+Request = TypedDict("Request", {
+    "id": int, "from": int, "prompt": str, "options": list | None,
+    "waiting": list[int],      # the seats still to answer, in turn order
+    "answers": dict,           # by seat number, as a string
+    "status": str,             # pending or answered
+    "return_to": dict,         # the pen as it was held when the question was asked: Control's fields
+}, total=False)
+Request.__doc__ = "A question an effect has some players answer, and the pen to give back when they have."
+
+
 @dataclass
 class Control:
-    """Who holds the pen, and why. Exactly the seats listed may change the table."""
-    kind: str                  # setup, priority, resolution, triggers, request, turn_action, held_step, over
+    """Who holds the pen, and why. Exactly the seats listed may change the table.
+
+    `detail` says what the pen is held for, and what it holds depends on the kind. It is built only by the
+    constructors below, one for each kind, so that a kind's detail is spelled in one place; on disk and in views
+    it is the plain dict it always was."""
+    kind: str                  # setup, priority, resolution, triggers, request, turn_action, held_step, audit, correction, dispute, over
     seats: list[int] = field(default_factory=list)
     detail: dict = field(default_factory=dict)
+
+    @property
+    def action(self) -> str | None:
+        """The turn-based action the pen is held for: declare_attackers, declare_blockers, combat_damage or discard."""
+        return self.detail.get("action")
+
+    @property
+    def waits_for(self) -> str:
+        """What the holder is to do, in the word a wake is opened with: the action for a turn action, else the kind."""
+        return self.detail.get("action", self.kind)
+
+    @classmethod
+    def priority(cls, seat: int) -> Control:
+        return cls("priority", [seat])
+
+    @classmethod
+    def resolution(cls, seat: int) -> Control:
+        return cls("resolution", [seat])
+
+    @classmethod
+    def triggers(cls, seat: int, then: int) -> Control:
+        """`seat` has triggers to put on the stack; `then` is who gets priority once everyone has."""
+        return cls("triggers", [seat], {"then": then})
+
+    @classmethod
+    def turn_action(cls, seats: list[int], action: str, waiting: list[int] | None = None) -> Control:
+        """`waiting` is the defenders still to declare blockers after this one."""
+        return cls("turn_action", list(seats), {"action": action, **({"waiting": waiting} if waiting is not None else {})})
+
+    @classmethod
+    def held_step(cls, seat: int, step: str, because: str) -> Control:
+        return cls("held_step", [seat], {"step": step, "because": because})
+
+    @classmethod
+    def request(cls, seat: int, request_id: int) -> Control:
+        return cls("request", [seat], {"request": request_id})
+
+    @classmethod
+    def audit(cls, how: Resume) -> Control:
+        return cls("audit", [], {"resume": how})
+
+    @classmethod
+    def correction(cls, seat: int, finding: str, how: Resume, *, final: bool = False) -> Control:
+        return cls("correction", [seat], {"finding": finding, "resume": how, **({"final": True} if final else {})})
+
+    @classmethod
+    def dispute(cls, seat: int, finding: str, objection: str, how: Resume) -> Control:
+        return cls("dispute", [], {"seat": seat, "finding": finding, "objection": objection, "resume": how})
 
 
 @dataclass
@@ -195,8 +290,8 @@ class Game:
     turn: Turn = field(default_factory=Turn)
     control: Control = field(default_factory=lambda: Control("setup"))
     resolution: dict | None = None      # the item resolving, its progress, and whether it is suspended
-    requests: list[dict] = field(default_factory=list)
-    pending_triggers: list[dict] = field(default_factory=list)
+    requests: list[Request] = field(default_factory=list)
+    pending_triggers: list[Waiting] = field(default_factory=list)
     ledger: list[dict] = field(default_factory=list)
     rulings: list[dict] = field(default_factory=list)
     designations: dict[str, int | str | None] = field(default_factory=dict)
@@ -213,6 +308,20 @@ class Game:
     def new_id(self) -> int:
         self.next_id += 1
         return self.next_id - 1
+
+    def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
+        """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""
+        waiting: Waiting = {"id": self.new_id(), "seat": seat, "source": source, "text": text, **more}
+        self.pending_triggers.append(waiting)
+        return waiting
+
+    def ask(self, requester: int, seats: list[int], prompt: str, options: list | None) -> Request:
+        """Record a question for `seats` to answer in that order, remembering whose pen it interrupts."""
+        request: Request = {"id": self.new_id(), "from": requester, "prompt": prompt, "options": options, "waiting": list(seats), "answers": {},
+                            "status": "pending", "return_to": {"kind": self.control.kind, "seats": list(self.control.seats),
+                                                               "detail": dict(self.control.detail)}}
+        self.requests.append(request)
+        return request
 
     def alive(self) -> list[int]:
         return [seat.index for seat in self.seats if seat.status == "alive"]
