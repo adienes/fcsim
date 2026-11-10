@@ -1,0 +1,69 @@
+[
+ {
+  "id": "attack-the-winner",
+  "about": "Four players. Dan has just hit the pilot for 4 and is open; Cat, at 52 life with Test of Endurance in play, wins at her next upkeep unless she is under 50. The attack goes at Cat, 3 power or more of it.",
+  "from": "the general guide: attack whoever is winning, not whoever hit you last",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"},
+            {"name": "Dan", "commander": "Sivitri Scarzam"}],
+  "pilot": "Ann",
+  "active": "Dan",
+  "round": 6,
+  "step": "declare_attackers",
+  "life": {"Ann": 33, "Bob": 36, "Cat": 52, "Dan": 38},
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 3}, "Rumbling Baloth", "Centaur Courser"],
+   "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 3}, "Hill Giant"],
+   "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 3}, "Test of Endurance"],
+   "Dan": [{"card": "Island", "count": 3}, {"card": "Swamp", "count": 3}, "Air Elemental"]
+  },
+  "library": {"Ann": ["Forest"]},
+  "script": [["Dan", "declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 0}}]}],
+             ["*", "pass_until", {"seat": "Ann", "step": "main1"}]],
+  "expect": [{"attacked": {"seat": "Cat", "min_power": 3}}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Rumbling Baloth", "target": {"seat": 2}}, {"attacker": "@Centaur Courser", "target": {"seat": 2}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Rumbling Baloth", "target": {"seat": 3}}, {"attacker": "@Centaur Courser", "target": {"seat": 3}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "answer-the-winner",
+  "about": "Four players. Dan's flier has just hit the pilot for 4; Cat, at 44 life, controls Felidar Sovereign and wins at her next upkeep. The pilot's one removal spell is a sorcery: it goes at the Sovereign now, not at the flier.",
+  "from": "the general guide: answers are for the player closest to winning",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Tobias Andrion"},
+            {"name": "Dan", "commander": "Sivitri Scarzam"}],
+  "pilot": "Ann",
+  "active": "Dan",
+  "round": 7,
+  "step": "declare_attackers",
+  "life": {"Ann": 30, "Bob": 35, "Cat": 44, "Dan": 37},
+  "battlefield": {
+   "Ann": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 3}],
+   "Bob": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 3}, "Craw Wurm"],
+   "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 4}, "Felidar Sovereign"],
+   "Dan": [{"card": "Island", "count": 4}, {"card": "Swamp", "count": 3}, "Air Elemental"]
+  },
+  "hand": {"Ann": ["Dreadbore", "Hill Giant"]},
+  "library": {"Ann": ["Swamp"]},
+  "script": [["Dan", "declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 0}}]}],
+             ["*", "pass_until", {"seat": "Ann", "step": "main1"}]],
+  "expect": [{"cast": "Dreadbore", "target": "Felidar Sovereign"}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Swamp"}],
+                       ["cast", {"card": "@Dreadbore", "targets": [{"object": "@Felidar Sovereign"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Felidar Sovereign", "to": "graveyard"}], "finish": true}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Swamp"}],
+                       ["cast", {"card": "@Dreadbore", "targets": [{"object": "@Air Elemental"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Air Elemental", "to": "graveyard"}], "finish": true}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ }
+]

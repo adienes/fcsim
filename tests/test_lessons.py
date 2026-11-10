@@ -10,7 +10,7 @@ import pytest
 from fcsim.agents import Budget, FakeRunner, Reply
 from fcsim.cards import CardDatabase
 from fcsim.workshop.learn import GENERIC_SYSTEM, LESSON_CHECK, LESSONS_SCHEMA, PRIMER_SYSTEM, computed_notes, rewrite_generic
-from fcsim.workshop.project import (SEEN_ONCE, DeckProject, GenericGuide, cards_named, cited_games, mark_guide, merge_lessons, read_lessons,
+from fcsim.workshop.project import (SEEN_ONCE, DeckProject, GenericGuide, cards_meant, cards_named, cited_games, mark_guide, merge_lessons, read_lessons,
                                     reversal, standing)
 
 G31, G32, G33 = "2026-09-21_123655_pod-a_0031", "2026-09-21_123657_pod-b_0032", "2026-09-21_124814_pod-c_0033"
@@ -99,6 +99,112 @@ def test_a_primer_is_checked_for_cards_its_list_does_not_run(database, tmp_path)
     assert project.primer_problems(database, text) == ["Wrath of God", "Rhystic Study", "Time Warp"]
     (project.path / "primer.md").write_text("Cast Talrand, Sky Summoner. Demonic Tutor effects aside, draw with Opt.\n", encoding="utf-8")
     assert project.primer_problems(database) == ["Demonic Tutor"]
+
+
+def test_a_one_word_card_name_is_checked_where_it_can_only_be_the_card(database, tmp_path):
+    text = ("## Counterspell\n- Cultivate early. Hold Counterspell for the wrath, and never Armageddon. Opt, Rhystic Study or Island are fine.\n"
+            "- Make a Treasure. The Forest plan is slow: *Forest* first.\n")
+    assert cards_named(text, database) == ["Counterspell", "Cultivate", "Armageddon", "Opt", "Rhystic Study", "Island", "Forest"]
+    # A heading and a bullet's first word prove nothing; a capital mid-sentence does; a list is carried by the card in it.
+    assert cards_meant(text, database) == ["Counterspell", "Armageddon", "Opt", "Rhystic Study", "Island", "Forest"]
+    assert cards_meant(text, database, common=frozenset({"forest", "island"})) == ["Counterspell", "Armageddon", "Opt", "Rhystic Study", "Island"]
+    assert cards_meant("Cultivate, Opt and Sol Ring come first. Cultivate again. Opt.", database) == ["Cultivate", "Opt", "Sol Ring"]
+    assert cards_meant("Cultivate your board. Opt for the slow line.", database) == []                 # words, at the head of their sentences
+    # The card data has one-word "cards" no Commander deck can hold (theme cards called Dragons and Zuko, a playtest card called X).
+    odd = [{"oracle_id": name, "name": name, "type_line": "Card", "legalities": {"commander": legality}} for name, legality in (("Dragons", "not_legal"), ("Farewell", "legal"))]
+    CardDatabase.build(odd, tmp_path / "odd.sqlite", source="test", updated_at="")
+    assert cards_meant("Hold removal for the Dragons, and for Farewell.", CardDatabase(tmp_path / "odd.sqlite")) == ["Farewell"]
+    source = tmp_path / "talrand.txt"
+    source.write_text("1 Sol Ring\n1 Opt\n97 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
+    project = DeckProject.init(source, database, root=tmp_path / "decks", name="talrand")
+    assert project.primer_problems(database, text) == ["Counterspell", "Armageddon", "Rhystic Study", "Forest"]
+    # The general guide beside the project says which words are words: it writes "forest" without a capital, and "Armageddon" never.
+    guide = GenericGuide(tmp_path / "decks")
+    guide.path.mkdir()
+    (guide.path / "primer.md").write_text("- Keep a forest and an answer. Game 0031: Armageddon ended it.\n", encoding="utf-8")
+    assert {"forest", "answer", "ended"} <= guide.vocabulary() and not {"armageddon", "game", "keep"} & guide.vocabulary()
+    assert project.primer_problems(database, text) == ["Counterspell", "Armageddon", "Rhystic Study"]
+
+
+OLD_LIST = "1 Sol Ring\n1 Opt\n1 Counterspell\n1 Rhystic Study\n1 Time Warp\n94 Island\n\n1 Talrand, Sky Summoner\n"
+NEW_LIST = "1 Sol Ring\n1 Opt\n1 Cyclonic Rift\n1 Arcane Signet\n1 Time Warp\n94 Island\n\n1 Talrand, Sky Summoner\n"
+PRIMER = "\n".join(["## Gameplan", "Cast Talrand, Sky Summoner early. Hold Counterspell for a wrath. Draw with Opt.", "", "## Lines",
+                    "- Rhystic Study comes down on turn three. Then keep mana up. [L002]", "- Never tap out while you hold Counterspell. [L001]",
+                    "- Time Warp with Talrand, Sky Summoner in play is two Drakes.", ""])
+
+
+def _revisable(tmp_path, database) -> DeckProject:
+    (tmp_path / "old.txt").write_text(OLD_LIST, encoding="utf-8")
+    (tmp_path / "new.txt").write_text(NEW_LIST, encoding="utf-8")
+    project = DeckProject.init(tmp_path / "old.txt", database, root=tmp_path / "decks", name="talrand")
+    (project.path / "primer.md").write_text(PRIMER, encoding="utf-8")
+    lessons = [{"id": "L001", "claim": "Hold Counterspell for a wrath.", "kind": "interaction", "cards": ["Counterspell"], "evidence": ["Game 0031."], "games": [G31]},
+               {"id": "L002", "claim": "Rhystic Study on turn three, Opt at the end step.", "kind": "sequencing", "cards": ["Rhystic Study", "Opt"],
+                "evidence": ["Game 0031."], "games": [G31]},
+               {"id": "L003", "claim": "Keep three lands.", "kind": "opening_hand", "cards": [], "evidence": ["Game 0031."], "games": [G31]}]
+    (project.path / "lessons.jsonl").write_text("".join(json.dumps(k) + "\n" for k in lessons), encoding="utf-8")
+    return project
+
+
+def test_a_list_revision_is_one_recorded_step(database, tmp_path):
+    project = _revisable(tmp_path, database)
+    done = project.revise(tmp_path / "new.txt", database)
+    assert done["cards_in"] == [("Arcane Signet", 1), ("Cyclonic Rift", 1)] and done["cards_out"] == [("Counterspell", 1), ("Rhystic Study", 1)]
+    assert (project.path / "current.txt").read_text() == NEW_LIST and done["issues"] == [] and not done["stripped"]
+    log = (project.path / "CHANGELOG.md").read_text().splitlines()[-1]
+    assert "list revised from" in log and "in (2): Arcane Signet, Cyclonic Rift; out (2): Counterspell, Rhystic Study." in log
+    # The lesson that leans on Counterspell alone is flagged, kept and not taught; the one that still has Opt in the list stands.
+    assert [(k["id"], k["left_now"]) for k in done["stale_lessons"]] == [("L001", True)]
+    assert [k.get("stale") for k in project.lessons()] == [True, False, False] and len(project.lessons()) == 3
+    # The primer's sentences that name what left are reported, by line, and are still there.
+    assert [(p["line"], p["cards"], p["text"]) for p in done["primer"]] == [
+        (2, ["Counterspell"], "Hold Counterspell for a wrath."), (5, ["Rhystic Study"], "Rhystic Study comes down on turn three."),
+        (6, ["Counterspell"], "Never tap out while you hold Counterspell.")]
+    assert (project.path / "primer.md").read_text() == PRIMER
+    logged = (project.path / "CHANGELOG.md").read_text()
+    again = project.revise(tmp_path / "new.txt", database, strip_primer=True)        # the same list again changes no card, and can still tidy the primer
+    assert again["cards_in"] == again["cards_out"] == [] and again["stripped"]
+    assert (project.path / "CHANGELOG.md").read_text()[len(logged):].endswith("3 sentence(s) of the primer named cards not in the list and were taken out.\n")
+    assert (project.path / "primer.md").read_text() == "\n".join([
+        "## Gameplan", "Cast Talrand, Sky Summoner early. Draw with Opt.", "", "## Lines", "- Then keep mana up. [L002]",
+        "- Time Warp with Talrand, Sky Summoner in play is two Drakes.", ""])              # exactly those sentences, an emptied bullet with them, and no new word
+    assert project.primer_problems(database) == []
+
+
+def test_a_revision_is_refused_whole_when_the_list_cannot_be_played(database, tmp_path):
+    project = _revisable(tmp_path, database)
+    before = {path.name: path.read_text() for path in project.path.iterdir() if path.is_file()}
+    (tmp_path / "red.txt").write_text(NEW_LIST.replace("1 Arcane Signet", "1 Lightning Bolt"), encoding="utf-8")
+    with pytest.raises(ValueError, match="Not a legal Commander deck: Lightning Bolt has R in its color identity.*Nothing was changed"):
+        project.revise(tmp_path / "red.txt", database, strip_primer=True)
+    (tmp_path / "other.txt").write_text(NEW_LIST.replace("Talrand, Sky Summoner", "Thrasios, Triton Hero"), encoding="utf-8")
+    with pytest.raises(ValueError, match="another commander is another deck"):
+        project.revise(tmp_path / "other.txt", database, allow_illegal=True)
+    (tmp_path / "typo.txt").write_text(NEW_LIST.replace("Cyclonic Rift", "Cyclonic Rifft"), encoding="utf-8")
+    with pytest.raises(ValueError, match="unrecognized cards"):
+        project.revise(tmp_path / "typo.txt", database, allow_illegal=True)
+    assert {path.name: path.read_text() for path in project.path.iterdir() if path.is_file()} == before
+    allowed = project.revise(tmp_path / "red.txt", database, allow_illegal=True, strip_primer=True)
+    assert allowed["issues"] and "1 deck-building rule(s) broken and allowed" in (project.path / "CHANGELOG.md").read_text()
+    assert "3 sentence(s) of the primer named cards no longer in the list and were taken out" in (project.path / "CHANGELOG.md").read_text()
+
+
+def test_the_deck_revise_command_says_what_changed_and_what_now_speaks_of_cards_that_left(database, tmp_path, capsys, monkeypatch):
+    from fcsim.cli import main
+    project = _revisable(tmp_path, database)
+    (tmp_path / "scryfall").mkdir()
+    (tmp_path / "scryfall" / "cards.sqlite").write_bytes(database.path.read_bytes())
+    monkeypatch.setenv("FCSIM_DATA", str(tmp_path))
+    (tmp_path / "red.txt").write_text(NEW_LIST.replace("1 Arcane Signet", "1 Lightning Bolt"), encoding="utf-8")
+    assert main(["deck", "revise", str(project.path), str(tmp_path / "red.txt")]) == 2 and '"code": "deck_error"' in capsys.readouterr().err
+    assert main(["deck", "revise", str(project.path), str(tmp_path / "new.txt")]) == 0
+    told = capsys.readouterr().out
+    assert "in  (2): Arcane Signet, Cyclonic Rift" in told and "out (2): Counterspell, Rhystic Study" in told
+    assert "L001 [Counterspell] Hold Counterspell for a wrath." in told and "marked stale, and not taught" in told
+    assert "line 6 [Counterspell] Never tap out while you hold Counterspell." in told and "--strip-primer deletes exactly these" in told
+    assert main(["deck", "revise", str(project.path), str(tmp_path / "new.txt"), "--strip-primer"]) == 0
+    told = capsys.readouterr().out
+    assert "nothing was changed" in told and "now taken out:" in told and "Counterspell" not in (project.path / "primer.md").read_text()
 
 
 def test_the_guides_bullets_are_marked_from_the_record_and_not_by_their_writer(tmp_path):

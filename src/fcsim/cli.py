@@ -22,7 +22,8 @@ from .cards.edhrec import average_deck, random_commanders
 from .cards.search import render as render_search
 from .cards.search import search as search_cards
 from .play import goldfish, play_pod
-from .play.aggregate import aggregate
+from .play.aggregate import aggregate, render_against
+from .play.aggregate import compare as compare_games
 from .play.aggregate import render as render_aggregate
 from .play.narrative import STYLES, summarize
 from .play.rubric import measure as measure_rubric
@@ -35,6 +36,9 @@ from .workshop.learn import learn as learn_lessons
 from .workshop.project import DeckProject
 from .workshop.review import apply as apply_review
 from .workshop.review import review as review_deck
+
+
+_GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck: every pilot reads it
 
 
 def _cost_limit(value: str) -> float | None:
@@ -87,15 +91,15 @@ def _rules_parser(commands) -> None:
     actions.add_parser("info", help="Verify files and show provenance and entry counts")
     get = actions.add_parser("get", help="Get an exact numbered rule with context")
     get.add_argument("number")
-    for name in ("lookup", "search"):
-        action = actions.add_parser(name)
+    for name, what in (("lookup", "Whatever the query is: a rule by its number, a glossary term, or else a search"), ("search", "Search the rules' text")):
+        action = actions.add_parser(name, help=what)
         action.add_argument("query")
-        action.add_argument("--limit", type=int, default=10)
+        action.add_argument("--limit", type=int, default=10, help="The most rules to return (default 10)")
     section = actions.add_parser("section", help="Browse a numbered section, with pagination")
     section.add_argument("number")
-    section.add_argument("--offset", type=int, default=0)
-    section.add_argument("--limit", type=int, default=20)
-    glossary = actions.add_parser("glossary")
+    section.add_argument("--offset", type=int, default=0, help="The first rule of the section to return (default 0)")
+    section.add_argument("--limit", type=int, default=20, help="How many (default 20)")
+    glossary = actions.add_parser("glossary", help="Get a glossary entry by its exact term")
     glossary.add_argument("term")
     export = actions.add_parser("export", help="Copy this pin into a new game/reference directory")
     export.add_argument("destination")
@@ -105,7 +109,8 @@ def _cards_parser(commands) -> None:
     """The local card data and research over it."""
     cards = commands.add_parser("cards", help="Manage the local copy of Scryfall's card data")
     card_actions = cards.add_subparsers(dest="action", required=True)
-    card_actions.add_parser("update", help="Download current card data and rebuild the index")
+    card_actions.add_parser("update", help="Download Scryfall's current card data and rulings and rebuild the index (the one command here that needs the network, "
+                            "with the EDHREC lists of `deck random`, `deck average` and `pod --random-opponents`)")
     card_actions.add_parser("info", help="Show where the card data came from and how old it is")
     searched = card_actions.add_parser("search", help="Card research in Scryfall's search syntax, over the local card data",
                                        description="Example: fcsim cards search 'o:\"from exile\" id<=rwb mv<=3 -t:creature'. Understood: words and "
@@ -114,25 +119,25 @@ def _cards_parser(commands) -> None:
                                        "-term to negate; or; order:edhrec|usd|mv|name, direction:desc; include:illegal. --deck leaves out what a list "
                                        "already runs and keeps to its colour identity.")
     searched.add_argument("query")
-    searched.add_argument("--limit", type=int, default=20)
+    searched.add_argument("--limit", type=int, default=20, help="The most cards to show (default 20)")
     searched.add_argument("--deck", help="A decklist or deck project: stay within its colour identity and leave out cards it already runs")
     searched.add_argument("--names", action="store_true", help="Names only, one a line")
-    searched.add_argument("--json", action="store_true")
-    show = card_actions.add_parser("show", help="Look up one card by name")
+    searched.add_argument("--json", action="store_true", help="The result as JSON, text included")
+    show = card_actions.add_parser("show", help="Look up one card by its exact name, as JSON")
     show.add_argument("name")
 
 
 def _deck_parser(commands) -> None:
     """Decklists and deck projects."""
-    deck = commands.add_parser("deck", help="Work with decklists")
+    deck = commands.add_parser("deck", help="Work with decklists and deck projects")
     deck_actions = deck.add_subparsers(dest="action", required=True)
-    check = deck_actions.add_parser("check", help="Legality, composition and shuffle statistics for a decklist")
+    check = deck_actions.add_parser("check", help="Legality, composition and shuffle statistics for a decklist; exits 1 if it is not a legal Commander deck")
     check.add_argument("path")
     check.add_argument("--commander", action="append", default=[], metavar="NAME",
                        help="Name a commander the file does not mark; repeat for partners")
     check.add_argument("--trials", type=int, default=5000, help="Shuffle simulation trials (0 to skip)")
-    check.add_argument("--turns", type=int, default=10)
-    check.add_argument("--seed", type=int)
+    check.add_argument("--turns", type=int, default=10, help="How many turns each simulated game draws (default 10)")
+    check.add_argument("--seed", type=int, help="Seed for the shuffles, to get the same numbers again")
     check.add_argument("--json", action="store_true", help="Print the full result as JSON")
     check.add_argument("--verbose", action="store_true", help="List the cards in each role and the policy")
     applied = deck_actions.add_parser("apply", help="Make the ticked swaps of a review; writes a new list, never the old one unless told to")
@@ -143,19 +148,27 @@ def _deck_parser(commands) -> None:
     where_to.add_argument("--in-place", action="store_true", help="Overwrite the list")
     applied.add_argument("--all", action="store_true", help="Make every proposed swap, ticked or not")
     begun = deck_actions.add_parser("init", help="Make a deck project from a list: the deck's identity, its primer and its lessons, kept across list revisions")
-    begun.add_argument("path")
+    begun.add_argument("path", help="The list; it is copied, and stays where it is")
     begun.add_argument("--name", help="The project's name (default: the commander's)")
-    begun.add_argument("--root", default="decks")
+    begun.add_argument("--root", default="decks", help="Where deck projects live (default: decks)")
+    revised = deck_actions.add_parser("revise", help="Replace a deck project's list with a new one, as one recorded step: the list is checked, CHANGELOG.md "
+                                      "gets the cards in and out, and the lessons and primer sentences that speak of cards now gone are reported; no model call")
+    revised.add_argument("project", help="A deck project directory")
+    revised.add_argument("new_list", help="The list that replaces current.txt; it stays where it is")
+    revised.add_argument("--allow-illegal", action="store_true", help="Take a list that breaks a deck-building rule (size, colour identity, a banned "
+                         "card). By default it is refused and nothing is changed")
+    revised.add_argument("--strip-primer", action="store_true", help="Delete from primer.md exactly the sentences that name a card no longer in the list, "
+                         "and a bullet left empty with them. Nothing is written in their place")
     taught = deck_actions.add_parser("learn", help="Study finished games for piloting lessons and rewrite the project's primer (uses the model)")
     taught.add_argument("project", help="A deck project directory, or `all` for every deck project that played in these games: each learns "
                                         "from its own games, three model calls a project")
     taught.add_argument("game_dirs", nargs="+")
-    taught.add_argument("--root", default="decks", help="With `all`: where the projects are")
-    taught.add_argument("--max-calls", type=int, default=6, help="For each project")
+    taught.add_argument("--root", default="decks", help="With `all`: where the projects are (default: decks)")
+    taught.add_argument("--max-calls", type=int, default=6, help="Hard limit on model calls, for each project (default 6)")
     _model_options(taught, audited=False, cost_default=5.0)
     sampled = deck_actions.add_parser("random", help="Write EDHREC average decks for commanders drawn at random from its hundred most built")
-    sampled.add_argument("--count", type=int, default=3)
-    sampled.add_argument("--seed", type=int)
+    sampled.add_argument("--count", type=int, default=3, help="How many commanders (default 3)")
+    sampled.add_argument("--seed", type=int, help="Seed for the draw")
     sampled.add_argument("--exclude", action="append", default=[], metavar="COMMANDER", help="Never pick this one; repeat as needed")
     sampled.add_argument("--window", choices=["week", "month", "year"], default="year", help="Popular over the past week, month or two years")
     sampled.add_argument("--out", default="decks", help="Directory to write the lists into")
@@ -173,26 +186,55 @@ def _audit_parser(commands) -> None:
     shown.add_argument("scenario")
     suite = audit_actions.add_parser("suite", help="Run scenarios through the auditor using a local model CLI login")
     suite.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
-    suite.add_argument("--tier", choices=["ordinary", "weird", "hard"])
+    suite.add_argument("--tier", choices=sorted({s["tier"] for s in load_scenarios()}), help="Run just this tier: a file of the suite")
     _model_options(suite, audited=False, cost_default=10.0)
-    suite.add_argument("--max-calls", type=int, default=40, help="Hard limit on model calls for this run")
-    suite.add_argument("--json", action="store_true")
+    suite.add_argument("--max-calls", type=int, default=40, help="Hard limit on model calls for this run (default 40: fewer than the suite has scenarios)")
+    suite.add_argument("--json", action="store_true", help="Print the full report as JSON")
     suite.add_argument("--out", help="Also write the full report, verdicts included, to this JSON file")
+
+
+def _pilot_suite_parser(commands) -> None:
+    """The pilot's scenario suite."""
+    from .pilot import load_scenarios as pilot_scenarios  # the tiers are the suite's files, whatever they are called
+    tiers = sorted({s["tier"] for s in pilot_scenarios()})
+    suite = commands.add_parser("pilot-suite", help="Measure a pilot against written positions that have one right answer")
+    actions = suite.add_subparsers(dest="action", required=True)
+    listed = actions.add_parser("list", help="List the scenarios")
+    listed.add_argument("--tier", choices=tiers)
+    shown = actions.add_parser("show", help="Print exactly what the pilot is shown for one scenario, as the game's driver makes it; no model call")
+    shown.add_argument("scenario")
+    shown.add_argument("--guide", default=_GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {_GUIDE}, if it exists)")
+    shown.add_argument("--tools", action="store_true", help="Also print each tool of the session as the server describes it: the pilot's manual, some 3,000 words")
+    actions.add_parser("check", help="Play every scenario's written right line and wrong line and say which scenarios do not tell them apart; no model call")
+    run = actions.add_parser("run", help="Put scenarios to a pilot using a local model CLI login, and score what it does from the table")
+    run.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
+    run.add_argument("--tier", choices=tiers)
+    run.add_argument("--repeat", type=int, default=1, metavar="K", help="Run each scenario K times and report how often it passed: one decision is noisy")
+    run.add_argument("--guide", default=_GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {_GUIDE}, if it exists); "
+                     "run with two guides, or with none, to see what a guide is worth")
+    run.add_argument("--triage-model", help="Model for the quick questions a game asks without tools (default: the pilot's model)")
+    run.add_argument("--triage-effort", default="low", help="Reasoning effort for those questions, as `fcsim pod` has it (default: low)")
+    _model_options(run, audited=False, cost_default=20.0)
+    run.add_argument("--max-calls", type=int, default=150, metavar="N", help="Hard limit on model calls for this run (default 150; a scenario is one to four)")
+    run.add_argument("--keep", metavar="DIR", help="Keep each scenario's game directory (journal, transcript) under DIR")
+    run.add_argument("--json", action="store_true", help="Print the full report as JSON")
+    run.add_argument("--out", help="Also write the full report, with what each run did, to this JSON file")
 
 
 def _play_parsers(commands) -> None:
     """The commands that play a game: goldfish and pod."""
     fish = commands.add_parser("goldfish", help="An agent pilots a deck alone, audited")
-    fish.add_argument("deck")
+    fish.add_argument("deck", help="A decklist or a deck project")
     fish.add_argument("--turns", type=int, default=5,
                       help="Pilot turns to play. Past five or so a real game would have had interaction.")
-    fish.add_argument("--seed", type=int)
+    fish.add_argument("--seed", type=int, help="Seed for the shuffle (default: drawn at random and recorded)")
     _model_options(fish, audited=True, cost_default=15.0)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
 
     pod = commands.add_parser("pod", help="A multiplayer game: one agent per deck, audited")
-    pod.add_argument("decks", nargs="*", help="Two to four decklists, in turn order after a random start")
+    pod.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (with --random-opponents, fewer). Who sits where and who goes first are "
+                     "drawn from the seed")
     pod.add_argument("--resume", metavar="GAME_DIR", help="Play --cycles more rounds of an existing game instead of starting one")
     pod.add_argument("--wait-for-limit", action="store_true", help="If the subscription's session limit stops the game, wait for it to "
                      "reset and take the game up again, as often as it takes. Off by default: a game that carries on by itself "
@@ -204,8 +246,8 @@ def _play_parsers(commands) -> None:
                      help="Audit each whole turn (default), or every time the pen moves after an action (stricter, much slower)")
     pod.add_argument("--triage-model", help="Model for respond-or-pass questions (default: the players' model)")
     pod.add_argument("--triage-effort", default="low", help="Reasoning effort for respond-or-pass questions (default: low)")
-    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped")
-    pod.add_argument("--seed", type=int)
+    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped (default 3)")
+    pod.add_argument("--seed", type=int, help="Seed for the seating, the first player and every shuffle (default: drawn at random and recorded)")
     pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
                      help="Add N opponents drawn at random from EDHREC's most-built commanders (their average lists); with --games, "
                           "each game draws its own")
@@ -217,14 +259,14 @@ def _play_parsers(commands) -> None:
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     _model_options(pod, audited=True, cost_default=40.0)
     pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
-    pod.add_argument("--out", default="games")
+    pod.add_argument("--out", default="games", help="Directory to create the game directory in (default: games)")
 
 
 def _after_parsers(commands) -> None:
     """What is made of a game once it is played, or while it is: summarize, review, report, rubric, pilot, status."""
     story = commands.add_parser("summarize", help="Write narrative.md, the story of a game, from its directory (uses the model)")
     story.add_argument("game_dir")
-    story.add_argument("--style", choices=sorted(STYLES), default="story")
+    story.add_argument("--style", choices=sorted(STYLES), default="story", help="How it is told (default: story)")
     story.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     _model_options(story, audited=False, cost_default=5.0)
 
@@ -237,30 +279,33 @@ def _after_parsers(commands) -> None:
     reviewed.add_argument("--max-calls", type=int, default=5, help="Hard limit on model calls for this run")
     _model_options(reviewed, audited=False, cost_default=5.0)
 
-    several = commands.add_parser("report", help="Several games side by side: rubric verdicts, each deck's showing, each card's; no model call")
+    several = commands.add_parser("report", help="Several games side by side: rubric verdicts, each deck's showing, how each was piloted, each card's; "
+                                  "with --against, two sets of games compared; no model call")
     several.add_argument("game_dirs", nargs="+")
-    several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name)")
-    several.add_argument("--json", action="store_true")
+    several.add_argument("--against", nargs="+", metavar="GAME_DIR", help="A second set of games (those before a change, say): the two sets' piloting "
+                         "is put side by side as counts, each with what it is out of")
+    several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name); not with --against")
+    several.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
     scored = commands.add_parser("rubric", help="Score a game against the table-quality rubric, from its log; no model call")
     scored.add_argument("game_dir")
-    scored.add_argument("--json", action="store_true")
+    scored.add_argument("--json", action="store_true", help="Print the full result, every turn included, as JSON")
 
-    piloted = commands.add_parser("pilot", help="How each seat of a game was piloted, from its journal: the hand it kept, mana left unused "
-                                  "beside castable cards, attackers held back; no model call")
+    piloted = commands.add_parser("pilot", help="How each seat of one game was piloted, turn by turn, from its journal: the hand it kept, land drops, mana "
+                                  "left unused beside castable cards, attackers held back; no model call (the scenario suite is `fcsim pilot-suite`)")
     piloted.add_argument("game_dir")
     piloted.add_argument("--seat", help="Only the seat whose name contains this")
-    piloted.add_argument("--json", action="store_true")
+    piloted.add_argument("--json", action="store_true", help="Print the record, a row for each turn, as JSON")
 
     where = commands.add_parser("status", help="Where a game stands and where its time went; works while it is being played")
     where.add_argument("game_dir")
-    where.add_argument("--json", action="store_true")
+    where.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="fcsim")
     commands = parser.add_subparsers(dest="command", required=True)
-    for add in (_rules_parser, _cards_parser, _deck_parser, _audit_parser, _play_parsers, _after_parsers):
+    for add in (_rules_parser, _cards_parser, _deck_parser, _audit_parser, _pilot_suite_parser, _play_parsers, _after_parsers):
         add(commands)
     return parser
 
@@ -336,82 +381,124 @@ def _cards(args: argparse.Namespace) -> int:
     return 0
 
 
-def _deck(args: argparse.Namespace) -> int:
-    if args.action == "init":
-        project = DeckProject.init(args.path, CardDatabase(), root=args.root, name=args.name)
-        print(f"Made {project.path}: current.txt, primer.md (empty until `fcsim deck learn`), lessons.jsonl, CHANGELOG.md.\n"
-              f"Play it with `fcsim pod {project.path} ...`; its pilot is given the primer.")
-        return 0
-    if args.action == "learn" and args.project == "all":
-        # The opponents' pilots meet their decks as strangers too, and a playtest is only as good as the table it is played
-        # at. Every project that sat in these games learns from the ones it sat in.
-        played: dict[str, list[str]] = {}
-        for game_dir in args.game_dirs:
-            with open(os.path.join(game_dir, "config.json"), encoding="utf-8") as config:
-                for project in json.load(config).get("projects") or []:
-                    if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
-                        played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
-        if not played:
-            raise ValueError(f"No deck project under {args.root} played in these games.")
-        changed = False
-        for project, games in played.items():
-            runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
-            result = learn_lessons(project, games, runner, CardDatabase(), rewrite_guide=False)
-            changed |= bool(result.get("general_added") or result.get("general_validated"))
-            print(json.dumps(result, indent=2), flush=True)
-        if changed:  # the guide every pilot reads, once, from everything these games taught
-            from .workshop.learn import rewrite_generic
-            from .workshop.project import GenericGuide
-            rewrite_generic(GenericGuide(args.root), make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args)),
-                            why=f"after studying {len(args.game_dirs)} game(s) for {len(played)} deck(s)")
-        return 0
-    if args.action == "learn":
+def _deck_init(args: argparse.Namespace) -> int:
+    project = DeckProject.init(args.path, CardDatabase(), root=args.root, name=args.name)
+    print(f"Made {project.path}: current.txt, primer.md (empty until `fcsim deck learn`), lessons.jsonl, CHANGELOG.md.\n"
+          f"Play it with `fcsim pod {project.path} ...`; its pilot is given the primer.")
+    return 0
+
+
+def _deck_revise(args: argparse.Namespace) -> int:
+    done = DeckProject(args.project).revise(args.new_list, CardDatabase(), allow_illegal=args.allow_illegal, strip_primer=args.strip_primer, online=True)
+
+    def told(cards: list) -> str:
+        return ", ".join(f"{count} {name}" if count > 1 else name for name, count in cards) or "nothing"
+    if not done["cards_in"] and not done["cards_out"]:
+        print(f"{args.new_list} has the cards {done['project']} already has: nothing was changed.")
+    else:
+        print(f"{done['project']}/current.txt is now {args.new_list}; CHANGELOG.md has the change.\n"
+              f"  in  ({sum(n for _, n in done['cards_in'])}): {told(done['cards_in'])}\n  out ({sum(n for _, n in done['cards_out'])}): {told(done['cards_out'])}")
+    for issue in done["issues"]:
+        print(f"  ALLOWED THOUGH ILLEGAL: {issue}")
+    if done["stale_lessons"]:
+        print("Lessons that lean only on cards the list does not run. They are kept in lessons.jsonl, marked stale, and not taught:")
+        for lesson in done["stale_lessons"]:
+            print(f"  {lesson['id']}{'' if lesson['left_now'] else ' (stale before this revision)'} [{', '.join(lesson['cards'])}] {lesson['claim']}")
+    if done["primer"]:
+        print("Sentences of primer.md that name a card no longer in the list" + (", now taken out:" if done["stripped"] else
+              " (still there: --strip-primer deletes exactly these, and `fcsim deck learn` rewrites the primer):"))
+        for sentence in done["primer"]:
+            print(f"  line {sentence['line']} [{', '.join(sentence['cards'])}] {sentence['text']}")
+    return 0
+
+
+def _deck_learn(args: argparse.Namespace) -> int:
+    if args.project != "all":
         runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
         result = learn_lessons(args.project, args.game_dirs, runner, CardDatabase())
         print(json.dumps(result, indent=2))
         with open(os.path.join(args.project, "primer.md"), encoding="utf-8") as text:
             print("\n" + text.read())
         return 0
-    if args.action == "apply":
-        decklist, made, refused = apply_review(args.path, args.review, CardDatabase(), everything=args.all)
-        for swap in made:
-            print(f"cut {swap['cut']}, add {swap['add']}")
-        for line in refused:
-            print(f"refused: {line}")
-        if not made:
-            print("No swaps to make: tick the ones you want in the review, or pass --all.")
-            return 1
-        target = args.path if args.in_place else args.out
+    # The opponents' pilots meet their decks as strangers too, and a playtest is only as good as the table it is played
+    # at. Every project that sat in these games learns from the ones it sat in.
+    played: dict[str, list[str]] = {}
+    for game_dir in args.game_dirs:
+        with open(os.path.join(game_dir, "config.json"), encoding="utf-8") as config:
+            for project in json.load(config).get("projects") or []:
+                if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
+                    played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
+    if not played:
+        raise ValueError(f"No deck project under {args.root} played in these games.")
+    changed = False
+    for project, games in played.items():
+        runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
+        result = learn_lessons(project, games, runner, CardDatabase(), rewrite_guide=False)
+        changed |= bool(result.get("general_added") or result.get("general_validated"))
+        print(json.dumps(result, indent=2), flush=True)
+    if changed:  # the guide every pilot reads, once, from everything these games taught
+        from .workshop.learn import rewrite_generic
+        from .workshop.project import GenericGuide
+        rewrite_generic(GenericGuide(args.root), make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args)),
+                        why=f"after studying {len(args.game_dirs)} game(s) for {len(played)} deck(s)")
+    return 0
+
+
+def _deck_apply(args: argparse.Namespace) -> int:
+    decklist, made, refused = apply_review(args.path, args.review, CardDatabase(), everything=args.all)
+    for swap in made:
+        print(f"cut {swap['cut']}, add {swap['add']}")
+    for line in refused:
+        print(f"refused: {line}")
+    if not made:
+        print("No swaps to make: tick the ones you want in the review, or pass --all.")
+        return 1
+    target = args.path if args.in_place else args.out
+    with open(target, "w", encoding="utf-8") as out:
+        out.write(decklist.to_mtgo())
+    print(f"Wrote {target}; check it with `fcsim deck check {target}`.")
+    return 0
+
+
+def _deck_random(args: argparse.Namespace) -> int:
+    database, written = CardDatabase(), []
+    for pick in random_commanders(args.count, seed=args.seed, exclude=tuple(args.exclude), window=args.window):
+        target = os.path.join(args.out, f"{pick['slug']}.txt")
+        os.makedirs(args.out, exist_ok=True)
         with open(target, "w", encoding="utf-8") as out:
-            out.write(decklist.to_mtgo())
-        print(f"Wrote {target}; check it with `fcsim deck check {target}`.")
-        return 0
-    if args.action == "random":
-        database, written = CardDatabase(), []
-        for pick in random_commanders(args.count, seed=args.seed, exclude=tuple(args.exclude), window=args.window):
-            target = os.path.join(args.out, f"{pick['slug']}.txt")
-            os.makedirs(args.out, exist_ok=True)
-            with open(target, "w", encoding="utf-8") as out:
-                out.write(average_deck(pick["name"], page_slug=pick["slug"]))
-            checked = check_deck(target, database, trials=0, online=True)
-            written.append(target)
-            print(f"{pick['name']} ({pick['decks']:,} decks on EDHREC) -> {target}: " + ("legal" if checked["legal"] else
-                  "; ".join(issue["message"] for issue in checked["issues"])))
-        print(" ".join(written))
-        return 0
-    if args.action == "average":
-        text = average_deck(args.commander)
-        if args.out:
-            with open(args.out, "w", encoding="utf-8") as out:
-                out.write(text)
-            print(f"Wrote {args.out}: {sum(int(line.split()[0]) for line in text.splitlines() if line)} cards")
-        else:
-            print(text, end="")
-        return 0
+            out.write(average_deck(pick["name"], page_slug=pick["slug"]))
+        checked = check_deck(target, database, trials=0, online=True)
+        written.append(target)
+        print(f"{pick['name']} ({pick['decks']:,} decks on EDHREC) -> {target}: " + ("legal" if checked["legal"] else
+              "; ".join(issue["message"] for issue in checked["issues"])))
+    print(" ".join(written))
+    return 0
+
+
+def _deck_average(args: argparse.Namespace) -> int:
+    text = average_deck(args.commander)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as out:
+            out.write(text)
+        print(f"Wrote {args.out}: {sum(int(line.split()[0]) for line in text.splitlines() if line)} cards")
+    else:
+        print(text, end="")
+    return 0
+
+
+def _deck_check(args: argparse.Namespace) -> int:
     result = check_deck(args.path, CardDatabase(), commanders=tuple(args.commander), trials=args.trials,
                         turns=args.turns, seed=args.seed, online=True)
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render(result, verbose=args.verbose))
     return 0 if result["legal"] else 1
+
+
+_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn,
+                 "random": _deck_random, "average": _deck_average}
+
+
+def _deck(args: argparse.Namespace) -> int:
+    return _DECK_ACTIONS[args.action](args)
 
 
 def _audit(args: argparse.Namespace) -> int:
@@ -442,6 +529,56 @@ def _audit(args: argparse.Namespace) -> int:
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else render_report({"results": [], "summary": report["summary"]}))
     done = [r for r in report["results"] if "passed" in r]
     return 0 if done and all(r["passed"] for r in done) else 1
+
+
+def _guide(path: str) -> str:
+    """The general guide's text: none when asked for none, or when the default is not there; a file named and missing is an error."""
+    if path.lower() == "none" or (path == _GUIDE and not os.path.isfile(path)):
+        return ""
+    with open(path, encoding="utf-8") as text:
+        return text.read().strip()
+
+
+def _pilot_suite(args: argparse.Namespace) -> int:
+    from . import pilot
+    scenarios = pilot.load_scenarios()
+    if args.action == "list":
+        print("\n".join(f"{s['tier']:<13}{s['decision']:<9}{s['id']:<30}{s['about']}" for s in scenarios if not args.tier or s["tier"] == args.tier))
+        return 0
+    database = CardDatabase()
+    if args.action == "check":
+        found = pilot.check_written(scenarios, database)
+        for row in found:
+            print(f"  {'ok  ' if not row['problems'] else 'BAD '}  {row['tier']:<13}{row['id']}" + "".join(f"\n          {p}" for p in row["problems"]))
+        bad = sum(1 for row in found if row["problems"])
+        print(f"\n{len(found) - bad} of {len(found)} scenarios are legal positions whose right line passes and whose wrong line fails.")
+        return 1 if bad else 0
+    try:
+        rules = RulesReference()
+    except RulesError:
+        rules = None
+    if args.action == "show":
+        scenario = next((s for s in scenarios if s["id"] == args.scenario), None)
+        if scenario is None:
+            raise ValueError(f"No scenario called {args.scenario!r}; see `fcsim pilot-suite list`.")
+        print(pilot.show(scenario, database, generic=_guide(args.guide), rules=rules, manual=args.tools))
+        print("\n=== NOT SHOWN TO THE PILOT: what its outcome is checked for\n" + json.dumps(scenario["expect"], indent=2))
+        return 0
+    chosen = [s for s in scenarios if (not args.only or s["id"] in args.only) and (not args.tier or s["tier"] == args.tier)]
+    if not chosen or args.repeat < 1:
+        raise ValueError("No scenarios match; see `fcsim pilot-suite list`." if not chosen else "--repeat must be positive.")
+    budget = _budget(args)
+    runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=budget, timeout=1800)
+    quick = make_runner(args.backend, model=args.triage_model or args.model, effort=args.triage_effort, budget=budget)
+    report = pilot.run_suite(chosen, runner, database, quick=quick, repeat=args.repeat, generic=_guide(args.guide), rules=rules, out_root=args.keep,
+                             progress=None if args.json else lambda r: print(pilot.render({"results": [r], "summary": None}), flush=True))
+    report["summary"]["guide"] = args.guide if _guide(args.guide) else None
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as out:
+            json.dump(report, out, indent=2, ensure_ascii=False)
+    print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else pilot.render({"results": [], "summary": report["summary"]}))
+    summary = report["summary"]
+    return 0 if summary["runs"] and summary["passes"] == summary["runs"] and not summary["stopped"] else 1
 
 
 def _goldfish(args: argparse.Namespace) -> int:
@@ -544,7 +681,7 @@ def _pod(args: argparse.Namespace) -> int:
                           role_notes={} if args.triage_model else {"triage": "the players' model: no --triage-model was given"},
                           allow_illegal=args.allow_illegal,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
-                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=os.path.join("decks", "_generic", "primer.md"))
+                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=_GUIDE)
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
         if wait is None:
             break
@@ -593,6 +730,10 @@ def _review(args: argparse.Namespace) -> int:
 
 
 def _report(args: argparse.Namespace) -> int:
+    if args.against:
+        both = compare_games(args.game_dirs, args.against)
+        print(json.dumps(both, indent=2, ensure_ascii=False) if args.json else render_against(both))
+        return 0
     result = aggregate(args.game_dirs)
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render_aggregate(result, deck=args.deck))
     return 0
@@ -622,5 +763,5 @@ def _summarize(args: argparse.Namespace) -> int:
     return 0
 
 
-_COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "goldfish": _goldfish, "pod": _pod, "status": _status,
+_COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "pilot-suite": _pilot_suite, "goldfish": _goldfish, "pod": _pod, "status": _status,
              "summarize": _summarize, "rubric": _rubric, "pilot": _pilot, "review": _review, "report": _report}

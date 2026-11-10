@@ -39,4 +39,3 @@ select = ["E", "F", "W", "B", "BLE", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E731", "F841", "B905"]         # a lambda named for the line it shortens; a value unpacked to say what is there
-"src/fcsim/play/rubric.py" = ["F841"]        # one assignment nothing reads

@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards.model import Card
-from fcsim.play.aggregate import aggregate
+from fcsim.cli import main
+from fcsim.play.aggregate import HANDS, aggregate, compare, pooled, render_against
 from fcsim.play.aggregate import render as render_report
 from fcsim.play.cardlog import card_record
 from fcsim.play.gamedir import GameDirectory
-from fcsim.play.pilotlog import pilot_record, render_pilot
+from fcsim.play.pilotlog import MEASURES, pilot_record, render_pilot
 from fcsim.play.rubric import measure, render_turns
 from fcsim.play.rubric import render as render_rubric
 from fcsim.play.status import LAND_DROP_ROUNDS, replay, standing
@@ -131,7 +132,7 @@ def test_a_land_drop_is_missed_only_with_a_land_in_hand(game):
     report = aggregate([game])
     assert report["unread"] == [] and (report["pilots"]["Ann"]["land_drops_missed"], report["pilots"]["Ann"]["no_land_to_play"]) == (1, 0)
     assert (report["pilots"]["Bob"]["land_drops_missed"], report["pilots"]["Bob"]["no_land_to_play"]) == (0, 1)
-    assert "no land to play" in render_report(report)
+    assert "turns with no land in hand to play (the draw, not the pilot)  [0005]" in render_report(report)
 
 
 def test_mana_left_untapped_is_counted_as_the_table_counts_it(game):
@@ -153,3 +154,54 @@ def test_the_last_turn_of_a_game_is_closed_and_said_to_be_cut_short(game):
     assert all("?" not in render_pilot(record, seat) for seat in (ANN, BOB, CAT))
     assert "the game ended on this turn; ended with 2 mana source(s) untapped" in render_pilot(record, CAT)
     assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0   # nor is the last turn counted for the land it did not play
+
+
+def test_a_round_is_one_thing_in_the_rubric_and_in_the_pilot_record(game):
+    """The round a seat left in is the table's round as it left: the active player's own turn number, not the leaver's.
+    Bob goes out in Ann's second turn having begun one turn of his own; one record said round 2 and the other round 1."""
+    record, scored = pilot_record(game), measure(game)
+    left = [(seat["left"] or {}).get("round") for seat in record["seats"]]
+    assert left == [s["left_in_round"] for s in scored["seats"]] == [3, 2, None]
+    assert record["seats"][BOB]["left"] == {"turn": 5, "round": 2, "on_the_turn_of": "Bob"}
+    assert "left the game in round 3 (table turn 8, Cat's turn)" in render_pilot(record, ANN)
+    assert [t["round"] for t in record["seats"][CAT]["turns"]] == [t["round"] for t in scored["turns"] if t["seat"] == CAT] == [1, 2, 3]
+
+
+def test_every_count_of_the_pilot_record_says_what_it_is_out_of(game):
+    record = pilot_record(game)
+    ann = record["seats"][ANN]
+    assert set(ann["counted"]) == set(MEASURES) and ann["counted"]["land_drops_missed"] == {"count": 1, "of": 3}
+    assert all(ann["totals"][m.total] == ann["counted"][name]["count"] for name, m in MEASURES.items())   # the same counts under their older names
+    assert record["seats"][BOB]["counted"]["no_land_to_play"] == {"count": 1, "of": 1}                    # the turn he died in is out of the count altogether
+    assert ann["kept"]["lands"] == 7 and ann["kept"]["cheap_mana"] == [] and record["seats"][CAT]["kept"]["mana_rocks"] == []
+
+
+def test_the_report_counts_piloting_by_deck_with_the_games_it_is_from(game):
+    report = aggregate([game, game])
+    ann = report["pilots"]["Ann"]
+    assert (ann["games"], ann["from"], ann["land_drops_missed"], ann["of"]["land_drops_missed"]) == (2, [game.name, game.name], 2, 6)
+    assert list(ann["where"]["land_drops_missed"]) == [game.name] and ann["where"]["no_attack"] == {}
+    assert [hand["group"] for hand in ann["hands"]] == ["five lands or more"] * 2 and ann["thin_keeps"] == 0
+    assert sum(1 for label, fits in HANDS if fits({"lands": 2, "cheap_mana": ["Sol Ring"]})) == 1    # a hand is in one group
+    bob = report["pilots"]["Bob"]
+    assert [hand["group"] for hand in bob["hands"]] == ["one land or none"] * 2 and bob["thin_keeps"] == 2
+    whole = pooled(report["pilots"])
+    assert whole["games"] == 6 and whole["land_drops_missed"] == 2 and len(whole["hands"]) == 6 and whole["from"] == [game.name]
+    told = render_report(report)
+    assert "Ann: 2 seat-game(s) (0005, 0005)" in told and "land drops missed with a land in hand" in told and "kept: one land or none" in told
+
+
+def test_two_sets_of_games_are_put_side_by_side_as_counts_with_their_sample_size(game, capsys):
+    both = compare([game], [game, game])
+    assert len(both["a"]["games"]) == 1 and len(both["b"]["games"]) == 2
+    told = render_against(both)
+    assert "A: 1 game(s), 3 seat-game(s): 0005 (3 rounds, won by Cat)" in told and "B: 2 game(s), 6 seat-game(s)" in told
+    assert "from 3 seat-game(s) against 6" in told and "Nothing here tests whether a" in told
+    row = next(line for line in told.splitlines() if line.startswith("  land drops missed with a land in hand"))
+    assert "1 of 6 turns in a seat's first 6" in row and "2 of 12 turns in a seat's first 6" in row
+    assert "  Ann: 1 seat-game(s) in A, 2 in B" in told
+    assert "significan" not in told and "p =" not in told and "%" not in told           # counts, and what they are out of
+    assert main(["report", str(game), "--against", str(game)]) == 0
+    assert "PILOTING, A against B" in capsys.readouterr().out
+    apart = render_against({"a": both["a"], "b": {**both["b"], "pilots": {"Dee": both["b"]["pilots"]["Ann"]}}})
+    assert "No deck played in both sets" in apart

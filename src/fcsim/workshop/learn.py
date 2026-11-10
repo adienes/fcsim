@@ -21,7 +21,7 @@ from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
 from ..play.gamedir import GameDirectory
-from ..play.goldfish import _deck_reference
+from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
 from .project import PRIMER_WORDS, DeckProject, GenericGuide, mark_guide, mentions
 from .review import CHECK_SYSTEM, _game_facts, _game_material, _list_numbers, _seat_of
@@ -193,7 +193,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         games.append((directory.path, seat))
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + _deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
         *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
         *(["GENERAL LESSONS ALREADY RECORDED\n" + "\n".join(f"- {k['id']} [{k['status']}, from {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), "
@@ -211,7 +211,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     found = [computed_notes(lesson, piloted) for lesson in lessons]
     facts = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + _deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         *("=" * 60 + "\n" + "\n\n".join(_game_facts(path, seat)) for path, seat in games),
         *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
     checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
@@ -247,7 +247,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     echo(f"{counts['added']} new, {counts['validated']} borne out again, {len(wrong)} dropped by the fact check; "
          f"{len(general)} general, for every deck ({shared['added']} new, {shared['validated']} borne out again); rewriting the primer ...")
     primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + _deck_reference(deck, database),
+        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         "THE PRIMER AS IT STANDS\n" + (project.primer() or "(none yet)"),
         "LESSONS RECORDED\n" + "\n".join(f"- [{'stale' if k.get('stale') else k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
                                          f"(cards: {', '.join(k['cards']) or '-'})" for k in standing),

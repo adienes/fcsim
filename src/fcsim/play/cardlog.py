@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import replay, standing
+from .status import replay, round_of, standing
 
 
 def card_record(game_dir: str | Path) -> dict:
@@ -28,7 +28,7 @@ def card_record(game_dir: str | Path) -> dict:
         game = table.game
         if game.control.kind == "setup":
             return  # hands before the keep are mulligan fodder, not draws
-        this_round = game.seats[game.turn.active].turns_taken
+        this_round = round_of(game)
         opening, opened[0] = not opened[0], True  # the first look after the keeps: what is in hand is the opening hand
         for obj in game.objects.values():
             if obj.token is not None or (obj.zone in ("library", "graveyard") and obj.uid not in cards):

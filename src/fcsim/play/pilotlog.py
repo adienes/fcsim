@@ -20,10 +20,56 @@ first strikers: the record gives the numbers, and the lesson learner and the rev
 from __future__ import annotations
 
 from pathlib import Path
+from typing import NamedTuple
 
 from ..table import Table, mana, mechanics
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, lands_in_hand, replay
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, replay, round_of
+
+
+class Measure(NamedTuple):
+    """One thing counted over a seat's own turns: the name the totals give it, the turns it could have shown in, what
+    makes a turn one of them, and how a report says the count and what it is out of."""
+    total: str
+    could: object
+    shows: object
+    words: str
+    of: str
+
+
+def _whole(turn: dict) -> bool:
+    return not turn.get("cut_short")   # a turn the game ended or stopped in says nothing of what was left undone
+
+
+def _early(turn: dict) -> bool:
+    return _whole(turn) and turn["round"] <= LAND_DROP_ROUNDS and "lands_in_hand_at_end" in turn
+
+
+def _had_attackers(turn: dict) -> bool:
+    return bool(turn["could_attack"])
+
+
+# No land played is a misplay only with a land in hand; with none it is the draw, and no fault of the pilot. Mana left open
+# beside an instant is how interaction is held up; with nothing at instant speed in hand it is mana unspent.
+MEASURES = {
+    "land_drops_missed": Measure("land_drops_missed_with_a_land_in_hand", _early, lambda t: not t["played_land"] and bool(t["lands_in_hand_at_end"]),
+                                 "land drops missed with a land in hand", f"turns in a seat's first {LAND_DROP_ROUNDS}"),
+    "no_land_to_play": Measure("turns_with_no_land_to_play", _early, lambda t: not t["played_land"] and not t["lands_in_hand_at_end"],
+                               "turns with no land in hand to play (the draw, not the pilot)", f"turns in a seat's first {LAND_DROP_ROUNDS}"),
+    "castable_left": Measure("turns_ended_with_a_castable_card_and_the_mana_for_it", _whole,
+                             lambda t: bool(t.get("castable_left")) and not t.get("castable_left_at_instant_speed"),
+                             "turns ended with a castable card, the mana for it and no instant to hold it for", "turns"),
+    "mana_held_for_an_instant": Measure("turns_ended_holding_mana_for_an_instant", _whole,
+                                        lambda t: bool(t.get("castable_left_at_instant_speed") and t.get("untapped_sources")),
+                                        "turns ended with mana open beside an instant", "turns"),
+    "no_attack": Measure("turns_with_attackers_and_no_attack", _had_attackers, lambda t: not t["attacked_with"],
+                         "turns with attackers and no attack", "turns it had an attacker"),
+    "held_back": Measure("turns_with_attackers_held_back_from_a_player_without_blockers", _had_attackers,
+                         lambda t: len(t["could_attack"]) > t["attacked_with"] and any(n == 0 for n in t["untapped_blockers"].values()),
+                         "turns attackers stayed home though some player had no untapped blocker", "turns it had an attacker"),
+    "all_in": Measure("turns_ended_with_creatures_but_none_untapped", lambda t: bool(t["attacked_with"]), lambda t: t.get("creatures_left_untapped") == 0,
+                      "attacks that left it no untapped creature", "turns it attacked"),
+}
 
 
 def pilot_record(game_dir: str | Path) -> dict:
@@ -35,6 +81,7 @@ def pilot_record(game_dir: str | Path) -> dict:
     lookup = directory.card_lookup()
     seats = [{"name": name, "kept": None, "turns": [], "left": None} for name in names]
     now: dict = {"turn": None, "row": None, "seat": None}
+    leavers = Leavers()
 
     def told(name: str) -> dict:
         return (lookup(name) if lookup else None) or {}
@@ -73,10 +120,10 @@ def pilot_record(game_dir: str | Path) -> dict:
             seats[event["seat"]]["kept"] = {
                 "mulligans": game.seats[event["seat"]].mulligans, "cards": [obj.name for obj in hand], "lands": len(hand) - len(spells),
                 "mana_rocks": [obj.name for obj in spells if told(obj.name).get("produces") and "Artifact" in told(obj.name).get("types", [])],
+                # As the briefing counts it for the pilot deciding: anything of three mana or less that taps for mana, a rock or an elf.
+                "cheap_mana": [obj.name for obj in spells if told(obj.name).get("produces") and told(obj.name).get("mana_value", 99) <= 3],
                 "plays_costing_two_or_less": [obj.name for obj in spells if told(obj.name).get("mana_value", 99) <= 2]}
-        for seat in game.seats:
-            if seat.status != "alive" and seats[seat.index]["left"] is None and game.turn.number >= 1:
-                seats[seat.index]["left"] = {"turn": game.turn.number, "round": max(seat.turns_taken, 1), "on_the_turn_of": names[game.turn.active]}
+        leavers.see(game)
         if game.turn.number != now["turn"]:
             if now["row"] is not None:
                 close(table)
@@ -87,7 +134,7 @@ def pilot_record(game_dir: str | Path) -> dict:
                 now["row"] = again  # a turn the game was rewound into goes on where its record stood
             elif game.turn.number >= 1 and me.status == "alive":
                 mine = [game.objects[i] for i in game.battlefield if game.objects[i].controller == me.index]
-                now["row"] = {"turn": game.turn.number, "round": me.turns_taken, "life": me.life, "hand": len(me.hand),
+                now["row"] = {"turn": game.turn.number, "round": round_of(game), "life": me.life, "hand": len(me.hand),
                               "lands": sum(1 for obj in mine if land(obj)),
                               "other_sources": sum(1 for obj in mine if not land(obj) and mana.source(game, obj, lookup)),
                               "played_land": False, "cast": [], "could_attack": None, "attacked_with": 0, "untapped_blockers": {}}
@@ -111,30 +158,19 @@ def pilot_record(game_dir: str | Path) -> dict:
     table = replay(directory, before)
     if now["row"] is not None and "untapped_sources" not in now["row"]:  # the last turn: no next turn began to close it
         close(table, "the game ended on this turn" if table.game.control.kind == "over" else "the game was stopped during this turn")
-    for seat in table.game.seats:  # whoever left during the last event
-        if seat.status != "alive" and seats[seat.index]["left"] is None:
-            seats[seat.index]["left"] = {"turn": table.game.turn.number, "round": max(seat.turns_taken, 1), "on_the_turn_of": names[table.game.turn.active]}
+    leavers.see(table.game)  # whoever left during the last event
+    for index, gone in leavers.out.items():
+        seats[index]["left"] = {"turn": gone["turn"], "round": gone["round"], "on_the_turn_of": names[gone["active"]] if gone["active"] is not None else None}
     for index, seat in enumerate(seats):
         turns = seat["turns"]
         for turn, later in zip(turns, [*turns[1:], None], strict=True):  # what the table did to it before it next untapped
             after = later["life"] if later else table.game.seats[index].life
             if "life_at_end" in turn:
                 turn["life_lost_before_next_turn"] = max(turn["life_at_end"] - after, 0)
-        whole = [t for t in turns if not t.get("cut_short")]  # a turn the game ended or stopped in says nothing of what was left undone
-        early = [t for t in whole if t["round"] <= LAND_DROP_ROUNDS and not t["played_land"] and "lands_in_hand_at_end" in t]
-        seat["totals"] = {
-            "turns": len(turns),
-            # No land played is a misplay only with a land in hand; with none it is the draw, and no fault of the pilot.
-            "land_drops_missed_with_a_land_in_hand": sum(1 for t in early if t["lands_in_hand_at_end"]),
-            "turns_with_no_land_to_play": sum(1 for t in early if not t["lands_in_hand_at_end"]),
-            # Mana left open beside an instant is how interaction is held up; with nothing at instant speed in hand it is mana unspent.
-            "turns_ended_with_a_castable_card_and_the_mana_for_it": sum(1 for t in whole if t.get("castable_left") and not t.get("castable_left_at_instant_speed")),
-            "turns_ended_holding_mana_for_an_instant": sum(1 for t in whole if t.get("castable_left_at_instant_speed") and t.get("untapped_sources")),
-            "turns_with_attackers_held_back_from_a_player_without_blockers": sum(
-                1 for t in turns if len(t["could_attack"] or []) > t["attacked_with"] and any(n == 0 for n in t["untapped_blockers"].values())),
-            "turns_with_attackers_and_no_attack": sum(1 for t in turns if (t["could_attack"] or []) and not t["attacked_with"]),
-            "turns_ended_with_creatures_but_none_untapped": sum(1 for t in turns if t["attacked_with"] and t.get("creatures_left_untapped") == 0),
-            "life_lost_after_such_turns": sum(t.get("life_lost_before_next_turn", 0) for t in turns if t["attacked_with"] and t.get("creatures_left_untapped") == 0)}
+        # Each count with the turns it is out of, and the same counts under the names the totals have always had.
+        seat["counted"] = {name: {"count": sum(1 for t in turns if m.could(t) and m.shows(t)), "of": sum(1 for t in turns if m.could(t))} for name, m in MEASURES.items()}
+        seat["totals"] = {"turns": len(turns), **{m.total: seat["counted"][name]["count"] for name, m in MEASURES.items()},
+                          "life_lost_after_such_turns": sum(t.get("life_lost_before_next_turn", 0) for t in turns if MEASURES["all_in"].could(t) and MEASURES["all_in"].shows(t))}
     return {"directory": str(directory.path), "seats": seats}
 
 
@@ -167,7 +203,7 @@ def render_pilot(record: dict, seat: int) -> str:
                      + (f" and could still have cast {', '.join(t['castable_left'])}" if t.get("castable_left") else "")
                      + (f" (held at instant speed: {', '.join(t['castable_left_at_instant_speed'])})" if t.get("castable_left_at_instant_speed") else ""))
     if row["left"]:
-        lines.append(f"  left the game in round {row['left']['round']} (table turn {row['left']['turn']}, {row['left']['on_the_turn_of']}'s turn)")
+        lines.append(f"  left the game in round {row['left']['round']} (table turn {row['left']['turn']}" + (f", {row['left']['on_the_turn_of']}'s turn)" if row["left"]["on_the_turn_of"] else ")"))
     lines.append(f"  in all: {totals['turns']} turns; in the first {LAND_DROP_ROUNDS}, {totals['land_drops_missed_with_a_land_in_hand']} land drop(s) missed with a land in hand "
                  f"and {totals['turns_with_no_land_to_play']} turn(s) with no land to play; "
                  f"{totals['turns_ended_with_a_castable_card_and_the_mana_for_it']} turn(s) ended with a castable card, the mana for it and no instant to hold it for "

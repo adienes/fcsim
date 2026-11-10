@@ -38,6 +38,32 @@ def replay(directory: GameDirectory, before=None) -> Table:
                         before=reader if before is not None else None)
 
 
+def round_of(game) -> int:
+    """The round a game is in: the active player's own turn number. It is what the table stamps on every event and tells
+    every player ("Round 9, The Wise Mothman's turn"), and the one meaning "round" has in everything computed from a
+    journal: a turn's round, the round a card was drawn or played in, the round a seat left in. A seat's own turns taken
+    is a different number once the players have taken unequal turns, and before this the rubric and the pilot record each
+    used one: Zuko "left in round 9" and "left the game in round 8" of the same game."""
+    return game.seats[game.turn.active].turns_taken
+
+
+class Leavers:
+    """Who has left a game, and when, as a replay goes by. `see` is given the table ahead of each event, and once more
+    when the journal ends: a seat found gone left during the event before, so it is put down with the turn, round and
+    active player of that event. `out` is {seat: {"turn", "round", "active", "conceded"}}."""
+
+    def __init__(self) -> None:
+        self.out: dict[int, dict] = {}
+        self.last = {"turn": 0, "round": 0, "active": None}
+
+    def see(self, game) -> None:
+        for seat in game.seats:
+            if seat.status != "alive" and seat.index not in self.out:
+                self.out[seat.index] = {**self.last, "conceded": seat.status == "conceded"}
+        if game.control.kind != "setup":
+            self.last = {"turn": game.turn.number, "round": round_of(game), "active": game.turn.active}
+
+
 def lands_in_hand(game, seat: int, lookup) -> list[str]:
     """The names of the land cards in a seat's hand, by what the table was told of each card (`lookup`)."""
     def land(obj) -> bool:

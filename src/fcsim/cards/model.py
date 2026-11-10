@@ -16,6 +16,8 @@ _ACTIVATED = re.compile(r"^(?:[^—:{]{1,40} — )?(?P<cost>[^:]+): (?P<effect>.
 _ADDS = re.compile(r"\b[Aa]dds? (?:(?:an amount of |that much |X )?(?P<symbols>(?:\{[^}]+\})+)|(?:an additional )?(?P<count>an amount of|\w+) mana\b)")
 _VARIES = re.compile(r"for each|equal to|that much|\bX\b", re.IGNORECASE)
 _PAID_IN_MANA_OR_LIFE = re.compile(r"(?:\{[^}]+\})+|Pay \d+ life", re.IGNORECASE)
+# What an ability says of where its mana may go: 191 cards say the first and some 50 the second (Jegantha, the Powerstones).
+_RESTRICTS = re.compile(r"(?:Spend this mana only|This mana can't be spent)[^.]*\.")
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,8 @@ class Card:
         source = self.tap_source or {"colors": [], "amount": 1}
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
-                "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"]}
+                "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
+                "mana_restriction": source.get("restriction")}
 
     @property
     def mana_abilities(self) -> list[dict]:
@@ -101,7 +104,7 @@ class Card:
 
     @property
     def tap_source(self) -> dict | None:
-        """What this card gives when it is simply tapped for mana: {"colors", "amount"}, or None.
+        """What this card gives when it is simply tapped for mana: {"colors", "amount", "unrestricted", "restriction"}, or None.
 
         Computed from the abilities whose whole cost is {T} with at most mana or life beside it. `amount`
         is the best of them net of the mana its own cost takes, so a Signet or a filter land ({1}, {T}:
@@ -109,17 +112,28 @@ class Card:
         trigger (firebending, "whenever this attacks, add"), from a sacrifice, or from tapping something
         else is not this: it is no source to count on turn after turn. An ability with a condition on
         activating it gives its colors but is never counted for more than one mana, and mana that may be
-        spent only on some things is counted like any other: both read a little generously, so that a
-        payment the rules allow is not refused.
+        spent only on some things is counted in `amount` like any other: both read a little generously, so
+        that a payment the rules allow is not refused.
+
+        Whoever must not overcount reads the other two. `unrestricted` is the most the card gives that can
+        pay for anything: 0 for Myr Reservoir and Jegantha, 1 for Hermitic Herbalist, whose second ability
+        adds two for Lessons alone. `restriction` is what the card says of the rest ("Spend this mana only to
+        cast Myr spells or activate abilities of Myr."), or None when `amount` is all unrestricted.
 
         A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
         (Urborg, Yavimaya: "each land is a Swamp"), and is one mana of those colors."""
         abilities = self.mana_abilities
         steady = [a for a in abilities if a["steady"] and a["net"] >= 1]
         if not steady:
-            return {"colors": sorted(self.produced_mana), "amount": 1} if self.is_land and self.produced_mana and not abilities else None
-        return {"colors": sorted({color for a in steady for color in a["colors"]}),
-                "amount": max(min(a["net"], 1) if a["conditional"] else a["net"] for a in steady)}
+            return {"colors": sorted(self.produced_mana), "amount": 1, "unrestricted": 1, "restriction": None} \
+                if self.is_land and self.produced_mana and not abilities else None
+
+        def gives(ability: dict) -> int:
+            return min(ability["net"], 1) if ability["conditional"] else ability["net"]
+        amount, free = max(map(gives, steady)), max((gives(a) for a in steady if not a["restricted"]), default=0)
+        said = list(dict.fromkeys(a["restriction"] for a in steady if a["restricted"]))
+        return {"colors": sorted({color for a in steady for color in a["colors"]}), "amount": amount, "unrestricted": free,
+                "restriction": " ".join(said) if free < amount else None}
 
     @property
     def text(self) -> str:
@@ -167,7 +181,8 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         taps     whether {T} is part of the cost
         steady   whether the cost is {T} with nothing but mana or life beside it: usable every turn
         conditional  whether it says "Activate only if" (a Verge's second color, Temple of the False God)
-        restricted  whether the mana may be spent only on some things ("Spend this mana only ...")
+        restricted  whether the mana may be spent only on some things ("Spend this mana only ...", "This mana can't be spent ...")
+        restriction  the sentence that says so, or None
         adds     how much mana the effect adds (1 where it varies: "for each", X)
         net      `adds` less the mana in the cost
         varies   whether the amount depends on the board
@@ -195,13 +210,15 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         if re.search(r"\b(?:color|type)", clause):
             colors |= set(produced_mana)
         stated |= colors
+        limits = _RESTRICTS.search(match["effect"])
         found.append({"cost": match["cost"], "taps": "{T}" in parts, "adds": amount, "net": amount - mana_in, "varies": varies,
                       "steady": "{T}" in parts and all(part == "{T}" or _PAID_IN_MANA_OR_LIFE.fullmatch(part) for part in parts),
-                      "conditional": "Activate only if" in match["effect"], "restricted": "Spend this mana only" in match["effect"], "colors": sorted(colors)})
+                      "conditional": "Activate only if" in match["effect"], "restricted": limits is not None, "restriction": limits[0] if limits else None,
+                      "colors": sorted(colors)})
     for word in type_line.split("—")[-1].split() if "Land" in type_line.split("—")[0] else ():
         color = _BASIC_LAND_TYPES.get(word)
         if color and color not in stated:
-            found.append({"cost": "{T}", "taps": True, "adds": 1, "net": 1, "varies": False, "steady": True, "conditional": False, "restricted": False, "colors": [color]})
+            found.append({"cost": "{T}", "taps": True, "adds": 1, "net": 1, "varies": False, "steady": True, "conditional": False, "restricted": False, "restriction": None, "colors": [color]})
     return found
 
 

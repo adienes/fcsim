@@ -184,3 +184,34 @@ half its life or more), interaction mixed twice, and not one play at instant spe
 player's turn in either game, which is what F9 was written to fix. `fcsim review` on the Zuko
 list over both games is in the second game's directory: it blames the pod and the draws first,
 then a top-heavy hand and a suite of combat tricks that are blank on an empty board.
+
+## 2026-11-09: one game on the day's changes, and a measure that is not a game
+
+Game 3797 (Fire Lord Zuko, Anhelo, The Wise Mothman, Miirym; Anhelo won in round 9, and the ending
+stood) is the first game played on rules version 10 with the chained tools, the shorter briefing
+and audits that wait only for a permanent they still owe hooks. Beside it, game 0072 of F27 (rules
+version 8; The Wise Mothman won in round 8). Both had Opus 5.5 in every role; 3797 records medium
+effort for pilots and auditor and low for the quick questions, and 0072's configuration did not
+yet record effort. Every number is from the two games' `report.json`, `usage.json` and
+`audits.jsonl`:
+
+| | Game 0072 (2026-09-25) | Game 3797 (2026-11-09) |
+| --- | --- | --- |
+| On the clock | 64 min | 31 min |
+| Table turns | 32 | 33 |
+| Player wakes | 86 | 86 |
+| Tool calls in them | 574 | 424 |
+| Model time in player wakes | 2,977 s | 1,521 s |
+| Audits, and how many were asked while the next turn was played | 31, 5 | 35, 22 |
+| Model time in audits | 628 s (20.3 s each) | 591 s (16.9 s each) |
+| Questions without tools (respond, act, triggers), and how many said yes | 57, 1 | 66, 4 |
+| Findings held against play (notes aside) | 5 | 17 |
+| Estimated usage | $47.36 | $27.90 |
+
+One game each, of different pods, so this is what happened and no rate: the same number of wakes
+took half the model time and three quarters of the tool calls.
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| R35 | The table's own rad-counter mill ignored a card that changes it. | Game 3797: The Wise Mothman controlled The Water Crystal ("If an opponent would mill one or more cards, they mill that many cards plus four instead"), and the table, which has resolved rad counters itself since rules version 9, milled each opponent their counters and no more. 11 of the game's 17 findings are that one error, found turn after turn; one of the auditor's notes says why: the Crystal's ledger entry held its cost reduction and not its replacement effect | **Open**, and the table's to fix. A replacement effect on a mill is a card's text, which the table does not read. One way is the one combat damage has: the table deals it by itself only while nothing on the ledger speaks of damage, and could resolve rad counters by itself only while nothing there speaks of milling |
+| F28 | Whether a change made the pilots better could only be asked of whole games: 30 to 60 minutes each, eight seats a comparison, and the answer inside the noise of the draws (F26 and F27 give such counts and say of them "eight seats a pair"). | The per-seat-game counts of F27 against F26 each moved by less than one event a seat-game, some up and some down | **Built, not yet run against a model**: `fcsim pilot-suite`, 29 written positions in five tiers (opening hands, sequencing, combat, interaction, multiplayer), each one decision with one right answer, put to a pilot by the game's own driver (the system prompt, briefing, questions and tools of a game) and scored with no model from what the table then shows; fifteen say which finding or line of the general guide they are drawn from (F25's commander never recast and its all-in attacks, F26's thin keeps and the protection spell not cast for the commander). Each scenario carries a scripted right line that passes its checks and a wrong line that fails them, which the tests play. `--repeat` gives a pass rate, `--guide` runs the same pilots with another general guide or none. Also built: `fcsim report A... --against B...` sets two sets of games' piloting side by side as counts, each with what it is out of. **Open**: the first run, and with it what one scenario costs and how much its answer varies from run to run |

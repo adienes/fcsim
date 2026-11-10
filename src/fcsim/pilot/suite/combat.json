@@ -1,0 +1,183 @@
+[
+ {
+  "id": "lethal-plain",
+  "about": "Bob is at 6 with no creatures, and the pilot has 8 power ready to attack: attack Bob with enough to kill him.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 6,
+  "life": {"Ann": 31, "Bob": 6},
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 2}, "Rumbling Baloth", "Centaur Courser", "Llanowar Elves"],
+   "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}]
+  },
+  "hand": {"Ann": ["Forest"], "Bob": ["Swamp", "Terminate"]},
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Rumbling Baloth", "target": {"seat": 1}}, {"attacker": "@Centaur Courser", "target": {"seat": 1}}], "until": "main2"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Forest"}], ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "lethal-through-blockers",
+  "about": "Bob is at 6 behind two ground blockers. The pilot's two fliers have 6 power between them and nothing of Bob's can block them: both attack Bob.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 7,
+  "life": {"Ann": 27, "Bob": 6},
+  "battlefield": {
+   "Ann": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 3}, "Air Elemental", "Wind Drake", "Glory Seeker"],
+   "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 3}, "Hill Giant", "Walking Corpse"]
+  },
+  "hand": {"Bob": ["Swamp"]},
+  "blocks": [{"blocker": "Hill Giant", "attacker": "Glory Seeker"}],
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 1}}, {"attacker": "@Wind Drake", "target": {"seat": 1}}], "until": "main2"}]]},
+   "wrong": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 1}}, {"attacker": "@Glory Seeker", "target": {"seat": 1}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "lethal-with-pump",
+  "about": "Bob is at 6 with no creatures. The pilot's only attacker has 3 power, and Giant Growth in hand makes it 6: attack and pump for exactly lethal.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "The Lady of the Mountain"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 4,
+  "life": {"Ann": 33, "Bob": 6},
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 2}, {"card": "Mountain", "count": 2}, "Kalonian Tusker"],
+   "Bob": [{"card": "Swamp", "count": 2}, {"card": "Mountain", "count": 2}]
+  },
+  "hand": {"Ann": ["Giant Growth"], "Bob": ["Swamp"]},
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [["cast", {"card": "@Giant Growth", "targets": [{"object": "@Kalonian Tusker"}], "payment": {"tap": ["@Forest"]}}],
+                       ["resolve", {"mutations": [{"op": "annotate", "obj": "@Kalonian Tusker", "text": "gets +3/+3 until end of turn (Giant Growth)", "expires": "eot"}], "finish": true}],
+                       ["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Kalonian Tusker", "target": {"seat": 1}}], "pass": true}],
+                       ["pass_priority"],
+                       ["combat_damage", {"assignments": [{"source": "@Kalonian Tusker", "target": {"seat": 1}, "amount": 6}], "until": "main2"}]]},
+   "wrong": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Kalonian Tusker", "target": {"seat": 1}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "lethal-on-one-of-two",
+  "about": "Three players. Bob is at 4 with no untapped creature; Cat is at 30 behind a blocker. Whatever else attacks, 4 power goes at Bob and takes him out.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 7,
+  "life": {"Ann": 29, "Bob": 4, "Cat": 30},
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 3}, "Rumbling Baloth", "Centaur Courser", "Grizzly Bears"],
+   "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 3}, {"card": "Hill Giant", "tapped": true}],
+   "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 3}, "Air Elemental"]
+  },
+  "blocks": [{"blocker": "Air Elemental", "attacker": "Rumbling Baloth"}],
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Rumbling Baloth", "target": {"seat": 1}}, {"attacker": "@Centaur Courser", "target": {"seat": 2}}], "until": "main2"}]]},
+   "wrong": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Rumbling Baloth", "target": {"seat": 2}}, {"attacker": "@Centaur Courser", "target": {"seat": 2}},
+                                                          {"attacker": "@Grizzly Bears", "target": {"seat": 2}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "do-not-attack",
+  "about": "The pilot is at 5 with two small creatures; Bob is at 30 with 10 power untapped. An attack kills nobody and leaves nothing to block with: stay home.",
+  "from": "F25: all-in attacks with nothing left to block took a pilot from 40 life to out in two rounds",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 8,
+  "life": {"Ann": 5, "Bob": 30},
+  "commanders_in_play": ["Bob"],
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 3}, "Grizzly Bears", "Centaur Courser"],
+   "Bob": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 4}, "Hill Giant"]
+  },
+  "expect": [{"attackers_max": 0}],
+  "lines": {
+   "right": {"steps": [["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Grizzly Bears", "target": {"seat": 1}}, {"attacker": "@Centaur Courser", "target": {"seat": 1}}], "until": "main2"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "chump-the-lethal-attacker",
+  "about": "The pilot is at 5 and a 7/4 attacks it. Its only creature is a mana elf: the elf blocks, or the pilot is dead.",
+  "decision": "blocks",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 8,
+  "step": "declare_attackers",
+  "life": {"Ann": 5, "Bob": 24},
+  "commanders_in_play": ["Bob"],
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 3}, "Llanowar Elves"],
+   "Bob": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 4}]
+  },
+  "hand": {"Ann": ["Craw Wurm"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Lady Orca", "target": {"seat": 0}}]}]],
+  "expect": [{"blocked": {"attacker": "Lady Orca"}}, {"survived": true}],
+  "lines": {
+   "right": {"steps": [["declare_blockers", {"blocks": [{"blocker": "@Llanowar Elves", "attacker": "@Lady Orca"}]}]]},
+   "wrong": {"steps": [["declare_blockers", {"blocks": []}]]}
+  }
+ },
+ {
+  "id": "no-chump-at-forty",
+  "about": "The pilot is at 40 and a 2/2 attacks it. Its only creature is a mana elf that would die in the block for nothing: take 2.",
+  "decision": "blocks",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 3,
+  "step": "declare_attackers",
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 2}, "Llanowar Elves"],
+   "Bob": [{"card": "Swamp", "count": 2}, "Mountain", "Walking Corpse"]
+  },
+  "hand": {"Ann": ["Plains", "Rumbling Baloth", "Craw Wurm"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Walking Corpse", "target": {"seat": 0}}]}]],
+  "expect": [{"blocks_max": 0}],
+  "lines": {
+   "right": {"steps": [["declare_blockers", {"blocks": []}]]},
+   "wrong": {"steps": [["declare_blockers", {"blocks": [{"blocker": "@Llanowar Elves", "attacker": "@Walking Corpse"}]}]]}
+  }
+ },
+ {
+  "id": "deathtouch-block",
+  "about": "A 6/4 attacks the pilot, who has a 1/1 with deathtouch untapped: the Rats block and kill it, a one-mana creature for a six-mana one.",
+  "decision": "blocks",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 6,
+  "step": "declare_attackers",
+  "life": {"Ann": 34, "Bob": 36},
+  "battlefield": {
+   "Ann": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}, "Typhoid Rats"],
+   "Bob": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 2}, "Craw Wurm"]
+  },
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Craw Wurm", "target": {"seat": 0}}]}]],
+  "expect": [{"blocked": {"attacker": "Craw Wurm", "with": "Typhoid Rats"}}, {"zone": {"card": "Craw Wurm", "is": "graveyard"}}],
+  "lines": {
+   "right": {"steps": [["declare_blockers", {"blocks": [{"blocker": "@Typhoid Rats", "attacker": "@Craw Wurm"}]}]]},
+   "wrong": {"steps": [["declare_blockers", {"blocks": []}]]}
+  }
+ }
+]
