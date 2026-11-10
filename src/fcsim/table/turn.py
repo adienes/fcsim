@@ -6,8 +6,8 @@ trigger), a hook in the ledger says so and the step is handed to a seat instead.
 
 from __future__ import annotations
 
-from . import ledger, mana, mutations, rules, state_based, triggers
-from .model import STEPS, Control, Dice, Game, Request, Resolution, Resume, StackItem, TableError, resume
+from . import ledger, mana, mutations, rules, state_based, told, triggers
+from .model import STEPS, Control, Dice, Game, Obj, Request, Resolution, Resume, StackItem, TableError, resume
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
 _HOLDABLE = frozenset({"untap", "draw", "cleanup"})
@@ -256,6 +256,8 @@ def _queue_step_triggers(game: Game, step: str) -> None:
                           "their first main phase began")
         else:
             game.wait_for_trigger(active.index, text)
+    if rules.suspend_ticks(game) and step == "upkeep" and active.status == "alive":
+        _tick_suspended(game)
     due = [e for e in game.ledger if e.get("kind") == "delayed" and e.get("step") == step and e.get("whose", "any") in ("any", game.turn.active)]
     for entry in due:  # once: a delayed trigger is used up by the step it waited for
         game.ledger.remove(entry)
@@ -272,12 +274,62 @@ def _queue_step_triggers(game: Game, step: str) -> None:
             game.wait_for_trigger(entry["controller"], entry.get("text", ""), entry.get("source"))
 
 
+def time_counters(obj: Obj) -> int:
+    return sum(n for kind, n in obj.counters.items() if kind.lower().startswith("time"))
+
+
+def has_suspend(game: Game, obj: Obj) -> bool:
+    """Whether the card data says this card has suspend, the one part of rule 702.62b a table cannot count: a card is
+    suspended if it is in exile, has suspend and has a time counter on it. A card an effect gave suspend to ("it gains
+    suspend") is not known to have it."""
+    return bool(told.keywords(told.known(obj, getattr(game, "_lookup", None)), ("suspend",)))
+
+
+def _tick_suspended(game: Game) -> None:
+    """Rule 702.62a, its second ability: "At the beginning of your upkeep, if this card is suspended, remove a time
+    counter from it." It is no permanent's, so no hook can carry it, and it depends on no card's text: the table puts
+    it on the stack for each suspended card of the player whose upkeep it is and resolves it itself, as it does the
+    rad counter trigger. In game 0023 it was missed in four upkeeps of four, and the pilot suite's scenario for it was
+    failed in both of its runs.
+
+    A card in exile with time counters that the card data does not show to have suspend is one an effect may have
+    suspended: that trigger is offered to its owner, who knows."""
+    owner = game.seats[game.turn.active]
+    for obj in (game.objects[i] for i in owner.exile):
+        left = time_counters(obj)
+        name = obj.name if obj.public else "a card in exile"
+        if left and has_suspend(game, obj) and not obj.face_down:
+            _stack_script(game, {"controller": owner.index, "source": None, "bound": {"self": obj.uid}, "script": [{"op": "tick"}],
+                                 "text": f"Suspend (rule 702.62a): remove a time counter from {name}, which has {left}."}, "their upkeep began")
+        elif left:
+            game.wait_for_trigger(owner.index, f"{name} is in exile with {left} time counter(s), and the table does not know it to have suspend. If an effect gave it suspend "
+                                               "(rule 702.62b), put this on the stack and take a time counter off it as it resolves; if not, decline it.", about={"self": obj.uid})
+
+
+def _last_counters(game: Game, facts: list[dict]) -> None:
+    """Rule 702.62a, the third ability of suspend: "When the last time counter is removed from this card, if it's
+    exiled, you may play it without paying its mana cost if able." The table sees the counter come off, whoever takes
+    it; the cast is the card's owner's, so the trigger waits for them with what to do in its words."""
+    for fact in facts:
+        obj = game.objects.get(fact.get("id")) if fact.get("event") == "counters" and str(fact.get("kind", "")).lower().startswith("time") and int(fact.get("delta") or 0) < 0 else None
+        if obj is None or obj.zone != "exile" or time_counters(obj) or game.seats[obj.owner].status != "alive":
+            continue
+        known = has_suspend(game, obj) and not obj.face_down
+        name = obj.name if obj.public else "a card in exile"
+        game.wait_for_trigger(obj.owner, f"Suspend (rule 702.62a): the last time counter came off {name}" + ("" if known else ", if it has suspend, which the table does not know")
+                              + ". You may cast it now without paying its mana cost: put this trigger on the stack, and as it resolves call `cast` for the card with \"because\": "
+                              "\"suspend\" and a payment whose `note` says its mana cost is not paid. A creature cast this way has haste. If you do not cast it, decline the "
+                              "trigger: the card stays in exile.", about={"self": obj.uid})
+
+
 def collect_triggers(game: Game) -> None:
     """Match what has happened against the ledger's event triggers and queue each match for its
     controller. The table cannot read a card, but it can tell that "a Dragon entered under seat 2"
     fits the pattern the auditor wrote down for Ganax (see `triggers`). A loose match is fine: the
     controller declines a trigger that does not really apply, and the auditor checks."""
     facts, game.facts = game.facts, []
+    if rules.suspend_ticks(game):
+        _last_counters(game, facts)
     _match(game, facts, game.ledger)
 
 

@@ -74,5 +74,7 @@ scripts_return_the_dead = _since(13, "scripts_return_the_dead", "A script that r
 created_from_nowhere = _since(14, "created_from_nowhere", "A token that is created comes from no zone, and fits no pattern that asks where a permanent came from")
 activations_pay = _since(15, "activations_pay", "An activated ability's own cost is paid by the table where the card data reads it: its permanent is tapped, "
                                                 "untapped, sacrificed or exiled, life is paid, counters come off it or go on, its card is discarded")
+suspend_ticks = _since(15, "suspend_ticks", "A suspended card loses a time counter in its owner's upkeep by the table's own trigger (rule 702.62a), and the cast "
+                                            "when the last comes off waits for its owner")
 loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
                                                   "there says how many")
