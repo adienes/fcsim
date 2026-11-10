@@ -26,6 +26,14 @@ def get(game: Game, obj_id: int) -> Obj:
         raise TableError("gone", "That object is no longer there; it changed zones. Look at the table again.") from None
 
 
+def controlled(game: Game, seat: int, obj_id: int, what: str) -> Obj:
+    """A permanent the seat controls, to `what` with (attack, block, pay); anything else is refused."""
+    obj = get(game, obj_id)
+    if obj.zone != "battlefield" or obj.controller != seat:
+        raise TableError("not_yours", f"You can only {what} with a permanent you control.")
+    return obj
+
+
 def successor(game: Game, obj_id: int | None) -> Obj | None:
     """The object a dead id's card is now, if the table still remembers where it went."""
     seen = set()

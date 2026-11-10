@@ -169,47 +169,6 @@ def unknown(game: Game, lookup: Callable[[str], dict | None] | None) -> list[Obj
     return [game.objects[i] for i in _in_combat(_fighting(game)) if stats(game, game.objects[i], lookup) is None]
 
 
-def lost(game: Game) -> list[tuple[int, str]]:
-    """The living players the rules say have lost, each with the reason: no life (rule 704.5a), a draw from an empty
-    library (704.5b), ten poison counters (704.5c), 21 combat damage from one commander (903.10a). A player whose loss
-    the ledger holds (a hook of kind hold with step "loss": Platinum Angel) has not lost, and nobody has while an
-    effect the table cannot apply speaks of losing the game."""
-    if ledger.bearing(game, "loss"):
-        return []
-    found = []
-    for seat in game.seats:
-        if seat.status != "alive" or ledger.hold(game, "loss", seat.index) is not None:
-            continue
-        lethal = next((f"21 or more commander damage from {source}" for source, n in seat.commander_damage.items() if n >= 21), None)
-        reason = f"{seat.life} life, rule 704.5a" if seat.life <= 0 else \
-            f"{seat.counters['poison']} poison counters, rule 704.5c" if seat.counters.get("poison", 0) >= 10 else \
-            "drew from an empty library, rule 704.5b" if seat.drew_from_empty else lethal
-        if reason:
-            found.append((seat.index, reason))
-    return found
-
-
-def doomed(game: Game, lookup) -> list[tuple[Obj, str]]:
-    """Creatures the state-based actions remove, where the table is sure: toughness 0 or less (rule
-    704.5f), or lethal damage marked and no indestructibility (704.5g). It is sure only of a creature
-    whose numbers it knows and which carries no note, and only while nothing on the ledger speaks of
-    prevention, regeneration or indestructibility; every other case stays with the players."""
-    if ledger.bearing(game, "death", present=rules.modifiers_apply(game)):
-        return []
-    found = []
-    for obj in (game.objects[i] for i in game.battlefield):
-        if "creature" not in obj.type_line.lower() or obj.annotations or obj.phased_out or obj.face_down:
-            continue
-        known = stats(game, obj, lookup)
-        if known is None:
-            continue
-        if known["toughness"] <= 0:
-            found.append((obj, "has toughness 0 or less and is put into its owner's graveyard (rule 704.5f)"))
-        elif obj.damage and obj.damage >= known["toughness"] and "indestructible" not in known["keywords"]:
-            found.append((obj, "has lethal damage marked on it and is destroyed (rule 704.5g)"))
-    return found
-
-
 def menace_problem(game: Game, blocks: list[dict], lookup) -> str | None:
     """An attacker with menace that these blocks leave with exactly one blocker."""
     for attacker_id in {b["attacker"] for b in blocks}:

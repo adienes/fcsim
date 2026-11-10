@@ -66,13 +66,6 @@ def ability_of(game: Game, source: Obj, text: str, lookup: Lookup | None) -> dic
     return None
 
 
-def _own(game: Game, seat: int, obj_id: int) -> Obj:
-    obj = mutations.get(game, obj_id)
-    if obj.zone != "battlefield" or obj.controller != seat:
-        raise TableError("not_yours", "You can only pay with a permanent you control.")
-    return obj
-
-
 def _mana(colors) -> str:
     return "".join(f"{{{color}}}" for color in colors)
 
@@ -124,7 +117,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
         used = {use.slot: use.way for use in chosen if use.way is not None}
         pool = "".join(use.floating for use in chosen if use.floating)
         payment |= {"tap": list(used), **({"pool": pool} if pool else {})}
-    tapped = [_own(game, seat, i) for i in payment.get("tap", [])]
+    tapped = [mutations.controlled(game, seat, i, "pay") for i in payment.get("tap", [])]
     for index, obj in enumerate(tapped):
         if obj.tapped or obj in tapped[:index]:
             raise TableError("already_tapped", f"{obj.name} is already tapped.")
@@ -173,7 +166,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
 
 def _given_up(game: Game, seat: int, payment: dict, spell: Obj | None) -> tuple[list[Obj], list[Obj]]:
     """The permanents a payment says are sacrificed and the cards it says are discarded, each one its player's to give up."""
-    given, thrown = [_own(game, seat, i) for i in payment.get("sacrifice", [])], [mutations.get(game, i) for i in payment.get("discard", [])]
+    given, thrown = [mutations.controlled(game, seat, i, "pay") for i in payment.get("sacrifice", [])], [mutations.get(game, i) for i in payment.get("discard", [])]
     for obj in thrown:
         if obj.zone != "hand" or obj.owner != seat or obj is spell:
             raise TableError("not_yours", f"A card discarded for a cost is another card in your own hand, and {obj.name if obj.face_known_to(seat) else 'that'} is not.")

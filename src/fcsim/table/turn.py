@@ -6,8 +6,8 @@ trigger), a hook in the ledger says so and the step is handed to a seat instead.
 
 from __future__ import annotations
 
-from . import ledger, mana, mutations, rules, triggers
-from .model import STEPS, Control, Dice, Game, Request, Resume, StackItem, TableError, resume
+from . import ledger, mana, mutations, rules, state_based, triggers
+from .model import STEPS, Control, Dice, Game, Request, Resolution, Resume, StackItem, TableError, resume
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
 _HOLDABLE = frozenset({"untap", "draw", "cleanup"})
@@ -130,7 +130,7 @@ def release(game: Game) -> None:
         raise TableError("not_waiting", "The table is not waiting at an audit checkpoint.")
     how, game.audit_pending = game.control.detail["resume"], False
     if rules.table_applies_losses(game):
-        _losses(game)  # what led to them has now been checked: see `_losses`
+        state_based.remove_losers(game)  # what led to them has now been checked
         if game.control.kind == "over":
             return
     if how["do"] == "restore":
@@ -330,64 +330,16 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             grouped[id(hook)] = waiting
 
 
-def _losses(game: Game) -> None:
-    """Rules 704.5a-c and 903.10a: a player with no life, ten poison counters, 21 damage from one commander or a draw
-    from an empty library has lost, and leaves before anyone gets priority.
-
-    Nothing brings a player back, so in a game with an auditor a loss waits for the audit: the table applies it when
-    a checkpoint is released, never between two, and the driver calls one (`Table.checkpoint`) when it sees a loss
-    pending (`Table.pending_losses`). Until then the player who has lost is given no priority. The driver used to
-    remove players itself, by a patch; and the table, knowing nothing of it, would hand a player at 0 life the pen."""
-    from . import mechanics
-    for seat, reason in mechanics.lost(game):
-        name = game.seats[seat].name
-        mutations.eliminate(game, seat)
-        game.announcements.append(f"The table applies a state-based action: {name} loses ({reason}). {name} is out of the game.")
-
-
-def _has_lost(game: Game, seat: int) -> bool:
-    from . import mechanics
-    return any(loser == seat for loser, _ in mechanics.lost(game))
-
-
 def _state_based_actions(game: Game) -> None:
-    """Rule 704.3: whenever a player would receive priority, the state-based actions the table applies itself, and then
-    the triggers of everything that has happened since priority was last given."""
+    """Rule 704.3: whenever a player would receive priority, the state-based actions the table applies itself
+    (`state_based`), and then the triggers of everything that has happened since priority was last given."""
     if rules.table_applies_losses(game) and not game.gated:
-        _losses(game)
+        state_based.remove_losers(game)
     if rules.sure_deaths(game):
-        _state_based_deaths(game)
+        state_based.bury(game)
     if rules.commander_goes_home(game):
-        _commanders_home(game)
+        state_based.commanders_home(game)
     collect_triggers(game)
-
-
-def _state_based_deaths(game: Game) -> None:
-    """Before anyone receives priority (rule 704.3): the deaths the table is sure of. What dies here is seen by
-    the triggers collected straight after, as it should be."""
-    from . import mechanics  # mechanics reads the model only; imported here to keep this module's imports as they were
-    lookup = getattr(game, "_lookup", None)
-    if lookup is None:
-        return
-    for obj, why in mechanics.doomed(game, lookup):
-        name = obj.name if obj.public else "A creature"
-        gone = mutations.move(game, obj, "graveyard")
-        game.announcements.append(f"{name} {why}.")
-        if gone is not None and gone.is_commander:
-            mutations.move(game, gone, "command")
-            game.announcements.append(f"{gone.name} is a commander, and goes from the graveyard to the command zone (rule 903.9a).")
-
-
-def _commanders_home(game: Game) -> None:
-    """Rule 903.9a, as a state-based action: a commander in a graveyard or in exile goes to the command zone, unless
-    its owner said, when it was put there, that it stays. The table sent a commander home only from the deaths it
-    applied itself; one sacrificed to Fleshbag Marauder stayed in its owner's graveyard, and the pilot, sure it could
-    not be recast, never cast its commander again in five rounds with six to nine mana."""
-    for obj in [o for o in game.objects.values() if o.is_commander and o.zone in ("graveyard", "exile") and not o.stays and not o.face_down]:
-        came_from = obj.zone
-        mutations.move(game, obj, "command")
-        game.announcements.append(f"{obj.name} is a commander, and goes from {game.seats[obj.owner].name}'s {came_from} to the command zone "
-                                  "(rule 903.9a).")
 
 
 def about(game: Game, fact: dict | None) -> dict:
@@ -454,7 +406,7 @@ def _give_priority(game: Game, seat: int) -> None:
         return
     if game.pending_triggers:  # something triggered since priority was last granted: it goes on the stack first
         return grant_priority(game, seat)
-    if rules.table_applies_losses(game) and (game.seats[seat].status != "alive" or _has_lost(game, seat)):
+    if rules.table_applies_losses(game) and (game.seats[seat].status != "alive" or state_based.has_lost(game, seat)):
         return pass_priority(game, seat)  # nobody who has left, or who has lost and waits only for the audit, gets priority
     game.control = Control.priority(seat)
     if _yielding(game, seat):
@@ -526,7 +478,7 @@ def _begin_resolution(game: Game) -> None:
         game.announcements.append(f"The script {game.seats[item.controller].name} gave for {item.source_name} does nothing as written, "
                                   "so it is theirs to resolve by hand.")
         item.script = None
-    game.resolution = {"item": item, "batches": 0, "status": "open"}
+    game.resolution = Resolution(item=item, batches=0, status="open")
     game.control = Control.resolution(item.controller)
 
 

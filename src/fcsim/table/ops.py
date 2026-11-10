@@ -56,6 +56,20 @@ def _where(game: Game, obj: Obj) -> str:
         else f"{_who(game, obj.owner)}'s {obj.zone}"
 
 
+def targets_text(game: Game, targets: list[dict]) -> str:
+    """The targets of a spell, an ability or an attack, as the log names them: " targeting Bob, Grizzly Bears (Cat)"."""
+    names = []
+    for target in targets:
+        if "seat" in target:
+            names.append(game.seats[target["seat"]].name)
+        elif "item" in target:
+            names.append(next((i.source_name for i in game.stack if i.id == target["item"]), "a spell"))
+        else:
+            obj = mutations.get(game, target["obj"])
+            names.append(f"{public_name(obj)} ({game.seats[obj.controller].name})")
+    return f" targeting {', '.join(names)}" if names else ""
+
+
 def _selected(game: Game, dice: Dice, actor: int, op: dict) -> list[Obj]:
     """The objects an op names: by handle (`obj`, `objs`) or by place (`from`)."""
     if "from" in op:
