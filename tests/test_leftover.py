@@ -65,7 +65,7 @@ def test_a_land_drop_is_missed_with_a_land_in_hand_when_a_land_could_be_played(g
     ann, bob = (seat["turns"] for seat in record["seats"])
     # Bob drew his Island in the end step of a turn he had no land to play in: the record said NO LAND PLAYED with Island in hand.
     assert (bob[0]["played_land"], bob[0]["lands_it_could_have_played"]) == (False, []) and "Island" in [o.name for o in _hand(game, BOB, 3)]
-    assert "no land to play (none in hand)" in render_pilot(record, BOB).splitlines()[2] and "NO LAND PLAYED" not in render_pilot(record, BOB)
+    assert "      no land to play (none in hand); cast nothing" in render_pilot(record, BOB).splitlines() and "NO LAND PLAYED" not in render_pilot(record, BOB)
     # Ann held a Forest through her second turn and played none: that is a land drop missed.
     assert (ann[1]["played_land"], ann[1]["lands_it_could_have_played"]) == (False, ["Forest"]) and "NO LAND PLAYED with Forest in hand" in render_pilot(record, ANN)
     assert record["seats"][ANN]["counted"]["land_drops_missed"] == {"count": 1, "of": 3} and record["seats"][BOB]["counted"]["land_drops_missed"] == {"count": 0, "of": 3}
@@ -104,9 +104,8 @@ def test_what_could_still_be_cast_takes_mana_was_in_hand_in_time_and_does_someth
     assert (second["untapped_sources"], second["castable_left"], second["castable_left_at_instant_speed"], second["castable_given_a_target"]) == \
         (2, ["Cub", "Sprout"], ["Growth"], ["Raise"])
     assert MEASURES["mana_held_for_an_instant"].shows(second) and not MEASURES["castable_left"].shows(second)
-    line = render_pilot(record, ANN).splitlines()[3]
-    assert "ended with 2 mana source(s) untapped and could still have cast Cub, Sprout (held at instant speed: Growth) (the mana for Raise, which asks for a " \
-           "target the journal cannot show was there)" in line
+    assert "      ended with 2 mana source(s) untapped and could still have cast Cub; Sprout (held at instant speed: Growth) (the mana for Raise, which asks for a " \
+           "target the journal cannot show was there)" in render_pilot(record, ANN).splitlines()
     # With one mana, as the first turn stood before the Elf was cast, Sprout is short: the table asks about a spell with X at X = 1.
     first = record["seats"][ANN]["turns"][0]["in_hand"]
     assert (first["Sprout"], first["Elf"], first["Growth"], first["Cub"]) == ("short", "cast", "payable", "short") and "Vision" not in first
@@ -134,6 +133,10 @@ def test_mana_an_effect_kept_is_said_to_be_floating():
     totals = {"turns": 1, **{m.total: 0 for m in MEASURES.values()}, "life_lost_after_such_turns": 0}
     told = render_pilot({"seats": [{"name": "Ann", "kept": None, "turns": [turn], "left": None, "totals": totals}]}, 0)
     assert "ended with 0 mana source(s) untapped and 4 mana floating and could still have cast Cub" in told
+    # Mana that floats is mana open: beside an instant it could pay for, the turn is one that held mana for it, with no source untapped.
+    held = {**turn, "castable_left": [], "castable_left_at_instant_speed": ["Growth"]}
+    assert MEASURES["mana_held_for_an_instant"].shows(held) and not MEASURES["mana_held_for_an_instant"].shows({**held, "mana_floating": 0})
+    assert "      >> counted below: turns ended with mana open beside an instant" in render_pilot({"seats": [{"name": "Ann", "kept": None, "turns": [held], "left": None, "totals": totals}]}, 0)
 
 
 @pytest.mark.parametrize(("mechanics", "held"), [(13, ["Rot"]), (12, [])])

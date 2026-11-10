@@ -136,12 +136,16 @@ woken, and how many of those went to a seat that then did nothing in the wake it
 screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
 the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
 each commander's casts; the clock, the cost and the findings the directory records. It names a
-cause only where the journal does (what was resolving, the attackers of a damage step, who acted
-and why), and the narrative is given the same facts. `rubric` scores the game as a
+cause only where the journal does (what was resolving, the attackers of a damage step, the spell
+a player was paying for, who acted and why), and the narrative is given the same facts. What a
+player gave up to pay for its own spell is a cost and no swing. A line of it is a line: a swing
+of several things is told a thing to a line, a long list is folded, and cards are parted by a
+semicolon, since a card's name may have a comma of its own. `rubric` scores the game as a
 game (length, participation, interaction, how the losers went out). `pilot` tells how each seat
 was played: the hand it kept, land drops missed with a land in hand, what each card it held as a
 main phase began could be paid with that turn, turns ended with a castable card and the mana,
-attacks that left nothing to block with, and open attacks left at home. An open attack is what
+attacks that left nothing to block with, and open attacks left at home. A turn is a few short
+lines, the last of which says which of the counts at the foot the turn is in. An open attack is what
 the record can call worth making without judging a combat: a creature with power that could
 attack, and a player none of whose untapped creatures could block it. Every one of these is the
 table's own answer, the same the pilot's briefing gave (`Table.payability`, `open_attacks`,

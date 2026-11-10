@@ -41,7 +41,7 @@ from .play.aggregate import compare as compare_games
 from .play.aggregate import render as render_aggregate
 from .play.hooklib import HookLibrary, describe_cards
 from .play.narrative import STYLES, summarize
-from .play.pilotlog import pilot_record, render_pilot
+from .play.pilotlog import pilot_record, render_pilots
 from .play.recap import recap
 from .play.recap import render as render_recap
 from .play.rubric import measure as measure_rubric
@@ -911,7 +911,7 @@ def _game(args: argparse.Namespace) -> int:
 def _pilot(args: argparse.Namespace) -> int:
     record = pilot_record(args.game_dir)
     wanted = [i for i, seat in enumerate(record["seats"]) if not args.seat or args.seat.casefold() in seat["name"].casefold()]
-    _show(args, {**record, "seats": [record["seats"][i] for i in wanted]}, lambda _: "\n\n".join(render_pilot(record, i) for i in wanted))
+    _show(args, {**record, "seats": [record["seats"][i] for i in wanted]}, lambda _: render_pilots(record, wanted))
     return 0
 
 

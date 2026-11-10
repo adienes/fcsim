@@ -160,7 +160,7 @@ def test_void_from_an_event_the_game_stopped_there_for_every_reader(played, game
     assert f"The journal goes on for {played['events'] - cut} more event(s), to a win by Bob: none of that is believed." in text
     assert "Cat, round 2, table turn 5, Bob's turn: 0 life, rule 704.5a (the table had still to remove the player where this reading of the journal ends)." in text
     # What the run cost was spent, and is said to be the whole run's; what the driver said of the ending is of a part that is not believed.
-    assert "10 min on the clock; 10 model calls, 100 s of model time" in text and "(the whole run, the part that is void included)" in text
+    assert "10 min on the clock; 10 model calls, 100 s of model time" in " ".join(text.split()) and "(the whole run, the part that is void included)" in text
     assert "The driver recorded of the ending" not in text
     # The finding that was put to Bob at the event is no finding; the audit of what came after is no audit.
     assert told["audits"] == {"audits": 2, "findings_held_against_play": 1, "findings_that_did_not_stand": 1}

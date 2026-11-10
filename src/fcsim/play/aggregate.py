@@ -12,10 +12,12 @@ no model and no new game, so it is the cheap measure of a change to the pilots: 
 by side, as counts, and says how many seat-games stand behind each side. No test of significance is made of them.
 
 Each card a deck's pilot saw is counted over all the games twice. `cards` has the card record's counts: seen, played,
-held. `held` has, from the pilot record, the seat's own turns that began with the card in hand and what each came to
-(`pilotlog.VERDICTS`): cast, payable and passed over, too little mana, or the mana in number and not in colours. The
-last is said for every deck, since a card held for want of a colour is a fault of the mana and reads everywhere else
-as a card nobody cast.
+held; `card_facts` what it costs and how often it was played from exile. `held` has, from the pilot record, the seat's own turns that began with
+the card in hand or in the command zone and what each came to (`pilotlog.VERDICTS`): cast, payable and passed over,
+too little mana, or the mana in number and not in colours. The last is said for every deck, since a card held for want
+of a colour is a fault of the mana and reads everywhere else as a card nobody cast. The two counts are of different
+things, and the table says so: a card played the turn it arrived, or from exile, was played and never began a turn in
+hand.
 """
 
 from __future__ import annotations
@@ -100,7 +102,7 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
     """Several games added up. A game marked void as a whole (`play.void`) is in `void` and in nothing else. A game void
     from an event is added up as the game that stopped there, which is what each record read of it: no winner, no
     elimination after the event, its turns up to it; its row says so (`void`)."""
-    games, decks, cards, held, unread, pilots, voided = [], {}, {}, {}, [], {}, []
+    games, decks, cards, held, unread, pilots, voided, facts = [], {}, {}, {}, [], {}, [], {}
     for game_dir in game_dirs:
         try:
             mark = read_void(game_dir)
@@ -108,6 +110,7 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
                 voided.append({"directory": Path(game_dir).name, "void": mark})
                 continue
             scored, seen, piloted = measure(game_dir), card_record(game_dir), pilot_record(game_dir)
+            costs = Believed.open(game_dir).card_lookup() or (lambda _: None)   # what each card costs, as the game pinned it
         except Exception as error:  # noqa: BLE001 - one journal that does not replay must not cost the report of the others
             unread.append({"directory": Path(game_dir).name, "error": f"{type(error).__name__}: {error}"[:300]})
             continue
@@ -128,19 +131,23 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
             _add(pilots.setdefault(seat["name"], _blank()), name, flown)
             for row in seen["seats"][index]["cards"]:
                 card = cards.setdefault(seat["name"], {}).setdefault(row["name"], {"seen": 0, "played": 0, "rounds_held": 0, "stuck_at_end": 0})
+                fact = facts.setdefault(seat["name"], {}).setdefault(row["name"], {"mana_cost": (costs(row["name"]) or {}).get("mana_cost") or "", "played_from_exile": 0})
+                fact["played_from_exile"] += row.get("played_from") == "exile"
                 card["seen"] += 1
                 card["played"] += row["played_round"] is not None
                 card["rounds_held"] += row["rounds_in_hand"]
                 card["stuck_at_end"] += row["ended_in"] == "hand" and row["rounds_in_hand"] >= 2
-            for turn in flown["turns"]:   # a turn the game ended or stopped in says nothing of what was not cast in it
-                for in_hand, verdict in ({} if turn.get("cut_short") else turn.get("in_hand", {})).items():
+            for turn in flown["turns"]:
+                for in_hand, verdict in turn.get("in_hand", {}).items():
+                    if turn.get("cut_short") and verdict != "cast":
+                        continue   # a turn the game ended or stopped in says nothing of what was not cast in it; what was cast in it was cast
                     card = held.setdefault(seat["name"], {}).setdefault(in_hand, _held())
                     card["turns"] += 1
                     card[verdict] += 1
                     card["mana_cost"] = flown["mana_costs"].get(in_hand, "")
     tally = {measure_: dict(Counter(g["verdicts"].get(measure_, "-") for g in games)) for measure_ in
              ("length", "participation", "interaction", "threat rotation", "turn weight", "ending")}
-    return {"games": games, "decks": decks, "cards": cards, "held": held, "verdicts": tally, "unread": unread, "pilots": pilots, "void": voided}
+    return {"games": games, "decks": decks, "cards": cards, "card_facts": facts, "held": held, "verdicts": tally, "unread": unread, "pilots": pilots, "void": voided}
 
 
 def compare(game_dirs: list[str | Path], against: list[str | Path]) -> dict:
@@ -258,18 +265,22 @@ def _wanting_a_colour(decks: dict, held: dict, most: int = 5) -> list[str]:
     return lines
 
 
-def _cards(name: str, seen: dict, held: dict) -> list[str]:
+def _cards(name: str, seen: dict, held: dict, facts: dict) -> list[str]:
     """Every card one deck's pilot saw, a row each: what the card record counted of it, then what the pilot record did."""
-    rows = {card: {**_held(), **held.get(card, {}), **counted} for card, counted in seen.items()}
+    rows = {card: {**_held(), **held.get(card, {}), **counted, **facts.get(card, {})} for card, counted in seen.items()}
     width = max(map(len, rows), default=4)
-    lines = ["", f"CARDS {name} saw. seen: the games it came to hand in, or was exiled face up from the library; played: the games it was played in; held: rounds in hand,",
-             "      in all; STUCK: in hand at the end after two rounds or more. Then its own turns that began with the card in hand, turns the game ended or stopped in",
-             "      aside, and what each came to: cast that turn; payable at some point of its main phases and not cast; too little mana; the mana in number, not in colours.",
+    lines = ["", f"CARDS {name} saw, a row each, counted twice over.",
+             "      What became of the card (the card record). seen: the copies that came to hand or were exiled face up from the library, a game each for all but a",
+             "      basic land; played: those of them that were played; held: rounds in hand, in all; STUCK: in hand at the end after two rounds or more.",
+             "      Its own turns that began with the card in hand or in the command zone (the pilot record), and what each came to: cast that turn; payable at some",
+             "      point of its main phases and not cast; too little mana; the mana in number, not in colours. A card played on the turn it arrived, or from exile,",
+             "      was played without beginning a turn in hand: 0 turns. A turn the game ended or stopped in counts only for what was cast in it.",
              f"  {'card':<{width}}  {'cost':<16}seen  played  held   turns  cast  payable  short  colours"]
     for card, c in sorted(rows.items(), key=lambda row: (-row[1]["stuck_at_end"], -row[1]["rounds_held"], row[0])):
         other = [f"{c[verdict]} {VERDICTS[verdict]}" for verdict in VERDICTS if verdict not in ("cast", "payable", "short", "colours") and c[verdict]]
         lines.append(f"  {card:<{width}}  {c['mana_cost']:<16}{c['seen']:>4}{c['played']:>8}{c['rounds_held']:>6}{c['turns']:>8}{c['cast']:>6}{c['payable']:>9}{c['short']:>7}"
-                     f"{c['colours']:>9}" + ("  STUCK" * (c["stuck_at_end"] > 0)) + (f"  (and {'; '.join(other)})" if other else ""))
+                     f"{c['colours']:>9}" + ("  STUCK" * (c["stuck_at_end"] > 0)) + (f"  (and {'; '.join(other)})" if other else "")
+                     + (f"  (played from exile{' x' + str(c['played_from_exile']) if c['played_from_exile'] > 1 else ''})" if c.get("played_from_exile") else ""))
     return lines
 
 
@@ -303,7 +314,7 @@ def render(report: dict, *, deck: str | None = None) -> str:
     lines += _piloting(report.get("pilots", {})) + _wanting_a_colour(report["decks"], report.get("held", {}))
     for name, rows in report["cards"].items():
         if deck is not None and deck.casefold() in name.casefold():
-            lines += _cards(name, rows, report.get("held", {}).get(name, {}))
+            lines += _cards(name, rows, report.get("held", {}).get(name, {}), report.get("card_facts", {}).get(name, {}))
     return "\n".join(lines)
 
 
