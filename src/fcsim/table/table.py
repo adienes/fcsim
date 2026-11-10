@@ -285,6 +285,11 @@ class Table:
         if rules.last_triggers(game):
             turn.last_triggers(game)
         ledger.forget_gone(game)
+        if rules.cards_conserved(game) and not self._replaying and (lost := mutations.misplaced(game)):
+            self.dice.rollback()
+            raise TableError("lost_card", f"Nothing was done, because it would leave a card where nobody can reach it: {'; '.join(lost[:3])}. "
+                                          "Every card is in exactly one zone. To take a spell off the stack use `counter`, which puts its card "
+                                          "in its owner's graveyard or wherever `to` says; to finish resolving one, `finish_resolution`.")
         self.game, self.rev = game, self.rev + 1
         event = {"n": len(self.events), "rev": self.rev, "seat": seat, "tool": tool, "args": args,
                  "turn": before.number, "step": before.step,  # when the call was made, not where it led

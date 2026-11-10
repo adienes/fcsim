@@ -115,6 +115,15 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
     return obj
 
 
+def cease(game: Game, obj: Obj) -> None:
+    """An object that is no card stops existing where it is: a token or a copy that would go anywhere else."""
+    zone = _zone_list(game, obj)
+    if obj.id in zone:
+        zone.remove(obj.id)
+    game.stack[:] = [item for item in game.stack if item.obj != obj.id]
+    del game.objects[obj.id]
+
+
 def shuffle(game: Game, seat: int, dice: Dice, *, only_unknown: bool = False) -> None:
     """Shuffle a library. With `only_unknown`, cards whose position someone knows stay where
     they are and the rest are shuffled among the other positions (used after a rewind)."""
@@ -202,6 +211,14 @@ def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
             control(game, obj, obj.owner)
         if obj.attached_to is not None and obj.attached_to not in game.objects:
             obj.attached_to = None
+    if rules.cards_conserved(game):
+        # Rule 800.4a: what the leaving player controlled on the stack ceases to exist if no card stands for it, and is
+        # exiled if the card is another player's. Such a card used to stay "on the stack" with no spell: in no zone at all.
+        resolving = [game.resolution["item"]] if game.resolution and game.resolution["item"].controller == seat else []
+        for item in [*game.stack, *resolving]:
+            card = game.objects.get(item.obj) if item.controller == seat and item.obj is not None else None
+            if card is not None and card.zone == "stack":
+                move(game, card, "exile")
     game.stack[:] = [item for item in game.stack if item.controller != seat]
     game.pending_triggers[:] = [t for t in game.pending_triggers if t["seat"] != seat]
     game.turn.extra_turns[:] = [s for s in game.turn.extra_turns if s != seat]
@@ -212,6 +229,22 @@ def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
     if len(living) <= 1:
         game.winner = living[0] if living else None
         game.control.kind, game.control.seats, game.control.detail = "over", [], {}
+
+
+def misplaced(game: Game) -> list[str]:
+    """Every object is in exactly one zone: this names each that is not. A card on the stack is there as some spell's
+    card, the resolving spell's included. Nothing the table accepts may leave a card in no zone, where nobody can see
+    or reach it: a countered Delayed Blast Fireball was once only "removed from the stack", and was nowhere."""
+    held: dict[int, list[str]] = {}
+    for zone, ids in [("battlefield", game.battlefield), *((zone, getattr(seat, zone)) for seat in game.seats for zone in SEAT_ZONES)]:
+        for obj_id in ids:
+            held.setdefault(obj_id, []).append(zone)
+    spells = {item.obj for item in game.stack} | ({game.resolution["item"].obj} if game.resolution else set())
+    wrong = [f"{obj.name} is in no zone" + (" (on the stack with no spell)" if obj.zone == "stack" else "")
+             for obj in game.objects.values() if not held.get(obj.id) and not (obj.zone == "stack" and obj.id in spells)]
+    wrong += [f"{game.objects[i].name} is in {' and '.join(zones)}" for i, zones in held.items()
+              if i in game.objects and (len(zones) > 1 or zones[0] != game.objects[i].zone)]
+    return wrong + [f"a card that no longer exists is listed in a {zones[0]}" for i, zones in held.items() if i not in game.objects]
 
 
 _EXTRA_STEPS = ("upkeep", "draw", "main1", "main2", "end")

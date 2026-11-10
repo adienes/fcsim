@@ -57,3 +57,5 @@ concession_before_keeping = _since(10, "concession_before_keeping", "A player wh
 question_ends_damage = _since(10, "question_ends_damage", "A question asked as combat damage is dealt ends that step when answered")
 modifiers_apply = _since(11, "modifiers_apply", "What the table does by itself is adjusted by the replacement effects the ledger holds as data, "
                                                 "and left to a player where an effect it cannot apply speaks of it")
+countered_card_has_a_zone = _since(11, "countered_card_has_a_zone", "A spell taken off the stack has its card put into its owner's graveyard, or where its player says")
+cards_conserved = _since(11, "cards_conserved", "Nothing the table accepts leaves a card in no zone; a leaving player's spell that is another's card is exiled")

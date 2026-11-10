@@ -647,13 +647,37 @@ def _skip_step(s: Step) -> None:
     s.say(f"The {s.op.get('step')} step will be skipped{s.because}.")
 
 
-@mutation("remove_from_stack", "item!")
-def _remove_from_stack(s: Step) -> None:
-    before = len(s.game.stack)
-    s.game.stack[:] = [item for item in s.game.stack if item.id != s.op.get("item")]
-    if len(s.game.stack) == before:
+_COUNTERED_TO = ("graveyard", "exile", "hand", "library", "command")
+
+
+@mutation("counter", "item!: the spell or ability, by its handle on the stack", "to: where a countered spell's card goes, if not its owner's graveyard: "
+          + " | ".join(_COUNTERED_TO), "position: \"top\" | \"bottom\" (library)", aliases=("remove_from_stack",),
+          doc="counters a spell or ability, or takes one off the stack for any other reason. A spell's card goes to its owner's graveyard unless "
+              "`to` says otherwise; a copy or a token ceases to exist; an ability just goes.")
+def _counter(s: Step) -> None:
+    game, op = s.game, s.op
+    item = next((i for i in game.stack if i.id == op.get("item")), None)
+    if item is None:
         raise TableError("gone", "That stack item is no longer on the stack.")
-    s.say(f"{s.me} removes an ability from the stack{s.because}.")
+    card = game.objects.get(item.obj) if item.obj is not None else None
+    if card is None or card.zone != "stack" or not rules.countered_card_has_a_zone(game):
+        game.stack.remove(item)
+        s.say(f"{s.me} removes an ability from the stack{s.because}." if not rules.countered_card_has_a_zone(game) else
+              f"{s.me} counters {item.source_name} ({_who(game, item.controller)}){s.because}: it leaves the stack.")
+        return
+    # Unwind countered Delayed Blast Fireball with remove_from_stack, the stack item went, and the card was in no zone.
+    to = str(op.get("to") or "graveyard")
+    if to not in _COUNTERED_TO:
+        raise TableError("bad_zone", f"A countered spell's card goes to one of: {', '.join(_COUNTERED_TO)} (its owner's graveyard if you say nothing).")
+    name, owner = _named(card), _who(game, card.owner)
+    if card.token is not None:
+        mutations.cease(game, card)
+        s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: a token, it ceases to exist.")
+        return
+    home = card.is_commander and to in ("hand", "library")  # rule 903.9b; from a graveyard or exile it goes home when priority is next given
+    moved = mutations.move(game, card, "command" if home else to, position=op.get("position", "top"))
+    s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: it goes to {owner}'s {moved.zone}"
+          + (" zone, as a commander may instead of " + to if home else "") + ".")
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list",
