@@ -62,6 +62,8 @@ def _model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_defau
     parser.add_argument("--max-cost", type=_cost_limit, default=argparse.SUPPRESS, metavar="USD|none",
                         help=f"Reported-cost limit (default: {cost_default:g} USD for Claude-only runs, none with Codex)")
     parser.set_defaults(default_max_cost=cost_default)
+    parser.add_argument("--stay-awake", action="store_true", help="On macOS, keep the machine from idle sleep while this runs "
+                        "(or set FCSIM_STAY_AWAKE=1). Off by default: whether the machine stays awake is its owner's decision")
 
 
 def _budget(args: argparse.Namespace) -> Budget:
@@ -230,6 +232,8 @@ def main(argv: list[str] | None = None) -> int:
     pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
                      help="Add N opponents drawn at random from EDHREC's most-built commanders (their average lists); with --games, "
                           "each game draws its own")
+    pod.add_argument("--allow-illegal", action="store_true",
+                     help="Play a list that breaks a deck-building rule (size, colour identity, a banned card) as it is. By default it is refused")
     pod.add_argument("--keep-seating", action="store_true",
                      help="Seat the decks in the order given. By default the seating is drawn from the seed, like who goes first")
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
@@ -239,8 +243,12 @@ def main(argv: list[str] | None = None) -> int:
     pod.add_argument("--out", default="games")
 
     args = parser.parse_args(argv)
-    if args.command in ("goldfish", "pod", "summarize", "review") or (args.command == "audit" and args.action == "suite"):
-        _stay_awake()
+    if hasattr(args, "stay_awake"):  # the commands that ask a model, and so can run for hours
+        if args.stay_awake or os.environ.get("FCSIM_STAY_AWAKE") == "1":
+            _stay_awake()
+        elif sys.platform == "darwin":
+            print("The machine may go to sleep while this runs, and the run stops while it sleeps; pass --stay-awake or set "
+                  "FCSIM_STAY_AWAKE=1 to keep it awake.", file=sys.stderr, flush=True)
     if args.command == "pod" and args.games > 1 and not args.resume:
         return _pods(args, list(argv) if argv is not None else sys.argv[1:])
     if args.command in ("cards", "deck", "audit", "goldfish", "pod", "status", "summarize", "rubric", "pilot", "review", "report"):
@@ -504,6 +512,8 @@ def _pod(args: argparse.Namespace) -> int:
                           seed=args.seed, out_root=args.out, rules=rules, resume=resume, audit_every=args.audit_every,
                           triage_runners=[make_runner(args.backend, model=args.triage_model or args.model, effort=args.triage_effort,
                                                       budget=budget) for _ in args.decks],
+                          role_notes={} if args.triage_model else {"triage": "the players' model: no --triage-model was given"},
+                          allow_illegal=args.allow_illegal,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
                           rewind_to=rewind_to, rewind_because=args.because, generic_guide=os.path.join("decks", "_generic", "primer.md"))
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
@@ -530,10 +540,11 @@ def _rounds_begun(game_dir: str) -> int:
 
 
 def _stay_awake() -> None:
-    """On macOS, keep the machine from idle sleep for as long as this process lives. A laptop on
-    battery sleeps within minutes of its owner leaving, and the second pod lost ninety minutes to it:
-    model calls simply stop, and the monotonic clock that times them stops too, so nothing shows."""
-    if sys.platform == "darwin" and shutil.which("caffeinate") and not os.environ.get("FCSIM_ALLOW_SLEEP"):
+    """On macOS, keep the machine from idle sleep for as long as this process lives. Only when asked: with --stay-awake
+    or FCSIM_STAY_AWAKE=1. A laptop on battery sleeps within minutes of its owner leaving, and the second pod lost
+    ninety minutes to it: model calls simply stop, and the monotonic clock that times them stops too, so nothing
+    shows. Whether to trade that for a machine that does not sleep is its owner's to decide, each time."""
+    if sys.platform == "darwin" and shutil.which("caffeinate"):
         subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

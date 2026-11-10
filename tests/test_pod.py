@@ -1476,3 +1476,80 @@ def test_a_background_audit_whose_verdict_never_came_is_still_owed_on_resume(dat
     auditor = FakeRunner([OK] * 40, budget)
     play_pod([], [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=1, resume=directory, echo=lambda *_: None)
     assert f"event {acted} " in auditor.asked[0]["prompt"]                            # the resume audits from where the verdict was owed
+
+
+def test_the_game_records_what_was_run_for_every_role_and_a_resume_adds_its_own(database, tmp_path):
+    budget = Budget(max_calls=300)
+    auditor = FakeRunner([OK] * 40, budget)
+    auditor.effort = "medium"
+    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], auditor, database, cycles=1, seed=4, out_root=tmp_path / "games",
+                      echo=lambda *_: None, role_notes={"triage": "the players' model: no --triage-model was given"})
+    config = json.loads((Path(report["directory"]) / "config.json").read_text())
+    roles = config["roles"]
+    assert roles["seats"] == [{"backend": "custom", "model": "scripted", "effort": None}] * 3 == roles["triage"]
+    assert roles["auditor"] == {"backend": "fake", "model": "fake", "effort": "medium"} == roles["judge"]
+    assert roles["notes"] == {"triage": "the players' model: no --triage-model was given", "judge": "the auditor's runner, with the judge's brief"}
+    judge = FakeRunner([OK] * 5, budget)
+    judge.model = "another"
+    play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
+             echo=lambda *_: None, judge_runner=judge, triage_runners=[ScriptedSeat(budget) for _ in range(3)])
+    config = json.loads((Path(report["directory"]) / "config.json").read_text())
+    assert config["roles"] == roles and len(config["resumed"]) == 1 and config["resumed"][0]["at_event"] > 0
+    assert config["resumed"][0]["roles"]["judge"]["model"] == "another" and config["resumed"][0]["roles"]["notes"] == {}
+
+
+def test_an_illegal_list_is_refused_unless_it_is_allowed_and_a_resumed_game_never_is(database, tmp_path):
+    budget = Budget(max_calls=300)
+    lists = decks(tmp_path)
+    lists[1].write_text("103 Forest\n\n1 Pir, Imaginative Rascal\n", encoding="utf-8")          # 104 cards, as one deck's every game was played
+    with pytest.raises(ValueError, match=r"Not a legal Commander deck: .*pir\.txt: The deck has 104 cards.*--allow-illegal"):
+        play_pod(lists, [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4, out_root=tmp_path / "games",
+                 echo=lambda *_: None)
+    assert not (tmp_path / "games").exists()                                                      # refused before anything is written
+    report = play_pod(lists, [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4,
+                      out_root=tmp_path / "games", echo=lambda *_: None, allow_illegal=True, shuffle_seats=True)
+    config = json.loads((Path(report["directory"]) / "config.json").read_text())
+    assert report["stopped"] is None and [bool(found) for found in config["deck_issues"]] == [name == "Pir" for name in config["seats"]]
+    again = play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
+                     echo=lambda *_: None)
+    assert again["stopped"] is None
+
+
+def test_a_resumed_game_is_replayed_with_the_cards_as_it_pinned_them(database, tmp_path, monkeypatch):
+    from fcsim.play import pod
+    from fcsim.play.gamedir import GameDirectory
+    budget = Budget(max_calls=300)
+    report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, seed=4,
+                      out_root=tmp_path / "games", echo=lambda *_: None)
+    asked = []
+
+    def changed(_database):
+        """The live card data after an update that would send the journal down another path: every card is now a creature."""
+        return lambda name: asked.append(name) or {"mana_value": 9, "types": ["Creature"], "type_line": "Creature", "keywords": [], "mana_cost": "{9}"}
+    monkeypatch.setattr(pod, "_lookup", changed)
+    again = play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
+                     echo=lambda *_: None)
+    assert again["stopped"] is None and again["journal"] == "replays to the same game" and asked == []     # every name was in the game's own cards.json
+    lookup = GameDirectory.open(report["directory"]).card_lookup(lambda name: {"types": ["Made up"]})
+    assert "Land" in lookup("Island")["types"] and lookup("A card the game never pinned") == {"types": ["Made up"]}
+
+
+def test_nothing_keeps_the_machine_awake_unless_its_owner_asks(monkeypatch, tmp_path, capsys):
+    from fcsim import cli
+    spawned = []
+    monkeypatch.setattr(cli.subprocess, "Popen", lambda command, **_: spawned.append(command))
+    monkeypatch.setattr(cli.sys, "platform", "darwin")
+    monkeypatch.setattr(cli.shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setattr(cli, "play_pod", lambda *a, **k: {"directory": str(tmp_path), "stopped": "stubbed"})
+    monkeypatch.setattr(cli, "CardDatabase", lambda: None)
+    monkeypatch.delenv("FCSIM_STAY_AWAKE", raising=False)
+    (tmp_path / "report.md").write_text("stub", encoding="utf-8")
+    cli.main(["pod", "a.txt", "b.txt"])
+    assert spawned == [] and "The machine may go to sleep while this runs" in capsys.readouterr().err and "--stay-awake" in cli.main.__globals__["_stay_awake"].__doc__
+    cli.main(["rubric", str(tmp_path)])                                # a command that asks no model says nothing about sleep
+    assert "sleep" not in capsys.readouterr().err
+    cli.main(["pod", "a.txt", "b.txt", "--stay-awake"])
+    assert [command[:2] for command in spawned] == [["caffeinate", "-i"]] and "may go to sleep" not in capsys.readouterr().err
+    monkeypatch.setenv("FCSIM_STAY_AWAKE", "1")
+    cli.main(["pod", "a.txt", "b.txt"])
+    assert len(spawned) == 2

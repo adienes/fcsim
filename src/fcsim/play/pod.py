@@ -135,6 +135,19 @@ def _lookup(database: CardDatabase):
     return lookup
 
 
+def _roles(runners: list, triage_runners: list | None, auditor_runner, judge_runner, notes: dict[str, str] | None = None) -> dict:
+    """What was run, for config.json: the backend, model and effort of every seat's pilot, of the runners that answer its
+    respond-or-pass questions, of the auditor and of the judge. A game's record otherwise says nothing of the effort its
+    pilots thought at, or that its quick questions went to the same model as its turns."""
+    def role(runner) -> dict:
+        return {"backend": getattr(runner, "backend", "custom"), "model": getattr(runner, "model", None), "effort": getattr(runner, "effort", None)}
+    found = {"seats": [role(r) for r in runners], "triage": [role(r) for r in triage_runners or runners], "auditor": role(auditor_runner),
+             "judge": role(judge_runner or auditor_runner)}
+    notes = {"judge": "the auditor's runner, with the judge's brief", "triage": "the seats' own runners"} \
+        | ({} if judge_runner is None else {"judge": ""}) | ({} if triage_runners is None else {"triage": ""}) | (notes or {})
+    return {**found, "notes": {k: v for k, v in notes.items() if v}}
+
+
 def _names(decks: list) -> list[str]:
     names = []
     for index, deck in enumerate(decks):
@@ -148,7 +161,8 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
              resume: str | Path | None = None, audit_every: str = "turn", triage_runners: list[Runner] | None = None,
              refresh_before_blocks: bool = True, judge_runner: Runner | None = None, hook_library: str | Path | None = None,
              shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
-             generic_guide: str | Path | None = None, background_audits: bool = True, echo=lambda line: print(line, flush=True)) -> dict:
+             generic_guide: str | Path | None = None, background_audits: bool = True, allow_illegal: bool = False,
+             role_notes: dict[str, str] | None = None, echo=lambda line: print(line, flush=True)) -> dict:
     """Play up to `cycles` turns per seat. `runners[i]` pilots seat i; share one Budget across all
     runners and the auditor to cap the whole game.
 
@@ -170,7 +184,11 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
     `generic_guide` is a file every pilot reads before its own deck's primer: how to play Commander well, whatever
     the deck (decks/_generic/primer.md); the game keeps the text it began with.
     With `shuffle_seats` the decks are seated in an order drawn from the seed, so that who sits to whose
-    left changes from game to game as well as who goes first; `runners[i]` still pilots `deck_paths[i]`."""
+    left changes from game to game as well as who goes first; `runners[i]` still pilots `deck_paths[i]`.
+    A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
+    a resumed game is never refused. `role_notes` says, by role, anything about how a runner was chosen that the runner
+    cannot say itself ("triage": the players' model, no other having been asked for); config.json keeps it with the
+    backend, model and effort of every role."""
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
@@ -191,21 +209,33 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
         if deck.unknown or not deck.commanders:
             raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
     names, count = _names(decks), len(decks)
+    roles = _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
     if earlier:
-        return _play(earlier, Table.replay(earlier.read("config.json")["table"], earlier.events(),
-                                           card_lookup=_lookup(database)),
-                     earlier.read("config.json")["seats"], decks, runners, auditor_runner, database, cycles, rules, echo,
+        config, events = earlier.read("config.json"), earlier.events()
+        # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
+        # journal down another path; the live data answers only for a name the game never pinned.
+        table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(_lookup(database)))
+        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles}]})
+        return _play(earlier, table,
+                     config["seats"], decks, runners, auditor_runner, database, cycles, rules, echo,
                      earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                      audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
                      judge_runner=judge_runner, hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
                      generic=generic, background_audits=background_audits)
+    issues = [validate_deck(deck, database) for deck in decks]
+    broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
+              for path, found in zip(deck_paths, issues, strict=True) if any(i.severity == "error" for i in found)]
+    if broken and not allow_illegal:
+        # Every game of one deck was played with 104 cards: the issue was written into config.json and the game went on.
+        raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " Fix the list (`fcsim deck check` shows it), "
+                         "or pass --allow-illegal to play it as it is.")
     seed = seed if seed is not None else secrets.randbelow(2 ** 31)
     if shuffle_seats:
         order = random.Random(f"seating-{seed}").sample(range(count), count)
         deck_paths, decks, runners = [deck_paths[i] for i in order], [decks[i] for i in order], [runners[i] for i in order]
         triage_runners = [triage_runners[i] for i in order] if triage_runners else None
-        projects, primers = [projects[i] for i in order], [primers[i] for i in order]
-        names = _names(decks)
+        projects, primers, issues = [projects[i] for i in order], [primers[i] for i in order], [issues[i] for i in order]
+        names, roles = _names(decks), _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
     directory = GameDirectory(out_root, "pod_" + "-".join(names), seed)
     table = Table([{"name": name, "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]}
                    for name, deck in zip(names, decks, strict=True)], seed=seed,
@@ -223,10 +253,10 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
                                     "table": table.config, "models": [r.model for r in runners],
                                     "backends": [getattr(r, "backend", "custom") for r in runners],
                                     "auditor_model": auditor_runner.model,
-                                    "auditor_backend": getattr(auditor_runner, "backend", "custom"),
+                                    "auditor_backend": getattr(auditor_runner, "backend", "custom"), "roles": roles,
                                     "projects": [project.hashes(database) if project else None for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
-                                    "deck_issues": [[i.to_dict() for i in validate_deck(d, database)] for d in decks]})
+                                    "deck_issues": [[i.to_dict() for i in found] for found in issues]})
     return _play(directory, table, names, decks, runners, auditor_runner, database, cycles, rules, echo,
                  audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
                  judge_runner=judge_runner, hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
