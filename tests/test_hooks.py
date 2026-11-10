@@ -144,3 +144,41 @@ def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_pa
         assert ("Rhystic Study" in pod.known_hooks) == kept and library.is_file() == kept
         assert bool(pod.report["audits"][-1].get("hooks_refused")) != kept
     assert any(e["text"] == hook["text"] for e in table.game.ledger) is False and len(table.game.ledger) == 1   # this game's ledger has the latest
+
+
+def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_path):
+    """In one game 5 of 28 turn-end audits ran in the background: most of the rest waited for a land that enters tapped, which no hook describes."""
+    from fcsim.play.pod import _hookless
+    assert _hookless("({T}: Add {R} or {W}.)\nThis land enters tapped unless you control a Mountain or a Plains.", ())                 # Clifftop Retreat
+    assert _hookless("({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.", ())            # Steam Vents
+    assert _hookless("This land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)", ("Cycling",))                      # a Triome
+    assert _hookless("Flying, haste", ("Flying", "Haste")) and _hookless("{T}, Sacrifice this token: Add one mana of any color.", ())
+    assert _hookless("Norin enters with a +1/+1 counter on it.", (), "Norin, Swift Survivalist")
+    assert not _hookless("Other Zombies you control get +1/+1.", ()) and not _hookless("Whenever this creature attacks, draw a card.", ())
+    assert not _hookless("Prowess", ("Prowess",)) and not _hookless("Decayed", ("Flying",))                                              # keywords that trigger
+    assert not _hookless("Creatures your opponents control enter tapped.", ())
+    library = tmp_path / "hooks.json"
+    study = {"kind": "event_trigger", "controller": "its controller", "on": {"event": "cast", "who": "opponent"},
+             "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."}
+    upkeep = {"kind": "event_trigger", "controller": "its controller", "text": "At the beginning of each of your postcombat main phases, you may pay X life."}
+    library.write_text(json.dumps({"Rhystic Study": [study], "Tymna the Weaver": [upkeep]}))
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.table, pod.table.game.turn.active
+
+    def arrives(name: str, token: dict | None = None) -> None:
+        if token:
+            table.patch([{"op": "create_token", "token": token, "controller": me}], "test")
+        else:
+            first = table.game.seats[me].library[0]
+            table.game.objects[first].name = name
+            table.patch([{"op": "move", "objs": [first], "to": "battlefield"}], "test")
+        pod.rehook()
+    arrives("Halimar Depths")                                           # "When this land enters, look at the top three cards": a trigger nobody has described
+    assert pod.undescribed() == ["Halimar Depths"]
+    table.game.objects[table.game.battlefield[-1]].entered_turn -= 1
+    for name, token in (("Evolving Wilds", None), ("Shorikai, Genesis Engine", None), ("Drake", {"name": "Drake", "types": "Creature — Drake", "power": 2, "toughness": 2, "text": "Flying"}),
+                        ("Rhystic Study", None), ("Tymna the Weaver", None)):
+        arrives(name, token)   # activated abilities only; a token with a keyword; a card that took a pattern from the library; one that took its text
+        assert pod.undescribed() == [], name
+    arrives("Zombie", DECAYED)
+    assert pod.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was

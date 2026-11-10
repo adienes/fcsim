@@ -848,23 +848,36 @@ class _Pod:
         self.apply_verdict(server, verdict, reply, snapshot=snapshot, unit=unit, end=end, turn=turn, losing=losing)
 
     def can_defer(self) -> bool:
-        """Whether this turn's audit can run while the next one is played: every permanent that arrived this turn is one the
-        auditor has nothing to write down for, so no trigger of the next turn waits on its description."""
+        """Whether this turn's audit can run while the next one is played: no permanent that arrived this turn is one the
+        auditor has yet to write hooks for, so no trigger of the next turn waits on its description."""
         return self.audit_every == "turn" and self.background is not None and not self.undescribed()
 
     def undescribed(self) -> list[str]:
-        """The permanents that arrived this turn that the auditor has yet to describe: what keeps its audit from the background."""
+        """The permanents that arrived this turn that the audit still owes hooks: what keeps it from the background. Not owed
+        any: a permanent whose text has nothing a hook could say (a land that enters tapped, a token with flying); and one
+        that took its hooks from the library as it arrived, all its triggers among them. The audit of such a turn finds
+        what was played wrongly just the same, a little later; what it could not do later is describe a card in time."""
         game, found = self.table.game, []
         for obj in (game.objects[i] for i in game.battlefield):
             if obj.entered_turn != game.turn.number:
                 continue
-            if obj.face_down or (obj.token is not None and str(obj.token.get("text") or "").strip()):
+            if obj.face_down:
                 found.append(obj.name if obj.public else "a face-down permanent")
-                continue
-            card = self.database.find(obj.name) if obj.token is None else None
-            if obj.token is None and (card is None or not _needs_nothing_written(card, self.known_hooks)):
+            elif not self.owes_no_hooks(obj):
                 found.append(obj.name)
         return found
+
+    def owes_no_hooks(self, obj) -> bool:
+        """Whether the auditor has nothing to write down for this permanent as it stands."""
+        described = any(e.get("source") == obj.id and e.get("kind") != "delayed" for e in self.table.game.ledger)
+        if obj.token is not None:
+            return described or _hookless(str(obj.token.get("text") or ""), mechanics.KEYWORDS)
+        card = self.database.find(obj.name)
+        if card is None:
+            return False
+        if obj.name not in self.known_hooks:
+            return _needs_nothing_written(card, self.known_hooks) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
+        return _needs_nothing_written(card, self.known_hooks) or (described and _incomplete(card, self.known_hooks[obj.name]) is None)
 
     def incomplete(self) -> dict[str, str]:
         """The permanents whose hooks, as the library holds them, are fewer than the triggers in their card's text: by public
@@ -1133,8 +1146,7 @@ class _Pod:
                 # Aang, Swift Savior came in during an attack and its controller never got to stack the trigger.
                 arrived = [o for o in (game.objects[i] for i in game.battlefield) if o.controller == seat and o.id not in self.greeted
                            and o.entered_turn == game.turn.number and o.token is None
-                           and not any(e.get("source") == o.id for e in game.ledger)
-                           and not ((card := self.database.find(o.name)) is not None and _needs_nothing_written(card, self.known_hooks))]
+                           and not any(e.get("source") == o.id for e in game.ledger) and not self.owes_no_hooks(o)]
                 self.greeted.update(o.id for o in game.objects.values() if o.controller == seat and o.zone == "battlefield")
                 if arrived:
                     if seat != me:
@@ -1486,6 +1498,22 @@ def trigger_abilities(card) -> int:
             words = [re.match(r"\s*([a-z]+(?: [a-z]+)?)", part.lower()) for part in re.split(r"[,;]", line)]
             count += sum(1 for m in words if m and (m[1] in TRIGGER_KEYWORDS or m[1].split()[0] in TRIGGER_KEYWORDS))
     return count
+
+
+def _hookless(text: str, keywords, name: str = "") -> bool:
+    """Whether this text has nothing in it a hook could say. Every line is one of: keywords, none of them a trigger; an
+    activated ability, which its player uses by hand; or how the permanent itself enters ("This land enters tapped unless
+    ...", "As this land enters, you may pay 2 life"), which was over when it arrived. Anything else may be a trigger or
+    an effect on other things, and is the auditor's to read."""
+    known = {str(k).lower() for k in keywords} - TRIGGER_KEYWORDS
+    itself = "|".join(re.escape(n) for n in {name, name.split(",")[0]} if n)
+    enters = re.compile(rf"(?:As )?(?:this \w+{'|' + itself if itself else ''}) enters\b", re.I)
+    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in text.splitlines()):
+        if not line or enters.match(line) or (":" in line.split('"')[0] and not _TRIGGER_LINE.match(line)):
+            continue
+        if not all(any(part.strip().lower().startswith(k) for k in known) for part in re.split(r"[,;]", line)):
+            return False
+    return True
 
 
 def _incomplete(card, hooks: list[dict]) -> str | None:
