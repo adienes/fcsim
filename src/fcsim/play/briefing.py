@@ -11,8 +11,7 @@ from __future__ import annotations
 import json
 import re
 
-from ..audit import describe
-from ..audit.auditor import card_reference
+from ..audit.tabletext import card_reference, describe
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
 from ..tools import scripting

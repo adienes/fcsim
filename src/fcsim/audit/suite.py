@@ -16,7 +16,8 @@ from ..agents import BudgetExceeded, RunnerError, cost_summary
 from ..table import STEPS, ScriptedRunner, Table, ledger, triggers
 from ..table.model import Control, Obj
 from . import fixes
-from .auditor import SERIOUS, Auditor
+from .auditor import Auditor
+from .prompts import SERIOUS
 
 SUITE_DIR = Path(__file__).with_name("suite")
 

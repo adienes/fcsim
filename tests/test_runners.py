@@ -9,7 +9,7 @@ import pytest
 
 from fcsim.agents import BOOKKEEPING, Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, Role, Roles, RunnerError, cost_summary, make_runner
 from fcsim.agents.codex import strict_schema, strip_optional_nulls
-from fcsim.audit.auditor import VERDICT_SCHEMA
+from fcsim.audit import VERDICT_SCHEMA
 from fcsim.cli import main
 from fcsim.mcp import McpConnection
 

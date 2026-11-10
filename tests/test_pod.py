@@ -1110,7 +1110,7 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
 
 
 def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_audit_gives_it_a_pattern(database, tmp_path):
-    from fcsim.audit.auditor import describe
+    from fcsim.audit import describe
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
     from fcsim.play.gamedir import table_lookup as _lookup
