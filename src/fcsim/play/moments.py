@@ -124,8 +124,9 @@ def set_off(table: Table) -> str:
     origin = next((e for e in reversed(table.events) if not quiet(e) and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
     if origin is None:
         return "What set them off: nothing in the record."
-    if origin["tool"] == "queue_trigger":
-        return "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
+    if origin["tool"] == "queue_trigger":  # the driver's doing: for a finding of the auditor's, which the journal then names, or for a permanent it had no hooks for as it entered
+        return ("What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you." if origin["args"].get("of") else
+                "What set them off: the table learned what this permanent triggers on after it had entered, and puts its trigger in front of you now.")
     if origin["tool"] == "pass_priority" and origin["step"] != game.turn.step:
         return (f"What set them off: what the table did by itself as the {game.turn.step} step began (such as the untap, the turn's own "
                 "draw, the step's own triggers), not anything a player did in that step.")

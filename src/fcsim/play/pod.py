@@ -24,6 +24,7 @@ from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
 from . import rubric
+from . import void as marks
 from .auditflow import AuditFlow
 from .gamedir import GameDirectory, table_lookup
 from .questions import Questions
@@ -73,9 +74,9 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
-    void = earlier.read("void.json") if earlier and (earlier.path / "void.json").is_file() else None
-    if void is not None and void.get("from") in Table.undone(earlier.events()) and any(r.get("void") == void for r in earlier.read("config.json").get("resumed", [])):
-        void = None  # an earlier resume went back past this mark, and the journal shows the marked event taken back: what was played since is not what was marked
+    # The mark in force on the game, as every reader of it sees it (`play.void`): one whose event a rewind has since taken back is in force
+    # no longer, since what was played from there on is not what was marked.
+    void = marks.read(resume) if resume else None
     if void is not None:
         # Somebody has marked the game void (`fcsim game void`): as a whole, or from an event on. What was played from there
         # counts for nothing, so it is not played on from; it may be taken up again from before the mark.

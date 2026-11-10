@@ -859,8 +859,11 @@ def test_a_game_marked_void_from_an_event_is_played_on_only_from_before_the_mark
     play_pod([], seats(), database, cycles=1, resume=directory, echo=said.append)
     config = json.loads((directory / "config.json").read_text())
     assert not any("marked void" in line for line in said) and "void" not in config["resumed"][-1] and len(config["resumed"]) == 2
-    (directory / "void.json").write_text(json.dumps({"from": mark + 2, "because": "marked again", "by": "andy", "at": "2026-11-10T13:00:00"}))
-    with pytest.raises(ValueError, match=f"is marked void from event {mark + 2} .marked again"):       # another mark is another question
+    # A mark on the line now played is another question. (One on an event the rewind took back marks what happened to nobody: `fcsim game void`
+    # refuses to write it, and no reader of the game, this one among them, holds it to be in force.)
+    played = len((directory / "events.jsonl").read_text().splitlines())
+    (directory / "void.json").write_text(json.dumps({"from": played - 2, "because": "marked again", "by": "andy", "at": "2026-11-10T13:00:00"}))
+    with pytest.raises(ValueError, match=f"is marked void from event {played - 2} .marked again"):
         play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None)
     (directory / "void.json").write_text(json.dumps({"from": None, "because": "a list was illegal", "by": "andy", "at": "2026-11-10T12:00:00"}))
     with pytest.raises(ValueError, match="is marked void as a whole .a list was illegal"):

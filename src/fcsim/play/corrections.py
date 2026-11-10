@@ -21,7 +21,8 @@ own `rewind`, which leaves the abandoned line in the journal for nobody to count
 
 Each audit's record says what was done for which of its findings, under `applied`: {"finding": its index among the
 verdict's findings, "seat", "how": "trigger" | "fix" | "correction", "event": the number of the `queue_trigger` or
-`open_correction` event that did it, "pending": a queued trigger's id}.
+`open_correction` event that did it, "pending": a queued trigger's id}. The journal says the same from its side: each
+such event names the findings it is for (`of`), and so does every ruling's record.
 """
 
 from __future__ import annotations
@@ -59,7 +60,7 @@ class Corrections:
             seat = finding.get("seat")
             seat = seat if isinstance(seat, int) and 0 <= seat < self.sitting.count and table.game.seats[seat].status == "alive" else None
             if finding["kind"] == "trigger" and seat is not None:
-                table.queue_trigger(seat, finding["summary"])
+                table.queue_trigger(seat, finding["summary"], of=of(record, [index]))
                 applied.append({"finding": index, "seat": seat, "how": "trigger", "event": len(table.events) - 1, "pending": table.game.pending_triggers[-1]["id"]})
             elif finding["kind"] in SERIOUS and finding["kind"] != "trigger":
                 seat = seat if seat is not None else (actors[-1] if actors else None)
@@ -92,19 +93,23 @@ class Corrections:
             record["fixes_refused"] = [r for r in refused if r]  # why a fix the auditor wrote was not offered
         written = [finding["fix_mutations"] for _, finding in exact]
         fatal = sorted(set(fixes.dry_run(table, seat, written)[0].pending_losses()) - standing) if exact else []
+
+        def named(findings: list[tuple[str, dict]]) -> dict:
+            return of(record, [finding["index"] for _, finding in findings])
         if fatal and not self.second_ruling(" | ".join(text for text, _ in exact), seat, turn,
-                                            f"The auditor wrote its fix as changes to the table, which have not been made yet: {json.dumps(written, ensure_ascii=False)}.", fatal):
+                                            f"The auditor wrote its fix as changes to the table, which have not been made yet: {json.dumps(written, ensure_ascii=False)}.", fatal,
+                                            of=named(exact)):
             problems, exact = [problem for problem in problems if problem not in exact], []  # not upheld: neither offered nor corrected by hand
 
         def done(how: str, event: int, findings: list[dict]) -> None:
             record["applied"] += [{"finding": finding["index"], "seat": seat, "how": how, "event": event} for finding in findings]
         by_hand, opened = [problem for problem in problems if problem not in exact], len(table.events)
-        accepted, objection = self.questions.offer_fix(seat, exact) if exact else (False, "")
+        accepted, objection = self.questions.offer_fix(seat, exact, named(exact)) if exact else (False, "")
         if accepted:
             done("fix", opened, [finding for _, finding in exact])
         elif exact and objection:
             # The finding itself is objected to: the judge rules before anybody is woken. Upheld, the fix is the one the auditor wrote.
-            decision = self.contest(seat, " | ".join(text for text, _ in exact), objection, since)
+            decision = self.contest(seat, " | ".join(text for text, _ in exact), objection, since, of=named(exact))
             if decision in ("uphold", None):
                 made = decision == "uphold" and self.questions.make_fix(seat, exact)
                 done("fix" if made else "correction", opened, [finding for _, finding in exact])
@@ -116,12 +121,13 @@ class Corrections:
             self.correct(seat, since)  # a fix the table then refused, a contest the seat may no longer raise, the judge's own fix: made by hand
         if by_hand and table.game.control.kind == "audit":
             opened, rulings = len(table.events), len(self.sitting.report["rulings"])
-            table.open_correction(seat, " | ".join(text for text, _ in by_hand))
+            table.open_correction(seat, " | ".join(text for text, _ in by_hand), of=named(by_hand))
             done("correction", opened, [finding for _, finding in by_hand])
             self.correct(seat, since)
             fatal = sorted(set(table.pending_losses()) - standing)
             if fatal and len(self.sitting.report["rulings"]) == rulings and table.game.control.kind == "audit" \
-                    and not self.second_ruling(" | ".join(text for text, _ in by_hand), seat, turn, f"{self.sitting.names[seat]} corrected the table as the finding asked.", fatal):
+                    and not self.second_ruling(" | ".join(text for text, _ in by_hand), seat, turn, f"{self.sitting.names[seat]} corrected the table as the finding asked.", fatal,
+                                               of=named(by_hand)):
                 self.undo(opened - 1, "the judge did not uphold the finding this correction was made for")
 
     def correct(self, seat: int, since: int) -> None:
@@ -137,14 +143,15 @@ class Corrections:
 
     # ---- an objection to a finding: the judge, by the table's own contest ---------------------------------------------
 
-    def contest(self, seat: int, finding: str, objection: str, since: int) -> str | None:
+    def contest(self, seat: int, finding: str, objection: str, since: int, *, of: dict | None = None) -> str | None:
         """A seat's objection to a finding, put to the judge as the table's own contest, wherever it was raised. The table
-        is at an audit checkpoint, or is stopped at one for this and goes on from it afterwards. Returns the decision:
+        is at an audit checkpoint, or is stopped at one for this and goes on from it afterwards. `of` names the finding
+        (`of`), for the journal and for the ruling's record. Returns the decision:
         "overrule", and nothing is to be corrected; "uphold" or "amend", and a correction with no appeal is open for the
         seat, for whoever called to see made; or None where the seat may contest no more, and a correction it may not
         contest is open. The ruling is journalled, binds the auditor for the rest of the game, and is in the report."""
         table = self.sitting.table
-        table.open_correction(seat, finding)
+        table.open_correction(seat, finding, of=of)
         if "error" in table.act(seat, "contest", {"reason": objection}):
             return None  # three of its contests have failed: the finding stands, to be corrected
         self.adjudicate(since)
@@ -160,7 +167,7 @@ class Corrections:
         decision, reply = self.judge.rule(table, self.turn_began(table.events[since]["turn"]) if since < len(table.events) else since)
         table.rule(decision["decision"], decision["explanation"], ruling=decision.get("ruling", ""), fix=decision.get("fix", ""))
         self.ruled({"kind": "ruling", "turn": table.game.turn.number, "seat": detail["seat"], "finding": detail["finding"],
-                    "objection": detail["objection"], **decision, "seconds": round(reply.seconds, 1)})
+                    "objection": detail["objection"], **decision, "seconds": round(reply.seconds, 1), **({"of": detail["of"]} if detail.get("of") else {})})
 
     def ruled(self, record: dict) -> None:
         self.sitting.report["rulings"].append(record)
@@ -193,7 +200,7 @@ class Corrections:
             table.checkpoint()  # whoever holds the pen holds it again when the table is released
         except TableError:
             return None
-        decision = self.contest(seat, said(audit["findings"][done["finding"]]), because, audit["events"][0])
+        decision = self.contest(seat, said(audit["findings"][done["finding"]]), because, audit["events"][0], of=of(audit, [done["finding"]]))
         if table.game.control.kind == "correction":
             table.act(seat, "finish_step")  # what the ruling asks for is the trigger itself, which waits
         table.release()
@@ -208,15 +215,16 @@ class Corrections:
         audits = self.sitting.report["audits"]
         for raised in [event for event in unit if event["tool"] == "dispute"]:
             about, claim = raised["args"].get("event"), str(raised["args"].get("claim", ""))
-            named = [said(audit["findings"][done["finding"]]) for audit in audits for done in audit.get("applied", []) if about is not None and done["event"] == about] \
-                + [said(finding) for audit in audits for finding in audit.get("findings", []) if about is not None and finding.get("event") == about]
-            spoken = [said(finding) for audit in audits[-2:] for finding in audit.get("findings", []) if finding.get("seat") == raised["seat"]] \
+            named = [(audit, done["finding"]) for audit in audits for done in audit.get("applied", []) if about is not None and done["event"] == about] \
+                + [(audit, index) for audit in audits for index, finding in enumerate(audit.get("findings", [])) if about is not None and finding.get("event") == about]
+            spoken = [(audit, index) for audit in audits[-2:] for index, finding in enumerate(audit.get("findings", [])) if finding.get("seat") == raised["seat"]] \
                 if _OF_A_FINDING.search(claim) else []
-            finding = next(iter(named or spoken[::-1]), None)
-            if finding is None or table.game.seats[raised["seat"]].status != "alive":
+            audit, index = next(iter(named or spoken[::-1]), (None, None))
+            if audit is None or table.game.seats[raised["seat"]].status != "alive":
                 continue
             judged.add(raised["n"])
-            self.contest(raised["seat"], f"{finding} (disputed by {self.sitting.names[raised['seat']]} at event {raised['n']})", claim, since)
+            self.contest(raised["seat"], f"{said(audit['findings'][index])} (disputed by {self.sitting.names[raised['seat']]} at event {raised['n']})", claim, since,
+                         of=of(audit, [index]))
             if table.game.control.kind == "correction":
                 table.act(raised["seat"], "finish_step")  # ruled on: what the finding asked for has been done, or is its own seat's to do
         return judged
@@ -235,23 +243,23 @@ class Corrections:
                 continue  # none of a finding's; or one the judge has ruled on already
             done = (f"The table put the trigger in front of {self.sitting.names[found['seat']]}, who put it on the stack at event {event['n']}; "
                     "what it did when it resolved is in the record.")
-            if not self.second_ruling(said(audit["findings"][found["finding"]]), found["seat"], audit["turn"], done, losing):
+            if not self.second_ruling(said(audit["findings"][found["finding"]]), found["seat"], audit["turn"], done, losing, of=of(audit, [found["finding"]])):
                 waiting = table.handles[found["seat"]].of("t", found["pending"])
                 self.undo(event["n"] - 1, "the judge did not uphold the finding that this trigger had been missed")
                 table.act(found["seat"], "skip_trigger", {"pending": waiting, "because": "the judge did not uphold the finding that it had been missed"})
                 return True
         return False
 
-    def second_ruling(self, finding: str, seat: int, turn: int, done: str, losing: list[tuple[int, str]]) -> bool:
+    def second_ruling(self, finding: str, seat: int, turn: int, done: str, losing: list[tuple[int, str]], *, of: dict) -> bool:
         """Put a finding nobody contested to the judge, because what was or would be done for it takes a player out of
         the game: with the whole of the turn it is about, from its first event, and everything since. Returns whether
-        the judge upheld it; either way the report says what was ruled."""
+        the judge upheld it; either way the report says what was ruled, and of which finding (`of`)."""
         table, names = self.sitting.table, self.sitting.names
         out = "; ".join(f"{names[loser]} ({reason})" for loser, reason in losing)
         self.sitting.echo(f"         a finding would take {out} out of the game; the judge looks at it a second time ...")
         decision, reply = self.judge.review(table, finding, seat, self.turn_began(turn), f"{done} As it stands, the table is about to remove {out} from the game.")
         self.ruled({"kind": "second_ruling", "turn": table.game.turn.number, "seat": seat, "finding": finding, "losing": out, **decision,
-                    "seconds": round(reply.seconds, 1)})
+                    "seconds": round(reply.seconds, 1), "of": of})
         return decision["decision"] == "uphold"
 
     def turn_began(self, turn: int) -> int:
@@ -266,6 +274,13 @@ class Corrections:
         self.sitting.seen = [len(table.events) - 1] * self.sitting.count
         self.rewound = True
         self.sitting.echo(f"         the table is rewound to just after event {to_event}: {because}")
+
+
+def of(audit: dict, findings: list[int]) -> dict:
+    """Findings of an audit, as the table is told what is done for them (`Table.queue_trigger`, `open_correction`) and as
+    a ruling's record names them: the audit by its table turn and the stretch of events it read, the findings by their
+    places in its verdict. The reports find a finding's fate by this (`play.findings`)."""
+    return {"turn": audit["turn"], "events": list(audit["events"]), "findings": sorted(findings)}
 
 
 def said(finding: dict) -> str:

@@ -309,12 +309,13 @@ class Control:
         return cls("audit", [], {"resume": how})
 
     @classmethod
-    def correction(cls, seat: int, finding: str, how: Resume, *, final: bool = False) -> Control:
-        return cls("correction", [seat], {"finding": finding, "resume": how, **({"final": True} if final else {})})
+    def correction(cls, seat: int, finding: str, how: Resume, *, final: bool = False, of: dict | None = None) -> Control:
+        """`of` names the findings the correction is for, where whoever opened it said (`Host.open_correction`)."""
+        return cls("correction", [seat], {"finding": finding, "resume": how, **({"final": True} if final else {}), **({"of": of} if of else {})})
 
     @classmethod
-    def dispute(cls, seat: int, finding: str, objection: str, how: Resume) -> Control:
-        return cls("dispute", [], {"seat": seat, "finding": finding, "objection": objection, "resume": how})
+    def dispute(cls, seat: int, finding: str, objection: str, how: Resume, *, of: dict | None = None) -> Control:
+        return cls("dispute", [], {"seat": seat, "finding": finding, "objection": objection, "resume": how, **({"of": of} if of else {})})
 
 
 @dataclass

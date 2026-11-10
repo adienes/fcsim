@@ -305,3 +305,22 @@ def test_a_finding_is_told_with_what_became_of_it(tmp_path):
     assert [f["summary"] for f in seen["findings"]] == ["Bob declined the drain.", "Ann's Treasure was not sacrificed."] == [f["summary"] for f in held_against_play([blocks, drain, draw, treasure, note])]
     assert [f["summary"] for f in seen["findings_undone"]] == ["Ann declared no blocks.", "Cat drew a card too many."]
     assert "FINDINGS THAT DID NOT STAND, and are counted nowhere" in render_status(seen)
+
+
+def test_an_audit_of_play_a_rewind_took_back_has_no_findings(tmp_path):
+    """A game taken up again from before a wrong ruling (`pod --resume GAME --rewind-to EVENT`) keeps the abandoned line in
+    its journal, and its audits in audits.jsonl: a finding about play that happened to nobody is held against nobody. The
+    mark the game was resumed past is out of force by the same reading of the journal (`void.read`)."""
+    def event(n: int, tool: str, **args) -> dict:
+        return {"n": n, "seat": None, "tool": tool, "args": args, "turn": 1, "step": "main1", "round": 1, "public": ["x"], "private": {}, "lints": []}
+    events = [event(0, "setup"), *(event(n, "release") for n in range(1, 7)), event(7, "rewind", to=3, because="taken up again from here"), event(8, "release")]
+    audits = [{"turn": 1, "events": [1, 4], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of play that stands."}]},
+              {"turn": 1, "events": [3, 6], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of a stretch the rewind cut into."}]},
+              {"turn": 1, "events": [4, 7], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of play that was taken back."}]},
+              {"turn": 1, "events": [8, 9], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of the line played since."}]}]
+    (tmp_path / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (tmp_path / "events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events), encoding="utf-8")
+    (tmp_path / "audits.jsonl").write_text("".join(json.dumps(row) + "\n" for row in audits), encoding="utf-8")
+    (tmp_path / "void.json").write_text(json.dumps({"from": 5, "turn": 1, "because": "a wrong ruling", "by": "andy", "at": "2026-11-10 12:00"}), encoding="utf-8")
+    assert void.read(tmp_path) is None and void.written(tmp_path)["from"] == 5                    # the rewind took event 5 back: the mark lies there, and is in force no longer
+    assert [f["summary"] for f in findings(void.Believed.open(tmp_path))] == ["Of play that stands.", "Of the line played since."]

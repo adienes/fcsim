@@ -94,20 +94,25 @@ class Host:
                     | {"as_of": when} | ({"counted": mechanics.grown(game.objects[entry["id"]])} if rules.stamp_follows_counters(game) else {})
         return ops.Told()
 
-    def queue_trigger(self, seat: int, text: str) -> dict:
-        """An ability the auditor says has triggered: its controller must deal with it before anyone gets priority."""
-        return self._execute(None, "queue_trigger", {"seat": seat, "text": text})
+    def queue_trigger(self, seat: int, text: str, *, of: dict | None = None) -> dict:
+        """An ability that has triggered and that the table did not offer: its controller must deal with it before anyone
+        gets priority. `of` names the auditor's finding it is queued for, where it is for one, and the journal then holds
+        it: {"turn", "events", "findings"}, the audit by its table turn and the stretch of events it read, the findings by
+        their places in its verdict. Whoever reads a game finds what was done for a finding by that, and by no wording."""
+        return self._execute(None, "queue_trigger", {"seat": seat, "text": text, **({"of": of} if of else {})})
 
     def _do_queue_trigger(self, game: Game, seat: None, args: dict):
         game.wait_for_trigger(ops.seat_number(game, args["seat"]), str(args["text"]))
         return ops.Told(public=[f"A trigger is waiting for {self._name(args['seat'])}: {args['text']}"]), self._level_lints(game, args["seat"], None, str(args["text"]))
 
-    def open_correction(self, seat: int, finding: str) -> dict:
-        """Give the pen to the seat a finding is about. They fix the table with `act` and end with `finish_step`."""
-        return self._execute(None, "open_correction", {"seat": seat, "finding": finding})
+    def open_correction(self, seat: int, finding: str, *, of: dict | None = None) -> dict:
+        """Give the pen to the seat a finding is about. They fix the table with `act` and end with `finish_step`. `of`
+        names the findings it is opened for, as for `queue_trigger`: the journal holds it, and so does everything the
+        correction then does, as what it was the doing of."""
+        return self._execute(None, "open_correction", {"seat": seat, "finding": finding, **({"of": of} if of else {})})
 
     def _do_open_correction(self, game: Game, seat: None, args: dict):
-        turn.open_correction(game, ops.seat_number(game, args["seat"]), str(args["finding"]))
+        turn.open_correction(game, ops.seat_number(game, args["seat"]), str(args["finding"]), args.get("of"))
         return ops.Told(public=[f"The auditor asks {self._name(args['seat'])} to correct the table: {args['finding']}"])
 
     def rule(self, decision: str, explanation: str, *, ruling: str = "", fix: str = "") -> dict:

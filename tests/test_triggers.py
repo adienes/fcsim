@@ -46,12 +46,13 @@ def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_wh
                   "this creature deals 1 damage to any target. Then amass Orcs 1. (because a card was drawn)")
     table.queue_trigger(me, MOTHMAN)
     table.queue_trigger(me, "At the beginning of your upkeep, you gain 1 life.")
-    table.queue_trigger(me, bowmasters)
+    table.queue_trigger(me, bowmasters, of={"turn": 1, "events": [1, 2], "findings": [0]})   # as the driver queues one for an auditor's finding, naming it
     told = pod.sitting.briefing(me).split("YOUR TRIGGERS WAITING TO GO ON THE STACK")[1].split("\n\n")[0].splitlines()
     assert 'targets", which a script cannot name: resolve it by hand)' in told[1] or 'target", which a script cannot name' in told[1]
     assert told[1].count("script: no") == 1 and told[2].endswith("| script: yes") and "script: no" in told[3]
     assert 'the table did not check "except the first one they draw in each of their draw steps"' in told[3] and "did not check" not in told[2]
     assert told[4] == "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
+    assert table.events[-1]["args"]["of"] == {"turn": 1, "events": [1, 2], "findings": [0]}       # the journal holds which finding it was queued for
     assert scripting.unchecked("When The One Ring enters, if you cast it, you gain protection from everything until your next turn.") == "if you cast it"
     assert scripting.unchecked("Whenever you cast an instant or sorcery spell, create a 2/2 Drake. If you do, draw a card.") is None
     # The question asked without tools carries the same marks, and a script offered for a "no" is never sent to the table:
@@ -75,6 +76,8 @@ def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(databas
     table.events = [{"n": 0, "seat": 1, "tool": "act", "step": "draw", "public": ["Pir acts: draws two."]}]
     assert moments.set_off(table).startswith("What set them off: event 0 (Pir, act, draw step): Pir acts")
     table.events = kept
+    table.queue_trigger(table.game.turn.active, "When this creature enters, draw a card. (because Elvish Visionary entered)")   # as the driver queues one for a permanent hooked late
+    assert moments.set_off(table) == "What set them off: the table learned what this permanent triggers on after it had entered, and puts its trigger in front of you now."
 
 
 def test_a_permanent_that_arrives_on_anothers_turn_is_seen_to_by_its_controller_whoevers_wake_was_ending(database, tmp_path):  # noqa: F811

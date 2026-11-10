@@ -355,9 +355,9 @@ class Questions:
              + ", ".join(f"{self.sitting.names[s]} {'ACTS' if s in acting else 'passes'}" for s, _ in replies))
         return acting
 
-    def offer_fix(self, seat: int, exact: list[tuple[str, dict]]) -> tuple[bool, str]:
+    def offer_fix(self, seat: int, exact: list[tuple[str, dict]], of: dict) -> tuple[bool, str]:
         """Put the auditor's fixes to the seat they are for, with one question and no tools. Accepted, the table makes them
-        as that seat's correction (`make_fix`). Not accepted, the seat either objects to the finding itself, and its reason
+        as that seat's correction (`make_fix`), which the journal lays to those findings (`of`: `Corrections.of`). Not accepted, the seat either objects to the finding itself, and its reason
         goes to the judge at once (`Corrections.contest`), or it is woken to correct the table by hand. Returns whether
         they were accepted, and the objection if one was made. A correction left open is one the table refused part of."""
         listed = "\n".join(f"- {text}\n  The fix, as changes to the table: {json.dumps(finding['fix_mutations'], ensure_ascii=False)}" for text, finding in exact)
@@ -376,7 +376,7 @@ class Questions:
         self.sitting.echo(f"         {self.sitting.names[seat]} {'accepts' if accepted else 'contests' if objection else 'does not accept'} the auditor's fix: "
                           f"{data.get('why', '')[:120]}")
         if accepted:
-            self.sitting.table.open_correction(seat, " | ".join(text for text, _ in exact))
+            self.sitting.table.open_correction(seat, " | ".join(text for text, _ in exact), of=of)
             self.make_fix(seat, exact)
         return accepted, objection
 

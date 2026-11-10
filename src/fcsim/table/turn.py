@@ -101,11 +101,11 @@ def _gate(game: Game, how: Resume) -> bool:
     return True
 
 
-def open_correction(game: Game, seat: int, finding: str) -> None:
-    """At a checkpoint, hand the pen to the seat an auditor finding is about, to put it right."""
+def open_correction(game: Game, seat: int, finding: str, of: dict | None = None) -> None:
+    """At a checkpoint, hand the pen to the seat an auditor finding is about, to put it right. `of` names the findings (`Host.queue_trigger`)."""
     if game.control.kind != "audit":
         raise TableError("not_waiting", "Corrections are made at an audit checkpoint.")
-    game.control = Control.correction(seat, finding, game.control.detail["resume"])
+    game.control = Control.correction(seat, finding, game.control.detail["resume"], of=of)
 
 
 def correction_done(game: Game) -> None:
@@ -117,7 +117,7 @@ def contest(game: Game, seat: int, objection: str) -> None:
     detail = game.control.detail
     if detail.get("final"):
         raise TableError("ruling_final", "The judge has already ruled on this, and the ruling is final. Make the correction and call finish_step.")
-    game.control = Control.dispute(seat, detail["finding"], objection, detail["resume"])
+    game.control = Control.dispute(seat, detail["finding"], objection, detail["resume"], of=detail.get("of"))
 
 
 def ruled(game: Game, decision: str, fix: str) -> None:
@@ -130,7 +130,7 @@ def ruled(game: Game, decision: str, fix: str) -> None:
         game.control = Control.audit(detail["resume"])
     else:
         finding = fix if decision == "amend" and fix else detail["finding"] + (f" | The judge's instructions: {fix}" if fix else "")
-        game.control = Control.correction(detail["seat"], finding, detail["resume"], final=True)
+        game.control = Control.correction(detail["seat"], finding, detail["resume"], final=True, of=detail.get("of"))
 
 
 def release(game: Game) -> None:

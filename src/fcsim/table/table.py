@@ -389,7 +389,8 @@ class Table(Answers, Host, Journal):
         if tool == "setup" or game.control.kind == "setup":
             return {"kind": "setup"}
         if game.control.kind == "correction" and seat is not None:
-            return {"kind": "correction", "controller": seat, "finding": str(game.control.detail.get("finding", ""))}
+            detail = game.control.detail
+            return {"kind": "correction", "controller": seat, "finding": str(detail.get("finding", "")), **({"of": detail["of"]} if detail.get("of") else {})}
         return triggers.of_item(game.resolution["item"]) if game.resolution and seat is not None else None
 
     def _state_warnings(self) -> list[str]:

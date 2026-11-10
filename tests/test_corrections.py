@@ -255,6 +255,23 @@ def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_rul
     from fcsim.play.report import render
     report = render({**pod.sitting.report, "standings": [], "winner": None, "turns_played": 1, "usage": Budget().to_dict()})
     assert f"1 looked at a second time before a player was removed (1 {decision})" in report and f"the judge ({decision}), asked before {NAMES[victim]}" in report
+    # The journal names the finding the trigger was queued for, the ruling's record names it the same way, and whoever reads the game finds
+    # what became of it by that: nothing is matched on a finding's words.
+    from fcsim.play import void
+    from fcsim.play.findings import became, findings
+    audit = next(record for record in pod.sitting.report["audits"] if record.get("applied"))
+    named = {"turn": audit["turn"], "events": audit["events"], "findings": [0]}
+    assert table.events[applied[0]["event"]]["args"]["of"] == named == said["of"]
+    read = tmp_path / decision / "read"      # the game's directory, as a game the command line played leaves it
+    read.mkdir(parents=True)
+    (read / "config.json").write_text(json.dumps({"seats": NAMES}), encoding="utf-8")
+    (read / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in table.events), encoding="utf-8")
+    (read / "audits.jsonl").write_text((pod.sitting.directory.path / "audits.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    missed = findings(void.Believed.open(read))[0]
+    assert (missed["applied"], missed["second"]["decision"], missed["stands"], missed["ruling"]) == (applied[0]["event"], decision, decision == "uphold", None)
+    assert became({**missed, "summary": "other words altogether"}).startswith(
+        f"looked at a second time by the judge before {NAMES[victim]} (0 life, rule 704.5a) was removed, and upheld" if decision == "uphold" else
+        f"LOOKED AT A SECOND TIME BY THE JUDGE before {NAMES[victim]} (0 life, rule 704.5a) was removed, AND NOT UPHELD: what had been done for it was taken back")
 
 
 def test_a_fix_or_a_correction_that_would_take_a_player_out_is_put_to_the_judge_and_not_made_if_it_is_not_upheld(database, tmp_path):  # noqa: F811

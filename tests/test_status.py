@@ -151,3 +151,32 @@ def test_the_questions_asked_without_tools_are_counted_by_what_they_were_about_a
     (game / "audits.jsonl").write_text(json.dumps({"turn": 7, "events": [1, 5], "seconds": 4.0, "findings": []}) + "\n", encoding="utf-8")
     quiet = status(game)
     assert "QUESTIONS  none asked without tools" in render(quiet) and quiet["by_turn"][7] == {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0, "audit_seconds": 4.0}
+
+
+def test_a_question_is_read_by_the_kind_and_the_event_its_record_gives_and_what_was_not_asked_and_a_second_ruling_are_told(game):
+    """A question's record says what kind of question it was and at which event it was asked, a run's report counts the
+    questions that were not asked, and the judge's second look at a finding is a ruling of its own kind: read where
+    they are there, with nothing taken from the wording of `about` or from the order of the rows."""
+    def asked(event: int, question: str, about: str, **more) -> dict:
+        return {"kind": "triage", "turn": 1, "seat": ANN, "respond": more.pop("respond", False), "why": "", "about": about, "seconds": 2.0, "question": question, "event": event, **more}
+    wake = {"turn": 1, "kind": "priority", "summary": "", "tool_errors": [], "forced": None, "seconds": 10.0, "seat": ANN, "tool_calls": 1}
+    # A permanent called "its waiting triggers" is on the stack; and a wake that began before a question was asked is not the wake the question led to.
+    rows = [asked(3, "stack", "its waiting triggers"), asked(6, "window", "an odd phrase", respond=True), {**wake, "events": [4, 5], "calls": [_call("pass_priority")]},
+            {**wake, "events": [6, 8], "calls": [_call("cast")]}]
+    (game / f"transcript-seat-{ANN}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    (game / "audits.jsonl").write_text("".join(json.dumps(row) + "\n" for row in (
+        {"kind": "ruling", "turn": 1, "seat": ANN, "finding": "x", "decision": "uphold", "explanation": "It was missed.", "seconds": 3.0},
+        {"kind": "second_ruling", "turn": 2, "seat": BOB, "finding": "y", "decision": "overrule", "explanation": "It had resolved.", "losing": "Ann (0 life, rule 704.5a)",
+         "seconds": 5.0, "of": {"turn": 2, "events": [3, 6], "findings": [0]}})), encoding="utf-8")
+    (game / "report.json").write_text(json.dumps({"spared": {"nothing it could do": 3, "an ability it let resolve, activated again": 2}}), encoding="utf-8")
+    seen = status(game)
+    found = seen["questions"]
+    assert [(row["subject"], row["asked"], row["yes"]) for row in found["by_subject"]] == [("a window with the stack empty", 1, 1), ("something on the stack, by name", 1, 0)]
+    assert (found["then_did_nothing"], found["no_wake_followed"]) == (0, 0) and found["spared"] == {"nothing it could do": 3, "an ability it let resolve, activated again": 2}
+    assert (seen["time"]["rulings"], seen["time"]["ruling_seconds"]) == (2, 8)
+    text = render(seen)
+    assert "  not asked, and passed for: 5 (3 for nothing it could do, 2 for an ability it let resolve, activated again)" in text
+    assert "  turn 1 uphold (Ann contested): It was missed." in text
+    assert "  turn 2 overrule (a finding about Bob that nobody had contested, before Ann (0 life, rule 704.5a) was removed): It had resolved." in text
+    (game / "report.json").unlink()
+    assert "not asked, and passed for" not in render(status(game))            # a game still being played has no report yet, and nothing is said of what nobody has counted

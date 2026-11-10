@@ -232,7 +232,8 @@ def doing(game: Game, cause: dict | None):
         {"kind": "replacement", "rule": "903.9b"}   a replacement effect of the rules that its player chose to apply
         {"kind": "turn", "step": "draw"}            what the turn does by itself in a step
         {"kind": "setup"}                           opening hands and mulligans
-        {"kind": "correction", "controller", "finding"}   a player putting the table right after an audit
+        {"kind": "correction", "controller", "finding", and "of"}   a player putting the table right after an audit: the finding
+                                                in words, and where the driver named it, which findings of which audit (`Host.queue_trigger`)
 
     None is the call itself: the journal event's own `tool`, `seat` and `args` say what it was. A cause is not part
     of the game: it lives for one call, and is written into that call's journal event with each fact (`happened`).
