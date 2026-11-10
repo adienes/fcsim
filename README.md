@@ -128,7 +128,11 @@ no model, and read only what stands: a line of play a rewind took back happened 
 stands and where its time went, while it is played or after, and how the players' calls ran: the
 plans and how far each got, the wakes that were one round trip, the pairs of round trips that most
 often followed one another, and how far each pass moved the game before the same player called
-again, which is where a round trip that could have been spared shows. `recap` tells one game on one
+again, which is where a round trip that could have been spared shows; and how the questions asked
+without tools ran: how many and how many a table turn, their seconds, what they were about (what
+was on the stack by name, a seat's waiting triggers, a window, the auditor's fix, another player's
+question), how many each seat was asked, how many were answered with a yes or a request to be
+woken, and how many of those went to a seat that then did nothing in the wake it was given. `recap` tells one game on one
 screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
 the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
 each commander's casts; the clock, the cost and the findings the directory records. It names a

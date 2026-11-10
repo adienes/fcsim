@@ -111,3 +111,43 @@ def test_the_round_is_the_journals_own_and_standings_older_than_the_journal_say_
     (game / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
     (game / "state.json").write_text(json.dumps(_state(2, BOB, [2, 1])), encoding="utf-8")
     assert status(game)["at"]["round"] == 1
+
+
+def test_the_questions_asked_without_tools_are_counted_by_what_they_were_about_and_by_what_came_of_a_yes(game):
+    """Ann is asked about a spell and passes; says she will act in a window, and in the wake only looks and passes; asks to
+    be woken for her triggers and puts one on the stack; and does not accept the auditor's fix, after which no wake of hers
+    follows in that turn. Bob has a record from before a question said what it was about, and one of another player's question."""
+    def asked(turn: int, about: str | None, **more) -> dict:
+        return {"kind": "triage", "turn": turn, "seat": more.pop("seat", ANN), "respond": more.pop("respond", False), "why": "", **({"about": about} if about else {}),
+                "seconds": 2.0, **more}
+    wake = {"turn": 1, "kind": "priority", "summary": "", "tool_errors": [], "forced": None, "seconds": 10.0, "seat": ANN, "tool_calls": 2}
+    ann = [asked(1, "Sol Ring"), asked(1, "declare_attackers window", respond=True), {**wake, "calls": [_call("get_view"), _call("pass_priority")]},
+           asked(2, "its waiting triggers", answers=[{"pending": "t1", "action": "wake", "because": "a target"}, {"pending": "t2", "action": "decline", "because": "no"}]),
+           {**wake, "turn": 2, "kind": "triggers", "calls": [_call("add_trigger")]}, asked(3, "the auditor's fix", respond=True, fixes=[[]]),
+           {**wake, "turn": 4, "calls": [_call("cast")]}]
+    bob = [{"kind": "triage", "turn": 1, "seat": BOB, "respond": False}, asked(2, "a question from Ann", seat=BOB, wake=True),
+           {**wake, "seat": BOB, "turn": 2, "calls": [_call("answer")]}, asked(2, "Sol Ring", seat=BOB), asked(2, "Opt", seat=BOB)]
+    for seat, rows in ((ANN, ann), (BOB, bob)):
+        (game / f"transcript-seat-{seat}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    seen = status(game)
+    found = seen["questions"]
+    assert {key: found[key] for key in ("asked", "yes", "asked_for_a_wake", "seconds", "then_did_nothing", "no_wake_followed")} == \
+        {"asked": 8, "yes": 2, "asked_for_a_wake": 2, "seconds": 14, "then_did_nothing": 1, "no_wake_followed": 1}
+    assert [(row["subject"], row["asked"], row["yes"], row["asked_for_a_wake"]) for row in found["by_subject"]] == [
+        ("its waiting triggers", 1, 0, 1), ("a window with the stack empty", 1, 1, 0), ("the auditor's fix", 1, 1, 0), ("another player's question", 1, 0, 1),
+        ("something on the stack, by name", 4, 0, 0)]
+    assert found["by_subject"][-1]["commonest"] == [{"about": "Sol Ring", "asked": 2, "yes": 0}, {"about": "not recorded", "asked": 1, "yes": 0}, {"about": "Opt", "asked": 1, "yes": 0}]
+    assert [(row["seat"], row["asked"], row["yes"], row["then_did_nothing"]) for row in found["by_seat"]] == [("Ann", 4, 2, 1), ("Bob", 4, 0, 0)]
+    assert seen["time"]["triage_questions"] == 8 and seen["time"]["triage_said_respond"] == 2                # the TIME line counts the same rows
+    text = render(seen)
+    assert "QUESTIONS  8 asked without tools in 2 table turn(s) (4.0 a turn), 14s of model time (1.8s each); 2 answered respond or act, and 2 more asked to be woken " \
+           "for a trigger or a choice" in text
+    assert "    something on the stack, by name    4   0   0     6s   Sol Ring 2, not recorded 1, Opt 1" in text
+    assert "    a window with the stack empty      1   1   0     2s   declare_attackers window 1 (1 yes)" in text and "    Ann    4   2   1     8s" in text
+    assert "of the 4 that led to a wake, 1 went to a seat that then did nothing in it but look, pass or write notes; after 1 no wake of that seat followed in the turn" in text
+    # A game in which nothing was asked says so, and a turn that was audited and had no wake of its own does not stop the command.
+    for seat in (ANN, BOB):
+        (game / f"transcript-seat-{seat}.jsonl").unlink()
+    (game / "audits.jsonl").write_text(json.dumps({"turn": 7, "events": [1, 5], "seconds": 4.0, "findings": []}) + "\n", encoding="utf-8")
+    quiet = status(game)
+    assert "QUESTIONS  none asked without tools" in render(quiet) and quiet["by_turn"][7] == {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0, "audit_seconds": 4.0}

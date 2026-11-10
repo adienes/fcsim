@@ -12,6 +12,10 @@ Which calls could have been spared is the question of every round of work on spe
 counted too (`call_sequences`): the plans and how far each got, the wakes that were one round trip, the pairs of round
 trips that most often followed one another, and how far each pass a player made moved the game before that player
 had to call again.
+
+The questions a seat is asked without tools are counted the same way (`questions`): how many, what they were about, how
+many were answered with a yes, their seconds, and what the seat then did in the wake a yes led to. A yes costs a
+session and a no costs seconds, so a game of a hundred and forty questions and eight yeses is worth seeing as that.
 """
 
 from __future__ import annotations
@@ -151,6 +155,49 @@ def _standings(directory: Believed, names: list[str]) -> dict:
                  "commander_casts": s["commander_casts"]} for s in state["seats"]]}
 
 
+# What a question without tools was about, by the words its record gives under `about`, which are the driver's own: the
+# name of whatever is on top of the stack for a respond-or-pass question, and a fixed phrase for each of the others.
+_SUBJECTS = (("its waiting triggers", lambda about: about == "its waiting triggers"),
+             ("a window with the stack empty", lambda about: about.endswith(" window")),
+             ("the auditor's fix", lambda about: about == "the auditor's fix"),
+             ("another player's question", lambda about: about.startswith("a question from ")),
+             ("something on the stack, by name", lambda about: True))
+_NOTHING_DONE = _LOOKS | {"pass_priority", "write_notes", "set_response_policy"}   # the calls of a wake in which its seat did nothing at the table
+_NAMED = 6   # how many of the things a kind of question was about are named, the commonest first
+
+
+def questions(transcripts: list[list[dict]], names: list[str]) -> dict:
+    """The questions asked without tools, from each seat's transcript in the order it was written (`triage` rows; a
+    record older than a key reads as not having it). A question led to a wake if it was answered respond or act (`yes`:
+    for the auditor's fix that is a fix not accepted), or asked to be woken for a trigger or a choice (`asked_for_a_wake`).
+    The wake it led to is the seat's next wake in the same table turn, and `then_did_nothing` counts those in which the
+    seat made no call but looks, passes, notes and its response policy: a session spent on a yes that came to nothing."""
+    asked = []
+    for seat, rows in enumerate(transcripts):
+        for at, row in enumerate(rows):
+            if row.get("kind") != "triage":
+                continue
+            about = str(row.get("about") or "not recorded")
+            yes = bool(row.get("respond"))
+            wants = not yes and (bool(row.get("wake")) or any(answer.get("action") == "wake" for answer in row.get("answers") or [] if isinstance(answer, dict)))
+            wake = next((later for later in rows[at + 1:] if "tool_calls" in later), None) if yes or wants else None
+            followed = wake is not None and wake.get("table_turn", wake.get("turn")) == row.get("turn")
+            asked.append({"seat": seat, "about": about, "subject": next(label for label, fits in _SUBJECTS if fits(about)), "yes": yes, "wants": wants,
+                          "seconds": row.get("seconds") or 0, "followed": followed,
+                          "nothing": followed and not any(call["tool"] not in _NOTHING_DONE for call in made(wake))})
+
+    def counted(some: list[dict]) -> dict:
+        led = [q for q in some if q["yes"] or q["wants"]]
+        return {"asked": len(some), "yes": sum(1 for q in some if q["yes"]), "asked_for_a_wake": sum(1 for q in some if q["wants"]),
+                "seconds": round(sum(q["seconds"] for q in some)), "then_did_nothing": sum(1 for q in led if q["nothing"]),
+                "no_wake_followed": sum(1 for q in led if not q["followed"])}
+    subjects = [{"subject": label, **counted(here), "commonest": [{"about": about, "asked": n, "yes": sum(1 for q in here if q["about"] == about and q["yes"])}
+                                                                 for about, n in Counter(q["about"] for q in here).most_common(_NAMED)]}
+                for label, _ in _SUBJECTS if (here := [q for q in asked if q["subject"] == label])]
+    return {**counted(asked), "by_subject": subjects,
+            "by_seat": [{"seat": names[seat], **counted([q for q in asked if q["seat"] == seat])} for seat in range(len(names)) if any(q["seat"] == seat for q in asked)]}
+
+
 def status(game_dir: str | Path) -> dict:
     """Where a game stands and where its time went. Where it stands is read no further than the game is believed
     (`play.void`); the wakes, the calls, the audits and their seconds are those of the whole run, which were spent
@@ -159,7 +206,8 @@ def status(game_dir: str | Path) -> dict:
     config, events, whole = directory.read("config.json"), directory.events(), directory.whole()
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     stands = _standings(directory, names)
-    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
+    transcripts = [directory.lines(f"transcript-seat-{index}.jsonl") for index in range(len(names))]
+    rows = [row for transcript in transcripts for row in transcript]
     wakes = [r for r in rows if "tool_calls" in r and "seconds" in r]  # the other rows are tool-less questions
     talk = [r for r in rows if r.get("kind") == "reply"]
     triage = [r for r in rows if r.get("kind") == "triage"]
@@ -211,6 +259,7 @@ def status(game_dir: str | Path) -> dict:
         },
         "by_turn": {turn: {k: round(v, 1) if isinstance(v, float) else v for k, v in row.items()} for turn, row in sorted(by_turn.items())},
         "calls": calls,
+        "questions": questions(transcripts, names),
         "rulings": [{"turn": r["turn"], "seat": names[r["seat"]], "decision": r["decision"], "explanation": r["explanation"]} for r in rulings],
         # Those held against play, each as short as it always was; and those that were made and did not stand, each with what became of it.
         "findings": [{key: finding[key] for key in ("turn", "kind", "seat", "summary")} for finding in held_against_play(found)],
@@ -238,6 +287,29 @@ def _sequences(calls: dict) -> list[str]:
     return lines
 
 
+def _questions(asked: dict, table_turns: int) -> list[str]:
+    """The questions without tools, a line for each thing they were about and one for each seat."""
+    if not asked["asked"]:
+        return ["", "QUESTIONS  none asked without tools"]
+    led = asked["yes"] + asked["asked_for_a_wake"]
+    lines = ["", f"QUESTIONS  {asked['asked']} asked without tools in {table_turns} table turn(s) ({asked['asked'] / max(table_turns, 1):.1f} a turn), {asked['seconds']}s of model time "
+                 f"({asked['seconds'] / asked['asked']:.1f}s each); {asked['yes']} answered respond or act"
+                 + (f", and {asked['asked_for_a_wake']} more asked to be woken for a trigger or a choice" if asked["asked_for_a_wake"] else ""),
+             "  by what they were about (asked, answered yes, asked for a wake, seconds):"]
+    wide = max(len(row["subject"]) for row in asked["by_subject"])
+    for row in asked["by_subject"]:
+        named = ", ".join(f"{found['about']} {found['asked']}" + (f" ({found['yes']} yes)" if found["yes"] else "") for found in row["commonest"])
+        lines.append(f"    {row['subject']:<{wide}}{row['asked']:>5}{row['yes']:>4}{row['asked_for_a_wake']:>4}{row['seconds']:>6}s"
+                     + (f"   {named}" if len(row["commonest"]) > 1 or row["commonest"][0]["about"] != row["subject"] else ""))
+    wide = max(len(row["seat"]) for row in asked["by_seat"])
+    lines.append("  by seat (the same four columns):")
+    lines += [f"    {row['seat']:<{wide}}{row['asked']:>5}{row['yes']:>4}{row['asked_for_a_wake']:>4}{row['seconds']:>6}s" for row in asked["by_seat"]]
+    lines.append(f"  of the {led} that led to a wake, {asked['then_did_nothing']} went to a seat that then did nothing in it but look, pass or write notes"
+                 + (f"; after {asked['no_wake_followed']} no wake of that seat followed in the turn" if asked["no_wake_followed"] else "") if led else
+                 "  none led to a wake")
+    return lines
+
+
 def render(report: dict) -> str:
     at, time, run = report["at"], report["time"], report["run"]
     lines = [f"{report['directory']}", *said(report["void"]), f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
@@ -261,7 +333,7 @@ def render(report: dict) -> str:
               f"{time['wakes_the_driver_finished']} the driver had to finish; rejected calls {time['rejected_calls'] or 'none'}",
               "  calls: " + ", ".join(f"{tool} {n}" for tool, n in time["calls_by_tool"].items()),
               "  slowest: " + "; ".join(f"{w['seat']} turn {w['turn']} {w['kind']} {w['seconds']:.0f}s/{w['calls_made']} calls" for w in time["slowest_wakes"]),
-              *_sequences(report["calls"]),
+              *_sequences(report["calls"]), *_questions(report["questions"], report["run"]["table_turn"]),
               "", "BY TABLE TURN  wakes, model seconds, round trips, calls made, audit seconds"]
     lines += [f"  {turn:>3}  {row['wakes']:>3} {row['seconds']:>7.0f}s {row['tool_calls']:>4} {row['calls_made']:>4} {row.get('audit_seconds', 0):>6.0f}s"
               for turn, row in report["by_turn"].items()]
