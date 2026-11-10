@@ -213,5 +213,75 @@ took half the model time and three quarters of the tool calls.
 
 | # | Finding | Evidence | Status |
 | --- | --- | --- | --- |
-| R35 | The table's own rad-counter mill ignored a card that changes it. | Game 3797: The Wise Mothman controlled The Water Crystal ("If an opponent would mill one or more cards, they mill that many cards plus four instead"), and the table, which has resolved rad counters itself since rules version 9, milled each opponent their counters and no more. 11 of the game's 17 findings are that one error, found turn after turn; one of the auditor's notes says why: the Crystal's ledger entry held its cost reduction and not its replacement effect | **Open**, and the table's to fix. A replacement effect on a mill is a card's text, which the table does not read. One way is the one combat damage has: the table deals it by itself only while nothing on the ledger speaks of damage, and could resolve rad counters by itself only while nothing there speaks of milling |
+| R35 | The table's own rad-counter mill ignored a card that changes it. | Game 3797: The Wise Mothman controlled The Water Crystal ("If an opponent would mill one or more cards, they mill that many cards plus four instead"), and the table, which has resolved rad counters itself since rules version 9, milled each opponent their counters and no more. 11 of the game's 17 findings are that one error, found turn after turn; one of the auditor's notes says why: the Crystal's ledger entry held its cost reduction and not its replacement effect | **Built, not yet run with a model** (rules version 11, and the entry of 2026-11-10). A replacement effect that only changes an amount is data on the ledger, a pattern and an adjustment, which the table applies to whatever it does by itself and says so in the log; where an effect it cannot apply speaks of an event, it does not perform that event by itself and hands the step to a player. The auditor is asked for such hooks, and a card whose text has an "If ... would ..., ... instead" that its library entry lacks is described again |
 | F28 | Whether a change made the pilots better could only be asked of whole games: 30 to 60 minutes each, eight seats a comparison, and the answer inside the noise of the draws (F26 and F27 give such counts and say of them "eight seats a pair"). | The per-seat-game counts of F27 against F26 each moved by less than one event a seat-game, some up and some down | **Built, not yet run against a model**: `fcsim pilot-suite`, 29 written positions in five tiers (opening hands, sequencing, combat, interaction, multiplayer), each one decision with one right answer, put to a pilot by the game's own driver (the system prompt, briefing, questions and tools of a game) and scored with no model from what the table then shows; fifteen say which finding or line of the general guide they are drawn from (F25's commander never recast and its all-in attacks, F26's thin keeps and the protection spell not cast for the commander). Each scenario carries a scripted right line that passes its checks and a wrong line that fails them, which the tests play. `--repeat` gives a pass rate, `--guide` runs the same pilots with another general guide or none. Also built: `fcsim report A... --against B...` sets two sets of games' piloting side by side as counts, each with what it is out of. **Open**: the first run, and with it what one scenario costs and how much its answer varies from run to run |
+
+## 2026-11-09, second game: two new opponents, and a game that stopped inside an audit
+
+Game 0104 put Fire Lord Zuko and Anhelo against two opponents drawn that evening, The Ur-Dragon
+and Sephiroth, on the same code as game 3797 (rules version 10, Opus 5.5 in every role, medium
+effort for pilots and auditor, low for the quick questions). It played 33 table turns in 30
+minutes on the clock and stopped in round 9 on an internal error (R36), with three players alive:
+Zuko had gone out in round 7, at -6 life. Every number
+is from its `report.json`, `usage.json` and `audits.jsonl`:
+
+| | Game 3797 | Game 0104 |
+| --- | --- | --- |
+| On the clock | 31 min | 30 min |
+| Table turns | 33 | 33 |
+| Player wakes | 86 | 79 (68 sessions with tools, 11 opening hands) |
+| Tool calls in them | 424 | 391, of which 27 refused |
+| Model time in player wakes | 1,521 s | 1,615 s |
+| Audits, and how many were asked while the next turn was played | 35, 22 | 29, 19 |
+| Model time in audits | 591 s (16.9 s each) | 400 s (13.8 s each) |
+| Questions without tools (respond, act, triggers), and how many said yes | 66, 4 | 58, 6 |
+| Findings held against play (notes aside) | 17 | 6 |
+| Estimated usage | $27.90 | $22.96 (171 model calls) |
+
+No Water Crystal was in this pod, and none of the six findings is of R35's kind: 11 of game
+3797's 17 were that one error. Of the six, two are a Treasure tapped for mana and not sacrificed
+and a third is Cabal Coffers activated and left untapped: three findings that a permanent's own
+mana ability was not paid for as its text says (R37). The other three are a counter too many on
+Laelia, a point of Talisman damage not taken, and a Dragon Tempest trigger that dealt 1 with no
+Dragon left to count. Of the 27 refused calls 14 were for the pen and 4 an unknown handle, two of
+those a spell on the stack named by its stack handle where its card's was asked for.
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| R36 | A verdict that came late and faulted two seats stopped the game, and the second seat's correction was lost for good. | Game 0104, events 1770 to 1775. The audit of turn 32 was asked in the background and came during turn 33 with findings against The Ur-Dragon and Anhelo. The driver called a checkpoint and opened The Ur-Dragon's correction; that seat corrected the table and called `finish_step` itself; the tidying-up the driver does after every call of a wake found the table at a checkpoint in the middle of a turn and released it, as it does when a turn is audited whole; Anhelo's correction then had no checkpoint to be opened at: `TableError('Corrections are made at an audit checkpoint.')`. The audit's record was already in `audits.jsonl`, so a resume would have owed nothing | **Fixed, with scripted seats**: that a verdict is being applied is state of the audit flow, the checkpoint is its own until every seat at fault has answered, and every release the driver makes goes through one place that refuses meanwhile; the same holds while a fix the auditor wrote is accepted without a session. A verdict's record is written when all of it has been applied, so a game stopped part-way still owes the audit when it is taken up again, and its report says what the cut-short verdict had found |
+| R37 | A permanent tapped for mana whose ability also costs something else is not made to pay it. | Game 0104: two Treasures were tapped in a payment and stayed on the battlefield (one of them was later sacrificed to something else, so its mana was had twice), and Cabal Coffers gave its mana without being tapped. Each was found by the auditor a turn later and cost a correction | **Open**, and the table's to verify, from data and not from a name. The card data already reads every mana ability with its whole cost (`mana_abilities`: "{T}, Sacrifice this artifact"), and a token's definition carries the same sentence ("{T}, Sacrifice this token: Add one mana of any color"). Told that cost, the table could carry out the sacrifice when such a permanent is tapped in a payment, or at the least warn at once that it was tapped and is still there. Today it knows a Treasure only by its name (`mana.source`), which is the case this would replace. It changes what a payment does, so it is a rule with a version of its own |
+| R38 | Five audit scenarios had stopped playing, and nobody could have known without a model. | `fcsim audit suite` builds its tables with the card data, and since the suite was last run (2026-09-20) the table has learned to refuse an underpaid spell, a sorcery on another player's turn, and an attacker that arrived this turn. The scripts of `underpaid-spell`, `commander-tax-unpaid`, `sorcery-on-opponents-turn`, `blinked-creature-attacks` and `two-errors-in-a-long-turn` plant exactly those, and the first of them would have stopped the run. The tests play every script with no card data, where the table refuses nothing | **Fixed**: `fcsim audit check`, with no model, holds every scenario to the card data: its cards exist and its script plays. The five now make the claim a player has to make to get such a play past the table (a cost reduction nothing gives, an effect that lets the creature attack), which is how these errors reach an auditor today |
+| F29 | A card was called castable on mana alone. | Game 3797: the pilot record said Anhelo "could still have cast Diabolic Intent" in round 6 with no creature to sacrifice, and the briefing offered the card with a payment | **Fixed**: the card data reads "As an additional cost to cast this spell, ..." into ways of paying it that a board can be checked for (sacrifice n of a kind, discard n, pay n life), and `Table.affordable`, which the briefing and the pilot record both ask, leaves a card out when no such way is there and marks it "by mana alone" when it cannot tell. Replayed on game 3797, round 6 no longer lists the card and round 7, with a creature in play, still does |
+
+## 2026-11-10: three bodies of work put together
+
+The table's second round, the driver's second round and the pilot suite were written side by side
+and merged without a conflict in the text. What it took to make them one library, none of it yet
+run with a model:
+
+- **The driver does what the table now can.** A player who has lost is removed by the table when a
+  checkpoint is released: the scheduler asks `pending_losses`, calls the checkpoint and stops for
+  the audit, and its own `must_lose` and its elimination patch are gone. Combat damage is dealt
+  unasked only where the table says nothing bears on it. The briefing takes its mana count and its
+  sets of cards from the table. A journal is walked through `Table.moments` by every reader.
+- **Replacement effects reach the table (R35 closed on the driver's side).** The auditor is asked
+  for hooks of kind `replacement`, with a pattern and an adjustment where the effect only changes
+  an amount, The Water Crystal as the worked example; the hook library keeps them, counts a card's
+  "If ... would ..., ... instead" sentences as it counts triggers, and asks again for an entry
+  that has fewer. Five audit scenarios expect such hooks.
+- **Rules version 12.** A trigger's pattern can say when (the step, whether the turn is its
+  player's own, which card of the step a draw is) and carry an exception. Orcish Bowmasters is no
+  longer offered for a turn's own draw.
+- **Restricted mana is one fact.** The card data says what a source's restricted mana is certain
+  to cast, as type-line words, and the table counts it toward a card only where it fits.
+- **The pilot suite stands on a public entry point.** `fcsim.play.play_decision` is the driver
+  over a table that already stands, for one decision; seven right lines are also played as one
+  `plan`, which must leave the same game.
+- **Smaller seams.** A spell answers to its stack handle or its card's; the mutation manual is
+  written by the table; `play_pod` takes the game's `Roles`, which the command line builds, a role
+  at a time, from options; `fcsim deck describe` writes a deck's hooks before its first game;
+  `fcsim status` counts a plan as one round trip.
+
+All 19 recorded pod games whose reports say their journal replays still replay to their saved
+state. **Open**, and next: the first game on all of this, R37, the audit suite's first run against
+a model since September, and the pilot suite's first at all.
