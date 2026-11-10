@@ -12,6 +12,10 @@ Which calls could have been spared is the question of every round of work on spe
 counted too (`call_sequences`): the plans and how far each got, the wakes that were one round trip, the pairs of round
 trips that most often followed one another, and how far each pass a player made moved the game before that player
 had to call again.
+
+The questions a seat is asked without tools are counted the same way (`questions`): how many, what they were about, how
+many were answered with a yes, their seconds, and what the seat then did in the wake a yes led to. A yes costs a
+session and a no costs seconds, so a game of a hundred and forty questions and eight yeses is worth seeing as that.
 """
 
 from __future__ import annotations
@@ -20,7 +24,8 @@ from collections import Counter
 from pathlib import Path
 
 from ..table import STEPS
-from .gamedir import GameDirectory
+from .findings import became, findings, held_against_play, undone
+from .void import Believed, said
 
 LAND_DROP_ROUNDS = 6  # a seat's own first turns, in which a turn without a land drop is counted (pilot record, rubric, report)
 
@@ -50,18 +55,21 @@ class Leavers:
         if game.control.kind != "setup":
             self.last = {"turn": game.turn.number, "round": round_of(game), "active": game.turn.active}
 
+    def close(self, table) -> None:
+        """The journal has ended. Whoever is found gone left during its last event. A living player the table says has
+        lost (`Table.pending_losses`) is out as well, as of the journal's last moment, with the table's reason under
+        `owed`: only the removal was still to come, at the next checkpoint, and a journal that ends first (a game that
+        was stopped there, or is void from there) never shows it."""
+        self.see(table.game)
+        for seat, reason in table.pending_losses():
+            self.out.setdefault(seat, {**self.last, "conceded": False, "owed": reason})
+
 
 def lands_in_hand(game, seat: int, lookup) -> list[str]:
     """The names of the land cards in a seat's hand, by what the table was told of each card (`lookup`)."""
     def land(obj) -> bool:
         return "land" in obj.type_line.lower() or "Land" in ((lookup(obj.name) if lookup else None) or {}).get("types", [])
     return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
-
-
-def held_against_play(audits: list[dict]) -> list[dict]:
-    """The findings of these audits that were held against play: every one but a note, each with its audit's turn."""
-    return [{"turn": audit["turn"], "kind": finding["kind"], "seat": finding.get("seat"), "summary": finding["summary"]}
-            for audit in audits for finding in audit.get("findings", []) if finding["kind"] != "note"]
 
 
 _LOOKS = frozenset({"get_view", "get_notes", "get_log", "lookup_card", "lookup_rule"})
@@ -127,12 +135,92 @@ def call_sequences(wakes: list[dict], events: list[dict], names: list[str]) -> d
             "passes": _passes(wakes, events)}
 
 
-def status(game_dir: str | Path) -> dict:
-    directory = GameDirectory.open(game_dir)
-    config, events = directory.read("config.json"), directory.events()
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+def _standings(directory: Believed, names: list[str]) -> dict:
+    """Who stands where, when, and who has won. A game being played, or played to its end, has them in `state.json`,
+    which the driver saves at each turn's end, and no replay is needed. A game that is void from an event has them
+    nowhere: its journal is replayed as far as it is believed, and a player the table says has lost there is told so."""
+    if directory.cut is not None:
+        table = directory.replay()
+        game, owed = table.game, dict(table.pending_losses())
+        return {"standings_at_table_turn": game.turn.number, "winner": None, "round": round_of(game), "standings": [
+            {"name": s.name, "status": f"lost ({owed[s.index]})" if s.index in owed else s.status, "life": s.life, "hand": len(s.hand),
+             "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == s.index), "commander_casts": dict(s.commander_casts)} for s in game.seats]}
     state = directory.read("state.json") if (directory.path / "state.json").is_file() else None
-    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
+    if state is None:
+        return {"standings_at_table_turn": None, "winner": None, "round": None, "standings": []}
+    return {"standings_at_table_turn": state["turn"]["number"], "winner": names[state["winner"]] if state.get("winner") is not None else None,
+            "round": state["seats"][state["turn"]["active"]].get("turns_taken"), "standings": [
+                {"name": s["name"], "status": s["status"], "life": s["life"], "hand": len(s["hand"]),
+                 "permanents": sum(1 for o in state["objects"].values() if o["zone"] == "battlefield" and o["controller"] == s["index"]),
+                 "commander_casts": s["commander_casts"]} for s in state["seats"]]}
+
+
+# What a question without tools was about, by the words its record gives under `about`, which are the driver's own: the
+# name of whatever is on top of the stack for a respond-or-pass question, and a fixed phrase for each of the others.
+_SUBJECTS = (("its waiting triggers", lambda about: about == "its waiting triggers"),
+             ("a window with the stack empty", lambda about: about.endswith(" window")),
+             ("the auditor's fix", lambda about: about == "the auditor's fix"),
+             ("another player's question", lambda about: about.startswith("a question from ")),
+             ("something on the stack, by name", lambda about: True))
+_NOTHING_DONE = _LOOKS | {"pass_priority", "write_notes", "set_response_policy"}   # the calls of a wake in which its seat did nothing at the table
+_NAMED = 6   # how many of the things a kind of question was about are named, the commonest first
+
+
+def questions(transcripts: list[list[dict]], names: list[str]) -> dict:
+    """The questions asked without tools, from each seat's transcript in the order it was written (`triage` rows; a
+    record older than a key reads as not having it). A question led to a wake if it was answered respond or act (`yes`:
+    for the auditor's fix that is a fix not accepted), or asked to be woken for a trigger or a choice (`asked_for_a_wake`).
+    The wake it led to is the seat's next wake in the same table turn, and `then_did_nothing` counts those in which the
+    seat made no call but looks, passes, notes and its response policy: a session spent on a yes that came to nothing."""
+    asked = []
+    for seat, rows in enumerate(transcripts):
+        for at, row in enumerate(rows):
+            if row.get("kind") != "triage":
+                continue
+            about = str(row.get("about") or "not recorded")
+            yes = bool(row.get("respond"))
+            wants = not yes and (bool(row.get("wake")) or any(answer.get("action") == "wake" for answer in row.get("answers") or [] if isinstance(answer, dict)))
+            wake = next((later for later in rows[at + 1:] if "tool_calls" in later), None) if yes or wants else None
+            followed = wake is not None and wake.get("table_turn", wake.get("turn")) == row.get("turn")
+            asked.append({"seat": seat, "about": about, "subject": next(label for label, fits in _SUBJECTS if fits(about)), "yes": yes, "wants": wants,
+                          "seconds": row.get("seconds") or 0, "followed": followed,
+                          "nothing": followed and not any(call["tool"] not in _NOTHING_DONE for call in made(wake))})
+
+    def counted(some: list[dict]) -> dict:
+        led = [q for q in some if q["yes"] or q["wants"]]
+        return {"asked": len(some), "yes": sum(1 for q in some if q["yes"]), "asked_for_a_wake": sum(1 for q in some if q["wants"]),
+                "seconds": round(sum(q["seconds"] for q in some)), "then_did_nothing": sum(1 for q in led if q["nothing"]),
+                "no_wake_followed": sum(1 for q in led if not q["followed"])}
+    subjects = [{"subject": label, **counted(here), "commonest": [{"about": about, "asked": n, "yes": sum(1 for q in here if q["about"] == about and q["yes"])}
+                                                                 for about, n in Counter(q["about"] for q in here).most_common(_NAMED)]}
+                for label, _ in _SUBJECTS if (here := [q for q in asked if q["subject"] == label])]
+    return {**counted(asked), "by_subject": subjects,
+            "by_seat": [{"seat": names[seat], **counted([q for q in asked if q["seat"] == seat])} for seat in range(len(names)) if any(q["seat"] == seat for q in asked)]}
+
+
+def played_by(config: dict) -> dict[str, str]:
+    """Who played each role of a game, as its config.json records it: the model and the effort, each distinct one once
+    where the seats differ. A game from before roles were recorded says its seats' models and its auditor's, and no effort."""
+    def told(found) -> str:
+        each = found if isinstance(found, list) else [found]
+        return ", ".join(dict.fromkeys(str(role.get("model") or role.get("backend") or "?") + (f" at {role['effort']}" if role.get("effort") else "") for role in each))
+    roles = config.get("roles")
+    if roles:
+        return {role: told(roles[role]) for role in ("seats", "bookkeeping", "triage", "auditor", "judge", "refresh") if roles.get(role)}
+    return {**({"seats": ", ".join(dict.fromkeys(str(model or "?") for model in config["models"]))} if config.get("models") else {}),
+            **({"auditor": str(config["auditor_model"])} if config.get("auditor_model") else {})}
+
+
+def status(game_dir: str | Path) -> dict:
+    """Where a game stands and where its time went. Where it stands is read no further than the game is believed
+    (`play.void`); the wakes, the calls, the audits and their seconds are those of the whole run, which were spent
+    whatever became of the game, and `run` says how far that run went."""
+    directory = Believed.open(game_dir)
+    config, events, whole = directory.read("config.json"), directory.events(), directory.whole()
+    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    stands = _standings(directory, names)
+    transcripts = [directory.lines(f"transcript-seat-{index}.jsonl") for index in range(len(names))]
+    rows = [row for transcript in transcripts for row in transcript]
     wakes = [r for r in rows if "tool_calls" in r and "seconds" in r]  # the other rows are tool-less questions
     talk = [r for r in rows if r.get("kind") == "reply"]
     triage = [r for r in rows if r.get("kind") == "triage"]
@@ -148,23 +236,23 @@ def status(game_dir: str | Path) -> dict:
         turn["seconds"] += wake["seconds"]
         turn["tool_calls"] += wake["tool_calls"]
         turn["calls_made"] += calls_made(wake)
-    for audit in checks:
-        by_turn.setdefault(audit["turn"], {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0})["audit_seconds"] = \
-            by_turn[audit["turn"]].get("audit_seconds", 0) + (audit.get("seconds") or 0)
+    for audit in checks:   # a turn that was audited and had no wake of its own has a row too: looked up before it was made, it stopped the command
+        row = by_turn.setdefault(audit["turn"], {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0})
+        row["audit_seconds"] = row.get("audit_seconds", 0) + (audit.get("seconds") or 0)
     idle = [w for w in wakes if not any(c["tool"] not in _LOOKS | {"pass_priority", "write_notes"} for c in made(w))]
-    calls = call_sequences(wakes, events, names)
+    calls = call_sequences(wakes, whole, names)
+    found = findings(directory)
     return {
-        "directory": str(directory.path), "seats": names, "events": len(events),
+        "directory": str(directory.path), "seats": names, "events": len(events), "void": directory.void,
+        "run": {"events": len(whole), "table_turn": whole[-1]["turn"]},
+        # The versions of the table's own rules the game was played under, in order: the one it began with, and each it was brought up to.
+        "rules_versions": list(dict.fromkeys([(config.get("table") or {}).get("mechanics", 0), *(event["args"]["to"] for event in whole if event["tool"] == "mechanics")])),
+        "played_by": played_by(config),
         # Where the journal stands, by its last event's own stamp. The round was once the most turns any seat had taken, which is a
         # round later than the table's once a capped game has begun the turn it stopped at; a journal from before events
         # carried their round says what its saved state says of the active player.
-        "at": {"round": last.get("round") or (state["seats"][state["turn"]["active"]].get("turns_taken") if state else None) or "?",
-               "table_turn": last["turn"], "step": last["step"]},
-        "standings_at_table_turn": state["turn"]["number"] if state else None,
-        "standings": [{"name": s["name"], "status": s["status"], "life": s["life"], "hand": len(s["hand"]),
-                       "permanents": sum(1 for o in state["objects"].values() if o["zone"] == "battlefield" and o["controller"] == s["index"]),
-                       "commander_casts": s["commander_casts"]} for s in state["seats"]] if state else [],
-        "winner": names[state["winner"]] if state and state.get("winner") is not None else None,
+        "at": {"round": last.get("round") or stands["round"] or "?", "table_turn": last["turn"], "step": last["step"]},
+        "standings_at_table_turn": stands["standings_at_table_turn"], "standings": stands["standings"], "winner": stands["winner"],
         "time": {
             "wakes": len(wakes), "wake_seconds": round(sum(w["seconds"] for w in wakes)),
             "seconds_per_wake": round(sum(w["seconds"] for w in wakes) / len(wakes), 1) if wakes else None,
@@ -187,8 +275,11 @@ def status(game_dir: str | Path) -> dict:
         },
         "by_turn": {turn: {k: round(v, 1) if isinstance(v, float) else v for k, v in row.items()} for turn, row in sorted(by_turn.items())},
         "calls": calls,
+        "questions": questions(transcripts, names),
         "rulings": [{"turn": r["turn"], "seat": names[r["seat"]], "decision": r["decision"], "explanation": r["explanation"]} for r in rulings],
-        "findings": held_against_play(audits),
+        # Those held against play, each as short as it always was; and those that were made and did not stand, each with what became of it.
+        "findings": [{key: finding[key] for key in ("turn", "kind", "seat", "summary")} for finding in held_against_play(found)],
+        "findings_undone": [{**{key: finding[key] for key in ("turn", "kind", "seat", "summary")}, "became": became(finding)} for finding in undone(found)],
     }
 
 
@@ -212,10 +303,35 @@ def _sequences(calls: dict) -> list[str]:
     return lines
 
 
+def _questions(asked: dict, table_turns: int) -> list[str]:
+    """The questions without tools, a line for each thing they were about and one for each seat."""
+    if not asked["asked"]:
+        return ["", "QUESTIONS  none asked without tools"]
+    led = asked["yes"] + asked["asked_for_a_wake"]
+    lines = ["", f"QUESTIONS  {asked['asked']} asked without tools in {table_turns} table turn(s) ({asked['asked'] / max(table_turns, 1):.1f} a turn), {asked['seconds']}s of model time "
+                 f"({asked['seconds'] / asked['asked']:.1f}s each); {asked['yes']} answered respond or act"
+                 + (f", and {asked['asked_for_a_wake']} more asked to be woken for a trigger or a choice" if asked["asked_for_a_wake"] else ""),
+             "  by what they were about (asked, answered yes, asked for a wake, seconds):"]
+    wide = max(len(row["subject"]) for row in asked["by_subject"])
+    for row in asked["by_subject"]:
+        named = ", ".join(f"{found['about']} {found['asked']}" + (f" ({found['yes']} yes)" if found["yes"] else "") for found in row["commonest"])
+        lines.append(f"    {row['subject']:<{wide}}{row['asked']:>5}{row['yes']:>4}{row['asked_for_a_wake']:>4}{row['seconds']:>6}s"
+                     + (f"   {named}" if len(row["commonest"]) > 1 or row["commonest"][0]["about"] != row["subject"] else ""))
+    wide = max(len(row["seat"]) for row in asked["by_seat"])
+    lines.append("  by seat (the same four columns):")
+    lines += [f"    {row['seat']:<{wide}}{row['asked']:>5}{row['yes']:>4}{row['asked_for_a_wake']:>4}{row['seconds']:>6}s" for row in asked["by_seat"]]
+    lines.append(f"  of the {led} that led to a wake, {asked['then_did_nothing']} went to a seat that then did nothing in it but look, pass or write notes"
+                 + (f"; after {asked['no_wake_followed']} no wake of that seat followed in the turn" if asked["no_wake_followed"] else "") if led else
+                 "  none led to a wake")
+    return lines
+
+
 def render(report: dict) -> str:
-    at, time = report["at"], report["time"]
-    lines = [f"{report['directory']}", f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
-             + (f"; winner: {report['winner']}" if report["winner"] else ""), ""]
+    at, time, run = report["at"], report["time"], report["run"]
+    lines = [f"{report['directory']}", *said(report["void"]), f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
+             + (f"; winner: {report['winner']}" if report["winner"] else "")
+             + (f"; the journal runs on to event {run['events'] - 1}, table turn {run['table_turn']}, and TIME, CALLS and BY TABLE TURN below are of that whole run"
+                if run["events"] > report["events"] else ""), ""]
     wide = max((len(s["name"]) for s in report["standings"]), default=0) + 2   # a name longer than its column ran into the word after it
     lines += [f"  {s['name']:<{wide}}{s['status']:<11}{s['life']:>4} life  {s['hand']} in hand  {s['permanents']:>2} permanents"
               + (f"  commander cast x{sum(s['commander_casts'].values())}" if s["commander_casts"] else "") for s in report["standings"]]
@@ -233,12 +349,15 @@ def render(report: dict) -> str:
               f"{time['wakes_the_driver_finished']} the driver had to finish; rejected calls {time['rejected_calls'] or 'none'}",
               "  calls: " + ", ".join(f"{tool} {n}" for tool, n in time["calls_by_tool"].items()),
               "  slowest: " + "; ".join(f"{w['seat']} turn {w['turn']} {w['kind']} {w['seconds']:.0f}s/{w['calls_made']} calls" for w in time["slowest_wakes"]),
-              *_sequences(report["calls"]),
+              *_sequences(report["calls"]), *_questions(report["questions"], report["run"]["table_turn"]),
               "", "BY TABLE TURN  wakes, model seconds, round trips, calls made, audit seconds"]
     lines += [f"  {turn:>3}  {row['wakes']:>3} {row['seconds']:>7.0f}s {row['tool_calls']:>4} {row['calls_made']:>4} {row.get('audit_seconds', 0):>6.0f}s"
               for turn, row in report["by_turn"].items()]
     if report["findings"]:
         lines += ["", "AUDITOR FINDINGS"] + [f"  turn {f['turn']} {f['kind']} (seat {f['seat']}): {f['summary'][:150]}" for f in report["findings"]]
+    if report["findings_undone"]:
+        lines += ["", "FINDINGS THAT DID NOT STAND, and are counted nowhere"]
+        lines += [f"  turn {f['turn']} {f['kind']} (seat {f['seat']}): {f['summary'][:110]}\n      {f['became'][:260]}" for f in report["findings_undone"]]
     if report["rulings"]:
         lines += ["", "THE JUDGE'S RULINGS"] + [f"  turn {r['turn']} {r['decision']} ({r['seat']} contested): {r['explanation'][:200]}" for r in report["rulings"]]
     return "\n".join(lines)

@@ -13,8 +13,8 @@ from pathlib import Path
 from statistics import median
 
 from ..table import Table
-from .gamedir import GameDirectory
 from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
+from .void import Believed, said
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
@@ -26,7 +26,7 @@ def measure(game_dir: str | Path) -> dict:
     played one (`Table.land_play_open`), as the pilot record counts a land drop: a land drawn in the end step was never
     there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
     and for one its player left the game in, none of which ran its course."""
-    directory = GameDirectory.open(game_dir)
+    directory = Believed.open(game_dir)
     config = directory.read("config.json")
     lookup = directory.card_lookup()
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
@@ -100,7 +100,8 @@ def measure(game_dir: str | Path) -> dict:
 
     table = directory.replay(before)
     game = table.game
-    before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
+    before(table, {"seat": None, "tool": "end", "args": {}})  # the table as the journal leaves it: the turn it stands in, whoever left during the last event,
+    leavers.close(table)                                      # and whoever the table says has lost as the journal ends
     over = game.control.kind == "over"
     out = {seat: {**gone, "life_at_start_of_turn": life_at_start.get(gone["turn"], [None] * count)[seat]} for seat, gone in leavers.out.items()}
     # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken,
@@ -119,9 +120,9 @@ def measure(game_dir: str | Path) -> dict:
         # A land drop is missed when a land was in hand. With none to play it is the draw, and is counted apart.
         row.update(turns=len(own), land_drops_missed=sum(1 for t in early if t["lands_held"]), turns_with_no_land_to_play=sum(1 for t in early if not t["lands_held"]),
                    idle_turns=sum(1 for t in settled if not (t["spells"] or t["abilities"] or t["attackers"])), turns_from_third=len(settled),
-                   status=game.seats[index].status, left_in_round=out.get(index, {}).get("round"),
+                   status="eliminated" if "owed" in out.get(index, {}) else game.seats[index].status, left_in_round=out.get(index, {}).get("round"),
                    rounds_sat_out=rounds - out[index]["round"] if index in out else 0)
-    return {"directory": str(directory.path), "seats": seats, "rounds": rounds, "over": over,
+    return {"directory": str(directory.path), "void": directory.void, "seats": seats, "rounds": rounds, "over": over,
             "turns": [{"turn": number, **row} for number, row in sorted(turns.items())],
             "winner": names[game.winner] if game.winner is not None else None,
             "scores": _scores(names, seats, turns, pressure, out, rounds, over, _STARTING_LIFE)}
@@ -201,7 +202,8 @@ def render_turns(result: dict, seat: int) -> str:
 
 def render_markdown(result: dict) -> str:
     """The same scores as a section of a game's report."""
-    lines = ["## Against the rubric", "", "Measured from the log; the thresholds are in `rubric.json`. Whether each deck got to do its "
+    lines = ["## Against the rubric", "", *[line for told in said(result.get("void")) for line in (told, "")],
+             "Measured from the log; the thresholds are in `rubric.json`. Whether each deck got to do its "
              "thing is for a reader to judge.", "", "| Measure | Verdict | What the log shows |", "| --- | --- | --- |"]
     lines += [f"| {s['measure']} | {s['verdict']} | {s['finding']} |" for s in result["scores"]]
     lines += ["", f"In a seat's first {LAND_DROP_ROUNDS} turns: land drops missed with a land in hand, and turns it had no land to play.", "",
@@ -214,7 +216,7 @@ def render_markdown(result: dict) -> str:
 
 
 def render(result: dict) -> str:
-    lines = [f"RUBRIC  {result['rounds']} rounds" + (f", won by {result['winner']}" if result["winner"] else "" if result["over"] else ", unfinished")]
+    lines = [*said(result.get("void")), f"RUBRIC  {result['rounds']} rounds" + (f", won by {result['winner']}" if result["winner"] else "" if result["over"] else ", unfinished")]
     lines += [f"  {s['verdict']:<14}{s['measure']:<17}{s['finding']}" for s in result["scores"]]
     wide = max(len(s["name"]) for s in result["seats"]) + 2
     lines += ["", f"  (land drops: in a seat's first {LAND_DROP_ROUNDS} turns, those missed with a land in hand / turns with no land to play)",

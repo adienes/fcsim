@@ -129,7 +129,8 @@ def test_a_land_drop_is_missed_only_with_a_land_in_hand(game):
     assert [(s["land_drops_missed"], s["turns_with_no_land_to_play"]) for s in scored["seats"]] == [(1, 0), (0, 1), (0, 0)]
     assert LAND_DROP_ROUNDS == 6 and f"first {LAND_DROP_ROUNDS} turns" in render_rubric(scored)
     told = render_pilot(record, ANN)
-    assert "round 2 (table turn 4)" in told and "NO LAND PLAYED with Island, Island" in told and "1 land drop(s) missed with a land in hand" in told
+    assert "round 2 (table turn 4)" in told and "NO LAND PLAYED with Island x8 in hand; cast nothing" in told and "1 land drop(s) missed with a land in hand" in told
+    assert "      >> counted below: land drops missed with a land in hand" in told
     assert "no land to play (none in hand)" in render_pilot(record, BOB) and "NO LAND PLAYED" not in render_pilot(record, BOB)
     assert "no land though it held Island" in render_turns(scored, ANN) and "no land, having none in hand" in render_turns(scored, BOB)
     report = aggregate([game])
@@ -157,8 +158,10 @@ def test_the_last_turn_of_a_game_is_said_to_be_cut_short_and_nothing_is_said_of_
     assert last["cut_short"] == "the game ended on this turn" and not {"untapped_sources", "castable_left", "life_at_end"} & set(last)
     assert record["seats"][BOB]["turns"][-1]["cut_short"] == "it left the game during this turn"
     assert all("?" not in render_pilot(record, seat) for seat in (ANN, BOB, CAT))
-    line = render_pilot(record, CAT).splitlines()[-2]
-    assert line.endswith("could attack with 0, attacked with 0; the game ended on this turn") and "no land played;" in line and "NO LAND PLAYED" not in line
+    told = render_pilot(record, CAT).splitlines()
+    last_turn = told[max(index for index, line in enumerate(told) if line.startswith("  round ")):told.index("  in all: 3 turns")]
+    assert last_turn[1:] == ["      no land played; cast nothing", "      held, too little mana: Resourceful Defense", "      could attack with 0, attacked with 0",
+                             "      the game ended on this turn"]                         # and nothing of what it left
     assert last["lands_it_could_have_played"] and not last["played_land"]                # she held a land and played none, on the turn she won
     assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0             # nor is the last turn counted for the land it did not play
 

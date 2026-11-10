@@ -24,8 +24,11 @@ uv run fcsim recap games/<game_dir>                        # what happened, on o
 uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was piloted, turn by turn; no model
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
 uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
-uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
-uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked; the primer rewritten
+uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games side by side: the code and models of each, how each ran, how each was piloted
+uv run fcsim game void games/<game_dir> --from 1885 --because "the auditor queued a trigger that had resolved"   # an ending that did not happen: every command reads the game as stopped before that event
+uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked, and ruled on where they state a rule; the primer rewritten
+uv run fcsim deck lessons decks/zuko --rules --text        # the lessons on record that state how a card or a rule works, each with its standing and its cards' text; no model
+uv run fcsim deck rule decks/zuko                          # the judge rules on those from the cards' text and the rules reference; one not upheld is no longer taught
 uv run fcsim review decks/zuko/current.txt games/<a> games/<b>     # how the deck fared, and a few swaps as checkboxes
 uv run fcsim deck apply decks/zuko/current.txt decks/zuko/current.review.md -o zuko-v2.txt   # the swaps you ticked
 uv run fcsim deck revise decks/zuko zuko-v2.txt            # the new list into the project, as one recorded step
@@ -120,21 +123,29 @@ guidance it began with. A goldfish is the same driver with a second seat nobody 
 `play_decision` the same driver for a single decision on a table that already stands.
 
 **Reading a game** (`fcsim.play`: `status`, `recap`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
-`narrative`). All but the narrative are computed from the journal with no model, and read only
-what stands: a line of play a rewind took back happened to nobody. `status` says where a game
+`narrative`, with `void` and `findings`). All but the narrative are computed from the journal with
+no model, and read only what stands: a line of play a rewind took back happened to nobody. `status` says where a game
 stands and where its time went, while it is played or after, and how the players' calls ran: the
 plans and how far each got, the wakes that were one round trip, the pairs of round trips that most
 often followed one another, and how far each pass moved the game before the same player called
-again, which is where a round trip that could have been spared shows. `recap` tells one game on one
+again, which is where a round trip that could have been spared shows; and how the questions asked
+without tools ran: how many and how many a table turn, their seconds, what they were about (what
+was on the stack by name, a seat's waiting triggers, a window, the auditor's fix, another player's
+question), how many each seat was asked, how many were answered with a yes or a request to be
+woken, and how many of those went to a seat that then did nothing in the wake it was given. `recap` tells one game on one
 screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
 the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
 each commander's casts; the clock, the cost and the findings the directory records. It names a
-cause only where the journal does (what was resolving, the attackers of a damage step, who acted
-and why), and the narrative is given the same facts. `rubric` scores the game as a
+cause only where the journal does (what was resolving, the attackers of a damage step, the spell
+a player was paying for, who acted and why), and the narrative is given the same facts. What a
+player gave up to pay for its own spell is a cost and no swing. A line of it is a line: a swing
+of several things is told a thing to a line, a long list is folded, and cards are parted by a
+semicolon, since a card's name may have a comma of its own. `rubric` scores the game as a
 game (length, participation, interaction, how the losers went out). `pilot` tells how each seat
 was played: the hand it kept, land drops missed with a land in hand, what each card it held as a
 main phase began could be paid with that turn, turns ended with a castable card and the mana,
-attacks that left nothing to block with, and open attacks left at home. An open attack is what
+attacks that left nothing to block with, and open attacks left at home. A turn is a few short
+lines, the last of which says which of the counts at the foot the turn is in. An open attack is what
 the record can call worth making without judging a combat: a creature with power that could
 attack, and a player none of whose untapped creatures could block it. Every one of these is the
 table's own answer, the same the pilot's briefing gave (`Table.payability`, `open_attacks`,
@@ -145,9 +156,29 @@ journal says whether one was there. `report` adds several games
 up, each count with what it is out of and the games it came from; it says for every deck which
 cards it held with the mana for them in number and not in colours, and with `--deck` gives each
 card's own turns in hand as cast, payable and passed over, short of mana, or short of a colour.
-With `--against` it sets two sets of games side by side and says how many seat-games stand behind
-each, and makes no claim of significance. A round means one thing in all of them: the active
+With `--against` it sets two sets of games side by side: under which rules versions and by which
+models each set's games were played, as their own records say; how each set ran, as rates each
+with the sums it is out of (model time, round trips and calls a wake, wakes the driver had to
+finish, questions a table turn and how they were answered, findings a game by kind, model time
+and estimated cost a table turn); then how they were piloted, count for count, with how many
+seat-games stand behind each. It makes no claim of significance and says that two sets of pods
+are no controlled comparison. A round means one thing in all of them: the active
 player's own turn number, as the table says it.
+
+A journal records what the table accepted, and the table accepts what an auditor rules: a game
+decided by a wrong ruling replays and reports a winner like any other. `fcsim game void GAME --from
+EVENT --because "..."` writes a person's mark into the game's directory (`void.json`: from which
+event, why, who, when), and every command above, the review and the lesson study then read the
+game as one that stopped just before that event (`play.void`): its turns up to there count as any
+stopped game's do, it has no winner, a player the table already said had lost is out and nobody
+who went out later is, and a finding put to its player from there on is no finding. What the run
+cost is still told, of the whole run. Without `--from` the whole game is void: shown under the
+mark by a command that reads one game, left out by whatever adds games up or studies them, which
+says so. `--lift` takes the mark off, and a game taken back to before the event and played on
+(`pod --resume GAME --rewind-to EVENT`) is read whole again: the rewind has undone what the mark
+was for. A finding is likewise told with what became of it
+(`play.findings`): overruled by the judge, taken back on a dispute, or held to by the auditor that
+made it with no judge asked, and only one that stands is counted.
 
 **Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
 before a card is drawn: legality, curve, colours against the lands that make them, a shuffle
@@ -158,7 +189,16 @@ identity across revisions of its list. A lesson is recorded with its evidence, i
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
 once no card it leans on is in the list. Only the primer reaches a pilot, and
 `decks/_generic/primer.md`, what holds for any deck, reaches every pilot. `deck learn` writes
-both from finished games and checks its own claims against the computed record. `review` reads how
+both from finished games and checks its own claims against the computed record. That check is of
+a lesson's account of the games; whether what it says of a card is true no game can show, since a
+table does what an auditor rules. A lesson that states how a card or a rule works (its kind, a
+rule it cites, or a sentence that says what one of its cards does) is therefore put to the judge
+with the cards' text as every model is shown it, the rules it cites and the rules its cards'
+keywords point to, and nothing of any game (`workshop.rulings`). Only a lesson the ruling upholds
+is recorded and taught, with the ruling and the text it was made on; one already on record with
+no ruling is unverified and kept out of the primer and the guide until `deck rule` has it upheld.
+`deck lessons` lists what is on record, with no model: how each stands, its games, whether its
+evidence rests on an audit finding, and its cards' text beside it. `review` reads how
 a deck fared and proposes swaps, told to tell the pilot from the deck. `deck revise` makes a new
 list the project's own: checked, logged to CHANGELOG.md, with the lessons and primer sentences
 that speak of cards now gone reported, and with `--strip-primer` exactly those sentences deleted.

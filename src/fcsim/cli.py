@@ -7,7 +7,12 @@ says which function a command is, and `main` runs it and turns an error into a l
 
 What several commands share comes first: the options of a command that asks a model, a game's roles as options give
 them, the one budget a run's models share, and how a result is printed. Three commands only read a game and print what
-they found (`_GAME_READERS`): to add another is to add a line there.
+they found (`_GAME_READERS`): to add another is to add a line there. `deck` is the one command with a table of its own
+(`_DECK_ACTIONS`), since it is a dozen: those that read a list, those that keep a project, and those that study its
+games (`learn`, `lessons`, `rule`).
+
+The file is long and stays one file on purpose: tests of the game's driver stand a fake where `learn_lessons` and
+`make_runner` are named here, so a command's function has to find those names in this module.
 """
 
 import argparse
@@ -41,19 +46,23 @@ from .play.aggregate import compare as compare_games
 from .play.aggregate import render as render_aggregate
 from .play.hooklib import HookLibrary, describe_cards
 from .play.narrative import STYLES, summarize
-from .play.pilotlog import pilot_record, render_pilot
+from .play.pilotlog import pilot_record, render_pilots
 from .play.recap import recap
 from .play.recap import render as render_recap
 from .play.rubric import measure as measure_rubric
 from .play.rubric import render as render_rubric
 from .play.status import render as render_status
 from .play.status import status
+from .play import void
 from .rules import RulesError, RulesReference
 from .workshop import learn as learning
 from .workshop.check import check_deck
 from .workshop.check import render as render_check
+from .workshop.learn import KINDS as LESSON_KINDS
 from .workshop.learn import learn as learn_lessons
-from .workshop.project import DeckProject, GenericGuide, deck_argument
+from .workshop.project import DeckProject, GenericGuide, deck_argument, every_guidance, guidance
+from .workshop.rulings import listed as lessons_listed
+from .workshop.rulings import render_listed, rule_recorded
 from .workshop.review import apply as apply_review
 from .workshop.review import review as review_deck
 
@@ -302,8 +311,27 @@ def _deck_parser(commands) -> None:
                                         "from its own games, three model calls a project")
     taught.add_argument("game_dirs", nargs="+")
     taught.add_argument("--root", default="decks", help="With `all`: where the projects are (default: decks)")
-    taught.add_argument("--max-calls", type=int, default=6, help="Hard limit on model calls, for each project (default 6)")
+    taught.add_argument("--max-calls", type=int, default=8, help="Hard limit on model calls, for each project (default 8: a study is three to seven)")
+    taught.add_argument("--judge-model", help="Model for the ruling on the lessons that state how a card or a rule works (default: the study's)")
+    taught.add_argument("--judge-effort", help="Reasoning effort for that ruling (default: the study's)")
     _model_options(taught, audited=False, cost_default=5.0)
+    recorded = deck_actions.add_parser("lessons", help="List the lessons on record, each with how it stands, its games, whether it states how a card or a rule works, "
+                                       "whether its evidence rests on an audit finding and what was ruled of it; no model call")
+    recorded.add_argument("project", nargs="?", help="A deck project directory, or decks/_generic for the general guide (default: every project under --root)")
+    recorded.add_argument("--root", default="decks", help="Where the projects are (default: decks)")
+    recorded.add_argument("--kind", action="append", choices=LESSON_KINDS, help="Only lessons of this kind; repeat for several")
+    recorded.add_argument("--rules", action="store_true", help="Only lessons that state how a card or a rule works: by their kind, by a rule they cite, or by a "
+                          "sentence that says what one of their cards is or does")
+    recorded.add_argument("--text", action="store_true", help="Beside each lesson, the text of the cards it names, as a model is shown a card (needs the card data)")
+    recorded.add_argument("--evidence", action="store_true", help="Beside each lesson, its evidence")
+    recorded.add_argument("--json", action="store_true", help="Print the rows as JSON")
+    ruled = deck_actions.add_parser("rule", help="Have the judge rule on the recorded lessons that state how a card or a rule works, from the cards' text and the "
+                                    "rules reference and nothing of any game; the rulings are recorded, and a lesson not upheld is no longer taught (uses the model)")
+    ruled.add_argument("project", help="A deck project directory, or decks/_generic for the general guide")
+    ruled.add_argument("ids", nargs="*", metavar="ID", help="Only these lessons (L004 ...); by default every one that states a rule and has no ruling")
+    ruled.add_argument("--again", action="store_true", help="Rule again on lessons that already have a ruling")
+    ruled.add_argument("--max-calls", type=int, default=2, help="Hard limit on model calls (default 2: it is one)")
+    _model_options(ruled, audited=False, cost_default=3.0)
     described = deck_actions.add_parser("describe", help="Have the auditor write the table's hooks for a deck's cards before its first game, into the "
                                         "hook library: only the cards the library does not describe yet (uses the model)")
     described.add_argument("path", help="A decklist or a deck project")
@@ -375,9 +403,45 @@ def _deck_apply(args: argparse.Namespace) -> int:
     return 0
 
 
+def _study(args: argparse.Namespace, project: str, games: list[str], **more) -> dict:
+    """One project's study of its games, on a budget of its own. The ruling on the lessons that state a rule is the
+    study's own runner's unless a model or an effort is given for it, and then that runner's, on the same budget."""
+    budget = _budget(args)
+    if args.judge_model or args.judge_effort:
+        more["judge"] = _runner(args, budget, model=args.judge_model or args.model, effort=args.judge_effort or args.effort)
+    return learn_lessons(project, games, _runner(args, budget), CardDatabase(), **more)
+
+
+def _deck_lessons(args: argparse.Namespace) -> int:
+    books = [guidance(args.project)] if args.project else every_guidance(args.root)
+    rows = lessons_listed(books, CardDatabase() if args.text else None, kinds=args.kind, rules_only=args.rules)
+    _show(args, rows, lambda found: render_listed(found, text=args.text, evidence=args.evidence))
+    return 0
+
+
+def _deck_rule(args: argparse.Namespace) -> int:
+    book = guidance(args.project)
+    done = rule_recorded(book, _runner(args, effort=args.effort or AUDIT_EFFORT), CardDatabase(), ids=args.ids, again=args.again, rules=_rules_reference())
+    if done["not_rules"]:
+        print(f"Not asked about, since they state no rule: {', '.join(done['not_rules'])}.")
+    if not done["asked"]:
+        print("No lesson on record states a rule and lacks a ruling: nothing was asked." if not args.ids else "Nothing was asked.")
+        return 0
+    for decision, ids in sorted(done["by_decision"].items()):
+        print(f"{decision}: {', '.join(ids)}")
+    unanswered = [i for i in done["asked"] if not any(i in ids for ids in done["by_decision"].values())]
+    if unanswered:
+        print(f"no ruling came back for: {', '.join(unanswered)}. They stay unverified.")
+    if any(decision != "upheld" for decision in done["by_decision"]):
+        print(f"What was not upheld is kept in lessons.jsonl and no longer taught. {book.path}/primer.md is not rewritten by this command: read it for what it still "
+              "says of these, or run `fcsim deck learn` to have it rewritten.")
+    print(f"`fcsim deck lessons {book.path} --rules` shows each ruling.")
+    return 0
+
+
 def _deck_learn(args: argparse.Namespace) -> int:
     if args.project != "all":
-        result = learn_lessons(args.project, args.game_dirs, _runner(args), CardDatabase())
+        result = _study(args, args.project, args.game_dirs)
         print(json.dumps(result, indent=2))
         _printed(os.path.join(args.project, "primer.md"))
         return 0
@@ -393,7 +457,7 @@ def _deck_learn(args: argparse.Namespace) -> int:
         raise ValueError(f"No deck project under {args.root} played in these games.")
     changed = False
     for project, games in played.items():   # each on a budget of its own
-        result = learn_lessons(project, games, _runner(args), CardDatabase(), rewrite_guide=False)
+        result = _study(args, project, games, rewrite_guide=False)
         changed |= bool(result.get("general_added") or result.get("general_validated"))
         print(json.dumps(result, indent=2), flush=True)
     if changed:  # the guide every pilot reads, once, from everything these games taught
@@ -442,8 +506,8 @@ def _deck_average(args: argparse.Namespace) -> int:
     return 0
 
 
-_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn,
-                 "describe": _deck_describe, "random": _deck_random, "average": _deck_average}
+_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn, "lessons": _deck_lessons,
+                 "rule": _deck_rule, "describe": _deck_describe, "random": _deck_random, "average": _deck_average}
 
 
 def _deck(args: argparse.Namespace) -> int:
@@ -777,6 +841,20 @@ def _after_parsers(commands) -> None:
         reader.add_argument("game_dir")
         reader.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
+    game = commands.add_parser("game", help="Mark a played game as one that did not happen, or did not end as its journal says")
+    game_actions = game.add_subparsers(dest="action", required=True)
+    voided = game_actions.add_parser("void", help="Mark a game void, as a whole or from one event on; show the mark; or lift it. No model call",
+                                     description="A game decided by a wrong ruling replays and reports a winner like any other. Marked void from an event, it is read "
+                                     "by every command as the game that stopped just before that event: its turns up to there count, it has no winner, and nobody "
+                                     "went out after it. Marked void with no event, it is shown under the mark and left out of whatever adds games up or studies "
+                                     "them. The mark is void.json in the game's directory. With neither --because nor --lift, the mark is shown.")
+    voided.add_argument("game_dir")
+    voided.add_argument("--from", dest="from_event", type=int, metavar="EVENT", help="The number of the first event that is not to be believed, as log.md and "
+                        "`fcsim status` give it. Left out, the whole game is void")
+    voided.add_argument("--because", help="Why, in your words: every command that shows the game repeats it")
+    voided.add_argument("--by", help="Who marks it (default: the user running this)")
+    voided.add_argument("--lift", action="store_true", help="Take the mark off")
+
     piloted = commands.add_parser("pilot", help="How each seat of one game was piloted, turn by turn, from its journal: the hand it kept, land drops, what each "
                                   "card it held could be paid with, mana left unused beside castable cards, open attacks left at home; no model call "
                                   "(the scenario suite is `fcsim pilot-suite`)")
@@ -815,10 +893,33 @@ def _read_game(args: argparse.Namespace) -> int:
     return 0
 
 
+def _game(args: argparse.Namespace) -> int:
+    """`fcsim game void`: lift the mark, show it, or put it on and say what was marked."""
+    if args.lift:
+        was = void.lift(args.game_dir)
+        print(f"The mark is lifted: {args.game_dir} is read whole again. It said: {was['because']}" if was else f"{args.game_dir} carries no mark.")
+        return 0
+    if args.because is None:
+        if args.from_event is not None:
+            raise ValueError("A game is marked void for a reason: say it with --because.")
+        lying, in_force = void.written(args.game_dir), void.read(args.game_dir)
+        print("\n".join(void.said(in_force)) or (f"{args.game_dir} carries no mark." if lying is None else
+              f"{args.game_dir} carries a mark that is no longer in force: it is void from event {lying['from']}, which a rewind has since taken back, and the game "
+              f"played on from before it is read whole. It said: {lying['because']} `--lift` removes it."))
+        return 0
+    marked = void.mark(args.game_dir, because=args.because, from_event=args.from_event, by=args.by)
+    print("\n".join(void.said(marked)))
+    if marked["from"] is not None:
+        event = void.Believed.open(args.game_dir).whole()[marked["from"]]
+        print(f"The event it is void from: `{event['n']}` turn {event['turn']} {event['step']}, {event['tool']}: " + (" ".join(event["public"]) or "(nothing said at the table)")[:400])
+    print(f"`fcsim game void {args.game_dir} --lift` takes the mark off.")
+    return 0
+
+
 def _pilot(args: argparse.Namespace) -> int:
     record = pilot_record(args.game_dir)
     wanted = [i for i, seat in enumerate(record["seats"]) if not args.seat or args.seat.casefold() in seat["name"].casefold()]
-    _show(args, {**record, "seats": [record["seats"][i] for i in wanted]}, lambda _: "\n\n".join(render_pilot(record, i) for i in wanted))
+    _show(args, {**record, "seats": [record["seats"][i] for i in wanted]}, lambda _: render_pilots(record, wanted))
     return 0
 
 
@@ -855,7 +956,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 _COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "pilot-suite": _pilot_suite, "goldfish": _goldfish, "pod": _pod,
-             **dict.fromkeys(_GAME_READERS, _read_game), "pilot": _pilot, "report": _report, "summarize": _summarize, "review": _review}
+             **dict.fromkeys(_GAME_READERS, _read_game), "game": _game, "pilot": _pilot, "report": _report, "summarize": _summarize, "review": _review}
 
 
 def _error_code(error: Exception, command: str) -> str:

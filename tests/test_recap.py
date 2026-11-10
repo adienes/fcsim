@@ -10,7 +10,7 @@ import pytest
 from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 from fcsim.cli import main
-from fcsim.play.recap import recap, render, told_cause
+from fcsim.play.recap import _before, _cause, recap, render, told_cause
 from fcsim.table import ScriptedRunner, Table
 
 ANN, BOB, CAT = 0, 1, 2
@@ -94,10 +94,11 @@ def test_a_finished_game_is_told_by_who_won_and_who_went_out_to_what(games):
     assert ann["reason"] is None and ann["life"] == 8 and ann["said"][-1] == "Ann is out of the game: struck down for the test." and ann["last"]["life"] == 30
     text = render(told)
     assert "Bob won in round 3, table turn 6, Ann's turn: 40 life" in text
-    assert "Cat, round 2, table turn 5, Bob's turn: -4 life, rule 704.5a. The last of it: 30 life to a trigger the auditor had Bob put on the stack: " \
+    # An elimination is two short lines: who, when and why; and under it what last hurt them.
+    assert "  Cat, round 2, table turn 5, Bob's turn: -4 life, rule 704.5a.\n      The last of it: 30 life to a trigger the auditor had Bob put on the stack: " \
            "\"The copy was never put on the stack: each opponent loses 30 life.\", from 26 life." in text
-    assert "Ann, round 3, table turn 6, its own turn: the log says \"Ann is out of the game: struck down for the test.\". " \
-           "The last of it: 30 life to a trigger the auditor had Bob put on the stack: " in text and "from 38 life (in table turn 5)." in text
+    assert "  Ann, round 3, table turn 6, its own turn: the log says \"Ann is out of the game: struck down for the test.\".\n" \
+           "      The last of it: 30 life to a trigger the auditor had Bob put on the stack: " in text and "from 38 life (in table turn 5)." in text
 
 
 def test_a_swing_is_counted_from_what_stands_and_named_for_what_was_resolving_or_who_acted(games):
@@ -118,23 +119,30 @@ def test_a_swing_is_counted_from_what_stands_and_named_for_what_was_resolving_or
     assert told["swings"]["cards_taken_from_library"][0] == {"turn": 2, "round": 1, "on_the_turn_of": "Bob", "seat": "Bob", "cards": 3}   # its draw, and two more of the Shock
     assert told["commanders"] == [{"seat": "Ann", "commander": "Ann's Champion", "casts": [{"round": 1, "turn": 1, "from": "command"}, {"round": 3, "turn": 6, "from": "command"}]}]
     text = render(told)
-    assert "10  Cat, round 2, table turn 4, Ann's turn: 7 to combat damage from Hill Giant 3 (Ann's), Ann's Champion 4 (Ann's commander); 3 to its own act: " in text
-    assert "2  round 2, table turn 5, Bob's turn, Shock (Bob's spell): Ann's Hill Giant, Ann's Champion" in text
-    assert "; 2 to a triggered ability (Bob's trigger: \"Each opponent loses 1 life.\"), 2 times" in text
-    assert "Ann's Champion (Ann): cast 2 time(s), in round(s) 1, 3" in text
-    # A line stays a line: a board of tokens is counted, and a long list says how many more there were.
+    # A swing made of several things is told a thing to a line, and what is listed is parted by a semicolon: a card's name may have a comma.
+    assert "     10  Cat, round 2, table turn 4, Ann's turn\n           7 to combat damage from Hill Giant 3 (Ann's); Ann's Champion 4 (Ann's commander)\n" \
+           "           3 to its own act: \"pays 3 life to draw a card\"\n" in text
+    assert "      2  round 2, table turn 5, Bob's turn: Shock (Bob's spell)\n           Ann's: Hill Giant; Ann's Champion\n" in text
+    assert "\n           2 to a triggered ability (Bob's trigger: \"Each opponent loses 1 life.\"), 2 times\n" in text
+    assert "Ann's Champion (Ann): cast 2 time(s), in round(s) 1, 3" in text and max(map(len, text.splitlines())) < 190   # no line is a paragraph
+    # A line stays a line: a board of tokens is counted, a long list says how many more there were, and a line too long is folded at a semicolon.
     gone["left"] = [{"name": "Treasure", "controller": "Ann"}] * 4 + [{"name": f"Elf {n}", "controller": "Ann"} for n in range(8)]
-    assert "Shock (Bob's spell): Ann's Treasure x4, Elf 0, Elf 1, Elf 2, Elf 3, Elf 4, and 3 more" in render(told)
+    assert "           Ann's: Treasure x4; Elf 0; Elf 1; Elf 2; Elf 3; Elf 4; and 3 more" in render(told)
+    gone["left"] = [{"name": f"A Creature with a Name as Long as a Card's Can Be, the {n}th", "controller": "Ann"} for n in range(6)]
+    folded = render(told).splitlines()
+    at = next(index for index, line in enumerate(folded) if line.startswith("           Ann's: A Creature"))
+    assert folded[at].endswith("the 1th;") and folded[at + 1].startswith("               A Creature with a Name as Long as a Card's Can Be, the 2th; ")
+    assert max(map(len, folded)) < 190
 
 
 def test_the_clock_the_cost_and_the_findings_are_what_the_directory_records(games):
     told = recap(games["finished"])
     assert told["recorded"] == {"runs": 2, "model_calls": 20, "model_seconds": 201, "estimated_cost_usd": 2.5, "unpriced_calls": 0, "reported_cost_usd": 2.5,
                                 "wall_seconds": 600, "ending": "stands: the stretch that ended the game was audited"}
-    assert told["audits"] == {"audits": 2, "findings_held_against_play": 1}                 # a deferred audit is no audit, and a note is held against nobody
+    assert told["audits"] == {"audits": 2, "findings_held_against_play": 1, "findings_that_did_not_stand": 0}   # a deferred audit is no audit, and a note is held against nobody
     text = render(told)
-    assert "6 table turns; 10 min on the clock; 20 model calls, 201 s of model time, $2.50 estimated at list prices (subscription usage, not a charge), over 2 runs; " \
-           "2 audit(s), 1 finding(s) held against play (notes aside)." in text
+    assert "\n6 table turns; 2 audit(s), 1 finding(s) held against play (notes aside).\n" \
+           "10 min on the clock; 20 model calls, 201 s of model time, $2.50 estimated at list prices (subscription usage, not a charge), over 2 runs.\n" in text
     assert "The driver recorded of the ending: stands: the stretch that ended the game was audited." in text
     json.dumps(told)                                                                         # the same facts, as JSON
 
@@ -146,7 +154,7 @@ def test_a_game_that_was_stopped_says_who_stands_where(games, capsys):
     text = render(told)
     assert "Not finished: it stands in round 3, table turn 6, Ann's turn, main1, with 2 of 3 players alive." in text
     assert "  Ann                        8 life   9 in hand   0 permanent(s)" in text and "  Cat  " not in text
-    assert "6 table turns; 10 model calls, 100 s of model time, $1.25 estimated" in text and "0 audit(s), 0 finding(s)" in text
+    assert "\n6 table turns; 0 audit(s), 0 finding(s) held against play (notes aside).\n10 model calls, 100 s of model time, $1.25 estimated" in text
     assert main(["recap", str(games["stopped"])]) == 0 and capsys.readouterr().out.strip() == text
     assert main(["recap", str(games["stopped"]), "--json"]) == 0 and json.loads(capsys.readouterr().out)["eliminations"][0]["name"] == "Cat"
 
@@ -165,8 +173,36 @@ def test_a_report_older_than_the_journal_is_said_to_be(games, tmp_path):
     (path / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
     text = render(recap(path))
     assert "2 min on the clock; 4 model calls, 9 s of model time, USD estimate unavailable for 2 call(s); $0.50 reported for the remaining calls " \
-           "(as recorded when it last stopped, at table turn 5)" in text
+           "(as recorded when it last stopped, at table turn 5)" in " ".join(text.split())                # a line too long is folded at a semicolon
     assert "Why it stopped" not in text
+
+
+def test_what_a_player_gave_up_to_pay_for_its_own_spell_is_a_cost_and_no_swing(tmp_path):
+    """Four Treasures sacrificed for the mana of a spell were told as the third largest swing of a game, to "nothing the
+    journal names". The journal does name it: the cast that was being paid for."""
+    cards = {made.name: made for made in (card("Ogre", "Creature — Ogre", "{2}", power="3"), card("Mountain", "Basic Land — Mountain"))}
+    seats = [{"name": "Ann", "commanders": [], "library": ["Ogre"] * 40}, {"name": "Bob", "commanders": [], "library": ["Mountain"] * 40}]
+    table = dealt_in_order(seats, cards, first=ANN)
+    runner = ScriptedRunner(table)
+    for seat in (ANN, BOB):
+        runner.step(seat, "keep")
+    main_phase(table, runner, 1)
+    runner.step(ANN, "act", {"mutations": [{"op": "create_token", "token": {"name": "Treasure", "types": "Artifact — Treasure"}, "count": 2}], "because": "a made-up effect"})
+    paid = runner.step(ANN, "cast", {"card": "@Ogre", "payment": "auto", "resolves": "auto_permanent"})
+    assert paid["log"].count("Treasure is sacrificed for its mana.") == 2
+    at = len(table.events) - 1
+    seen = {}
+    for moment in Table.moments(table.config, table.events, card_lookup=table.card_lookup):
+        if moment.event["n"] == at:
+            was = _before(moment.table, moment.event)
+            seen = _cause(moment.event, was, moment.after().game, set())
+    assert seen == {"kind": "payment", "controller": "Ann", "source": "Ogre", "how": "casting", "key": f"event {at}"}
+    assert told_cause(seen, "Ann") == "the cost of casting Ogre (its own)" and told_cause({**seen, "how": "activating"}, "Bob") == "the cost of activating Ogre (Ann's)"
+    told = recap(write_game(tmp_path, "paid", table, cards))
+    assert told["swings"]["permanents_gone"] == [] and "nothing the journal names" not in render(told)
+    # Told where it is a swing after all: somebody else's permanents going as a player pays.
+    told["swings"]["permanents_gone"] = [{"turn": 1, "round": 1, "on_the_turn_of": "Ann", "n": at, "cause": seen, "left": [{"name": "Treasure", "controller": "Bob"}] * 2}]
+    assert "      2  round 1, table turn 1, Ann's turn: the cost of casting Ogre (Ann's)\n           Bob's: Treasure x2" in render(told)
 
 
 def test_what_the_journal_does_not_name_is_given_in_the_logs_own_words():
