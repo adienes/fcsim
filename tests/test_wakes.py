@@ -125,6 +125,17 @@ def test_a_card_in_a_graveyard_is_named_by_its_name_as_the_pilot_is_told(databas
     assert runner.results[0]["ok"] and not wake["tool_errors"] and "Counterspell" in {table.game.objects[i].name for i in table.game.seats[me].hand}
 
 
+def test_what_a_seat_is_told_once_is_no_longer_than_it_was():
+    """The system prompt opens every session of every seat, with the tools' descriptions after it. It was 1,820 tokens
+    before it said how a library is searched, that the notes of a plan's last pass are kept, and where a seat is asked
+    whether it responds at all: what it says now it says once, and in fewer words."""
+    said = " ".join(SYSTEM.split())
+    assert len(SYSTEM) // 4 < 1820
+    for once in ("The shuffle after it is yours", "where the table sees something you could cast or activate", "are recorded all the same",
+                 "say so with your reason, quoting the card or the rule"):
+        assert said.count(once) == 1
+
+
 def test_a_trigger_the_table_does_not_list_goes_on_beside_the_listed_ones_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
     """One pilot, with three listed triggers waiting, could not add a fourth the table had not listed ("add_trigger without
     pending refused"), and the ability was missed. What the system prompt and the tool say of it is held here to what the

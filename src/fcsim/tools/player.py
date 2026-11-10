@@ -28,9 +28,9 @@ _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\"
 # The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
-State-based actions are yours to carry out, except what the table does itself (it removes a player who has lost, sends a commander \
-home, and destroys a creature with lethal damage when it knows its numbers): look before you move a creature that may \
-already have gone."""
+The table itself removes a player who has lost, sends a commander home and destroys a creature with lethal damage when it \
+knows its numbers: look before you move a creature that may already have gone. A `move` whose `from` is {"zone": "library", \
+"name": NAME, "count"?} searches your own library for you."""
 
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
@@ -47,13 +47,12 @@ _THEN_UNTIL = {"type": "string", "enum": _STEP["enum"][4:], "description": "Pass
 _POLICIES = ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]
 PLAYER_TOOLS = [
     _tool("get_view", "Everything you may see, as data: the turn, `pen` (whom the table waits for), every zone, the stack, triggers and "
-          "questions waiting for you, continuing effects, warnings. Call it only for what your briefing and results do not show."),
+          "questions waiting for you, continuing effects, warnings."),
     _tool("get_log", "What has happened, as the table saw it, with what was private to you.",
           {"since": {"type": "integer", "description": "First event number wanted; use the last `next`."}}),
     _tool("lookup_card", "Oracle text, type, cost and official rulings for a card by name.", {"name": {"type": "string"}}, ("name",)),
     _tool("lookup_rule", "The Comprehensive Rules by rule number (\"117.3c\"), glossary term or search phrase.", {"query": {"type": "string"}}, ("query",)),
-    _tool("pass_priority", "Pass priority. When all players pass in succession the top of the stack resolves, or with an empty stack "
-          "the game moves to the next step. `until` keeps passing for you up to that later step of this turn (through combat it attacks "
+    _tool("pass_priority", "Pass priority. `until` keeps passing for you up to that later step of this turn (through combat it attacks "
           "with nothing; \"cleanup\" ends your turn): the stack resolves on the way, and only something new that is yours to decide "
           "stops you.",
           {"until": _STEP,
@@ -96,9 +95,9 @@ PLAYER_TOOLS = [
           "that triggered several times.", {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
     _tool("resolve", "Carry out the effect of your spell or ability that is resolving, in one call or in several (draw, see the cards, "
           "then choose). With `finish` true the resolution ends once these mutations are made (none if nothing is left to do): a "
-          "spell's card goes to `card_to`, \"graveyard\" by default or \"battlefield\" for a permanent (with `enters`), and `pass` "
-          "true then passes priority. " + MUTATIONS,
-          {"mutations": {**_BATCH, "description": "A list of mutations."}, "finish": {"type": "boolean"}, "card_to": {"type": "string"},
+          "spell's card goes to `card_to`, \"graveyard\" by default or \"battlefield\" for a permanent (with `enters`). With priority "
+          "and your own spell or ability on top of the stack, it first passes for you. " + MUTATIONS,
+          {"mutations": _BATCH, "finish": {"type": "boolean"}, "card_to": {"type": "string"},
            "enters": {"type": "object", "description": "As for play_land."},
            "pass": {"type": "boolean", "description": "With `finish`: pass priority after, to let the rest of the stack resolve or when "
                     "you are done on another player's turn. With the stack empty on your own turn a pass ends the step."}}),
@@ -119,7 +118,7 @@ PLAYER_TOOLS = [
           "the effect that allows it.",
           {"because": {"type": "string"}, "blocks": {"type": "array", "items": {"type": "object"}, "description": "Each is {\"blocker\": handle, \"attacker\": handle}."}}),
     _tool("combat_damage", "As the attacking player, deal this combat damage step's damage: send `as_proposed` true or `assignments`. "
-          "With priority after your attack is declared, it first passes for you to reach the step. `as_proposed` deals exactly what the "
+          "With priority after your attack is declared, it first passes for you to reach the step. `as_proposed` deals what the "
           "table worked out from power, toughness and keywords: it moves the creatures that die, gains lifelink life and handles a "
           "first-strike step. Give `assignments` only when a card changes how this combat's damage works (prevention, protection, "
           "another division among blockers); an empty list deals none. The table updates life, marked damage, commander damage and the "
@@ -137,20 +136,21 @@ PLAYER_TOOLS = [
     _tool("contest", "Only when woken to correct the table and sure the auditor is wrong: say why, quoting the card or the rule. A judge "
           "rules, finally. Do not correct and contest both. After three lost contests or disputes you may raise no more.", {"reason": {"type": "string"}}, ("reason",)),
     _tool("dispute", "Say that another player broke the rules or carried an effect out wrongly: what and why, with the event number "
-          "if you have it. The auditor answers in public at its next audit; if it agrees, the player puts it right. For rules "
-          "errors, not strategy.", {"claim": {"type": "string"}, "event": {"type": "integer"}}, ("claim",)),
-    _tool("write_notes", "Replace your private notes: your plans and your read of the table. Every briefing gives them back to you.",
+          "if you have it. The auditor answers in public at its next audit, or a judge where your claim is against a finding of the "
+          "auditor's; if it agrees, the player puts it right. For rules errors, not strategy.", {"claim": {"type": "string"}, "event": {"type": "integer"}}, ("claim",)),
+    _tool("write_notes", "Replace your private notes. Every briefing gives them back to you.",
           {"text": {"type": "string"}}, ("text",)),
     _tool("concede", "Leave the game."),
 ]
 # The calls a step of a plan can be: everything that acts at the table. Looking something up is done before planning.
 STEP_TOOLS = frozenset(t["name"] for t in PLAYER_TOOLS) - {"get_view", "get_log", "lookup_card", "lookup_rule", "contest", "dispute", "concede"}
 PLAN = _tool("plan", "Everything you have decided to do, as one call: an ordered list of steps, each one of your other tools with its "
-             "arguments, made one after another exactly as if you had called them. It stops, and says where and why, at a step the "
-             "table refuses, when the table stops waiting for you, and after a step that showed you something new (a card, a random "
-             "outcome, another player acting): the later steps were written without knowing it. Nothing after the stop is made: go on "
-             "from the result, which gives what each step told you and the table as it stands, with a new plan.",
-             {"steps": {"type": "array", "description": "In order. Each is {\"tool\": name, \"args\": {...}} with the arguments that tool takes.",
+             "arguments, made one after another as if you had called them. It stops, and says where and why, at a step the table "
+             "refuses, when the table stops waiting for you, and after a step that showed you something new (a card you did not name, "
+             "a die, another player acting): the later steps were written without knowing it. Nothing after the stop is made (once "
+             "the table no longer waits for you, the `notes` and `policy` of a later step are still recorded): go on from the result "
+             "with a new plan.",
+             {"steps": {"type": "array", "description": "In order, each {\"tool\": name, \"args\": {...}}.",
                         "items": {"type": "object", "properties": {"tool": {"type": "string", "enum": sorted(STEP_TOOLS)}, "args": {"type": "object"}},
                                   "required": ["tool"]}}}, ("steps",))
 # What a seat deciding on its opening hand in a session is given: that question is otherwise asked with no tools at all.

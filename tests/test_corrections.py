@@ -367,6 +367,8 @@ def test_a_trigger_the_auditor_found_missed_is_declined_in_a_session_only_if_the
 
 def test_a_dispute_about_a_finding_is_answered_by_the_judge_and_not_by_the_auditor_that_made_it(database, tmp_path):  # noqa: F811
     """In one game the finding that decided it was objected to, and the auditor that had made it answered that it stood."""
+    from fcsim.tools import PLAYER_TOOLS
+    assert "or a judge where your claim is against a finding of the auditor's" in next(t for t in PLAYER_TOOLS if t["name"] == "dispute")["description"]
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     other = (me + 1) % 3

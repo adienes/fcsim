@@ -3,9 +3,10 @@
 `play_pod` sets a game up, or takes one up again from its directory, and `Pod` plays it. The driver is four pieces
 around one `Sitting` (the game as they all see it): the `Scheduler` decides who is asked what, `Questions` asks what
 needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect (its findings through `Corrections`),
-and `Sessions` opens a seat's wakes and makes its calls. What a seat could do at a moment is worked out in `options`,
-what a player is told is in `briefing` and `memory`, what is known of each card's hooks in `hooklib`, and the report a
-game leaves in `report`.
+and `Sessions` opens a seat's wakes and makes its calls. What a seat could do at a moment is worked out in `options`.
+What a player is told is in three modules, by when it is said: `manual` once, `briefing` at each wake, `moments` of the
+moment it is asked at; its notes are in `memory`, what is known of each card's hooks in `hooklib`, and the report a game
+leaves in `report`.
 """
 
 from __future__ import annotations

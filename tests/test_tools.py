@@ -133,7 +133,8 @@ def test_the_mutation_manual_a_player_reads_is_the_tables_own_with_advice_after_
     from fcsim.tools import MUTATIONS
     assert MUTATIONS.startswith(ops.manual()) and MUTATIONS in next(t for t in PLAYER_TOOLS if t["name"] == "resolve")["description"]
     advice = MUTATIONS[len(ops.manual()):]
-    assert "it removes a player who has lost" in advice and "look before you move a creature that may already have gone" in advice
+    assert "The table itself removes a player who has lost" in advice and "look before you move a creature that may already have gone" in advice
+    assert '`from` is {"zone": "library", "name": NAME' in advice  # a search of one's own library, which `SeatTools._searched` makes
     assert "counter {item: stack handle, to?: graveyard | exile | hand | library | command" in MUTATIONS and "(also `remove_from_stack`)" in MUTATIONS
     assert "eliminate {seat, reason?} - only where a card says" in MUTATIONS and "move* {to: zone" in MUTATIONS and "A mutation marked * names objects" in MUTATIONS
 

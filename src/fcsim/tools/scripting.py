@@ -22,7 +22,7 @@ from ..table import scripts
 # checked by the table (`scripts.problem`); tests/test_triggers.py holds this sentence to every operation the table has.
 VOCABULARY = ("counters {on, kind, delta}; life {who, delta}; draw {who, count}; mill {who, count}; create_token {token, count}; move {what, "
               "to}; tap {what}; untap {what}; delay {step, text, script: what the table does at that step, one to six of these operations, "
-              "never empty or left out}. `what` is \"self\" (the permanent the ability is on); `token` is "
+              "never empty or left out}. `what` is \"self\" (the permanent the ability is on, never a token it makes); `token` is "
               "{name, types, power, toughness, text}; `on` is \"self\", \"each_creature_you_control\", \"each_other_creature_you_control\" or a "
               "player; a player (`who`) is \"you\", \"each_opponent\", \"each_player\" or, for a trigger about one thing, \"that_player\" "
               "(who lost the life, was dealt the damage, cast the spell); a `count` may be \"that_many\" and a `delta` \"that_many\" or "
