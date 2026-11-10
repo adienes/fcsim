@@ -11,6 +11,7 @@ from pathlib import Path
 from ..cards import CardDatabase
 from ..cards.model import Card
 from ..rules import RulesError, RulesReference
+from ..table import Table
 
 
 def slug(text: str) -> str:
@@ -146,6 +147,14 @@ class GameDirectory:
             return fallback
         cards = {name: Card.from_dict({k: v for k, v in data.items() if k != "rulings"}) for name, data in self.read("cards.json").items()}
         return lambda name: table_facts(cards[name]) if name in cards else fallback(name) if fallback else None
+
+    def replay(self, see=None) -> Table:
+        """The game's table as its journal leaves it, rebuilt with the cards as the game pinned them. On the way
+        `see(table, event)` is given each event that stands with the table as it stood when the event happened: the
+        one way anything that counts or retells a game walks its journal (`Table.moments`). A line of play a rewind
+        took back is never shown, and the rewind is shown from the table it went back to: the life totals, hands and
+        battlefield of plays that were taken back happened to nobody."""
+        return Table.replay(self.read("config.json")["table"], self.events(), card_lookup=self.card_lookup(), before=see)
 
     def pin_rules(self, rules: RulesReference | None) -> None:
         if rules is not None:

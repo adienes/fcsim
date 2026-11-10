@@ -14,7 +14,7 @@ from statistics import median
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, replay, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
@@ -96,7 +96,7 @@ def measure(game_dir: str | Path) -> dict:
                 if "seat" in hit.get("target", {}) and source is not None and source.controller != hit["target"]["seat"]:
                     seats[source.controller]["damage_to_players"] += int(hit.get("amount") or 0)
 
-    table = replay(directory, before)
+    table = directory.replay(before)
     game = table.game
     before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
     over = game.control.kind == "over"

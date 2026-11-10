@@ -2,7 +2,7 @@
 long it sat in hand, where it ended. Full information, read from the journal; nothing here is
 shown to players. It is the raw material for judging a list from its games (PLAN.md §12.3).
 
-Zones are read from the table ahead of each event that stands (`status.replay`), and once more when
+Zones are read from the table ahead of each event that stands (`GameDirectory.replay`), and once more when
 the journal ends. A card drawn or played only in a line a rewind took back was never seen or played.
 """
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import replay, round_of, standing
+from .status import round_of
 
 
 def card_record(game_dir: str | Path) -> dict:
@@ -54,14 +54,14 @@ def card_record(game_dir: str | Path) -> dict:
                 where[obj.uid] = obj.zone
             row["ended_in"] = obj.zone
 
-    table = replay(directory, look)
+    table = directory.replay(look)
     look(table)
     # As the rubric counts: a capped game stops as a seat begins the round past the cap, and that turn, with nothing played in it,
     # is no round taken.
     game = table.game
     unplayed = game.control.kind != "over" and not any(e["turn"] == game.turn.number and e["seat"] == game.turn.active
                                                        and e["tool"] not in ("pass_priority", "set_response_policy", "write_notes")
-                                                       for e in standing(directory.events())[-400:])
+                                                       for e in Table.standing(directory.events())[-400:])
     last_round = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
     seats = [{"name": name, "cards": []} for name in names]
     for row in cards.values():

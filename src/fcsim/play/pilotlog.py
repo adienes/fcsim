@@ -11,7 +11,7 @@ attacked against what stood in the way.
 Mana is counted as the table counts it: a source is a permanent the card data says taps for mana,
 for what the tap nets (`Card.tap_source`), and "could still have cast" is the table's own payment
 plan over the sources left untapped (`Table.affordable`). Only events that stand are read: a line
-of play a rewind took back happened to nobody (`status.replay`).
+of play a rewind took back happened to nobody (`GameDirectory.replay`).
 
 They are told, not judged. Holding up an instant is a decision, and so is not attacking into four
 first strikers: the record gives the numbers, and the lesson learner and the reviewer weigh them.
@@ -24,7 +24,7 @@ from typing import NamedTuple
 
 from ..table import Table, mana, mechanics
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, replay, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
 
 
 class Measure(NamedTuple):
@@ -155,7 +155,7 @@ def pilot_record(game_dir: str | Path) -> dict:
         elif event["seat"] == seat and event["tool"] == "declare_attackers":
             row["attacked_with"] += len(event["args"].get("attacks", []))
 
-    table = replay(directory, before)
+    table = directory.replay(before)
     if now["row"] is not None and "untapped_sources" not in now["row"]:  # the last turn: no next turn began to close it
         close(table, "the game ended on this turn" if table.game.control.kind == "over" else "the game was stopped during this turn")
     leavers.see(table.game)  # whoever left during the last event

@@ -21,7 +21,7 @@ from ..play.briefing import deck_reference
 from ..play.narrative import _accounts_in
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
-from ..play.status import standing
+from ..table import Table
 from .static import analyze
 
 SYSTEM = """\
@@ -133,7 +133,7 @@ def _game_material(game_dir: Path, seat: int) -> str:
     if accounts:
         story = "\n\n".join(f"Round {n}: {text}" for n, text in sorted(accounts.items()))
     else:  # no narrative yet: the table's own log, without the passing
-        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in standing(directory.events())
+        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in Table.standing(directory.events())
                           if e["public"] and e["tool"] not in ("pass_priority", "setup"))
     rows = [json.loads(line) for line in (directory.path / f"transcript-seat-{seat}.jsonl").read_text(encoding="utf-8").splitlines() if line] \
         if (directory.path / f"transcript-seat-{seat}.jsonl").is_file() else []

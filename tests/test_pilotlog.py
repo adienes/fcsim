@@ -17,7 +17,7 @@ from fcsim.play.gamedir import GameDirectory
 from fcsim.play.pilotlog import MEASURES, pilot_record, render_pilot
 from fcsim.play.rubric import measure, render_turns
 from fcsim.play.rubric import render as render_rubric
-from fcsim.play.status import LAND_DROP_ROUNDS, replay, standing
+from fcsim.play.status import LAND_DROP_ROUNDS
 from fcsim.table import ScriptedRunner, Table
 
 ANN, BOB, CAT = 0, 1, 2
@@ -97,12 +97,13 @@ def test_only_events_that_stand_are_read_and_never_the_table_a_rewind_abandoned(
     directory = GameDirectory.open(game)
     events = directory.events()
     rewind = next(e for e in events if e["tool"] == "rewind")
-    kept = standing(events)
+    kept = Table.standing(events)
     assert rewind in kept and len(kept) == len(events) - (rewind["n"] - rewind["args"]["to"] - 1)
     assert not any(rewind["args"]["to"] < e["n"] < rewind["n"] for e in kept)
     lives = []
-    replay(directory, lambda table, event: lives.append((event["tool"], table.game.seats[BOB].life)))
-    assert "rewind" not in [tool for tool, _ in lives] and 5 not in [life for _, life in lives]   # Bob at 5 life happened to nobody
+    directory.replay(lambda table, event: lives.append((event["tool"], table.game.seats[BOB].life)))
+    # The rewind is seen from the table it went back to: Bob at 5 life happened to nobody.
+    assert [tool for tool, _ in lives].count("rewind") == 1 and 5 not in [life for _, life in lives] and len(lives) == len(kept) - 1
 
 
 def test_the_rubric_and_the_card_record_do_not_count_a_line_that_was_rewound(game):
@@ -140,7 +141,7 @@ def test_mana_left_untapped_is_counted_as_the_table_counts_it(game):
     second = next(t for t in record["seats"][CAT]["turns"] if t["round"] == 2)
     # Skycloud Expanse ({1}, {T}: Add {W}{U}) and Prairie Stream untapped are two mana, not three: nothing at {2}{W} could be cast.
     assert second["untapped_sources"] == 2 and second["castable_left"] == [] and "Resourceful Defense" in [
-        o.name for o in replay(GameDirectory.open(game)).game.objects.values() if o.zone == "hand" and o.owner == CAT]
+        o.name for o in GameDirectory.open(game).replay().game.objects.values() if o.zone == "hand" and o.owner == CAT]
     assert record["seats"][CAT]["totals"]["turns_ended_with_a_castable_card_and_the_mana_for_it"] == 0
     # A commander that adds mana when it attacks is no mana source on the battlefield.
     assert [t["other_sources"] for t in record["seats"][BOB]["turns"]] == [0, 0]
