@@ -243,15 +243,34 @@ uv run fcsim status games/<game_dir>                       # where it stands and
 ```
 
 A multiplayer game: one agent per deck, each seeing only its own seat. `--cycles` caps the game
-in rounds (each living player's own turns). On a Mac the command keeps the machine from idle
-sleep while it runs.
+in rounds (each living player's own turns). A list that breaks a deck-building rule (104 cards, a
+card outside the commander's colours) is refused unless `--allow-illegal` is given. Nothing keeps
+the machine awake unless you ask: on a Mac, `--stay-awake` (or `FCSIM_STAY_AWAKE=1`) holds off idle
+sleep while a command that asks a model runs, and without it the command says once that the
+machine may sleep. `config.json` records what was run in every role (each seat, its triage
+questions, the auditor, the judge): backend, model and effort, and each resume adds its own.
 
 **How a turn runs.** The driver wakes whichever seat the table is waiting for. Every wake opens
-with a briefing: what the seat has already done this turn, the table with its handles, its hand
-and the cards in play with their text, its notes, and any judge's rulings. When a seat passes
-and the pen comes straight back, the same session carries on, so a turn is normally one session.
+with a briefing: what the seat has already done this turn, the table with its handles, a standing
+for each player, its hand and the cards in play with their text, its notes, and any judge's
+rulings. Cards lying in graveyards and exile are named, and given in full only where they can
+still be played from there; `lookup_card` has the rest. The table counts what it can for the
+pilot: whether the land for the turn is played and which lands it holds, what its untapped mana
+comes to and which castable cards it pays for together, and, before an attack, which opponent the
+attack kills whatever they block with, said only where that sum is certain. When a seat passes
+and the pen comes straight back, the same session carries on, so a turn is normally one session;
+it is shown the table again and the text of any card that is new, not the whole reference.
 Whatever needs no judgement is done without a model: passing on an empty stack in someone
-else's turn, a quiet upkeep or draw step, a seat with no cards and nothing untapped.
+else's turn, a quiet upkeep or draw step, a seat with no cards and nothing untapped, combat
+damage that is plain arithmetic.
+
+**One call where three were made.** A tool call is a round trip of seconds, so the tools chain what
+a pilot does next anyway: `cast`, `activate` and `add_trigger` pass priority unless told
+`"pass": false`; `resolve` takes `finish` and `pass`; `declare_attackers` takes `until: "main2"`,
+which makes a whole attack one call. Each is made at the table as the separate calls it stands
+for, so the journal is what a player calling by hand would have left. Every result that changed
+the table lists the handles that are new (`moved`, `hand`, `stack`), so nobody looks again to
+find them.
 
 **Other players' chances to act** cost one tool-less question each, asked of every seat at once:
 whether to respond when something goes on the stack (one answer can cover the whole stack), and
@@ -279,7 +298,11 @@ reads.
 few things the table can see happen (a card moving between zones, damage, life, counters, tapping,
 attacks, blocks, casts), and the table puts a matching trigger in front of its controller the moment
 it happens; several at once are one item with a count. What is learned about a card is kept in
-`data/hooks.json` for later games. A delayed trigger is recorded by the player with the `delay`
+`data/hooks.json` for later games, under the card's name; a token's is kept under everything it
+was made with, and read only by a token made exactly so, never by a card or another token of the
+name. A card with fewer trigger hooks than its text has triggered abilities (counted from its
+ability lines, no model) is not yet described: its casts go on being audited and the auditor is
+asked to write its hooks again. A description that names a player of this game is not kept. A delayed trigger is recorded by the player with the `delay`
 mutation and comes back at its step. An ability with nothing to decide can carry its effect as a
 script, which the table runs by itself once the card's text, the script's vocabulary and two
 separate audits all agree; one finding that the resolution was wrong revokes it. A pattern can say
@@ -293,10 +316,12 @@ counters are the table's own: it mills, counts the nonland cards and takes the l
 itself. A mutation with a key it does not read is refused, naming the fields it takes.
 
 **Rules integrity.** The auditor checks each whole turn (`--audit-every checkpoint` checks every
-time the pen moves: stricter, several times slower). When every permanent that arrived in a turn is
-one the auditor has nothing to describe, that turn's audit runs while the next is played, and its
+time the pen moves: stricter, several times slower). When no permanent that arrived in a turn is
+one the audit still owes hooks (its text has nothing a hook could say, or it took all its hooks
+from the library as it arrived), that turn's audit runs while the next is played, and its
 verdict is applied at the next point where a player would have priority; otherwise the next turn
-waits for it. The auditor runs at medium effort (`--audit-effort`). Its hooks go into
+waits for it. The auditor is given rulings for the cards a stretch uses, the text of the rest in
+play, and nothing for graveyard cards the stretch never names. The auditor runs at medium effort (`--audit-effort`). Its hooks go into
 the ledger; a trigger it reports is put in front of its controller; event triggers it has
 described are queued by the table the moment their event happens; and it stamps creatures with
 their current power and toughness, which is worked out again before blocks if the battlefield
@@ -311,7 +336,8 @@ afterwards; nothing can be corrected then, so the report says whether the ending
 held against it.
 
 A game can stop anywhere (a budget, a bug, a closed laptop) and be resumed: the journal holds every
-accepted call. A resumed game is first owed the audit of everything played since the last one that
+accepted call, and it is replayed with the cards as the game pinned them, whatever the card data
+says now. A resumed game is first owed the audit of everything played since the last one that
 was completed. `--rewind-to EVENT` takes it up again from an earlier event with the table's own
 rewind: what was played after it stays in the journal, which must replay as played, and is counted
 by nobody: not the auditor, not the scores.
