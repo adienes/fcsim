@@ -25,6 +25,15 @@ def get(game: Game, obj_id: int) -> Obj:
         raise TableError("gone", "That object is no longer there; it changed zones. Look at the table again.") from None
 
 
+def successor(game: Game, obj_id: int | None) -> Obj | None:
+    """The object a dead id's card is now, if the table still remembers where it went."""
+    seen = set()
+    while obj_id in game.renamed and obj_id not in seen:
+        seen.add(obj_id)
+        obj_id = game.renamed[obj_id]
+    return game.objects.get(obj_id) if seen else None
+
+
 def renew(game: Game, obj: Obj) -> Obj:
     """Give the object a new identity, in place in its zone. Old handles and references die."""
     old = obj.id

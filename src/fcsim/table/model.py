@@ -24,7 +24,8 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # 7: mana "kept" stays only while a permanent of its owner's speaks of unspent mana, and goes with the first step that ends after none does.
 # 8: a commander goes to the command zone however it left play (rule 903.9), unless its owner says it stays.
 # 9: the table resolves rad counters itself when it knows every card in that library, lands from the rest.
-MECHANICS = 9
+# 10: a permanent that leaves has its triggers matched before its hooks are dropped ("when this dies", sacrificed mid-resolution).
+MECHANICS = 10
 
 
 class TableError(ValueError):

@@ -253,12 +253,29 @@ def collect_triggers(game: Game) -> None:
     fits the pattern the auditor wrote down for Ganax (see `triggers`). A loose match is fine: the
     controller declines a trigger that does not really apply, and the auditor checks."""
     facts, game.facts = game.facts, []
+    _match(game, facts, game.ledger)
+
+
+def last_triggers(game: Game) -> None:
+    """The triggers of permanents that have just left, matched before their hooks are dropped from the ledger.
+
+    A hook lasts as long as its permanent, and triggers are collected when somebody is next to receive priority. A
+    creature sacrificed in the middle of a resolution was gone by then, hooks and all, and "when this dies" was never
+    offered; the same death in combat, collected in the same breath, was. A permanent that leaves sees what happened
+    up to its leaving and whatever left with it (rule 603.10a), and nothing after."""
+    for hook in [h for h in game.ledger if h.get("kind") == "event_trigger" and h.get("source") is not None and h["source"] not in game.objects]:
+        left = next((i for i, f in enumerate(game.facts) if f.get("old_id") == hook["source"] and f.get("from") == "battlefield"), None)
+        if left is not None:
+            _match(game, game.facts[:left + 1] + [f for f in game.facts[left + 1:] if f.get("from") == "battlefield"], [hook])
+
+
+def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
     fired: set[int] = set()  # hooks that have triggered in this batch
     grouped: dict[int, dict] = {}
     for fact in facts:
         if "attachments" not in fact:  # a move records them itself, since it lets go of them
             fact["attachments"] = [o.id for o in game.objects.values() if o.attached_to is not None and o.attached_to == fact.get("id")]
-        for hook in game.ledger:
+        for hook in hooks:
             on = hook.get("on") or {}
             if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=game.mechanics >= 5):
                 continue
@@ -284,6 +301,16 @@ def collect_triggers(game: Game) -> None:
             _describe(waiting, hook)
             grouped[id(hook)] = waiting
             game.pending_triggers.append(waiting)
+
+
+def _state_based_actions(game: Game) -> None:
+    """Rule 704.3: whenever a player would receive priority, the state-based actions the table applies itself, and then
+    the triggers of everything that has happened since priority was last given."""
+    if game.mechanics >= 4:
+        _state_based_deaths(game)
+    if game.mechanics >= 8:
+        _commanders_home(game)
+    collect_triggers(game)
 
 
 def _state_based_deaths(game: Game) -> None:
@@ -325,7 +352,8 @@ def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None)
     """A trigger whose effect the table carries out itself goes straight on the stack: nobody has to be
     woken to put it there, and nobody to resolve it. It can still be responded to."""
     source = game.objects.get(entry.get("source"))
-    bound = dict(entry.get("bound") or {"self": source.uid if source else None, **about(game, fact)})
+    card = source or mutations.successor(game, entry.get("source"))  # a permanent that has just left is still that card, wherever it went
+    bound = dict(entry.get("bound") or {"self": card.uid if card else None, **about(game, fact)})
     if source is None:  # a delayed trigger belongs to no permanent, but the card it came from is still somewhere ("return Norin the Wary")
         source = next((o for o in game.objects.values() if bound.get("self") is not None and o.uid == bound["self"]), None)
     game.stack.append(StackItem(id=game.new_id(), kind="triggered", controller=entry["controller"], source=entry.get("source"),
@@ -346,11 +374,7 @@ def grant_priority(game: Game, seat: int) -> None:
     receives priority. (The audit of what just happened gates this too, once there is an auditor.)"""
     if game.control.kind == "over" or _gate(game, {"do": "grant", "seat": seat}):
         return
-    if game.mechanics >= 4:
-        _state_based_deaths(game)
-    if game.mechanics >= 8:
-        _commanders_home(game)
-    collect_triggers(game)
+    _state_based_actions(game)
     owed = {t["seat"] for t in game.pending_triggers}
     for candidate in game.turn_order_from(game.turn.active):
         if candidate in owed:
@@ -374,11 +398,7 @@ def _yielding(game: Game, seat: int) -> bool:
 def _give_priority(game: Game, seat: int) -> None:
     if _gate(game, {"do": "give", "seat": seat}):
         return
-    if game.mechanics >= 4:
-        _state_based_deaths(game)
-    if game.mechanics >= 8:
-        _commanders_home(game)  # rule 704.3: whenever a player would receive priority, not only after a resolution
-    collect_triggers(game)
+    _state_based_actions(game)
     if game.pending_triggers:  # something triggered since priority was last granted: it goes on the stack first
         return grant_priority(game, seat)
     game.control = Control("priority", [seat])
