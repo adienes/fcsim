@@ -100,7 +100,7 @@ class Host:
 
     def _do_queue_trigger(self, game: Game, seat: None, args: dict):
         game.wait_for_trigger(ops.seat_number(game, args["seat"]), str(args["text"]))
-        return ops.Told(public=[f"A trigger is waiting for {self._name(args['seat'])}: {args['text']}"])
+        return ops.Told(public=[f"A trigger is waiting for {self._name(args['seat'])}: {args['text']}"]), self._level_lints(game, args["seat"], None, str(args["text"]))
 
     def open_correction(self, seat: int, finding: str) -> dict:
         """Give the pen to the seat a finding is about. They fix the table with `act` and end with `finish_step`."""

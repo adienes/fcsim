@@ -370,6 +370,87 @@ def test_a_class_becomes_the_level_its_own_ability_gives_it_and_the_table_then_k
     assert old.expected() == [(0, "resolution")] and "level" not in guild(old) and replays(old)
 
 
+DRAIN = "Whenever you sacrifice a land, each opponent loses 2 life."
+SACRIFICED = {"event": "moved", "from": "battlefield", "to": "graveyard", "type": "Land", "who": "you"}
+
+
+def _hull(counters: int, *, mechanics: int | None = None, hook: bool = True) -> tuple[Table, ScriptedRunner]:
+    """Ann with Hearthhull at that many charge counters and three Forests, and (with `hook`) the hook the library held for its drain: no condition in it at all."""
+    table, runner = at([], ["Hearthhull, the Worldseed", "Forest", "Forest", "Forest"], mechanics=mechanics)
+    runner.step(0, "act", {"because": "stationed", "mutations": [{"op": "counters", "obj": "@Hearthhull, the Worldseed", "kind": "charge", "set": counters}]})
+    if hook:
+        table.apply_hooks([{"kind": "event_trigger", "source": "Hearthhull, the Worldseed", "text": DRAIN, "on": SACRIFICED}])
+    return table, runner
+
+
+def _sacrifice_a_land(table: Table, runner: ScriptedRunner) -> list[str]:
+    runner.step(0, "act", {"because": "sacrificed", "mutations": [{"op": "move", "obj": "@Forest", "to": "graveyard"}]})
+    runner.step(0, "pass_priority")
+    return [t["text"] for t in table.view(0)["waiting_triggers"]]
+
+
+def test_a_hook_for_an_ability_of_a_level_is_matched_only_at_that_level():
+    """Games 0021, 0041, 0051, 0061 and 0071: the table offered Hearthhull's drain below 8 charge counters, 8 times."""
+    table, runner = _hull(2)
+    assert _sacrifice_a_land(table, runner) == [] and table.expected() == [(1, "priority")] and replays(table)
+    table, runner = _hull(8)
+    assert _sacrifice_a_land(table, runner) == [DRAIN + " (because Forest died)"]
+    old, runner = _hull(2, mechanics=14)                                                             # a game of before was offered it, and replays so
+    assert _sacrifice_a_land(old, runner) == [DRAIN + " (because Forest died)"] and replays(old)
+    # A step trigger of a level waits for the level as well.
+    table, runner = _hull(2, hook=False)
+    table.apply_hooks([{"kind": "step_trigger", "source": "Hearthhull, the Worldseed", "step": "end", "whose": "each", "text": DRAIN}])
+    while table.game.turn.step != "cleanup" and table.game.turn.number == 1:
+        holder, kind = table.expected()[0]
+        assert kind != "triggers"
+        runner.step(holder, {"priority": "pass_priority", "declare_attackers": "declare_attackers", "discard": "finish_step"}[kind])
+
+
+def test_a_trigger_put_on_the_stack_by_hand_below_its_level_is_remarked_on():
+    """Games 0021, 0033, 0061 and 0071: 29 times the drain went on the stack below 8 charge counters with a script, and the table resolved it."""
+    table, runner = _hull(2, hook=False)
+    runner.step(0, "act", {"because": "sacrificed", "mutations": [{"op": "move", "obj": "@Forest", "to": "graveyard"}]})
+    said = runner.step(0, "add_trigger", {"source": "@Hearthhull, the Worldseed", "text": DRAIN + " (Forest sacrificed)", "script": [{"op": "life", "who": "each_opponent", "delta": -2}]})
+    assert said["lints"] == ["Hearthhull, the Worldseed has \"" + DRAIN + "\" only with 8 or more charge counters on it (rule 721.2a), and it has 2: the ability did not trigger "
+                             "unless something else gives it to Hearthhull, the Worldseed. Take it off the stack if it should not be there."] and replays(table)
+    table, runner = _hull(8, hook=False)
+    assert "lints" not in runner.step(0, "add_trigger", {"source": "@Hearthhull, the Worldseed", "text": DRAIN})
+    # The auditor's trigger names no permanent: the table finds the one of that player's whose level's ability the words are, and says so in the result and the journal.
+    gated = Table([{"name": name, "commanders": [], "library": ["Hearthhull, the Worldseed", *[f"{name} card {n}" for n in range(20)]]} for name in ("Ann", "Bob")], seed=3, first=0,
+                  gated=True, card_lookup=MORE.get)
+    runner = ScriptedRunner(gated)
+    for seat in (0, 1):
+        runner.step(seat, "keep")
+    hull = next(obj for obj in gated.game.objects.values() if obj.name == "Hearthhull, the Worldseed" and obj.owner == 0)
+    gated.patch([{"op": "move", "obj": hull.id, "to": "battlefield"}], "the position")
+    while not gated.awaiting_audit:                                                                  # something to audit, and then the checkpoint
+        holder, kind = gated.expected()[0]
+        runner.step(holder, "act", {"because": "an effect", "mutations": [{"op": "life", "seat": 0, "delta": 1}]}) if kind == "priority" and gated.game.seats[0].life == 40 else \
+            runner.step(holder, "pass_priority")
+    queued = gated.queue_trigger(0, "Hearthhull, the Worldseed: whenever you sacrifice a land, each opponent loses 2 life (missed for the Forest).")
+    assert "only with 8 or more charge counters on it (rule 721.2a), and it has 0" in queued["lints"][0] and gated.events[-1]["lints"] == queued["lints"]
+
+
+def test_a_class_whose_level_the_table_has_not_seen_is_offered_its_triggers_and_one_it_has_seen_is_held_to_it():
+    table, runner = position([], ["Tinkers' Guild", "Island", "Island", "Island"], cards={**MORE, **GUILD})
+    thopter = "When this Class becomes level 3, create a 1/1 colorless Thopter artifact creature token with flying."
+    unseen = runner.step(0, "add_trigger", {"source": "@Tinkers' Guild", "text": thopter, "pass": False})
+    assert "only at level 3 or greater (rule 716.2a), and it has gained no level that the table has seen" in unseen["lints"][0]
+    table.apply_hooks([{"kind": "event_trigger", "source": "Tinkers' Guild", "text": thopter, "on": {"event": "tapped", "self": True}}])
+    runner.step(0, "act", {"because": "to see it", "mutations": [{"op": "tap", "objs": ["@Tinkers' Guild"]}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority") if table.expected() == [(seat, "priority")] else None
+    assert [t["text"] for t in table.view(0)["waiting_triggers"]] == [thopter + " (because Tinkers' Guild became tapped)"]     # not sure of its level: offered, as it was
+    table, runner = position([], ["Tinkers' Guild", "Island", "Island", "Island"], cards={**MORE, **GUILD})
+    table.apply_hooks([{"kind": "event_trigger", "source": "Tinkers' Guild", "text": thopter, "on": {"event": "tapped", "self": True}}])
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{1}: Level 2", "payment": "auto"})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "act", {"because": "to see it", "mutations": [{"op": "tap", "objs": ["@Tinkers' Guild"]}]})
+    runner.step(0, "pass_priority")
+    assert table.view(0)["waiting_triggers"] == [] and table.expected() == [(1, "priority")]             # level 2, which the table saw it become: no level 3 ability yet
+
+
 @pytest.mark.parametrize("kinds, line, fits", [([["Elve"]], "Creature — Elf Warrior", True), ([["Mercenarie"]], "Creature — Human Mercenary", True),
                                                ([["Zombie"]], "Creature — Zombie", True), ([["Elve"]], "Creature — Eldrazi", False), ([["Sphinxe"]], "Creature — Sphinx", True)])
 def test_a_kind_named_in_the_plural_is_the_word_whose_plural_it_was(kinds, line, fits):

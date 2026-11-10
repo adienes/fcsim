@@ -17,7 +17,7 @@ import json
 import re
 from collections.abc import Callable
 
-from . import combat, host, ledger, mana, mutations, offers, ops, payment, rules, scripts, triggers, turn
+from . import combat, host, ledger, mana, mutations, offers, ops, payment, rules, scripts, told, triggers, turn
 from .answers import Answers
 from .host import Host
 from .journal import Journal
@@ -359,6 +359,8 @@ class Table(Answers, Host, Journal):
                                ("shown", [obj_view(game, o, seat, self.handles[seat]) for o in shown])):
                 if value:
                     result[key] = value
+        elif lints:
+            result["lints"] = lints  # what the table remarks on in a call of the host's or the auditor's: a trigger queued for an ability its permanent does not have yet
         return result
 
     @staticmethod
@@ -613,6 +615,7 @@ class Table(Answers, Host, Journal):
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
         self._targets(game, item)
+        lints = self._level_lints(game, seat, source, text)
         if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
             turn.trigger_handled(game, args["pending"], one_of_them=True)
@@ -627,7 +630,16 @@ class Table(Answers, Host, Journal):
                 game.pending_triggers.remove(queued)
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} puts a trigger on the stack ({item.source_name}): {text}"
-                                f"{ops.targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."])
+                                f"{ops.targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."]), lints
+
+    def _level_lints(self, game: Game, seat: int, source: Obj | None, text: str) -> list[str]:
+        """What the table says of a trigger whose text is an ability its permanent has only at a level it has not reached
+        (`told.unreached`): of the permanent named, or of the one permanent of the seat's that the words fit."""
+        if not rules.levels_hold_triggers(game):
+            return []
+        among = [source] if source is not None else [game.objects[i] for i in game.battlefield if game.objects[i].controller == seat]
+        found = [(obj, gap) for obj in among if (gap := told.unreached(obj, self.card_lookup, text)) is not None]
+        return [told.unreached_said(*found[0])] if len(found) == 1 else []
 
     @staticmethod
     def _meant(game: Game, seat: int, source: Obj | None, text: str) -> int | bool:

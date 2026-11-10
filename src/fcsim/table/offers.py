@@ -42,11 +42,20 @@ def at_step(game: Game, step: str) -> None:
             game.wait_for_trigger(entry["controller"], entry.get("text", ""), **({"about": dict(entry["bound"])} if entry.get("bound") else {}))
     for entry in game.ledger:
         if entry.get("kind") == "step_trigger" and entry.get("step") == step \
-                and entry.get("whose", "each") in ("each", game.turn.active):
+                and entry.get("whose", "each") in ("each", game.turn.active) and not _below_its_level(game, entry):
             if rules.scripts_resolve(game) and entry.get("scripted") and entry.get("script"):
                 _stack_script(game, entry, f"the {step} step began")
                 continue
             game.wait_for_trigger(entry["controller"], entry.get("text", ""), entry.get("source"))
+
+
+def _below_its_level(game: Game, hook: dict) -> bool:
+    """Whether a hook's text is an ability its permanent has only at a level it has not reached, as the table counts
+    (`told.unreached`): the ability does not exist yet, and nothing is offered. The hook library holds hooks written
+    before a level's abilities were read as the level's, with no condition in them at all."""
+    source = game.objects.get(hook.get("source")) if rules.levels_hold_triggers(game) else None
+    gap = told.unreached(source, getattr(game, "_lookup", None), str(hook.get("text", ""))) if source is not None else None
+    return gap is not None and gap["sure"]
 
 
 def time_counters(obj: Obj) -> int:
@@ -132,7 +141,7 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=rules.alternatives_alone(game),
                                                                            exceptions=rules.patterns_know_when(game), nowhere=rules.created_from_nowhere(game)):
                 continue
-            if not (on.get("event") or on.get("any_of")):
+            if not (on.get("event") or on.get("any_of")) or _below_its_level(game, hook):
                 continue
             cause = triggers.because(game, fact)
             if rules.scripts_resolve(game) and hook.get("scripted") and hook.get("script"):

@@ -9,6 +9,7 @@ to be when its definition gives no text; a token that is a copy is the card it c
 from __future__ import annotations
 
 import functools
+import re
 from collections.abc import Callable
 
 from ..cards.model import activated_abilities, combat_facts, mana_abilities
@@ -95,6 +96,47 @@ def _at_its_level(card: dict, obj: Obj) -> dict:
                            "host": combat.get("host") or more["host"]},
                 **{key: level[key] for key in ("power", "toughness") if key in level}}
     return card
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9+/-]{3,}", text.casefold()))
+
+
+def unreached(obj: Obj, lookup: Lookup | None, text: str) -> dict | None:
+    """Where `text` is an ability this permanent's card has only at a level (rules 711.2, 716.2a, 721.2a) and the
+    permanent is not at that level: {"line": the ability as printed, "wanted": "8 or more charge counters", "has": "2",
+    "rule", "sure"}. The text is the level's ability if it holds the printed line, or four fifths of its words: a hook
+    is written in the auditor's words and a player's trigger in the player's. `sure` is False for a Class the table
+    has seen gain no level: it is level 1 by rule 716.2d, unless it was given levels by hand before the table could
+    know. None where the text is no level's ability, a level that has it is reached, or the object is no card in play.
+
+    In four recorded games (0021, 0033, 0061, 0071) Hearthhull's "Whenever you sacrifice a land, each opponent loses 2
+    life", part of its 8+ level, was put on the stack 29 times below 8 charge counters, each time with a script the
+    table then resolved, and in five the table itself offered it there, 8 times."""
+    if obj.zone != "battlefield" or obj.token is not None or obj.face_down or lookup is None:
+        return None
+    said, squeezed = _words(text.split(" (because ")[0]), re.sub(r"[\s.]+", "", text).casefold()
+    found = None
+    for level in (lookup(obj.name) or {}).get("levels") or ():
+        line = next((line for line in level.get("lines", []) if len(_words(line)) >= 4 and (re.sub(r"[\s.]+", "", line).casefold() in squeezed
+                                                                                            or 5 * len(_words(line) & said) >= 4 * len(_words(line)))), None)
+        if line is None:
+            continue
+        at = obj.counters.get(level["counter"], 0) if level["counter"] is not None else obj.level or 1
+        if level["min"] <= at and (level["max"] is None or at <= level["max"]):
+            return None
+        span = f"{level['min']} or more" if level["max"] is None else f"{level['min']} to {level['max']}"
+        found = found or ({"line": line, "wanted": f"with {span} {level['counter']} counters on it", "has": f"has {at}", "rule": "721.2a" if level["counter"] == "charge" else "711.2",
+                           "sure": True} if level["counter"] is not None else
+                          {"line": line, "wanted": f"at level {level['min']} or greater", "has": f"is level {at}" if obj.level else "has gained no level that the table has seen",
+                           "rule": "716.2a", "sure": obj.level is not None})
+    return found
+
+
+def unreached_said(obj: Obj, gap: dict) -> str:
+    """`unreached`, as a sentence for whoever put the trigger on the stack and for the auditor."""
+    return (f"{obj.name} has \"{gap['line']}\" only {gap['wanted']} (rule {gap['rule']}), and it {gap['has']}: the ability did not trigger unless something else "
+            f"gives it to {obj.name}. Take it off the stack if it should not be there.")
 
 
 def keywords(known: dict, among) -> set[str]:

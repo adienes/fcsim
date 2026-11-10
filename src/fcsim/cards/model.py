@@ -138,8 +138,10 @@ class Card:
         (`activated_abilities`): a Class's level bars are among them, each with the `level` it gives.
 
         All of that is what the card has at all times. What a leveler, a Class or a station card has
-        only at a level (`striations`) is in `levels`, each {"counter", "min", "max", "keywords", "mana",
-        "abilities", "combat", and for a leveler's level its "power" and "toughness"}: `counter` is the
+        only at a level (`striations`) is in `levels`, each {"counter", "min", "max", "lines", "keywords",
+        "mana", "abilities", "combat", and for a leveler's level its "power" and "toughness"}: `lines`
+        are the level's abilities as printed, by which a table tells that a trigger someone speaks of
+        is one the card has only there; `counter` is the
         kind of counter that is counted ("level", "charge"), or None for a Class's level, which is a
         designation and no counter (rule 716.2b)."""
         source = self.tap_source or {"colors": [], "amount": 1}
@@ -161,7 +163,7 @@ class Card:
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
                 "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text),
                 "abilities": printed, "combat": combat_facts(always, self.front.name) if self.is_permanent else None,
-                **({"levels": [{"counter": level["counter"], "min": level["min"], "max": level["max"], "keywords": _keywords_listed(level["lines"]),
+                **({"levels": [{"counter": level["counter"], "min": level["min"], "max": level["max"], "lines": list(level["lines"]), "keywords": _keywords_listed(level["lines"]),
                                 "mana": (mana := mana_abilities("\n".join(level["lines"]), produced_mana=self.produced_mana, name=self.front.name)),
                                 "abilities": abilities(level["lines"], mana), "combat": combat_facts("\n".join(level["lines"]), self.front.name),
                                 **({"power": level["box"][0], "toughness": level["box"][1]} if level["box"] else {})} for level in levels]} if levels else {})}
