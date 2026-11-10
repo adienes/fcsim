@@ -153,3 +153,19 @@ def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longe
     assert "NOT in your deck now: Counterspell, Rhystic Study." in notice and "Opt" not in notice and "Island" not in notice
     assert "Cultivate" in brief.system_prompt(0, names, decks, [primer, "", ""], "", database).split("earlier list.")[1].split("\n")[0]
     assert "earlier list" not in brief.system_prompt(0, names, decks, ["Keep Island up.", "", ""], "", database)
+
+
+def test_the_briefing_says_what_a_castable_card_costs_besides_and_the_pilot_record_tells_mana_alone_apart():
+    from fcsim.play import briefing as brief
+    from fcsim.play.pilotlog import MEASURES, render_pilot
+    assert brief._also({"name": "Opt"}) == ""
+    assert brief._also({"name": "Diabolic Intent", "also": "sacrifice a creature"}) == " (and its additional cost, which you can pay: sacrifice a creature)"
+    assert "by mana alone: it also costs \"exile a creature card from your graveyard\", which the table could not check" in brief._also(
+        {"name": "Pact", "also": "exile a creature card from your graveyard", "unchecked": True})
+    turn = {"turn": 3, "round": 1, "life": 40, "hand": 5, "lands": 3, "other_sources": 0, "played_land": True, "cast": [], "could_attack": [], "attacked_with": 0,
+            "untapped_blockers": {}, "lands_in_hand_at_end": [], "untapped_sources": 3, "castable_left": [], "castable_left_at_instant_speed": [],
+            "castable_by_mana_alone": ["Pact"], "hand_at_end": 5, "creatures_left_untapped": 0, "life_at_end": 40}
+    assert not MEASURES["castable_left"].shows(turn)                                   # counted in nothing: the table cannot say it was castable
+    totals = {"turns": 1, **{m.total: 0 for m in MEASURES.values()}, "life_lost_after_such_turns": 0}
+    told = render_pilot({"seats": [{"name": "Ann", "kept": None, "turns": [turn], "left": None, "totals": totals}]}, 0)
+    assert "ended with 3 mana source(s) untapped (the mana alone for Pact, whose additional cost the table cannot check)" in told

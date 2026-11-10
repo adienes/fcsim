@@ -91,3 +91,31 @@ def test_the_search_for_sets_is_bounded():
     began = time.perf_counter()
     together = table.payable_together(0)
     assert together and time.perf_counter() - began < 2
+
+
+def test_a_card_whose_additional_cost_the_board_cannot_pay_is_not_called_castable():
+    """Diabolic Intent ("As an additional cost to cast this spell, sacrifice a creature") was reported castable, in the pilot
+    record and in the briefing, on turns its player controlled no creature."""
+    table, spells = table_with(3, {})
+    intent, pact, plain = (next(n for n in spells if table.card_lookup(n)["mana_cost"] == cost) for cost in ("{1}{U}", "{2}", "{U}"))
+    table.card_lookup(intent)["additional_cost"] = {"text": "sacrifice a creature", "ways": [{"sacrifice": 1, "types": [["creature"]]}]}
+    table.card_lookup(pact)["additional_cost"] = {"text": "exile a creature card from your graveyard", "ways": [{"unknown": True}]}
+    by_name = lambda: {a["name"]: a for a in table.affordable(0)}
+    assert intent not in by_name() and plain in by_name() and not any(intent in chosen for chosen in table.payable_together(0))
+    assert by_name()[pact]["also"] == "exile a creature card from your graveyard" and by_name()[pact]["unchecked"]      # by its mana alone
+    table.patch([{"op": "create_token", "controller": 1, "token": {"name": "Bear", "types": "Creature — Bear"}}], "another player's creature")
+    assert intent not in by_name()
+    table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Bear", "types": "Creature — Bear"}}], "one of its own")
+    assert by_name()[intent]["also"] == "sacrifice a creature" and "unchecked" not in by_name()[intent] and any(intent in chosen for chosen in table.payable_together(0))
+    # A card to discard is another card in hand; life is paid from the life there is; and of two ways, one is enough.
+    lookup = table.card_lookup(intent)
+    lookup["additional_cost"] = {"text": "discard two cards", "ways": [{"discard": 2, "types": []}]}
+    assert intent in by_name()
+    lookup["additional_cost"]["ways"] = [{"discard": len(table.game.seats[0].hand), "types": []}]                      # every card in hand, itself included
+    assert intent not in by_name()
+    lookup["additional_cost"]["ways"] = [{"life": 41}]
+    assert intent not in by_name()
+    lookup["additional_cost"]["ways"] = [{"life": 41}, {"sacrifice": 1, "types": [["creature"]]}]
+    assert intent in by_name()
+    lookup["additional_cost"]["ways"] = [{"life": 41}, {"unknown": True}]
+    assert by_name()[intent]["unchecked"]

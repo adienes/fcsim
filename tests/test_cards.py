@@ -408,3 +408,32 @@ def test_ramp_is_mana_for_the_caster_and_a_thriving_land_enters_tapped(database)
 def test_the_kinds_of_spell_a_restriction_is_certain_to_allow_are_read_as_type_line_words(sentence, kinds):
     from fcsim.cards.model import restricted_to
     assert restricted_to(sentence) == kinds
+
+
+@pytest.mark.parametrize(("text", "ways"), [
+    ("As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for two cards.", [{"sacrifice": 1, "types": [["creature"]]}]),
+    ("As an additional cost to cast this spell, sacrifice an artifact or creature.", [{"sacrifice": 1, "types": [["artifact"], ["creature"]]}]),
+    ("As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.", [{"sacrifice": 1, "types": [["creature"]]}, {"unknown": True}]),
+    ("As an additional cost to cast this spell, sacrifice a creature or discard a card.", [{"sacrifice": 1, "types": [["creature"]]}, {"discard": 1, "types": []}]),
+    ("As an additional cost to cast this spell, sacrifice two Goblins.", [{"sacrifice": 2, "types": [["Goblin"]]}]),
+    ("As an additional cost to cast this spell, sacrifice a permanent.", [{"sacrifice": 1, "types": []}]),
+    ("As an additional cost to cast this spell, discard two cards.", [{"discard": 2, "types": []}]),
+    ("As an additional cost to cast this spell, discard a land card.", [{"discard": 1, "types": [["land"]]}]),
+    ("As an additional cost to cast this spell, pay 4 life.", [{"life": 4}]),
+    ("As an additional cost to cast this spell, discard X cards.", [{"discard": 0, "types": []}]),                  # X can be none
+    # Not something a board shows: a graveyard, a kind told by more than its types.
+    ("As an additional cost to cast this spell, exile a creature card from your graveyard.", [{"unknown": True}]),
+    ("As an additional cost to cast this spell, sacrifice a creature that dealt damage this turn.", [{"unknown": True}]),
+    ("As an additional cost to cast this spell, sacrifice a nonland permanent.", [{"unknown": True}]),
+])
+def test_an_additional_cost_is_read_as_ways_a_board_can_be_checked_for(text, ways):
+    from fcsim.cards.model import additional_cost
+    cost = additional_cost(text)
+    assert cost["ways"] == ways and text.startswith(f"As an additional cost to cast this spell, {cost['text']}.")
+    assert _card("Intent", text, type_line="Sorcery").table_facts()["additional_cost"] == cost
+
+
+def test_a_card_with_no_additional_cost_or_an_optional_one_has_none():
+    from fcsim.cards.model import additional_cost
+    assert additional_cost("Draw two cards.") is None and additional_cost("As an additional cost to cast this spell, you may sacrifice an artifact.") is None
+    assert _card("Sol Ring", "{T}: Add {C}{C}.", type_line="Artifact").table_facts()["additional_cost"] is None

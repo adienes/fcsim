@@ -130,13 +130,20 @@ def source(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) ->
             **({"restriction": told["mana_restriction"]} if told.get("mana_restriction") else {})}
 
 
+def of_a_kind(type_line: str, kinds: list[list[str]] | None) -> bool:
+    """Whether a type line is of one of these kinds, each kind the words the line must have: [["artifact"], ["Elf",
+    "creature"]] is an artifact or an Elf creature. No kinds at all is any card. It is how the card data tells the table
+    what a sentence of a card is about, so that the table matches words and reads no sentence."""
+    line = set(re.findall(r"[a-z'-]+", str(type_line or "").lower()))
+    return not kinds or any(all(str(word).lower() in line for word in kind) for kind in kinds)
+
+
 def fits(restriction: dict, told: dict | None) -> bool:
-    """Whether mana with this restriction is known to pay for this card. The table reads no sentence: the card data
-    gives the kinds of spell the mana is certain to cast (`spells`: alternatives, each the words a type line must
-    have), and the card fits if its type line has every word of one of them. A restriction about anything else (a
-    chosen type, a mana value, where the spell is cast from) names no kind, and is never known to fit."""
-    line = set(re.findall(r"[a-z'-]+", str((told or {}).get("type_line") or "").lower()))
-    return any(kind and all(str(word).lower() in line for word in kind) for kind in restriction.get("spells") or [])
+    """Whether mana with this restriction is known to pay for this card: the card data gives the kinds of spell the
+    mana is certain to cast (`spells`), and the card is of one of them (`of_a_kind`). A restriction about anything
+    else (a chosen type, a mana value, where the spell is cast from) names no kind, and is never known to fit."""
+    kinds = [kind for kind in restriction.get("spells") or [] if kind]
+    return bool(kinds) and of_a_kind((told or {}).get("type_line"), kinds)
 
 
 def spendable(made: dict, paying: list[dict | None] | tuple = ()) -> dict | None:

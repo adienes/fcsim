@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Callable, Iterator
 
-from . import ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
+from . import costs, ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, resume
 from .views import Handles, obj_view, view
 
@@ -782,20 +782,35 @@ class Table:
             game.turn.remaining.insert(0, "combat_damage")
 
     def affordable(self, seat: int) -> list[dict]:
-        """The cards in `seat`'s hand and command zone that its untapped mana sources could pay for now,
-        each with a payment ready to use, in the seat's own handles: {name, card, tap}."""
+        """The cards in `seat`'s hand and command zone that it could pay for now, each with a payment ready to use, in
+        the seat's own handles: {name, card, tap, pool?}. Mana is counted from its untapped sources and its pool. A
+        card with an additional cost ("sacrifice a creature") is left out when the board shows no way of paying it;
+        where it is paid, or the table cannot tell, the entry has `also`, the cost in the card's words, and with it
+        `unchecked` true for a card that is castable by its mana alone, as far as the table can say."""
         if not self.card_lookup:
             return []
         game, handles = self.game, self.handles[seat]
-        held = self._held(seat)
+        held = self._castable(seat)
         by_name = {game.objects[i].name: i for i, _ in reversed(held)}
-        return [{"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped], **({"pool": floating} if floating else {})}
-                for name, tapped, floating in mana.affordable(game, seat, self._costed(held), self.card_lookup)]
+        found = []
+        for name, tapped, floating in mana.affordable(game, seat, self._costed(held), self.card_lookup):
+            extra = costs.additional(game, seat, game.objects[by_name[name]], self.card_lookup(name))
+            found.append({"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped],
+                          **({"pool": floating} if floating else {}),
+                          **({"also": extra[1], **({"unchecked": True} if extra[0] == costs.UNCHECKED else {})} if extra else {})})
+        return found
 
     def _held(self, seat: int) -> list[tuple[int, int]]:
         """The cards a seat could cast in the ordinary way, each with its commander tax: its hand and its command zone."""
         me = self.game.seats[seat]
         return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(self.game.objects[i].name, 0)) for i in me.command]
+
+    def _castable(self, seat: int) -> list[tuple[int, int]]:
+        """`_held`, without the cards whose additional cost the board shows no way of paying."""
+        def unmet(obj_id: int) -> bool:
+            extra = costs.additional(self.game, seat, self.game.objects[obj_id], self.card_lookup(self.game.objects[obj_id].name))
+            return extra is not None and extra[0] == costs.UNMET
+        return [(obj_id, tax) for obj_id, tax in self._held(seat) if not unmet(obj_id)]
 
     def _costed(self, held: list[tuple[int, int]]) -> list[tuple[str, dict | None, int]]:
         return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
@@ -819,10 +834,11 @@ class Table:
 
     def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
         """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by
-        name, commander tax included: see `mana.payable_together` for what "largest" means and what the search costs."""
+        name, commander tax included: see `mana.payable_together` for what "largest" means and what the search costs.
+        A card whose additional cost the board shows no way of paying is in none (see `affordable`)."""
         if not self.card_lookup:
             return []
-        return mana.payable_together(self.game, seat, self._costed(self._held(seat)), self.card_lookup, among=among)
+        return mana.payable_together(self.game, seat, self._costed(self._castable(seat)), self.card_lookup, among=among)
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of

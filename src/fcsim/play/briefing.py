@@ -170,6 +170,14 @@ def _paid_together(table: Table, seat: int) -> list[str]:
     return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(spent, key=spent.get, reverse=True)[:4]]
 
 
+def _also(castable: dict) -> str:
+    """What a card the mana pays for costs besides, as the table found it (`Table.affordable`)."""
+    if "also" not in castable:
+        return ""
+    return f" (by mana alone: it also costs \"{castable['also']}\", which the table could not check)" if castable.get("unchecked") else \
+        f" (and its additional cost, which you can pay: {castable['also']})"
+
+
 def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
     """The opponents this seat's attack kills whatever they block with, by the table's numbers. Said only where the sum is
     certain: every creature that can attack is counted at its power, every untapped creature of the defender's is taken to
@@ -348,10 +356,10 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                       "the auditor last worked it out: trust it unless the board has changed since)",
                       describe(view, database), "", "STANDINGS (the table's count: printed values, counters and the auditor's numbers)",
                       *_standings(table, seat), "", "YOUR HAND", *(hand or ["(empty)"]), *_land_for_turn(table, seat),
-                      "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, extra costs, "
-                      "Treasures or X), with a payment you can use as it stands:",
+                      "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, Treasures or X; a card "
+                      "whose additional cost you have no way of paying is left out), with a payment you can use as it stands:",
                       *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
-                         + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}"
+                         + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}" + _also(a)
                          for a in affordable] or ["- nothing"]),
                       *_paid_together(table, seat),
                       *_before_attacking(table, seat, database),

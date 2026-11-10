@@ -21,6 +21,11 @@ _RESTRICTS = re.compile(r"(?:Spend this mana only|This mana can't be spent)[^.]*
 # The kinds of spell a "Spend this mana only to cast ..." sentence names, and whether something no type line shows narrows them.
 _CASTS_ONLY = re.compile(r"\b(?:to cast|or cast|or) (?:an? )?(?P<what>[A-Za-z][\w, /'-]*?) spells?\b(?P<narrowed> (?:of|with|from|you)\b)?")
 _TYPE_WORDS = frozenset(word.lower() for word in _CARD_TYPES) | {"legendary", "snow", "basic"}
+# What a spell costs beside its mana, and the ways of paying it that begin a new alternative after an "or".
+_ADDITIONAL = re.compile(r"As an additional cost to cast this spell, ([^.]*)\.")
+_COST_VERB = re.compile(r"(?:sacrifice|discard|pay|exile|reveal|tap|return|put|behold|blight|collect|choose|waterbend)\b")
+_HOW_MANY = {"a": 1, "an": 1, "x": 0, "all": 0, "any number of": 0, **_NUMBER_WORDS}  # X, "all" and "any number" can be none at all
+_COUNT = r"(?P<n>any number of|\w+)"
 
 
 @dataclass(frozen=True)
@@ -91,7 +96,8 @@ class Card:
     def table_facts(self) -> dict:
         """What the table is handed about a card: numbers and words it carries and does sums with,
         and never the text of what the card does. `produces` and `mana_amount` are what tapping it
-        for mana gives (`tap_source`): nothing for a card that makes mana some other way."""
+        for mana gives (`tap_source`): nothing for a card that makes mana some other way.
+        `additional_cost` is what casting it costs beside its mana, as ways a board can be checked for."""
         source = self.tap_source or {"colors": [], "amount": 1}
         # Mana that may be spent only on some things, as data: what the card says, how much of the mana pays for anything
         # and in which colors, and the kinds of spell the rest is certain to pay for (alternatives of type-line words).
@@ -100,7 +106,7 @@ class Card:
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
-                "mana_restriction": limited}
+                "mana_restriction": limited, "additional_cost": additional_cost(self.front.oracle_text)}
 
     @property
     def mana_abilities(self) -> list[dict]:
@@ -185,6 +191,55 @@ class Card:
 
 def symbols(mana_cost: str) -> list[str]:
     return _SYMBOL.findall(mana_cost)
+
+
+def _kinds(named: str, plural: bool) -> list[list[str]] | None:
+    """Kinds of card as type-line words, from "artifact or creature", "legendary creature", "Goblins": alternatives, each the
+    words a type line must have. "permanent" and "card" are any; a kind told by anything but its types is None."""
+    kinds = []
+    for kind in named.split(" or "):
+        words = [word[:-1] if plural and word.endswith("s") else word for word in kind.split()]
+        words = [word for word in words if word.lower() not in ("permanent", "card")]
+        if not all(word[:1].isupper() or word.lower() in _TYPE_WORDS for word in words):
+            return None
+        kinds.append(words)
+    return [] if [] in kinds else kinds
+
+
+def _way(words: str) -> dict:
+    """One way of paying an additional cost, as something a table can check against a board; or {"unknown": True}."""
+    def count(found) -> int | None:
+        return _HOW_MANY.get(found["n"].lower(), int(found["n"]) if found["n"].isdigit() else None)
+    if (found := re.fullmatch(rf"sacrifice {_COUNT} (?P<what>.+?)(?: you control)?", words)) and (n := count(found)) is not None \
+            and (kinds := _kinds(found["what"], n != 1)) is not None:
+        return {"sacrifice": n, "types": kinds}
+    if (found := re.fullmatch(rf"discard {_COUNT} (?P<what>(?:.+ )?cards?)(?: at random)?", words)) and (n := count(found)) is not None \
+            and (kinds := _kinds(found["what"], n != 1)) is not None:
+        return {"discard": n, "types": kinds}
+    if (found := re.fullmatch(rf"pay {_COUNT} life", words)) and (n := count(found)) is not None:
+        return {"life": n}
+    return {"unknown": True}
+
+
+def additional_cost(oracle_text: str) -> dict | None:
+    """What a spell costs beside its mana, where its text says "As an additional cost to cast this spell, ...": {"text":
+    those words, "ways": the alternatives it gives, any one of which pays it}. None when there is none, or it is a "may".
+
+    A way is something a board can be checked for, with no judgement: {"sacrifice": n, "types": kinds} (n permanents of
+    one of those kinds, each kind the words its type line must have, none for any permanent), {"discard": n, "types":
+    kinds} (n other cards in hand) or {"life": n}. Any other way is {"unknown": True}: mana, a graveyard, a reveal, a
+    kind told by more than its types ("a creature that dealt damage this turn"). Diabolic Intent was reported castable
+    on turns its player controlled no creature to sacrifice."""
+    found = _ADDITIONAL.search(oracle_text)
+    if not found or found[1].startswith("you may "):
+        return None
+    ways: list[str] = []
+    for piece in found[1].split(" or "):  # "sacrifice an artifact or creature" is one way, "sacrifice a creature or pay {3}{B}" two
+        if ways and not _COST_VERB.match(piece):
+            ways[-1] += " or " + piece
+        else:
+            ways.append(piece)
+    return {"text": found[1], "ways": [_way(way) for way in ways]}
 
 
 def restricted_to(sentence: str) -> list[list[str]]:

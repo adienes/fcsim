@@ -9,8 +9,9 @@ whether it held one, what it left untapped, what it could still have cast, and w
 attacked against what stood in the way.
 
 Mana is counted as the table counts it: a source is a permanent the card data says taps for mana,
-for what the tap nets (`Card.tap_source`), and "could still have cast" is the table's own payment
-plan over the sources left untapped (`Table.affordable`). Only events that stand are read: a line
+for what the tap nets (`Card.tap_source`), and "could still have cast" is the table's own answer
+(`Table.affordable`): a payment plan over the sources left untapped and, for a card with an
+additional cost, a way of paying it on the board. Only events that stand are read: a line
 of play a rewind took back happened to nobody (`GameDirectory.replay`).
 
 They are told, not judged. Holding up an instant is a decision, and so is not attacking into four
@@ -104,9 +105,13 @@ def pilot_record(game_dir: str | Path) -> dict:
         row["lands_in_hand_at_end"] = lands_in_hand(game, seat, lookup)
         mine = [game.objects[i] for i in game.battlefield if game.objects[i].controller == seat]
         row["untapped_sources"] = sum(1 for obj in mine if not obj.tapped and mana.source(game, obj, lookup))
-        castable = [entry["name"] for entry in table.affordable(seat)]
+        # What it could have cast is what the table says it could (`Table.affordable`): the mana for it, and a way of paying an
+        # additional cost where the card has one. A card with such a cost that the table cannot check is told apart, and counted in nothing.
+        offered = table.affordable(seat)
+        castable = [entry["name"] for entry in offered if not entry.get("unchecked")]
         quick = [name for name in castable if "Instant" in told(name).get("types", []) or "Flash" in told(name).get("keywords", [])]
         row["castable_left"], row["castable_left_at_instant_speed"] = [name for name in castable if name not in quick], quick
+        row["castable_by_mana_alone"] = [entry["name"] for entry in offered if entry.get("unchecked")]
         row["hand_at_end"] = len(game.seats[seat].hand)
         row["creatures_left_untapped"] = sum(1 for obj in mine if creature(obj) and not obj.tapped)  # what stands between it and three opponents
         row["life_at_end"] = game.seats[seat].life
@@ -201,7 +206,9 @@ def render_pilot(record: dict, seat: int) -> str:
                      + (f"; {t['cut_short']}" if t.get("cut_short") else "")
                      + (f"; ended with {t['untapped_sources']} mana source(s) untapped" if "untapped_sources" in t else "")
                      + (f" and could still have cast {', '.join(t['castable_left'])}" if t.get("castable_left") else "")
-                     + (f" (held at instant speed: {', '.join(t['castable_left_at_instant_speed'])})" if t.get("castable_left_at_instant_speed") else ""))
+                     + (f" (held at instant speed: {', '.join(t['castable_left_at_instant_speed'])})" if t.get("castable_left_at_instant_speed") else "")
+                     + (f" (the mana alone for {', '.join(t['castable_by_mana_alone'])}, whose additional cost the table cannot check)"
+                        if t.get("castable_by_mana_alone") else ""))
     if row["left"]:
         lines.append(f"  left the game in round {row['left']['round']} (table turn {row['left']['turn']}" + (f", {row['left']['on_the_turn_of']}'s turn)" if row["left"]["on_the_turn_of"] else ")"))
     lines.append(f"  in all: {totals['turns']} turns; in the first {LAND_DROP_ROUNDS}, {totals['land_drops_missed_with_a_land_in_hand']} land drop(s) missed with a land in hand "
