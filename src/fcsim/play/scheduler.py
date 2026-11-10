@@ -54,6 +54,11 @@ class Scheduler:
         return game.turn.active in self.sitting.passive and all(s.turns_taken >= self.last_round for s in game.seats
                                                          if s.index not in self.sitting.passive and s.status == "alive")
 
+    def decided(self) -> bool:
+        """Whether the losses the table has still to apply end the game: at most one player would be left in it."""
+        game = self.sitting.table.game
+        return len(game.alive()) - len(self.sitting.table.pending_losses()) < 2
+
     def settle(self, me: int | None = None) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
@@ -65,12 +70,15 @@ class Scheduler:
             game = table.game
             if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
                 return "over"
-            if table.pending_losses() and game.control.kind not in ("audit", "correction", "dispute"):
+            losing = table.pending_losses()
+            if losing and game.control.kind not in ("audit", "correction", "dispute") and (me is None or self.decided()):
                 # A player has lost (rule 704.5). The table removes them itself, when a checkpoint is released, and gives
                 # them no priority meanwhile. Nothing brings a player back, so the checkpoint is called here and the turn so
                 # far is audited at it, and put right where it must be, before anybody goes. In the second batch Zaxara
                 # went from 9 life to 0 by combat damage the table's own bug dealt twice; the audit a turn later had the
                 # damage undone, and no tool could bring the player back.
+                # A wake that is open plays on meanwhile, as the table tells its players to ("play as if they had gone"),
+                # and the checkpoint is called when it ends; unless the loss decides the game, which then stops here.
                 if me is not None:
                     return "wake"  # this wake ends first: the audit may have other seats woken
                 table.checkpoint()

@@ -99,8 +99,10 @@ class Sessions:
         when the pen left and came straight back), and with the word to stop when the table is no longer waiting."""
         me = self.current["seat"]
         if self.current["ended"]:
-            return {**result, "wake": "The table is no longer waiting for you. Stop calling tools and give your summary."} \
-                if "pen" in result or planned else result
+            # Ended by the driver with the pen still in this seat's hand only where a loss decides the game (`Scheduler.settle`).
+            why = "The game stops here to be checked, because the losses the table has still to apply decide it." if self.sitting.holds_pen(me) \
+                else "The table is no longer waiting for you."
+            return {**result, "wake": f"{why} Stop calling tools and give your summary."} if "pen" in result or planned else result
         if not (back or planned):
             return result
         control = self.sitting.table.game.control
@@ -164,8 +166,11 @@ class Sessions:
                 time.sleep(pause)
         table.close_wake(handle)
         forced = None
-        if failed is None and (at.holds_pen(seat) and table.game.control.kind != "setup" or (kind == "mulligan" and at.holds_pen(seat))):
-            forced = default_action(table, seat)  # it stopped while the table still waited for it
+        if failed is None and not self.current["ended"] and at.holds_pen(seat):
+            # It stopped while the table still waited for it. Not so where the driver ended the wake: in one game the two
+            # wakes "the driver had to finish" were the two in which a seat had just killed a player, stopped by the driver
+            # for the audit and then passed for, as if it had walked away.
+            forced = default_action(table, seat)
         at.seen[seat] = len(table.events)
         entry = {"seat": seat, "turn": game.turn.number, "kind": kind, "summary": reply.text, "events": [started, len(table.events)],
                  "tool_calls": self.current["tools"].round_trips, "calls_made": sum(1 for c in self.current["tools"].calls if c["tool"] != "plan"),
