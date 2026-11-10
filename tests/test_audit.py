@@ -147,3 +147,22 @@ def test_mulligans_the_table_enforces_never_reach_the_auditor(database):
     record = materials(table, snapshot[0], snapshot[2], database, snapshot[1]).split("WHAT WAS DONE")[1].split("THE TABLE NOW")[0]
     assert record.count("passed priority") == 1 and "Ann, Bob passed priority." in record   # a run of passes is one line
     assert "the first mulligan is free" in " ".join(SYSTEM_PROMPT.split())
+
+
+def test_the_auditor_is_given_rulings_for_the_cards_a_stretch_uses_and_nothing_for_graveyards_it_never_names(database, monkeypatch):
+    """By turn 32 of one game the card reference was 39,000 tokens of a 49,000-token prompt, most of it rulings for cards lying in graveyards."""
+    monkeypatch.setattr(database, "rulings", lambda card: [{"date": "2020-01-01", "text": f"A ruling about {card.name}."}])
+    scenario = {"id": "reference", "about": "", "battlefield": {"Ann": [{"card": "Island", "count": 3}, "Rhystic Study"]}, "hand": {"Ann": ["Opt"]},
+                "graveyard": {"Bob": ["Wrath of God", "Time Warp"]}, "expect": {},
+                "script": [[0, "cast", {"card": "@Opt", "payment": {"tap": ["@Island"]}}], [0, "pass_priority"], [1, "pass_priority"],
+                           [0, "resolve", {"mutations": [{"op": "move", "obj": "@Time Warp", "to": "exile"}]}]]}
+    table, runner = build(scenario, database)
+    auditor = Auditor(FakeRunner([OK]), database)
+    snapshot = auditor.snapshot(table)
+    play(scenario, runner)
+    prompt = auditor.prompt(table, snapshot)
+    cards = prompt.split("\nCARDS\n")[1].split("Audit the record.")[0]
+    used, others = cards.split("OTHER CARDS (text only)")
+    assert "Opt {U} — Instant" in used and "ruling 2020-01-01: A ruling about Opt." in used                 # cast in the record: text and rulings
+    assert "Rhystic Study" in others and "Time Warp" in others and "ruling" not in others                   # in play, or only moved: text alone
+    assert "Wrath of God" not in cards and "graveyard (top first): Wrath of God" in prompt                  # never named: on the board by name, no more

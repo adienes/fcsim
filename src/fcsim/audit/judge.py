@@ -13,7 +13,7 @@ from ..agents import Reply
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
 from ..table import Table
-from .auditor import _names, card_reference, describe, record
+from .auditor import describe, record, reference
 
 SYSTEM = """\
 You are the judge for a game of Magic: The Gathering (Commander) played by AI agents. You never \
@@ -23,8 +23,11 @@ Comprehensive Rules and the cards' oracle text, and your decision is final.
 
 How this table works. The table is a virtual tabletop, not a rules engine: it enforces zones, \
 turn order, priority and hidden information, and knows no card text. Players carry out every \
-card effect themselves, as logged actions. Mana is not tracked: a payment is announced by tapping \
-permanents, sometimes with a note. Effects that live on no card are written as notes on a \
+card effect themselves, as logged actions. A payment is announced by tapping permanents, by spending \
+mana from the player's mana pool, and sometimes with a note; the table has already checked that what \
+was tapped and spent can make the cost, colors included, unless there is a note. Mana made and not \
+spent at once is in the player's mana pool, shown on the board, and the table empties it as each step \
+ends unless the effect that made it keeps it longer. Effects that live on no card are written as notes on a \
 permanent. What the table enforces is nobody's error: that cards are conserved, whose turn and \
 priority it is, and mulligans (in multiplayer the first mulligan is free, rule 103.5c). Hidden \
 cards appear as counts, and the table guarantees a player really had the cards they used.
@@ -85,7 +88,7 @@ class Judge:
             *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
             "WHAT WAS DONE\n" + "\n".join(record(table, since_event)),
             "THE TABLE NOW\n" + describe(view, self.database),
-            "CARDS\n" + card_reference(_names(view), self.database),
+            "CARDS\n" + reference(table, view, self.database, since_event, also=f"{detail['finding']}\n{detail['objection']}\n"),
             "Rule on the finding."]), schema=DECISION_SCHEMA)
         decision = reply.data
         if decision["decision"] == "amend" and not decision.get("fix", "").strip():

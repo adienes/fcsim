@@ -31,6 +31,10 @@ added is mana the effect really makes, and for as long as it says.
 "gets +3/+3 until end of turn". Treat a note as true unless the record shows it is wrong.
 - The battlefield is listed in order of arrival, oldest first. That order is the timestamp order.
 - "arrived this turn" means the permanent came under its controller's control this turn.
+- CARDS gives oracle text and official rulings for every card the record shows being used (cast, \
+played, activated, triggered), for what is on the stack and for each permanent that arrived this turn. \
+The other permanents, the commanders and the cards the record only moves are given by their text \
+alone, and a card lying in a graveyard or in exile that the record never names is not given at all.
 - Lines marked "table warning" are automatic hints about where to look. They are not findings: \
 many warned actions are legal.
 - Hidden cards appear as counts. Never ask for or guess hidden information. The table itself \
@@ -369,6 +373,29 @@ def card_reference(names: list[str], database: CardDatabase, *, rulings_per_card
     return "\n".join(lines)
 
 
+# The calls by which a player uses a card, as against moving one: the cards these name are the ones whose rulings matter.
+_USES = ("cast", "play_land", "activate", "add_trigger", "skip_trigger", "pass_priority", "dispute", "contest")
+
+
+def reference(table: Table, view: dict, database: CardDatabase, since_event: int, until_event: int | None = None,
+              before_names: list[str] = (), also: str = "") -> str:
+    """The cards a reader of this stretch of play needs, and no more. With rulings: every card the record shows being used
+    (cast, played, activated, triggered, or named in `also`), what is on the stack, and each permanent that arrived this
+    turn. Text alone: the rest of the battlefield, the command zones, and a card the record only moves (milled, discarded,
+    sacrificed). A card in a graveyard or in exile that nothing in the record names is left out: six rulings for each of
+    177 such cards were half of a 27,000-token prompt."""
+    gone = table.undone(table.events)
+    events = [e for e in table.events[since_event:until_event] if e["n"] not in gone]
+    used = also + "\n".join(line for e in events if e["tool"] in _USES for line in e["public"])
+    moved = "\n".join(line for e in events for line in e["public"])
+    known = list(dict.fromkeys(name for name in [*before_names, *_names(view)] if name))
+    involved = {name for name in known if name in used} | {item["source"] for item in view["stack"]} \
+        | ({view["resolving"]["source"]} if view.get("resolving") else set()) | {obj.get("name") for obj in view["battlefield"] if obj.get("entered_this_turn")}
+    there = [obj.get("name") for obj in view["battlefield"]] + [obj.get("name") for seat in view["seats"] for obj in seat["command"]]
+    plain = card_reference([name for name in [*there, *(n for n in known if n in moved)] if name and name not in involved], database, rulings_per_card=0)
+    return (card_reference([name for name in involved if name], database) or "(none)") + (f"\n\nOTHER CARDS (text only)\n{plain}" if plain else "")
+
+
 def materials(table: Table, before: str, since_event: int, database: CardDatabase, before_names: list[str],
               until_event: int | None = None, *, incomplete: dict[str, str] | None = None) -> str:
     """The prompt for one audit: the table before, what was done, the table after, the cards."""
@@ -379,7 +406,7 @@ def materials(table: Table, before: str, since_event: int, database: CardDatabas
         "THE TABLE BEFORE\n" + before,
         "WHAT WAS DONE\n" + "\n".join(record(table, since_event, until_event)),
         "THE TABLE NOW\n" + describe(after_view, database, incomplete),
-        "CARDS\n" + card_reference(before_names + _names(after_view), database),
+        "CARDS\n" + reference(table, after_view, database, since_event, until_event, before_names),
         "Audit the record. Judge only the events listed under WHAT WAS DONE."])
 
 
