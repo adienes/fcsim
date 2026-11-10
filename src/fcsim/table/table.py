@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Callable
 
-from . import mana, mechanics, mutations, ops, rules, scripts, triggers, turn
+from . import ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
 from .views import Handles, obj_view, view
 
@@ -284,7 +284,7 @@ class Table:
         turn.repair_after_elimination(game)
         if rules.last_triggers(game):
             turn.last_triggers(game)
-        game.ledger[:] = [e for e in game.ledger if e.get("source") is None or e["source"] in game.objects]
+        ledger.forget_gone(game)
         self.game, self.rev = game, self.rev + 1
         event = {"n": len(self.events), "rev": self.rev, "seat": seat, "tool": tool, "args": args,
                  "turn": before.number, "step": before.step,  # when the call was made, not where it led
@@ -640,70 +640,19 @@ class Table:
         return ops.Told(public=[f"{self._name(seat)}: {', '.join(names) or 'no blocks'}."])
 
     def _do_combat_damage(self, game: Game, seat: int, args: dict):
+        """One combat damage step: the damage as the table worked it out or as the player assigns it, what follows
+        from the table's own numbers (lifelink, deaths), the player's follow-up, and the end of the step."""
         self._expect_action(game, "combat_damage")
-        told, proposal = ops.Told(), None
-        if args.get("as_proposed"):
-            proposal = mechanics.propose_damage(game, self.card_lookup)
-            if proposal is None:
-                lacking = mechanics.unknown(game, self.card_lookup)
-                raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
-                                 f"{', '.join(ops._named(o) for o in lacking)}. Give the assignments yourself." if lacking else
-                                 "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
-                                 "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
-            told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"]) + ":")
-            # Written into the recorded call, so that the journal says what was dealt without a reader redoing the sums.
-            args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
+        told = ops.Told()
+        proposal = self._take_proposal(game, args, told) if args.get("as_proposed") else None
         game.turn.damage_steps += 1
         if rules.strikers_remembered(game) and game.turn.damage_steps == 1:
             game.turn.struck_first = proposal["strikers"] if proposal else \
                 sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
         for hit in args.get("assignments", []):
-            source, amount = mutations.get(game, hit["source"]), ops._count(hit, "amount")
-            if "seat" in hit["target"]:
-                player = game.seats[ops._seat(game, hit["target"]["seat"])]
-                player.life -= amount
-                told.public.append(f"{ops._named(source)} deals {amount} to {player.name} ({player.life} life).")
-                if amount:
-                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="player",
-                                                    to_player=player.index, amount=amount, combat=True))
-                    game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-amount))
-                if source.is_commander and amount:
-                    ops.apply_op(game, self.dice, seat, {"op": "commander_damage", "seat": player.index,
-                                                         "commander": source.id, "amount": amount}, told)
-            else:
-                victim = mutations.get(game, hit["target"]["obj"])
-                if "planeswalker" in victim.type_line.lower() and "creature" not in victim.type_line.lower():
-                    # Rule 306.8: damage dealt to a planeswalker takes that many loyalty counters off it; with none left it goes (704.5i).
-                    left = max(0, victim.counters.get("loyalty", 0) - amount)
-                    victim.counters["loyalty"] = left
-                    told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}, which has {left} loyalty left.")
-                    if amount:
-                        game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
-                                                        target_id=victim.id, amount=amount, combat=True))
-                    if left == 0 and rules.loyalty_death(game):
-                        mutations.move(game, victim, "graveyard")
-                        told.public.append(f"{ops._named(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
-                    continue
-                victim.damage += amount
-                if amount:
-                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
-                                                    target_id=victim.id, amount=amount, combat=True))
-                told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}.")
+            self._deal(game, seat, mutations.get(game, hit["source"]), hit["target"], ops._count(hit, "amount"), told)
         if proposal:
-            for who, amount in proposal["gains"].items():
-                game.seats[who].life += amount
-                game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
-                told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
-            for obj_id in proposal["deaths"]:
-                dead = game.objects[obj_id]
-                gone = mutations.move(game, dead, "graveyard")
-                told.public.append(f"{ops._named(dead)} has lethal damage and dies.")
-                if gone is not None and gone.is_commander:  # it did die; its owner may choose the graveyard instead, by hand
-                    mutations.move(game, gone, "command")
-                    told.public.append(f"{gone.name} is a commander, and goes from the graveyard to the command zone (rule 903.9a).")
-            later = mechanics.propose_damage(game, self.card_lookup) if proposal["first_strike_step"] else None
-            if later and later["assignments"]:  # somebody is left to deal regular damage after the first-strike step
-                game.turn.remaining.insert(0, "combat_damage")
+            self._after_proposed_damage(game, proposal, told)
         if args.get("then"):
             followup = ops.apply_batch(game, self.dice, seat, args["then"], replaying=self._replaying)
             told.public += followup.public
@@ -718,6 +667,73 @@ class Table:
             game.requests[-1]["return_to"]["detail"]["done"] = True
         return told
 
+    def _take_proposal(self, game: Game, args: dict, told: ops.Told) -> dict:
+        """The table's own arithmetic for this step, written into the recorded call so that the journal says what was
+        dealt without a reader redoing the sums."""
+        proposal = mechanics.propose_damage(game, self.card_lookup)
+        if proposal is None:
+            lacking = mechanics.unknown(game, self.card_lookup)
+            raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
+                             f"{', '.join(ops._named(o) for o in lacking)}. Give the assignments yourself." if lacking else
+                             "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
+                             "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
+        told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"])
+                           + (f" (changed as it is dealt: {'; '.join(proposal['changed'])})" if proposal["changed"] else "") + ":")
+        args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
+        return proposal
+
+    def _deal(self, game: Game, seat: int, source: Obj, target: dict, amount: int, told: ops.Told) -> None:
+        """Combat damage from one source to one player or permanent, and what the table does about it at once."""
+        def dealt(**to) -> None:
+            if amount:
+                game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to))
+        if "seat" in target:
+            player = game.seats[ops._seat(game, target["seat"])]
+            lost = ledger.adjusted(game, ledger.would(game, "life", seat=player.index, amount=amount, delta=-amount)) \
+                if rules.modifiers_apply(game) else ledger.Adjusted(amount)
+            lost = ledger.Adjusted(amount) if lost.unsure else lost
+            player.life -= lost.amount
+            told.public.append(f"{ops._named(source)} deals {amount} to {player.name} ({player.life} life"
+                               + (f": they lose {lost.amount}, which is {lost.why}" if lost.why else "") + ").")
+            dealt(to="player", to_player=player.index)
+            if lost.amount:
+                game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-lost.amount))
+            if source.is_commander and amount:
+                ops.apply_op(game, self.dice, seat, {"op": "commander_damage", "seat": player.index, "commander": source.id, "amount": amount}, told)
+            return
+        victim = mutations.get(game, target["obj"])
+        if "planeswalker" in victim.type_line.lower() and "creature" not in victim.type_line.lower():
+            # Rule 306.8: damage dealt to a planeswalker takes that many loyalty counters off it; with none left it goes (704.5i).
+            left = max(0, victim.counters.get("loyalty", 0) - amount)
+            victim.counters["loyalty"] = left
+            told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}, which has {left} loyalty left.")
+            dealt(to="permanent", target_id=victim.id)
+            if left == 0 and rules.loyalty_death(game):
+                mutations.move(game, victim, "graveyard")
+                told.public.append(f"{ops._named(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
+            return
+        victim.damage += amount
+        dealt(to="permanent", target_id=victim.id)
+        told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}.")
+
+    def _after_proposed_damage(self, game: Game, proposal: dict, told: ops.Told) -> None:
+        """What follows from damage the table worked out itself: lifelink, the deaths it is sure of, and whether
+        anyone is left to deal regular damage after a first-strike step."""
+        for who, amount in proposal["gains"].items():
+            game.seats[who].life += amount
+            game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
+            told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
+        for obj_id in proposal["deaths"]:
+            dead = game.objects[obj_id]
+            gone = mutations.move(game, dead, "graveyard")
+            told.public.append(f"{ops._named(dead)} has lethal damage and dies.")
+            if gone is not None and gone.is_commander:  # it did die; its owner may choose the graveyard instead, by hand
+                mutations.move(game, gone, "command")
+                told.public.append(f"{gone.name} is a commander, and goes from the graveyard to the command zone (rule 903.9a).")
+        later = mechanics.propose_damage(game, self.card_lookup) if proposal["first_strike_step"] else None
+        if later and later["assignments"]:  # somebody is left to deal regular damage after the first-strike step
+            game.turn.remaining.insert(0, "combat_damage")
+
     def affordable(self, seat: int) -> list[dict]:
         """The cards in `seat`'s hand and command zone that its untapped mana sources could pay for now,
         each with a payment ready to use, in the seat's own handles: {name, card, tap}."""
@@ -729,6 +745,15 @@ class Table:
         by_name = {game.objects[i].name: i for i, _ in reversed(held)}
         return [{"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped], **({"pool": floating} if floating else {})}
                 for name, tapped, floating in mana.affordable(game, seat, cards, self.card_lookup)]
+
+    def bearing(self, kind: str) -> list[dict]:
+        """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of
+        `ledger.CONCERNS`: draw, mill, life, counters, token, damage, untap, loss, combat, death, unspent_mana), each as
+        {source, controller, text}. While the list is not empty the table does not perform such an event by itself,
+        and a driver should not have it do so either: `not table.bearing("combat")` is what a driver asks before it
+        applies the table's combat arithmetic unasked."""
+        return [{"source": ledger.named(self.game, e), "controller": e.get("controller"), "text": str(e.get("text", ""))}
+                for e in ledger.bearing(self.game, kind)]
 
     def proposed_damage(self, viewer: int | None) -> dict | None:
         """This combat damage step as the table works it out, in `viewer`'s handles, with a line of
@@ -747,6 +772,7 @@ class Table:
         lines += [f"{game.seats[who].name} gains {amount} (lifelink)" for who, amount in proposal["gains"].items()]
         lines += [f"{ops._named(game.objects[i])} dies" for i in proposal["deaths"]]
         return {"lines": lines or ["no damage is dealt"], "first_strike_step": proposal["first_strike_step"], "basis": proposal["basis"],
+                "changed": proposal["changed"], "unsure": proposal["unsure"],
                 "needs_your_choice": [handles.of("c", i) for i in proposal["needs_choice"]]}
 
     def _expect_action(self, game: Game, action: str) -> None:
@@ -945,34 +971,19 @@ class Table:
     def _do_hooks(self, game: Game, seat: None, args: dict):
         told = ops.Told()
         if args.get("replace") is not None:
-            game.ledger[:] = [e for e in game.ledger if e.get("source") != args["replace"]]
+            ledger.forget(game, {args["replace"]})
         elif rules.hooks_are_one_set(game):
             # A permanent is described as a whole: what is written for it now replaces what it had. Norin the Wary,
             # described afresh each time it came back, had seven hooks for one ability.
-            described = {hook.get("source_id") for hook in args["hooks"]}
-            game.ledger[:] = [e for e in game.ledger if e.get("source") not in described]
+            ledger.forget(game, {hook.get("source_id") for hook in args["hooks"]})
         for hook in args["hooks"]:
             source = game.objects.get(hook.get("source_id"))
-            if hook.get("kind") not in ("hold", "step_trigger", "event_trigger", "static") or source is None:
-                raise TableError("bad_hook", f"A hook needs a kind and a source on the battlefield: {hook!r}")
-            entry = {"kind": hook["kind"], "text": str(hook.get("text", "")), "source": source.id,
-                     "controller": hook.get("controller", source.controller)}
-            if hook["kind"] == "event_trigger" and isinstance(hook.get("on"), dict):
-                entry["on"] = {k: v for k, v in hook["on"].items() if isinstance(v, (str, int, bool, list))}  # a pattern over facts: see `triggers`
-            if hook["kind"] == "event_trigger" and "on" not in entry and hook.get("missed"):
-                entry["missed"] = True  # text alone, and the table has failed to offer it: whoever describes the card next is asked for a pattern
-            hook["script"] = scripts.shaped(hook.get("script"))
-            if hook.get("script") and hook["kind"] in ("event_trigger", "step_trigger") and scripts.problem(hook["script"]) is None:
-                # `scripted` is the driver's word that this script has earned its trust; without it the script is only kept.
-                entry |= {"script": hook["script"], "scripted": bool(hook.get("scripted"))}
-            if hook["kind"] == "hold":
-                entry |= {"step": hook.get("step"), "seat": hook.get("seat", source.controller)}
-            elif hook["kind"] == "step_trigger":
-                entry |= {"step": hook.get("step"), "whose": hook.get("whose", "each")}
-            if not any({k: v for k, v in e.items() if k != "text"} == {k: v for k, v in entry.items() if k != "text"}
-                       for e in game.ledger):
+            entry = ledger.from_hook(hook, source, script_problem=scripts.problem, shaped=scripts.shaped)
+            hook["script"] = scripts.shaped(hook.get("script"))  # the journal keeps the script as it was read
+            if not any(ledger.same(entry, other) for other in game.ledger):
                 game.ledger.append(entry)
-                told.public.append(f"Ledger: {source.name}: {entry['text']}")
+                told.public.append(f"Ledger: {source.name}: {entry['text']}" + (
+                    f" [the table applies it: {json.dumps(entry['adjust'])} on {json.dumps(entry['on'])}]" if ledger.expressed(entry) else ""))
         return told
 
     def patch(self, batch: list[dict], because: str, *, _recorded: list | None = None) -> dict:

@@ -32,7 +32,8 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A permanent's hooks follow it to a new controller.
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
-MECHANICS = 10
+# 11: see `rules`, where each of these is a named rule with its version, and every later one is described.
+MECHANICS = 11
 
 
 class TableError(ValueError):

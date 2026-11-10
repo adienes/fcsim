@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 
+from . import ledger
 from .model import Game, TableError
 
 OBJECTS = ("self", "it", "each_creature_you_control", "each_other_creature_you_control")
@@ -101,42 +102,65 @@ def _players(game: Game, who: str, controller: int, bound: dict) -> list[int]:
     return [s for s in alive if who == "each_player" or (who == "you") == (s == controller)]
 
 
+def _amounts(step: dict, bound: dict) -> dict:
+    return {k: (int(bound.get("amount") or 0) * (-1 if v == "minus_that_many" else 1) if k in ("count", "delta") and v in AMOUNTS else v)
+            for k, v in step.items()}
+
+
+def _mutations(game: Game, step: dict, controller: int, bound: dict) -> list[dict]:
+    """One scripted operation as the table mutations it comes to now. A subject that is no longer where the effect
+    expects it is left alone."""
+    op, found = step["op"], []
+    if op == "counters":
+        found += [{"op": "counters", "obj": obj.id, "kind": step["kind"], "delta": step["delta"]}
+                  for obj in (_objects(game, step["on"], controller, bound) if step["on"] in OBJECTS else []) if obj.zone == "battlefield"]
+        found += [{"op": "counters", "seat": seat, "kind": step["kind"], "delta": step["delta"]}
+                  for seat in (_players(game, step["on"], controller, bound) if step["on"] in PLAYERS else [])]
+    elif op in ("life", "draw", "mill"):
+        found += [{"op": op, "seat": seat, **({"delta": step["delta"]} if op == "life" else {"count": step.get("count", 1)})}
+                  for seat in _players(game, step["who"], controller, bound)]
+    elif op == "create_token":
+        found.append({"op": "create_token", "token": step["token"], "count": step.get("count", 1), "controller": controller})
+    elif op in ("tap", "untap"):
+        found += [{"op": op, "objs": [obj.id]} for obj in _objects(game, step["what"], controller, bound) if obj.zone == "battlefield"]
+    elif op == "move":
+        expected = "battlefield" if step["to"] != "battlefield" else "exile"  # "exile it" finds it on the battlefield; "return it" where it was sent
+        found += [{"op": "move", "obj": obj.id, "to": step["to"], **({"controller": obj.owner} if step["to"] == "battlefield" else {})}
+                  for obj in _objects(game, step["what"], controller, bound) if obj.zone == expected]
+    return found
+
+
+def _rad_kinds(game: Game, controller: int) -> list[str]:
+    player = game.seats[controller]
+    return [k for k, n in player.counters.items() if k.lower().startswith("rad") and n > 0] if player.status == "alive" else []
+
+
+def concrete(game: Game, script: list[dict], controller: int, bound: dict) -> list[dict]:
+    """The table mutations this script would come to if it ran now, as far as can be said before any of it has
+    happened: an amount that depends on what an earlier one does (the life lost to rad counters) is None. For asking
+    the ledger, before the script runs, whether the table can carry all of it out by itself."""
+    found = []
+    for step in script:
+        if step["op"] == "rad" and (kinds := _rad_kinds(game, controller)):
+            found += [{"op": "mill", "seat": controller, "count": sum(game.seats[controller].counters[k] for k in kinds)},
+                      {"op": "life", "seat": controller, "delta": None},
+                      *({"op": "counters", "seat": controller, "kind": kind, "delta": None} for kind in kinds)]
+        else:
+            found += _mutations(game, _amounts(step, bound), controller, bound)
+    return found
+
+
 def run(game: Game, script: list[dict], controller: int, bound: dict, apply) -> None:
     """Carry the script out as `controller`. `bound` maps "self" and "it" to the uid a card keeps
-    across zones; `apply(op)` applies one concrete table mutation. A subject that is no longer where
-    the effect expects it is left alone."""
+    across zones; `apply(op)` applies one concrete table mutation."""
     for step in script:
-        op = step["op"]
-        step = {k: (int(bound.get("amount") or 0) * (-1 if v == "minus_that_many" else 1) if k in ("count", "delta") and v in AMOUNTS else v)
-                for k, v in step.items()}
-        if op == "counters":
-            for obj in (_objects(game, step["on"], controller, bound) if step["on"] in OBJECTS else []):
-                if obj.zone == "battlefield":
-                    apply({"op": "counters", "obj": obj.id, "kind": step["kind"], "delta": step["delta"]})
-            for seat in (_players(game, step["on"], controller, bound) if step["on"] in PLAYERS else []):
-                apply({"op": "counters", "seat": seat, "kind": step["kind"], "delta": step["delta"]})
-        elif op in ("life", "draw", "mill"):
-            for seat in _players(game, step["who"], controller, bound):
-                apply({"op": op, "seat": seat, **({"delta": step["delta"]} if op == "life" else {"count": step.get("count", 1)})})
-        elif op == "create_token":
-            apply({"op": "create_token", "token": step["token"], "count": step.get("count", 1), "controller": controller})
-        elif op in ("tap", "untap"):
-            for obj in _objects(game, step["what"], controller, bound):
-                if obj.zone == "battlefield":
-                    apply({"op": op, "objs": [obj.id]})
-        elif op == "move":
-            for obj in _objects(game, step["what"], controller, bound):
-                expected = "battlefield" if step["to"] != "battlefield" else "exile"
-                if obj.zone == expected:  # "exile it" finds it on the battlefield; "return it" finds it where it was sent
-                    apply({"op": "move", "obj": obj.id, "to": step["to"], **({"controller": obj.owner} if step["to"] == "battlefield" else {})})
-        elif op == "delay":
-            whose = controller if step.get("whose") == "mine" else "any"
-            game.ledger.append({"kind": "delayed", "step": step["step"], "whose": whose, "controller": controller, "text": step["text"],
-                                "source": None, "script": step["script"], "bound": dict(bound)})
+        op, step = step["op"], _amounts(step, bound)
+        if op == "delay":
+            game.ledger.append(ledger.delayed(step=step["step"], whose=controller if step.get("whose") == "mine" else "any", controller=controller,
+                                              text=step["text"], script=step["script"], bound=bound))
         elif op == "rad":  # rule 728.1, which only the table puts on the stack (`problem` refuses it from anyone else)
-            player = game.seats[controller]
-            kinds = [k for k, n in player.counters.items() if k.lower().startswith("rad") and n > 0]
-            if player.status != "alive" or not kinds:
+            player, kinds = game.seats[controller], _rad_kinds(game, controller)
+            if not kinds:
                 continue
             seen = len(game.facts)
             apply({"op": "mill", "seat": controller, "count": sum(player.counters[k] for k in kinds)})
@@ -145,9 +169,12 @@ def run(game: Game, script: list[dict], controller: int, bound: dict, apply) -> 
             if nonland:
                 apply({"op": "life", "seat": controller, "delta": -nonland})
             for kind in kinds:
-                taken = min(nonland, player.counters[kind])
+                taken = min(nonland, player.counters.get(kind, 0))
                 if taken:
                     apply({"op": "counters", "seat": controller, "kind": kind, "delta": -taken})
                 nonland -= taken
+        elif op in _SHAPES:
+            for mutation in _mutations(game, step, controller, bound):
+                apply(mutation)
         else:  # pragma: no cover - `problem` refuses anything else before a script is ever stored
             raise TableError("bad_script", f"Unknown scripted operation {op!r}.")

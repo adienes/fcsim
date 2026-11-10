@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from . import rules
+from . import ledger, rules
 from .model import Game, Obj
 
 KEYWORDS = ("flying", "reach", "first strike", "double strike", "deathtouch", "trample", "lifelink", "vigilance",
@@ -95,8 +95,25 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
         return obj_id not in struck or "double strike" in known[obj_id]["keywords"]
 
     assignments, new_damage, touched, gains, needs_choice = [], {}, set(), {}, []
+    changed, unsure = [], [ledger.said(game, e) for e in ledger.bearing(game, "combat")] if rules.modifiers_apply(game) else []
+
+    def as_the_ledger_has_it(kind: str, amount: int, **about) -> int:
+        """An amount of damage or life the table would deal or give by itself, as the replacement effects make it."""
+        if not rules.modifiers_apply(game) or amount <= 0:
+            return amount
+        result = ledger.adjusted(game, ledger.would(game, kind, amount=amount, **about))
+        if result.unsure:
+            unsure.extend(reason for reason in result.unsure.split("; ") if reason not in unsure)
+            return amount
+        changed.extend([f"{about['obj'].name if about.get('obj') else game.seats[about['seat']].name}: {result.why}"] if result.why else [])
+        return result.amount
 
     def hit(source: int, target: dict, amount: int) -> None:
+        # Damage is assigned as the numbers give it and changed as it is dealt (rule 510.1): what is lethal to a blocker
+        # is reckoned before any doubling or prevention.
+        dealer = game.objects[source]
+        amount = as_the_ledger_has_it("damage", amount, seat=dealer.controller, obj=dealer, combat=True, to="player" if "seat" in target else "permanent",
+                                      to_player=target.get("seat"), target_id=target.get("obj"))
         if amount <= 0:
             return
         assignments.append({"source": source, "target": target, "amount": amount})
@@ -130,9 +147,10 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
     deaths = [obj_id for obj_id, amount in new_damage.items()
               if obj_id in known and "indestructible" not in known[obj_id]["keywords"]  # a planeswalker or battle attacked is not a creature in combat
               and (obj_id in touched or game.objects[obj_id].damage + amount >= known[obj_id]["toughness"])]
+    gains = {who: as_the_ledger_has_it("life", amount, seat=who, delta=amount) for who, amount in gains.items()}
     return {"assignments": assignments, "deaths": deaths, "gains": gains, "another_step": first_step, "needs_choice": needs_choice,
             "first_strike_step": first_step, "strikers": sorted(quick) if first_step else [],
-            "basis": sorted({s["basis"] for s in known.values()})}
+            "basis": sorted({s["basis"] for s in known.values()}), "changed": changed, "unsure": unsure}
 
 
 def _fighting(game: Game) -> dict[int, dict]:
@@ -158,15 +176,12 @@ def unknown(game: Game, lookup: Callable[[str], dict | None] | None) -> list[Obj
     return [game.objects[i] for i in _in_combat(_fighting(game)) if stats(game, game.objects[i], lookup) is None]
 
 
-_UNSURE = ("indestructible", "prevent", "regenerat", "can't be destroyed", "umbra armor", "totem armor", "damage can't", "instead")
-
-
 def doomed(game: Game, lookup) -> list[tuple[Obj, str]]:
     """Creatures the state-based actions remove, where the table is sure: toughness 0 or less (rule
     704.5f), or lethal damage marked and no indestructibility (704.5g). It is sure only of a creature
     whose numbers it knows and which carries no note, and only while nothing on the ledger speaks of
     prevention, regeneration or indestructibility; every other case stays with the players."""
-    if any(word in str(e.get("text", "")).lower() for e in game.ledger if e.get("kind") == "static" for word in _UNSURE):
+    if ledger.bearing(game, "death", present=rules.modifiers_apply(game)):
         return []
     found = []
     for obj in (game.objects[i] for i in game.battlefield):

@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
-from . import rules
+from . import ledger, rules
 from .model import Game, Obj, TableError
 
 COLORS = "WUBRG"
@@ -63,12 +63,8 @@ def parse_mana(text) -> list[str] | None:
 
 def _keeper(game: Game, seat: int) -> str | None:
     """The name of a permanent of this player whose continuous effect, as the ledger has it, speaks of unspent mana."""
-    for entry in game.ledger:
-        source = game.objects.get(entry.get("source"))
-        if entry.get("kind") == "static" and entry.get("controller") == seat and "unspent" in str(entry.get("text", "")).lower() \
-                and source is not None and source.zone == "battlefield":
-            return source.name
-    return None
+    keeping = ledger.bearing(game, "unspent_mana", controller=seat)
+    return game.objects[keeping[0]["source"]].name if keeping else None
 
 
 def empty_pools(game: Game, *, entering: str | None) -> None:

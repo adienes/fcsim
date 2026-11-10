@@ -55,3 +55,5 @@ hidden_trip_keeps_knowledge = _since(10, "hidden_trip_keeps_knowledge",
 hooks_follow_controller = _since(10, "hooks_follow_controller", "A permanent's hooks follow it to a new controller")
 concession_before_keeping = _since(10, "concession_before_keeping", "A player who concedes before keeping is not waited for")
 question_ends_damage = _since(10, "question_ends_damage", "A question asked as combat damage is dealt ends that step when answered")
+modifiers_apply = _since(11, "modifiers_apply", "What the table does by itself is adjusted by the replacement effects the ledger holds as data, "
+                                                "and left to a player where an effect it cannot apply speaks of it")

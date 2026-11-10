@@ -12,7 +12,7 @@ import difflib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import mana, mutations, rules, triggers, turn
+from . import ledger, mana, mutations, rules, triggers, turn
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
 
 
@@ -248,11 +248,20 @@ def _unknown(op: dict) -> TableError:
                       + f" The mutations are: {', '.join(names)}. Nothing was applied.")
 
 
-def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_table: bool = False) -> None:
+def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_table: bool = False, own: bool = False) -> None:
+    """Apply one mutation. `own` is True where the table carries it out by itself (a script, a rule of its own) and
+    nobody who has read the cards is saying how much: the replacement effects on the ledger then adjust it, and the
+    sentence says so ("mills A, B, C, D, E (1, plus 4 for The Water Crystal)"). A mutation a player writes is taken as written."""
     known = MUTATIONS.get(ALIASES.get(op.get("op"), op.get("op")))
     if known is None:
         raise _unknown(op)
+    result = None
+    if own and rules.modifiers_apply(game):
+        op, result = ledger.adjust(game, op, actor)
+    said = len(told.public)
     known.run(Step(game, dice, actor, op, told, by_table))
+    if result is not None and result.why and len(told.public) > said:
+        told.public[-1] = told.public[-1].rstrip(".") + f" ({result.why})."
 
 
 def _shaped(op: dict) -> dict:
@@ -442,7 +451,7 @@ def _delay(s: Step) -> None:
     if step not in _DELAY_STEPS or not text:
         raise TableError("bad_delay", "A delayed trigger needs `text` and a `step`: upkeep, draw, main1, begin_combat, end_combat, main2 or end.")
     whose = actor if op.get("whose") == "mine" else _seat(s.game, op["whose"]) if isinstance(op.get("whose"), int) else "any"
-    s.game.ledger.append({"kind": "delayed", "step": step, "whose": whose, "controller": actor, "text": text, "source": None})
+    s.game.ledger.append(ledger.delayed(step=step, whose=whose, controller=actor, text=text))
     s.say(f"{s.me} will have a trigger at the beginning of the next {step} step"
           + ("" if whose == "any" else f" of {_who(s.game, whose)}'s turn") + f": {text}")
 
