@@ -109,9 +109,8 @@ def test_auto_permanent_combat_and_commander_damage():
     runner.step(0, "combat_damage", {"assignments": [{"source": "@Ann's Commander", "target": {"seat": 1}, "amount": 21}]})
     view = table.view(2)
     assert view["seats"][1]["life"] == 19 and view["seats"][1]["commander_damage"] == {"Ann's Commander (Ann)": 21}
-    assert view["warnings"] == ["Bob has taken 21 commander damage from Ann's Commander (Ann)."]
-    runner.step(0, "act", {"mutations": [{"op": "eliminate", "seat": 1, "reason": "21 commander damage"}],
-                           "because": "state-based action, rule 704.5v"})
+    assert view["warnings"] == []                                # the table has seen the loss for itself (rule 903.10a), and applied it
+    assert "Bob loses (21 or more commander damage from Ann's Commander (Ann))" in " ".join(table.events[-1]["public"])
     assert table.view(2)["seats"][1]["status"] == "eliminated" and table.game.alive() == [0, 2]
     runner.step(1, "say", {"text": "gg"}, error="not_playing")
     runner.step(2, "concede")

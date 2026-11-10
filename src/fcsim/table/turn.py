@@ -128,7 +128,13 @@ def release(game: Game) -> None:
     if game.control.kind != "audit":
         raise TableError("not_waiting", "The table is not waiting at an audit checkpoint.")
     resume, game.audit_pending = game.control.detail["resume"], False
-    if resume["do"] == "next_turn":
+    if rules.table_applies_losses(game):
+        _losses(game)  # what led to them has now been checked: see `_losses`
+        if game.control.kind == "over":
+            return
+    if resume["do"] == "restore":
+        game.control = Control(resume["kind"], list(resume["seats"]), dict(resume["detail"]))  # whoever held the pen holds it again
+    elif resume["do"] == "next_turn":
         _next_turn(game)
     elif resume["do"] == "advance":
         advance(game)
@@ -322,9 +328,31 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             game.pending_triggers.append(waiting)
 
 
+def _losses(game: Game) -> None:
+    """Rules 704.5a-c and 903.10a: a player with no life, ten poison counters, 21 damage from one commander or a draw
+    from an empty library has lost, and leaves before anyone gets priority.
+
+    Nothing brings a player back, so in a game with an auditor a loss waits for the audit: the table applies it when
+    a checkpoint is released, never between two, and the driver calls one (`Table.checkpoint`) when it sees a loss
+    pending (`Table.pending_losses`). Until then the player who has lost is given no priority. The driver used to
+    remove players itself, by a patch; and the table, knowing nothing of it, would hand a player at 0 life the pen."""
+    from . import mechanics
+    for seat, reason in mechanics.lost(game):
+        name = game.seats[seat].name
+        mutations.eliminate(game, seat)
+        game.announcements.append(f"The table applies a state-based action: {name} loses ({reason}). {name} is out of the game.")
+
+
+def _has_lost(game: Game, seat: int) -> bool:
+    from . import mechanics
+    return any(loser == seat for loser, _ in mechanics.lost(game))
+
+
 def _state_based_actions(game: Game) -> None:
     """Rule 704.3: whenever a player would receive priority, the state-based actions the table applies itself, and then
     the triggers of everything that has happened since priority was last given."""
+    if rules.table_applies_losses(game) and not game.gated:
+        _losses(game)
     if rules.sure_deaths(game):
         _state_based_deaths(game)
     if rules.commander_goes_home(game):
@@ -394,6 +422,8 @@ def grant_priority(game: Game, seat: int) -> None:
     if game.control.kind == "over" or _gate(game, {"do": "grant", "seat": seat}):
         return
     _state_based_actions(game)
+    if game.control.kind == "over":
+        return
     owed = {t["seat"] for t in game.pending_triggers}
     for candidate in game.turn_order_from(game.turn.active):
         if candidate in owed:
@@ -418,8 +448,12 @@ def _give_priority(game: Game, seat: int) -> None:
     if _gate(game, {"do": "give", "seat": seat}):
         return
     _state_based_actions(game)
+    if game.control.kind == "over":
+        return
     if game.pending_triggers:  # something triggered since priority was last granted: it goes on the stack first
         return grant_priority(game, seat)
+    if rules.table_applies_losses(game) and (game.seats[seat].status != "alive" or _has_lost(game, seat)):
+        return pass_priority(game, seat)  # nobody who has left, or who has lost and waits only for the audit, gets priority
     game.control = Control("priority", [seat])
     if _yielding(game, seat):
         pass_priority(game, seat)

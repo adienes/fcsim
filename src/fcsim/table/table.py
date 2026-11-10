@@ -313,8 +313,13 @@ class Table:
     def _state_warnings(self) -> list[str]:
         """Player-level conditions the rules would act on. The table only points them out."""
         warnings = []
+        losing = dict(self.pending_losses()) if rules.table_applies_losses(self.game) else {}
         for seat in self.game.seats:
             if seat.status != "alive":
+                continue
+            if seat.index in losing:
+                warnings.append(f"{seat.name} has lost the game ({losing[seat.index]}). The table removes them as soon as the turn so far "
+                                "has been checked, and gives them no priority meanwhile: play as if they had gone.")
                 continue
             if seat.life <= 0:
                 warnings.append(f"{seat.name} is at {seat.life} life and still in the game.")
@@ -851,10 +856,24 @@ class Table:
         return self._execute(None, "checkpoint", {})
 
     def _do_checkpoint(self, game: Game, seat: None, args: dict):
-        if game.control.kind != "priority":
-            raise TableError("not_now", "A checkpoint is called while a player is about to get priority.")
-        game.control = Control("audit", [], {"resume": {"do": "give", "seat": game.control.seats[0]}})
+        control = game.control
+        if control.kind == "priority":
+            game.control = Control("audit", [], {"resume": {"do": "give", "seat": control.seats[0]}})
+        elif rules.table_applies_losses(game) and control.kind in ("triggers", "turn_action", "held_step", "resolution", "request"):
+            # A loss can be pending while somebody else holds the pen for something other than priority. Whoever held it
+            # holds it again on release, unless they were the one to go.
+            game.control = Control("audit", [], {"resume": {"do": "restore", "kind": control.kind, "seats": list(control.seats),
+                                                            "detail": dict(control.detail)}})
+        else:
+            raise TableError("not_now", "A checkpoint is called while a player holds the pen.")
         return ops.Told()
+
+    def pending_losses(self) -> list[tuple[int, str]]:
+        """The living players who have lost by a state-based action, each as (seat, reason), unless the ledger holds
+        their loss. In a game with no auditor nobody is ever listed for long: the table removes them the next time
+        anyone would get priority. In a gated game it removes them when a checkpoint is released, so that what led to
+        the loss is audited first: a driver that sees a loss here calls `checkpoint()`, audits, and calls `release()`."""
+        return mechanics.lost(self.game)
 
     def upgrade(self) -> dict:
         """Bring a game recorded under older table rules up to the current ones, from this point on. The
