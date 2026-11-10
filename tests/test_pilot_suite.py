@@ -294,7 +294,8 @@ def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path,
     assert main(["pilot-suite", "show", "lethal-plain", "--guide", "missing.md"]) == 2
     capsys.readouterr()
     made = []
-    monkeypatch.setattr("fcsim.cli.make_runner", lambda *a, **options: made.append(options) or Opener(options["budget"]))
+    from test_hooks import wherever_bound
+    wherever_bound(monkeypatch, "make_runner", lambda *a, **options: made.append(options) or Opener(options["budget"]))
     out = tmp_path / "report.json"
     assert main(["pilot-suite", "run", "--tier", "opening", "--only", "opening-no-land", "opening-all-lands", "--repeat", "2", "--effort", "high",
                  "--out", str(out), "--keep", str(tmp_path / "kept")]) == 0

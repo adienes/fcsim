@@ -11,7 +11,7 @@ import fcsim.play.auditflow as auditing
 import fcsim.play.questions as asking
 import fcsim.play.scheduler as scheduling
 import fcsim.play.sessions as waking
-from test_hooks import anyone_could_act  # noqa: F401 - a fixture
+from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase
@@ -268,7 +268,7 @@ def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_p
     time = seen["time"]
     assert time["wakes"] == len(report["wakes"]) and time["audits"] == len(report["audits"]) and time["triage_questions"] == 2
     assert time["calls_by_tool"]["play_land"] == 15 and time["wakes_the_driver_finished"] == 0
-    assert seen["findings"] == [{"turn": 1, "kind": "illegal", "seat": 0, "summary": "Talrand paid no life"}]
+    assert [(f["turn"], f["kind"], f["seat"], f["summary"]) for f in seen["findings"]] == [(1, "illegal", 0, "Talrand paid no life")]   # whatever else a row comes to say
     assert sum(row["wakes"] for row in seen["by_turn"].values()) == time["wakes"]
     text = render(seen)
     assert "BY TABLE TURN" in text and "respond-or-pass questions (0 said respond)" in text and "Talrand" in text
@@ -686,7 +686,8 @@ def test_several_games_are_reported_side_by_side_with_their_sample_size(combat_g
     assert len(report["games"]) == 2 and report["verdicts"]["length"] == {"unfinished": 2} and report["verdicts"]["participation"] == {"bad": 2}
     talrand = report["decks"]["Talrand"]
     assert (talrand["games"], talrand["wins"], talrand["damage_to_players"], talrand["spells"]) == (2, 0, 16, 2)
-    assert report["cards"]["Talrand"]["Talrand, Sky Summoner"] == {"seen": 2, "played": 2, "rounds_held": 0, "stuck_at_end": 0}
+    commander = report["cards"]["Talrand"]["Talrand, Sky Summoner"]
+    assert (commander["seen"], commander["played"], commander["rounds_held"], commander["stuck_at_end"]) == (2, 2, 0, 0)   # whatever else a row comes to say
     assert main(["report", directory, "--deck", "thras"]) == 0
     out = capsys.readouterr().out
     assert "1 game(s). With so few" in out and "CARDS Thrasios saw" in out and "CARDS Talrand saw" not in out
@@ -1129,6 +1130,31 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
     assert sum(1 for turn in measure(directory)["turns"] if turn["land"]) == played <= lands_before + 3   # the scores count each land once
 
 
+def test_a_game_marked_void_from_an_event_is_played_on_only_from_before_the_mark(database, tmp_path):
+    """`fcsim game void` writes void.json in a game's directory: {"from": an event or null, "because", "by", "at"}."""
+    budget = Budget(max_calls=400)
+
+    def seats():
+        return Roles([ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([OK] * 40, budget))
+    report = play_pod(decks(tmp_path), seats(), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    directory = Path(report["directory"])
+    before = (directory / "events.jsonl").read_text()
+    mark = next(json.loads(line)["n"] for line in before.splitlines() if json.loads(line)["turn"] == 4)
+    (directory / "void.json").write_text(json.dumps({"from": mark, "because": "the audit of turn 4 was wrong", "by": "andy", "at": "2026-11-10T12:00:00"}))
+    for rewind_to in (None, mark, mark + 5):
+        with pytest.raises(ValueError, match=f"is marked void from event {mark} .the audit of turn 4 was wrong; marked by andy.*--rewind-to and an event before {mark}"):
+            play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None, rewind_to=rewind_to)
+    assert (directory / "events.jsonl").read_text() == before                     # refused before anything was touched
+    said = []
+    resumed = play_pod([], seats(), database, cycles=1, resume=directory, echo=said.append, rewind_to=mark - 1, rewind_because="the game was void from there")
+    assert resumed["stopped"] is None and f"is marked void from event {mark}" in said[0] and f"taken up again from just after event {mark - 1}" in said[0]
+    config = json.loads((directory / "config.json").read_text())
+    assert config["resumed"][-1]["void"]["from"] == mark and config["resumed"][-1]["rewind_to"] == mark - 1      # the record says which mark the resume went back past
+    (directory / "void.json").write_text(json.dumps({"from": None, "because": "a list was illegal", "by": "andy", "at": "2026-11-10T12:00:00"}))
+    with pytest.raises(ValueError, match="is marked void as a whole .a list was illegal"):
+        play_pod([], seats(), database, cycles=1, resume=directory, echo=lambda *_: None, rewind_to=3)
+
+
 def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_audit_gives_it_a_pattern(database, tmp_path):
     from fcsim.audit import describe
     from fcsim.cards import read_decklist, resolve
@@ -1299,19 +1325,19 @@ def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_pl
         games.append(tmp_path / f"game-{index}")
         games[-1].mkdir()
         (games[-1] / "config.json").write_text(json.dumps({"projects": sat}), encoding="utf-8")
-    monkeypatch.setattr(cli, "learn_lessons", lambda project, game_dirs, runner, db, **_: taught.append((project, list(game_dirs))) or {"added": 1})
-    monkeypatch.setattr(cli, "make_runner", lambda *a, **k: None)
+    # Whatever else the command hands the lesson-maker, and from whichever module of the command line: the project and the games it sat in.
+    wherever_bound(monkeypatch, "learn_lessons", lambda project, game_dirs, *_, **__: taught.append((project, list(game_dirs))) or {"added": 1})
+    wherever_bound(monkeypatch, "make_runner", lambda *a, **k: None)
     assert cli.main(["deck", "learn", "all", *map(str, games)]) == 0
     assert taught == [(str(Path("decks") / "pir-imaginative-rascal"), [str(g) for g in games])]      # from the games it sat in; a project that is gone teaches nobody
-    from fcsim.workshop import learn as learning
     rewrites = []
-    monkeypatch.setattr(learning, "rewrite_generic", lambda guide, runner, **kw: rewrites.append(kw.get("why")))
-    monkeypatch.setattr(cli, "learn_lessons", lambda project, game_dirs, runner, db, **kw: taught.append(kw) or {"added": 1, "general_added": 1})
+    wherever_bound(monkeypatch, "rewrite_generic", lambda guide, runner, **kw: rewrites.append(kw.get("why")))
+    wherever_bound(monkeypatch, "learn_lessons", lambda project, game_dirs, *_, **kw: taught.append(kw) or {"added": 1, "general_added": 1})
     (tmp_path / "decks" / "zuko").mkdir(parents=True)
     (tmp_path / "decks" / "zuko" / "deck.toml").write_text('id = "zuko"\n', encoding="utf-8")
     (games[0] / "config.json").write_text(json.dumps({"projects": [{"deck_id": "pir-imaginative-rascal"}, {"deck_id": "zuko"}]}), encoding="utf-8")
     assert cli.main(["deck", "learn", "all", *map(str, games)]) == 0
-    assert taught[-1] == {"rewrite_guide": False} and len(rewrites) == 1 and "for 2 deck(s)" in rewrites[0]      # once, after every deck
+    assert taught[-1].get("rewrite_guide") is False and len(rewrites) == 1 and "for 2 deck(s)" in rewrites[0]      # the general guide once, after every deck
 
 
 def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(database, tmp_path):

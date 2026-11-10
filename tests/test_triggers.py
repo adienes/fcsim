@@ -6,7 +6,7 @@ import json
 
 import pytest
 from test_briefing import _place
-from test_hooks import OK, database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import OK, database, pod_by_hand, wherever_bound  # noqa: F401 - `database` is the fixture
 from test_plan import Scripted
 from test_tools import seat_tools
 
@@ -153,7 +153,7 @@ def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_
     def auditor(backend, **options):
         made.append({"backend": backend, **options})
         return FakeRunner([{"cards": [{"name": "Rhystic Study", "hooks": [study]}]}], options["budget"])    # it leaves Talrand out
-    monkeypatch.setattr(cli, "make_runner", auditor)
+    wherever_bound(monkeypatch, "make_runner", auditor)
     assert cli.main(["deck", "describe", str(tmp_path / "deck.txt")]) == 0
     said = capsys.readouterr().out
     assert "describing Talrand, Sky Summoner, Rhystic Study ..." in said and "1 of the 2 cards asked about are now in" in said and "1 needed nothing written" in said

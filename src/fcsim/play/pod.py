@@ -72,6 +72,19 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
+    void = earlier.read("void.json") if earlier and (earlier.path / "void.json").is_file() else None
+    if void is not None:
+        # Somebody has marked the game void (`fcsim game void`): as a whole, or from an event on. What was played from there
+        # counts for nothing, so it is not played on from; it may be taken up again from before the mark.
+        marked = f"({void.get('because') or 'no reason given'}; marked by {void.get('by') or 'nobody named'}, {void.get('at') or 'at no time given'})"
+        since = void.get("from")
+        if since is None:
+            raise ValueError(f"{resume} is marked void as a whole {marked}: it is not played on.")
+        if rewind_to is None or rewind_to >= since:
+            raise ValueError(f"{resume} is marked void from event {since} {marked}: what was played from there on counts for nothing, and the game is not "
+                             f"played on from it. Take it up again from before the mark with --rewind-to and an event before {since}"
+                             + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
+        echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
     if earlier:
         deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.read("config.json")["seats"]))]
         primers = [(p.read_text(encoding="utf-8") if (p := earlier.path / "decks" / f"seat-{index}.primer.md").is_file() else "")
@@ -94,7 +107,8 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
         # journal down another path; the live data answers only for a name the game never pinned.
         table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
-        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles.record()}]})
+        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
+            "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
         return Pod(earlier, table, config["seats"], decks, roles, database, cycles, rules, echo,
                    earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                    audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
