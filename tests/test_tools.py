@@ -98,4 +98,16 @@ def test_the_tool_descriptions_say_what_is_passed_by_default():
     # `resolve`, and a response policy is given with a pass. The table still takes each as an explicit call of its own.
     assert not {"get_notes", "finish_resolution", "set_response_policy", "mulligan", "keep"} & set(tools)
     assert {t["name"] for t in OPENING_TOOLS} == {"get_view", "lookup_card", "mulligan", "keep"}
-    assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5000                                 # about 5,700 before, without `plan`
+    # About 5,700 before, without `plan`. Of this, some 1,100 are the mutation manual, written by the table from the registry that
+    # checks a mutation's arguments, so that it names every argument there is and none there is not.
+    assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5100
+
+
+def test_the_mutation_manual_a_player_reads_is_the_tables_own_with_advice_after_it():
+    from fcsim.table import ops
+    from fcsim.tools import MUTATIONS
+    assert MUTATIONS.startswith(ops.manual()) and MUTATIONS in next(t for t in PLAYER_TOOLS if t["name"] == "resolve")["description"]
+    advice = MUTATIONS[len(ops.manual()):]
+    assert "it removes a player who has lost" in advice and "look before you move a creature that may already have gone" in advice
+    assert "counter {item: stack handle, to?: graveyard | exile | hand | library | command" in MUTATIONS and "(also `remove_from_stack`)" in MUTATIONS
+    assert "eliminate {seat, reason?} - only where a card says" in MUTATIONS and "move* {to: zone" in MUTATIONS and "A mutation marked * names objects" in MUTATIONS

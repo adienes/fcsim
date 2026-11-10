@@ -128,6 +128,10 @@ def test_a_pattern_can_except_the_first_card_of_a_players_own_draw_step():
     runner.step(0, "act", {"because": "a cantrip", "mutations": [{"op": "draw", "count": 1}]})
     runner.step(0, "pass_priority")
     assert table.expected() == [(2, "triggers")] and "(because a card was drawn)" in waiting_for(table, 2)[0]
+    from fcsim.tools import scripting
+    offered = table.view(2)["waiting_triggers"][0]
+    assert offered["excepted"] and "the table did not check" not in scripting.line(offered)        # the exception was the pattern's, and was checked
+    assert 'the table did not check "except the first one they draw in each of their draw steps"' in scripting.line({**offered, "excepted": False})
     runner.step(2, "skip_trigger", {"pending": table.view(2)["waiting_triggers"][0]["handle"], "because": "tested"})
     # Bob's turn: the card he draws for the turn is the first of his draw step, and nothing is offered.
     pass_until(table, runner, "upkeep", 1)

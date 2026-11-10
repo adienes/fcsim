@@ -301,7 +301,8 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             fact["attachments"] = [o.id for o in game.objects.values() if o.attached_to is not None and o.attached_to == fact.get("id")]
         for hook in hooks:
             on = hook.get("on") or {}
-            if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=rules.alternatives_alone(game)):
+            if hook.get("kind") != "event_trigger" or not triggers.matches(on, fact, hook, alternatives_alone=rules.alternatives_alone(game),
+                                                                           exceptions=rules.patterns_know_when(game)):
                 continue
             if not (on.get("event") or on.get("any_of")):
                 continue
@@ -320,8 +321,11 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
                         _describe(grouped[id(hook)], hook)
                     continue
                 fired.add(id(hook))
+            # What its text excepts, the pattern excepted: said with the offer, so that nobody is told the table did not check it.
+            excepted = rules.patterns_know_when(game) and any("except" in p for p in (on, *(a for a in on.get("any_of") or [] if isinstance(a, dict))))
             waiting = game.wait_for_trigger(hook["controller"], "", hook.get("source"), count=1, causes=[cause],
-                                            about=about(game, fact))  # for a script its controller may give: "that player mills that many"
+                                            about=about(game, fact),  # for a script its controller may give: "that player mills that many"
+                                            **({"excepted": True} if excepted else {}))
             _describe(waiting, hook)
             grouped[id(hook)] = waiting
 

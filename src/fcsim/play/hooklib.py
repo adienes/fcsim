@@ -1,7 +1,8 @@
 """The hook library: what auditors have written for each card, kept across games, and what may be read from it.
 
 A hook is one line of what a card-blind table needs to know about a permanent: a step it must not perform by itself, a
-trigger at a step, a trigger on something happening (with a pattern over what the table can see), a continuous effect.
+trigger at a step, a trigger on something happening (with a pattern over what the table can see), a continuous effect,
+a replacement effect (with, where it only changes an amount, the pattern and the adjustment the table applies itself).
 The auditor writes them; the library keeps them by card, relative to the permanent's controller, so that another copy of
 the card, or the same card coming back, has its hooks from the moment it arrives and not from the audit a turn later.
 In the second pod Wilhelt died, was recast, and missed his end-step trigger.
@@ -19,7 +20,7 @@ import secrets
 from pathlib import Path
 
 from ..cards import CardDatabase
-from ..table import mechanics, scripts, triggers
+from ..table import ledger, mechanics, scripts, triggers
 
 
 class HookLibrary:
@@ -63,13 +64,14 @@ class HookLibrary:
         return None if kept is None else _absolute(kept, obj, self.database)
 
     def lacks(self, obj) -> str | None:
-        """What this permanent's entry lacks, if its card has more triggered abilities than the entry has triggers."""
+        """What this permanent's entry lacks, if its card has more triggered abilities or replacement effects than the entry has."""
         card = _printed(obj, self.database) if not obj.face_down else None
         return _incomplete(card, self.known[obj.name]) if card is not None and obj.name in self.known else None
 
     def described(self, card) -> bool:
         """Whether a permanent of this card arrives with nothing owed: the library holds an entry for it with as many
-        triggers as its text has, or its text has nothing a hook could say. A card that is never a permanent owes none."""
+        triggers and replacement effects as its text has, or its text has nothing a hook could say. A card that is never
+        a permanent owes none."""
         if not _a_permanent(card):
             return True
         if card.name in self.known:
@@ -117,7 +119,7 @@ def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: in
                 continue  # left out of the answer: it stays undescribed, and an audit writes it when it arrives
             hooks = []
             for hook in found[card.name]:
-                if hook.get("kind") not in ("hold", "step_trigger", "event_trigger", "static") or not hook.get("text"):
+                if hook.get("kind") not in ledger.KINDS or not hook.get("text"):
                     continue
                 hook = {k: v for k, v in hook.items() if k not in ("scripted", "script_seen", "script_revoked") and v is not None}
                 if "script" in hook:
@@ -156,12 +158,16 @@ def _printed(obj, database: CardDatabase):
 
 
 def _hook_key(hook: dict) -> tuple | None:
-    """What makes two hooks the same ability: their kind and what they fire on, not their wording."""
-    on = hook.get("on") or {}
-    if not on and hook.get("kind") == "event_trigger":
+    """What makes two hooks the same ability: their kind and what they fire on, not their wording. A replacement is also
+    what it does to the amount; one the table cannot apply, like a continuous effect, is only its words."""
+    on, kind = hook.get("on") or {}, hook.get("kind")
+    if not on and kind == "event_trigger":
         return None
-    return (hook.get("kind"), hook.get("step"), str(hook.get("whose", hook.get("seat"))),
-            *(str(triggers.pattern(on).get(k)) for k in ("event", "from", "to", "who", "self", "attached", "other", "kind", "sign")), len(on.get("any_of") or []))
+    key = (kind, hook.get("step"), str(hook.get("whose", hook.get("seat"))),
+           *(str(triggers.pattern(on).get(k)) for k in ("event", "from", "to", "who", "self", "attached", "other", "kind", "sign")), len(on.get("any_of") or []))
+    if kind == "replacement":
+        return (*key, json.dumps(hook.get("adjust"), sort_keys=True), None if ledger.expressed(hook) else hook.get("text"))
+    return (*key, hook.get("text")) if kind == "static" else key
 
 
 def _tidy(hooks: list[dict]) -> list[dict]:
@@ -171,8 +177,6 @@ def _tidy(hooks: list[dict]) -> list[dict]:
     kept: list[dict] = []
     for hook in hooks:
         key = _hook_key(hook)
-        if key is not None and hook.get("kind") == "static":
-            key = (*key, hook.get("text"))
         if key is None or not any(key == k for k, _ in kept):
             kept.append((key, hook))
     patterned = [h for k, h in kept if k is not None and h.get("kind") == "event_trigger"]
@@ -266,6 +270,24 @@ def trigger_abilities(card) -> int:
     return count
 
 
+# A replacement effect as a card states it: "If <something> would <happen>, <something else happens> instead."
+_REPLACES = re.compile(r"\bIf\b[^.]*\bwould\b[^.]*\binstead\b")
+
+
+def replacement_effects(card) -> int:
+    """How many replacement effects a card's text gives the permanent, counted without reading what they do: the
+    sentences of the form "If ... would ..., ... instead" in its lines that are neither an activated ability nor a
+    triggered one (there the sentence is part of what the ability does when it resolves), reminder text removed. Each
+    is something a hook must say: as data where it only changes an amount, so that the table applies it, and as its
+    words where it does not. The Water Crystal's was kept as words alone for a whole game, and every rad trigger the
+    table resolved milled four cards too few. Of a card with several faces, the front."""
+    count = 0
+    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in card.front.oracle_text.splitlines()):
+        if not _TRIGGER_LINE.match(line) and ":" not in line.split('"')[0] and not _NOT_A_HOOK.search(line):
+            count += len(_REPLACES.findall(line))
+    return count
+
+
 def _hookless(text: str, keywords, name: str = "") -> bool:
     """Whether this text has nothing in it a hook could say. Every line is one of: keywords, none of them a trigger; an
     activated ability, which its player uses by hand; or how the permanent itself enters ("This land enters tapped unless
@@ -283,9 +305,14 @@ def _hookless(text: str, keywords, name: str = "") -> bool:
 
 
 def _incomplete(card, hooks: list[dict]) -> str | None:
-    """What a card's hooks lack, or None: fewer triggers written than its text has."""
+    """What a card's hooks lack, or None: fewer triggers written than its text has, or fewer replacement effects (a
+    hold counts as one: it is how an effect that replaces a whole step is written)."""
     printed, written = trigger_abilities(card), sum(1 for h in hooks if h.get("kind") in ("event_trigger", "step_trigger"))
-    return f"its text has {printed} triggered abilities and {written} are written" if written < printed else None
+    replaces, replaced = replacement_effects(card), sum(1 for h in hooks if h.get("kind") in ("replacement", "hold"))
+    lacks = ([f"its text has {printed} triggered abilities and {written} are written"] if written < printed else []) \
+        + ([f"its text has {replaces} replacement effect(s) (\"If ... would ..., ... instead\") and {replaced} are written as hooks of kind "
+            "replacement"] if replaced < replaces else [])
+    return "; ".join(lacks) or None
 
 
 def _names_a_player(hook: dict, names: list[str], own: str) -> str | None:
@@ -306,7 +333,7 @@ def _needs_nothing_written(card, known_hooks: dict) -> bool:
         # Every trigger must be one the table can offer by itself, and there must be as many as the card's text has: Aang, the
         # Last Airbender was "known" by its Lesson trigger alone, so its casts went unaudited and its enters trigger was never found.
         return all(h.get("kind") in ("step_trigger", "hold") or (h.get("kind") == "event_trigger" and (h.get("on") or {}).get("event"))
-                   for h in known_hooks[card.name]) and _incomplete(card, known_hooks[card.name]) is None
+                   or ledger.expressed(h) for h in known_hooks[card.name]) and _incomplete(card, known_hooks[card.name]) is None
     keywords = {k.lower() for k in card.keywords}
     for line in (re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()):
         if not line or re.fullmatch(r"\{T\}: Add [^.]*\.", line):

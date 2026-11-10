@@ -128,8 +128,9 @@ class Mutation:
         return (*(_SELECTED if self.selects else ()), *(a.name for a in self.args))
 
     def signature(self) -> str:
-        parts = (["obj | objs | from"] if self.selects else []) + [a.shown() for a in self.args]
-        return self.name + (" {" + ", ".join(parts) + "}" if parts else "")
+        """The mutation as the manual writes it; `*` after its name says it names objects, with obj, objs or from."""
+        parts = [a.shown() for a in self.args]
+        return self.name + ("*" if self.selects else "") + (" {" + ", ".join(parts) + "}" if parts else "")
 
 
 @dataclass
@@ -203,10 +204,10 @@ def manual() -> str:
     """Every mutation with its arguments and what it is for, one to a line: the list a player's tool description gives.
     Written from the same table that checks a mutation's arguments, so it is never out of date."""
     lines = ["A mutation is one object in a list that is applied all at once or not at all: {\"op\": name, ...its arguments, \"because\"?: the "
-             "effect}. Objects are named by handle with `obj` (one) or `objs` (several), or by place with `from`: {\"seat\": n, \"zone\": "
-             "\"library\", \"position\": \"top\" | \"bottom\", \"count\": k} or {\"seat\": n, \"zone\": \"hand\", \"position\": \"random\", "
-             "\"count\": k}. Reaching into another player's hand or library needs a `because` naming the effect. An argument marked ? may "
-             "be left out. The mutations:"]
+             "effect}. A mutation marked * names objects: by handle with `obj` (one) or `objs` (several), or by place with `from`: {\"seat\": n, "
+             "\"zone\": \"library\", \"position\": \"top\" | \"bottom\", \"count\": k} or {\"seat\": n, \"zone\": \"hand\", \"position\": "
+             "\"random\", \"count\": k}. Reaching into another player's hand or library needs a `because` naming the effect. An argument "
+             "marked ? may be left out. The mutations:"]
     for m in MUTATIONS.values():
         also = f" (also `{'`, `'.join(m.aliases)}`)" if m.aliases else ""
         lines.append(m.signature() + also + (f" - {m.doc}" if m.doc else ""))
@@ -595,7 +596,7 @@ def _commander_damage(s: Step) -> None:
     s.say(f"{player.name} has taken {player.commander_damage[key]} commander damage from {key}.")
 
 
-@mutation("eliminate", "seat!", "reason")
+@mutation("eliminate", "seat!", "reason", doc="only where a card says a player loses or leaves: one who has lost by the rules is removed by the table.")
 def _eliminate(s: Step) -> None:
     seat = s.seat()
     loser = s.game.seats[seat]
@@ -650,10 +651,9 @@ def _skip_step(s: Step) -> None:
 _COUNTERED_TO = ("graveyard", "exile", "hand", "library", "command")
 
 
-@mutation("counter", "item!: the spell or ability, by its handle on the stack", "to: where a countered spell's card goes, if not its owner's graveyard: "
-          + " | ".join(_COUNTERED_TO), "position: \"top\" | \"bottom\" (library)", aliases=("remove_from_stack",),
-          doc="counters a spell or ability, or takes one off the stack for any other reason. A spell's card goes to its owner's graveyard unless "
-              "`to` says otherwise; a copy or a token ceases to exist; an ability just goes.")
+@mutation("counter", "item!: stack handle", "to: " + " | ".join(_COUNTERED_TO), "position: \"top\" | \"bottom\" (library)", aliases=("remove_from_stack",),
+          doc="takes a spell or ability off the stack, countered or not. A spell's card goes to its owner's graveyard, or where `to` says "
+              "(\"hand\" for a spell returned to it); a copy or a token ceases to exist; an ability just goes.")
 def _counter(s: Step) -> None:
     game, op = s.game, s.op
     item = next((i for i in game.stack if i.id == op.get("item")), None)

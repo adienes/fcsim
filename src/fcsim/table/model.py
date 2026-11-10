@@ -210,6 +210,7 @@ class Waiting(TypedDict, total=False):
     count: int                 # how many times it triggered together
     causes: list[str]
     about: dict                # what a script's "it", "that_player" and "that_many" would stand for
+    excepted: bool             # its pattern carried an exception, which the table therefore checked
 
 
 Request = TypedDict("Request", {

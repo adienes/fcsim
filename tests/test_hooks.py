@@ -12,7 +12,7 @@ from fcsim.cards import CardDatabase, read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
 from fcsim.play.gamedir import table_lookup
-from fcsim.play.hooklib import _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, trigger_abilities
+from fcsim.play.hooklib import HookLibrary, _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, _tidy, describe_cards, replacement_effects, trigger_abilities
 from fcsim.play.pod import Pod
 from fcsim.table import Table
 
@@ -183,3 +183,46 @@ def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_p
         assert pod.audits.undescribed() == [], name
     arrives("Zombie", DECAYED)
     assert pod.audits.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was
+
+
+CRYSTAL = ("Blue spells you cast cost {1} less to cast.\nIf an opponent would mill one or more cards, they mill that many cards plus four instead.\n"
+           "{4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.")
+PLUS_FOUR = {"kind": "replacement", "controller": "its controller", "on": {"event": "milled", "who": "opponent"}, "adjust": {"plus": 4},
+             "text": "If an opponent would mill one or more cards, they mill that many cards plus four instead."}
+
+
+def test_a_replacement_sentence_is_something_to_describe_and_is_kept_with_its_adjustment(database, tmp_path):
+    crystal = card("The Water Crystal", CRYSTAL, "Legendary Artifact")
+    assert replacement_effects(crystal) == 1 and trigger_abilities(crystal) == 0
+    assert replacement_effects(card("Archive", "If you would gain life, you gain twice that much life instead.\nIf you would draw a card except the first one "
+                                               "you draw in each of your draw steps, draw two cards instead.")) == 2
+    # Not the permanent's own replacement effect: reminder text, what an activated or a triggered ability does, a card in a graveyard.
+    assert replacement_effects(card("Bear", "Flying (If it would die, it dies instead.)\n{2}: If this creature would be destroyed this turn, regenerate it instead.\n"
+                                            "When this enters, if you would draw a card this turn, draw two instead.\n"
+                                            "If this card would be put into a graveyard from anywhere, exile it instead.")) == 0
+    static = {"kind": "static", "text": "Blue spells you cast cost {1} less to cast."}
+    as_words = {"kind": "static", "text": PLUS_FOUR["text"]}
+    assert _incomplete(crystal, [static, as_words]) == 'its text has 1 replacement effect(s) ("If ... would ..., ... instead") and 0 are written as hooks of kind replacement'
+    assert _incomplete(crystal, [static, PLUS_FOUR]) is None and _incomplete(crystal, [static, {"kind": "replacement", "text": PLUS_FOUR["text"]}]) is None
+    # Written as data the table applies, the card needs nothing more of an audit; as words alone it is described, and still the auditor's to read.
+    assert _needs_nothing_written(crystal, {crystal.name: [PLUS_FOUR]}) and not _needs_nothing_written(crystal, {crystal.name: [{"kind": "replacement", "text": "..."}]})
+    # One hook for one effect: the same pattern and adjustment written twice in other words is one; another adjustment, or words alone, is another.
+    other_words = {**PLUS_FOUR, "text": "Opponents mill four more."}
+    assert _tidy([PLUS_FOUR, other_words, {**PLUS_FOUR, "adjust": {"times": 2}}, {"kind": "replacement", "text": "a"}, {"kind": "replacement", "text": "b"}]) == [
+        PLUS_FOUR, {**PLUS_FOUR, "adjust": {"times": 2}}, {"kind": "replacement", "text": "a"}, {"kind": "replacement", "text": "b"}]
+    # Described before a game, it is kept; and a permanent of that card has the hook, adjustment and all, from the moment it arrives.
+    library = HookLibrary(tmp_path / "hooks.json", database)
+
+    class Describes:
+        def describe(self, names):
+            return {"Rhystic Study": [{**PLUS_FOUR, "controller": None}]}, None
+    assert describe_cards(["Rhystic Study"], Describes(), library)["written"] == ["Rhystic Study"]
+    assert json.loads((tmp_path / "hooks.json").read_text())["Rhystic Study"] == [{k: v for k, v in PLUS_FOUR.items() if k != "controller"}]
+    pod = pod_by_hand(database, tmp_path / "game", tmp_path / "hooks.json")
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    from test_briefing import _place
+    _place(table, me, "battlefield", "Rhystic Study")
+    pod.audits.rehook()
+    entry, = table.game.ledger
+    assert (entry["kind"], entry["on"], entry["adjust"], entry["controller"]) == ("replacement", PLUS_FOUR["on"], {"plus": 4}, me)
+    assert "[the table applies it" in " ".join(table.events[-1]["public"])

@@ -175,7 +175,7 @@ def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> li
     certain: every creature that can attack is counted at its power, every untapped creature of the defender's is taken to
     block and stop the largest attacker it could, and nothing is said at all while an effect in play could bend combat."""
     game, lookup = table.game, table.card_lookup
-    if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold")):
+    if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold", "replacement")):
         return []
     mine = [(obj, k) for obj in _creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
             and mechanics.attack_problem(game, obj, lookup) is None and "infect" not in str((lookup(obj.name) if lookup else None) or obj.token or "").lower()]

@@ -57,7 +57,9 @@ def unchecked(text: str) -> str | None:
 
 def line(trigger: dict) -> str:
     """A waiting trigger as a player is shown it: its handle and text, whether a script may resolve it, and the condition
-    in its text that is the player's to check."""
+    in its text that is the player's to check, unless that is an exception the trigger's pattern already made."""
     check = unchecked(trigger["text"])
+    if check and trigger.get("excepted") and check.lower().startswith("except"):
+        check = None  # the pattern it was offered on carried that exception, so the table did check it
     return f"- [{trigger['handle']}] {trigger['text']} | {mark(trigger['text'])}" \
         + (f" | the table did not check \"{check}\": check it against what happened, and decline the trigger if it fails" if check else "")

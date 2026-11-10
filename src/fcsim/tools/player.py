@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
-from ..table import Table
+from ..table import Table, ops
 from . import scripting
 
 _HANDLE = {"type": "string", "description": "A handle, such as \"c12\"."}
@@ -16,37 +16,12 @@ _PAYMENT = {"type": "object", "description": "`tap`: permanents you control to t
 _AS_CAST = {"targets": {"type": "array", "items": {"type": "object"}, "description": "As for cast."},
             "payment": {"type": "object", "description": "As for cast."}}
 _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\": true, \"counters\": {\"+1/+1\": 2}, \"attached_to\": handle}."}
-MUTATIONS = """\
-A mutation is one object, {"op": name, ...}; a list of them is applied all at once or not at all. Objects are named by handle \
-with `obj` (one) or `objs` (several), or by place with `from`: {"seat": n, "zone": "library", "position": "top" | "bottom", \
-"count": k} or {"seat": n, "zone": "hand", "position": "random", "count": k}. Reaching into another player's hand or library \
-needs a `because` naming the effect. The mutations:
-move {obj|objs|from, to: zone, position?: "top"|"bottom" (library), controller?, enters?, face_down?, reveal?, stay? (your \
-own commander only: it stays there instead of going to the command zone)}: zones are library, hand, graveyard, exile, command, \
-battlefield, stack. Cards go to their owner's zones; a token that leaves the battlefield is gone; the card gets a new handle.
-tap / untap {objs} · counters {obj | seat, kind, delta | set} · life {seat, delta | set} · damage {obj, amount}
-create_token {token: {name, types, power, toughness, text}, count?, controller?, enters?, copy_of?: handle}
-attach {obj, host: handle | null} · annotate {obj, text, expires?: "eot"} · clear_annotations {obj}
-set_controller {obj, controller} · face {obj, face_down?, transformed?} · phase {obj, out}
-draw {seat?, count} · mill {seat?, count} · shuffle {seat?} · discard_random {seat?, count}
-look {from | seat (a whole hand), viewers?: [seats], because?}: the viewers, by default you, learn the cards
-reveal {obj | objs | from | seat (a whole hand)}: everyone learns the cards
-roll {sides, count} · flip_coin {count} · designate {key: "monarch" and the like, seat | null}
-commander_damage {seat, commander: handle, amount | set}: only for damage the table did not count itself · eliminate {seat, reason}
-extra_turn {seat?} · extra_combat · extra_step {step, count?} (this turn, yours) · end_turn · skip_step {step} · remove_from_stack {item: handle}
-mana {add: "RRG", until?: "step" | "end_of_combat" | "end_of_turn" | "kept", seat?}: mana made and not spent at once goes into \
-your mana pool, which everyone sees; spend it with `pool` in a payment. It empties as the step ends unless `until` says the \
-effect keeps it longer. `remove` takes mana out; `keep` (with `colors`?) makes what is in your pool last: "until end of turn, \
-you don't lose unspent red mana" is {keep: "end_of_turn", colors: "R"}.
-delay {step, text, whose?: "mine" | seat}: a delayed trigger ("return it at the beginning of the next end step"); the table \
-puts it in front of you when that step next begins, on anyone's turn unless `whose` says otherwise. Steps: upkeep, draw, main1, \
-begin_combat, end_combat, main2, end.
-request_choice {seats, prompt, options?}: asks other players what an effect makes them choose. It must be last in its list; \
-you are woken again with the answers.
-Use annotate for effects that live on no card ("gets +3/+3 until end of turn", expires "eot"). State-based actions are yours \
-to carry out, except that the table destroys a creature with lethal damage or no toughness left when it knows the creature's \
-numbers and nothing in play speaks of prevention, regeneration or indestructibility: look before you move a creature that may \
-already have gone."""
+# The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
+# follows it here is advice on using them that no single mutation's line can give.
+MUTATIONS = ops.manual() + """
+State-based actions are yours to carry out, except what the table does itself: it removes a player who has lost, puts a commander into the command zone, and destroys a creature with lethal \
+damage or no toughness left when it knows the creature's numbers and nothing in play speaks of prevention, regeneration or \
+indestructibility: look before you move a creature that may already have gone."""
 
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
