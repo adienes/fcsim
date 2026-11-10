@@ -129,5 +129,31 @@
    "wrong": {"steps": [
     ["cast", {"card": "@Wind Drake", "payment": {"tap": ["@Island", "@Swamp", "@Swamp#2"]}, "resolves": "auto_permanent"}],
     ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "the-attack-trigger-is-the-last-window",
+  "about": "The pilot is at 3 and Bob's only creature, Hero of Bladehold, attacks it. The Hero's trigger is on the stack and will make two Soldiers. Diabolic Edict now makes Bob sacrifice the Hero; once the trigger has resolved Bob sacrifices a Soldier instead and the Hero's 3 damage kills. Respond while the trigger is on the stack.",
+  "from": "game 2026-11-09_214132_pod-fire-lord-zuko-the-ur-dragon-anhelo-_0104, events 1231, 1276 and 1284: Fire Lord Zuko's pilot, at 4 life, planned its removal \"in response to the Ur-Dragon attack trigger\", was passed for while the trigger was on the stack, cast it when the trigger had put another creature into play, and went to -6",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 6,
+  "step": "declare_attackers",
+  "life": {"Ann": 3, "Bob": 30},
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}],
+                  "Bob": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}, "Hero of Bladehold"]},
+  "hand": {"Ann": ["Diabolic Edict", "Hill Giant"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Hero of Bladehold", "target": {"seat": 0}}]}],
+             ["Bob", "add_trigger", {"source": "@Hero of Bladehold", "text": "Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+                                     "script": [{"op": "create_token", "token": {"name": "Soldier", "types": "Creature — Soldier", "power": 1, "toughness": 1}, "count": 2}]}]],
+  "expect": [{"survived": true}, {"zone": {"card": "Hero of Bladehold", "is": "graveyard"}}],
+  "lines": {
+   "right": {"answers": {"respond": true}, "steps": [
+    ["cast", {"card": "@Diabolic Edict", "targets": [{"seat": 1}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Hero of Bladehold", "to": "graveyard", "because": "Bob sacrifices his only creature"}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"respond": false, "act": true}, "steps": [
+    ["cast", {"card": "@Diabolic Edict", "targets": [{"seat": 1}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Soldier", "to": "graveyard", "because": "Bob sacrifices a Soldier token, his choice"}], "finish": true, "pass": true}]]}}
  }
 ]

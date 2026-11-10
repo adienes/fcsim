@@ -176,6 +176,15 @@ def test_the_damage_of_an_attack_that_something_interrupted_is_one_call_from_whe
     assert table.game.seats[victim].life == 39 and table.game.turn.step == "main2" and table.game.turn.land_plays == 1
 
 
+def test_a_seat_that_stops_at_its_combat_damage_has_the_tables_damage_dealt_for_it(database, tmp_path):  # noqa: F811
+    """The default made for a seat that walked away there was a damage step with no damage in it: its attackers hit nobody."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, victim = pod.sitting.table, (me + 1) % 3
+    wake = play(pod, me, Scripted(lambda tool, _: [*interrupted(tool, at, me, victim), tool("pass_priority", until="main2")]))
+    assert wake["forced"] == "the driver chose `combat_damage` by default" and table.game.seats[victim].life == 39
+    assert [e["args"].get("as_proposed") for e in table.events if e["tool"] == "combat_damage"] == [True]
+
+
 def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_be_refused(database, tmp_path):  # noqa: F811
     pod, me, at, _ = main_phase(database, tmp_path)
     table, victim = pod.sitting.table, (me + 1) % 3
