@@ -99,6 +99,7 @@ _OPENING = {"type": "object", "additionalProperties": False, "required": ["keep"
 _REPLY = {"type": "object", "additionalProperties": False, "required": ["reply"],
           "properties": {"reply": {"type": "string", "description": "What you say back, in a sentence or two; empty to stay silent."}}}
 _REPLIES_PER_WAKE = 3
+TOKEN = "token:"  # how a token's entry in the hook library begins; no card's name does
 _TRIGGERS = {"type": "object", "additionalProperties": False, "required": ["triggers"], "properties": {"triggers": {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["pending", "action", "because"],
     "properties": {"pending": {"type": "string", "description": "The waiting trigger's handle, such as t12."},
@@ -277,7 +278,7 @@ class _Pod:
             source = self.table.game.objects.get(entry.get("source"))
             if source is not None:
                 self.hooked.add(source.id)
-                from_ledger.setdefault(source.name, []).append(_relative(entry, source.controller))
+                from_ledger.setdefault(_library_key(source), []).append(_relative(entry, source.controller))
         self.known_hooks = {name: _tidy([_own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known_hooks}.items()}
         if self.earlier is not None and self.table.game.mechanics < MECHANICS:
             self.table.upgrade()  # from here on the game is played under the table's current rules; the journal says so
@@ -285,9 +286,10 @@ class _Pod:
             # A resumed game may have been hooked from an older description of a card than the library now holds.
             for obj in [self.table.game.objects[i] for i in self.table.game.battlefield]:
                 mine = [_relative(e, obj.controller) for e in self.table.game.ledger if e.get("source") == obj.id]
-                if obj.name in self.known_hooks and mine and sorted(map(str, mine)) != sorted(map(str, self.known_hooks[obj.name])):
+                known = self.known_hooks.get(_library_key(obj))
+                if known and mine and sorted(map(str, mine)) != sorted(map(str, known)):
                     try:
-                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[obj.name], obj, self.database))
+                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(known, obj, self.database))
                     except ValueError:
                         pass
         self.cleared = -1  # how long the journal was when the turn so far was last audited because a player stood to lose
@@ -766,7 +768,7 @@ class _Pod:
         note = ("The table is about to remove " + "; ".join(f"{self.names[seat]} ({reason})" for seat, reason in losing) + " from the game as a state-based "
                 "action. Nothing brings a player back, so the turn so far is checked first: say whether what led to it was played correctly. Do not "
                 "report that they are still in the game; that is what happens next.") if losing else ""
-        prompt, end, turn = self.auditor.prompt(self.table, snapshot, note=note), len(self.table.events), self.table.game.turn.number
+        prompt, end, turn = self.auditor.prompt(self.table, snapshot, note=note, incomplete=self.incomplete()), len(self.table.events), self.table.game.turn.number
         if defer and self.can_defer():
             # Between turns, and nothing arrived this turn that the next may need described first: the next turn starts at
             # once, and the verdict is applied when it comes. An audit was a fifth of a game, every second of it waited for.
@@ -797,6 +799,17 @@ class _Pod:
             card = self.database.find(obj.name) if obj.token is None else None
             if obj.token is None and (card is None or not _needs_nothing_written(card, self.known_hooks)):
                 found.append(obj.name)
+        return found
+
+    def incomplete(self) -> dict[str, str]:
+        """The permanents whose hooks, as the library holds them, are fewer than the triggers in their card's text: by public
+        handle, with what is missing, for the auditor to write them again."""
+        game, found = self.table.game, {}
+        for obj in (game.objects[i] for i in game.battlefield):
+            card = _printed(obj, self.database) if not obj.face_down else None
+            lacks = _incomplete(card, self.known_hooks[obj.name]) if card is not None and obj.name in self.known_hooks else None
+            if lacks:
+                found[self.table.handles[None].of("c", obj.id)] = lacks
         return found
 
     def settle_audit(self, server: McpServer, *, wait: bool) -> bool:
@@ -843,10 +856,11 @@ class _Pod:
                 source = self.table.game.objects.get(self.table.handles[None].resolve("c", hook.get("handle")) or -1)
                 if source is None or not hook.get("script"):
                     continue
-                known = next((h for h in self.known_hooks.get(source.name, []) if _hook_key(h) == _hook_key(hook)), {})
+                name = _library_key(source)
+                known = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(hook)), {})
                 times = (known.get("script_seen", 0) if known.get("script") == hook["script"] else 0) + 1
-                counts[(source.name, _hook_key(hook))] = times
-                hook["scripted"] = _script_trusted(self.database.find(source.name), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
+                counts[(name, _hook_key(hook))] = times
+                hook["scripted"] = _script_trusted(_printed(source, self.database), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
             try:
                 self.table.apply_hooks(verdict["hooks"])
             except ValueError as error:
@@ -857,13 +871,22 @@ class _Pod:
                 source = self.table.game.objects.get(entry.get("source"))
                 if source is not None and source.id in described:
                     self.hooked.add(source.id)
+                    name = _library_key(source)
                     learned = _own_trigger(source.name, _relative(entry, source.controller))
                     learned.pop("scripted", None)
                     if learned.get("script"):
-                        before = next((h for h in self.known_hooks.get(source.name, []) if _hook_key(h) == _hook_key(learned)), {})
-                        learned |= {"script_seen": counts.get((source.name, _hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
-                    if learned not in fresh.setdefault(source.name, []):
-                        fresh[source.name].append(learned)
+                        before = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(learned)), {})
+                        learned |= {"script_seen": counts.get((name, _hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
+                    if learned not in fresh.setdefault(name, []):
+                        fresh[name].append(learned)
+            for name in list(fresh):  # kept for other copies, in other games: a description that names a player of this one is not
+                source = next(o for o in self.table.game.objects.values() if o.id in described and _library_key(o) == name)
+                card = _printed(source, self.database)
+                own = f"{source.name}\n{card.text if card else (source.token or {}).get('text', '')}"
+                named = [who for hook in fresh[name] if (who := _names_a_player(hook, self.names, own))]
+                if named:
+                    del fresh[name]
+                    record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
             self.known_hooks.update(fresh)
             self.remember(fresh)
         for finding in verdict.get("findings", []):
@@ -878,7 +901,7 @@ class _Pod:
                     for hook in self.known_hooks[blamed]:
                         hook["script_revoked"] = True
                     self.echo(f"         the script for {blamed} is revoked: {finding['summary'][:120]}")
-                    for obj in [o for o in self.table.game.objects.values() if o.zone == "battlefield" and o.name == blamed]:
+                    for obj in [o for o in self.table.game.objects.values() if o.zone == "battlefield" and _library_key(o) == blamed]:
                         self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[blamed], obj, self.database))
                     self.remember({blamed: self.known_hooks[blamed]})
         self.table.apply_computed(verdict.get("computed") or [])
@@ -923,7 +946,7 @@ class _Pod:
             self.report["ending"] = "stands: everything up to the last loss had been audited before it was applied"
             return
         self.echo(f"         auditing the {len(unit)} events that ended the game ...")
-        verdict, reply = self.auditor.audit(self.table, snapshot)
+        verdict, reply = self.auditor.audit(self.table, snapshot, incomplete=self.incomplete())
         record = {"turn": self.table.game.turn.number, "events": [snapshot[2], len(self.table.events)], **verdict, "seconds": round(reply.seconds, 1),
                   "final": True}
         self.report["audits"].append(record)
@@ -972,9 +995,9 @@ class _Pod:
         game = self.table.game
         for obj in [game.objects[i] for i in game.battlefield if i not in self.hooked]:
             self.hooked.add(obj.id)
-            if obj.face_down or obj.name not in self.known_hooks:
-                continue
-            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in _absolute(self.known_hooks[obj.name], obj, self.database)]
+            if obj.face_down or _library_key(obj) not in self.known_hooks:
+                continue  # a token reads only what was written for a token made exactly as it was, never a card's entry or another token's
+            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in _absolute(self.known_hooks[_library_key(obj)], obj, self.database)]
             try:
                 self.table.apply_hooks(hooks)
             except ValueError:
@@ -1262,8 +1285,10 @@ def _needs_nothing_written(card, known_hooks: dict) -> bool:
     if any(h.get("script") and h.get("script_seen", 0) < 2 and not h.get("script_revoked") for h in known_hooks.get(card.name, [])):
         return False  # its script is waiting for a second opinion, which only an audit can give
     if card.name in known_hooks:
+        # Every trigger must be one the table can offer by itself, and there must be as many as the card's text has: Aang, the
+        # Last Airbender was "known" by its Lesson trigger alone, so its casts went unaudited and its enters trigger was never found.
         return all(h.get("kind") in ("step_trigger", "hold") or (h.get("kind") == "event_trigger" and (h.get("on") or {}).get("event"))
-                   for h in known_hooks[card.name])
+                   for h in known_hooks[card.name]) and _incomplete(card, known_hooks[card.name]) is None
     keywords = {k.lower() for k in card.keywords}
     for line in (re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()):
         if not line or re.fullmatch(r"\{T\}: Add [^.]*\.", line):
@@ -1271,6 +1296,44 @@ def _needs_nothing_written(card, known_hooks: dict) -> bool:
         if not all(part.strip().lower() in keywords for part in re.split(r"[,;]", line)):
             return False
     return True
+
+
+# Keyword abilities that are triggered abilities of the permanent that has them: each is an ability a hook must stand for.
+TRIGGER_KEYWORDS = frozenset("""prowess exalted annihilator evolve extort mentor training melee myriad flanking bushido rampage afflict
+    afterlife renown ingest dethrone undying persist exploit fabricate decayed firebending echo vanishing fading modular enlist poisonous
+    ward soulshift mobilize backup""".split()) | {"battle cry", "cumulative upkeep", "living weapon"}
+_TRIGGER_LINE = re.compile(r"(?:[A-Z][\w' ,-]* — )?(?:When|Whenever|At the beginning of)\b")
+# Triggers that are no permanent's hook: from the stack, a hand or a graveyard; and triggered mana abilities, which use no stack.
+_NOT_A_HOOK = re.compile(r"\bthis card\b|\byou cast this spell\b|\byou cycle\b|\btaps? an? [\w ]+ for (?:mana|\{)", re.I)
+
+
+def trigger_abilities(card) -> int:
+    """How many triggered abilities a card's text gives the permanent, counted without reading what they do: its ability
+    lines that begin "When", "Whenever" or "At the beginning of" (after an ability word, reminder text removed), and its
+    keywords that are triggers. Of a card with several faces, the front."""
+    count = 0
+    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in card.front.oracle_text.splitlines()):
+        if _TRIGGER_LINE.match(line):
+            count += 0 if _NOT_A_HOOK.search(line.split(",")[0]) else 1
+        elif ":" not in line:  # a line of keywords; an activated ability that grants one is no trigger of this permanent
+            words = [re.match(r"\s*([a-z]+(?: [a-z]+)?)", part.lower()) for part in re.split(r"[,;]", line)]
+            count += sum(1 for m in words if m and (m[1] in TRIGGER_KEYWORDS or m[1].split()[0] in TRIGGER_KEYWORDS))
+    return count
+
+
+def _incomplete(card, hooks: list[dict]) -> str | None:
+    """What a card's hooks lack, or None: fewer triggers written than its text has."""
+    printed, written = trigger_abilities(card), sum(1 for h in hooks if h.get("kind") in ("event_trigger", "step_trigger"))
+    return f"its text has {printed} triggered abilities and {written} are written" if written < printed else None
+
+
+def _names_a_player(hook: dict, names: list[str], own: str) -> str | None:
+    """The player a hook's text names, where it should speak as the card does: by a seat's number or by a seat's name that is
+    no word of the card itself. Such a hook reads wrongly on every other copy of the card ("Wilhelt draws a card")."""
+    text = str(hook.get("text", ""))
+    if found := re.search(r"\bseat \d+\b", text, re.I):
+        return found[0]
+    return next((name for name in names if re.search(rf"\b{re.escape(name)}\b", text) and not re.search(rf"\b{re.escape(name)}\b", own)), None)
 
 
 _CHOICES = re.compile(r"\b(may|targets?|chooses?|up to|unless|if|random|any number|instead|x|that many|for each|equal to|where|or|each time|twice)\b", re.I)
@@ -1299,9 +1362,24 @@ def _absolute(hooks: list[dict], obj, database: CardDatabase) -> list[dict]:
     for hook in hooks:
         made = {k: (obj.controller if v == "its controller" else v) for k, v in hook.items() if k not in ("script_seen", "script_revoked", "scripted")}
         if hook.get("script"):
-            made["scripted"] = _script_trusted(database.find(obj.name), hook)
+            made["scripted"] = _script_trusted(_printed(obj, database), hook)
         ready.append(made)
     return ready
+
+
+def _library_key(obj) -> str:
+    """The name a permanent's hooks are kept under. A card's is its name. A token's is everything it was made with, so
+    that what an auditor wrote for one Zombie token with decayed is never read by a plain 2/2 Zombie, or by a card that
+    shares the name: three such entries in the library gave every later Soldier firebending."""
+    if obj.token is None:
+        return obj.name
+    made = {k: obj.token.get(k) for k in ("name", "types", "power", "toughness", "text", "copy") if obj.token.get(k) not in (None, "", False)}
+    return TOKEN + " ".join(json.dumps(made, sort_keys=True, ensure_ascii=False).lower().split())
+
+
+def _printed(obj, database: CardDatabase):
+    """The card a permanent is, for what is printed on it; None for a token, whatever card shares its name."""
+    return database.find(obj.name) if getattr(obj, "token", None) is None else None
 
 
 def _hook_key(hook: dict) -> tuple | None:

@@ -138,7 +138,9 @@ and filters written beside it apply to every alternative. What you write for a p
 its hooks together; a permanent marked "(hooks written)" needs none from you unless what it has is \
 wrong. One marked "(a trigger of this was missed: write its hooks again)" has a trigger written as text \
 alone, which the table therefore never offered its controller: write all its hooks again, with an `on` \
-for every trigger a pattern fits. Write a hook's `text` in the card's own words ("At the beginning of your end step, you may ..."), never with a \
+for every trigger a pattern fits. One marked "(its hooks are incomplete ...)" has fewer triggers written than \
+its text has, by the table's count of its ability lines: write all its hooks again, each triggered ability as \
+a hook of its own, "when this enters" included. Write a hook's `text` in the card's own words ("At the beginning of your end step, you may ..."), never with a \
 seat number or a player's name: it is kept and used again for other copies of the card, in other \
 games. Write no hook for a permanent that needs none.
 
@@ -275,9 +277,11 @@ def _object_line(obj: dict, names: dict[str, str], combat: dict[str, str], datab
     return "; ".join(parts)
 
 
-def describe(view: dict, database: CardDatabase | None = None) -> str:
+def describe(view: dict, database: CardDatabase | None = None, incomplete: dict[str, str] | None = None) -> str:
     """A public view as text: shorter than the JSON and easier to read a board from. With a card
-    database, each permanent shows its printed type line and power and toughness."""
+    database, each permanent shows its printed type line and power and toughness. `incomplete` names, by handle,
+    the permanents whose hooks are known to be fewer than their card's triggers, and says what is missing."""
+    incomplete = incomplete or {}
     seats = {seat["seat"]: seat for seat in view["seats"]}
     who = lambda index: f"{seats[index]['name']} (seat {index})"  # noqa: E731
     names = {obj["handle"]: obj.get("name", "a face-down permanent") for obj in view["battlefield"]}
@@ -324,9 +328,11 @@ def describe(view: dict, database: CardDatabase | None = None) -> str:
         # Nor is one whose trigger, written as text alone, the table has failed to offer: The Wise Mothman's mill trigger was
         # missed four times in one game, each a finding and a late trigger, while the mark kept anyone from giving it a pattern.
         missed = {e.get("source") for e in view["ledger"] if e.get("missed")}
-        described = {e.get("source") for e in view["ledger"] if e.get("kind") != "delayed"} - unsure - missed
+        described = {e.get("source") for e in view["ledger"] if e.get("kind") != "delayed"} - unsure - missed - set(incomplete)
         lines += [f"    - {_object_line(obj, names, combat, database)}" + (" (hooks written)" if obj["handle"] in described else "")
-                  + (" (a trigger of this was missed: write its hooks again)" if obj["handle"] in missed else "") for obj in mine]
+                  + (" (a trigger of this was missed: write its hooks again)" if obj["handle"] in missed else "")
+                  + (f" (its hooks are incomplete, {incomplete[obj['handle']]}: write its hooks again)" if obj["handle"] in incomplete else "")
+                  for obj in mine]
     effects = [e for e in view["ledger"] if e.get("kind") == "static"]
     if effects:
         lines = ["CONTINUOUS EFFECTS IN PLAY (they change what is printed on other cards)",
@@ -364,7 +370,7 @@ def card_reference(names: list[str], database: CardDatabase, *, rulings_per_card
 
 
 def materials(table: Table, before: str, since_event: int, database: CardDatabase, before_names: list[str],
-              until_event: int | None = None) -> str:
+              until_event: int | None = None, *, incomplete: dict[str, str] | None = None) -> str:
     """The prompt for one audit: the table before, what was done, the table after, the cards."""
     after_view = table.view(None)
     rulings = [f"- (turn {r['turn']}) {r['text']}" for r in table.game.rulings]
@@ -372,7 +378,7 @@ def materials(table: Table, before: str, since_event: int, database: CardDatabas
         *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
         "THE TABLE BEFORE\n" + before,
         "WHAT WAS DONE\n" + "\n".join(record(table, since_event, until_event)),
-        "THE TABLE NOW\n" + describe(after_view, database),
+        "THE TABLE NOW\n" + describe(after_view, database, incomplete),
         "CARDS\n" + card_reference(before_names + _names(after_view), database),
         "Audit the record. Judge only the events listed under WHAT WAS DONE."])
 
@@ -412,16 +418,19 @@ class Auditor:
         view = table.view(None)
         return describe(view, self.database), _names(view), len(table.events)
 
-    def audit(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "") -> tuple[dict, Reply]:
-        """`note` says what the driver is about to do once the audit is over, so that it is not reported as left undone."""
-        return self.ask(self.prompt(table, snapshot, until_event, note=note))
+    def audit(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "",
+              incomplete: dict[str, str] | None = None) -> tuple[dict, Reply]:
+        """`note` says what the driver is about to do once the audit is over, so that it is not reported as left undone.
+        `incomplete` is `describe`'s: the permanents whose hooks are to be written again, by handle."""
+        return self.ask(self.prompt(table, snapshot, until_event, note=note, incomplete=incomplete))
 
-    def prompt(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "") -> str:
+    def prompt(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "",
+               incomplete: dict[str, str] | None = None) -> str:
         """Everything the audit reads, as the table stands now. Built on the caller's thread: the card database is not for
         several threads at once, and the table goes on changing while a deferred audit is asked."""
         before, names, since = snapshot
         return ((f"ABOUT THIS GAME\n{self.context}\n\n" if self.context else "") + (f"WHY YOU ARE ASKED NOW\n{note}\n\n" if note else "")
-                + materials(table, before, since, self.database, names, until_event))
+                + materials(table, before, since, self.database, names, until_event, incomplete=incomplete))
 
     def ask(self, prompt: str) -> tuple[dict, Reply]:
         """The audit's model call, on any thread."""
