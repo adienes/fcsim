@@ -16,6 +16,7 @@ from ..audit.auditor import card_reference
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
 from ..tools import scripting
+from ..tools.player import acts_while_asked
 from . import memory
 
 SYSTEM = """\
@@ -263,6 +264,37 @@ def correction(detail: dict) -> str:
             "`contest` with your reason, quoting the card or the rule, and an independent judge will rule. The auditor does "
             "raise false alarms, and a wrong correction damages the game as much as a missed one.\n"
             + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
+
+
+def asked(table: Table, names: list[str], seat: int) -> str:
+    """What a seat is told when another player's effect asks it to choose: that its own part of the effect is its own to
+    carry out as it answers, where the table takes a change from a seat it is asking (`acts_while_asked`). In one game
+    two players answered nine choices each in words, the player who had asked could not name a card in another's hand,
+    and a discard was found by the auditor a turn later."""
+    question = next((q for q in table.view(seat)["questions"] if q["waiting"][:1] == [seat]), None)
+    if question is None or not acts_while_asked(table, seat):
+        return WHY["request"] + " Say in your answer exactly what you choose, naming the cards it concerns: the player who asked carries it out."
+    return (f"{WHY['request']} Whatever your choice has you do with what is yours, you carry out yourself, now: give those changes as `mutations` "
+            f"with your answer. The table makes them as you answer, and {names[question['from']]} is told they are made. A permanent sacrificed "
+            "or a card discarded is {\"op\": \"move\", \"obj\": its handle, \"to\": \"graveyard\"}; life paid or lost is {\"op\": \"life\", \"seat\": "
+            f"{seat}, \"delta\": -3}}; a card shown is {{\"op\": \"reveal\", \"obj\": its handle}}. What the effect does to anybody else is not yours to do.")
+
+
+def answered(table: Table, names: list[str], requests: set[int]) -> str:
+    """What a seat is told when the players it asked have answered and it goes on resolving: what each said and what each
+    did itself as it answered, read from the journal, so that nothing is done twice and nothing is taken to be done."""
+    lines = []
+    for index, event in enumerate(table.events):
+        if event["tool"] != "answer" or event["args"].get("request") not in requests:
+            continue
+        own, before = [], index - 1
+        while before >= 0 and table.events[before]["seat"] == event["seat"] and table.events[before]["tool"] != "answer":
+            own = (table.events[before]["public"][1:] if table.events[before]["tool"] == "act" else []) + own
+            before -= 1
+        lines.append(f"- {names[event['seat']]} answered {json.dumps(event['args'].get('answer'), ensure_ascii=False)}"
+                     + (", and made its own changes: " + " ".join(own) if own else ", and changed nothing at the table: whatever that has it do is still to be done."))
+    return ("The players you asked have answered. What a player did itself is done: do not make it again. Carry out what is left of the effect, "
+            "then finish the resolution.\n" + "\n".join(lines)) if lines else ""
 
 
 def arrival(names: list[str]) -> str:

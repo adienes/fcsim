@@ -152,6 +152,8 @@ class Scheduler:
                 continue
             if kind == "triggers" and seat != me and self.ask_about_triggers and self.questions.waiting_triggers(seat):
                 continue
+            if kind == "request" and self.questions.request(seat):
+                continue  # answered, and its own part of the effect carried out, with one question: the next seat asked, or the asker, is next
             if kind == "declare_blockers" and self.refresh_before_blocks and self.audits.numbers_stale():
                 if me is not None:
                     return "wake"  # the attacker's wake is over either way: somebody has to choose blocks

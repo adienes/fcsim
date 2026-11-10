@@ -31,6 +31,7 @@ class Sessions:
     def __init__(self, sitting: Sitting, scheduler: Scheduler, questions: Questions) -> None:
         self.sitting, self.scheduler, self.questions = sitting, scheduler, questions
         self.current: dict = {}  # the wake that is open: its tools, its token, its seat, what its session has been shown
+        self.heard: set[int] = set()  # the questions whose answers the seat that asked has been told
         self.server: McpServer | None = None
 
     @contextlib.contextmanager
@@ -161,13 +162,21 @@ class Sessions:
             return result
         control = self.sitting.table.game.control
         why = control.detail.get("action", control.kind)
+        heard = self.heard_back(me) if why == "resolution" else ""
+        lead = "The table is waiting for you: " if planned else "The table is waiting for you again: " if heard else "Nobody else acted and the table is waiting for you again: "
         result = {**result, "pen": {"kind": why, "seats": control.seats},
-                  "carry_on": ("The table is waiting for you: " if planned else "Nobody else acted and the table is waiting for you again: ")
-                              + f"{WHY.get(why, why)}{arithmetic(self.sitting.table, me)} Here is the table as it now stands.", "news": self.sitting.news(me),
+                  "carry_on": f"{lead}{WHY.get(why, why)}{' ' + heard if heard else ''}{arithmetic(self.sitting.table, me)} Here is the table as it now stands.",
+                  "news": self.sitting.news(me),
                   "table": self.sitting.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
         self.current["shown"] |= self.sitting.shown(me)
         self.sitting.seen[me] = len(self.sitting.table.events)
         return result
+
+    def heard_back(self, me: int) -> str:
+        """What the players this seat asked have answered and done, said once, as it goes on resolving (`briefing.answered`)."""
+        new = {r["id"] for r in self.sitting.table.game.requests if r["from"] == me and r["status"] == "answered"} - self.heard
+        self.heard |= new
+        return brief.answered(self.sitting.table, self.sitting.names, new) if new else ""
 
     def plan(self, request_id: str, arguments: dict) -> dict:
         """A list of calls made one after another for the seat whose wake this is (see `tools.plan`)."""
@@ -196,6 +205,10 @@ class Sessions:
             extra = correction(game.control.detail)
         if kind == "priority" and not extra and self.scheduler.arrived.get(seat):
             extra = brief.arrival(self.scheduler.arrived.pop(seat))
+        if kind == "request" and not extra:
+            extra = brief.asked(table, at.names, seat)
+        if kind == "resolution" and not extra and (heard := self.heard_back(seat)):
+            extra = f"{WHY[kind]} {heard}"
         prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
         at.echo(f"turn {game.turn.number} {game.turn.step}: {at.names[seat]} ({kind}) ...")
         started = len(table.events)

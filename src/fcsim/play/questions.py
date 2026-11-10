@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..audit import fixes
 from ..tools import scripting
+from ..tools.player import own_part_and_answer
 from . import briefing as brief
 from .sitting import Sitting
 
@@ -37,6 +38,11 @@ _FIX = {"type": "object", "additionalProperties": False, "required": ["accept", 
         "properties": {"accept": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
 _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", "why"],
            "properties": {"act": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
+_REQUEST = {"type": "object", "additionalProperties": False, "required": ["answer", "why"],
+            "properties": {"answer": {"type": "string", "description": "What you choose: one of the options, where options are given."},
+                           "mutations": {"type": "array", "items": {"type": "object"}, "description": "Your own part of what you chose, where you are told the table takes it."},
+                           "wake": {"type": "boolean", "description": "true, with an empty answer, if you need your tools to decide or to carry it out."},
+                           "why": {"type": "string", "description": "One short sentence."}}}
 
 
 class Questions:
@@ -44,6 +50,7 @@ class Questions:
         self.sitting = sitting
         self.waived: list[set] = [set() for _ in range(sitting.count)]  # per seat, the stack items it has said it will let resolve
         self.overridden: set[int] = set()  # seats about to be asked despite their standing policy, in somebody's big turn
+        self.put: set[tuple[int, str]] = set()  # (seat, its handle for the question): another player's questions put to a seat without tools
         self.sessions = None  # set by the driver: a seat whose opening hand the table refused is given a session
 
 
@@ -227,6 +234,36 @@ class Questions:
             if "error" in result:
                 return False
         self.sitting.seen[seat] = len(self.sitting.table.events)
+        return True
+
+    def request(self, seat: int) -> bool:
+        """The table is waiting for this seat's answer to a question another player's effect asks it, and the seat has no
+        session open. One question, no tools: what it chooses, and with it what the choice has it do with what is its own,
+        which the table makes as that seat's own calls before the answer (`own_part_and_answer`). Two such answers were
+        two sessions of half a minute, each a single `answer` call. Returns False when a wake is needed after all: the
+        seat asks for its tools, or the table refuses what it said."""
+        table = self.sitting.table
+        question = next((q for q in table.view(seat)["questions"] if q["waiting"][:1] == [seat]), None)
+        if question is None or (seat, question["handle"]) in self.put:
+            return False  # nothing to ask; or asked once already, and it wanted its tools
+        self.put.add((seat, question["handle"]))
+        asked = (f"{self.sitting.when()} {brief.asked(table, self.sitting.names, seat)} Answer wake=true, with an empty answer, if you need "
+                 "your tools to decide or to carry it out.")
+        (_, reply), = self.ask_all({seat: f"{asked}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"}, _REQUEST)
+        data = reply.data or {}
+        said = not data.get("wake") and data.get("answer") not in (None, "")
+        result = own_part_and_answer(lambda _, tool, args: table.act(seat, tool, args), table, seat,
+                                     {"request": question["handle"], "answer": data["answer"], **({"mutations": data["mutations"]} if data.get("mutations") else {})}) if said else {}
+        record = {"turn": table.game.turn.number, "seat": seat, "respond": False, "about": f"a question from {self.sitting.names[question['from']]}",
+                  "stack": len(table.game.stack), "why": str(data.get("why", ""))[:300], "seconds": round(reply.seconds, 1), "answer": data.get("answer"),
+                  **({"refused": result["error"].get("code")} if "error" in result else {}), **({"wake": True} if not said else {})}
+        self.sitting.report["triage"].append(record)
+        self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **record, **({"mutations": data["mutations"]} if data.get("mutations") else {})})
+        self.sitting.echo(f"turn {table.game.turn.number} {table.game.turn.step}: {self.sitting.names[seat]} answers {self.sitting.names[question['from']]}: "
+                          + ("asks for its tools" if not said else f"refused ({record['refused']})" if "error" in result else str(data["answer"])[:120]))
+        if not said or "error" in result:
+            return False
+        self.sitting.seen[seat] = len(table.events)
         return True
 
     def window(self, seats: list[int], situation: str) -> set[int]:
