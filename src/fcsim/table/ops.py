@@ -159,7 +159,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 # table could see keeping it; its player says so, and what is in the pool lasts at least that long.
                 colors = set(str(op.get("colors") or "WUBRGC"))
                 for floating in player.pool:
-                    if floating[0] in colors and mana.LIFETIMES.index(floating[1]) < mana.LIFETIMES.index(keep):
+                    if floating[0] in colors and mana.outlasts(keep, floating[1]):
                         floating[1] = keep
             player.pool += [[color, until] for color in added]
             holds = "".join(f"{{{m[0]}}}" for m in player.pool) or "nothing"

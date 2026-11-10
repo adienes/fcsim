@@ -19,24 +19,20 @@ _SYMBOL = re.compile(r"\{([^}]+)\}")
 
 
 def parse_cost(cost: str, x: int = 0) -> tuple[int, list[set[str]]] | None:
-    """(generic mana, one set of acceptable colors per colored symbol), or None for a cost the
-    table does not understand. Hybrid accepts either half; Phyrexian mana may be life, so it asks nothing."""
+    """(generic mana, one set of ways to pay per other symbol), or None for a cost the table does not
+    understand. A way to pay is a kind of mana ("W", "C"), or a number: that much generic mana instead, as
+    in {2/W}. Hybrid accepts any of its parts; Phyrexian mana may be life, so it asks nothing. Snow mana is
+    one mana from a snow source, and the table is not told which sources are snow: it asks for one mana of
+    any kind, since a payment wrongly let by is the auditor's to find and one wrongly refused cannot be made."""
     generic, colored = 0, []
     for symbol in _SYMBOL.findall(cost or ""):
         parts = symbol.upper().split("/")
-        if symbol.isdigit():
-            generic += int(symbol)
-        elif symbol.upper() == "X":
-            generic += x
-        elif "P" in parts:
+        if "P" in parts:
             continue
-        elif symbol.upper() in ("C", "S"):
-            colored.append({symbol.upper()})
-        elif all(part in COLORS or part.isdigit() for part in parts):
-            wanted = {part for part in parts if part in COLORS}
-            if any(part.isdigit() for part in parts):  # {2/W}: two generic or one white
-                generic += 0 if wanted else int(parts[0])
-            colored.append(wanted)
+        if parts in (["X"], ["S"]) or (len(parts) == 1 and parts[0].isdigit()):
+            generic += x if parts == ["X"] else 1 if parts == ["S"] else int(parts[0])
+        elif all(part in (*COLORS, "C") or part.isdigit() for part in parts):
+            colored.append(set(parts))
         else:
             return None
     return generic, colored
@@ -44,6 +40,11 @@ def parse_cost(cost: str, x: int = 0) -> tuple[int, list[set[str]]] | None:
 
 LIFETIMES = ("step", "end_of_combat", "end_of_turn", "kept")
 _SOONEST = ("step", "end_of_combat", "end_of_turn", "held", "kept")  # "held" is the table's own: see `empty_pools`
+
+
+def outlasts(lifetime: str, other: str) -> bool:
+    """Whether mana kept for `lifetime` stays longer than mana kept for `other`, the table's own "held" included."""
+    return _SOONEST.index(lifetime) > _SOONEST.index(other)
 
 
 def parse_mana(text) -> list[str] | None:
@@ -132,14 +133,14 @@ def pays(cost: tuple[int, list[set[str]]], sources: list[dict]) -> bool:
     generic, colored = cost
     pool = [set(s["colors"]) for s in sources for _ in range(s["amount"])]
     if len(pool) < generic + len(colored):
-        return False
+        return False  # every symbol takes at least one mana, however it is paid
 
-    def place(index: int, free: list[set[str]]) -> bool:
+    def place(index: int, free: list[set[str]], owed: int) -> bool:
         if index == len(colored):
-            return len(free) >= generic
-        return any(place(index + 1, free[:i] + free[i + 1:]) for i, colors in enumerate(free)
-                   if colors & colored[index] or ("C" in colored[index] and "C" in colors))
-    return place(0, sorted(pool, key=len))
+            return len(free) >= owed
+        return any(place(index + 1, free[:i] + free[i + 1:], owed) for i, colors in enumerate(free) if colors & colored[index]) \
+            or any(place(index + 1, free, owed + int(way)) for way in colored[index] if way.isdigit())
+    return place(0, sorted(pool, key=len), generic)
 
 
 def plan(cost: tuple[int, list[set[str]]], sources: list[dict]) -> list[dict] | None:
@@ -157,10 +158,14 @@ def plan(cost: tuple[int, list[set[str]]], sources: list[dict]) -> list[dict] | 
                 used, owed = [*used, source], owed - source["amount"]
             return used if owed <= 0 else None
         for i, source in enumerate(free):
-            if source["colors"] & colored[index] or ("C" in colored[index] and "C" in source["colors"]):
+            if source["colors"] & colored[index]:
                 found = place(index + 1, free[:i] + free[i + 1:], [*used, source], spare + source["amount"] - 1)
                 if found is not None:
                     return found
+        for way in sorted(w for w in colored[index] if w.isdigit()):  # {2/W} with no white to be had: two of anything
+            found = place(index + 1, free, used, spare - int(way))
+            if found is not None:
+                return found
         return None
     return place(0, order, [], 0)
 

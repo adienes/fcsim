@@ -206,6 +206,28 @@ def test_arguments_of_the_wrong_shape_are_refused_in_words_and_never_raise():
                     table.act(table.game.control.seats[0], "act", {"because": "x", "mutations": [{"op": op, key: value}]})
 
 
+def test_keeping_mana_copes_with_mana_the_table_is_already_holding():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    runner.step(0, "act", {"because": "a ritual", "mutations": [{"op": "mana", "add": "RR"}]})
+    table.game.seats[0].pool[0][1] = "held"       # as the table marks mana it left alone for a permanent that speaks of unspent mana
+    kept = runner.step(0, "act", {"because": "a spell keeps it", "mutations": [{"op": "mana", "keep": "end_of_turn"}]})
+    assert "keeps the mana in their pool" in kept["log"][1] and sorted(m[1] for m in table.game.seats[0].pool) == ["end_of_turn", "held"]
+
+
+@pytest.mark.parametrize("cost, sources, payable", [
+    ("{2/W}", ["W"], True), ("{2/W}", ["U", "U"], True), ("{2/W}", ["U"], False), ("{2/W}{2/W}", ["W", "U", "B"], True),
+    ("{2/W}{2/W}", ["U", "B", "R"], False), ("{1}{2/W}", ["U", "U", "U"], True),
+    ("{S}", ["U"], True), ("{S}{S}", ["U"], False), ("{G/W}", ["W"], True), ("{G/W}", ["U"], False),
+    ("{W/P}", [], True), ("{G/W/P}", [], True), ("{C/W}", ["C"], True), ("{C/W}", ["W"], True), ("{C/W}", ["U"], False),
+    ("{C}", ["C"], True), ("{C}", ["W"], False), ("{1}{U}", ["U", "C"], True), ("{U}{U}", ["U", "WUBRG"], True)])
+def test_hybrid_snow_and_colorless_costs_are_understood(cost, sources, payable):
+    made = [{"colors": set(colors), "amount": 1, "id": index} for index, colors in enumerate(sources)]
+    assert mana.pays(mana.parse_cost(cost), made) is payable
+    assert (mana.plan(mana.parse_cost(cost), made) is not None) is payable
+    assert mana.parse_cost("{HW}") is None and mana.parse_cost("{X}{2}{U}", x=3) == (5, [{"U"}])
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])
