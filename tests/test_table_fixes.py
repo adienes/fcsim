@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_table import combat_table, hand, pass_until, seats, spell_in_hand, started, to_damage
 
 from fcsim.table import ScriptedRunner, Table, mana, mechanics
 from fcsim.table.model import MECHANICS
+from test_table import combat_table, hand, pass_until, seats, spell_in_hand, started, to_damage
 
 
 def replays(table: Table) -> bool:
@@ -222,9 +222,9 @@ def test_keeping_mana_copes_with_mana_the_table_is_already_holding():
     ("{W/P}", [], True), ("{G/W/P}", [], True), ("{C/W}", ["C"], True), ("{C/W}", ["W"], True), ("{C/W}", ["U"], False),
     ("{C}", ["C"], True), ("{C}", ["W"], False), ("{1}{U}", ["U", "C"], True), ("{U}{U}", ["U", "WUBRG"], True)])
 def test_hybrid_snow_and_colorless_costs_are_understood(cost, sources, payable):
-    made = [{"colors": set(colors), "amount": 1, "id": index} for index, colors in enumerate(sources)]
+    made = [mana.Use.plain(index + 1, colors) for index, colors in enumerate(sources)]
     assert mana.pays(mana.parse_cost(cost), made) is payable
-    assert (mana.plan(mana.parse_cost(cost), made) is not None) is payable
+    assert (mana.plan([mana.parse_cost(cost)], made) is not None) is payable
     assert mana.parse_cost("{HW}") is None and mana.parse_cost("{X}{2}{U}", x=3) == (5, [{"U"}])
 
 

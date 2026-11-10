@@ -63,3 +63,11 @@ table_applies_losses = _since(11, "table_applies_losses", "A player who has lost
 cards_conserved = _since(11, "cards_conserved", "Nothing the table accepts leaves a card in no zone; a leaving player's spell that is another's card is exiled")
 patterns_know_when = _since(12, "patterns_know_when", "A trigger's pattern can say when: the step, whether the turn is its player's own, which card of the "
                                                       "step a draw is, and an exception (`except`) for what fits a narrower pattern")
+sources_pay = _since(13, "sources_pay", "A mana ability's own costs are paid by the table as its permanent is used in a payment: a Treasure is "
+                                        "sacrificed, life is paid, a Talisman tapped for a color deals its damage")
+poison_dealt = _since(13, "poison_dealt", "Combat damage from a creature with infect is dealt as poison counters and -1/-1 counters, and toxic gives "
+                                          "its poison counters with the damage (rules 702.90 and 702.164)")
+every_object_named = _since(13, "every_object_named", "A mutation that names several objects changes every one of them, where counters, notes and six more "
+                                                      "changed the first and said nothing of the rest")
+delayed_knows_its_card = _since(13, "delayed_knows_its_card", "A delayed trigger remembers the card it was made about, which a script written for it calls \"self\"")
+scripts_return_the_dead = _since(13, "scripts_return_the_dead", "A script that returns a card to the battlefield finds it in a graveyard as well as in exile")

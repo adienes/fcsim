@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pickle
 import random
 from dataclasses import asdict, dataclass, field
 from typing import TypedDict
@@ -34,7 +35,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 12
+MECHANICS = 13
 
 
 class TableError(ValueError):
@@ -46,6 +47,14 @@ class TableError(ValueError):
 
     def to_dict(self) -> dict:
         return {"error": {"code": self.code, "message": str(self)}}
+
+
+def refuse(replaying: bool, code: str, message: str) -> None:
+    """Refuse a call for something the table has learned to ask about since its first journals were written. A live
+    call is stopped; a journal holds calls that were accepted once, so in a replay the same call is let by. This is
+    the one place that difference is made: a check that must not stop an old journal raises through here."""
+    if not replaying:
+        raise TableError(code, message)
 
 
 class Dice:
@@ -163,6 +172,18 @@ class Seat:
     yield_to: dict | None = None   # {"turn", "step"}: pass by itself until that step, while the stack stays empty
 
 
+class Attack(TypedDict):
+    """A declared attacker and what it attacks."""
+    attacker: int
+    target: dict               # {"seat": n} for a player, {"obj": id} for a planeswalker or a battle
+
+
+class Block(TypedDict):
+    """A declared blocker and the attacker it blocks."""
+    blocker: int
+    attacker: int
+
+
 @dataclass
 class Turn:
     number: int = 0
@@ -172,8 +193,8 @@ class Turn:
     passed: list[int] = field(default_factory=list)
     land_plays: int = 0
     extra_turns: list[int] = field(default_factory=list)
-    attackers: list[dict] = field(default_factory=list)
-    blockers: list[dict] = field(default_factory=list)
+    attackers: list[Attack] = field(default_factory=list)
+    blockers: list[Block] = field(default_factory=list)
     damage_steps: int = 0      # combat damage steps dealt this combat: a first-strike step makes two
     struck_first: list[int] = field(default_factory=list)  # who dealt damage in this combat's first-strike step, if it had one
     casts: dict = field(default_factory=dict)  # spells cast this turn, by seat: "your second spell each turn"
@@ -221,6 +242,13 @@ Request = TypedDict("Request", {
     "return_to": dict,         # the pen as it was held when the question was asked: Control's fields
 }, total=False)
 Request.__doc__ = "A question an effect has some players answer, and the pen to give back when they have."
+
+
+class Resolution(TypedDict):
+    """The spell or ability its controller is carrying out by hand."""
+    item: StackItem
+    batches: int               # how many calls of `resolve` it has taken so far
+    status: str                # open, or suspended while a question it asked is being answered
 
 
 @dataclass
@@ -291,7 +319,7 @@ class Game:
     stack: list[StackItem] = field(default_factory=list)  # the last item is the top
     turn: Turn = field(default_factory=Turn)
     control: Control = field(default_factory=lambda: Control("setup"))
-    resolution: dict | None = None      # the item resolving, its progress, and whether it is suspended
+    resolution: Resolution | None = None  # the item resolving, its progress, and whether it is suspended
     requests: list[Request] = field(default_factory=list)
     pending_triggers: list[Waiting] = field(default_factory=list)
     ledger: list[dict] = field(default_factory=list)
@@ -310,6 +338,18 @@ class Game:
     def new_id(self) -> int:
         self.next_id += 1
         return self.next_id - 1
+
+    def copy(self) -> Game:
+        """The whole game again, sharing nothing with this one: what a call is applied to, so that one refused halfway
+        leaves the table as it was. Every live call makes one, and over a test suite that was most of the time spent:
+        a round trip through pickle makes the same copy in a third of what `copy.deepcopy` takes. What the table was
+        told about cards (`_lookup`, a function) is no part of the state, and is handed on as it is."""
+        again = pickle.loads(pickle.dumps(self, protocol=pickle.HIGHEST_PROTOCOL))
+        again._lookup = getattr(self, "_lookup", None)
+        return again
+
+    def __getstate__(self) -> dict:
+        return {key: value for key, value in self.__dict__.items() if key != "_lookup"}
 
     def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
         """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""

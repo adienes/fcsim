@@ -10,10 +10,12 @@ to its toughness"), which the table cannot see. No model does sums it does not h
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 
-from . import ledger, rules
+from . import ledger, rules, told
 from .model import Game, Obj
+from .told import Lookup
 
 KEYWORDS = ("flying", "reach", "first strike", "double strike", "deathtouch", "trample", "lifelink", "vigilance",
             "menace", "haste", "defender", "indestructible")
@@ -49,15 +51,8 @@ def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> 
     """A creature's current power, toughness and combat keywords as far as the table can tell, or
     None when it cannot (a printed "*", a card it was told nothing about). The auditor's stamp, which
     counted everything when it was made, wins over the printed numbers plus counters."""
-    if obj.face_down:
-        printed, keywords = {"power": 2, "toughness": 2}, set()
-    elif obj.token is not None:
-        printed = obj.token
-        keywords = {k for k in KEYWORDS if k in str(obj.token.get("text", "")).lower()} | \
-            {str(k).lower() for k in obj.token.get("keywords", [])}
-    else:
-        printed = (lookup(obj.name) if lookup else None) or {}
-        keywords = {str(k).lower() for k in printed.get("keywords", [])}
+    printed = told.known(obj, lookup)
+    keywords = told.keywords(printed, KEYWORDS)
     stamped = stamp(obj) or {}
     if stamped:
         power, toughness = _number(stamped.get("power")), _number(stamped.get("toughness"))
@@ -72,12 +67,48 @@ def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> 
             "basis": f"the auditor's numbers as of {stamped['as_of']}" if stamped else "printed values and counters"}
 
 
+_FLAT = ("cant_block", "unblockable", "as_counters")
+
+
+def _attached(game: Game, obj: Obj) -> list[Obj]:
+    return [other for other in (game.objects[i] for i in game.battlefield) if other.attached_to == obj.id and not other.phased_out and not other.face_down]
+
+
+def facts(game: Game, obj: Obj, lookup: Lookup | None) -> dict:
+    """What the card data says of this permanent in combat beyond its keywords (`cards.model.combat_facts`): what its
+    own text says of it, and what the text of whatever is attached to it says of "enchanted creature" or "equipped
+    creature". Each of `cant_block`, `unblockable` and `as_counters` (infect) is the name of the
+    permanent that says so, or None; `toxic` is a number; `says` is what else is said of it that the table cannot
+    apply, each as (the permanent that says it, {"text", "on"})."""
+    found: dict = {**dict.fromkeys(_FLAT), "toxic": 0, "says": []}
+    for source, said in [(obj, told.known(obj, lookup).get("combat")), *((other, (told.known(other, lookup).get("combat") or {}).get("host")) for other in _attached(game, obj))]:
+        for fact in _FLAT if said else ():
+            found[fact] = found[fact] or (source.name if said[fact] else None)
+        found["toxic"] += said["toxic"] if said else 0
+        found["says"] += [(source, saying) for saying in said["says"]] if said else []
+    return found
+
+
+def said(game: Game, lookup: Lookup | None, on: str, fighting, *, of_others: bool = True) -> list[tuple[Obj, str]]:
+    """What the cards in play say of combat that the table cannot apply and that bears on `on` ("block", "attack" or
+    "damage"), each as (the permanent, its words). What a permanent says of itself, or of the permanent it is attached
+    to, counts for the creatures in `fighting`; what it says of anything else counts for as long as it is in play,
+    and is left out without `of_others`."""
+    found = [(source, saying["text"]) for i in dict.fromkeys(fighting) if i in game.objects for source, saying in facts(game, game.objects[i], lookup)["says"] if on in saying["on"]]
+    for obj in (game.objects[i] for i in game.battlefield) if of_others else ():
+        if not obj.phased_out and not obj.face_down:
+            found += [(obj, saying["text"]) for saying in (told.known(obj, lookup).get("combat") or {}).get("others", []) if on in saying["on"]]
+    return found
+
+
 def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> dict | None:
     """This combat damage step as the numbers give it, or None if any creature in combat has numbers
     the table does not know. Ids are internal; `needs_choice` lists attackers with several blockers,
     whose division of damage is their controller's to make (the default kills blockers in the order
-    they were declared)."""
-    turn, fighting = game.turn, _fighting(game)
+    they were declared). An assignment from a creature with infect or toxic says so: `infect`, for damage
+    that is poison counters on a player and -1/-1 counters on a creature, and `poison`, the counters a player gets. `unsure` is every reason the table has not to trust these sums: an effect on the
+    ledger it cannot apply, and what a card in this combat or in play says of combat damage."""
+    turn, fighting = game.turn, fights(game)
     known = {obj_id: stats(game, game.objects[obj_id], lookup) for obj_id in _in_combat(fighting)}
     if None in known.values():
         return None
@@ -94,14 +125,16 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
             return obj_id in quick
         return obj_id not in struck or "double strike" in known[obj_id]["keywords"]
 
-    assignments, new_damage, touched, gains, needs_choice = [], {}, set(), {}, []
+    assignments, new_damage, touched, gains, needs_choice, withered = [], {}, set(), {}, [], set()
     changed, unsure = [], [ledger.said(game, e) for e in ledger.bearing(game, "combat")] if rules.modifiers_apply(game) else []
+    unsure += [reason for reason in (f'{source.name} says "{text}"' for source, text in said(game, lookup, "damage", known)) if reason not in unsure]
+    poisons = {obj_id: facts(game, game.objects[obj_id], lookup) for obj_id in known} if rules.poison_dealt(game) else {}
 
-    def as_the_ledger_has_it(kind: str, amount: int, **about) -> int:
-        """An amount of damage or life the table would deal or give by itself, as the replacement effects make it."""
+    def as_the_ledger_has_it(concern: str, amount: int, /, **about) -> int:
+        """An amount of damage, life or counters the table would deal or give by itself, as the replacement effects make it."""
         if not rules.modifiers_apply(game) or amount <= 0:
             return amount
-        result = ledger.adjusted(game, ledger.would(game, kind, amount=amount, **about))
+        result = ledger.adjusted(game, ledger.would(game, concern, amount=amount, **about))
         if result.unsure:
             unsure.extend(reason for reason in result.unsure.split("; ") if reason not in unsure)
             return amount
@@ -116,9 +149,15 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
                                       to_player=target.get("seat"), target_id=target.get("obj"))
         if amount <= 0:
             return
-        assignments.append({"source": source, "target": target, "amount": amount})
+        infect, toxic = bool(poisons and poisons[source]["as_counters"]), poisons[source]["toxic"] if poisons else 0
+        # Rules 702.90 and 702.164c: infect's damage is poison counters on a player and -1/-1 counters on a creature, and toxic adds its counters.
+        poison = as_the_ledger_has_it("counters", (amount if infect else 0) + toxic, seat=target["seat"], kind="poison", delta=(amount if infect else 0) + toxic) \
+            if "seat" in target else 0
+        withers = infect and target.get("obj") in known
+        assignments.append({"source": source, "target": target, "amount": amount, **({"infect": True} if infect else {}), **({"poison": poison} if poison else {})})
         if "obj" in target:
-            new_damage[target["obj"]] = new_damage.get(target["obj"], 0) + amount
+            new_damage[target["obj"]] = new_damage.get(target["obj"], 0) + (0 if withers else amount)
+            withered.update({target["obj"]} if withers else set())
             touched.update({target["obj"]} if "deathtouch" in known[source]["keywords"] else set())
         if "lifelink" in known[source]["keywords"]:
             controller = game.objects[source].controller
@@ -144,16 +183,18 @@ def propose_damage(game: Game, lookup: Callable[[str], dict | None] | None) -> d
         for blocker in fight["blockers"]:
             if deals(blocker):
                 hit(blocker, {"obj": attacker}, known[blocker]["power"])
+    # A creature that got -1/-1 counters has a toughness these numbers are not: whether it dies is seen once the counters are on
+    # it, by the state-based actions. Deathtouch destroys it all the same.
     deaths = [obj_id for obj_id, amount in new_damage.items()
               if obj_id in known and "indestructible" not in known[obj_id]["keywords"]  # a planeswalker or battle attacked is not a creature in combat
-              and (obj_id in touched or game.objects[obj_id].damage + amount >= known[obj_id]["toughness"])]
+              and (obj_id in touched or (obj_id not in withered and game.objects[obj_id].damage + amount >= known[obj_id]["toughness"]))]
     gains = {who: as_the_ledger_has_it("life", amount, seat=who, delta=amount) for who, amount in gains.items()}
     return {"assignments": assignments, "deaths": deaths, "gains": gains, "another_step": first_step, "needs_choice": needs_choice,
             "first_strike_step": first_step, "strikers": sorted(quick) if first_step else [],
             "basis": sorted({s["basis"] for s in known.values()}), "changed": changed, "unsure": unsure}
 
 
-def _fighting(game: Game) -> dict[int, dict]:
+def fights(game: Game) -> dict[int, dict]:
     """Each attacker still on the battlefield, with what it attacks and the blockers still facing it."""
     fighting: dict[int, dict] = {}
     for entry in game.turn.attackers:
@@ -173,48 +214,7 @@ def _in_combat(fighting: dict[int, dict]) -> list[int]:
 
 def unknown(game: Game, lookup: Callable[[str], dict | None] | None) -> list[Obj]:
     """The creatures in this combat whose numbers the table lacks."""
-    return [game.objects[i] for i in _in_combat(_fighting(game)) if stats(game, game.objects[i], lookup) is None]
-
-
-def lost(game: Game) -> list[tuple[int, str]]:
-    """The living players the rules say have lost, each with the reason: no life (rule 704.5a), a draw from an empty
-    library (704.5b), ten poison counters (704.5c), 21 combat damage from one commander (903.10a). A player whose loss
-    the ledger holds (a hook of kind hold with step "loss": Platinum Angel) has not lost, and nobody has while an
-    effect the table cannot apply speaks of losing the game."""
-    if ledger.bearing(game, "loss"):
-        return []
-    found = []
-    for seat in game.seats:
-        if seat.status != "alive" or ledger.hold(game, "loss", seat.index) is not None:
-            continue
-        lethal = next((f"21 or more commander damage from {source}" for source, n in seat.commander_damage.items() if n >= 21), None)
-        reason = f"{seat.life} life, rule 704.5a" if seat.life <= 0 else \
-            f"{seat.counters['poison']} poison counters, rule 704.5c" if seat.counters.get("poison", 0) >= 10 else \
-            "drew from an empty library, rule 704.5b" if seat.drew_from_empty else lethal
-        if reason:
-            found.append((seat.index, reason))
-    return found
-
-
-def doomed(game: Game, lookup) -> list[tuple[Obj, str]]:
-    """Creatures the state-based actions remove, where the table is sure: toughness 0 or less (rule
-    704.5f), or lethal damage marked and no indestructibility (704.5g). It is sure only of a creature
-    whose numbers it knows and which carries no note, and only while nothing on the ledger speaks of
-    prevention, regeneration or indestructibility; every other case stays with the players."""
-    if ledger.bearing(game, "death", present=rules.modifiers_apply(game)):
-        return []
-    found = []
-    for obj in (game.objects[i] for i in game.battlefield):
-        if "creature" not in obj.type_line.lower() or obj.annotations or obj.phased_out or obj.face_down:
-            continue
-        known = stats(game, obj, lookup)
-        if known is None:
-            continue
-        if known["toughness"] <= 0:
-            found.append((obj, "has toughness 0 or less and is put into its owner's graveyard (rule 704.5f)"))
-        elif obj.damage and obj.damage >= known["toughness"] and "indestructible" not in known["keywords"]:
-            found.append((obj, "has lethal damage marked on it and is destroyed (rule 704.5g)"))
-    return found
+    return [game.objects[i] for i in _in_combat(fights(game)) if stats(game, game.objects[i], lookup) is None]
 
 
 def menace_problem(game: Game, blocks: list[dict], lookup) -> str | None:
@@ -225,6 +225,10 @@ def menace_problem(game: Game, blocks: list[dict], lookup) -> str | None:
         if known and "menace" in known["keywords"] and sum(1 for b in blocks if b["attacker"] == attacker_id) == 1:
             return f"{attacker.name} has menace: it can't be blocked except by two or more creatures."
     return None
+
+
+def _because(obj: Obj, source: str) -> str:
+    return "" if source == obj.name else f" ({source} says so)"
 
 
 def attack_problem(game: Game, obj: Obj, lookup) -> str | None:
@@ -240,10 +244,24 @@ def attack_problem(game: Game, obj: Obj, lookup) -> str | None:
     return None
 
 
+# A note a player put on a creature that says, flatly, that it can't be blocked: Rogue's Passage, written down as its player resolved it.
+_NOTED_UNBLOCKABLE = re.compile(r"\b(?:can(?:'|’)?t|cannot) be blocked\b(?! (?:by|except|unless|as long|if)\b)|\bunblockable\b", re.IGNORECASE)
+
+
 def block_problem(game: Game, blocker: Obj, attacker: Obj, lookup) -> str | None:
+    """Why this creature cannot block that one, as far as the table can tell: from the numbers and keywords, from what the
+    card data says flatly of either ("This creature can't block.", "Enchanted creature can't be blocked."), and from a
+    note on the attacker that says it can't be blocked."""
     mine, theirs = stats(game, blocker, lookup), stats(game, attacker, lookup)
     if blocker.tapped:
         return f"{blocker.name} is tapped."
     if mine and theirs and "flying" in theirs["keywords"] and not mine["keywords"] & {"flying", "reach"}:
         return f"{attacker.name} has flying and {blocker.name} has neither flying nor reach."
+    if source := facts(game, blocker, lookup)["cant_block"]:
+        return f"{blocker.name} can't block{_because(blocker, source)}."
+    if source := facts(game, attacker, lookup)["unblockable"]:
+        return f"{attacker.name} can't be blocked{_because(attacker, source)}."
+    noted = next((str(note.get("text", "")) for note in attacker.annotations if _NOTED_UNBLOCKABLE.search(str(note.get("text", "")))), None)
+    if noted:
+        return f"{attacker.name} carries the note \"{noted}\"."
     return None

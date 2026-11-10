@@ -9,23 +9,26 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from collections.abc import Callable, Iterator
 
-from . import costs, ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
-from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, resume
+from . import combat, ledger, mana, mechanics, mutations, ops, payment, rules, scripts, state_based, triggers, turn
+from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, refuse, resume
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
-                          "commander", "host", "bottom", "tap"})
+                          "commander", "host", "bottom", "tap", "sacrifice", "discard"})
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
 # The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
 # A payment written as "tap my lands" or a `from` written as "library" used to surface as a bare internal error.
+_WORDS = {"payment": ("auto",)}  # a word an argument may be in place of its shape
 _MUTATIONS = (list, dict, 'a list of mutations, each an object like {"op": "tap", "objs": ["c1"]}')
 _HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
 _SHAPES = {
-    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}'),
-    "payment.tap": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "sacrifice": ["c3"], "note": "what else pays or changes the cost"}, or "auto" for the '
+                            'table to choose what to tap'),
+    "payment.tap": _HANDLES, "payment.sacrifice": _HANDLES, "payment.discard": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
     "mutations": _MUTATIONS, "then": _MUTATIONS,
     "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
     "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
@@ -41,7 +44,9 @@ _SHAPES = {
 _ALLOWED = {
     "mulligan": ("setup",), "keep": ("setup",),
     "pass_priority": ("priority",), "play_land": ("priority",), "cast": ("priority", "resolution"),
-    "activate": ("priority", "resolution", "held_step"), "act": ("priority", "held_step", "turn_action", "correction"),
+    # A seat that is being asked a question may `act` too, on what is its own (`ops.apply_batch`, `own_only`): the card it
+    # says it discards and the life it says it pays are its own to give, and whoever asked cannot name a card in a hand it cannot see.
+    "activate": ("priority", "resolution", "held_step"), "act": ("priority", "held_step", "turn_action", "correction", "request"),
     "add_trigger": ("priority", "triggers"), "skip_trigger": ("triggers",),
     "resolve": ("resolution",), "finish_resolution": ("resolution",),
     "answer": ("request",), "finish_step": ("held_step", "turn_action", "correction"),
@@ -51,6 +56,8 @@ _ALLOWED = {
 _ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log"})
+# What the host, the auditor and the judge do to a table, each through a method of its own: never a seat's to call.
+_HOSTS = frozenset({"release", "checkpoint", "mechanics", "computed", "queue_trigger", "open_correction", "rule", "answer_dispute", "hooks"})
 # What a seat may still do once its wake has ended: nothing here touches the game.
 _AFTER_WAKE = frozenset({"write_notes", "set_response_policy", "get_view", "get_log"})
 # Calls that change nothing an auditor could judge. Every other seat call marks the table as unaudited.
@@ -132,13 +139,10 @@ class Table:
         """One call from a seat. Returns a result, or {"error": {code, message}}; never raises for
         anything an agent can get wrong."""
         try:
-            if not 0 <= seat < len(self.game.seats):
-                raise TableError("bad_seat", "No such seat.")
+            self._may_call(self.game, seat, tool, pen=False)  # the pen is asked for on the copy the call is made on
             args = dict(args or {})
             if tool in _READ_ONLY:
                 return getattr(self, f"_{tool}")(seat, args)
-            if self.game.seats[seat].status != "alive":
-                raise TableError("not_playing", "You are out of this game.")
             self._followed: dict[str, str] = {}
             result = self._execute(seat, tool, self._resolve(seat, args))
             # A handle that had died was taken for the card it named: said, so that the caller uses the new one from here on.
@@ -151,6 +155,29 @@ class Table:
                 "one of them is not the kind of value the tool takes" + (f" ({error})" if type(error) is ValueError else "")
             return TableError("bad_arguments", f"The table could not read the arguments to `{tool}`: {what}. Nothing was done. "
                                                "Check the tool description for the shape of each argument.").to_dict()
+
+    def refusal(self, seat: int, tool: str) -> dict | None:
+        """Why `seat` may not call `tool` now, as the error such a call would get ({"code", "message"}), or None if it
+        may: there is such a seat, it is still in the game, the tool is one a seat has, and the pen is held for it. It
+        asks who may call what, and nothing about a call's arguments, which can still be refused. Nothing is changed."""
+        try:
+            self._may_call(self.game, seat, tool)
+        except TableError as error:
+            return error.to_dict()["error"]
+        return None
+
+    def _may_call(self, game: Game, seat: int, tool: str, *, pen: bool = True) -> None:
+        """Raise the refusal a call of `tool` by `seat` meets before its arguments are read; with `pen`, the pen's too."""
+        if not isinstance(seat, int) or isinstance(seat, bool) or not 0 <= seat < len(game.seats):
+            raise TableError("bad_seat", "No such seat.")
+        if tool in _READ_ONLY:
+            return
+        if game.seats[seat].status != "alive":
+            raise TableError("not_playing", "You are out of this game.")
+        if tool in _HOSTS or not hasattr(self, f"_do_{tool}"):
+            raise TableError("unknown_tool", f"There is no tool called {tool!r}.")
+        if pen:
+            self._pen(game, seat, tool)
 
     def view(self, viewer: int | None) -> dict:
         result = view(self.game, viewer, self.handles[viewer], self.rev)
@@ -189,7 +216,7 @@ class Table:
         if isinstance(value, dict):
             for name, given in value.items():
                 kind, each, words = _SHAPES.get(f"{key}.{name}") or _SHAPES.get(name) or (object, None, "")
-                if given is not None and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
+                if given is not None and given not in _WORDS.get(name, ()) and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
                     raise TableError("bad_arguments", f"`{name}` must be {words}. You gave {json.dumps(given, default=str)[:80]}. Nothing was done.")
             return {_RENAMED.get(k, k): self._resolve(seat, v, _RENAMED.get(k, k)) for k, v in value.items()}
         if isinstance(value, list):
@@ -250,17 +277,20 @@ class Table:
             raise TableError("unknown_tool", f"There is no tool called {tool!r}.")
 
         def run(game: Game):
-            if tool in _ALLOWED:
-                control = game.control
-                if seat not in control.seats or control.kind not in _ALLOWED[tool]:
-                    holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
-                    raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
-                                                     f"for {holders} ({control.waits_for}). {self._open_to(game, seat)}")
+            if seat is not None:
+                self._pen(game, seat, tool)
             if self.gated and seat is not None and tool not in _NOT_AUDITABLE:
                 game.audit_pending = True
             return handler(game, seat, args)
 
         return self._commit(seat, tool, args, run, recorded)
+
+    def _pen(self, game: Game, seat: int, tool: str) -> None:
+        control = game.control
+        if tool in _ALLOWED and (seat not in control.seats or control.kind not in _ALLOWED[tool]):
+            holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
+            raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
+                                             f"for {holders} ({control.waits_for}). {self._open_to(game, seat)}")
 
     @staticmethod
     def _open_to(game: Game, seat: int | None) -> str:
@@ -276,7 +306,7 @@ class Table:
         # A live call runs on a copy, so that one refused halfway leaves the table as it was. A replay runs on the game itself:
         # everything in a journal was accepted once, and a replay that fails fails whole. The copy was 98% of a replay's time,
         # nine seconds a game, paid again by every report, rubric and resume that rebuilt the game.
-        game = self.game if self._replaying else copy.deepcopy(self.game)
+        game = self.game if self._replaying else self.game.copy()
         before = copy.copy(self.game.turn)
         self.dice.begin(recorded)
         try:
@@ -346,40 +376,6 @@ class Table:
     def _name(self, seat: int) -> str:
         return self.game.seats[seat].name
 
-    def _own(self, game: Game, seat: int, obj_id: int, what: str) -> Obj:
-        obj = mutations.get(game, obj_id)
-        if obj.zone != "battlefield" or obj.controller != seat:
-            raise TableError("not_yours", f"You can only {what} with a permanent you control.")
-        return obj
-
-    def _targets_text(self, game: Game, targets: list[dict]) -> str:
-        names = []
-        for target in targets:
-            if "seat" in target:
-                names.append(game.seats[target["seat"]].name)
-            elif "item" in target:
-                names.append(next((i.source_name for i in game.stack if i.id == target["item"]), "a spell"))
-            else:
-                obj = mutations.get(game, target["obj"])
-                names.append(f"{ops.public_name(obj)} ({game.seats[obj.controller].name})")
-        return f" targeting {', '.join(names)}" if names else ""
-
-    def _pay(self, game: Game, seat: int, payment: dict | None) -> str:
-        payment = payment or {}
-        tapped = [self._own(game, seat, i, "pay") for i in payment.get("tap", [])]
-        for obj in tapped:
-            if obj.tapped:
-                raise TableError("already_tapped", f"{obj.name} is already tapped.")
-            obj.tapped = True
-        floating = mana.parse_mana(payment["pool"]) if payment.get("pool") else []
-        if floating is None:
-            raise TableError("bad_mana", "`pool` is the floating mana you spend, such as \"RR\" or \"{R}{R}\".")
-        mana.spend(game, seat, floating)
-        parts = ([f"tapping {', '.join(ops.public_name(o) for o in tapped)}"] if tapped else []) + \
-                ([f"spending {''.join('{' + c + '}' for c in floating)} from their mana pool"] if floating else []) + \
-                ([str(payment["note"])] if payment.get("note") else [])
-        return "; ".join(parts)
-
     def _do_mulligan(self, game: Game, seat: int, args: dict):
         turn.mulligan(game, seat, self.dice)
         told = ops.Told(public=[f"{self._name(seat)} mulligans (number {game.seats[seat].mulligans})."])
@@ -427,11 +423,8 @@ class Table:
         return told, lints
 
     def _refuse(self, code: str, message: str) -> None:
-        """Refuse a call for something the table has learned to ask about since its first journals were written. A
-        live call is stopped; a journal holds calls that were accepted once, so in a replay the same call is let by.
-        This is the one place that difference is made: a check that must not stop an old journal raises through here."""
-        if not self._replaying:
-            raise TableError(code, message)
+        """Refuse a live call for something a replayed journal is let by (`model.refuse`)."""
+        refuse(self._replaying, code, message)
 
     def _do_cast(self, game: Game, seat: int, args: dict):
         """Cast a card: may it be cast from there and now, can what was tapped pay for it, then the payment, and the
@@ -442,9 +435,12 @@ class Table:
         name, origin, from_command = obj.name, ops._where(game, obj), obj.zone == "command"
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
-        self._can_pay(game, seat, name, info, args, tax=2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0)
-        paid = self._pay(game, seat, args.get("payment"))
-        lints = self._cast_lints(game, seat, name, info, args, paid, from_command)
+        tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
+        others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] if args.get("payment") == "auto" else []
+        made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, spell=obj, lookup=self.card_lookup,
+                           shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
+        paid = made.words
+        lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
         if from_command:
             game.seats[seat].commander_casts[name] = game.seats[seat].commander_casts.get(name, 0) + 1
         cast_from = obj.zone
@@ -460,9 +456,9 @@ class Table:
         game.stack.append(item)
         turn.acted(game)
         told = ops.Told(public=[f"{self._name(seat)} casts {item.source_name} from {origin}"
-                                f"{self._targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
+                                f"{ops.targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
                                 + (f" (allowed by: {because})" if because else "")
-                                + self._declared(item, hide_text=face_down) + "."])
+                                + self._declared(item, hide_text=face_down) + ".", *made.told])
         return told, lints
 
     def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool) -> None:
@@ -489,19 +485,6 @@ class Table:
                                     + (", with something on the stack" if game.stack else "") + "). If an effect lets you cast it "
                                     "now, call cast again with `because` naming that effect.")
 
-    def _can_pay(self, game: Game, seat: int, name: str, info: dict | None, args: dict, *, tax: int) -> None:
-        """Refuse a payment that the permanents tapped and the mana spent cannot make, where the table can tell: it has
-        the card's cost, and no `note` says something else pays or changes it."""
-        payment = args.get("payment") or {}
-        if not info or not (payment.get("tap") or payment.get("pool")) or payment.get("note") or self._replaying:
-            return
-        problem = mana.payment_problem(game, seat, info, payment.get("tap", []), x=int(args.get("x") or 0), tax=tax, lookup=self.card_lookup,
-                                       floating=mana.parse_mana(payment["pool"]) if payment.get("pool") else None)
-        if problem:
-            # In the third pod {2}{G}{G} was paid with Swamp, Swamp, Rogue's Passage and a Forest, and the auditor found it a turn later.
-            self._refuse("cannot_pay", f"{name}: {problem} Tap sources that can make it; or if something else pays or "
-                                       "changes the cost (a Treasure you sacrifice, a cost reducer), say what in the payment's `note`.")
-
     def _cast_lints(self, game: Game, seat: int, name: str, info: dict | None, args: dict, paid: str, from_command: bool) -> list[str]:
         """What the table lets by and marks for the auditor: a cast that paid nothing, too few permanents tapped, commander tax."""
         lints, payment = [], args.get("payment") or {}
@@ -525,35 +508,38 @@ class Table:
         return f" [{'; '.join(parts)}]" if parts else ""
 
     def _do_activate(self, game: Game, seat: int, args: dict):
-        source = mutations.get(game, args["source"])
-        paid = self._pay(game, seat, args.get("payment"))
-        text = str(args.get("ability", ""))
-        label = f"{ops.public_name(source)}: {text}" + (f" ({paid})" if paid else "")
-        if game.control.kind != "priority" and not args.get("mana_ability"):
+        """Activate an ability: its payment, then the ability on the stack, or for a mana ability nothing more. The cost
+        is what the text given states, which the payment is held to. A mana ability the card data knows (`payment.ability_of`)
+        has the rest of its cost paid by the table: its permanent is tapped or sacrificed, life is paid, its damage dealt."""
+        source, text, makes_mana = mutations.get(game, args["source"]), str(args.get("ability", "")), bool(args.get("mana_ability"))
+        if game.control.kind != "priority" and not makes_mana:
             raise TableError("not_now", "Only a mana ability can be activated while something is resolving.")
-        if args.get("mana_ability"):
-            return ops.Told(public=[f"{self._name(seat)} activates a mana ability of {label}."])
+        mine = makes_mana and rules.sources_pay(game) and source.zone == "battlefield" and source.controller == seat
+        ability = payment.ability_of(game, source, text, self.card_lookup) if mine else None
+        made = payment.pay(game, seat, args, name=f"{ops.public_name(source)}'s ability", cost=payment.stated(text, int(args.get("x") or 0)), shown=text.partition(":")[0],
+                           lookup=self.card_lookup, replaying=self._replaying, source=source, ability=ability)
+        label = f"{ops.public_name(source)}: {text}" + (f" ({made.words})" if made.words else "")
+        if makes_mana:
+            unsure = mine and ability is None and len(mana.ways(game, source, self.card_lookup)) > 1
+            return ops.Told(public=[f"{self._name(seat)} activates a mana ability of {label}.", *made.told]), made.owed + (
+                [f"{ops.public_name(source)} has more than one mana ability, and the table cannot tell which this is: what it costs beside mana is yours to pay."] if unsure else [])
         item = StackItem(id=game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
-                         x=args.get("x"), payment=paid)
+                         x=args.get("x"), payment=made.words)
         game.stack.append(item)
         if game.control.kind == "priority":
             turn.acted(game)
-        return ops.Told(public=[f"{self._name(seat)} activates {label}{self._targets_text(game, item.targets)}"
-                                + (f" [X={item.x}]" if item.x is not None else "") + "."])
+        return ops.Told(public=[f"{self._name(seat)} activates {label}{ops.targets_text(game, item.targets)}"
+                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed
 
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None
-        waiting = None
-        if game.control.kind == "triggers":
-            if args.get("pending") is None:  # nine calls were lost to leaving this out when only one trigger could be meant
-                mine = [t for t in game.pending_triggers if t["seat"] == seat]
-                match = [t for t in mine if source is not None and t.get("source") == source.id] or (mine if len(mine) == 1 else [])
-                if len(match) != 1:
-                    raise TableError("pending_required", "Say which waiting trigger this is with `pending`, "
-                                                         "or decline it with skip_trigger.")
-                args["pending"] = match[0]["id"]
-            waiting = next((t for t in game.pending_triggers if t["id"] == args["pending"]), None)
+        waiting, answering = None, game.control.kind == "triggers"
+        if answering:
+            if args.get("pending") is None:  # which waiting trigger is meant, written into the call: a replay does not work it out again
+                args["pending"] = self._meant(game, seat, source, str(args.get("text") or ""))
+            waiting = next((t for t in game.pending_triggers if t["id"] == args["pending"]), None) if args["pending"] is not False else None
+            answering = args["pending"] is not False  # False: none of them, and this trigger goes on the stack beside the ones still waiting
             if source is None and waiting and waiting.get("source") in game.objects:
                 source = game.objects[waiting["source"]]  # the table knows what triggered: no need to say it again
         text = str(args.get("text") or (waiting or {}).get("text", ""))
@@ -569,15 +555,18 @@ class Table:
                                             "resolve the trigger by hand, choosing its targets.")
             if (wrong := scripts.problem(script)) is not None:
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
+        bound = {"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})}
+        about = source or next((o for o in game.objects.values() if bound["self"] is not None and o.uid == bound["self"] and o.public), None)
         item = StackItem(id=game.new_id(), kind="triggered", controller=seat, source=source.id if source else None,
-                         source_name=ops.public_name(source) if source else "a triggered ability", text=text,
-                         targets=args.get("targets", []), script=script,
-                         bound={"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})},
+                         source_name=ops.public_name(about) if about else "a triggered ability", text=text,
+                         targets=args.get("targets", []), script=script, bound=bound,
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
-        if game.control.kind == "triggers":
+        if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
             turn.trigger_handled(game, args["pending"], one_of_them=True)
+        elif game.control.kind == "triggers":
+            game.turn.passed = []  # the waiting triggers are still this seat's to put on the stack or decline
         else:
             # Put on the stack by hand before the table asked: the matching queued trigger is this one.
             turn.collect_triggers(game)
@@ -587,7 +576,29 @@ class Table:
                 game.pending_triggers.remove(queued)
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} puts a trigger on the stack ({item.source_name}): {text}"
-                                f"{self._targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."])
+                                f"{ops.targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."])
+
+    @staticmethod
+    def _meant(game: Game, seat: int, source: Obj | None, text: str) -> int | bool:
+        """Which of a seat's waiting triggers a call that names none is for: its id, or False where it is for none of
+        them. A call that says nothing means the one that waits: nine calls were lost to leaving `pending` out when only
+        one trigger could be meant. But a call was taken for the one waiting trigger whatever source and text it gave,
+        and used it up; one that names another permanent, or whose words are about something else, is a trigger of its
+        own and goes on the stack beside it. Where it could be more than one of them, the seat has to say."""
+        def words(said: str) -> set[str]:
+            return set(re.findall(r"[a-z]{4,}", said.split(" (because ")[0].casefold()))
+
+        def could_be(waiting: dict) -> bool:
+            if source is not None and waiting.get("source") is not None:
+                return waiting["source"] == source.id  # both name a permanent: the same one, or not
+            if source is not None and source.name.casefold() in str(waiting.get("text", "")).casefold():
+                return True  # a waiting trigger with no permanent of its own (the auditor's, a delayed one) that names this one
+            mine, theirs = words(text), words(str(waiting.get("text", "")))
+            return not text and source is None or (bool(mine & theirs) and 2 * len(mine & theirs) >= min(len(mine), len(theirs)))
+        found = [t for t in game.pending_triggers if t["seat"] == seat and could_be(t)]
+        if len(found) > 1:
+            raise TableError("pending_required", "Say which waiting trigger this is with `pending`, or decline it with skip_trigger.")
+        return found[0]["id"] if found else False
 
     def _do_skip_trigger(self, game: Game, seat: int, args: dict):
         trigger = turn.trigger_handled(game, args["pending"])
@@ -597,7 +608,7 @@ class Table:
     def _do_act(self, game: Game, seat: int, args: dict):
         if not args.get("because"):
             raise TableError("because_required", "`act` needs a `because`: the rule or effect you are carrying out.")
-        told = ops.apply_batch(game, self.dice, seat, args.get("mutations"), replaying=self._replaying)
+        told = ops.apply_batch(game, self.dice, seat, args.get("mutations"), replaying=self._replaying, own_only=game.control.kind == "request")
         told.public.insert(0, f"{self._name(seat)} acts: {args['because']}")
         if game.control.kind == "priority" and seat in game.control.seats:
             turn.acted(game)
@@ -635,239 +646,132 @@ class Table:
         return told, ([f"{self._name(seat)} ends the turn with {over + 7} cards in hand."] if what == "discard" and over > 0 else [])
 
     def _do_declare_attackers(self, game: Game, seat: int, args: dict):
-        self._expect_action(game, "declare_attackers")
-        lints, names = [], []
-        for attack in args.get("attacks", []):
-            attacker = self._own(game, seat, attack["attacker"], "attack")
-            problem = mechanics.attack_problem(game, attacker, self.card_lookup)
-            if problem and self.card_lookup and not args.get("because"):
-                self._refuse("say_why", f"{problem} If an effect lets it attack all the same, declare the attack again with `because` "
-                                        "naming that effect; nothing has been declared.")
-            if attacker.entered_turn == game.turn.number:
-                lints.append(f"{ops.public_name(attacker)} came under your control this turn; it needs haste to attack.")
-            if attack.get("tap", True):
-                attacker.tapped = True
-            game.turn.attackers.append({"attacker": attacker.id, "target": attack["target"]})
-            game.facts.append(triggers.fact(game, "attacks", name=attacker.name, controller=seat, obj=attacker))
-            names.append(f"{ops.public_name(attacker)}{self._targets_text(game, [attack['target']]).replace(' targeting', ' at')}")
-        turn.turn_action_done(game)
-        return ops.Told(public=[f"{self._name(seat)} attacks with {', '.join(names) or 'nothing'}."]), lints
+        return combat.declare_attackers(game, seat, args, lookup=self.card_lookup, replaying=self._replaying)
 
     def _do_declare_blockers(self, game: Game, seat: int, args: dict):
-        self._expect_action(game, "declare_blockers")
-        attacking, names = {a["attacker"] for a in game.turn.attackers}, []
-        for block in args.get("blocks", []):
-            blocker = self._own(game, seat, block["blocker"], "block")
-            if block["attacker"] not in attacking:
-                raise TableError("not_attacking", "You can only block a creature that is attacking.")
-            aimed = next(a["target"] for a in game.turn.attackers if a["attacker"] == block["attacker"])
-            if seat not in (aimed.get("seat"), turn.controller_of(game, aimed)) and not args.get("because"):
-                attacked = game.objects.get(aimed.get("obj", -1))   # a planeswalker that has since left is still what was attacked
-                whom = game.seats[aimed["seat"]].name if "seat" in aimed else \
-                    f"{ops.public_name(attacked)} ({game.seats[attacked.controller].name})" if attacked else "a permanent that has left"
-                self._refuse("say_why", f"{ops.public_name(mutations.get(game, block['attacker']))} is attacking {whom}, "
-                                        "not you or a permanent of yours, and only the player attacked blocks it. If an effect lets you block "
-                                        "it all the same, declare your blocks again with `because` naming that effect; nothing has been declared.")
-            problem = mechanics.block_problem(game, blocker, mutations.get(game, block["attacker"]), self.card_lookup)
-            if problem and self.card_lookup and not args.get("because"):
-                self._refuse("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
-                                        "`because` naming that effect; nothing has been declared.")
-            game.turn.blockers.append({"blocker": blocker.id, "attacker": block["attacker"]})
-            game.facts.append(triggers.fact(game, "blocks", name=blocker.name, controller=seat, obj=blocker))
-            names.append(f"{ops.public_name(blocker)} blocks {ops.public_name(mutations.get(game, block['attacker']))}")
-        problem = mechanics.menace_problem(game, args.get("blocks", []), self.card_lookup) if self.card_lookup else None
-        if problem and not args.get("because"):
-            self._refuse("say_why", f"{problem} Declare your blocks again with two blockers on it or none; or with `because`, if an "
-                                    "effect allows this block. Nothing has been declared.")
-        turn.turn_action_done(game)
-        return ops.Told(public=[f"{self._name(seat)}: {', '.join(names) or 'no blocks'}."])
+        return combat.declare_blockers(game, seat, args, lookup=self.card_lookup, replaying=self._replaying)
 
     def _do_combat_damage(self, game: Game, seat: int, args: dict):
-        """One combat damage step: the damage as the table worked it out or as the player assigns it, what follows
-        from the table's own numbers (lifelink, deaths), the player's follow-up, and the end of the step."""
-        self._expect_action(game, "combat_damage")
-        told = ops.Told()
-        proposal = self._take_proposal(game, args, told) if args.get("as_proposed") else None
-        game.turn.damage_steps += 1
-        if rules.strikers_remembered(game) and game.turn.damage_steps == 1:
-            game.turn.struck_first = proposal["strikers"] if proposal else \
-                sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
-        for hit in args.get("assignments", []):
-            self._deal(game, seat, mutations.get(game, hit["source"]), hit["target"], ops._count(hit, "amount"), told)
-        if proposal:
-            self._after_proposed_damage(game, proposal, told)
-        if args.get("then"):
-            followup = ops.apply_batch(game, self.dice, seat, args["then"], replaying=self._replaying)
-            told.public += followup.public
-            told.show += followup.show
-        if args.get("another_step"):
-            game.turn.remaining.insert(0, "combat_damage")
-        if game.control.kind == "turn_action":  # unless a follow-up ended the game or asked a question
-            turn.turn_action_done(game)
-        elif game.control.kind == "request" and rules.question_ends_damage(game):
-            # The damage is dealt. The pen used to come back here once the question was answered, to a step that could be
-            # neither finished nor dealt again; now the step ends with the answer, and the attacker acts on it with priority.
-            game.requests[-1]["return_to"]["detail"]["done"] = True
-        return told
-
-    def _take_proposal(self, game: Game, args: dict, told: ops.Told) -> dict:
-        """The table's own arithmetic for this step, written into the recorded call so that the journal says what was
-        dealt without a reader redoing the sums."""
-        proposal = mechanics.propose_damage(game, self.card_lookup)
-        if proposal is None:
-            lacking = mechanics.unknown(game, self.card_lookup)
-            raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
-                             f"{', '.join(ops.public_name(o) for o in lacking)}. Give the assignments yourself." if lacking else
-                             "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
-                             "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
-        told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"])
-                           + (f" (changed as it is dealt: {'; '.join(proposal['changed'])})" if proposal["changed"] else "") + ":")
-        args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
-        return proposal
-
-    def _deal(self, game: Game, seat: int, source: Obj, target: dict, amount: int, told: ops.Told) -> None:
-        """Combat damage from one source to one player or permanent, and what the table does about it at once."""
-        def dealt(**to) -> None:
-            if amount:
-                game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to))
-        if "seat" in target:
-            player = game.seats[ops._seat(game, target["seat"])]
-            lost = ledger.adjusted(game, ledger.would(game, "life", seat=player.index, amount=amount, delta=-amount)) \
-                if rules.modifiers_apply(game) else ledger.Adjusted(amount)
-            lost = ledger.Adjusted(amount) if lost.unsure else lost
-            player.life -= lost.amount
-            told.public.append(f"{ops.public_name(source)} deals {amount} to {player.name} ({player.life} life"
-                               + (f": they lose {lost.amount}, which is {lost.why}" if lost.why else "") + ").")
-            dealt(to="player", to_player=player.index)
-            if lost.amount:
-                game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-lost.amount))
-            if source.is_commander and amount:
-                ops.apply_op(game, self.dice, seat, {"op": "commander_damage", "seat": player.index, "commander": source.id, "amount": amount}, told)
-            return
-        victim = mutations.get(game, target["obj"])
-        if "planeswalker" in victim.type_line.lower() and "creature" not in victim.type_line.lower():
-            # Rule 306.8: damage dealt to a planeswalker takes that many loyalty counters off it; with none left it goes (704.5i).
-            left = max(0, victim.counters.get("loyalty", 0) - amount)
-            victim.counters["loyalty"] = left
-            told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)}, which has {left} loyalty left.")
-            dealt(to="permanent", target_id=victim.id)
-            if left == 0 and rules.loyalty_death(game):
-                mutations.move(game, victim, "graveyard")
-                told.public.append(f"{ops.public_name(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
-            return
-        victim.damage += amount
-        dealt(to="permanent", target_id=victim.id)
-        told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)}.")
-
-    def _after_proposed_damage(self, game: Game, proposal: dict, told: ops.Told) -> None:
-        """What follows from damage the table worked out itself: lifelink, the deaths it is sure of, and whether
-        anyone is left to deal regular damage after a first-strike step."""
-        for who, amount in proposal["gains"].items():
-            game.seats[who].life += amount
-            game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
-            told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
-        for obj_id in proposal["deaths"]:
-            dead = game.objects[obj_id]
-            gone = mutations.move(game, dead, "graveyard")
-            told.public.append(f"{ops.public_name(dead)} has lethal damage and dies.")
-            if gone is not None and gone.is_commander:  # it did die; its owner may choose the graveyard instead, by hand
-                mutations.move(game, gone, "command")
-                told.public.append(f"{gone.name} is a commander, and goes from the graveyard to the command zone (rule 903.9a).")
-        later = mechanics.propose_damage(game, self.card_lookup) if proposal["first_strike_step"] else None
-        if later and later["assignments"]:  # somebody is left to deal regular damage after the first-strike step
-            game.turn.remaining.insert(0, "combat_damage")
+        return combat.damage(game, self.dice, seat, args, lookup=self.card_lookup, replaying=self._replaying)
 
     def affordable(self, seat: int) -> list[dict]:
         """The cards in `seat`'s hand and command zone that it could pay for now, each with a payment ready to use, in
-        the seat's own handles: {name, card, tap, pool?}. Mana is counted from its untapped sources and its pool. A
-        card with an additional cost ("sacrifice a creature") is left out when the board shows no way of paying it;
-        where it is paid, or the table cannot tell, the entry has `also`, the cost in the card's words, and with it
-        `unchecked` true for a card that is castable by its mana alone, as far as the table can say."""
+        the seat's own handles: {name, card, tap, pool?, costs?}. Mana is counted from its usable sources and its pool
+        (`mana.usable`), and each payment is the one the table would make by itself for that card alone (`mana.plan`): it
+        spends first what the other cards held want least. `costs` says what the payment costs beside mana, a sentence
+        a source ("Treasure: it is sacrificed"); the table pays those as the payment is made. A card with an additional
+        cost ("sacrifice a creature") is left out when the board shows no way of paying it; where it is paid, or the
+        table cannot tell, the entry has `also`, the cost in the card's words, and with it `unchecked` true for a card
+        that is castable by its mana alone, as far as the table can say. Each payment is for its card alone: two of
+        them may tap the same land (`payments_together` gives payments that do not)."""
         if not self.card_lookup:
             return []
-        game, handles = self.game, self.handles[seat]
         held = self._castable(seat)
-        by_name = {game.objects[i].name: i for i, _ in reversed(held)}
-        found = []
-        for name, tapped, floating in mana.affordable(game, seat, self._costed(held), self.card_lookup):
-            extra = costs.additional(game, seat, game.objects[by_name[name]], self.card_lookup(name))
-            found.append({"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped],
-                          **({"pool": floating} if floating else {}),
-                          **({"also": extra[1], **({"unchecked": True} if extra[0] == costs.UNCHECKED else {})} if extra else {})})
-        return found
+        by_name = {self.game.objects[i].name: i for i, _ in reversed(held)}
+        return [self._offer(seat, by_name[name], used) for name, used in mana.affordable(self.game, seat, self._costed(held), self.card_lookup)]
 
-    def _held(self, seat: int) -> list[tuple[int, int]]:
+    def _offer(self, seat: int, obj_id: int, used: list[mana.Use]) -> dict:
+        """A card with the payment the table worked out for it, as `affordable` gives it."""
+        game, handles, name = self.game, self.handles[seat], self.game.objects[obj_id].name
+        floating = "".join(use.floating for use in used if use.floating)
+        dear = [f"{game.objects[use.id].name}: {', '.join(mana.price(use.way))}" for use in used if use.way is not None and mana.price(use.way)]
+        extra = payment.additional(game, seat, game.objects[obj_id], self.card_lookup(name))
+        return {"name": name, "card": handles.of("c", obj_id), "tap": [handles.of("c", use.id) for use in used if use.id is not None],
+                **({"pool": floating} if floating else {}), **({"costs": dear} if dear else {}),
+                **({"also": extra[1], **({"unchecked": True} if extra[0] == payment.UNCHECKED else {})} if extra else {})}
+
+    def _held(self, seat: int, game: Game | None = None) -> list[tuple[int, int]]:
         """The cards a seat could cast in the ordinary way, each with its commander tax: its hand and its command zone."""
-        me = self.game.seats[seat]
-        return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(self.game.objects[i].name, 0)) for i in me.command]
+        game = game or self.game
+        me = game.seats[seat]
+        return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(game.objects[i].name, 0)) for i in me.command]
 
     def _castable(self, seat: int) -> list[tuple[int, int]]:
         """`_held`, without the cards whose additional cost the board shows no way of paying."""
         def unmet(obj_id: int) -> bool:
-            extra = costs.additional(self.game, seat, self.game.objects[obj_id], self.card_lookup(self.game.objects[obj_id].name))
-            return extra is not None and extra[0] == costs.UNMET
+            extra = payment.additional(self.game, seat, self.game.objects[obj_id], self.card_lookup(self.game.objects[obj_id].name))
+            return extra is not None and extra[0] == payment.UNMET
         return [(obj_id, tax) for obj_id, tax in self._held(seat) if not unmet(obj_id)]
 
     def _costed(self, held: list[tuple[int, int]]) -> list[tuple[str, dict | None, int]]:
         return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
 
     def mana_ready(self, seat: int) -> list[dict]:
-        """The mana `seat` could spend now, source by source: each untapped permanent that taps for mana as {"colors",
-        "amount", "card": its handle}, and each floating mana as {"colors", "amount": 1, "card": None, "floating":
-        color}. `amount` and `colors` are what pays for anything, which is what `affordable` counts when it is not
-        told what is paid for. A source whose mana may be spent only on some things also has "restricted": {"amount",
-        "colors", "text"}, the most it gives where its restriction fits and what the card says that restriction is;
-        its `amount` is then 0 if none of its mana pays for anything."""
+        """The mana `seat` could spend now, source by source: each permanent with a mana ability it could use now and the
+        table could pay for whole (`mana.usable`) as {"colors", "amount", "card": its handle}, and each floating mana as
+        {"colors", "amount": 1, "card": None, "floating": color}. `amount` is what the source nets, less the mana its own
+        ability takes (Cabal Coffers with five Swamps is 3), and with `colors` it is what pays for anything, which is what
+        `affordable` counts when it is not told what is paid for. A source whose mana may be spent only on some things
+        also has "restricted": {"amount", "colors", "text"}, the most it gives where its restriction fits and what the
+        card says that restriction is; its `amount` is then 0 if none of its mana pays for anything. A source whose mana
+        costs more than a tap has "costs", a sentence for each ability that does ("{U}{R}: it deals 1 damage to its
+        controller", "{W}{U}{B}{R}{G}: it is sacrificed"); the table pays those when the source is used in a payment."""
         def colors(found) -> list[str]:
             return sorted(found, key=(mana.COLORS + "C").index)
+
+        def most(found: list) -> tuple[int, set[str]]:
+            return max([0, *(len(units) - way["mana_in"] for way, units in found)]), {color for _, units in found for unit in units for color in unit}
+        by_source: dict[int, list] = {}
+        for obj, way, units in mana.usable(self.game, seat, self.card_lookup):
+            by_source.setdefault(obj.id, []).append((way, units))
         ready = []
-        for made in mana.untapped(self.game, seat, self.card_lookup):
-            free = mana.spendable(made) or {"colors": set(), "amount": 0}
-            ready.append({"colors": colors(free["colors"]), "amount": free["amount"], "card": self.handles[seat].of("c", made["id"]),
-                          **({"restricted": {"amount": made["amount"], "colors": colors(made["colors"]), "text": made["restriction"].get("text", "")}}
-                             if "restriction" in made else {})})
+        for obj_id, found in by_source.items():
+            (amount, free), (limit, any_colors) = most([(way, units) for way, units in found if not way["restricted"]]), most(found)
+            limited = limit > amount or (any_colors != free and limit > 0)
+            dear = ["".join(f"{{{c}}}" for c in colors(way["colors"])) + ": " + ", ".join(mana.price(way)) for way, _ in found if mana.price(way)]
+            if amount or limited:
+                ready.append({"colors": colors(free) if amount else [], "amount": amount, "card": self.handles[seat].of("c", obj_id),
+                              **({"restricted": {"amount": limit, "colors": colors(any_colors),
+                                                 "text": " ".join(dict.fromkeys(way["restriction"] for way, _ in found if way["restricted"]))}} if limited else {}),
+                              **({"costs": dear} if dear else {})})
         return ready + [{"colors": [m[0]], "amount": 1, "card": None, "floating": m[0]} for m in self.game.seats[seat].pool]
 
     def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
         """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by
         name, commander tax included: see `mana.payable_together` for what "largest" means and what the search costs.
-        A card whose additional cost the board shows no way of paying is in none (see `affordable`)."""
+        Together means a payment for each with no permanent in two of them, and `payments_together` gives those. A card
+        whose additional cost the board shows no way of paying is in none (see `affordable`)."""
         if not self.card_lookup:
             return []
         return mana.payable_together(self.game, seat, self._costed(self._castable(seat)), self.card_lookup, among=among)
+
+    def payments_together(self, seat: int, names: list[str]) -> list[dict] | None:
+        """Payments that pay for all of these cards of `seat`'s at once, in the order given: an entry each, as `affordable`
+        gives one, and no permanent or floating mana in two of them, so that all can be made one after another. None if
+        the cards cannot be paid for together, or one of them is not a card the seat could cast (`payable_together`
+        gives the sets that can)."""
+        if not self.card_lookup:
+            return None
+        held = self._castable(seat)
+        chosen = []
+        for name in names:
+            found = next((entry for entry in held if self.game.objects[entry[0]].name == name and entry not in chosen), None)
+            if found is None:
+                return None
+            chosen.append(found)
+        paid = mana.together(self.game, seat, self._costed(chosen), self.card_lookup, others=self._costed([entry for entry in held if entry not in chosen]))
+        return None if paid is None else [self._offer(seat, obj_id, used) for (obj_id, _), used in zip(chosen, paid, strict=True)]
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of
         `ledger.CONCERNS`: draw, mill, life, counters, token, damage, untap, loss, combat, death, unspent_mana), each as
         {source, controller, text}. While the list is not empty the table does not perform such an event by itself,
         and a driver should not have it do so either: `not table.bearing("combat")` is what a driver asks before it
-        applies the table's combat arithmetic unasked."""
-        return [{"source": ledger.named(self.game, e), "controller": e.get("controller"), "text": str(e.get("text", ""))}
-                for e in ledger.bearing(self.game, kind)]
+        applies the table's combat arithmetic unasked. For combat the list also has what the card data shows a card in
+        play to say of combat damage that the table does not apply (`mechanics.said`): protection, a creature in this
+        combat with "prevent all combat damage that would be dealt to this creature", a permanent with "each creature
+        assigns combat damage equal to its toughness"."""
+        found = [{"source": ledger.named(self.game, e), "controller": e.get("controller"), "text": str(e.get("text", ""))} for e in ledger.bearing(self.game, kind)]
+        if kind == "combat" and self.card_lookup:
+            fighting = [i for entry in (*self.game.turn.attackers, *self.game.turn.blockers) for i in (entry["attacker"], entry.get("blocker"))]
+            found += [{"source": source.name, "controller": source.controller, "text": text}
+                      for source, text in mechanics.said(self.game, self.card_lookup, "damage", [i for i in fighting if i is not None])]
+        return found
 
     def proposed_damage(self, viewer: int | None) -> dict | None:
         """This combat damage step as the table works it out, in `viewer`'s handles, with a line of
         text for each thing that would happen. None when it cannot, or no damage step is waiting."""
-        game = self.game
-        if game.control.action != "combat_damage":
-            return None
-        proposal = mechanics.propose_damage(game, self.card_lookup)
-        if proposal is None:
-            return None
-        handles = self.handles[viewer]
-
-        def name(target: dict) -> str:
-            return game.seats[target["seat"]].name if "seat" in target else ops.public_name(game.objects[target["obj"]])
-        lines = [f"{ops.public_name(game.objects[a['source']])} deals {a['amount']} to {name(a['target'])}" for a in proposal["assignments"]]
-        lines += [f"{game.seats[who].name} gains {amount} (lifelink)" for who, amount in proposal["gains"].items()]
-        lines += [f"{ops.public_name(game.objects[i])} dies" for i in proposal["deaths"]]
-        return {"lines": lines or ["no damage is dealt"], "first_strike_step": proposal["first_strike_step"], "basis": proposal["basis"],
-                "changed": proposal["changed"], "unsure": proposal["unsure"],
-                "needs_your_choice": [handles.of("c", i) for i in proposal["needs_choice"]]}
-
-    def _expect_action(self, game: Game, action: str) -> None:
-        if game.control.action != action:
-            raise TableError("wrong_action", f"The table is waiting for `{game.control.action}`.")
+        return combat.proposed(self.game, self.handles[viewer], self.card_lookup)
 
     def _do_concede(self, game: Game, seat: int, args: dict):
         mutations.eliminate(game, seat, "conceded")
@@ -954,7 +858,7 @@ class Table:
         their loss. In a game with no auditor nobody is ever listed for long: the table removes them the next time
         anyone would get priority. In a gated game it removes them when a checkpoint is released, so that what led to
         the loss is audited first: a driver that sees a loss here calls `checkpoint()`, audits, and calls `release()`."""
-        return mechanics.lost(self.game)
+        return state_based.lost(self.game)
 
     def upgrade(self) -> dict:
         """Bring a game recorded under older table rules up to the current ones, from this point on. The
@@ -1096,7 +1000,7 @@ class Table:
         stands and, for each list, why the table refused it, or None if it took it; a refused list changes nothing,
         and the next is tried on what stands. Nothing of this table is changed, journalled or told to anyone."""
         tried = copy.copy(self)
-        tried.game, tried.dice, tried.handles = copy.deepcopy(self.game), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
+        tried.game, tried.dice, tried.handles = self.game.copy(), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
         tried.events, tried.notes, tried._wakes, tried.on_event = list(self.events), dict(self.notes), {}, None
         tried.game.control = Control.correction(seat, because, resume("advance"))  # the pen, for as long as the copy lasts
         refused = []
@@ -1123,7 +1027,7 @@ class Table:
         past = _past or Table.replay(self.config, self.events[: to_event + 1], card_lookup=self.card_lookup)
 
         def run(game: Game):
-            restored = copy.deepcopy(past.game)
+            restored = past.game.copy()
             restored.next_id = game.next_id  # ids are never reused, so handles from the abandoned line stay dead
             for seat in restored.seats:
                 mutations.shuffle(restored, seat.index, self.dice, only_unknown=True)

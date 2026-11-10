@@ -5,11 +5,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from test_table import hand, pass_until, seats
-from test_table_fixes import replays
-
 from fcsim.table import ScriptedRunner, Table, rules
 from fcsim.table.model import MECHANICS, Game, Seat
+from test_table import hand, pass_until, seats
+from test_table_fixes import replays
 
 
 def test_every_version_gate_is_a_named_rule_stated_once():

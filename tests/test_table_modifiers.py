@@ -5,11 +5,11 @@ mill one or more cards, they mill that many cards plus four instead") made every
 from __future__ import annotations
 
 import pytest
-from test_table import combat_table, pass_until, seats, to_damage
-from test_table_fixes import handle_of, replays
 
 from fcsim.table import ScriptedRunner, Table, ledger
 from fcsim.table.model import MECHANICS
+from test_table import combat_table, pass_until, seats, to_damage
+from test_table_fixes import handle_of, replays
 
 CRYSTAL = "If an opponent would mill one or more cards, they mill that many cards plus four instead."
 

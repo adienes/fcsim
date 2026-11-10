@@ -98,7 +98,9 @@ def delayed(*, step: str, whose: int | str, controller: int, text: str, script: 
     """A delayed trigger: it belongs to no permanent, and is used up by the step it waits for."""
     entry: Entry = {"kind": "delayed", "step": step, "whose": whose, "controller": controller, "text": text, "source": None}
     if script is not None:
-        entry["script"], entry["bound"] = script, dict(bound or {})
+        entry["script"] = script
+    if script is not None or bound is not None:
+        entry["bound"] = dict(bound or {})
     return entry
 
 

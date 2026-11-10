@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from . import ledger
+from . import ledger, rules
 from .model import Game, TableError
 
 OBJECTS = ("self", "it", "each_creature_you_control", "each_other_creature_you_control")
@@ -137,9 +137,11 @@ def _mutations(game: Game, step: dict, controller: int, bound: dict) -> list[dic
     elif op in ("tap", "untap"):
         found += [{"op": op, "objs": [obj.id]} for obj in _objects(game, step["what"], controller, bound) if obj.zone == "battlefield"]
     elif op == "move":
-        expected = "battlefield" if step["to"] != "battlefield" else "exile"  # "exile it" finds it on the battlefield; "return it" where it was sent
+        # "Exile it" finds it on the battlefield; "return it" finds it where it was sent, which is exile for Norin the Wary and, since
+        # rules version 13, a graveyard for Nine-Lives Familiar.
+        expected = ("battlefield",) if step["to"] != "battlefield" else ("exile", "graveyard") if rules.scripts_return_the_dead(game) else ("exile",)
         found += [{"op": "move", "obj": obj.id, "to": step["to"], **({"controller": obj.owner} if step["to"] == "battlefield" else {})}
-                  for obj in _objects(game, step["what"], controller, bound) if obj.zone == expected]
+                  for obj in _objects(game, step["what"], controller, bound) if obj.zone in expected]
     return found
 
 

@@ -15,7 +15,12 @@ _ACTIVATED = re.compile(r"^(?:[^—:{]{1,40} — )?(?P<cost>[^:]+): (?P<effect>.
 # The first thing an effect adds: symbols ("{W}{U}", and the first of "{B}{B}, {B}{R}, or {R}{R}"), or mana counted in words.
 _ADDS = re.compile(r"\b[Aa]dds? (?:(?:an amount of |that much |X )?(?P<symbols>(?:\{[^}]+\})+)|(?:an additional )?(?P<count>an amount of|\w+) mana\b)")
 _VARIES = re.compile(r"for each|equal to|that much|\bX\b", re.IGNORECASE)
-_PAID_IN_MANA_OR_LIFE = re.compile(r"(?:\{[^}]+\})+|Pay \d+ life", re.IGNORECASE)
+_MANA_PAID = re.compile(r"(?:\{[^}]+\})+")
+_LIFE_PAID = re.compile(r"Pay (\d+) life", re.IGNORECASE)
+# The permanent an ability is on, as its own text names it: "this artifact", "this token", "it", or (to be put in) its name.
+_ITSELF = r"(?:this [A-Za-z]+|it{name})"
+_OF_THE_MANA = re.compile(r"\b(?:that|this) mana\b|\bnext cast\b")  # a sentence about the mana being spent, not about it being made
+_FOR_EACH = re.compile(r"\bfor each (?P<what>[A-Za-z][\w '-]*?) you control(?P<narrowed>[^.]*)")
 # What an ability says of where its mana may go: 191 cards say the first and some 50 the second (Jegantha, the Powerstones).
 _RESTRICTS = re.compile(r"(?:Spend this mana only|This mana can't be spent)[^.]*\.")
 # The kinds of spell a "Spend this mana only to cast ..." sentence names, and whether something no type line shows narrows them.
@@ -95,29 +100,36 @@ class Card:
 
     def table_facts(self) -> dict:
         """What the table is handed about a card: numbers and words it carries and does sums with,
-        and never the text of what the card does. `produces` and `mana_amount` are what tapping it
-        for mana gives (`tap_source`): nothing for a card that makes mana some other way.
-        `additional_cost` is what casting it costs beside its mana, as ways a board can be checked for."""
+        and never the text of what the card does. `mana` is the one description of the card as a source
+        of mana: its mana abilities (`mana_abilities`), each with what it makes and everything it costs,
+        which is what the table plans and checks payments with and pays the costs of. `produces` and
+        `mana_amount` are the short answer for whoever only asks what tapping it gives turn after turn
+        (`tap_source`): nothing for a card that makes mana some other way. `additional_cost` is what
+        casting it costs beside its mana, as ways a board can be checked for. `combat` is what a
+        permanent's text says of combat beyond its keywords (`combat_facts`)."""
         source = self.tap_source or {"colors": [], "amount": 1}
-        # Mana that may be spent only on some things, as data: what the card says, how much of the mana pays for anything
-        # and in which colors, and the kinds of spell the rest is certain to pay for (alternatives of type-line words).
-        limited = {"text": source["restriction"], "free": source["unrestricted"], "free_colors": source["unrestricted_colors"],
-                   "spells": source["restricted_to"]} if source.get("restriction") else None
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
-                "mana_restriction": limited, "additional_cost": additional_cost(self.front.oracle_text)}
+                "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text),
+                "combat": combat_facts(self.front.oracle_text, self.front.name) if self.is_permanent else None}
 
     @property
     def mana_abilities(self) -> list[dict]:
         """The activated abilities of this card that add mana, read from its oracle text (`mana_abilities`):
-        those of the front face, and of the land on the back of a modal card, which is played as itself."""
+        those of the front face, and of the land on the back of a modal card, which is played as itself.
+
+        A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
+        (Urborg, Yavimaya: "each land is a Swamp"), and is tapped for one mana of those colors."""
         faces = self.faces if self.layout == "modal_dfc" else self.faces[:1]
-        return [ability for face in faces for ability in mana_abilities(face.oracle_text, face.type_line, self.produced_mana)]
+        found = [ability for face in faces for ability in mana_abilities(face.oracle_text, face.type_line, self.produced_mana, name=face.name)]
+        return found or ([tapped_for(sorted(self.produced_mana))] if self.is_land and self.produced_mana else [])
 
     @property
     def tap_source(self) -> dict | None:
         """What this card gives when it is simply tapped for mana: {"colors", "amount", "unrestricted", "restriction"}, or None.
+        The short answer, for whoever asks what a card adds to a deck's mana turn after turn; the whole of it is
+        `mana_abilities`, which the table is given.
 
         Computed from the abilities whose whole cost is {T} with at most mana or life beside it. `amount`
         is the best of them net of the mana its own cost takes, so a Signet or a filter land ({1}, {T}:
@@ -134,15 +146,10 @@ class Card:
         colors are for one creature type. `restriction` is what the card says of the rest ("Spend this mana
         only to cast Myr spells or activate abilities of Myr."), or None when all of `amount` and `colors` is
         unrestricted; `restricted_to` is the kinds of spell that sentence is certain to let it cast
-        (`restricted_to`).
-
-        A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
-        (Urborg, Yavimaya: "each land is a Swamp"), and is one mana of those colors."""
-        abilities = self.mana_abilities
-        steady = [a for a in abilities if a["steady"] and a["net"] >= 1]
+        (`restricted_to`)."""
+        steady = [a for a in self.mana_abilities if a["steady"] and a["net"] >= 1]
         if not steady:
-            return {"colors": sorted(self.produced_mana), "amount": 1, "unrestricted": 1, "unrestricted_colors": sorted(self.produced_mana),
-                    "restriction": None, "restricted_to": []} if self.is_land and self.produced_mana and not abilities else None
+            return None
 
         def gives(ability: dict) -> int:
             return min(ability["net"], 1) if ability["conditional"] else ability["net"]
@@ -221,6 +228,93 @@ def _way(words: str) -> dict:
     return {"unknown": True}
 
 
+# The keyword abilities that say who may block a creature or what its combat damage does (rule 702: fear, intimidate, shadow,
+# skulk, horsemanship, landwalk, protection, wither, banding), beside the ones a table works out itself. A rule's list, not cards.
+_COMBAT_KEYWORD = re.compile(r"(?:fear|intimidate|shadow|skulk|horsemanship|wither|banding|protection from\b.*|[a-z]+walk|trample over planeswalkers)", re.IGNORECASE)
+_SPEAKS_OF_COMBAT = re.compile(r"\bblock(?:s|ed|ing|er|ers)?\b|\battack(?:s|ed|ing|er|ers)?\b|\bcombat damage\b|\bprevent\b[^.]*\bdamage\b|\bdouble\b[^.]*\bdamage\b"
+                               r"|\bprotection from\b|\b(?:infect|toxic|wither|fear|intimidate|shadow|skulk|horsemanship|banding)\b", re.IGNORECASE)
+# Lines that are no static ability of a permanent: a trigger (with its ability word, its modes and its table of results), a chapter, what a card says of itself as a spell.
+_NOT_STATIC = re.compile(r"(?:[^—]{1,40} — )?(?:When|Whenever|At)\b|[IVX]+(?:, [IVX]+)* — |•|\d+(?:—\d+)? \||This spell\b|You may cast\b|As an additional cost\b")
+_ONLY_NONCOMBAT = re.compile(r"^(?=.*\bnoncombat damage\b)(?!.*\b(?:block|attack|combat damage\b))", re.IGNORECASE)
+_CONDITION = re.compile(r"\b(?:as long as|unless|if|while|during|except|only)\b", re.IGNORECASE)
+_ATTACHED_TO = re.compile(r"(?:Enchanted|Equipped) (?:creature|permanent)\b")
+# What a sentence about one permanent says flatly, each with the fact it is: the rest of what the table applies to a creature in combat.
+_FLATLY = (("unblockable", re.compile(r"\bcan't be blocked\b(?! by\b)", re.IGNORECASE)),
+           ("cant_block", re.compile(r"\bcan't (?:attack or )?block\b(?! (?:creatures|more|alone)\b)", re.IGNORECASE)),
+           ("as_counters", re.compile(r"\bha(?:s|ve)\b[^.]*\binfect\b", re.IGNORECASE)))
+_POISONS = re.compile(r"\binfect\b|\btoxic \d+", re.IGNORECASE)
+# What a sentence the table cannot apply bears on: whether a block is legal, whether an attack is, what combat damage comes to.
+_BEARS_ON = (("block", re.compile(r"\bcan(?:'t)? (?:attack or )?block\b|\bcan(?:'t)? be blocked\b|\bmust be blocked\b|\bblocks? each\b|\bable to block\b|\bprotection from\b"
+                                  r"|\b(?:fear|intimidate|shadow|skulk|horsemanship|banding)\b|walk\b", re.IGNORECASE)),
+             ("attack", re.compile(r"\bcan(?:'t)? attack\b|\battacks? each \w+ if able\b|\bmust attack\b", re.IGNORECASE)),
+             ("damage", re.compile(r"damage|\bprevent|\bprotection from\b|(?<!you )\bha(?:s|ve)\b|\bgets?\b|\bgains?\b|\b(?:infect|toxic|wither|banding)\b|\bdouble\b", re.IGNORECASE)))
+
+
+def _no_facts() -> dict:
+    return {"cant_block": False, "unblockable": False, "as_counters": False, "toxic": 0, "says": []}
+
+
+def combat_facts(oracle_text: str, name: str = "") -> dict:
+    """What a permanent's text says of combat beyond the keywords Scryfall lists, as facts a table can use. Of the permanent itself:
+
+        cant_block    it can't block ("This creature can't block.", and decayed, which rule 702.147a defines as that)
+        unblockable   it can't be blocked, said flatly
+        as_counters   it has infect: its damage is poison counters to a player and -1/-1 counters on a creature (rule 702.90)
+        toxic         the poison counters its combat damage gives a player besides (rule 702.164c), all its toxic added up
+        says          whatever else it says of itself in combat that is always true while it is in play: a keyword that limits
+                      blocking or changes damage (fear, shadow, protection from red), and each sentence that speaks of its
+                      attacking, its blocking or its combat damage, as {"text", "on"}. `text` is the card's words, for a
+                      player to read; `on` says what it bears on, of "block", "attack" and "damage".
+
+    `host` is the same facts for the permanent it is attached to, from its sentences about "enchanted creature" and "equipped
+    creature" (Aqueous Form, Whispersilk Cloak, Grafted Exoskeleton). `others` is what it says, as `says` has it, of anything
+    else: "Creatures you control ...", "Each creature assigns combat damage equal to its toughness ...".
+
+    Nothing under a `says` or in `others` is something a table can apply: each is there so that a table knows not to trust its
+    own sums or its own check of a block, and can say which card is why. Triggered and activated abilities are left out (a
+    trigger is offered when it happens, and an activated ability does nothing until its player uses it), and so is what a card
+    grants in quotes, and its reminder text. A sentence with a condition ("as long as", "unless") is never a flat fact."""
+    itself = "(?:this [A-Za-z]+" + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
+    facts: dict = {**_no_facts(), "host": _no_facts(), "others": []}
+
+    def said(text: str) -> dict:
+        return {"text": text, "on": [what for what, words in _BEARS_ON if words.search(text)]}
+    for line in (re.sub(r'"[^"]*"', "", re.sub(r"\([^)]*\)", "", line)).strip() for line in oracle_text.splitlines()):
+        if not line or _NOT_STATIC.match(line) or (":" in line and _ACTIVATED.match(line)):
+            continue
+        parts = [part.strip() for part in re.split(r"[,;]", line)]
+        if "." not in line and all(len(part.split()) <= 4 or part.lower().startswith("protection from") for part in parts):  # a line of keywords
+            for part in parts:
+                if part.lower() == "infect":
+                    facts["as_counters"] = True
+                elif found := re.fullmatch(r"toxic (\d+)", part, re.IGNORECASE):
+                    facts["toxic"] += int(found[1])
+                elif part.lower() == "decayed":
+                    facts["cant_block"] = True
+                elif _COMBAT_KEYWORD.fullmatch(part):
+                    facts["says"].append(said(part))
+            continue
+        for sentence in (sentence.strip() for sentence in re.split(r"(?<=\.) ", line)):
+            if not _SPEAKS_OF_COMBAT.search(sentence) or _ONLY_NONCOMBAT.search(sentence):
+                continue
+            about = facts if re.match(rf"{itself}\b", sentence, re.IGNORECASE) else facts["host"] if _ATTACHED_TO.match(sentence) else None
+            if not said(sentence)["on"]:
+                continue
+            if about is None:
+                facts["others"].append(said(sentence))
+                continue
+            rest = sentence
+            if not _CONDITION.search(sentence):  # what it says flatly is a fact; anything it says besides is still said
+                for fact, words in _FLATLY:
+                    about[fact] = about[fact] or bool(words.search(sentence))
+                    rest = words.sub(lambda found: "can't attack" if "attack" in found[0] else "", rest) if fact != "as_counters" else rest
+                about["toxic"] += sum(int(n) for n in re.findall(r"\btoxic (\d+)", sentence, re.IGNORECASE))
+                rest = _POISONS.sub("", rest)
+            if _SPEAKS_OF_COMBAT.search(rest) and said(rest)["on"]:
+                about["says"].append(said(sentence))
+    return facts
+
+
 def additional_cost(oracle_text: str) -> dict | None:
     """What a spell costs beside its mana, where its text says "As an additional cost to cast this spell, ...": {"text":
     those words, "ways": the alternatives it gives, any one of which pays it}. None when there is none, or it is a "may".
@@ -260,26 +354,54 @@ def restricted_to(sentence: str) -> list[list[str]]:
     return found
 
 
-def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[str, ...] = ()) -> list[dict]:
-    """Every activated ability in a face's oracle text whose effect adds mana, as facts:
+def tapped_for(colors: list[str], amount: int = 1) -> dict:
+    """The plainest mana ability there is, "{T}: Add" that much mana of any of these colors, as `mana_abilities` gives one."""
+    return {"text": "{T}: Add " + (" or ".join(f"{{{color}}}" for color in colors) or "mana") + ".", "cost": "{T}", "taps": True, "mana_in": 0,
+            "life": 0, "sacrifice": False, "owed": [], "steady": True, "conditional": False, "restricted": False, "restriction": None, "spells": [],
+            "makes": [list(colors)] * amount, "adds": amount, "net": amount, "varies": False, "per": None, "colors": list(colors), "damage": 0, "riders": [], "later": []}
 
+
+def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[str, ...] = (), *, name: str = "") -> list[dict]:
+    """Every activated ability in a face's oracle text whose effect adds mana, as facts. This is the one description
+    of a source of mana: `Card.tap_source` sums it up, and the table is given it whole.
+
+        text     the ability as printed, less its reminder text
+    What it costs:
         cost     the cost as printed ("{1}, {T}")
         taps     whether {T} is part of the cost
+        mana_in  how much mana the cost takes
+        life     life paid ("Pay 1 life")
+        sacrifice  whether the permanent itself is sacrificed ("Sacrifice this artifact", a Treasure's "Sacrifice this token")
+        owed     every other part of the cost, in the card's words ("Tap an untapped creature you control"): nobody but its
+                 player can pay those
         steady   whether the cost is {T} with nothing but mana or life beside it: usable every turn
         conditional  whether it says "Activate only if" (a Verge's second color, Temple of the False God)
+    What it makes:
+        makes    the mana it adds, one entry a mana, each the colors (and "C") that mana can be: [["W"], ["U"]] for a
+                 Signet, [["B", "R"]] for "Add {B} or {R}", three times all five for "three mana of any one color"
+        adds     how much that is (1 where it varies: "for each", X)
+        net      `adds` less `mana_in`
+        varies   whether the amount depends on the board
+        per      where it varies as "for each Swamp you control": those kinds, as type-line words, to be counted among
+                 its controller's permanents ([["Swamp"]]); None for any other way of varying
+        colors   every color it can add
+    What comes with the mana:
         restricted  whether the mana may be spent only on some things ("Spend this mana only ...", "This mana can't be spent ...")
         restriction  the sentence that says so, or None
-        adds     how much mana the effect adds (1 where it varies: "for each", X)
-        net      `adds` less the mana in the cost
-        varies   whether the amount depends on the board
-        colors   the colors (and "C") it can add
+        spells   the kinds of spell that sentence is certain to let the mana cast (`restricted_to`)
+        damage   damage the permanent deals to its controller as the ability resolves (a Talisman, a pain land)
+        riders   what else the ability does as it resolves, in the card's words ("You gain 2 life.")
+        later    what it says of the mana once it is spent, in the card's words ("When that mana is spent to cast a creature
+                 spell that shares a creature type with your commander, scry 1."): nothing to do as the mana is made
 
     Only "cost: effect" is read. A triggered "add" is no ability to activate, an ability the card grants in
     quotes belongs to something else, and reminder text is skipped, except where it is the whole of a line:
     that is how a land with a basic type states its mana ability. A land's basic types give theirs whether
     stated or not. Colors the text only describes ("any color", "the chosen color") are taken from
-    `produced_mana`, Scryfall's answer for the card."""
+    `produced_mana`, Scryfall's answer for the card; text with no such answer (a token's) is taken at its word, and
+    "any color" is all five. `name` is the face's own, which older text uses for "this permanent"."""
     found, stated = [], set()
+    itself = _ITSELF.format(name="|" + re.escape(name) if name else "")
     for line in oracle_text.splitlines():
         line = line.strip()
         line = line[1:-1] if line.startswith("(") and line.endswith(")") and line.count("(") == 1 else re.sub(r"\([^)]*\)", "", line)
@@ -289,22 +411,38 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
             continue
         parts = [part.strip() for part in match["cost"].split(",")]
         mana_in = sum(int(s) if s.isdigit() else 0 if s.upper() in ("T", "Q", "X") else 1 for part in parts for s in _SYMBOL.findall(part))
+        life = sum(int(paid[1]) for part in parts if (paid := _LIFE_PAID.fullmatch(part)))
+        sacrificed = [part for part in parts if re.fullmatch("Sacrifice " + itself, part, re.IGNORECASE)]
+        owed = [part for part in parts if part not in sacrificed and not _LIFE_PAID.fullmatch(part) and not (_MANA_PAID.fullmatch(part) and "{Q}" not in part)]
         clause = match["effect"][adds.start():].split(". ")[0]
         varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in _NUMBER_WORDS
         amount = 1 if varies else len(_SYMBOL.findall(adds["symbols"])) if adds["symbols"] else _NUMBER_WORDS[adds["count"].lower()]
         colors = {s for s in _SYMBOL.findall(clause) if s in COLORS + "C"}
         if re.search(r"\b(?:color|type)", clause):
-            colors |= set(produced_mana)
+            colors |= set(produced_mana) or (set(COLORS) if re.search(r"\bany (?:one )?color|\bcombination of colors", clause) else set())
         stated |= colors
+        # "{W}{U}" is one of each; "{B}{B}, {B}{R}, or {R}{R}" and "one mana of any color" are that many, each of any color named.
+        written = [s for s in _SYMBOL.findall(adds["symbols"] or "") if s in COLORS + "C"]
+        makes = [[s] for s in written] if len(written) == amount and set(written) == colors else [sorted(colors, key=(COLORS + "C").index)] * amount
+        each = _FOR_EACH.search(clause) if varies else None
         limits = _RESTRICTS.search(match["effect"])
-        found.append({"cost": match["cost"], "taps": "{T}" in parts, "adds": amount, "net": amount - mana_in, "varies": varies,
-                      "steady": "{T}" in parts and all(part == "{T}" or _PAID_IN_MANA_OR_LIFE.fullmatch(part) for part in parts),
+        # What follows the sentence that adds the mana: damage from the permanent itself is a number; a condition on activating
+        # and a limit on spending are said elsewhere; the rest is the card's own words for its player to carry out.
+        after = [sentence.strip() for sentence in re.split(r"(?<=\.) ", match["effect"][adds.end():].partition(". ")[2]) if sentence.strip()]
+        hurts = [int(dealt[1]) for sentence in after if (dealt := re.fullmatch(rf"{itself} deals (\d+) damage to you\.", sentence, re.IGNORECASE))]
+        rest = [sentence for sentence in after if not re.match(rf"Activate\b|Spend this mana only\b|This mana can't be spent\b|{itself} deals \d+ damage to you\.$"
+                                                               r"|If\b[^.]*\badd\b", sentence, re.IGNORECASE)]
+        later = [sentence for sentence in rest if _OF_THE_MANA.search(sentence)]
+        found.append({"text": match[0], "cost": match["cost"], "taps": "{T}" in parts, "mana_in": mana_in, "life": life, "sacrifice": bool(sacrificed), "owed": owed,
+                      "steady": "{T}" in parts and all(part == "{T}" or _MANA_PAID.fullmatch(part) or _LIFE_PAID.fullmatch(part) for part in parts),
                       "conditional": "Activate only if" in match["effect"], "restricted": limits is not None, "restriction": limits[0] if limits else None,
-                      "colors": sorted(colors)})
+                      "spells": restricted_to(limits[0]) if limits else [], "makes": makes, "adds": amount, "net": amount - mana_in, "varies": varies,
+                      "per": _kinds(each["what"], False) if each and not each["narrowed"].strip() else None,
+                      "colors": sorted(colors), "damage": sum(hurts), "riders": [sentence for sentence in rest if sentence not in later], "later": later})
     for word in type_line.split("—")[-1].split() if "Land" in type_line.split("—")[0] else ():
         color = _BASIC_LAND_TYPES.get(word)
         if color and color not in stated:
-            found.append({"cost": "{T}", "taps": True, "adds": 1, "net": 1, "varies": False, "steady": True, "conditional": False, "restricted": False, "restriction": None, "colors": [color]})
+            found.append(tapped_for([color]))
     return found
 
 

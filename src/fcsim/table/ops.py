@@ -56,6 +56,20 @@ def _where(game: Game, obj: Obj) -> str:
         else f"{_who(game, obj.owner)}'s {obj.zone}"
 
 
+def targets_text(game: Game, targets: list[dict]) -> str:
+    """The targets of a spell, an ability or an attack, as the log names them: " targeting Bob, Grizzly Bears (Cat)"."""
+    names = []
+    for target in targets:
+        if "seat" in target:
+            names.append(game.seats[target["seat"]].name)
+        elif "item" in target:
+            names.append(next((i.source_name for i in game.stack if i.id == target["item"]), "a spell"))
+        else:
+            obj = mutations.get(game, target["obj"])
+            names.append(f"{public_name(obj)} ({game.seats[obj.controller].name})")
+    return f" targeting {', '.join(names)}" if names else ""
+
+
 def _selected(game: Game, dice: Dice, actor: int, op: dict) -> list[Obj]:
     """The objects an op names: by handle (`obj`, `objs`) or by place (`from`)."""
     if "from" in op:
@@ -122,6 +136,7 @@ class Mutation:
     doc: str = ""
     aliases: tuple[str, ...] = ()
     selects: bool = False   # names objects with obj, objs or from
+    own: bool = False       # can be confined to a seat's own cards, permanents, life and mana: what it may do while it answers a question
 
     @property
     def fields(self) -> tuple[str, ...]:
@@ -150,6 +165,12 @@ class Step:
     @property
     def because(self) -> str:
         return f" ({self.op['because']})" if self.op.get("because") else ""
+
+    def each(self) -> list[Obj]:
+        """The objects a mutation changes: every one it names. `counters`, `attach`, `annotate` and five more took the
+        first of several and said nothing of the rest; a journal of then replays so (`rules.every_object_named`)."""
+        found = self.objects()
+        return found if rules.every_object_named(self.game) else found[:1]
 
     def objects(self) -> list[Obj]:
         where = self.op.get("from")
@@ -192,9 +213,9 @@ _DEFAULT_KIND = {"seat": "seat", "count": "count", "controller": "seat", "amount
                  "reason": "text", "prompt": "text", "key": "text", "item": "item", "host": "any", "commander": "obj", "copy_of": "obj"}
 
 
-def mutation(name: str, *args: str, doc: str = "", aliases: tuple[str, ...] = (), selects: bool = False):
+def mutation(name: str, *args: str, doc: str = "", aliases: tuple[str, ...] = (), selects: bool = False, own: bool = False):
     def register(run: Callable[[Step], None]) -> Callable[[Step], None]:
-        MUTATIONS[name] = Mutation(name, tuple(_arg(a) for a in args), run, doc, aliases, selects)
+        MUTATIONS[name] = Mutation(name, tuple(_arg(a) for a in args), run, doc, aliases, selects, own)
         ALIASES.update({alias: name for alias in aliases})
         return run
     return register
@@ -284,15 +305,38 @@ def _shaped(op: dict) -> dict:
     return {**op, "op": ALIASES[op["op"]]} if isinstance(op.get("op"), str) and op["op"] in ALIASES else op
 
 
-def apply_batch(game: Game, dice: Dice, actor: int, batch: list[dict], *, by_table: bool = False, replaying: bool = False) -> Told:
+def _beyond_its_own(game: Game, actor: int, op: dict) -> str | None:
+    """Why a mutation is more than a seat may make while it answers a question: there it changes only what is its own,
+    which is its cards, the permanents it controls, its life, its counters and its mana."""
+    known = MUTATIONS.get(op.get("op"))
+    if known is None:
+        return None  # refused when it is applied, with the mutations there are
+    if not known.own:
+        return f"`{known.name}` is not something done to one's own cards alone"
+    if any(arg.kind in ("seat", "seat?") and op.get(arg.name) not in (None, actor) for arg in known.args) or \
+            (isinstance(op.get("from"), dict) and op["from"].get("seat") != actor):
+        return f"this `{known.name}` names another player"
+    named = [game.objects[i] for i in (op.get("objs") or ([op["obj"]] if "obj" in op else [])) if i in game.objects]
+    other = next((obj for obj in named if actor != (obj.controller if obj.zone == "battlefield" else obj.owner)), None)
+    return f"{public_name(other)} is not yours" if other is not None else None
+
+
+def apply_batch(game: Game, dice: Dice, actor: int, batch: list[dict], *, by_table: bool = False, replaying: bool = False, own_only: bool = False) -> Told:
     """`by_table` is True for the driver's own repairs, which are made in the active player's name but are nobody's play.
-    `replaying` is True while a journal is rebuilt: what it holds was accepted once, and a refusal added since must let it by."""
+    `replaying` is True while a journal is rebuilt: what it holds was accepted once, and a refusal added since must let it by.
+    `own_only` is True for a seat that is answering a question another player's effect put to it: it may give up what
+    is its own (discard its card, sacrifice its permanent, pay its life) before it answers, and nothing else."""
     if not isinstance(batch, list) or not batch or not all(isinstance(op, dict) for op in batch):
         raise TableError("bad_batch", "Give a non-empty list of mutations, each like {\"op\": \"tap\", \"objs\": [...]}.")
     told = Told()
     batch = [_shaped(op) for op in batch]
     for op in batch if not (by_table or replaying) else ():
         _check(op)
+    for op in batch if own_only else ():
+        if (why := _beyond_its_own(game, actor, op)) is not None:
+            raise TableError("not_yours", f"While you answer a question you may change only what is your own (your cards, your permanents, your life, counters and "
+                                          f"mana), with {', '.join(name for name, known in MUTATIONS.items() if known.own)}: {why}. Answer the question, and "
+                                          "whoever asked carries out the rest. Nothing was applied.")
     for index, op in enumerate(batch):
         if op.get("op") == "request_choice" and index != len(batch) - 1:
             raise TableError("bad_batch", "`request_choice` must be the last mutation in its batch: nothing "
@@ -304,7 +348,7 @@ def apply_batch(game: Game, dice: Dice, actor: int, batch: list[dict], *, by_tab
 # ---- the mutations ---------------------------------------------------------------------------------------------------
 
 @mutation("move", "to!: zone", "position: \"top\" | \"bottom\" (library)", "controller", "enters", "face_down=flag", "reveal=flag", "known_by=list",
-          "stay=flag: your own commander only, to leave it there instead of the command zone", selects=True,
+          "stay=flag: your own commander only, to leave it there instead of the command zone", selects=True, own=True,
           doc="zones are library, hand, graveyard, exile, command, battlefield. Cards always go to their owner's zones; a token that "
               "leaves the battlefield is gone. The card gets a new handle. A card gets onto the stack by `cast`, never by a move.")
 def _move(s: Step) -> None:
@@ -351,30 +395,30 @@ def _tap(s: Step) -> None:
     s.say(f"{s.me} {kind}s {', '.join(public_name(o) for o in objs)}.")
 
 
-mutation("tap", selects=True)(_tap)
-mutation("untap", selects=True)(_tap)
+mutation("tap", selects=True, own=True)(_tap)
+mutation("untap", selects=True, own=True)(_tap)
 
 
 @mutation("counters", "seat: a player's counters (poison, rad) in place of an object's", "kind!: \"+1/+1\", \"loyalty\", \"poison\"", "delta", "set",
-          selects=True, doc="give `delta` to add or take away, or `set` for the number there should be.")
+          selects=True, own=True, doc="give `delta` to add or take away, or `set` for the number there should be.")
 def _counters(s: Step) -> None:
     game, op = s.game, s.op
-    holder = game.seats[s.seat()] if "seat" in op else s.objects()[0]
     name = str(op.get("kind", ""))
     if not name:
         raise TableError("bad_counter", "Name the kind of counter, e.g. '+1/+1', 'loyalty', 'poison'.")
-    value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
-    on_object = isinstance(holder, Obj)
-    game.facts.append(triggers.fact(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
-                                    controller=holder.controller if on_object else holder.index, kind=name,
-                                    delta=value - holder.counters.get(name, 0)))
-    holder.counters[name] = value
-    if value <= 0:
-        del holder.counters[name]
-    s.say(f"{public_name(holder) if on_object else holder.name} now has {max(value, 0)} {name} counter(s){s.because}.")
+    for holder in [game.seats[s.seat()]] if "seat" in op else s.each():
+        value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
+        on_object = isinstance(holder, Obj)
+        game.facts.append(triggers.fact(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
+                                        controller=holder.controller if on_object else holder.index, kind=name,
+                                        delta=value - holder.counters.get(name, 0)))
+        holder.counters[name] = value
+        if value <= 0:
+            del holder.counters[name]
+        s.say(f"{public_name(holder) if on_object else holder.name} now has {max(value, 0)} {name} counter(s){s.because}.")
 
 
-@mutation("life", "seat!", "delta", "set", doc="`delta` for life gained or lost, `set` for a life total that becomes a number.")
+@mutation("life", "seat!", "delta", "set", own=True, doc="`delta` for life gained or lost, `set` for a life total that becomes a number.")
 def _life(s: Step) -> None:
     player = s.game.seats[s.seat()]
     was = player.life
@@ -400,13 +444,13 @@ def _create_token(s: Step) -> None:
 
 @mutation("attach", "host: handle | null", selects=True)
 def _attach(s: Step) -> None:
-    obj = s.objects()[0]
     host = mutations.get(s.game, s.op["host"]) if s.op.get("host") is not None else None
-    obj.attached_to = host.id if host else None
-    s.say(f"{s.me} attaches {public_name(obj)} to {public_name(host)}." if host else f"{s.me} unattaches {public_name(obj)}.")
+    for obj in s.each():
+        obj.attached_to = host.id if host else None
+        s.say(f"{s.me} attaches {public_name(obj)} to {public_name(host)}." if host else f"{s.me} unattaches {public_name(obj)}.")
 
 
-@mutation("mana", "add=text: \"RRG\"", "remove=text", "until=text: " + " | ".join(f'"{t}"' for t in mana.LIFETIMES), "keep=text", "colors=text", "seat",
+@mutation("mana", "add=text: \"RRG\"", "remove=text", "until=text: " + " | ".join(f'"{t}"' for t in mana.LIFETIMES), "keep=text", "colors=text", "seat", own=True,
           doc="mana that is made and not spent at once (firebending, a ritual, a Treasure cracked early) goes into your mana pool, which "
               "everyone can see; spend it with `pool` in a payment. It empties as the step ends unless `until` says the effect keeps it longer "
               "(\"kept\": while a permanent of yours says unspent mana is not lost). `remove` takes mana out again. `keep` (with `colors`, e.g. "
@@ -440,9 +484,10 @@ def _mana(s: Step) -> None:
 _DELAY_STEPS = ("upkeep", "draw", "main1", "begin_combat", "end_combat", "main2", "end")
 
 
-@mutation("delay", "step!: " + " | ".join(_DELAY_STEPS), "text!", "whose=any: \"mine\" | seat",
+@mutation("delay", "step!: " + " | ".join(_DELAY_STEPS), "text!", "whose=any: \"mine\" | seat", "source=obj: the card it is about",
           doc="a delayed trigger (\"return it at the beginning of the next end step\", \"at the beginning of your next upkeep, sacrifice "
-              "it\"): the table puts it in front of you when that step next begins, on anyone's turn unless `whose` says otherwise.")
+              "it\"): the table puts it in front of you when that step next begins, on anyone's turn unless `whose` says otherwise. "
+              "Without `source` it is about what you are resolving.")
 def _delay(s: Step) -> None:
     # A delayed triggered ability belongs to no permanent ("return it at the beginning of the next end
     # step", after the card that said so has left), so no hook can carry it. In the fifth pod Norin the
@@ -452,64 +497,71 @@ def _delay(s: Step) -> None:
     if step not in _DELAY_STEPS or not text:
         raise TableError("bad_delay", "A delayed trigger needs `text` and a `step`: upkeep, draw, main1, begin_combat, end_combat, main2 or end.")
     whose = actor if op.get("whose") == "mine" else _seat(s.game, op["whose"]) if isinstance(op.get("whose"), int) else "any"
-    s.game.ledger.append(ledger.delayed(step=step, whose=whose, controller=actor, text=text))
+    # The card it is about, as a script's "self": Nine-Lives Familiar's "return it at the beginning of the next end step" was
+    # delayed with no card to its name, and the script its player wrote for it when the step came moved nothing.
+    resolving = s.game.resolution["item"] if s.game.resolution else None
+    about = mutations.get(s.game, op["source"]) if op.get("source") is not None else \
+        next((o for o in s.game.objects.values() if resolving is not None and o.id in (resolving.source, resolving.obj)), None)
+    card = about.uid if about is not None else (resolving.bound.get("self") if resolving is not None else None)
+    s.game.ledger.append(ledger.delayed(step=step, whose=whose, controller=actor, text=text,
+                                        bound={"self": card} if card is not None and rules.delayed_knows_its_card(s.game) else None))
     s.say(f"{s.me} will have a trigger at the beginning of the next {step} step"
           + ("" if whose == "any" else f" of {_who(s.game, whose)}'s turn") + f": {text}")
 
 
-@mutation("annotate", "text", "expires=any: \"eot\"", selects=True,
+@mutation("annotate", "text", "expires=any: \"eot\"", selects=True, own=True,
           doc="for an effect that lives on no card (\"gets +3/+3 until end of turn\", expires \"eot\").")
 def _annotate(s: Step) -> None:
-    obj = s.objects()[0]
-    obj.annotations.append({"text": str(s.op.get("text", "")), "expires": s.op.get("expires")})
-    s.say(f"{public_name(obj)}: {s.op.get('text', '')}" + (f" (until {s.op['expires']})" if s.op.get("expires") else "") + ".")
+    for obj in s.each():
+        obj.annotations.append({"text": str(s.op.get("text", "")), "expires": s.op.get("expires")})
+        s.say(f"{public_name(obj)}: {s.op.get('text', '')}" + (f" (until {s.op['expires']})" if s.op.get("expires") else "") + ".")
 
 
 @mutation("clear_annotations", selects=True)
 def _clear_annotations(s: Step) -> None:
-    obj = s.objects()[0]
-    obj.annotations = []
-    s.say(f"{s.me} clears the notes on {public_name(obj)}.")
+    for obj in s.each():
+        obj.annotations = []
+        s.say(f"{s.me} clears the notes on {public_name(obj)}.")
 
 
 @mutation("set_controller", "controller!", selects=True)
 def _set_controller(s: Step) -> None:
-    obj = s.objects()[0]
-    mutations.control(s.game, obj, s.seat("controller"))
-    obj.entered_turn = s.game.turn.number  # it has not been under this control since the turn began
-    s.say(f"{_who(s.game, obj.controller)} now controls {public_name(obj)}{s.because}.")
+    for obj in s.each():
+        mutations.control(s.game, obj, s.seat("controller"))
+        obj.entered_turn = s.game.turn.number  # it has not been under this control since the turn began
+        s.say(f"{_who(s.game, obj.controller)} now controls {public_name(obj)}{s.because}.")
 
 
 @mutation("face", "face_down=flag", "transformed=flag", selects=True)
 def _face(s: Step) -> None:
-    obj = s.objects()[0]
-    if "face_down" in s.op:
-        obj.face_down = bool(s.op["face_down"])
-        obj.public = not obj.face_down
-        obj.known_by = set() if obj.public else {obj.controller}
-    if "transformed" in s.op:
-        obj.transformed = bool(s.op["transformed"])
-    s.say(f"{s.me} turns {obj.name if obj.public else 'a permanent'} "
-          f"{'face down' if obj.face_down else 'to its other face' if obj.transformed else 'face up'}.")
+    for obj in s.each():
+        if "face_down" in s.op:
+            obj.face_down = bool(s.op["face_down"])
+            obj.public = not obj.face_down
+            obj.known_by = set() if obj.public else {obj.controller}
+        if "transformed" in s.op:
+            obj.transformed = bool(s.op["transformed"])
+        s.say(f"{s.me} turns {obj.name if obj.public else 'a permanent'} "
+              f"{'face down' if obj.face_down else 'to its other face' if obj.transformed else 'face up'}.")
 
 
 @mutation("phase", "out=flag", selects=True)
 def _phase(s: Step) -> None:
-    obj = s.objects()[0]
-    obj.phased_out = bool(s.op.get("out", True))
-    s.say(f"{public_name(obj)} phases {'out' if obj.phased_out else 'in'}.")
+    for obj in s.each():
+        obj.phased_out = bool(s.op.get("out", True))
+        s.say(f"{public_name(obj)} phases {'out' if obj.phased_out else 'in'}.")
 
 
 @mutation("damage", "amount", selects=True, doc="damage marked on a permanent.")
 def _damage(s: Step) -> None:
-    obj = s.objects()[0]
-    obj.damage += _count(s.op, "amount")
-    s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
-                                      amount=_count(s.op, "amount"), combat=False))
-    s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
+    for obj in s.each():
+        obj.damage += _count(s.op, "amount")
+        s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
+                                          amount=_count(s.op, "amount"), combat=False))
+        s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
 
 
-@mutation("draw", "seat", "count")
+@mutation("draw", "seat", "count", own=True)
 def _draw(s: Step) -> None:
     seat = s.seat(mine=True)
     drawn = mutations.draw(s.game, seat, _count(s.op))
@@ -517,14 +569,14 @@ def _draw(s: Step) -> None:
     s.told.show += [o.id for o in drawn if seat == s.actor]
 
 
-@mutation("mill", "seat", "count")
+@mutation("mill", "seat", "count", own=True)
 def _mill(s: Step) -> None:
     seat = s.seat(mine=True)
     milled = [mutations.move(s.game, s.game.objects[i], "graveyard") for i in list(s.game.seats[seat].library[:_count(s.op)])]
     s.say(f"{_who(s.game, seat)} mills {', '.join(o.name for o in milled) or 'nothing'}{s.because}.")
 
 
-@mutation("shuffle", "seat")
+@mutation("shuffle", "seat", own=True)
 def _shuffle(s: Step) -> None:
     seat = s.seat(mine=True)
     mutations.shuffle(s.game, seat, s.dice)
@@ -553,11 +605,11 @@ def _look(s: Step) -> None:
     s.told.show += [o.id for o in objs if o.face_known_to(actor)]
 
 
-mutation("look", "seat: a whole hand", "viewers", selects=True, doc="the viewers, by default you, learn the cards.")(_look)
-mutation("reveal", "seat: a whole hand", "viewers", selects=True, doc="everyone learns the cards.")(_look)
+mutation("look", "seat: a whole hand", "viewers", selects=True, own=True, doc="the viewers, by default you, learn the cards.")(_look)
+mutation("reveal", "seat: a whole hand", "viewers", selects=True, own=True, doc="everyone learns the cards.")(_look)
 
 
-@mutation("discard_random", "seat", "count")
+@mutation("discard_random", "seat", "count", own=True)
 def _discard_random(s: Step) -> None:
     seat = s.seat(mine=True)
     picked = mutations.from_position(s.game, {"seat": seat, "zone": "hand", "position": "random", "count": _count(s.op)}, s.dice)
