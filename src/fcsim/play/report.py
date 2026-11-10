@@ -39,7 +39,7 @@ def render(report: dict) -> str:
     lines += ["", "## Usage", "", (f"{report['wall_seconds'] / 60:.0f} minutes on the clock ({report['wall_seconds'] / max(report['turns_played'], 1):.0f} s a "
                                      "table turn); " if "wall_seconds" in report else "") + f"{usage['calls']} model calls, {usage['seconds']:.0f} seconds of model time, "
               f"{cost_summary(usage)}.",
-              "", "`log.md` has the play-by-play, table talk included."]
+              "", _questions(report), "", "`log.md` has the play-by-play, table talk included."]
     if report["stopped"]:
         lines += ["", f"**Stopped early:** {report['stopped']}"]
     if report.get("verdict_cut_short"):
@@ -48,3 +48,11 @@ def render(report: dict) -> str:
                       "made. A resume asks for that audit again. What it had found:",
                   *(f"- {f['kind']}: {f['summary']}" for f in cut.get("findings", []) if f["kind"] in SERIOUS)]
     return "\n".join(lines) + "\n"
+
+
+def _questions(report: dict) -> str:
+    """The questions put to seats without tools, and those the driver did not put, by the rule that spared each."""
+    asked, spared = report.get("triage", []), report.get("spared", {})
+    return (f"{len(asked)} questions without tools ({sum(1 for q in asked if q.get('respond'))} answered with a response), "
+            f"{sum(q.get('seconds') or 0 for q in asked):.0f} seconds"
+            + ("; " + str(sum(spared.values())) + " more were not asked: " + ", ".join(f"{count} for {why}" for why, count in spared.items()) if spared else "") + ".")

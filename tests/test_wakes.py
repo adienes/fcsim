@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import anyone_could_act, database, pod_by_hand  # noqa: F401 - `database` and `anyone_could_act` are fixtures
 from test_plan import Scripted, main_phase, play, the_turn
 
 from fcsim.play.briefing import SYSTEM
@@ -164,7 +164,7 @@ def attack(at: dict, victim: int) -> dict:
     return {"attacks": [{"attacker": at["Llanowar Elves"], "target": {"seat": victim}}]}
 
 
-def test_a_seat_is_asked_about_an_attack_while_a_trigger_of_the_attack_is_still_on_the_stack(database, tmp_path):  # noqa: F811
+def test_a_seat_is_asked_about_an_attack_while_a_trigger_of_the_attack_is_still_on_the_stack(database, tmp_path, anyone_could_act):  # noqa: F811
     """One pilot at 4 life planned to kill a creature "in response to the attack trigger". The trigger targeted nothing of
     its own, so the table passed for it while the trigger was on the stack, and asked it about the attack only when the
     trigger had resolved and put another creature into play: the removal came one window late, and it lost."""

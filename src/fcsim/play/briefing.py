@@ -17,6 +17,7 @@ from ..cards import CardDatabase
 from ..table import Table, mana, mechanics, ops
 from ..tools import scripting
 from . import memory
+from .options import FROM_ELSEWHERE, FROM_ITS_ZONE
 
 SYSTEM = """\
 You are a player in a game of Magic: The Gathering (Commander) at a virtual table, played through tools. \
@@ -108,14 +109,6 @@ WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
         "declare_blockers": "You are being attacked: declare blockers.", "combat_damage": "Deal this step's combat damage.",
         "discard": "It is your cleanup step and you have more than seven cards: discard down with `act`, then finish_step.",
         "held_step": "The table has handed you a step it must not perform by itself."}
-
-
-# Keywords that let a card be cast or used from a graveyard or from exile, and what a card's own text says when it can be.
-_FROM_ELSEWHERE = frozenset("flashback escape unearth disturb embalm eternalize jump-start retrace encore aftermath foretell plot suspend dredge "
-                            "scavenge harmonize warp".split())
-
-
-_FROM_ITS_ZONE = re.compile(r"\bthis card\b[^.]*\b(?:graveyard|exile)\b|\bcast (?:this card|this spell|it) from (?:your|a) graveyard", re.I)
 
 
 # A continuous effect that can change who attacks, who blocks or what combat damage does: with one in play the table's sums are not certain.
@@ -392,7 +385,7 @@ def reference(table: Table, database: CardDatabase, seat: int, view: dict | None
     for shown in (o for s in view["seats"] for zone in ("graveyard", "exile") for o in s[zone] if o.get("name")):
         obj, card = game.objects.get(table.handles[seat].resolve("c", shown["handle"]) or -1), database.find(shown["name"])
         if (obj is not None and obj.annotations) or re.search(rf"\b{re.escape(shown['name'])}\b", said) \
-                or (card is not None and ({k.lower() for k in card.keywords} & _FROM_ELSEWHERE or _FROM_ITS_ZONE.search(card.text))):
+                or (card is not None and ({k.lower() for k in card.keywords} & FROM_ELSEWHERE or FROM_ITS_ZONE.search(card.text))):
             names.append(shown["name"])
     return list(dict.fromkeys(n for n in names if n))
 

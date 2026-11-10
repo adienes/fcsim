@@ -11,6 +11,8 @@ import fcsim.play.auditflow as auditing
 import fcsim.play.questions as asking
 import fcsim.play.scheduler as scheduling
 import fcsim.play.sessions as waking
+from test_hooks import anyone_could_act  # noqa: F401 - a fixture
+
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
@@ -224,7 +226,7 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
         play_pod([], Roles(seats, FakeRunner([OK], budget)), database, resume=tmp_path)
 
 
-def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path):
+def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path, anyone_could_act):  # noqa: F811
 
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)]
@@ -253,7 +255,7 @@ def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(dat
     assert report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 1} and asking._TRIAGE["required"] == ["respond", "ask_again", "why"]
 
 
-def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_path):
+def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_path, anyone_could_act):  # noqa: F811
     from fcsim.cli import main
     from fcsim.play.status import render, status
     budget = Budget(max_calls=300)
@@ -386,7 +388,7 @@ def test_notes_and_a_response_policy_can_still_be_saved_after_a_wake_has_ended()
 
 
 @pytest.mark.parametrize("answer, questions", [({}, 4), ({"ask_again": True}, 4), ({"ask_again": False}, 2)])
-def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer, questions):
+def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer, questions, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     # Untargeted triggers are not asked about by default; these two players say they want to be ("ask_everything").
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage=answer, policy="ask_everything"),
@@ -402,7 +404,7 @@ def test_one_answer_can_cover_everything_on_the_stack(database, tmp_path, answer
     assert "2. Talrand's Talrand, Sky Summoner  (new since you were last asked)" in asked
 
 
-def test_a_triage_answer_can_set_a_standing_policy(database, tmp_path):
+def test_a_triage_answer_can_set_a_standing_policy(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget, triage={"policy": "pass_always"}, policy="ask_everything"),
              ScriptedSeat(budget, policy="ask_everything")]
@@ -612,7 +614,7 @@ def test_opening_hands_are_decided_together_and_a_game_always_starts(database, t
     assert sorted(w["seat"] for w in opening) == [0, 0, 0, 1, 2, 2, 2]            # three rounds of questions; Pir was asked once
 
 
-def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_stack_is_empty(database, tmp_path):
+def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_stack_is_empty(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=600)
     seats = [ScriptedSeat(budget, cast_commander=True, attack=1), ScriptedSeat(budget, cast_commander=True, acts=True),
              ScriptedSeat(budget, holds=True, acts=True)]
@@ -796,7 +798,7 @@ def test_the_seating_can_be_drawn_from_the_seed_as_well_as_who_goes_first(databa
     assert tuple(again["seats"]) in seatings                                                        # a seed repeats its seating
 
 
-def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everything(database, tmp_path):
+def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everything(database, tmp_path, anyone_could_act):  # noqa: F811
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True, with_trigger=True), ScriptedSeat(budget), ScriptedSeat(budget, policy="ask_everything")]
     report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([OK] * 120, budget)), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
@@ -903,14 +905,14 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
     budget = Budget(max_calls=100)
     calls = {"n": 0}
 
-    real = scheduling._cannot_act
+    real = scheduling._window
 
-    def breaks_once(table, seat, kind):
+    def breaks_once(table, seat):
         calls["n"] += 1
         if calls["n"] == 3:
             raise KeyError("a planeswalker the arithmetic did not expect")
-        return real(table, seat, kind)
-    monkeypatch.setattr(scheduling, "_cannot_act", breaks_once)
+        return real(table, seat)
+    monkeypatch.setattr(scheduling, "_window", breaks_once)
     report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget)), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
@@ -1323,11 +1325,14 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
                 "test set-up: a Counterspell and two Islands for Pir")
     assert next(o for o in table.game.objects.values() if o.name == "Counterspell" and o.zone == "hand").owner == 1
     runner.step(0, "add_trigger", {"text": "Something that wins the game if it resolves."})
-    assert pod.questions.instants(1) == ["Counterspell"] and pod.questions.instants(2) == []
+    assert not pod.questions.could(1) and not pod.questions.could(2)               # a Counterspell counters a spell, and that is an ability
+    runner.step(0, "cast", {"card": "@Talrand, Sky Summoner", "payment": {"note": "paid for by this test"}, "because": "this test has it cast above the trigger"})
+    assert pod.questions.could(1).cast == ["Counterspell"] and not pod.questions.could(2)
+    assert pod.scheduler.worth_asking([1, 2]) == [1] and pod.sitting.report["spared"] == {"nothing it could do": 1}
     answers = pod.questions.triage([1, 2])
     assert answers == {1: False, 2: False}
     asked_full = [p for p in full[1].prompts if "is on top of the stack" in p]
-    assert asked_full and "You could cast now: Counterspell. It is Talrand's turn" in asked_full[0] and not quick[1].prompts
+    assert asked_full and "You could cast now: Counterspell. It is Talrand's turn" in asked_full[0] and "they have cast 1 spell(s)" in asked_full[0] and not quick[1].prompts
     assert quick[2].prompts and not full[2].prompts and "You could cast now" not in quick[2].prompts[0]
     assert pod.sitting.report["triage"][0]["holding"] == ["Counterspell"] and "holding" not in pod.sitting.report["triage"][1]
     assert not pod.scheduler.big_turn(1)                                                     # one spell is no big turn

@@ -32,6 +32,16 @@ def database(tmp_path_factory):
     return CardDatabase(path)
 
 
+@pytest.fixture
+def anyone_could_act(monkeypatch):
+    """Every seat has something it could do at instant speed, as far as the driver can tell: for the tests of what is asked
+    and when, whose players hold lands and a commander. A seat the table shows nothing it could do is not asked at all
+    (tests/test_questions.py), and these tests are about the asking."""
+    import fcsim.play.questions as asking
+    from fcsim.play.options import Options
+    monkeypatch.setattr(asking, "options", lambda table, database, seat: Options(unsure=["whatever this test supposes"]))
+
+
 def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains: int = 1) -> Pod:
     """A driver over a fresh three-player table, hands kept, in the first player's first main phase; no model is asked anything."""
     lists = []

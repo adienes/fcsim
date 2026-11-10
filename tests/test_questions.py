@@ -1,0 +1,150 @@
+"""Who is asked a question without tools, and who is passed for unasked: a seat is asked only what it could answer otherwise."""
+
+from __future__ import annotations
+
+import re
+
+from test_briefing import _place
+from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_plan import Scripted, main_phase, play
+
+from fcsim.play.options import abilities, nothing_to_counter, options
+
+
+def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    seat = (me + 1) % 3
+
+    def could():
+        return options(table, database, seat)
+    assert not could() and could().said() == "nothing"                         # seven lands in hand and nothing in play
+    _place(table, seat, "hand", "Opt")
+    _place(table, seat, "hand", "Time Warp")
+    assert not could()                                                          # an instant, and no mana for it
+    island, second = _place(table, seat, "battlefield", {"card": "Island", "count": 2})
+    assert could().cast == ["Opt"] and not could().use and not could().unsure   # the instant its mana pays for; a sorcery is no response
+    island.tapped = second.tapped = True
+    assert not could()
+    # An activated ability: its tap, its mana, and whatever else it costs taken to be payable. A mana ability is no response.
+    delta, = _place(table, seat, "battlefield", "Polluted Delta")
+    _place(table, seat, "battlefield", "Sol Ring")
+    assert could().use == ["Polluted Delta ({T}, Pay 1 life, Sacrifice this land)"] and could().said() == "activate Polluted Delta ({T}, Pay 1 life, Sacrifice this land)"
+    delta.tapped = True
+    assert not could()
+    hero, = _place(table, seat, "battlefield", "Thrasios, Triton Hero")
+    assert not could()                                                          # {4}, and Sol Ring makes two
+    island.tapped = second.tapped = False
+    assert could().use == ["Thrasios, Triton Hero ({4})"] and could().cast == ["Opt"]
+    table.game.objects.pop(hero.id) and table.game.battlefield.remove(hero.id)
+    # What the table cannot read is said, and the seat is asked for it: a permanent turned face down, a card with a note on it in exile.
+    island.face_down = True
+    assert could().unsure == ["a face-down permanent"] and could().said() == "cast Opt; not read by the table: a face-down permanent"
+    island.face_down = False
+    bolt, = _place(table, seat, "exile", {"card": "Lightning Bolt", "notes": ["May be played this turn."]})
+    assert could().unsure == ["Lightning Bolt (from exile)"]
+    table.game.objects.pop(bolt.id) and table.game.seats[seat].exile.remove(bolt.id)
+    # An effect of its own that keeps unspent mana makes tapping for mana something to do.
+    table.game.ledger.append({"kind": "static", "text": "You don't lose unspent blue mana as steps and phases end.", "source": second.id, "controller": seat})
+    assert "its mana (an effect of its own keeps unspent mana)" in could().use
+    table.game.ledger.clear()
+    # Where the table's count of the mana may be short, a card it cannot pay for is not ruled out.
+    island.tapped = second.tapped = True
+    table.game.objects[next(i for i in table.game.battlefield if table.game.objects[i].name == "Sol Ring")].tapped = True
+    assert not could()
+    table.game.ledger.append({"kind": "static", "text": "Instant spells you cast cost {1} less to cast.", "source": second.id, "controller": seat})
+    assert could().unsure == ["Opt (what it costs here)"]
+
+
+def test_a_card_that_only_counters_a_spell_is_no_option_without_a_spell_it_could_counter(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    seat = (me + 1) % 3
+    _place(table, seat, "hand", "Counterspell")
+    _place(table, seat, "battlefield", {"card": "Island", "count": 2})
+    assert not options(table, database, seat)                                   # an empty stack
+    table.act(me, "add_trigger", {"text": "Whenever a test begins, draw a card."})
+    assert not options(table, database, seat)                                   # an ability is no spell
+    ring = _place(table, me, "hand", "Sol Ring")[0]
+    table.act(me, "cast", {"card": table.handles[me].of("c", ring.id), "payment": {"note": "this test pays"}, "because": "this test casts it above the trigger"})
+    assert options(table, database, seat).cast == ["Counterspell"]
+    # What a card says of the spell it counters is held to the spells on the stack only where it is a card type.
+    assert not nothing_to_counter(table, "Counter target noncreature spell.") and nothing_to_counter(table, "Counter target creature spell.")
+    assert not nothing_to_counter(table, "Counter target artifact spell.") and nothing_to_counter(table, "Counter target nonartifact spell. Draw a card.")
+    assert not nothing_to_counter(table, "Counter target blue spell.") and not nothing_to_counter(table, "Counter target spell or ability.")
+    assert not nothing_to_counter(table, "Destroy target creature.") and not nothing_to_counter(table, "Choose one —\n• Counter target spell.\n• Draw two cards.")
+
+
+def test_activated_abilities_are_read_from_a_text_with_the_reminder_of_a_keyword():
+    text = ("Flying\nCycling {2} ({2}, Discard this card: Draw a card.)\n{1}{R}, {T}: This creature deals 1 damage to any target.\n"
+            "Channel — {1}{G}, Discard this card: Destroy target artifact.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)\n"
+            "Lands you control have \"{T}: Add one mana of any color.\"\n−2: Draw a card.")
+    assert [(cost, effect) for cost, effect, _ in abilities(text)] == [
+        ("{2}, Discard this card", "Draw a card."), ("{1}{R}, {T}", "This creature deals 1 damage to any target."),
+        ("{1}{G}, Discard this card", "Destroy target artifact."), ("{2}", "Attach to target creature you control. Equip only as a sorcery."), ("−2", "Draw a card.")]
+
+
+def cast_a_rock(pod, me, at, others: Scripted, *more) -> None:
+    """`me` casts Sol Ring, and whatever `more` its script goes on to do: the others are asked whether they respond, or passed for."""
+    play(pod, me, Scripted(lambda tool, _: [tool("cast", card=at["Sol Ring"], payment="auto", resolves="auto_permanent"), *(step(tool) for step in more)]), others)
+
+
+def test_a_seat_with_nothing_it_could_do_is_passed_for_and_one_that_holds_an_instant_is_asked(database, tmp_path):  # noqa: F811
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, holder, other = pod.sitting.table, (me + 1) % 3, (me + 2) % 3
+    _place(table, holder, "hand", "Opt")
+    _place(table, holder, "battlefield", "Island")
+    _place(table, other, "battlefield", {"card": "Island", "count": 3})         # untapped lands, a hand of lands: the old rule asked
+    others = Scripted()
+    cast_a_rock(pod, me, at, others)
+    asked = pod.sitting.report["triage"]
+    assert [(r["seat"], r["about"], r["holding"]) for r in asked] == [(holder, "Sol Ring", ["Opt"])] and "You could cast now: Opt." in others.prompts[0]
+    assert pod.sitting.report["spared"] == {"nothing it could do": 1}
+    assert "Sol Ring" in {table.game.objects[i].name for i in table.game.battlefield}       # both passed, one of them unasked
+
+
+def test_an_ability_activated_again_in_a_turn_is_asked_about_once_unless_the_seat_wants_asking_again(database, tmp_path):  # noqa: F811
+    def again(tool):
+        return [tool("activate", source=at["Llanowar Elves"], ability="{0}: This creature gets +0/+0 until end of turn."), tool("resolve", finish=True)]
+    for ask_again, questions in ((False, 1), (True, 3)):
+        pod, me, at, _ = main_phase(database, tmp_path / str(ask_again))
+        table, holder = pod.sitting.table, (me + 1) % 3
+        _place(table, holder, "hand", "Opt")
+        _place(table, holder, "battlefield", "Island")
+        others = Scripted(answers={"respond": {"respond": False, "ask_again": ask_again, "why": "scripted"}})
+        play(pod, me, Scripted(lambda tool, _: [again(tool), again(tool), again(tool)]), others)   # noqa: B023 - played before the loop goes on
+        asked = pod.sitting.report["triage"]
+        assert [(r["seat"], r["about"]) for r in asked] == [(holder, "Llanowar Elves")] * questions
+        assert "activated again this turn, the table passes for you again unasked" in others.prompts[0]
+        assert pod.sitting.report["spared"].get("an ability it let resolve, activated again", 0) == 3 - questions
+        assert sum(1 for e in table.events if e["tool"] == "activate") == 3 and not table.game.stack       # all three resolved
+
+
+def test_an_ability_let_by_is_asked_about_again_when_it_is_aimed_at_the_seat(database, tmp_path):  # noqa: F811
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, holder = pod.sitting.table, (me + 1) % 3
+    _place(table, holder, "hand", "Opt")
+    _place(table, holder, "battlefield", "Island")
+
+    def ping(tool, **more):
+        return [tool("activate", source=at["Llanowar Elves"], ability="{0}: This creature deals 1 damage to any target.", **more), tool("resolve", finish=True)]
+    others = Scripted()                                                         # it passes, and does not ask to be asked again
+    play(pod, me, Scripted(lambda tool, _: [ping(tool, targets=[{"seat": (me + 2) % 3}]), ping(tool, targets=[{"seat": (me + 2) % 3}]), ping(tool, targets=[{"seat": holder}])]), others)
+    assert [r["seat"] for r in pod.sitting.report["triage"]] == [holder, holder] and len(others.prompts) == 2    # the first, and the one aimed at it
+    assert pod.sitting.report["spared"] == {"nothing it could do": 3, "an ability it let resolve, activated again": 1}
+
+
+def test_a_seat_that_wants_its_tools_for_its_triggers_is_asked_once_and_then_woken(database, tmp_path):  # noqa: F811
+    """A seat that answered "wake" to the question about its waiting triggers inside another player's session was asked the
+    same question again by the main loop, three times in one game."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, other = pod.sitting.table, (me + 1) % 3
+
+    def wakes(prompt: str) -> dict:
+        return {"triggers": [{"pending": handle, "action": "wake", "because": "it has a target"} for handle in re.findall(r"^- \[(t\d+)\]", prompt, re.M)]}
+    others = Scripted(answers={"triggers": wakes})
+    table.queue_trigger(other, "Whenever a player casts an artifact spell, you may have target player draw a card.")
+    cast_a_rock(pod, me, at, others)
+    assert [r["about"] for r in pod.sitting.report["triage"]] == ["its waiting triggers"] and table.expected() == [(other, "triggers")]
+    assert pod.scheduler.settle() == "wake" and len(pod.sitting.report["triage"]) == 1 and len(others.prompts) == 1      # the main loop does not ask again
+    assert pod.sitting.report["spared"] == {"its waiting triggers, which it had asked its tools for": 1}

@@ -50,6 +50,7 @@ class Sitting:
         before = self.earlier or {}
         self.report: dict = {"directory": str(self.directory.path), "seed": self.seed, "seats": self.names, "stopped": None,
                              **{key: list(before.get(key, [])) for key in ("rulings", "talk", "triage", "refreshes", "wakes", "audits")},
+                             "spared": dict(before.get("spared", {})),  # questions not asked, by the reason (`Questions.spared`)
                              "earlier_usage": [*before.get("earlier_usage", []), *([before["usage"]] if before.get("usage") else [])]}
 
     def holds_pen(self, seat: int) -> bool:

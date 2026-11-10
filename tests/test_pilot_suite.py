@@ -259,13 +259,18 @@ def test_a_pilot_asked_through_fakerunner_is_scored_from_the_table(database):
     result = run_scenario(scenario, passes, database)
     assert result["passed"] and "Bob's Arcane Signet is on top of the stack and you have priority" in passes.asked[0]["prompt"]
     assert "You could cast now: Counterspell" in passes.asked[0]["prompt"] and "\nYou are Ann (seat 0), one of 3 players." in passes.asked[0]["system"]
-    # The quick questions go to the runner a game would put them to, when one is given: here the window before blocks.
+    # The quick questions go to the runner a game would put them to, when one is given: here the window before blocks,
+    # which is put to a seat that holds Swords to Plowshares with white open.
+    quick = FakeRunner([{"act": False, "why": "nothing to do"}], Budget(max_calls=5, max_cost_usd=None))
+    result = run_scenario(BY_ID["answer-the-lethal-attacker"], FakeRunner([{}], Budget(max_calls=5, max_cost_usd=None)), database, quick=quick)
+    assert "Attackers have been declared: Blightsteel Colossus at Ann" in quick.asked[0]["prompt"] and not result["passed"] and result["questions"] == 1
+    assert result["said"] == ["nothing to do"]                                  # its own words, for whoever reads why a run went as it did
+    # A seat with nothing it could cast or activate is not asked whether it acts: it is woken for its blocks, and that is all.
     quick = FakeRunner([{"act": False, "why": "nothing to do"}], Budget(max_calls=5, max_cost_usd=None))
     main_runner = FakeRunner([{}], Budget(max_calls=5, max_cost_usd=None))   # a session with tools, in which it does nothing
     result = run_scenario(BY_ID["no-chump-at-forty"], main_runner, database, quick=quick)
-    assert "Attackers have been declared: Walking Corpse at Ann" in quick.asked[0]["prompt"] and "declare blockers" in main_runner.asked[0]["prompt"]
-    assert result["passed"] and result["forced"] == ["the driver chose `declare_blockers` by default"] and result["questions"] == 2
-    assert result["said"] == ["nothing to do"]                                  # its own words, for whoever reads why a run went as it did
+    assert not quick.asked and "declare blockers" in main_runner.asked[0]["prompt"]
+    assert result["passed"] and result["forced"] == ["the driver chose `declare_blockers` by default"] and result["questions"] == 1 and result["said"] == []
 
 
 def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path, capsys, monkeypatch):

@@ -12,9 +12,11 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 
 from ..audit import fixes
+from ..table.model import Game, StackItem
 from ..tools import scripting
 from ..tools.player import own_part_and_answer
 from . import briefing as brief
+from .options import Options, options
 from .sitting import Sitting
 
 _TRIAGE = {"type": "object", "additionalProperties": False, "required": ["respond", "ask_again", "why"],
@@ -45,13 +47,55 @@ _REQUEST = {"type": "object", "additionalProperties": False, "required": ["answe
                            "why": {"type": "string", "description": "One short sentence."}}}
 
 
+def aimed_at(game: Game, item: StackItem, seat: int) -> bool:
+    """Whether a spell or ability on the stack targets this seat or something it controls."""
+    return any(t.get("seat") == seat or (t.get("obj") in game.objects and game.objects[t["obj"]].controller == seat) for t in item.targets)
+
+
+def _same_ability(game: Game, item: StackItem) -> tuple | None:
+    """What makes an activation the same ability used again: the turn, the permanent it is of and the cost its player gave."""
+    if item.kind != "activated" or item.source is None:
+        return None
+    return game.turn.number, item.source, " ".join(item.text.partition(":")[0].casefold().split())
+
+
 class Questions:
     def __init__(self, sitting: Sitting) -> None:
         self.sitting = sitting
         self.waived: list[set] = [set() for _ in range(sitting.count)]  # per seat, the stack items it has said it will let resolve
         self.overridden: set[int] = set()  # seats about to be asked despite their standing policy, in somebody's big turn
-        self.put: set[tuple[int, str]] = set()  # (seat, its handle for the question): another player's questions put to a seat without tools
+        # (seat, what it was asked about): another player's question, or its own waiting triggers, put to a seat that then wanted its tools
+        self.put: set[tuple[int, str]] = set()
+        self.let_by: dict[tuple, set[int]] = {}  # an ability (`_same_ability`) -> the seats that let it resolve and did not ask to be asked again
+        self.found: dict[int, tuple[int, Options]] = {}  # per seat, what it could do, with the table's revision it was worked out at
         self.sessions = None  # set by the driver: a seat whose opening hand the table refused is given a session
+
+    def could(self, seat: int) -> Options:
+        """What this seat could do now at instant speed, by the table and the card data (`options`), worked out once for
+        the table as it stands."""
+        if self.found.get(seat, (None,))[0] != self.sitting.table.rev:
+            self.found[seat] = (self.sitting.table.rev, options(self.sitting.table, self.sitting.database, seat))
+        return self.found[seat][1]
+
+    def spared(self, seat: int) -> str | None:
+        """Why this seat is not asked whether it responds to the top of the stack, or acts with the stack empty, though
+        its policy would have it asked; None if it is to be asked. A question costs seconds and a model call: none is put
+        to a seat the table shows nothing it could do (`options`, which asks wherever it cannot tell), and one is enough
+        for an ability its player activates again and again in a turn, unless the seat asked to be asked again or the
+        ability is now aimed at it. Of 146 questions in one game 23 went to a seat with nothing it could have done, and 13
+        were the second to ninth activations of one ability; nobody answered any of them with a response."""
+        game = self.sitting.table.game
+        if not self.could(seat):
+            return "nothing it could do"
+        again = _same_ability(game, game.stack[-1]) if game.stack else None
+        if again is not None and seat in self.let_by.get(again, ()) and not aimed_at(game, game.stack[-1], seat):
+            return "an ability it let resolve, activated again"
+        return None
+
+    def spare(self, why: str) -> None:
+        """Count a question that was not asked, and why: the report says how many each rule spared."""
+        counts = self.sitting.report["spared"]
+        counts[why] = counts.get(why, 0) + 1
 
 
     def ask_all(self, prompts: dict[int, str], schema: dict, *, quick: bool = False, thorough: frozenset[int] | set[int] = frozenset()) -> list:
@@ -67,12 +111,6 @@ class Questions:
         with ThreadPoolExecutor(max_workers=len(prompts)) as pool:
             return list(pool.map(lambda seat: (seat, runner(seat).ask(self.sitting.systems[seat], prompts[seat], schema=schema)), prompts))
 
-    def instants(self, seat: int) -> list[str]:
-        """The cards in hand this seat could cast right now at instant speed, by the table's count of its mana."""
-        lookup = self.sitting.table.card_lookup or (lambda _: None)
-        return [a["name"] for a in self.sitting.table.affordable(seat)
-                if "Instant" in (lookup(a["name"]) or {}).get("types", []) or "Flash" in (lookup(a["name"]) or {}).get("keywords", [])]
-
     def triage(self, seats: list[int], moment: dict[int, str] | None = None) -> dict[int, bool]:
         """Ask several seats at once, each with one question and no tools, whether they want to
         respond to what is on the stack. Most answers are no, and a no costs seconds, not a wake.
@@ -84,7 +122,8 @@ class Questions:
         # A seat that holds an answer it could cast is asked to think it through, not at the triage runner's low effort.
         # Miirym's pilot, holding Chaos Warp, said no ten times in a row during Obeka's 122-action turn, "holding it for a
         # real threat", while Obeka's extra upkeeps stole the Dragons that killed Miirym three turns later.
-        held = {seat: self.instants(seat) for seat in seats}
+        held = {seat: self.could(seat).cast for seat in seats}
+        again = _same_ability(game, top)
 
         def weigh(seat: int) -> str:
             if not held[seat]:
@@ -110,7 +149,9 @@ class Questions:
                     "until something new is added; true means you want to be asked again before each lower item resolves. "
                     "If you would respond to nothing at all before your next turn (you are tapped out, or hold nothing you "
                     "could use), also set `policy` to \"pass_always\", or to \"pass_unless_targeted\" to be asked only "
-                    "about things that target you or what you control." + weigh(seat))
+                    "about things that target you or what you control."
+                    + (" This is an activated ability: if you pass with `ask_again` false and it is activated again this turn, the table "
+                       "passes for you again unasked, unless it is then aimed at you or yours." if again is not None else "") + weigh(seat))
         prompts = {seat: f"{self.sitting.when()} {question(seat)}\n\n"
                          f"{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}" for seat in seats}
 
@@ -122,6 +163,8 @@ class Questions:
             answers[seat] = bool(data.get("respond"))
             if not answers[seat]:  # asked again by default: a player who says nothing about the rest has only passed once
                 self.waived[seat] = {top.id} if data.get("ask_again", True) else {item.id for item in game.stack}
+                if again is not None and not data.get("ask_again", True):
+                    self.let_by.setdefault(again, set()).add(seat)
                 if data.get("policy") in ("ask_everything", "pass_unless_targeted", "pass_always"):
                     self.sitting.table.act(seat, "set_response_policy", {"policy": data["policy"]})
             record = {"turn": game.turn.number, "seat": seat, "respond": answers[seat], "why": data.get("why", ""),
@@ -198,8 +241,18 @@ class Questions:
         session: they do not apply, or what they do can be said in the few operations the table carries out
         itself. One question, no tools: decline it, give its effect as a script, or ask to be woken. Returns
         False when a wake is needed after all (a target, a choice, an answer the table refused)."""
-        view = self.sitting.table.view(seat)
-        mine = [t for t in view["waiting_triggers"] if t["seat"] == seat]
+        def waiting() -> list[dict]:
+            return [t for t in self.sitting.table.view(seat)["waiting_triggers"] if t["seat"] == seat]
+
+        def woken() -> bool:
+            """A wake is needed after all, and the seat is not asked about these triggers again before it has had one: a seat
+            that answered "wake" inside another player's session was asked the same question again by the main loop."""
+            self.put.add((seat, "+".join(t["handle"] for t in waiting())))
+            return False
+        mine = waiting()
+        if (seat, "+".join(t["handle"] for t in mine)) in self.put:
+            self.spare("its waiting triggers, which it had asked its tools for")
+            return False
         listed = "\n".join([*(scripting.line(t) for t in mine), brief.set_off(self.sitting.table)])
         question = (f"{self.sitting.when()} The table is waiting for your triggered abilities:\n{listed}\nFor each, answer with its handle in `pending` and "
                     "one `action`. \"decline\": it did not really trigger (check its own text against what happened: the table offers a trigger "
@@ -232,9 +285,9 @@ class Questions:
                 if "error" not in result and still is not None and self.sitting.table.game.control.kind == "triggers":
                     result = self.sitting.table.act(seat, "skip_trigger", {"pending": trigger["handle"], "because": "the rest of them do nothing more"})
             else:
-                return False
+                return woken()
             if "error" in result:
-                return False
+                return woken()
         self.sitting.seen[seat] = len(self.sitting.table.events)
         return True
 

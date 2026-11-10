@@ -6,7 +6,7 @@ import json
 import urllib.request
 
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import anyone_could_act, database, pod_by_hand  # noqa: F401 - `database` and `anyone_could_act` are fixtures
 
 from fcsim.agents import Budget, Reply
 from fcsim.table import Table
@@ -140,7 +140,7 @@ def test_a_plan_stops_at_a_refused_step_and_at_a_random_outcome(database, tmp_pa
     assert empty["error"]["code"] == "bad_plan" and wake["tool_calls"] == 4 and [c["error"] for c in wake["tool_errors"]] == ["unknown_handle", "bad_plan", "bad_plan"]
 
 
-def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path):  # noqa: F811
+def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path, anyone_could_act):  # noqa: F811
     pod, me, at, lands = main_phase(database, tmp_path)
     steps = [{"tool": "cast", "args": {"card": at["Sol Ring"], "payment": {"tap": [lands[0]]}, "resolves": "auto_permanent"}},
              {"tool": "cast", "args": {"card": at["Arcane Signet"], "payment": {"tap": [lands[1], lands[2]]}, "resolves": "auto_permanent"}}]
