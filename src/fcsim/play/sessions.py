@@ -70,6 +70,8 @@ class Sessions:
         first = _comes_first(table, me, name)
         if first is not None:
             return self.early(request_id, name, arguments, first, within)
+        if name == "skip_trigger" and (upheld := self.declined(me, arguments)) is not None:
+            return upheld, False
         # What it asks to be passed through, as the table stands before the call: remembered only from a seat's last call.
         asked = {"until": arguments["until"], "turn": table.game.turn.number, "stack": {item.id for item in table.game.stack},
                  "known": plans.known(table, me), "since": len(table.events)} if isinstance(arguments.get("until"), str) else None
@@ -93,6 +95,20 @@ class Sessions:
             result, back = {**result, "log": [*result.get("log", []), *passed.get("log", [])], "pen": passed["pen"]}, True
             self.settled(me)
         return result, back
+
+    def declined(self, me: int, arguments: dict) -> dict | None:
+        """A seat declines a waiting trigger in its session. One that an audit's finding put in front of it goes to the
+        judge first, with the seat's reason as its objection (`Corrections.declined`). Returns None where the decline is
+        to be made as asked, and otherwise what the seat is told in its place: the judge upheld the finding, and the
+        trigger still waits."""
+        table, corrections = self.sitting.table, self.scheduler.audits.corrections
+        pending = table.handles[me].resolve("t", arguments.get("pending"))
+        if pending is None or corrections.declined(me, pending, str(arguments.get("because") or "declined")) in (None, "overrule"):
+            return None
+        ruling = self.sitting.report["rulings"][-1]
+        return {"ok": True, "pen": {"kind": table.game.control.waits_for, "seats": table.game.control.seats},
+                "refused": f"The trigger was not declined. The auditor's finding put it in front of you, your reason went to the judge as your objection, and the "
+                           f"judge did not agree: {ruling['explanation']} The ruling is final: put the trigger on the stack with add_trigger."}
 
     def settled(self, me: int) -> bool:
         """After a call of the seat whose wake this is: if the pen has left it, do what needs no other player's full
@@ -251,6 +267,13 @@ class Sessions:
             extra = brief.arrival(self.scheduler.arrived.pop(seat))
         if kind == "request" and not extra:
             extra = brief.asked(table, at.names, seat)
+        if kind == "triggers" and not extra:
+            corrections = self.scheduler.audits.corrections
+            found = [t["handle"] for t in table.view(seat)["waiting_triggers"] if t["seat"] == seat and corrections.found(table.handles[seat].resolve("t", t["handle"]))]
+            # One the judge has already ruled on is the seat's to put on the stack, and it is told so.
+            ruled = [handle for handle in found if table.handles[seat].resolve("t", handle) in corrections.final]
+            extra = " ".join([WHY[kind], *([brief.found_missed([h for h in found if h not in ruled])] if set(found) - set(ruled) else []),
+                              *([f"The judge has ruled on [{'], ['.join(ruled)}], and the ruling is final: put it on the stack."] if ruled else [])])
         if kind == "resolution" and not extra and (heard := self.heard_back(seat)):
             extra = f"{WHY[kind]} {heard}"
         prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"

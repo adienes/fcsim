@@ -444,6 +444,13 @@ _AFTER_THE_FACT = frozenset({"add_trigger", "skip_trigger", "write_notes", "say"
 _PLANNED = "of your plan put it on the stack"
 
 
+def found_missed(handles: list[str]) -> str:
+    """What a seat is told of the waiting triggers that an audit's finding put in front of it (`Corrections.declined`)."""
+    return (f"[{'], ['.join(handles)}] {'is' if len(handles) == 1 else 'are'} there because the rules auditor found {'it' if len(handles) == 1 else 'them'} "
+            "missed. The auditor can be wrong: if it did not trigger, decline it with your reason, quoting the card or the rule, and a judge rules on the "
+            "finding before anything else is done; the ruling is final.")
+
+
 def planned_trigger(text: str, source: str, step: int) -> str:
     """A trigger a seat's plan was about to put on the stack when the table moved on, as the table is told to wait for it
     again (`Sessions.left_undone`): the seat's own words for it, with the permanent it named."""

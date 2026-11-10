@@ -224,8 +224,9 @@ def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_rul
     with pod.sessions.serving():
         pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=second, unit=[], end=len(table.events), turn=1)
         pod.audits.release()
-        queued = pod.sitting.report["audits"][-1]["queued"]
-        assert [(q["seat"], q["finding"].startswith(MISSED)) for q in queued] == [(me, True)] and table.expected() == [(me, "triggers")]
+        applied = pod.sitting.report["audits"][-1]["applied"]
+        assert [(a["seat"], a["how"], a["finding"], table.events[a["event"]]["tool"]) for a in applied] == [(me, "trigger", 0, "queue_trigger")]
+        assert table.expected() == [(me, "triggers")]
         # Its controller puts it on the stack, it resolves, and the player it takes to 0 is not removed before the judge has read the whole turn.
         assert pod.scheduler.settle() == "audit" and table.game.seats[victim].life == 0 and table.pending_losses() == [(victim, "0 life, rule 704.5a")]
         stands = pod.audits.audit(second)
@@ -296,3 +297,100 @@ def test_a_fix_or_a_correction_that_would_take_a_player_out_is_put_to_the_judge_
     # A fix that takes nobody out of the game is nobody's to rule on.
     pod, victim, judge = at_the_audit("harmless", lambda victim: {"fix_mutations": [{"op": "life", "seat": victim, "delta": -1}]}, Scripted(), "overrule")
     assert pod.sitting.table.game.seats[victim].life == 1 and not judge.asked and not pod.sitting.report["rulings"]
+
+
+def judged(pod, decision: str) -> FakeRunner:
+    """The judge of this game, who will rule so on a contest, once."""
+    pod.audits.corrections.judge.runner = FakeRunner([{"decision": decision, "explanation": "Read against the card.", "fix": "", "ruling": "No life is owed for a land."}])
+    return pod.audits.corrections.judge.runner
+
+
+@pytest.mark.parametrize("decision", ["overrule", "uphold"])
+def test_an_objection_given_with_a_no_to_the_auditors_fix_goes_to_the_judge_at_once_and_no_session_is_opened(database, tmp_path, decision, monkeypatch):  # noqa: F811
+    import fcsim.play.corrections as correcting
+    rulers = {}
+    real = correcting.Corrections.__init__
+
+    def with_a_judge(self, sitting, questions):
+        real(self, sitting, questions)
+        rulers["judge"] = self.judge.runner = FakeRunner([{"decision": decision, "explanation": "Read against the card.", "fix": "", "ruling": "No life is owed for a land."}])
+    monkeypatch.setattr(correcting.Corrections, "__init__", with_a_judge)
+    runner = Scripted(answers={"accept": {"accept": False, "contest": True, "why": "A land costs no life: rule 305.1."}})
+    pod, me, _ = at_an_audit(database, tmp_path, [LIFE], runner)
+    table, judge = pod.sitting.table, rulers["judge"]
+    assert "also answer contest=true and give your objection in `why`" in runner.prompts[0] and pod.sitting.report["wakes"] == []      # one question, no session
+    assert "THE PLAYER'S OBJECTION\nA land costs no life: rule 305.1." in judge.asked[0]["prompt"] and len(judge.asked) == 1
+    asked = pod.sitting.report["triage"][-1]
+    assert (asked["question"], asked["contest"], asked["respond"]) == ("fix", True, True) and table.events[asked["event"]]["tool"] == "open_correction"
+    made = [e["tool"] for e in table.events if e["tool"] in ("open_correction", "contest", "rule", "act", "finish_step")]
+    if decision == "overrule":
+        assert made == ["open_correction", "contest", "rule"] and table.game.seats[me].life == 40 and table.awaiting_audit
+        assert pod.sitting.report["audits"][-1]["applied"] == []
+    else:   # upheld: the fix is the one the auditor wrote, and is made as the correction the ruling leaves open
+        assert made == ["open_correction", "contest", "rule", "act", "finish_step"] and table.game.seats[me].life == 38 and table.awaiting_audit
+        assert [(a["how"], table.events[a["event"]]["tool"]) for a in pod.sitting.report["audits"][-1]["applied"]] == [("fix", "open_correction")]
+    assert pod.sitting.report["rulings"][-1]["decision"] == decision and table.game.rulings[-1]["text"] == "No life is owed for a land."
+
+
+def test_a_trigger_the_auditor_found_missed_is_declined_in_a_session_only_if_the_judge_overrules_the_finding(database, tmp_path):  # noqa: F811
+    def queued(where: str, decision: str, declines):
+        pod = pod_by_hand(database, tmp_path / where)
+        table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+        snapshot = pod.audits.auditor.snapshot(table)
+        table.checkpoint()
+        verdict = {"verdict": "findings", "hooks": [], "findings": [{"kind": "trigger", "seat": me, "summary": MISSED, "basis": "its text", "fix": "Put it on the stack."}]}
+        pod.sitting.roles.seats[me] = runner = Scripted(declines)
+        judge = judged(pod, decision)
+        with pod.sessions.serving():
+            pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=snapshot, unit=[], end=len(table.events), turn=1)
+            pod.audits.release()
+            assert table.expected() == [(me, "triggers")]
+            pod.sessions.wake(me, "triggers")
+        return pod, me, runner, judge
+
+    def declines(tool, prompt) -> None:
+        assert "there because the rules auditor found it missed" in prompt and "a judge rules on the finding" in prompt
+        handle = re.search(r"^- \[(t\d+)\]", prompt, re.M)[1]
+        tool("skip_trigger", pending=handle, because="It resolved earlier this turn.")
+        tool("skip_trigger", pending=handle, because="I still say so.")           # after a ruling against it, the decline is its own, and the auditor's to find again
+    pod, me, runner, judge = queued("overruled", "overrule", declines)
+    assert runner.results[0]["ok"] and "refused" not in runner.results[0] and not pod.sitting.table.game.pending_triggers and len(judge.asked) == 1
+    assert "THE PLAYER'S OBJECTION\nIt resolved earlier this turn." in judge.asked[0]["prompt"] and f"THE AUDITOR'S FINDING (about {NAMES[me]})\n{MISSED}" in judge.asked[0]["prompt"]
+    made = [e["tool"] for e in pod.sitting.table.events]
+    assert made[made.index("contest") - 2:made.index("contest") + 4] == ["checkpoint", "open_correction", "contest", "rule", "release", "skip_trigger"]
+    pod, me, runner, judge = queued("upheld", "uphold", declines)
+    told = runner.results[0]
+    assert "The trigger was not declined" in told["refused"] and "Read against the card." in told["refused"] and told["pen"] == {"kind": "triggers", "seats": [me]}
+    assert len(judge.asked) == 1 and "error" not in runner.results[1]            # ruled on once: the second decline is made, with no judge
+    assert pod.sitting.table.game.seats[me].failed_disputes == 1
+
+
+def test_a_dispute_about_a_finding_is_answered_by_the_judge_and_not_by_the_auditor_that_made_it(database, tmp_path):  # noqa: F811
+    """In one game the finding that decided it was objected to, and the auditor that had made it answered that it stood."""
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    other = (me + 1) % 3
+    first = pod.audits.auditor.snapshot(table)
+    table.checkpoint()
+    finding = {"kind": "trigger", "seat": me, "summary": MISSED, "basis": "its text", "fix": "Put it on the stack."}
+    verdict = {"verdict": "findings", "hooks": [], "findings": [finding]}
+    pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=first, unit=[], end=len(table.events), turn=1)
+    queued = pod.sitting.report["audits"][-1]["applied"][0]["event"]
+    pod.audits.release()
+    table.act(me, "add_trigger", {"script": DRAIN["script"]})                    # it complies, and then says the finding was wrong; another player disputes its play
+    second = pod.audits.auditor.snapshot(table)
+    table.act(me, "dispute", {"claim": "That trigger had resolved earlier this turn.", "event": queued})
+    table.act(other, "dispute", {"claim": f"{NAMES[me]} never paid for that land."})
+    disputes = [e["n"] for e in table.events if e["tool"] == "dispute"]
+    table.checkpoint()
+    judge = judged(pod, "overrule")
+    answers = {"verdict": "ok", "hooks": [], "findings": [], "disputes": [{"event": disputes[0], "upheld": False, "answer": "My finding stands."},
+                                                                         {"event": disputes[1], "upheld": False, "answer": "A land drop has no cost."}]}
+    unit = table.events[second[2]:]
+    pod.audits.apply_verdict(answers, Reply(data=answers, text="", seconds=1.0), snapshot=second, unit=unit, end=len(table.events), turn=1)
+    log = " ".join(line for e in table.events for line in e["public"])
+    assert "My finding stands." not in log and "The auditor rejects" in log and "A land drop has no cost." in log      # the auditor answers for a player's play only
+    assert f"THE AUDITOR'S FINDING (about {NAMES[me]})\n{MISSED}" in judge.asked[0]["prompt"] and "THE PLAYER'S OBJECTION\nThat trigger had resolved earlier this turn." in judge.asked[0]["prompt"]
+    assert f"{NAMES[me]} contests the auditor's finding" in log and "The judge overrules the auditor" in log and table.awaiting_audit
+    assert [(r["kind"], r["decision"], r["seat"]) for r in pod.sitting.report["rulings"]] == [("ruling", "overrule", me)]
+    assert table.game.seats[me].failed_disputes == 0 and table.game.seats[other].failed_disputes == 1

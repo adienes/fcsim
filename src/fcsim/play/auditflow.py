@@ -316,7 +316,7 @@ class AuditFlow:
         for finding in verdict.get("findings", []):
             if finding["kind"] == "trigger":
                 self.flag_missed(finding)
-        self.corrections.put_right(verdict, record, since=snapshot[2], turn=record["turn"], actors=[e["seat"] for e in unit if e["seat"] is not None])
+        self.corrections.put_right(verdict, record, since=snapshot[2], unit=unit)
 
     def last_audit(self, snapshot: tuple) -> None:
         """The stretch that ended the game, checked like any other. It never was: the loop stopped the moment somebody had

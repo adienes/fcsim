@@ -854,27 +854,45 @@ def test_a_script_earns_its_trust_over_two_audits_and_is_then_left_alone(databas
     assert states == [(1, 1, [False]), (1, 2, [True]), (0, 2, [True])]
 
 
-@pytest.mark.parametrize("answer, life, stacked", [({"action": "script", "script": [{"op": "life", "who": "you", "delta": 1}]}, 41, True),
-                                                   ({"action": "decline"}, 40, False), ({"action": "wake"}, 40, True),
-                                                   ({"action": "script", "script": [{"op": "shuffle"}]}, 40, True)])
-def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database, tmp_path, answer, life, stacked):
+@pytest.mark.parametrize("answer, life, stacked, ruling", [({"action": "script", "script": [{"op": "life", "who": "you", "delta": 1}]}, 41, True, None),
+                                                           ({"action": "decline"}, 40, False, "overrule"), ({"action": "decline"}, 40, True, "uphold"),
+                                                           ({"action": "wake"}, 40, True, None), ({"action": "script", "script": [{"op": "shuffle"}]}, 40, True, None)])
+def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database, tmp_path, answer, life, stacked, ruling):
+    """The trigger here is one the auditor found missed. Declined, it is not the auditor's to say again that it was: the
+    seat's reason goes to the judge as its objection, and the trigger is declined only if the judge overrules the finding.
+    In one game a pilot declined a trigger its card did not have at that level, the auditor reported it missed, and the
+    pilot, asked again, put it on the stack for the auditor's reason: that decided the game."""
     budget = Budget(max_calls=200)
     seats = [ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget, fidgets=True, triggers=answer)]
     trigger = {"kind": "trigger", "seat": 2, "summary": "Thrasios gains 1 life", "basis": "test", "fix": "put it on the stack", "confidence": "high"}
-    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget)), database,
+    judge = FakeRunner([{"decision": ruling, "explanation": "Read against the card.", "fix": "", "ruling": "Thrasios has no such trigger."}], budget)
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [trigger], "hooks": []}] + [OK] * 40, budget), judge=judge), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["stopped"] is None and report["standings"][2]["life"] == life and report["journal"] == "replays to the same game"
     woken = [w for w in report["wakes"] if w["kind"] == "triggers"]
     log = (Path(report["directory"]) / "log.md").read_text()
     if answer["action"] == "script" and answer["script"][0]["op"] == "life":
         assert woken == [] and "to resolve by the script they gave" in log and "resolves by script: Thrasios is at 41 life." in log
-    elif answer["action"] == "decline":
+    elif ruling == "overrule":
         assert woken == [] and "Thrasios does not put a trigger on the stack" in log
-    else:   # it asked to be woken, or gave a script the table will not run: a session as before
+    else:   # it asked to be woken, gave a script the table will not run, or declined and the judge upheld the finding: a session
         assert len(woken) == 1
     assert ("Thrasios puts a trigger on the stack" in log) == stacked
     asked = [t for t in report["triage"] if t["about"] == "its waiting triggers"]
-    assert len(asked) == 1 and asked[0]["seat"] == 2
+    assert len(asked) == 1 and (asked[0]["seat"], asked[0]["question"]) == (2, "triggers")
+    assert Path(report["directory"], "events.jsonl").read_text().splitlines()[asked[0]["event"] - 1]       # the journal stood there when it was asked
+    # What the audit's record says was done for its finding: the event that put the trigger in front of its controller.
+    applied = report["audits"][0]["applied"]
+    events = [json.loads(line) for line in Path(report["directory"], "events.jsonl").read_text().splitlines()]
+    assert [(a["finding"], a["seat"], a["how"], events[a["event"]]["tool"]) for a in applied] == [(0, 2, "trigger", "queue_trigger")]
+    if ruling is None:
+        assert not judge.asked and report["rulings"] == []
+    else:
+        asked_of_judge = judge.asked[0]["prompt"]
+        assert "THE AUDITOR'S FINDING (about Thrasios)\nThrasios gains 1 life Basis: test" in asked_of_judge and "THE PLAYER'S OBJECTION\nscripted" in asked_of_judge
+        assert [(r["kind"], r["decision"], r["seat"]) for r in report["rulings"]] == [("ruling", ruling, 2)] and len(judge.asked) == 1
+        assert "Thrasios contests the auditor's finding: scripted The judge will rule." in log and f"The judge {ruling}" in log.replace("upholds", "uphold").replace("overrules", "overrule")
+        assert "- Thrasios has no such trigger." in seats[0].prompts[-1].split("THE JUDGE'S RULINGS IN THIS GAME")[1]     # it binds the rest of the game
 
 
 def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_game(database, tmp_path):
