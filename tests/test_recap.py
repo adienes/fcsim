@@ -1,5 +1,9 @@
 """`fcsim recap` over a small game written here: a spell, an act, a combat, a scripted trigger, a trigger the auditor
-asked for, a line of play that was rewound, an elimination the table made and one it was only told of."""
+asked for, a line of play that was rewound, an elimination the table made and one it was only told of.
+
+The game is played twice: under the table's current rules, whose journal says what happened in each event and what
+each thing was the doing of, and under rules version 14, whose journal says neither, so that the recap works the
+cause of an event out. Both are told the same way, but for what only the newer journal knows."""
 
 from __future__ import annotations
 
@@ -10,8 +14,9 @@ import pytest
 from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 from fcsim.cli import main
-from fcsim.play.recap import _before, _cause, recap, render, told_cause
+from fcsim.play.recap import _before, _cause, _read, recap, render, told_cause
 from fcsim.table import ScriptedRunner, Table
+from fcsim.table.model import MECHANICS
 
 ANN, BOB, CAT = 0, 1, 2
 CARDS = {made.name: made for made in (card("Hill Giant", "Creature — Giant", "{R}", power="3"), card("Ann's Champion", "Legendary Creature — Human", "{R}", power="4"),
@@ -26,8 +31,8 @@ def _resolving(table: Table, runner: ScriptedRunner, seat: int, spell: dict, mut
     runner.step(seat, "finish_resolution")
 
 
-@pytest.fixture(scope="module")
-def games(tmp_path_factory) -> dict[str, Path]:
+@pytest.fixture(scope="module", params=[MECHANICS, 14], ids=["the journal says what each thing was the doing of", "a journal from before it did"])
+def games(tmp_path_factory, request) -> dict[str, Path]:
     """Ann casts a creature and her commander and later attacks Cat with both; in that combat Cat pays 3 life of her
     own. Bob's Shocks do what the test needs of a spell: 2 to Cat and two cards for Bob; later both of Ann's creatures.
     A Shock for 20 at Ann is played and rewound. Bob's own scripted trigger takes 1 from each opponent, twice, and a trigger
@@ -35,7 +40,8 @@ def games(tmp_path_factory) -> dict[str, Path]:
     released. That is the `stopped` game; in the `finished` one the driver then strikes Ann down, and Bob has won."""
     seats = [{"name": "Ann", "commanders": ["Ann's Champion"], "library": ["Hill Giant"] * 40},
              {"name": "Bob", "commanders": [], "library": ["Shock"] * 40}, {"name": "Cat", "commanders": [], "library": ["Mountain"] * 40}]
-    table = dealt_in_order(seats, CARDS, first=ANN, gated="turn")
+    table = dealt_in_order(seats, CARDS, first=ANN, gated="turn", mechanics=request.param)
+    assert ("facts" in table.events[0]) is (request.param == MECHANICS)
     runner = ScriptedRunner(table)
     for seat in (ANN, BOB, CAT):
         runner.step(seat, "keep")
@@ -77,7 +83,8 @@ def games(tmp_path_factory) -> dict[str, Path]:
     audits = "".join(json.dumps(row) + "\n" for row in (
         {"turn": 2, "events": [1, 9], "verdict": "findings", "findings": [{"kind": "misresolved", "seat": 1, "summary": "wrong"}, {"kind": "note", "seat": 1, "summary": "fine"}]},
         {"kind": "deferred", "turn": 3, "events": [9, 12]}, {"turn": 3, "events": [9, 12], "verdict": "ok", "findings": []}))
-    return {"stopped": write_game(root, "2026-01-01_000000_pod-ann-bob-cat_0007", table, CARDS, events=stopped, usage_json=usage),
+    return {"says": request.param == MECHANICS,
+            "stopped": write_game(root, "2026-01-01_000000_pod-ann-bob-cat_0007", table, CARDS, events=stopped, usage_json=usage),
             "finished": write_game(root, "2026-01-01_000001_pod-ann-bob-cat_0007", table, CARDS, audits_jsonl=audits, report_json={
                 "turns_played": table.game.turn.number, "wall_seconds": 600, "usage": usage, "earlier_usage": [usage], "stopped": None,
                 "ending": "stands: the stretch that ended the game was audited"})}
@@ -90,15 +97,17 @@ def test_a_finished_game_is_told_by_who_won_and_who_went_out_to_what(games):
     # The table removed Cat as the checkpoint was released: the reason is the table's, and the last of it is what the journal names.
     assert (cat["name"], cat["round"], cat["on_the_turn_of"], cat["reason"], cat["life"], cat["conceded"]) == ("Cat", 2, "Bob", "-4 life, rule 704.5a", -4, False)
     assert cat["last"]["life"] == 30 and cat["last"]["life_before"] == 26 and cat["last"]["cause"]["asked_for_by_the_auditor"] and cat["last"]["cause"]["controller"] == "Bob"
-    # Ann was struck down by a correction that names no rule, at 8 life: nothing is made up for it, and the log's last words of her are given.
-    assert ann["reason"] is None and ann["life"] == 8 and ann["said"][-1] == "Ann is out of the game: struck down for the test." and ann["last"]["life"] == 30
+    # Ann was struck down by a correction that names no rule, at 8 life. The journal holds the reason whoever removed her gave, where it holds
+    # reasons; an older one holds none, nothing is made up for it, and the log's last words of her are given.
+    assert ann["reason"] == ("struck down for the test" if games["says"] else None) and ann["life"] == 8 and ann["last"]["life"] == 30
+    assert ann["said"][-1] == "Ann is out of the game: struck down for the test."
     text = render(told)
     assert "Bob won in round 3, table turn 6, Ann's turn: 40 life" in text
     # An elimination is two short lines: who, when and why; and under it what last hurt them.
     assert "  Cat, round 2, table turn 5, Bob's turn: -4 life, rule 704.5a.\n      The last of it: 30 life to a trigger the auditor had Bob put on the stack: " \
            "\"The copy was never put on the stack: each opponent loses 30 life.\", from 26 life." in text
-    assert "  Ann, round 3, table turn 6, its own turn: the log says \"Ann is out of the game: struck down for the test.\".\n" \
-           "      The last of it: 30 life to a trigger the auditor had Bob put on the stack: " in text and "from 38 life (in table turn 5)." in text
+    assert "  Ann, round 3, table turn 6, its own turn: " + ("struck down for the test" if games["says"] else "the log says \"Ann is out of the game: struck down for the test.\"") \
+           + ".\n      The last of it: 30 life to a trigger the auditor had Bob put on the stack: " in text and "from 38 life (in table turn 5)." in text
 
 
 def test_a_swing_is_counted_from_what_stands_and_named_for_what_was_resolving_or_who_acted(games):
@@ -177,12 +186,14 @@ def test_a_report_older_than_the_journal_is_said_to_be(games, tmp_path):
     assert "Why it stopped" not in text
 
 
-def test_what_a_player_gave_up_to_pay_for_its_own_spell_is_a_cost_and_no_swing(tmp_path):
+@pytest.mark.parametrize("mechanics", [MECHANICS, 14])
+def test_what_a_player_gave_up_to_pay_for_its_own_spell_is_a_cost_and_no_swing(tmp_path, mechanics):
     """Four Treasures sacrificed for the mana of a spell were told as the third largest swing of a game, to "nothing the
-    journal names". The journal does name it: the cast that was being paid for."""
+    journal names". The journal does name it: the cast that was being paid for, by the cause each sacrifice carries
+    since rules version 15, and before that by what the call was."""
     cards = {made.name: made for made in (card("Ogre", "Creature — Ogre", "{2}", power="3"), card("Mountain", "Basic Land — Mountain"))}
     seats = [{"name": "Ann", "commanders": [], "library": ["Ogre"] * 40}, {"name": "Bob", "commanders": [], "library": ["Mountain"] * 40}]
-    table = dealt_in_order(seats, cards, first=ANN)
+    table = dealt_in_order(seats, cards, first=ANN, mechanics=mechanics)
     runner = ScriptedRunner(table)
     for seat in (ANN, BOB):
         runner.step(seat, "keep")
@@ -195,7 +206,8 @@ def test_what_a_player_gave_up_to_pay_for_its_own_spell_is_a_cost_and_no_swing(t
     for moment in Table.moments(table.config, table.events, card_lookup=table.card_lookup):
         if moment.event["n"] == at:
             was = _before(moment.table, moment.event)
-            seen = _cause(moment.event, was, moment.after().game, set())
+            after = moment.after().game
+            seen = _cause(moment.event, was, after, set()) if mechanics == 14 else _read(moment.event, was, after, ["Ann", "Bob"], set())[1][0][0]
     assert seen == {"kind": "payment", "controller": "Ann", "source": "Ogre", "how": "casting", "key": f"event {at}"}
     assert told_cause(seen, "Ann") == "the cost of casting Ogre (its own)" and told_cause({**seen, "how": "activating"}, "Bob") == "the cost of activating Ogre (Ann's)"
     told = recap(write_game(tmp_path, "paid", table, cards))
@@ -231,3 +243,31 @@ def test_the_narrative_is_written_with_the_recaps_facts_before_it(games, tmp_pat
     assert "what was computed from the journal" in system
     assert "WHAT HAPPENED, COMPUTED FROM THE JOURNAL" in prompt and prompt.index("WHAT HAPPENED, COMPUTED") < prompt.index("MEASURED FROM THE LOG") < prompt.index("ROUND 1\n")
     assert "Bob won in round 3, table turn 6, Ann's turn" in prompt and "a trigger the auditor had Bob put on the stack" in prompt
+
+
+def test_a_rule_the_table_applies_is_told_with_the_spell_or_the_combat_it_followed_and_by_its_own_name_where_it_followed_none(tmp_path):
+    """The journal says of a creature dead of lethal damage that a state-based action put it into the graveyard, and of
+    the event that it was the end of a spell's resolution: the three creatures a spell marked damage on went to that
+    spell. A creature that dies as its controller acts, with nothing resolving, went to the rule, which is named."""
+    cards = {made.name: made for made in (card("Ogre", "Creature — Ogre", "{2}", power="3"), card("Mountain", "Basic Land — Mountain"), card("Blaze", "Sorcery", "{R}"))}
+    seats = [{"name": "Ann", "commanders": [], "library": ["Ogre"] * 40}, {"name": "Bob", "commanders": [], "library": ["Blaze"] * 40}]
+    table = dealt_in_order(seats, cards, first=BOB)
+    runner = ScriptedRunner(table)
+    for seat in (ANN, BOB):
+        runner.step(seat, "keep")
+    main_phase(table, runner, 1)
+    table.patch([{"op": "move", "from": {"seat": ANN, "zone": "library", "position": "top", "count": 5}, "to": "battlefield", "because": "set-up"}], "five Ogres for Ann")
+    ogres = [found["handle"] for found in table.view(BOB)["battlefield"]]
+    runner.step(BOB, "cast", {"card": "@Blaze"})
+    play_until(table, runner, lambda holder, kind: (holder, kind) == (BOB, "resolution"))
+    runner.step(BOB, "resolve", {"mutations": [{"op": "damage", "objs": ogres[:3], "amount": 3}]})
+    runner.step(BOB, "finish_resolution")
+    assert [fact["cause"] for fact in table.events[-1]["facts"] if fact["event"] == "moved" and fact["from"] == "battlefield"] == [{"kind": "state_based", "rule": "704.5g"}] * 3
+    assert table.events[-1]["cause"]["source"] == "Blaze"
+    runner.step(BOB, "act", {"mutations": [{"op": "damage", "objs": ogres[3:], "amount": 3}], "because": "a made-up effect"})
+    runner.step(BOB, "pass_priority")
+    told = recap(write_game(tmp_path, "rules", table, cards))
+    spell, rule = told["swings"]["permanents_gone"]
+    assert (spell["cause"]["kind"], spell["cause"]["source"], len(spell["left"])) == ("spell", "Blaze", 3)
+    assert rule["cause"]["kind"] == "rule" and [found["name"] for found in rule["left"]] == ["Ogre", "Ogre"] and told_cause(rule["cause"]) == "lethal damage (rule 704.5g)"
+    assert "      2  round 1, table turn 1, Bob's turn: lethal damage (rule 704.5g)\n           Ann's: Ogre x2" in render(told)

@@ -13,6 +13,11 @@ from .model import Game, Obj
 from .told import Lookup
 
 _HOME = {"kind": "state_based", "rule": "903.9a"}  # what a commander's way to the command zone is the doing of
+# The rules the table names as what something was the doing of (`triggers.doing`: "state_based" and "replacement"), each
+# in a few words for whoever tells a game from its journal.
+RULES = {"704.5a": "a player at 0 life or less", "704.5b": "a draw from an empty library", "704.5c": "ten or more poison counters",
+         "704.5f": "toughness 0 or less", "704.5g": "lethal damage", "704.5i": "a planeswalker with no loyalty", "903.10a": "21 or more combat damage from one commander",
+         "903.9a": "a commander's way from a graveyard or from exile to the command zone", "903.9b": "a commander put into the command zone in place of a hand or a library"}
 
 
 def lost(game: Game) -> list[tuple[int, str]]:

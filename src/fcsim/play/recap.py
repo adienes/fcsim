@@ -6,11 +6,13 @@ clock, the cost and the audits. `log.md` tells the same game in three thousand l
 model for it; this is one screen.
 
 Everything is read from state, not from the wording of the log: the journal is walked once (`Table.moments`), and
-each event that stands is told by what the table held before it and after it. What an event was the doing of is
-read from the table as well: the spell or ability that was resolving, the scripted ability that left the stack as
-the call was made, the creatures a combat damage step names, the spell or ability a player was paying for, or else who
-acted and the reason they gave. Where the journal holds none of these, the recap gives the log's own sentences for
-the event and attributes nothing.
+each event that stands is told by what the table held before it and after it. What a thing was the doing of is the
+journal's own to say: an event of a game played under rules version 15 or later holds what the table saw happen in
+it, each with its cause (`facts`: the spell or ability that was resolving, by hand or by its script; the creature
+that dealt combat damage; the spell or ability a player was paying for; a state-based action with its rule), what
+the call itself was the doing of (`cause`), and a player's leaving with its reason (`_read`). An older journal holds none of that, and there the cause of an event is
+worked out from the table as it stood (`_cause`): one cause for everything the event did, which is nearly always
+right. Where neither names anything, the recap gives the log's own sentences for the event and attributes nothing.
 
 It is one screen, and a line of it is a line: a swing made of several things is told a thing to a line, a quoted
 reason is clipped, and cards are parted by a semicolon, since a card's name may have a comma of its own.
@@ -22,6 +24,8 @@ from pathlib import Path
 
 from ..agents import cost_summary
 from ..table import Table
+from ..table.model import NAMELESS
+from ..table.state_based import RULES
 from .findings import findings, held_against_play, undone
 from .status import round_of
 from .void import Believed, said
@@ -56,9 +60,70 @@ def _before(table: Table, event: dict) -> dict:
         "cast": {"name": card.name, "commander": card.is_commander, "owner": card.owner, "from": card.zone} if card is not None else None}
 
 
+def _named(cause: dict | None, event: dict, names: list[str], asked_for: set[int], during: dict | None = None) -> dict:
+    """What the journal says one thing an event did was the doing of (`table.triggers.doing`), in this module's terms.
+    `key` is the same for everything one spell or ability did, however many calls its player took to carry it out.
+    `during` is what the event was otherwise the doing of, a spell or ability resolving or a combat: a rule the table
+    applied there is told as part of it (creatures dead of the damage a spell marked on them went to that spell)."""
+    args, here = event["args"], {"key": f"event {event['n']}"}
+    actor = names[event["seat"]] if event["seat"] is not None else None
+    kind = (cause or {}).get("kind")
+    if kind in ("spell", "activated", "triggered"):
+        return {"kind": kind, "source": cause["source"], "controller": names[cause["controller"]], "text": cause.get("text", ""), "key": f"item {cause['item']}",
+                "named": cause["source"] != NAMELESS, **({"x": cause["x"]} if "x" in cause else {}),
+                **({"asked_for_by_the_auditor": True} if cause["item"] in asked_for else {})}
+    if kind == "combat":
+        return {"kind": "combat", **here}
+    if kind == "cost":
+        return {"kind": "payment", "controller": names[cause["controller"]], "source": cause["source"], "how": "casting" if cause["for"] == "spell" else "activating", **here}
+    if kind == "correction":
+        return {"kind": "correction", "controller": names[cause["controller"]], "text": str(args.get("because", "")), **here}
+    if kind in ("state_based", "replacement"):
+        return during or {"kind": "rule", "rule": cause["rule"], "key": f"event {event['n']}, rule {cause['rule']}"}
+    if kind == "turn":
+        return {"kind": "turn", "step": cause["step"], **here}
+    # None is the call itself: a judge's patch, a player's act with its reason, or a call that names nothing.
+    if event["tool"] == "patch":
+        return {"kind": "judge", "text": str(args.get("because", "")), **here}
+    if event["tool"] == "act":
+        return {"kind": "act", "controller": actor, "text": str(args.get("because", "")), **here}
+    return {"kind": "unnamed", "by": actor, "tool": event["tool"], "text": " ".join(event["public"]), **here}
+
+
+def _read(event: dict, was: dict, after, names: list[str], asked_for: set[int]) -> tuple[list[dict], list[tuple[dict, dict]], dict[int, str | None]]:
+    """An event that holds what the table saw happen in it (`facts`), read for what the recap tells: each hurt a player
+    took ({"seat": its number, "life" | "poison" | "commander_damage": how much, "cause"}), one for each cause it was
+    the doing of; each permanent that left the battlefield and is not back on it, with its cause; and the reason each
+    player who left was given. Several abilities resolving in one call are told apart, which no reading of the table
+    before and after could do."""
+    facts = event["facts"]
+    fought = next((fact["cause"] for fact in facts if (fact["cause"] or {}).get("kind") == "combat"), None)
+    resolving = event.get("cause") if (event.get("cause") or {}).get("kind") in ("spell", "activated", "triggered") else None
+    during = _named(resolving or fought, event, names, asked_for) if resolving or fought else None
+    hurts: dict[tuple, dict] = {}
+    hits = [{"source": fact["name"], "controller": names[fact["controller"]], "commander": bool((fact["cause"] or {}).get("commander")), "amount": int(fact.get("amount") or 0),
+             "seat": fact["to_player"]} for fact in facts if fact["event"] == "damage" and fact.get("combat") and fact.get("to_player") is not None]
+    for fact in facts:
+        amount = int(fact.get("delta") or fact.get("amount") or 0)
+        seat, what = (fact["controller"], "life") if fact["event"] == "life" and amount < 0 else \
+            (fact["controller"], "poison") if fact["event"] == "counters" and fact.get("uid") is None and str(fact.get("kind")).lower() == "poison" and amount > 0 else \
+            (fact["to_player"], "commander_damage") if fact["event"] == "damage" and fact.get("combat") and fact.get("to_player") is not None \
+            and (fact["cause"] or {}).get("commander") else (None, None)
+        if seat is None or not was["seats"][seat]["alive"]:
+            continue
+        cause = _named(fact["cause"], event, names, asked_for, during)
+        hurt = hurts.setdefault((seat, cause["key"]), {"seat": seat, "cause": cause | ({"hits": [hit for hit in hits if hit["seat"] == seat]} if cause["kind"] == "combat" else {})})
+        hurt[what] = hurt.get(what, 0) + abs(amount)
+    # A permanent that left and is back (a blink) has not gone; the last time it left the battlefield in this event is what it went to.
+    still = {after.objects[i].uid for i in after.battlefield}
+    left = {fact["uid"]: fact for fact in facts if fact["event"] == "moved" and fact.get("from") == "battlefield" and fact.get("to") != "battlefield" and fact["uid"] not in still}
+    gone = [(_named(fact["cause"], event, names, asked_for, during), {"name": fact["name"], "controller": names[fact["was_controller"]]}) for fact in left.values()]
+    return list(hurts.values()), gone, {fact["controller"]: fact.get("reason") for fact in facts if fact["event"] == "left"}
+
+
 def _cause(event: dict, was: dict, after, asked_for: set[int]) -> dict:
-    """What an event was the doing of, as far as the journal says. `key` is the same for everything one spell or
-    ability did, however many calls its player took to carry it out."""
+    """What an event of a journal from before the table said (`facts`) was the doing of, worked out from the table as it
+    stood. `key` is the same for everything one spell or ability did, however many calls its player took to carry it out."""
     tool, args, names = event["tool"], event["args"], [seat.name for seat in after.seats]
 
     def of(item) -> dict:
@@ -154,25 +219,34 @@ def recap(game_dir: str | Path) -> dict:
             continue   # opening hands and mulligans are before the story
         at, actor = was["at"], event["seat"]
         turns.setdefault(at["turn"], {key: at[key] for key in ("turn", "round", "on_the_turn_of")})
-        cause = _cause(event, was, game, asked_for)
         leaving = [s.index for s in game.seats if s.status != "alive" and was["seats"][s.index]["alive"]]
-        for seat, then in zip(game.seats, was["seats"], strict=True):
-            more = {"life": then["life"] - seat.life, "poison": seat.counters.get("poison", 0) - then["poison"],
-                    "commander_damage": sum(seat.commander_damage.values()) - then["commander_damage"]}
-            more = {what: amount for what, amount in more.items() if amount > 0}
-            emptied = seat.drew_from_empty and not then["empty_library"]
-            if then["alive"] and (more or emptied):
-                hurts.append({**at, "seat": seat.name, **more, **({"drew_from_an_empty_library": True} if emptied else {}), "life_before": then["life"],
-                              "cause": cause | ({"hits": [hit for hit in was["hits"] if hit["seat"] == seat.index]} if cause["kind"] == "combat" else {})})
+        emptied = [s.index for s in game.seats if s.drew_from_empty and not was["seats"][s.index]["empty_library"] and was["seats"][s.index]["alive"]]
+        if "facts" in event:   # the journal says what happened and what each thing was the doing of
+            hurt, left, reasons = _read(event, was, game, names, asked_for)
+            cause = _named(event["facts"][-1]["cause"] if event["facts"] else None, event, names, asked_for)   # for what no fact tells: a draw from an empty library
+        else:                  # a journal from before it did: one cause for the event, worked out, and what changed read from the table before and after
+            cause, reasons, hurt = _cause(event, was, game, asked_for), was["losses"], []
+            for seat, then in zip(game.seats, was["seats"], strict=True):
+                more = {"life": then["life"] - seat.life, "poison": seat.counters.get("poison", 0) - then["poison"],
+                        "commander_damage": sum(seat.commander_damage.values()) - then["commander_damage"]}
+                more = {what: amount for what, amount in more.items() if amount > 0}
+                if then["alive"] and more:
+                    hurt.append({"seat": seat.index, **more, "cause": cause | ({"hits": [hit for hit in was["hits"] if hit["seat"] == seat.index]} if cause["kind"] == "combat" else {})})
+            still = {game.objects[i].uid for i in game.battlefield}
+            left = [(cause, {"name": card["name"], "controller": card["controller"]}) for uid, card in was["field"].items()
+                    if uid not in still and card["owner"] not in leaving]   # a leaving player's things go with them
+        for seat in emptied:
+            found = next((h for h in hurt if h["seat"] == seat), None) or {"seat": seat, "cause": cause}
+            hurt += [] if found in hurt else [found]
+            found["drew_from_an_empty_library"] = True
+        hurts += [{**at, **h, "seat": names[h["seat"]], "life_before": was["seats"][h["seat"]]["life"]} for h in hurt]
         for seat in leaving:
             name = names[seat]
             eliminations.append({**at, "name": name, "life": game.seats[seat].life, "conceded": game.seats[seat].status == "conceded",
-                                 "reason": was["losses"].get(seat), "said": [line for line in event["public"] if name in line],
+                                 "reason": reasons.get(seat), "said": [line for line in event["public"] if name in line],
                                  "last": next((hurt for hurt in reversed(hurts) if hurt["seat"] == name), None)})
-        still = {game.objects[i].uid for i in game.battlefield}
-        left = [card for uid, card in was["field"].items() if uid not in still and card["owner"] not in leaving]   # a leaving player's things go with them
-        if left:
-            gone.setdefault(cause["key"], {**at, "cause": cause, "left": []})["left"] += [{"name": card["name"], "controller": card["controller"]} for card in left]
+        for why, card in left:
+            gone.setdefault(why["key"], {**at, "cause": why, "left": []})["left"].append(card)
         if was["cast"] is not None and actor is not None:
             casts.setdefault((at["turn"], actor), []).append(was["cast"]["name"])
             if was["cast"]["commander"] and (was["cast"]["owner"], was["cast"]["name"]) in commanders:
@@ -257,6 +331,10 @@ def told_cause(cause: dict, victim: str | None = None, *, quoting: int = _CLIP) 
         return f"{cause['source']} ({whose(cause['controller'])} {'trigger' if kind == 'triggered' else 'activated ability'}" + (said if cause.get("text") else "") + ")"
     if kind == "payment":
         return f"the cost of {cause['how']} {cause['source']} ({whose(cause['controller'])})"
+    if kind == "rule":
+        return f"{RULES.get(cause['rule'], 'a rule the table applies')} (rule {cause['rule']})"
+    if kind == "turn":
+        return f"the turn's own {cause['step']}"
     if kind == "judge":
         return f"a correction by the judge or the driver{said}"
     if kind == "correction":

@@ -13,7 +13,7 @@ patterns over facts, see `triggers`), and a permanent leaving with a trigger of 
 from __future__ import annotations
 
 from . import mutations, rules, told, triggers
-from .model import Game, Obj, StackItem
+from .model import NAMELESS, Game, Obj, StackItem
 
 
 def at_step(game: Game, step: str) -> None:
@@ -183,7 +183,7 @@ def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None)
     if source is None:  # a delayed trigger belongs to no permanent, but the card it came from is still somewhere ("return Norin the Wary")
         source = next((o for o in game.objects.values() if bound.get("self") is not None and o.uid == bound["self"]), None)
     game.stack.append(StackItem(id=game.new_id(), kind="triggered", controller=entry["controller"], source=entry.get("source"),
-                                source_name=source.name if source is not None and source.public else "a triggered ability",
+                                source_name=source.name if source is not None and source.public else NAMELESS,
                                 text=str(entry.get("text", "")), script=list(entry["script"]), bound=bound))
     game.turn.passed = []
     game.announcements.append(f"The table puts {game.seats[entry['controller']].name}'s trigger on the stack: {entry.get('text', '')} (because {cause})")

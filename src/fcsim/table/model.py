@@ -38,6 +38,9 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 MECHANICS = 16
 
 
+NAMELESS = "a triggered ability"  # what an ability with no permanent or card to its name goes by on the stack, and wherever the journal names it
+
+
 class TableError(ValueError):
     """A rejected call. The message tells an agent what was wrong and what to do instead."""
 

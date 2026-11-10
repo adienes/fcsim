@@ -21,7 +21,7 @@ from . import combat, host, ledger, mana, mutations, offers, ops, payment, rules
 from .answers import Answers
 from .host import Host
 from .journal import Journal
-from .model import MECHANICS, PUBLIC_ZONES, STEPS, Dice, Game, Obj, Seat, StackItem, TableError, refuse
+from .model import MECHANICS, NAMELESS, PUBLIC_ZONES, STEPS, Dice, Game, Obj, Seat, StackItem, TableError, refuse
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
@@ -335,7 +335,8 @@ class Table(Answers, Host, Journal):
         game = self.game if self._replaying else self.game.copy()
         before = copy.copy(self.game.turn)
         self.dice.begin(recorded)
-        triggers.begin(game, self._doing(game, seat, tool))
+        doing = self._doing(game, seat, tool)
+        triggers.begin(game, doing)
         try:
             outcome = run(game) or ops.Told()
         except Exception:
@@ -365,7 +366,8 @@ class Table(Answers, Host, Journal):
                  "random": list(self.dice.recorded), "public": told.public,
                  "private": {str(s): lines for s, lines in told.private.items()}, "lints": lints,
                  # What the table saw happen in the call, each with what it was the doing of (`triggers.doing`): a reader need not work it out again.
-                 **({"facts": saw} if rules.doings_recorded(game) else {})}
+                 # `cause` is what the call itself was the doing of: a state-based action that follows a spell's resolution is told with the spell.
+                 **({"facts": saw, "cause": doing} if rules.doings_recorded(game) else {})}
         self.events.append(event)
         if self.on_event:
             self.on_event(event)
@@ -623,7 +625,7 @@ class Table(Answers, Host, Journal):
         bound = {"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})}
         about = source or next((o for o in game.objects.values() if bound["self"] is not None and o.uid == bound["self"] and o.public), None)
         item = StackItem(id=game.new_id(), kind="triggered", controller=seat, source=source.id if source else None,
-                         source_name=ops.public_name(about) if about else "a triggered ability", text=text,
+                         source_name=ops.public_name(about) if about else NAMELESS, text=text,
                          targets=args.get("targets", []), script=script, bound=bound,
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
