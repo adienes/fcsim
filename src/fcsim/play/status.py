@@ -51,14 +51,6 @@ class Leavers:
             self.last = {"turn": game.turn.number, "round": round_of(game), "active": game.turn.active}
 
 
-def land_drop_open(game) -> bool:
-    """Whether the active player could play a land now, as rule 305.1 has it and the table holds it: it has priority in
-    a main phase of its own turn with the stack empty, and has played none this turn. A land drop is missed with a land
-    in hand at such a moment, and at no other: a land drawn in the end step was never there to be played."""
-    turn, control = game.turn, game.control
-    return turn.step in ("main1", "main2") and not game.stack and control.kind == "priority" and control.seats == [turn.active] and not turn.land_plays
-
-
 def lands_in_hand(game, seat: int, lookup) -> list[str]:
     """The names of the land cards in a seat's hand, by what the table was told of each card (`lookup`)."""
     def land(obj) -> bool:

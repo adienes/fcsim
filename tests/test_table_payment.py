@@ -26,6 +26,7 @@ CARDS = {
     "Sink into Stupor": facts("Sink into Stupor", type_line="Instant", cost="{1}{U}{U}"),
     "Snap": facts("Snap", type_line="Instant", cost="{1}{U}"),
     "Opt": facts("Opt", type_line="Instant", cost="{U}"),
+    "Made-up Rite": facts("Made-up Rite", "As an additional cost to cast this spell, exile a creature card from your graveyard.\nDraw a card.", type_line="Sorcery", cost="{B}"),
     "Profane Tutor": facts("Profane Tutor", "Suspend 2—{1}{B}\nSearch your library for a card, put that card into your hand, then shuffle.", type_line="Sorcery"),
     "Blue Sun's Zenith": facts("Blue Sun's Zenith", "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.", type_line="Instant", cost="{X}{U}{U}{U}"),
     "Llanowar Elves": facts("Llanowar Elves", "{T}: Add {G}.", type_line="Creature — Elf Druid", cost="{G}", produced="G") | {"power": "1", "toughness": "1"},
@@ -408,3 +409,18 @@ def test_the_table_says_whether_a_seat_could_play_a_land_now():
     assert not table.land_play_open(0)                                             # one land a turn (rule 305.2), as far as the table can tell
     pass_until(table, runner, "end"), pass_until(table, runner, "main1")
     assert table.land_play_open(1) and not table.land_play_open(0)
+
+
+def test_the_table_says_how_each_card_held_stands_to_being_paid_for():
+    """What the pilot record asks of every card a seat held: the table's own answer, where the record had worked it out
+    from the cost, the count of mana and the additional cost, each by its own reading."""
+    from fcsim.table.table import PAYABILITY
+    table, _ = position(["Diabolic Intent", "Opt", "Sink into Stupor", "Centaur Courser", "The Great Henge", "Profane Tutor", "Made-up Rite", "Blue Sun's Zenith"],
+                        ["Swamp", "Swamp", "Island"])
+    said = {entry["name"]: (entry["can"], entry["needs"]) for entry in table.payability(0)}
+    assert said == {"Opt": ("payable", 1), "Made-up Rite": ("mana_alone", 1),             # its mana, and a cost the table cannot check
+                    "Diabolic Intent": ("extra_cost", 2),                                # two mana and a black one, and no creature to sacrifice
+                    "Sink into Stupor": ("colours", 3), "Centaur Courser": ("colours", 3),   # three mana: one Island for {U}{U}, and no green
+                    "Blue Sun's Zenith": ("short", 4),                                   # asked at X = 1
+                    "The Great Henge": ("short", 9)}                                     # and Profane Tutor, with no mana cost, is asked about nowhere
+    assert set(PAYABILITY) == {can for can, _ in said.values()} and {a["name"] for a in table.affordable(0)} == {"Opt", "Made-up Rite"}

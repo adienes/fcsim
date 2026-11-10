@@ -23,11 +23,12 @@ def card(name: str, type_line: str, cost: str = "", *, text: str = "", power: st
                                "toughness": toughness if toughness is not None else power, "keywords": list(keywords), "produced_mana": list(produced)})
 
 
-def dealt_in_order(seats: list[dict], cards: dict[str, Card], *, first: int = 0, gated: bool | str = False) -> Table:
+def dealt_in_order(seats: list[dict], cards: dict[str, Card], *, first: int = 0, gated: bool | str = False, mechanics: int = MECHANICS) -> Table:
     """A table whose libraries lie in the order written, top card first: a journal of one event, the setup, replayed
-    with shuffles that moved nothing. The first seven of each library are that seat's opening hand."""
+    with shuffles that moved nothing. The first seven of each library are that seat's opening hand. `mechanics` is the
+    version of the table's own rules the game is played under, for a journal as an earlier table would have left it."""
     setup = {"n": 0, "tool": "setup", "args": {}, "random": [list(range(len(seat["library"]))) for seat in seats]}
-    return Table.replay({"seats": seats, "seed": 1, "first": first, "gated": gated, "mechanics": MECHANICS}, [setup],
+    return Table.replay({"seats": seats, "seed": 1, "first": first, "gated": gated, "mechanics": mechanics}, [setup],
                         card_lookup=lambda name: cards[name].table_facts() if name in cards else None)
 
 

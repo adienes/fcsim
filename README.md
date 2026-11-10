@@ -55,14 +55,25 @@ Rules, verified by hash on every load and searched offline: exact rules, section
 ranked text search. It quotes; it does not interpret. Players and the judge reach it as a tool.
 
 **Cards and decks** (`fcsim.cards`). A local index of Scryfall's Oracle data. A decklist is MTGO
-text; Moxfield, Archidekt and Arena exports are read too. What a card taps for is computed from
-its abilities, net of their costs, and says when its mana pays only for some things
-(`Card.tap_source`). `cards search` is Scryfall's query language over the same data.
+text; Moxfield, Archidekt and Arena exports are read too. What the table needs of a card it gets
+as data, read from the card's text here and nowhere else (`Card.table_facts`): every mana ability
+with what it makes and all it costs, what casting the card costs beside mana, and what it says of
+combat (can't block, can't be blocked, infect, toxic, and by name what no table can check). What a
+leveler, a Class or a station card has only at a level is told apart from what it always has
+(rules 711, 716 and 721), for the table, which counts the counters, and for every model that is
+shown the card, which reads each level as one line (`Card.reading`). `cards search` is Scryfall's
+query language over the same data.
 
 **The table** (`fcsim.table`). One game's state and the calls a seat may make on it. It holds
 whatever depends on no card's text: zones and hidden information (each seat has its own handles,
 and another's hand is a count), the turn and priority, land and spell timing, who may attack and
-block, the arithmetic of combat damage, payment in mana, a commander's way home. A player who has
+block, the arithmetic of combat damage, payment, a commander's way home. A payment is checked
+against the cost, colours included, and with `"payment": "auto"` the table chooses what to tap,
+leaving the other cards in hand their colours; it pays what a mana ability costs beside the tap
+where it can verify it (a Treasure is sacrificed, life is paid, a Talisman tapped for a colour
+deals its damage) and carries out a sacrifice or discard the payment names for an additional
+cost. A block is held to what the cards say flatly, infect and toxic are dealt as counters, and
+what the table cannot check it names where it matters. A player who has
 lost is removed by the table, not by the driver or another player, and in an audited game only
 once the turn so far has been checked. Everything a card says, the players carry out themselves
 with a small vocabulary of mutations. What the table has been told of the cards in play is its
@@ -78,7 +89,9 @@ server, with a token that is its seat. One call does what a pilot would do next 
 passes priority, a whole attack is one call, and every result gives the handles that are new. A
 `plan` is a whole turn as an ordered list of such calls in one round trip, each made as if by
 hand, stopped where its author would have thought again: a refusal, another player acting, a card
-not seen before. What the games showed nobody calling is not offered: notes come with every
+not seen before. A seat asked to choose by another player's effect answers and, in the same
+call, carries out its own part of the choice: its discard, its sacrifice, its life. What the games
+showed nobody calling is not offered: notes come with every
 briefing, a resolution is finished by `resolve`, a response policy is given with a pass. The
 manual of mutations is written by the table, from the registry that checks their arguments.
 
@@ -97,7 +110,8 @@ one; `check` holds the scenarios themselves to the card data, with no model.
 `sessions` around one `sitting`; with `briefing`, `memory`, `hooklib`, `report`, `gamedir`). It
 wakes whichever seat the table waits for, with a briefing that carries what the seat would
 otherwise fetch and counts what can be counted without reading a card: its land for the turn,
-what its mana pays for together, whom an attack kills, what each opponent has done this game.
+which cards and which sets of them its mana pays for, whom an attack kills, which of its attacks
+nothing untapped could block, what each opponent has done this game.
 Whatever needs no judgement costs no model call. Other players' chances to act are one tool-less
 question each, asked of all at once, and only a yes is a session. A turn's audit runs while the
 next turn is played when nothing waits on it, and while its verdict is applied the checkpoint is
@@ -122,10 +136,11 @@ was played: the hand it kept, land drops missed with a land in hand, what each c
 main phase began could be paid with that turn, turns ended with a castable card and the mana,
 attacks that left nothing to block with, and open attacks left at home. An open attack is what
 the record can call worth making without judging a combat: a creature with power that could
-attack, and a player none of whose untapped creatures could block it. Each count is read at the
-moment its player could have done otherwise, not from how the turn was left: a land drawn in the
-end step is no land drop missed, mana from a creature that arrived that turn is no mana left, a
-spell with X is asked about at X = 1, and a spell that asks for a target is told apart, since no
+attack, and a player none of whose untapped creatures could block it. Every one of these is the
+table's own answer, the same the pilot's briefing gave (`Table.payability`, `open_attacks`,
+`land_play_open`), read at the moment the player could have done otherwise and not from how the
+turn was left: a land drawn in the end step is no land drop missed, mana from a creature still
+summoning sick is no mana left, and a spell that asks for a target is told apart, since no
 journal says whether one was there. `report` adds several games
 up, each count with what it is out of and the games it came from; it says for every deck which
 cards it held with the mana for them in number and not in colours, and with `--deck` gives each

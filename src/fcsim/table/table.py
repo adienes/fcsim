@@ -53,6 +53,7 @@ _ALLOWED = {
     "declare_attackers": ("turn_action",), "declare_blockers": ("turn_action",), "combat_damage": ("turn_action",),
     "contest": ("correction",),
 }
+PAYABILITY = ("payable", "mana_alone", "extra_cost", "colours", "short")  # how a card held stands to being paid for, the best first (`Table.payability`)
 _ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log"})
@@ -794,6 +795,54 @@ class Table:
             spent |= {use.slot for use in used}
             offers.append(self._offer(seat, found[0], used))
         return offers
+
+    def payability(self, seat: int) -> list[dict]:
+        """How each card `seat` could cast in the ordinary way stands to being paid for now: every card in its hand and
+        its command zone with a mana cost (a land and a card that can only be suspended have none, `mana.cost_of`), as
+        {"name", "card": its handle, "can", "needs": the mana its cost takes, commander tax included and X at 1}.
+        `can` is one of `PAYABILITY`, the best first:
+
+            payable      the table would take a payment for it now (`affordable` offers it)
+            mana_alone   its mana is there, and it has an additional cost the table cannot check
+            extra_cost   its mana is there, and the board shows no way of paying its additional cost
+            colours      there is as much mana as its cost has symbols, and not in the colours
+            short        too little mana
+
+        A card the table was told nothing of is left out."""
+        if not self.card_lookup:
+            return []
+        game, found, ready = self.game, [], mana.usable(self.game, seat, self.card_lookup)
+        for obj_id, tax in self._held(seat):
+            obj = game.objects[obj_id]
+            card = self.card_lookup(obj.name)
+            cost = mana.cost_of(card, tax)
+            reach = mana.reach(game, seat, cost, card, self.card_lookup, ready=ready)
+            if reach is None:
+                continue
+            extra = payment.additional(game, seat, obj, card)
+            can = reach if reach != "payable" or extra is None or extra[0] == payment.MET else "mana_alone" if extra[0] == payment.UNCHECKED else "extra_cost"
+            found.append({"name": obj.name, "card": self.handles[seat].of("c", obj_id), "can": can, "needs": cost[0] + len(cost[1])})
+        return found
+
+    def attackers(self, seat: int) -> list[dict]:
+        """The creatures `seat` could declare as attackers as the table stands, as far as it can tell
+        (`mechanics.attack_problem`: untapped, no defender, there since its turn began or with haste), each as {"id",
+        "card": its handle for `seat`, "name", "power": its power now, or None where the table does not know it}."""
+        game, lookup = self.game, self.card_lookup
+        return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": (mechanics.stats(game, obj, lookup) or {}).get("power")}
+                for obj in mechanics.creatures(game, seat) if mechanics.attack_problem(game, obj, lookup) is None]
+
+    def could_block(self, blocker: int, attacker: int) -> bool:
+        """Whether the table would let one permanent block another now, both by internal id (`mechanics.block_problem`):
+        what the numbers and keywords say, and what the card data says flatly of either ("can't block", "can't be blocked")."""
+        return mechanics.block_problem(self.game, self.game.objects[blocker], self.game.objects[attacker], self.card_lookup) is None
+
+    def open_attacks(self, seat: int) -> list[dict]:
+        """The attacks of `seat`'s that nothing untapped could block (`mechanics.open_attacks` says exactly what that
+        means and what it leaves out), each as {"id", "card": its handle for `seat`, "name", "power", "at": the seats of
+        the opponents it is open at}. A fact about the board, and no advice: whether to attack is its player's to judge."""
+        return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": power, "at": at}
+                for obj, power, at in mechanics.open_attacks(self.game, seat, self.card_lookup)]
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of

@@ -472,6 +472,22 @@ def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]],
     return found
 
 
+def reach(game: Game, seat: int, cost: Cost | None, card: dict | None, lookup: Lookup | None, *, ready: list | None = None) -> str | None:
+    """How a seat's ready mana stands to one card's cost: "payable" (`plan` finds a payment), "colours" (there is as much
+    mana as the cost has symbols, and no payment: the colours are not there) or "short" (too little mana). None for a
+    card with no cost that can be paid (`cost_of`). The mana counted is what could go toward this card: mana that may
+    be spent only on some things counts where the card is one of them."""
+    if cost is None:
+        return None
+    available = uses(game, seat, lookup, paying=[card], ready=ready)
+    if plan([cost], available) is not None:
+        return "payable"
+    most: dict[int, int] = {}
+    for use in available:
+        most[use.slot] = max(most.get(use.slot, 0), use.net)
+    return "colours" if sum(most.values()) >= cost[0] + len(cost[1]) else "short"
+
+
 def together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None, *, others: list[tuple[str, dict | None, int]] | tuple = (),
              ready: list | None = None) -> list[list[Use]] | None:
     """The payments that pay for all of `cards` (as for `affordable`) at once, one for each in the order given and no

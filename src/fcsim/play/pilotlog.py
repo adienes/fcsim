@@ -9,19 +9,20 @@ whether it held one, what it could pay for of what it held, what it left untappe
 have attacked against what stood in the way.
 
 Everything is asked of the table, so that the record counts as the table counts. Mana is what
-`Table.mana_ready` says is ready, and "could pay for" is `Table.affordable`: a payment plan over the
-sources left untapped and, for a card with an additional cost, a way of paying it on the board.
-Whether a creature can attack, and whether another can block it, are the table's own answers too
-(`mechanics.attack_problem`, `mechanics.block_problem`). Only events that stand are read: a line of
-play a rewind took back happened to nobody (`GameDirectory.replay`).
+`Table.mana_ready` says is ready, and how a card held stands to being paid for is `Table.payability`:
+a payment plan over the sources left untapped and, for a card with an additional cost, a way of
+paying it on the board. Who could attack, and which attacks nothing untapped could block, are the
+table's own answers too (`Table.attackers`, `Table.open_attacks`), and so is whether a land could be
+played (`Table.land_play_open`). Only events that stand are read: a line of play a rewind took back
+happened to nobody (`GameDirectory.replay`).
 
 Two of the measures need a word each.
 
-An open attack is the one attack the record can call worth making without judging a combat: a creature
-with power above zero that could be declared as an attacker, and a living opponent none of whose
-untapped creatures could block it. A creature with no power, one that is tapped or arrived this turn,
-and one that every opponent has a blocker for are none: whether to send those is the pilot's
-judgement, and no count is made of it. The board is read as it stood when attackers were declared,
+An open attack is the one attack the record can call worth making without judging a combat, and the
+table says which they are (`mechanics.open_attacks`): a creature with power above zero that could be
+declared as an attacker, and a living opponent none of whose untapped creatures could block it. A
+creature with no power, one that is tapped or summoning sick, and one that every opponent has a
+blocker for are none: whether to send those is the pilot's judgement, and no count is made of it. The board is read as it stood when attackers were declared,
 or, in a turn whose player passed through combat and declared none, as the turn's last event up to
 that step found it. Who attacked is compared by the creature, not by how many there were.
 
@@ -35,13 +36,12 @@ other count, like a card nobody wanted to cast.
 Each count is read at the moment its player could have done otherwise, and not from how the turn
 was left. Ten games' worth of the lines this record printed were opened, and most of the false ones
 came of reading the turn after it was over. A land drop is missed with a land in hand while a land
-could be played (`status.land_drop_open`): three of four such lines were a land drawn in the end
+could be played (`Table.land_play_open`): three of four such lines were a land drawn in the end
 step. A card is left with the mana for it if the table would take payment for it as the turn's last
-event finds its mana, which leaves out a creature that arrived that turn and cannot tap yet, and if
+event finds its mana, which leaves out a creature that is summoning sick and cannot tap yet, and if
 it was in hand before the turn's second main phase was over, which leaves out what an end step
-drew. A spell with X in its cost is asked about at X = 1: at X = 0 the table takes payment for a
-spell that does nothing. A card with no mana cost is asked about nowhere, since it has no cost to
-pay (rule 202.1b), though the table calls it payable. A card that takes no mana is no mana left
+drew. The table asks about a spell with X in its cost at X = 1, and nowhere about a card with no
+mana cost, which has no cost to pay (rule 202.1b). A card that takes no mana is no mana left
 unused, and an instant that takes none holds none open. An instant or sorcery whose text asks for a
 target is told apart and counted in nothing: whether a target was there is in no journal, and a
 reanimation spell was twice called castable beside four empty graveyards. And a turn the game ended
@@ -57,13 +57,16 @@ import re
 from pathlib import Path
 from typing import NamedTuple
 
-from ..table import Table, costs, mana, mechanics
+from ..table import Table, mechanics
+from ..table.table import PAYABILITY
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, land_drop_open, lands_in_hand, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
 
 # What a card held as the main phase began came to that turn, the best first: a turn gives a card the best of these it reached.
-VERDICTS = {"cast": "cast that turn", "payable": "payable and not cast", "mana_alone": "payable by its mana, with an additional cost the table cannot check",
-            "extra_cost": "the mana, and no way to pay its additional cost", "colours": "the mana in number, not in colours", "short": "too little mana"}
+# All but the first are the table's own answers (`Table.payability`), in its order.
+VERDICTS = {"cast": "cast that turn", **dict(zip(PAYABILITY, ("payable and not cast", "payable by its mana, with an additional cost the table cannot check",
+                                                              "the mana, and no way to pay its additional cost", "the mana in number, not in colours", "too little mana"),
+                                             strict=True))}
 _BEFORE_ATTACKERS = ("upkeep", "draw", "main1", "begin_combat", "declare_attackers")   # the steps of a turn up to the one attackers are declared in
 _AFTER_COMBAT = ("main2", "end", "cleanup")   # the steps in which the mana a turn is left with is read
 _NO_MAIN_PHASE_LEFT = ("end", "cleanup")      # the steps of a turn after its second main phase
@@ -113,25 +116,13 @@ MEASURES = {
 }
 
 
-def _creatures(game, seat: int) -> list:
-    """The creatures `seat` has in play: by their type, and whatever lies face down, which is a creature while it does."""
-    return [obj for obj in map(game.objects.get, game.battlefield)
-            if obj.controller == seat and ("creature" in obj.type_line.lower() or obj.face_down) and not obj.phased_out]
-
-
 def _attacks(table: Table, seat: int, names: list[str]) -> dict:
-    """What `seat` could attack with as the table stands: the creatures the table would let it declare, each opponent's
-    untapped creatures, and the open attacks (see the module), by the attacker's id."""
-    game, lookup = table.game, table.card_lookup
-    able = [obj for obj in _creatures(game, seat) if mechanics.attack_problem(game, obj, lookup) is None]
-    facing = {other.index: [obj for obj in _creatures(game, other.index) if not obj.tapped] for other in game.seats if other.index != seat and other.status == "alive"}
-    found = {}
-    for obj in able:
-        known = mechanics.stats(game, obj, lookup)
-        unblocked = [names[other] for other, blockers in facing.items() if all(mechanics.block_problem(game, blocker, obj, lookup) for blocker in blockers)]
-        if known and known["power"] > 0 and unblocked:
-            found[obj.id] = {"attacker": obj.name, "at": unblocked}
-    return {"could_attack": [obj.name for obj in able], "untapped_blockers": {names[other]: len(blockers) for other, blockers in facing.items()}, "open": found}
+    """What `seat` could attack with as the table stands, all of it the table's answer: the creatures it would let the
+    seat declare, each opponent's untapped creatures, and the open attacks (see the module), by the attacker's id."""
+    game = table.game
+    facing = {other.index: sum(1 for obj in mechanics.creatures(game, other.index) if not obj.tapped) for other in game.seats if other.index != seat and other.status == "alive"}
+    return {"could_attack": [attacker["name"] for attacker in table.attackers(seat)], "untapped_blockers": {names[other]: count for other, count in facing.items()},
+            "open": {attack["id"]: {"attacker": attack["name"], "at": [names[other] for other in attack["at"]]} for attack in table.open_attacks(seat)}}
 
 
 def _sources(table: Table, seat: int) -> list:
@@ -157,33 +148,10 @@ def asks_for_a_target(type_line: str, text: str) -> bool:
     return all(_A_TARGET.search(_MAY_BE_NONE.sub("", mode)) for mode in text.split("•")[1:] or [text])
 
 
-def _mana_for(told: dict) -> int:
-    """How much mana a card takes at the least, by what the table was told of it: a symbol each, a Phyrexian one none,
-    and each X counted as one, since a spell paid for at X = 0 does nothing."""
-    cost = mana.parse_cost(told.get("mana_cost") or "")
-    return (cost[0] + len(cost[1]) if cost else int(told.get("mana_value") or 0)) + str(told.get("mana_cost") or "").count("{X}")
-
-
-def _payable(table: Table, seat: int, land) -> dict[str, str]:
+def _payable(table: Table, seat: int) -> dict[str, dict]:
     """Each nonland card `seat` could cast in the ordinary way now (its hand, its command zone), with what the table
-    says of paying for it: one of `VERDICTS` but "cast". A card the table was told nothing of is left out, and so is
-    one with no mana cost, which has no cost that can be paid."""
-    game, lookup, me = table.game, table.card_lookup, table.game.seats[seat]
-    offered = {entry["name"]: entry for entry in table.affordable(seat)}
-    ready = sum(source["amount"] for source in table.mana_ready(seat))
-    found: dict[str, str] = {}
-    for obj in map(game.objects.get, [*me.hand, *me.command]):
-        told = (lookup(obj.name) if lookup else None) or {}
-        if not told.get("mana_cost") or land(obj):
-            continue
-        needs = _mana_for(told) + (2 * me.commander_casts.get(obj.name, 0) if obj.zone == "command" else 0)
-        with_x = "{X}" in told["mana_cost"]   # the table offers it at X = 0, which is payment for nothing
-        if obj.name in offered and (ready >= needs or not with_x):
-            found[obj.name] = "mana_alone" if offered[obj.name].get("unchecked") else "payable"
-            continue
-        extra = costs.additional(game, seat, obj, told)
-        found[obj.name] = "short" if ready < needs else "extra_cost" if extra and extra[0] == costs.UNMET else "colours"
-    return found
+    says of paying for it (`Table.payability`): `can`, one of `VERDICTS` but "cast", and `needs`, the mana it takes."""
+    return {entry["name"]: entry for entry in table.payability(seat)}
 
 
 def _better(verdict: str, other: str | None) -> str:
@@ -227,18 +195,18 @@ def pilot_record(game_dir: str | Path) -> dict:
         if cut_short:
             row["cut_short"] = cut_short
             return
-        # What it could still have cast is what the table said it could pay for (`Table.affordable`) as the turn's last event found
+        # What it could still have cast is what the table said it could pay for (`Table.payability`) as the turn's last event found
         # its mana, of the cards it held while a main phase was still to be had and that take mana at all. A card whose additional
         # cost the table cannot check, and a spell that asks for a target, are each told apart and counted in nothing.
         left = now["left"] or {"sources": 0, "floating": 0, "payable": {}}
-        castable = [name for name, verdict in left["payable"].items() if verdict == "payable" and name in now["held"] and _mana_for(told(name))]
+        castable = [name for name, entry in left["payable"].items() if entry["can"] == "payable" and name in now["held"] and entry["needs"]]
         row["untapped_sources"], row["mana_floating"] = left["sources"], left["floating"]   # floating: mana an effect kept past the steps it was made in
         row["castable_left"] = [name for name in castable if not quick(name) and not needs_a_target(name)]
         row["castable_given_a_target"] = [name for name in castable if not quick(name) and needs_a_target(name)]
         row["castable_left_at_instant_speed"] = [name for name in castable if quick(name)]
-        row["castable_by_mana_alone"] = [name for name, verdict in left["payable"].items() if verdict == "mana_alone" and name in now["held"]]
+        row["castable_by_mana_alone"] = [name for name, entry in left["payable"].items() if entry["can"] == "mana_alone" and name in now["held"]]
         row["hand_at_end"] = len(game.seats[seat].hand)
-        row["creatures_left_untapped"] = sum(1 for obj in _creatures(game, seat) if not obj.tapped)  # what stands between it and three opponents
+        row["creatures_left_untapped"] = sum(1 for obj in mechanics.creatures(game, seat) if not obj.tapped)  # what stands between it and three opponents
         row["life_at_end"] = game.seats[seat].life
 
     def begin(table: Table) -> dict:
@@ -286,13 +254,14 @@ def pilot_record(game_dir: str | Path) -> dict:
         me, its_chance = game.seats[seat], step in ("main1", "main2") and game.control.kind == "priority" and game.control.seats == [seat]
         if step not in _NO_MAIN_PHASE_LEFT:   # what it held while a main phase was still to come, or under way
             now["held"] |= {game.objects[i].name for i in [*me.hand, *me.command]}
-        if land_drop_open(game):     # the lands it held when it could have played one: the last such moment that it held any
+        if table.land_play_open(seat):     # the lands it held when it could have played one: the last such moment that it held any
             row["lands_it_could_have_played"] = lands_in_hand(game, seat, lookup) or row.get("lands_it_could_have_played", [])
         if its_chance or step in _AFTER_COMBAT or (step == "main1" and "in_hand" not in row):
-            payable = _payable(table, seat, land)
+            payable = _payable(table, seat)
             if step in ("main1", "main2"):
                 # What it held as its main phase began, and the best the table said of paying for each while it could have cast it.
-                row["in_hand"] = {name: _better(payable[name], verdict) if name in payable else verdict for name, verdict in row.get("in_hand", payable).items()}
+                first = {name: entry["can"] for name, entry in payable.items()}
+                row["in_hand"] = {name: _better(payable[name]["can"], verdict) if name in payable else verdict for name, verdict in row.get("in_hand", first).items()}
                 seats[seat]["mana_costs"] |= {name: told(name).get("mana_cost") or "" for name in row["in_hand"]}
             # How the turn is left: the last of these stands, the mana as the turn's last event in or after its second main phase found it.
             now["left"] = {"sources": len(_sources(table, seat)), "floating": len(game.seats[seat].pool), "payable": payable}

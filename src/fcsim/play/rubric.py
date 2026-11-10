@@ -14,7 +14,7 @@ from statistics import median
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, land_drop_open, lands_in_hand, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
@@ -23,7 +23,7 @@ _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "dec
 def measure(game_dir: str | Path) -> dict:
     """Per seat and per table turn, what the journal shows was done, and the scores made from that. A turn's row
     is begun from the table as its first event happened. `lands_held` is the lands its player held when it could have
-    played one (`status.land_drop_open`), as the pilot record counts a land drop: a land drawn in the end step was never
+    played one (`Table.land_play_open`), as the pilot record counts a land drop: a land drawn in the end step was never
     there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
     and for one its player left the game in, none of which ran its course."""
     directory = GameDirectory.open(game_dir)
@@ -50,7 +50,7 @@ def measure(game_dir: str | Path) -> dict:
                                          "attackers": 0, "actions": 0, "lands_played": [], "cast": [], "lands_held": None,
                                          "lands_at_start": sum(1 for i in game.battlefield if game.objects[i].controller == active
                                                                and "Land" in game.objects[i].type_line.split("—")[0])})
-        if land_drop_open(game):   # the last such moment that it held a land is what stands
+        if table.land_play_open(active):   # the last such moment that it held a land is what stands
             turn["lands_held"] = lands_in_hand(game, active, lookup) or turn["lands_held"] or []
         seat, tool, args = event["seat"], event["tool"], event["args"]
         if seat is None:

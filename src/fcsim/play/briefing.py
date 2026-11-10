@@ -122,11 +122,6 @@ _FROM_ITS_ZONE = re.compile(r"\bthis card\b[^.]*\b(?:graveyard|exile)\b|\bcast (
 _BENDS_COMBAT = re.compile(r"can't attack|can't block|can block|can't be blocked|unless|prevent|protection|redirect|instead|can't lose|life total", re.I)
 
 
-def _creatures(game, index: int) -> list:
-    return [game.objects[i] for i in game.battlefield
-            if game.objects[i].controller == index and "creature" in game.objects[i].type_line.lower() and not game.objects[i].phased_out]
-
-
 def _standings(table: Table, seat: int) -> list[str]:
     """A line for each player still in: life, hand, creatures and their power, and commander damage taken, with what is
     left of the 21 once a commander is past halfway."""
@@ -134,7 +129,7 @@ def _standings(table: Table, seat: int) -> list[str]:
     for other in game.seats:
         if other.status != "alive":
             continue
-        known = [mechanics.stats(game, obj, lookup) for obj in _creatures(game, other.index)]
+        known = [mechanics.stats(game, obj, lookup) for obj in mechanics.creatures(game, other.index)]
         power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
         unsure = sum(1 for k in known if k is None)
         taken = [f"{n} commander damage from {source}" + (f" ({21 - n} more is lethal)" if n >= 11 else "") for source, n in other.commander_damage.items()]
@@ -221,7 +216,7 @@ def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> li
     game, lookup = table.game, table.card_lookup
     if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold", "replacement")):
         return []
-    mine = [(obj, k) for obj in _creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
+    mine = [(obj, k) for obj in mechanics.creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
             and mechanics.attack_problem(game, obj, lookup) is None and not mechanics.facts(game, obj, lookup)["as_counters"]]  # infect takes no life
     lines = []
     for other in game.seats:
@@ -251,19 +246,29 @@ def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> li
     return lines
 
 
-def _before_attacking(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
+def _open_attacks(table: Table, names: list[str], seat: int) -> list[str]:
+    """The attacks of this seat's that nothing untapped could block, as the table counts them (`Table.open_attacks`: a
+    creature that could attack, with power, and a living opponent none of whose untapped creatures could block it). A
+    fact, and no advice. In the first model run of the suite a pilot kept home a token it was to sacrifice at the end
+    step although one opponent had no untapped creature, and another at 4 life kept home a creature that could not
+    block the flier threatening it although an opponent had no creature at all."""
+    found = [f"{attack['name']} [{attack['card']}] ({attack['power']} power) at {' or '.join(names[other] for other in attack['at'])}" for attack in table.open_attacks(seat)]
+    return ["- Open attacks (nothing untapped of that player's could block it): " + "; ".join(found) + "."] if found else []
+
+
+def _before_attacking(table: Table, names: list[str], seat: int, database: CardDatabase | None = None) -> list[str]:
     """On a seat's own turn, before it declares attackers: what it would have left to block, since STANDINGS says what the
-    others could swing back with, and whom its attack kills. The table can count this much from printed values, counters
-    and the auditor's numbers, and a pilot left to count it did not: one attacked with everything two turns running and
-    went from 40 life to out in two rounds."""
+    others could swing back with, whom its attack kills, and which of its attacks nothing could block. The table can
+    count this much from printed values, counters and the auditor's numbers, and a pilot left to count it did not: one
+    attacked with everything two turns running and went from 40 life to out in two rounds."""
     game, lookup = table.game, table.card_lookup
     if game.turn.active != seat or game.turn.step not in ("main1", "begin_combat", "declare_attackers") or game.turn.attackers:
         return []
-    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in _creatures(game, seat)]
+    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in mechanics.creatures(game, seat)]
     stays = [obj.name for obj, k in mine if k and "vigilance" in k["keywords"]]
     air = [obj.name for obj, k in mine if k and k["keywords"] & {"flying", "reach"}]
     return ["", "BEFORE YOU ATTACK (the table's count; what cards do to combat is not counted). Each opponent untaps before it can attack you, "
-                "with what STANDINGS gives it.", *_lethal(table, seat, database),
+                "with what STANDINGS gives it.", *_lethal(table, seat, database), *_open_attacks(table, names, seat),
             f"- You: {game.seats[seat].life} life; {len(mine)} creature(s). Whatever attacks now without vigilance stays tapped through "
             "every other player's turn and cannot block" + (f"; vigilance: {', '.join(stays)}" if stays else "")
             + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + "."]
@@ -427,7 +432,7 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                       describe(view, database), "", "STANDINGS (the table's count: printed values, counters and the auditor's numbers)",
                       *_standings(table, seat), "", "YOUR HAND", *(hand or ["(empty)"]), *_land_for_turn(table, seat),
                       *_payable(table, seat),
-                      *_before_attacking(table, seat, database),
+                      *_before_attacking(table, names, seat, database),
                       *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK (offered on what the table saw happen: a condition in a trigger's own "
                              "text is yours to check)", *waiting, set_off(table)] if waiting else []),
                       *(["", "QUESTIONS FOR YOU", *asked] if asked else []),

@@ -261,6 +261,34 @@ def attack_problem(game: Game, obj: Obj, lookup) -> str | None:
     return None
 
 
+def creatures(game: Game, seat: int) -> list[Obj]:
+    """The creatures a seat has in play, as far as the table can tell: by the type line, and whatever lies face down,
+    which is a creature while it does (rule 708.2)."""
+    return [obj for obj in (game.objects[i] for i in game.battlefield)
+            if obj.controller == seat and ("creature" in obj.type_line.lower() or obj.face_down) and not obj.phased_out]
+
+
+def open_attacks(game: Game, seat: int, lookup) -> list[tuple[Obj, int, list[int]]]:
+    """The attacks of `seat`'s that nothing untapped could block, each as (the creature, its power, the seats it is
+    open at): a creature the table would let it declare as an attacker (`attack_problem`), with power above zero as
+    far as the table knows it, and a living opponent none of whose untapped creatures could block it
+    (`block_problem`: tapped, no flying or reach against a flier, a card that says it can't block, an attacker that
+    can't be blocked). It is the one attack that can be called open without judging a combat. A creature of which a
+    card in play says something about attacking that the table cannot check ("can't attack unless ...") is left out,
+    and a blocker of which a card says something about blocking that it cannot check (protection, fear) counts as one
+    that could block."""
+    found = []
+    facing = {other.index: [obj for obj in creatures(game, other.index) if not obj.tapped] for other in game.seats if other.index != seat and other.status == "alive"}
+    for obj in creatures(game, seat):
+        known = stats(game, obj, lookup)
+        if not known or known["power"] <= 0 or attack_problem(game, obj, lookup) is not None or (lookup and said(game, lookup, "attack", [obj.id])):
+            continue
+        at = [other for other, blockers in facing.items() if all(block_problem(game, blocker, obj, lookup) for blocker in blockers)]
+        if at:
+            found.append((obj, known["power"], at))
+    return found
+
+
 # A note a player put on a creature that says, flatly, that it can't be blocked: Rogue's Passage, written down as its player resolved it.
 _NOTED_UNBLOCKABLE = re.compile(r"\b(?:can(?:'|’)?t|cannot) be blocked\b(?! (?:by|except|unless|as long|if)\b)|\bunblockable\b", re.IGNORECASE)
 

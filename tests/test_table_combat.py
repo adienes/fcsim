@@ -424,3 +424,20 @@ def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
     assert known(hearthhull)["keywords"] == set()                                      # 7 charge counters: not the 8 its flying waits for
     table.patch([{"op": "counters", "obj": student, "kind": "level", "set": 7}, {"op": "counters", "obj": hearthhull, "kind": "charge", "set": 8}], "set up")
     assert (known(student)["power"], known(student)["keywords"]) == (4, {"double strike"}) and known(hearthhull)["keywords"] == {"flying", "vigilance", "haste"}
+
+
+def test_the_table_says_who_could_attack_and_which_attacks_nothing_untapped_could_block():
+    """What the pilot record and the briefing both ask: the combat facts are followed, since the table answers."""
+    table, runner = battle(["Grizzly Bears", "Slither Blade", "Plague Stinger"], ["Hill Giant", "Bloodghast"])
+    by_name = {o.name: o.id for o in table.game.objects.values() if o.zone == "battlefield"}
+    assert [(a["name"], a["power"]) for a in table.attackers(0)] == [("Grizzly Bears", 2), ("Slither Blade", 1), ("Plague Stinger", 1)]
+    assert table.could_block(by_name["Hill Giant"], by_name["Grizzly Bears"]) and not table.could_block(by_name["Hill Giant"], by_name["Slither Blade"])   # it can't be blocked
+    assert not table.could_block(by_name["Hill Giant"], by_name["Plague Stinger"]) and not table.could_block(by_name["Bloodghast"], by_name["Grizzly Bears"])   # a flier; it can't block
+    open_at = lambda: {attack["name"]: attack["at"] for attack in table.open_attacks(0)}  # noqa: E731
+    assert open_at() == {"Grizzly Bears": [2], "Slither Blade": [1, 2], "Plague Stinger": [1, 2]}       # Cat has no creature; Bob's Giant stops only the Bears
+    table.patch([{"op": "tap", "obj": by_name["Hill Giant"]}, {"op": "tap", "obj": by_name["Slither Blade"]}], "set up")
+    assert open_at() == {"Grizzly Bears": [1, 2], "Plague Stinger": [1, 2]}                             # tapped, the Giant blocks nothing; and a tapped creature attacks nobody
+    table.patch([{"op": "life", "seat": 2, "set": 0}], "set up")
+    while table.game.seats[2].status == "alive":
+        runner.step(table.expected()[0][0], "pass_priority")
+    assert open_at()["Grizzly Bears"] == [1]                                                            # a player who has left is nobody to attack

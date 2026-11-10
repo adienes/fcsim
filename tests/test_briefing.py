@@ -210,3 +210,24 @@ def test_a_payment_the_table_chooses_taps_nothing_the_cost_is_paid_without_and_k
     table, runner = _board(database, ["Island", "Forest"], ["Sol Ring", "Llanowar Elves", "Counterspell", "Time Warp"])
     assert "tapping Island." in table.act(0, "cast", {"card": runner.handle(0, "@Sol Ring"), "payment": "auto"})["log"][0]
     assert [a["name"] for a in table.affordable(0)] == ["Llanowar Elves"]
+
+
+def test_the_attacks_nothing_untapped_could_block_are_listed_as_the_table_counts_them_and_nothing_is_said_where_there_is_none(database, tmp_path):  # noqa: F811
+    """In the first model run of the suite a pilot kept home a token it was to sacrifice at the end step although one
+    opponent had no untapped creature. The briefing states which attacks are open; whether to make one stays the pilot's."""
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    bob, cat = (me + 1) % 3, (me + 2) % 3
+    names, both = pod.sitting.names, " or ".join(pod.sitting.names[seat] for seat in sorted((bob, cat)))
+    assert "Open attacks" not in pod.sitting.briefing(me)                                  # no creature: no line
+    elves, = _place(table, me, "battlefield", "Llanowar Elves")
+    handle = table.handles[me].of("c", elves.id)
+    assert f"- Open attacks (nothing untapped of that player's could block it): Llanowar Elves [{handle}] (1 power) at {both}." in pod.sitting.briefing(me)
+    blocker, = _place(table, bob, "battlefield", "Llanowar Elves")
+    assert f"Llanowar Elves [{handle}] (1 power) at {names[cat]}." in pod.sitting.briefing(me)             # Bob has an untapped creature that could block it
+    blocker.tapped = True
+    assert f"at {both}." in pod.sitting.briefing(me)
+    assert table.open_attacks(me) == [{"id": elves.id, "card": handle, "name": "Llanowar Elves", "power": 1, "at": sorted((bob, cat))}]
+    elves.entered_turn = table.game.turn.number                                            # summoning sick: it could not attack at all
+    assert "Open attacks" not in pod.sitting.briefing(me) and table.attackers(me) == []
+    assert "Open attacks" not in pod.sitting.briefing(bob)                                 # and only on one's own turn, before attackers are declared

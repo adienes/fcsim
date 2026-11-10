@@ -4,7 +4,7 @@ Separate from `review`, which judges the list. This asks only how the deck shoul
 each answer with its evidence, and rewrites the primer from what has been borne out. Lessons are
 checked before they are recorded, because a lesson built on something that did not happen is worse
 than none: it would be taught to every later pilot. The check is made against what code computed
-from the journals and the card data (`review._game_facts`), not against the round accounts and
+from the journals and the card data (`review.game_facts`), not against the round accounts and
 notes the lessons were written from: first by code, for what code can check (`computed_notes`),
 then by a second pass of the model over those facts alone.
 
@@ -24,7 +24,7 @@ from ..play.gamedir import GameDirectory
 from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
 from .project import PRIMER_WORDS, DeckProject, GenericGuide, mark_guide, mentions
-from .review import CHECK_SYSTEM, _game_facts, _game_material, _list_numbers, _seat_of
+from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, seat_of
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
 
@@ -190,20 +190,20 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     games = []
     for game_dir in game_dirs:
         directory = GameDirectory.open(game_dir)
-        seat = _seat_of(directory, [], project.list_path, {card.name for card in deck.commanders})
+        seat = seat_of(directory, [], project.list_path, {card.name for card in deck.commanders})
         if seat is None:
             raise ValueError(f"{project.path.name} did not play in {game_dir}: no seat has its list or its commander.")
         games.append((directory.path, seat))
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
         *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
         *(["GENERAL LESSONS ALREADY RECORDED\n" + "\n".join(f"- {k['id']} [{k['status']}, from {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), "
                                                              f"{k['kind']}] {k['claim']}" for k in generic.lessons())] if generic.lessons() else []),
         *(["LESSONS ALREADY RECORDED\n" + "\n".join(f"- {k['id']} [{k['status']}, from {len(k['games'])} game(s), {k['kind']}] {k['claim']}" for k in project.lessons())]
           if project.lessons() else []),
-        *("=" * 60 + "\n" + _game_material(path, seat) for path, seat in games)])
+        *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
     echo(f"studying {len(games)} game(s) of {project.path.name} ...")
     reply = runner.ask(LESSONS_SYSTEM, f"{materials}\n\nWrite the lessons.", schema=LESSONS_SCHEMA)
     lessons = list((reply.data or {}).get("lessons") or [])
@@ -214,8 +214,8 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     found = [computed_notes(lesson, piloted) for lesson in lessons]
     facts = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
-        *("=" * 60 + "\n" + "\n\n".join(_game_facts(path, seat)) for path, seat in games),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        *("=" * 60 + "\n" + "\n\n".join(game_facts(path, seat)) for path, seat in games),
         *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
     checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
                                                       f"evidence)\n{json.dumps(numbered, indent=1, ensure_ascii=False)}", schema=LESSON_CHECK_SCHEMA)

@@ -105,7 +105,7 @@ SCHEMA = {
 }
 
 
-def _seat_of(directory: GameDirectory, names: list[str], deck_path: Path, commanders: set[str]) -> int | None:
+def seat_of(directory: GameDirectory, names: list[str], deck_path: Path, commanders: set[str]) -> int | None:
     """Which seat in this game played the deck: by its path, else by its commander."""
     config = directory.read("config.json")
     for index, path in enumerate(config.get("decks", [])):
@@ -117,7 +117,7 @@ def _seat_of(directory: GameDirectory, names: list[str], deck_path: Path, comman
     return None
 
 
-def _game_facts(game_dir: Path, seat: int) -> list[str]:
+def game_facts(game_dir: Path, seat: int) -> list[str]:
     """What code computed of one seat's game from the journal and the card data, and nothing anyone wrote about it:
     the sections a claim is checked against."""
     directory = GameDirectory.open(game_dir)
@@ -130,10 +130,10 @@ def _game_facts(game_dir: Path, seat: int) -> list[str]:
             "WHAT HAPPENED TO EACH CARD THE PILOT SAW\n" + render_cards(card_record(directory.path), seat)]
 
 
-def _game_material(game_dir: Path, seat: int) -> str:
+def game_material(game_dir: Path, seat: int) -> str:
     """Everything a reviewer is given about one game: the computed facts, then the accounts written of it."""
     directory = GameDirectory.open(game_dir)
-    header, *facts = _game_facts(game_dir, seat)
+    header, *facts = game_facts(game_dir, seat)
     accounts = accounts_in(directory.path / "narrative.md")
     if accounts:
         story = "\n\n".join(f"Round {n}: {text}" for n, text in sorted(accounts.items()))
@@ -185,7 +185,7 @@ def check_swaps(swaps: list[dict], deck, database: CardDatabase) -> tuple[list[d
     return good, refused
 
 
-def _list_numbers(deck) -> str:
+def list_numbers(deck) -> str:
     """Counts a reviewer would otherwise make from memory, and get wrong."""
     cards = [card for card, count in deck.cards for _ in range(count)]
     spells = [card for card in cards if not card.is_land]
@@ -212,7 +212,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
     for game_dir in game_dirs:
         directory = GameDirectory.open(game_dir)
         config = directory.read("config.json")
-        seat = _seat_of(directory, config.get("seats", []), deck_path, {card.name for card in deck.commanders})
+        seat = seat_of(directory, config.get("seats", []), deck_path, {card.name for card in deck.commanders})
         if seat is None:
             raise ValueError(f"{deck_path.name} did not play in {game_dir}: no seat has its path or its commander.")
         games.append((directory.path, seat))
@@ -222,9 +222,9 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
     echo(f"reviewing {deck_path.name} over {len(games)} game(s) ...")
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)} ({deck_path.name})\n{shape}",
-        "THE LIST IN NUMBERS\n" + _list_numbers(deck),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck),
         "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
-        *("=" * 60 + "\n" + _game_material(path, seat) for path, seat in games)])
+        *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
     reply = runner.ask(SYSTEM.format(swaps=swaps), f"{materials}\n\nReview the deck. At most {swaps} swaps.", schema=SCHEMA)
     result, seconds, corrected = reply.data, reply.seconds, []
     if check:

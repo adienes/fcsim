@@ -107,7 +107,7 @@ def test_what_could_still_be_cast_takes_mana_was_in_hand_in_time_and_does_someth
     line = render_pilot(record, ANN).splitlines()[3]
     assert "ended with 2 mana source(s) untapped and could still have cast Cub, Sprout (held at instant speed: Growth) (the mana for Raise, which asks for a " \
            "target the journal cannot show was there)" in line
-    # With one mana, as the first turn stood before the Elf was cast, Sprout is short: the table takes payment for it at X = 0.
+    # With one mana, as the first turn stood before the Elf was cast, Sprout is short: the table asks about a spell with X at X = 1.
     first = record["seats"][ANN]["turns"][0]["in_hand"]
     assert (first["Sprout"], first["Elf"], first["Growth"], first["Cub"]) == ("short", "cast", "payable", "short") and "Vision" not in first
     # Late Cub came in the end step, when no main phase was left to cast it in: it is not a card the turn could still have cast.
@@ -134,3 +134,26 @@ def test_mana_an_effect_kept_is_said_to_be_floating():
     totals = {"turns": 1, **{m.total: 0 for m in MEASURES.values()}, "life_lost_after_such_turns": 0}
     told = render_pilot({"seats": [{"name": "Ann", "kept": None, "turns": [turn], "left": None, "totals": totals}]}, 0)
     assert "ended with 0 mana source(s) untapped and 4 mana floating and could still have cast Cub" in told
+
+
+@pytest.mark.parametrize(("mechanics", "held"), [(13, ["Rot"]), (12, [])])
+def test_a_treasure_is_mana_a_turn_was_left_with_where_the_table_counts_it(tmp_path, mechanics, held):
+    """One recorded turn ended with a Forest, a Swamp and a Treasure untapped beside a three-mana instant, and the record
+    did not say the instant was held up: the table offered no Treasure as mana before it sacrificed them itself (rules
+    version 13). The record asks the table, so it reads as the game's own rules have it."""
+    cards = {**CARDS, **{made.name: made for made in (card("Swamp", "Basic Land — Swamp", text="({T}: Add {B}.)", produced="B"),
+                                                      card("Rot", "Instant", "{1}{B}{G}", text="Destroy target artifact or creature."))}}
+    seats = [{"name": "Ann", "commanders": [], "library": ["Forest", "Swamp", "Rot"] + ["Forest"] * 30}, {"name": "Bob", "commanders": [], "library": ["Cub"] * 30}]
+    table = dealt_in_order(seats, cards, first=ANN, mechanics=mechanics)
+    runner = ScriptedRunner(table)
+    for seat in (ANN, BOB):
+        runner.step(seat, "keep")
+    main_phase(table, runner, 1)
+    runner.step(ANN, "play_land", {"card": "@Forest"})
+    main_phase(table, runner, 3)
+    runner.step(ANN, "play_land", {"card": "@Swamp"})
+    runner.step(ANN, "act", {"mutations": [{"op": "create_token", "token": {"name": "Treasure", "types": "Artifact — Treasure"}}], "because": "a made-up effect makes a Treasure"})
+    play_until(table, runner, lambda holder, kind: table.game.turn.number == 5)
+    turn = pilot_record(write_game(tmp_path, "2026-01-01_000000_pod-ann-bob_0013", table, cards))["seats"][ANN]["turns"][1]
+    assert turn["castable_left_at_instant_speed"] == held and MEASURES["mana_held_for_an_instant"].shows(turn) == bool(held)
+    assert turn["in_hand"]["Rot"] == ("payable" if held else "short") and turn["untapped_sources"] == (3 if held else 2)
