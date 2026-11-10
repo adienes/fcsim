@@ -6,19 +6,19 @@ results say how a deck's mana behaves under that policy, not how a thoughtful pi
 
 from __future__ import annotations
 
-import math
 import random
 import re
 from dataclasses import dataclass
 from statistics import median
 
-from ..cards.model import Card, color_pips
+from ..cards.model import COLORS, Card, symbols
 from ..cards.validate import Deck
-from .static import is_mana_source, produced_colors, roles
+from .static import is_mana_source, produced_colors, puts_land_into_play
 
+_KEEP_ANYTHING_AFTER = 3  # mulligans: the first is free, so the hand kept whatever it holds is of five cards
 POLICY = (
     "London mulligan with the first one free. Keep seven cards with 3-5 lands, or with 2 lands and "
-    "a mana source costing two or less; after a mulligan keep 2-5 lands; always keep at four cards. "
+    f"a mana source costing two or less; after a mulligan keep 2-5 lands; always keep at {8 - _KEEP_ANYTHING_AFTER} cards. "
     "Bottom surplus lands beyond four, then the most expensive spells.",
     "A modal card with a land face is played as a land only when no other land is in hand.",
     "Each turn: draw (every player draws on turn one), play a land that adds a missing color if "
@@ -26,14 +26,19 @@ POLICY = (
     "affordable. Nothing else is cast, so mana is what the deck could have, not what it would spend.",
     "Lands that always enter tapped give mana from the next turn, as do mana creatures and ramped "
     "lands. Conditionally tapped lands (shock lands, check lands) are treated as untapped.",
-    "A cost is payable when total mana covers it and, for each color, enough sources make that "
-    "color. Sources are not matched to costs exactly, so multicolor costs read slightly easy.",
+    "A source gives what tapping it nets: a Signet or a filter land one mana, Sol Ring two. A cost is "
+    "payable when total mana covers it and, for each color, enough sources make that color (either "
+    "color of a hybrid symbol). Sources are not matched to costs exactly, so multicolor costs read slightly easy.",
 )
-_ALWAYS_TAPPED = re.compile(r"enters (?:the battlefield )?tapped(?! unless| if)", re.IGNORECASE)
-_CONDITIONAL = re.compile(r"you may pay|unless|if you control|as .{1,40} enters", re.IGNORECASE)
-_ADD_SYMBOLS = re.compile(r"Add ((?:\{[^}]+\})+)")
-_ADD_WORDS = re.compile(r"Add (two|three|four|five) mana", re.IGNORECASE)
-_WORD_VALUES = {"two": 2, "three": 3, "four": 4, "five": 5}
+_ENTERS_TAPPED = re.compile(r"[^.\n]*\benters (?:the battlefield )?tapped\b[^.\n]*", re.IGNORECASE)
+_CONDITION = re.compile(r"\b(?:unless|if)\b", re.IGNORECASE)
+
+
+def always_enters_tapped(text: str) -> bool:
+    """Whether some sentence says the card enters tapped with no "unless" or "if" about it. A shock land's
+    "If you don't, it enters tapped" and a check land's "unless you control" are conditions; a Thriving
+    land's "This land enters tapped. As it enters, choose a color" is none."""
+    return any(not _CONDITION.search(sentence) for sentence in _ENTERS_TAPPED.findall(text))
 
 
 @dataclass(frozen=True)
@@ -42,7 +47,7 @@ class SimCard:
     name: str
     kind: str  # land, flex (modal land face), rock, dork, ramp_spell or other
     mana_value: int
-    pips: tuple[tuple[str, int], ...]
+    pips: tuple[tuple[frozenset[str], int], ...]  # (the colors that pay a symbol, how many such symbols)
     colors: frozenset[str]
     amount: int
     tapped: bool
@@ -52,8 +57,8 @@ class SimCard:
         face = card.land_face
         if card.is_land:
             kind = "land"
-        elif "ramp" in roles(card) and not card.is_permanent:
-            kind = "ramp_spell"
+        elif puts_land_into_play(card) and not card.is_permanent:
+            kind = "ramp_spell"  # a land fetched into play for its caster; a Treasure or a ritual is no lasting mana
         elif is_mana_source(card):
             kind = "dork" if "Creature" in card.types else "rock"
         else:
@@ -62,16 +67,20 @@ class SimCard:
         colors = produced_colors(card, identity) if kind != "ramp_spell" else frozenset(identity or {"C"})
         if kind in ("land", "flex") and not colors:
             colors = frozenset({"C"})
-        symbols = max((len(re.findall(r"\{", m)) for m in _ADD_SYMBOLS.findall(text)), default=1)
-        words = max((_WORD_VALUES[w.lower()] for w in _ADD_WORDS.findall(text)), default=1)
-        tapped = bool(_ALWAYS_TAPPED.search(text)) and not _CONDITIONAL.search(text)
-        return cls(card.name, kind, int(card.mana_value), _pips(card), colors,
-                   amount=max(symbols, words) if kind in ("land", "flex", "rock", "dork") else 1,
-                   tapped=tapped or kind in ("dork", "ramp_spell"))
+        source = card.tap_source if kind in ("land", "flex", "rock", "dork") else None  # the one reading of what a card taps for
+        return cls(card.name, kind, int(card.mana_value), _pips(card), colors, amount=source["amount"] if source else 1,
+                   tapped=always_enters_tapped(text) or kind in ("dork", "ramp_spell"))
 
 
-def _pips(card: Card) -> tuple[tuple[str, int], ...]:
-    return tuple((color, math.ceil(n)) for color, n in color_pips(card.front.mana_cost).items() if n)
+def _pips(card: Card) -> tuple[tuple[frozenset[str], int], ...]:
+    """The colored symbols of the front face's cost, grouped by which colors pay them: {G/W} is paid by either.
+    A symbol with a way round its color ({2/W}, Phyrexian {W/P}) asks for none."""
+    needs: dict[frozenset[str], int] = {}
+    for symbol in symbols(card.front.mana_cost):
+        parts = symbol.split("/")
+        if all(part in COLORS for part in parts):
+            needs[frozenset(parts)] = needs.get(frozenset(parts), 0) + 1
+    return tuple(needs.items())
 
 
 def _lands(hand: list[SimCard]) -> int:
@@ -81,7 +90,7 @@ def _lands(hand: list[SimCard]) -> int:
 
 def _keeps(hand: list[SimCard], mulligans: int) -> bool:
     lands = _lands(hand)
-    if mulligans >= 3:
+    if mulligans >= _KEEP_ANYTHING_AFTER:
         return True
     if mulligans:
         return 2 <= lands <= 5
@@ -101,10 +110,10 @@ def _bottom(hand: list[SimCard], count: int) -> list[SimCard]:
     return hand
 
 
-def _payable(cost: int, pips: tuple[tuple[str, int], ...], ready: list[SimCard], spent: int) -> bool:
+def _payable(cost: int, pips: tuple[tuple[frozenset[str], int], ...], ready: list[SimCard], spent: int) -> bool:
     if sum(card.amount for card in ready) - spent < cost:
         return False
-    return all(sum(card.amount for card in ready if color in card.colors) >= needed for color, needed in pips)
+    return all(sum(card.amount for card in ready if colors & card.colors) >= needed for colors, needed in pips)
 
 
 def simulate(deck: Deck, *, trials: int = 5000, turns: int = 10, seed: int | None = None) -> dict:

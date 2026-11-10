@@ -273,3 +273,86 @@ def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(da
         del os.environ["FCSIM_DATA"]
     listed = capsys.readouterr().out.split()
     assert "Counterspell" in listed and "Opt" not in listed and "Swords" not in listed      # blue only, and not what it already has
+
+
+def _card(name, text, *, type_line="Artifact", cost="", produced=(), **more):
+    from fcsim.cards.model import Card
+    return Card.from_scryfall({"oracle_id": name, "name": name, "oracle_text": text, "type_line": type_line, "mana_cost": cost,
+                               "cmc": sum(int(s) if s.isdigit() else 1 for s in cost.strip("{}").split("}{") if s),
+                               "produced_mana": list(produced), **more})
+
+
+@pytest.mark.parametrize(("name", "text", "type_line", "produced", "expected"), [
+    # A filter land and a Signet turn one mana into two: a net of one, where counting the symbols after "Add" said two.
+    ("Skycloud Expanse", "{1}, {T}: Add {W}{U}.", "Land", "WU", ("UW", 1)),
+    ("Izzet Signet", "{1}, {T}: Add {U}{R}.", "Artifact", "UR", ("RU", 1)),
+    ("Sol Ring", "{T}: Add {C}{C}.", "Artifact", "C", ("C", 2)),
+    ("Simic Growth Chamber", "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {G}{U}.", "Land", "GU", ("GU", 2)),
+    ("Gilded Lotus", "{T}: Add three mana of any one color.", "Artifact", "WUBRG", ("BGRUW", 3)),
+    ("Prairie Stream", "({T}: Add {W} or {U}.)\nThis land enters tapped unless you control two or more basic lands.", "Land — Plains Island", "WU", ("UW", 1)),
+    ("Dryad Arbor", '(This land isn\'t a spell, it\'s affected by summoning sickness, and it has "{T}: Add {G}.")', "Land Creature — Forest Dryad", "G", ("G", 1)),
+    ("Talisman of Conviction", "{T}: Add {C}.\n{T}: Add {R} or {W}. This artifact deals 1 damage to you.", "Artifact", "CRW", ("CRW", 1)),
+    # "If this creature has a +1/+1 counter on it, add three mana of that type instead" is not what tapping it gives as it stands.
+    ("Incubation Druid", "{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, "
+                         "add three mana of that type instead.\n{3}{G}{G}: Adapt 3.", "Creature — Elf Druid", "WUBRG", ("BGRUW", 1)),
+    ("Marwyn, the Nurturer", "Whenever another Elf you control enters, put a +1/+1 counter on Marwyn.\n{T}: Add an amount of {G} equal to Marwyn's power.",
+     "Legendary Creature — Elf Druid", "G", ("G", 1)),
+    ("Temple of the False God", "{T}: Add {C}{C}. Activate only if you control five or more lands.", "Land", "C", ("C", 1)),
+    ("Urborg, Tomb of Yawgmoth", "Each land is a Swamp in addition to its other land types.", "Legendary Land", "B", ("B", 1)),
+    ("Opal Palace", "{T}: Add {C}.\n{1}, {T}: Add one mana of any color in your commander's color identity.", "Land", "WUBRGC", ("C", 1)),
+    # Mana that comes from a trigger, a sacrifice, another permanent's tapping, or an ability the card grants is not a source to tap.
+    ("Fire Lord Zuko", "Firebending X, where X is Fire Lord Zuko's power. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)",
+     "Legendary Creature — Human Noble Ally", "R", None),
+    ("Savage Ventmaw", "Flying\nWhenever this creature attacks, add {R}{R}{R}{G}{G}{G}.", "Creature — Dragon", "RG", None),
+    ("Lotus Petal", "{T}, Sacrifice this artifact: Add one mana of any color.", "Artifact", "WUBRG", None),
+    ("Springleaf Drum", "{T}, Tap an untapped creature you control: Add one mana of any color.", "Artifact", "WUBRG", None),
+    ("Cryptolith Rite", 'Creatures you control have "{T}: Add one mana of any color."', "Enchantment", "WUBRG", None),
+    ("Big Score", 'Draw two cards and create two Treasure tokens. (They\'re artifacts with "{T}, Sacrifice this token: Add one mana of any color.")', "Instant", "WUBRG", None),
+    ("Evolving Wilds", "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.", "Land", "", None),
+])
+def test_what_a_card_taps_for_is_read_from_its_abilities(name, text, type_line, produced, expected):
+    card = _card(name, text, type_line=type_line, produced=produced)
+    source, facts = card.tap_source, card.table_facts()
+    assert (source and ("".join(source["colors"]), source["amount"])) == expected
+    assert (facts["produces"], facts["mana_amount"]) == ((list(expected[0]), expected[1]) if expected else ([], 1))   # what the table is told
+
+
+def test_the_shuffle_reads_mana_the_same_way_and_not_an_opponents(database):
+    from fcsim.workshop import shuffle
+    from fcsim.workshop.static import is_mana_source, produced_colors
+    wub = frozenset("WUB")
+    expanse = _card("Skycloud Expanse", "{1}, {T}: Add {W}{U}.", type_line="Land", produced="WU")
+    assert SimCard.of(expanse, wub).amount == 1 and SimCard.of(database.get("Sol Ring"), wub).amount == 2
+    palace = _card("Opal Palace", "{T}: Add {C}.\n{1}, {T}: Add one mana of any color in your commander's color identity.", type_line="Land", produced="WUBRGC")
+    assert produced_colors(palace, wub) == {"W", "U", "B", "C"} and SimCard.of(palace, wub).amount == 1   # a filter: another color, no more mana
+    zuko = _card("Fire Lord Zuko", "Firebending X, where X is Fire Lord Zuko's power. (Whenever this creature attacks, add X {R}.)",
+                 type_line="Legendary Creature — Human Noble Ally", cost="{R}{W}{B}", produced="R")
+    assert not is_mana_source(zuko) and SimCard.of(zuko, frozenset("RWB")).kind == "other" and "ramp" not in roles(zuko)
+
+
+def test_ramp_is_mana_for_the_caster_and_a_thriving_land_enters_tapped(database):
+    from fcsim.workshop import shuffle
+    wub = frozenset("WUB")
+    # Path to Exile and An Offer You Can't Refuse give their land and their Treasures to an opponent.
+    path = _card("Path to Exile", "Exile target creature. Its controller may search their library for a basic land card, put that card onto the "
+                                  "battlefield tapped, then shuffle.", type_line="Instant", cost="{W}")
+    offer = _card("An Offer You Can't Refuse", 'Counter target noncreature spell. Its controller creates two Treasure tokens. (They\'re artifacts with '
+                                               '"{T}, Sacrifice this token: Add one mana of any color.")', type_line="Instant", cost="{U}", produced="WUBRG")
+    score = _card("Big Score", "As an additional cost to cast this spell, discard a card.\nDraw two cards and create two Treasure tokens.",
+                  type_line="Instant", cost="{3}{R}", produced="WUBRG")
+    assert "ramp" not in roles(path) and "ramp" not in roles(offer) and "ramp" in roles(score) and roles(database.get("Cultivate")) == {"ramp"}
+    assert [SimCard.of(card, wub).kind for card in (path, offer, score, database.get("Cultivate"))] == ["other", "other", "other", "ramp_spell"]
+    # A Thriving land always enters tapped: "As it enters, choose a color" is no condition on that. A shock land's is.
+    thriving = _card("Thriving Isle", "This land enters tapped. As it enters, choose a color other than blue.\n{T}: Add {U} or one mana of the chosen color.",
+                     type_line="Land", produced="WUBRG")
+    shock = _card("Hallowed Fountain", "({T}: Add {W} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+                  type_line="Land — Plains Island", produced="WU")
+    reveal = _card("Port Town", "As this land enters, you may reveal a Plains or Island card from your hand. If you don't, this land enters tapped.\n"
+                                "{T}: Add {W} or {U}.", type_line="Land", produced="WU")
+    assert SimCard.of(thriving, wub).tapped and not SimCard.of(shock, wub).tapped and not SimCard.of(reveal, wub).tapped
+    # A hybrid symbol is paid by either of its colors, not by one source of each.
+    hybrid = SimCard.of(_card("Kitchen Finks", "Persist", type_line="Creature — Ouphe", cost="{1}{G/W}{G/W}"), frozenset("GW"))
+    plains = SimCard.of(_card("Plains", "({T}: Add {W}.)", type_line="Basic Land — Plains", produced="W"), frozenset("GW"))
+    assert shuffle._payable(3, hybrid.pips, [plains] * 3, 0) and not shuffle._payable(3, hybrid.pips, [SimCard.of(database.get("Island"), wub)] * 3, 0)
+    # What the policy says of the last hand kept is what the code does: three mulligans, the first of them free, leave five cards.
+    assert shuffle._keeps([], 3) and not shuffle._keeps([], 2) and len(shuffle._bottom([plains] * 7, 3 - 1)) == 5 and "always keep at 5 cards" in shuffle.POLICY[0]
