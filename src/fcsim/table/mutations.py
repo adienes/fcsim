@@ -7,6 +7,7 @@ here is that cards are conserved and hidden information only flows where a call 
 
 from __future__ import annotations
 
+from . import triggers
 from .model import HIDDEN_ZONES, PUBLIC_ZONES, SEAT_ZONES, STEPS, Dice, Game, Obj, TableError
 
 ZONES = (*SEAT_ZONES, "battlefield", "stack")
@@ -23,6 +24,15 @@ def get(game: Game, obj_id: int) -> Obj:
         return game.objects[obj_id]
     except KeyError:
         raise TableError("gone", "That object is no longer there; it changed zones. Look at the table again.") from None
+
+
+def successor(game: Game, obj_id: int | None) -> Obj | None:
+    """The object a dead id's card is now, if the table still remembers where it went."""
+    seen = set()
+    while obj_id in game.renamed and obj_id not in seen:
+        seen.add(obj_id)
+        obj_id = game.renamed[obj_id]
+    return game.objects.get(obj_id) if seen else None
 
 
 def renew(game: Game, obj: Obj) -> Obj:
@@ -61,9 +71,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
             other.attached_to = None
     game.stack[:] = [item for item in game.stack if item.obj != obj.id or to == "stack"]
     if obj.token is not None and to != "battlefield" and came_from == "battlefield":
-        game.facts.append({"event": "moved", "id": None, "old_id": old_id, "name": obj.name, "type_line": obj.type_line,
-                           "from": came_from, "to": to, "controller": was_controller, "was_controller": was_controller, "token": True,
-                           "attachments": attachments})
+        game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to,
+                                        attachments=attachments, **{"from": came_from}))
         del game.objects[obj.id]
         return None
 
@@ -100,9 +109,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         else:
             target.append(obj.id)
     renew(game, obj)
-    game.facts.append({"event": "moved", "id": obj.id, "old_id": old_id, "name": obj.name, "type_line": obj.type_line,
-                       "from": came_from, "to": to, "controller": obj.controller, "was_controller": was_controller,
-                       "token": obj.token is not None, "attachments": attachments})
+    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to,
+                                    was_controller=was_controller, attachments=attachments, **{"from": came_from}))
     return obj
 
 
@@ -163,9 +171,18 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
               attached_to=(enters or {}).get("attached_to"))
     game.objects[obj.id] = obj
     game.battlefield.append(obj.id)
-    game.facts.append({"event": "moved", "id": obj.id, "old_id": None, "name": obj.name, "type_line": obj.type_line, "from": None,
-                       "to": "battlefield", "controller": controller, "was_controller": controller, "token": True})
+    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None}))
     return obj
+
+
+def control(game: Game, obj: Obj, seat: int) -> None:
+    """A permanent changes controller where it stands, and what the ledger says of it goes with it: whose trigger it
+    is, who its "you" and "opponent" are, whose step it holds. A stolen permanent's hooks used to stay with the player
+    it was stolen from."""
+    was, obj.controller = obj.controller, seat
+    for entry in game.ledger if game.mechanics >= 10 else ():
+        if entry.get("source") == obj.id:
+            entry.update({key: seat for key in ("controller", "seat", "whose") if type(entry.get(key)) is int and entry[key] == was})
 
 
 def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
@@ -181,7 +198,7 @@ def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
         del game.objects[obj.id]
     for obj in game.objects.values():
         if obj.controller == seat:
-            obj.controller = obj.owner
+            control(game, obj, obj.owner)
         if obj.attached_to is not None and obj.attached_to not in game.objects:
             obj.attached_to = None
     game.stack[:] = [item for item in game.stack if item.controller != seat]
@@ -196,6 +213,7 @@ def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
         game.control.kind, game.control.seats, game.control.detail = "over", [], {}
 
 
+_EXTRA_STEPS = ("upkeep", "draw", "main1", "main2", "end")
 _PHASES = (("untap", "upkeep", "draw"), ("main1",), tuple(_COMBAT_PHASE), ("main2",), ("end", "cleanup"))
 
 
@@ -205,12 +223,26 @@ def insert_combat(game: Game) -> None:
     After the phase, not after the step. Put at the front of what remained of the turn, a combat made during combat (Great
     Train Heist cast with attackers declared, Hellkite Charger's attack trigger) cut the first combat off where it stood, and
     its blocks and damage were played after the second one, with the same attackers: a player died of damage dealt twice."""
-    at = 0
-    if game.mechanics >= 6:
-        phase = next((p for p in _PHASES if game.turn.step in p), ())
-        while at < len(game.turn.remaining) and game.turn.remaining[at] in phase and (at == 0 or game.turn.remaining[at] != phase[0]):
-            at += 1  # the rest of this phase comes first; a second combat already waiting is another phase, and begins with its first step
+    at = _after_this_phase(game) if game.mechanics >= 6 else 0
     game.turn.remaining[at:at] = [*_COMBAT_PHASE, "main2"]
+
+
+def _after_this_phase(game: Game) -> int:
+    """Where in what remains of the turn the current phase ends."""
+    at, phase = 0, next((p for p in _PHASES if game.turn.step in p), ())
+    while at < len(game.turn.remaining) and game.turn.remaining[at] in phase and (at == 0 or game.turn.remaining[at] != phase[0]):
+        at += 1  # the rest of this phase comes first; a second combat already waiting is another phase, and begins with its first step
+    return at
+
+
+def insert_step(game: Game, step: str) -> None:
+    """An additional step: straight after this one if it belongs to the phase the turn is in ("an additional upkeep
+    step after this step", a second end step before cleanup), and otherwise after this phase ("after this phase, you
+    get an additional upkeep step"). The turn does in it what it does in any step of that name."""
+    if step not in _EXTRA_STEPS:
+        raise TableError("bad_step", f"An additional step is one of: {', '.join(_EXTRA_STEPS)}. For another combat, use extra_combat.")
+    at = 0 if any(step in phase and game.turn.step in phase for phase in _PHASES) else _after_this_phase(game)
+    game.turn.remaining.insert(at, step)
 
 
 def end_turn(game: Game) -> None:

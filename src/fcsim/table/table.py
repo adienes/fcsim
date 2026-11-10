@@ -8,17 +8,36 @@ outcome, so replaying the log rebuilds the same game.
 from __future__ import annotations
 
 import copy
+import json
 import re
 from collections.abc import Callable
 
 from . import mana, mechanics, mutations, ops, scripts, triggers, turn
-from .model import MECHANICS, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
+from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
                           "commander", "host", "bottom", "tap"})
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
+# The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
+# A payment written as "tap my lands" or a `from` written as "library" used to surface as a bare internal error.
+_MUTATIONS = (list, dict, 'a list of mutations, each an object like {"op": "tap", "objs": ["c1"]}')
+_HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
+_SHAPES = {
+    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}'),
+    "payment.tap": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "mutations": _MUTATIONS, "then": _MUTATIONS,
+    "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
+    "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
+    "assignments": (list, dict, 'a list like [{"source": "c1", "target": {"seat": 1}, "amount": 2}]'),
+    "targets": (list, dict, 'a list like [{"seat": 1}], [{"object": "c1"}] or [{"stack_item": "s1"}]'),
+    "target": (dict, None, 'an object: {"seat": 1} for a player or {"object": "c1"} for a permanent'),
+    "from": (dict, None, 'a place in a hidden zone, like {"seat": 0, "zone": "library", "position": "top", "count": 1}'),
+    "enters": (dict, None, 'an object like {"tapped": true, "counters": {"+1/+1": 1}}'),
+    "token": (dict, None, 'an object like {"name": "Soldier", "types": "Creature — Soldier", "power": "1", "toughness": "1"}'),
+    "seats": (list, int, "a list of seat numbers, like [0, 2]"), "viewers": (list, int, "a list of seat numbers, like [0, 2]"),
+}
 # Which kinds of control let a seat call which tools. Tools not listed need no pen.
 _ALLOWED = {
     "mulligan": ("setup",), "keep": ("setup",),
@@ -30,6 +49,7 @@ _ALLOWED = {
     "declare_attackers": ("turn_action",), "declare_blockers": ("turn_action",), "combat_damage": ("turn_action",),
     "contest": ("correction",),
 }
+_ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
 _UNSCRIPTABLE = re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I)
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log", "get_notes"})
@@ -88,17 +108,19 @@ class Table:
             self._wakes[token]["alive"] = False
 
     def call(self, token: str, call_id: str, tool: str, args: dict | None = None) -> dict:
-        """A call made inside a wake. A dead wake cannot act, and a repeated call id returns the
-        first result instead of acting twice."""
+        """A call made inside a wake. A dead wake cannot act, and a call repeated whole (the same id, tool and
+        arguments: a retry) returns the first result instead of acting twice. An id used again for a different
+        call is a different call: on the id alone, it was answered with the earlier call's result and never made."""
         wake = self._wakes.get(token)
         if wake is not None and not wake["alive"] and tool in _AFTER_WAKE:
             return self.act(wake["seat"], tool, args)  # a player's last act is often to save its notes
         if wake is None or not wake["alive"]:
             return TableError("stale_wake", "This wake has ended or the table was corrected under it. "
                                             "Stop; you will be woken again if you are needed.").to_dict()
-        if call_id not in wake["calls"]:
-            wake["calls"][call_id] = self.act(wake["seat"], tool, args)
-        return wake["calls"][call_id]
+        key = json.dumps([call_id, tool, args], sort_keys=True, default=str)
+        if key not in wake["calls"]:
+            wake["calls"][key] = self.act(wake["seat"], tool, args)
+        return wake["calls"][key]
 
     def expected(self) -> list[tuple[int, str]]:
         """The seats the table is waiting for, and the kind of wake each needs."""
@@ -119,12 +141,18 @@ class Table:
                 return getattr(self, f"_{tool}")(seat, args)
             if self.game.seats[seat].status != "alive":
                 raise TableError("not_playing", "You are out of this game.")
-            return self._execute(seat, tool, self._resolve(seat, args))
+            self._followed: dict[str, str] = {}
+            result = self._execute(seat, tool, self._resolve(seat, args))
+            # A handle that had died was taken for the card it named: said, so that the caller uses the new one from here on.
+            return result | ({"renamed": self._followed} if self._followed else {})
         except TableError as error:
             return error.to_dict()
-        except (KeyError, TypeError, ValueError, IndexError) as error:
-            return TableError("bad_arguments", f"Could not read the arguments to `{tool}`: {error!r}. "
-                                               "Check the tool description.").to_dict()
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
+            missing = isinstance(error, KeyError) and error.args and isinstance(error.args[0], str)
+            what = f"it needs `{error.args[0]}`, which is missing" if missing else \
+                "one of them is not the kind of value the tool takes" + (f" ({error})" if type(error) is ValueError else "")
+            return TableError("bad_arguments", f"The table could not read the arguments to `{tool}`: {what}. Nothing was done. "
+                                               "Check the tool description for the shape of each argument.").to_dict()
 
     def view(self, viewer: int | None) -> dict:
         result = view(self.game, viewer, self.handles[viewer], self.rev)
@@ -164,6 +192,10 @@ class Table:
     def _resolve(self, seat: int, value, key: str | None = None):
         """Replace the caller's handles with internal ids, refusing anything they cannot point at."""
         if isinstance(value, dict):
+            for name, given in value.items():
+                kind, each, words = _SHAPES.get(f"{key}.{name}") or _SHAPES.get(name) or (object, None, "")
+                if given is not None and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
+                    raise TableError("bad_arguments", f"`{name}` must be {words}. You gave {json.dumps(given, default=str)[:80]}. Nothing was done.")
             return {_RENAMED.get(k, k): self._resolve(seat, v, _RENAMED.get(k, k)) for k, v in value.items()}
         if isinstance(value, list):
             return [self._resolve(seat, v, key) for v in value]
@@ -180,20 +212,23 @@ class Table:
             if named:
                 raise TableError("unknown_handle", f"{len(named)} cards you can point at are called {value!r}: "
                                  + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops._where(self.game, o)})" for o in named[:8]) + ". Use the handle.")
-        if internal is None and kind == "t" and value is None:
-            return value
         if internal is None:
             raise TableError("unknown_handle", f"{value!r} is not one of your handles for `{key}`. Handles come "
                                                "from get_view and change when a card changes zones.")
         if kind == "c":
             obj = self.game.objects.get(internal)
             if obj is None or not obj.addressable_by(seat):
-                now = internal
-                while now in self.game.renamed:
-                    now = self.game.renamed[now]
-                moved = self.game.objects.get(now)
-                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops._where(self.game, moved)}." \
-                    if moved is not None and moved.addressable_by(seat) and moved.zone != "library" else " Call get_view for current handles."
+                moved = mutations.successor(self.game, internal)
+                found = moved is not None and moved.addressable_by(seat) and moved.zone != "library"
+                if found and seat in (moved.owner, moved.controller) and (moved.zone in PUBLIC_ZONES or moved.owner == seat):
+                    # The land just played, tapped by the handle it had in hand: `cast` straight after `play_land` was refused 39
+                    # times in twelve games. A seat's own card that went somewhere it can see is still the card it means, and it
+                    # learns nothing from being taken to mean it. Another player's card is not followed: that is a target, and
+                    # one that left and came back is a new object.
+                    self._followed[value] = self.handles[seat].of("c", moved.id)
+                    return moved.id
+                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops._where(self.game, moved)}." if found \
+                    else " Call get_view for current handles."
                 raise TableError("gone", f"{value!r} is no longer there: the card changed zones or was shuffled away.{where}")
         return internal
 
@@ -210,12 +245,22 @@ class Table:
                 if seat not in control.seats or control.kind not in _ALLOWED[tool]:
                     holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
                     raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
-                                                     f"for {holders} ({control.detail.get('action', control.kind)}).")
+                                                     f"for {holders} ({control.detail.get('action', control.kind)}). {self._open_to(game, seat)}")
             if self.gated and seat is not None and tool not in _NOT_AUDITABLE:
                 game.audit_pending = True
             return handler(game, seat, args)
 
         return self._commit(seat, tool, args, run, recorded)
+
+    @staticmethod
+    def _open_to(game: Game, seat: int | None) -> str:
+        """What a seat refused the pen can do now: met 46 times in twelve games by players who then tried something else."""
+        control, action = game.control, game.control.detail.get("action")
+        if seat not in control.seats:
+            return "There is nothing for you to do until you are woken again: stop here. (You may still `say` something or write your notes.)"
+        fits = [t for t, kinds in _ALLOWED.items() if control.kind in kinds and (t == action or t not in _ACTIONS)
+                and (t != "finish_step" or action not in _ACTIONS)]
+        return f"What you hold the pen for is {action or control.kind}: use {' or '.join(f'`{t}`' for t in fits)}."
 
     def _commit(self, seat: int | None, tool: str, args: dict, run: Callable, recorded: list | None = None) -> dict:
         # A live call runs on a copy, so that one refused halfway leaves the table as it was. A replay runs on the game itself:
@@ -237,6 +282,8 @@ class Table:
             told.secretly([whispered_to], sentence)
         game.whispers = []
         turn.repair_after_elimination(game)
+        if game.mechanics >= 10:
+            turn.last_triggers(game)
         game.ledger[:] = [e for e in game.ledger if e.get("source") is None or e["source"] in game.objects]
         self.game, self.rev = game, self.rev + 1
         event = {"n": len(self.events), "rev": self.rev, "seat": seat, "tool": tool, "args": args,
@@ -398,7 +445,12 @@ class Table:
         paid = self._pay(game, seat, args.get("payment"))
         lints = []
         tapped = len((args.get("payment") or {}).get("tap", []))
-        if info and tapped and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
+        owed = mana.parse_cost(info.get("mana_cost") or "", int(args.get("x") or 0)) if info and not face_down else None
+        if not paid and (owed not in (None, (0, [])) or (info and from_command and game.seats[seat].commander_casts.get(name))):
+            # A cast with no payment at all went through without a word, for the auditor to find or not.
+            lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
+                         "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
+        if info and tapped and not face_down and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
             lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
         if from_command:
             casts = game.seats[seat].commander_casts
@@ -408,9 +460,8 @@ class Table:
         cast_from = obj.zone
         card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
-        game.facts.append({"event": "cast", "id": card.id, "old_id": None, "name": name, "type_line": card.type_line, "from": cast_from,
-                           "nth": game.turn.casts[seat],
-                           "controller": seat, "was_controller": seat, "token": False})
+        game.facts.append(triggers.fact(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat],
+                                        **{"from": cast_from}))
         item = StackItem(id=game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=card.id, targets=args.get("targets", []), x=args.get("x"),
@@ -557,9 +608,7 @@ class Table:
             if attack.get("tap", True):
                 attacker.tapped = True
             game.turn.attackers.append({"attacker": attacker.id, "target": attack["target"]})
-            game.facts.append({"event": "attacks", "id": attacker.id, "old_id": None, "name": attacker.name,
-                               "type_line": attacker.type_line, "controller": seat, "was_controller": seat,
-                               "token": attacker.token is not None})
+            game.facts.append(triggers.fact(game, "attacks", name=attacker.name, controller=seat, obj=attacker))
             names.append(f"{ops._named(attacker)}{self._targets_text(game, [attack['target']]).replace(' targeting', ' at')}")
         turn.turn_action_done(game)
         return ops.Told(public=[f"{self._name(seat)} attacks with {', '.join(names) or 'nothing'}."]), lints
@@ -571,12 +620,17 @@ class Table:
             blocker = self._own(game, seat, block["blocker"], "block")
             if block["attacker"] not in attacking:
                 raise TableError("not_attacking", "You can only block a creature that is attacking.")
+            aimed = next(a["target"] for a in game.turn.attackers if a["attacker"] == block["attacker"])
+            if seat not in (aimed.get("seat"), turn.controller_of(game, aimed)) and not args.get("because") and not self._replaying:
+                raise TableError("say_why", f"{ops._named(mutations.get(game, block['attacker']))} is attacking{self._targets_text(game, [aimed])[10:]}, "
+                                            "not you or a permanent of yours, and only the player attacked blocks it. If an effect lets you block "
+                                            "it all the same, declare your blocks again with `because` naming that effect; nothing has been declared.")
             problem = mechanics.block_problem(game, blocker, mutations.get(game, block["attacker"]), self.card_lookup)
             if problem and self.card_lookup and not args.get("because") and not self._replaying:
                 raise TableError("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
                                             "`because` naming that effect; nothing has been declared.")
             game.turn.blockers.append({"blocker": blocker.id, "attacker": block["attacker"]})
-            game.facts.append(triggers.fact("blocks", name=blocker.name, controller=seat, obj=blocker))
+            game.facts.append(triggers.fact(game, "blocks", name=blocker.name, controller=seat, obj=blocker))
             names.append(f"{ops._named(blocker)} blocks {ops._named(mutations.get(game, block['attacker']))}")
         problem = mechanics.menace_problem(game, args.get("blocks", []), self.card_lookup) if self.card_lookup else None
         if problem and not args.get("because") and not self._replaying:
@@ -591,12 +645,18 @@ class Table:
         if args.get("as_proposed"):
             proposal = mechanics.propose_damage(game, self.card_lookup)
             if proposal is None:
-                raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of a creature in it. "
-                                                "Give the assignments yourself.")
+                lacking = mechanics.unknown(game, self.card_lookup)
+                raise TableError("no_proposal", "The table cannot work this combat out: it lacks the numbers of "
+                                 f"{', '.join(ops._named(o) for o in lacking)}. Give the assignments yourself." if lacking else
+                                 "This combat's damage has been dealt already, so the table has nothing to propose. If more is to be dealt, "
+                                 "give the assignments yourself; if not, call combat_damage with no assignments to end the step.")
             told.public.append("Combat damage as the table worked it out from " + " and ".join(proposal["basis"]) + ":")
             # Written into the recorded call, so that the journal says what was dealt without a reader redoing the sums.
             args.update(assignments=proposal["assignments"], another_step=False, deaths=proposal["deaths"])
         game.turn.damage_steps += 1
+        if game.mechanics >= 10 and game.turn.damage_steps == 1:
+            game.turn.struck_first = proposal["strikers"] if proposal else \
+                sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
         for hit in args.get("assignments", []):
             source, amount = mutations.get(game, hit["source"]), ops._count(hit, "amount")
             if "seat" in hit["target"]:
@@ -604,9 +664,9 @@ class Table:
                 player.life -= amount
                 told.public.append(f"{ops._named(source)} deals {amount} to {player.name} ({player.life} life).")
                 if amount:
-                    game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="player",
+                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="player",
                                                     to_player=player.index, amount=amount, combat=True))
-                    game.facts.append(triggers.fact("life", name=player.name, controller=player.index, delta=-amount))
+                    game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-amount))
                 if source.is_commander and amount:
                     ops.apply_op(game, self.dice, seat, {"op": "commander_damage", "seat": player.index,
                                                          "commander": source.id, "amount": amount}, told)
@@ -618,7 +678,7 @@ class Table:
                     victim.counters["loyalty"] = left
                     told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}, which has {left} loyalty left.")
                     if amount:
-                        game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="permanent",
+                        game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
                                                         target_id=victim.id, amount=amount, combat=True))
                     if left == 0 and game.mechanics >= 5:
                         mutations.move(game, victim, "graveyard")
@@ -626,13 +686,13 @@ class Table:
                     continue
                 victim.damage += amount
                 if amount:
-                    game.facts.append(triggers.fact("damage", name=source.name, controller=source.controller, obj=source, to="permanent",
+                    game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, to="permanent",
                                                     target_id=victim.id, amount=amount, combat=True))
                 told.public.append(f"{ops._named(source)} deals {amount} to {ops._named(victim)}.")
         if proposal:
             for who, amount in proposal["gains"].items():
                 game.seats[who].life += amount
-                game.facts.append(triggers.fact("life", name=game.seats[who].name, controller=who, delta=amount))
+                game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
                 told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
             for obj_id in proposal["deaths"]:
                 dead = game.objects[obj_id]
@@ -652,6 +712,10 @@ class Table:
             game.turn.remaining.insert(0, "combat_damage")
         if game.control.kind == "turn_action":  # unless a follow-up ended the game or asked a question
             turn.turn_action_done(game)
+        elif game.control.kind == "request" and game.mechanics >= 10:
+            # The damage is dealt. The pen used to come back here once the question was answered, to a step that could be
+            # neither finished nor dealt again; now the step ends with the answer, and the attacker acts on it with priority.
+            game.requests[-1]["return_to"]["detail"]["done"] = True
         return told
 
     def affordable(self, seat: int) -> list[dict]:
@@ -793,7 +857,7 @@ class Table:
         for entry in args["computed"]:
             if entry["id"] in game.objects:
                 game.objects[entry["id"]].computed = {k: entry[k] for k in ("power", "toughness", "because", "keywords") if k in entry} \
-                    | {"as_of": when}
+                    | {"as_of": when} | ({"counted": mechanics.grown(game.objects[entry["id"]])} if game.mechanics >= 10 else {})
         return ops.Told()
 
     def queue_trigger(self, seat: int, text: str) -> dict:

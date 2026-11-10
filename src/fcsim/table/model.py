@@ -24,7 +24,15 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # 7: mana "kept" stays only while a permanent of its owner's speaks of unspent mana, and goes with the first step that ends after none does.
 # 8: a commander goes to the command zone however it left play (rule 903.9), unless its owner says it stays.
 # 9: the table resolves rad counters itself when it knows every card in that library, lands from the rest.
-MECHANICS = 9
+# 10: a permanent that leaves has its triggers matched before its hooks are dropped ("when this dies", sacrificed mid-resolution).
+# A combat remembers who struck first, so the regular damage step follows even when no first striker is left.
+# The auditor's stamp on a creature moves with the +1/+1 and -1/-1 counters put on or taken off after it was made.
+# A spell cast face down enters face down, and a face-down object is nameless to the facts triggers are matched against. A card
+# moved between hidden zones is known afterwards to those who knew it before, not to whoever moved it.
+# A permanent's hooks follow it to a new controller.
+# A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
+# A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
+MECHANICS = 10
 
 
 class TableError(ValueError):
@@ -165,6 +173,7 @@ class Turn:
     attackers: list[dict] = field(default_factory=list)
     blockers: list[dict] = field(default_factory=list)
     damage_steps: int = 0      # combat damage steps dealt this combat: a first-strike step makes two
+    struck_first: list[int] = field(default_factory=list)  # who dealt damage in this combat's first-strike step, if it had one
     casts: dict = field(default_factory=dict)  # spells cast this turn, by seat: "your second spell each turn"
 
 

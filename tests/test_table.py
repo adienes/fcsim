@@ -151,7 +151,7 @@ def test_hidden_cards_have_no_handles_and_handles_die_on_zone_changes():
     island = runner.handle(0, "@Island")
     runner.step(1, "act", {"mutations": [{"op": "tap", "objs": [island]}], "because": "guessing"}, error="not_your_pen")
     runner.step(0, "play_land", {"card": island})
-    runner.step(0, "play_land", {"card": island}, error="gone")           # the old handle died with the zone change
+    runner.step(0, "play_land", {"card": island}, error="say_why")        # the old handle still means that card: now a land in play
     secret = spell_in_hand(table, 0)
     runner.step(0, "act", {"mutations": [{"op": "reveal", "obj": f"@{secret}"}], "because": "test"})
     assert [c["name"] for c in table.view(1)["seats"][0]["hand"]["known"]] == [secret]
@@ -245,10 +245,15 @@ def test_a_repeated_call_acts_once_and_a_closed_wake_cannot_act():
     first = table.call(wake, "call-1", "play_land", {"card": island})
     assert first["ok"] and table.call(wake, "call-1", "play_land", {"card": island}) is first  # a retry
     assert len(table.events) == count + 1
+    said = table.call(wake, "call-1", "say", {"text": "an id used again for another call is another call"})
+    assert said["ok"] and said is not first and len(table.events) == count + 2
+    assert table.call(wake, "call-1", "say", {"text": "and so are other words"})["rev"] == said["rev"] + 1
+    count += 2
     table.close_wake(wake)
     assert table.call(wake, "call-2", "pass_priority")["error"]["code"] == "stale_wake"
     assert table.act(0, "cast", {"card": 12})["error"]["code"] == "unknown_handle"
-    assert table.act(0, "combat_damage", {"assignments": "nonsense"})["error"]["code"] == "not_your_pen"
+    assert table.act(0, "combat_damage", {"assignments": "nonsense"})["error"]["code"] == "bad_arguments"
+    assert table.act(0, "combat_damage", {"assignments": []})["error"]["code"] == "not_your_pen"
     assert table.act(0, "act", {"mutations": [{"op": "life"}], "because": "x"})["error"]["code"] == "bad_seat"
     assert len(table.events) == count + 1  # rejected calls change nothing
 
@@ -260,9 +265,13 @@ def observations(table: Table, viewer: int, results: list) -> str:
 def hidden_play(leak: bool, seed: int) -> list[str]:
     """Two games that differ only in what Ann (seat 0) cannot see: the names of Bob's and Cat's
     spells. Every seat makes the same random calls in both. Returns all Ann can observe in each:
-    her view, her log, the results of her own calls, and what happens when she guesses handles."""
+    her view, her log, the results of her own calls, and what happens when she guesses handles.
+    Ann has triggers that watch for anything entering or being cast, so what a waiting trigger says is in it too."""
     rng = random.Random(seed)
     games = [started(first=1, seed=seed)[0], started(first=1, seed=seed, prefix="other ")[0]]
+    for table in games:
+        table.game.ledger += [{"kind": "event_trigger", "on": {"event": event}, "controller": 0, "source": None, "text": f"Ann watches: {event}"}
+                              for event in ("enters", "cast")]
     seen: list[list] = [[], []]
     for _ in range(60):
         actor, kind = games[0].expected()[0]
@@ -282,11 +291,17 @@ def hidden_play(leak: bool, seed: int) -> list[str]:
                                                           {"op": "create_token", "token": {"name": "Spirit"}},
                                                           {"op": "roll", "sides": 6}]}),
             ("act", {"because": "guess", "mutations": [{"op": "tap", "objs": guess}]}),
+            ("cast", {"card": rng.choice(in_hand or guess), "face_down": True, "resolves": "auto_permanent"}),
+            ("act", {"because": "hidden", "mutations": [{"op": "move", "because": "to the bottom, unseen", "to": "library", "position": "bottom",
+                                                          "from": {"seat": rng.randrange(3), "zone": "library", "position": "top"}}]}),
         ]
+        if games[0].game.stack and rng.random() < 0.8:
+            menu = menu[:1]   # mostly, what is on the stack is let resolve
         if leak and actor != 0:
             menu = [("act", {"because": "leak", "mutations": [{"op": "mill", "count": 1}]})] + menu[:1]
         other = {"declare_attackers": "declare_attackers", "combat_damage": "combat_damage", "discard": "finish_step"}
-        tool, args = rng.choice(menu) if kind == "priority" else (other[kind], {})
+        waiting = [t["handle"] for t in games[0].view(actor)["waiting_triggers"] if t["seat"] == actor]
+        tool, args = rng.choice(menu) if kind == "priority" else ("skip_trigger", {"pending": waiting[0]}) if kind == "triggers" else (other[kind], {})
         probe = {"because": "probe", "mutations": [{"op": "tap", "objs": [f"c{rng.randint(1, 400)}"]}]}
         for index, table in enumerate(games):
             assert table.expected()[0] == (actor, kind)
@@ -1229,9 +1244,12 @@ def test_a_slip_with_one_possible_meaning_is_understood_and_a_stale_handle_says_
     spell = spell_in_hand(table, 0)
     old = next(c["handle"] for c in table.view(0)["seats"][0]["hand"]["cards"] if c["name"] == spell)
     assert "error" not in table.act(0, "act", {"because": "test", "mutations": [{"op": "move", "obj": spell, "to": "exile"}]})   # a name, where a handle belongs
-    stale = table.act(0, "cast", {"card": old, "because": "exiled: I may play it"})
-    now = table.view(0)["seats"][0]["exile"][0]["handle"]
-    assert stale["error"]["code"] == "gone" and f"It is now {now}, in Ann's exile." in stale["error"]["message"]
+    bobs = table.view(1)["seats"][0]["exile"][0]["handle"]
+    followed = table.act(0, "cast", {"card": old, "because": "exiled: I may play it"})
+    assert followed["ok"] and list(followed["renamed"]) == [old]   # her own card, somewhere she can see: the handle still means it
+    stale = table.act(1, "act", {"because": "test", "mutations": [{"op": "move", "obj": bobs, "to": "graveyard"}]})
+    now = table.view(1)["stack"][0]["card"]                        # another player's card is not followed, only pointed to
+    assert stale["error"]["code"] == "gone" and f"It is now {now}, in the stack." in stale["error"]["message"]
     several = table.act(0, "play_land", {"card": "Island"})
     assert several["error"]["code"] == "unknown_handle" and "cards you can point at are called 'Island'" in several["error"]["message"]
     assert table.act(0, "play_land", {"card": "An Island nobody has"})["error"]["code"] == "unknown_handle"

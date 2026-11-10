@@ -126,8 +126,14 @@ def because(game: Game, fact: dict) -> str:
     return f"{name} " + {"cast": "was cast", "attacks": "attacked", "blocks": "blocked", "tapped": "became tapped", "untapped": "untapped"}.get(fact["event"], fact["event"])
 
 
-def fact(event: str, *, name: str, controller: int | None, obj=None, **more) -> dict:
-    """One thing the table saw happen. Every fact has the same core, so a pattern never meets a missing key."""
-    return {"event": event, "id": obj.id if obj is not None else None, "old_id": None, "name": name,
-            "type_line": obj.type_line if obj is not None else "", "controller": controller, "was_controller": controller,
+def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None, **more) -> dict:
+    """One thing the table saw happen. Every fact has the same core, so a pattern never meets a missing key; `more` adds
+    to it or replaces part of it (a move knows the id the object had, and who controlled it).
+
+    A face-down object is a nameless 2/2 creature to everyone, and so to the facts: its name went into the text of an
+    opponent's waiting trigger ("because Big Secret entered"), and its types set off triggers nobody could have seen fire."""
+    secret = obj is not None and obj.face_down and game.mechanics >= 10
+    return {"event": event, "id": obj.id if obj is not None else None, "old_id": None, "name": "a face-down card" if secret else name,
+            "type_line": ("Creature" if secret and obj.zone in ("battlefield", "stack") else "" if secret else obj.type_line) if obj is not None else "",
+            "controller": controller, "was_controller": controller,
             "token": bool(obj is not None and obj.token is not None), **more}

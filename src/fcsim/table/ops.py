@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 from dataclasses import dataclass, field
 
 from . import mana, mutations, triggers, turn
@@ -72,7 +73,8 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                     raise TableError("cast_it", f"{_named(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                                 "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                                 "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
-                before, origin, knew = _named(obj), _where(game, obj), {obj.owner} | obj.known_by
+                # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
+                before, origin, knew = _named(obj), _where(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
                 hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")
                 if op.get("reveal"):
                     obj.public = True
@@ -84,7 +86,8 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 moved = mutations.move(game, obj, to, position=op.get("position", "top"),
                                        controller=op.get("controller"), enters=op.get("enters"),
                                        face_down=bool(op.get("face_down")),
-                                       known_by=[actor] if hidden_trip and obj.zone == "library" else op.get("known_by"))
+                                       known_by=op.get("known_by") if not hidden_trip else None if game.mechanics >= 10
+                                       else [actor] if obj.zone == "library" else op.get("known_by"))
                 if moved is not None and moved.is_commander and kept_out:
                     moved.stays = True
                 seen = moved is not None and moved.public
@@ -100,7 +103,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             objs = _selected(game, dice, actor, op)
             for obj in objs:
                 if obj.tapped != (kind == "tap"):
-                    game.facts.append(triggers.fact("tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
+                    game.facts.append(triggers.fact(game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
                 obj.tapped = kind == "tap"
             told.public.append(f"{me} {kind}s {', '.join(_named(o) for o in objs)}.")
         case "counters":
@@ -110,7 +113,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 raise TableError("bad_counter", "Name the kind of counter, e.g. '+1/+1', 'loyalty', 'poison'.")
             value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
             on_object = isinstance(holder, Obj)
-            game.facts.append(triggers.fact("counters", name=_named(holder) if on_object else holder.name, obj=holder if on_object else None,
+            game.facts.append(triggers.fact(game, "counters", name=_named(holder) if on_object else holder.name, obj=holder if on_object else None,
                                             controller=holder.controller if on_object else holder.index, kind=name,
                                             delta=value - holder.counters.get(name, 0)))
             holder.counters[name] = value
@@ -123,7 +126,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             was = player.life
             player.life = int(op["set"]) if "set" in op else player.life + int(op.get("delta", 0))
             if player.life != was:
-                game.facts.append(triggers.fact("life", name=player.name, controller=player.index, delta=player.life - was))
+                game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=player.life - was))
             told.public.append(f"{player.name} is at {player.life} life{because}.")
         case "create_token":
             controller = _seat(game, op.get("controller", actor))
@@ -157,7 +160,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                 # table could see keeping it; its player says so, and what is in the pool lasts at least that long.
                 colors = set(str(op.get("colors") or "WUBRGC"))
                 for floating in player.pool:
-                    if floating[0] in colors and mana.LIFETIMES.index(floating[1]) < mana.LIFETIMES.index(keep):
+                    if floating[0] in colors and mana.outlasts(keep, floating[1]):
                         floating[1] = keep
             player.pool += [[color, until] for color in added]
             holds = "".join(f"{{{m[0]}}}" for m in player.pool) or "nothing"
@@ -186,7 +189,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             told.public.append(f"{me} clears the notes on {_named(obj)}.")
         case "set_controller":
             obj = _selected(game, dice, actor, op)[0]
-            obj.controller = _seat(game, op.get("controller"))
+            mutations.control(game, obj, _seat(game, op.get("controller")))
             obj.entered_turn = game.turn.number  # it has not been under this control since the turn began
             told.public.append(f"{_who(game, obj.controller)} now controls {_named(obj)}{because}.")
         case "face":
@@ -206,7 +209,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
         case "damage":
             obj = _selected(game, dice, actor, op)[0]
             obj.damage += _count(op, "amount")
-            game.facts.append(triggers.fact("damage", name="A source", controller=None, to="permanent", target_id=obj.id,
+            game.facts.append(triggers.fact(game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
                                             amount=_count(op, "amount"), combat=False))
             told.public.append(f"{_named(obj)} has {obj.damage} damage marked on it{because}.")
         case "draw":
@@ -293,6 +296,15 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
         case "skip_step":
             mutations.skip_step(game, op.get("step", ""))
             told.public.append(f"The {op.get('step')} step will be skipped{because}.")
+        case "extra_step":
+            # "You get an additional upkeep step after this phase" (Obeka, Splitter of Seconds); "there is an additional end
+            # step". Players reached for extra_step and extra_upkeep 30 times in twelve games before there was one.
+            if op.get("seat", game.turn.active) != game.turn.active:
+                raise TableError("bad_step", f"A step is part of the turn it is in, and this is {_who(game, game.turn.active)}'s turn: leave "
+                                             "`seat` out. For a whole turn of another player's, use extra_turn.")
+            for _ in range(_count(op)):
+                mutations.insert_step(game, str(op.get("step", "")))
+            told.public.append(f"There will be {_count(op)} additional {op.get('step')} step(s) this turn{because}.")
         case "remove_from_stack":
             before = len(game.stack)
             game.stack[:] = [item for item in game.stack if item.id != op.get("item")]
@@ -304,13 +316,15 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
                                           str(op.get("prompt", "")), op.get("options"))
             told.public.append(f"{me} asks {', '.join(_who(game, s) for s in request['waiting'])}: {request['prompt']}")
         case _:
-            raise TableError("unknown_op", f"Unknown mutation {kind!r}. See the tool description for the list.")
-
-
-_OPS = frozenset({"annotate", "attach", "clear_annotations", "commander_damage", "counters", "create_token", "damage", "delay", "designate", "mana",
-                  "discard_random", "draw", "eliminate", "end_turn", "extra_combat", "extra_turn", "face", "flip_coin", "life", "look",
-                  "mill", "move", "phase", "remove_from_stack", "request_choice", "reveal", "roll", "set_controller", "shuffle",
-                  "skip_step", "tap", "untap"})
+            # The refusal used to point at the tool description, and was met 43 times in twelve games, mostly for a name
+            # close to a real one (`add_mana`) or for something another mutation does (`extra_upkeep`).
+            tried = [str(kind)] if kind else [str(key) for key in op if key != "because"]
+            close = [name for word in tried for name in difflib.get_close_matches(word, sorted(_FIELDS), n=2, cutoff=0.5)
+                     + [name for name in sorted(_FIELDS) if name in word.split("_") and name != word]]
+            raise TableError("unknown_op", (f"There is no mutation called {kind!r}." if kind else "A mutation names what it does under `op`, and this "
+                                            f"one has none: {', '.join(tried) or 'it is empty'}.")
+                             + (f" Did you mean {' or '.join(f'`{name}`' for name in dict.fromkeys(close))}?" if close else "")
+                             + f" The mutations are: {', '.join(sorted(_FIELDS))}. Nothing was applied.")
 
 
 # What each mutation reads, besides `op` and `because`. A key outside it was being dropped without a word: in the 72nd game Zuko
@@ -337,7 +351,7 @@ _FIELDS = {
     "designate": ("key", "seat"),
     "commander_damage": ("seat", "commander", "amount", "set"),
     "eliminate": ("seat", "reason"),
-    "extra_turn": ("seat",), "extra_combat": (), "end_turn": (), "skip_step": ("step",),
+    "extra_turn": ("seat",), "extra_combat": (), "end_turn": (), "skip_step": ("step",), "extra_step": ("step", "count", "seat"),
     "remove_from_stack": ("item",),
     "request_choice": ("seats", "prompt", "options"),
 }
@@ -361,7 +375,7 @@ def _shaped(op: dict) -> dict:
         # {"op": "move", "move": {"obj": ...}, ...}: said twice, and meant once. What is at the top level stands.
         inner = op.get(op["op"])
         return {**inner, **{k: v for k, v in op.items() if k != op["op"]}} if isinstance(inner, dict) else op
-    named = [key for key in op if key in _OPS]
+    named = [key for key in op if key in _FIELDS]
     if len(named) != 1:
         return op
     inner = op[named[0]] if isinstance(op[named[0]], dict) else {}
