@@ -34,6 +34,7 @@ class Scheduler:
         self.nudged: dict[tuple[int, int], int] = {}  # (table turn, seat): times it was asked despite its policy, in someone's big turn
         self.greeted: set[int] = set()  # permanents whose controller has had its chance to see to them on someone else's turn
         self.arrived: dict[int, list[str]] = {}  # per seat, the permanents it is about to be woken to see to
+        self.at_attack: set[tuple[int, int]] = set()  # (table turn, seat): asked about that turn's attack with something on the stack
 
     def big_turn(self, seat: int) -> bool:
         """Whether to ask a seat whose standing policy says not to: another player has cast three or more spells this turn,
@@ -167,10 +168,17 @@ class Scheduler:
                     self.decisions.clear()
                     self.decisions.update(stack=signature, respond=set())
                 waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
+                # An attack is a moment a seat is asked at, and a trigger that goes on the stack as attackers are declared must
+                # not take the moment away: a seat is asked about the attack with the first thing on the stack in that step,
+                # whatever its policy says of triggers. One pilot planned to kill a creature "in response to the attack trigger",
+                # was passed for while it was on the stack, and was asked when it had resolved and brought another creature.
+                attack = {s: told for s in waiting if (game.turn.number, s) not in self.at_attack and (told := _window(self.sitting.table, s))} \
+                    if game.turn.step == "declare_attackers" else {}
                 asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
-                         and (wants_asking(self.sitting.table, s) or self.big_turn(s))]
+                         and (wants_asking(self.sitting.table, s) or s in attack or self.big_turn(s))]
+                self.at_attack |= {(game.turn.number, s) for s in asked if s in attack}
                 if asked:
-                    self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked).items() if responds}
+                    self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked, attack).items() if responds}
                 if seat not in self.decisions["respond"]:
                     self.sitting.table.act(seat, "pass_priority")
                     self.sitting.seen[seat] = len(self.sitting.table.events)

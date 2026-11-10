@@ -128,6 +128,22 @@ def attack(at: dict, victim: int) -> dict:
     return {"attacks": [{"attacker": at["Llanowar Elves"], "target": {"seat": victim}}]}
 
 
+def test_a_seat_is_asked_about_an_attack_while_a_trigger_of_the_attack_is_still_on_the_stack(database, tmp_path):  # noqa: F811
+    """One pilot at 4 life planned to kill a creature "in response to the attack trigger". The trigger targeted nothing of
+    its own, so the table passed for it while the trigger was on the stack, and asked it about the attack only when the
+    trigger had resolved and put another creature into play: the removal came one window late, and it lost."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, victim = pod.sitting.table, (me + 1) % 3
+    others = Scripted(answers={"respond": {"respond": True, "ask_again": True, "why": "before that trigger resolves"}})
+    runner = Scripted(lambda tool, _: [tool("declare_attackers", **attack(at, victim)), tool("add_trigger", text="Whenever this creature attacks, draw a card.")])
+    play(pod, me, runner, others)
+    asked = pod.sitting.report["triage"]
+    assert len(asked) == 2 and {r["seat"] for r in asked} == {victim, (me + 2) % 3} and all(r["stack"] == 1 and r["respond"] for r in asked)
+    assert all("Attackers have been declared: Llanowar Elves at " in prompt and "is on top of the stack and you have priority" in prompt for prompt in others.prompts)
+    assert [item.kind for item in table.game.stack] == ["triggered"] and table.expected() == [(victim, "priority")] and "Stop calling tools" in runner.results[-1]["wake"]
+    assert pod.scheduler.at_attack == {(table.game.turn.number, victim), (table.game.turn.number, (me + 2) % 3)}       # once for this attack, not for each trigger of it
+
+
 def interrupted(tool, at: dict, me: int, victim: int) -> list[dict]:
     """An attack, and then something that happens before blocks: the table's sums are no longer dealt unasked."""
     return [tool("declare_attackers", **attack(at, victim)),

@@ -73,11 +73,12 @@ class Questions:
         return [a["name"] for a in self.sitting.table.affordable(seat)
                 if "Instant" in (lookup(a["name"]) or {}).get("types", []) or "Flash" in (lookup(a["name"]) or {}).get("keywords", [])]
 
-    def triage(self, seats: list[int]) -> dict[int, bool]:
+    def triage(self, seats: list[int], moment: dict[int, str] | None = None) -> dict[int, bool]:
         """Ask several seats at once, each with one question and no tools, whether they want to
         respond to what is on the stack. Most answers are no, and a no costs seconds, not a wake.
         One answer can cover the whole stack, and the rest of the turn, so that a chain of
-        triggers is one question and not one per trigger."""
+        triggers is one question and not one per trigger. `moment` says, for the seats it names, what else
+        this moment is (attackers have just been declared), which the question then begins with."""
         game = self.sitting.table.game
         top = game.stack[-1]
         # A seat that holds an answer it could cast is asked to think it through, not at the triage runner's low effort.
@@ -100,7 +101,8 @@ class Questions:
             items = [f"  {n}. {self.sitting.names[item.controller]}'s {item.source_name}" + (f": {item.text}" if item.text else "")
                      + ("" if item.id in self.waived[seat] else "  (new since you were last asked)")
                      for n, item in enumerate(reversed(game.stack), 1)]
-            return (f"{self.sitting.names[top.controller]}'s {top.source_name} is on top of the stack and you have priority. The stack, top first:\n"
+            return ((moment or {}).get(seat, "") + " " if (moment or {}).get(seat) else "") + (
+                    f"{self.sitting.names[top.controller]}'s {top.source_name} is on top of the stack and you have priority. The stack, top first:\n"
                     + "\n".join(items) + "\nDo you want to respond now, before the top item resolves, by casting a spell or "
                     "activating an ability? Answer respond=false to pass; answer respond=true only if you would actually act "
                     "now, and you will then be woken to do it. If you pass, `ask_again` says what happens as this stack "
