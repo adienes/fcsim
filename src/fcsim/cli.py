@@ -91,15 +91,15 @@ def _rules_parser(commands) -> None:
     actions.add_parser("info", help="Verify files and show provenance and entry counts")
     get = actions.add_parser("get", help="Get an exact numbered rule with context")
     get.add_argument("number")
-    for name in ("lookup", "search"):
-        action = actions.add_parser(name)
+    for name, what in (("lookup", "Whatever the query is: a rule by its number, a glossary term, or else a search"), ("search", "Search the rules' text")):
+        action = actions.add_parser(name, help=what)
         action.add_argument("query")
-        action.add_argument("--limit", type=int, default=10)
+        action.add_argument("--limit", type=int, default=10, help="The most rules to return (default 10)")
     section = actions.add_parser("section", help="Browse a numbered section, with pagination")
     section.add_argument("number")
-    section.add_argument("--offset", type=int, default=0)
-    section.add_argument("--limit", type=int, default=20)
-    glossary = actions.add_parser("glossary")
+    section.add_argument("--offset", type=int, default=0, help="The first rule of the section to return (default 0)")
+    section.add_argument("--limit", type=int, default=20, help="How many (default 20)")
+    glossary = actions.add_parser("glossary", help="Get a glossary entry by its exact term")
     glossary.add_argument("term")
     export = actions.add_parser("export", help="Copy this pin into a new game/reference directory")
     export.add_argument("destination")
@@ -109,7 +109,8 @@ def _cards_parser(commands) -> None:
     """The local card data and research over it."""
     cards = commands.add_parser("cards", help="Manage the local copy of Scryfall's card data")
     card_actions = cards.add_subparsers(dest="action", required=True)
-    card_actions.add_parser("update", help="Download current card data and rebuild the index")
+    card_actions.add_parser("update", help="Download Scryfall's current card data and rulings and rebuild the index (the one command here that needs the network, "
+                            "with the EDHREC lists of `deck random`, `deck average` and `pod --random-opponents`)")
     card_actions.add_parser("info", help="Show where the card data came from and how old it is")
     searched = card_actions.add_parser("search", help="Card research in Scryfall's search syntax, over the local card data",
                                        description="Example: fcsim cards search 'o:\"from exile\" id<=rwb mv<=3 -t:creature'. Understood: words and "
@@ -118,25 +119,25 @@ def _cards_parser(commands) -> None:
                                        "-term to negate; or; order:edhrec|usd|mv|name, direction:desc; include:illegal. --deck leaves out what a list "
                                        "already runs and keeps to its colour identity.")
     searched.add_argument("query")
-    searched.add_argument("--limit", type=int, default=20)
+    searched.add_argument("--limit", type=int, default=20, help="The most cards to show (default 20)")
     searched.add_argument("--deck", help="A decklist or deck project: stay within its colour identity and leave out cards it already runs")
     searched.add_argument("--names", action="store_true", help="Names only, one a line")
-    searched.add_argument("--json", action="store_true")
-    show = card_actions.add_parser("show", help="Look up one card by name")
+    searched.add_argument("--json", action="store_true", help="The result as JSON, text included")
+    show = card_actions.add_parser("show", help="Look up one card by its exact name, as JSON")
     show.add_argument("name")
 
 
 def _deck_parser(commands) -> None:
     """Decklists and deck projects."""
-    deck = commands.add_parser("deck", help="Work with decklists")
+    deck = commands.add_parser("deck", help="Work with decklists and deck projects")
     deck_actions = deck.add_subparsers(dest="action", required=True)
-    check = deck_actions.add_parser("check", help="Legality, composition and shuffle statistics for a decklist")
+    check = deck_actions.add_parser("check", help="Legality, composition and shuffle statistics for a decklist; exits 1 if it is not a legal Commander deck")
     check.add_argument("path")
     check.add_argument("--commander", action="append", default=[], metavar="NAME",
                        help="Name a commander the file does not mark; repeat for partners")
     check.add_argument("--trials", type=int, default=5000, help="Shuffle simulation trials (0 to skip)")
-    check.add_argument("--turns", type=int, default=10)
-    check.add_argument("--seed", type=int)
+    check.add_argument("--turns", type=int, default=10, help="How many turns each simulated game draws (default 10)")
+    check.add_argument("--seed", type=int, help="Seed for the shuffles, to get the same numbers again")
     check.add_argument("--json", action="store_true", help="Print the full result as JSON")
     check.add_argument("--verbose", action="store_true", help="List the cards in each role and the policy")
     applied = deck_actions.add_parser("apply", help="Make the ticked swaps of a review; writes a new list, never the old one unless told to")
@@ -147,9 +148,9 @@ def _deck_parser(commands) -> None:
     where_to.add_argument("--in-place", action="store_true", help="Overwrite the list")
     applied.add_argument("--all", action="store_true", help="Make every proposed swap, ticked or not")
     begun = deck_actions.add_parser("init", help="Make a deck project from a list: the deck's identity, its primer and its lessons, kept across list revisions")
-    begun.add_argument("path")
+    begun.add_argument("path", help="The list; it is copied, and stays where it is")
     begun.add_argument("--name", help="The project's name (default: the commander's)")
-    begun.add_argument("--root", default="decks")
+    begun.add_argument("--root", default="decks", help="Where deck projects live (default: decks)")
     revised = deck_actions.add_parser("revise", help="Replace a deck project's list with a new one, as one recorded step: the list is checked, CHANGELOG.md "
                                       "gets the cards in and out, and the lessons and primer sentences that speak of cards now gone are reported; no model call")
     revised.add_argument("project", help="A deck project directory")
@@ -162,12 +163,12 @@ def _deck_parser(commands) -> None:
     taught.add_argument("project", help="A deck project directory, or `all` for every deck project that played in these games: each learns "
                                         "from its own games, three model calls a project")
     taught.add_argument("game_dirs", nargs="+")
-    taught.add_argument("--root", default="decks", help="With `all`: where the projects are")
-    taught.add_argument("--max-calls", type=int, default=6, help="For each project")
+    taught.add_argument("--root", default="decks", help="With `all`: where the projects are (default: decks)")
+    taught.add_argument("--max-calls", type=int, default=6, help="Hard limit on model calls, for each project (default 6)")
     _model_options(taught, audited=False, cost_default=5.0)
     sampled = deck_actions.add_parser("random", help="Write EDHREC average decks for commanders drawn at random from its hundred most built")
-    sampled.add_argument("--count", type=int, default=3)
-    sampled.add_argument("--seed", type=int)
+    sampled.add_argument("--count", type=int, default=3, help="How many commanders (default 3)")
+    sampled.add_argument("--seed", type=int, help="Seed for the draw")
     sampled.add_argument("--exclude", action="append", default=[], metavar="COMMANDER", help="Never pick this one; repeat as needed")
     sampled.add_argument("--window", choices=["week", "month", "year"], default="year", help="Popular over the past week, month or two years")
     sampled.add_argument("--out", default="decks", help="Directory to write the lists into")
@@ -185,10 +186,10 @@ def _audit_parser(commands) -> None:
     shown.add_argument("scenario")
     suite = audit_actions.add_parser("suite", help="Run scenarios through the auditor using a local model CLI login")
     suite.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
-    suite.add_argument("--tier", choices=["ordinary", "weird", "hard"])
+    suite.add_argument("--tier", choices=sorted({s["tier"] for s in load_scenarios()}), help="Run just this tier: a file of the suite")
     _model_options(suite, audited=False, cost_default=10.0)
-    suite.add_argument("--max-calls", type=int, default=40, help="Hard limit on model calls for this run")
-    suite.add_argument("--json", action="store_true")
+    suite.add_argument("--max-calls", type=int, default=40, help="Hard limit on model calls for this run (default 40: fewer than the suite has scenarios)")
+    suite.add_argument("--json", action="store_true", help="Print the full report as JSON")
     suite.add_argument("--out", help="Also write the full report, verdicts included, to this JSON file")
 
 
@@ -215,23 +216,24 @@ def _pilot_suite_parser(commands) -> None:
     _model_options(run, audited=False, cost_default=20.0)
     run.add_argument("--max-calls", type=int, default=150, metavar="N", help="Hard limit on model calls for this run (default 150; a scenario is one to four)")
     run.add_argument("--keep", metavar="DIR", help="Keep each scenario's game directory (journal, transcript) under DIR")
-    run.add_argument("--json", action="store_true")
+    run.add_argument("--json", action="store_true", help="Print the full report as JSON")
     run.add_argument("--out", help="Also write the full report, with what each run did, to this JSON file")
 
 
 def _play_parsers(commands) -> None:
     """The commands that play a game: goldfish and pod."""
     fish = commands.add_parser("goldfish", help="An agent pilots a deck alone, audited")
-    fish.add_argument("deck")
+    fish.add_argument("deck", help="A decklist or a deck project")
     fish.add_argument("--turns", type=int, default=5,
                       help="Pilot turns to play. Past five or so a real game would have had interaction.")
-    fish.add_argument("--seed", type=int)
+    fish.add_argument("--seed", type=int, help="Seed for the shuffle (default: drawn at random and recorded)")
     _model_options(fish, audited=True, cost_default=15.0)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
 
     pod = commands.add_parser("pod", help="A multiplayer game: one agent per deck, audited")
-    pod.add_argument("decks", nargs="*", help="Two to four decklists, in turn order after a random start")
+    pod.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (with --random-opponents, fewer). Who sits where and who goes first are "
+                     "drawn from the seed")
     pod.add_argument("--resume", metavar="GAME_DIR", help="Play --cycles more rounds of an existing game instead of starting one")
     pod.add_argument("--wait-for-limit", action="store_true", help="If the subscription's session limit stops the game, wait for it to "
                      "reset and take the game up again, as often as it takes. Off by default: a game that carries on by itself "
@@ -243,8 +245,8 @@ def _play_parsers(commands) -> None:
                      help="Audit each whole turn (default), or every time the pen moves after an action (stricter, much slower)")
     pod.add_argument("--triage-model", help="Model for respond-or-pass questions (default: the players' model)")
     pod.add_argument("--triage-effort", default="low", help="Reasoning effort for respond-or-pass questions (default: low)")
-    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped")
-    pod.add_argument("--seed", type=int)
+    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped (default 3)")
+    pod.add_argument("--seed", type=int, help="Seed for the seating, the first player and every shuffle (default: drawn at random and recorded)")
     pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
                      help="Add N opponents drawn at random from EDHREC's most-built commanders (their average lists); with --games, "
                           "each game draws its own")
@@ -256,14 +258,14 @@ def _play_parsers(commands) -> None:
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     _model_options(pod, audited=True, cost_default=40.0)
     pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
-    pod.add_argument("--out", default="games")
+    pod.add_argument("--out", default="games", help="Directory to create the game directory in (default: games)")
 
 
 def _after_parsers(commands) -> None:
     """What is made of a game once it is played, or while it is: summarize, review, report, rubric, pilot, status."""
     story = commands.add_parser("summarize", help="Write narrative.md, the story of a game, from its directory (uses the model)")
     story.add_argument("game_dir")
-    story.add_argument("--style", choices=sorted(STYLES), default="story")
+    story.add_argument("--style", choices=sorted(STYLES), default="story", help="How it is told (default: story)")
     story.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     _model_options(story, audited=False, cost_default=5.0)
 
@@ -281,22 +283,22 @@ def _after_parsers(commands) -> None:
     several.add_argument("game_dirs", nargs="+")
     several.add_argument("--against", nargs="+", metavar="GAME_DIR", help="A second set of games (those before a change, say): the two sets' piloting "
                          "is put side by side as counts, each with what it is out of")
-    several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name)")
-    several.add_argument("--json", action="store_true")
+    several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name); not with --against")
+    several.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
     scored = commands.add_parser("rubric", help="Score a game against the table-quality rubric, from its log; no model call")
     scored.add_argument("game_dir")
-    scored.add_argument("--json", action="store_true")
+    scored.add_argument("--json", action="store_true", help="Print the full result, every turn included, as JSON")
 
-    piloted = commands.add_parser("pilot", help="How each seat of a game was piloted, from its journal: the hand it kept, mana left unused "
-                                  "beside castable cards, attackers held back; no model call")
+    piloted = commands.add_parser("pilot", help="How each seat of one game was piloted, turn by turn, from its journal: the hand it kept, land drops, mana "
+                                  "left unused beside castable cards, attackers held back; no model call (the scenario suite is `fcsim pilot-suite`)")
     piloted.add_argument("game_dir")
     piloted.add_argument("--seat", help="Only the seat whose name contains this")
-    piloted.add_argument("--json", action="store_true")
+    piloted.add_argument("--json", action="store_true", help="Print the record, a row for each turn, as JSON")
 
     where = commands.add_parser("status", help="Where a game stands and where its time went; works while it is being played")
     where.add_argument("game_dir")
-    where.add_argument("--json", action="store_true")
+    where.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
 
 def _parser() -> argparse.ArgumentParser:
