@@ -8,7 +8,7 @@ over. Nothing of what the seat is shown is made here: it is the driver's own, so
 measurement of what a pilot meets in a game.
 
 Nobody audits a decision. Where a game would stop for an audit the table goes on, and a player the rules say has lost
-leaves at once.
+leaves there: at once when the loss is seen between two sessions, and no later than the end of the turn.
 """
 
 from __future__ import annotations
@@ -71,13 +71,18 @@ def play_decision(table: Table, seat: int, names: list[str], decks: list, runner
     def turn_played() -> bool:
         """The loop a game makes round the driver's pieces, cut to one turn. Returns whether the turn ran to its end."""
         for _ in range(200):
+            if table.game.turn.number != turn or table.game.control.kind == "over":
+                return True
             if stop() or woken() >= max_wakes:
                 return False
             why = pod.scheduler.settle()
-            if table.game.turn.number != turn or why == "over" or (why == "audit" and table.game.control.detail["resume"]["do"] == "next_turn"):
+            if why == "over":
                 return True
             if why == "audit":
-                pod.audits.release()  # nothing is audited here; a player who has lost is removed by the table as it goes on
+                # Nothing is audited here, so every checkpoint is released as a game releases it once its audit is done,
+                # the one between turns too: that is where the table removes a player who has lost. A pilot that dealt the
+                # last damage and passed to the end of its turn in the same session left its opponent in the game at 0 life.
+                pod.audits.release()
             elif why != "wake":
                 return False
             else:

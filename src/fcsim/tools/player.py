@@ -19,9 +19,9 @@ _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\"
 # The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
-State-based actions are yours to carry out, except what the table does itself: it removes a player who has lost, puts a commander into the command zone, and destroys a creature with lethal \
-damage or no toughness left when it knows the creature's numbers and nothing in play speaks of prevention, regeneration or \
-indestructibility: look before you move a creature that may already have gone."""
+State-based actions are yours to carry out, except what the table does itself (it removes a player who has lost, sends a commander \
+home, and destroys a creature with lethal damage when it knows the creature's numbers): look before you move a creature that may \
+already have gone."""
 
 
 def _tool(name: str, description: str, properties: dict | None = None, required: tuple[str, ...] = ()) -> dict:
@@ -38,15 +38,16 @@ _THEN_UNTIL = {**_STEP, "description": "Pass priority straight after and keep pa
 _POLICIES = ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]
 PLAYER_TOOLS = [
     _tool("get_view", "Everything you may see, as data: the turn, `pen` (whom the table waits for), each player's life and zones, the "
-          "battlefield, the stack, your hand, triggers and questions waiting for you, continuing effects, warnings. Your briefing and each "
-          "result already tell you this: call it only for what they do not show."),
+          "battlefield, the stack, your hand, triggers and questions waiting for you, continuing effects, warnings. Your briefing and "
+          "results already tell you this: call it only for what they do not show."),
     _tool("get_log", "What has happened, as the table saw it, with what was private to you.",
           {"since": {"type": "integer", "description": "First event number wanted; use the last `next`."}}),
     _tool("lookup_card", "Oracle text, type, cost and official rulings for a card by name.", {"name": {"type": "string"}}, ("name",)),
     _tool("lookup_rule", "The Comprehensive Rules by rule number (\"117.3c\"), glossary term or search phrase.", {"query": {"type": "string"}}, ("query",)),
     _tool("pass_priority", "Pass priority. When every player passes in succession the top of the stack resolves, or with an empty stack "
-          "the game moves to the next step. `until` keeps passing for you up to that later step of this turn, stopping if anything goes "
-          "on the stack (through combat it attacks with nothing); \"cleanup\" ends your turn.",
+          "the game moves to the next step. `until` keeps passing for you up to that later step of this turn (through combat it attacks "
+          "with nothing; \"cleanup\" ends your turn): what is on the stack resolves on the way, and you are stopped only by something "
+          "new that is yours to decide.",
           {"until": _STEP,
            "notes": {"type": "string", "description": "Replace your notes first, as write_notes does."},
            "policy": {"type": "string", "enum": _POLICIES,
@@ -104,7 +105,8 @@ PLAYER_TOOLS = [
     _tool("declare_blockers", "Declare blockers; an empty list blocks nothing. A tapped blocker, and one without flying or reach against "
           "a flier, are refused unless `because` names the effect that allows it.",
           {"because": {"type": "string"}, "blocks": {"type": "array", "items": {"type": "object"}, "description": "Each is {\"blocker\": handle, \"attacker\": handle}."}}),
-    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage. The table shows what it worked out from each "
+    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage. With priority after your attack is "
+          "declared, it first passes for you to reach it. The table shows what it worked out from each "
           "creature's power, toughness and keywords, and `as_proposed` true deals exactly that: it moves the creatures that die, gains "
           "lifelink life and handles a first-strike step. Give `assignments` yourself only when a card changes how this combat's damage "
           "works (prevention, protection, another division among blockers). The table updates life, marked damage and commander damage "
@@ -113,14 +115,15 @@ PLAYER_TOOLS = [
                            "description": "Each is {\"source\": handle, \"target\": {\"seat\": n} or {\"object\": handle}, \"amount\": n}."},
            "then": _BATCH, "another_step": {"type": "boolean", "description": "After a first-strike step you dealt by hand."},
            "pass": _THEN_PASS, "until": _THEN_UNTIL}),
-    _tool("answer", "Answer a question another player's effect asks you (from QUESTIONS FOR YOU).",
-          {"request": {"type": "string"}, "answer": {}}, ("request", "answer")),
-    _tool("say", "Say something to the table; everyone sees it. Deals are not binding. Players you name in `to` answer at once, in "
-          "`replies`; a few times a turn at most.",
+    _tool("answer", "Answer a question another player's effect asks you (QUESTIONS FOR YOU). `mutations`: your own part of your "
+          "choice, made as you answer where your briefing says so.",
+          {"request": {"type": "string"}, "answer": {}, "mutations": _BATCH}, ("request", "answer")),
+    _tool("say", "Say something to the table; everyone sees it. Players you name in `to` answer at once, in `replies`; a few times a "
+          "turn at most.",
           {"text": {"type": "string"}, "to": {"type": "array", "items": {"type": "integer"}, "description": "Seats addressed."}}, ("text",)),
-    _tool("contest", "Only when you have been woken to correct the table and are sure the auditor is wrong: say why, quoting the card "
-          "or the rule. A judge rules, and the ruling is final: if it goes against you, you make the correction. Do not correct and "
-          "contest both. After three lost contests or disputes you may raise no more.", {"reason": {"type": "string"}}, ("reason",)),
+    _tool("contest", "Only when woken to correct the table and sure the auditor is wrong: say why, quoting the card or the rule. A judge "
+          "rules, and the ruling is final. Do not correct and contest both. After three lost contests or disputes you may raise no "
+          "more.", {"reason": {"type": "string"}}, ("reason",)),
     _tool("dispute", "Say that another player broke the rules or carried an effect out wrongly: what and why, with the event number "
           "if you have it. The auditor answers at its next audit, in public; if it agrees, the player puts it right. For rules "
           "errors, not for strategy.", {"claim": {"type": "string"}, "event": {"type": "integer"}}, ("claim",)),
@@ -209,6 +212,8 @@ class SeatTools:
                                                             {"policy": policy, **({"hold_for_end_step": hold} if hold is not None else {})})):
                 return done
             return self._enriched(call("", name, arguments), before)
+        if name == "answer":
+            return self._enriched(own_part_and_answer(call, self.table, self.seat, arguments), before)
         if name == "resolve" and arguments.get("finish") and not arguments.get("mutations"):
             # Nothing left to do but finish: said as a resolve with no mutations, which the table refuses as an empty batch.
             name, arguments = "finish_resolution", {k: v for k, v in arguments.items() if k in ("card_to", "enters", "pass")}
@@ -235,7 +240,12 @@ class SeatTools:
             result = {**result, "script_ignored": f"The trigger is on the stack without your script: {ignored}. Resolve it by hand when it resolves."}
         for suffix, tool, args, asked in steps if "error" not in result else []:
             pen = result.get("pen") or {}
-            if not asked and (pen.get("kind") != "priority" or self.seat not in (pen.get("seats") or [])):
+            if self.seat not in (pen.get("seats") or []):
+                # The pen has left this seat already: the table is passing for it up to a step it named before, or its part
+                # is over. A pass asked for here has nothing left to do, and is no refusal: `combat_damage` with `until`
+                # after a pass with the same `until` was told "made only in part", and the plan it was a step of stopped.
+                break
+            if not asked and pen.get("kind") != "priority":
                 break  # passed by default only where a pass is what comes next: not inside a resolution, nor with triggers waiting
             then = call(suffix, tool, args)
             if "error" in then:
@@ -275,6 +285,37 @@ class SeatTools:
             item = game.resolution["item"]
             result = {**result, "resolving": {"source": item.source_name, **({"text": item.text} if item.text else {})}}
         return result
+
+
+def acts_while_asked(table: Table, seat: int) -> bool:
+    """Whether the table takes an `act` from a seat while it waits for that seat's answer to a question, so that the seat
+    can carry out its own part of another player's effect. Asked the only way a caller can ask: with a call that says
+    nothing, which the table refuses either for the pen or for what is missing. Nothing is changed or journalled."""
+    return (table.act(seat, "act", {}).get("error") or {}).get("code") != "not_your_pen"
+
+
+def own_part_and_answer(call, table: Table, seat: int, arguments: dict) -> dict:
+    """An answer to another player's question, and with it what the answer has this seat do with what is its own (a
+    permanent sacrificed, a card discarded, life paid): `call(suffix, tool, args)` makes each as that seat's own explicit
+    call, the changes first, then the answer. In one game nine choices were answered in words; the player who had asked
+    was left to carry them out and could not name a card in another player's hand, so a discard was never made.
+    Changes the table refuses are told as they are and nothing is answered; where the table takes no change from a seat
+    it is asking, the answer is made without them and says so."""
+    mine = arguments.get("mutations")
+    made: dict = {}
+    if mine and not acts_while_asked(table, seat):
+        made = {"mutations_not_made": "The table takes no change from you while it waits for your answer: say in your answer exactly what you chose, "
+                                      "and the player who asked carries it out."}
+    elif mine:
+        asked = next((q for q in table.view(seat)["questions"] if q["handle"] == arguments.get("request")), None)
+        whose = f"{table.game.seats[asked['from']].name}'s question" if asked else "a question"
+        made = call(":own", "act", {"mutations": mine, "because": f"My part of the answer to {whose}: {arguments.get('answer')}"[:400]})
+        if "error" in made:
+            return made
+    result = call("", "answer", {key: value for key, value in arguments.items() if key != "mutations"})
+    if "error" in result:
+        return {**result, **({"refused": "Your changes were made, and the answer was not: answer again without `mutations`."} if "ok" in made else {})}
+    return {**made, **result, **({key: [*made.get(key, []), *result.get(key, [])] for key in _LISTS if key in made or key in result})}
 
 
 # The tools that can end with a pass of priority: by default, for what is put on the stack to resolve; or when asked.

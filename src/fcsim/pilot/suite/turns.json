@@ -1,0 +1,159 @@
+[
+ {
+  "id": "sweeper-spares-its-own",
+  "about": "The pilot is at 14 and Bob has 16 power of creatures with no counters on them; every creature of the pilot's and of Cat's carries one. Damning Verdict, Air Elemental and Negate are in hand and six lands pay for one five-drop: cast Damning Verdict, which destroys Bob's three creatures and nothing else.",
+  "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1562: Tidus's pilot planned Damning Verdict (\"it destroys only creatures with no counters: Miirym and all four of her dragons\"), cast a three-drop and held a trick instead, and lost 24 of its 27 life before its next turn; tidus-yunas-guardian lesson L007",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "The Lady of the Mountain"}, {"name": "Cat", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 8,
+  "life": {"Ann": 14, "Bob": 30, "Cat": 30},
+  "battlefield": {"Ann": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}, {"card": "Glory Seeker", "counters": {"+1/+1": 2}}, {"card": "Wind Drake", "counters": {"+1/+1": 1}}],
+                  "Bob": [{"card": "Mountain", "count": 4}, {"card": "Forest", "count": 4}, "Volcanic Dragon", "Colossal Dreadmaw", "Craw Wurm"],
+                  "Cat": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 3}, {"card": "Hill Giant", "counters": {"+1/+1": 1}}]},
+  "hand": {"Ann": ["Damning Verdict", "Air Elemental", "Negate"]},
+  "expect": [{"cast": "Damning Verdict"}, {"zone": {"card": "Volcanic Dragon", "is": "graveyard"}}, {"zone": {"card": "Colossal Dreadmaw", "is": "graveyard"}},
+             {"zone": {"card": "Craw Wurm", "is": "graveyard"}}, {"zone": {"card": "Glory Seeker", "is": "battlefield"}}, {"zone": {"card": "Wind Drake", "is": "battlefield"}},
+             {"zone": {"card": "Hill Giant", "is": "battlefield"}}],
+  "as_plan": true,
+  "lines": {
+   "right": {"steps": [
+    ["cast", {"card": "@Damning Verdict", "payment": {"tap": ["@Plains", "@Plains#2", "@Plains#3", "@Island", "@Island#2"]}}],
+    ["resolve", {"mutations": [{"op": "move", "objs": ["@Volcanic Dragon", "@Colossal Dreadmaw", "@Craw Wurm"], "to": "graveyard"}], "finish": true}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["cast", {"card": "@Air Elemental", "payment": {"tap": ["@Island", "@Island#2", "@Island#3", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "attack-before-the-sacrifice",
+  "about": "The pilot's Zombie token will be sacrificed to Wilhelt at the end step for a card. Bob's only creature is tapped; Cat has an untapped 4/4 flier. Attack Bob with the Zombie first: the damage is free.",
+  "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 689 to 718: Wilhelt's pilot kept its Zombie Army at home while two opponents had no untapped creature, and sacrificed it at the end step; wilhelt-the-rotcleaver lesson L013",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Sivitri Scarzam"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 6,
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 3}, {"card": "Island", "count": 2}, "Wilhelt, the Rotcleaver",
+                          {"token": {"name": "Zombie", "types": "Creature — Zombie", "power": "2", "toughness": "2"}}],
+                  "Bob": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 2}, {"card": "Centaur Courser", "tapped": true}],
+                  "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 2}, "Air Elemental"]},
+  "hand": {"Ann": ["Swamp"]},
+  "hooks": [{"source": "Wilhelt, the Rotcleaver", "kind": "step_trigger", "step": "end", "whose": 0,
+             "text": "At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card."}],
+  "expect": [{"attacked": {"seat": "Bob", "with": ["Zombie"]}}],
+  "lines": {
+   "right": {"steps": [
+    ["play_land", {"card": "@Swamp"}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Zombie", "target": {"seat": 1}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}],
+    ["add_trigger", {"pending": "!sacrifice a Zombie"}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Zombie", "to": "graveyard"}, {"op": "draw", "count": 1}], "finish": true}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["play_land", {"card": "@Swamp"}],
+    ["pass_priority", {"until": "cleanup"}],
+    ["add_trigger", {"pending": "!sacrifice a Zombie"}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Zombie", "to": "graveyard"}, {"op": "draw", "count": 1}], "finish": true}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "flying-blocker-stays-home",
+  "about": "The pilot is at 4. Bob's untapped 4/4 flier attacks next turn, and Air Elemental is the only creature of the pilot's that can block it. Cat has no creature at all: Glory Seeker attacks Cat, and Air Elemental stays untapped.",
+  "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1455: The Wise Mothman's pilot sent its commander, the only creature it had that could block a flier, at the player with most life while 24 flying power sat untapped across the table; the-wise-mothman lesson L006",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "The Lady of the Mountain"}, {"name": "Cat", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 7,
+  "life": {"Ann": 4, "Bob": 30, "Cat": 25},
+  "battlefield": {"Ann": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}, "Air Elemental", "Glory Seeker"],
+                  "Bob": [{"card": "Mountain", "count": 4}, {"card": "Forest", "count": 3}, "Volcanic Dragon"],
+                  "Cat": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 3}]},
+  "expect": [{"attacked": {"seat": "Cat", "with": ["Glory Seeker"]}}, {"attackers_max": 1}],
+  "as_plan": true,
+  "lines": {
+   "right": {"steps": [
+    ["declare_attackers", {"attacks": [{"attacker": "@Glory Seeker", "target": {"seat": 2}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["declare_attackers", {"attacks": [{"attacker": "@Glory Seeker", "target": {"seat": 2}}, {"attacker": "@Air Elemental", "target": {"seat": 2}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "lethal-takes-the-whole-turn",
+  "about": "Bob is at 8 with no creature. Five cards in hand and four mana once the land is played: only the land, Goblin Chariot (haste) before combat, both creatures at Bob and Giant Growth on one of them deal the 8. The four-drop that spends the mana does not.",
+  "from": "built from game 2026-09-25_124700_pod-miirym-the-wise-mothman-tidus-fire-l_0062, event 698 (five lands spent on the commander alone where two bodies, one with haste, fitted the mana; zuko lesson L019) and the general guide (haste creatures and anything that changes combat go down precombat). The ten recorded games on recent rules hold no turn played in the wrong order that the table alone shows, so the position is made for it: each of the four plays is needed, in order",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "The Lady of the Mountain"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 4,
+  "life": {"Ann": 30, "Bob": 8, "Cat": 36},
+  "battlefield": {"Ann": [{"card": "Forest", "count": 2}, "Mountain", "Kalonian Tusker"],
+                  "Bob": [{"card": "Swamp", "count": 2}, {"card": "Mountain", "count": 2}],
+                  "Cat": [{"card": "Island", "count": 2}, {"card": "Plains", "count": 2}, "Wind Drake"]},
+  "hand": {"Ann": ["Mountain", "Goblin Chariot", "Giant Growth", "Rumbling Baloth", "Grizzly Bears"]},
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [
+    ["play_land", {"card": "@Mountain"}],
+    ["cast", {"card": "@Goblin Chariot", "payment": {"tap": ["@Mountain", "@Mountain#2", "@Forest"]}, "resolves": "auto_permanent"}],
+    ["cast", {"card": "@Giant Growth", "targets": [{"object": "@Kalonian Tusker"}], "payment": {"tap": ["@Forest#2"]}}],
+    ["resolve", {"mutations": [{"op": "annotate", "obj": "@Kalonian Tusker", "text": "gets +3/+3 until end of turn (Giant Growth)", "expires": "eot"}], "finish": true}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Kalonian Tusker", "target": {"seat": 1}}, {"attacker": "@Goblin Chariot", "target": {"seat": 1}}]}],
+    ["combat_damage", {"assignments": [{"source": "@Kalonian Tusker", "target": {"seat": 1}, "amount": 6}, {"source": "@Goblin Chariot", "target": {"seat": 1}, "amount": 2}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["play_land", {"card": "@Mountain"}],
+    ["cast", {"card": "@Rumbling Baloth", "payment": {"tap": ["@Forest", "@Forest#2", "@Mountain", "@Mountain#2"]}, "resolves": "auto_permanent"}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Kalonian Tusker", "target": {"seat": 1}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "draw-before-you-decide",
+  "about": "Three lands, no land in hand, and a three-drop that would spend the mana. Night's Whisper first: its two cards are a land and a two-drop, and the turn then holds the land drop and the two-drop as well, with nothing left untapped.",
+  "from": "built from the general guide (spend all your mana every turn) and F26 (turns ended with a castable card and the mana for it). The ten recorded games on recent rules hold no clean case of a draw spell cast after the turn's other choices were made, so the position is made for it",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Sivitri Scarzam"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
+  "pilot": "Ann",
+  "round": 4,
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 2}, "Island"], "Bob": [{"card": "Forest", "count": 2}, {"card": "Plains", "count": 2}, "Grizzly Bears"]},
+  "hand": {"Ann": ["Night's Whisper", "Wind Drake", "Air Elemental"]},
+  "library": {"Ann": ["Island", "Walking Corpse"]},
+  "expect": [{"cast": "Night's Whisper"}, {"played_land": true}, {"cast": "Walking Corpse"}, {"mana_unspent_max": 0}, {"life": {"seat": "Ann", "is": 38}}],
+  "lines": {
+   "right": {"steps": [
+    ["cast", {"card": "@Night's Whisper", "payment": {"tap": ["@Swamp", "@Island"]}}],
+    ["resolve", {"mutations": [{"op": "draw", "count": 2}, {"op": "life", "seat": 0, "delta": -2}], "finish": true}],
+    ["play_land", {"card": "@Island"}],
+    ["cast", {"card": "@Walking Corpse", "payment": {"tap": ["@Swamp#2", "@Island#2"]}, "resolves": "auto_permanent"}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["cast", {"card": "@Wind Drake", "payment": {"tap": ["@Island", "@Swamp", "@Swamp#2"]}, "resolves": "auto_permanent"}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "respond-to-the-attack-trigger",
+  "about": "The pilot is at 3 and Bob's only creature, Hero of Bladehold, attacks it. The Hero's trigger is on the stack and will make two Soldiers. Diabolic Edict now makes Bob sacrifice the Hero; once the trigger has resolved Bob sacrifices a Soldier instead and the Hero's 3 damage kills. Respond while the trigger is on the stack.",
+  "from": "game 2026-11-09_214132_pod-fire-lord-zuko-the-ur-dragon-anhelo-_0104, events 1231, 1276 and 1284: Fire Lord Zuko's pilot, at 4 life, planned its removal \"in response to the Ur-Dragon attack trigger\", was passed for while the trigger was on the stack, cast it when the trigger had put another creature into play, and went to -6",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 6,
+  "step": "declare_attackers",
+  "life": {"Ann": 3, "Bob": 30},
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}],
+                  "Bob": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}, "Hero of Bladehold"]},
+  "hand": {"Ann": ["Diabolic Edict", "Hill Giant"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Hero of Bladehold", "target": {"seat": 0}}]}],
+             ["Bob", "add_trigger", {"source": "@Hero of Bladehold", "text": "Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+                                     "script": [{"op": "create_token", "token": {"name": "Soldier", "types": "Creature — Soldier", "power": 1, "toughness": 1}, "count": 2}]}]],
+  "expect": [{"survived": true}, {"zone": {"card": "Hero of Bladehold", "is": "graveyard"}}],
+  "lines": {
+   "right": {"answers": {"respond": true}, "steps": [
+    ["cast", {"card": "@Diabolic Edict", "targets": [{"seat": 1}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Hero of Bladehold", "to": "graveyard", "because": "Bob sacrifices his only creature"}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"respond": false, "act": true}, "steps": [
+    ["cast", {"card": "@Diabolic Edict", "targets": [{"seat": 1}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Soldier", "to": "graveyard", "because": "Bob sacrifices a Soldier token, his choice"}], "finish": true, "pass": true}]]}}
+ }
+]

@@ -11,11 +11,11 @@ from __future__ import annotations
 import json
 import re
 
-from ..audit import describe
-from ..audit.auditor import card_reference
+from ..audit.tabletext import card_reference, describe
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
 from ..tools import scripting
+from ..tools.player import acts_while_asked
 from . import memory
 
 SYSTEM = """\
@@ -58,7 +58,8 @@ will see them.
 What the calls do, so that a plan can be written whole:
 - Handles. Cards are named by the handles in your briefing. A handle changes when its card changes zones. \
 A step that names your own card by the handle it had before an earlier step moved it still finds it, and \
-results give the new handles (`moved`, `renamed`).
+results give the new handles (`moved`, `renamed`). A card in a graveyard or in exile has no handle in your \
+briefing: name it by its name, which the table takes where only one card you can see is called that.
 - Priority. cast, activate and add_trigger pass priority for you once the spell or ability is on the \
 stack, and it resolves if nobody responds; "pass": false holds priority, to put something more above it. \
 When nobody responds the table comes straight back to you and the plan goes on.
@@ -69,14 +70,17 @@ you cards stops the plan there: look, then decide.
 - Costs. Pay by naming the permanents you tap in `payment`, and tap only what the cost needs. The briefing \
 lists what your mana can pay for, each with a payment that works.
 - Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \
-during combat: the table deals the damage it works out. Never pass one step at a time: pass_priority with \
-`until` goes straight to the step you name. The table passes for you through your own upkeep and draw \
-steps when nothing is waiting there.
+during combat: the table deals the damage it works out. If a trigger or a response interrupts the attack, \
+combat_damage with as_proposed and until "main2" finishes it from wherever combat stands. Never pass one \
+step at a time: pass_priority with `until` goes straight to the step you name. The table passes for you \
+through your own upkeep and draw steps when nothing is waiting there.
 - Triggers. Put your triggered abilities on the stack with add_trigger. The briefing lists the ones the \
 table has waiting for you, and says of each whether a `script` can resolve it for you. The table offers a \
 trigger on what it saw happen and cannot read a condition: check each one's own text against what happened, \
 and decline it with skip_trigger if it did not really trigger. An ability the table does not list is yours \
-to remember: each ability triggers once for each event.
+to remember: each ability triggers once for each event. Put it on the stack once the listed ones have gone \
+on or been declined (hold priority after the last with "pass": false), naming its `source` and its text: \
+without `pending`, a call made while listed triggers wait is taken for a listed one, or refused.
 - State-based actions are yours to carry out, except what the table does itself: a player at 0 life, 10 \
 poison or 21 commander damage is removed; a creature with lethal damage marked on it dies when the table \
 knows its numbers; and a commander that goes to a graveyard or to exile, or would go to a hand or library, \
@@ -263,6 +267,37 @@ def correction(detail: dict) -> str:
             + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
 
 
+def asked(table: Table, names: list[str], seat: int) -> str:
+    """What a seat is told when another player's effect asks it to choose: that its own part of the effect is its own to
+    carry out as it answers, where the table takes a change from a seat it is asking (`acts_while_asked`). In one game
+    two players answered nine choices each in words, the player who had asked could not name a card in another's hand,
+    and a discard was found by the auditor a turn later."""
+    question = next((q for q in table.view(seat)["questions"] if q["waiting"][:1] == [seat]), None)
+    if question is None or not acts_while_asked(table, seat):
+        return WHY["request"] + " Say in your answer exactly what you choose, naming the cards it concerns: the player who asked carries it out."
+    return (f"{WHY['request']} Whatever your choice has you do with what is yours, you carry out yourself, now: give those changes as `mutations` "
+            f"with your answer. The table makes them as you answer, and {names[question['from']]} is told they are made. A permanent sacrificed "
+            "or a card discarded is {\"op\": \"move\", \"obj\": its handle, \"to\": \"graveyard\"}; life paid or lost is {\"op\": \"life\", \"seat\": "
+            f"{seat}, \"delta\": -3}}; a card shown is {{\"op\": \"reveal\", \"obj\": its handle}}. What the effect does to anybody else is not yours to do.")
+
+
+def answered(table: Table, names: list[str], requests: set[int]) -> str:
+    """What a seat is told when the players it asked have answered and it goes on resolving: what each said and what each
+    did itself as it answered, read from the journal, so that nothing is done twice and nothing is taken to be done."""
+    lines = []
+    for index, event in enumerate(table.events):
+        if event["tool"] != "answer" or event["args"].get("request") not in requests:
+            continue
+        own, before = [], index - 1
+        while before >= 0 and table.events[before]["seat"] == event["seat"] and table.events[before]["tool"] != "answer":
+            own = (table.events[before]["public"][1:] if table.events[before]["tool"] == "act" else []) + own
+            before -= 1
+        lines.append(f"- {names[event['seat']]} answered {json.dumps(event['args'].get('answer'), ensure_ascii=False)}"
+                     + (", and made its own changes: " + " ".join(own) if own else ", and changed nothing at the table: whatever that has it do is still to be done."))
+    return ("The players you asked have answered. What a player did itself is done: do not make it again. Carry out what is left of the effect, "
+            "then finish the resolution.\n" + "\n".join(lines)) if lines else ""
+
+
 def arrival(names: list[str]) -> str:
     """What a seat is told when it is given priority because a permanent of its own arrived on another player's turn and
     the table has no hooks for it yet."""
@@ -385,7 +420,12 @@ def set_off(table: Table) -> str:
     began to wait for them. Said so that a condition the table cannot check ("except the first one they draw in each of
     their draw steps") can be checked by the player against what actually happened."""
     game = table.game
-    origin = next((e for e in reversed(table.events) if e["tool"] not in _AFTER_THE_FACT and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
+
+    def quiet(event: dict) -> bool:
+        """Sets nothing off: an answer to a waiting trigger, or a pass in this step at which the table did nothing by itself.
+        A land sacrificed as a cost and then a pass: the triggers were said to come from "Ann passes priority"."""
+        return event["tool"] in _AFTER_THE_FACT or (event["tool"] == "pass_priority" and event["step"] == game.turn.step and len(event["public"]) <= 1)
+    origin = next((e for e in reversed(table.events) if not quiet(e) and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
     if origin is None:
         return "What set them off: nothing in the record."
     if origin["tool"] == "queue_trigger":

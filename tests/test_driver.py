@@ -38,7 +38,10 @@ def test_each_piece_of_the_driver_works_on_a_sitting_with_only_the_pieces_it_nam
     assert scheduler.last_round == 1 and not scheduler.played_out()
     # A player who has lost is the table's to remove, when a checkpoint is released: the scheduler calls one and stops for the audit.
     table.game.seats[others[1]].life = 0
-    assert scheduler.settle(me) == "wake" and not table.awaiting_audit           # from inside a wake, the wake ends first
+    assert scheduler.settle(me) == "yours" and not table.awaiting_audit and not scheduler.decided()   # a wake that is open plays on meanwhile
+    table.game.seats[others[0]].life = 0
+    assert scheduler.decided() and scheduler.settle(me) == "wake" and not table.awaiting_audit       # unless the loss decides the game
+    table.game.seats[others[0]].life = 40
     assert scheduler.settle() == "audit" and table.awaiting_audit and audits.keeps_checkpoint()
     table.game.seats[others[1]].life = 40                                        # the audit had it put right: nobody goes
     assert not audits.keeps_checkpoint() and scheduler.settle() == "wake" and table.expected() == [(me, "priority")]

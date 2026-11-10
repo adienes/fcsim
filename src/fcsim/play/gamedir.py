@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
@@ -44,8 +45,16 @@ class GameDirectory:
     table accepted. Snapshots and reports are written to a temporary file and moved into place."""
 
     def __init__(self, root: str | Path, label: str, seed: int):
-        self.path = Path(root) / f"{datetime.now():%Y-%m-%d_%H%M%S}_{slug(label)}_{seed % 10000:04d}"
-        (self.path / "decks").mkdir(parents=True)
+        """A new directory, named by the second it is made in, what is played and the seed. A second game of the same
+        name in the same second (a scripted one takes less) is numbered after the time; the seed stays last."""
+        when, rest = f"{datetime.now():%Y-%m-%d_%H%M%S}", f"{slug(label)}_{seed % 10000:04d}"
+        for number in itertools.count(1):
+            self.path = Path(root) / (f"{when}_{rest}" if number == 1 else f"{when}-{number}_{rest}")
+            try:
+                (self.path / "decks").mkdir(parents=True)
+                break
+            except FileExistsError:
+                continue
 
     @classmethod
     def open(cls, path: str | Path) -> GameDirectory:

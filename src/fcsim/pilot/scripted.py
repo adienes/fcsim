@@ -10,8 +10,9 @@ A written line, as a scenario gives it under `lines`:
      "steps": [["cast", {"card": "@Lightning Bolt", "payment": {"tap": ["@Mountain"]}, "targets": [{"seat": 1}]}], ...]}
 
 Steps are tool calls, made in order through the same MCP server a model's calls go through, whenever the line is woken
-with tools; "@Card Name" is the pilot's handle for that card and "$Card Name" the stack item of that name, read from
-its own view as the call is made. A step may be a `plan`, whose own steps are then all read from the view as it stood
+with tools; "@Card Name" is the pilot's handle for that card, "$Card Name" the stack item of that name, "!words" its
+waiting trigger whose text has those words and "?" the question waiting for it, each read from its own view as the call
+is made. A step may be a `plan`, whose own steps are then all read from the view as it stood
 before the first of them. A step the table refuses ends the line there, and a plan that stops short counts as refused. When the steps run out it stops, and the driver does for it
 what it does for a model that stopped with the table still waiting.
 """
@@ -70,7 +71,16 @@ class ScriptedPilot:
             return {key: self._fill(item) for key, item in value.items()}
         if isinstance(value, list):
             return [self._fill(item) for item in value]
-        return ScriptedRunner(self.table).handle(self.seat, value) if isinstance(value, str) and value[:1] in ("@", "$") else value
+        if not isinstance(value, str) or value[:1] not in ("@", "$", "!", "?"):
+            return value
+        if value[:1] in ("@", "$"):
+            return ScriptedRunner(self.table).handle(self.seat, value)
+        view = self.table.view(self.seat)
+        waiting = [t["handle"] for t in view["waiting_triggers"] if t["seat"] == self.seat and value[1:] in t["text"]] if value[:1] == "!" else \
+            [q["handle"] for q in view["questions"] if q["waiting"][:1] == [self.seat]]
+        if not waiting:
+            raise ValueError(f"The written line names {value!r}, and nothing of that kind is waiting for {self.table.game.seats[self.seat].name}.")
+        return waiting[0]
 
     def ask(self, system: str, prompt: str, *, schema: dict | None = None, tools=None) -> Reply:
         if tools is None:

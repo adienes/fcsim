@@ -13,7 +13,8 @@ from ..agents import Reply
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
 from ..table import Table
-from .auditor import describe, record, reference
+from .auditor import record, reference
+from .tabletext import describe
 
 SYSTEM = """\
 You are the judge for a game of Magic: The Gathering (Commander) played by AI agents. You never \

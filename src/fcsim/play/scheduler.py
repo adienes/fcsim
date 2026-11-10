@@ -34,6 +34,7 @@ class Scheduler:
         self.nudged: dict[tuple[int, int], int] = {}  # (table turn, seat): times it was asked despite its policy, in someone's big turn
         self.greeted: set[int] = set()  # permanents whose controller has had its chance to see to them on someone else's turn
         self.arrived: dict[int, list[str]] = {}  # per seat, the permanents it is about to be woken to see to
+        self.at_attack: set[tuple[int, int]] = set()  # (table turn, seat): asked about that turn's attack with something on the stack
 
     def big_turn(self, seat: int) -> bool:
         """Whether to ask a seat whose standing policy says not to: another player has cast three or more spells this turn,
@@ -54,6 +55,11 @@ class Scheduler:
         return game.turn.active in self.sitting.passive and all(s.turns_taken >= self.last_round for s in game.seats
                                                          if s.index not in self.sitting.passive and s.status == "alive")
 
+    def decided(self) -> bool:
+        """Whether the losses the table has still to apply end the game: at most one player would be left in it."""
+        game = self.sitting.table.game
+        return len(game.alive()) - len(self.sitting.table.pending_losses()) < 2
+
     def settle(self, me: int | None = None) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
@@ -65,12 +71,15 @@ class Scheduler:
             game = table.game
             if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
                 return "over"
-            if table.pending_losses() and game.control.kind not in ("audit", "correction", "dispute"):
+            losing = table.pending_losses()
+            if losing and game.control.kind not in ("audit", "correction", "dispute") and (me is None or self.decided()):
                 # A player has lost (rule 704.5). The table removes them itself, when a checkpoint is released, and gives
                 # them no priority meanwhile. Nothing brings a player back, so the checkpoint is called here and the turn so
                 # far is audited at it, and put right where it must be, before anybody goes. In the second batch Zaxara
                 # went from 9 life to 0 by combat damage the table's own bug dealt twice; the audit a turn later had the
                 # damage undone, and no tool could bring the player back.
+                # A wake that is open plays on meanwhile, as the table tells its players to ("play as if they had gone"),
+                # and the checkpoint is called when it ends; unless the loss decides the game, which then stops here.
                 if me is not None:
                     return "wake"  # this wake ends first: the audit may have other seats woken
                 table.checkpoint()
@@ -144,6 +153,8 @@ class Scheduler:
                 continue
             if kind == "triggers" and seat != me and self.ask_about_triggers and self.questions.waiting_triggers(seat):
                 continue
+            if kind == "request" and self.questions.request(seat):
+                continue  # answered, and its own part of the effect carried out, with one question: the next seat asked, or the asker, is next
             if kind == "declare_blockers" and self.refresh_before_blocks and self.audits.numbers_stale():
                 if me is not None:
                     return "wake"  # the attacker's wake is over either way: somebody has to choose blocks
@@ -157,10 +168,17 @@ class Scheduler:
                     self.decisions.clear()
                     self.decisions.update(stack=signature, respond=set())
                 waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
+                # An attack is a moment a seat is asked at, and a trigger that goes on the stack as attackers are declared must
+                # not take the moment away: a seat is asked about the attack with the first thing on the stack in that step,
+                # whatever its policy says of triggers. One pilot planned to kill a creature "in response to the attack trigger",
+                # was passed for while it was on the stack, and was asked when it had resolved and brought another creature.
+                attack = {s: told for s in waiting if (game.turn.number, s) not in self.at_attack and (told := _window(self.sitting.table, s))} \
+                    if game.turn.step == "declare_attackers" else {}
                 asked = [s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
-                         and (_wants_asking(self.sitting.table, s) or self.big_turn(s))]
+                         and (wants_asking(self.sitting.table, s) or s in attack or self.big_turn(s))]
+                self.at_attack |= {(game.turn.number, s) for s in asked if s in attack}
                 if asked:
-                    self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked).items() if responds}
+                    self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked, attack).items() if responds}
                 if seat not in self.decisions["respond"]:
                     self.sitting.table.act(seat, "pass_priority")
                     self.sitting.seen[seat] = len(self.sitting.table.events)
@@ -214,7 +232,7 @@ def _window(table: Table, seat: int) -> str | None:
     return None
 
 
-def _wants_asking(table: Table, seat: int) -> bool:
+def wants_asking(table: Table, seat: int) -> bool:
     """Whether to ask this seat if it responds to the top of the stack, given its standing policy."""
     game = table.game
     policy, top = game.seats[seat].response_policy, game.stack[-1]
@@ -253,5 +271,8 @@ def default_action(table: Table, seat: int) -> str | None:
         question = next((q for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat), None)
         result = table.act(seat, "answer", {"request": question["handle"], "answer": (question["options"] or ["no"])[0]}) if question else {}
     else:
-        result = table.act(seat, _DEFAULTS.get(kind, "finish_step"))
+        # Combat damage is no choice to leave unmade: the default deals what the table worked out. Called with nothing, the
+        # step ended with no damage dealt at all, and an attacker whose player had stopped there hit nobody.
+        dealt = {"as_proposed": True} if kind == "combat_damage" and table.proposed_damage(seat) is not None else {}
+        result = table.act(seat, _DEFAULTS.get(kind, "finish_step"), dealt)
     return None if "error" in result else f"the driver chose `{kind}` by default"

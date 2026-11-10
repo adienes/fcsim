@@ -289,9 +289,9 @@ def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_pat
         table.act(table.expected()[0][0], "pass_priority")
     hand = table.view(0)["seats"][0]["hand"]["cards"]
     table.act(0, "cast", {"card": hand[0]["handle"], "targets": [{"seat": 2}]})
-    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
+    assert [scheduling.wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
     table.act(0, "cast", {"card": hand[1]["handle"], "targets": [{"seat": 1}]})
-    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
+    assert [scheduling.wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
     while table.game.turn.active == 0:
         seat, kind = table.expected()[0]
         table.act(seat, {"priority": "pass_priority", "resolution": "finish_resolution", "declare_attackers": "declare_attackers",
@@ -1110,7 +1110,7 @@ def test_a_resumed_game_can_be_taken_up_from_an_earlier_event_and_nobody_counts_
 
 
 def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_audit_gives_it_a_pattern(database, tmp_path):
-    from fcsim.audit.auditor import describe
+    from fcsim.audit import describe
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
     from fcsim.play.gamedir import table_lookup as _lookup

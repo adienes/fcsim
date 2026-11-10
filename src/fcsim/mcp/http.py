@@ -64,7 +64,9 @@ class McpServer:
 
         self._http = ThreadingHTTPServer((host, port), Handler)
         self.url = f"http://{host}:{self._http.server_address[1]}/mcp"
-        self._thread = threading.Thread(target=self._http.serve_forever, daemon=True)
+        # The loop looks up from serving every `poll_interval` to see whether it has been told to stop, and `stop` waits for
+        # that: at the standard half second, stopping a server took a quarter of a second on average, in every game and test.
+        self._thread = threading.Thread(target=lambda: self._http.serve_forever(poll_interval=0.02), daemon=True)
 
     def _answer(self, message: dict, definitions: list[dict], call: Callable) -> dict:
         method, params = message.get("method"), message.get("params") or {}
