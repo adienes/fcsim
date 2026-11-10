@@ -79,8 +79,7 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
             other.attached_to = None
     game.stack[:] = [item for item in game.stack if item.obj != obj.id or to == "stack"]
     if obj.token is not None and to != "battlefield" and came_from == "battlefield":
-        game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to,
-                                        attachments=attachments, **{"from": came_from}))
+        triggers.saw(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to, attachments=attachments, **{"from": came_from})
         del game.objects[obj.id]
         return None
 
@@ -120,8 +119,8 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
     renew(game, obj)
     if to == "battlefield" and "loyalty" not in obj.counters and rules.loyalty_at_entry(game):
         _printed_loyalty(game, obj)
-    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to,
-                                    was_controller=was_controller, attachments=attachments, **{"from": came_from}))
+    triggers.saw(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to, was_controller=was_controller, attachments=attachments,
+                 **{"from": came_from})
     return obj
 
 
@@ -212,7 +211,7 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
               attached_to=(enters or {}).get("attached_to"))
     game.objects[obj.id] = obj
     game.battlefield.append(obj.id)
-    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None}))
+    triggers.saw(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None})
     return obj
 
 
@@ -226,12 +225,13 @@ def control(game: Game, obj: Obj, seat: int) -> None:
             entry.update({key: seat for key in ("controller", "seat", "whose") if type(entry.get(key)) is int and entry[key] == was})
 
 
-def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
-    """A player leaves: everything they own leaves with them, and their spells leave the stack."""
+def eliminate(game: Game, seat: int, status: str = "eliminated", *, reason: str | None = None) -> None:
+    """A player leaves: everything they own leaves with them, and their spells leave the stack. `reason` is why, for the journal."""
     player = game.seats[seat]
     if player.status != "alive":
         return
     player.status = status
+    triggers.left(game, seat, status, reason)
     for obj in [o for o in game.objects.values() if o.owner == seat]:
         zone = _zone_list(game, obj)
         if obj.id in zone:

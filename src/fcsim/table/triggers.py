@@ -38,6 +38,7 @@ missing one is what the auditor is for.
 
 from __future__ import annotations
 
+import contextlib
 from typing import TypedDict
 
 from . import rules
@@ -194,22 +195,86 @@ def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None,
             "token": bool(obj is not None and obj.token is not None), **when, **more}
 
 
-def targeted_by(game: Game, targets: list[dict], *, controller: int, by: str, source: str) -> list[Fact]:
-    """The facts of a spell or an ability being put on the stack with these targets, one for each of them (rule 115:
-    a permanent, a player, a spell on the stack, a card in a graveyard or in exile). `controller` is who cast the
-    spell or put the ability on the stack, `by` "spell" or "ability", `source` the name it goes by on the stack. A
-    target that is no longer there is no fact."""
-    found = []
+def saw(game: Game, event: str, **about) -> Fact:
+    """Record one thing the table saw happen, as every mutation that makes a fact does: the fact itself (`fact`), kept
+    for the triggers that wait on it, and for the journal the same fact with what it was the doing of (`doing`)."""
+    found = fact(game, event, **about)
+    game.facts.append(found)
+    _note(game, found, about.get("obj"))
+    return found
+
+
+def _note(game: Game, found: dict, obj=None) -> None:
+    """For the journal event of the call this happens in (`happened`): what happened, the card it happened to, and what it was the doing of."""
+    record = game.__dict__.get("_happened")
+    if record is not None:
+        doings = game.__dict__.get("_doing") or [None]
+        record.append((found, obj.uid if obj is not None else None, doings[-1]))
+
+
+@contextlib.contextmanager
+def doing(game: Game, cause: dict | None):
+    """While this runs, whatever the table sees happen is the doing of `cause`, one of:
+
+        {"kind": "spell" | "activated" | "triggered", "source", "controller", "item", "text", and "x", "script": true}
+                                                the spell or ability that is resolving (`of_item`), by hand or by its script
+        {"kind": "combat", "attackers": [names], and for one creature's damage "source", "controller", "commander"}
+        {"kind": "cost", "of": what was cast or activated, "controller"}
+        {"kind": "state_based", "rule": "704.5g"}   a state-based action, with its rule
+        {"kind": "turn", "step": "draw"}            what the turn does by itself in a step
+        {"kind": "setup"}                           opening hands and mulligans
+        {"kind": "correction", "controller", "finding"}   a player putting the table right after an audit
+
+    None is the call itself: the journal event's own `tool`, `seat` and `args` say what it was. A cause is not part
+    of the game: it lives for one call, and is written into that call's journal event with each fact (`happened`).
+    Before this the recap inferred it: from `game.resolution`, from differences in the stack (several scripted
+    abilities resolving in one event could not be told apart), and a loss's reason by asking again before the event."""
+    stack = game.__dict__.setdefault("_doing", [])
+    stack.append(cause)
+    try:
+        yield
+    finally:
+        stack.pop()
+
+
+def of_item(item, *, script: bool = False) -> dict:
+    """A spell or ability, as what something was the doing of."""
+    return {"kind": item.kind, "source": item.source_name, "controller": item.controller, "item": item.id, "text": item.text,
+            **({"x": item.x} if item.x is not None else {}), **({"script": True} if script else {})}
+
+
+def left(game: Game, seat: int, status: str, reason: str | None) -> None:
+    """A player leaving the game, for the journal alone: {"event": "left", "name", "controller": the seat, "status":
+    "eliminated" or "conceded", "reason"}, with what it was the doing of. No trigger waits on it."""
+    _note(game, {"event": "left", "name": game.seats[seat].name, "controller": seat, "status": status, "reason": reason})
+
+
+def begin(game: Game, cause: dict | None) -> None:
+    """A call begins: from here on what happens is noted for its journal event, as the doing of `cause` unless a narrower one is named."""
+    game.__dict__["_happened"], game.__dict__["_doing"] = [], [cause]
+
+
+def happened(game: Game) -> list[dict]:
+    """What the table saw happen in the call just made, for its journal event: each fact as it now stands (a draw knows
+    which card of the step it was by now), with `uid`, the card it happened to, and `cause` (`doing`)."""
+    noted = game.__dict__.pop("_happened", None) or []
+    game.__dict__.pop("_doing", None)
+    return [{**found, "uid": uid, "cause": cause} for found, uid, cause in noted]
+
+
+def targeted_by(game: Game, targets: list[dict], *, controller: int, by: str, source: str) -> None:
+    """A spell or an ability was put on the stack with these targets: one fact for each of them (rule 115: a permanent,
+    a player, a spell on the stack, a card in a graveyard or in exile). `controller` is who cast the spell or put the
+    ability on the stack, `by` "spell" or "ability", `source` the name it goes by on the stack. A target that is no
+    longer there is no fact."""
     for target in targets:
         if "seat" in target and 0 <= target["seat"] < len(game.seats):
-            found.append(fact(game, "targeted", name=game.seats[target["seat"]].name, controller=controller, to="player", to_player=target["seat"], by=by, source=source))
+            saw(game, "targeted", name=game.seats[target["seat"]].name, controller=controller, to="player", to_player=target["seat"], by=by, source=source)
         elif "item" in target:
             item = next((i for i in game.stack if i.id == target["item"]), None)
             if item is not None:
-                found.append(fact(game, "targeted", name=item.source_name, controller=controller, obj=game.objects.get(item.obj), to="spell", to_player=item.controller,
-                                  by=by, source=source))
+                saw(game, "targeted", name=item.source_name, controller=controller, obj=game.objects.get(item.obj), to="spell", to_player=item.controller, by=by, source=source)
         elif target.get("obj") in game.objects:
             obj = game.objects[target["obj"]]
-            found.append(fact(game, "targeted", name=obj.name, controller=controller, obj=obj, to="permanent" if obj.zone == "battlefield" else "card",
-                              to_player=obj.controller, by=by, source=source))
-    return found
+            saw(game, "targeted", name=obj.name, controller=controller, obj=obj, to="permanent" if obj.zone == "battlefield" else "card", to_player=obj.controller,
+                by=by, source=source)

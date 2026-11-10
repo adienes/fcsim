@@ -350,7 +350,8 @@ class Game:
         return again
 
     def __getstate__(self) -> dict:
-        return {key: value for key, value in self.__dict__.items() if key != "_lookup"}
+        """The game, and nothing that only goes with it for a while: the lookup, and what one call notes for its journal event (`triggers.doing`)."""
+        return {key: value for key, value in self.__dict__.items() if not key.startswith("_")}
 
     def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
         """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""

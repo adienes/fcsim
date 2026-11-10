@@ -310,6 +310,7 @@ class Table:
         game = self.game if self._replaying else self.game.copy()
         before = copy.copy(self.game.turn)
         self.dice.begin(recorded)
+        triggers.begin(game, self._doing(game, seat, tool))
         try:
             outcome = run(game) or ops.Told()
         except Exception:
@@ -332,11 +333,14 @@ class Table:
                                           "Every card is in exactly one zone. To take a spell off the stack use `counter`, which puts its card "
                                           "in its owner's graveyard or wherever `to` says; to finish resolving one, `finish_resolution`.")
         self.game, self.rev = game, self.rev + 1
+        saw = triggers.happened(game)
         event = {"n": len(self.events), "rev": self.rev, "seat": seat, "tool": tool, "args": args,
                  "turn": before.number, "step": before.step,  # when the call was made, not where it led
                  "round": self.game.seats[before.active].turns_taken if before.number else 0,
                  "random": list(self.dice.recorded), "public": told.public,
-                 "private": {str(s): lines for s, lines in told.private.items()}, "lints": lints}
+                 "private": {str(s): lines for s, lines in told.private.items()}, "lints": lints,
+                 # What the table saw happen in the call, each with what it was the doing of (`triggers.doing`): a reader need not work it out again.
+                 **({"facts": saw} if rules.doings_recorded(game) else {})}
         self.events.append(event)
         if self.on_event:
             self.on_event(event)
@@ -350,6 +354,16 @@ class Table:
                 if value:
                     result[key] = value
         return result
+
+    @staticmethod
+    def _doing(game: Game, seat: int | None, tool: str) -> dict | None:
+        """What a call's doings are the doing of where the table knows more than the call says of itself: the spell or
+        ability its player is resolving, a correction after an audit, the setup. None is the call itself."""
+        if tool == "setup" or game.control.kind == "setup":
+            return {"kind": "setup"}
+        if game.control.kind == "correction" and seat is not None:
+            return {"kind": "correction", "controller": seat, "finding": str(game.control.detail.get("finding", ""))}
+        return triggers.of_item(game.resolution["item"]) if game.resolution and seat is not None else None
 
     def _state_warnings(self) -> list[str]:
         """Player-level conditions the rules would act on. The table only points them out."""
@@ -460,8 +474,7 @@ class Table:
         cast_from = obj.zone
         card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
-        game.facts.append(triggers.fact(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat],
-                                        **{"from": cast_from}))
+        triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from})
         item = StackItem(id=game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=card.id, targets=args.get("targets", []), x=args.get("x"),
@@ -519,7 +532,7 @@ class Table:
         """What a spell or ability just put on the stack targets, as facts a trigger can wait on ("whenever this creature
         becomes the target of a spell"): `triggers.targeted_by`."""
         if rules.targets_seen(game):
-            game.facts += triggers.targeted_by(game, item.targets, controller=item.controller, by="spell" if item.kind == "spell" else "ability", source=item.source_name)
+            triggers.targeted_by(game, item.targets, controller=item.controller, by="spell" if item.kind == "spell" else "ability", source=item.source_name)
 
     @staticmethod
     def _declared(item: StackItem, *, hide_text: bool = False) -> str:
@@ -889,7 +902,7 @@ class Table:
         return combat.proposed(self.game, self.handles[viewer], self.card_lookup)
 
     def _do_concede(self, game: Game, seat: int, args: dict):
-        mutations.eliminate(game, seat, "conceded")
+        mutations.eliminate(game, seat, "conceded", reason="conceded")
         return ops.Told(public=[f"{self._name(seat)} concedes."])
 
     def _do_say(self, game: Game, seat: int, args: dict):

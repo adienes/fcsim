@@ -199,7 +199,8 @@ def _perform(game: Game, step: str) -> bool:
             count = result.amount
             if result.why:
                 game.announcements.append(f"{game.seats[active].name} draws {count} for the turn ({result.why}).")
-        mutations.draw(game, active, count)
+        with triggers.doing(game, {"kind": "turn", "step": "draw"}):
+            mutations.draw(game, active, count)
     elif step == "declare_attackers":
         if _yielding(game, active):   # passing through combat means attacking with nothing
             turn.remaining[:] = [s for s in turn.remaining if s not in ("declare_blockers", "combat_damage")]
@@ -505,7 +506,8 @@ def _begin_resolution(game: Game) -> None:
     item: StackItem = game.stack.pop()
     game.turn.passed = []
     if item.auto_permanent and item.obj in game.objects:
-        mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
+        with triggers.doing(game, triggers.of_item(item)):
+            mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
         game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) has resolved and is on the battlefield.")
         return grant_priority(game, game.turn.active)
     if item.script and rules.modifiers_apply(game):
@@ -520,7 +522,8 @@ def _begin_resolution(game: Game) -> None:
     if item.script:
         from . import ops, scripts  # ops imports this module
         told, written = ops.Told(), len(game.ledger)
-        scripts.run(game, item.script, item.controller, item.bound, lambda op: ops.apply_op(game, None, item.controller, op, told, own=True))
+        with triggers.doing(game, triggers.of_item(item, script=True)):
+            scripts.run(game, item.script, item.controller, item.bound, lambda op: ops.apply_op(game, None, item.controller, op, told, own=True))
         if told.public or len(game.ledger) != written or not item.given:
             game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) resolves by script: "
                                       + (" ".join(told.public) or "it does nothing now."))

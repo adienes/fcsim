@@ -300,7 +300,8 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
                              + ([f"sacrificing {', '.join(ops.public_name(o) for o in given)}"] if given else [])
                              + ([f"discarding {len(thrown)} card(s)"] if thrown else [])
                              + ([str(payment["note"])] if payment.get("note") else []))
-    result.told = _charge(game, seat, charges) + later
+    with triggers.doing(game, {"kind": "cost", "of": name, "controller": seat}):
+        result.told = _charge(game, seat, charges) + later
     return result
 
 
@@ -539,24 +540,23 @@ def _charge(game: Game, seat: int, charges: list[dict]) -> list[str]:
                 obj.tapped = tapped
                 said.append(f"{name} is {key}ped for it.")
                 if own:
-                    game.facts.append(triggers.fact(game, f"{key}ped", name=obj.name, controller=obj.controller, obj=obj))
+                    triggers.saw(game, f"{key}ped", name=obj.name, controller=obj.controller, obj=obj)
         if "life" in charge:
             player.life -= charge["life"]
-            game.facts.append(triggers.fact(game, "life", name=player.name, controller=seat, delta=-charge["life"]))
+            triggers.saw(game, "life", name=player.name, controller=seat, delta=-charge["life"])
             said.append(f"{player.name} pays {charge['life']} life" + (f" for {name}'s {'ability' if own else 'mana'}" if obj is not None else "") + f" ({player.life} life).")
         if "counters" in charge:
             kind, now = charge["counters"], max(0, obj.counters.get(charge["counters"], 0) + charge["delta"])
-            game.facts.append(triggers.fact(game, "counters", name=name, controller=obj.controller, obj=obj, kind=kind, delta=now - obj.counters.get(kind, 0)))
+            triggers.saw(game, "counters", name=name, controller=obj.controller, obj=obj, kind=kind, delta=now - obj.counters.get(kind, 0))
             obj.counters[kind] = now
             if not now:
                 del obj.counters[kind]
             said.append(f"{name} now has {now} {kind} counter(s): {abs(charge['delta'])} {'taken off' if charge['delta'] < 0 else 'put on'} for it.")
         if "damage" in charge:
             player.life -= charge["loses"]
-            game.facts.append(triggers.fact(game, "damage", name=obj.name, controller=obj.controller, obj=obj, amount=charge["damage"], combat=False,
-                                            to="player", to_player=seat))
+            triggers.saw(game, "damage", name=obj.name, controller=obj.controller, obj=obj, amount=charge["damage"], combat=False, to="player", to_player=seat)
             if charge["loses"]:
-                game.facts.append(triggers.fact(game, "life", name=player.name, controller=seat, delta=-charge["loses"]))
+                triggers.saw(game, "life", name=player.name, controller=seat, delta=-charge["loses"])
             said.append(f"{name} deals {charge['damage']} damage to {player.name} ({player.life} life)"
                         + (": the payment needed the mana of the ability that says so." if charge.get("needed") else "."))
         if charge.get("sacrifice"):

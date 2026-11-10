@@ -390,7 +390,7 @@ def _tap(s: Step) -> None:
     kind, objs = s.op["op"], s.objects()
     for obj in objs:
         if obj.tapped != (kind == "tap"):
-            s.game.facts.append(triggers.fact(s.game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
+            triggers.saw(s.game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj)
         obj.tapped = kind == "tap"
     s.say(f"{s.me} {kind}s {', '.join(public_name(o) for o in objs)}.")
 
@@ -409,9 +409,8 @@ def _counters(s: Step) -> None:
     for holder in [game.seats[s.seat()]] if "seat" in op else s.each():
         value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
         on_object = isinstance(holder, Obj)
-        game.facts.append(triggers.fact(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
-                                        controller=holder.controller if on_object else holder.index, kind=name,
-                                        delta=value - holder.counters.get(name, 0)))
+        triggers.saw(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
+                     controller=holder.controller if on_object else holder.index, kind=name, delta=value - holder.counters.get(name, 0))
         holder.counters[name] = value
         if value <= 0:
             del holder.counters[name]
@@ -424,7 +423,7 @@ def _life(s: Step) -> None:
     was = player.life
     player.life = int(s.op["set"]) if "set" in s.op else player.life + int(s.op.get("delta", 0))
     if player.life != was:
-        s.game.facts.append(triggers.fact(s.game, "life", name=player.name, controller=player.index, delta=player.life - was))
+        triggers.saw(s.game, "life", name=player.name, controller=player.index, delta=player.life - was)
     s.say(f"{player.name} is at {player.life} life{s.because}.")
 
 
@@ -555,8 +554,7 @@ def _phase(s: Step) -> None:
 def _damage(s: Step) -> None:
     for obj in s.each():
         obj.damage += amount_of(s.op, "amount")
-        s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
-                                          amount=amount_of(s.op, "amount"), combat=False))
+        triggers.saw(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id, amount=amount_of(s.op, "amount"), combat=False)
         s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
 
 
@@ -658,7 +656,7 @@ def _eliminate(s: Step) -> None:
         raise TableError("table_does_it", f"{loser.name} has lost by a state-based action, which the table sees for itself: it removes them "
                                           "as soon as anyone would get priority, once the turn so far has been checked. Leave this out "
                                           "and finish what you are doing.")
-    mutations.eliminate(s.game, seat)
+    mutations.eliminate(s.game, seat, reason=str(s.op["reason"]) if s.op.get("reason") else None)
     s.say(f"{_who(s.game, seat)} is out of the game: {s.op.get('reason', 'no reason given')}.")
 
 
