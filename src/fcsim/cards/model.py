@@ -18,8 +18,14 @@ _ADDS = re.compile(r"\b[Aa]dds? (?:(?:an amount of |that much |X )?(?P<symbols>(
 _VARIES = re.compile(r"for each|equal to|that much|\bX\b", re.IGNORECASE)
 _MANA_PAID = re.compile(r"(?:\{[^}]+\})+")
 _LIFE_PAID = re.compile(r"Pay (\d+) life", re.IGNORECASE)
-# The permanent an ability is on, as its own text names it: "this artifact", "this token", "it", or (to be put in) its name.
-_ITSELF = r"(?:this [A-Za-z]+|it{name})"
+
+
+def _itself(name: str, *, it: bool = False) -> str:
+    """A pattern for the permanent or card an ability is on, as its own text names it: "this artifact", "this token", its
+    name whole or up to its comma ("Sacrifice Boromir"), and with `it`, where an effect goes on speaking of it, "it"."""
+    return "(?:this [A-Za-z]+" + ("|it" if it else "") + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
+
+
 # A loyalty cost (rule 606.4), as the card data writes the symbol: "+1", "−2" with a minus sign, "0", "−X".
 _LOYALTY = re.compile(r"(?P<sign>[+−-]?)(?P<n>\d+|X)")
 # The keyword abilities that are activated abilities with a cost of their own, each with the cost its rule gives it
@@ -397,7 +403,7 @@ def combat_facts(oracle_text: str, name: str = "") -> dict:
     own sums or its own check of a block, and can say which card is why. Triggered and activated abilities are left out (a
     trigger is offered when it happens, and an activated ability does nothing until its player uses it), and so is what a card
     grants in quotes, and its reminder text. A sentence with a condition ("as long as", "unless") is never a flat fact."""
-    itself = "(?:this [A-Za-z]+" + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
+    itself = _itself(name)
     facts: dict = {**_no_facts(), "host": _no_facts(), "others": []}
 
     def said(text: str) -> dict:
@@ -484,6 +490,13 @@ def _is_mana(symbol: str) -> bool:
     return all(part in (*COLORS, "C", "S", "P", "X") or part.isdigit() for part in symbol.upper().split("/"))
 
 
+def _cost_parts(cost: str, name: str = "") -> list[str]:
+    """The parts of an activation cost, which commas part. A comma in the card's own name parts no cost: "Exile Wilson,
+    Ardent Bear from your graveyard" is one part."""
+    kept = name.replace(",", "\0")
+    return [part.strip().replace("\0", ",") for part in (cost.replace(name, kept) if name else cost).split(",") if part.strip()]
+
+
 def cost_facts(cost: str, name: str = "") -> dict:
     """An activation cost, the words before an ability's colon, as facts a table can pay it by. Every part of the cost
     is read as one of these, or is `owed`:
@@ -508,8 +521,7 @@ def cost_facts(cost: str, name: str = "") -> dict:
     itself = "(?:this [A-Za-z]+" + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
     facts: dict = {"taps": False, "untaps": False, "mana": "", "life": 0, "loyalty": None, "counters": [], "sacrifice": False, "exile": False, "discard": False,
                    "gives": [], "owed": []}
-    kept = name.replace(",", "\0")  # a comma in the card's own name parts no cost: "Exile Wilson, Ardent Bear from your graveyard"
-    parts = [part.strip().replace("\0", ",") for part in (cost.replace(name, kept) if name else cost).split(",") if part.strip()]
+    parts = _cost_parts(cost, name)
 
     def amount(word: str) -> int | str | None:
         return "X" if word.upper() == "X" else _HOW_MANY.get(word.lower()) or (int(word) if word.isdigit() and int(word) else None)
@@ -616,7 +628,7 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
     `produced_mana`, Scryfall's answer for the card; text with no such answer (a token's) is taken at its word, and
     "any color" is all five. `name` is the face's own, which older text uses for "this permanent"."""
     found, stated = [], set()
-    itself = _ITSELF.format(name="|" + re.escape(name) if name else "")
+    itself = _itself(name, it=True)
     for line in oracle_text.splitlines():
         line = line.strip()
         line = line[1:-1] if line.startswith("(") and line.endswith(")") and line.count("(") == 1 else re.sub(r"\([^)]*\)", "", line)
@@ -624,13 +636,17 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         adds = _ADDS.search(match["effect"]) if match else None
         if not adds:
             continue
-        parts = [part.strip() for part in match["cost"].split(",")]
-        mana_in = sum(int(s) if s.isdigit() else 0 if s.upper() in ("T", "Q", "X") else 1 for part in parts for s in _SYMBOL.findall(part))
+        parts = _cost_parts(match["cost"], name)
+
+        def in_mana(part: str) -> bool:
+            """A part of the cost that mana and the tap pay: symbols alone, each {T} or mana. {E} is energy and {Q} an untap, which they do not."""
+            return bool(_MANA_PAID.fullmatch(part)) and all(symbol.upper() == "T" or _is_mana(symbol) for symbol in _SYMBOL.findall(part))
+        mana_in = sum(int(s) if s.isdigit() else 0 if s.upper() == "X" else 1 for part in parts if in_mana(part) for s in _SYMBOL.findall(part) if s.upper() != "T")
         life = sum(int(paid[1]) for part in parts if (paid := _LIFE_PAID.fullmatch(part)))
         sacrificed = [part for part in parts if re.fullmatch("Sacrifice " + itself, part, re.IGNORECASE)]
         # What a payment that taps this permanent for its mana cannot pay with it, which is more than an activation of the ability
         # by itself leaves owed (`price`): counters taken off it, something else given up.
-        owed = [part for part in parts if part not in sacrificed and not _LIFE_PAID.fullmatch(part) and not (_MANA_PAID.fullmatch(part) and "{Q}" not in part)]
+        owed = [part for part in parts if part not in sacrificed and not _LIFE_PAID.fullmatch(part) and not in_mana(part)]
         clause = match["effect"][adds.start():].split(". ")[0]
         varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in _NUMBER_WORDS
         amount = 1 if varies else len(_SYMBOL.findall(adds["symbols"])) if adds["symbols"] else _NUMBER_WORDS[adds["count"].lower()]
@@ -652,7 +668,7 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         later = [sentence for sentence in rest if _OF_THE_MANA.search(sentence)]
         found.append({"text": match[0], "cost": match["cost"], "price": cost_facts(match["cost"], name),
                       "taps": "{T}" in parts, "mana_in": mana_in, "life": life, "sacrifice": bool(sacrificed), "owed": owed,
-                      "steady": "{T}" in parts and all(part == "{T}" or _MANA_PAID.fullmatch(part) or _LIFE_PAID.fullmatch(part) for part in parts),
+                      "steady": "{T}" in parts and all(in_mana(part) or _LIFE_PAID.fullmatch(part) for part in parts),
                       "conditional": "Activate only if" in match["effect"], "restricted": limits is not None, "restriction": limits[0] if limits else None,
                       "spells": restricted_to(limits[0]) if limits else [], "makes": makes, "adds": amount, "net": amount - mana_in, "varies": varies,
                       "per": _kinds(each["what"], False) if each and not each["narrowed"].strip() else None,

@@ -354,6 +354,23 @@ def test_mana_that_pays_only_for_some_things_is_said_to(name, text, type_line, p
     assert (sim.kind, sim.amount) == (("other", 1) if not unrestricted else (sim.kind, unrestricted if "Land" not in type_line else amount))
 
 
+def test_a_mana_abilitys_cost_is_parted_at_its_commas_and_not_inside_the_cards_own_name_and_energy_is_no_mana():
+    """Two things the reader of an activated ability's cost had right and the reader of a mana ability's had not: a
+    cost was split at the comma in "Sacrifice Zed, the Lamp", which left two parts nobody could pay, and {E} in "Pay
+    {E}" was counted as one mana put in, so that Aether Hub's coloured mana came to a net of none."""
+    from fcsim.cards.model import mana_abilities
+    hub = mana_abilities("{T}: Add {C}.\n{T}, Pay {E}: Add one mana of any color.", "Land", ("W", "U", "B", "R", "G", "C"), name="Aether Hub")[1]
+    assert (hub["mana_in"], hub["net"], hub["owed"], hub["steady"]) == (0, 1, ["Pay {E}"], False) and hub["price"]["owed"] == ["Pay {E}"]
+    paid = mana_abilities("{E}{E}, {T}: Add {G}{G}.", "Artifact", ("G",), name="A Made-Up Engine")[0]      # energy written as symbols alone is still no mana
+    assert (paid["mana_in"], paid["owed"], paid["steady"], paid["price"]["mana"]) == (0, ["{E}{E}"], False, "")
+    lamp = mana_abilities("{1}, {T}, Sacrifice Zed, the Lamp: Add {C}{C}{C}.", "Legendary Artifact", ("C",), name="Zed, the Lamp")[0]
+    assert (lamp["sacrifice"], lamp["owed"], lamp["mana_in"], lamp["net"]) == (True, [], 1, 2) and lamp["price"]["sacrifice"] and lamp["price"]["owed"] == []
+    short = mana_abilities("{T}, Sacrifice Zed: Add {C}.", "Legendary Artifact", ("C",), name="Zed, the Lamp")[0]   # a card's short name for itself
+    assert short["sacrifice"] and short["owed"] == [] and short["price"]["sacrifice"]
+    signet = mana_abilities("{1}, {T}: Add {U}{R}.", "Artifact", ("U", "R"), name="Izzet Signet")[0]
+    assert (signet["mana_in"], signet["net"], signet["owed"], signet["steady"]) == (1, 1, [], True)
+
+
 def test_the_shuffle_reads_mana_the_same_way_and_not_an_opponents(database):
     from fcsim.workshop.static import is_mana_source, produced_colors
     wub = frozenset("WUB")
