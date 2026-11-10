@@ -1,6 +1,11 @@
 """`fcsim report`: several games side by side. Every number carries its sample size, because
 four games of Commander are a small sample and one is an anecdote (PLAN.md §11.2).
 
+With `--against`, two sets of games: first how each set ran (`runs`: model time and round trips a wake, questions a
+table turn, findings a game by kind, cost a table turn, wakes the driver had to finish), each rate with the sums it
+is out of and each set with the rules versions and the models its games record; then how they were piloted. Two sets
+are two sets of pods, and nothing here is a controlled comparison: the report says so where it gives the numbers.
+
 How the decks were piloted is counted here too, from each game's pilot record: the hands kept, by their lands and cheap
 mana, and each of the record's counts (`pilotlog.MEASURES`) with what it is out of and the games it came from. It costs
 no model and no new game, so it is the cheap measure of a change to the pilots: `compare` puts two sets of games side
@@ -20,9 +25,10 @@ from pathlib import Path
 
 from .cardlog import card_record
 from .pilotlog import MEASURES, VERDICTS, pilot_record
+from .recap import usage
 from .rubric import measure
 from .status import LAND_DROP_ROUNDS, status
-from .void import in_a_row
+from .void import Believed, in_a_row
 from .void import read as read_void
 
 # The hands a seat kept, by what the general guide says of them: each kept hand is in exactly one group.
@@ -148,8 +154,70 @@ def _pace(game_dir: str | Path) -> dict:
     told = status(game_dir)
     time, turns = told["time"], max(told["run"]["table_turn"], 1)   # the whole run's turns under the whole run's seconds, whatever of it is believed
     seconds = sum(time[key] for key in ("wake_seconds", "audit_seconds", "refresh_seconds", "ruling_seconds", "triage_seconds", "talk_seconds"))
+    asked, cost = told["questions"], usage(Believed.open(game_dir))
     return {"table_turns": turns, "model_seconds": seconds, "seconds_per_turn": round(seconds / turns), "wakes_per_turn": round(time["wakes"] / turns, 1),
-            "audits": time["audits"], "findings": len(told["findings"]), "rulings": time["rulings"]}
+            "audits": time["audits"], "findings": len(told["findings"]), "rulings": time["rulings"],
+            # What `runs` adds up over a set of games: the wakes and what they held, the questions, the findings by kind, the cost.
+            "wakes": time["wakes"], "wake_seconds": time["wake_seconds"], "round_trips": time["tool_calls"], "calls_made": time["calls_made"],
+            "wakes_the_driver_finished": time["wakes_the_driver_finished"], "audit_seconds": time["audit_seconds"],
+            "questions": asked["asked"], "questions_yes": asked["yes"], "questions_for_a_wake": asked["asked_for_a_wake"], "question_seconds": asked["seconds"],
+            "questions_then_nothing": asked["then_did_nothing"],
+            "findings_by_kind": dict(Counter(finding["kind"] for finding in told["findings"])), "findings_undone": len(told["findings_undone"]),
+            "model_calls": cost.get("model_calls"), "estimated_cost_usd": cost.get("estimated_cost_usd"),
+            "rules_versions": told["rules_versions"], "played_by": told["played_by"]}
+
+
+_ADDED = ("table_turns", "model_seconds", "wakes", "wake_seconds", "round_trips", "calls_made", "wakes_the_driver_finished", "audits", "audit_seconds", "questions",
+          "questions_yes", "questions_for_a_wake", "question_seconds", "questions_then_nothing", "findings", "findings_undone")
+
+
+def runs(report: dict) -> dict:
+    """How a set of games ran, added up over its games (`_pace`): the sums a rate is made of, the findings by kind, the
+    cost over the games that record one, and under which rules versions and by which models each game was played."""
+    games = report["games"]
+    whole = {key: sum(game["pace"][key] for game in games) for key in _ADDED}
+    priced = [game for game in games if game["pace"]["estimated_cost_usd"] is not None]
+    kinds = Counter()
+    for game in games:
+        kinds.update(game["pace"]["findings_by_kind"])
+    versions: dict[str, list[str]] = {}
+    for game in games:
+        versions.setdefault(" then ".join(map(str, game["pace"]["rules_versions"])), []).append(_number(game["directory"]))
+    roles: dict[str, dict[str, list[str]]] = {}
+    for game in games:
+        for role, who in game["pace"]["played_by"].items():
+            roles.setdefault(role, {}).setdefault(who, []).append(_number(game["directory"]))
+    return {**whole, "games": len(games), "findings_by_kind": dict(kinds.most_common()), "priced_games": len(priced),
+            "estimated_cost_usd": round(sum(game["pace"]["estimated_cost_usd"] for game in priced), 2), "priced_table_turns": sum(game["pace"]["table_turns"] for game in priced),
+            "rules_versions": versions, "played_by": roles}
+
+
+def _rate(top: float, bottom: float, digits: int = 1, unit: str = "") -> str:
+    return f"{top / bottom:,.{digits}f}{unit}" if bottom else "-"
+
+
+def _ran(run: dict) -> list[tuple[str, str]]:
+    """A set's run as rows: what is measured, and the rate with the sums it is out of."""
+    kinds = ", ".join(f"{kind} {n}" for kind, n in run["findings_by_kind"].items())
+    cost = (f"${_rate(run['estimated_cost_usd'], run['priced_table_turns'], 2)} (${run['estimated_cost_usd']:,.2f} in {run['priced_table_turns']} table turns"
+            + (f"; {run['games'] - run['priced_games']} game(s) record no estimate and are not in it" if run["priced_games"] < run["games"] else "") + ")") \
+        if run["priced_games"] else "no game records an estimate"
+    return [
+        ("table turns a game", f"{_rate(run['table_turns'], run['games'])} ({run['table_turns']} in {run['games']} games)"),
+        ("model time a wake", f"{_rate(run['wake_seconds'], run['wakes'], 1, ' s')} ({run['wake_seconds']:,} s in {run['wakes']} wakes)"),
+        ("round trips a wake", f"{_rate(run['round_trips'], run['wakes'], 2)} ({run['round_trips']:,} in {run['wakes']} wakes)"),
+        ("calls made at the table a wake", f"{_rate(run['calls_made'], run['wakes'], 2)} ({run['calls_made']:,} in {run['wakes']} wakes)"),
+        ("wakes a table turn", f"{_rate(run['wakes'], run['table_turns'], 2)} ({run['wakes']} in {run['table_turns']} table turns)"),
+        ("wakes the driver had to finish", f"{run['wakes_the_driver_finished']} of {run['wakes']} wakes"),
+        ("questions without tools a table turn", f"{_rate(run['questions'], run['table_turns'], 2)} ({run['questions']} in {run['table_turns']} table turns, {run['question_seconds']:,} s)"),
+        ("questions answered respond or act", f"{run['questions_yes']} of {run['questions']} questions"),
+        ("questions that asked for a wake (a trigger, a choice)", f"{run['questions_for_a_wake']} of {run['questions']} questions"),
+        ("wakes a question led to in which nothing was done", f"{run['questions_then_nothing']} of {run['questions_yes'] + run['questions_for_a_wake']} such wakes"),
+        ("model time an audit", f"{_rate(run['audit_seconds'], run['audits'], 1, ' s')} ({run['audit_seconds']:,} s in {run['audits']} audits)"),
+        ("findings held against play a game", f"{_rate(run['findings'], run['games'])} ({run['findings']} in {run['games']} games" + (f": {kinds}" if kinds else "") + ")"),
+        ("findings that did not stand", f"{run['findings_undone']} in {run['games']} games"),
+        ("all model time a table turn", f"{_rate(run['model_seconds'], run['table_turns'], 0, ' s')} ({run['model_seconds']:,} s in {run['table_turns']} table turns)"),
+        ("estimated cost a table turn", cost)]
 
 
 def _came_from(where: dict) -> str:
@@ -251,6 +319,17 @@ def render_against(both: dict) -> str:
             + (f", {in_a_row(g['void'])}" if g.get("void") else "") + ")" for g in side["games"]))
         lines += _left_out(side, "   ")
     seats = [sum(deck["games"] for deck in side["pilots"].values()) for side in (a, b)]
+    lines += ["", "THE SETS  the code and the models each game was played with, from its own record"]
+    for label, side in sides.items():
+        run = runs(side)
+        lines.append(f"  {label}: rules version " + ("; ".join(f"{version} ({', '.join(games)})" for version, games in run["rules_versions"].items()) or "not recorded"))
+        lines += [f"     {role}: " + "; ".join(who + (f" ({', '.join(games)})" if len(found) > 1 else "") for who, games in found.items()) for role, found in run["played_by"].items()]
+    lines += ["", "HOW THEY RAN, A against B. Each rate is given with the sums it is out of. Two sets of games are two sets of pods: other decks, other opponents, other",
+              "draws, and (above) not always the same rules version or models. This is no controlled comparison: a difference is what happened in these games,",
+              "whatever its cause. A game void from an event is in these numbers whole, since its whole run was paid for.", ""]
+    ran = list(zip(_ran(runs(a)), _ran(runs(b)), strict=True))
+    wide, named = max(len(left[1]) for left, _ in ran) + 3, max(len(left[0]) for left, _ in ran) + 2
+    lines += [f"  {'':<{named}}{'A':<{wide}}B", *(f"  {left[0]:<{named}}{left[1]:<{wide}}{right[1]}" for left, right in ran)]
     lines += ["", f"PILOTING, A against B. These are counts, each with what it is out of, from {seats[0]} seat-game(s) against {seats[1]}. Nothing here tests whether a",
               "difference is real: with samples this size a difference of a few is what the draws alone produce. Read them as what happened, and",
               "look at the turns behind any that matter (`fcsim pilot GAME`).", ""]

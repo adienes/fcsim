@@ -198,6 +198,19 @@ def questions(transcripts: list[list[dict]], names: list[str]) -> dict:
             "by_seat": [{"seat": names[seat], **counted([q for q in asked if q["seat"] == seat])} for seat in range(len(names)) if any(q["seat"] == seat for q in asked)]}
 
 
+def played_by(config: dict) -> dict[str, str]:
+    """Who played each role of a game, as its config.json records it: the model and the effort, each distinct one once
+    where the seats differ. A game from before roles were recorded says its seats' models and its auditor's, and no effort."""
+    def told(found) -> str:
+        each = found if isinstance(found, list) else [found]
+        return ", ".join(dict.fromkeys(str(role.get("model") or role.get("backend") or "?") + (f" at {role['effort']}" if role.get("effort") else "") for role in each))
+    roles = config.get("roles")
+    if roles:
+        return {role: told(roles[role]) for role in ("seats", "bookkeeping", "triage", "auditor", "judge", "refresh") if roles.get(role)}
+    return {**({"seats": ", ".join(dict.fromkeys(str(model or "?") for model in config["models"]))} if config.get("models") else {}),
+            **({"auditor": str(config["auditor_model"])} if config.get("auditor_model") else {})}
+
+
 def status(game_dir: str | Path) -> dict:
     """Where a game stands and where its time went. Where it stands is read no further than the game is believed
     (`play.void`); the wakes, the calls, the audits and their seconds are those of the whole run, which were spent
@@ -232,6 +245,9 @@ def status(game_dir: str | Path) -> dict:
     return {
         "directory": str(directory.path), "seats": names, "events": len(events), "void": directory.void,
         "run": {"events": len(whole), "table_turn": whole[-1]["turn"]},
+        # The versions of the table's own rules the game was played under, in order: the one it began with, and each it was brought up to.
+        "rules_versions": list(dict.fromkeys([(config.get("table") or {}).get("mechanics", 0), *(event["args"]["to"] for event in whole if event["tool"] == "mechanics")])),
+        "played_by": played_by(config),
         # Where the journal stands, by its last event's own stamp. The round was once the most turns any seat had taken, which is a
         # round later than the table's once a capped game has begun the turn it stopped at; a journal from before events
         # carried their round says what its saved state says of the active player.

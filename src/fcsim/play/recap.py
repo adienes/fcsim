@@ -79,22 +79,30 @@ def _cause(event: dict, was: dict, after, asked_for: set[int]) -> dict:
             **({"scripted": [of(item) for item in scripted]} if scripted else {})}
 
 
-def _recorded(directory: Believed, table_turn: int) -> dict:
-    """What the driver wrote down of the run, where it did: the clock, the model calls and their cost over every
-    run of the game, why it stopped, and what it said of the ending. A report older than the journal (a game taken up
-    again and still being played) says which table turn it was written at. Of a game that is void from an event, the
-    clock and the cost are still the run's; why it stopped and how it ended are of a part that is not believed, and
-    are left out."""
+def usage(directory: Believed) -> dict:
+    """The model calls of every run of a game and what they cost, as the driver wrote them down: {"runs", "model_calls",
+    "model_seconds", "estimated_cost_usd" (None if any call was not priced), "unpriced_calls", "reported_cost_usd"}, or
+    nothing for a directory that records none."""
     report = directory.read("report.json") if (directory.path / "report.json").is_file() else {}
     runs = [*report.get("earlier_usage", []), *([report["usage"]] if report.get("usage") else [])]
     if not runs and (directory.path / "usage.json").is_file():
         runs = [directory.read("usage.json")]
-    recorded: dict = {}
-    if runs:
-        costs = [run.get("estimated_cost_usd") for run in runs]
-        recorded = {"runs": len(runs), "model_calls": sum(run.get("calls", 0) for run in runs), "model_seconds": round(sum(run.get("seconds", 0) for run in runs)),
-                    "estimated_cost_usd": None if None in costs else round(sum(costs), 2), "unpriced_calls": sum(run.get("unpriced_calls", 0) for run in runs),
-                    "reported_cost_usd": round(sum(run.get("reported_cost_usd") or 0 for run in runs), 2)}
+    if not runs:
+        return {}
+    costs = [run.get("estimated_cost_usd") for run in runs]
+    return {"runs": len(runs), "model_calls": sum(run.get("calls", 0) for run in runs), "model_seconds": round(sum(run.get("seconds", 0) for run in runs)),
+            "estimated_cost_usd": None if None in costs else round(sum(costs), 2), "unpriced_calls": sum(run.get("unpriced_calls", 0) for run in runs),
+            "reported_cost_usd": round(sum(run.get("reported_cost_usd") or 0 for run in runs), 2)}
+
+
+def _recorded(directory: Believed, table_turn: int) -> dict:
+    """What the driver wrote down of the run, where it did: the clock, the model calls and their cost over every
+    run of the game (`usage`), why it stopped, and what it said of the ending. A report older than the journal (a game
+    taken up again and still being played) says which table turn it was written at. Of a game that is void from an
+    event, the clock and the cost are still the run's; why it stopped and how it ended are of a part that is not
+    believed, and are left out."""
+    report = directory.read("report.json") if (directory.path / "report.json").is_file() else {}
+    recorded = usage(directory)
     recorded |= {key: report[key] for key in ("wall_seconds", *(("stopped", "ending") if directory.cut is None else ())) if report.get(key)}
     if report and report.get("turns_played") != table_turn and directory.cut is None:
         recorded["as_of_table_turn"] = report.get("turns_played")

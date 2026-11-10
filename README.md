@@ -24,7 +24,7 @@ uv run fcsim recap games/<game_dir>                        # what happened, on o
 uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was piloted, turn by turn; no model
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
 uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
-uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
+uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games side by side: the code and models of each, how each ran, how each was piloted
 uv run fcsim game void games/<game_dir> --from 1885 --because "the auditor queued a trigger that had resolved"   # an ending that did not happen: every command reads the game as stopped before that event
 uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked, and ruled on where they state a rule; the primer rewritten
 uv run fcsim deck lessons decks/zuko --rules --text        # the lessons on record that state how a card or a rule works, each with its standing and its cards' text; no model
@@ -152,8 +152,13 @@ journal says whether one was there. `report` adds several games
 up, each count with what it is out of and the games it came from; it says for every deck which
 cards it held with the mana for them in number and not in colours, and with `--deck` gives each
 card's own turns in hand as cast, payable and passed over, short of mana, or short of a colour.
-With `--against` it sets two sets of games side by side and says how many seat-games stand behind
-each, and makes no claim of significance. A round means one thing in all of them: the active
+With `--against` it sets two sets of games side by side: under which rules versions and by which
+models each set's games were played, as their own records say; how each set ran, as rates each
+with the sums it is out of (model time, round trips and calls a wake, wakes the driver had to
+finish, questions a table turn and how they were answered, findings a game by kind, model time
+and estimated cost a table turn); then how they were piloted, count for count, with how many
+seat-games stand behind each. It makes no claim of significance and says that two sets of pods
+are no controlled comparison. A round means one thing in all of them: the active
 player's own turn number, as the table says it.
 
 A journal records what the table accepted, and the table accepts what an auditor rules: a game
