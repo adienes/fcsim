@@ -85,5 +85,6 @@ levels_hold_triggers = _since(15, "levels_hold_triggers", "A hook whose text is 
                                                           "trigger put on the stack by hand below the level is remarked on")
 owner_chooses_home = _since(15, "owner_chooses_home", "A commander another player's effect puts into its owner's hand or library goes there, and its owner is asked "
                                                       "whether it goes to the command zone instead (rule 903.9b is a may)")
+no_move_to_where_it_is = _since(15, "no_move_to_where_it_is", "A card moved to the graveyard it is already in stays as it is, and nothing is seen to happen")
 loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
                                                   "there says how many")

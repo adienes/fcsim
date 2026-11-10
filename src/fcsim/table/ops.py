@@ -358,6 +358,11 @@ def _move(s: Step) -> None:
             raise TableError("cast_it", f"{public_name(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                         "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                         "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
+        if obj.zone == "graveyard" and op.get("to") == "graveyard" and rules.no_move_to_where_it_is(game):
+            # What the table sacrificed or discarded for a cost, done once more by hand with the handle the card had: its player's old
+            # handle is followed to the graveyard, and a second "put into a graveyard" would be a fact for a trigger to see.
+            s.say(f"{public_name(obj)} is already in {_who(game, obj.owner)}'s graveyard: nothing was moved.")
+            continue
         # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
         before, origin, knew = public_name(obj), whereabouts(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
         hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")

@@ -115,11 +115,15 @@ def test_every_activated_ability_of_a_card_is_read_keywords_and_level_bars_too()
 
 def test_a_fetch_land_is_tapped_paid_for_and_sacrificed_as_it_is_activated():
     table, runner = at([], ["Scalding Tarn", "Island"])
-    done = runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
+    tarn = runner.handle(0, "@Scalding Tarn")
+    done = runner.step(0, "activate", {"source": tarn, "ability": FETCH})
     assert done["log"][1:] == ["Scalding Tarn is tapped for it.", "Ann pays 1 life for Scalding Tarn's ability (39 life).", "Scalding Tarn is sacrificed."] and "lints" not in done
     assert in_play(table) == ["Island"] and graveyard(table) == ["Scalding Tarn"] and table.game.seats[0].life == 39
     paid = table.events[-1]["args"]["payment"]["paid"]                                              # what was charged is in the journal, and a replay charges that
     assert [sorted(charge) for charge in paid] == [["cost", "obj", "tap"], ["cost", "life", "obj"], ["cost", "obj", "sacrifice"]] and replays(table)
+    # Sacrificed once more by hand, by the handle it had: the card is where it belongs, and nothing is seen to happen a second time.
+    again = table.act(0, "act", {"because": "the cost", "mutations": [{"op": "move", "obj": tarn, "to": "graveyard"}]})
+    assert again["log"][-1] == "Scalding Tarn is already in Ann's graveyard: nothing was moved." and table.events[-1]["facts"] == [] and replays(table)
     old, runner = at([], ["Scalding Tarn"], mechanics=14)                                           # as it was played before: the cost was its player's
     runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
     assert in_play(old) == ["Scalding Tarn"] and tapped(old) == [] and old.game.seats[0].life == 40 and replays(old)
