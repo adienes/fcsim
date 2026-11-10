@@ -65,3 +65,5 @@ patterns_know_when = _since(12, "patterns_know_when", "A trigger's pattern can s
                                                       "step a draw is, and an exception (`except`) for what fits a narrower pattern")
 sources_pay = _since(13, "sources_pay", "A mana ability's own costs are paid by the table as its permanent is used in a payment: a Treasure is "
                                         "sacrificed, life is paid, a Talisman tapped for a color deals its damage")
+poison_dealt = _since(13, "poison_dealt", "Combat damage from a creature with infect is dealt as poison counters and -1/-1 counters, and toxic gives "
+                                          "its poison counters with the damage (rules 702.90 and 702.164)")

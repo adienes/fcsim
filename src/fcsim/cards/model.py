@@ -105,12 +105,14 @@ class Card:
         which is what the table plans and checks payments with and pays the costs of. `produces` and
         `mana_amount` are the short answer for whoever only asks what tapping it gives turn after turn
         (`tap_source`): nothing for a card that makes mana some other way. `additional_cost` is what
-        casting it costs beside its mana, as ways a board can be checked for."""
+        casting it costs beside its mana, as ways a board can be checked for. `combat` is what a
+        permanent's text says of combat beyond its keywords (`combat_facts`)."""
         source = self.tap_source or {"colors": [], "amount": 1}
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
-                "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text)}
+                "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text),
+                "combat": combat_facts(self.front.oracle_text, self.front.name) if self.is_permanent else None}
 
     @property
     def mana_abilities(self) -> list[dict]:
@@ -224,6 +226,93 @@ def _way(words: str) -> dict:
     if (found := re.fullmatch(rf"pay {_COUNT} life", words)) and (n := count(found)) is not None:
         return {"life": n}
     return {"unknown": True}
+
+
+# The keyword abilities that say who may block a creature or what its combat damage does (rule 702: fear, intimidate, shadow,
+# skulk, horsemanship, landwalk, protection, wither, banding), beside the ones a table works out itself. A rule's list, not cards.
+_COMBAT_KEYWORD = re.compile(r"(?:fear|intimidate|shadow|skulk|horsemanship|wither|banding|protection from\b.*|[a-z]+walk|trample over planeswalkers)", re.IGNORECASE)
+_SPEAKS_OF_COMBAT = re.compile(r"\bblock(?:s|ed|ing|er|ers)?\b|\battack(?:s|ed|ing|er|ers)?\b|\bcombat damage\b|\bprevent\b[^.]*\bdamage\b|\bdouble\b[^.]*\bdamage\b"
+                               r"|\bprotection from\b|\b(?:infect|toxic|wither|fear|intimidate|shadow|skulk|horsemanship|banding)\b", re.IGNORECASE)
+# Lines that are no static ability of a permanent: a trigger (with its ability word, its modes and its table of results), a chapter, what a card says of itself as a spell.
+_NOT_STATIC = re.compile(r"(?:[^—]{1,40} — )?(?:When|Whenever|At)\b|[IVX]+(?:, [IVX]+)* — |•|\d+(?:—\d+)? \||This spell\b|You may cast\b|As an additional cost\b")
+_ONLY_NONCOMBAT = re.compile(r"^(?=.*\bnoncombat damage\b)(?!.*\b(?:block|attack|combat damage\b))", re.IGNORECASE)
+_CONDITION = re.compile(r"\b(?:as long as|unless|if|while|during|except|only)\b", re.IGNORECASE)
+_ATTACHED_TO = re.compile(r"(?:Enchanted|Equipped) (?:creature|permanent)\b")
+# What a sentence about one permanent says flatly, each with the fact it is: the rest of what the table applies to a creature in combat.
+_FLATLY = (("unblockable", re.compile(r"\bcan't be blocked\b(?! by\b)", re.IGNORECASE)),
+           ("cant_block", re.compile(r"\bcan't (?:attack or )?block\b(?! (?:creatures|more|alone)\b)", re.IGNORECASE)),
+           ("as_counters", re.compile(r"\bha(?:s|ve)\b[^.]*\binfect\b", re.IGNORECASE)))
+_POISONS = re.compile(r"\binfect\b|\btoxic \d+", re.IGNORECASE)
+# What a sentence the table cannot apply bears on: whether a block is legal, whether an attack is, what combat damage comes to.
+_BEARS_ON = (("block", re.compile(r"\bcan(?:'t)? (?:attack or )?block\b|\bcan(?:'t)? be blocked\b|\bmust be blocked\b|\bblocks? each\b|\bable to block\b|\bprotection from\b"
+                                  r"|\b(?:fear|intimidate|shadow|skulk|horsemanship|banding)\b|walk\b", re.IGNORECASE)),
+             ("attack", re.compile(r"\bcan(?:'t)? attack\b|\battacks? each \w+ if able\b|\bmust attack\b", re.IGNORECASE)),
+             ("damage", re.compile(r"damage|\bprevent|\bprotection from\b|(?<!you )\bha(?:s|ve)\b|\bgets?\b|\bgains?\b|\b(?:infect|toxic|wither|banding)\b|\bdouble\b", re.IGNORECASE)))
+
+
+def _no_facts() -> dict:
+    return {"cant_block": False, "unblockable": False, "as_counters": False, "toxic": 0, "says": []}
+
+
+def combat_facts(oracle_text: str, name: str = "") -> dict:
+    """What a permanent's text says of combat beyond the keywords Scryfall lists, as facts a table can use. Of the permanent itself:
+
+        cant_block    it can't block ("This creature can't block.", and decayed, which rule 702.147a defines as that)
+        unblockable   it can't be blocked, said flatly
+        as_counters   it has infect: its damage is poison counters to a player and -1/-1 counters on a creature (rule 702.90)
+        toxic         the poison counters its combat damage gives a player besides (rule 702.164c), all its toxic added up
+        says          whatever else it says of itself in combat that is always true while it is in play: a keyword that limits
+                      blocking or changes damage (fear, shadow, protection from red), and each sentence that speaks of its
+                      attacking, its blocking or its combat damage, as {"text", "on"}. `text` is the card's words, for a
+                      player to read; `on` says what it bears on, of "block", "attack" and "damage".
+
+    `host` is the same facts for the permanent it is attached to, from its sentences about "enchanted creature" and "equipped
+    creature" (Aqueous Form, Whispersilk Cloak, Grafted Exoskeleton). `others` is what it says, as `says` has it, of anything
+    else: "Creatures you control ...", "Each creature assigns combat damage equal to its toughness ...".
+
+    Nothing under a `says` or in `others` is something a table can apply: each is there so that a table knows not to trust its
+    own sums or its own check of a block, and can say which card is why. Triggered and activated abilities are left out (a
+    trigger is offered when it happens, and an activated ability does nothing until its player uses it), and so is what a card
+    grants in quotes, and its reminder text. A sentence with a condition ("as long as", "unless") is never a flat fact."""
+    itself = "(?:this [A-Za-z]+" + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
+    facts: dict = {**_no_facts(), "host": _no_facts(), "others": []}
+
+    def said(text: str) -> dict:
+        return {"text": text, "on": [what for what, words in _BEARS_ON if words.search(text)]}
+    for line in (re.sub(r'"[^"]*"', "", re.sub(r"\([^)]*\)", "", line)).strip() for line in oracle_text.splitlines()):
+        if not line or _NOT_STATIC.match(line) or (":" in line and _ACTIVATED.match(line)):
+            continue
+        parts = [part.strip() for part in re.split(r"[,;]", line)]
+        if "." not in line and all(len(part.split()) <= 4 or part.lower().startswith("protection from") for part in parts):  # a line of keywords
+            for part in parts:
+                if part.lower() == "infect":
+                    facts["as_counters"] = True
+                elif found := re.fullmatch(r"toxic (\d+)", part, re.IGNORECASE):
+                    facts["toxic"] += int(found[1])
+                elif part.lower() == "decayed":
+                    facts["cant_block"] = True
+                elif _COMBAT_KEYWORD.fullmatch(part):
+                    facts["says"].append(said(part))
+            continue
+        for sentence in (sentence.strip() for sentence in re.split(r"(?<=\.) ", line)):
+            if not _SPEAKS_OF_COMBAT.search(sentence) or _ONLY_NONCOMBAT.search(sentence):
+                continue
+            about = facts if re.match(rf"{itself}\b", sentence, re.IGNORECASE) else facts["host"] if _ATTACHED_TO.match(sentence) else None
+            if not said(sentence)["on"]:
+                continue
+            if about is None:
+                facts["others"].append(said(sentence))
+                continue
+            rest = sentence
+            if not _CONDITION.search(sentence):  # what it says flatly is a fact; anything it says besides is still said
+                for fact, words in _FLATLY:
+                    about[fact] = about[fact] or bool(words.search(sentence))
+                    rest = words.sub(lambda found: "can't attack" if "attack" in found[0] else "", rest) if fact != "as_counters" else rest
+                about["toxic"] += sum(int(n) for n in re.findall(r"\btoxic (\d+)", sentence, re.IGNORECASE))
+                rest = _POISONS.sub("", rest)
+            if _SPEAKS_OF_COMBAT.search(rest) and said(rest)["on"]:
+                about["says"].append(said(sentence))
+    return facts
 
 
 def additional_cost(oracle_text: str) -> dict | None:

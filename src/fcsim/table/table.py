@@ -708,9 +708,16 @@ class Table:
         `ledger.CONCERNS`: draw, mill, life, counters, token, damage, untap, loss, combat, death, unspent_mana), each as
         {source, controller, text}. While the list is not empty the table does not perform such an event by itself,
         and a driver should not have it do so either: `not table.bearing("combat")` is what a driver asks before it
-        applies the table's combat arithmetic unasked."""
-        return [{"source": ledger.named(self.game, e), "controller": e.get("controller"), "text": str(e.get("text", ""))}
-                for e in ledger.bearing(self.game, kind)]
+        applies the table's combat arithmetic unasked. For combat the list also has what the card data shows a card in
+        play to say of combat damage that the table does not apply (`mechanics.said`): protection, a creature in this
+        combat with "prevent all combat damage that would be dealt to this creature", a permanent with "each creature
+        assigns combat damage equal to its toughness"."""
+        found = [{"source": ledger.named(self.game, e), "controller": e.get("controller"), "text": str(e.get("text", ""))} for e in ledger.bearing(self.game, kind)]
+        if kind == "combat" and self.card_lookup:
+            fighting = [i for entry in (*self.game.turn.attackers, *self.game.turn.blockers) for i in (entry["attacker"], entry.get("blocker"))]
+            found += [{"source": source.name, "controller": source.controller, "text": text}
+                      for source, text in mechanics.said(self.game, self.card_lookup, "damage", [i for i in fighting if i is not None])]
+        return found
 
     def proposed_damage(self, viewer: int | None) -> dict | None:
         """This combat damage step as the table works it out, in `viewer`'s handles, with a line of

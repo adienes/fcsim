@@ -36,11 +36,19 @@ def declare_attackers(game: Game, seat: int, args: dict, *, lookup: Lookup | Non
         game.turn.attackers.append(Attack(attacker=attacker.id, target=attack["target"]))
         game.facts.append(triggers.fact(game, "attacks", name=attacker.name, controller=seat, obj=attacker))
         names.append(f"{ops.public_name(attacker)}{ops.targets_text(game, [attack['target']]).replace(' targeting', ' at')}")
+    lints += _unchecked(game, lookup, "attack", [a["attacker"] for a in game.turn.attackers], "attack")
     turn.turn_action_done(game)
     return ops.Told(public=[f"{game.seats[seat].name} attacks with {', '.join(names) or 'nothing'}."]), lints
 
 
-def declare_blockers(game: Game, seat: int, args: dict, *, lookup: Lookup | None, replaying: bool) -> ops.Told:
+def _unchecked(game: Game, lookup: Lookup | None, on: str, fighting: list[int], what: str) -> list[str]:
+    """What the creatures declared say of attacking or of blocking that the table cannot check (fear, shadow, protection,
+    "can't attack unless ..."), each as a warning that names the card: for the player, and for the auditor after."""
+    found = mechanics.said(game, lookup, on, fighting, of_others=False) if lookup else []
+    return list(dict.fromkeys(f"{source.name} says \"{text}\", which the table does not check: the {what} stands only if that allows it." for source, text in found))
+
+
+def declare_blockers(game: Game, seat: int, args: dict, *, lookup: Lookup | None, replaying: bool) -> tuple[ops.Told, list[str]]:
     _expect(game, "declare_blockers")
     attacking, names = {a["attacker"] for a in game.turn.attackers}, []
     for block in args.get("blocks", []):
@@ -66,8 +74,9 @@ def declare_blockers(game: Game, seat: int, args: dict, *, lookup: Lookup | None
     if problem and not args.get("because"):
         refuse(replaying, "say_why", f"{problem} Declare your blocks again with two blockers on it or none; or with `because`, if an "
                                      "effect allows this block. Nothing has been declared.")
+    lints = _unchecked(game, lookup, "block", [i for block in args.get("blocks", []) for i in (block["blocker"], block["attacker"])], "block")
     turn.turn_action_done(game)
-    return ops.Told(public=[f"{game.seats[seat].name}: {', '.join(names) or 'no blocks'}."])
+    return ops.Told(public=[f"{game.seats[seat].name}: {', '.join(names) or 'no blocks'}."]), lints
 
 
 def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | None, replaying: bool) -> ops.Told:
@@ -81,7 +90,7 @@ def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | No
         game.turn.struck_first = proposal["strikers"] if proposal else \
             sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
     for hit in args.get("assignments", []):
-        _deal(game, dice, seat, mutations.get(game, hit["source"]), hit["target"], ops._count(hit, "amount"), told)
+        _deal(game, dice, seat, mutations.get(game, hit["source"]), hit["target"], ops._count(hit, "amount"), told, lookup)
     if proposal:
         _after_proposed(game, proposal, told, lookup)
     if args.get("then"):
@@ -115,22 +124,36 @@ def _take_proposal(game: Game, args: dict, told: ops.Told, lookup: Lookup | None
     return proposal
 
 
-def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: int, told: ops.Told) -> None:
-    """Combat damage from one source to one player or permanent, and what the table does about it at once."""
+def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: int, told: ops.Told, lookup: Lookup | None) -> None:
+    """Combat damage from one source to one player or permanent, and what the table does about it at once. Damage from
+    a source with infect is poison counters on a player and -1/-1 counters on a creature (rule 702.90), and toxic gives a
+    player its poison counters besides (702.164c): the card data says which creatures have them (`mechanics.facts`)."""
     def dealt(**to) -> None:
         if amount:
             game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to))
+
+    def as_the_ledger_has_it(would: dict, amount: int) -> ledger.Adjusted:
+        changed = ledger.adjusted(game, would) if rules.modifiers_apply(game) else ledger.Adjusted(amount)
+        return ledger.Adjusted(amount) if changed.unsure else changed
+    poisons = mechanics.facts(game, source, lookup) if rules.poison_dealt(game) and lookup and amount else None
+    infect, toxic = bool(poisons and poisons["as_counters"]), poisons["toxic"] if poisons else 0
     if "seat" in target:
         player = game.seats[ops._seat(game, target["seat"])]
-        lost = ledger.adjusted(game, ledger.would(game, "life", seat=player.index, amount=amount, delta=-amount)) \
-            if rules.modifiers_apply(game) else ledger.Adjusted(amount)
-        lost = ledger.Adjusted(amount) if lost.unsure else lost
+        lost = ledger.Adjusted(0) if infect else as_the_ledger_has_it(ledger.would(game, "life", seat=player.index, amount=amount, delta=-amount), amount)
+        poison = (amount if infect else 0) + toxic
+        poison = as_the_ledger_has_it(ledger.would(game, "counters", seat=player.index, amount=poison, kind="poison", delta=poison), poison).amount if poison else 0
         player.life -= lost.amount
-        told.public.append(f"{ops.public_name(source)} deals {amount} to {player.name} ({player.life} life"
-                           + (f": they lose {lost.amount}, which is {lost.why}" if lost.why else "") + ").")
+        told.public.append(f"{ops.public_name(source)} deals {amount} to {player.name}" + (f" as {poison} poison counter(s) (infect: {player.name} has "
+                                                                                           f"{player.counters.get('poison', 0) + poison})." if infect else
+                                                                                           f" ({player.life} life" + (f": they lose {lost.amount}, which is {lost.why}" if lost.why else "") + ")"
+                                                                                           + (f", and gives {poison} poison counter(s) (toxic: {player.name} has "
+                                                                                              f"{player.counters.get('poison', 0) + poison})." if poison else ".")))
         dealt(to="player", to_player=player.index)
         if lost.amount:
             game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-lost.amount))
+        if poison:
+            player.counters["poison"] = player.counters.get("poison", 0) + poison
+            game.facts.append(triggers.fact(game, "counters", name=player.name, controller=player.index, kind="poison", delta=poison))
         if source.is_commander and amount:
             ops.apply_op(game, dice, seat, {"op": "commander_damage", "seat": player.index, "commander": source.id, "amount": amount}, told)
         return
@@ -145,8 +168,13 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
             mutations.move(game, victim, "graveyard")
             told.public.append(f"{ops.public_name(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
         return
-    victim.damage += amount
     dealt(to="permanent", target_id=victim.id)
+    if infect and ("creature" in victim.type_line.lower() or victim.face_down):
+        victim.counters["-1/-1"] = victim.counters.get("-1/-1", 0) + amount
+        game.facts.append(triggers.fact(game, "counters", name=ops.public_name(victim), controller=victim.controller, obj=victim, kind="-1/-1", delta=amount))
+        told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)} as {amount} -1/-1 counter(s) (infect).")
+        return
+    victim.damage += amount
     told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)}.")
 
 
@@ -180,7 +208,10 @@ def proposed(game: Game, handles: Handles, lookup: Lookup | None) -> dict | None
 
     def name(target: dict) -> str:
         return game.seats[target["seat"]].name if "seat" in target else ops.public_name(game.objects[target["obj"]])
-    lines = [f"{ops.public_name(game.objects[a['source']])} deals {a['amount']} to {name(a['target'])}" for a in proposal["assignments"]]
+    def also(a: dict) -> str:
+        return (" as poison counters" if "seat" in a["target"] else " as -1/-1 counters") if a.get("infect") else \
+            f" and gives {a['poison']} poison counter(s)" if a.get("poison") else ""
+    lines = [f"{ops.public_name(game.objects[a['source']])} deals {a['amount']} to {name(a['target'])}{also(a)}" for a in proposal["assignments"]]
     lines += [f"{game.seats[who].name} gains {amount} (lifelink)" for who, amount in proposal["gains"].items()]
     lines += [f"{ops.public_name(game.objects[i])} dies" for i in proposal["deaths"]]
     return {"lines": lines or ["no damage is dealt"], "first_strike_step": proposal["first_strike_step"], "basis": proposal["basis"],

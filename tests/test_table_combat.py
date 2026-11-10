@@ -1,0 +1,190 @@
+"""Combat as the card data lets the table see it: who can't block or be blocked, damage that is poison, and what the
+table says it cannot check. The cards are read from their oracle text by the card data's own reader."""
+
+from __future__ import annotations
+
+from test_table import pass_until
+from test_table_payment import facts
+
+from fcsim.cards.model import combat_facts
+from fcsim.table import ScriptedRunner, Table
+
+CARDS = {
+    "Grizzly Bears": facts("Grizzly Bears", type_line="Creature — Bear", cost="{1}{G}") | {"power": "2", "toughness": "2"},
+    "Hill Giant": facts("Hill Giant", type_line="Creature — Giant", cost="{3}{R}") | {"power": "3", "toughness": "3"},
+    "Bloodghast": facts("Bloodghast", "This creature can't block.\nThis creature has haste as long as an opponent has 10 or less life.\nLandfall — Whenever a land you control "
+                        "enters, you may return this card from your graveyard to the battlefield.", type_line="Creature — Vampire Spirit") | {"power": "2", "toughness": "1"},
+    "Slither Blade": facts("Slither Blade", "This creature can't be blocked.", type_line="Creature — Snake Rogue") | {"power": "1", "toughness": "2"},
+    "Aqueous Form": facts("Aqueous Form", "Enchant creature\nEnchanted creature can't be blocked.\nWhenever enchanted creature attacks, scry 1.", type_line="Enchantment — Aura"),
+    "Plague Stinger": facts("Plague Stinger", "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison "
+                            "counters.)", type_line="Creature — Phyrexian Insect Horror") | {"power": "1", "toughness": "1", "keywords": ["Flying", "Infect"]},
+    "Ichor Rats": facts("Ichor Rats", "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n"
+                        "When this creature enters, each player gets a poison counter.", type_line="Creature — Phyrexian Rat") | {"power": "2", "toughness": "1"},
+    "Blightbelly Rat": facts("Blightbelly Rat", "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature dies, proliferate.",
+                             type_line="Creature — Phyrexian Rat") | {"power": "2", "toughness": "2"},
+    "Grafted Exoskeleton": facts("Grafted Exoskeleton", "Equipped creature gets +2/+2 and has infect. (It deals damage to creatures in the form of -1/-1 counters and to players "
+                                 "in the form of poison counters.)\nWhenever this Equipment becomes unattached from a permanent, sacrifice that permanent.\nEquip {2}",
+                                 type_line="Artifact — Equipment"),
+    "Malakir Bloodwitch": facts("Malakir Bloodwitch", "Flying, protection from white\nWhen this creature enters, each opponent loses life equal to the number of Vampires you "
+                                "control. You gain life equal to the life lost this way.", type_line="Creature — Vampire Shaman") | {"power": "4", "toughness": "4", "keywords": ["Flying"]},
+    "Nether Traitor": facts("Nether Traitor", "Haste\nShadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever another creature is put into your "
+                            "graveyard from the battlefield, you may pay {B}. If you do, return this card from your graveyard to the battlefield.",
+                            type_line="Creature — Spirit") | {"power": "1", "toughness": "1", "keywords": ["Haste"]},
+    "Doran, the Siege Tower": facts("Doran, the Siege Tower", "Each creature assigns combat damage equal to its toughness rather than its power.",
+                                    type_line="Legendary Creature — Treefolk Shaman") | {"power": "0", "toughness": "5"},
+}
+
+
+def battle(ann: list[str], bob: list[str], *, mechanics: int | None = None) -> tuple[Table, ScriptedRunner]:
+    """Ann's first main phase, with `ann` and `bob` on the battlefield since before this turn."""
+    filler = [f"Filler {n}" for n in range(30)]
+    table = Table([{"name": "Ann", "commanders": [], "library": [*ann, *filler]}, {"name": "Bob", "commanders": [], "library": [*bob, *filler]},
+                   {"name": "Cat", "commanders": [], "library": filler}], seed=5, first=0, mechanics=mechanics, card_lookup=lambda name: CARDS.get(name))
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    moves = []
+    for seat, names in ((0, ann), (1, bob)):
+        for name in names:
+            moves.append({"op": "move", "to": "battlefield", "controller": seat,
+                          "obj": next(o.id for o in table.game.objects.values() if o.owner == seat and o.name == name and o.id not in [m["obj"] for m in moves])})
+    table.patch(moves, "the position")
+    for obj in table.game.objects.values():
+        obj.entered_turn = 0 if obj.zone == "battlefield" else obj.entered_turn
+    return table, runner
+
+
+def replays(table: Table) -> bool:
+    """Whether the journal replays to the same game, but for how long each permanent has been there, which `battle` set by hand."""
+    def state(game) -> dict:
+        return {**game.to_dict(), "objects": {i: {**obj, "entered_turn": None} for i, obj in game.to_dict()["objects"].items()}}
+    return state(Table.replay(table.config, table.events, card_lookup=table.card_lookup).game) == state(table.game)
+
+
+def attack(table: Table, runner: ScriptedRunner, *attackers: str, at: int = 1) -> dict:
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    declared = runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{name}", "target": {"seat": at}} for name in attackers]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    return declared
+
+
+def block(table: Table, runner: ScriptedRunner, *blocks: tuple[str, str], because: str = "", error: str | None = None) -> dict:
+    declared = runner.step(1, "declare_blockers", {"blocks": [{"blocker": f"@{b}", "attacker": f"@{a}"} for b, a in blocks], **({"because": because} if because else {})}, error=error)
+    for seat in (0, 1, 2) if error is None else ():
+        runner.step(seat, "pass_priority")
+    return declared
+
+
+def test_a_creature_that_cant_block_is_not_declared_as_a_blocker():
+    """"This creature can't block." is on 8 creatures in 16 of the 38 lists played, Bloodghast and Gravecrawler among them."""
+    table, runner = battle(["Grizzly Bears"], ["Bloodghast"])
+    attack(table, runner, "Grizzly Bears")
+    refused = block(table, runner, ("Bloodghast", "Grizzly Bears"), error="say_why")
+    assert refused["error"]["message"].startswith("Bloodghast can't block. If an effect allows this block all the same")
+    block(table, runner, ("Bloodghast", "Grizzly Bears"), because="a test")                  # the player's word for an effect is still taken
+    # A token with decayed can't block either: rule 702.147a defines the keyword as that.
+    table, runner = battle(["Grizzly Bears"], [])
+    table.patch([{"op": "create_token", "controller": 1, "token": {"name": "Zombie", "types": "Creature — Zombie", "power": "2", "toughness": "2", "text": "Decayed"}}], "a token")
+    attack(table, runner, "Grizzly Bears")
+    assert "Zombie can't block." in block(table, runner, ("Zombie", "Grizzly Bears"), error="say_why")["error"]["message"]
+
+
+def test_a_creature_that_cant_be_blocked_is_not_blocked_whoever_says_so():
+    table, runner = battle(["Slither Blade", "Grizzly Bears", "Hill Giant", "Aqueous Form"], ["Hill Giant"])
+    runner.step(0, "act", {"because": "the Aura is on the Bears", "mutations": [{"op": "attach", "obj": "@Aqueous Form", "host": "@Grizzly Bears"},
+                                                                            {"op": "annotate", "obj": "@Hill Giant", "text": "can't be blocked this turn (Rogue's Passage)", "expires": "eot"}]})
+    attack(table, runner, "Slither Blade", "Grizzly Bears", "Hill Giant")
+    giant = next(c["handle"] for c in table.view(1)["battlefield"] if c["name"] == "Hill Giant" and c["controller"] == 1)
+    said = [table.act(1, "declare_blockers", {"blocks": [{"blocker": giant, "attacker": runner.handle(1, f"@{name}")}]})["error"]["message"].split(" If an effect")[0]
+            for name in ("Slither Blade", "Grizzly Bears")]
+    assert said == ["Slither Blade can't be blocked.", "Grizzly Bears can't be blocked (Aqueous Form says so)."]
+    attacking = next(c["handle"] for c in table.view(1)["battlefield"] if c["name"] == "Hill Giant" and c["controller"] == 0)
+    noted = table.act(1, "declare_blockers", {"blocks": [{"blocker": giant, "attacker": attacking}]})["error"]["message"]
+    assert noted.startswith("Hill Giant carries the note \"can't be blocked this turn (Rogue's Passage)\".")
+    # A note that only limits who may block it is nothing the table can check, and is not held against a block.
+    table.game.objects[table.handles[1].resolve("c", attacking)].annotations[0]["text"] = "can't be blocked by creatures with power 2 or less"
+    assert "error" not in table.act(1, "declare_blockers", {"blocks": [{"blocker": giant, "attacker": attacking}]})
+
+
+def test_infect_and_toxic_are_dealt_as_the_rules_say():
+    """Toxic is on 9 creatures and infect on 6 in the lists played, and a card that is only keywords gets no hook from the
+    auditor: the table dealt their combat damage as life."""
+    table, runner = battle(["Plague Stinger", "Blightbelly Rat", "Ichor Rats"], ["Hill Giant"])
+    attack(table, runner, "Plague Stinger", "Blightbelly Rat", "Ichor Rats")
+    block(table, runner, ("Hill Giant", "Ichor Rats"))
+    offered = table.proposed_damage(0)
+    assert offered["lines"] == ["Plague Stinger deals 1 to Bob as poison counters", "Blightbelly Rat deals 2 to Bob and gives 1 poison counter(s)",
+                                "Ichor Rats deals 2 to Hill Giant as -1/-1 counters", "Hill Giant deals 3 to Ichor Rats", "Ichor Rats dies"] and not offered["unsure"]
+    dealt = runner.step(0, "combat_damage", {"as_proposed": True})["log"]
+    assert "Plague Stinger deals 1 to Bob as 1 poison counter(s) (infect: Bob has 1)." in dealt
+    assert "Blightbelly Rat deals 2 to Bob (38 life), and gives 1 poison counter(s) (toxic: Bob has 2)." in dealt
+    assert "Ichor Rats deals 2 to Hill Giant as 2 -1/-1 counter(s) (infect)." in dealt
+    bob, giant = table.game.seats[1], next(o for o in table.game.objects.values() if o.name == "Hill Giant")
+    assert (bob.life, bob.counters) == (38, {"poison": 2}) and (giant.counters, giant.damage) == ({"-1/-1": 2}, 0) and replays(table)
+    assert any(a.get("poison") == 1 and a.get("infect") for a in table.events[-1]["args"]["assignments"])       # the journal says what the damage came to
+    # Assigned by hand, the damage is dealt the same way; and under the rules of a game played before, it is life, as that game's journal has it.
+    table, runner = battle(["Plague Stinger"], [])
+    attack(table, runner, "Plague Stinger")
+    block(table, runner)
+    runner.step(0, "combat_damage", {"assignments": [{"source": "@Plague Stinger", "target": {"seat": 1}, "amount": 1}]})
+    assert (table.game.seats[1].life, table.game.seats[1].counters) == (40, {"poison": 1})
+    old, runner = battle(["Plague Stinger"], [], mechanics=12)
+    attack(old, runner, "Plague Stinger")
+    block(old, runner)
+    runner.step(0, "combat_damage", {"as_proposed": True})
+    assert (old.game.seats[1].life, old.game.seats[1].counters) == (39, {}) and replays(old)
+
+
+def test_a_creature_given_enough_counters_by_infect_dies_and_infect_from_equipment_counts():
+    table, runner = battle(["Grizzly Bears", "Grafted Exoskeleton"], ["Grizzly Bears"])
+    runner.step(0, "act", {"because": "equipped", "mutations": [{"op": "attach", "obj": "@Grafted Exoskeleton", "host": "@Grizzly Bears"}]})
+    attack(table, runner, "Grizzly Bears")
+    blocker = next(c["handle"] for c in table.view(1)["battlefield"] if c["name"] == "Grizzly Bears" and c["controller"] == 1)
+    table.act(1, "declare_blockers", {"blocks": [{"blocker": blocker, "attacker": next(c["handle"] for c in table.view(1)["battlefield"] if c.get("attached_to") is None
+                                                                                   and c["name"] == "Grizzly Bears" and c["controller"] == 0)}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    dealt = runner.step(0, "combat_damage", {"as_proposed": True})["log"]
+    assert "Grizzly Bears deals 2 to Grizzly Bears as 2 -1/-1 counter(s) (infect)." in dealt                  # the Equipment's +2/+2 is the auditor's to stamp; its infect is data
+    assert "Grizzly Bears has toughness 0 or less and is put into its owner's graveyard (rule 704.5f)." in dealt
+    assert [c["controller"] for c in table.view(0)["battlefield"] if c["name"] == "Grizzly Bears"] == []     # each killed the other: 2 damage on a 2/2, two counters on a 2/2
+
+
+def test_what_the_table_cannot_apply_hands_the_damage_to_the_players_and_names_the_card():
+    """Protection, shadow and "each creature assigns combat damage equal to its toughness" are nothing the table applies. It
+    says so with the card's name, before anyone trusts its sums or its check of a block."""
+    table, runner = battle(["Grizzly Bears", "Nether Traitor"], ["Malakir Bloodwitch"])
+    assert table.bearing("combat") == []                                                           # nobody is in combat yet, and nothing in play speaks of others
+    declared = attack(table, runner, "Grizzly Bears", "Nether Traitor")
+    assert "lints" not in declared
+    blocked = block(table, runner, ("Malakir Bloodwitch", "Nether Traitor"))
+    assert blocked["lints"] == ["Malakir Bloodwitch says \"protection from white\", which the table does not check: the block stands only if that allows it.",
+                                "Nether Traitor says \"Shadow\", which the table does not check: the block stands only if that allows it."]
+    assert table.bearing("combat") == [{"source": "Malakir Bloodwitch", "controller": 1, "text": "protection from white"}]
+    assert table.proposed_damage(0)["unsure"] == ['Malakir Bloodwitch says "protection from white"']
+    # A permanent that speaks of every creature bears on a combat it is not in.
+    table, runner = battle(["Grizzly Bears", "Doran, the Siege Tower"], [])
+    attack(table, runner, "Grizzly Bears")
+    block(table, runner)
+    assert [b["source"] for b in table.bearing("combat")] == ["Doran, the Siege Tower"] and "assigns combat damage equal to its toughness" in table.proposed_damage(0)["unsure"][0]
+
+
+def test_the_card_data_reads_what_a_permanent_says_of_combat():
+    read = lambda text, name="": {k: v for k, v in combat_facts(text, name).items() if v and k != "host"} | {f"host {k}": v for k, v in combat_facts(text, name)["host"].items() if v}
+    assert read("This creature can't block and can't be blocked.") == {"cant_block": True, "unblockable": True}
+    assert read("Skrelv, Defector Mite can't block.\nToxic 1", "Skrelv, Defector Mite") == {"cant_block": True, "toxic": 1}
+    assert read("Flying, infect") == {"as_counters": True} and read("Decayed") == {"cant_block": True}
+    assert read("Equipped creature can't be blocked and has shroud.") == {"host unblockable": True}
+    assert read("Enchanted creature can't attack or block.") == {"host cant_block": True, "host says": [{"text": "Enchanted creature can't attack or block.", "on": ["block", "attack"]}]}
+    # A condition makes it nothing the table applies, and a sentence about other creatures is said of others.
+    assert read("This creature can't be blocked as long as defending player has a rad counter.")["says"][0]["on"] == ["block", "damage"]
+    assert read("This creature can't attack or block unless you control seven or more lands.")["says"][0]["on"] == ["block", "attack"]
+    assert read("Creatures you control have skulk.") == {"others": [{"text": "Creatures you control have skulk.", "on": ["block", "damage"]}]}
+    assert read("Prevent all noncombat damage that would be dealt to other creatures you control.") == {}
+    # Triggers, activated abilities, what is granted in quotes and reminder text are not what a permanent always says.
+    assert read("Whenever this creature attacks, it gets +1/+0.\n{4}, {T}: Target creature can't be blocked this turn.\nCreature tokens you control have \"This creature can't block.\"\n"
+                "Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)") == {}
