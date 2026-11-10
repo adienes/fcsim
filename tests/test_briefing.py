@@ -37,6 +37,22 @@ def test_cards_in_graveyards_and_exile_are_named_and_only_the_live_ones_are_give
     table.game.ledger.append({"kind": "static", "text": "You may cast Lightning Bolt from a graveyard this turn.", "source": None, "controller": me})
     assert "Lightning Bolt deals 3 damage to any target." in cards_section(pod.sitting.briefing(me)) and "Counter target spell." not in pod.sitting.briefing(me)
     assert bolt.name in pod.sitting.reference(me) and "Counterspell" not in pod.sitting.reference(me)
+    # A commander in its command zone has its handle beside its name: it is cast from there. One pilot wrote "c?" for it.
+    mine = table.view(me)["seats"][me]["command"][0]
+    assert f"  command: {mine['name']} [{mine['handle']}]" in told
+
+
+def test_what_a_seat_alone_was_told_is_not_repeated_at_length_in_the_news(database, tmp_path):  # noqa: F811
+    """A library looked through is ninety names in the result of the look, and was ninety names again in the news that
+    headed the next result."""
+    from fcsim.play import briefing as brief
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    seen = len(table.events)
+    table.act(me, "act", {"because": "A made-up effect: look at my library.", "mutations": [{"op": "look", "from": {"seat": me, "zone": "library", "position": "top", "count": 90}}]})
+    news = brief.news(table, me, seen)
+    assert "look(s) at 90 card(s)" in news and "(the call's own result had the rest)" in news and len(news) < 700
+    assert len(" ".join(table.events[-1]["private"][str(me)])) > 700               # the table told it all, once
 
 
 def test_a_wake_that_carries_on_is_told_the_table_and_only_the_cards_that_are_new(database, tmp_path):  # noqa: F811

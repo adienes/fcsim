@@ -247,3 +247,136 @@ def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_
     dealt = runner.results[-1]
     assert "refused" not in dealt and not wake["tool_errors"] and table.game.seats[victim].life == 39 and table.game.turn.step == "main2"
     assert sum(1 for e in table.events if e["tool"] == "combat_damage") == 1                    # nothing had happened since the attack: the table's sums, dealt once
+
+
+NOTES = "Turn 1: Elves in. Holding nothing; the Signet next turn."
+
+
+def test_a_plan_that_stops_at_the_blocks_keeps_its_notes_and_its_policy_and_says_the_attack_is_not_over(database, tmp_path):  # noqa: F811
+    """"The plan stopped right after the attack, so my notes didn't get written and my response setting for other players'
+    turns didn't get set. I'll need to do both at my next wake": twice in one game, and a third pilot took the end of its
+    wake at the blocks for its combat damage not happening."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, victim = pod.sitting.table, (me + 1) % 3
+    _place(table, victim, "battlefield", "Llanowar Elves")                      # something that could block: its player has to be woken to say
+    steps = [{"tool": "declare_attackers", "args": {**attack(at, victim), "until": "main2"}},
+             {"tool": "pass_priority", "args": {"until": "cleanup", "notes": NOTES, "policy": "pass_always", "hold_for_end_step": True}}]
+    runner = Scripted(lambda tool, _: tool("plan", steps=steps))
+    wake = play(pod, me, runner)
+    told = runner.results[0]
+    assert told["plan"] == {"steps": 2, "made": 1, "stopped": "after step 1 (`declare_attackers`) the table stopped waiting for you", "not_made": ["pass_priority"]}
+    assert told["kept"] == 'Of the steps not made: your notes were written; your response policy was set to "pass_always".'
+    assert table.notes[me] == NOTES and table.game.seats[me].response_policy == "pass_always" and table.game.seats[me].holds_for_end_step
+    assert f"The table is no longer waiting for you: it is waiting for {pod.sitting.names[victim]} to declare blockers. Your attack is not over" in told["wake"]
+    assert "Stop calling tools and give your summary." in told["wake"] and wake["forced"] is None and table.expected() == [(victim, "declare_blockers")]
+    assert not [e for e in table.events if e["seat"] == me and e["tool"] == "pass_priority" and e["args"].get("until") == "cleanup"]     # the pass itself was not made
+    # A plan that stops while the table still waits for its author keeps nothing: the author goes on, and says it again.
+    pod, me, at, _ = main_phase(database, tmp_path / "refused")
+    stopped = [{"tool": "cast", "args": {"card": "c9999"}}, {"tool": "pass_priority", "args": {"until": "cleanup", "notes": NOTES}}]
+    runner = Scripted(lambda tool, _: tool("plan", steps=stopped))
+    play(pod, me, runner)
+    assert "kept" not in runner.results[0] and pod.sitting.table.notes[me] == ""
+
+
+def test_a_trigger_a_plan_was_about_to_add_when_the_pen_moved_on_is_put_in_front_of_its_player_again(database, tmp_path, anyone_could_act):  # noqa: F811
+    """"The Chulane draw from my last spell hasn't gone on the stack yet. The table stopped waiting for me before I could add
+    it": the last trigger the table listed took the pen with it, to a player who responded, and the one the pilot was to
+    add beside it waited for a later wake."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, other = pod.sitting.table, (me + 1) % 3
+    table.queue_trigger(me, "Whenever you cast an artifact spell, you gain 1 life.")        # the trigger the table lists, once the cast has passed priority
+    unlisted = "Whenever you cast an artifact spell, draw a card."
+    steps = [{"tool": "cast", "args": {"card": at["Sol Ring"], "payment": "auto", "resolves": "auto_permanent"}},
+             {"tool": "add_trigger", "args": {"pending": table.view(me)["waiting_triggers"][0]["handle"], "targets": [{"seat": other}], "pass": False}},
+             {"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": unlisted}},
+             {"tool": "pass_priority", "args": {"until": "cleanup", "notes": NOTES}}]
+    runner = Scripted(lambda tool, _: tool("plan", steps=steps))
+    responds = Scripted(answers={"respond": {"respond": True, "ask_again": True, "why": "before that resolves"}})
+    play(pod, me, runner, responds)
+    told = runner.results[0]
+    assert told["plan"]["made"] == 2 and told["plan"]["stopped"] == "after step 2 (`add_trigger`) the table stopped waiting for you"
+    assert "the trigger of step 3 is put in front of you again, and the table waits for it before anyone next receives priority" in told["kept"]
+    assert "your notes were written" in told["kept"] and table.notes[me] == NOTES
+    waiting = [t for t in table.game.pending_triggers if t["seat"] == me]
+    assert [t["text"] for t in waiting] == [f"Llanowar Elves: {unlisted} (because the table moved on before step 3 of your plan put it on the stack)"]
+    # Whoever responded passes after all: before anyone else has priority the table waits for the trigger, and its player is told whose doing it is.
+    assert table.expected() == [(other, "priority")] and "ok" in table.act(other, "pass_priority")
+    assert table.expected() == [(me, "triggers")]
+    briefing = pod.sitting.briefing(me)
+    assert f"Llanowar Elves: {unlisted}" in briefing and "What set them off: your own plan named this trigger, and the table moved on before that step was made." in briefing
+
+
+def test_a_resolution_asked_for_while_its_spell_is_still_on_the_stack_is_preceded_by_the_pass_that_lets_it_resolve(database, tmp_path):  # noqa: F811
+    """Three of one game's seven calls refused for the pen were a `resolve` by a player with priority and its own spell or
+    ability on top of the stack; each was followed by the pass, and then by the same `resolve`."""
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table = pod.sitting.table
+    runner = Scripted(lambda tool, _: [tool("cast", card=at["Sol Ring"], payment="auto", **{"pass": False}), tool("resolve", finish=True, card_to="battlefield")])
+    wake = play(pod, me, runner)
+    held, resolved = runner.results
+    assert held["pen"] == {"kind": "priority", "seats": [me]} and resolved["ok"] and "refused" not in resolved and not wake["tool_errors"]
+    assert "Sol Ring" in {table.game.objects[i].name for i in table.game.battlefield} and not table.game.stack
+    assert [e["tool"] for e in table.events if e["seat"] == me][-4:-1] == ["cast", "pass_priority", "finish_resolution"]    # each an explicit call, as by hand
+    # With nothing of its own to resolve the call is refused as ever, and nothing is passed for it.
+    pod, me, at, _ = main_phase(database, tmp_path / "nothing")
+    before = len(pod.sitting.table.events)
+    play(pod, me, runner := Scripted(lambda tool, _: tool("resolve", finish=True)))
+    assert runner.results[0]["error"]["code"] == "not_your_pen" and len(pod.sitting.table.events) == before + 1    # the default pass of a wake that did nothing
+
+
+def upkeep_of(pod, seat: int, text: str) -> None:
+    """Play on to `seat`'s next upkeep, where a trigger with this text waits for it."""
+    from fcsim.play.scheduler import default_action
+    table = pod.sitting.table
+    for _ in range(200):
+        if table.awaiting_audit:
+            if table.game.control.detail["resume"]["do"] == "next_turn" and table.game.turn_order_from(table.game.turn.active)[1] == seat:
+                table.queue_trigger(seat, text)
+            table.release()
+        elif table.expected() == [(seat, "triggers")]:
+            return
+        else:
+            default_action(table, table.expected()[0][0])
+    raise AssertionError("the table never came to that upkeep")
+
+
+def test_a_step_of_a_plan_written_for_the_upkeep_is_made_in_the_upkeep(database, tmp_path):  # noqa: F811
+    """One plan put its upkeep trigger on the stack with a script, and was passed for through its upkeep and its draw as the
+    trigger resolved: the next step, written for the upkeep, was made in the main phase, "missed in upkeep, correcting"."""
+    gain = {"text": "At the beginning of your upkeep, you gain 1 life.", "script": [{"op": "life", "who": "you", "delta": 1}]}
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, (pod.sitting.table.game.turn.active + 1) % 3
+    upkeep_of(pod, me, gain["text"])
+    steps = [{"tool": "add_trigger", "args": {"script": gain["script"]}},
+             {"tool": "act", "args": {"because": "A made-up upkeep effect the table does not list.", "mutations": [{"op": "life", "seat": me, "delta": 1}]}},
+             {"tool": "pass_priority", "args": {"until": "main1"}}]
+    pod.sitting.roles.seats[:] = [Scripted(lambda tool, _: tool("plan", steps=steps)) if seat == me else Scripted() for seat in range(3)]
+    with pod.sessions.serving():
+        pod.sessions.wake(me, "triggers")
+    told = pod.sitting.roles.seats[me].results[0]
+    assert told["plan"]["made"] == 3 and table.game.seats[me].life == 42 and table.game.turn.step == "main1"
+    assert [(e["tool"], e["step"]) for e in table.events if e["seat"] == me and e["tool"] in ("add_trigger", "act")] == [("add_trigger", "upkeep"), ("act", "upkeep")]
+    # With a land to play next, the driver passes on to the main phase as ever, and the card drawn on the way stops the plan.
+    pod = pod_by_hand(database, tmp_path / "land")
+    table, me = pod.sitting.table, (pod.sitting.table.game.turn.active + 1) % 3
+    upkeep_of(pod, me, gain["text"])
+    land = table.view(me)["seats"][me]["hand"]["cards"][0]["handle"]
+    steps = [{"tool": "add_trigger", "args": {"script": gain["script"]}}, {"tool": "play_land", "args": {"card": land}}]
+    pod.sitting.roles.seats[:] = [Scripted(lambda tool, _: tool("plan", steps=steps)) if seat == me else Scripted() for seat in range(3)]
+    with pod.sessions.serving():
+        pod.sessions.wake(me, "triggers")
+    told = pod.sitting.roles.seats[me].results[0]
+    assert told["plan"]["made"] == 1 and "step 1 (`add_trigger`) showed you" in told["plan"]["stopped"] and table.game.turn.step == "main1"
+
+
+def test_a_plan_stops_at_a_trigger_that_went_on_the_stack_without_its_script(database, tmp_path):  # noqa: F811
+    pod, me, at, _ = main_phase(database, tmp_path)
+    text = "When this creature dies, create a 1/1 Saproling creature token. It gains haste until end of turn."
+    steps = [{"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": text, "script": [{"op": "create_token", "token": {"name": "Saproling"}, "count": 1}]}},
+             {"tool": "pass_priority", "args": {"until": "cleanup"}}]
+    runner = Scripted(lambda tool, _: tool("plan", steps=steps))
+    wake = play(pod, me, runner)
+    told = runner.results[0]
+    assert told["plan"]["stopped"] == "step 1 (`add_trigger`) went on the stack without its script, to be resolved by hand" and not wake["tool_errors"]
+    assert 'its text speaks of the token it makes ("It"), which a script cannot name' in told["results"][0]["script_ignored"]
+    assert told["pen"]["kind"] == "resolution" and "Your spell or ability is resolving" in told["carry_on"]

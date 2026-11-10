@@ -149,3 +149,33 @@ def test_a_card_looked_up_is_given_as_a_reader_is_given_it_with_each_levels_abil
     tools = SeatTools(table, 0, table.open_wake(0), database=CardDatabase(tmp_path / "cards.sqlite"))
     text = tools.call("r1", "lookup_card", {"name": "Hearthhull, the Worldseed"})["faces"][0]["oracle_text"]
     assert text.splitlines()[-1] == 'With 8 or more charge counters on it, it has: "Flying, vigilance, haste" and "Whenever you sacrifice a land, each opponent loses 2 life."'
+
+
+def test_a_pass_that_is_refused_says_that_the_notes_and_the_policy_that_came_with_it_are_recorded():
+    table, tools, _ = seat_tools()
+    table.act(0, "pass_priority")                                                # the pen is with the next player
+    result = tools.call("r1", "pass_priority", {"until": "cleanup", "notes": "Kept the Bear back.", "policy": "pass_always"})
+    assert result["error"]["code"] == "not_your_pen" and result["kept"] == "Your notes and response policy had been recorded before the pass was refused."
+    assert table.notes[0] == "Kept the Bear back." and table.game.seats[0].response_policy == "pass_always"
+    assert "kept" not in tools.call("r2", "pass_priority", {})                    # refused, and nothing came with it
+
+
+def test_a_card_searched_for_in_ones_own_library_is_named_and_the_look_that_finds_it_is_made_for_the_player():
+    """A fetch land in one game: a `move` by name refused, a look at ninety cards, then the move by handle."""
+    table, tools, at = seat_tools()
+    library = len(table.game.seats[0].library)
+    result = tools.call("r1", "act", {"because": "A made-up effect: search for a Wastes, put it onto the battlefield, then shuffle.",
+                                      "mutations": [{"op": "move", "obj": "Wastes", "to": "battlefield", "enters": {"tapped": True}}, {"op": "shuffle"}]})
+    assert result["ok"] and "looked through your library for Wastes" in result["searched"] and [c["name"] for c in result["shown"]] == ["Wastes"]   # not the library
+    assert made(table, len(table.events) - 2) == [(0, "act"), (0, "act")]                    # the look, then the move: two explicit calls, as by hand
+    assert "look(s) at" in table.events[-2]["public"][-1] and len(table.game.seats[0].library) == library - 1
+    assert [table.game.objects[i].name for i in table.game.battlefield].count("Wastes") == 1
+    assert not any(o.known_by for o in table.game.objects.values() if o.zone == "library")   # shuffled: nothing of the library is known
+    # By place, which says the library where a card of the same name is somewhere in sight: two of them, into the hand.
+    result = tools.call("r2", "act", {"because": "A made-up effect.", "mutations": [{"op": "move", "from": {"zone": "library", "name": "wastes", "count": 2}, "to": "hand"}]})
+    assert result["ok"] and [c["name"] for c in result["hand"]].count("Wastes") == 2 and len(table.game.seats[0].library) == library - 3
+    # A card that is not there is said to be, once the library has been looked through; and a name in sight stays the table's to read.
+    start = len(table.events)
+    missing = tools.call("r3", "act", {"because": "A made-up effect.", "mutations": [{"op": "move", "from": {"zone": "library", "name": "Sol Ring"}, "to": "hand"}]})
+    assert missing["error"]["code"] == "not_in_library" and made(table, start) == [(0, "act")]
+    assert tools.call("r4", "act", {"because": "A made-up effect.", "mutations": [{"op": "move", "obj": "Forest", "to": "graveyard"}]})["error"]["code"] == "unknown_handle"

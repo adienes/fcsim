@@ -441,6 +441,13 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
 
 # Calls that answer a waiting trigger or change nothing: what set the waiting triggers off is the last event before them.
 _AFTER_THE_FACT = frozenset({"add_trigger", "skip_trigger", "write_notes", "say", "set_response_policy"})
+_PLANNED = "of your plan put it on the stack"
+
+
+def planned_trigger(text: str, source: str, step: int) -> str:
+    """A trigger a seat's plan was about to put on the stack when the table moved on, as the table is told to wait for it
+    again (`Sessions.left_undone`): the seat's own words for it, with the permanent it named."""
+    return f"{source + ': ' if source and source not in text else ''}{text} (because the table moved on before step {step} {_PLANNED})"
 
 
 def set_off(table: Table) -> str:
@@ -457,16 +464,24 @@ def set_off(table: Table) -> str:
     if origin is None:
         return "What set them off: nothing in the record."
     if origin["tool"] == "queue_trigger":
-        return "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
+        return ("What set them off: your own plan named this trigger, and the table moved on before that step was made. Put it on the stack now, "
+                "unless what has happened since changes it." if _PLANNED in str(origin["args"].get("text")) else
+                "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you.")
     if origin["tool"] == "pass_priority" and origin["step"] != game.turn.step:
         return (f"What set them off: what the table did by itself as the {game.turn.step} step began (such as the untap, the turn's own "
                 "draw, the step's own triggers), not anything a player did in that step.")
     return f"What set them off: event {origin['n']} ({game.seats[origin['seat']].name}, {origin['tool']}, {origin['step']} step): " + " ".join(origin["public"])[:300]
 
 
+def _short(text: str, most: int = 400) -> str:
+    """What a seat alone was told, as the news repeats it: a library looked through was ninety names, told once in the
+    result of the look and again at the head of whatever came next."""
+    return text if len(text) <= most else text[:most].rsplit(", ", 1)[0] + ", ... (the call's own result had the rest)"
+
+
 def news(table: Table, seat: int, since: int) -> str:
     events = table.act(seat, "get_log", {"since": since})["events"]
-    lines = [f"[{e['step']}] " + " ".join(e["text"]) + (" (to you: " + " ".join(e["private"]) + ")" if e.get("private") else "")
+    lines = [f"[{e['step']}] " + " ".join(e["text"]) + (" (to you: " + _short(" ".join(e["private"])) + ")" if e.get("private") else "")
              for e in events if (e["text"] and not e.get("passes") and (e["tool"] != "pass_priority" or len(e["text"]) > 1))
              or e.get("private")][-40:]  # passes are noise, unless the table did something by itself as one was made
     return "Since your last wake:\n" + "\n".join(lines) if lines else "Nothing has happened since your last wake."

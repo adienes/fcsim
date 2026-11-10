@@ -29,14 +29,26 @@ VOCABULARY = ("counters {on, kind, delta}; life {who, delta}; draw {who, count};
               "\"minus_that_many\" for the amount it was about; `to` is battlefield, graveyard, exile, hand or command")
 
 
+# A sentence that begins by speaking of "it" or "them" straight after one that makes tokens: it is the tokens it speaks of.
+_ITS_TOKENS = re.compile(r"\btokens?\b[^.]*\.\s+(?:(?:It|They|That token|Those tokens)\b|[A-Z][a-z]+ (?:it|them|that token|those tokens)\b)")
+
+
 def refusal(text: str, script=None, targets=None) -> str | None:
     """Why the table would refuse a script for a trigger with this text, or None if it would take one. With `script` and
-    `targets`, why it would refuse this script on this call."""
+    `targets`, why it would refuse this script on this call.
+
+    One refusal is this module's own, made before the table is asked: an ability that makes a token and then speaks of it
+    ("Sacrifice it at the beginning of the next end step") has no script, because a script's only word for a permanent is
+    "self", the one the ability is on. A pilot wrote that sacrifice as a delayed move of "self", and at the end step the
+    table put the creature that made the token into the graveyard, the token having died in combat."""
     if targets:
         return "a trigger with targets is resolved by hand"
     named = scripts.unscriptable(text)
     if named:
         return f"its text speaks of \"{named}\", which a script cannot name"
+    made = _ITS_TOKENS.search(re.sub(r"\([^)]*\)", "", str(text).split(" (because ")[0]))
+    if made:
+        return f"its text speaks of the token it makes (\"{made[0].rpartition('. ')[2]}\"), which a script cannot name"
     if script is not None and (wrong := scripts.problem(scripts.shaped(script))) is not None:
         return f"that is not a script the table can run ({wrong})"
     return None

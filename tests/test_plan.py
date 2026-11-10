@@ -129,15 +129,20 @@ def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made
 def test_a_plan_stops_at_a_refused_step_and_at_a_random_outcome(database, tmp_path):  # noqa: F811
     pod, me, at, lands = main_phase(database, tmp_path)
     steps = [{"tool": "play_land", "args": {"card": at["land"]}}, {"tool": "cast", "args": {"card": "c9999"}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
-    shuffle = [{"tool": "act", "args": {"because": "A made-up effect: shuffle.", "mutations": [{"op": "shuffle"}]}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
-    runner = Scripted(lambda tool, _: [tool("plan", steps=steps), tool("plan", steps=shuffle), tool("plan", steps=[{"tool": "get_view"}]), tool("plan", steps=[])])
+    die = [{"tool": "act", "args": {"because": "A made-up effect: roll a die.", "mutations": [{"op": "roll", "sides": 6}]}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
+    # A shuffle is chance too, and shows nobody anything: a library searched and shuffled stopped five plans of one game.
+    shuffle = [{"tool": "act", "args": {"because": "A made-up effect: shuffle.", "mutations": [{"op": "shuffle"}]}},
+               {"tool": "cast", "args": {"card": at["Sol Ring"], "payment": "auto", "resolves": "auto_permanent"}}]
+    runner = Scripted(lambda tool, _: [tool("plan", steps=steps), tool("plan", steps=die), tool("plan", steps=[{"tool": "get_view"}]), tool("plan", steps=[]),
+                                        tool("plan", steps=shuffle)])
     wake = play(pod, me, runner)
-    refused, random, unknown, empty = runner.results
+    refused, random, unknown, empty, shuffled = runner.results
     assert refused["plan"] == {"steps": 3, "made": 1, "stopped": "step 2 (`cast`) was refused, and nothing after it was tried", "not_made": ["cast"]}
     assert refused["results"][1]["error"]["code"] == "unknown_handle" and pod.sitting.table.game.turn.land_plays == 1
     assert random["plan"]["stopped"] == "step 1 (`act`) had a random outcome: decide the rest knowing that"
     assert unknown["error"]["code"] == "bad_plan" and "`get_view`, which is not a tool a step can be" in unknown["error"]["message"]
-    assert empty["error"]["code"] == "bad_plan" and wake["tool_calls"] == 4 and [c["error"] for c in wake["tool_errors"]] == ["unknown_handle", "bad_plan", "bad_plan"]
+    assert empty["error"]["code"] == "bad_plan" and wake["tool_calls"] == 5 and [c["error"] for c in wake["tool_errors"]] == ["unknown_handle", "bad_plan", "bad_plan"]
+    assert shuffled["plan"] == {"steps": 2, "made": 2} and "Sol Ring" in {pod.sitting.table.game.objects[i].name for i in pod.sitting.table.game.battlefield}
 
 
 def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path, anyone_could_act):  # noqa: F811

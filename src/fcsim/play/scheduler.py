@@ -75,11 +75,14 @@ class Scheduler:
         game = self.sitting.table.game
         return len(game.alive()) - len(self.sitting.table.pending_losses()) < 2
 
-    def settle(self, me: int | None = None) -> str:
+    def settle(self, me: int | None = None, *, stays: bool = False) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
         "stuck", "audit" (the table waits at a checkpoint the audits have something to do at), "wake" (some seat
-        must decide), or "yours" when called from inside seat `me`'s wake and the pen has come back to it."""
+        must decide), or "yours" when called from inside seat `me`'s wake and the pen has come back to it.
+        With `stays`, `me` is in the middle of a plan whose next step may be meant for its upkeep or draw step, and is
+        not passed for there: one plan put its upkeep trigger on the stack, was passed through to its main phase as the
+        trigger resolved, and made the step it had written for the upkeep there."""
         table = self.sitting.table
         while True:
             self.audits.rehook()
@@ -116,7 +119,7 @@ class Scheduler:
                 if default_action(self.sitting.table, seat) is None:
                     return "stuck"
                 continue
-            quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw")
+            quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw") and not (stays and seat == me)
             if kind == "priority" and not game.stack and seat != game.turn.active:
                 # An empty stack on someone else's turn. Usually there is nothing to do and the driver
                 # passes; at the moments that matter the seats that could act are asked first, together.

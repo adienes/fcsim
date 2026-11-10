@@ -40,12 +40,13 @@ def _object_line(obj: dict, names: dict[str, str], combat: dict[str, str], datab
     return "; ".join(parts)
 
 
-def _elsewhere(obj: dict) -> str:
+def _elsewhere(obj: dict, zone: str) -> str:
     """A card in a command zone, a graveyard or exile: its name, with the counters and notes it carries there. A suspended
-    card's time counters were in the view and not in this text, and a pilot asked to take one off had nowhere seen them."""
+    card's time counters were in the view and not in this text, and a pilot asked to take one off had nowhere seen them.
+    A commander in its command zone has its handle too: it is cast from there, and one pilot wrote "c?" for it."""
     carried = (["counters: " + ", ".join(f"{n} {kind}" for kind, n in obj["counters"].items())] if obj.get("counters") else []) \
         + [f"note: \"{a['text']}\"" for a in obj.get("annotations", [])]
-    return obj.get("name", "a face-down card") + (f" ({'; '.join(carried)})" if carried else "")
+    return obj.get("name", "a face-down card") + (f" [{obj['handle']}]" if zone == "command" and obj.get("handle") else "") + (f" ({'; '.join(carried)})" if carried else "")
 
 
 def describe(view: dict, database: CardDatabase | None = None, incomplete: dict[str, str] | None = None) -> str:
@@ -87,7 +88,7 @@ def describe(view: dict, database: CardDatabase | None = None, incomplete: dict[
         for zone in ("command", "graveyard", "exile"):
             if seat[zone]:
                 order = " (top first)" if zone == "graveyard" else ""
-                lines.append(f"  {zone}{order}: " + ", ".join(_elsewhere(o) for o in seat[zone]))
+                lines.append(f"  {zone}{order}: " + ", ".join(_elsewhere(o, zone) for o in seat[zone]))
         for zone in ("hand", "library"):
             if seat[zone].get("known"):
                 lines.append(f"  revealed in {zone}: " + ", ".join(o.get("name", "?") for o in seat[zone]["known"]))
