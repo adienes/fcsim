@@ -228,6 +228,61 @@ def test_hybrid_snow_and_colorless_costs_are_understood(cost, sources, payable):
     assert mana.parse_cost("{HW}") is None and mana.parse_cost("{X}{2}{U}", x=3) == (5, [{"U"}])
 
 
+def test_only_the_player_attacked_blocks_unless_an_effect_says_otherwise():
+    table, runner, n = combat_table({})
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n['A1']}", "target": {"seat": 1}}, {"attacker": f"@{n['A2']}", "target": {"seat": 2}}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    wrong = {"blocks": [{"blocker": f"@{n['B1']}", "attacker": f"@{n['A2']}"}]}
+    refused = runner.step(1, "declare_blockers", wrong, error="say_why")["error"]["message"]
+    assert refused.startswith(f"{n['A2']} is attacking Cat, not you")
+    runner.step(1, "declare_blockers", {**wrong, "because": "an effect lets Bob block for Cat"})
+    assert table.game.turn.blockers and table.expected() == [(2, "declare_blockers")]
+
+
+@pytest.mark.parametrize("first", [0, 2])
+def test_a_player_who_concedes_before_keeping_is_not_waited_for_and_no_turn_is_skipped(first):
+    table = Table(seats(), seed=1, first=first)
+    runner = ScriptedRunner(table)
+    runner.step(0, "keep")
+    runner.step(2, "concede")              # still deciding, and gone: the table waits for Bob alone
+    assert table.expected() == [(1, "mulligan")]
+    runner.step(1, "concede" if first == 0 else "keep")
+    if first == 0:
+        assert table.game.control.kind == "over" and table.game.winner == 0
+        return
+    turn = table.game.turn                 # Cat was to go first: the first turn is Ann's, the next player still in the game
+    assert (turn.number, turn.active, turn.step) == (1, 0, "upkeep") and table.expected() == [(0, "priority")] and replays(table)
+    # The last player still deciding concedes: the first player's turn begins, and is not skipped.
+    table = Table(seats(), seed=1, first=0)
+    runner = ScriptedRunner(table)
+    runner.step(0, "keep"), runner.step(1, "keep"), runner.step(2, "concede")
+    turn = table.game.turn
+    assert (turn.number, turn.active, turn.step) == (1, 0, "upkeep") and table.expected() == [(0, "priority")] and replays(table)
+
+
+def test_a_cast_that_pays_nothing_is_remarked_on_and_a_spell_that_resolves_by_itself_is_logged():
+    told = {"Ann spell": {"types": ["Instant"], "mana_value": 3, "mana_cost": "{2}{U}"}, "Free": {"types": ["Instant"], "mana_value": 0, "mana_cost": "{0}"}}
+    table = Table(seats(), seed=5, first=0, card_lookup=lambda name: told["Free" if name.endswith("0") else "Ann spell"] if "spell" in name else None)
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    costly = next(name for name in hand(table, 0) if "spell" in name and not name.endswith("0"))
+    cast = runner.step(0, "cast", {"card": f"@{costly}", "resolves": "auto_permanent"})
+    assert len(cast["lints"]) == 1 and cast["lints"][0].startswith(f"{costly} costs {{2}}{{U}}, and this cast paid nothing")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert f"{costly} (Ann) has resolved and is on the battlefield." in table.act(1, "get_log")["events"][-1]["text"]
+    other = next(name for name in hand(table, 0) if "spell" in name and not name.endswith("0"))
+    assert "lints" not in runner.step(0, "cast", {"card": f"@{other}", "payment": {"note": "cast for free by Omniscience"}})
+    table.game.objects[table.game.seats[0].hand[0]].name = "Ann spell 0"      # a spell that costs {0}
+    assert "lints" not in runner.step(0, "cast", {"card": "@Ann spell 0"})
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])

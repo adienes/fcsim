@@ -426,6 +426,11 @@ class Table:
         paid = self._pay(game, seat, args.get("payment"))
         lints = []
         tapped = len((args.get("payment") or {}).get("tap", []))
+        owed = mana.parse_cost(info.get("mana_cost") or "", int(args.get("x") or 0)) if info and not face_down else None
+        if not paid and (owed not in (None, (0, [])) or (info and from_command and game.seats[seat].commander_casts.get(name))):
+            # A cast with no payment at all went through without a word, for the auditor to find or not.
+            lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
+                         "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
         if info and tapped and not face_down and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
             lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
         if from_command:
@@ -596,6 +601,11 @@ class Table:
             blocker = self._own(game, seat, block["blocker"], "block")
             if block["attacker"] not in attacking:
                 raise TableError("not_attacking", "You can only block a creature that is attacking.")
+            aimed = next(a["target"] for a in game.turn.attackers if a["attacker"] == block["attacker"])
+            if seat not in (aimed.get("seat"), turn.controller_of(game, aimed)) and not args.get("because") and not self._replaying:
+                raise TableError("say_why", f"{ops._named(mutations.get(game, block['attacker']))} is attacking{self._targets_text(game, [aimed])[10:]}, "
+                                            "not you or a permanent of yours, and only the player attacked blocks it. If an effect lets you block "
+                                            "it all the same, declare your blocks again with `because` naming that effect; nothing has been declared.")
             problem = mechanics.block_problem(game, blocker, mutations.get(game, block["attacker"]), self.card_lookup)
             if problem and self.card_lookup and not args.get("because") and not self._replaying:
                 raise TableError("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "

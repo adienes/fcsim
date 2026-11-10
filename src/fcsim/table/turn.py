@@ -41,7 +41,12 @@ def keep(game: Game, seat: int, bottom: list[int]) -> None:
     player.kept = True
     game.control.seats.remove(seat)
     if not game.control.seats:
-        begin_turn(game, game.turn.active)
+        _first_turn(game)
+
+
+def _first_turn(game: Game) -> None:
+    """Everyone has kept: the game begins, with the first player still in it if the one chosen has already left."""
+    begin_turn(game, game.turn_order_from(game.turn.active)[0] if game.mechanics >= 10 else game.turn.active)
 
 
 def begin_turn(game: Game, seat: int) -> None:
@@ -181,7 +186,7 @@ def _perform(game: Game, step: str) -> bool:
             return True
     elif step == "declare_blockers":
         defenders = [s for s in game.turn_order_from(active)
-                     if any(a["target"].get("seat") == s or _controller_of(game, a["target"]) == s
+                     if any(a["target"].get("seat") == s or controller_of(game, a["target"]) == s
                             for a in turn.attackers)]
         if defenders:
             game.control = Control("turn_action", defenders[:1], {"action": "declare_blockers",
@@ -199,7 +204,7 @@ def _perform(game: Game, step: str) -> bool:
     return False
 
 
-def _controller_of(game: Game, target: dict) -> int | None:
+def controller_of(game: Game, target: dict) -> int | None:
     obj = game.objects.get(target.get("obj", -1))
     return obj.controller if obj else None
 
@@ -446,6 +451,7 @@ def _begin_resolution(game: Game) -> None:
     game.turn.passed = []
     if item.auto_permanent and item.obj in game.objects:
         mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
+        game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) has resolved and is on the battlefield.")
         return grant_priority(game, game.turn.active)
     if item.script:
         from . import ops, scripts  # ops imports this module
@@ -556,6 +562,11 @@ def repair_after_elimination(game: Game) -> None:
     alive = set(game.alive())
     for request in game.requests:
         request["waiting"][:] = [s for s in request["waiting"] if s in alive]
+    if control.kind == "setup" and game.mechanics >= 10:
+        # Conceding before keeping left the table waiting for a keep that could not come; and when the last player still
+        # deciding conceded, priority was given in a turn that had not begun, and the first player's turn was skipped.
+        control.seats[:] = [s for s in control.seats if s in alive]
+        return None if control.seats else _first_turn(game)
     if game.resolution and game.resolution["item"].controller not in alive:
         game.resolution = None
         return grant_priority(game, turn.active)

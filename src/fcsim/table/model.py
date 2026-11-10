@@ -30,6 +30,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A spell cast face down enters face down, and a face-down object is nameless to the facts triggers are matched against. A card
 # moved between hidden zones is known afterwards to those who knew it before, not to whoever moved it.
 # A permanent's hooks follow it to a new controller.
+# A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 MECHANICS = 10
 
