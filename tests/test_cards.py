@@ -258,19 +258,15 @@ def test_cards_are_searched_in_scryfalls_syntax_over_the_local_data(database, ca
         search("order:name", database)
 
 
-def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(database, tmp_path, capsys):
+def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(database, tmp_path, capsys, monkeypatch):
     from fcsim.cli import main
     deck = tmp_path / "talrand.txt"
     deck.write_text("98 Island\n1 Opt\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
-    import os
-    os.environ["FCSIM_DATA"] = str(tmp_path / "data")
+    monkeypatch.setenv("FCSIM_DATA", str(tmp_path / "data"))   # put back afterwards as it was, set or not: later tests may need it
     (tmp_path / "data" / "scryfall").mkdir(parents=True)
     import shutil
     shutil.copy(database.path, tmp_path / "data" / "scryfall" / "cards.sqlite")
-    try:
-        assert main(["cards", "search", "t:instant", "--deck", str(deck), "--names"]) == 0
-    finally:
-        del os.environ["FCSIM_DATA"]
+    assert main(["cards", "search", "t:instant", "--deck", str(deck), "--names"]) == 0
     listed = capsys.readouterr().out.split()
     assert "Counterspell" in listed and "Opt" not in listed and "Swords" not in listed      # blue only, and not what it already has
 
