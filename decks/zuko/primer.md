@@ -23,6 +23,7 @@ Firebending mana empties at end of combat. Before every Zuko attack, know the si
 - Isshin doubles every firebending trigger; a Sozin's Comet foretold cheap and cast from exile behind him is the biggest turn available (seen once).
 - Chandra's Ignition on your biggest creature hits each opponent and every other creature for its power. It hits Zuko too — fire it only for lethal, or when your board survives it and theirs does not.
 - Extra combats: Aggravated Assault, Hellkite Charger, Great Train Heist. Burst: Embercleave, Bulk Up, Legion Leadership, Savage Beating.
+- **Hellkite Charger with 7 firebending is infinite combats.** Its attack trigger costs {5}{R}{R}, and every new attack makes the firebending mana again. Zuko alone pays for it at 7 power; count every firebender that attacks with the Charger. Firebending uses the stack, so put the Charger's trigger on first and the firebending triggers after it: they resolve first, and the mana is in your pool when the Charger asks for it. Game 0041, the one time the Charger attacked: 6 red was coming, one short, and the Charger's trigger had been put where it resolved before any of it.
 - Avatar's Wrath is not a wrath — everything returns for {2}, and only your casts trigger Zuko. Airbend your own cheap permanents on purpose. Damning Verdict spares creatures with counters.
 - On a turn an opponent will take 7+, leave Spinerock Knoll untapped; its {R} can come from firebending mana.
 
