@@ -32,23 +32,41 @@ the mana for it was never there; or the mana was there in number and the colours
 additional cost could not be paid. A card that sat in hand for want of a colour looks, in every
 other count, like a card nobody wanted to cast.
 
+Each count is read at the moment its player could have done otherwise, and not from how the turn
+was left. Ten games' worth of the lines this record printed were opened, and most of the false ones
+came of reading the turn after it was over. A land drop is missed with a land in hand while a land
+could be played (`status.land_drop_open`): three of four such lines were a land drawn in the end
+step. A card is left with the mana for it if the table would take payment for it as the turn's last
+event finds its mana, which leaves out a creature that arrived that turn and cannot tap yet, and if
+it was in hand before the turn's second main phase was over, which leaves out what an end step
+drew. A spell with X in its cost is asked about at X = 1: at X = 0 the table takes payment for a
+spell that does nothing. A card with no mana cost is asked about nowhere, since it has no cost to
+pay (rule 202.1b), though the table calls it payable. A card that takes no mana is no mana left
+unused, and an instant that takes none holds none open. An instant or sorcery whose text asks for a
+target is told apart and counted in nothing: whether a target was there is in no journal, and a
+reanimation spell was twice called castable beside four empty graveyards. And a turn the game ended
+or stopped in is told as such, with nothing said of what it left.
+
 They are told, not judged. Holding up an instant is a decision, and so is keeping a creature home:
 the record gives the numbers, and the lesson learner and the reviewer weigh them.
 """
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import NamedTuple
 
 from ..table import Table, costs, mana, mechanics
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, land_drop_open, lands_in_hand, round_of
 
 # What a card held as the main phase began came to that turn, the best first: a turn gives a card the best of these it reached.
 VERDICTS = {"cast": "cast that turn", "payable": "payable and not cast", "mana_alone": "payable by its mana, with an additional cost the table cannot check",
             "extra_cost": "the mana, and no way to pay its additional cost", "colours": "the mana in number, not in colours", "short": "too little mana"}
 _BEFORE_ATTACKERS = ("upkeep", "draw", "main1", "begin_combat", "declare_attackers")   # the steps of a turn up to the one attackers are declared in
+_AFTER_COMBAT = ("main2", "end", "cleanup")   # the steps in which the mana a turn is left with is read
+_NO_MAIN_PHASE_LEFT = ("end", "cleanup")      # the steps of a turn after its second main phase
 
 
 class Measure(NamedTuple):
@@ -66,7 +84,7 @@ def _whole(turn: dict) -> bool:
 
 
 def _early(turn: dict) -> bool:
-    return _whole(turn) and turn["round"] <= LAND_DROP_ROUNDS and "lands_in_hand_at_end" in turn
+    return _whole(turn) and turn["round"] <= LAND_DROP_ROUNDS and "lands_it_could_have_played" in turn
 
 
 def _had_an_open_attack(turn: dict) -> bool:
@@ -76,9 +94,9 @@ def _had_an_open_attack(turn: dict) -> bool:
 # No land played is a misplay only with a land in hand; with none it is the draw, and no fault of the pilot. Mana left open
 # beside an instant is how interaction is held up; with nothing at instant speed in hand it is mana unspent.
 MEASURES = {
-    "land_drops_missed": Measure("land_drops_missed_with_a_land_in_hand", _early, lambda t: not t["played_land"] and bool(t["lands_in_hand_at_end"]),
+    "land_drops_missed": Measure("land_drops_missed_with_a_land_in_hand", _early, lambda t: not t["played_land"] and bool(t["lands_it_could_have_played"]),
                                  "land drops missed with a land in hand", f"turns in a seat's first {LAND_DROP_ROUNDS}"),
-    "no_land_to_play": Measure("turns_with_no_land_to_play", _early, lambda t: not t["played_land"] and not t["lands_in_hand_at_end"],
+    "no_land_to_play": Measure("turns_with_no_land_to_play", _early, lambda t: not t["played_land"] and not t["lands_it_could_have_played"],
                                "turns with no land in hand to play (the draw, not the pilot)", f"turns in a seat's first {LAND_DROP_ROUNDS}"),
     "castable_left": Measure("turns_ended_with_a_castable_card_and_the_mana_for_it", _whole,
                              lambda t: bool(t.get("castable_left")) and not t.get("castable_left_at_instant_speed"),
@@ -121,22 +139,48 @@ def _sources(table: Table, seat: int) -> list:
     return [table.game.objects[table.handles[seat].resolve("c", source["card"])] for source in table.mana_ready(seat) if source["card"] is not None]
 
 
+_REMINDER = re.compile(r"\([^)]*\)")
+_MAY_BE_NONE = re.compile(r"\bup to \w+ (?:other )?targets?\b", re.IGNORECASE)
+_A_TARGET = re.compile(r"(?<!\bany )\btargets?\b(?! players?\b| opponents?\b)", re.IGNORECASE)
+
+
+def asks_for_a_target(type_line: str, text: str) -> bool:
+    """Whether casting a card takes a target that may not be there, as far as its type and text say: an Aura, or an
+    instant or sorcery every mode of which names a target. "Up to one target" may be none, and a player is always
+    there to be the target, so neither counts. The table knows no card's text and no journal says whether a creature
+    card lay in a graveyard to be raised: the record can only say that the question was there."""
+    if "Aura" in type_line:
+        return True
+    if "Instant" not in type_line and "Sorcery" not in type_line:
+        return False   # a permanent is cast whether or not what it does on entering finds a target
+    text = _REMINDER.sub("", text)
+    return all(_A_TARGET.search(_MAY_BE_NONE.sub("", mode)) for mode in text.split("•")[1:] or [text])
+
+
+def _mana_for(told: dict) -> int:
+    """How much mana a card takes at the least, by what the table was told of it: a symbol each, a Phyrexian one none,
+    and each X counted as one, since a spell paid for at X = 0 does nothing."""
+    cost = mana.parse_cost(told.get("mana_cost") or "")
+    return (cost[0] + len(cost[1]) if cost else int(told.get("mana_value") or 0)) + str(told.get("mana_cost") or "").count("{X}")
+
+
 def _payable(table: Table, seat: int, land) -> dict[str, str]:
     """Each nonland card `seat` could cast in the ordinary way now (its hand, its command zone), with what the table
-    says of paying for it: one of `VERDICTS` but "cast". A card the table was told nothing of is left out."""
+    says of paying for it: one of `VERDICTS` but "cast". A card the table was told nothing of is left out, and so is
+    one with no mana cost, which has no cost that can be paid."""
     game, lookup, me = table.game, table.card_lookup, table.game.seats[seat]
     offered = {entry["name"]: entry for entry in table.affordable(seat)}
     ready = sum(source["amount"] for source in table.mana_ready(seat))
     found: dict[str, str] = {}
     for obj in map(game.objects.get, [*me.hand, *me.command]):
         told = (lookup(obj.name) if lookup else None) or {}
-        if not told or land(obj):
+        if not told.get("mana_cost") or land(obj):
             continue
-        if obj.name in offered:
+        needs = _mana_for(told) + (2 * me.commander_casts.get(obj.name, 0) if obj.zone == "command" else 0)
+        with_x = "{X}" in told["mana_cost"]   # the table offers it at X = 0, which is payment for nothing
+        if obj.name in offered and (ready >= needs or not with_x):
             found[obj.name] = "mana_alone" if offered[obj.name].get("unchecked") else "payable"
             continue
-        cost = mana.parse_cost(told.get("mana_cost") or "")
-        needs = (cost[0] + len(cost[1]) if cost else int(told.get("mana_value") or 0)) + (2 * me.commander_casts.get(obj.name, 0) if obj.zone == "command" else 0)
         extra = costs.additional(game, seat, obj, told)
         found[obj.name] = "short" if ready < needs else "extra_cost" if extra and extra[0] == costs.UNMET else "colours"
     return found
@@ -154,8 +198,9 @@ def pilot_record(game_dir: str | Path) -> dict:
     config = directory.read("config.json")
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     lookup = directory.card_lookup()
+    printed = directory.read("cards.json") if (directory.path / "cards.json").is_file() else {}   # the cards as the game pinned them, text and all
     seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}} for name in names]
-    now: dict = {"turn": None, "row": None, "seat": None, "open": {}, "attackers": set(), "declared": False}
+    now: dict = {"turn": None, "row": None, "seat": None, "open": {}, "attackers": set(), "declared": False, "held": set(), "left": None}
     leavers = Leavers()
 
     def told(name: str) -> dict:
@@ -164,26 +209,34 @@ def pilot_record(game_dir: str | Path) -> dict:
     def land(obj) -> bool:
         return "land" in obj.type_line.lower() or "Land" in told(obj.name).get("types", [])
 
+    def quick(name: str) -> bool:
+        return "Instant" in told(name).get("types", []) or "Flash" in told(name).get("keywords", [])
+
+    def needs_a_target(name: str) -> bool:
+        face = ((printed.get(name) or {}).get("faces") or [{}])[0]
+        return asks_for_a_target(str(face.get("type_line") or ""), str(face.get("oracle_text") or ""))
+
     def close(table: Table, cut_short: str | None = None) -> None:
         """The turn is over and nothing of this seat's has untapped since: what it left unused. `cut_short` says why
-        the game's last turn never ran its course; what it left is told, and is in none of the totals."""
+        a turn never ran its course (the game ended or stopped in it, or its player left): such a turn says nothing of
+        what was left undone, so nothing is told of what it left, and it is in none of the totals."""
         game, seat, row = table.game, now["seat"], now["row"]
         row["stayed_home"] = [attack["attacker"] for obj_id, attack in now["open"].items() if obj_id not in now["attackers"]]
         row["in_hand"] = {name: "cast" if name in row["cast"] else verdict for name, verdict in row.get("in_hand", {}).items()}
-        if game.seats[seat].status != "alive":
-            row["cut_short"] = "it left the game during this turn"
-            return
+        cut_short = "it left the game during this turn" if game.seats[seat].status != "alive" else cut_short
         if cut_short:
             row["cut_short"] = cut_short
-        row["lands_in_hand_at_end"] = lands_in_hand(game, seat, lookup)
-        row["untapped_sources"] = len(_sources(table, seat))
-        # What it could have cast is what the table says it could (`Table.affordable`): the mana for it, and a way of paying an
-        # additional cost where the card has one. A card with such a cost that the table cannot check is told apart, and counted in nothing.
-        offered = table.affordable(seat)
-        castable = [entry["name"] for entry in offered if not entry.get("unchecked")]
-        quick = [name for name in castable if "Instant" in told(name).get("types", []) or "Flash" in told(name).get("keywords", [])]
-        row["castable_left"], row["castable_left_at_instant_speed"] = [name for name in castable if name not in quick], quick
-        row["castable_by_mana_alone"] = [entry["name"] for entry in offered if entry.get("unchecked")]
+            return
+        # What it could still have cast is what the table said it could pay for (`Table.affordable`) as the turn's last event found
+        # its mana, of the cards it held while a main phase was still to be had and that take mana at all. A card whose additional
+        # cost the table cannot check, and a spell that asks for a target, are each told apart and counted in nothing.
+        left = now["left"] or {"sources": 0, "floating": 0, "payable": {}}
+        castable = [name for name, verdict in left["payable"].items() if verdict == "payable" and name in now["held"] and _mana_for(told(name))]
+        row["untapped_sources"], row["mana_floating"] = left["sources"], left["floating"]   # floating: mana an effect kept past the steps it was made in
+        row["castable_left"] = [name for name in castable if not quick(name) and not needs_a_target(name)]
+        row["castable_given_a_target"] = [name for name in castable if not quick(name) and needs_a_target(name)]
+        row["castable_left_at_instant_speed"] = [name for name in castable if quick(name)]
+        row["castable_by_mana_alone"] = [name for name, verdict in left["payable"].items() if verdict == "mana_alone" and name in now["held"]]
         row["hand_at_end"] = len(game.seats[seat].hand)
         row["creatures_left_untapped"] = sum(1 for obj in _creatures(game, seat) if not obj.tapped)  # what stands between it and three opponents
         row["life_at_end"] = game.seats[seat].life
@@ -212,7 +265,7 @@ def pilot_record(game_dir: str | Path) -> dict:
         if game.turn.number != now["turn"]:
             if now["row"] is not None:
                 close(table)
-            now.update(turn=game.turn.number, seat=game.turn.active, row=None, open={}, attackers=set(), declared=False)
+            now.update(turn=game.turn.number, seat=game.turn.active, row=None, open={}, attackers=set(), declared=False, held=set(), left=None)
             me = game.seats[game.turn.active]
             again = next((t for t in seats[me.index]["turns"] if t["turn"] == game.turn.number), None)
             if again is not None:
@@ -230,11 +283,19 @@ def pilot_record(game_dir: str | Path) -> dict:
             seen = _attacks(table, seat, names)
             now["open"] = seen.pop("open")
             row.update(seen, open_attacks=list(now["open"].values()))
-        if step in ("main1", "main2") and ("in_hand" not in row or (game.control.kind == "priority" and game.control.seats == [seat])):
-            # What it held as its main phase began, and the best the table said of paying for each while it could have cast it.
+        me, its_chance = game.seats[seat], step in ("main1", "main2") and game.control.kind == "priority" and game.control.seats == [seat]
+        if step not in _NO_MAIN_PHASE_LEFT:   # what it held while a main phase was still to come, or under way
+            now["held"] |= {game.objects[i].name for i in [*me.hand, *me.command]}
+        if land_drop_open(game):     # the lands it held when it could have played one: the last such moment that it held any
+            row["lands_it_could_have_played"] = lands_in_hand(game, seat, lookup) or row.get("lands_it_could_have_played", [])
+        if its_chance or step in _AFTER_COMBAT or (step == "main1" and "in_hand" not in row):
             payable = _payable(table, seat, land)
-            row["in_hand"] = {name: _better(payable[name], verdict) if name in payable else verdict for name, verdict in row.get("in_hand", payable).items()}
-            seats[seat]["mana_costs"] |= {name: told(name).get("mana_cost") or "" for name in row["in_hand"]}
+            if step in ("main1", "main2"):
+                # What it held as its main phase began, and the best the table said of paying for each while it could have cast it.
+                row["in_hand"] = {name: _better(payable[name], verdict) if name in payable else verdict for name, verdict in row.get("in_hand", payable).items()}
+                seats[seat]["mana_costs"] |= {name: told(name).get("mana_cost") or "" for name in row["in_hand"]}
+            # How the turn is left: the last of these stands, the mana as the turn's last event in or after its second main phase found it.
+            now["left"] = {"sources": len(_sources(table, seat)), "floating": len(game.seats[seat].pool), "payable": payable}
         if mine and event["tool"] == "play_land":
             row["played_land"] = True
         elif mine and event["tool"] == "cast" and event["args"].get("card") in game.objects:
@@ -247,7 +308,7 @@ def pilot_record(game_dir: str | Path) -> dict:
             row["attacked_with"] += len(attackers)
 
     table = directory.replay(before)
-    if now["row"] is not None and "untapped_sources" not in now["row"]:  # the last turn with an event in it: no later event closed it
+    if now["row"] is not None:  # the last turn with an event in it: no later event closed it
         # A game stopped at its cap stops as the next turn begins, with nothing done in it: the turn before ran its course, and is counted.
         close(table, "the game ended on this turn" if table.game.control.kind == "over" else
               "the game was stopped during this turn" if table.game.turn.number == now["turn"] else None)
@@ -270,9 +331,9 @@ def pilot_record(game_dir: str | Path) -> dict:
 def _land_drop(turn: dict) -> str:
     if turn["played_land"]:
         return "played a land"
-    if "lands_in_hand_at_end" not in turn:
-        return "no land played"
-    held = turn["lands_in_hand_at_end"]
+    if turn.get("cut_short") or "lands_it_could_have_played" not in turn:
+        return "no land played"   # in a turn that never ran its course, or never came to a moment a land could be played
+    held = turn["lands_it_could_have_played"]
     return f"NO LAND PLAYED with {', '.join(held)} in hand" if held else "no land to play (none in hand)"
 
 
@@ -307,9 +368,12 @@ def render_pilot(record: dict, seat: int) -> str:
                      + (f"; left {t['creatures_left_untapped']} creature(s) untapped and lost {t.get('life_lost_before_next_turn', 0)} life before its next turn"
                         if "creatures_left_untapped" in t else "")
                      + (f"; {t['cut_short']}" if t.get("cut_short") else "")
-                     + (f"; ended with {t['untapped_sources']} mana source(s) untapped" if "untapped_sources" in t else "")
+                     + (f"; ended with {t['untapped_sources']} mana source(s) untapped" + (f" and {t['mana_floating']} mana floating" if t.get("mana_floating") else "")
+                        if "untapped_sources" in t else "")
                      + (f" and could still have cast {', '.join(t['castable_left'])}" if t.get("castable_left") else "")
                      + (f" (held at instant speed: {', '.join(t['castable_left_at_instant_speed'])})" if t.get("castable_left_at_instant_speed") else "")
+                     + (f" (the mana for {', '.join(t['castable_given_a_target'])}, which asks for a target the journal cannot show was there)"
+                        if t.get("castable_given_a_target") else "")
                      + (f" (the mana alone for {', '.join(t['castable_by_mana_alone'])}, whose additional cost the table cannot check)"
                         if t.get("castable_by_mana_alone") else ""))
     if row["left"]:

@@ -122,7 +122,11 @@ was played: the hand it kept, land drops missed with a land in hand, what each c
 main phase began could be paid with that turn, turns ended with a castable card and the mana,
 attacks that left nothing to block with, and open attacks left at home. An open attack is what
 the record can call worth making without judging a combat: a creature with power that could
-attack, and a player none of whose untapped creatures could block it. `report` adds several games
+attack, and a player none of whose untapped creatures could block it. Each count is read at the
+moment its player could have done otherwise, not from how the turn was left: a land drawn in the
+end step is no land drop missed, mana from a creature that arrived that turn is no mana left, a
+spell with X is asked about at X = 1, and a spell that asks for a target is told apart, since no
+journal says whether one was there. `report` adds several games
 up, each count with what it is out of and the games it came from; it says for every deck which
 cards it held with the mana for them in number and not in colours, and with `--deck` gives each
 card's own turns in hand as cast, payable and passed over, short of mana, or short of a colour.

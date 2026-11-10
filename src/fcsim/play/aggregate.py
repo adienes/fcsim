@@ -160,9 +160,11 @@ def _counts(piloting: dict) -> list[tuple[str, int, str, str]]:
 
 def _piloting(pilots: dict) -> list[str]:
     lines = ["", "PILOTING  what was played, not what was in the list, from each game's pilot record (`fcsim pilot GAME` has the turns). Each count says what it is",
-             f"          out of and, in brackets, the games it is from. A land drop is counted in a seat's first {LAND_DROP_ROUNDS} turns; cheap mana is anything of three mana or less",
-             "          that taps for mana; an open attack is a creature with power that could attack and a player with no untapped creature able to block it.",
-             "          They are told, not judged: mana held for an instant is a decision, and so is keeping a creature home."]
+             f"          out of and, in brackets, the games it is from. A land drop is counted in a seat's first {LAND_DROP_ROUNDS} turns, and missed with a land in hand while one",
+             "          could be played; a card is left castable if it was in hand while a main phase remained, takes mana, asks for no target, and the table would",
+             "          take payment for it as the turn's last event found its mana; cheap mana is anything of three mana or less that taps for mana; an open attack is",
+             "          a creature with power that could attack and a player with no untapped creature able to block it. They are told, not judged: mana held",
+             "          for an instant is a decision, and so is keeping a creature home."]
     for name, deck in pilots.items():
         lines.append(f"  {name}: {deck['games']} seat-game(s) ({', '.join(_number(g) for g in deck['from'])})")
         lines += [f"    {count:>3} {of:<34} {words}" + (f"  [{where}]" if where else "") for words, count, of, where in _counts(deck) if count]

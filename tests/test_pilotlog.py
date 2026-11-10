@@ -149,14 +149,18 @@ def test_mana_left_untapped_is_counted_as_the_table_counts_it(game):
     assert [t["other_sources"] for t in record["seats"][BOB]["turns"]] == [0, 0]
 
 
-def test_the_last_turn_of_a_game_is_closed_and_said_to_be_cut_short(game):
+def test_the_last_turn_of_a_game_is_said_to_be_cut_short_and_nothing_is_said_of_what_it_left(game):
+    """A turn the game ended in never ran its course. Its line once said what its player "could still have cast" and, in
+    capitals, that no land was played with one in hand: of the turn a player won on."""
     record = pilot_record(game)
     last = record["seats"][CAT]["turns"][-1]
-    assert last["cut_short"] == "the game ended on this turn" and last["untapped_sources"] == 2
+    assert last["cut_short"] == "the game ended on this turn" and not {"untapped_sources", "castable_left", "life_at_end"} & set(last)
     assert record["seats"][BOB]["turns"][-1]["cut_short"] == "it left the game during this turn"
     assert all("?" not in render_pilot(record, seat) for seat in (ANN, BOB, CAT))
-    assert "the game ended on this turn; ended with 2 mana source(s) untapped" in render_pilot(record, CAT)
-    assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0   # nor is the last turn counted for the land it did not play
+    line = render_pilot(record, CAT).splitlines()[-2]
+    assert line.endswith("could attack with 0, attacked with 0; the game ended on this turn") and "no land played;" in line and "NO LAND PLAYED" not in line
+    assert last["lands_it_could_have_played"] and not last["played_land"]                # she held a land and played none, on the turn she won
+    assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0             # nor is the last turn counted for the land it did not play
 
 
 def test_a_round_is_one_thing_in_the_rubric_and_in_the_pilot_record(game):
