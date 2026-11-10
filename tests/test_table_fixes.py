@@ -283,6 +283,30 @@ def test_a_cast_that_pays_nothing_is_remarked_on_and_a_spell_that_resolves_by_it
     assert "lints" not in runner.step(0, "cast", {"card": "@Ann spell 0"})
 
 
+def test_a_dead_handle_for_ones_own_card_is_followed_to_where_the_card_went():
+    table = Table(seats(), seed=5, first=0, card_lookup=lambda name: {"type_line": "Land", "types": ["Land"], "produces": ["U"]} if name == "Island" else None)
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    in_hand, spell = runner.handle(0, "@Island"), runner.handle(0, f"@{spell_in_hand(table, 0)}")
+    runner.step(0, "play_land", {"card": in_hand})
+    in_play = handle_of(table, "Island", 0)
+    cast = runner.step(0, "cast", {"card": spell, "payment": {"tap": [in_hand]}, "resolves": "auto_permanent"})   # as the briefing printed it
+    assert cast["renamed"] == {in_hand: in_play} and table.view(0)["battlefield"][0]["tapped"]
+    assert table.events[-1]["args"]["payment"]["tap"] == [table.game.battlefield[0]] and replays(table)   # the journal has the card itself
+    # Another player's card is a target, not followed; and nothing is followed into a library.
+    theirs = handle_of(table, "Island", 1)
+    runner.step(0, "pass_priority")
+    runner.step(1, "act", {"because": "returned to its owner's hand", "mutations": [{"op": "move", "obj": theirs, "to": "hand"}]})
+    refused = runner.step(1, "act", {"because": "destroy it", "mutations": [{"op": "move", "obj": theirs, "to": "graveyard"}]}, error="gone")
+    assert "It is now" in refused["error"]["message"]
+    runner.step(1, "pass_priority"), runner.step(2, "pass_priority")
+    tucked = runner.step(0, "act", {"because": "tucked", "mutations": [{"op": "move", "obj": in_play, "to": "library", "position": "bottom"}]})
+    assert list(tucked["renamed"]) == [in_play]          # from her hand, where it had gone, to the bottom of her library
+    runner.step(0, "act", {"because": "x", "mutations": [{"op": "tap", "objs": [in_play]}]}, error="gone")
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])

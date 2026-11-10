@@ -151,7 +151,7 @@ def test_hidden_cards_have_no_handles_and_handles_die_on_zone_changes():
     island = runner.handle(0, "@Island")
     runner.step(1, "act", {"mutations": [{"op": "tap", "objs": [island]}], "because": "guessing"}, error="not_your_pen")
     runner.step(0, "play_land", {"card": island})
-    runner.step(0, "play_land", {"card": island}, error="gone")           # the old handle died with the zone change
+    runner.step(0, "play_land", {"card": island}, error="say_why")        # the old handle still means that card: now a land in play
     secret = spell_in_hand(table, 0)
     runner.step(0, "act", {"mutations": [{"op": "reveal", "obj": f"@{secret}"}], "because": "test"})
     assert [c["name"] for c in table.view(1)["seats"][0]["hand"]["known"]] == [secret]
@@ -1244,9 +1244,12 @@ def test_a_slip_with_one_possible_meaning_is_understood_and_a_stale_handle_says_
     spell = spell_in_hand(table, 0)
     old = next(c["handle"] for c in table.view(0)["seats"][0]["hand"]["cards"] if c["name"] == spell)
     assert "error" not in table.act(0, "act", {"because": "test", "mutations": [{"op": "move", "obj": spell, "to": "exile"}]})   # a name, where a handle belongs
-    stale = table.act(0, "cast", {"card": old, "because": "exiled: I may play it"})
-    now = table.view(0)["seats"][0]["exile"][0]["handle"]
-    assert stale["error"]["code"] == "gone" and f"It is now {now}, in Ann's exile." in stale["error"]["message"]
+    bobs = table.view(1)["seats"][0]["exile"][0]["handle"]
+    followed = table.act(0, "cast", {"card": old, "because": "exiled: I may play it"})
+    assert followed["ok"] and list(followed["renamed"]) == [old]   # her own card, somewhere she can see: the handle still means it
+    stale = table.act(1, "act", {"because": "test", "mutations": [{"op": "move", "obj": bobs, "to": "graveyard"}]})
+    now = table.view(1)["stack"][0]["card"]                        # another player's card is not followed, only pointed to
+    assert stale["error"]["code"] == "gone" and f"It is now {now}, in the stack." in stale["error"]["message"]
     several = table.act(0, "play_land", {"card": "Island"})
     assert several["error"]["code"] == "unknown_handle" and "cards you can point at are called 'Island'" in several["error"]["message"]
     assert table.act(0, "play_land", {"card": "An Island nobody has"})["error"]["code"] == "unknown_handle"

@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 
 from . import mana, mechanics, mutations, ops, scripts, triggers, turn
-from .model import MECHANICS, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
+from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
@@ -140,7 +140,10 @@ class Table:
                 return getattr(self, f"_{tool}")(seat, args)
             if self.game.seats[seat].status != "alive":
                 raise TableError("not_playing", "You are out of this game.")
-            return self._execute(seat, tool, self._resolve(seat, args))
+            self._followed: dict[str, str] = {}
+            result = self._execute(seat, tool, self._resolve(seat, args))
+            # A handle that had died was taken for the card it named: said, so that the caller uses the new one from here on.
+            return result | ({"renamed": self._followed} if self._followed else {})
         except TableError as error:
             return error.to_dict()
         except (KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
@@ -208,20 +211,23 @@ class Table:
             if named:
                 raise TableError("unknown_handle", f"{len(named)} cards you can point at are called {value!r}: "
                                  + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops._where(self.game, o)})" for o in named[:8]) + ". Use the handle.")
-        if internal is None and kind == "t" and value is None:
-            return value
         if internal is None:
             raise TableError("unknown_handle", f"{value!r} is not one of your handles for `{key}`. Handles come "
                                                "from get_view and change when a card changes zones.")
         if kind == "c":
             obj = self.game.objects.get(internal)
             if obj is None or not obj.addressable_by(seat):
-                now = internal
-                while now in self.game.renamed:
-                    now = self.game.renamed[now]
-                moved = self.game.objects.get(now)
-                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops._where(self.game, moved)}." \
-                    if moved is not None and moved.addressable_by(seat) and moved.zone != "library" else " Call get_view for current handles."
+                moved = mutations.successor(self.game, internal)
+                found = moved is not None and moved.addressable_by(seat) and moved.zone != "library"
+                if found and seat in (moved.owner, moved.controller) and (moved.zone in PUBLIC_ZONES or moved.owner == seat):
+                    # The land just played, tapped by the handle it had in hand: `cast` straight after `play_land` was refused 39
+                    # times in twelve games. A seat's own card that went somewhere it can see is still the card it means, and it
+                    # learns nothing from being taken to mean it. Another player's card is not followed: that is a target, and
+                    # one that left and came back is a new object.
+                    self._followed[value] = self.handles[seat].of("c", moved.id)
+                    return moved.id
+                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops._where(self.game, moved)}." if found \
+                    else " Call get_view for current handles."
                 raise TableError("gone", f"{value!r} is no longer there: the card changed zones or was shuffled away.{where}")
         return internal
 
