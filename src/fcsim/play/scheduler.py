@@ -270,9 +270,12 @@ def default_action(table: Table, seat: int) -> str | None:
     elif kind == "request":
         question = next((q for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat), None)
         result = table.act(seat, "answer", {"request": question["handle"], "answer": (question["options"] or ["no"])[0]}) if question else {}
-    else:
+    elif kind == "combat_damage":
         # Combat damage is no choice to leave unmade: the default deals what the table worked out. Called with nothing, the
-        # step ended with no damage dealt at all, and an attacker whose player had stopped there hit nobody.
-        dealt = {"as_proposed": True} if kind == "combat_damage" and table.proposed_damage(seat) is not None else {}
-        result = table.act(seat, _DEFAULTS.get(kind, "finish_step"), dealt)
+        # step ended with no damage dealt at all, and an attacker whose player had stopped there hit nobody. Where the table
+        # has no sums (it lacks a creature's numbers) there is no default: that no damage is dealt is not the driver's to
+        # say, the table refuses a damage step that says nothing, and the seat is woken for it again.
+        result = table.act(seat, "combat_damage", {"as_proposed": True}) if table.proposed_damage(seat) is not None else {"error": {"code": "no_proposal"}}
+    else:
+        result = table.act(seat, _DEFAULTS.get(kind, "finish_step"), {})
     return None if "error" in result else f"the driver chose `{kind}` by default"

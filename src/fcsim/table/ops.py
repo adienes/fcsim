@@ -30,13 +30,13 @@ class Told:
             self.private.setdefault(seat, []).append(sentence)
 
 
-def _seat(game: Game, value) -> int:
+def seat_number(game: Game, value) -> int:
     if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value < len(game.seats):
         raise TableError("bad_seat", f"Seats are numbered 0 to {len(game.seats) - 1}.")
     return value
 
 
-def _count(op: dict, key: str = "count", default: int = 1) -> int:
+def amount_of(op: dict, key: str = "count", default: int = 1) -> int:
     value = op.get(key, default)
     if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 200:
         raise TableError("bad_count", f"{key} must be a whole number from 0 to 200.")
@@ -51,7 +51,7 @@ def public_name(obj: Obj) -> str:
     return obj.name if obj.public else "a face-down card" if obj.face_down else "a card"
 
 
-def _where(game: Game, obj: Obj) -> str:
+def whereabouts(game: Game, obj: Obj) -> str:
     return "the battlefield" if obj.zone == "battlefield" else "the stack" if obj.zone == "stack" \
         else f"{_who(game, obj.owner)}'s {obj.zone}"
 
@@ -185,7 +185,7 @@ class Step:
 
     def seat(self, key: str = "seat", *, mine: bool = False) -> int:
         """The seat an argument names; with `mine`, the actor's own when it is left out."""
-        return _seat(self.game, self.op.get(key, self.actor) if mine else self.op.get(key))
+        return seat_number(self.game, self.op.get(key, self.actor) if mine else self.op.get(key))
 
     def say(self, sentence: str) -> None:
         self.told.public.append(sentence)
@@ -359,7 +359,7 @@ def _move(s: Step) -> None:
                                         "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                         "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
         # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
-        before, origin, knew = public_name(obj), _where(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
+        before, origin, knew = public_name(obj), whereabouts(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
         hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")
         if op.get("reveal"):
             obj.public = True
@@ -377,7 +377,7 @@ def _move(s: Step) -> None:
             moved.stays = True
         seen = moved is not None and moved.public
         s.say(f"{s.me} moves {name if seen else before} from {origin} to "
-              f"{_where(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
+              f"{whereabouts(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
         if replaced:
             s.say(f"{name} is a commander: its owner puts it into the command zone instead of {op.get('to')} (rule 903.9b).")
         if moved is not None and not seen and before != name:
@@ -437,7 +437,7 @@ def _create_token(s: Step) -> None:
         definition = {"name": mutations.get(game, op["copy_of"]).name, "copy": True, **definition}
     if not definition.get("name"):
         raise TableError("bad_token", "Give the token a definition: {name, types, power, toughness, text}.")
-    made = [mutations.create_token(game, controller, definition, enters=op.get("enters")) for _ in range(_count(op))]
+    made = [mutations.create_token(game, controller, definition, enters=op.get("enters")) for _ in range(amount_of(op))]
     s.told.show += [obj.id for obj in made]
     s.say(f"{s.me} creates {len(made)} {definition['name']} token(s) for {_who(game, controller)}.")
 
@@ -495,7 +495,7 @@ def _delay(s: Step) -> None:
     step, text = str(op.get("step", "")), str(op.get("text", "")).strip()
     if step not in _DELAY_STEPS or not text:
         raise TableError("bad_delay", "A delayed trigger needs `text` and a `step`: upkeep, draw, main1, begin_combat, end_combat, main2 or end.")
-    whose = actor if op.get("whose") == "mine" else _seat(s.game, op["whose"]) if isinstance(op.get("whose"), int) else "any"
+    whose = actor if op.get("whose") == "mine" else seat_number(s.game, op["whose"]) if isinstance(op.get("whose"), int) else "any"
     # The card it is about, as a script's "self": Nine-Lives Familiar's "return it at the beginning of the next end step" was
     # delayed with no card to its name, and the script its player wrote for it when the step came moved nothing.
     resolving = s.game.resolution["item"] if s.game.resolution else None
@@ -554,16 +554,16 @@ def _phase(s: Step) -> None:
 @mutation("damage", "amount", selects=True, doc="damage marked on a permanent.")
 def _damage(s: Step) -> None:
     for obj in s.each():
-        obj.damage += _count(s.op, "amount")
+        obj.damage += amount_of(s.op, "amount")
         s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
-                                          amount=_count(s.op, "amount"), combat=False))
+                                          amount=amount_of(s.op, "amount"), combat=False))
         s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
 
 
 @mutation("draw", "seat", "count", own=True)
 def _draw(s: Step) -> None:
     seat = s.seat(mine=True)
-    drawn = mutations.draw(s.game, seat, _count(s.op))
+    drawn = mutations.draw(s.game, seat, amount_of(s.op))
     s.say(f"{_who(s.game, seat)} draws {len(drawn)} card(s){s.because}." + (" Their library is empty." if s.game.seats[seat].drew_from_empty else ""))
     s.told.show += [o.id for o in drawn if seat == s.actor]
 
@@ -571,7 +571,7 @@ def _draw(s: Step) -> None:
 @mutation("mill", "seat", "count", own=True)
 def _mill(s: Step) -> None:
     seat = s.seat(mine=True)
-    milled = [mutations.move(s.game, s.game.objects[i], "graveyard") for i in list(s.game.seats[seat].library[:_count(s.op)])]
+    milled = [mutations.move(s.game, s.game.objects[i], "graveyard") for i in list(s.game.seats[seat].library[:amount_of(s.op)])]
     s.say(f"{_who(s.game, seat)} mills {', '.join(o.name for o in milled) or 'nothing'}{s.because}.")
 
 
@@ -590,8 +590,8 @@ def _look(s: Step) -> None:
             raise TableError("because_required", "Looking at another player's hand needs a `because`.")
     else:
         objs = s.objects()
-    viewers = range(len(game.seats)) if kind == "reveal" else [_seat(game, v) for v in op.get("viewers", [actor])]
-    place = _where(game, objs[0]) if objs else "an empty zone"
+    viewers = range(len(game.seats)) if kind == "reveal" else [seat_number(game, v) for v in op.get("viewers", [actor])]
+    place = whereabouts(game, objs[0]) if objs else "an empty zone"
     for obj in objs:
         obj.public = obj.public or kind == "reveal"
         obj.known_by |= set(viewers) if not obj.public else set()
@@ -611,22 +611,22 @@ mutation("reveal", "seat: a whole hand", "viewers", selects=True, own=True, doc=
 @mutation("discard_random", "seat", "count", own=True)
 def _discard_random(s: Step) -> None:
     seat = s.seat(mine=True)
-    picked = mutations.from_position(s.game, {"seat": seat, "zone": "hand", "position": "random", "count": _count(s.op)}, s.dice)
+    picked = mutations.from_position(s.game, {"seat": seat, "zone": "hand", "position": "random", "count": amount_of(s.op)}, s.dice)
     gone = [mutations.move(s.game, obj, "graveyard") for obj in picked]
     s.say(f"{_who(s.game, seat)} discards {', '.join(o.name for o in gone) or 'nothing'} at random{s.because}.")
 
 
 @mutation("roll", "sides=count", "count")
 def _roll(s: Step) -> None:
-    sides = _count(s.op, "sides", 6)
-    rolls = [s.dice.pick(max(sides, 1)) + 1 for _ in range(_count(s.op))]
+    sides = amount_of(s.op, "sides", 6)
+    rolls = [s.dice.pick(max(sides, 1)) + 1 for _ in range(amount_of(s.op))]
     s.told.values.append({"roll": rolls, "sides": sides})
     s.say(f"{s.me} rolls d{sides}: {', '.join(map(str, rolls))}{s.because}.")
 
 
 @mutation("flip_coin", "count")
 def _flip_coin(s: Step) -> None:
-    flips = ["heads" if s.dice.pick(2) else "tails" for _ in range(_count(s.op))]
+    flips = ["heads" if s.dice.pick(2) else "tails" for _ in range(amount_of(s.op))]
     s.told.values.append({"flip": flips})
     s.say(f"{s.me} flips: {', '.join(flips)}{s.because}.")
 
@@ -643,7 +643,7 @@ def _designate(s: Step) -> None:
 def _commander_damage(s: Step) -> None:
     player, source = s.game.seats[s.seat()], mutations.get(s.game, s.op["commander"])
     key = f"{source.name} ({_who(s.game, source.owner)})"
-    player.commander_damage[key] = _count(s.op, "set") if "set" in s.op else player.commander_damage.get(key, 0) + _count(s.op, "amount")
+    player.commander_damage[key] = amount_of(s.op, "set") if "set" in s.op else player.commander_damage.get(key, 0) + amount_of(s.op, "amount")
     s.say(f"{player.name} has taken {player.commander_damage[key]} commander damage from {key}.")
 
 
@@ -682,9 +682,9 @@ def _extra_step(s: Step) -> None:
     if s.op.get("seat", game.turn.active) != game.turn.active:
         raise TableError("bad_step", f"A step is part of the turn it is in, and this is {_who(game, game.turn.active)}'s turn: leave "
                                      "`seat` out. For a whole turn of another player's, use extra_turn.")
-    for _ in range(_count(s.op)):
+    for _ in range(amount_of(s.op)):
         mutations.insert_step(game, str(s.op.get("step", "")))
-    s.say(f"There will be {_count(s.op)} additional {s.op.get('step')} step(s) this turn{s.because}.")
+    s.say(f"There will be {amount_of(s.op)} additional {s.op.get('step')} step(s) this turn{s.because}.")
 
 
 @mutation("end_turn")
@@ -735,5 +735,5 @@ def _counter(s: Step) -> None:
           doc="asks other players something an effect makes them choose; each carries out its own part. It must be last in its list: "
               "the answers come back in the result, or your wake ends and you are woken with them.")
 def _request_choice(s: Step) -> None:
-    request = turn.request_choice(s.game, s.actor, [_seat(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"))
+    request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")

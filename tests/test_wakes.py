@@ -221,6 +221,24 @@ def test_a_seat_that_stops_at_its_combat_damage_has_the_tables_damage_dealt_for_
     assert [e["args"].get("as_proposed") for e in table.events if e["tool"] == "combat_damage"] == [True]
 
 
+def test_no_default_is_made_at_a_damage_step_the_table_cannot_work_out_and_a_plan_step_that_says_nothing_is_refused(database, tmp_path):  # noqa: F811
+    """The table refuses a damage step that does not say what is dealt while attackers stand. The driver's default is held
+    to that: where the table has sums it deals them, and where it has none it makes no call at all."""
+    from fcsim.play.scheduler import default_action
+    pod, me, at, _ = main_phase(database, tmp_path)
+    table, victim = pod.sitting.table, (me + 1) % 3
+    table.patch([{"op": "create_token", "controller": me, "token": {"name": "Shape", "types": "Creature — Shapeshifter", "power": "*", "toughness": "*"}}], "set up")
+    shape = next(o["handle"] for o in table.view(me)["battlefield"] if o.get("name") == "Shape")
+    runner = Scripted(lambda tool, _: [tool("declare_attackers", attacks=[{"attacker": shape, "target": {"seat": victim}}], because="A made-up effect gives it haste."),
+                                       tool("plan", steps=[{"tool": "combat_damage", "args": {"until": "main2"}}])])
+    wake = play(pod, me, runner)
+    said = runner.results[-1]
+    assert said["results"][0]["error"]["code"] == "no_damage" and "an empty list if no damage at all is dealt" in said["results"][0]["error"]["message"]
+    assert table.proposed_damage(me) is None and table.expected() == [(me, "combat_damage")]
+    assert wake["forced"] is None and default_action(table, me) is None and not [e for e in table.events if e["tool"] == "combat_damage"]
+    assert "ok" in table.act(me, "combat_damage", {"assignments": []}) and table.game.seats[victim].life == 40      # no damage is dealt where its player says so
+
+
 def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_be_refused(database, tmp_path):  # noqa: F811
     pod, me, at, _ = main_phase(database, tmp_path)
     table, victim = pod.sitting.table, (me + 1) % 3

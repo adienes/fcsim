@@ -235,7 +235,7 @@ class Table:
                 return named[0].id
             if named:
                 raise TableError("unknown_handle", f"{len(named)} cards you can point at are called {value!r}: "
-                                 + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops._where(self.game, o)})" for o in named[:8]) + ". Use the handle.")
+                                 + ", ".join(f"{self.handles[seat].of('c', o.id)} ({ops.whereabouts(self.game, o)})" for o in named[:8]) + ". Use the handle.")
         if internal is None:
             ability = kind == "c" and any(item.id == self.handles[seat].resolve("s", value) for item in self.game.stack)
             raise TableError("unknown_handle", f"{value!r} is an ability on the stack, which has no card: to take it off the stack use "
@@ -253,7 +253,7 @@ class Table:
                     # one that left and came back is a new object.
                     self._followed[value] = self.handles[seat].of("c", moved.id)
                     return moved.id
-                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops._where(self.game, moved)}." if found \
+                where = f" It is now {self.handles[seat].of('c', moved.id)}, in {ops.whereabouts(self.game, moved)}." if found \
                     else " Call get_view for current handles."
                 raise TableError("gone", f"{value!r} is no longer there: the card changed zones or was shuffled away.{where}")
         return internal
@@ -411,7 +411,7 @@ class Table:
             raise TableError("not_now", "A land can be played only in your own main phase while the stack is empty (rule 305.1). "
                              + (f"It is your {game.turn.step} step: pass priority until \"main1\"." if game.turn.active == seat and not game.stack
                                 else "If an effect is putting this land onto the battlefield, move it there as part of resolving that effect."))
-        origin, because = ops._where(game, obj), str(args.get("because", "")).strip()
+        origin, because = ops.whereabouts(game, obj), str(args.get("because", "")).strip()
         if not (obj.owner == seat and obj.zone == "hand") and not because:
             self._refuse("say_why", f"{obj.name} is in {origin}, not in your hand. If an effect lets you play it from there, "
                                     "call play_land again with `because` naming that effect.")
@@ -432,7 +432,7 @@ class Table:
         `because` or the payment's `note`, which is where the auditor reads it."""
         obj = mutations.get(game, args["card"])
         face_down, because = bool(args.get("face_down")), str(args.get("because", "")).strip()
-        name, origin, from_command = obj.name, ops._where(game, obj), obj.zone == "command"
+        name, origin, from_command = obj.name, ops.whereabouts(game, obj), obj.zone == "command"
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
@@ -464,7 +464,7 @@ class Table:
 
     def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool) -> None:
         """Where the card is cast from and when: the usual place and time need no reason, anything else needs `because`."""
-        name, origin = obj.name, ops._where(game, obj)
+        name, origin = obj.name, ops.whereabouts(game, obj)
         if not (obj.owner == seat and obj.zone in ("hand", "command")) and not because:
             # A slip of a handle, or a real permission (flashback, a card exiled "you may play it", an
             # opponent's card): only the player knows, so it has to say. In the second pod a player cast
@@ -813,7 +813,7 @@ class Table:
         text = str(args.get("text", "")).strip()
         if not text:
             raise TableError("empty", "Say something.")
-        to = [ops._seat(game, s) for s in args.get("to", [])]
+        to = [ops.seat_number(game, s) for s in args.get("to", [])]
         address = f" (to {', '.join(game.seats[s].name for s in to)})" if to else ""
         return ops.Told(public=[f"{self._name(seat)}{address}: {text}"])
 
@@ -932,7 +932,7 @@ class Table:
         return self._execute(None, "queue_trigger", {"seat": seat, "text": text})
 
     def _do_queue_trigger(self, game: Game, seat: None, args: dict):
-        game.wait_for_trigger(ops._seat(game, args["seat"]), str(args["text"]))
+        game.wait_for_trigger(ops.seat_number(game, args["seat"]), str(args["text"]))
         return ops.Told(public=[f"A trigger is waiting for {self._name(args['seat'])}: {args['text']}"])
 
     def open_correction(self, seat: int, finding: str) -> dict:
@@ -940,7 +940,7 @@ class Table:
         return self._execute(None, "open_correction", {"seat": seat, "finding": finding})
 
     def _do_open_correction(self, game: Game, seat: None, args: dict):
-        turn.open_correction(game, ops._seat(game, args["seat"]), str(args["finding"]))
+        turn.open_correction(game, ops.seat_number(game, args["seat"]), str(args["finding"]))
         return ops.Told(public=[f"The auditor asks {self._name(args['seat'])} to correct the table: {args['finding']}"])
 
     def rule(self, decision: str, explanation: str, *, ruling: str = "", fix: str = "") -> dict:
@@ -969,7 +969,7 @@ class Table:
         return self._execute(None, "answer_dispute", {"seat": seat, "upheld": bool(upheld), "answer": answer})
 
     def _do_answer_dispute(self, game: Game, seat: None, args: dict):
-        who = ops._seat(game, args["seat"])
+        who = ops.seat_number(game, args["seat"])
         if not args["upheld"]:
             game.seats[who].failed_disputes += 1
         return ops.Told(public=[f"The auditor {'agrees with' if args['upheld'] else 'rejects'} {self._name(who)}'s dispute: {args['answer']}"])

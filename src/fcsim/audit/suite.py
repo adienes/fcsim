@@ -141,7 +141,7 @@ def _pattern_fits(on: dict | None, expected: dict | None) -> bool:
         if isinstance(value, bool):
             return bool(pattern.get(key)) == value
         if isinstance(value, list):
-            return {str(v).lower() for v in value} <= {str(v).lower() for v in triggers._as_list(pattern.get(key))}
+            return {str(v).lower() for v in value} <= {str(v).lower() for v in triggers.as_list(pattern.get(key))}
         return str(pattern.get(key)).lower() == str(value).lower()
     keys = [k for k, v in wanted.items() if v not in (None, [], "") and (k in expected or k not in ("type", "not_type"))]
     return any(all(says(pattern, key, wanted[key]) for key in keys) for pattern in ([written] if not alternatives else alternatives))

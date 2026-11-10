@@ -44,7 +44,10 @@ added is mana the effect really makes, and for as long as it says.
 - CARDS gives oracle text and official rulings for every card the record shows being used (cast, \
 played, activated, triggered), for what is on the stack and for each permanent that arrived this turn. \
 The other permanents, the commanders and the cards the record only moves are given by their text \
-alone, and a card lying in a graveyard or in exile that the record never names is not given at all.
+alone, and a card lying in a graveyard or in exile that the record never names is not given at all. \
+A leveler, a Class and a station card are given with each level as one line ("With 8 or more charge \
+counters on it, it has: ..."): everything in that line the card has only at that level (rules 711.2, \
+716.2a and 721.2), so check the counters on it before you hold an ability of a level for or against a player.
 - EARLIER THIS TURN, when it is given, is the part of this turn that was audited before this record began. It is \
 there so that you can follow what came next: a spell cast there may resolve in the record, and a trigger put on \
 the stack there is not missing from it. Report nothing in it.
@@ -334,7 +337,10 @@ number; where a hook takes a seat (a hold's `seat`, a step_trigger's `whose`), w
 controller, or "each". One hook for one ability: an ability with two triggers is one hook whose `on` lists the \
 alternatives under `any_of`. Every triggered ability of the card gets a hook of its own, "when this enters" \
 included, with an `on` wherever a pattern fits, and its `text` in the card's own words; every "If ... would ..., \
-... instead" gets a hook of kind replacement. Activated abilities, \
+... instead" gets a hook of kind replacement. A leveler, a Class and a station card are given with each level as \
+one line ("With 8 or more charge counters on it, it has: ..."), and have what that line gives only at that level: \
+the hook of an ability of a level begins its `text` with those words, because the table offers the trigger at \
+any level and its controller must be able to tell. Activated abilities, \
 keywords that are not triggers, and how the card itself enters get no hook. A card that needs none gets an \
 empty list. Answer in the required JSON form, with every card you were given and no other."""
 

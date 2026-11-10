@@ -147,6 +147,8 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
     if scenario["id"] == "drain-waits-for-the-station":   # the level's abilities under the level, in the list and among the cards in play, and nowhere as printed
         assert shown.count("With 8 or more charge counters on it, it has: \"Flying, vigilance, haste\" and \"Whenever you sacrifice a land, each opponent loses 2 life.\"") >= 2
         assert "8+ | Flying" not in shown
+    if scenario["id"] == "tick-the-table-does-not-list":  # the first model run failed it: the suspended card's counters were in no view the pilot had
+        assert "exile: Profane Tutor (counters: 2 time)" in shown
     if scenario["decision"] == "opening":
         assert "one question, no tools; the answer is keep" in text and "This is your opening hand, after 0 mulligan(s)." in text
         assert all(card if isinstance(card, str) else card["card"] in shown for card in scenario["hand"][name])

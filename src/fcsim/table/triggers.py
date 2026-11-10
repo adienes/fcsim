@@ -64,7 +64,7 @@ ALIASES: dict[str, dict] = {
 _PUBLIC_ZONES = {"battlefield", "graveyard", "exile", "stack", "command"}
 
 
-def _as_list(value) -> list[str]:
+def as_list(value) -> list[str]:
     return [] if value in (None, "", False) else [str(v) for v in value] if isinstance(value, (list, tuple)) else [str(value)]
 
 
@@ -72,8 +72,8 @@ def pattern(on: dict) -> dict:
     """A hook's `on` with its alias written out. What the hook adds narrows the alias; types add up."""
     named = ALIASES.get(str(on.get("event", "")), {"event": on.get("event")})
     merged = {**named, **{k: v for k, v in on.items() if k != "event"}}
-    merged["type"] = _as_list(named.get("type")) + [t for t in _as_list(on.get("type")) if t not in _as_list(named.get("type"))]
-    merged["not_type"] = _as_list(on.get("not_type")) + (["Land"] if on.get("nonland") else [])
+    merged["type"] = as_list(named.get("type")) + [t for t in as_list(on.get("type")) if t not in as_list(named.get("type"))]
+    merged["not_type"] = as_list(on.get("not_type")) + (["Land"] if on.get("nonland") else [])
     return merged
 
 

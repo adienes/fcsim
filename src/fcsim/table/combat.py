@@ -94,7 +94,7 @@ def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | No
         game.turn.struck_first = proposal["strikers"] if proposal else \
             sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
     for hit in args.get("assignments", []):
-        _deal(game, dice, seat, mutations.get(game, hit["source"]), hit["target"], ops._count(hit, "amount"), told, lookup)
+        _deal(game, dice, seat, mutations.get(game, hit["source"]), hit["target"], ops.amount_of(hit, "amount"), told, lookup)
     if proposal:
         _after_proposed(game, proposal, told, lookup)
     if args.get("then"):
@@ -142,7 +142,7 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
     poisons = mechanics.facts(game, source, lookup) if rules.poison_dealt(game) and lookup and amount else None
     infect, toxic = bool(poisons and poisons["as_counters"]), poisons["toxic"] if poisons else 0
     if "seat" in target:
-        player = game.seats[ops._seat(game, target["seat"])]
+        player = game.seats[ops.seat_number(game, target["seat"])]
         lost = ledger.Adjusted(0) if infect else as_the_ledger_has_it(ledger.would(game, "life", seat=player.index, amount=amount, delta=-amount), amount)
         poison = (amount if infect else 0) + toxic
         poison = as_the_ledger_has_it(ledger.would(game, "counters", seat=player.index, amount=poison, kind="poison", delta=poison), poison).amount if poison else 0
