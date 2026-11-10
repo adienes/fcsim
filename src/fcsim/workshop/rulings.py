@@ -9,8 +9,9 @@ found nothing, and the next pilot was taught to do it.
 
 So a lesson that states how a card or a rule works (`lessons.states_a_rule`) goes to the judge role, with:
 
-- the cards it names, each as every model is shown a card (`Card.reading`: a level's abilities gathered in one line
-  under the level that gives them), with the official rulings on it;
+- the cards it lists and those its claim names besides (`cards_of`), each as every model is shown a card
+  (`Card.reading`: a level's abilities gathered in one line under the level that gives them), with its cost, its type
+  line, its power and toughness, and the official rulings on it;
 - the rules it cites by number, and for each keyword ability its cards have, the glossary's entry and the rules that
   entry points to, quoted from the pinned rules reference;
 
@@ -30,6 +31,7 @@ from ..audit.tabletext import card_reference
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
 from .lessons import UPHELD, not_taught, rests_on_a_finding, standing_told, states_a_rule
+from .naming import cards_meant
 
 DECISIONS = (UPHELD, "overruled", "unsupported")
 _RULES_A_KEYWORD = 12      # how many rules of a section a keyword's glossary entry points to are quoted
@@ -73,9 +75,16 @@ def rules_reference() -> RulesReference | None:
         return None
 
 
+def cards_of(lesson: dict, database: CardDatabase) -> list[str]:
+    """The cards a ruling on a lesson is shown: those it lists, and those its claim names besides (`naming.cards_meant`).
+    A lesson said that six lands make no colour alone and listed two of them."""
+    listed = [name for name in lesson.get("cards") or [] if isinstance(name, str)]
+    return list(dict.fromkeys([*listed, *cards_meant(str(lesson.get("claim", "")), database)]))
+
+
 def card_texts(lesson: dict, database: CardDatabase) -> dict[str, str]:
-    """Each card a lesson names, with its text as a model is shown it, one line a card; None for a name the card data has not."""
-    found = {name: database.find(name) for name in lesson.get("cards") or [] if isinstance(name, str)}
+    """Each card a lesson speaks of, with its text as a model is shown it, one line a card; None for a name the card data has not."""
+    found = {name: database.find(name) for name in cards_of(lesson, database)}
     return {(card.name if card is not None else name): (card.read if card is not None else None) for name, card in found.items()}
 
 
@@ -86,7 +95,7 @@ def rules_quoted(lesson: dict, database: CardDatabase, rules: RulesReference | N
         return []
     said = " ".join([str(lesson.get("claim", "")), *(f"rule {number}" for number in lesson.get("rules") or [])])
     quoted = Judge(None, database, rules=rules).cited(said)
-    keywords = dict.fromkeys(keyword for name in lesson.get("cards") or [] if (card := database.find(name)) is not None for keyword in card.keywords)
+    keywords = dict.fromkeys(keyword for name in cards_of(lesson, database) if (card := database.find(name)) is not None for keyword in card.keywords)
     for keyword in keywords:
         try:
             entry = rules.get_glossary(keyword)["entry"]
@@ -109,7 +118,7 @@ def question(numbered: list[tuple[int, dict]], database: CardDatabase, rules: Ru
     """What the judge is given: each lesson's claim, its cards and its rules, and nothing of any game."""
     parts = []
     for number, lesson in numbered:
-        cards = card_reference([name for name in lesson.get("cards") or [] if isinstance(name, str)], database, rulings_per_card=_RULINGS_A_CARD)
+        cards = card_reference(cards_of(lesson, database), database, rulings_per_card=_RULINGS_A_CARD)
         quoted = rules_quoted(lesson, database, rules)
         parts.append("\n".join([f"LESSON {number}", f"CLAIM: {' '.join(str(lesson.get('claim', '')).split())}",
                                 "CARDS\n" + (cards or "(the card data has none of the cards it names)"),
@@ -163,7 +172,7 @@ def listed(books: list, database: CardDatabase | None = None, *, kinds: list[str
             rows.append({"project": book.path.name, "id": lesson["id"], "kind": lesson["kind"], "standing": standing_told(lesson), "status": lesson["status"],
                          "games": lesson["games"], "claim": lesson["claim"], "states_a_rule": why, "rests_on_a_finding": rests_on_a_finding(lesson),
                          "taught": not_taught(lesson) is None, "ruling": lesson.get("ruling"), "evidence": lesson["evidence"],
-                         "cards": card_texts(lesson, database) if database is not None else dict.fromkeys(lesson.get("cards") or [])})
+                         "cards": card_texts(lesson, database) if database is not None else dict.fromkeys(lesson.get("cards") or [])})   # with no card data, the names it lists
     return rows
 
 

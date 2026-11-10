@@ -20,7 +20,7 @@ from fcsim.workshop.learn import GENERIC_SYSTEM, LESSONS_SCHEMA, LESSONS_SYSTEM,
 from fcsim.workshop.lessons import mark_guide, merge_lessons, not_taught, rests_on_a_finding, ruled, standing_told, states_a_rule, taught
 from fcsim.workshop.project import DeckProject, GenericGuide, every_guidance, guidance
 from fcsim.workshop.review import game_material
-from fcsim.workshop.rulings import SYSTEM, listed, question, render_listed, rule_on, rule_recorded
+from fcsim.workshop.rulings import SYSTEM, cards_of, listed, question, render_listed, rule_on, rule_recorded
 
 HULL = "Seedship Test Hull"
 ROW = {"cmc": 2.0, "color_identity": ["G"], "keywords": ["Station", "Flying"], "layout": "normal", "legalities": {"commander": "legal"}, "mana_cost": "{1}{G}", "name": HULL,
@@ -125,6 +125,10 @@ def test_the_judge_is_shown_the_cards_text_and_the_rules_and_nothing_of_the_game
     assert "the auditor corrected it" not in asked and "Turn 3" not in asked and "evidence" not in asked.lower()
     assert "You are shown no game, on" in SYSTEM and "Do not fill the gap from memory" in SYSTEM
     assert "the rules reference could not be read: rule on the card text alone" in question([(1, ALWAYS_ON)], database, None)
+    # A card the claim names and the lesson does not list is shown too, with its cost, its type and its size.
+    unlisted = {"claim": f"{HULL} is countered by Counterspell like any spell.", "kind": "how_a_card_works", "cards": [HULL]}
+    assert cards_of(unlisted, database) == [HULL, "Counterspell"] and "Counterspell {U}{U} — Instant\n    Counter target spell." in question([(1, unlisted)], database, rules)
+    assert f"{HULL} {{1}}{{G}} — Legendary Artifact — Spacecraft 6/7" in asked
 
     judge = FakeRunner([{"rulings": [{"lesson": 1, "decision": "overruled", "explanation": "It has the drain  only \"With 8 or more charge counters on it\".", "rules": ["721.2"]},
                                      {"lesson": 3, "decision": "upheld", "explanation": "So the 8+ line reads.", "rules": ["721.2", "721.4"]}]}])
