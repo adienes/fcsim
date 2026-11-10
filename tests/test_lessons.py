@@ -10,8 +10,9 @@ import pytest
 from fcsim.agents import Budget, FakeRunner, Reply
 from fcsim.cards import CardDatabase
 from fcsim.workshop.learn import GENERIC_SYSTEM, LESSON_CHECK, LESSONS_SCHEMA, PRIMER_SYSTEM, computed_notes, rewrite_generic
-from fcsim.workshop.project import (SEEN_ONCE, DeckProject, GenericGuide, cards_meant, cards_named, cited_games, mark_guide, merge_lessons, read_lessons,
-                                    reversal, standing)
+from fcsim.workshop.lessons import SEEN_ONCE, cited_games, mark_guide, merge_lessons, read_lessons, reversal, standing
+from fcsim.workshop.naming import cards_meant, cards_named
+from fcsim.workshop.project import DeckProject, GenericGuide
 
 G31, G32, G33 = "2026-09-21_123655_pod-a_0031", "2026-09-21_123657_pod-b_0032", "2026-09-21_124814_pod-c_0033"
 ZUKO_FIRST = {"claim": "Cast Zuko before Isshin: every exile payoff needs him in play.", "kind": "sequencing",

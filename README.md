@@ -26,7 +26,9 @@ uv run fcsim rubric games/<game_dir>                       # how the game went a
 uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
 uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
 uv run fcsim game void games/<game_dir> --from 1885 --because "the auditor queued a trigger that had resolved"   # an ending that did not happen: every command reads the game as stopped before that event
-uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked; the primer rewritten
+uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked, and ruled on where they state a rule; the primer rewritten
+uv run fcsim deck lessons decks/zuko --rules --text        # the lessons on record that state how a card or a rule works, each with its standing and its cards' text; no model
+uv run fcsim deck rule decks/zuko                          # the judge rules on those from the cards' text and the rules reference; one not upheld is no longer taught
 uv run fcsim review decks/zuko/current.txt games/<a> games/<b>     # how the deck fared, and a few swaps as checkboxes
 uv run fcsim deck apply decks/zuko/current.txt decks/zuko/current.review.md -o zuko-v2.txt   # the swaps you ticked
 uv run fcsim deck revise decks/zuko zuko-v2.txt            # the new list into the project, as one recorded step
@@ -172,7 +174,16 @@ identity across revisions of its list. A lesson is recorded with its evidence, i
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
 once no card it leans on is in the list. Only the primer reaches a pilot, and
 `decks/_generic/primer.md`, what holds for any deck, reaches every pilot. `deck learn` writes
-both from finished games and checks its own claims against the computed record. `review` reads how
+both from finished games and checks its own claims against the computed record. That check is of
+a lesson's account of the games; whether what it says of a card is true no game can show, since a
+table does what an auditor rules. A lesson that states how a card or a rule works (its kind, a
+rule it cites, or a sentence that says what one of its cards does) is therefore put to the judge
+with the cards' text as every model is shown it, the rules it cites and the rules its cards'
+keywords point to, and nothing of any game (`workshop.rulings`). Only a lesson the ruling upholds
+is recorded and taught, with the ruling and the text it was made on; one already on record with
+no ruling is unverified and kept out of the primer and the guide until `deck rule` has it upheld.
+`deck lessons` lists what is on record, with no model: how each stands, its games, whether its
+evidence rests on an audit finding, and its cards' text beside it. `review` reads how
 a deck fared and proposes swaps, told to tell the pilot from the deck. `deck revise` makes a new
 list the project's own: checked, logged to CHANGELOG.md, with the lessons and primer sentences
 that speak of cards now gone reported, and with `--strip-primer` exactly those sentences deleted.

@@ -8,7 +8,13 @@ from the journals and the card data (`review.game_facts`), not against the round
 notes the lessons were written from: first by code, for what code can check (`computed_notes`),
 then by a second pass of the model over those facts alone.
 
-What is recorded, and how a lesson comes to be validated, contested or left out, is in `project`.
+That check is of a lesson's account of the games. Whether what a lesson says of a card or a rule is
+true is another question, which no game answers: a lesson that states how a card or a rule works is
+put to the judge with the cards' text and the rules reference and nothing of the game, and is
+recorded only if that ruling upholds it (`rulings`). What an auditor found is given to the study
+with what became of it, and is evidence of what happened at the table, never of what a card does.
+
+What is recorded, and how a lesson comes to be validated, contested or left out, is in `lessons`.
 """
 
 from __future__ import annotations
@@ -22,7 +28,9 @@ from pathlib import Path
 from ..cards import CardDatabase, read_decklist, resolve
 from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
-from .project import PRIMER_WORDS, DeckProject, GenericGuide, mark_guide, mentions
+from .lessons import UPHELD, mark_guide, mentions, not_taught, standing_told, states_a_rule, taught
+from .project import PRIMER_WORDS, DeckProject, GenericGuide
+from .rulings import rule_on, rules_reference
 from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, played_in
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
@@ -43,6 +51,19 @@ time, from its own hand, the board and the cards' text, never from hidden cards 
 turned out; must name the cards it depends on; and must quote its evidence: which game, which \
 round, what happened. Lessons about the playing tools themselves are not wanted. Three to eight \
 lessons, and fewer if the games support fewer: a lesson taught to every later pilot has to be right.
+
+What a card does is settled by its text and the rules, never by what happened at this table. A \
+lesson that says what a card or a rule does (kind `how_a_card_works`, and any other lesson with such \
+a statement in it) is ruled on separately, by a judge who is shown the cards' text and the rules and \
+nothing of the games, and is recorded only if that ruling upholds it. Write such a statement from \
+the card's text in THE LIST, where each level of a leveler, Class or station card is one line and \
+what stands in that line the card has only at that level; name in `cards` every card whose text it \
+speaks of, and in `rules` the numbers of the rules it rests on, if you know them. A finding of the \
+rules auditor is its reading on the day and no source for what a card does: some were wrong. What \
+became of each is given in brackets beside it, and one marked overruled, taken back or not believed \
+is evidence of nothing. Where the pilot and the auditor disagreed about a card, read the card. A \
+game marked VOID from an event is given only up to that event and has no winner: say nothing of how \
+it ended.
 
 Start from HOW THIS SEAT WAS PILOTED, MEASURED. It is where a pilot's mistakes show without anyone's \
 opinion: the hand it kept (the first mulligan in Commander is free: a seven with two lands and \
@@ -69,7 +90,10 @@ games add to it: a lesson seen again in a different game is how it comes to be t
 written twice in other words is only clutter. Give `same_as` only for the same advice: a lesson that \
 says the opposite of a recorded one, or that these games show to be wrong, gives that lesson's id in \
 `contradicts` instead, with the evidence, and is written as the advice these games support. A lesson \
-contradicted as often as it was borne out stops being taught. In `games`, name each game in which \
+contradicted as often as it was borne out stops being taught. A recorded lesson marked unverified, \
+overruled or unsupported states how a card or a rule works and no ruling has upheld it: build \
+nothing on it, and restate it only if the card's text bears it out, in which case it is ruled on \
+as you word it. In `games`, name each game in which \
 there is evidence for the lesson, by its directory name: a lesson is credited with those games and no \
 others, however many were studied together.
 
@@ -98,6 +122,8 @@ LESSONS_SCHEMA = {"type": "object", "additionalProperties": False, "required": [
         "type": "object", "additionalProperties": False, "required": ["claim", "kind", "cards", "evidence", "general"],
         "properties": {"claim": {"type": "string", "description": "The lesson, as an instruction to the next pilot, in one or two sentences."},
                        "kind": {"type": "string", "enum": KINDS}, "cards": {"type": "array", "items": {"type": "string"}},
+                       "rules": {"type": "array", "items": {"type": "string"}, "description": "For a lesson that says what a card or a rule does: the numbers of the "
+                                 "Comprehensive Rules it rests on, such as 721.2, if you know them."},
                        "evidence": {"type": "string", "description": "Which game and round, and what happened."},
                        "games": {"type": "array", "items": {"type": "string"}, "description": "The directory name of each game in which there is evidence for it."},
                        "contradicts": {"type": "string", "description": "The id of a lesson already recorded that this evidence goes against, if it does."},
@@ -133,7 +159,9 @@ except inside a short account of what happened at this table, which is what make
 {words} words, and more only where every line earns its place.
 
 Teach what the validated lessons teach, in full; a tentative one (seen in one game) only briefly, or \
-not at all if it is weak; a contested one (contradicted as often as borne out) not at all. End every \
+not at all if it is weak; a contested one (contradicted as often as borne out) not at all, and one \
+marked unverified, overruled or unsupported (it states how a card or a rule works, and no ruling \
+from the card's text has upheld it) not at all. End every \
 bullet with the ids of the lessons it rests on, in square brackets: `[G004]`, `[G001, G007]`. Do not \
 write "seen once" yourself: that mark is added from the record. A line of THE GUIDE AS IT STANDS that \
 no recorded lesson supports (it ends `[seed]`, or has no ids) is there on nobody's evidence: keep it \
@@ -153,8 +181,10 @@ You are given the list, the primer as it stands, and the lessons recorded from i
 its standing. A validated lesson has been borne out in more than one game: teach it plainly. A \
 tentative one was seen once: include it only if it is clearly sound from the cards themselves, and \
 say "seen once". A stale one leans on a card no longer in the list: leave it out. A contested one has \
-been contradicted by games as often as it was borne out: leave it out too. Name only cards that are in \
-the list. Where no lesson \
+been contradicted by games as often as it was borne out: leave it out too. NOT TO BE TAUGHT lists \
+those, and the claims about how a card or a rule works that no ruling from the card's text has \
+upheld: say none of it, and where the primer as it stands says any of it, take that out. Name only \
+cards that are in the list. Where no lesson \
 speaks, write from the list itself, and only what the cards' text supports; name cards exactly. \
 Keep what is still right in the old primer. Do not mention games, seats, auditors or tools. Answer \
 with the primer alone, in Markdown."""
@@ -180,9 +210,18 @@ def computed_notes(lesson: dict, piloted: dict[str, dict]) -> list[str]:
     return notes
 
 
-def learn(project_path: str | Path, game_dirs: list[str | Path], runner, database: CardDatabase, *, echo=print, rewrite_guide: bool = True) -> dict:
+def _recorded(lessons: list[dict], *, decks: bool = False) -> str:
+    """The lessons on record as a study is shown them: each with its id and how it stands (`lessons.standing_told`)."""
+    return "\n".join(f"- {k['id']} [{standing_told(k)}, from {len(k['games'])} game(s)" + (f" of {len(k.get('decks', []))} deck(s)" if decks else "")
+                     + f", {k['kind']}] {k['claim']}" for k in lessons)
+
+
+def learn(project_path: str | Path, game_dirs: list[str | Path], runner, database: CardDatabase, *, echo=print, rewrite_guide: bool = True,
+          judge=None, rules=None) -> dict:
     """`rewrite_guide` False leaves the general guide to the caller: `deck learn all` rewrites it once, after every deck,
-    where it was rewritten once a deck, five times in one run."""
+    where it was rewritten once a deck, five times in one run. `judge` is the runner that rules on the lessons that
+    state how a card or a rule works (default: `runner`), and `rules` the rules reference it is quoted (default: the
+    pinned one)."""
     project = DeckProject(project_path)
     generic = GenericGuide(project.path.parent)
     deck = resolve(read_decklist(project.list_path), database, online=True)
@@ -192,10 +231,8 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
         *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
-        *(["GENERAL LESSONS ALREADY RECORDED\n" + "\n".join(f"- {k['id']} [{k['status']}, from {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), "
-                                                             f"{k['kind']}] {k['claim']}" for k in generic.lessons())] if generic.lessons() else []),
-        *(["LESSONS ALREADY RECORDED\n" + "\n".join(f"- {k['id']} [{k['status']}, from {len(k['games'])} game(s), {k['kind']}] {k['claim']}" for k in project.lessons())]
-          if project.lessons() else []),
+        *(["GENERAL LESSONS ALREADY RECORDED\n" + _recorded(generic.lessons(), decks=True)] if generic.lessons() else []),
+        *(["LESSONS ALREADY RECORDED\n" + _recorded(project.lessons())] if project.lessons() else []),
         *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
     echo(f"studying {len(games)} game(s) of {project.path.name} ...")
     reply = runner.ask(LESSONS_SYSTEM, f"{materials}\n\nWrite the lessons.", schema=LESSONS_SCHEMA)
@@ -229,6 +266,14 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
             lesson = {**lesson, "claim": str(of_claim[-1]["corrected"]).strip() if of_claim else lesson["claim"],
                       "evidence": lesson["evidence"] + " (Put right by the fact check: " + "; ".join(p["record"] for p in mine) + ")"}
         kept.append(lesson)
+    # What a lesson says of a card or a rule is no fact of a game, and the check above could not hold it to one: it is ruled
+    # on from the cards' text and the rules, and only a lesson the ruling upholds goes on.
+    if any(states_a_rule(lesson) for lesson in kept):
+        echo(f"asking for a ruling on {sum(1 for lesson in kept if states_a_rule(lesson))} lesson(s) that state how a card or a rule works ...")
+    rulings = rule_on(kept, judge or runner, database, rules=rules if rules is not None else rules_reference())
+    ruled_out = [(lesson, ruling) for lesson, ruling in zip(kept, rulings, strict=True) if states_a_rule(lesson) and (ruling or {}).get("decision") != UPHELD]
+    upheld = [(lesson, ruling) for lesson, ruling in zip(kept, rulings, strict=True) if states_a_rule(lesson) and (ruling or {}).get("decision") == UPHELD]
+    kept = [{**lesson, **({"ruling": ruling} if ruling else {})} for lesson, ruling in zip(kept, rulings, strict=True) if not states_a_rule(lesson) or (ruling or {}).get("decision") == UPHELD]
     general = [lesson for lesson in kept if lesson.get("general")]
     kept_here = [lesson for lesson in kept if not lesson.get("general")]
     before = {k["id"]: k["status"] for k in [*project.lessons(), *generic.lessons()]}
@@ -240,13 +285,20 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     contested = [k["id"] for k in [*standing, *generic.lessons()] if k["status"] == "contested" and before.get(k["id"]) != "contested"]
     if contested:
         echo(f"contradicted as often as borne out, and no longer taught: {', '.join(contested)}")
-    echo(f"{counts['added']} new, {counts['validated']} borne out again, {len(wrong)} dropped by the fact check; "
+    echo(f"{counts['added']} new, {counts['validated']} borne out again, {len(wrong)} dropped by the fact check, {len(ruled_out)} not upheld by a ruling; "
          f"{len(general)} general, for every deck ({shared['added']} new, {shared['validated']} borne out again); rewriting the primer ...")
+    unverified = [k["id"] for k in standing if (not_taught(k) or "").startswith("unverified")]
+    if unverified:
+        echo(f"on record with no ruling, and kept out of the primer until `fcsim deck rule` has one upheld: {', '.join(unverified)}")
+    held_back = [k for k in standing if not taught(k)]
     primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
         "THE PRIMER AS IT STANDS\n" + (project.primer() or "(none yet)"),
-        "LESSONS RECORDED\n" + "\n".join(f"- [{'stale' if k.get('stale') else k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
-                                         f"(cards: {', '.join(k['cards']) or '-'})" for k in standing),
+        "LESSONS RECORDED\n" + "\n".join(f"- [{k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
+                                         f"(cards: {', '.join(k['cards']) or '-'})" for k in standing if taught(k)),
+        *(["NOT TO BE TAUGHT\n" + "\n".join(f"- [{not_taught(k)}] {k['claim']}" for k in held_back)
+           + "".join(f"\n- [{ruling['decision'] if ruling else 'no ruling could be had'}: {(ruling or {}).get('explanation', '')}] {lesson['claim']}" for lesson, ruling in ruled_out)]
+          if held_back or ruled_out else []),
         "Write the primer."])).text.strip()
     if len(primer.split()) > PRIMER_WORDS * 1.5:
         # It is read at the start of every session of every game, so length is a cost; but the count is a guide, not a cutoff, and
@@ -270,16 +322,26 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
                                   for row in piloting] or ["- not said"]), "",
                                "## What the fact check found", "", *([f"- ({'put right' if p.get('stands') and p.get('corrected') else 'dropped'}) {p['claim']} Record: {p['record']}"
                                                                        for p in problems] or ["- nothing"]),
+                               *(["", "## Rulings on the lessons that state how a card or a rule works", "",
+                                  "Asked of the judge with the cards' text and the rules, and nothing of the games. Only a lesson that was upheld is recorded.", "",
+                                  *(f"- (upheld{', rules ' + ', '.join(ruling['rules']) if ruling['rules'] else ''}) {lesson['claim']} Ruling: {ruling['explanation']}"
+                                    for lesson, ruling in upheld),
+                                  *(f"- (NOT RECORDED: {ruling['decision'] if ruling else 'no ruling could be had'}) {lesson['claim']} Ruling: {(ruling or {}).get('explanation', '')}"
+                                    for lesson, ruling in ruled_out)] if upheld or ruled_out else []),
+                               *(["", "## On record with no ruling, and not taught", "", *(f"- {i}" for i in unverified)] if unverified else []),
                                *(["", "## What code found against the computed record", "",
                                   *(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else []),
                                *(["", "## Contradicted as often as borne out, and no longer taught", "", *(f"- {i}" for i in contested)] if contested else []),
                                *(["", "## Cards the primer names that are not in the list", "", *(f"- {name}" for name in strangers)] if strangers else [])]) + "\n",
                     encoding="utf-8")
     project.log(f"studied {len(games)} game(s): {counts['added']} new lesson(s), {counts['validated']} validated, {len(wrong)} dropped by the fact "
-                f"check; primer rewritten ({len(primer.split())} words)" + (f"; {', '.join(contested)} contested" if contested else "")
+                f"check" + (f", {len(ruled_out)} not upheld by a ruling on the card's text" if ruled_out else "")
+                + f"; primer rewritten ({len(primer.split())} words)" + (f"; {', '.join(contested)} contested" if contested else "")
+                + (f"; {', '.join(unverified)} unverified and left out of the primer" if unverified else "")
                 + (f"; THE PRIMER NAMES CARDS NOT IN THE LIST: {', '.join(strangers)}" if strangers else "") + f". See `{note.relative_to(project.path)}`.")
     return {"project": str(project.path), **counts, "general_added": shared["added"], "general_validated": shared["validated"],
-            "dropped": len(wrong), "primer_words": len(primer.split()), "note": str(note), "contested": contested, "primer_cards_not_in_list": strangers}
+            "dropped": len(wrong), "not_upheld": len(ruled_out), "unverified": unverified, "primer_words": len(primer.split()), "note": str(note),
+            "contested": contested, "primer_cards_not_in_list": strangers}
 
 
 def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "") -> str:
@@ -290,7 +352,7 @@ def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "")
     lessons = generic.lessons()
     guide = runner.ask(GENERIC_SYSTEM.format(words=GENERIC_WORDS), "\n\n".join([
         "THE GUIDE AS IT STANDS\n" + (generic.primer() or "(none yet)"),
-        "GENERAL LESSONS RECORDED\n" + ("\n".join(f"- {k['id']} [{k['status']}, {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), {k['kind']}] {k['claim']} "
+        "GENERAL LESSONS RECORDED\n" + ("\n".join(f"- {k['id']} [{standing_told(k)}, {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), {k['kind']}] {k['claim']} "
                                                    f"(evidence: {' | '.join(k['evidence'])[:400]})" for k in lessons) or "(none)"),
         "Write the guide."])).text.strip()
     if len(guide.split()) > GENERIC_WORDS * 1.5:

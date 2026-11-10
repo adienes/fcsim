@@ -53,8 +53,11 @@ from .rules import RulesError, RulesReference
 from .workshop import learn as learning
 from .workshop.check import check_deck
 from .workshop.check import render as render_check
+from .workshop.learn import KINDS as LESSON_KINDS
 from .workshop.learn import learn as learn_lessons
-from .workshop.project import DeckProject, GenericGuide, deck_argument
+from .workshop.project import DeckProject, GenericGuide, deck_argument, every_guidance, guidance
+from .workshop.rulings import listed as lessons_listed
+from .workshop.rulings import render_listed, rule_recorded
 from .workshop.review import apply as apply_review
 from .workshop.review import review as review_deck
 
@@ -303,8 +306,27 @@ def _deck_parser(commands) -> None:
                                         "from its own games, three model calls a project")
     taught.add_argument("game_dirs", nargs="+")
     taught.add_argument("--root", default="decks", help="With `all`: where the projects are (default: decks)")
-    taught.add_argument("--max-calls", type=int, default=6, help="Hard limit on model calls, for each project (default 6)")
+    taught.add_argument("--max-calls", type=int, default=8, help="Hard limit on model calls, for each project (default 8: a study is three to seven)")
+    taught.add_argument("--judge-model", help="Model for the ruling on the lessons that state how a card or a rule works (default: the study's)")
+    taught.add_argument("--judge-effort", help="Reasoning effort for that ruling (default: the study's)")
     _model_options(taught, audited=False, cost_default=5.0)
+    recorded = deck_actions.add_parser("lessons", help="List the lessons on record, each with how it stands, its games, whether it states how a card or a rule works, "
+                                       "whether its evidence rests on an audit finding and what was ruled of it; no model call")
+    recorded.add_argument("project", nargs="?", help="A deck project directory, or decks/_generic for the general guide (default: every project under --root)")
+    recorded.add_argument("--root", default="decks", help="Where the projects are (default: decks)")
+    recorded.add_argument("--kind", action="append", choices=LESSON_KINDS, help="Only lessons of this kind; repeat for several")
+    recorded.add_argument("--rules", action="store_true", help="Only lessons that state how a card or a rule works: by their kind, by a rule they cite, or by a "
+                          "sentence that says what one of their cards is or does")
+    recorded.add_argument("--text", action="store_true", help="Beside each lesson, the text of the cards it names, as a model is shown a card (needs the card data)")
+    recorded.add_argument("--evidence", action="store_true", help="Beside each lesson, its evidence")
+    recorded.add_argument("--json", action="store_true", help="Print the rows as JSON")
+    ruled = deck_actions.add_parser("rule", help="Have the judge rule on the recorded lessons that state how a card or a rule works, from the cards' text and the "
+                                    "rules reference and nothing of any game; the rulings are recorded, and a lesson not upheld is no longer taught (uses the model)")
+    ruled.add_argument("project", help="A deck project directory, or decks/_generic for the general guide")
+    ruled.add_argument("ids", nargs="*", metavar="ID", help="Only these lessons (L004 ...); by default every one that states a rule and has no ruling")
+    ruled.add_argument("--again", action="store_true", help="Rule again on lessons that already have a ruling")
+    ruled.add_argument("--max-calls", type=int, default=2, help="Hard limit on model calls (default 2: it is one)")
+    _model_options(ruled, audited=False, cost_default=3.0)
     described = deck_actions.add_parser("describe", help="Have the auditor write the table's hooks for a deck's cards before its first game, into the "
                                         "hook library: only the cards the library does not describe yet (uses the model)")
     described.add_argument("path", help="A decklist or a deck project")
@@ -376,9 +398,45 @@ def _deck_apply(args: argparse.Namespace) -> int:
     return 0
 
 
+def _study(args: argparse.Namespace, project: str, games: list[str], **more) -> dict:
+    """One project's study of its games, on a budget of its own. The ruling on the lessons that state a rule is the
+    study's own runner's unless a model or an effort is given for it, and then that runner's, on the same budget."""
+    budget = _budget(args)
+    if args.judge_model or args.judge_effort:
+        more["judge"] = _runner(args, budget, model=args.judge_model or args.model, effort=args.judge_effort or args.effort)
+    return learn_lessons(project, games, _runner(args, budget), CardDatabase(), **more)
+
+
+def _deck_lessons(args: argparse.Namespace) -> int:
+    books = [guidance(args.project)] if args.project else every_guidance(args.root)
+    rows = lessons_listed(books, CardDatabase() if args.text else None, kinds=args.kind, rules_only=args.rules)
+    _show(args, rows, lambda found: render_listed(found, text=args.text, evidence=args.evidence))
+    return 0
+
+
+def _deck_rule(args: argparse.Namespace) -> int:
+    book = guidance(args.project)
+    done = rule_recorded(book, _runner(args, effort=args.effort or AUDIT_EFFORT), CardDatabase(), ids=args.ids, again=args.again, rules=_rules_reference())
+    if done["not_rules"]:
+        print(f"Not asked about, since they state no rule: {', '.join(done['not_rules'])}.")
+    if not done["asked"]:
+        print("No lesson on record states a rule and lacks a ruling: nothing was asked." if not args.ids else "Nothing was asked.")
+        return 0
+    for decision, ids in sorted(done["by_decision"].items()):
+        print(f"{decision}: {', '.join(ids)}")
+    unanswered = [i for i in done["asked"] if not any(i in ids for ids in done["by_decision"].values())]
+    if unanswered:
+        print(f"no ruling came back for: {', '.join(unanswered)}. They stay unverified.")
+    if any(decision != "upheld" for decision in done["by_decision"]):
+        print(f"What was not upheld is kept in lessons.jsonl and no longer taught. {book.path}/primer.md is not rewritten by this command: read it for what it still "
+              "says of these, or run `fcsim deck learn` to have it rewritten.")
+    print(f"`fcsim deck lessons {book.path} --rules` shows each ruling.")
+    return 0
+
+
 def _deck_learn(args: argparse.Namespace) -> int:
     if args.project != "all":
-        result = learn_lessons(args.project, args.game_dirs, _runner(args), CardDatabase())
+        result = _study(args, args.project, args.game_dirs)
         print(json.dumps(result, indent=2))
         _printed(os.path.join(args.project, "primer.md"))
         return 0
@@ -394,7 +452,7 @@ def _deck_learn(args: argparse.Namespace) -> int:
         raise ValueError(f"No deck project under {args.root} played in these games.")
     changed = False
     for project, games in played.items():   # each on a budget of its own
-        result = learn_lessons(project, games, _runner(args), CardDatabase(), rewrite_guide=False)
+        result = _study(args, project, games, rewrite_guide=False)
         changed |= bool(result.get("general_added") or result.get("general_validated"))
         print(json.dumps(result, indent=2), flush=True)
     if changed:  # the guide every pilot reads, once, from everything these games taught
@@ -443,8 +501,8 @@ def _deck_average(args: argparse.Namespace) -> int:
     return 0
 
 
-_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn,
-                 "describe": _deck_describe, "random": _deck_random, "average": _deck_average}
+_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn, "lessons": _deck_lessons,
+                 "rule": _deck_rule, "describe": _deck_describe, "random": _deck_random, "average": _deck_average}
 
 
 def _deck(args: argparse.Namespace) -> int:
