@@ -122,8 +122,8 @@ def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is
     _place(table, me, "battlefield", "Sol Ring")
     _place(table, me, "hand", "Opt")
     assert "Your untapped mana comes to 2 (of which could be C 2)." in pod.sitting.briefing(me) and "not all of it counted" not in pod.sitting.briefing(me)
-    told, only = table.card_lookup, {"text": "Spend this mana only to cast artifact spells.", "free": 0, "free_colors": [], "spells": [["artifact"]]}
-    table.card_lookup = lambda name: {**told(name), "mana_restriction": only} if name == "Sol Ring" else told(name)
+    told, only = table.card_lookup, {"restricted": True, "restriction": "Spend this mana only to cast artifact spells.", "spells": [["artifact"]]}
+    table.card_lookup = lambda name: {**told(name), "mana": [{**ability, **only} for ability in told(name)["mana"]]} if name == "Sol Ring" else told(name)
     said = pod.sitting.briefing(me)
     assert "Your untapped mana comes to 0." in said and "gives 2 where its mana may be spent, and 0 of that pays for anything. Spend this mana only to cast artifact spells." in said
     assert "- nothing" in said.split("WHAT YOUR UNTAPPED MANA CAN PAY FOR")[1].split("Your untapped mana")[0]      # Opt is no artifact

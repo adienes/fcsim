@@ -345,8 +345,10 @@ def test_mana_that_pays_only_for_some_things_is_said_to(name, text, type_line, p
     assert (source["amount"], source["unrestricted"], source["restriction"]) == (amount, unrestricted, restriction)
     assert ("".join(source["unrestricted_colors"]), source["restricted_to"]) == (free_colors, spells)
     assert told["mana_amount"] == amount                                                                      # generous still, and now it says so, as data
-    assert told["mana_restriction"] == (restriction and {"text": restriction, "free": unrestricted, "free_colors": list(free_colors), "spells": spells})
-    assert restriction is None or restriction in [a["restriction"] for a in card.mana_abilities]
+    # The table is given the abilities themselves, each saying whether its mana is restricted, in which words, and to which kinds of spell.
+    assert told["mana"] == card.mana_abilities and [(a["restriction"], a["spells"]) for a in told["mana"] if a["restricted"]] == ([(restriction, spells)] if restriction else [])
+    free = [a for a in told["mana"] if not a["restricted"]]
+    assert max([0, *(len(a["makes"]) for a in free)]) == unrestricted and {color for a in free for color in a["colors"]} == set(free_colors)
     # The shuffle, which asks whether a deck's cards can be cast, counts a rock for the mana that pays for any of them.
     sim = SimCard.of(card, frozenset("WUBRG"))
     assert (sim.kind, sim.amount) == (("other", 1) if not unrestricted else (sim.kind, unrestricted if "Land" not in type_line else amount))

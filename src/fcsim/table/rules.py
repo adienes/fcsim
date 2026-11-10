@@ -63,3 +63,5 @@ table_applies_losses = _since(11, "table_applies_losses", "A player who has lost
 cards_conserved = _since(11, "cards_conserved", "Nothing the table accepts leaves a card in no zone; a leaving player's spell that is another's card is exiled")
 patterns_know_when = _since(12, "patterns_know_when", "A trigger's pattern can say when: the step, whether the turn is its player's own, which card of the "
                                                       "step a draw is, and an exception (`except`) for what fits a narrower pattern")
+sources_pay = _since(13, "sources_pay", "A mana ability's own costs are paid by the table as its permanent is used in a payment: a Treasure is "
+                                        "sacrificed, life is paid, a Talisman tapped for a color deals its damage")

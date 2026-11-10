@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from . import ledger, rules
+from . import ledger, rules, told
 from .model import Game, Obj
 
 KEYWORDS = ("flying", "reach", "first strike", "double strike", "deathtouch", "trample", "lifelink", "vigilance",
@@ -49,15 +49,8 @@ def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> 
     """A creature's current power, toughness and combat keywords as far as the table can tell, or
     None when it cannot (a printed "*", a card it was told nothing about). The auditor's stamp, which
     counted everything when it was made, wins over the printed numbers plus counters."""
-    if obj.face_down:
-        printed, keywords = {"power": 2, "toughness": 2}, set()
-    elif obj.token is not None:
-        printed = obj.token
-        keywords = {k for k in KEYWORDS if k in str(obj.token.get("text", "")).lower()} | \
-            {str(k).lower() for k in obj.token.get("keywords", [])}
-    else:
-        printed = (lookup(obj.name) if lookup else None) or {}
-        keywords = {str(k).lower() for k in printed.get("keywords", [])}
+    printed = told.known(obj, lookup)
+    keywords = told.keywords(printed, KEYWORDS)
     stamped = stamp(obj) or {}
     if stamped:
         power, toughness = _number(stamped.get("power")), _number(stamped.get("toughness"))

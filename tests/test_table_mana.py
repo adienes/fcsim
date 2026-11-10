@@ -6,6 +6,7 @@ import time
 
 from test_table import hand, pass_until, seats
 
+from fcsim.cards.model import tapped_for
 from fcsim.table import ScriptedRunner, Table, mana
 
 COSTS = ["{U}", "{1}{U}", "{2}", "{U}{U}", "{3}{U}", "{R}", "{1}", "{2}{U}"]
@@ -39,20 +40,26 @@ def test_the_ready_mana_and_the_sets_of_cards_it_pays_for_together():
     cost = lambda name: mana.parse_cost(table.card_lookup(name)["mana_cost"])
     for chosen in together:
         assert sum(cost(n)[0] + len(cost(n)[1]) for n in chosen) <= 3                     # it fits in three Islands
+        paid = table.payments_together(0, chosen)                                      # a payment each, and no Island in two of them
+        assert [a["name"] for a in paid] == chosen and len({handle for a in paid for handle in a["tap"]}) == sum(len(a["tap"]) for a in paid)
         for other in names - set(chosen):                                              # and nothing more could be added to it
-            assert mana.plan((sum(cost(n)[0] for n in [*chosen, other]), [p for n in [*chosen, other] for p in cost(n)[1]]),
-                             mana.ready(table.game, 0, table.card_lookup)) is None
+            assert table.payments_together(0, [*chosen, other]) is None
     assert not any(set(a) < set(b) for a in together for b in together)
     table.act(0, "act", {"because": "a ritual", "mutations": [{"op": "mana", "add": "RR"}]})
     assert [s.get("floating") for s in table.mana_ready(0)][-2:] == ["R", "R"]
 
 
-MYR_ONLY = {"text": "Spend this mana only to cast Myr spells or activate abilities of Myr.", "free": 0, "free_colors": [], "spells": [["Myr"]]}
-LESSONS = {"text": "Spend this mana only to cast Lesson spells.", "free": 1, "free_colors": ["U"], "spells": [["Lesson"]]}
+def only(sentence: str, kinds: list) -> dict:
+    """Two mana, colorless or blue, that may be spent only as the sentence says: an ability as the card data gives one."""
+    return {**tapped_for(["C", "U"], 2), "restricted": True, "restriction": sentence, "spells": kinds}
 
 
-def with_a_rock(restriction: dict, lands: int = 1) -> tuple[Table, list[str], object]:
-    table, spells = table_with(lands, {"Reservoir": {"types": ["Artifact"], "produces": ["C", "U"], "mana_amount": 2, "mana_restriction": restriction}})
+MYR_ONLY = [only("Spend this mana only to cast Myr spells or activate abilities of Myr.", [["Myr"]])]
+LESSONS = [tapped_for(["U"]), only("Spend this mana only to cast Lesson spells.", [["Lesson"]])]
+
+
+def with_a_rock(abilities: list[dict], lands: int = 1) -> tuple[Table, list[str], object]:
+    table, spells = table_with(lands, {"Reservoir": {"types": ["Artifact"], "mana": abilities}})
     table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Reservoir", "types": "Artifact"}}], "set up")
     rock = next(o for o in table.game.objects.values() if o.name == "Reservoir")
     rock.token = None                                                                    # a card, as far as the table can tell
@@ -64,11 +71,11 @@ def test_mana_with_a_restriction_counts_only_toward_what_it_is_known_to_pay_for_
     one, other, two = (next(n for n in spells if table.card_lookup(n)["mana_cost"] == cost) for cost in ("{U}", "{1}{U}", "{2}"))
     told = table.mana_ready(0)
     assert {a["name"] for a in table.affordable(0)} == {one}                                           # an Island and mana for Myr alone: only {U} is paid
-    assert [(s["amount"], s.get("restricted", {}).get("amount")) for s in told] == [(1, None), (0, 2)] and told[1]["restricted"]["text"] == MYR_ONLY["text"]
-    assert len(mana.ready(table.game, 0, table.card_lookup)) == 1 and mana.payment_problem(table.game, 0, table.card_lookup(two), [rock.id], lookup=table.card_lookup) is None
+    assert [(s["amount"], s.get("restricted", {}).get("amount")) for s in told] == [(1, None), (0, 2)] and told[1]["restricted"]["text"] == MYR_ONLY[0]["restriction"]
+    assert len(mana.uses(table.game, 0, table.card_lookup)) == 1 and not mana.settle(table.game, mana.parse_cost("{2}"), [rock], [], table.card_lookup).short
     # The card data says which kinds of spell the mana is certain to cast, and the table matches them against a type line: no sentence is read.
     table.card_lookup(two)["type_line"], table.card_lookup(other)["type_line"] = "Artifact Creature — Myr", "Sorcery"
-    assert mana.fits(MYR_ONLY, table.card_lookup(two)) and not mana.fits(MYR_ONLY, table.card_lookup(other)) and not mana.fits({**MYR_ONLY, "spells": []}, table.card_lookup(two))
+    assert mana.fits(MYR_ONLY[0], table.card_lookup(two)) and not mana.fits(MYR_ONLY[0], table.card_lookup(other)) and not mana.fits({**MYR_ONLY[0], "spells": []}, table.card_lookup(two))
     paid = next(a for a in table.affordable(0) if a["name"] == two)
     assert paid["tap"] == [table.handles[0].of("c", rock.id)] and {a["name"] for a in table.affordable(0)} == {one, two}   # the Island is kept for something else
     # Together: the Myr on the Reservoir and the one-drop on the Island; never the Reservoir toward a card it cannot be spent on.

@@ -1,0 +1,70 @@
+"""What the table was told of an object: the one place that answers it, for a card, a token and a face-down permanent.
+
+A card is what the lookup says of its name (`Card.table_facts`). A token has no card: it is what its definition
+says, read by the reader the card data is made with; a predefined token (rule 111.10) is what the rules define it
+to be when its definition gives no text; a token that is a copy is the card it copies. A face-down permanent is a
+2/2 creature with no name, text or types (rule 708.2), whatever card it is.
+"""
+
+from __future__ import annotations
+
+import functools
+from collections.abc import Callable
+
+from ..cards.model import mana_abilities
+from .model import Obj
+
+Lookup = Callable[[str], dict | None]
+
+# Rule 111.10, for the predefined tokens whose definition bears on something the table does by itself (their mana and
+# their keywords): the text the rules give each, by the subtype that names it. An effect may add to it; a definition that
+# has text of its own is read as written.
+PREDEFINED = {
+    "Treasure": "{T}, Sacrifice this token: Add one mana of any color.",                             # 111.10a
+    "Gold": "Sacrifice this token: Add one mana of any color.",                                      # 111.10c
+    "Powerstone": "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",             # 111.10h
+    "Vibranium": "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",   # 111.10w
+}
+_FACE_DOWN = {"types": ["Creature"], "type_line": "Creature", "power": "2", "toughness": "2", "keywords": [], "mana": [], "text": ""}
+_CARD_TYPES = ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker")
+
+
+@functools.lru_cache(maxsize=512)
+def _mana(text: str, type_line: str, name: str) -> tuple[dict, ...]:
+    """A token's mana abilities, read once for each text: a board of forty Treasures is asked about on every briefing."""
+    return tuple(mana_abilities(text, type_line, name=name))
+
+
+def text_of(obj: Obj) -> str:
+    """A token's rules text: what its definition says, or what rule 111.10 says of a predefined token defined without any."""
+    token = obj.token or {}
+    said = str(token.get("text") or "")
+    named = {str(token.get("name", "")).casefold(), *(word.casefold() for word in obj.type_line.replace("—", " ").split())}
+    return said or next((text for subtype, text in PREDEFINED.items() if subtype.casefold() in named), "")
+
+
+def known(obj: Obj, lookup: Lookup | None) -> dict:
+    """What the table knows of this object, in the shape the lookup gives a card (`Card.table_facts`): its types, type
+    line, power, toughness, keywords and mana abilities, as far as they are known. A token's also has `text`, its rules
+    text, since nothing else says what a token's keywords are. Empty for a card the table was told nothing about."""
+    if obj.face_down:
+        return _FACE_DOWN
+    card = (lookup(obj.name) if lookup else None) or {}
+    if obj.token is None:
+        return card
+    token, text = obj.token, text_of(obj)
+    mine = {"type_line": obj.type_line, "types": [word for word in obj.type_line.split("—")[0].split() if word in _CARD_TYPES],
+            "keywords": [str(k) for k in token.get("keywords", [])], "text": text, "mana": list(_mana(text, obj.type_line, obj.name)),
+            **{key: token[key] for key in ("power", "toughness") if token.get(key) is not None}}
+    if not token.get("copy"):
+        return {"power": None, "toughness": None, **mine}
+    # A copy is the card it copies, and whatever its definition adds or changes.
+    return {**card, **{key: value for key, value in mine.items() if value and key != "mana"}, "keywords": [*card.get("keywords", []), *mine["keywords"]],
+            **({"mana": [*card.get("mana", []), *mine["mana"]]} if "mana" in card or mine["mana"] else {})}
+
+
+def keywords(known: dict, among) -> set[str]:
+    """Which of these keywords, given in lower case, the object has: those the lookup lists for a card, and for a token
+    those its definition lists or its text names."""
+    listed, text = {str(keyword).casefold() for keyword in known.get("keywords", [])}, str(known.get("text", "")).casefold()
+    return {keyword for keyword in among if keyword in listed or (text and keyword in text)}

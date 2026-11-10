@@ -11,7 +11,7 @@ import copy
 import json
 from collections.abc import Callable, Iterator
 
-from . import costs, ledger, mana, mechanics, mutations, ops, rules, scripts, triggers, turn
+from . import costs, ledger, mana, mechanics, mutations, ops, payment, rules, scripts, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, resume
 from .views import Handles, obj_view, view
 
@@ -21,10 +21,11 @@ _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
 # The arguments that are a list or an object, wherever they appear: (what it is, what each item in it is, how to say so).
 # A payment written as "tap my lands" or a `from` written as "library" used to surface as a bare internal error.
+_WORDS = {"payment": ("auto",)}  # a word an argument may be in place of its shape
 _MUTATIONS = (list, dict, 'a list of mutations, each an object like {"op": "tap", "objs": ["c1"]}')
 _HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
 _SHAPES = {
-    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}'),
+    "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "note": "what else pays or changes the cost"}, or "auto" for the table to choose what to tap'),
     "payment.tap": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
     "mutations": _MUTATIONS, "then": _MUTATIONS,
     "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
@@ -189,7 +190,7 @@ class Table:
         if isinstance(value, dict):
             for name, given in value.items():
                 kind, each, words = _SHAPES.get(f"{key}.{name}") or _SHAPES.get(name) or (object, None, "")
-                if given is not None and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
+                if given is not None and given not in _WORDS.get(name, ()) and not (isinstance(given, kind) and (each is None or all(isinstance(item, each) for item in given))):
                     raise TableError("bad_arguments", f"`{name}` must be {words}. You gave {json.dumps(given, default=str)[:80]}. Nothing was done.")
             return {_RENAMED.get(k, k): self._resolve(seat, v, _RENAMED.get(k, k)) for k, v in value.items()}
         if isinstance(value, list):
@@ -364,22 +365,6 @@ class Table:
                 names.append(f"{ops.public_name(obj)} ({game.seats[obj.controller].name})")
         return f" targeting {', '.join(names)}" if names else ""
 
-    def _pay(self, game: Game, seat: int, payment: dict | None) -> str:
-        payment = payment or {}
-        tapped = [self._own(game, seat, i, "pay") for i in payment.get("tap", [])]
-        for obj in tapped:
-            if obj.tapped:
-                raise TableError("already_tapped", f"{obj.name} is already tapped.")
-            obj.tapped = True
-        floating = mana.parse_mana(payment["pool"]) if payment.get("pool") else []
-        if floating is None:
-            raise TableError("bad_mana", "`pool` is the floating mana you spend, such as \"RR\" or \"{R}{R}\".")
-        mana.spend(game, seat, floating)
-        parts = ([f"tapping {', '.join(ops.public_name(o) for o in tapped)}"] if tapped else []) + \
-                ([f"spending {''.join('{' + c + '}' for c in floating)} from their mana pool"] if floating else []) + \
-                ([str(payment["note"])] if payment.get("note") else [])
-        return "; ".join(parts)
-
     def _do_mulligan(self, game: Game, seat: int, args: dict):
         turn.mulligan(game, seat, self.dice)
         told = ops.Told(public=[f"{self._name(seat)} mulligans (number {game.seats[seat].mulligans})."])
@@ -442,9 +427,12 @@ class Table:
         name, origin, from_command = obj.name, ops._where(game, obj), obj.zone == "command"
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
-        self._can_pay(game, seat, name, info, args, tax=2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0)
-        paid = self._pay(game, seat, args.get("payment"))
-        lints = self._cast_lints(game, seat, name, info, args, paid, from_command)
+        tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
+        others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] if args.get("payment") == "auto" else []
+        made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, lookup=self.card_lookup,
+                           shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
+        paid = made.words
+        lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
         if from_command:
             game.seats[seat].commander_casts[name] = game.seats[seat].commander_casts.get(name, 0) + 1
         cast_from = obj.zone
@@ -462,7 +450,7 @@ class Table:
         told = ops.Told(public=[f"{self._name(seat)} casts {item.source_name} from {origin}"
                                 f"{self._targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
                                 + (f" (allowed by: {because})" if because else "")
-                                + self._declared(item, hide_text=face_down) + "."])
+                                + self._declared(item, hide_text=face_down) + ".", *made.told])
         return told, lints
 
     def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool) -> None:
@@ -489,19 +477,6 @@ class Table:
                                     + (", with something on the stack" if game.stack else "") + "). If an effect lets you cast it "
                                     "now, call cast again with `because` naming that effect.")
 
-    def _can_pay(self, game: Game, seat: int, name: str, info: dict | None, args: dict, *, tax: int) -> None:
-        """Refuse a payment that the permanents tapped and the mana spent cannot make, where the table can tell: it has
-        the card's cost, and no `note` says something else pays or changes it."""
-        payment = args.get("payment") or {}
-        if not info or not (payment.get("tap") or payment.get("pool")) or payment.get("note") or self._replaying:
-            return
-        problem = mana.payment_problem(game, seat, info, payment.get("tap", []), x=int(args.get("x") or 0), tax=tax, lookup=self.card_lookup,
-                                       floating=mana.parse_mana(payment["pool"]) if payment.get("pool") else None)
-        if problem:
-            # In the third pod {2}{G}{G} was paid with Swamp, Swamp, Rogue's Passage and a Forest, and the auditor found it a turn later.
-            self._refuse("cannot_pay", f"{name}: {problem} Tap sources that can make it; or if something else pays or "
-                                       "changes the cost (a Treasure you sacrifice, a cost reducer), say what in the payment's `note`.")
-
     def _cast_lints(self, game: Game, seat: int, name: str, info: dict | None, args: dict, paid: str, from_command: bool) -> list[str]:
         """What the table lets by and marks for the auditor: a cast that paid nothing, too few permanents tapped, commander tax."""
         lints, payment = [], args.get("payment") or {}
@@ -525,22 +500,29 @@ class Table:
         return f" [{'; '.join(parts)}]" if parts else ""
 
     def _do_activate(self, game: Game, seat: int, args: dict):
-        source = mutations.get(game, args["source"])
-        paid = self._pay(game, seat, args.get("payment"))
-        text = str(args.get("ability", ""))
-        label = f"{ops.public_name(source)}: {text}" + (f" ({paid})" if paid else "")
-        if game.control.kind != "priority" and not args.get("mana_ability"):
+        """Activate an ability: its payment, then the ability on the stack, or for a mana ability nothing more. The cost
+        is what the text given states, which the payment is held to. A mana ability the card data knows (`payment.ability_of`)
+        has the rest of its cost paid by the table: its permanent is tapped or sacrificed, life is paid, its damage dealt."""
+        source, text, makes_mana = mutations.get(game, args["source"]), str(args.get("ability", "")), bool(args.get("mana_ability"))
+        if game.control.kind != "priority" and not makes_mana:
             raise TableError("not_now", "Only a mana ability can be activated while something is resolving.")
-        if args.get("mana_ability"):
-            return ops.Told(public=[f"{self._name(seat)} activates a mana ability of {label}."])
+        mine = makes_mana and rules.sources_pay(game) and source.zone == "battlefield" and source.controller == seat
+        ability = payment.ability_of(game, source, text, self.card_lookup) if mine else None
+        made = payment.pay(game, seat, args, name=f"{ops.public_name(source)}'s ability", cost=payment.stated(text, int(args.get("x") or 0)), shown=text.partition(":")[0],
+                           lookup=self.card_lookup, replaying=self._replaying, source=source, ability=ability)
+        label = f"{ops.public_name(source)}: {text}" + (f" ({made.words})" if made.words else "")
+        if makes_mana:
+            unsure = mine and ability is None and len(mana.ways(game, source, self.card_lookup)) > 1
+            return ops.Told(public=[f"{self._name(seat)} activates a mana ability of {label}.", *made.told]), made.owed + (
+                [f"{ops.public_name(source)} has more than one mana ability, and the table cannot tell which this is: what it costs beside mana is yours to pay."] if unsure else [])
         item = StackItem(id=game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
-                         x=args.get("x"), payment=paid)
+                         x=args.get("x"), payment=made.words)
         game.stack.append(item)
         if game.control.kind == "priority":
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} activates {label}{self._targets_text(game, item.targets)}"
-                                + (f" [X={item.x}]" if item.x is not None else "") + "."])
+                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed
 
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None
@@ -779,27 +761,35 @@ class Table:
 
     def affordable(self, seat: int) -> list[dict]:
         """The cards in `seat`'s hand and command zone that it could pay for now, each with a payment ready to use, in
-        the seat's own handles: {name, card, tap, pool?}. Mana is counted from its untapped sources and its pool. A
-        card with an additional cost ("sacrifice a creature") is left out when the board shows no way of paying it;
-        where it is paid, or the table cannot tell, the entry has `also`, the cost in the card's words, and with it
-        `unchecked` true for a card that is castable by its mana alone, as far as the table can say."""
+        the seat's own handles: {name, card, tap, pool?, costs?}. Mana is counted from its usable sources and its pool
+        (`mana.usable`), and each payment is the one the table would make by itself for that card alone (`mana.plan`): it
+        spends first what the other cards held want least. `costs` says what the payment costs beside mana, a sentence
+        a source ("Treasure: it is sacrificed"); the table pays those as the payment is made. A card with an additional
+        cost ("sacrifice a creature") is left out when the board shows no way of paying it; where it is paid, or the
+        table cannot tell, the entry has `also`, the cost in the card's words, and with it `unchecked` true for a card
+        that is castable by its mana alone, as far as the table can say. Each payment is for its card alone: two of
+        them may tap the same land (`payments_together` gives payments that do not)."""
         if not self.card_lookup:
             return []
-        game, handles = self.game, self.handles[seat]
         held = self._castable(seat)
-        by_name = {game.objects[i].name: i for i, _ in reversed(held)}
-        found = []
-        for name, tapped, floating in mana.affordable(game, seat, self._costed(held), self.card_lookup):
-            extra = costs.additional(game, seat, game.objects[by_name[name]], self.card_lookup(name))
-            found.append({"name": name, "card": handles.of("c", by_name[name]), "tap": [handles.of("c", i) for i in tapped],
-                          **({"pool": floating} if floating else {}),
-                          **({"also": extra[1], **({"unchecked": True} if extra[0] == costs.UNCHECKED else {})} if extra else {})})
-        return found
+        by_name = {self.game.objects[i].name: i for i, _ in reversed(held)}
+        return [self._offer(seat, by_name[name], used) for name, used in mana.affordable(self.game, seat, self._costed(held), self.card_lookup)]
 
-    def _held(self, seat: int) -> list[tuple[int, int]]:
+    def _offer(self, seat: int, obj_id: int, used: list[mana.Use]) -> dict:
+        """A card with the payment the table worked out for it, as `affordable` gives it."""
+        game, handles, name = self.game, self.handles[seat], self.game.objects[obj_id].name
+        floating = "".join(use.floating for use in used if use.floating)
+        dear = [f"{game.objects[use.id].name}: {', '.join(mana.price(use.way))}" for use in used if use.way is not None and mana.price(use.way)]
+        extra = costs.additional(game, seat, game.objects[obj_id], self.card_lookup(name))
+        return {"name": name, "card": handles.of("c", obj_id), "tap": [handles.of("c", use.id) for use in used if use.id is not None],
+                **({"pool": floating} if floating else {}), **({"costs": dear} if dear else {}),
+                **({"also": extra[1], **({"unchecked": True} if extra[0] == costs.UNCHECKED else {})} if extra else {})}
+
+    def _held(self, seat: int, game: Game | None = None) -> list[tuple[int, int]]:
         """The cards a seat could cast in the ordinary way, each with its commander tax: its hand and its command zone."""
-        me = self.game.seats[seat]
-        return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(self.game.objects[i].name, 0)) for i in me.command]
+        game = game or self.game
+        me = game.seats[seat]
+        return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(game.objects[i].name, 0)) for i in me.command]
 
     def _castable(self, seat: int) -> list[tuple[int, int]]:
         """`_held`, without the cards whose additional cost the board shows no way of paying."""
@@ -812,29 +802,60 @@ class Table:
         return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
 
     def mana_ready(self, seat: int) -> list[dict]:
-        """The mana `seat` could spend now, source by source: each untapped permanent that taps for mana as {"colors",
-        "amount", "card": its handle}, and each floating mana as {"colors", "amount": 1, "card": None, "floating":
-        color}. `amount` and `colors` are what pays for anything, which is what `affordable` counts when it is not
-        told what is paid for. A source whose mana may be spent only on some things also has "restricted": {"amount",
-        "colors", "text"}, the most it gives where its restriction fits and what the card says that restriction is;
-        its `amount` is then 0 if none of its mana pays for anything."""
+        """The mana `seat` could spend now, source by source: each permanent with a mana ability it could use now and the
+        table could pay for whole (`mana.usable`) as {"colors", "amount", "card": its handle}, and each floating mana as
+        {"colors", "amount": 1, "card": None, "floating": color}. `amount` is what the source nets, less the mana its own
+        ability takes (Cabal Coffers with five Swamps is 3), and with `colors` it is what pays for anything, which is what
+        `affordable` counts when it is not told what is paid for. A source whose mana may be spent only on some things
+        also has "restricted": {"amount", "colors", "text"}, the most it gives where its restriction fits and what the
+        card says that restriction is; its `amount` is then 0 if none of its mana pays for anything. A source whose mana
+        costs more than a tap has "costs", a sentence for each ability that does ("{U}{R}: it deals 1 damage to its
+        controller", "{W}{U}{B}{R}{G}: it is sacrificed"); the table pays those when the source is used in a payment."""
         def colors(found) -> list[str]:
             return sorted(found, key=(mana.COLORS + "C").index)
+
+        def most(found: list) -> tuple[int, set[str]]:
+            return max([0, *(len(units) - way["mana_in"] for way, units in found)]), {color for _, units in found for unit in units for color in unit}
+        by_source: dict[int, list] = {}
+        for obj, way, units in mana.usable(self.game, seat, self.card_lookup):
+            by_source.setdefault(obj.id, []).append((way, units))
         ready = []
-        for made in mana.untapped(self.game, seat, self.card_lookup):
-            free = mana.spendable(made) or {"colors": set(), "amount": 0}
-            ready.append({"colors": colors(free["colors"]), "amount": free["amount"], "card": self.handles[seat].of("c", made["id"]),
-                          **({"restricted": {"amount": made["amount"], "colors": colors(made["colors"]), "text": made["restriction"].get("text", "")}}
-                             if "restriction" in made else {})})
+        for obj_id, found in by_source.items():
+            (amount, free), (limit, any_colors) = most([(way, units) for way, units in found if not way["restricted"]]), most(found)
+            limited = limit > amount or (any_colors != free and limit > 0)
+            dear = ["".join(f"{{{c}}}" for c in colors(way["colors"])) + ": " + ", ".join(mana.price(way)) for way, _ in found if mana.price(way)]
+            if amount or limited:
+                ready.append({"colors": colors(free) if amount else [], "amount": amount, "card": self.handles[seat].of("c", obj_id),
+                              **({"restricted": {"amount": limit, "colors": colors(any_colors),
+                                                 "text": " ".join(dict.fromkeys(way["restriction"] for way, _ in found if way["restricted"]))}} if limited else {}),
+                              **({"costs": dear} if dear else {})})
         return ready + [{"colors": [m[0]], "amount": 1, "card": None, "floating": m[0]} for m in self.game.seats[seat].pool]
 
     def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
         """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by
         name, commander tax included: see `mana.payable_together` for what "largest" means and what the search costs.
-        A card whose additional cost the board shows no way of paying is in none (see `affordable`)."""
+        Together means a payment for each with no permanent in two of them, and `payments_together` gives those. A card
+        whose additional cost the board shows no way of paying is in none (see `affordable`)."""
         if not self.card_lookup:
             return []
         return mana.payable_together(self.game, seat, self._costed(self._castable(seat)), self.card_lookup, among=among)
+
+    def payments_together(self, seat: int, names: list[str]) -> list[dict] | None:
+        """Payments that pay for all of these cards of `seat`'s at once, in the order given: an entry each, as `affordable`
+        gives one, and no permanent or floating mana in two of them, so that all can be made one after another. None if
+        the cards cannot be paid for together, or one of them is not a card the seat could cast (`payable_together`
+        gives the sets that can)."""
+        if not self.card_lookup:
+            return None
+        held = self._castable(seat)
+        chosen = []
+        for name in names:
+            found = next((entry for entry in held if self.game.objects[entry[0]].name == name and entry not in chosen), None)
+            if found is None:
+                return None
+            chosen.append(found)
+        paid = mana.together(self.game, seat, self._costed(chosen), self.card_lookup, others=self._costed([entry for entry in held if entry not in chosen]))
+        return None if paid is None else [self._offer(seat, obj_id, used) for (obj_id, _), used in zip(chosen, paid, strict=True)]
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of
