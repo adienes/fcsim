@@ -77,7 +77,7 @@ def the_turn(at: dict, lands: list[str], victim: int) -> list[dict]:
 
 def play(pod, seat: int, runner: Scripted, others: Scripted | None = None) -> dict:
     """One wake of `seat`, played by `runner` through the MCP server, the other seats answering as `others` does."""
-    pod.runners = [runner if index == seat else (others or Scripted()) for index in range(pod.count)]
+    pod.roles.seats[:] = [runner if index == seat else (others or Scripted()) for index in range(pod.count)]
     with McpServer(pod.tools_for) as server:
         pod.wake(server, seat, "priority")
     return pod.report["wakes"][-1]
@@ -159,7 +159,7 @@ def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path):  
 
 def test_a_plan_repeated_over_the_wire_acts_once(database, tmp_path):  # noqa: F811
     pod, me, at, _ = main_phase(database, tmp_path)
-    pod.runners = [Scripted() for _ in range(3)]
+    pod.roles.seats[:] = [Scripted() for _ in range(3)]
     pod.current.update(tools=None)
     from fcsim.tools import SeatTools
     wake = pod.table.open_wake(me, "priority")

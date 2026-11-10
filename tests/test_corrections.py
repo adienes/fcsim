@@ -18,7 +18,7 @@ def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):  # 
     island, = _place(table, me, "battlefield", "Island")
     for other in range(3):
         table.view(other)                                    # every seat has its own handles; the auditor writes the public ones
-    pod.runners[me] = runner
+    pod.roles.seats[me] = runner
     snapshot = pod.auditor.snapshot(table)
     table.checkpoint()
     verdict = {"verdict": "findings", "hooks": [], "findings": [

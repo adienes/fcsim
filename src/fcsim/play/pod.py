@@ -21,7 +21,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..agents import BudgetExceeded, Runner, RunnerError
+from ..agents import BudgetExceeded, Roles, Runner, RunnerError
 from ..agents.runner import Reply, transient
 from ..audit import SERIOUS, Auditor, Judge, fixes
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
@@ -71,19 +71,6 @@ _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers
              "held_step": "finish_step", "resolution": "finish_resolution", "correction": "finish_step"}
 
 
-def _roles(runners: list, triage_runners: list | None, auditor_runner, judge_runner, notes: dict[str, str] | None = None) -> dict:
-    """What was run, for config.json: the backend, model and effort of every seat's pilot, of the runners that answer its
-    respond-or-pass questions, of the auditor and of the judge. A game's record otherwise says nothing of the effort its
-    pilots thought at, or that its quick questions went to the same model as its turns."""
-    def role(runner) -> dict:
-        return {"backend": getattr(runner, "backend", "custom"), "model": getattr(runner, "model", None), "effort": getattr(runner, "effort", None)}
-    found = {"seats": [role(r) for r in runners], "triage": [role(r) for r in triage_runners or runners], "auditor": role(auditor_runner),
-             "judge": role(judge_runner or auditor_runner)}
-    notes = {"judge": "the auditor's runner, with the judge's brief", "triage": "the seats' own runners"} \
-        | ({} if judge_runner is None else {"judge": ""}) | ({} if triage_runners is None else {"triage": ""}) | (notes or {})
-    return {**found, "notes": {k: v for k, v in notes.items() if v}}
-
-
 def _names(decks: list) -> list[str]:
     names = []
     for index, deck in enumerate(decks):
@@ -92,15 +79,18 @@ def _names(decks: list) -> list[str]:
     return names
 
 
-def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner: Runner, database: CardDatabase, *, cycles: int = 3,
+def play_pod(deck_paths: list[str | Path], runners: Roles | list[Runner], auditor_runner: Runner | None, database: CardDatabase, *, cycles: int = 3,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
              resume: str | Path | None = None, audit_every: str = "turn", triage_runners: list[Runner] | None = None,
              refresh_before_blocks: bool = True, judge_runner: Runner | None = None, hook_library: str | Path | None = None,
              shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
              generic_guide: str | Path | None = None, background_audits: bool = True, allow_illegal: bool = False,
              role_notes: dict[str, str] | None = None, echo=lambda line: print(line, flush=True)) -> dict:
-    """Play up to `cycles` turns per seat. `runners[i]` pilots seat i; share one Budget across all
-    runners and the auditor to cap the whole game.
+    """Play up to `cycles` turns per seat. `runners` is the game's `Roles`: who plays each seat, who answers its quick
+    questions, who audits, who judges (see `fcsim.agents.roles`); share one Budget across them all to cap the whole game,
+    and pass None for `auditor_runner`. The older form, which the command line still uses, is a list in which `runners[i]`
+    pilots seat i, with `auditor_runner`, `triage_runners`, `judge_runner` and `role_notes` beside it: it is made into
+    the same Roles and goes when nothing calls it.
 
     With `resume`, play `cycles` more rounds of the game in that directory: its journal is replayed
     into a table, the decks are the copies it kept, and players pick up from their notes.
@@ -145,18 +135,19 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
         if deck.unknown or not deck.commanders:
             raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
     names, count = _names(decks), len(decks)
-    roles = _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
+    roles = runners if isinstance(runners, Roles) else Roles(seats=list(runners), auditor=auditor_runner, triage=triage_runners, judge=judge_runner,
+                                                              notes=dict(role_notes or {}))
     if earlier:
         config, events = earlier.read("config.json"), earlier.events()
         # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
         # journal down another path; the live data answers only for a name the game never pinned.
         table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(_lookup(database)))
-        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles}]})
+        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles.record()}]})
         return _play(earlier, table,
-                     config["seats"], decks, runners, auditor_runner, database, cycles, rules, echo,
+                     config["seats"], decks, roles, database, cycles, rules, echo,
                      earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
-                     audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
-                     judge_runner=judge_runner, hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
+                     audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
+                     hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
                      generic=generic, background_audits=background_audits)
     issues = [validate_deck(deck, database) for deck in decks]
     broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
@@ -168,10 +159,9 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
     seed = seed if seed is not None else secrets.randbelow(2 ** 31)
     if shuffle_seats:
         order = random.Random(f"seating-{seed}").sample(range(count), count)
-        deck_paths, decks, runners = [deck_paths[i] for i in order], [decks[i] for i in order], [runners[i] for i in order]
-        triage_runners = [triage_runners[i] for i in order] if triage_runners else None
+        deck_paths, decks, roles = [deck_paths[i] for i in order], [decks[i] for i in order], roles.seated(order)
         projects, primers, issues = [projects[i] for i in order], [primers[i] for i in order], [issues[i] for i in order]
-        names, roles = _names(decks), _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
+        names = _names(decks)
     directory = GameDirectory(out_root, "pod_" + "-".join(names), seed)
     table = Table([{"name": name, "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]}
                    for name, deck in zip(names, decks, strict=True)], seed=seed,
@@ -186,16 +176,16 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
     directory.pin_cards({card.name for deck in decks for card in [*deck.commanders, *(c for c, _ in deck.cards)]}, database)
     directory.pin_rules(rules)
     directory.write("config.json", {"mode": "pod", "decks": [str(p) for p in deck_paths], "seats": names, "cycles": cycles,
-                                    "table": table.config, "models": [r.model for r in runners],
-                                    "backends": [getattr(r, "backend", "custom") for r in runners],
-                                    "auditor_model": auditor_runner.model,
-                                    "auditor_backend": getattr(auditor_runner, "backend", "custom"), "roles": roles,
+                                    "table": table.config, "models": [r.model for r in roles.seats],
+                                    "backends": [getattr(r, "backend", "custom") for r in roles.seats],
+                                    "auditor_model": roles.auditor.model,
+                                    "auditor_backend": getattr(roles.auditor, "backend", "custom"), "roles": roles.record(),
                                     "projects": [project.hashes(database) if project else None for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
                                     "deck_issues": [[i.to_dict() for i in found] for found in issues]})
-    return _play(directory, table, names, decks, runners, auditor_runner, database, cycles, rules, echo,
-                 audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
-                 judge_runner=judge_runner, hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
+    return _play(directory, table, names, decks, roles, database, cycles, rules, echo,
+                 audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
+                 hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
 
 
 class _Pod:
@@ -203,16 +193,16 @@ class _Pod:
 
     `run` schedules seats and audits until the game ends or `cycles` more rounds have been played."""
 
-    def __init__(self, directory: GameDirectory, table: Table, names: list[str], decks: list, runners: list, auditor_runner,
+    def __init__(self, directory: GameDirectory, table: Table, names: list[str], decks: list, roles: Roles,
                  database: CardDatabase, cycles: int, rules: RulesReference | None, echo, *, earlier: dict | None = None,
-                 audit_every: str = "turn", triage_runners: list | None = None, refresh_before_blocks: bool = True, judge_runner=None,
+                 audit_every: str = "turn", refresh_before_blocks: bool = True,
                  hook_library: str | Path | None = None, ask_about_triggers: bool = True, primers: list[str] | None = None,
                  rewind_to: int | None = None, rewind_because: str = "", generic: str = "", background_audits: bool = True) -> None:
         self.background_audits = background_audits
-        self.directory, self.table, self.names, self.decks, self.runners, self.auditor_runner, self.database, self.cycles, self.rules = \
-            directory, table, names, decks, runners, auditor_runner, database, cycles, rules
-        self.echo, self.earlier, self.audit_every, self.triage_runners, self.refresh_before_blocks, self.judge_runner, self.hook_library, self.ask_about_triggers = \
-            echo, earlier, audit_every, triage_runners, refresh_before_blocks, judge_runner, hook_library, ask_about_triggers
+        self.directory, self.table, self.names, self.decks, self.roles, self.database, self.cycles, self.rules = \
+            directory, table, names, decks, roles, database, cycles, rules
+        self.echo, self.earlier, self.audit_every, self.refresh_before_blocks, self.hook_library, self.ask_about_triggers = \
+            echo, earlier, audit_every, refresh_before_blocks, hook_library, ask_about_triggers
         self.count, self.seed = len(self.names), self.table.config["seed"]
         self.table.on_event = self.directory.journal  # a replayed table was built without its journal
         if rewind_to is not None:  # a resumed game taken up again from an earlier event: journalled, like everything else
@@ -222,8 +212,9 @@ class _Pod:
         game = self.table.game
         self.last_round = (game.seats[game.turn.active].turns_taken - 1 if self.earlier is not None else 0) + self.cycles
         self.context = f"A {self.count}-player Commander game. Seats, in turn order: " + ", ".join(f"{name} (seat {i})" for i, name in enumerate(self.names)) + "."
-        self.auditor = Auditor(self.auditor_runner, self.database, context=self.context)
-        self.judge = Judge(self.judge_runner or self.auditor_runner, self.database, rules=self.rules, context=self.context)
+        self.auditor = Auditor(self.roles.auditor, self.database, context=self.context)
+        self.refresher = Auditor(self.roles.of("refresh"), self.database, context=self.context)
+        self.judge = Judge(self.roles.of("judge"), self.database, rules=self.rules, context=self.context)
         self.primers = primers or [""] * len(names)
         self.generic = generic
         self.systems = [brief.system_prompt(seat, self.names, self.decks, self.primers, generic, self.database) for seat in range(self.count)]
@@ -381,13 +372,13 @@ class _Pod:
     def ask_all(self, prompts: dict[int, str], schema: dict, *, quick: bool = False, thorough: frozenset[int] | set[int] = frozenset()) -> list:
         """One question, no tools, to several seats at the same time: (seat, reply) for each. Every such
         question in a game comes through here. The caller builds the prompts, in this thread: the card
-        database is not for several threads at once. `quick` uses the lower-effort runners, if there are any,
+        database is not for several threads at once. `quick` asks the seats' triage runners,
         except for the seats in `thorough`, whose answer matters enough to be thought through."""
         if not prompts:
             return []
 
         def runner(seat: int):
-            return (self.triage_runners or self.runners)[seat] if quick and seat not in thorough else self.runners[seat]
+            return self.roles.of("triage" if quick and seat not in thorough else "seat", seat)
         with ThreadPoolExecutor(max_workers=len(prompts)) as pool:
             return list(pool.map(lambda seat: (seat, runner(seat).ask(self.systems[seat], prompts[seat], schema=schema)), prompts))
 
@@ -618,7 +609,7 @@ class _Pod:
         failed = None
         for pause in (30, 90, 180, None):
             try:
-                reply = self.runners[seat].ask(self.systems[seat], prompt, tools=server.connection(
+                reply = self.roles.wake(seat, kind).ask(self.systems[seat], prompt, tools=server.connection(
                     token, tuple(t["name"] for t in self.current["tools"].definitions)))
                 break
             except RunnerError as error:
@@ -969,7 +960,7 @@ class _Pod:
         """Work the creatures' power and toughness out again. Audits are a turn apart, and blocks are
         chosen on these numbers: in the first real game a 4/4 was blocked and dealt damage as a 3/3."""
         self.echo("         working out power and toughness before blocks ...")
-        computed, reply = self.auditor.characteristics(self.table)
+        computed, reply = self.refresher.characteristics(self.table)
         self.table.apply_computed(computed)
         self.stamped[0] = _characteristics_print(self.table)
         record = {"turn": self.table.game.turn.number, "kind": "characteristics", "computed": computed, "seconds": round(reply.seconds, 1)}
@@ -1169,7 +1160,7 @@ class _Pod:
         self.report["rounds"] = max(s.turns_taken - (1 if capped and s.index == game.turn.active else 0) for s in game.seats)
         # On the clock, as against the models' own seconds: what a batch of games actually waits for. A resumed game adds its runs.
         self.report["wall_seconds"] = round((self.earlier or {}).get("wall_seconds", 0) + time.monotonic() - started)
-        self.report["usage"] = self.auditor_runner.budget.to_dict()
+        self.report["usage"] = self.roles.auditor.budget.to_dict()
         try:  # the journal is the game: say at once if it no longer rebuilds what was played, not when a later tool trips on it
             rebuilt = Table.replay(self.table.config, self.directory.events(), card_lookup=self.table.card_lookup)
             self.report["journal"] = "replays to the same game" if rebuilt.game.to_dict() == game.to_dict() else "REPLAYS TO A DIFFERENT GAME"

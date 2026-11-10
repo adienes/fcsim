@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, FakeRunner, Reply
+from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase, read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
@@ -44,7 +44,7 @@ def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains:
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(NAMES, lists, strict=True)],
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
     budget = Budget(max_calls=20)
-    pod = _Pod(directory, table, NAMES, lists, [FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None,
+    pod = _Pod(directory, table, NAMES, lists, Roles([FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None,
                hook_library=library)
     for seat in range(3):
         table.act(seat, "keep")

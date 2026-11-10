@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, FakeRunner, Reply
+from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
 from fcsim.play import play_pod
@@ -885,7 +885,7 @@ def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_gam
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(names, lists, strict=True)],
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=20)
-    pod = _Pod(directory, table, names, lists, [ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None)
+    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     first = table.game.turn.active
@@ -1114,7 +1114,7 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(names, lists, strict=True)],
                   seed=4, first=0, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=10)
-    pod = _Pod(directory, table, names, lists, [ScriptedSeat(budget) for _ in names], FakeRunner([], budget), database, 1, None, lambda *_: None)
+    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     commander = table.view(0)["seats"][0]["command"][0]["handle"]
@@ -1174,7 +1174,7 @@ def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_repo
     budget = Budget(max_calls=10)
     finding = {"kind": "misresolved", "seat": 0, "summary": "the spell that won was countered", "basis": "test", "fix": "none now", "confidence": "high"}
     auditor = FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}], budget)
-    pod = _Pod(directory, table, names, lists, [ScriptedSeat(budget) for _ in names], auditor, database, 1, None, lambda *_: None)
+    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], auditor), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     snapshot = pod.auditor.snapshot(table)
@@ -1294,7 +1294,7 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
                   seed=4, first=0, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=20)
     full, quick = [ScriptedSeat(budget) for _ in names], [ScriptedSeat(budget) for _ in names]
-    pod = _Pod(directory, table, names, lists, full, FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None, triage_runners=quick)
+    pod = _Pod(directory, table, names, lists, Roles(full, FakeRunner([OK] * 5, budget), triage=quick), database, 1, None, lambda *_: None)
     runner = ScriptedRunner(table)
     for seat in range(3):
         runner.step(seat, "keep")
@@ -1335,7 +1335,7 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=5)
     primers = ["# Talrand\n\n## Gameplan\nCast instants and sorceries to make\nDrakes, then fly over.\n\n## Opening hands\nKeep counters.", "", ""]
-    pod = _Pod(directory, table, names, lists, [ScriptedSeat(budget) for _ in names], FakeRunner([], budget), database, 1, None, lambda *_: None,
+    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None,
                primers=primers, generic="## Attacking\nCount the crack-back.")
     for seat in (1, 2):
         told = pod.systems[seat]
@@ -1490,14 +1490,16 @@ def test_the_game_records_what_was_run_for_every_role_and_a_resume_adds_its_own(
     roles = config["roles"]
     assert roles["seats"] == [{"backend": "custom", "model": "scripted", "effort": None}] * 3 == roles["triage"]
     assert roles["auditor"] == {"backend": "fake", "model": "fake", "effort": "medium"} == roles["judge"]
-    assert roles["notes"] == {"triage": "the players' model: no --triage-model was given", "judge": "the auditor's runner, with the judge's brief"}
+    assert roles["notes"] == {"triage": "the players' model: no --triage-model was given", "judge": "the auditor's runner",
+                              "bookkeeping": "the seat's runner", "refresh": "the auditor's runner"}
+    assert roles["bookkeeping"] == roles["seats"] and roles["refresh"] == roles["auditor"]
     judge = FakeRunner([OK] * 5, budget)
     judge.model = "another"
     play_pod([], [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget), database, cycles=1, resume=report["directory"],
              echo=lambda *_: None, judge_runner=judge, triage_runners=[ScriptedSeat(budget) for _ in range(3)])
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     assert config["roles"] == roles and len(config["resumed"]) == 1 and config["resumed"][0]["at_event"] > 0
-    assert config["resumed"][0]["roles"]["judge"]["model"] == "another" and config["resumed"][0]["roles"]["notes"] == {}
+    assert config["resumed"][0]["roles"]["judge"]["model"] == "another" and set(config["resumed"][0]["roles"]["notes"]) == {"bookkeeping", "refresh"}
 
 
 def test_an_illegal_list_is_refused_unless_it_is_allowed_and_a_resumed_game_never_is(database, tmp_path):
