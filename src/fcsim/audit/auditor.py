@@ -196,7 +196,7 @@ VERDICT_SCHEMA = {
         "verdict": {"type": "string", "enum": ["ok", "findings"]},
         "findings": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
-            "required": ["kind", "summary", "basis", "fix", "confidence"],
+            "required": ["kind", "summary", "basis", "fix"],
             "properties": {
                 "kind": {"type": "string", "enum": [*SERIOUS, "note"]},
                 "event": {"type": "integer", "description": "The number of the log event at fault, if one is."},
@@ -204,8 +204,7 @@ VERDICT_SCHEMA = {
                                                            "or the player whose action was wrong."},
                 "summary": {"type": "string", "description": "One or two sentences: what is wrong."},
                 "basis": {"type": "string", "description": "The quoted oracle text, ruling or rule number it rests on."},
-                "fix": {"type": "string", "description": "What should happen instead, concretely."},
-                "confidence": {"type": "string", "enum": ["high", "medium", "low"]}}}},
+                "fix": {"type": "string", "description": "What should happen instead, concretely."}}}},
         "hooks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "handle", "source", "text"],
             "properties": {

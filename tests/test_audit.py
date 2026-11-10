@@ -166,3 +166,29 @@ def test_the_auditor_is_given_rulings_for_the_cards_a_stretch_uses_and_nothing_f
     assert "Opt {U} — Instant" in used and "ruling 2020-01-01: A ruling about Opt." in used                 # cast in the record: text and rulings
     assert "Rhystic Study" in others and "Time Warp" in others and "ruling" not in others                   # in play, or only moved: text alone
     assert "Wrath of God" not in cards and "graveyard (top first): Wrath of God" in prompt                  # never named: on the board by name, no more
+
+
+def test_a_scenario_can_pin_down_a_hooks_pattern_and_its_script():
+    """Only two of 41 scenarios expected a hook at all, and none what it fires on or what the table may do by itself."""
+    expecting = [s for s in SCENARIOS if any("on" in h for h in s["expect"].get("hooks", []))]
+    assert len(expecting) >= 6 and sum(1 for s in expecting if any(h.get("script") for h in s["expect"]["hooks"])) >= 3
+    warden = next(s for s in SCENARIOS if s["id"] == "hook-pattern-another-enters")
+    hook = {"kind": "event_trigger", "handle": "c9", "source": "Soul Warden", "text": "Whenever another creature enters, you gain 1 life.",
+            "on": {"event": "moved", "to": "battlefield", "not_from": "battlefield", "type": "Creature", "other": True},   # "enters", written out
+            "script": [{"op": "life", "who": "you", "delta": 1}]}
+    assert score(warden, {**OK, "hooks": [hook]})["passed"]
+    assert score(warden, {**OK, "hooks": [{**hook, "on": {"event": "enters", "type": "Creature", "other": True}}]})["passed"]
+    for wrong in ({"on": {"event": "enters", "type": "Creature"}},                                    # without `other` it would trigger on itself
+                  {"on": {"event": "dies", "type": "Creature", "other": True}}, {"on": None}, {"script": []},
+                  {"script": [{"op": "life", "who": "each_opponent", "delta": 1}]}):
+        result = score(warden, {**OK, "hooks": [{**hook, **wrong}]})
+        assert not result["passed"] and result["hooks_missed"] == ["Soul Warden"]
+    artist = next(s for s in SCENARIOS if s["id"] == "hook-pattern-dies-with-target")
+    dies = {"kind": "event_trigger", "handle": "c9", "source": "Blood Artist", "text": "Whenever this creature or another creature dies, ...",
+            "on": {"event": "dies"}}
+    assert score(artist, {**OK, "hooks": [dies]})["passed"]
+    assert not score(artist, {**OK, "hooks": [{**dies, "on": {"event": "dies", "self": True}}]})["passed"]          # its own death alone is half the card
+    assert not score(artist, {**OK, "hooks": [{**dies, "script": [{"op": "life", "who": "you", "delta": 1}]}]})["passed"]   # a target: no script
+    alternatives = {**dies, "on": {"any_of": [{"event": "dies", "self": True}, {"event": "dies", "other": True}], "event": "dies"}}
+    assert score(artist, {**OK, "hooks": [alternatives]})["passed"]                 # one ability whose alternatives between them say the same
+    assert "confidence" not in VERDICT_SCHEMA["properties"]["findings"]["items"]["properties"]   # nothing read it, and doubt has a kind of its own: note
