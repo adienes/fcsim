@@ -49,6 +49,7 @@ _ALLOWED = {
     "declare_attackers": ("turn_action",), "declare_blockers": ("turn_action",), "combat_damage": ("turn_action",),
     "contest": ("correction",),
 }
+_ACTIONS = ("declare_attackers", "declare_blockers", "combat_damage")  # each is the one tool that completes the turn action of its name
 _UNSCRIPTABLE = re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I)
 _DISPUTES = 3  # contests and disputes a seat may lose before it may raise no more
 _READ_ONLY = frozenset({"get_view", "get_log", "get_notes"})
@@ -244,12 +245,22 @@ class Table:
                 if seat not in control.seats or control.kind not in _ALLOWED[tool]:
                     holders = ", ".join(game.seats[s].name for s in control.seats) or "nobody"
                     raise TableError("not_your_pen", f"`{tool}` is not available to you now. The table is waiting "
-                                                     f"for {holders} ({control.detail.get('action', control.kind)}).")
+                                                     f"for {holders} ({control.detail.get('action', control.kind)}). {self._open_to(game, seat)}")
             if self.gated and seat is not None and tool not in _NOT_AUDITABLE:
                 game.audit_pending = True
             return handler(game, seat, args)
 
         return self._commit(seat, tool, args, run, recorded)
+
+    @staticmethod
+    def _open_to(game: Game, seat: int | None) -> str:
+        """What a seat refused the pen can do now: met 46 times in twelve games by players who then tried something else."""
+        control, action = game.control, game.control.detail.get("action")
+        if seat not in control.seats:
+            return "There is nothing for you to do until you are woken again: stop here. (You may still `say` something or write your notes.)"
+        fits = [t for t, kinds in _ALLOWED.items() if control.kind in kinds and (t == action or t not in _ACTIONS)
+                and (t != "finish_step" or action not in _ACTIONS)]
+        return f"What you hold the pen for is {action or control.kind}: use {' or '.join(f'`{t}`' for t in fits)}."
 
     def _commit(self, seat: int | None, tool: str, args: dict, run: Callable, recorded: list | None = None) -> dict:
         # A live call runs on a copy, so that one refused halfway leaves the table as it was. A replay runs on the game itself:

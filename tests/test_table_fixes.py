@@ -346,6 +346,23 @@ def test_an_additional_step_comes_after_this_step_or_after_this_phase():
     assert table.game.turn.step == "cleanup"
 
 
+def test_a_seat_refused_the_pen_is_told_what_it_can_do_now():
+    table, runner = with_tokens((0, "Bear"))
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, "Bear"), "text": "Whenever a creature enters, scry 1.", "on": {"event": "enters"}}])
+
+    def refused(seat: int, tool: str, args: dict | None = None) -> str:
+        return runner.step(seat, tool, args, error="not_your_pen")["error"]["message"]
+    assert "waiting for Ann (priority). There is nothing for you to do until you are woken again: stop here." in refused(1, "pass_priority")
+    runner.step(0, "act", {"because": "x", "mutations": [{"op": "create_token", "token": {"name": "Cub", "types": "Creature"}}]})
+    runner.step(0, "pass_priority")
+    assert refused(0, "pass_priority").endswith("What you hold the pen for is triggers: use `add_trigger` or `skip_trigger`.")
+    runner.step(0, "skip_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"]})
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert refused(0, "pass_priority").endswith("What you hold the pen for is declare_attackers: use `act` or `declare_attackers`.")
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])
