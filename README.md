@@ -18,11 +18,12 @@ uv run fcsim deck check examples/zuko.txt                  # legality, compositi
 uv run fcsim deck init examples/zuko.txt --name zuko       # a deck project, decks/zuko/: the list, its primer, its lessons
 uv run fcsim deck describe decks/zuko                      # the table's hooks for its cards, written by the auditor before its first game
 uv run fcsim pod decks/zuko --random-opponents 3 --cycles 10       # a game: 30 to 60 minutes, into games/<game_dir>
-uv run fcsim status games/<game_dir>                       # where it stands and where its time went; works mid-game
+uv run fcsim status games/<game_dir>                       # where it stands, where its time went, how the players' calls ran; works mid-game
 uv run fcsim pod --resume games/<game_dir> --cycles 4      # play a stopped game on, from its journal
 uv run fcsim recap games/<game_dir>                        # what happened, on one screen: who won, who went out to what, the swings; no model
 uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was piloted, turn by turn; no model
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
+uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
 uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
 uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked; the primer rewritten
 uv run fcsim review decks/zuko/current.txt games/<a> games/<b>     # how the deck fared, and a few swaps as checkboxes
@@ -129,7 +130,11 @@ With `--against` it sets two sets of games side by side and says how many seat-g
 each, and makes no claim of significance. A round means one thing in all of them: the active
 player's own turn number, as the table says it.
 
-**Deck projects and the workshop** (`fcsim.workshop`). A project (`decks/<name>/`) is a deck's
+**Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
+before a card is drawn: legality, curve, colours against the lands that make them, a shuffle
+simulation under a stated policy, and roles guessed from card text by pattern, never by name (a
+card exiled from the top of your library that you may play is card draw). A project
+(`decks/<name>/`) is a deck's
 identity across revisions of its list. A lesson is recorded with its evidence, is tentative until
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
 once no card it leans on is in the list. Only the primer reaches a pilot, and
@@ -174,5 +179,6 @@ uv build
 ```
 
 Tests drive the table with scripts and stand a scripted seat or a list of answers where a model
-would be. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex CLI
+would be. What reads a journal is tested on small games written by hand (`tests/journals.py`: made-up
+cards, libraries dealt in the order written), never on a recorded game. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex CLI
 against a local mock endpoint. Not built: `ask_judge`, and a judge's rewind as a remedy.
