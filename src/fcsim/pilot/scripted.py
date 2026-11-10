@@ -24,6 +24,14 @@ from ..agents import Budget, Reply
 from ..table import ScriptedRunner, Table
 
 
+def _call(tools, method: str, params: dict, call_id: str = "1") -> dict:
+    """One request to the MCP server a session was given, as a model's client would make it."""
+    request = urllib.request.Request(tools.url, data=json.dumps({"jsonrpc": "2.0", "id": call_id, "method": method, "params": params}).encode(),
+                                     headers={**tools.headers, "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read())["result"]
+
+
 def _wants(schema: dict | None) -> str:
     keys = (schema or {}).get("properties", {})
     return next((key for key in ("keep", "triggers", "reply", "act", "respond") if key in keys), "")
@@ -70,12 +78,8 @@ class ScriptedPilot:
         while self.steps:
             tool, *rest = self.steps.pop(0)
             made += 1
-            request = urllib.request.Request(tools.url, data=json.dumps(
-                {"jsonrpc": "2.0", "id": f"{id(self)}-{len(self.steps)}", "method": "tools/call",
-                 "params": {"name": tool, "arguments": self._fill(rest[0] if rest else {})}}).encode(),
-                headers={**tools.headers, "Content-Type": "application/json"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                result = json.loads(json.loads(response.read())["result"]["content"][0]["text"])
+            answer = _call(tools, "tools/call", {"name": tool, "arguments": self._fill(rest[0] if rest else {})}, f"{id(self)}-{len(self.steps)}")
+            result = json.loads(answer["content"][0]["text"])
             if "error" in result:
                 self.refused.append({"tool": tool, **result["error"]})
                 self.steps.clear()
@@ -93,7 +97,9 @@ class Recorder:
         self.budget, self.shown, self.woken, self.agree = Budget(max_calls=10 ** 9, max_cost_usd=None), [], False, agree
 
     def ask(self, system: str, prompt: str, *, schema: dict | None = None, tools=None) -> Reply:
-        self.shown.append({"system": system, "prompt": prompt, "schema": schema, "tools": list(tools.allowed_tools) if tools is not None else None})
+        served = _call(tools, "tools/list", {})["tools"] if tools is not None else None   # the tools as the server describes them to this seat
+        self.shown.append({"system": system, "prompt": prompt, "schema": schema, "tools": list(tools.allowed_tools) if tools is not None else None,
+                           "manual": [t for t in served if t["name"] in tools.allowed_tools] if served is not None else None})
         self.woken = self.woken or tools is not None or _wants(schema) == "keep"
         return Reply(data=_answer(schema, {"respond": self.agree, "act": self.agree}) if tools is None else None, text="", cost_usd=0.0, model=self.model)
 

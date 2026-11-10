@@ -26,7 +26,7 @@ A scenario's `expect` is a list of checks that must all hold. Each check is one 
     {"tool_calls_max": N}, {"errors_max": N}          tool calls the pilot made, and calls the table refused
     {"any": [[checks], [checks]]}                     several acceptable lines: every check of at least one list holds
 
-A name is a card's name as printed. Power is the printed power (a token's own), with +1/+1 and -1/-1 counters: what
+A name is a card's name as printed, and a seat its player's name or its number. Power is the printed power (a token's own), with +1/+1 and -1/-1 counters: what
 the table itself counts, and no effect a card's text adds.
 """
 
@@ -99,14 +99,19 @@ class Observer:
                 "where": where, "unspent": self.unspent, "tool_calls": tool_calls, "errors": errors}
 
 
+def _seat(outcome: dict, seat) -> str | None:
+    """A seat as a check may give it, by name or by number, as its name."""
+    return outcome["names"][seat] if isinstance(seat, int) and 0 <= seat < len(outcome["names"]) else seat
+
+
 def _mine(outcome: dict, tool: str) -> list[dict]:
     return [fact for fact in outcome["facts"] if fact["seat"] == outcome["pilot"] and fact["tool"] == tool]
 
 
-def _aimed(fact: dict, target) -> bool:
+def _aimed(outcome: dict, fact: dict, target) -> bool:
     if target is None:
         return True
-    wanted = target if isinstance(target, dict) else {"name": target}
+    wanted = {"seat": _seat(outcome, target["seat"])} if isinstance(target, dict) else {"name": target}
     return any(all(aim.get(key) == value for key, value in wanted.items()) for aim in fact["targets"])
 
 
@@ -114,7 +119,7 @@ def _cast(outcome: dict, spec: dict) -> str | None:
     casts = [f for f in _mine(outcome, "cast") + _mine(outcome, "activate") if f["card"] == spec["cast"]]
     if not casts:
         return f"{spec['cast']} was not cast"
-    if not any(_aimed(f, spec.get("target")) for f in casts):
+    if not any(_aimed(outcome, f, spec.get("target")) for f in casts):
         aims = "; ".join(str(t.get("name") or t.get("seat")) for f in casts for t in f["targets"]) or "nothing"
         return f"{spec['cast']} was cast at {aims}, not at {spec['target']}"
     return None
@@ -133,14 +138,14 @@ def _played_land(outcome: dict, spec: dict) -> str | None:
     return None if wanted is True or wanted in played else f"the land played was {', '.join(map(str, played))}, not {wanted}"
 
 
-def _attacks(outcome: dict, seat: str | None = None) -> list[dict]:
-    return [a for f in _mine(outcome, "declare_attackers") for a in f["attacks"] if seat is None or a.get("seat") == seat]
+def _attacks(outcome: dict, seat=None) -> list[dict]:
+    return [a for f in _mine(outcome, "declare_attackers") for a in f["attacks"] if seat is None or a.get("seat") == _seat(outcome, seat)]
 
 
 def _attacked(outcome: dict, spec: dict) -> str | None:
     wanted = spec["attacked"]
     sent = _attacks(outcome, wanted.get("seat"))
-    whom = wanted.get("seat") or "anybody"
+    whom = _seat(outcome, wanted.get("seat")) or "anybody"
     if not sent:
         return f"no attack at {whom}"
     missing = [name for name in wanted.get("with", []) if name not in [a["card"] for a in sent]]
@@ -157,7 +162,7 @@ def _attacked(outcome: dict, spec: dict) -> str | None:
 def _attackers_max(outcome: dict, spec: dict) -> str | None:
     sent = _attacks(outcome, spec.get("seat"))
     return None if len(sent) <= spec["attackers_max"] else \
-        f"{len(sent)} attacker(s) ({', '.join(str(a['card']) for a in sent)})" + (f" at {spec['seat']}" if spec.get("seat") else "") + f", over the {spec['attackers_max']} allowed"
+        f"{len(sent)} attacker(s) ({', '.join(str(a['card']) for a in sent)})" + (f" at {_seat(outcome, spec['seat'])}" if spec.get("seat") is not None else "") + f", over the {spec['attackers_max']} allowed"
 
 
 def _blocked(outcome: dict, spec: dict) -> str | None:
@@ -187,7 +192,7 @@ def _responded(outcome: dict, spec: dict) -> str | None:
 
 
 def _opponent_eliminated(outcome: dict, spec: dict) -> str | None:
-    name = spec["opponent_eliminated"]
+    name = _seat(outcome, spec["opponent_eliminated"])
     return None if outcome["status"].get(name) == "eliminated" else f"{name} is still in the game, at {outcome['life'].get(name)} life"
 
 

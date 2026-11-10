@@ -204,6 +204,7 @@ def _pilot_suite_parser(commands) -> None:
     shown = actions.add_parser("show", help="Print exactly what the pilot is shown for one scenario, as the game's driver makes it; no model call")
     shown.add_argument("scenario")
     shown.add_argument("--guide", default=_GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {_GUIDE}, if it exists)")
+    shown.add_argument("--tools", action="store_true", help="Also print each tool of the session as the server describes it: the pilot's manual, some 3,000 words")
     actions.add_parser("check", help="Play every scenario's written right line and wrong line and say which scenarios do not tell them apart; no model call")
     run = actions.add_parser("run", help="Put scenarios to a pilot using a local model CLI login, and score what it does from the table")
     run.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
@@ -560,7 +561,7 @@ def _pilot_suite(args: argparse.Namespace) -> int:
         scenario = next((s for s in scenarios if s["id"] == args.scenario), None)
         if scenario is None:
             raise ValueError(f"No scenario called {args.scenario!r}; see `fcsim pilot-suite list`.")
-        print(pilot.show(scenario, database, generic=_guide(args.guide), rules=rules))
+        print(pilot.show(scenario, database, generic=_guide(args.guide), rules=rules, manual=args.tools))
         print("\n=== NOT SHOWN TO THE PILOT: what its outcome is checked for\n" + json.dumps(scenario["expect"], indent=2))
         return 0
     chosen = [s for s in scenarios if (not args.only or s["id"] in args.only) and (not args.tier or s["tier"] == args.tier)]

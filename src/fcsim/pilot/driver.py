@@ -12,7 +12,8 @@ of what the suite needs from it, so that when the driver is restructured there i
     pod.wake(server, seat, kind)  one session with tools for the seat the table waits for
     pod.tools_for(token)          what the MCP server serves a wake's token
     pod.cleared, pod.seen         the journal's length when a pending loss was last cleared; each seat's place in the log
-    pod.report["wakes"]           one record a wake: seat, kind, tool_calls, tool_errors, forced
+    pod.report["wakes"]           one record a wake: seat, kind, tool_calls, tool_errors, forced, summary
+    pod.report["triage"]          one record a tool-less question: seat, why
     _default_action(table, seat)  what the driver does for a seat that stopped while the table still waited for it
 
 and of the table (`Table`): `expected`, `act`, `view`, `release`, `events`, `on_event`, `game`.
@@ -148,4 +149,6 @@ class Session:
         if self.table.game.control.kind == "over" and self.own:
             self.observer.turn_ended()
         return {**self.observer.outcome(tool_calls=sum(w["tool_calls"] for w in mine), errors=sum(len(w["tool_errors"]) for w in mine)),
-                "wakes": len(mine), "forced": [w["forced"] for w in mine if w["forced"]]}
+                "wakes": len(mine), "forced": [w["forced"] for w in mine if w["forced"]],
+                # The pilot's own words, for whoever reads why a run failed: what it said of each question and at the end of each session.
+                "said": [t["why"] for t in self.pod.report["triage"] if t["seat"] == self.pilot and t.get("why")] + [w["summary"] for w in mine if w["summary"]]}

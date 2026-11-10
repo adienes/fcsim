@@ -9,6 +9,7 @@ scenario and report how often it passed.
 
 from __future__ import annotations
 
+import json
 import tempfile
 from pathlib import Path
 
@@ -46,7 +47,7 @@ def run_scenario(scenario: dict, runner, database: CardDatabase, *, quick=None, 
     wrong = failed(outcome, scenario["expect"])
     return {"id": scenario["id"], "tier": scenario["tier"], "decision": scenario["decision"], "about": scenario["about"], "passed": not wrong, "failed": wrong,
             "questions": pilot.asked, "tool_calls": outcome["tool_calls"], "errors": outcome["errors"], "forced": outcome["forced"],
-            "seconds": round(pilot.seconds, 1), "estimated_cost_usd": round(pilot.cost, 4), "facts": outcome["facts"]}
+            "seconds": round(pilot.seconds, 1), "estimated_cost_usd": round(pilot.cost, 4), "facts": outcome["facts"], "said": outcome["said"]}
 
 
 def run_line(scenario: dict, which: str, database: CardDatabase, *, switchboard: Switchboard | None = None) -> dict:
@@ -78,10 +79,11 @@ def check_written(scenarios: list[dict], database: CardDatabase) -> list[dict]:
     return found
 
 
-def show(scenario: dict, database: CardDatabase, *, generic: str = "", rules=None, switchboard: Switchboard | None = None) -> str:
+def show(scenario: dict, database: CardDatabase, *, generic: str = "", rules=None, manual: bool = False, switchboard: Switchboard | None = None) -> str:
     """Exactly what the pilot is shown, in the order it is shown it: the system prompt, then each question or session
     up to and including the first in which it could act. Made by the driver, for a pilot that only writes it down;
-    where the decision is whether to respond, it says it would, so that the session a yes opens is shown too."""
+    where the decision is whether to respond, it says it would, so that the session a yes opens is shown too. With
+    `manual`, the tools of a session are given as the server describes them, which is the pilot's manual for them."""
     _, pilot = _play(scenario, database, lambda position: Recorder(agree=scenario["decision"] == "respond"), generic=generic, rules=rules, stop=lambda recorder: lambda: recorder.woken,
                      switchboard=switchboard)
     shown = pilot.runner.shown
@@ -91,6 +93,8 @@ def show(scenario: dict, database: CardDatabase, *, generic: str = "", rules=Non
         form = "a session with tools: " + ", ".join(asked["tools"]) if asked["tools"] is not None else \
             "one question, no tools; the answer is " + ", ".join((asked["schema"] or {}).get("properties", {}))
         parts += ["", f"=== {number}. {form}", asked["prompt"]]
+        if manual and asked["manual"]:
+            parts += ["", f"=== {number}. the tools of that session, as the server describes them", *(json.dumps(tool, ensure_ascii=False) for tool in asked["manual"])]
     return "\n".join(parts)
 
 

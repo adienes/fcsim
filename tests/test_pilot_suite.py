@@ -134,7 +134,8 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"played_land": "Forest"}, {"attacked": {"seat": "Bob", "min_power": 6, "with": ["Rumbling Baloth"], "min_attackers": 2}}, {"attackers_max": 2},
              {"blocked": {"attacker": "Hill Giant", "with": "Typhoid Rats"}}, {"blocks_max": 1}, {"responded": False}, {"opponent_eliminated": "Bob"},
              {"survived": True}, {"zone": {"card": "Craw Wurm", "is": "graveyard"}}, {"mana_unspent_max": 1}, {"tool_calls_max": 5}, {"errors_max": 1},
-             {"any": [[{"kept": True}], [{"blocks_max": 1}, {"survived": True}]]}]
+             {"any": [[{"kept": True}], [{"blocks_max": 1}, {"survived": True}]]},
+             {"opponent_eliminated": 1}, {"attacked": {"seat": 1, "min_power": 6}}, {"attackers_max": 0, "seat": 0}]   # a seat by its number
     fails = [{"cast": "Counterspell"}, {"cast": "Swords to Plowshares", "target": "Hill Giant"}, {"cast": "Swords to Plowshares", "target": {"seat": "Bob"}},
              {"not_cast": "Swords to Plowshares"}, {"played_land": False}, {"played_land": "Plains"}, {"attacked": {"seat": "Bob", "min_power": 7}},
              {"attacked": {"seat": "Ann"}}, {"attacked": {"seat": "Bob", "with": ["Llanowar Elves"]}}, {"attackers_max": 1}, {"attackers_max": 0, "seat": "Bob"},
@@ -210,6 +211,7 @@ def test_a_pilot_asked_through_fakerunner_is_scored_from_the_table(database):
     result = run_scenario(BY_ID["no-chump-at-forty"], main_runner, database, quick=quick)
     assert "Attackers have been declared: Walking Corpse at Ann" in quick.asked[0]["prompt"] and "declare blockers" in main_runner.asked[0]["prompt"]
     assert result["passed"] and result["forced"] == ["the driver chose `declare_blockers` by default"] and result["questions"] == 2
+    assert result["said"] == ["nothing to do"]                                  # its own words, for whoever reads why a run went as it did
 
 
 def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path, capsys, monkeypatch):
@@ -225,6 +227,8 @@ def test_the_pilot_suite_command_lists_shows_checks_and_runs(database, tmp_path,
     assert "You are being attacked: declare blockers." in shown and "NOT SHOWN TO THE PILOT" in shown and "HOW TO PLAY COMMANDER WELL" not in shown
     (tmp_path / "guide.md").write_text("Block the attacker that kills you.", encoding="utf-8")
     assert main(["pilot-suite", "show", "chump-the-lethal-attacker", "--guide", "guide.md"]) == 0 and "Block the attacker that kills you." in capsys.readouterr().out
+    assert main(["pilot-suite", "show", "chump-the-lethal-attacker", "--tools"]) == 0
+    assert '{"name": "declare_blockers", "description": "Declare blockers; an empty list blocks nothing.' in capsys.readouterr().out   # the manual, as served
     assert main(["pilot-suite", "show", "nonsense"]) == 2 and "pilot-suite_error" in capsys.readouterr().err
     assert main(["pilot-suite", "show", "lethal-plain", "--guide", "missing.md"]) == 2
     capsys.readouterr()
