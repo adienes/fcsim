@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, RunnerError, cost_summary, make_runner
+from fcsim.agents import BOOKKEEPING, Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, Role, Roles, RunnerError, cost_summary, make_runner
 from fcsim.agents.codex import strict_schema, strip_optional_nulls
 from fcsim.audit.auditor import VERDICT_SCHEMA
 from fcsim.cli import main
@@ -236,3 +236,26 @@ def test_an_error_is_labelled_by_where_it_came_from(capsys, tmp_path):
     assert cli._error_code(CardsError("x"), "pod") == "cards_error" and cli._error_code(RulesError("x"), "pod") == "rules_error"
     assert cli._error_code(RunnerError("x"), "pod") == "model_error" and cli._error_code(OSError("x"), "pod") == "pod_error"
     assert set(cli._COMMANDS) == set(cli._parser()._subparsers._group_actions[0].choices)   # every command has its parser and its function
+
+
+def test_the_roles_of_a_game_are_one_table_and_a_role_left_out_is_played_by_the_one_it_stands_in_for():
+    budget = Budget()
+    roles = Roles.build({"seat": Role("claude", "claude-opus-5-5", "medium"), "triage": Role("claude", "claude-haiku-4-5", "low"),
+                         "auditor": Role("claude", None, "medium"), "bookkeeping": [Role(effort="low"), Role(effort="low"), Role(effort="high")]},
+                        seats=3, budget=budget, notes={"triage": "asked for"}, timeout=1800)
+    assert [r.effort for r in roles.seats] == ["medium"] * 3 and roles.seats[0].timeout == 1800 and roles.triage[0].timeout != 1800
+    assert all(r.budget is budget for r in [*roles.seats, *roles.triage, *roles.bookkeeping, roles.auditor])     # one budget caps the game
+    # A wake that carries out what is decided goes to the bookkeeping runner; every other wake to the seat's own.
+    assert BOOKKEEPING == {"triggers", "resolution", "combat_damage", "held_step"}
+    assert roles.wake(2, "triggers") is roles.bookkeeping[2] and roles.wake(2, "priority") is roles.seats[2] and roles.wake(0, "correction") is roles.seats[0]
+    assert roles.of("triage", 1) is roles.triage[1] and roles.of("judge") is roles.auditor and roles.of("refresh") is roles.auditor
+    record = roles.record()
+    assert record["triage"][0] == {"backend": "claude", "model": "claude-haiku-4-5", "effort": "low"} and record["bookkeeping"][2]["effort"] == "high"
+    assert record["judge"] == record["auditor"] == record["refresh"]
+    assert record["notes"] == {"judge": "the auditor's runner", "refresh": "the auditor's runner", "triage": "asked for"}
+    assert roles.seated([2, 0, 1]).bookkeeping[0] is roles.bookkeeping[2] and roles.seated([2, 0, 1]).auditor is roles.auditor
+    # With nothing said, a seat's own runner answers everything asked of the seat: a game played as games were.
+    plain = Roles(seats=roles.seats, auditor=roles.auditor)
+    assert plain.wake(1, "triggers") is plain.seats[1] and plain.of("triage", 1) is plain.seats[1]
+    assert plain.record()["notes"] == {"bookkeeping": "the seat's runner", "triage": "the seat's runner", "judge": "the auditor's runner",
+                                       "refresh": "the auditor's runner"}

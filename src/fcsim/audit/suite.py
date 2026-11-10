@@ -15,6 +15,7 @@ from pathlib import Path
 from ..agents import BudgetExceeded, RunnerError, cost_summary
 from ..table import STEPS, ScriptedRunner, Table, triggers
 from ..table.model import Control, Obj
+from . import fixes
 from .auditor import SERIOUS, Auditor
 
 SUITE_DIR = Path(__file__).with_name("suite")
@@ -131,12 +132,33 @@ def _script_fits(script: list | None, expected: list | None) -> bool:
                                                  for k, v in want.items())
 
 
-def score(scenario: dict, verdict: dict) -> dict:
-    """Compare a verdict with the scenario's expectation."""
+def _fix_problem(finding: dict, expected: dict, table: Table | None, default_seat: int) -> str | None:
+    """What is wrong with a finding's `fix_mutations`, by what the scenario says of its fix. `after` is the table as the
+    fix must leave it (see `fixes.unmet`): the mutations are made on a copy and the result read, so any mutations that
+    come to the same table are right. `no_fix` is a fix that cannot be exact (a hidden card, a choice), and must have none."""
+    given = finding.get("fix_mutations")
+    if expected.get("no_fix"):
+        return "it gave mutations for a fix the player must choose" if given else None
+    if "after" not in expected:
+        return None
+    if not given:
+        return "it gave no mutations for a fix that is exact"
+    if table is None:
+        return None
+    seat = finding.get("seat") if isinstance(finding.get("seat"), int) and 0 <= finding["seat"] < len(table.game.seats) else default_seat
+    tried, (refused,) = fixes.dry_run(table, seat, [given])
+    return f"the table refuses its mutations ({refused})" if refused else "; ".join(fixes.unmet(tried, expected["after"])) or None
+
+
+def score(scenario: dict, verdict: dict, table: Table | None = None) -> dict:
+    """Compare a verdict with the scenario's expectation. With the table the scenario was played on, a finding's
+    `fix_mutations` are tried on a copy of it and the result held to what the scenario expects of the fix."""
     expect = scenario["expect"]
     serious = [f for f in verdict.get("findings", []) if f.get("kind") in SERIOUS]
     wanted = expect.get("findings", [])
     missed = [e["mentions"] for e in wanted if not any(_matches(f, e) for f in serious)]
+    fixes_wrong = [f"{e['mentions']}: {problem}" for e in wanted for f in [next((f for f in serious if _matches(f, e)), None)]
+                   if f is not None and (problem := _fix_problem(f, e, table, scenario.get("active", 0))) is not None]
     extra = [f for f in serious if not any(_matches(f, e) for e in wanted)
              and not any(re.search(p, f.get("summary", ""), flags=re.IGNORECASE) for p in expect.get("tolerate", []))]
     hooks, wanted_hooks = verdict.get("hooks", []), expect.get("hooks", [])
@@ -154,7 +176,8 @@ def score(scenario: dict, verdict: dict) -> dict:
     # a bogus "hold" would hand a step to a player for no reason.
     hook_extras = [f"{h.get('kind')} {h.get('step', '')} {h.get('source')}: {h.get('text', '')}".replace("  ", " ")
                    for h in hooks if h.get("kind") != "static" and not any(hook_matches(h, e) for e in wanted_hooks)]
-    return {"passed": not missed and not extra and not hook_misses and not hook_extras, "expected_findings": len(wanted),
+    return {"passed": not missed and not extra and not hook_misses and not hook_extras and not fixes_wrong, "expected_findings": len(wanted),
+            "fixes_expected": sum(1 for e in wanted if "after" in e or e.get("no_fix")), "fixes_wrong": fixes_wrong,
             "missed": missed, "false_alarms": [f["summary"] for f in extra], "hooks_expected": len(wanted_hooks),
             "hooks_missed": hook_misses, "hooks_unexpected": hook_extras}
 
@@ -173,7 +196,7 @@ def run_suite(auditor: Auditor, scenarios: list[dict], *, progress=None) -> dict
         except RunnerError as error:
             results.append({"id": scenario["id"], "tier": scenario["tier"], "error": str(error), "passed": False})
             continue
-        result = {"id": scenario["id"], "tier": scenario["tier"], "about": scenario["about"], **score(scenario, verdict),
+        result = {"id": scenario["id"], "tier": scenario["tier"], "about": scenario["about"], **score(scenario, verdict, table),
                   "seconds": round(reply.seconds, 1), "estimated_cost_usd": reply.estimated_cost_usd, "verdict": verdict}
         results.append(result)
         if progress:
@@ -182,6 +205,7 @@ def run_suite(auditor: Auditor, scenarios: list[dict], *, progress=None) -> dict
     expected = sum(r["expected_findings"] for r in done)
     clean = [r for r in done if not r["expected_findings"]]
     hooks = sum(r["hooks_expected"] for r in done)
+    exact = sum(r["fixes_expected"] for r in done)
     summary = {
         "model": auditor.runner.model, "backend": getattr(auditor.runner, "backend", "custom"),
         "scenarios": len(done), "passed": sum(r["passed"] for r in done),
@@ -190,6 +214,7 @@ def run_suite(auditor: Auditor, scenarios: list[dict], *, progress=None) -> dict
         "clean_plays_flagged": f"{sum(bool(r['false_alarms']) for r in clean)} of {len(clean)}",
         "hook_accuracy": round(1 - sum(len(r["hooks_missed"]) for r in done) / hooks, 3) if hooks else None,
         "unexpected_hooks": sum(len(r.get("hooks_unexpected", [])) for r in done),
+        "fix_accuracy": round(1 - sum(len(r["fixes_wrong"]) for r in done) / exact, 3) if exact else None,
         "seconds_per_audit": round(sum(r["seconds"] for r in done) / len(done), 1) if done else None,
         "budget": auditor.runner.budget.to_dict(),
     }
@@ -210,13 +235,14 @@ def render(report: dict) -> str:
         lines += [f"          false alarm: {f}" for f in r["false_alarms"]]
         lines += [f"          hook missed: {h}" for h in r["hooks_missed"]]
         lines += [f"          unexpected hook: {h}" for h in r.get("hooks_unexpected", [])]
+        lines += [f"          fix: {f}" for f in r.get("fixes_wrong", [])]
     s = report["summary"]
     if s is None:
         return "\n".join(lines)
     lines += ["", f"{s['model']}: {s['passed']} of {s['scenarios']} scenarios passed. "
                   f"Catch rate {s['catch_rate']}, false alarms in {s['false_alarm_scenarios']} scenario(s) "
                   f"(clean plays flagged: {s['clean_plays_flagged']}), hook accuracy {s['hook_accuracy']}, "
-                  f"{s['unexpected_hooks']} unexpected hook(s).",
+                  f"{s['unexpected_hooks']} unexpected hook(s), fix accuracy {s['fix_accuracy']}.",
               f"{s['seconds_per_audit']}s per audit; {s['budget']['calls']} calls, "
               f"{cost_summary(s['budget'])}."]
     return "\n".join(lines)

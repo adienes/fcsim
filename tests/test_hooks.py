@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, FakeRunner, Reply
+from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase, read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
@@ -44,11 +44,11 @@ def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains:
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(NAMES, lists, strict=True)],
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
     budget = Budget(max_calls=20)
-    pod = _Pod(directory, table, NAMES, lists, [FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None,
+    pod = _Pod(directory, table, NAMES, lists, Roles([FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None,
                hook_library=library)
     for seat in range(3):
         table.act(seat, "keep")
-    assert pod.settle() == "wake" and table.game.turn.step == "main1"
+    assert pod.scheduler.settle() == "wake" and table.game.turn.step == "main1"
     return pod
 
 
@@ -61,7 +61,7 @@ def test_a_token_reads_only_what_was_written_for_a_token_made_exactly_as_it_was(
     """data/hooks.json held "Zombie" (decayed), "Soldier" (firebending) and "Wizard": learned from one token, read by every later one of the name."""
     library = tmp_path / "hooks.json"
     pod = pod_by_hand(database, tmp_path)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
     decayed, plain = [table.game.objects[i] for i in table.game.battlefield][-2:]
     assert _library_key(decayed).startswith("token:") and _library_key(decayed) != _library_key(plain) and "decayed" in _library_key(decayed)
@@ -69,22 +69,22 @@ def test_a_token_reads_only_what_was_written_for_a_token_made_exactly_as_it_was(
     # A library poisoned as the real one was: the bare name gives nothing to either token. The decayed token's own entry gives it its trigger.
     library.write_text(json.dumps({"Zombie": [ATTACKS], _library_key(decayed): [ATTACKS]}))
     pod = pod_by_hand(database, tmp_path / "second", library)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
     decayed, plain = [table.game.objects[i] for i in table.game.battlefield][-2:]
-    pod.rehook()
+    pod.audits.rehook()
     assert [e["source"] for e in table.game.ledger] == [decayed.id] and table.game.ledger[0]["controller"] == me
 
 
 def test_what_an_audit_writes_for_a_token_is_kept_under_the_tokens_definition_never_its_name(database, tmp_path):
     library = tmp_path / "hooks.json"
     pod = pod_by_hand(database, tmp_path, library)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     table.patch([{"op": "create_token", "token": DECAYED, "controller": me}], "test")
     token = table.game.objects[table.game.battlefield[-1]]
     handle = table.handles[None].of("c", token.id)
     verdict = {**OK, "hooks": [{"kind": "event_trigger", "handle": handle, "source": "Zombie", "text": ATTACKS["text"], "on": ATTACKS["on"]}]}
-    pod.apply_verdict(None, verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+    pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
     kept = json.loads(library.read_text())
     assert list(kept) == [_library_key(token)] and "Zombie" not in kept and kept[_library_key(token)][0]["controller"] == "its controller"
 
@@ -112,19 +112,19 @@ def test_the_auditor_is_told_which_permanents_have_fewer_hooks_than_triggers(dat
                                    "Rhystic Study": [{"kind": "event_trigger", "controller": "its controller", "on": {"event": "cast", "who": "opponent"},
                                                       "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."}]}))
     pod = pod_by_hand(database, tmp_path, library)
-    table, me = pod.table, pod.table.game.turn.active
-    snapshot = pod.auditor.snapshot(table)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    snapshot = pod.audits.auditor.snapshot(table)
     ids = [table.game.seats[me].library[0], table.game.seats[me].library[1]]
     table.game.objects[ids[0]].name, table.game.objects[ids[1]].name = "Tymna the Weaver", "Rhystic Study"
     table.patch([{"op": "move", "objs": ids, "to": "battlefield"}], "test")
-    pod.rehook()
+    pod.audits.rehook()
     tymna = next(table.handles[None].of("c", i) for i in table.game.battlefield if table.game.objects[i].name == "Tymna the Weaver")
-    assert pod.incomplete() == {tymna: "its text has 1 triggered abilities and 0 are written"}
-    told = pod.auditor.prompt(table, snapshot, incomplete=pod.incomplete()).split("THE TABLE NOW")[1]
+    assert pod.audits.incomplete() == {tymna: "its text has 1 triggered abilities and 0 are written"}
+    told = pod.audits.auditor.prompt(table, snapshot, incomplete=pod.audits.incomplete()).split("THE TABLE NOW")[1]
     line = next(text for text in told.splitlines() if text.startswith("    - Tymna the Weaver ["))
     assert "(its hooks are incomplete, its text has 1 triggered abilities and 0 are written: write its hooks again)" in line and "(hooks written)" not in line
     assert "(hooks written)" in next(text for text in told.splitlines() if text.startswith("    - Rhystic Study ["))
-    assert pod.undescribed() == ["Tymna the Weaver"]   # and its turn's audit is not put off behind the next turn
+    assert pod.audits.undescribed() == ["Tymna the Weaver"]   # and its turn's audit is not put off behind the next turn
 
 
 def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_path):
@@ -133,7 +133,7 @@ def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_pa
     assert _names_a_player({"text": "At the beginning of seat 2's upkeep, draw."}, ["Wilhelt"], "") == "seat 2"
     library = tmp_path / "hooks.json"
     pod = pod_by_hand(database, tmp_path, library)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     first = table.game.seats[me].library[0]
     table.game.objects[first].name = "Rhystic Study"
     table.patch([{"op": "move", "objs": [first], "to": "battlefield"}], "test")
@@ -142,9 +142,9 @@ def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_pa
             "text": f"Whenever an opponent casts a spell, {NAMES[me]} may draw a card unless that player pays {{1}}."}
     for text, kept in ((hook["text"], False), ("Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.", True)):
         verdict = {**OK, "hooks": [{**hook, "text": text}]}
-        pod.apply_verdict(None, verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
-        assert ("Rhystic Study" in pod.known_hooks) == kept and library.is_file() == kept
-        assert bool(pod.report["audits"][-1].get("hooks_refused")) != kept
+        pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+        assert ("Rhystic Study" in pod.audits.known_hooks) == kept and library.is_file() == kept
+        assert bool(pod.sitting.report["audits"][-1].get("hooks_refused")) != kept
     assert any(e["text"] == hook["text"] for e in table.game.ledger) is False and len(table.game.ledger) == 1   # this game's ledger has the latest
 
 
@@ -164,7 +164,7 @@ def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_p
     upkeep = {"kind": "event_trigger", "controller": "its controller", "text": "At the beginning of each of your postcombat main phases, you may pay X life."}
     library.write_text(json.dumps({"Rhystic Study": [study], "Tymna the Weaver": [upkeep]}))
     pod = pod_by_hand(database, tmp_path, library)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
 
     def arrives(name: str, token: dict | None = None) -> None:
         if token:
@@ -173,13 +173,13 @@ def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_p
             first = table.game.seats[me].library[0]
             table.game.objects[first].name = name
             table.patch([{"op": "move", "objs": [first], "to": "battlefield"}], "test")
-        pod.rehook()
+        pod.audits.rehook()
     arrives("Halimar Depths")                                           # "When this land enters, look at the top three cards": a trigger nobody has described
-    assert pod.undescribed() == ["Halimar Depths"]
+    assert pod.audits.undescribed() == ["Halimar Depths"]
     table.game.objects[table.game.battlefield[-1]].entered_turn -= 1
     for name, token in (("Evolving Wilds", None), ("Shorikai, Genesis Engine", None), ("Drake", {"name": "Drake", "types": "Creature — Drake", "power": 2, "toughness": 2, "text": "Flying"}),
                         ("Rhystic Study", None), ("Tymna the Weaver", None)):
         arrives(name, token)   # activated abilities only; a token with a keyword; a card that took a pattern from the library; one that took its text
-        assert pod.undescribed() == [], name
+        assert pod.audits.undescribed() == [], name
     arrives("Zombie", DECAYED)
-    assert pod.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was
+    assert pod.audits.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was

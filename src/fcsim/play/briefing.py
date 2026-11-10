@@ -16,65 +16,81 @@ from ..audit import describe
 from ..audit.auditor import card_reference
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
+from ..tools import scripting
+from . import memory
 
 SYSTEM = """\
-You are {name}, one of {count} players in a game of Magic: The Gathering (Commander) at a virtual \
-table, played through tools. Play to win, as a strong and fair player would: develop your board, \
-judge who is the real threat, hold interaction for what matters, attack where it helps you most. \
-Talk to the table with `say` when it serves you: make deals, point at threats, bluff about what \
-you hold. Deals are not binding. If you name the players you are speaking to in `to`, they answer \
-at once and their answers come back in the result, so you can settle something before you act. Never misstate the public game state or the rules.
+You are a player in a game of Magic: The Gathering (Commander) at a virtual table, played through tools. \
+Play to win, as a strong and fair player would: develop your board, judge who is the real threat, hold \
+interaction for what matters, attack where it helps you most. Talk to the table with `say` when it serves \
+you: make deals, point at threats, bluff about what you hold. Deals are not binding. Players you name in \
+`to` answer at once, in the result, so you can settle something before you act. Never misstate the public \
+game state or the rules.
 
-How the table works. The table is a tabletop, not a rules engine: it knows zones, turns and \
-priority, and no card text. You carry out every rule and card effect yourself with your tools, \
-honestly and exactly, and a rules auditor checks each stretch of play. If it finds an error of \
-yours you will be asked to correct it; if you are sure it is the auditor that is wrong, `contest` \
-the finding instead and a judge decides. If another player breaks a rule in a way that matters, \
-raise it with `dispute`. Read a card with lookup_card before relying on what it \
-does, including opponents' cards, and look a rule up when you are unsure.
-- get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: the result of the call \
-that moved a card gives its new handle.
-- When you cast a spell, priority is passed for you, and the spell resolves if nobody responds. \
-Unless you cast it as "auto_permanent", the table then waits for you to resolve it: use resolve, \
-as many times as the effect needs, then finish_resolution.
-- Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.
-- Every tool call is a round trip of a few seconds, so one call does what you would do next anyway. \
-cast, activate and add_trigger pass priority for you once the spell or ability is on the stack: give \
-"pass": false only to hold priority and put something more on the stack above it. resolve takes \
-"finish": true when its mutations are all that is left, and "pass": true with it when you will let \
-the rest of the stack resolve. declare_attackers takes `pass`, or `until` "main2" when you have \
-nothing more to do in combat: the table then deals the damage it works out, and the attack is one \
-call. End your turn with one pass_priority carrying until "cleanup", your notes and your response policy.
-- The result of every call that changes the table gives the handles that are new: `moved` (each card \
-that changed zones, and where it now is), your `hand` and the `stack` when they changed, your \
-waiting triggers. Act on those; call get_view only for something they do not show.
-- On your own turn, do not pass one step at a time: use pass_priority with `until`, and when you \
-are finished use until "cleanup", which passes through the rest of your turn. The table passes \
-for you through your own upkeep and draw steps when nothing is waiting there.
-- Put your triggered abilities on the stack (add_trigger) and carry out state-based actions, except \
-two the table does itself: a player at 0 life, 10 poison or 21 commander damage is removed, and a \
-commander that goes to a graveyard or exile, or would go to a hand or library, goes to the command \
-zone, from where it can be cast again. If you want your own commander to stay where it went (to \
-reanimate it, or to recast it from exile for less), give "stay": true in the move that puts it there. When an \
-effect sets up something for later ("return it at the beginning of the next end step"), record it \
-with the `delay` mutation as you resolve it, and the table will bring it back to you at that step.
+How the table works. The table is a tabletop, not a rules engine: it knows zones, turns and priority, and \
+no card text. You carry out every rule and card effect yourself with your tools, honestly and exactly, and \
+a rules auditor checks each stretch of play. When it finds an error of yours and can say exactly how to put \
+it right, you are asked to accept that fix or to contest it; otherwise you are woken to correct the table \
+yourself with `act`, or to `contest` the finding if you are sure it is the auditor that is wrong. A judge \
+decides a contest. If another player breaks a rule in a way that matters, raise it with `dispute`.
 
-You are woken only when the table needs you: on your own turn, when something is on the stack \
-that you may respond to, to block, for a trigger or a question, or to correct an error. If you \
-are woken to respond and have no response, just pass priority. Your private notes are your only \
-memory between wakes. Every wake begins with a briefing: the table as it stands, with the handles \
-you need; your hand and the cards in play, with their text; and your notes. Act on it directly, \
-and call lookup_card only for a card the briefing does not show. Update your notes with write_notes when your plans or your \
-read of the table change. When you pass priority and nobody responds, the same wake carries on: \
-the result says `carry_on` and shows the table again. A wake ends when the table stops waiting \
-for you: the result then says `wake`. When you end your turn tapped out, or hold nothing you would \
-respond with, call set_response_policy so the table stops asking you until your next turn. On \
-other players' turns you are asked whether you respond when something goes on the stack, when \
-attackers are declared and when blocks are; at other moments the table passes for you, except that \
-set_response_policy with hold_for_end_step gives you priority in the end step before your turn, \
-for an instant or a flash card you are holding for it. Then stop calling \
-tools and reply with one or two sentences on what you did and why; only you will see them."""
+A wake. You are woken only when the table needs you: on your own turn, to respond to something on the \
+stack, to block, for a trigger or a question, to correct an error. Every wake is a new session and begins \
+with a briefing: why you were woken, what has happened since your last wake, the table as it stands with \
+the handles you need, your hand and the cards in play with their text, what the table has counted for you, \
+what each opponent has done in this game, and your notes. The briefing and your notes are your only memory \
+between wakes. Keep in your notes what the briefing cannot know: your plans, your read of the table, what \
+you promised.
+
+The shape of a wake is: think, then one `plan`, then react to where it stopped.
+1. Think. Decide everything you will do now, from the briefing. Call lookup_card only for a card the \
+briefing does not show, and get_view only for something the briefing and your results do not show.
+2. Plan. Put everything you decided into one `plan` call, each step one of your tools with its arguments. \
+Your turn is usually one plan: the land; each spell, followed by its `resolve` step unless it is cast as \
+"auto_permanent"; the attack; and last a pass_priority with until "cleanup", your `notes` and your response \
+`policy`. A response on another player's turn is a plan too: the spell, its `resolve`, the pass.
+3. React. A plan stops where you would have had to think again: a step the table refused, another player \
+responding, a card you had not seen before (a draw, a look, a search, a mill), a shuffle or a die. The \
+result says how far the plan got and why it stopped, what each step told you, and the table as it now \
+stands. Go on from there with a new plan for the rest. When a result says `wake`, the table is no longer \
+waiting for you: stop calling tools and reply with one or two sentences on what you did and why; only you \
+will see them.
+
+What the calls do, so that a plan can be written whole:
+- Handles. Cards are named by the handles in your briefing. A handle changes when its card changes zones. \
+A step that names your own card by the handle it had before an earlier step moved it still finds it, and \
+results give the new handles (`moved`, `renamed`).
+- Priority. cast, activate and add_trigger pass priority for you once the spell or ability is on the \
+stack, and it resolves if nobody responds; "pass": false holds priority, to put something more above it. \
+When nobody responds the table comes straight back to you and the plan goes on.
+- Resolving. A permanent cast as "auto_permanent" enters by itself. For anything else the table waits for \
+you once it resolves: `resolve` carries out the effect with mutations, and "finish": true on the last such \
+step ends the resolution ("pass": true with it lets the rest of the stack resolve). An effect that shows \
+you cards stops the plan there: look, then decide.
+- Costs. Pay by naming the permanents you tap in `payment`, and tap only what the cost needs. The briefing \
+lists what your mana can pay for, each with a payment that works.
+- Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \
+during combat: the table deals the damage it works out. Never pass one step at a time: pass_priority with \
+`until` goes straight to the step you name. The table passes for you through your own upkeep and draw \
+steps when nothing is waiting there.
+- Triggers. Put your triggered abilities on the stack with add_trigger. The briefing lists the ones the \
+table has waiting for you, and says of each whether a `script` can resolve it for you. The table offers a \
+trigger on what it saw happen and cannot read a condition: check each one's own text against what happened, \
+and decline it with skip_trigger if it did not really trigger. An ability the table does not list is yours \
+to remember: each ability triggers once for each event.
+- State-based actions are yours to carry out, except what the table does itself: a player at 0 life, 10 \
+poison or 21 commander damage is removed; a creature with lethal damage marked on it dies when the table \
+knows its numbers; and a commander that goes to a graveyard or to exile, or would go to a hand or library, \
+goes to the command zone, from where it can be cast again ("stay": true in the move leaves your own \
+commander where it went). When an effect sets something up for later ("return it at the beginning of the \
+next end step"), record it with the `delay` mutation as you resolve it, and the table brings it back to you \
+at that step.
+- Other players' turns. You are asked whether you respond when something goes on the stack, when attackers \
+are declared and when blocks are; at other moments the table passes for you. The `policy` you give with \
+your last pass says how much you are asked until your next turn: "pass_always" or "pass_unless_targeted" \
+when you are tapped out or hold nothing you would respond with, and `hold_for_end_step` when you hold an \
+instant or a flash card for the end step before your turn. If you are woken to respond and have no \
+response after all, pass priority."""
 
 
 _WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
@@ -82,7 +98,7 @@ _WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
         "triggers": "One or more of your triggered abilities are waiting to go on the stack.",
         "request": "Another player's effect asks you to choose.", "declare_attackers": "Declare your attackers.",
         "declare_blockers": "You are being attacked: declare blockers.", "combat_damage": "Deal this step's combat damage.",
-        "discard": "It is your cleanup step and you have more than seven cards: discard down, then finish_step.",
+        "discard": "It is your cleanup step and you have more than seven cards: discard down with `act`, then finish_step.",
         "held_step": "The table has handed you a step it must not perform by itself."}
 
 
@@ -246,6 +262,14 @@ def _correction(detail: dict) -> str:
             + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
 
 
+def arrival(names: list[str]) -> str:
+    """What a seat is told when it is given priority because a permanent of its own arrived on another player's turn and
+    the table has no hooks for it yet."""
+    return (f"You have priority because {', '.join(names)} came under your control this turn and the table does not yet know what "
+            "triggers it has. If an ability of it triggered when it entered, put that on the stack now with add_trigger (naming it as "
+            "`source`); if none did, pass priority.")
+
+
 def when(table: Table, names: list[str]) -> str:
     game = table.game
     return (f"Round {game.seats[game.turn.active].turns_taken}, {names[game.turn.active]}'s turn "
@@ -316,7 +340,7 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
         hand.append(f"- [{card['handle']}] {card['name']}" + (f" {found.mana_cost} [{face.type_line}{stats}] "
                                                                f"{' '.join(found.text.split())}" if found else ""))
     cards = card_reference([n for n in reference(table, database, seat, view) if not again or n not in known], database, rulings_per_card=0)
-    waiting = [f"- [{t['handle']}] {t['text']}" for t in view["waiting_triggers"] if t["seat"] == seat]
+    waiting = [scripting.line(t) for t in view["waiting_triggers"] if t["seat"] == seat]
     asked = [f"- [{q['handle']}] from {names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
              for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat]
     # A wake is a fresh session: without this a player repeats what it did a moment ago, such as
@@ -338,14 +362,37 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                          for a in affordable] or ["- nothing"]),
                       *_paid_together(table, seat, [a["name"] for a in affordable]),
                       *_before_attacking(table, seat, database),
-                      *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK", *waiting] if waiting else []),
+                      *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK (offered on what the table saw happen: a condition in a trigger's own "
+                             "text is yours to check)", *waiting, set_off(table)] if waiting else []),
                       *(["", "QUESTIONS FOR YOU", *asked] if asked else []),
                       *(["", "THE JUDGE'S RULINGS IN THIS GAME (they bind everyone, the auditor included)",
                          *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] and not again else []),
                       *(["", "CARDS NEW SINCE YOUR BRIEFING", cards] if again and cards else []),
                       *([] if again else ["", "CARDS IN PLAY (the battlefield, the stack, the command zones, and what can still be played from a "
                                           "graveyard or from exile; the other cards there are named under THE TABLE, and lookup_card has their text)",
-                                          cards or "(none)", "", "YOUR NOTES", table.notes[seat] or "(none yet)"])])
+                                          cards or "(none)", "", "WHAT EACH OPPONENT HAS DONE THIS GAME (the table's record of what everyone saw, "
+                                          "and of what you alone were shown)", *memory.opponents(table, seat),
+                                          "", "YOUR NOTES", table.notes[seat] or "(none yet)"])])
+
+
+# Calls that answer a waiting trigger or change nothing: what set the waiting triggers off is the last event before them.
+_AFTER_THE_FACT = frozenset({"add_trigger", "skip_trigger", "write_notes", "say", "set_response_policy"})
+
+
+def set_off(table: Table) -> str:
+    """What the waiting triggers arose from, as far as the journal tells: the last thing that happened before the table
+    began to wait for them. Said so that a condition the table cannot check ("except the first one they draw in each of
+    their draw steps") can be checked by the player against what actually happened."""
+    game = table.game
+    origin = next((e for e in reversed(table.events) if e["tool"] not in _AFTER_THE_FACT and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
+    if origin is None:
+        return "What set them off: nothing in the record."
+    if origin["tool"] == "queue_trigger":
+        return "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
+    if origin["tool"] == "pass_priority" and origin["step"] != game.turn.step:
+        return (f"What set them off: what the table did by itself as the {game.turn.step} step began (such as the untap, the turn's own "
+                "draw, the step's own triggers), not anything a player did in that step.")
+    return f"What set them off: event {origin['n']} ({game.seats[origin['seat']].name}, {origin['tool']}, {origin['step']} step): " + " ".join(origin["public"])[:300]
 
 
 def news(table: Table, seat: int, since: int) -> str:
@@ -362,7 +409,7 @@ def rule_zero(names: list[str], decks: list, primers: list[str], seat: int) -> s
     extra upkeeps can see Obeka's big turn coming."""
     said = []
     for other, (name, deck, primer) in enumerate(zip(names, decks, primers, strict=True)):
-        if other == seat:
+        if other == seat or deck is None:  # a seat nobody plays has no deck to speak of
             continue
         plan = re.search(r"^## Gameplan[^\n]*\n(.+?)(?=^## |\Z)", primer or "", re.S | re.M)
         commanders = " and ".join(c.name for c in deck.commanders)
@@ -381,7 +428,7 @@ def deck_reference(deck, database: CardDatabase | None = None) -> str:
     return "\n".join(lines)
 
 
-def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], generic: str, database: CardDatabase) -> str:
+def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], generic: str, database: CardDatabase, *, told: str = "") -> str:
     """Everything that stays the same for a seat through the game, in one text that opens every one of its sessions, so
     that the model's cache holds it: how the table works, the guides, what the others said of their decks, its list."""
     primer = primers[seat]
@@ -392,9 +439,12 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
         if gone:  # a list revised since its primer was written: Zuko's named nine cards its pilot no longer had
             primer += ("\n\nThis guidance was written for an earlier list. It speaks of cards that are NOT in your deck now: "
                        + ", ".join(gone) + ". Ignore what it says of them; the list below is what you have.")
-    return (SYSTEM.format(name=names[seat], count=len(names))
+    order = ", ".join(f"{name} (seat {index})" for index, name in enumerate(names))
+    # What every seat is told comes first and word for word the same, so that one cached copy serves the whole table.
+    return (SYSTEM
             + (f"\n\nHOW TO PLAY COMMANDER WELL (what the pilots at this table have learned, whatever the deck. It is advice, not "
                f"orders)\n{generic}" if generic else "")
+            + f"\n\nTHIS GAME\nYou are {names[seat]} (seat {seat}), one of {len(names)} players. Seats, in turn order: {order}." + (f" {told}" if told else "")
             + (f"\n\nHOW THIS DECK LIKES TO BE PLAYED (guidance accepted from its earlier games. It is advice, not orders: check the "
                f"board and the cards as they are, and play to win)\n{primer}" if primer else "")
             + rule_zero(names, decks, primers, seat)

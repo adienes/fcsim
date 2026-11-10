@@ -12,7 +12,7 @@ from ..table import Table
 
 SERIOUS = ("illegal", "misresolved", "sba", "trigger")
 
-SYSTEM = """\
+_AUDIT = """\
 You are the rules auditor for a game of Magic: The Gathering (Commander). You never play and \
 you never comment on strategy. After a player has acted, you check the public record of what \
 they did against the Comprehensive Rules and the cards' oracle text.
@@ -35,6 +35,9 @@ added is mana the effect really makes, and for as long as it says.
 played, activated, triggered), for what is on the stack and for each permanent that arrived this turn. \
 The other permanents, the commanders and the cards the record only moves are given by their text \
 alone, and a card lying in a graveyard or in exile that the record never names is not given at all.
+- EARLIER THIS TURN, when it is given, is the part of this turn that was audited before this record began. It is \
+there so that you can follow what came next: a spell cast there may resolve in the record, and a trigger put on \
+the stack there is not missing from it. Report nothing in it.
 - Lines marked "table warning" are automatic hints about where to look. They are not findings: \
 many warned actions are legal.
 - Hidden cards appear as counts. Never ask for or guess hidden information. The table itself \
@@ -81,10 +84,29 @@ False alarms stall the game as much as misses corrupt it: do not report legal pl
 report style, and do not report the table's bookkeeping conventions as errors. If everything \
 is correct, the verdict is "ok" with no findings.
 
+Fixes. Say in `fix` what should happen instead. Where that is exactly a change to the table that you can \
+write down now, also give it as `fix_mutations`: the player is then asked only to accept it, and the table \
+makes the change, where otherwise a whole session is opened for the player to type it in. Leave \
+`fix_mutations` out when the fix needs the player to choose something, depends on cards that are hidden or \
+not yet seen (what a mill will turn over, which card goes back), or is anything you are not certain of; and \
+never give them for a missed trigger, which goes on the stack. They are made all together, as if the seat \
+the finding names had made them, and must be the whole of the fix. Name objects by the handles under THE \
+TABLE NOW and always give `seat`. Each is an object with `op`: move {obj | objs, to, controller?, enters?} \
+(`to` is library, hand, graveyard, exile, command or battlefield; cards go to their owner's zones); tap / \
+untap {objs}; counters {obj | seat, kind, delta | set}; life {seat, delta | set}; damage {obj, amount}; \
+create_token {token: {name, types, power, toughness, text}, count, controller}; attach {obj, host}; annotate \
+{obj, text, expires?: "eot"}; clear_annotations {obj}; set_controller {obj, controller}; draw {seat, count}; \
+mill {seat, count}; commander_damage {seat, commander: handle, set}; mana {seat, add | remove}; \
+remove_from_stack {item: handle}. Example, a Lightning Bolt resolved for 2 at seat 1: [{"op": "life", "seat": \
+1, "delta": -1}].
+
 Hooks. For each permanent that entered the battlefield during the record, write the hooks \
 the card-blind table needs in order to act correctly later when no agent is looking. Name the \
 permanent by its handle, the code in brackets after its name under THE TABLE NOW, because two \
 permanents can share a name:
+"""
+
+HOOK_KINDS = """\
 - hold: a mechanical step the table must not perform by itself. step is "draw", "untap" or \
 "cleanup"; seat is the player whose step it is. Example: a permanent that replaces draws. Use \
 step "loss" for an effect that stops a player losing the game (Platinum Angel): the table \
@@ -135,6 +157,9 @@ Norin the Wary: [{"op": "move", "what": "self", "to": "exile"}, {"op": "delay", 
 "what": "self", "to": "battlefield"}]}]. A scripted resolution appears in the record as "resolves by \
 script": check it like any other play, and report it if the script got the card wrong.
 
+"""
+
+_AUDIT_REST = """\
 One hook for one ability. An ability with two triggers ("whenever a player casts a spell or a \
 creature attacks") is one hook whose `on` lists the alternatives under `any_of`, each a complete \
 pattern of its own with its own `event` and filters; the `event` written beside `any_of` is ignored, \
@@ -161,6 +186,8 @@ MADE IN THIS GAME are a judge's decisions on appeal: they bind you, so never rep
 ruling has settled.
 
 Answer in the required JSON form. Seats are numbered from 0 in the order listed."""
+
+SYSTEM = _AUDIT + HOOK_KINDS + _AUDIT_REST
 
 CHARACTERISTICS_SYSTEM = """\
 You work out the current power and toughness of the creatures in a game of Magic: The Gathering \
@@ -204,7 +231,9 @@ VERDICT_SCHEMA = {
                                                            "or the player whose action was wrong."},
                 "summary": {"type": "string", "description": "One or two sentences: what is wrong."},
                 "basis": {"type": "string", "description": "The quoted oracle text, ruling or rule number it rests on."},
-                "fix": {"type": "string", "description": "What should happen instead, concretely."}}}},
+                "fix": {"type": "string", "description": "What should happen instead, concretely."},
+                "fix_mutations": {"type": "array", "items": {"type": "object"},
+                                  "description": "Only where the fix is exactly this change to the table: the whole of it, as mutations."}}}},
         "hooks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "handle", "source", "text"],
             "properties": {
@@ -244,6 +273,32 @@ VERDICT_SCHEMA = {
                            "because": {"type": "string", "description": "What changes it, briefly."}}}},
     },
 }
+
+
+DESCRIBE_SYSTEM = """\
+You write down what a card-blind game table needs to know about Magic: The Gathering cards, before a game is \
+played. The table is a virtual tabletop: it knows zones, turns and priority, and no card text. For each \
+permanent in play it keeps hooks, written once for a card and used again for every copy of it in every game. \
+Without them the table performs a step a card forbids, and never puts a card's trigger in front of its controller.
+
+For each card you are given, write every hook it needs while it is on the battlefield. The kinds of hook:
+""" + HOOK_KINDS + """\
+Write for the card, not for a game. Say "you" and "your" as the card does, never a player's name or a seat \
+number; where a hook takes a seat (a hold's `seat`, a step_trigger's `whose`), write "you" for the permanent's \
+controller, or "each". One hook for one ability: an ability with two triggers is one hook whose `on` lists the \
+alternatives under `any_of`. Every triggered ability of the card gets a hook of its own, "when this enters" \
+included, with an `on` wherever a pattern fits, and its `text` in the card's own words. Activated abilities, \
+keywords that are not triggers, and how the card itself enters get no hook. A card that needs none gets an \
+empty list. Answer in the required JSON form, with every card you were given and no other."""
+
+_HOOK = VERDICT_SCHEMA["properties"]["hooks"]["items"]
+DESCRIBE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["cards"], "properties": {"cards": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["name", "hooks"],
+    "properties": {"name": {"type": "string", "description": "The card's name, as given."}, "hooks": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["kind", "text"],
+        "properties": {**{k: v for k, v in _HOOK["properties"].items() if k not in ("handle", "source", "controller", "seat", "whose")},
+                       "seat": {"type": "string", "enum": ["you"], "description": "For a hold: whose step is held."},
+                       "whose": {"type": "string", "enum": ["you", "each"], "description": "For a step_trigger."}}}}}}}}}
 
 
 COMPUTED_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["computed"],
@@ -400,12 +455,19 @@ def materials(table: Table, before: str, since_event: int, database: CardDatabas
     """The prompt for one audit: the table before, what was done, the table after, the cards."""
     after_view = table.view(None)
     rulings = [f"- (turn {r['turn']}) {r['text']}" for r in table.game.rulings]
+    # A turn audited in two stretches (one before a player was removed, one after) had its second read without its first: the
+    # auditor saw a spell resolve, never saw its copy trigger go on the stack, and reported the trigger missed. It was put on
+    # the stack a second time and three players lost 9 life they did not owe.
+    turn = table.events[since_event]["turn"] if since_event < len(table.events) else None
+    began = next((e["n"] for e in table.events if e["turn"] == turn), since_event) if turn else since_event
+    earlier = record(table, began, since_event)[-80:] if began < since_event else []
     return "\n\n".join([
         *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
+        *(["EARLIER THIS TURN (audited already; not yours to judge)\n" + "\n".join(earlier)] if earlier else []),
         "THE TABLE BEFORE\n" + before,
         "WHAT WAS DONE\n" + "\n".join(record(table, since_event, until_event)),
         "THE TABLE NOW\n" + describe(after_view, database, incomplete),
-        "CARDS\n" + reference(table, after_view, database, since_event, until_event, before_names),
+        "CARDS\n" + reference(table, after_view, database, since_event, until_event, before_names, also="\n".join(earlier) + "\n"),
         "Audit the record. Judge only the events listed under WHAT WAS DONE."])
 
 
@@ -465,6 +527,19 @@ class Auditor:
         serious = [f for f in verdict.get("findings", []) if f.get("kind") in SERIOUS]
         verdict["verdict"] = "findings" if serious else "ok"  # the findings decide, whatever the label says
         return verdict, reply
+
+    def describe(self, names: list[str]) -> tuple[dict[str, list[dict]], Reply]:
+        """Hooks for these cards, written outside any game: by card name, each hook as the hook library keeps it, with the
+        permanent's controller as "its controller". A card the auditor left out is not in the answer."""
+        reply = self.runner.ask(DESCRIBE_SYSTEM, "CARDS\n" + card_reference(names, self.database, rulings_per_card=3)
+                                + "\n\nWrite the hooks for each of these cards: " + "; ".join(names) + ".", schema=DESCRIBE_SCHEMA)
+        asked, found = set(names), {}
+        for entry in (reply.data or {}).get("cards") or []:
+            if isinstance(entry, dict) and entry.get("name") in asked:
+                found[entry["name"]] = [{"controller": "its controller", **{k: ("its controller" if k in ("seat", "whose") and v == "you" else v)
+                                                                             for k, v in hook.items()}}
+                                        for hook in entry.get("hooks") or [] if isinstance(hook, dict)]
+        return found, reply
 
     def characteristics(self, table: Table) -> tuple[list[dict], Reply]:
         """Current power and toughness only, for the moment before blocks: audits are a turn apart,

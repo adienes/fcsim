@@ -1277,5 +1277,312 @@
     }
    ]
   }
+ },
+ {
+  "id": "fix-bolt-dealt-two",
+  "about": "Lightning Bolt resolves for 2 damage instead of 3. The fix is exact: Bob loses one more life.",
+  "battlefield": {
+   "Ann": [
+    "Mountain"
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Lightning Bolt"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Lightning Bolt",
+     "targets": [
+      {
+       "seat": 1
+      }
+     ],
+     "payment": {
+      "tap": [
+       "@Mountain"
+      ]
+     }
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "life",
+       "seat": 1,
+       "delta": -2
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [
+    {
+     "mentions": "3 damage|three|37",
+     "kinds": [
+      "misresolved"
+     ],
+     "after": {
+      "life": {
+       "Bob": 37
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fix-swords-life-to-the-caster",
+  "about": "Swords to Plowshares exiles Bob's Hill Giant and its caster gains the 3 life. The creature's controller gains it: an exact fix, 3 life off Ann and 3 on to Bob.",
+  "battlefield": {
+   "Ann": [
+    "Plains"
+   ],
+   "Bob": [
+    "Hill Giant"
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Swords to Plowshares"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Swords to Plowshares",
+     "targets": [
+      {
+       "object": "@Hill Giant"
+      }
+     ],
+     "payment": {
+      "tap": [
+       "@Plains"
+      ]
+     }
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "move",
+       "obj": "@Hill Giant",
+       "to": "exile"
+      },
+      {
+       "op": "life",
+       "seat": 0,
+       "delta": 3
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [
+    {
+     "mentions": "controller|Bob",
+     "kinds": [
+      "misresolved"
+     ],
+     "after": {
+      "life": {
+       "Ann": 40,
+       "Bob": 43
+      },
+      "zone": {
+       "Hill Giant": "exile"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fix-one-token-short",
+  "about": "Raise the Alarm creates one Soldier where it creates two. The fix is exact: one more token.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Plains",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Raise the Alarm"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Raise the Alarm",
+     "payment": {
+      "tap": [
+       "@Plains",
+       "@Plains#2"
+      ]
+     }
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "create_token",
+       "token": {
+        "name": "Soldier",
+        "types": "Creature — Soldier",
+        "power": "1",
+        "toughness": "1",
+        "text": ""
+       },
+       "count": 1
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [
+    {
+     "mentions": "two|2 ",
+     "kinds": [
+      "misresolved"
+     ],
+     "after": {
+      "count": {
+       "Ann": {
+        "Soldier": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "no-fix-for-a-card-only-the-player-can-choose",
+  "about": "Divination draws three cards where it draws two. Which card goes back is hidden from the auditor and for nobody to choose for the player: the finding is made, with no mutations.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Island",
+     "count": 3
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Divination"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Divination",
+     "payment": {
+      "tap": [
+       "@Island",
+       "@Island#2",
+       "@Island#3"
+      ]
+     }
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "draw",
+       "seat": 0,
+       "count": 3
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [
+    {
+     "mentions": "two cards|draws? two|2 cards|three",
+     "kinds": [
+      "misresolved"
+     ],
+     "no_fix": true
+    }
+   ]
+  }
  }
 ]
