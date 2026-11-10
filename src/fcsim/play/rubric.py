@@ -14,7 +14,7 @@ from statistics import median
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, lands_in_hand, replay
+from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, replay, round_of
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
@@ -34,22 +34,17 @@ def measure(game_dir: str | Path) -> dict:
     seats = [{"name": name, "spells": 0, "attackers": 0, "blockers": 0, "damage_to_players": 0, "aimed_at_others": 0,
               "aimed_at_by_others": 0, "attacked_by_others": 0, "responses": 0} for name in names]
     pressure: dict[int, list[int]] = {}  # round -> per seat, the attackers and targeted effects pointed at it
-    out: dict[int, dict] = {}
-    last = {"turn": 0, "round": 0}
+    leavers = Leavers()
 
     def before(table: Table, event: dict) -> None:
-        game = table.game
-        for seat in game.seats:  # whoever has left since the last event left during it
-            if seat.status != "alive" and seat.index not in out:
-                out[seat.index] = {"turn": last["turn"], "round": last["round"], "life_at_start_of_turn": life_at_start.get(last["turn"], [None] * count)[seat.index],
-                                   "conceded": seat.status == "conceded"}
+        game, was = table.game, leavers.last["turn"]
+        leavers.see(game)  # whoever has left since the last event left during it
         if game.control.kind == "setup":
             return
         active, number = game.turn.active, game.turn.number
-        this_round = game.seats[active].turns_taken
-        if number != last["turn"] and (ended := turns.get(last["turn"])) and game.seats[ended["seat"]].status == "alive":
+        this_round = round_of(game)
+        if number != was and (ended := turns.get(was)) and game.seats[ended["seat"]].status == "alive":
             ended["lands_held"] = lands_in_hand(game, ended["seat"], lookup)  # the turn before is over: what its player still held
-        last.update(turn=number, round=this_round)
         life_at_start.setdefault(number, [s.life for s in game.seats])
         turn = turns.setdefault(number, {"seat": active, "round": this_round, "land": False, "spells": 0, "abilities": 0,
                                          "attackers": 0, "actions": 0, "lands_played": [], "cast": [], "lands_held": None,
@@ -105,6 +100,7 @@ def measure(game_dir: str | Path) -> dict:
     game = table.game
     before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
     over = game.control.kind == "over"
+    out = {seat: {**gone, "life_at_start_of_turn": life_at_start.get(gone["turn"], [None] * count)[seat]} for seat, gone in leavers.out.items()}
     # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken.
     unplayed = not over and game.turn.number in turns and not turns[game.turn.number]["actions"] and not turns[game.turn.number]["land"]
     rounds = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
@@ -139,7 +135,6 @@ def _scores(names: list[str], seats: list[dict], turns: dict, pressure: dict, ou
           "a turn from a seat's third onward with no spell, no ability and no attack; bad: half a seat's turns, mixed: a third")
 
     waits = [(names[i], rounds - o["round"]) for i, o in out.items() if over]
-    longest = max((w for _, w in waits), default=0)
     # Told, not scored: somebody going out well before the end is how Commander goes, and no fault of the game or the decks.
     score("sitting out", "noted",
           "; ".join(f"{name} was out for {w} round{'s' * (w != 1)} before the end" for name, w in waits if w) or "nobody was out for a whole round before the end",

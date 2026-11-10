@@ -22,7 +22,8 @@ from .cards.edhrec import average_deck, random_commanders
 from .cards.search import render as render_search
 from .cards.search import search as search_cards
 from .play import goldfish, play_pod
-from .play.aggregate import aggregate
+from .play.aggregate import aggregate, render_against
+from .play.aggregate import compare as compare_games
 from .play.aggregate import render as render_aggregate
 from .play.narrative import STYLES, summarize
 from .play.rubric import measure as measure_rubric
@@ -267,8 +268,11 @@ def _after_parsers(commands) -> None:
     reviewed.add_argument("--max-calls", type=int, default=5, help="Hard limit on model calls for this run")
     _model_options(reviewed, audited=False, cost_default=5.0)
 
-    several = commands.add_parser("report", help="Several games side by side: rubric verdicts, each deck's showing, each card's; no model call")
+    several = commands.add_parser("report", help="Several games side by side: rubric verdicts, each deck's showing, how each was piloted, each card's; "
+                                  "with --against, two sets of games compared; no model call")
     several.add_argument("game_dirs", nargs="+")
+    several.add_argument("--against", nargs="+", metavar="GAME_DIR", help="A second set of games (those before a change, say): the two sets' piloting "
+                         "is put side by side as counts, each with what it is out of")
     several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name)")
     several.add_argument("--json", action="store_true")
 
@@ -673,6 +677,10 @@ def _review(args: argparse.Namespace) -> int:
 
 
 def _report(args: argparse.Namespace) -> int:
+    if args.against:
+        both = compare_games(args.game_dirs, args.against)
+        print(json.dumps(both, indent=2, ensure_ascii=False) if args.json else render_against(both))
+        return 0
     result = aggregate(args.game_dirs)
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render_aggregate(result, deck=args.deck))
     return 0

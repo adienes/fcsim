@@ -1,5 +1,11 @@
 """`fcsim report`: several games side by side. Every number carries its sample size, because
-four games of Commander are a small sample and one is an anecdote (PLAN.md §11.2)."""
+four games of Commander are a small sample and one is an anecdote (PLAN.md §11.2).
+
+How the decks were piloted is counted here too, from each game's pilot record: the hands kept, by their lands and cheap
+mana, and each of the record's counts (`pilotlog.MEASURES`) with what it is out of and the games it came from. It costs
+no model and no new game, so it is the cheap measure of a change to the pilots: `compare` puts two sets of games side
+by side, as counts, and says how many seat-games stand behind each side. No test of significance is made of them.
+"""
 
 from __future__ import annotations
 
@@ -7,9 +13,61 @@ from collections import Counter
 from pathlib import Path
 
 from .cardlog import card_record
-from .pilotlog import pilot_record
+from .pilotlog import MEASURES, pilot_record
 from .rubric import measure
 from .status import LAND_DROP_ROUNDS, status
+
+# The hands a seat kept, by what the general guide says of them: each kept hand is in exactly one group.
+HANDS = (("one land or none", lambda k: k["lands"] <= 1),
+         ("two lands, no cheap mana", lambda k: k["lands"] == 2 and not k["cheap_mana"]),
+         ("two lands and cheap mana", lambda k: k["lands"] == 2 and bool(k["cheap_mana"])),
+         ("three or four lands", lambda k: 3 <= k["lands"] <= 4),
+         ("five lands or more", lambda k: k["lands"] >= 5))
+_THIN = ("one land or none", "two lands, no cheap mana")   # a seven kept on these is a thin keep
+
+
+def _number(game: str) -> str:
+    return game.rsplit("_", 1)[-1]
+
+
+def _blank() -> dict:
+    return {"games": 0, "from": [], "mulligans": 0, "hands": [], "thin_keeps": 0, **dict.fromkeys(MEASURES, 0), "of": dict.fromkeys(MEASURES, 0),
+            "where": {name: {} for name in MEASURES}, "life_lost_after_all_in": 0}
+
+
+def _add(into: dict, game: str, seat: dict) -> None:
+    """One seat of one game, added to its deck's piloting."""
+    kept = seat["kept"]
+    into["games"] += 1
+    into["from"].append(game)
+    if kept:
+        group = next(label for label, fits in HANDS if fits(kept))
+        into["mulligans"] += kept["mulligans"]
+        into["hands"].append({"game": game, "group": group, "lands": kept["lands"], "cheap_mana": len(kept["cheap_mana"]), "cards": len(kept["cards"]),
+                              "mulligans": kept["mulligans"]})
+        into["thin_keeps"] += len(kept["cards"]) >= 7 and group in _THIN
+    for name, counted in seat["counted"].items():
+        into[name] += counted["count"]
+        into["of"][name] += counted["of"]
+        if counted["count"]:
+            into["where"][name][game] = counted["count"]
+    into["life_lost_after_all_in"] += seat["totals"]["life_lost_after_such_turns"]
+
+
+def pooled(pilots: dict) -> dict:
+    """Every deck's piloting as one: what a set of games shows of its pilots, whatever they flew."""
+    whole = _blank()
+    for deck in pilots.values():
+        whole["games"] += deck["games"]
+        whole["from"] = list(dict.fromkeys(whole["from"] + deck["from"]))
+        whole["hands"] += deck["hands"]
+        for key in ("mulligans", "thin_keeps", "life_lost_after_all_in", *MEASURES):
+            whole[key] += deck[key]
+        for name in MEASURES:
+            whole["of"][name] += deck["of"][name]
+            for game, count in deck["where"][name].items():
+                whole["where"][name][game] = whole["where"][name].get(game, 0) + count
+    return whole
 
 
 def aggregate(game_dirs: list[str | Path]) -> dict:
@@ -21,7 +79,8 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
             unread.append({"directory": Path(game_dir).name, "error": f"{type(error).__name__}: {error}"[:300]})
             continue
         verdicts = {s["measure"]: s["verdict"] for s in scored["scores"]}
-        games.append({"directory": Path(scored["directory"]).name, "rounds": scored["rounds"], "over": scored["over"],
+        name = Path(scored["directory"]).name
+        games.append({"directory": name, "rounds": scored["rounds"], "over": scored["over"],
                       "winner": scored["winner"], "verdicts": verdicts, "pace": _pace(game_dir)})
         for index, seat in enumerate(scored["seats"]):
             deck = decks.setdefault(seat["name"], {"games": 0, "wins": 0, "turns": 0, "idle_turns": 0, "spells": 0, "damage_to_players": 0,
@@ -32,15 +91,7 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
                 deck[key] += seat[key]
             if seat["left_in_round"]:
                 deck["left_in_rounds"].append(seat["left_in_round"])
-            flown, kept = piloted["seats"][index]["totals"], piloted["seats"][index]["kept"] or {}
-            hands = pilots.setdefault(seat["name"], {"games": 0, "thin_keeps": 0, "land_drops_missed": 0, "no_land_to_play": 0, "castable_left": 0,
-                                                     "no_attack": 0, "held_back": 0})
-            hands["games"] += 1
-            hands["thin_keeps"] += len(kept.get("cards", [])) >= 7 and kept.get("lands", 9) + len(kept.get("mana_rocks", [])) <= 2
-            for key, measured in (("land_drops_missed", "land_drops_missed_with_a_land_in_hand"), ("no_land_to_play", "turns_with_no_land_to_play"),
-                                  ("castable_left", "turns_ended_with_a_castable_card_and_the_mana_for_it"),
-                                  ("no_attack", "turns_with_attackers_and_no_attack"), ("held_back", "turns_with_attackers_held_back_from_a_player_without_blockers")):
-                hands[key] += flown[measured]
+            _add(pilots.setdefault(seat["name"], _blank()), name, piloted["seats"][index])
             for row in seen["seats"][index]["cards"]:
                 card = cards.setdefault(seat["name"], {}).setdefault(row["name"], {"seen": 0, "played": 0, "rounds_held": 0, "stuck_at_end": 0})
                 card["seen"] += 1
@@ -52,6 +103,11 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
     return {"games": games, "decks": decks, "cards": cards, "verdicts": tally, "unread": unread, "pilots": pilots}
 
 
+def compare(game_dirs: list[str | Path], against: list[str | Path]) -> dict:
+    """Two sets of games, each reported as `aggregate` reports it: the games played after a change, and those before."""
+    return {"a": aggregate(game_dirs), "b": aggregate(against)}
+
+
 def _pace(game_dir: str | Path) -> dict:
     """What a game cost in the models' own time, which games played side by side do not share the
     way they share the clock on the wall: a batch's games are compared by this, not by when they ended."""
@@ -60,6 +116,31 @@ def _pace(game_dir: str | Path) -> dict:
     seconds = sum(time[key] for key in ("wake_seconds", "audit_seconds", "refresh_seconds", "ruling_seconds", "triage_seconds", "talk_seconds"))
     return {"table_turns": turns, "model_seconds": seconds, "seconds_per_turn": round(seconds / turns), "wakes_per_turn": round(time["wakes"] / turns, 1),
             "audits": time["audits"], "findings": len(told["findings"]), "rulings": time["rulings"]}
+
+
+def _came_from(where: dict) -> str:
+    return ", ".join(_number(game) + (f" x{count}" if count > 1 else "") for game, count in where.items())
+
+
+def _counts(piloting: dict) -> list[tuple[str, int, str, str]]:
+    """A deck's piloting (or a set's, pooled) as rows: what is counted, the count, what it is out of, and the games it is from."""
+    hands = piloting["hands"]
+    rows = [("mulligans taken", piloting["mulligans"], f"in {len(hands)} hand(s) kept", _came_from(Counter(h["game"] for h in hands for _ in range(h["mulligans"]))))]
+    for label, _ in HANDS:
+        here = [h for h in hands if h["group"] == label]
+        rows.append((f"kept: {label}", len(here), f"of {len(hands)}", _came_from(Counter(h["game"] for h in here))))
+    rows += [(m.words, piloting[name], f"of {piloting['of'][name]} {m.of}", _came_from(piloting["where"][name])) for name, m in MEASURES.items()]
+    return [*rows, ("life lost before its next turn after such attacks", piloting["life_lost_after_all_in"], "", "")]
+
+
+def _piloting(pilots: dict) -> list[str]:
+    lines = ["", "PILOTING  what was played, not what was in the list, from each game's pilot record (`fcsim pilot GAME` has the turns). Each count says what it is",
+             f"          out of and, in brackets, the games it is from. A land drop is counted in a seat's first {LAND_DROP_ROUNDS} turns; cheap mana is anything of three mana or less",
+             "          that taps for mana. They are told, not judged: mana held for an instant is a decision, and so is not attacking into four first strikers."]
+    for name, deck in pilots.items():
+        lines.append(f"  {name}: {deck['games']} seat-game(s) ({', '.join(_number(g) for g in deck['from'])})")
+        lines += [f"    {count:>3} {of:<34} {words}" + (f"  [{where}]" if where else "") for words, count, of, where in _counts(deck) if count]
+    return lines
 
 
 def render(report: dict, *, deck: str | None = None) -> str:
@@ -77,16 +158,38 @@ def render(report: dict, *, deck: str | None = None) -> str:
     lines += ["", "DECKS   games  wins  turns  idle  spells  damage to players  aimed at others  at instant speed  left in round"]
     lines += [f"  {name:<18}{d['games']:>3}{d['wins']:>6}{d['turns']:>7}{d['idle_turns']:>6}{d['spells']:>8}{d['damage_to_players']:>19}"
               f"{d['aimed_at_others']:>17}{d['responses']:>18}  {', '.join(map(str, d['left_in_rounds'])) or '-'}" for name, d in report["decks"].items()]
-    lines += ["", f"PILOTS  what was played, not what was in the list: sevens kept on two mana sources or fewer; land drops missed in the first {LAND_DROP_ROUNDS} turns with a land in hand;",
-              "        turns ended with a castable card, the mana for it and no instant to hold it for; turns with attackers and no attack; turns attackers stayed home from an open player.",
-              f"        The draws, which are no pilot's doing: turns in the first {LAND_DROP_ROUNDS} with no land in hand to play.",
-              "  deck               games  thin keeps  land drops missed  castable left  no attack  held back  no land to play"]
-    lines += [f"  {name:<18}{p['games']:>6}{p['thin_keeps']:>12}{p['land_drops_missed']:>19}{p['castable_left']:>15}{p['no_attack']:>11}{p['held_back']:>11}{p.get('no_land_to_play', 0):>17}"
-              for name, p in report.get("pilots", {}).items()]
+    lines += _piloting(report.get("pilots", {}))
     for name, rows in report["cards"].items():
         if deck is None or deck.casefold() not in name.casefold():
             continue
         lines += ["", f"CARDS {name} saw  (seen in n games, played, rounds held in total, still in hand at the end after two rounds or more)"]
         lines += [f"  {card:<36}seen {c['seen']}  played {c['played']}  held {c['rounds_held']:>2}" + ("  STUCK" * (c["stuck_at_end"] > 0))
                   for card, c in sorted(rows.items(), key=lambda kv: (-kv[1]["stuck_at_end"], -kv[1]["rounds_held"], kv[0]))]
+    return "\n".join(lines)
+
+
+def render_against(both: dict) -> str:
+    """Two sets of games side by side: the games of each, then how they were piloted, count for count."""
+    a, b = both["a"], both["b"]
+    sides = {"A": a, "B": b}
+    lines = []
+    for label, side in sides.items():
+        seats = sum(deck["games"] for deck in side["pilots"].values())
+        lines.append(f"{label}: {len(side['games'])} game(s), {seats} seat-game(s): " + ", ".join(
+            f"{_number(g['directory'])} ({g['rounds']} rounds, " + (f"won by {g['winner']}" if g["winner"] else "unfinished") + ")" for g in side["games"]))
+        lines += [f"   {g['directory']} COULD NOT BE READ and is in no number: {g['error']}" for g in side.get("unread", [])]
+    seats = [sum(deck["games"] for deck in side["pilots"].values()) for side in (a, b)]
+    lines += ["", f"PILOTING, A against B. These are counts, each with what it is out of, from {seats[0]} seat-game(s) against {seats[1]}. Nothing here tests whether a",
+              "difference is real: with samples this size a difference of a few is what the draws alone produce. Read them as what happened, and",
+              "look at the turns behind any that matter (`fcsim pilot GAME`).", ""]
+
+    def table(first: dict, second: dict, indent: str, everything: bool) -> list[str]:
+        rows = [(left, right) for left, right in zip(_counts(first), _counts(second), strict=True) if everything or left[1] or right[1]]
+        return [f"{indent}{left[0]:<{84 - len(indent)}}{f'{left[1]} {left[2]}':<46}{right[1]} {right[2]}" for left, right in rows]
+    lines += [f"  {'':<82}{'A':<46}B", *table(pooled(a["pilots"]), pooled(b["pilots"]), "  ", True)]
+    shared = [name for name in a["pilots"] if name in b["pilots"]]
+    for name in shared:
+        lines += ["", f"  {name}: {a['pilots'][name]['games']} seat-game(s) in A, {b['pilots'][name]['games']} in B", *table(a["pilots"][name], b["pilots"][name], "    ", False)]
+    if not shared:
+        lines += ["", "  No deck played in both sets: the two are compared as wholes only."]
     return "\n".join(lines)
