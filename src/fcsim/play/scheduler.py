@@ -8,8 +8,6 @@ which. It is simple on purpose, and knows no card.
 
 from __future__ import annotations
 
-import re
-
 from ..table import Table
 from ..table.ops import _named as ops_named
 from .auditflow import AuditFlow
@@ -36,12 +34,6 @@ class Scheduler:
         self.nudged: dict[tuple[int, int], int] = {}  # (table turn, seat): times it was asked despite its policy, in someone's big turn
         self.greeted: set[int] = set()  # permanents whose controller has had its chance to see to them on someone else's turn
         self.arrived: dict[int, list[str]] = {}  # per seat, the permanents it is about to be woken to see to
-        self.cleared = -1  # how long the journal was when the turn so far was last audited because a player stood to lose
-
-    def losing(self) -> list[tuple[int, str]]:
-        """The living seats the rules say have lost, each with why."""
-        return must_lose(self.sitting.table)
-
 
     def big_turn(self, seat: int) -> bool:
         """Whether to ask a seat whose standing policy says not to: another player has cast three or more spells this turn,
@@ -65,26 +57,25 @@ class Scheduler:
     def settle(self, me: int | None = None) -> str:
         """Do everything that needs no full wake: release mid-turn checkpoints, pass for seats with
         nothing to respond to, ask the rest whether they respond. Returns why it stopped: "over",
-        "stuck", "audit" (the table waits for one), "wake" (some seat must decide), or "yours" when
-        called from inside seat `me`'s wake and the pen has come back to it."""
+        "stuck", "audit" (the table waits at a checkpoint the audits have something to do at), "wake" (some seat
+        must decide), or "yours" when called from inside seat `me`'s wake and the pen has come back to it."""
+        table = self.sitting.table
         while True:
             self.audits.rehook()
-            game = self.sitting.table.game
+            game = table.game
             if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
                 return "over"
-            lost = must_lose(self.sitting.table)
-            if lost and me is not None:
-                return "wake"  # end this wake first: correcting the table kills open wakes
-            if lost and self.sitting.audit_every == "turn" and game.control.kind == "priority" and self.cleared != len(self.sitting.table.events):
-                return "loss"  # nothing brings a player back: what led here is audited, and corrected if need be, first
-            if lost:
-                # Losing the game is a state-based action the table can see for itself, and nobody
-                # should receive priority first (rule 704.3). In the first real game two players sat
-                # at -1 life while priority went round.
-                self.sitting.table.patch([{"op": "eliminate", "seat": seat, "reason": reason} for seat, reason in lost],
-                            "state-based action: " + "; ".join(f"{self.sitting.names[seat]} loses ({reason})" for seat, reason in lost))
+            if table.pending_losses() and game.control.kind not in ("audit", "correction", "dispute"):
+                # A player has lost (rule 704.5). The table removes them itself, when a checkpoint is released, and gives
+                # them no priority meanwhile. Nothing brings a player back, so the checkpoint is called here and the turn so
+                # far is audited at it, and put right where it must be, before anybody goes. In the second batch Zaxara
+                # went from 9 life to 0 by combat damage the table's own bug dealt twice; the audit a turn later had the
+                # damage undone, and no tool could bring the player back.
+                if me is not None:
+                    return "wake"  # this wake ends first: the audit may have other seats woken
+                table.checkpoint()
                 continue
-            if self.sitting.table.awaiting_audit:
+            if table.awaiting_audit:
                 # By default a turn is audited whole, before the next one begins: that is when its hooks must exist. A
                 # checkpoint inside the turn is released at once, unless the audits have something to do at it.
                 if self.audits.keeps_checkpoint():
@@ -177,38 +168,20 @@ class Scheduler:
             return "wake"
 
 
-def must_lose(table: Table) -> list[tuple[int, str]]:
-    """Living seats that the rules say have lost, unless the ledger holds their loss (a "can't lose" effect)."""
-    game, lost = table.game, []
-    held = {e.get("seat") for e in game.ledger if e.get("kind") == "hold" and e.get("step") == "loss"}
-    for seat in game.seats:
-        if seat.status != "alive" or seat.index in held:
-            continue
-        lethal = next((f"21 or more commander damage from {source}" for source, n in seat.commander_damage.items() if n >= 21), None)
-        reason = f"{seat.life} life, rule 704.5a" if seat.life <= 0 else \
-            f"{seat.counters['poison']} poison counters, rule 704.5c" if seat.counters.get("poison", 0) >= 10 else \
-            "drew from an empty library, rule 704.5b" if seat.drew_from_empty else lethal
-        if reason:
-            lost.append((seat.index, reason))
-    return lost
-
-
 def _plain_combat(table: Table) -> bool:
     """True when the table's arithmetic can simply be applied: it has the numbers, no attacker's damage
     needs dividing, nothing was cast, activated or resolved since attackers were declared, no creature
-    in combat carries a note, and nothing on the ledger speaks of damage, prevention or protection."""
+    in combat carries a note, and nothing in play that the table cannot apply itself speaks of combat or of
+    the damage and life it would deal and give (`Table.bearing`, and what the proposal says it is unsure of)."""
     game = table.game
     proposal = table.proposed_damage(None)
-    if proposal is None or proposal["needs_your_choice"]:
+    if proposal is None or proposal["needs_your_choice"] or proposal["unsure"] or table.bearing("combat"):
         return False
     declared = next((e["n"] for e in reversed(table.events) if e["tool"] == "declare_attackers" and e["turn"] == game.turn.number), None)
     if declared is None or any(e["tool"] in ("cast", "activate", "add_trigger", "resolve", "act", "finish_resolution") for e in table.events[declared + 1:]):
         return False
     fighting = {a["attacker"] for a in game.turn.attackers} | {b["blocker"] for b in game.turn.blockers}
-    if any(game.objects[i].annotations for i in fighting if i in game.objects):
-        return False
-    return not any(re.search(r"damage|prevent|protection|can't be blocked|assign", str(e.get("text", "")), re.I)
-                   for e in game.ledger if e.get("kind") == "static")
+    return not any(game.objects[i].annotations for i in fighting if i in game.objects)
 
 
 def _window(table: Table, seat: int) -> str | None:

@@ -8,7 +8,7 @@ from test_plan import Scripted
 
 from fcsim.play.auditflow import AuditFlow
 from fcsim.play.questions import Questions
-from fcsim.play.scheduler import Scheduler, default_action, must_lose
+from fcsim.play.scheduler import Scheduler, default_action
 from fcsim.play.sessions import Sessions
 from fcsim.play.sitting import Sitting
 
@@ -34,11 +34,15 @@ def test_each_piece_of_the_driver_works_on_a_sitting_with_only_the_pieces_it_nam
 
     # The scheduler: what can be done without a session, and where it stops.
     scheduler = Scheduler(sitting, questions, audits, cycles=1)
-    assert scheduler.settle() == "wake" and table.expected() == [(me, "priority")] and scheduler.losing() == [] == must_lose(table)
+    assert scheduler.settle() == "wake" and table.expected() == [(me, "priority")] and table.pending_losses() == []
     assert scheduler.last_round == 1 and not scheduler.played_out()
+    # A player who has lost is the table's to remove, when a checkpoint is released: the scheduler calls one and stops for the audit.
     table.game.seats[others[1]].life = 0
-    assert scheduler.losing() == [(others[1], "0 life, rule 704.5a")]
-    table.game.seats[others[1]].life = 40
+    assert scheduler.settle(me) == "wake" and not table.awaiting_audit           # from inside a wake, the wake ends first
+    assert scheduler.settle() == "audit" and table.awaiting_audit and audits.keeps_checkpoint()
+    table.game.seats[others[1]].life = 40                                        # the audit had it put right: nobody goes
+    assert not audits.keeps_checkpoint() and scheduler.settle() == "wake" and table.expected() == [(me, "priority")]
+    assert table.game.seats[others[1]].status == "alive"
 
     # Sessions: a wake of one seat, its calls made through the scheduler it was given.
     sessions = Sessions(sitting, scheduler, questions)

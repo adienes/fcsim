@@ -347,11 +347,11 @@ def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_pat
     table = Table([{"name": n, "commanders": [], "library": ["Island"] * 40} for n in ("Ann", "Bob", "Cat")], seed=1, first=0)
     for seat in range(3):
         table.act(seat, "keep")
-    assert scheduling.must_lose(table) == []
+    assert table.pending_losses() == []
     table.patch([{"op": "life", "seat": 1, "set": -1}, {"op": "counters", "seat": 2, "kind": "poison", "set": 10}], "set up")
-    assert scheduling.must_lose(table) == [(1, "-1 life, rule 704.5a"), (2, "10 poison counters, rule 704.5c")]
+    assert table.pending_losses() == [(1, "-1 life, rule 704.5a"), (2, "10 poison counters, rule 704.5c")]
     table.game.ledger.append({"kind": "hold", "step": "loss", "seat": 1, "text": "Platinum Angel"})
-    assert scheduling.must_lose(table) == [(2, "10 poison counters, rule 704.5c")]
+    assert table.pending_losses() == [(2, "10 poison counters, rule 704.5c")]
 
     budget = Budget(max_calls=300)
     burn = {"kind": "note", "summary": "n/a", "basis": "", "fix": "", "confidence": "low"}
@@ -370,7 +370,8 @@ def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_pat
     report = play_pod(decks(tmp_path), seats, FakeRunner([{"verdict": "ok", "findings": [burn], "hooks": []}] * 40, budget), database,
                       cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     log = (Path(report["directory"]) / "log.md").read_text()
-    assert "state-based action: Thrasios loses (0 life, rule 704.5a)" in log and report["standings"][2]["status"] == "eliminated"
+    assert "The table applies a state-based action: Thrasios loses (0 life, rule 704.5a). Thrasios is out of the game." in log
+    assert report["standings"][2]["status"] == "eliminated" and "The judge corrects the table" not in log    # the table's own doing, and no patch of the driver's
     after = log.split("Thrasios loses")[1]
     assert "Thrasios passes priority" not in after and "Thrasios plays" not in after      # it never acted again
     assert report["stopped"] is None and report["standings"][0]["permanents"] == 2
@@ -905,12 +906,14 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
     budget = Budget(max_calls=100)
     calls = {"n": 0}
 
-    def breaks_once(table):
+    real = scheduling._cannot_act
+
+    def breaks_once(table, seat, kind):
         calls["n"] += 1
         if calls["n"] == 3:
             raise KeyError("a planeswalker the arithmetic did not expect")
-        return []
-    monkeypatch.setattr(scheduling, "must_lose", breaks_once)
+        return real(table, seat, kind)
+    monkeypatch.setattr(scheduling, "_cannot_act", breaks_once)
     report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
@@ -1143,25 +1146,32 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
 
 
 @pytest.mark.parametrize("held", [False, True])
-def test_the_turn_so_far_is_audited_and_put_right_before_the_driver_removes_a_player(database, tmp_path, monkeypatch, held):
+def test_the_turn_so_far_is_audited_and_put_right_before_the_table_removes_a_player(database, tmp_path, monkeypatch, held):
     """Nothing brings a player back. Zaxara was removed at 0 life by combat damage dealt twice; the audit a turn later had
     the damage undone, and the player stayed out."""
     from fcsim.play import pod
     budget = Budget(max_calls=200)
 
-    def two_lose_in_the_second_turn(table):
-        acted = any(e["tool"] == "act" and e["turn"] == 2 for e in table.events)
-        return [(0, "test"), (2, "test")] if acted and table.game.control.kind != "over" and table.game.seats[0].status == "alive" else []
-    monkeypatch.setattr(scheduling, "must_lose", two_lose_in_the_second_turn)
+    seats = [ScriptedSeat(budget, fidgets=True) for _ in range(3)]
+    original = seats[2].ask
+
+    def two_lose_in_the_second_turn(system, prompt, **kw):   # Thrasios, on its first turn, takes Talrand and itself to 0
+        if kw.get("tools") is not None and "Round 1, Thrasios" in prompt and not getattr(two_lose_in_the_second_turn, "done", False):
+            two_lose_in_the_second_turn.done = True
+            request = urllib.request.Request(kw["tools"].url, data=json.dumps({"jsonrpc": "2.0", "id": 99, "method": "tools/call", "params": {
+                "name": "act", "arguments": {"because": "test damage", "mutations": [{"op": "life", "seat": 0, "set": 0}, {"op": "life", "seat": 2, "set": 0}]}}}).encode(),
+                headers={**kw["tools"].headers, "Content-Type": "application/json"})
+            urllib.request.urlopen(request, timeout=10).read()
+        return original(system, prompt, **kw)
+    seats[2].ask = two_lose_in_the_second_turn
     finding = {"kind": "misresolved", "seat": 1, "summary": "the damage was dealt twice", "basis": "test", "fix": "undo it", "confidence": "high"}
     still_here = {"kind": "sba", "seat": 0, "summary": "Talrand has lost the game and is still listed as alive", "basis": "704.5a", "fix": "remove Talrand", "confidence": "high"}
     last = {"verdict": "findings", "findings": [finding, still_here], "hooks": []} if held else {"verdict": "findings", "findings": [still_here], "hooks": []}
     auditor = FakeRunner([OK, last] + [OK] * 5, budget)
-    report = play_pod(decks(tmp_path), [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=3, seed=4,
-                      out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod(decks(tmp_path), seats, auditor, database, cycles=3, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     assert report["winner"] == "Pir" and report["stopped"] is None and report["journal"] == "replays to the same game"
     assert "Tapping and untapping my land" in auditor.asked[1]["prompt"]          # the turn so far, read before anybody goes
-    assert "WHY YOU ARE ASKED NOW\nThe table is about to remove Talrand (test); Thrasios (test)" in auditor.asked[1]["prompt"]
+    assert "WHY YOU ARE ASKED NOW\nThe table is about to remove Talrand (0 life, rule 704.5a); Thrasios (0 life, rule 704.5a)" in auditor.asked[1]["prompt"]
     assert "still listed as alive" not in json.dumps(report["audits"]) and "correct the table: Talrand has lost" not in (Path(report["directory"]) / "log.md").read_text()
     log = (Path(report["directory"]) / "log.md").read_text()
     if held:

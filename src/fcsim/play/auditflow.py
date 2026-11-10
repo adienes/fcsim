@@ -99,10 +99,14 @@ class AuditFlow:
         past = Table.replay(self.sitting.table.config, events[:since], card_lookup=self.sitting.table.card_lookup)
         return self.auditor.snapshot(past)
 
-    def audit(self, snapshot: tuple, *, losing: list[tuple[int, str]] | None = None, defer: bool = False) -> None:
-        """`losing` are the seats the driver will remove once this audit is over, which is why it was called. The first
-        game played with that audit had two findings that a player "has lost the game and is still listed as alive", and a
-        correction opened for each that nobody could make: the auditor was looking at what the driver was about to do."""
+    def audit(self, snapshot: tuple, *, defer: bool = False) -> None:
+        """The audit of everything since `snapshot`, at the checkpoint the table is stopped at; with `defer`, asked while
+        the game goes on where it can be. An audit at which a player stands to be removed is never deferred, and is
+        told so: the first game with such an audit had two findings that a player "has lost the game and is still
+        listed as alive", and a correction opened for each that nobody could make. The auditor was looking at what
+        the table was about to do."""
+        losing = self.sitting.table.pending_losses()
+        defer = defer and not losing
         gone = self.sitting.table.undone(self.sitting.table.events)
         unit = [e for e in self.sitting.table.events[snapshot[2]:] if e["n"] not in gone]
 
@@ -181,10 +185,12 @@ class AuditFlow:
 
     def keeps_checkpoint(self) -> bool:
         """Whether the checkpoint the table is stopped at is the audits' to release and nobody else's: a verdict is being
-        applied at it, or it is one an audit is asked at (the one between turns; any, when every checkpoint is audited).
+        applied at it, or it is one an audit is asked at (the one between turns; any, when every checkpoint is audited;
+        one at which a player stands to be removed, since the table removes them as it is released).
         Every other checkpoint, inside a turn that is audited whole, asks nothing of anybody."""
-        return self.applying is not None or self.sitting.audit_every == "checkpoint" \
-            or self.sitting.table.game.control.detail["resume"]["do"] == "next_turn"
+        table = self.sitting.table
+        return self.applying is not None or self.sitting.audit_every == "checkpoint" or table.game.control.detail["resume"]["do"] == "next_turn" \
+            or bool(table.pending_losses())
 
     def release(self) -> None:
         """Let the game go on from the checkpoint it is stopped at: the one place the driver does. Never while a verdict

@@ -202,17 +202,11 @@ class Pod:
                     if why == "dispute":
                         self.audits.adjudicate(snapshot[2])
                         continue
-                    if why in ("audit", "loss"):
-                        if why == "loss":
-                            # A player stands to be removed. In the second batch Zaxara went from 9 life to 0 by combat damage the
-                            # table's own bug dealt twice; the audit a turn later had the damage undone, and no tool could bring
-                            # the player back. So the turn so far is audited before anybody goes, while it can still be put right.
-                            table.checkpoint()
+                    if why == "audit":
                         self.audits.settle_audit(wait=True)  # the turn before is judged first, and put right where it must be
-                        self.audits.audit(snapshot, losing=self.scheduler.losing() if why == "loss" else None, defer=why == "audit")
-                        self.audits.release()
+                        self.audits.audit(snapshot, defer=True)
+                        self.audits.release()  # a player who has lost, and still has once the turn is put right, is removed here by the table
                         snapshot = self.audits.auditor.snapshot(table)
-                        self.scheduler.cleared = len(table.events)  # if the loss still stands with nothing new to read, it is applied
                         directory.write("state.json", table.game.to_dict())
                         continue
                     if self.audits.settle_audit(wait=False):

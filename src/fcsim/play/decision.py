@@ -77,9 +77,7 @@ def play_decision(table: Table, seat: int, names: list[str], decks: list, runner
             if table.game.turn.number != turn or why == "over" or (why == "audit" and table.game.control.detail["resume"]["do"] == "next_turn"):
                 return True
             if why == "audit":
-                pod.audits.release()
-            elif why == "loss":
-                pod.scheduler.cleared = len(table.events)  # nothing is audited here: the loss stands, and the driver applies it
+                pod.audits.release()  # nothing is audited here; a player who has lost is removed by the table as it goes on
             elif why != "wake":
                 return False
             else:
