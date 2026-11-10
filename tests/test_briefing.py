@@ -134,7 +134,7 @@ def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_car
 
 
 def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is_unsure_of_are_said_to_be(database, tmp_path):  # noqa: F811
-    from fcsim.play import briefing as brief
+    from fcsim.play import moments
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     _place(table, me, "battlefield", "Sol Ring")
@@ -154,23 +154,23 @@ def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is
         def proposed_damage(self, seat):
             return {"lines": ["Llanowar Elves deals 1 to Pir"], "first_strike_step": False, "basis": ["printed values and counters"], "changed": [],
                     "unsure": [], "needs_your_choice": [], **self.more}
-    assert "Call combat_damage with as_proposed true to deal exactly this" in brief.arithmetic(Sums(), me)
-    unsure = brief.arithmetic(Sums(unsure=['Fog Bank says "Prevent all combat damage that would be dealt to and dealt by this creature."']), me)
+    assert "Call combat_damage with as_proposed true to deal exactly this" in moments.arithmetic(Sums(), me)
+    unsure = moments.arithmetic(Sums(unsure=['Fog Bank says "Prevent all combat damage that would be dealt to and dealt by this creature."']), me)
     assert "The table is NOT sure of these sums: Fog Bank says" in unsure and "give the `assignments` yourself" in unsure and "to deal exactly this" not in unsure
-    assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in brief.arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)
+    assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in moments.arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)
 
 
 def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longer_has_as_the_workshop_reads_a_primer(database, tmp_path):  # noqa: F811
-    from fcsim.play import briefing as brief
+    from fcsim.play import manual
     pod = pod_by_hand(database, tmp_path)
     decks, names = pod.sitting.decks, pod.sitting.names
     primer = "## Gameplan\nHold Counterspell for their bomb, and keep Rhystic Study out. Opt early. Do not Cultivate into a counter; Island is your only land."
-    told = brief.system_prompt(0, names, decks, [primer, "", ""], "Always cultivate your mana before you attack.", database)
+    told = manual.system_prompt(0, names, decks, [primer, "", ""], "Always cultivate your mana before you attack.", database)
     notice = told.split("This guidance was written for an earlier list.")[1].split("\n")[0]
     # A one-word name is a card where it can hardly be a word (a capital in mid-sentence), and a word where the general guide uses it as one.
     assert "NOT in your deck now: Counterspell, Rhystic Study." in notice and "Opt" not in notice and "Island" not in notice
-    assert "Cultivate" in brief.system_prompt(0, names, decks, [primer, "", ""], "", database).split("earlier list.")[1].split("\n")[0]
-    assert "earlier list" not in brief.system_prompt(0, names, decks, ["Keep Island up.", "", ""], "", database)
+    assert "Cultivate" in manual.system_prompt(0, names, decks, [primer, "", ""], "", database).split("earlier list.")[1].split("\n")[0]
+    assert "earlier list" not in manual.system_prompt(0, names, decks, ["Keep Island up.", "", ""], "", database)
 
 
 def test_the_briefing_says_what_a_castable_card_costs_besides_and_the_pilot_record_tells_mana_alone_apart():

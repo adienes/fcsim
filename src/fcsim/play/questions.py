@@ -15,7 +15,7 @@ from ..audit import fixes
 from ..table.model import Game, StackItem
 from ..tools import scripting
 from ..tools.player import own_part_and_answer
-from . import briefing as brief
+from . import moments
 from .options import Options, options
 from .sitting import Sitting
 
@@ -266,7 +266,7 @@ class Questions:
             self.spare("its waiting triggers, which it had asked its tools for")
             return False
         found = [t["handle"] for t in mine if self.corrections is not None and self.corrections.found(table.handles[seat].resolve("t", t["handle"])) is not None]
-        listed = "\n".join([*(scripting.line(t) for t in mine), brief.set_off(table), *([brief.found_missed(found)] if found else [])])
+        listed = "\n".join([*(scripting.line(t) for t in mine), moments.set_off(table), *([moments.found_missed(found)] if found else [])])
         question = (f"{self.sitting.when()} The table is waiting for your triggered abilities:\n{listed}\nFor each, answer with its handle in `pending` and "
                     "one `action`. \"decline\": it did not really trigger (check its own text against what happened: the table offers a trigger "
                     "on what it saw, and cannot read a condition), or it is a \"may\" you do not want; say why in `because`. "
@@ -317,7 +317,7 @@ class Questions:
         if question is None or (seat, question["handle"]) in self.put:
             return False  # nothing to ask; or asked once already, and it wanted its tools
         self.put.add((seat, question["handle"]))
-        asked = (f"{self.sitting.when()} {brief.asked(table, self.sitting.names, seat)} Answer wake=true, with an empty answer, if you need "
+        asked = (f"{self.sitting.when()} {moments.asked(table, self.sitting.names, seat)} Answer wake=true, with an empty answer, if you need "
                  "your tools to decide or to carry it out.")
         at = len(table.events)
         (_, reply), = self.ask_all({seat: f"{asked}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"}, _REQUEST)

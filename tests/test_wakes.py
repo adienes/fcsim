@@ -8,7 +8,7 @@ from test_briefing import _place
 from test_hooks import anyone_could_act, database, pod_by_hand  # noqa: F401 - `database` and `anyone_could_act` are fixtures
 from test_plan import Scripted, main_phase, play, the_turn
 
-from fcsim.play.briefing import SYSTEM
+from fcsim.play.manual import SYSTEM
 from fcsim.table import ledger
 from fcsim.tools.player import PLAYER_TOOLS
 

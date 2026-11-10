@@ -17,8 +17,8 @@ from ..mcp import McpServer
 from ..table import STEPS, Table
 from ..tools import STEP_TOOLS, SeatTools
 from ..tools import plan as plans
-from . import briefing as brief
-from .briefing import WHY, arithmetic, correction
+from . import moments
+from .moments import WHY, arithmetic, correction
 from .questions import Questions
 from .scheduler import Scheduler, default_action, wants_asking
 from .sitting import Sitting
@@ -194,7 +194,7 @@ class Sessions:
         """What the players this seat asked have answered and done, said once, as it goes on resolving (`briefing.answered`)."""
         new = {r["id"] for r in self.sitting.table.game.requests if r["from"] == me and r["status"] == "answered"} - self.heard
         self.heard |= new
-        return brief.answered(self.sitting.table, self.sitting.names, new) if new else ""
+        return moments.answered(self.sitting.table, self.sitting.names, new) if new else ""
 
     def plan(self, request_id: str, arguments: dict) -> dict:
         """A list of calls made one after another for the seat whose wake this is (see `tools.plan`)."""
@@ -247,7 +247,7 @@ class Sessions:
             if tool != "add_trigger" or args.get("pending") is not None or not str(args.get("text") or "").strip():
                 break
             source = table.game.objects.get(table.handles[me].resolve("c", args.get("source")) or -1)
-            table.queue_trigger(me, brief.planned_trigger(str(args["text"]).strip(), source.name if source is not None else "", number))
+            table.queue_trigger(me, moments.planned_trigger(str(args["text"]).strip(), source.name if source is not None else "", number))
             kept.append(f"the trigger of step {number} is put in front of you again, and the table waits for it before anyone next receives priority")
         return "Of the steps not made: " + "; ".join(kept) + "." if kept else ""
 
@@ -264,15 +264,15 @@ class Sessions:
         if kind == "correction" and not extra:
             extra = correction(game.control.detail)
         if kind == "priority" and not extra and self.scheduler.arrived.get(seat):
-            extra = brief.arrival(self.scheduler.arrived.pop(seat))
+            extra = moments.arrival(self.scheduler.arrived.pop(seat))
         if kind == "request" and not extra:
-            extra = brief.asked(table, at.names, seat)
+            extra = moments.asked(table, at.names, seat)
         if kind == "triggers" and not extra:
             corrections = self.scheduler.audits.corrections
             found = [t["handle"] for t in table.view(seat)["waiting_triggers"] if t["seat"] == seat and corrections.found(table.handles[seat].resolve("t", t["handle"]))]
             # One the judge has already ruled on is the seat's to put on the stack, and it is told so.
             ruled = [handle for handle in found if table.handles[seat].resolve("t", handle) in corrections.final]
-            extra = " ".join([WHY[kind], *([brief.found_missed([h for h in found if h not in ruled])] if set(found) - set(ruled) else []),
+            extra = " ".join([WHY[kind], *([moments.found_missed([h for h in found if h not in ruled])] if set(found) - set(ruled) else []),
                               *([f"The judge has ruled on [{'], ['.join(ruled)}], and the ruling is final: put it on the stack."] if ruled else [])])
         if kind == "resolution" and not extra and (heard := self.heard_back(seat)):
             extra = f"{WHY[kind]} {heard}"
