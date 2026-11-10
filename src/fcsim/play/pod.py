@@ -30,7 +30,7 @@ from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
-from ..tools import STEP_TOOLS, SeatTools
+from ..tools import STEP_TOOLS, SeatTools, scripting
 from ..tools import plan as plans
 from . import briefing as brief
 from . import rubric
@@ -248,19 +248,27 @@ class _Pod:
                         self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), self.hooks.ready(obj))
                     except ValueError:
                         pass
+        listed = {card.name: card for deck in self.decks for card in [*deck.commanders, *(c for c, _ in deck.cards)]}
+        missing = self.hooks.undescribed(listed.values())
+        if self.earlier is None:
+            # Said before the first turn, because each of them is a trigger nobody is offered until the audit after it arrives.
+            self.echo(f"hooks: {len(missing)} of the {len(listed)} cards in these lists have no complete entry in the hook library"
+                      + (" (" + ", ".join(missing[:12]) + (", ..." if len(missing) > 12 else "") + "); describe_cards writes them before a game" if missing else ""))
         self.cleared = -1  # how long the journal was when the turn so far was last audited because a player stood to lose
         self.nudged: dict[tuple[int, int], int] = {}  # (table turn, seat): times it was asked despite its policy, in someone's big turn
         self.overridden: set[int] = set()             # seats about to be asked only because of that
         self.pending: dict | None = None               # an audit being asked while the next turn is played
         self.background = None                         # the thread that asks it, while the game runs
         self.greeted: set[int] = set()  # permanents whose controller has had its chance to see to them on someone else's turn
+        self.arrived: dict[int, list[str]] = {}  # per seat, the permanents it is about to be woken to see to
         self.windows: dict = {}  # (table turn, step) -> the seats that said they would act in that empty-stack window
         self.stamped: list = [None]  # what the battlefield looked like when power and toughness were last worked out
         self.report: dict = {"directory": str(self.directory.path), "seed": self.seed, "seats": self.names, "stopped": None,
                         "rulings": list((self.earlier or {}).get("rulings", [])), "talk": list((self.earlier or {}).get("talk", [])),
                         "triage": list((self.earlier or {}).get("triage", [])), "refreshes": list((self.earlier or {}).get("refreshes", [])),
                         "wakes": list((self.earlier or {}).get("wakes", [])), "audits": list((self.earlier or {}).get("audits", [])),
-                        "earlier_usage": [*(self.earlier or {}).get("earlier_usage", []), *([self.earlier["usage"]] if (self.earlier or {}).get("usage") else [])]}
+                        "earlier_usage": [*(self.earlier or {}).get("earlier_usage", []), *([self.earlier["usage"]] if (self.earlier or {}).get("usage") else [])],
+                        "undescribed_cards": (self.earlier or {}).get("undescribed_cards", missing)}
 
     @property
     def known_hooks(self) -> dict[str, list[dict]]:
@@ -525,11 +533,12 @@ class _Pod:
         False when a wake is needed after all (a target, a choice, an answer the table refused)."""
         view = self.table.view(seat)
         mine = [t for t in view["waiting_triggers"] if t["seat"] == seat]
-        listed = "\n".join(f"- [{t['handle']}] {t['text']}" for t in mine)
+        listed = "\n".join([*(scripting.line(t) for t in mine), brief.set_off(self.table)])
         question = (f"{self.when()} The table is waiting for your triggered abilities:\n{listed}\nFor each, answer with its handle in `pending` and "
-                    "one `action`. \"decline\": it does not really apply, or it is a \"may\" you do not want (say why in `because`). "
-                    "\"script\": it applies, it has no target, names no enchanted or equipped permanent or player, leaves nothing to choose, and these "
-                    "operations say ALL it does (the table refuses a script for an ability whose text says otherwise); give them in "
+                    "one `action`. \"decline\": it did not really trigger (check its own text against what happened: the table offers a trigger "
+                    "on what it saw, and cannot read a condition), or it is a \"may\" you do not want; say why in `because`. "
+                    "\"script\": only for a trigger marked \"script: yes\", when it applies, leaves nothing to choose, and these "
+                    "operations say ALL it does; give them in "
                     "`script` and the table puts it on the stack and resolves it for you: counters {on, kind, delta}; life {who, delta}; "
                     "draw {who, count}; mill {who, count}; create_token {token: {name, types, power, toughness, text}, count}; move {what, "
                     "to}; tap {what}; untap {what}; delay {step, text, script}. `what` is \"self\" (the permanent the ability is on); `on` is "
@@ -552,7 +561,7 @@ class _Pod:
             answer = answers.get(trigger["handle"], {})
             if answer.get("action") == "decline":
                 result = self.table.act(seat, "skip_trigger", {"pending": trigger["handle"], "because": answer.get("because") or "declined"})
-            elif answer.get("action") == "script" and answer.get("script"):
+            elif answer.get("action") == "script" and answer.get("script") and scripting.refusal(trigger["text"], answer["script"]) is None:
                 result = {}
                 for _ in range(max(1, min(int(answer.get("times") or 1), trigger.get("count", 1)))):
                     result = self.table.act(seat, "add_trigger", {"pending": trigger["handle"], "script": answer["script"]})
@@ -599,6 +608,8 @@ class _Pod:
         self.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
             extra = _correction(game.control.detail)
+        if kind == "priority" and not extra and self.arrived.get(seat):
+            extra = brief.arrival(self.arrived.pop(seat))
         prompt = f"{self.when()} {extra or _WHY.get(kind, 'The table is waiting for you.')}{_arithmetic(self.table, seat)}\n\n{self.news(seat)}\n\n{self.briefing(seat)}"
         self.echo(f"turn {game.turn.number} {game.turn.step}: {self.names[seat]} ({kind}) ...")
         started = len(self.table.events)
@@ -919,8 +930,8 @@ class _Pod:
         for obj in [game.objects[i] for i in game.battlefield if i not in self.hooked]:
             self.hooked.add(obj.id)
             ready = None if obj.face_down else self.hooks.ready(obj)
-            if ready is None:
-                continue
+            if not ready:
+                continue  # nothing known of it, or known to need nothing
             hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in ready]
             try:
                 self.table.apply_hooks(hooks)
@@ -993,11 +1004,15 @@ class _Pod:
                 arrived = [o for o in (game.objects[i] for i in game.battlefield) if o.controller == seat and o.id not in self.greeted
                            and o.entered_turn == game.turn.number and o.token is None
                            and not any(e.get("source") == o.id for e in game.ledger) and not self.owes_no_hooks(o)]
+                if arrived and me is not None and seat != me:
+                    # Another seat's wake ends here, and the main loop meets this again. Counting the permanent as seen to now
+                    # is how Orcish Bowmasters, flashed in during an attack, lost its enters trigger: the loop then passed for
+                    # its controller, who had been "greeted" while somebody else's wake was being wound up.
+                    return "wake"
                 self.greeted.update(o.id for o in game.objects.values() if o.controller == seat and o.zone == "battlefield")
                 if arrived:
-                    if seat != me:
-                        return "wake"
-                    return "yours"
+                    self.arrived[seat] = [o.name for o in arrived]
+                    return "wake" if seat != me else "yours"
             if kind == "priority" and not game.stack and (quiet_step or seat != game.turn.active):
                 # Nothing to respond to on someone else's turn; and nothing waiting in one's own
                 # upkeep or draw step, or the table would be asking for a trigger, not priority. That

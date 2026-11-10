@@ -16,6 +16,7 @@ from ..audit import describe
 from ..audit.auditor import card_reference
 from ..cards import CardDatabase
 from ..table import Table, mana, mechanics
+from ..tools import scripting
 
 SYSTEM = """\
 You are a player in a game of Magic: The Gathering (Commander) at a virtual table, played through tools. \
@@ -260,6 +261,14 @@ def _correction(detail: dict) -> str:
             + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
 
 
+def arrival(names: list[str]) -> str:
+    """What a seat is told when it is given priority because a permanent of its own arrived on another player's turn and
+    the table has no hooks for it yet."""
+    return (f"You have priority because {', '.join(names)} came under your control this turn and the table does not yet know what "
+            "triggers it has. If an ability of it triggered when it entered, put that on the stack now with add_trigger (naming it as "
+            "`source`); if none did, pass priority.")
+
+
 def when(table: Table, names: list[str]) -> str:
     game = table.game
     return (f"Round {game.seats[game.turn.active].turns_taken}, {names[game.turn.active]}'s turn "
@@ -330,7 +339,7 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
         hand.append(f"- [{card['handle']}] {card['name']}" + (f" {found.mana_cost} [{face.type_line}{stats}] "
                                                                f"{' '.join(found.text.split())}" if found else ""))
     cards = card_reference([n for n in reference(table, database, seat, view) if not again or n not in known], database, rulings_per_card=0)
-    waiting = [f"- [{t['handle']}] {t['text']}" for t in view["waiting_triggers"] if t["seat"] == seat]
+    waiting = [scripting.line(t) for t in view["waiting_triggers"] if t["seat"] == seat]
     asked = [f"- [{q['handle']}] from {names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
              for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat]
     # A wake is a fresh session: without this a player repeats what it did a moment ago, such as
@@ -352,7 +361,8 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                          for a in affordable] or ["- nothing"]),
                       *_paid_together(table, seat, [a["name"] for a in affordable]),
                       *_before_attacking(table, seat, database),
-                      *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK", *waiting] if waiting else []),
+                      *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK (offered on what the table saw happen: a condition in a trigger's own "
+                             "text is yours to check)", *waiting, set_off(table)] if waiting else []),
                       *(["", "QUESTIONS FOR YOU", *asked] if asked else []),
                       *(["", "THE JUDGE'S RULINGS IN THIS GAME (they bind everyone, the auditor included)",
                          *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] and not again else []),
@@ -360,6 +370,26 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                       *([] if again else ["", "CARDS IN PLAY (the battlefield, the stack, the command zones, and what can still be played from a "
                                           "graveyard or from exile; the other cards there are named under THE TABLE, and lookup_card has their text)",
                                           cards or "(none)", "", "YOUR NOTES", table.notes[seat] or "(none yet)"])])
+
+
+# Calls that answer a waiting trigger or change nothing: what set the waiting triggers off is the last event before them.
+_AFTER_THE_FACT = frozenset({"add_trigger", "skip_trigger", "write_notes", "say", "set_response_policy"})
+
+
+def set_off(table: Table) -> str:
+    """What the waiting triggers arose from, as far as the journal tells: the last thing that happened before the table
+    began to wait for them. Said so that a condition the table cannot check ("except the first one they draw in each of
+    their draw steps") can be checked by the player against what actually happened."""
+    game = table.game
+    origin = next((e for e in reversed(table.events) if e["tool"] not in _AFTER_THE_FACT and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
+    if origin is None:
+        return "What set them off: nothing in the record."
+    if origin["tool"] == "queue_trigger":
+        return "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
+    if origin["tool"] == "pass_priority" and origin["step"] != game.turn.step:
+        return (f"What set them off: what the table did by itself as the {game.turn.step} step began (such as the untap, the turn's own "
+                "draw, the step's own triggers), not anything a player did in that step.")
+    return f"What set them off: event {origin['n']} ({game.seats[origin['seat']].name}, {origin['tool']}, {origin['step']} step): " + " ".join(origin["public"])[:300]
 
 
 def news(table: Table, seat: int, since: int) -> str:

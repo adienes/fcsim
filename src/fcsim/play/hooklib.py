@@ -67,6 +67,20 @@ class HookLibrary:
         card = _printed(obj, self.database) if not obj.face_down else None
         return _incomplete(card, self.known[obj.name]) if card is not None and obj.name in self.known else None
 
+    def described(self, card) -> bool:
+        """Whether a permanent of this card arrives with nothing owed: the library holds an entry for it with as many
+        triggers as its text has, or its text has nothing a hook could say. A card that is never a permanent owes none."""
+        if not _a_permanent(card):
+            return True
+        if card.name in self.known:
+            return _incomplete(card, self.known[card.name]) is None
+        return trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name)
+
+    def undescribed(self, cards) -> list[str]:
+        """Of these cards, the permanents whose hooks are still to be written, by name: in a game each waits for the
+        first audit after it arrives, and whatever it triggers on before then is nobody's to offer."""
+        return sorted({card.name for card in cards if not self.described(card)})
+
     def owes_nothing(self, obj, ledger: list[dict]) -> bool:
         """Whether the auditor has nothing to write down for this permanent as it stands: its text has nothing a hook
         could say, or it took all its hooks from the library as it arrived."""
@@ -79,6 +93,48 @@ class HookLibrary:
         if obj.name not in self.known:
             return _needs_nothing_written(card, self.known) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
         return _needs_nothing_written(card, self.known) or (described and _incomplete(card, self.known[obj.name]) is None)
+
+
+def _a_permanent(card) -> bool:
+    return not {"Instant", "Sorcery"} & set(card.table_facts().get("types") or [])
+
+
+def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: int = 8, echo=lambda line: None) -> dict:
+    """Have the auditor write hooks for cards outside a game, several cards to a call, and keep them in the library: a
+    deck described once before its first game has its triggers offered from the first time each card arrives. Only the
+    cards the library does not yet describe are asked about. A script written here has been seen once, and earns the
+    table's trust at an audit in a game, as any other does. Returns what was asked and written."""
+    cards = {name: card for name in dict.fromkeys(names) if (card := library.database.find(name)) is not None}
+    todo = [card for card in cards.values() if not library.described(card)]
+    written, incomplete = {}, []
+    for start in range(0, len(todo), batch):
+        group = todo[start:start + batch]
+        echo(f"describing {', '.join(card.name for card in group)} ...")
+        found, _ = auditor.describe([card.name for card in group])
+        fresh = {}
+        for card in group:
+            if card.name not in found:
+                continue  # left out of the answer: it stays undescribed, and an audit writes it when it arrives
+            hooks = []
+            for hook in found[card.name]:
+                if hook.get("kind") not in ("hold", "step_trigger", "event_trigger", "static") or not hook.get("text"):
+                    continue
+                hook = {k: v for k, v in hook.items() if k not in ("scripted", "script_seen", "script_revoked") and v is not None}
+                if "script" in hook:
+                    hook["script"] = scripts.shaped(hook["script"])
+                    if scripts.problem(hook["script"]) is None:
+                        hook |= {"script_seen": 1, "script_revoked": False}
+                    else:
+                        del hook["script"]
+                hooks.append(_own_trigger(card.name, hook))
+            fresh[card.name] = _tidy(hooks)
+            if _incomplete(card, fresh[card.name]) is not None:
+                incomplete.append(card.name)
+        library.known.update(fresh)
+        library.remember(fresh)
+        written |= fresh
+    return {"asked": [card.name for card in todo], "written": sorted(written), "incomplete": incomplete,
+            "already": len(cards) - len(todo), "unknown": [name for name in dict.fromkeys(names) if name not in cards]}
 
 
 TOKEN = "token:"  # how a token's entry in the hook library begins; no card's name does

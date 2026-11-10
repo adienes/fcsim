@@ -5,6 +5,7 @@ from __future__ import annotations
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
 from ..table import Table
+from . import scripting
 
 _HANDLE = {"type": "string", "description": "A handle, such as \"c12\"."}
 _TARGETS = {"type": "array", "description": "Each is {\"object\": handle}, {\"seat\": number} or {\"stack_item\": handle}.", "items": {"type": "object"}}
@@ -240,6 +241,15 @@ class SeatTools:
         if name == "resolve" and arguments.get("finish") and not arguments.get("mutations"):
             # Nothing left to do but finish: said as a resolve with no mutations, which the table refuses as an empty batch.
             name, arguments = "finish_resolution", {k: v for k, v in arguments.items() if k in ("card_to", "enters", "pass")}
+        ignored = None
+        if name == "add_trigger" and arguments.get("script"):
+            # A script the table would refuse is left out before the call is made, and the trigger goes on the stack to be
+            # resolved by hand: the refusal is decided by the trigger's text and the script alone, and cost a round trip each time.
+            waiting = [t for t in self.table.view(self.seat)["waiting_triggers"] if t["seat"] == self.seat]
+            named = next((t for t in waiting if t["handle"] == arguments.get("pending")), waiting[0] if len(waiting) == 1 else {})
+            ignored = scripting.refusal(arguments.get("text") or named.get("text", ""), arguments["script"], arguments.get("targets"))
+            if ignored:
+                del arguments["script"]
         passes, finish, steps = arguments.pop("pass", None), arguments.pop("finish", False), []
         passes = passes if name in _PASSES else None
         until = arguments.pop("until", None) if name in _PASSES and _PASSES[name] == "asked" else None
@@ -250,6 +260,8 @@ class SeatTools:
         if name in _PASSES and (passes or until or (passes is None and _PASSES[name] == "default" and not arguments.get("mana_ability"))):
             steps.append((":pass", "pass_priority", {"until": until} if until else {}, bool(passes or until)))
         result = call("", name, arguments)
+        if ignored and "error" not in result:
+            result = {**result, "script_ignored": f"The trigger is on the stack without your script: {ignored}. Resolve it by hand when it resolves."}
         for suffix, tool, args, asked in steps if "error" not in result else []:
             pen = result.get("pen") or {}
             if not asked and (pen.get("kind") != "priority" or self.seat not in (pen.get("seats") or [])):
@@ -287,7 +299,7 @@ class SeatTools:
         if pen.get("kind") == "triggers" and mine:
             waiting = [t for t in self.table.view(self.seat)["waiting_triggers"] if t.get("seat") == self.seat]
             if waiting:
-                result = {**result, "waiting_triggers": [{"handle": t["handle"], "text": t["text"]} for t in waiting]}
+                result = {**result, "waiting_triggers": [scripting.line(t) for t in waiting]}
         if pen.get("kind") == "resolution" and mine and game.resolution:
             item = game.resolution["item"]
             result = {**result, "resolving": {"source": item.source_name, **({"text": item.text} if item.text else {})}}
