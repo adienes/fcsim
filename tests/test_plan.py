@@ -9,7 +9,6 @@ from test_briefing import _place
 from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
 
 from fcsim.agents import Budget, Reply
-from fcsim.mcp import McpServer
 from fcsim.table import Table
 
 
@@ -51,7 +50,7 @@ def main_phase(database, tmp_path):  # noqa: F811
     """A driver in the first player's main phase: three untapped lands and a creature that can attack on its side, two
     artifacts in its hand beside its land for the turn. Returns the pod, the seat and its handles by card name."""
     pod = pod_by_hand(database, tmp_path)
-    table: Table = pod.table
+    table: Table = pod.sitting.table
     me = table.game.turn.active
     _place(table, me, "battlefield", {"card": "Island", "count": 3})
     _place(table, me, "battlefield", "Llanowar Elves")
@@ -77,10 +76,10 @@ def the_turn(at: dict, lands: list[str], victim: int) -> list[dict]:
 
 def play(pod, seat: int, runner: Scripted, others: Scripted | None = None) -> dict:
     """One wake of `seat`, played by `runner` through the MCP server, the other seats answering as `others` does."""
-    pod.roles.seats[:] = [runner if index == seat else (others or Scripted()) for index in range(pod.count)]
-    with McpServer(pod.tools_for) as server:
-        pod.wake(server, seat, "priority")
-    return pod.report["wakes"][-1]
+    pod.sitting.roles.seats[:] = [runner if index == seat else (others or Scripted()) for index in range(pod.sitting.count)]
+    with pod.sessions.serving():
+        pod.sessions.wake(seat, "priority")
+    return pod.sitting.report["wakes"][-1]
 
 
 def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_was_five_calls(database, tmp_path):  # noqa: F811
@@ -92,22 +91,22 @@ def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_wa
         script = (lambda tool, _: tool("plan", steps=steps)) if how == "plan" else (lambda tool, _: [tool(s["tool"], **s["args"]) for s in steps])
         runner = Scripted(script)
         wake = play(pod, me, runner)
-        game = pod.table.game
+        game = pod.sitting.table.game
         assert not wake["tool_errors"] and game.seats[victim].life == 39 and game.turn.land_plays == 1
-        assert {"Sol Ring", "Arcane Signet"} <= {game.objects[i].name for i in game.battlefield} and "Elves in for 1" in pod.table.notes[me]
-        assert pod.table.awaiting_audit and game.control.detail["resume"]["do"] == "next_turn"      # the turn is over, and waits for its audit
+        assert {"Sol Ring", "Arcane Signet"} <= {game.objects[i].name for i in game.battlefield} and "Elves in for 1" in pod.sitting.table.notes[me]
+        assert pod.sitting.table.awaiting_audit and game.control.detail["resume"]["do"] == "next_turn"      # the turn is over, and waits for its audit
         counts[how] = wake["tool_calls"]
-        made = [(e["tool"], e["args"]) for e in pod.table.events if e["seat"] == me and e["step"] not in ("setup", "upkeep", "draw")]
+        made = [(e["tool"], e["args"]) for e in pod.sitting.table.events if e["seat"] == me and e["step"] not in ("setup", "upkeep", "draw")]
         # The journal holds the explicit calls, however they were asked for: the pass that reaches the attack, the pass after each cast.
         assert [tool for tool, _ in made][:8] == ["play_land", "cast", "pass_priority", "cast", "pass_priority", "pass_priority", "declare_attackers",
                                                   "pass_priority"] and [tool for tool, _ in made][-2:] == ["write_notes", "pass_priority"]
-        assert made[5][1] == {"until": "declare_attackers"} and "plan" not in {e["tool"] for e in pod.table.events}
-        journals[how] = [(e["seat"], e["tool"], e["args"]) for e in pod.table.events]
+        assert made[5][1] == {"until": "declare_attackers"} and "plan" not in {e["tool"] for e in pod.sitting.table.events}
+        journals[how] = [(e["seat"], e["tool"], e["args"]) for e in pod.sitting.table.events]
         if how == "plan":
             result = runner.results[-1]
             assert result["plan"] == {"steps": 5, "made": 5} and [r["tool"] for r in result["results"]] == [s["tool"] for s in steps]
             assert result["results"][1]["renamed"] == {at["land"]: result["results"][1]["renamed"][at["land"]]} and "wake" in result
-            record = json.loads((pod.directory.path / f"transcript-seat-{me}.jsonl").read_text().splitlines()[-1])["calls"]
+            record = json.loads((pod.sitting.directory.path / f"transcript-seat-{me}.jsonl").read_text().splitlines()[-1])["calls"]
             assert record[0]["tool"] == "plan" and record[0]["plan"]["made"] == 5 and all(c["within"] for c in record[1:])
     assert counts == {"plan": 1, "by hand": 5} and journals["plan"] == journals["by hand"]      # one round trip for five, and the same game
 
@@ -119,7 +118,7 @@ def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made
     runner = Scripted(lambda tool, _: tool("plan", steps=steps))
     play(pod, me, runner)
     result = runner.results[0]
-    assert result["plan"]["made"] == 1 and result["plan"]["not_made"] == ["play_land", "cast"] and pod.table.game.turn.land_plays == 0
+    assert result["plan"]["made"] == 1 and result["plan"]["not_made"] == ["play_land", "cast"] and pod.sitting.table.game.turn.land_plays == 0
     assert "step 1 (`act`) showed you " in result["plan"]["stopped"] and "decide the rest knowing that" in result["plan"]["stopped"]
     assert result["results"][0]["private"] and "wake" not in result
     # It goes on from there: the table as it now stands comes with the result, the card it drew in its hand.
@@ -135,7 +134,7 @@ def test_a_plan_stops_at_a_refused_step_and_at_a_random_outcome(database, tmp_pa
     wake = play(pod, me, runner)
     refused, random, unknown, empty = runner.results
     assert refused["plan"] == {"steps": 3, "made": 1, "stopped": "step 2 (`cast`) was refused, and nothing after it was tried", "not_made": ["cast"]}
-    assert refused["results"][1]["error"]["code"] == "unknown_handle" and pod.table.game.turn.land_plays == 1
+    assert refused["results"][1]["error"]["code"] == "unknown_handle" and pod.sitting.table.game.turn.land_plays == 1
     assert random["plan"]["stopped"] == "step 1 (`act`) had a random outcome: decide the rest knowing that"
     assert unknown["error"]["code"] == "bad_plan" and "`get_view`, which is not a tool a step can be" in unknown["error"]["message"]
     assert empty["error"]["code"] == "bad_plan" and wake["tool_calls"] == 4 and [c["error"] for c in wake["tool_errors"]] == ["unknown_handle", "bad_plan", "bad_plan"]
@@ -152,19 +151,19 @@ def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path):  
     assert result["plan"] == {"steps": 2, "made": 1, "stopped": "after step 1 (`cast`) the table stopped waiting for you", "not_made": ["cast"]}
     assert "Stop calling tools" in result["wake"] and "table" not in result
     # The spell is on the stack and its caster has passed; the table waits for the player who said it would respond.
-    game = pod.table.game
-    assert [item.source_name for item in game.stack] == ["Sol Ring"] and pod.table.expected()[0][0] != me and pod.settle() == "wake"
+    game = pod.sitting.table.game
+    assert [item.source_name for item in game.stack] == ["Sol Ring"] and pod.sitting.table.expected()[0][0] != me and pod.scheduler.settle() == "wake"
     assert "Arcane Signet" in {game.objects[i].name for i in game.seats[me].hand}
 
 
 def test_a_plan_repeated_over_the_wire_acts_once(database, tmp_path):  # noqa: F811
     pod, me, at, _ = main_phase(database, tmp_path)
-    pod.roles.seats[:] = [Scripted() for _ in range(3)]
-    pod.current.update(tools=None)
+    pod.sitting.roles.seats[:] = [Scripted() for _ in range(3)]
+    pod.sessions.current.update(tools=None)
     from fcsim.tools import SeatTools
-    wake = pod.table.open_wake(me, "priority")
-    pod.current.update(tools=SeatTools(pod.table, me, wake, database=database), token="t", wake=wake, seat=me, ended=False, replies=0, shown=set(), plans={})
-    _, call = pod.tools_for("t")
+    wake = pod.sitting.table.open_wake(me, "priority")
+    pod.sessions.current.update(tools=SeatTools(pod.sitting.table, me, wake, database=database), token="t", wake=wake, seat=me, ended=False, replies=0, shown=set(), plans={})
+    _, call = pod.sessions.tools_for("t")
     steps = [{"tool": "play_land", "args": {"card": at["land"]}}]
-    first, events = call("7", "plan", {"steps": steps}), len(pod.table.events)
-    assert first["plan"]["made"] == 1 and call("7", "plan", {"steps": steps}) == first and len(pod.table.events) == events
+    first, events = call("7", "plan", {"steps": steps}), len(pod.sitting.table.events)
+    assert first["plan"]["made"] == 1 and call("7", "plan", {"steps": steps}) == first and len(pod.sitting.table.events) == events

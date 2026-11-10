@@ -12,7 +12,6 @@ from test_tools import seat_tools
 
 from fcsim.agents import FakeRunner
 from fcsim.audit import Auditor, build, play
-from fcsim.mcp import McpServer
 from fcsim.play.hooklib import HookLibrary, describe_cards
 from fcsim.tools import scripting
 
@@ -42,13 +41,13 @@ def test_the_driver_says_no_to_exactly_the_scripts_the_table_refuses(text, scrip
 
 def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_what_the_table_did_not_check(database, tmp_path):  # noqa: F811
     pod = pod_by_hand(database, tmp_path)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     bowmasters = ("When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, "
                   "this creature deals 1 damage to any target. Then amass Orcs 1. (because a card was drawn)")
     table.queue_trigger(me, MOTHMAN)
     table.queue_trigger(me, "At the beginning of your upkeep, you gain 1 life.")
     table.queue_trigger(me, bowmasters)
-    told = pod.briefing(me).split("YOUR TRIGGERS WAITING TO GO ON THE STACK")[1].split("\n\n")[0].splitlines()
+    told = pod.sitting.briefing(me).split("YOUR TRIGGERS WAITING TO GO ON THE STACK")[1].split("\n\n")[0].splitlines()
     assert 'targets", which a script cannot name: resolve it by hand)' in told[1] or 'target", which a script cannot name' in told[1]
     assert told[1].count("script: no") == 1 and told[2].endswith("| script: yes") and "script: no" in told[3]
     assert 'the table did not check "except the first one they draw in each of their draw steps"' in told[3] and "did not check" not in told[2]
@@ -59,16 +58,16 @@ def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_wh
     # the seat is woken to resolve that trigger by hand instead.
     handles = [t["handle"] for t in table.view(me)["waiting_triggers"]]
     answers = {"triggers": [{"pending": handles[0], "action": "script", "script": COUNTER, "because": "scripted"}]}
-    pod.roles.seats[me] = Scripted(answers={"triggers": answers})
+    pod.sitting.roles.seats[me] = Scripted(answers={"triggers": answers})
     before = len(table.events)
-    assert pod.waiting_triggers(me) is False and len(table.events) == before
-    assert "script: no" in pod.roles.seats[me].prompts[0] and 'only for a trigger marked "script: yes"' in pod.roles.seats[me].prompts[0]
+    assert pod.questions.waiting_triggers(me) is False and len(table.events) == before
+    assert "script: no" in pod.sitting.roles.seats[me].prompts[0] and 'only for a trigger marked "script: yes"' in pod.sitting.roles.seats[me].prompts[0]
 
 
 def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(database, tmp_path):  # noqa: F811
     from fcsim.play import briefing
     pod = pod_by_hand(database, tmp_path)
-    table = pod.table
+    table = pod.sitting.table
     events = [{"n": 0, "seat": 1, "tool": "pass_priority", "step": "upkeep", "public": ["Pir passes priority."]}]
     table.events, kept = events, table.events
     table.game.turn.step = "draw"
@@ -80,20 +79,20 @@ def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(databas
 
 def test_a_permanent_that_arrives_on_anothers_turn_is_seen_to_by_its_controller_whoevers_wake_was_ending(database, tmp_path):  # noqa: F811
     pod = pod_by_hand(database, tmp_path)
-    table, active = pod.table, pod.table.game.turn.active
+    table, active = pod.sitting.table, pod.sitting.table.game.turn.active
     owner = table.game.turn_order_from(active)[1]
     study, = _place(table, owner, "battlefield", {"card": "Rhystic Study", "new": True})     # as if flashed in: nothing written for it yet
     table.act(active, "pass_priority")
     assert table.expected() == [(owner, "priority")]
     # The active player's wake is being wound up: the table is not theirs, so the wake ends, and nothing is counted as seen to.
-    assert pod.settle(active) == "wake" and study.id not in pod.greeted
-    assert pod.settle() == "wake" and table.expected() == [(owner, "priority")] and pod.arrived == {owner: ["Rhystic Study"]}
+    assert pod.scheduler.settle(active) == "wake" and study.id not in pod.scheduler.greeted
+    assert pod.scheduler.settle() == "wake" and table.expected() == [(owner, "priority")] and pod.scheduler.arrived == {owner: ["Rhystic Study"]}
     seen = []
-    pod.roles.seats[owner] = Scripted(lambda tool, prompt: seen.append(prompt) or tool("pass_priority"))
-    with McpServer(pod.tools_for) as server:
-        pod.wake(server, owner, "priority")
+    pod.sitting.roles.seats[owner] = Scripted(lambda tool, prompt: seen.append(prompt) or tool("pass_priority"))
+    with pod.sessions.serving():
+        pod.sessions.wake(owner, "priority")
     assert "You have priority because Rhystic Study came under your control this turn" in seen[0] and "add_trigger" in seen[0]
-    assert pod.arrived == {} and study.id in pod.greeted
+    assert pod.scheduler.arrived == {} and study.id in pod.scheduler.greeted
 
 
 def test_an_audit_that_begins_inside_a_turn_is_given_the_part_of_the_turn_audited_before(database):  # noqa: F811
@@ -144,16 +143,16 @@ def test_cards_are_described_before_a_game_several_to_a_call_and_only_those_the_
 
 def test_a_game_says_at_its_start_how_many_of_its_cards_the_hook_library_does_not_describe(database, tmp_path):  # noqa: F811
     pod = pod_by_hand(database, tmp_path)
-    assert "Talrand, Sky Summoner" in pod.report["undescribed_cards"] and "Island" not in pod.report["undescribed_cards"]
+    assert "Talrand, Sky Summoner" in pod.sitting.report["undescribed_cards"] and "Island" not in pod.sitting.report["undescribed_cards"]
 
 
 def test_a_wake_that_only_carries_something_out_goes_to_the_bookkeeping_runner_if_there_is_one(database, tmp_path):  # noqa: F811
     pod = pod_by_hand(database, tmp_path)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     keeper, pilot = Scripted(lambda tool, _: tool("skip_trigger", pending=table.view(me)["waiting_triggers"][0]["handle"], because="scripted")), Scripted()
-    pod.roles.seats[me], pod.roles.bookkeeping = pilot, [keeper] * 3
+    pod.sitting.roles.seats[me], pod.sitting.roles.bookkeeping = pilot, [keeper] * 3
     table.queue_trigger(me, "At the beginning of your upkeep, you gain 1 life.")
-    with McpServer(pod.tools_for) as server:
-        pod.wake(server, me, "triggers")
-        pod.wake(server, me, "priority")
+    with pod.sessions.serving():
+        pod.sessions.wake(me, "triggers")
+        pod.sessions.wake(me, "priority")
     assert len(keeper.prompts) == 1 and "triggered abilities are waiting" in keeper.prompts[0] and len(pilot.prompts) == 1

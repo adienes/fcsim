@@ -7,6 +7,10 @@ from pathlib import Path
 
 import pytest
 
+import fcsim.play.auditflow as auditing
+import fcsim.play.questions as asking
+import fcsim.play.scheduler as scheduling
+import fcsim.play.sessions as waking
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
@@ -247,7 +251,7 @@ def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(dat
     talrands_turns = {e["turn"] for e in events if e["seat"] == 0 and e["tool"] == "play_land"}
     woken_to_pass = [w for w in report["wakes"] if w["kind"] == "priority" and w["seat"] != 0 and w["turn"] in talrands_turns]
     assert talrands_turns and woken_to_pass == []                          # on Talrand's turns nobody else was woken just to pass
-    assert report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 1} and pod._TRIAGE["required"] == ["respond", "ask_again", "why"]
+    assert report["standings"][0]["commander_casts"] == {"Talrand, Sky Summoner": 1} and asking._TRIAGE["required"] == ["respond", "ask_again", "why"]
 
 
 def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_path):
@@ -287,9 +291,9 @@ def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_pat
         table.act(table.expected()[0][0], "pass_priority")
     hand = table.view(0)["seats"][0]["hand"]["cards"]
     table.act(0, "cast", {"card": hand[0]["handle"], "targets": [{"seat": 2}]})
-    assert [pod._wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
+    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [False, False]      # not aimed at Bob; Cat never wants asking
     table.act(0, "cast", {"card": hand[1]["handle"], "targets": [{"seat": 1}]})
-    assert [pod._wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
+    assert [scheduling._wants_asking(table, seat) for seat in (1, 2)] == [True, False]       # now Bob is the target
     while table.game.turn.active == 0:
         seat, kind = table.expected()[0]
         table.act(seat, {"priority": "pass_priority", "resolution": "finish_resolution", "declare_attackers": "declare_attackers",
@@ -343,11 +347,11 @@ def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_pat
     table = Table([{"name": n, "commanders": [], "library": ["Island"] * 40} for n in ("Ann", "Bob", "Cat")], seed=1, first=0)
     for seat in range(3):
         table.act(seat, "keep")
-    assert pod._must_lose(table) == []
+    assert scheduling.must_lose(table) == []
     table.patch([{"op": "life", "seat": 1, "set": -1}, {"op": "counters", "seat": 2, "kind": "poison", "set": 10}], "set up")
-    assert pod._must_lose(table) == [(1, "-1 life, rule 704.5a"), (2, "10 poison counters, rule 704.5c")]
+    assert scheduling.must_lose(table) == [(1, "-1 life, rule 704.5a"), (2, "10 poison counters, rule 704.5c")]
     table.game.ledger.append({"kind": "hold", "step": "loss", "seat": 1, "text": "Platinum Angel"})
-    assert pod._must_lose(table) == [(2, "10 poison counters, rule 704.5c")]
+    assert scheduling.must_lose(table) == [(2, "10 poison counters, rule 704.5c")]
 
     budget = Budget(max_calls=300)
     burn = {"kind": "note", "summary": "n/a", "basis": "", "fix": "", "confidence": "low"}
@@ -638,7 +642,7 @@ def events_turn_active(events: list[dict], turn: int) -> int:
 
 
 def test_what_the_table_verified_and_needs_nothing_written_is_not_sent_to_the_auditor(database):
-    from fcsim.play.pod import _needs_nothing_written
+    from fcsim.play.hooklib import _needs_nothing_written
     assert _needs_nothing_written(database.find("Island"), {}) and _needs_nothing_written(database.find("Command Tower"), {})
     assert not _needs_nothing_written(database.find("Talrand, Sky Summoner"), {})                 # "Whenever you cast ..." wants a hook
     assert not _needs_nothing_written(database.find("Evolving Wilds"), {}) and not _needs_nothing_written(database.find("Mystic Sanctuary"), {})
@@ -766,7 +770,7 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
 
 
 def test_a_hook_that_plainly_triggers_on_its_own_permanent_is_marked_so():
-    from fcsim.play.pod import _own_trigger
+    from fcsim.play.hooklib import _own_trigger
     moth = _own_trigger("The Wise Mothman", {"kind": "event_trigger", "on": {"event": "enters"}, "text": "Whenever The Wise Mothman enters or attacks, each player gets a rad counter."})
     assert moth["on"] == {"event": "enters", "who": "you", "self": True}
     bog = _own_trigger("Bojuka Bog", {"kind": "event_trigger", "text": "When this land enters, exile target player's graveyard."})
@@ -804,7 +808,7 @@ def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everythi
 
 
 def test_a_script_is_trusted_only_when_the_card_the_vocabulary_and_two_audits_all_agree(database):
-    from fcsim.play.pod import _absolute, _script_trusted
+    from fcsim.play.hooklib import _absolute, _script_trusted
     scry = [{"op": "draw", "who": "you", "count": 1}]
     talrand = database.find("Talrand, Sky Summoner")   # "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
     drake = [{"op": "create_token", "token": {"name": "Drake", "types": "Creature — Drake", "power": 2, "toughness": 2, "text": "Flying"}, "count": 1}]
@@ -889,11 +893,11 @@ def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_gam
     for seat in range(3):
         table.act(seat, "keep")
     first = table.game.turn.active
-    assert table.game.turn.step == "upkeep" and pod.settle() == "wake"            # the quiet upkeep and draw step were passed through with no model
-    assert table.game.turn.step == "main1" and table.expected() == [(first, "priority")] and pod.holds_pen(first) and budget.calls == 0
-    told = pod.briefing(first)
-    assert "WHAT YOUR UNTAPPED MANA CAN PAY FOR" in told and "YOUR HAND" in told and pod.when().startswith(f"Round 1, {names[first]}'s turn")
-    assert pod.news(first).startswith("Since your last wake:") or pod.news(first).startswith("Nothing has happened")
+    assert table.game.turn.step == "upkeep" and pod.scheduler.settle() == "wake"            # the quiet upkeep and draw step were passed through with no model
+    assert table.game.turn.step == "main1" and table.expected() == [(first, "priority")] and pod.sitting.holds_pen(first) and budget.calls == 0
+    told = pod.sitting.briefing(first)
+    assert "WHAT YOUR UNTAPPED MANA CAN PAY FOR" in told and "YOUR HAND" in told and pod.sitting.when().startswith(f"Round 1, {names[first]}'s turn")
+    assert pod.sitting.news(first).startswith("Since your last wake:") or pod.sitting.news(first).startswith("Nothing has happened")
 
 
 def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_losing_it(database, tmp_path, monkeypatch):
@@ -906,7 +910,7 @@ def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_l
         if calls["n"] == 3:
             raise KeyError("a planeswalker the arithmetic did not expect")
         return []
-    monkeypatch.setattr(pod, "_must_lose", breaks_once)
+    monkeypatch.setattr(scheduling, "must_lose", breaks_once)
     report = play_pod(decks(tmp_path), [ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 20, budget), database, cycles=2, seed=4,
                       out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
@@ -1050,14 +1054,14 @@ def test_a_game_that_stopped_inside_an_audit_is_still_owed_that_audit_when_it_is
     from fcsim.play import pod
     budget = Budget(max_calls=300)
     finding = {"kind": "misresolved", "seat": 0, "summary": "what Talrand did was wrong", "basis": "test", "fix": "put it right", "confidence": "high"}
-    real, calls = pod._characteristics_print, {"n": 0}
+    real, calls = auditing.board_print, {"n": 0}
 
     def breaks_once(table):
         calls["n"] += 1
         if calls["n"] == 1:
             raise KeyError("inside the audit, after the verdict and before the correction")
         return real(table)
-    monkeypatch.setattr(pod, "_characteristics_print", breaks_once)
+    monkeypatch.setattr(auditing, "board_print", breaks_once)
     report = play_pod(decks(tmp_path), [ScriptedSeat(budget, fidgets=True) for _ in range(3)], FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}] + [OK] * 20, budget),
                       database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
@@ -1123,7 +1127,7 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
     table.apply_hooks([{"kind": "event_trigger", "handle": handle, "text": "Whenever one or more nonland cards are milled, ..."},
                        {"kind": "static", "handle": handle, "text": "Other Wizards get +1/+1."}])
     assert "(hooks written)" in describe(table.view(None), database)
-    pod.flag_missed({"kind": "trigger", "seat": 0, "summary": "A nonland card was milled, which triggers Talrand. It was never put on the stack."})
+    pod.audits.flag_missed({"kind": "trigger", "seat": 0, "summary": "A nonland card was milled, which triggers Talrand. It was never put on the stack."})
     told = describe(table.view(None), database)
     assert "(a trigger of this was missed: write its hooks again)" in told and "(hooks written)" not in told
     assert [e.get("missed") for e in table.game.ledger] == [True, None]                        # the static ability is kept as it was
@@ -1143,7 +1147,7 @@ def test_the_turn_so_far_is_audited_and_put_right_before_the_driver_removes_a_pl
     def two_lose_in_the_second_turn(table):
         acted = any(e["tool"] == "act" and e["turn"] == 2 for e in table.events)
         return [(0, "test"), (2, "test")] if acted and table.game.control.kind != "over" and table.game.seats[0].status == "alive" else []
-    monkeypatch.setattr(pod, "_must_lose", two_lose_in_the_second_turn)
+    monkeypatch.setattr(scheduling, "must_lose", two_lose_in_the_second_turn)
     finding = {"kind": "misresolved", "seat": 1, "summary": "the damage was dealt twice", "basis": "test", "fix": "undo it", "confidence": "high"}
     still_here = {"kind": "sba", "seat": 0, "summary": "Talrand has lost the game and is still listed as alive", "basis": "704.5a", "fix": "remove Talrand", "confidence": "high"}
     last = {"verdict": "findings", "findings": [finding, still_here], "hooks": []} if held else {"verdict": "findings", "findings": [still_here], "hooks": []}
@@ -1177,14 +1181,14 @@ def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_repo
     pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], auditor), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
-    snapshot = pod.auditor.snapshot(table)
+    snapshot = pod.audits.auditor.snapshot(table)
     while table.game.turn.step != "main1":
         table.act(table.expected()[0][0], "pass_priority")
     table.act(0, "act", {"because": "Crackle with Power for 40 each", "mutations": [{"op": "eliminate", "seat": 1, "reason": "0 life"}, {"op": "eliminate", "seat": 2, "reason": "0 life"}]})
     assert table.game.control.kind == "over"
-    pod.last_audit(snapshot)
-    assert pod.report["audits"][-1]["final"] and "Crackle with Power" in auditor.asked[0]["prompt"]
-    assert pod.report["ending"].startswith("contested: the spell that won was countered")
+    pod.audits.last_audit(snapshot)
+    assert pod.sitting.report["audits"][-1]["final"] and "Crackle with Power" in auditor.asked[0]["prompt"]
+    assert pod.sitting.report["ending"].startswith("contested: the spell that won was countered")
 
 
 
@@ -1306,19 +1310,19 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
                 "test set-up: a Counterspell and two Islands for Pir")
     assert next(o for o in table.game.objects.values() if o.name == "Counterspell" and o.zone == "hand").owner == 1
     runner.step(0, "add_trigger", {"text": "Something that wins the game if it resolves."})
-    assert pod.instants(1) == ["Counterspell"] and pod.instants(2) == []
-    answers = pod.triage([1, 2])
+    assert pod.questions.instants(1) == ["Counterspell"] and pod.questions.instants(2) == []
+    answers = pod.questions.triage([1, 2])
     assert answers == {1: False, 2: False}
     asked_full = [p for p in full[1].prompts if "is on top of the stack" in p]
     assert asked_full and "You could cast now: Counterspell. It is Talrand's turn" in asked_full[0] and not quick[1].prompts
     assert quick[2].prompts and not full[2].prompts and "You could cast now" not in quick[2].prompts[0]
-    assert pod.report["triage"][0]["holding"] == ["Counterspell"] and "holding" not in pod.report["triage"][1]
-    assert not pod.big_turn(1)                                                     # one spell is no big turn
+    assert pod.sitting.report["triage"][0]["holding"] == ["Counterspell"] and "holding" not in pod.sitting.report["triage"][1]
+    assert not pod.scheduler.big_turn(1)                                                     # one spell is no big turn
     table.game.turn.casts[0] = 3                                                   # the third spell of the turn
-    assert [pod.big_turn(1), pod.big_turn(1), pod.big_turn(1)] == [True, True, False] and not pod.big_turn(2)   # twice a turn; only a seat holding an answer
+    assert [pod.scheduler.big_turn(1), pod.scheduler.big_turn(1), pod.scheduler.big_turn(1)] == [True, True, False] and not pod.scheduler.big_turn(2)   # twice a turn; only a seat holding an answer
     assert "despite your standing policy" not in asked_full[0]                     # the first question was not the override's
     full[1].prompts.clear()
-    pod.triage([1])
+    pod.questions.triage([1])
     assert "The table asks you despite your standing policy, because this is a big turn" in full[1].prompts[-1] and "they have cast 3 spell(s)" in full[1].prompts[-1]
 
 
@@ -1338,11 +1342,11 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
     pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None,
                primers=primers, generic="## Attacking\nCount the crack-back.")
     for seat in (1, 2):
-        told = pod.systems[seat]
+        told = pod.sitting.systems[seat]
         assert told.index("HOW TO PLAY COMMANDER WELL") < told.index("WHAT THE OTHER PLAYERS SAID") < told.index("YOUR DECK")
         assert "- Talrand (Talrand, Sky Summoner): Cast instants and sorceries to make Drakes, then fly over." in told and "Keep counters." not in told
-    assert "Pir (Pir, Imaginative Rascal): said nothing about its deck beyond its commander." in pod.systems[0]
-    assert "- Talrand (" not in pod.systems[0] and "HOW THIS DECK LIKES TO BE PLAYED" in pod.systems[0]      # its own plan is in its own primer
+    assert "Pir (Pir, Imaginative Rascal): said nothing about its deck beyond its commander." in pod.sitting.systems[0]
+    assert "- Talrand (" not in pod.sitting.systems[0] and "HOW THIS DECK LIKES TO BE PLAYED" in pod.sitting.systems[0]      # its own plan is in its own primer
 
     guide = tmp_path / "generic.md"
     guide.write_text("## Opening hand\nUse the free mulligan.\n", encoding="utf-8")
@@ -1409,7 +1413,7 @@ def test_a_pilots_session_that_fails_on_the_apis_side_is_tried_again_or_woken_ag
     from fcsim.agents import RunnerError
     from fcsim.play import pod
     slept = []
-    monkeypatch.setattr(pod.time, "sleep", slept.append)
+    monkeypatch.setattr(waking.time, "sleep", slept.append)
 
     class Flaky(ScriptedSeat):
         def __init__(self, budget):

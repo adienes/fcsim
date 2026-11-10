@@ -8,26 +8,25 @@ from test_plan import Scripted
 
 from fcsim.agents import Reply
 from fcsim.audit import SYSTEM_PROMPT, VERDICT_SCHEMA, build, fixes, load_scenarios, play, score
-from fcsim.mcp import McpServer
 
 
 def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):  # noqa: F811
     """A driver stopped at a checkpoint, the verdict with these findings against the active seat put into effect."""
     pod = pod_by_hand(database, tmp_path)
-    table, me = pod.table, pod.table.game.turn.active
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     island, = _place(table, me, "battlefield", "Island")
     for other in range(3):
         table.view(other)                                    # every seat has its own handles; the auditor writes the public ones
-    pod.roles.seats[me] = runner
-    snapshot = pod.auditor.snapshot(table)
+    pod.sitting.roles.seats[me] = runner
+    snapshot = pod.audits.auditor.snapshot(table)
     table.checkpoint()
     verdict = {"verdict": "findings", "hooks": [], "findings": [
         {"kind": "illegal", "seat": me, "basis": "test", "fix": "as the mutations say", **finding} for finding in findings]}
     for finding in verdict["findings"]:
         finding["fix_mutations"] = [{k: ([table.handles[None].of("c", island.id)] if v == "THE ISLAND" else me if v == "ME" else v) for k, v in m.items()}
                                     for m in finding.get("fix_mutations", [])] or None
-    with McpServer(pod.tools_for) as server:
-        pod.apply_verdict(server, verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=snapshot, unit=[], end=len(table.events), turn=1)
+    with pod.sessions.serving():
+        pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=1.0), snapshot=snapshot, unit=[], end=len(table.events), turn=1)
     return pod, me, island
 
 
@@ -38,14 +37,14 @@ TAP = {"summary": "The Island should be tapped.", "fix_mutations": [{"op": "tap"
 def test_an_exact_fix_is_one_question_and_the_table_makes_it_as_the_seats_own_correction(database, tmp_path):  # noqa: F811
     runner = Scripted()
     pod, me, island = at_an_audit(database, tmp_path, [LIFE, TAP], runner)
-    game, events = pod.table.game, pod.table.events
+    game, events = pod.sitting.table.game, pod.sitting.table.events
     assert game.seats[me].life == 38 and game.objects[island.id].tapped and game.control.kind == "audit"
-    assert pod.report["wakes"] == [] and len(runner.prompts) == 1                                # no session: one question, no tools
+    assert pod.sitting.report["wakes"] == [] and len(runner.prompts) == 1                                # no session: one question, no tools
     assert "has written down exactly how to put the table right" in runner.prompts[0] and '"op": "life"' in runner.prompts[0]
     made = [e for e in events if e["tool"] in ("open_correction", "act", "finish_step")]
     assert [e["tool"] for e in made] == ["open_correction", "act", "act", "finish_step"] and all(e["seat"] == me for e in made[1:])
     assert made[1]["args"]["because"] == "the auditor's fix, accepted: Two life was not paid."   # the journal holds explicit calls, with the finding as the reason
-    assert pod.report["triage"][-1]["about"] == "the auditor's fix" and pod.report["triage"][-1]["respond"] is False
+    assert pod.sitting.report["triage"][-1]["about"] == "the auditor's fix" and pod.sitting.report["triage"][-1]["respond"] is False
 
 
 def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_hand(database, tmp_path):  # noqa: F811
@@ -55,8 +54,8 @@ def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_han
         tool("finish_step")
     runner = Scripted(by_hand, answers={"accept": {"accept": False, "why": "It was one life."}})
     pod, me, _ = at_an_audit(database, tmp_path, [LIFE], runner)
-    assert pod.table.game.seats[me].life == 39 and [w["kind"] for w in pod.report["wakes"]] == ["correction"]
-    assert pod.report["triage"][-1]["respond"] is True
+    assert pod.sitting.table.game.seats[me].life == 39 and [w["kind"] for w in pod.sitting.report["wakes"]] == ["correction"]
+    assert pod.sitting.report["triage"][-1]["respond"] is True
 
 
 def test_a_fix_the_table_refuses_is_never_offered_and_a_finding_without_one_is_corrected_in_a_session(database, tmp_path):  # noqa: F811
@@ -65,9 +64,9 @@ def test_a_fix_the_table_refuses_is_never_offered_and_a_finding_without_one_is_c
     broken = {"summary": "A card that is nowhere should be exiled.", "fix_mutations": [{"op": "move", "obj": "c9999", "to": "exile"}]}
     pod, me, island = at_an_audit(database, tmp_path, [broken, TAP, {"summary": "Something only the player can choose."}], runner)
     # The fix the table takes was offered and made; the other two findings went to one session, with no question about them.
-    assert pod.table.game.objects[island.id].tapped and len(pod.report["wakes"]) == 1 and len(seen) == 1
+    assert pod.sitting.table.game.objects[island.id].tapped and len(pod.sitting.report["wakes"]) == 1 and len(seen) == 1
     assert "A card that is nowhere" in seen[0] and "only the player can choose" in seen[0] and "The Island should be tapped" not in seen[0].split("Since your last wake")[0]
-    assert len(pod.report["audits"][-1]["fixes_refused"]) == 1
+    assert len(pod.sitting.report["audits"][-1]["fixes_refused"]) == 1
     assert sum(1 for p in runner.prompts if "has written down exactly" in p) == 1 and "c9999" not in next(p for p in runner.prompts if "has written down exactly" in p)
 
 

@@ -1,0 +1,289 @@
+"""The questions a seat is asked without tools: one prompt, one structured answer, seconds where a session is minutes.
+
+Most of what a game asks of a player is a yes or a no: respond or pass, act in this window or not, keep this hand, take
+this fix. Each is asked here, of several seats at once where several are concerned, and what the answer does at the
+table is done here too, as that seat's own explicit calls. A seat whose answer needs a session after all is woken by
+whoever asked.
+"""
+
+from __future__ import annotations
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+
+from ..audit import fixes
+from ..tools import scripting
+from . import briefing as brief
+from .sitting import Sitting
+
+_TRIAGE = {"type": "object", "additionalProperties": False, "required": ["respond", "ask_again", "why"],
+           "properties": {"respond": {"type": "boolean"}, "ask_again": {"type": "boolean"},
+                          "policy": {"type": "string", "enum": ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]},
+                          "why": {"type": "string", "description": "One short sentence."}}}
+_OPENING = {"type": "object", "additionalProperties": False, "required": ["keep", "bottom", "why"],
+            "properties": {"keep": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."},
+                           "bottom": {"type": "array", "items": {"type": "string"},
+                                      "description": "Handles of the cards to put on the bottom of your library, if you keep after more than one mulligan."}}}
+_REPLY = {"type": "object", "additionalProperties": False, "required": ["reply"],
+          "properties": {"reply": {"type": "string", "description": "What you say back, in a sentence or two; empty to stay silent."}}}
+_TRIGGERS = {"type": "object", "additionalProperties": False, "required": ["triggers"], "properties": {"triggers": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["pending", "action", "because"],
+    "properties": {"pending": {"type": "string", "description": "The waiting trigger's handle, such as t12."},
+                   "action": {"type": "string", "enum": ["decline", "script", "wake"]},
+                   "because": {"type": "string", "description": "One short sentence."},
+                   "times": {"type": "integer", "description": "For a trigger that triggered several times: how many to put on the stack. The rest are declined."},
+                   "script": {"type": "array", "items": {"type": "object"}}}}}}}
+_FIX = {"type": "object", "additionalProperties": False, "required": ["accept", "why"],
+        "properties": {"accept": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
+_WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", "why"],
+           "properties": {"act": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
+
+
+class Questions:
+    def __init__(self, sitting: Sitting) -> None:
+        self.sitting = sitting
+        self.waived: list[set] = [set() for _ in range(sitting.count)]  # per seat, the stack items it has said it will let resolve
+        self.overridden: set[int] = set()  # seats about to be asked despite their standing policy, in somebody's big turn
+        self.sessions = None  # set by the driver: a seat whose opening hand the table refused is given a session
+
+
+    def ask_all(self, prompts: dict[int, str], schema: dict, *, quick: bool = False, thorough: frozenset[int] | set[int] = frozenset()) -> list:
+        """One question, no tools, to several seats at the same time: (seat, reply) for each. Every such
+        question in a game comes through here. The caller builds the prompts, in this thread: the card
+        database is not for several threads at once. `quick` asks the seats' triage runners,
+        except for the seats in `thorough`, whose answer matters enough to be thought through."""
+        if not prompts:
+            return []
+
+        def runner(seat: int):
+            return self.sitting.roles.of("triage" if quick and seat not in thorough else "seat", seat)
+        with ThreadPoolExecutor(max_workers=len(prompts)) as pool:
+            return list(pool.map(lambda seat: (seat, runner(seat).ask(self.sitting.systems[seat], prompts[seat], schema=schema)), prompts))
+
+    def instants(self, seat: int) -> list[str]:
+        """The cards in hand this seat could cast right now at instant speed, by the table's count of its mana."""
+        lookup = self.sitting.table.card_lookup or (lambda _: None)
+        return [a["name"] for a in self.sitting.table.affordable(seat)
+                if "Instant" in (lookup(a["name"]) or {}).get("types", []) or "Flash" in (lookup(a["name"]) or {}).get("keywords", [])]
+
+    def triage(self, seats: list[int]) -> dict[int, bool]:
+        """Ask several seats at once, each with one question and no tools, whether they want to
+        respond to what is on the stack. Most answers are no, and a no costs seconds, not a wake.
+        One answer can cover the whole stack, and the rest of the turn, so that a chain of
+        triggers is one question and not one per trigger."""
+        game = self.sitting.table.game
+        top = game.stack[-1]
+        # A seat that holds an answer it could cast is asked to think it through, not at the triage runner's low effort.
+        # Miirym's pilot, holding Chaos Warp, said no ten times in a row during Obeka's 122-action turn, "holding it for a
+        # real threat", while Obeka's extra upkeeps stole the Dragons that killed Miirym three turns later.
+        held = {seat: self.instants(seat) for seat in seats}
+
+        def weigh(seat: int) -> str:
+            if not held[seat]:
+                return ""
+            active = game.turn.active
+            despite = (" The table asks you despite your standing policy, because this is a big turn and you hold an answer."
+                       if seat in self.overridden else "")
+            return (f"\nYou could cast now: {', '.join(held[seat])}.{despite} It is {self.sitting.names[active]}'s turn, and they have cast "
+                    f"{game.turn.casts.get(active, 0)} spell(s) in it so far. Before you pass, ask who is winning if this resolves and the "
+                    "rest of this turn goes the way it is going. An answer saved \"for a real threat\" is wasted if the real threat is "
+                    "this turn.")
+
+        def question(seat: int) -> str:
+            items = [f"  {n}. {self.sitting.names[item.controller]}'s {item.source_name}" + (f": {item.text}" if item.text else "")
+                     + ("" if item.id in self.waived[seat] else "  (new since you were last asked)")
+                     for n, item in enumerate(reversed(game.stack), 1)]
+            return (f"{self.sitting.names[top.controller]}'s {top.source_name} is on top of the stack and you have priority. The stack, top first:\n"
+                    + "\n".join(items) + "\nDo you want to respond now, before the top item resolves, by casting a spell or "
+                    "activating an ability? Answer respond=false to pass; answer respond=true only if you would actually act "
+                    "now, and you will then be woken to do it. If you pass, `ask_again` says what happens as this stack "
+                    "resolves: false means you will let everything now on the stack resolve, and the table passes for you "
+                    "until something new is added; true means you want to be asked again before each lower item resolves. "
+                    "If you would respond to nothing at all before your next turn (you are tapped out, or hold nothing you "
+                    "could use), also set `policy` to \"pass_always\", or to \"pass_unless_targeted\" to be asked only "
+                    "about things that target you or what you control." + weigh(seat))
+        prompts = {seat: f"{self.sitting.when()} {question(seat)}\n\n"
+                         f"{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}" for seat in seats}
+
+        self.overridden -= set(seats)
+        replies = self.ask_all(prompts, _TRIAGE, quick=True, thorough={seat for seat in seats if held[seat]})
+        answers = {}
+        for seat, reply in replies:
+            data = reply.data or {}
+            answers[seat] = bool(data.get("respond"))
+            if not answers[seat]:  # asked again by default: a player who says nothing about the rest has only passed once
+                self.waived[seat] = {top.id} if data.get("ask_again", True) else {item.id for item in game.stack}
+                if data.get("policy") in ("ask_everything", "pass_unless_targeted", "pass_always"):
+                    self.sitting.table.act(seat, "set_response_policy", {"policy": data["policy"]})
+            record = {"turn": game.turn.number, "seat": seat, "respond": answers[seat], "why": data.get("why", ""),
+                      "about": top.source_name, "stack": len(game.stack), "ask_again": bool(data.get("ask_again", True)),
+                      "policy": data.get("policy"), "seconds": round(reply.seconds, 1), **({"holding": held[seat]} if held[seat] else {})}
+            self.sitting.report["triage"].append(record)
+            self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **record})
+        self.sitting.echo(f"turn {game.turn.number} {game.turn.step}: response to {top.source_name}: "
+             + ", ".join(f"{self.sitting.names[s]} {'RESPONDS' if a else 'passes'}" for s, a in answers.items()))
+        return answers
+
+    def opening_hands(self) -> None:
+        """Every seat decides on its opening hand at the same time, with one question and no tools:
+        the decisions are independent, and four sessions one after another took minutes before turn 1.
+        A seat whose answer the table refuses gets an ordinary wake instead."""
+        while self.sitting.table.game.control.kind == "setup":
+            for seat in [s for s in self.sitting.table.game.control.seats if s in self.sitting.passive]:
+                self.sitting.table.act(seat, "keep")
+            deciding = list(self.sitting.table.game.control.seats) if self.sitting.table.game.control.kind == "setup" else []
+
+            def question(seat: int) -> str:
+                taken = self.sitting.table.game.seats[seat].mulligans
+                return (f"The game is about to begin. You are number {self.sitting.table.game.turn_order_from(self.sitting.table.game.turn.active).index(seat) + 1} of "
+                        f"{self.sitting.count} in turn order. This is your opening hand, after {taken} mulligan(s). Keep it (keep=true) or mulligan "
+                        "(keep=false): a mulligan shuffles it away and draws seven new cards. The first mulligan is free; for each one "
+                        f"after that you put a card on the bottom when you keep. If you keep this hand you owe {max(0, taken - 1)}: list "
+                        f"exactly that many handles in `bottom`. {self.sitting.hand_facts(seat)}\n\n{self.sitting.briefing(seat)}")
+            prompts = {seat: question(seat) for seat in deciding}  # built here: the card database is not for several threads at once
+
+            replies = self.ask_all(prompts, _OPENING)
+            for seat, reply in replies:
+                data, started = reply.data or {}, len(self.sitting.table.events)
+                result = self.sitting.table.act(seat, "mulligan") if data.get("keep") is False else self.sitting.table.act(seat, "keep", {"bottom": data.get("bottom") or []})
+                self.sitting.echo(f"turn 0 setup: {self.sitting.names[seat]} {'mulligans' if data.get('keep') is False else 'keeps'}: {data.get('why', '')}")
+                entry = {"seat": seat, "turn": 0, "kind": "mulligan", "summary": data.get("why", ""), "events": [started, len(self.sitting.table.events)],
+                         "tool_calls": 0, "tool_errors": [], "forced": None, "seconds": round(reply.seconds, 1),
+                         "estimated_cost_usd": reply.estimated_cost_usd}
+                self.sitting.report["wakes"].append(entry)
+                self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {**entry, "calls": []})
+                if "error" in result:
+                    self.sessions.wake(seat, "mulligan")
+                    if seat in self.sitting.table.game.control.seats and len(self.sitting.table.events) == started:
+                        # Still undecided, and nothing it tried was accepted: keep for it, so that a game always starts.
+                        hand = self.sitting.table.view(seat)["seats"][seat]["hand"]["cards"]
+                        self.sitting.table.act(seat, "keep", {"bottom": [c["handle"] for c in hand[:max(0, self.sitting.table.game.seats[seat].mulligans - 1)]]})
+                        self.sitting.report["wakes"][-1]["forced"] = "the driver kept the hand and chose what went on the bottom"
+                self.sitting.seen[seat] = len(self.sitting.table.events)
+
+    def table_talk(self, speaker: int, text: str, to: list) -> list[dict]:
+        """A player has spoken to others by name. Each is asked at once, with no tools, what it says
+        back, so that a deal can be struck before the speaker acts and not a round later."""
+        game = self.sitting.table.game
+        asked = [s for s in dict.fromkeys(to) if isinstance(s, int) and 0 <= s < self.sitting.count and s != speaker and game.seats[s].status == "alive"
+                 and s not in self.sitting.passive]
+        prompts = {seat: (f"{self.sitting.when()} {self.sitting.names[speaker]} has just said to you, at the table: \"{text}\" You are not acting now, only "
+                          "talking. Say what serves you: agree, refuse, bargain, bluff, point at the real threat. Deals are not "
+                          f"binding. Leave `reply` empty to stay silent.\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}") for seat in asked}
+
+        answers = self.ask_all(prompts, _REPLY)
+        said = []
+        for seat, reply in answers:
+            words = str((reply.data or {}).get("reply", "")).strip()
+            record = {"turn": game.turn.number, "seat": seat, "to": speaker, "asked": text, "reply": words, "seconds": round(reply.seconds, 1)}
+            self.sitting.report["talk"].append(record)
+            self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "reply", **record})
+            if words and "error" not in self.sitting.table.act(seat, "say", {"text": words, "to": [speaker]}):
+                said.append({"from": self.sitting.names[seat], "seat": seat, "text": words})
+        self.sitting.echo(f"turn {game.turn.number} {game.turn.step}: {self.sitting.names[speaker]} spoke to {', '.join(self.sitting.names[s] for s in asked)}; "
+             f"{len(said)} answered")
+        return said
+
+    def waiting_triggers(self, seat: int) -> bool:
+        """The table is waiting for this seat's triggers and the seat has no session open. Most triggers need no
+        session: they do not apply, or what they do can be said in the few operations the table carries out
+        itself. One question, no tools: decline it, give its effect as a script, or ask to be woken. Returns
+        False when a wake is needed after all (a target, a choice, an answer the table refused)."""
+        view = self.sitting.table.view(seat)
+        mine = [t for t in view["waiting_triggers"] if t["seat"] == seat]
+        listed = "\n".join([*(scripting.line(t) for t in mine), brief.set_off(self.sitting.table)])
+        question = (f"{self.sitting.when()} The table is waiting for your triggered abilities:\n{listed}\nFor each, answer with its handle in `pending` and "
+                    "one `action`. \"decline\": it did not really trigger (check its own text against what happened: the table offers a trigger "
+                    "on what it saw, and cannot read a condition), or it is a \"may\" you do not want; say why in `because`. "
+                    "\"script\": only for a trigger marked \"script: yes\", when it applies, leaves nothing to choose, and these "
+                    "operations say ALL it does; give them in "
+                    "`script` and the table puts it on the stack and resolves it for you: counters {on, kind, delta}; life {who, delta}; "
+                    "draw {who, count}; mill {who, count}; create_token {token: {name, types, power, toughness, text}, count}; move {what, "
+                    "to}; tap {what}; untap {what}; delay {step, text, script}. `what` is \"self\" (the permanent the ability is on); `on` is "
+                    "\"self\", \"each_creature_you_control\", \"each_other_creature_you_control\" or a player; a player (`who`) is \"you\", "
+                    "\"each_opponent\", \"each_player\" or, for a trigger about one thing, \"that_player\" (who lost the life, was dealt the "
+                    "damage, cast the spell); a `count` may be \"that_many\" and a `delta` \"that_many\" or \"minus_that_many\" for the amount "
+                    "it was about; `to` is battlefield, graveyard, exile, hand or command. A script that turns out to do nothing is handed back "
+                    "to you to resolve by hand. \"wake\": anything else "
+                    "(a target, a choice, a card to look at, an effect these operations cannot say): you are woken to do it by hand. If "
+                    "in doubt, \"wake\". For a trigger that says it triggered several times, `times` says how many go on the stack.")
+        (_, reply), = self.ask_all({seat: f"{question}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"}, _TRIGGERS, quick=True)
+        answers = {a.get("pending"): a for a in (reply.data or {}).get("triggers", []) if isinstance(a, dict)}
+        record = {"turn": self.sitting.table.game.turn.number, "seat": seat, "respond": False, "about": "its waiting triggers", "stack": len(self.sitting.table.game.stack),
+                  "why": "; ".join(f"{a.get('action')}: {a.get('because', '')}" for a in answers.values())[:300], "seconds": round(reply.seconds, 1)}
+        self.sitting.report["triage"].append(record)
+        self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **record, "answers": list(answers.values())})
+        self.sitting.echo(f"turn {self.sitting.table.game.turn.number} {self.sitting.table.game.turn.step}: {self.sitting.names[seat]}'s triggers: "
+             + (", ".join(str(a.get("action")) for a in answers.values()) or "no answer"))
+        for trigger in mine:
+            answer = answers.get(trigger["handle"], {})
+            if answer.get("action") == "decline":
+                result = self.sitting.table.act(seat, "skip_trigger", {"pending": trigger["handle"], "because": answer.get("because") or "declined"})
+            elif answer.get("action") == "script" and answer.get("script") and scripting.refusal(trigger["text"], answer["script"]) is None:
+                result = {}
+                for _ in range(max(1, min(int(answer.get("times") or 1), trigger.get("count", 1)))):
+                    result = self.sitting.table.act(seat, "add_trigger", {"pending": trigger["handle"], "script": answer["script"]})
+                    if "error" in result:
+                        break
+                still = next((t for t in self.sitting.table.view(seat)["waiting_triggers"] if t["handle"] == trigger["handle"]), None)
+                if "error" not in result and still is not None and self.sitting.table.game.control.kind == "triggers":
+                    result = self.sitting.table.act(seat, "skip_trigger", {"pending": trigger["handle"], "because": "the rest of them do nothing more"})
+            else:
+                return False
+            if "error" in result:
+                return False
+        self.sitting.seen[seat] = len(self.sitting.table.events)
+        return True
+
+    def window(self, seats: list[int], situation: str) -> set[int]:
+        """Ask several seats at once whether they would act now, with the stack empty on another player's
+        turn. Without this nobody could ever kill an attacker, play a combat trick after blocks, or
+        flash something in at the end of turn: the driver passes for everyone when nothing is on the stack."""
+        game = self.sitting.table.game
+        question = (f"It is {self.sitting.names[game.turn.active]}'s {game.turn.step} step, the stack is empty, and you have priority. {situation} Do you "
+                    "want to act now, at instant speed: cast an instant or a card with flash, or activate an ability? Answer "
+                    "act=false to pass. Answer act=true only if you would actually do it now; you will then be woken to do it.")
+        prompts = {seat: f"{self.sitting.when()} {question}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}" for seat in seats}
+
+        replies = self.ask_all(prompts, _WINDOW, quick=True)
+        acting = set()
+        for seat, reply in replies:
+            data = reply.data or {}
+            acting |= {seat} if data.get("act") else set()
+            record = {"turn": game.turn.number, "seat": seat, "respond": bool(data.get("act")), "why": data.get("why", ""),
+                      "about": f"{game.turn.step} window", "stack": 0, "seconds": round(reply.seconds, 1)}
+            self.sitting.report["triage"].append(record)
+            self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **record})
+        self.sitting.echo(f"turn {game.turn.number} {game.turn.step}: a chance to act: "
+             + ", ".join(f"{self.sitting.names[s]} {'ACTS' if s in acting else 'passes'}" for s, _ in replies))
+        return acting
+
+    def offer_fix(self, seat: int, exact: list[tuple[str, dict]]) -> bool:
+        """Put the auditor's fixes to the seat they are for, with one question and no tools: accept, and the table makes
+        them as that seat's correction, each an `act` with the finding as its reason; or not, and the seat is woken to
+        contest or to correct by hand. Returns whether they were accepted and made."""
+        listed = "\n".join(f"- {text}\n  The fix, as changes to the table: {json.dumps(finding['fix_mutations'], ensure_ascii=False)}" for text, finding in exact)
+        question = (f"{self.sitting.when()} The rules auditor found a problem with what you did, and has written down exactly how to put the table right:\n"
+                    f"{listed}\nAnswer accept=true and the table makes exactly these changes for you, at once. Answer accept=false only if you "
+                    "are sure the auditor is wrong, or that these changes are not what should happen: you are then woken to contest the finding "
+                    "before a judge, or to correct the table yourself. The auditor does raise false alarms, and a wrong correction damages the "
+                    "game as much as a missed one.")
+        (_, reply), = self.ask_all({seat: f"{question}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"}, _FIX)
+        data = reply.data or {}
+        accepted = bool(data.get("accept"))
+        entry = {"turn": self.sitting.table.game.turn.number, "seat": seat, "respond": not accepted, "why": data.get("why", ""), "about": "the auditor's fix",
+                 "stack": len(self.sitting.table.game.stack), "seconds": round(reply.seconds, 1)}
+        self.sitting.report["triage"].append(entry)
+        self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **entry, "fixes": [finding["fix_mutations"] for _, finding in exact]})
+        self.sitting.echo(f"         {self.sitting.names[seat]} {'accepts' if accepted else 'does not accept'} the auditor's fix: {data.get('why', '')[:120]}")
+        if not accepted:
+            return False
+        self.sitting.table.open_correction(seat, " | ".join(text for text, _ in exact))
+        for _, finding in exact:
+            made = self.sitting.table.act(seat, "act", {"mutations": fixes.for_seat(self.sitting.table, seat, finding["fix_mutations"]),
+                                                "because": f"the auditor's fix, accepted: {finding['summary']}"[:400]})
+            if "error" in made:
+                return False  # tried on a copy a moment ago, so this is not expected; the correction stays open, to be made by hand
+        self.sitting.table.act(seat, "finish_step")
+        self.sitting.seen[seat] = len(self.sitting.table.events)
+        return True
