@@ -1,0 +1,115 @@
+"""What a seat is told at the start of a wake and when a wake carries on: sizes kept down, and facts counted for it."""
+
+from __future__ import annotations
+
+from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+
+from fcsim.audit.suite import _place as _put
+
+
+def _place(table, seat: int, zone: str, spec) -> list:
+    """Put cards straight into a zone, as the audit suite sets its boards up, with the type line the table would have been told."""
+    made = _put(table, seat, zone, spec)
+    for obj in made:
+        obj.type_line = (table.card_lookup(obj.name) or {}).get("type_line", "")
+    return made
+
+
+def cards_section(briefing: str) -> str:
+    return briefing.split("CARDS IN PLAY")[1].split("YOUR NOTES")[0]
+
+
+def test_cards_in_graveyards_and_exile_are_named_and_only_the_live_ones_are_given_in_full(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    _place(table, me, "battlefield", "Rhystic Study")
+    _place(table, me, "graveyard", "Counterspell")
+    bolt, = _place(table, (me + 1) % 3, "graveyard", "Lightning Bolt")
+    _place(table, me, "exile", "Time Warp")
+    told = pod.briefing(me)
+    assert "graveyard (top first): Counterspell" in told and "exile: Time Warp" in told                 # named, where the table is described
+    assert "Rhystic Study {2}{U} — Enchantment" in cards_section(told) and "Whenever an opponent casts a spell" in cards_section(told)
+    assert "Counter target spell." not in told and "Lightning Bolt deals 3 damage" not in told and "extra turn" not in told
+    assert "lookup_card has their text" in told
+    # A card something in play still speaks of is given in full: here a continuing effect on the ledger names it.
+    table.game.ledger.append({"kind": "static", "text": "You may cast Lightning Bolt from a graveyard this turn.", "source": None, "controller": me})
+    assert "Lightning Bolt deals 3 damage to any target." in cards_section(pod.briefing(me)) and "Counter target spell." not in pod.briefing(me)
+    assert bolt.name in pod.reference(me) and "Counterspell" not in pod.reference(me)
+
+
+def test_a_wake_that_carries_on_is_told_the_table_and_only_the_cards_that_are_new(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    _place(table, me, "battlefield", "Rhystic Study")
+    known = pod.shown(me)
+    first, again = pod.briefing(me), pod.briefing(me, known=known)
+    assert "THE TABLE (" in again and "YOUR HAND" in again and "STANDINGS" in again and "WHAT YOUR UNTAPPED MANA CAN PAY FOR" in again
+    assert "CARDS IN PLAY" not in again and "YOUR NOTES" not in again and "WHAT YOU HAVE ALREADY DONE" not in again and "Whenever an opponent casts" not in again
+    assert len(again) < len(first)
+    _place(table, (me + 1) % 3, "battlefield", "Sol Ring")
+    again = pod.briefing(me, known=known)
+    assert again.split("CARDS NEW SINCE YOUR BRIEFING")[1].strip().splitlines() == ["Sol Ring {1} — Artifact", "    {T}: Add {C}{C}."]
+
+
+def test_the_briefing_says_whether_the_land_for_the_turn_is_played_and_what_the_mana_pays_for_together(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    assert "LAND FOR THE TURN: not played yet. You hold " in pod.briefing(me) and "LAND FOR THE TURN" not in pod.briefing((me + 1) % 3)
+    land = next(c["handle"] for c in table.view(me)["seats"][me]["hand"]["cards"])
+    table.act(me, "play_land", {"card": land})
+    assert "LAND FOR THE TURN: you have played 1 this turn, and still hold " in pod.briefing(me)
+    for seat in table.game.seats:   # a hand the sums can be checked on: four Islands in play, and three spells of one, two and three mana
+        for i in list(seat.hand) if seat.index == me else []:
+            seat.hand.remove(i)
+            seat.library.append(i)
+            table.game.objects[i].zone = "library"
+    _place(table, me, "battlefield", {"card": "Island", "count": 3})
+    for name in ("Opt", "Counterspell", "Rhystic Study"):
+        _place(table, me, "hand", name)
+    told = pod.briefing(me)
+    assert "LAND FOR THE TURN: you have played 1 this turn." in told
+    assert "Your untapped mana comes to 4 (of which could be U 3, G 1)." in told
+    together = [line for line in told.splitlines() if line.startswith("- together: ")]
+    assert together == ["- together: Opt + Rhystic Study (4 of the 4)", "- together: Opt + Pir, Imaginative Rascal (4 of the 4)",
+                        "- together: Opt + Counterspell (3 of the 4)"]                     # the fullest first, and never three: that is six or more
+
+
+def test_standings_and_lethal_are_counted_only_from_what_the_table_knows(database, tmp_path):  # noqa: F811
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    victim, other = (me + 1) % 3, (me + 2) % 3
+    _place(table, me, "battlefield", {"card": "Llanowar Elves", "count": 4})
+    table.game.seats[victim].life = 3
+    table.game.seats[other].commander_damage["Talrand, Sky Summoner (Talrand)"] = 12
+    told = pod.briefing(me)
+    standings = told.split("STANDINGS")[1].split("\n\n")[0]
+    assert f"- {table.game.seats[me].name} (you): 40 life; " in standings and "4 creature(s) with 4 power" in standings
+    assert f"- {table.game.seats[victim].name}: 3 life; 7 card(s) in hand; 0 creature(s) with 0 power" in standings
+    assert "12 commander damage from Talrand, Sky Summoner (Talrand) (9 more is lethal)" in standings
+    before = told.split("BEFORE YOU ATTACK")[1].split("\n\n")[0]
+    assert f"- LETHAL on {table.game.seats[victim].name}, by the table's numbers: all 4 of your creatures that can attack have 4 power" in before
+    assert "4 gets through against 3 life" in before and f"LETHAL on {table.game.seats[other].name}" not in before and "Whatever attacks now without vigilance" in before
+    # Two untapped creatures could each stop one attacker: two get through, which is not three. Nothing is claimed.
+    blockers = _place(table, victim, "battlefield", {"card": "Llanowar Elves", "count": 2})
+    assert "LETHAL" not in pod.briefing(me)
+    for obj in blockers:
+        obj.tapped = True
+    assert "LETHAL on" in pod.briefing(me)
+    # With an effect in play that could bend combat, the sum is not certain, and nothing is said.
+    table.game.ledger.append({"kind": "static", "text": "Prevent all combat damage that would be dealt to you.", "source": None, "controller": victim})
+    assert "LETHAL" not in pod.briefing(me)
+    assert "LETHAL" not in pod.briefing(victim) and "BEFORE YOU ATTACK" not in pod.briefing(victim)   # only on one's own turn
+
+
+def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_cards_it_already_gave(database, tmp_path):  # noqa: F811
+    from fcsim.tools import SeatTools
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    _place(table, me, "battlefield", "Rhystic Study")
+    handle = table.open_wake(me, "priority")
+    pod.current.update(tools=SeatTools(table, me, handle, database=database), token="t", wake=handle, seat=me, ended=False, replies=0, shown=pod.shown(me))
+    _, call = pod.tools_for("t")
+    result = call("r1", "pass_priority", {})                       # nobody has anything to do: the table moves on a step and waits for this seat again
+    assert table.game.turn.step == "begin_combat" and "carry_on" in result and result["pen"]["seats"] == [me]
+    assert "THE TABLE (" in result["table"] and "YOUR HAND" in result["table"] and "LAND FOR THE TURN" in result["table"]
+    assert "CARDS IN PLAY" not in result["table"] and "YOUR NOTES" not in result["table"] and "Whenever an opponent casts" not in result["table"]

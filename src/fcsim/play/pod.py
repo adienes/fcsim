@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import itertools
 import json
 import random
 import re
@@ -27,7 +28,7 @@ from ..audit.auditor import card_reference
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer
 from ..rules import RulesReference
-from ..table import Table, mechanics, scripts, triggers
+from ..table import Table, mana, mechanics, scripts, triggers
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
 from ..tools import SeatTools
@@ -342,7 +343,9 @@ class _Pod:
                     why = control.detail.get("action", control.kind)
                     result = {**result, "pen": {"kind": why, "seats": control.seats},
                               "carry_on": f"Nobody else acted and the table is waiting for you again: {_WHY.get(why, why)}{_arithmetic(self.table, me)} "
-                                          "Here is the table as it now stands.", "news": self.news(me), "table": self.briefing(me)}
+                                          "Here is the table as it now stands.", "news": self.news(me),
+                              "table": self.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
+                    self.current["shown"] |= self.shown(me)
                     self.seen[me] = len(self.table.events)
                 else:
                     self.table.close_wake(self.current["wake"])
@@ -385,19 +388,40 @@ class _Pod:
                 "three or four lands, or two with cheap mana beside them, makes the colours of its first plays, and has something to do in "
                 "the first three turns; the free mulligan is there to be used on a hand that does not.")
 
-    def briefing(self, seat: int) -> str:
-        """Everything a seat would otherwise spend two or three round trips fetching."""
+    def reference(self, seat: int, view: dict | None = None) -> list[str]:
+        """The cards whose text a seat's briefing gives under CARDS IN PLAY: the battlefield, the stack, the command zones, and
+        of the cards in graveyards and exile only those that can still do something from there. The rest are named under THE TABLE
+        and their text is a lookup_card away: by turn 32 of one game they were 177 cards and ten thousand tokens of every prompt."""
+        view = view or self.table.view(seat)
+        game, said = self.table.game, " ".join(str(e.get("text", "")) for e in self.table.game.ledger)
+        names = [o.get("name") for o in view["battlefield"]] + [i["source"] for i in view["stack"]] \
+            + [o.get("name") for s in view["seats"] for o in s["command"]]
+        for shown in (o for s in view["seats"] for zone in ("graveyard", "exile") for o in s[zone] if o.get("name")):
+            obj, card = game.objects.get(self.table.handles[seat].resolve("c", shown["handle"]) or -1), self.database.find(shown["name"])
+            if (obj is not None and obj.annotations) or re.search(rf"\b{re.escape(shown['name'])}\b", said) \
+                    or (card is not None and ({k.lower() for k in card.keywords} & _FROM_ELSEWHERE or _FROM_ITS_ZONE.search(card.text))):
+                names.append(shown["name"])
+        return list(dict.fromkeys(n for n in names if n))
+
+    def shown(self, seat: int) -> set[str]:
+        """Every card whose text a briefing of this seat gives now: those in play and its own hand."""
         view = self.table.view(seat)
+        return set(self.reference(seat, view)) | {c["name"] for c in view["seats"][seat]["hand"].get("cards", [])}
+
+    def briefing(self, seat: int, *, known: set[str] | None = None) -> str:
+        """Everything a seat would otherwise spend two or three round trips fetching. With `known`, the cards whose text
+        this session has already been given, it is the short form for a wake that carries on: the table as it stands
+        now, and the text of what is new."""
+        view, again = self.table.view(seat), known is not None
         mine = view["seats"][seat]["hand"].get("cards", [])
-        in_play = [o.get("name") for o in view["battlefield"]] + [i["source"] for i in view["stack"]] \
-            + [o.get("name") for s in view["seats"] for zone in ("command", "graveyard", "exile") for o in s[zone]]
         hand = []
         for card in mine:
-            known = self.database.find(card["name"])
-            face = known.front if known else None
+            found = self.database.find(card["name"]) if not again or card["name"] not in known else None
+            face = found.front if found else None
             stats = f" {face.power}/{face.toughness}" if face and face.power is not None else ""
-            hand.append(f"- [{card['handle']}] {card['name']}" + (f" {known.mana_cost} [{face.type_line}{stats}] "
-                                                                   f"{' '.join(known.text.split())}" if known else ""))
+            hand.append(f"- [{card['handle']}] {card['name']}" + (f" {found.mana_cost} [{face.type_line}{stats}] "
+                                                                   f"{' '.join(found.text.split())}" if found else ""))
+        cards = card_reference([n for n in self.reference(seat, view) if not again or n not in known], self.database, rulings_per_card=0)
         waiting = [f"- [{t['handle']}] {t['text']}" for t in view["waiting_triggers"] if t["seat"] == seat]
         asked = [f"- [{q['handle']}] from {self.names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
                  for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat]
@@ -406,23 +430,28 @@ class _Pod:
         done = [f"- [{e['step']}] " + " ".join(e["public"]) for e in self.table.events
                 if e["seat"] == seat and e["turn"] == self.table.game.turn.number and e["public"]
                 and e["tool"] not in ("pass_priority", "write_notes")][-25:]
-        return "\n".join(["WHAT YOU HAVE ALREADY DONE THIS TURN (do not repeat it: each ability triggers once per event)",
-                          *(done or ["(nothing yet)"]), "",
+        affordable = self.table.affordable(seat)
+        return "\n".join([*([] if again else ["WHAT YOU HAVE ALREADY DONE THIS TURN (do not repeat it: each ability triggers once per event)",
+                                               *(done or ["(nothing yet)"]), ""]),
                           "THE TABLE (the codes in brackets are your handles; NOW is a creature's current power and toughness as "
                           "the auditor last worked it out: trust it unless the board has changed since)",
-                          describe(view, self.database), "", "YOUR HAND", *(hand or ["(empty)"]),
+                          describe(view, self.database), "", "STANDINGS (the table's count: printed values, counters and the auditor's numbers)",
+                          *_standings(self.table, seat), "", "YOUR HAND", *(hand or ["(empty)"]), *_land_for_turn(self.table, seat),
                           "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, extra costs, "
                           "Treasures or X), with a payment you can use as it stands:",
                           *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
                              + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}"
-                             for a in self.table.affordable(seat)] or ["- nothing"]),
-                          *_before_attacking(self.table, seat),
+                             for a in affordable] or ["- nothing"]),
+                          *_paid_together(self.table, seat, [a["name"] for a in affordable]),
+                          *_before_attacking(self.table, seat, self.database),
                           *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK", *waiting] if waiting else []),
                           *(["", "QUESTIONS FOR YOU", *asked] if asked else []),
                           *(["", "THE JUDGE'S RULINGS IN THIS GAME (they bind everyone, the auditor included)",
-                             *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] else []),
-                          "", "CARDS IN PLAY", card_reference([n for n in in_play if n], self.database, rulings_per_card=0) or "(none)",
-                          "", "YOUR NOTES", self.table.notes[seat] or "(none yet)"])
+                             *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] and not again else []),
+                          *(["", "CARDS NEW SINCE YOUR BRIEFING", cards] if again and cards else []),
+                          *([] if again else ["", "CARDS IN PLAY (the battlefield, the stack, the command zones, and what can still be played from a "
+                                              "graveyard or from exile; the other cards there are named under THE TABLE, and lookup_card has their text)",
+                                              cards or "(none)", "", "YOUR NOTES", self.table.notes[seat] or "(none yet)"])])
 
     def news(self, seat: int) -> str:
         events = self.table.act(seat, "get_log", {"since": self.seen[seat]})["events"]
@@ -667,7 +696,7 @@ class _Pod:
     def wake(self, server: McpServer, seat: int, kind: str, extra: str = "") -> None:
         token, handle = secrets.token_hex(16), self.table.open_wake(seat, kind)
         self.current.update(tools=SeatTools(self.table, seat, handle, database=self.database, rules=self.rules), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0)
+                       seat=seat, ended=False, replies=0, shown=self.shown(seat))
         game = self.table.game
         self.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
@@ -1210,34 +1239,135 @@ def _play(*args, **kwargs) -> dict:
     return _Pod(*args, **kwargs).run()
 
 
-def _before_attacking(table: Table, seat: int) -> list[str]:
-    """On a seat's own turn, before it declares attackers: what the others could swing back with, and what it would have
-    left to block. The table can count this much from printed values, counters and the auditor's numbers, and a pilot
-    left to count it did not: one attacked with everything two turns running and went from 40 life to out in two rounds."""
+# Keywords that let a card be cast or used from a graveyard or from exile, and what a card's own text says when it can be.
+_FROM_ELSEWHERE = frozenset("flashback escape unearth disturb embalm eternalize jump-start retrace encore aftermath foretell plot suspend dredge "
+                            "scavenge harmonize warp".split())
+_FROM_ITS_ZONE = re.compile(r"\bthis card\b[^.]*\b(?:graveyard|exile)\b|\bcast (?:this card|this spell|it) from (?:your|a) graveyard", re.I)
+# A continuous effect that can change who attacks, who blocks or what combat damage does: with one in play the table's sums are not certain.
+_BENDS_COMBAT = re.compile(r"can't attack|can't block|can block|can't be blocked|unless|prevent|protection|redirect|instead|can't lose|life total", re.I)
+
+
+def _creatures(game, index: int) -> list:
+    return [game.objects[i] for i in game.battlefield
+            if game.objects[i].controller == index and "creature" in game.objects[i].type_line.lower() and not game.objects[i].phased_out]
+
+
+def _standings(table: Table, seat: int) -> list[str]:
+    """A line for each player still in: life, hand, creatures and their power, and commander damage taken, with what is
+    left of the 21 once a commander is past halfway."""
+    game, lookup, lines = table.game, table.card_lookup, []
+    for other in game.seats:
+        if other.status != "alive":
+            continue
+        known = [mechanics.stats(game, obj, lookup) for obj in _creatures(game, other.index)]
+        power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
+        unsure = sum(1 for k in known if k is None)
+        taken = [f"{n} commander damage from {source}" + (f" ({21 - n} more is lethal)" if n >= 11 else "") for source, n in other.commander_damage.items()]
+        lines.append(f"- {other.name}{' (you)' if other.index == seat else ''}: {other.life} life; {len(other.hand)} card(s) in hand; {len(known)} creature(s) "
+                     f"with {power} power" + (f", {flying} of it flying" if flying else "")
+                     + (f", and {unsure} whose power the table does not know" if unsure else "") + "".join(f"; {t}" for t in taken))
+    return lines
+
+
+def _land_for_turn(table: Table, seat: int) -> list[str]:
+    """On a seat's own turn: whether it has played a land, and the lands it holds. Pilots ended turns holding one."""
+    game, lookup = table.game, table.card_lookup or (lambda _: None)
+    if game.turn.active != seat:
+        return []
+    held = [f"{game.objects[i].name} [{table.handles[seat].of('c', i)}]" for i in game.seats[seat].hand
+            if "Land" in (lookup(game.objects[i].name) or {}).get("types", [])]
+    played = game.turn.land_plays
+    return [f"LAND FOR THE TURN: you have played {played} this turn" + (", and still hold " + ", ".join(held) if held else "") + "." if played else
+            "LAND FOR THE TURN: not played yet. You hold " + (", ".join(held) if held else "no land") + "."]
+
+
+def _mana_ready(table: Table, seat: int) -> list[dict]:
+    """The seat's untapped mana sources and floating mana, as the table's own `mana.affordable` counts them."""
+    game, lookup, ready = table.game, table.card_lookup, []
+    for obj in (game.objects[i] for i in game.battlefield):
+        told = (lookup(obj.name) if lookup and obj.token is None else None) or {}
+        sick = "Creature" in told.get("types", []) and obj.entered_turn == game.turn.number and "Haste" not in told.get("keywords", [])
+        made = mana.source(game, obj, lookup) if obj.controller == seat and not obj.tapped and obj.token is None and not sick else None
+        if made:
+            ready.append({**made, "id": obj.id})
+    return ready + [{"colors": {m[0]}, "amount": 1, "id": None} for m in game.seats[seat].pool]
+
+
+def _paid_together(table: Table, seat: int, names: list[str]) -> list[str]:
+    """What the seat's mana comes to, and which of the cards it could pay for it could pay for together: the largest sets,
+    so that a turn's mana is planned whole and not one spell at a time."""
+    game, lookup = table.game, table.card_lookup
+    if not lookup:
+        return []
+    ready, me = _mana_ready(table, seat), game.seats[seat]
+    total = sum(s["amount"] for s in ready)
+    by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["amount"] for s in ready if c in s["colors"]))]
+    lines = [f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + "."]
+    tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
+    costs = {name: (cost[0] + tax.get(name, 0), cost[1]) for name in names[:8] if (cost := mana.parse_cost((lookup(name) or {}).get("mana_cost") or ""))}
+    found: list[tuple[str, ...]] = []
+    for size in range(min(len(costs), 4), 1, -1):
+        for chosen in itertools.combinations(costs, size):
+            if len(found) < 4 and not any(set(chosen) <= set(f) for f in found) and mana.plan(
+                    (sum(costs[n][0] for n in chosen), [pip for n in chosen for pip in costs[n][1]]), ready) is not None:
+                found.append(chosen)
+    spent = {chosen: sum(costs[n][0] + len(costs[n][1]) for n in chosen) for chosen in found}
+    return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(found, key=spent.get, reverse=True)]
+
+
+def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
+    """The opponents this seat's attack kills whatever they block with, by the table's numbers. Said only where the sum is
+    certain: every creature that can attack is counted at its power, every untapped creature of the defender's is taken to
+    block and stop the largest attacker it could, and nothing is said at all while an effect in play could bend combat."""
+    game, lookup = table.game, table.card_lookup
+    if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold")):
+        return []
+    mine = [(obj, k) for obj in _creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
+            and mechanics.attack_problem(game, obj, lookup) is None and "infect" not in str((lookup(obj.name) if lookup else None) or obj.token or "").lower()]
+    lines = []
+    for other in game.seats:
+        if other.index == seat or other.status != "alive" or not mine:
+            continue
+        blockers = [(obj, mechanics.stats(game, obj, lookup)) for obj in game.objects.values()
+                    if obj.zone == "battlefield" and obj.controller == other.index and not obj.tapped and not obj.phased_out
+                    and ("creature" in obj.type_line.lower() or obj.annotations or obj.face_down)]
+        if any(database is not None and obj.token is None and (card := database.find(obj.name)) is not None
+               and re.search(r"can block (?:an additional|any number)", card.text) for obj, _ in blockers):
+            continue
+        anything = sum(1 for _, k in blockers if k is None or k["keywords"] & {"flying", "reach"})  # could block a flier too, for all the table knows
+        ground, air = sorted((k["power"] for _, k in mine if "flying" not in k["keywords"]), reverse=True), [k["power"] for _, k in mine if "flying" in k["keywords"]]
+        stopped = sum(ground[:len(blockers) - anything]) + sum(sorted(ground[len(blockers) - anything:] + air, reverse=True)[:anything])
+        through = sum(k["power"] for _, k in mine) - stopped
+        if through >= other.life:
+            lines.append(f"- LETHAL on {other.name}, by the table's numbers: all {len(mine)} of your creatures that can attack have "
+                         f"{sum(k['power'] for _, k in mine)} power, and {other.name}'s {len(blockers)} untapped creature(s) stop {stopped} of it at "
+                         f"most: {through} gets through against {other.life} life. Not counted: instants, flash blockers, what a card says of this combat.")
+            continue
+        for obj, k in mine:
+            taken = other.commander_damage.get(f"{obj.name} ({game.seats[obj.owner].name})", 0)
+            free = not blockers if "flying" not in k["keywords"] else not anything
+            if obj.is_commander and free and taken + k["power"] >= 21:
+                lines.append(f"- LETHAL on {other.name} by commander damage, by the table's numbers: {obj.name} has dealt {taken} and has "
+                             f"{k['power']} power, and nothing untapped of {other.name}'s can block it.")
+    return lines
+
+
+def _before_attacking(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
+    """On a seat's own turn, before it declares attackers: what it would have left to block, since STANDINGS says what the
+    others could swing back with, and whom its attack kills. The table can count this much from printed values, counters
+    and the auditor's numbers, and a pilot left to count it did not: one attacked with everything two turns running and
+    went from 40 life to out in two rounds."""
     game, lookup = table.game, table.card_lookup
     if game.turn.active != seat or game.turn.step not in ("main1", "begin_combat", "declare_attackers") or game.turn.attackers:
         return []
-
-    def creatures(index: int) -> list:
-        return [game.objects[i] for i in game.battlefield
-                if game.objects[i].controller == index and "creature" in game.objects[i].type_line.lower() and not game.objects[i].phased_out]
-    lines = ["", "BEFORE YOU ATTACK (the table's count, from printed values, counters and the auditor's numbers; what cards do to combat is "
-                 "not counted). Each opponent untaps before it can attack you:"]
-    for other in game.seats:
-        if other.index == seat or other.status != "alive":
-            continue
-        known = [mechanics.stats(game, obj, lookup) for obj in creatures(other.index)]
-        power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
-        unsure = sum(1 for k in known if k is None)
-        lines.append(f"- {other.name}: {other.life} life; {len(known)} creature(s) with {power} power" + (f", {flying} of it flying" if flying else "")
-                     + (f", and {unsure} whose power the table does not know" if unsure else ""))
-    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in creatures(seat)]
+    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in _creatures(game, seat)]
     stays = [obj.name for obj, k in mine if k and "vigilance" in k["keywords"]]
     air = [obj.name for obj, k in mine if k and k["keywords"] & {"flying", "reach"}]
-    lines.append(f"- You: {game.seats[seat].life} life; {len(mine)} creature(s). Whatever attacks now without vigilance stays tapped through "
-                 "every other player's turn and cannot block" + (f"; vigilance: {', '.join(stays)}" if stays else "")
-                 + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + ".")
-    return lines
+    return ["", "BEFORE YOU ATTACK (the table's count; what cards do to combat is not counted). Each opponent untaps before it can attack you, "
+                "with what STANDINGS gives it.", *_lethal(table, seat, database),
+            f"- You: {game.seats[seat].life} life; {len(mine)} creature(s). Whatever attacks now without vigilance stays tapped through "
+            "every other player's turn and cannot block" + (f"; vigilance: {', '.join(stays)}" if stays else "")
+            + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + "."]
 
 
 def _must_lose(table: Table) -> list[tuple[int, str]]:

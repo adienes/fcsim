@@ -1398,7 +1398,8 @@ def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(
     own = [p for p in seats[0].prompts if "BEFORE YOU ATTACK" in p]
     assert own, "Talrand attacks on its own turns, and is told the crack-back first"
     told = own[-1].split("BEFORE YOU ATTACK")[1].split("\n\n")[0]
-    assert "- Pir: " in told and "- Thrasios: " in told and "creature(s) with" in told and "Whatever attacks now without vigilance" in told
+    others = own[-1].split("STANDINGS")[1].split("\n\n")[0]       # what the others could swing back with is in the standings, said once
+    assert "- Pir: " in others and "- Thrasios: " in others and "creature(s) with" in others and "Whatever attacks now without vigilance" in told
     assert not any("BEFORE YOU ATTACK" in p for p in seats[2].prompts if "is on top of the stack" in p)       # never in answer to someone else's spell
 
 
