@@ -114,7 +114,10 @@ def spend(game: Game, seat: int, wanted: list[str]) -> None:
 
 
 def source(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> dict | None:
-    """What tapping this permanent for mana gives: {"colors", "amount"}, or None if it makes none the table knows of."""
+    """What tapping this permanent for mana gives at the most: {"colors", "amount"}, or None if it makes none the
+    table knows of. Where the card data says some of that mana may be spent only on some things, "restriction" is
+    what it says, as data (`mana_restriction` in what the lookup tells of the card): {"text", "free", "free_colors",
+    "spells"}. `spendable` is what the source gives toward a particular spell."""
     if obj.token is not None:
         text = str(obj.token.get("text", "")).lower()
         if "any color" in text or obj.name == "Treasure":
@@ -124,7 +127,29 @@ def source(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) ->
     if not told.get("produces"):
         return None
     return {"colors": set(told["produces"]), "amount": int(told.get("mana_amount") or 1),
-            **({"restricted": True} if told.get("mana_restricted") else {})}  # "spend this mana only to cast ...": see `ready`
+            **({"restriction": told["mana_restriction"]} if told.get("mana_restriction") else {})}
+
+
+def fits(restriction: dict, told: dict | None) -> bool:
+    """Whether mana with this restriction is known to pay for this card. The table reads no sentence: the card data
+    gives the kinds of spell the mana is certain to cast (`spells`: alternatives, each the words a type line must
+    have), and the card fits if its type line has every word of one of them. A restriction about anything else (a
+    chosen type, a mana value, where the spell is cast from) names no kind, and is never known to fit."""
+    line = set(re.findall(r"[a-z'-]+", str((told or {}).get("type_line") or "").lower()))
+    return any(kind and all(str(word).lower() in line for word in kind) for kind in restriction.get("spells") or [])
+
+
+def spendable(made: dict, paying: list[dict | None] | tuple = ()) -> dict | None:
+    """What a source (from `source`) gives toward paying for these cards together: all of it when nothing restricts
+    its mana, or the restriction is known to fit every one of them; otherwise only what it gives that pays for
+    anything, and None if that is nothing (Myr Reservoir beside a spell that is no Myr)."""
+    restriction = made.get("restriction")
+    if restriction is None:
+        return {"colors": set(made["colors"]), "amount": made["amount"]}
+    if paying and all(fits(restriction, told) for told in paying):
+        return {"colors": set(made["colors"]), "amount": made["amount"], "restricted": True}  # `plan` spends it first
+    free = int(restriction.get("free") or 0)
+    return {"colors": set(restriction.get("free_colors") or []), "amount": free} if free else None
 
 
 def pays(cost: tuple[int, list[set[str]]], sources: list[dict]) -> bool:
@@ -144,11 +169,12 @@ def pays(cost: tuple[int, list[set[str]]], sources: list[dict]) -> bool:
 
 def plan(cost: tuple[int, list[set[str]]], sources: list[dict]) -> list[dict] | None:
     """Which of `sources` to tap for the cost, or None if they cannot pay it. The least flexible
-    sources go first, so that a land that makes any color is kept for later."""
+    sources go first, so that a land that makes any color is kept for later; and before them mana that
+    can be spent on little else ("restricted": see `spendable`), so that mana for anything is kept too."""
     generic, colored = cost
     if sum(s["amount"] for s in sources) < generic + len(colored):
         return None  # every symbol takes at least one mana, however it is paid
-    order = sorted(sources, key=lambda s: (len(s["colors"]), s["amount"]))
+    order = sorted(sources, key=lambda s: (not s.get("restricted"), len(s["colors"]), s["amount"]))
 
     def place(index: int, free: list[dict], used: list[dict], spare: int) -> list[dict] | None:
         if index == len(colored):
@@ -192,15 +218,10 @@ def payment_problem(game: Game, seat: int, told: dict | None, tapped: list[int],
     return (f"{told['mana_cost']}" + (f" plus {{{tax}}} commander tax" if tax else "") + f" cannot be paid with what you tapped ({made or 'nothing'}).")
 
 
-def ready(game: Game, seat: int, lookup, *, restricted: bool = False) -> list[dict]:
-    """The mana a seat could spend right now, as sources for `plan`: each untapped permanent of its own that taps for
-    mana ({"colors", "amount", "id"}), and each mana floating in its pool ({"colors", "amount": 1, "id": None,
-    "floating": color}). A creature that came under its control this turn without haste is not ready, and a token is
-    left out: a Treasure is sacrificed, not tapped, and that is its player's to decide.
-
-    A source whose mana may be spent only on some things (Myr Reservoir, Smokebraider) is left out unless
-    `restricted` is given: what it could pay for depends on the spell, which the table does not judge. The table
-    knows a source is one only if it is told (`mana_restricted` in what the lookup says of the card)."""
+def untapped(game: Game, seat: int, lookup) -> list[dict]:
+    """Each untapped permanent of a seat's own that it could tap for mana now, as `source` gives it with its "id". A
+    creature that came under its control this turn without haste is not one, and a token is left out: a Treasure is
+    sacrificed, not tapped, and that is its player's to decide."""
     found = []
     for obj in (game.objects[i] for i in game.battlefield):
         if obj.controller != seat or obj.tapped or obj.token is not None:
@@ -208,9 +229,25 @@ def ready(game: Game, seat: int, lookup, *, restricted: bool = False) -> list[di
         made = source(game, obj, lookup)
         told = (lookup(obj.name) if lookup else None) or {}
         sick = "Creature" in told.get("types", []) and obj.entered_turn == game.turn.number and "Haste" not in told.get("keywords", [])
-        if made and not sick and (restricted or not made.get("restricted")):
+        if made and not sick:
             found.append({**made, "id": obj.id})
-    return found + [{"colors": {m[0]}, "amount": 1, "id": None, "floating": m[0]} for m in game.seats[seat].pool]
+    return found
+
+
+def _floating(game: Game, seat: int) -> list[dict]:
+    return [{"colors": {m[0]}, "amount": 1, "id": None, "floating": m[0]} for m in game.seats[seat].pool]
+
+
+def ready(game: Game, seat: int, lookup, *, paying: list[dict | None] | tuple = ()) -> list[dict]:
+    """The mana a seat could spend right now, as sources for `plan`: each untapped permanent that taps for mana
+    ({"colors", "amount", "id"}; see `untapped`), and each mana floating in its pool ({"colors", "amount": 1, "id":
+    None, "floating": color}).
+
+    Mana that may be spent only on some things (Myr Reservoir, Smokebraider) is counted only toward cards it is known
+    to pay for: `paying` is what the table was told of each card the mana is to pay for together, and without it
+    only mana that pays for anything is counted (`spendable`). So nothing is called affordable on mana that cannot
+    be spent on it; what a player then taps is a payment, and a payment is not refused on a restriction."""
+    return [{**given, "id": made["id"]} for made in untapped(game, seat, lookup) if (given := spendable(made, paying))] + _floating(game, seat)
 
 
 def _cost_of(told: dict | None, tax: int) -> tuple[int, list[set[str]]] | None:
@@ -221,10 +258,10 @@ def _cost_of(told: dict | None, tax: int) -> tuple[int, list[set[str]]] | None:
 def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup) -> list[tuple[str, list[int], str]]:
     """Of `cards` (name, what the table was told, commander tax), those the seat's ready mana could pay for right
     now, before any cost changes, each with the permanents to tap for it and the floating mana to spend."""
-    sources, found = ready(game, seat, lookup), []
+    found = []
     for name, told, tax in cards:
         cost = _cost_of(told, tax)
-        tapped = plan(cost, sources) if cost is not None else None
+        tapped = plan(cost, ready(game, seat, lookup, paying=[told])) if cost is not None else None
         if tapped is not None:
             found.append((name, [s["id"] for s in tapped if s["id"] is not None], "".join(s["floating"] for s in tapped if s.get("floating"))))
     return found
@@ -237,16 +274,39 @@ def payable_together(game: Game, seat: int, cards: list[tuple[str, dict | None, 
 
     Exact for what the payment solver knows (`plan`, on the costs added together), which is costs as printed. The
     search is every subset of the cards that can be paid for alone, largest first, so it is bounded by `among`: only
-    the first that many such cards are considered, 2**among plans at the very worst. With ten cards that is a few milliseconds, since a set too large for the mana is
-    dismissed by counting and `plan` tries one source of each kind; it can return as many as 252 sets, of which a caller shows a few."""
-    sources = ready(game, seat, lookup)
-    costs = [(name, cost) for name, told, tax in cards if (cost := _cost_of(told, tax)) is not None and plan(cost, sources) is not None][:among]
+    the first that many such cards are considered, 2**among plans at the very worst. With ten cards that is a few
+    milliseconds, since a set too large for the mana is dismissed by counting and `plan` tries one source of each
+    kind; it can return as many as 252 sets, of which a caller shows a few.
+
+    With mana that may be spent only on some things among the sources, the costs cannot be added together: such mana
+    pays only for the cards it is known to fit. A set is then paid for one card at a time, the cards restricted mana
+    fits first, each from what the ones before it left. That never counts mana toward a card it cannot be spent on;
+    it can miss a set that only a cleverer division of the mana would pay for."""
+    sources, floating = untapped(game, seat, lookup), _floating(game, seat)
+    limited = [made["restriction"] for made in sources if "restriction" in made]
+
+    def one(cost, told, left: list[dict]) -> list[dict] | None:
+        """The sources among `left` that pay for one card, or None."""
+        given = [(made, mana) for made in left if (mana := spendable(made, [told]))]
+        used = plan(cost, [mana for _, mana in given])
+        return None if used is None else [made for made, mana in given if any(mana is spent for spent in used)]
+
+    def pays(chosen: tuple[int, ...]) -> bool:
+        if not limited:
+            return plan((sum(costs[i][1][0] for i in chosen), [pip for i in chosen for pip in costs[i][1][1]]), anything) is not None
+        left = [*sources, *floating]
+        for i in sorted(chosen, key=lambda i: not any(fits(restriction, costs[i][2]) for restriction in limited)):
+            used = one(costs[i][1], costs[i][2], left)
+            if used is None:
+                return False
+            left = [made for made in left if not any(made is spent for spent in used)]
+        return True
+
+    anything = [*sources, *floating]
+    costs = [(name, cost, told) for name, told, tax in cards if (cost := _cost_of(told, tax)) is not None and one(cost, told, anything) is not None][:among]
     found: list[frozenset[int]] = []
     for size in range(len(costs), 0, -1):
         for chosen in itertools.combinations(range(len(costs)), size):
-            if any(set(chosen) <= larger for larger in found):
-                continue
-            together = (sum(costs[i][1][0] for i in chosen), [pip for i in chosen for pip in costs[i][1][1]])
-            if plan(together, sources) is not None:
+            if not any(set(chosen) <= larger for larger in found) and pays(chosen):
                 found.append(frozenset(chosen))
     return [[costs[i][0] for i in sorted(chosen)] for chosen in found]

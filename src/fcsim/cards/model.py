@@ -18,6 +18,9 @@ _VARIES = re.compile(r"for each|equal to|that much|\bX\b", re.IGNORECASE)
 _PAID_IN_MANA_OR_LIFE = re.compile(r"(?:\{[^}]+\})+|Pay \d+ life", re.IGNORECASE)
 # What an ability says of where its mana may go: 191 cards say the first and some 50 the second (Jegantha, the Powerstones).
 _RESTRICTS = re.compile(r"(?:Spend this mana only|This mana can't be spent)[^.]*\.")
+# The kinds of spell a "Spend this mana only to cast ..." sentence names, and whether something no type line shows narrows them.
+_CASTS_ONLY = re.compile(r"\b(?:to cast|or cast|or) (?:an? )?(?P<what>[A-Za-z][\w, /'-]*?) spells?\b(?P<narrowed> (?:of|with|from|you)\b)?")
+_TYPE_WORDS = frozenset(word.lower() for word in _CARD_TYPES) | {"legendary", "snow", "basic"}
 
 
 @dataclass(frozen=True)
@@ -90,10 +93,14 @@ class Card:
         and never the text of what the card does. `produces` and `mana_amount` are what tapping it
         for mana gives (`tap_source`): nothing for a card that makes mana some other way."""
         source = self.tap_source or {"colors": [], "amount": 1}
+        # Mana that may be spent only on some things, as data: what the card says, how much of the mana pays for anything
+        # and in which colors, and the kinds of spell the rest is certain to pay for (alternatives of type-line words).
+        limited = {"text": source["restriction"], "free": source["unrestricted"], "free_colors": source["unrestricted_colors"],
+                   "spells": source["restricted_to"]} if source.get("restriction") else None
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
-                "mana_restriction": source.get("restriction")}
+                "mana_restriction": limited}
 
     @property
     def mana_abilities(self) -> list[dict]:
@@ -115,25 +122,31 @@ class Card:
         spent only on some things is counted in `amount` like any other: both read a little generously, so
         that a payment the rules allow is not refused.
 
-        Whoever must not overcount reads the other two. `unrestricted` is the most the card gives that can
-        pay for anything: 0 for Myr Reservoir and Jegantha, 1 for Hermitic Herbalist, whose second ability
-        adds two for Lessons alone. `restriction` is what the card says of the rest ("Spend this mana only to
-        cast Myr spells or activate abilities of Myr."), or None when `amount` is all unrestricted.
+        Whoever must not overcount reads the rest. `unrestricted` is the most the card gives that can
+        pay for anything, in `unrestricted_colors`: 0 for Myr Reservoir and Jegantha, 1 for Hermitic Herbalist,
+        whose second ability adds two for Lessons alone, and one colorless for Unclaimed Territory, whose
+        colors are for one creature type. `restriction` is what the card says of the rest ("Spend this mana
+        only to cast Myr spells or activate abilities of Myr."), or None when all of `amount` and `colors` is
+        unrestricted; `restricted_to` is the kinds of spell that sentence is certain to let it cast
+        (`restricted_to`).
 
         A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
         (Urborg, Yavimaya: "each land is a Swamp"), and is one mana of those colors."""
         abilities = self.mana_abilities
         steady = [a for a in abilities if a["steady"] and a["net"] >= 1]
         if not steady:
-            return {"colors": sorted(self.produced_mana), "amount": 1, "unrestricted": 1, "restriction": None} \
-                if self.is_land and self.produced_mana and not abilities else None
+            return {"colors": sorted(self.produced_mana), "amount": 1, "unrestricted": 1, "unrestricted_colors": sorted(self.produced_mana),
+                    "restriction": None, "restricted_to": []} if self.is_land and self.produced_mana and not abilities else None
 
         def gives(ability: dict) -> int:
             return min(ability["net"], 1) if ability["conditional"] else ability["net"]
         amount, free = max(map(gives, steady)), max((gives(a) for a in steady if not a["restricted"]), default=0)
+        colors, anything = sorted({color for a in steady for color in a["colors"]}), sorted({color for a in steady if not a["restricted"] for color in a["colors"]})
         said = list(dict.fromkeys(a["restriction"] for a in steady if a["restricted"]))
-        return {"colors": sorted({color for a in steady for color in a["colors"]}), "amount": amount, "unrestricted": free,
-                "restriction": " ".join(said) if free < amount else None}
+        limited = bool(said) and (free < amount or anything != colors)
+        return {"colors": colors, "amount": amount, "unrestricted": free, "unrestricted_colors": anything,
+                "restriction": " ".join(said) if limited else None,
+                "restricted_to": restricted_to(said[0]) if limited and len(said) == 1 else []}  # two sentences are two abilities: nothing is certain of both
 
     @property
     def text(self) -> str:
@@ -172,6 +185,24 @@ class Card:
 
 def symbols(mana_cost: str) -> list[str]:
     return _SYMBOL.findall(mana_cost)
+
+
+def restricted_to(sentence: str) -> list[list[str]]:
+    """The kinds of spell a restriction lets its mana cast, where it says so by type alone: alternatives, each the words
+    a spell's type line must have. "Spend this mana only to cast Dwarf, Equipment, and Saga spells." is [["Dwarf"],
+    ["Equipment"], ["Saga"]]; "... an Elf creature spell." is [["Elf", "creature"]]. A kind narrowed by anything a type
+    line does not show is left out (a chosen type, a mana value, where the spell is cast from, "noncreature", "kicked"),
+    so the list is what is certain, and is empty when nothing is. A sentence that forbids ("This mana can't be spent
+    ...") names what the mana may not do, and gives none."""
+    if not sentence.startswith("Spend this mana only"):
+        return []
+    found = []
+    for named in _CASTS_ONLY.finditer(sentence):
+        for kind in re.split(r",? and/or |,? and |,? or |, ", named["what"]) if not named["narrowed"] else ():
+            words = kind.split()
+            if words and all(word[0].isupper() or word.lower() in _TYPE_WORDS for word in words) and words not in found:
+                found.append(words)
+    return found
 
 
 def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[str, ...] = ()) -> list[dict]:

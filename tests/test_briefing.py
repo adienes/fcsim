@@ -113,3 +113,30 @@ def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_car
     assert table.game.turn.step == "begin_combat" and "carry_on" in result and result["pen"]["seats"] == [me]
     assert "THE TABLE (" in result["table"] and "YOUR HAND" in result["table"] and "LAND FOR THE TURN" in result["table"]
     assert "CARDS IN PLAY" not in result["table"] and "YOUR NOTES" not in result["table"] and "Whenever an opponent casts" not in result["table"]
+
+
+def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is_unsure_of_are_said_to_be(database, tmp_path):  # noqa: F811
+    from fcsim.play import briefing as brief
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    _place(table, me, "battlefield", "Sol Ring")
+    _place(table, me, "hand", "Opt")
+    assert "Your untapped mana comes to 2 (of which could be C 2)." in pod.sitting.briefing(me) and "not all of it counted" not in pod.sitting.briefing(me)
+    told, only = table.card_lookup, {"text": "Spend this mana only to cast artifact spells.", "free": 0, "free_colors": [], "spells": [["artifact"]]}
+    table.card_lookup = lambda name: {**told(name), "mana_restriction": only} if name == "Sol Ring" else told(name)
+    said = pod.sitting.briefing(me)
+    assert "Your untapped mana comes to 0." in said and "gives 2 where its mana may be spent, and 0 of that pays for anything. Spend this mana only to cast artifact spells." in said
+    assert "- nothing" in said.split("WHAT YOUR UNTAPPED MANA CAN PAY FOR")[1].split("Your untapped mana")[0]      # Opt is no artifact
+
+    class Sums:
+        """A table that has worked a damage step out."""
+        def __init__(self, **more):
+            self.more = more
+
+        def proposed_damage(self, seat):
+            return {"lines": ["Llanowar Elves deals 1 to Pir"], "first_strike_step": False, "basis": ["printed values and counters"], "changed": [],
+                    "unsure": [], "needs_your_choice": [], **self.more}
+    assert "Call combat_damage with as_proposed true to deal exactly this" in brief._arithmetic(Sums(), me)
+    unsure = brief._arithmetic(Sums(unsure=['Fog Bank says "Prevent all combat damage that would be dealt to and dealt by this creature."']), me)
+    assert "The table is NOT sure of these sums: Fog Bank says" in unsure and "give the `assignments` yourself" in unsure and "to deal exactly this" not in unsure
+    assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in brief._arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)

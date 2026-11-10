@@ -789,12 +789,21 @@ class Table:
         return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
 
     def mana_ready(self, seat: int) -> list[dict]:
-        """The mana `seat` could spend now, as `affordable` counts it: each untapped source as {"colors", "amount",
-        "card": its handle}, and each floating mana as {"colors", "amount": 1, "card": None, "floating": color}.
-        See `mana.ready` for what is left out (summoning-sick creatures, tokens, mana with a restriction)."""
-        return [{**{k: v for k, v in s.items() if k != "id"}, "colors": sorted(s["colors"], key=(mana.COLORS + "C").index),
-                 "card": self.handles[seat].of("c", s["id"]) if s["id"] is not None else None}
-                for s in mana.ready(self.game, seat, self.card_lookup)]
+        """The mana `seat` could spend now, source by source: each untapped permanent that taps for mana as {"colors",
+        "amount", "card": its handle}, and each floating mana as {"colors", "amount": 1, "card": None, "floating":
+        color}. `amount` and `colors` are what pays for anything, which is what `affordable` counts when it is not
+        told what is paid for. A source whose mana may be spent only on some things also has "restricted": {"amount",
+        "colors", "text"}, the most it gives where its restriction fits and what the card says that restriction is;
+        its `amount` is then 0 if none of its mana pays for anything."""
+        def colors(found) -> list[str]:
+            return sorted(found, key=(mana.COLORS + "C").index)
+        ready = []
+        for made in mana.untapped(self.game, seat, self.card_lookup):
+            free = mana.spendable(made) or {"colors": set(), "amount": 0}
+            ready.append({"colors": colors(free["colors"]), "amount": free["amount"], "card": self.handles[seat].of("c", made["id"]),
+                          **({"restricted": {"amount": made["amount"], "colors": colors(made["colors"]), "text": made["restriction"].get("text", "")}}
+                             if "restriction" in made else {})})
+        return ready + [{"colors": [m[0]], "amount": 1, "card": None, "floating": m[0]} for m in self.game.seats[seat].pool]
 
     def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
         """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by

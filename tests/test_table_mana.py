@@ -23,7 +23,8 @@ def table_with(lands: int, told: dict) -> tuple[Table, list[str]]:
     for name, cost in zip(spells, COSTS, strict=False):
         facts.setdefault(name, {"types": ["Sorcery"], "mana_cost": cost})
     islands = [i for i in table.game.seats[0].library if table.game.objects[i].name == "Island"][:lands]
-    table.patch([{"op": "move", "obj": i, "to": "battlefield"} for i in islands], "set up")
+    if islands:
+        table.patch([{"op": "move", "obj": i, "to": "battlefield"} for i in islands], "set up")
     return table, spells
 
 
@@ -46,15 +47,41 @@ def test_the_ready_mana_and_the_sets_of_cards_it_pays_for_together():
     assert [s.get("floating") for s in table.mana_ready(0)][-2:] == ["R", "R"]
 
 
-def test_mana_with_a_restriction_does_not_count_toward_what_is_affordable_but_is_not_refused_as_payment():
-    table, spells = table_with(1, {"Reservoir": {"types": ["Artifact"], "produces": ["C"], "mana_amount": 2, "mana_restricted": True}})
+MYR_ONLY = {"text": "Spend this mana only to cast Myr spells or activate abilities of Myr.", "free": 0, "free_colors": [], "spells": [["Myr"]]}
+LESSONS = {"text": "Spend this mana only to cast Lesson spells.", "free": 1, "free_colors": ["U"], "spells": [["Lesson"]]}
+
+
+def with_a_rock(restriction: dict, lands: int = 1) -> tuple[Table, list[str], object]:
+    table, spells = table_with(lands, {"Reservoir": {"types": ["Artifact"], "produces": ["C", "U"], "mana_amount": 2, "mana_restriction": restriction}})
     table.patch([{"op": "create_token", "controller": 0, "token": {"name": "Reservoir", "types": "Artifact"}}], "set up")
     rock = next(o for o in table.game.objects.values() if o.name == "Reservoir")
     rock.token = None                                                                    # a card, as far as the table can tell
-    two = next(n for n in spells if table.card_lookup(n)["mana_cost"] == "{2}")
-    assert two not in {a["name"] for a in table.affordable(0)} and len(table.mana_ready(0)) == 1
-    assert len(mana.ready(table.game, 0, table.card_lookup, restricted=True)) == 2
-    assert mana.payment_problem(table.game, 0, table.card_lookup(two), [rock.id], lookup=table.card_lookup) is None
+    return table, spells, rock
+
+
+def test_mana_with_a_restriction_counts_only_toward_what_it_is_known_to_pay_for_and_is_not_refused_as_payment():
+    table, spells, rock = with_a_rock(MYR_ONLY)
+    one, other, two = (next(n for n in spells if table.card_lookup(n)["mana_cost"] == cost) for cost in ("{U}", "{1}{U}", "{2}"))
+    told = table.mana_ready(0)
+    assert {a["name"] for a in table.affordable(0)} == {one}                                           # an Island and mana for Myr alone: only {U} is paid
+    assert [(s["amount"], s.get("restricted", {}).get("amount")) for s in told] == [(1, None), (0, 2)] and told[1]["restricted"]["text"] == MYR_ONLY["text"]
+    assert len(mana.ready(table.game, 0, table.card_lookup)) == 1 and mana.payment_problem(table.game, 0, table.card_lookup(two), [rock.id], lookup=table.card_lookup) is None
+    # The card data says which kinds of spell the mana is certain to cast, and the table matches them against a type line: no sentence is read.
+    table.card_lookup(two)["type_line"], table.card_lookup(other)["type_line"] = "Artifact Creature — Myr", "Sorcery"
+    assert mana.fits(MYR_ONLY, table.card_lookup(two)) and not mana.fits(MYR_ONLY, table.card_lookup(other)) and not mana.fits({**MYR_ONLY, "spells": []}, table.card_lookup(two))
+    paid = next(a for a in table.affordable(0) if a["name"] == two)
+    assert paid["tap"] == [table.handles[0].of("c", rock.id)] and {a["name"] for a in table.affordable(0)} == {one, two}   # the Island is kept for something else
+    # Together: the Myr on the Reservoir and the one-drop on the Island; never the Reservoir toward a card it cannot be spent on.
+    assert table.payable_together(0) == [[one, two]]
+
+
+def test_a_source_with_some_mana_for_anything_is_counted_for_that_much():
+    table, spells, rock = with_a_rock(LESSONS, lands=0)
+    assert [(s["colors"], s["amount"], s["restricted"]["amount"]) for s in table.mana_ready(0)] == [(["U"], 1, 2)]
+    one, two = (next(n for n in spells if table.card_lookup(n)["mana_cost"] == cost) for cost in ("{U}", "{1}{U}"))
+    assert {one} <= {a["name"] for a in table.affordable(0)} and two not in {a["name"] for a in table.affordable(0)}
+    table.card_lookup(two)["type_line"] = "Sorcery — Lesson"
+    assert two in {a["name"] for a in table.affordable(0)}
 
 
 def test_the_search_for_sets_is_bounded():

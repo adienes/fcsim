@@ -324,25 +324,28 @@ def test_what_a_card_taps_for_is_read_from_its_abilities(name, text, type_line, 
     assert (facts["produces"], facts["mana_amount"]) == ((list(expected[0]), expected[1]) if expected else ([], 1))   # what the table is told
 
 
-@pytest.mark.parametrize(("name", "text", "type_line", "produced", "amount", "unrestricted", "restriction"), [
+@pytest.mark.parametrize(("name", "text", "type_line", "produced", "amount", "unrestricted", "restriction", "free_colors", "spells"), [
     ("Myr Reservoir", "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.\n{3}, {T}: Return target Myr card from your "
-                      "graveyard to your hand.", "Artifact", "C", 2, 0, "Spend this mana only to cast Myr spells or activate abilities of Myr."),
+                      "graveyard to your hand.", "Artifact", "C", 2, 0, "Spend this mana only to cast Myr spells or activate abilities of Myr.", "", [["Myr"]]),
     ("Jegantha, the Wellspring", "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.", "Legendary Creature — Elemental Elk", "WUBRG",
-     5, 0, "This mana can't be spent to pay generic mana costs."),
+     5, 0, "This mana can't be spent to pay generic mana costs.", "", []),
     # One ability for anything and a bigger one for Lessons alone: two at most, one that pays for whatever is cast.
     ("Hermitic Herbalist", "{T}: Add one mana of any color.\n{T}: Add two mana in any combination of colors. Spend this mana only to cast Lesson spells.",
-     "Creature — Human Druid", "WUBRG", 2, 1, "Spend this mana only to cast Lesson spells."),
+     "Creature — Human Druid", "WUBRG", 2, 1, "Spend this mana only to cast Lesson spells.", "BGRUW", [["Lesson"]]),
+    # One mana either way, but only the colorless pays for anything: the colors are for one creature type, which no type line shows.
     ("Unclaimed Territory", "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature "
-                            "spell of the chosen type.", "Land", "WUBRGC", 1, 1, None),
+                            "spell of the chosen type.", "Land", "WUBRGC", 1, 1, "Spend this mana only to cast a creature spell of the chosen type.", "C", []),
     ("Brass Infiniscope", "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain half X life, rounded down.",
-     "Artifact", "C", 2, 2, None),
-    ("Sol Ring", "{T}: Add {C}{C}.", "Artifact", "C", 2, 2, None),
+     "Artifact", "C", 2, 2, None, "C", []),
+    ("Sol Ring", "{T}: Add {C}{C}.", "Artifact", "C", 2, 2, None, "C", []),
 ])
-def test_mana_that_pays_only_for_some_things_is_said_to(name, text, type_line, produced, amount, unrestricted, restriction):
+def test_mana_that_pays_only_for_some_things_is_said_to(name, text, type_line, produced, amount, unrestricted, restriction, free_colors, spells):
     card = _card(name, text, type_line=type_line, produced=produced)
-    source = card.tap_source
+    source, told = card.tap_source, card.table_facts()
     assert (source["amount"], source["unrestricted"], source["restriction"]) == (amount, unrestricted, restriction)
-    assert card.table_facts()["mana_restriction"] == restriction and card.table_facts()["mana_amount"] == amount   # generous still, and now it says so
+    assert ("".join(source["unrestricted_colors"]), source["restricted_to"]) == (free_colors, spells)
+    assert told["mana_amount"] == amount                                                                      # generous still, and now it says so, as data
+    assert told["mana_restriction"] == (restriction and {"text": restriction, "free": unrestricted, "free_colors": list(free_colors), "spells": spells})
     assert restriction is None or restriction in [a["restriction"] for a in card.mana_abilities]
     # The shuffle, which asks whether a deck's cards can be cast, counts a rock for the mana that pays for any of them.
     sim = SimCard.of(card, frozenset("WUBRG"))
@@ -387,3 +390,21 @@ def test_ramp_is_mana_for_the_caster_and_a_thriving_land_enters_tapped(database)
     assert shuffle._payable(3, hybrid.pips, [plains] * 3, 0) and not shuffle._payable(3, hybrid.pips, [SimCard.of(database.get("Island"), wub)] * 3, 0)
     # What the policy says of the last hand kept is what the code does: three mulligans, the first of them free, leave five cards.
     assert shuffle._keeps([], 3) and not shuffle._keeps([], 2) and len(shuffle._bottom([plains] * 7, 3 - 1)) == 5 and "always keep at 5 cards" in shuffle.POLICY[0]
+
+
+@pytest.mark.parametrize(("sentence", "kinds"), [
+    ("Spend this mana only to cast Dwarf, Equipment, and Saga spells.", [["Dwarf"], ["Equipment"], ["Saga"]]),
+    ("Spend this mana only to cast an Elf creature spell.", [["Elf", "creature"]]),
+    ("Spend this mana only to cast instant and/or sorcery spells.", [["instant"], ["sorcery"]]),
+    ("Spend this mana only to cast an Elemental spell or a Chandra planeswalker spell.", [["Elemental"], ["Chandra", "planeswalker"]]),
+    ("Spend this mana only to foretell a card from your hand or cast an instant or sorcery spell.", [["instant"], ["sorcery"]]),
+    ("Spend this mana only to cast a creature spell of the chosen type or a legendary creature spell.", [["legendary", "creature"]]),
+    # Narrowed by something no type line shows, or not about casting at all: nothing is certain.
+    ("Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs.", []),
+    ("Spend this mana only to cast noncreature spells.", []), ("Spend this mana only to cast spells from your graveyard.", []),
+    ("Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.", []),
+    ("Spend this mana only to activate abilities.", []), ("This mana can't be spent to cast nonartifact spells.", []),
+])
+def test_the_kinds_of_spell_a_restriction_is_certain_to_allow_are_read_as_type_line_words(sentence, kinds):
+    from fcsim.cards.model import restricted_to
+    assert restricted_to(sentence) == kinds

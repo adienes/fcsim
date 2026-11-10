@@ -8,7 +8,6 @@ attack kills. All of it is computed from the table, with no model.
 
 from __future__ import annotations
 
-import itertools
 import json
 import re
 
@@ -148,38 +147,27 @@ def _land_for_turn(table: Table, seat: int) -> list[str]:
             "LAND FOR THE TURN: not played yet. You hold " + (", ".join(held) if held else "no land") + "."]
 
 
-def _mana_ready(table: Table, seat: int) -> list[dict]:
-    """The seat's untapped mana sources and floating mana, as the table's own `mana.affordable` counts them."""
-    game, lookup, ready = table.game, table.card_lookup, []
-    for obj in (game.objects[i] for i in game.battlefield):
-        told = (lookup(obj.name) if lookup and obj.token is None else None) or {}
-        sick = "Creature" in told.get("types", []) and obj.entered_turn == game.turn.number and "Haste" not in told.get("keywords", [])
-        made = mana.source(game, obj, lookup) if obj.controller == seat and not obj.tapped and obj.token is None and not sick else None
-        if made:
-            ready.append({**made, "id": obj.id})
-    return ready + [{"colors": {m[0]}, "amount": 1, "id": None} for m in game.seats[seat].pool]
-
-
-def _paid_together(table: Table, seat: int, names: list[str]) -> list[str]:
+def _paid_together(table: Table, seat: int) -> list[str]:
     """What the seat's mana comes to, and which of the cards it could pay for it could pay for together: the largest sets,
-    so that a turn's mana is planned whole and not one spell at a time."""
+    so that a turn's mana is planned whole and not one spell at a time. Both are the table's own count (`Table.mana_ready`,
+    `Table.payable_together`): mana that may be spent only on some things is in the total only as far as it pays for
+    anything, and is said beside it in the card's own words."""
     game, lookup = table.game, table.card_lookup
     if not lookup:
         return []
-    ready, me = _mana_ready(table, seat), game.seats[seat]
+    ready, me = table.mana_ready(seat), game.seats[seat]
     total = sum(s["amount"] for s in ready)
     by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["amount"] for s in ready if c in s["colors"]))]
     lines = [f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + "."]
+    lines += [f"- not all of it counted: {game.objects[table.handles[seat].resolve('c', s['card'])].name} [{s['card']}] gives {s['restricted']['amount']} where "
+              f"its mana may be spent, and {s['amount']} of that pays for anything. {s['restricted']['text']}" for s in ready if s.get("restricted")]
     tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
-    costs = {name: (cost[0] + tax.get(name, 0), cost[1]) for name in names[:8] if (cost := mana.parse_cost((lookup(name) or {}).get("mana_cost") or ""))}
-    found: list[tuple[str, ...]] = []
-    for size in range(min(len(costs), 4), 1, -1):
-        for chosen in itertools.combinations(costs, size):
-            if len(found) < 4 and not any(set(chosen) <= set(f) for f in found) and mana.plan(
-                    (sum(costs[n][0] for n in chosen), [pip for n in chosen for pip in costs[n][1]]), ready) is not None:
-                found.append(chosen)
-    spent = {chosen: sum(costs[n][0] + len(costs[n][1]) for n in chosen) for chosen in found}
-    return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(found, key=spent.get, reverse=True)]
+
+    def takes(name: str) -> int:
+        cost = mana.parse_cost((lookup(name) or {}).get("mana_cost") or "") or (0, [])
+        return cost[0] + len(cost[1]) + tax.get(name, 0)
+    spent = {tuple(chosen): sum(takes(name) for name in chosen) for chosen in table.payable_together(seat) if len(chosen) > 1}
+    return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(spent, key=spent.get, reverse=True)[:4]]
 
 
 def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
@@ -242,9 +230,14 @@ def _arithmetic(table: Table, seat: int) -> str:
     proposal = table.proposed_damage(seat)
     if proposal is None:
         return ""
-    return (" THE TABLE'S ARITHMETIC for this " + ("first-strike " if proposal["first_strike_step"] else "") + "damage step, from "
-            + " and ".join(proposal["basis"]) + ": " + "; ".join(proposal["lines"]) + ". Call combat_damage with as_proposed true to deal "
-            "exactly this, unless a card changes how this combat's damage works"
+    sums = (" THE TABLE'S ARITHMETIC for this " + ("first-strike " if proposal["first_strike_step"] else "") + "damage step, from "
+            + " and ".join(proposal["basis"]) + ": " + "; ".join(proposal["lines"])
+            + (f" (changed as it is dealt: {'; '.join(proposal['changed'])})" if proposal["changed"] else "") + ".")
+    if proposal["unsure"]:
+        # An effect in play that the table cannot apply speaks of this damage: the sums are a starting point and no more.
+        return (sums + " The table is NOT sure of these sums: " + "; ".join(proposal["unsure"]) + ", which it cannot apply. Work out what that "
+                "changes and give the `assignments` yourself; use as_proposed only if it changes nothing here.")
+    return (sums + " Call combat_damage with as_proposed true to deal exactly this, unless a card changes how this combat's damage works"
             + (f" or you want to divide the damage of {', '.join(proposal['needs_your_choice'])} among its blockers differently"
                if proposal["needs_your_choice"] else "") + ".")
 
@@ -360,7 +353,7 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
                       *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
                          + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}"
                          for a in affordable] or ["- nothing"]),
-                      *_paid_together(table, seat, [a["name"] for a in affordable]),
+                      *_paid_together(table, seat),
                       *_before_attacking(table, seat, database),
                       *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK (offered on what the table saw happen: a condition in a trigger's own "
                              "text is yours to check)", *waiting, set_off(table)] if waiting else []),
