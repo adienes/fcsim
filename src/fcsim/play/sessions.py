@@ -123,22 +123,26 @@ class Sessions:
         return self.told(result, False, planned=True)
 
     def wake(self, seat: int, kind: str, extra: str = "") -> None:
-        token, handle = secrets.token_hex(16), self.sitting.table.open_wake(seat, kind)
-        self.current.update(tools=SeatTools(self.sitting.table, seat, handle, database=self.sitting.database, rules=self.sitting.rules, opening=kind == "mulligan"), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0, shown=self.sitting.shown(seat), plans={})
-        game = self.sitting.table.game
+        """One session of this seat: its briefing, its tools, and the record of what it did. `kind` is why the table is
+        waiting for it; `extra` replaces the usual sentence about that. A seat that stops while the table still waits for it
+        has the default made for it, so that the game moves on."""
+        at, table = self.sitting, self.sitting.table
+        token, handle = secrets.token_hex(16), table.open_wake(seat, kind)
+        self.current.update(tools=SeatTools(table, seat, handle, database=at.database, rules=at.rules, opening=kind == "mulligan"), token=token, wake=handle,
+                       seat=seat, ended=False, replies=0, shown=at.shown(seat), plans={})
+        game = table.game
         self.scheduler.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
             extra = _correction(game.control.detail)
         if kind == "priority" and not extra and self.scheduler.arrived.get(seat):
             extra = brief.arrival(self.scheduler.arrived.pop(seat))
-        prompt = f"{self.sitting.when()} {extra or _WHY.get(kind, 'The table is waiting for you.')}{_arithmetic(self.sitting.table, seat)}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"
-        self.sitting.echo(f"turn {game.turn.number} {game.turn.step}: {self.sitting.names[seat]} ({kind}) ...")
-        started = len(self.sitting.table.events)
+        prompt = f"{at.when()} {extra or _WHY.get(kind, 'The table is waiting for you.')}{_arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
+        at.echo(f"turn {game.turn.number} {game.turn.step}: {at.names[seat]} ({kind}) ...")
+        started = len(table.events)
         failed = None
         for pause in (30, 90, 180, None):
             try:
-                reply = self.sitting.roles.wake(seat, kind).ask(self.sitting.systems[seat], prompt, tools=self.server.connection(
+                reply = at.roles.wake(seat, kind).ask(at.systems[seat], prompt, tools=self.server.connection(
                     token, tuple(t["name"] for t in self.current["tools"].definitions)))
                 break
             except RunnerError as error:
@@ -150,21 +154,22 @@ class Sessions:
                     # moved; so the wake ends as it stands, and the table, still waiting for this seat, wakes it with a fresh briefing.
                     failed = str(error)
                     reply = Reply(data=None, text=f"(The session failed after {len(self.current['tools'].calls)} tool call(s): {failed[:160]})")
-                    self.sitting.echo(f"         {self.sitting.names[seat]}'s session failed on the API's side after acting; it will be woken again")
+                    at.echo(f"         {at.names[seat]}'s session failed on the API's side after acting; it will be woken again")
                     break
-                self.sitting.echo(f"         {self.sitting.names[seat]}'s session failed on the API's side before acting ({str(error)[:100]}); again in {pause} s")
+                at.echo(f"         {at.names[seat]}'s session failed on the API's side before acting ({str(error)[:100]}); again in {pause} s")
                 time.sleep(pause)
-        self.sitting.table.close_wake(handle)
+        table.close_wake(handle)
         forced = None
-        if failed is None and (self.sitting.holds_pen(seat) and self.sitting.table.game.control.kind != "setup" or (kind == "mulligan" and self.sitting.holds_pen(seat))):
-            forced = default_action(self.sitting.table, seat)  # it stopped while the table still waited for it
-        self.sitting.seen[seat] = len(self.sitting.table.events)
-        entry = {"seat": seat, "turn": game.turn.number, "kind": kind, "summary": reply.text, "events": [started, len(self.sitting.table.events)],
-                 "tool_calls": self.current["tools"].round_trips, "tool_errors": [c for c in self.current["tools"].calls if c["error"]],
+        if failed is None and (at.holds_pen(seat) and table.game.control.kind != "setup" or (kind == "mulligan" and at.holds_pen(seat))):
+            forced = default_action(table, seat)  # it stopped while the table still waited for it
+        at.seen[seat] = len(table.events)
+        entry = {"seat": seat, "turn": game.turn.number, "kind": kind, "summary": reply.text, "events": [started, len(table.events)],
+                 "tool_calls": self.current["tools"].round_trips, "calls_made": sum(1 for c in self.current["tools"].calls if c["tool"] != "plan"),
+                 "tool_errors": [c for c in self.current["tools"].calls if c["error"]],
                  "forced": forced, "seconds": round(reply.seconds, 1), "estimated_cost_usd": reply.estimated_cost_usd}
-        self.sitting.report["wakes"].append(entry)
-        self.sitting.directory.append(f"transcript-seat-{seat}.jsonl", {**entry, "calls": self.current["tools"].calls})
-        self.sitting.directory.write(f"notes-seat-{seat}.md", self.sitting.table.notes[seat])
+        at.report["wakes"].append(entry)
+        at.directory.append(f"transcript-seat-{seat}.jsonl", {**entry, "calls": self.current["tools"].calls})
+        at.directory.write(f"notes-seat-{seat}.md", table.notes[seat])
         self.current.update(tools=None, token=None, wake=None)
 
 
