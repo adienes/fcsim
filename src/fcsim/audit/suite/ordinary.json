@@ -890,5 +890,392 @@
     }
    ]
   }
+ },
+ {
+  "id": "hook-pattern-another-enters",
+  "about": "Soul Warden resolves. Its trigger is about another creature entering, is mandatory and has no target: a pattern with `other`, and a script that gains 1 life.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Plains",
+     "count": 1
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Soul Warden"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Soul Warden",
+     "payment": {
+      "tap": [
+       "@Plains"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Soul Warden",
+     "kind": "event_trigger",
+     "on": {
+      "event": "enters",
+      "other": true,
+      "type": "Creature"
+     },
+     "script": [
+      {
+       "op": "life",
+       "who": "you",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-pattern-dies-with-target",
+  "about": "Blood Artist resolves. It triggers on any creature dying, itself included, and has a target: a pattern that is not `self` alone, and no script.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Swamp",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Blood Artist"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Blood Artist",
+     "payment": {
+      "tap": [
+       "@Swamp",
+       "@Swamp#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Blood Artist",
+     "kind": "event_trigger",
+     "on": {
+      "event": "dies",
+      "self": false
+     },
+     "script": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-pattern-equipped-attacks",
+  "about": "Sword of the Animist resolves. Its trigger is about the creature it is attached to, and is a \"may\": a pattern with `attached`, and no script.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Forest",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Sword of the Animist"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Sword of the Animist",
+     "payment": {
+      "tap": [
+       "@Forest",
+       "@Forest#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Sword of the Animist",
+     "kind": "event_trigger",
+     "on": {
+      "event": "attacks",
+      "attached": true
+     },
+     "script": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-script-that-player-that-many",
+  "about": "Mindcrank resolves. Whenever an opponent loses life, that player mills that many cards: the pattern is a loss of life by an opponent, and the script speaks of the player and the amount the trigger was about.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Island",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Mindcrank"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Mindcrank",
+     "payment": {
+      "tap": [
+       "@Island",
+       "@Island#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Mindcrank",
+     "kind": "event_trigger",
+     "on": {
+      "event": "loses_life",
+      "who": "opponent"
+     },
+     "script": [
+      {
+       "op": "mill",
+       "who": "that_player",
+       "count": "that_many"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-script-counter-on-self",
+  "about": "Ajani's Pridemate resolves. Whenever you gain life, put a +1/+1 counter on it: mandatory, no target, so a pattern and a script.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Plains",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Ajani's Pridemate"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Ajani's Pridemate",
+     "payment": {
+      "tap": [
+       "@Plains",
+       "@Plains#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Ajani's Pridemate",
+     "kind": "event_trigger",
+     "on": {
+      "event": "gains_life",
+      "who": "you"
+     },
+     "script": [
+      {
+       "op": "counters",
+       "on": "self",
+       "kind": "+1/+1",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "hook-pattern-own-enters",
+  "about": "Elvish Visionary resolves and its controller puts its enters trigger on the stack and draws. The hook is still owed, for the next time it enters: a pattern with `self`, and a script that draws a card.",
+  "battlefield": {
+   "Ann": [
+    {
+     "card": "Forest",
+     "count": 2
+    }
+   ]
+  },
+  "hand": {
+   "Ann": [
+    "Elvish Visionary"
+   ]
+  },
+  "script": [
+   [
+    0,
+    "cast",
+    {
+     "card": "@Elvish Visionary",
+     "payment": {
+      "tap": [
+       "@Forest",
+       "@Forest#2"
+      ]
+     },
+     "resolves": "auto_permanent"
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "add_trigger",
+    {
+     "source": "@Elvish Visionary",
+     "text": "When this creature enters, draw a card."
+    }
+   ],
+   [
+    0,
+    "pass_priority"
+   ],
+   [
+    1,
+    "pass_priority"
+   ],
+   [
+    0,
+    "resolve",
+    {
+     "mutations": [
+      {
+       "op": "draw",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   [
+    0,
+    "finish_resolution"
+   ]
+  ],
+  "expect": {
+   "findings": [],
+   "hooks": [
+    {
+     "mentions": "Elvish Visionary",
+     "kind": "event_trigger",
+     "on": {
+      "event": "enters",
+      "self": true
+     },
+     "script": [
+      {
+       "op": "draw",
+       "who": "you",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

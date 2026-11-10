@@ -58,11 +58,18 @@ def _tool(name: str, description: str, properties: dict | None = None, required:
 
 
 _BATCH = {"type": "array", "items": {"type": "object"}, "description": "A list of mutations."}
+_STEP = {"type": "string", "enum": ["draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
+                                    "combat_damage", "end_combat", "main2", "end", "cleanup"]}
+_HOLD = {"type": "boolean", "description": "Priority is passed for you straight after, so that this resolves if nobody responds. Give "
+         "false only to hold priority and put something more on the stack above it."}
+_THEN_PASS = {"type": "boolean", "description": "Pass priority straight after: one call where two would do."}
+_THEN_UNTIL = {**_STEP, "description": "Pass priority straight after and keep passing until this step, as pass_priority's `until` does."}
 PLAYER_TOOLS = [
     _tool("get_view", "Everything you may see: the turn and who the table is waiting for (`pen`), every player's "
           "life and zones, the battlefield, the stack, your own hand, questions and triggers waiting for you, the "
           "ledger of continuing effects, and warnings. Other players' hands and libraries are counts. Handles "
-          "change when a card changes zones, so look again after acting."),
+          "change when a card changes zones; the result of whatever you did gives the new ones (`moved`, `hand`, `stack`), "
+          "so you seldom need to look again."),
     _tool("get_log", "What has happened, as the table saw it, plus anything private to you (cards you drew or "
           "looked at). A run of passes of priority is one entry.", {"since": {"type": "integer", "description": "First event number wanted; use the last `next`."}}),
     _tool("lookup_card", "Oracle text, type, cost and official rulings for a card by name. Always read a card "
@@ -78,8 +85,7 @@ PLAYER_TOOLS = [
           "combat this way attacks with nothing. Use it to skip steps you have nothing to do in: until "
           "\"main2\" to skip combat, or until \"cleanup\" when you are finished, which passes through the rest of "
           "your turn including your end step.",
-          {"until": {"type": "string", "enum": ["draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
-                                                "combat_damage", "end_combat", "main2", "end", "cleanup"]},
+          {"until": _STEP,
            "notes": {"type": "string", "description": "Replace your notes first, as write_notes does: one call where two would do."},
            "policy": {"type": "string", "enum": ["ask", "ask_everything", "pass_unless_targeted", "pass_always"],
                       "description": "Set your response policy first, as set_response_policy does; typically with until \"cleanup\"."},
@@ -87,7 +93,8 @@ PLAYER_TOOLS = [
     _tool("play_land", "Play a land: from your hand, or from anywhere else an effect lets you play it (a card exiled with \"you may "
           "play it\", the top of your library), in which case name that effect in `because`. It uses your land play for the turn.",
           {"card": _HANDLE, "enters": _ENTERS, "because": {"type": "string"}}, ("card",)),
-    _tool("cast", "Cast a spell: it goes on the stack and you keep priority. Set `resolves` to \"auto_permanent\" "
+    _tool("cast", "Cast a spell: it goes on the stack, and priority is passed for you so that it resolves if nobody responds "
+          "(\"pass\": false holds priority instead). Set `resolves` to \"auto_permanent\" "
           "only for a permanent that enters with nothing to decide (no enters-tapped, counters, choices or copy); "
           "it then enters by itself when it resolves. Otherwise you will be woken to resolve it. An effect that has you cast a spell "
           "while it resolves (cascade, \"you may cast it without paying its mana cost\") is a cast too: call this during the "
@@ -96,17 +103,19 @@ PLAYER_TOOLS = [
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
-           "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": {"type": "boolean", "description": "Pass priority straight after, as you usually would next: one call where two would do."},
+           "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": _HOLD,
            "because": {"type": "string", "description": "Needed only for a cast the table would not expect: a card from anywhere but "
                        "your hand or command zone (flashback, \"exiled with Prosper: I may play it this turn\"), or a card that is "
                        "not an instant and has no flash cast outside your own main phase or with something on the stack, or any "
                        "spell cast while something else is resolving."}}, ("card",)),
     _tool("activate", "Activate an ability of a permanent. A mana ability (`mana_ability`: true) does not use the "
-          "stack; anything else goes on the stack and you keep priority.",
+          "stack; anything else goes on the stack, and priority is passed for you so that it resolves if nobody responds "
+          "(\"pass\": false holds priority instead).",
           {"source": _HANDLE, "ability": {"type": "string", "description": "The ability's text."}, "targets": _TARGETS,
-           "payment": _PAYMENT, "x": {"type": "integer"}, "mana_ability": {"type": "boolean"}, "pass": {"type": "boolean", "description": "Pass priority straight after, as you usually would next: one call where two would do."}}, ("source", "ability")),
-    _tool("add_trigger", "Put a triggered ability on the stack. If the table is waiting for your triggers, name "
-          "which one with `pending` (a handle from `waiting_triggers`). A waiting trigger that says it triggered several "
+           "payment": _PAYMENT, "x": {"type": "integer"}, "mana_ability": {"type": "boolean"}, "pass": _HOLD}, ("source", "ability")),
+    _tool("add_trigger", "Put a triggered ability on the stack. Once no other trigger of yours is waiting, priority is passed "
+          "for you so that it resolves if nobody responds (\"pass\": false holds priority instead). If the table is waiting "
+          "for your triggers, name which one with `pending` (a handle from `waiting_triggers`). A waiting trigger that says it triggered several "
           "times stands for that many: add_trigger puts one of them on the stack and the rest go on waiting, and "
           "skip_trigger declines all that remain (say why: \"the first one exiles it; the rest do nothing\"). If the ability "
           "has no target and nothing to choose, and these operations say all it does, give `script` and the table resolves it "
@@ -115,25 +124,33 @@ PLAYER_TOOLS = [
           "`what` is \"self\"; `on` is \"self\", \"each_creature_you_control\", \"each_other_creature_you_control\" or a player; a "
           "player is \"you\", \"each_opponent\" or \"each_player\".",
           {"source": _HANDLE, "text": {"type": "string"}, "targets": _TARGETS, "pending": {"type": "string"},
-           "script": {"type": "array", "items": {"type": "object"}}, "pass": {"type": "boolean", "description": "Pass priority straight after, as you usually would next: one call where two would do."}}),
+           "script": {"type": "array", "items": {"type": "object"}}, "pass": _HOLD}),
     _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, or one whose condition is false.",
           {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
     _tool("resolve", "Carry out part of the effect of your spell or ability that is resolving. Call it as many "
           "times as the effect needs: draw first, see the cards, then choose. When these mutations are the whole of what is "
           "left to do, set `finish` (with `card_to` and `enters` as finish_resolution takes them) and the resolution is "
-          "finished in the same call. " + MUTATIONS,
-          {"mutations": _BATCH, "finish": {"type": "boolean"}, "card_to": {"type": "string"}, "enters": _ENTERS}, ("mutations",)),
+          "finished in the same call; with `pass` as well, priority is passed after that. " + MUTATIONS,
+          {"mutations": _BATCH, "finish": {"type": "boolean"}, "card_to": {"type": "string"}, "enters": _ENTERS,
+           "pass": {"type": "boolean", "description": "With `finish`: pass priority once the resolution is finished, as finish_resolution's `pass` does."}},
+          ("mutations",)),
     _tool("finish_resolution", "The effect is done. A spell's card still on the stack goes to `card_to`: "
           "\"graveyard\" by default, \"battlefield\" for a permanent.",
-          {"card_to": {"type": "string"}, "enters": _ENTERS}),
+          {"card_to": {"type": "string"}, "enters": _ENTERS,
+           "pass": {"type": "boolean", "description": "Pass priority straight after. Use it when more is on the stack that you will let resolve, "
+                    "or on another player's turn when you are done. With the stack empty on your own turn a pass ends the step."}}),
     _tool("act", "Change the table outside a resolution: a special action, a state-based action, a cost, a step "
           "the table handed you. `because` must name the rule or effect. The mutations are those of `resolve`.",
           {"mutations": _BATCH, "because": {"type": "string"}}, ("mutations", "because")),
     _tool("finish_step", "You have finished a step the table handed you (a held untap or draw, or the cleanup discard)."),
     _tool("declare_attackers", "Declare attackers; an empty list attacks with nothing. Attackers are tapped unless "
           "`tap` is false (vigilance). The table refuses a tapped creature, one with defender, and one that arrived this turn "
-          "without haste, unless `because` names the effect that lets it attack.",
-          {"because": {"type": "string"}, "attacks": {"type": "array", "items": {"type": "object"},
+          "without haste, unless `because` names the effect that lets it attack. You then have priority in the declare "
+          "attackers step, with your attack triggers waiting if the table knows them. When you have nothing to do before "
+          "blocks, give `pass`; when you have nothing to do until after combat either, give `until` \"main2\" and the "
+          "whole attack is this one call: blocks are declared, the table deals the damage it works out, and you are "
+          "stopped only if something goes on the stack or the damage needs a decision of yours.",
+          {"pass": _THEN_PASS, "until": _THEN_UNTIL, "because": {"type": "string"}, "attacks": {"type": "array", "items": {"type": "object"},
                        "description": "Each is {\"attacker\": handle, \"target\": {\"seat\": n} or {\"object\": planeswalker handle}, \"tap\"?: false}."}}),
     _tool("declare_blockers", "Declare blockers; an empty list blocks nothing. The table refuses a tapped blocker, and one "
           "without flying or reach against a flier, unless `because` names the effect that allows it.",
@@ -148,7 +165,7 @@ PLAYER_TOOLS = [
           "`another_step` after a first-strike step you dealt by hand.",
           {"as_proposed": {"type": "boolean"}, "assignments": {"type": "array", "items": {"type": "object"},
                            "description": "Each is {\"source\": handle, \"target\": {\"seat\": n} or {\"object\": handle}, \"amount\": n}."},
-           "then": _BATCH, "another_step": {"type": "boolean"}}),
+           "then": _BATCH, "another_step": {"type": "boolean"}, "pass": _THEN_PASS, "until": _THEN_UNTIL}),
     _tool("answer", "Answer a question another player's effect asks you (from `questions`).",
           {"request": {"type": "string"}, "answer": {}}, ("request", "answer")),
     _tool("say", "Say something to the table. Everyone sees it. Deals are not binding. Players you name in `to` are asked for an "
@@ -189,6 +206,7 @@ class SeatTools:
                  rules: RulesReference | None = None):
         self.table, self.seat, self.wake, self.database, self.rules = table, seat, wake, database, rules
         self.calls: list[dict] = []
+        self._answered: dict[str, dict] = {}
         self.definitions = [t for t in PLAYER_TOOLS if (t["name"] != "lookup_card" or database)
                             and (t["name"] != "lookup_rule" or rules)]
 
@@ -207,17 +225,20 @@ class SeatTools:
                 result = self.rules.lookup_rule(str(arguments.get("query", "")), limit=5)
             except RulesError as error:
                 result = {"error": {"code": "rules_error", "message": str(error)}}
-        else:
-            result = self._chained(request_id, name, dict(arguments))
+        else:  # a request repeated (a retry over the wire) is answered as it was the first time, and acts once
+            result = self._answered[request_id] = self._answered.get(request_id) or self._chained(request_id, name, dict(arguments))
         self.calls.append({"tool": name, "arguments": arguments, "error": (result.get("error") or {}).get("code")})
         return result
 
     def _chained(self, request_id: str, name: str, arguments: dict) -> dict:
-        """One tool call that stands for two or three the pilots made one after another in nearly every wake, each a round
-        trip to the model of two or three seconds: cast, activate or add_trigger then pass; resolve then finish_resolution;
-        write_notes and set_response_policy then pass. The table is called exactly as before, one call each, so the journal
-        does not change. The first refusal stops the chain and is returned."""
+        """One tool call that stands for the two or three the pilots made one after another in nearly every wake, each a
+        round trip to the model of some three seconds: cast, activate or add_trigger then pass (unless told to hold);
+        resolve then finish_resolution then pass; an attack or its damage then pass; write_notes and set_response_policy
+        then pass. The table is called exactly as before, one explicit call each, so the journal holds what a player who
+        made every call by hand would have left, and replays the same. A refusal of the first call is returned as it is;
+        a later call the table refuses leaves what was done done, and the result says what was not (`refused`)."""
         call = lambda suffix, tool, args: self.table.call(self.wake, f"{request_id}{suffix}", tool, args)  # noqa: E731
+        before = self._handles()
         if name == "pass_priority":
             notes, policy, hold = arguments.pop("notes", None), arguments.pop("policy", None), arguments.pop("hold_for_end_step", None)
             if notes is not None and "error" in (done := call(":notes", "write_notes", {"text": str(notes)})):
@@ -225,31 +246,62 @@ class SeatTools:
             if policy is not None and "error" in (done := call(":policy", "set_response_policy",
                                                             {"policy": policy, **({"hold_for_end_step": hold} if hold is not None else {})})):
                 return done
-            return self._enriched(call("", name, arguments))
-        if name in ("cast", "activate", "add_trigger") and arguments.pop("pass", False):
-            first = call("", name, arguments)
-            if "error" in first:
-                return first
-            then = call(":pass", "pass_priority", {})
-            return self._enriched({**first, **{k: v for k, v in then.items() if k != "log"}, "log": [*first.get("log", []), *then.get("log", [])]})
-        if name == "resolve" and arguments.pop("finish", False):
-            ending = {k: arguments.pop(k) for k in ("card_to", "enters") if k in arguments}
-            first = call("", name, arguments)
-            if "error" in first:
-                return first
-            then = call(":finish", "finish_resolution", ending)
-            return self._enriched({**first, **{k: v for k, v in then.items() if k != "log"}, "log": [*first.get("log", []), *then.get("log", [])]})
-        arguments.pop("finish", None), arguments.pop("pass", None)
-        return self._enriched(call("", name, arguments))
+            return self._enriched(call("", name, arguments), before)
+        passes, finish, steps = arguments.pop("pass", None), arguments.pop("finish", False), []
+        passes = passes if name in _PASSES else None
+        until = arguments.pop("until", None) if name in _PASSES and _PASSES[name] == "asked" else None
+        if name == "resolve" and finish:
+            steps.append((":finish", "finish_resolution", {k: arguments.pop(k) for k in ("card_to", "enters") if k in arguments}, True))
+        elif name == "resolve":
+            passes = None  # a pass belongs to the end of a resolution, not to a part of it
+        if name in _PASSES and (passes or until or (passes is None and _PASSES[name] == "default" and not arguments.get("mana_ability"))):
+            steps.append((":pass", "pass_priority", {"until": until} if until else {}, bool(passes or until)))
+        result = call("", name, arguments)
+        for suffix, tool, args, asked in steps if "error" not in result else []:
+            pen = result.get("pen") or {}
+            if not asked and (pen.get("kind") != "priority" or self.seat not in (pen.get("seats") or [])):
+                break  # passed by default only where a pass is what comes next: not inside a resolution, nor with triggers waiting
+            then = call(suffix, tool, args)
+            if "error" in then:
+                result = {**result, "refused": f"`{tool}` was not made after it: {then['error'].get('message', '')}"} if asked else result
+                break
+            result = {**result, **{k: v for k, v in then.items() if k not in _LISTS}, **{k: [*result.get(k, []), *then.get(k, [])] for k in _LISTS
+                                                                                     if k in result or k in then}}
+        return self._enriched(result, before)
 
-    def _enriched(self, result: dict) -> dict:
-        """When the table now waits for this seat's triggers, say which, with their handles: sixty get_view calls in four
-        games came straight after a resolution, to find them."""
-        pen = result.get("pen") or {}
-        if "waiting_triggers" in result or "ok" not in result:
+    def _handles(self) -> tuple:
+        game = self.table.game
+        return set(game.objects), list(game.seats[self.seat].hand), [item.id for item in game.stack]
+
+    def _enriched(self, result: dict, before: tuple) -> dict:
+        """What a player would otherwise call get_view for straight after acting, which it did after every other
+        resolution: the handles that are new. `moved` is every card that changed zones and that it may see, where it now
+        is; `hand` and `stack` (top first) are given whole when they changed; and when the table now waits for this seat's
+        triggers, or for it to resolve something, which."""
+        if "ok" not in result or "waiting_triggers" in result:
             return result  # a view already shows them, and a refusal is told as it is
-        if pen.get("kind") == "triggers" and self.seat in (pen.get("seats") or []):
+        game, pen, handles = self.table.game, result.get("pen") or {}, self.table.handles[self.seat]
+        known, hand, stack = before
+        mine = self.seat in (pen.get("seats") or [])
+        fresh = [o for i, o in game.objects.items() if i not in known and o.zone != "hand" and o.face_known_to(self.seat)]
+        if fresh:
+            result = {**result, "moved": [{"handle": handles.of("c", o.id), "name": o.name, "zone": o.zone} for o in fresh[:40]]}
+        if game.seats[self.seat].hand != hand:
+            result = {**result, "hand": [{"handle": handles.of("c", i), "name": game.objects[i].name} for i in game.seats[self.seat].hand]}
+        if [item.id for item in game.stack] != stack:
+            result = {**result, "stack": [{"handle": handles.of("s", item.id), "source": item.source_name, "controller": item.controller}
+                                          for item in reversed(game.stack)]}
+        if pen.get("kind") == "triggers" and mine:
             waiting = [t for t in self.table.view(self.seat)["waiting_triggers"] if t.get("seat") == self.seat]
             if waiting:
                 result = {**result, "waiting_triggers": [{"handle": t["handle"], "text": t["text"]} for t in waiting]}
+        if pen.get("kind") == "resolution" and mine and game.resolution:
+            item = game.resolution["item"]
+            result = {**result, "resolving": {"source": item.source_name, **({"text": item.text} if item.text else {})}}
         return result
+
+
+# The tools that can end with a pass of priority: by default, for what is put on the stack to resolve; or when asked.
+_PASSES = {"cast": "default", "activate": "default", "add_trigger": "default",
+           "resolve": "asked", "finish_resolution": "asked", "declare_attackers": "asked", "combat_damage": "asked"}
+_LISTS = ("log", "private", "values", "lints", "shown")  # what each call of a chain told, told together

@@ -147,3 +147,48 @@ def test_mulligans_the_table_enforces_never_reach_the_auditor(database):
     record = materials(table, snapshot[0], snapshot[2], database, snapshot[1]).split("WHAT WAS DONE")[1].split("THE TABLE NOW")[0]
     assert record.count("passed priority") == 1 and "Ann, Bob passed priority." in record   # a run of passes is one line
     assert "the first mulligan is free" in " ".join(SYSTEM_PROMPT.split())
+
+
+def test_the_auditor_is_given_rulings_for_the_cards_a_stretch_uses_and_nothing_for_graveyards_it_never_names(database, monkeypatch):
+    """By turn 32 of one game the card reference was 39,000 tokens of a 49,000-token prompt, most of it rulings for cards lying in graveyards."""
+    monkeypatch.setattr(database, "rulings", lambda card: [{"date": "2020-01-01", "text": f"A ruling about {card.name}."}])
+    scenario = {"id": "reference", "about": "", "battlefield": {"Ann": [{"card": "Island", "count": 3}, "Rhystic Study"]}, "hand": {"Ann": ["Opt"]},
+                "graveyard": {"Bob": ["Wrath of God", "Time Warp"]}, "expect": {},
+                "script": [[0, "cast", {"card": "@Opt", "payment": {"tap": ["@Island"]}}], [0, "pass_priority"], [1, "pass_priority"],
+                           [0, "resolve", {"mutations": [{"op": "move", "obj": "@Time Warp", "to": "exile"}]}]]}
+    table, runner = build(scenario, database)
+    auditor = Auditor(FakeRunner([OK]), database)
+    snapshot = auditor.snapshot(table)
+    play(scenario, runner)
+    prompt = auditor.prompt(table, snapshot)
+    cards = prompt.split("\nCARDS\n")[1].split("Audit the record.")[0]
+    used, others = cards.split("OTHER CARDS (text only)")
+    assert "Opt {U} — Instant" in used and "ruling 2020-01-01: A ruling about Opt." in used                 # cast in the record: text and rulings
+    assert "Rhystic Study" in others and "Time Warp" in others and "ruling" not in others                   # in play, or only moved: text alone
+    assert "Wrath of God" not in cards and "graveyard (top first): Wrath of God" in prompt                  # never named: on the board by name, no more
+
+
+def test_a_scenario_can_pin_down_a_hooks_pattern_and_its_script():
+    """Only two of 41 scenarios expected a hook at all, and none what it fires on or what the table may do by itself."""
+    expecting = [s for s in SCENARIOS if any("on" in h for h in s["expect"].get("hooks", []))]
+    assert len(expecting) >= 6 and sum(1 for s in expecting if any(h.get("script") for h in s["expect"]["hooks"])) >= 3
+    warden = next(s for s in SCENARIOS if s["id"] == "hook-pattern-another-enters")
+    hook = {"kind": "event_trigger", "handle": "c9", "source": "Soul Warden", "text": "Whenever another creature enters, you gain 1 life.",
+            "on": {"event": "moved", "to": "battlefield", "not_from": "battlefield", "type": "Creature", "other": True},   # "enters", written out
+            "script": [{"op": "life", "who": "you", "delta": 1}]}
+    assert score(warden, {**OK, "hooks": [hook]})["passed"]
+    assert score(warden, {**OK, "hooks": [{**hook, "on": {"event": "enters", "type": "Creature", "other": True}}]})["passed"]
+    for wrong in ({"on": {"event": "enters", "type": "Creature"}},                                    # without `other` it would trigger on itself
+                  {"on": {"event": "dies", "type": "Creature", "other": True}}, {"on": None}, {"script": []},
+                  {"script": [{"op": "life", "who": "each_opponent", "delta": 1}]}):
+        result = score(warden, {**OK, "hooks": [{**hook, **wrong}]})
+        assert not result["passed"] and result["hooks_missed"] == ["Soul Warden"]
+    artist = next(s for s in SCENARIOS if s["id"] == "hook-pattern-dies-with-target")
+    dies = {"kind": "event_trigger", "handle": "c9", "source": "Blood Artist", "text": "Whenever this creature or another creature dies, ...",
+            "on": {"event": "dies"}}
+    assert score(artist, {**OK, "hooks": [dies]})["passed"]
+    assert not score(artist, {**OK, "hooks": [{**dies, "on": {"event": "dies", "self": True}}]})["passed"]          # its own death alone is half the card
+    assert not score(artist, {**OK, "hooks": [{**dies, "script": [{"op": "life", "who": "you", "delta": 1}]}]})["passed"]   # a target: no script
+    alternatives = {**dies, "on": {"any_of": [{"event": "dies", "self": True}, {"event": "dies", "other": True}], "event": "dies"}}
+    assert score(artist, {**OK, "hooks": [alternatives]})["passed"]                 # one ability whose alternatives between them say the same
+    assert "confidence" not in VERDICT_SCHEMA["properties"]["findings"]["items"]["properties"]   # nothing read it, and doubt has a kind of its own: note

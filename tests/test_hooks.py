@@ -1,0 +1,185 @@
+"""The hook library: what auditors wrote for each card, kept across games, and what may be read from it."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from fcsim.agents import Budget, FakeRunner, Reply
+from fcsim.cards import CardDatabase, read_decklist, resolve
+from fcsim.cards.model import Card, Face
+from fcsim.play.gamedir import GameDirectory
+from fcsim.play.gamedir import table_lookup
+from fcsim.play.hooklib import _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, trigger_abilities
+from fcsim.play.pod import _Pod
+from fcsim.table import Table
+
+OK = {"verdict": "ok", "findings": [], "hooks": []}
+NAMES = ["Talrand", "Pir", "Thrasios"]
+DECAYED = {"name": "Zombie", "types": "Creature — Zombie", "power": 2, "toughness": 2, "text": "Decayed"}
+PLAIN = {"name": "Zombie", "types": "Creature — Zombie", "power": 2, "toughness": 2}
+ATTACKS = {"controller": "its controller", "kind": "event_trigger", "on": {"event": "attacks", "self": True, "who": "you"},
+           "text": "Decayed — When this creature attacks, sacrifice it at end of combat."}
+
+
+@pytest.fixture(scope="module")
+def database(tmp_path_factory):
+    path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
+    fixture = Path(__file__).parent / "data" / "cards.jsonl"
+    CardDatabase.build([json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines()], path, source="fixture", updated_at="")
+    return CardDatabase(path)
+
+
+def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains: int = 1) -> _Pod:
+    """A driver over a fresh three-player table, hands kept, in the first player's first main phase; no model is asked anything."""
+    lists = []
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    for name, (land, commander) in {"talrand": ("Island", "Talrand, Sky Summoner"), "pir": ("Forest", "Pir, Imaginative Rascal"),
+                                    "thrasios": ("Island", "Thrasios, Triton Hero")}.items():
+        (tmp_path / f"{name}.txt").write_text(f"99 {land}\n\n1 {commander}\n", encoding="utf-8")
+        lists.append(resolve(read_decklist(tmp_path / f"{name}.txt"), database))
+    directory = GameDirectory(tmp_path / "games", "pod_by-hand", 4)
+    table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(NAMES, lists, strict=True)],
+                  seed=4, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
+    budget = Budget(max_calls=20)
+    pod = _Pod(directory, table, NAMES, lists, [FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None,
+               hook_library=library)
+    for seat in range(3):
+        table.act(seat, "keep")
+    assert pod.settle() == "wake" and table.game.turn.step == "main1"
+    return pod
+
+
+def card(name: str, text: str, type_line: str = "Creature — Test") -> Card:
+    return Card(oracle_id=name, name=name, layout="normal", mana_cost="{2}", mana_value=2.0, type_line=type_line, color_identity=(), keywords=(),
+                produced_mana=(), legality="legal", game_changer=False, faces=(Face(name=name, mana_cost="{2}", type_line=type_line, oracle_text=text),))
+
+
+def test_a_token_reads_only_what_was_written_for_a_token_made_exactly_as_it_was(database, tmp_path):
+    """data/hooks.json held "Zombie" (decayed), "Soldier" (firebending) and "Wizard": learned from one token, read by every later one of the name."""
+    library = tmp_path / "hooks.json"
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.table, pod.table.game.turn.active
+    table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
+    decayed, plain = [table.game.objects[i] for i in table.game.battlefield][-2:]
+    assert _library_key(decayed).startswith("token:") and _library_key(decayed) != _library_key(plain) and "decayed" in _library_key(decayed)
+    assert _library_key(type("C", (), {"token": None, "name": "Zombie"})()) == "Zombie"
+    # A library poisoned as the real one was: the bare name gives nothing to either token. The decayed token's own entry gives it its trigger.
+    library.write_text(json.dumps({"Zombie": [ATTACKS], _library_key(decayed): [ATTACKS]}))
+    pod = pod_by_hand(database, tmp_path / "second", library)
+    table, me = pod.table, pod.table.game.turn.active
+    table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
+    decayed, plain = [table.game.objects[i] for i in table.game.battlefield][-2:]
+    pod.rehook()
+    assert [e["source"] for e in table.game.ledger] == [decayed.id] and table.game.ledger[0]["controller"] == me
+
+
+def test_what_an_audit_writes_for_a_token_is_kept_under_the_tokens_definition_never_its_name(database, tmp_path):
+    library = tmp_path / "hooks.json"
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.table, pod.table.game.turn.active
+    table.patch([{"op": "create_token", "token": DECAYED, "controller": me}], "test")
+    token = table.game.objects[table.game.battlefield[-1]]
+    handle = table.handles[None].of("c", token.id)
+    verdict = {**OK, "hooks": [{"kind": "event_trigger", "handle": handle, "source": "Zombie", "text": ATTACKS["text"], "on": ATTACKS["on"]}]}
+    pod.apply_verdict(None, verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+    kept = json.loads(library.read_text())
+    assert list(kept) == [_library_key(token)] and "Zombie" not in kept and kept[_library_key(token)][0]["controller"] == "its controller"
+
+
+def test_a_cards_triggered_abilities_are_counted_from_its_text_and_fewer_hooks_are_incomplete(database):
+    aang = card("Aang, the Last Airbender", "Flying\nWhen Aang enters, airbend up to one other target nonland permanent. (Exile it. When it would ...)\n"
+                "Whenever you cast a Lesson spell, Aang gains lifelink until end of turn.")
+    assert trigger_abilities(aang) == 2
+    assert trigger_abilities(card("Monk", "Flying, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)")) == 1
+    assert trigger_abilities(card("Altisaur", "Enrage — Whenever this creature is dealt damage, it fights up to one target creature.")) == 1
+    assert trigger_abilities(card("Bear", "Trample\n{2}: Bear gains exalted until end of turn.\nCreatures you control have \"When this creature dies, draw a card.\"")) == 0
+    assert trigger_abilities(card("Wake", "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced.")) == 0
+    assert trigger_abilities(card("Spell", "When you cast this spell, draw a card.\nWhenever this card is put into a graveyard from anywhere, shuffle.")) == 0
+    assert trigger_abilities(database.find("Wilson, Refined Grizzly")) == 1 and trigger_abilities(database.find("Island")) == 0   # ward is a trigger
+    lesson = {"kind": "event_trigger", "text": "Whenever you cast a Lesson spell, Aang gains lifelink until end of turn.", "on": {"event": "cast", "type": "Lesson", "who": "you"}}
+    enters = {"kind": "event_trigger", "text": "When Aang enters, airbend up to one other target nonland permanent.", "on": {"event": "enters", "self": True, "who": "you"}}
+    assert _incomplete(aang, [lesson]) == "its text has 2 triggered abilities and 1 are written" and _incomplete(aang, [lesson, enters]) is None
+    # Every hook a pattern, and still not "fully described": its cast goes on being audited until the enters trigger is written too.
+    assert not _needs_nothing_written(aang, {aang.name: [lesson]}) and _needs_nothing_written(aang, {aang.name: [lesson, enters]})
+
+
+def test_the_auditor_is_told_which_permanents_have_fewer_hooks_than_triggers(database, tmp_path):
+    library = tmp_path / "hooks.json"
+    library.write_text(json.dumps({"Tymna the Weaver": [{"kind": "static", "controller": "its controller", "text": "Lifelink"}],
+                                   "Rhystic Study": [{"kind": "event_trigger", "controller": "its controller", "on": {"event": "cast", "who": "opponent"},
+                                                      "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."}]}))
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.table, pod.table.game.turn.active
+    snapshot = pod.auditor.snapshot(table)
+    ids = [table.game.seats[me].library[0], table.game.seats[me].library[1]]
+    table.game.objects[ids[0]].name, table.game.objects[ids[1]].name = "Tymna the Weaver", "Rhystic Study"
+    table.patch([{"op": "move", "objs": ids, "to": "battlefield"}], "test")
+    pod.rehook()
+    tymna = next(table.handles[None].of("c", i) for i in table.game.battlefield if table.game.objects[i].name == "Tymna the Weaver")
+    assert pod.incomplete() == {tymna: "its text has 1 triggered abilities and 0 are written"}
+    told = pod.auditor.prompt(table, snapshot, incomplete=pod.incomplete()).split("THE TABLE NOW")[1]
+    line = next(text for text in told.splitlines() if text.startswith("    - Tymna the Weaver ["))
+    assert "(its hooks are incomplete, its text has 1 triggered abilities and 0 are written: write its hooks again)" in line and "(hooks written)" not in line
+    assert "(hooks written)" in next(text for text in told.splitlines() if text.startswith("    - Rhystic Study ["))
+    assert pod.undescribed() == ["Tymna the Weaver"]   # and its turn's audit is not put off behind the next turn
+
+
+def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_path):
+    assert _names_a_player({"text": "Whenever a creature dies, Wilhelt draws a card."}, ["Wilhelt", "Pir"], "Cryptbreaker\nWhenever ...") == "Wilhelt"
+    assert _names_a_player({"text": "Whenever Wilhelt attacks, create a Zombie."}, ["Wilhelt"], "Wilhelt, the Rotcleaver\n...") is None   # the card's own name
+    assert _names_a_player({"text": "At the beginning of seat 2's upkeep, draw."}, ["Wilhelt"], "") == "seat 2"
+    library = tmp_path / "hooks.json"
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.table, pod.table.game.turn.active
+    first = table.game.seats[me].library[0]
+    table.game.objects[first].name = "Rhystic Study"
+    table.patch([{"op": "move", "objs": [first], "to": "battlefield"}], "test")
+    handle = next(table.handles[None].of("c", i) for i in table.game.battlefield if table.game.objects[i].name == "Rhystic Study")
+    hook = {"kind": "event_trigger", "handle": handle, "source": "Rhystic Study", "on": {"event": "cast", "who": "opponent"},
+            "text": f"Whenever an opponent casts a spell, {NAMES[me]} may draw a card unless that player pays {{1}}."}
+    for text, kept in ((hook["text"], False), ("Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.", True)):
+        verdict = {**OK, "hooks": [{**hook, "text": text}]}
+        pod.apply_verdict(None, verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+        assert ("Rhystic Study" in pod.known_hooks) == kept and library.is_file() == kept
+        assert bool(pod.report["audits"][-1].get("hooks_refused")) != kept
+    assert any(e["text"] == hook["text"] for e in table.game.ledger) is False and len(table.game.ledger) == 1   # this game's ledger has the latest
+
+
+def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_path):
+    """In one game 5 of 28 turn-end audits ran in the background: most of the rest waited for a land that enters tapped, which no hook describes."""
+    assert _hookless("({T}: Add {R} or {W}.)\nThis land enters tapped unless you control a Mountain or a Plains.", ())                 # Clifftop Retreat
+    assert _hookless("({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.", ())            # Steam Vents
+    assert _hookless("This land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)", ("Cycling",))                      # a Triome
+    assert _hookless("Flying, haste", ("Flying", "Haste")) and _hookless("{T}, Sacrifice this token: Add one mana of any color.", ())
+    assert _hookless("Norin enters with a +1/+1 counter on it.", (), "Norin, Swift Survivalist")
+    assert not _hookless("Other Zombies you control get +1/+1.", ()) and not _hookless("Whenever this creature attacks, draw a card.", ())
+    assert not _hookless("Prowess", ("Prowess",)) and not _hookless("Decayed", ("Flying",))                                              # keywords that trigger
+    assert not _hookless("Creatures your opponents control enter tapped.", ())
+    library = tmp_path / "hooks.json"
+    study = {"kind": "event_trigger", "controller": "its controller", "on": {"event": "cast", "who": "opponent"},
+             "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."}
+    upkeep = {"kind": "event_trigger", "controller": "its controller", "text": "At the beginning of each of your postcombat main phases, you may pay X life."}
+    library.write_text(json.dumps({"Rhystic Study": [study], "Tymna the Weaver": [upkeep]}))
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.table, pod.table.game.turn.active
+
+    def arrives(name: str, token: dict | None = None) -> None:
+        if token:
+            table.patch([{"op": "create_token", "token": token, "controller": me}], "test")
+        else:
+            first = table.game.seats[me].library[0]
+            table.game.objects[first].name = name
+            table.patch([{"op": "move", "objs": [first], "to": "battlefield"}], "test")
+        pod.rehook()
+    arrives("Halimar Depths")                                           # "When this land enters, look at the top three cards": a trigger nobody has described
+    assert pod.undescribed() == ["Halimar Depths"]
+    table.game.objects[table.game.battlefield[-1]].entered_turn -= 1
+    for name, token in (("Evolving Wilds", None), ("Shorikai, Genesis Engine", None), ("Drake", {"name": "Drake", "types": "Creature — Drake", "power": 2, "toughness": 2, "text": "Flying"}),
+                        ("Rhystic Study", None), ("Tymna the Weaver", None)):
+        arrives(name, token)   # activated abilities only; a token with a keyword; a card that took a pattern from the library; one that took its text
+        assert pod.undescribed() == [], name
+    arrives("Zombie", DECAYED)
+    assert pod.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was

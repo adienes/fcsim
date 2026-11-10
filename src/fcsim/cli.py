@@ -62,6 +62,8 @@ def _model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_defau
     parser.add_argument("--max-cost", type=_cost_limit, default=argparse.SUPPRESS, metavar="USD|none",
                         help=f"Reported-cost limit (default: {cost_default:g} USD for Claude-only runs, none with Codex)")
     parser.set_defaults(default_max_cost=cost_default)
+    parser.add_argument("--stay-awake", action="store_true", help="On macOS, keep the machine from idle sleep while this runs "
+                        "(or set FCSIM_STAY_AWAKE=1). Off by default: whether the machine stays awake is its owner's decision")
 
 
 def _budget(args: argparse.Namespace) -> Budget:
@@ -74,9 +76,8 @@ def _budget(args: argparse.Namespace) -> Budget:
     return Budget(max_calls=args.max_calls, max_cost_usd=cost)
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="fcsim")
-    commands = parser.add_subparsers(dest="command", required=True)
+def _rules_parser(commands) -> None:
+    """The pinned rules reference."""
     rules = commands.add_parser("rules", help="Look up a pinned local rules snapshot")
     rules.add_argument("--directory", help="Rules directory, e.g. games/example/rules")
     rules.add_argument("--version", help="Explicit manifest version (default: the pinned default)")
@@ -99,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     export = actions.add_parser("export", help="Copy this pin into a new game/reference directory")
     export.add_argument("destination")
 
+
+def _cards_parser(commands) -> None:
+    """The local card data and research over it."""
     cards = commands.add_parser("cards", help="Manage the local copy of Scryfall's card data")
     card_actions = cards.add_subparsers(dest="action", required=True)
     card_actions.add_parser("update", help="Download current card data and rebuild the index")
@@ -117,6 +121,9 @@ def main(argv: list[str] | None = None) -> int:
     show = card_actions.add_parser("show", help="Look up one card by name")
     show.add_argument("name")
 
+
+def _deck_parser(commands) -> None:
+    """Decklists and deck projects."""
     deck = commands.add_parser("deck", help="Work with decklists")
     deck_actions = deck.add_subparsers(dest="action", required=True)
     check = deck_actions.add_parser("check", help="Legality, composition and shuffle statistics for a decklist")
@@ -156,6 +163,9 @@ def main(argv: list[str] | None = None) -> int:
     average.add_argument("commander")
     average.add_argument("--out", help="File to write (default: print)")
 
+
+def _audit_parser(commands) -> None:
+    """The auditor's scenario suite."""
     audit = commands.add_parser("audit", help="Measure the rules auditor against written scenarios")
     audit_actions = audit.add_subparsers(dest="action", required=True)
     audit_actions.add_parser("list", help="List the scenarios")
@@ -169,6 +179,9 @@ def main(argv: list[str] | None = None) -> int:
     suite.add_argument("--json", action="store_true")
     suite.add_argument("--out", help="Also write the full report, verdicts included, to this JSON file")
 
+
+def _play_parsers(commands) -> None:
+    """The commands that play a game: goldfish and pod."""
     fish = commands.add_parser("goldfish", help="An agent pilots a deck alone, audited")
     fish.add_argument("deck")
     fish.add_argument("--turns", type=int, default=5,
@@ -178,6 +191,37 @@ def main(argv: list[str] | None = None) -> int:
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
 
+    pod = commands.add_parser("pod", help="A multiplayer game: one agent per deck, audited")
+    pod.add_argument("decks", nargs="*", help="Two to four decklists, in turn order after a random start")
+    pod.add_argument("--resume", metavar="GAME_DIR", help="Play --cycles more rounds of an existing game instead of starting one")
+    pod.add_argument("--wait-for-limit", action="store_true", help="If the subscription's session limit stops the game, wait for it to "
+                     "reset and take the game up again, as often as it takes. Off by default: a game that carries on by itself "
+                     "spends the new session's allowance the moment it has one")
+    pod.add_argument("--rewind-to", type=int, metavar="EVENT", help="With --resume: first return the game to just after this event. "
+                     "What was played after it stays in the journal and is counted by nobody")
+    pod.add_argument("--because", default="", help="With --rewind-to: why, for the log")
+    pod.add_argument("--audit-every", choices=["turn", "checkpoint"], default="turn",
+                     help="Audit each whole turn (default), or every time the pen moves after an action (stricter, much slower)")
+    pod.add_argument("--triage-model", help="Model for respond-or-pass questions (default: the players' model)")
+    pod.add_argument("--triage-effort", default="low", help="Reasoning effort for respond-or-pass questions (default: low)")
+    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped")
+    pod.add_argument("--seed", type=int)
+    pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
+                     help="Add N opponents drawn at random from EDHREC's most-built commanders (their average lists); with --games, "
+                          "each game draws its own")
+    pod.add_argument("--allow-illegal", action="store_true",
+                     help="Play a list that breaks a deck-building rule (size, colour identity, a banned card) as it is. By default it is refused")
+    pod.add_argument("--keep-seating", action="store_true",
+                     help="Seat the decks in the order given. By default the seating is drawn from the seed, like who goes first")
+    pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
+    pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
+    _model_options(pod, audited=True, cost_default=40.0)
+    pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
+    pod.add_argument("--out", default="games")
+
+
+def _after_parsers(commands) -> None:
+    """What is made of a game once it is played, or while it is: summarize, review, report, rubric, pilot, status."""
     story = commands.add_parser("summarize", help="Write narrative.md, the story of a game, from its directory (uses the model)")
     story.add_argument("game_dir")
     story.add_argument("--style", choices=sorted(STYLES), default="story")
@@ -212,66 +256,59 @@ def main(argv: list[str] | None = None) -> int:
     where.add_argument("game_dir")
     where.add_argument("--json", action="store_true")
 
-    pod = commands.add_parser("pod", help="A multiplayer game: one agent per deck, audited")
-    pod.add_argument("decks", nargs="*", help="Two to four decklists, in turn order after a random start")
-    pod.add_argument("--resume", metavar="GAME_DIR", help="Play --cycles more rounds of an existing game instead of starting one")
-    pod.add_argument("--wait-for-limit", action="store_true", help="If the subscription's session limit stops the game, wait for it to "
-                     "reset and take the game up again, as often as it takes. Off by default: a game that carries on by itself "
-                     "spends the new session's allowance the moment it has one")
-    pod.add_argument("--rewind-to", type=int, metavar="EVENT", help="With --resume: first return the game to just after this event. "
-                     "What was played after it stays in the journal and is counted by nobody")
-    pod.add_argument("--because", default="", help="With --rewind-to: why, for the log")
-    pod.add_argument("--audit-every", choices=["turn", "checkpoint"], default="turn",
-                     help="Audit each whole turn (default), or every time the pen moves after an action (stricter, much slower)")
-    pod.add_argument("--triage-model", help="Model for respond-or-pass questions (default: the players' model)")
-    pod.add_argument("--triage-effort", default="low", help="Reasoning effort for respond-or-pass questions (default: low)")
-    pod.add_argument("--cycles", type=int, default=3, help="Turns per seat before the game is stopped")
-    pod.add_argument("--seed", type=int)
-    pod.add_argument("--random-opponents", type=int, default=0, metavar="N",
-                     help="Add N opponents drawn at random from EDHREC's most-built commanders (their average lists); with --games, "
-                          "each game draws its own")
-    pod.add_argument("--keep-seating", action="store_true",
-                     help="Seat the decks in the order given. By default the seating is drawn from the seed, like who goes first")
-    pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
-    pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
-    _model_options(pod, audited=True, cost_default=40.0)
-    pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
-    pod.add_argument("--out", default="games")
 
-    args = parser.parse_args(argv)
-    if args.command in ("goldfish", "pod", "summarize", "review") or (args.command == "audit" and args.action == "suite"):
-        _stay_awake()
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="fcsim")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for add in (_rules_parser, _cards_parser, _deck_parser, _audit_parser, _play_parsers, _after_parsers):
+        add(commands)
+    return parser
+
+
+def _error_code(error: Exception, command: str) -> str:
+    """Where an error came from: the card data, the rules reference or a model where the exception says so, and
+    otherwise the command that was run (a file it could not read, an argument it could not use)."""
+    return next((code for kind, code in ((CardsError, "cards_error"), (RulesError, "rules_error"), (RunnerError, "model_error"))
+                 if isinstance(error, kind)), f"{command}_error")
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    if hasattr(args, "stay_awake"):  # the commands that ask a model, and so can run for hours
+        if args.stay_awake or os.environ.get("FCSIM_STAY_AWAKE") == "1":
+            _stay_awake()
+        elif sys.platform == "darwin":
+            print("The machine may go to sleep while this runs, and the run stops while it sleeps; pass --stay-awake or set "
+                  "FCSIM_STAY_AWAKE=1 to keep it awake.", file=sys.stderr, flush=True)
     if args.command == "pod" and args.games > 1 and not args.resume:
         return _pods(args, list(argv) if argv is not None else sys.argv[1:])
-    if args.command in ("cards", "deck", "audit", "goldfish", "pod", "status", "summarize", "rubric", "pilot", "review", "report"):
-        try:
-            return {"cards": _cards, "deck": _deck, "audit": _audit, "goldfish": _goldfish, "pod": _pod, "status": _status, "summarize": _summarize, "rubric": _rubric, "pilot": _pilot, "review": _review, "report": _report}[args.command](args)
-        except (CardsError, RunnerError, ValueError, OSError) as exc:
-            print(json.dumps({"error": {"code": "cards_error", "message": str(exc)}}), file=sys.stderr)
-            return 2
     try:
-        reference = RulesReference(args.directory, version=args.version, as_of=args.as_of,
-                                   allow_future=args.allow_future)
-        match args.action:
-            case "info":
-                result = reference.info()
-            case "get":
-                result = reference.get_rule(args.number)
-            case "section":
-                result = reference.get_section(args.number, offset=args.offset, limit=args.limit)
-            case "glossary":
-                result = reference.get_glossary(args.term)
-            case "search":
-                result = reference.search_rules(args.query, limit=args.limit)
-            case "lookup":
-                result = reference.lookup_rule(args.query, limit=args.limit)
-            case "export":
-                result = reference.export_snapshot(args.destination)
-        print(json.dumps(result, indent=2, ensure_ascii=False))
-        return 0
-    except (RulesError, OSError) as exc:
-        print(json.dumps({"error": {"code": "rules_error", "message": str(exc)}}), file=sys.stderr)
+        return _COMMANDS[args.command](args)
+    except (CardsError, RulesError, RunnerError, ValueError, OSError) as exc:
+        print(json.dumps({"error": {"code": _error_code(exc, args.command), "message": str(exc)}}), file=sys.stderr)
         return 2
+
+
+def _rules(args: argparse.Namespace) -> int:
+    reference = RulesReference(args.directory, version=args.version, as_of=args.as_of,
+                               allow_future=args.allow_future)
+    match args.action:
+        case "info":
+            result = reference.info()
+        case "get":
+            result = reference.get_rule(args.number)
+        case "section":
+            result = reference.get_section(args.number, offset=args.offset, limit=args.limit)
+        case "glossary":
+            result = reference.get_glossary(args.term)
+        case "search":
+            result = reference.search_rules(args.query, limit=args.limit)
+        case "lookup":
+            result = reference.lookup_rule(args.query, limit=args.limit)
+        case "export":
+            result = reference.export_snapshot(args.destination)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
 
 
 def _cards(args: argparse.Namespace) -> int:
@@ -504,6 +541,8 @@ def _pod(args: argparse.Namespace) -> int:
                           seed=args.seed, out_root=args.out, rules=rules, resume=resume, audit_every=args.audit_every,
                           triage_runners=[make_runner(args.backend, model=args.triage_model or args.model, effort=args.triage_effort,
                                                       budget=budget) for _ in args.decks],
+                          role_notes={} if args.triage_model else {"triage": "the players' model: no --triage-model was given"},
+                          allow_illegal=args.allow_illegal,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
                           rewind_to=rewind_to, rewind_because=args.because, generic_guide=os.path.join("decks", "_generic", "primer.md"))
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
@@ -530,10 +569,11 @@ def _rounds_begun(game_dir: str) -> int:
 
 
 def _stay_awake() -> None:
-    """On macOS, keep the machine from idle sleep for as long as this process lives. A laptop on
-    battery sleeps within minutes of its owner leaving, and the second pod lost ninety minutes to it:
-    model calls simply stop, and the monotonic clock that times them stops too, so nothing shows."""
-    if sys.platform == "darwin" and shutil.which("caffeinate") and not os.environ.get("FCSIM_ALLOW_SLEEP"):
+    """On macOS, keep the machine from idle sleep for as long as this process lives. Only when asked: with --stay-awake
+    or FCSIM_STAY_AWAKE=1. A laptop on battery sleeps within minutes of its owner leaving, and the second pod lost
+    ninety minutes to it: model calls simply stop, and the monotonic clock that times them stops too, so nothing
+    shows. Whether to trade that for a machine that does not sleep is its owner's to decide, each time."""
+    if sys.platform == "darwin" and shutil.which("caffeinate"):
         subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -580,3 +620,7 @@ def _summarize(args: argparse.Namespace) -> int:
         print("\n" + text.read())
     print(f"Written to {result['narrative']}")
     return 0
+
+
+_COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "goldfish": _goldfish, "pod": _pod, "status": _status,
+             "summarize": _summarize, "rubric": _rubric, "pilot": _pilot, "review": _review, "report": _report}

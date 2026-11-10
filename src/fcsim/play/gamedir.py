@@ -35,6 +35,14 @@ def table_facts(card: Card) -> dict:
     return card.table_facts()
 
 
+def table_lookup(database: CardDatabase):
+    """The lookup a live table is given: what the card data says of each card today, as `table_facts` puts it."""
+    def lookup(name: str) -> dict | None:
+        card = database.find(name)
+        return card and table_facts(card)
+    return lookup
+
+
 class GameDirectory:
     """The event journal is appended at every commit, so an interrupted game loses nothing the
     table accepted. Snapshots and reports are written to a temporary file and moved into place."""
@@ -129,14 +137,15 @@ class GameDirectory:
                 cards[name] = {**card.to_dict(), "rulings": database.rulings(card)}
         self.write("cards.json", cards)
 
-    def card_lookup(self):
+    def card_lookup(self, fallback=None):
         """What the table was told about each card when this game was played, from the pinned copy.
         A replay must hand the table the same: triggers are queued by card type, so without it the
-        rebuilt game takes another path and the journal stops fitting."""
+        rebuilt game takes another path and the journal stops fitting. `fallback` is a lookup asked
+        about a name the game never pinned (a card made up by an effect, a game older than the pins)."""
         if not (self.path / "cards.json").is_file():
-            return None
+            return fallback
         cards = {name: Card.from_dict({k: v for k, v in data.items() if k != "rulings"}) for name, data in self.read("cards.json").items()}
-        return lambda name: table_facts(cards[name]) if name in cards else None
+        return lambda name: table_facts(cards[name]) if name in cards else fallback(name) if fallback else None
 
     def pin_rules(self, rules: RulesReference | None) -> None:
         if rules is not None:

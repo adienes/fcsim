@@ -4,11 +4,13 @@ The scheduler is simple on purpose. It wakes whichever seat the table is waiting
 for a seat that has priority on someone else's turn with nothing on the stack, audits at every
 checkpoint where something auditable happened, and turns the auditor's findings into waiting
 triggers and correction wakes. Narrower watches, triage and disputes come later (PLAN.md §6, §8).
+
+This module is the driver. What a player is told is in `briefing`, what is known about each card's
+hooks in `hooklib`, and the report a game leaves in `report`.
 """
 
 from __future__ import annotations
 
-import difflib
 import hashlib
 import json
 import random
@@ -19,74 +21,27 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..agents import BudgetExceeded, Runner, RunnerError, cost_summary
+from ..agents import BudgetExceeded, Runner, RunnerError
 from ..agents.runner import Reply, transient
-
-from ..audit import SERIOUS, Auditor, Judge, describe
-from ..audit.auditor import card_reference
+from ..audit import SERIOUS, Auditor, Judge
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer
 from ..rules import RulesReference
-from ..table import Table, mechanics, scripts, triggers
+from ..table import Table
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
 from ..tools import SeatTools
+from . import briefing as brief
 from . import rubric
-from .gamedir import GameDirectory, table_facts
-from .goldfish import _deck_reference
+from .briefing import SYSTEM, _arithmetic, _before_attacking, _correction, _WHY  # noqa: F401 - some only for those who import them from here
+from .gamedir import GameDirectory
+from .gamedir import table_lookup as _lookup  # the name narrative.py and the tests know it by
+from .hooklib import (  # noqa: F401 - as above
+    TOKEN, HookLibrary, _absolute, _hook_key, _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, _own_trigger,
+    _printed, _relative, _script_trusted, _tidy, trigger_abilities,
+)
+from .report import render
 
-SYSTEM = """\
-You are {name}, one of {count} players in a game of Magic: The Gathering (Commander) at a virtual \
-table, played through tools. Play to win, as a strong and fair player would: develop your board, \
-judge who is the real threat, hold interaction for what matters, attack where it helps you most. \
-Talk to the table with `say` when it serves you: make deals, point at threats, bluff about what \
-you hold. Deals are not binding. If you name the players you are speaking to in `to`, they answer \
-at once and their answers come back in the result, so you can settle something before you act. Never misstate the public game state or the rules.
-
-How the table works. The table is a tabletop, not a rules engine: it knows zones, turns and \
-priority, and no card text. You carry out every rule and card effect yourself with your tools, \
-honestly and exactly, and a rules auditor checks each stretch of play. If it finds an error of \
-yours you will be asked to correct it; if you are sure it is the auditor that is wrong, `contest` \
-the finding instead and a judge decides. If another player breaks a rule in a way that matters, \
-raise it with `dispute`. Read a card with lookup_card before relying on what it \
-does, including opponents' cards, and look a rule up when you are unsure.
-- get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: look again after acting.
-- When you cast a spell you keep priority; pass priority to let it resolve. Unless you cast it \
-as "auto_permanent", the table later waits for you to resolve it: use resolve, as many times as \
-the effect needs, then finish_resolution.
-- Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.
-- Every tool call is a round trip of a few seconds, so chain what you would do next anyway: cast, \
-activate or add_trigger with "pass": true; resolve with "finish": true when those mutations are all \
-that is left; and end your turn with one pass_priority carrying until "cleanup", your notes and your \
-response policy.
-- On your own turn, do not pass one step at a time: use pass_priority with `until`, and when you \
-are finished use until "cleanup", which passes through the rest of your turn. The table passes \
-for you through your own upkeep and draw steps when nothing is waiting there.
-- Put your triggered abilities on the stack (add_trigger) and carry out state-based actions, except \
-two the table does itself: a player at 0 life, 10 poison or 21 commander damage is removed, and a \
-commander that goes to a graveyard or exile, or would go to a hand or library, goes to the command \
-zone, from where it can be cast again. If you want your own commander to stay where it went (to \
-reanimate it, or to recast it from exile for less), give "stay": true in the move that puts it there. When an \
-effect sets up something for later ("return it at the beginning of the next end step"), record it \
-with the `delay` mutation as you resolve it, and the table will bring it back to you at that step.
-
-You are woken only when the table needs you: on your own turn, when something is on the stack \
-that you may respond to, to block, for a trigger or a question, or to correct an error. If you \
-are woken to respond and have no response, just pass priority. Your private notes are your only \
-memory between wakes. Every wake begins with a briefing: the table as it stands, with the handles \
-you need; your hand and the cards in play, with their text; and your notes. Act on it directly. \
-Call get_view only after you have changed the table and need fresh handles, and lookup_card only \
-for a card the briefing does not show. Update your notes with write_notes when your plans or your \
-read of the table change. When you pass priority and nobody responds, the same wake carries on: \
-the result says `carry_on` and shows the table again. A wake ends when the table stops waiting \
-for you: the result then says `wake`. When you end your turn tapped out, or hold nothing you would \
-respond with, call set_response_policy so the table stops asking you until your next turn. On \
-other players' turns you are asked whether you respond when something goes on the stack, when \
-attackers are declared and when blocks are; at other moments the table passes for you, except that \
-set_response_policy with hold_for_end_step gives you priority in the end step before your turn, \
-for an instant or a flash card you are holding for it. Then stop calling \
-tools and reply with one or two sentences on what you did and why; only you will see them."""
 
 _TRIAGE = {"type": "object", "additionalProperties": False, "required": ["respond", "ask_again", "why"],
            "properties": {"respond": {"type": "boolean"}, "ask_again": {"type": "boolean"},
@@ -111,20 +66,19 @@ _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", 
 _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",
              "declare_blockers": "declare_blockers", "combat_damage": "combat_damage", "discard": "finish_step",
              "held_step": "finish_step", "resolution": "finish_resolution", "correction": "finish_step"}
-_WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
-        "priority": "You have priority.", "resolution": "Your spell or ability is resolving: carry out its effect.",
-        "triggers": "One or more of your triggered abilities are waiting to go on the stack.",
-        "request": "Another player's effect asks you to choose.", "declare_attackers": "Declare your attackers.",
-        "declare_blockers": "You are being attacked: declare blockers.", "combat_damage": "Deal this step's combat damage.",
-        "discard": "It is your cleanup step and you have more than seven cards: discard down, then finish_step.",
-        "held_step": "The table has handed you a step it must not perform by itself."}
 
 
-def _lookup(database: CardDatabase):
-    def lookup(name: str) -> dict | None:
-        card = database.find(name)
-        return card and table_facts(card)
-    return lookup
+def _roles(runners: list, triage_runners: list | None, auditor_runner, judge_runner, notes: dict[str, str] | None = None) -> dict:
+    """What was run, for config.json: the backend, model and effort of every seat's pilot, of the runners that answer its
+    respond-or-pass questions, of the auditor and of the judge. A game's record otherwise says nothing of the effort its
+    pilots thought at, or that its quick questions went to the same model as its turns."""
+    def role(runner) -> dict:
+        return {"backend": getattr(runner, "backend", "custom"), "model": getattr(runner, "model", None), "effort": getattr(runner, "effort", None)}
+    found = {"seats": [role(r) for r in runners], "triage": [role(r) for r in triage_runners or runners], "auditor": role(auditor_runner),
+             "judge": role(judge_runner or auditor_runner)}
+    notes = {"judge": "the auditor's runner, with the judge's brief", "triage": "the seats' own runners"} \
+        | ({} if judge_runner is None else {"judge": ""}) | ({} if triage_runners is None else {"triage": ""}) | (notes or {})
+    return {**found, "notes": {k: v for k, v in notes.items() if v}}
 
 
 def _names(decks: list) -> list[str]:
@@ -140,7 +94,8 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
              resume: str | Path | None = None, audit_every: str = "turn", triage_runners: list[Runner] | None = None,
              refresh_before_blocks: bool = True, judge_runner: Runner | None = None, hook_library: str | Path | None = None,
              shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
-             generic_guide: str | Path | None = None, background_audits: bool = True, echo=lambda line: print(line, flush=True)) -> dict:
+             generic_guide: str | Path | None = None, background_audits: bool = True, allow_illegal: bool = False,
+             role_notes: dict[str, str] | None = None, echo=lambda line: print(line, flush=True)) -> dict:
     """Play up to `cycles` turns per seat. `runners[i]` pilots seat i; share one Budget across all
     runners and the auditor to cap the whole game.
 
@@ -162,7 +117,11 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
     `generic_guide` is a file every pilot reads before its own deck's primer: how to play Commander well, whatever
     the deck (decks/_generic/primer.md); the game keeps the text it began with.
     With `shuffle_seats` the decks are seated in an order drawn from the seed, so that who sits to whose
-    left changes from game to game as well as who goes first; `runners[i]` still pilots `deck_paths[i]`."""
+    left changes from game to game as well as who goes first; `runners[i]` still pilots `deck_paths[i]`.
+    A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
+    a resumed game is never refused. `role_notes` says, by role, anything about how a runner was chosen that the runner
+    cannot say itself ("triage": the players' model, no other having been asked for); config.json keeps it with the
+    backend, model and effort of every role."""
     from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
 
     earlier = GameDirectory.open(resume) if resume else None
@@ -183,21 +142,33 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
         if deck.unknown or not deck.commanders:
             raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
     names, count = _names(decks), len(decks)
+    roles = _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
     if earlier:
-        return _play(earlier, Table.replay(earlier.read("config.json")["table"], earlier.events(),
-                                           card_lookup=_lookup(database)),
-                     earlier.read("config.json")["seats"], decks, runners, auditor_runner, database, cycles, rules, echo,
+        config, events = earlier.read("config.json"), earlier.events()
+        # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
+        # journal down another path; the live data answers only for a name the game never pinned.
+        table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(_lookup(database)))
+        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles}]})
+        return _play(earlier, table,
+                     config["seats"], decks, runners, auditor_runner, database, cycles, rules, echo,
                      earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                      audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
                      judge_runner=judge_runner, hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
                      generic=generic, background_audits=background_audits)
+    issues = [validate_deck(deck, database) for deck in decks]
+    broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
+              for path, found in zip(deck_paths, issues, strict=True) if any(i.severity == "error" for i in found)]
+    if broken and not allow_illegal:
+        # Every game of one deck was played with 104 cards: the issue was written into config.json and the game went on.
+        raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " Fix the list (`fcsim deck check` shows it), "
+                         "or pass --allow-illegal to play it as it is.")
     seed = seed if seed is not None else secrets.randbelow(2 ** 31)
     if shuffle_seats:
         order = random.Random(f"seating-{seed}").sample(range(count), count)
         deck_paths, decks, runners = [deck_paths[i] for i in order], [decks[i] for i in order], [runners[i] for i in order]
         triage_runners = [triage_runners[i] for i in order] if triage_runners else None
-        projects, primers = [projects[i] for i in order], [primers[i] for i in order]
-        names = _names(decks)
+        projects, primers, issues = [projects[i] for i in order], [primers[i] for i in order], [issues[i] for i in order]
+        names, roles = _names(decks), _roles(runners, triage_runners, auditor_runner, judge_runner, role_notes)
     directory = GameDirectory(out_root, "pod_" + "-".join(names), seed)
     table = Table([{"name": name, "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]}
                    for name, deck in zip(names, decks, strict=True)], seed=seed,
@@ -215,10 +186,10 @@ def play_pod(deck_paths: list[str | Path], runners: list[Runner], auditor_runner
                                     "table": table.config, "models": [r.model for r in runners],
                                     "backends": [getattr(r, "backend", "custom") for r in runners],
                                     "auditor_model": auditor_runner.model,
-                                    "auditor_backend": getattr(auditor_runner, "backend", "custom"),
+                                    "auditor_backend": getattr(auditor_runner, "backend", "custom"), "roles": roles,
                                     "projects": [project.hashes(database) if project else None for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
-                                    "deck_issues": [[i.to_dict() for i in validate_deck(d, database)] for d in decks]})
+                                    "deck_issues": [[i.to_dict() for i in found] for found in issues]})
     return _play(directory, table, names, decks, runners, auditor_runner, database, cycles, rules, echo,
                  audit_every=audit_every, triage_runners=triage_runners, refresh_before_blocks=refresh_before_blocks,
                  judge_runner=judge_runner, hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
@@ -252,14 +223,7 @@ class _Pod:
         self.judge = Judge(self.judge_runner or self.auditor_runner, self.database, rules=self.rules, context=self.context)
         self.primers = primers or [""] * len(names)
         self.generic = generic
-        self.systems = [SYSTEM.format(name=name, count=self.count)
-                        + (f"\n\nHOW TO PLAY COMMANDER WELL (what the pilots at this table have learned, whatever the deck. It is advice, not "
-                           f"orders)\n{generic}" if generic else "")
-                        + (f"\n\nHOW THIS DECK LIKES TO BE PLAYED (guidance accepted from its earlier games. It is advice, not orders: check the "
-                           f"board and the cards as they are, and play to win)\n{primer}" if primer else "")
-                        + self.rule_zero(index)
-                        + "\n\nYOUR DECK (count, name, cost, type, text)\n" + _deck_reference(deck, self.database)
-                        for index, (name, deck, primer) in enumerate(zip(self.names, self.decks, self.primers, strict=True))]
+        self.systems = [brief.system_prompt(seat, self.names, self.decks, self.primers, generic, self.database) for seat in range(self.count)]
         self.current: dict = {}
         # Each seat's place in the log, so a wake can say what happened since its last one. After a
         # resume the players start from their notes and the board, not from the whole history again.
@@ -269,25 +233,18 @@ class _Pod:
         # What the auditor has written for each card so far, relative to its controller, so that another
         # copy of it, or the same card coming back, has its hooks from the moment it arrives and not from
         # the audit a turn later. In the second pod Wilhelt died, was recast, and missed his end-step trigger.
-        self.library = Path(self.hook_library) if self.hook_library else None
-        self.known_hooks: dict[str, list[dict]] = json.loads(self.library.read_text(encoding="utf-8")) if self.library and self.library.is_file() else {}
-        self.hooked: set[int] = set()
-        from_ledger: dict[str, list[dict]] = {}
-        for entry in self.table.game.ledger:  # a resumed game already has a ledger to learn from, where the library knows nothing better
-            source = self.table.game.objects.get(entry.get("source"))
-            if source is not None:
-                self.hooked.add(source.id)
-                from_ledger.setdefault(source.name, []).append(_relative(entry, source.controller))
-        self.known_hooks = {name: _tidy([_own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known_hooks}.items()}
+        self.hooks = HookLibrary(self.hook_library, self.database)
+        self.hooked: set[int] = self.hooks.learn_ledger(self.table.game)  # a resumed game already has a ledger to learn from
         if self.earlier is not None and self.table.game.mechanics < MECHANICS:
             self.table.upgrade()  # from here on the game is played under the table's current rules; the journal says so
         if self.earlier is not None:
             # A resumed game may have been hooked from an older description of a card than the library now holds.
             for obj in [self.table.game.objects[i] for i in self.table.game.battlefield]:
                 mine = [_relative(e, obj.controller) for e in self.table.game.ledger if e.get("source") == obj.id]
-                if obj.name in self.known_hooks and mine and sorted(map(str, mine)) != sorted(map(str, self.known_hooks[obj.name])):
+                known = self.hooks.of(obj)
+                if known and mine and sorted(map(str, mine)) != sorted(map(str, known)):
                     try:
-                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[obj.name], obj, self.database))
+                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), self.hooks.ready(obj))
                     except ValueError:
                         pass
         self.cleared = -1  # how long the journal was when the turn so far was last audited because a player stood to lose
@@ -303,6 +260,11 @@ class _Pod:
                         "triage": list((self.earlier or {}).get("triage", [])), "refreshes": list((self.earlier or {}).get("refreshes", [])),
                         "wakes": list((self.earlier or {}).get("wakes", [])), "audits": list((self.earlier or {}).get("audits", [])),
                         "earlier_usage": [*(self.earlier or {}).get("earlier_usage", []), *([self.earlier["usage"]] if (self.earlier or {}).get("usage") else [])]}
+
+    @property
+    def known_hooks(self) -> dict[str, list[dict]]:
+        """What the hook library holds, by card name or token definition."""
+        return self.hooks.known
 
     def holds_pen(self, seat: int) -> bool:
         return not self.table.awaiting_audit and seat in self.table.game.control.seats
@@ -334,7 +296,9 @@ class _Pod:
                     why = control.detail.get("action", control.kind)
                     result = {**result, "pen": {"kind": why, "seats": control.seats},
                               "carry_on": f"Nobody else acted and the table is waiting for you again: {_WHY.get(why, why)}{_arithmetic(self.table, me)} "
-                                          "Here is the table as it now stands.", "news": self.news(me), "table": self.briefing(me)}
+                                          "Here is the table as it now stands.", "news": self.news(me),
+                              "table": self.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
+                    self.current["shown"] |= self.shown(me)
                     self.seen[me] = len(self.table.events)
                 else:
                     self.table.close_wake(self.current["wake"])
@@ -345,83 +309,22 @@ class _Pod:
         return tools.definitions, call
 
     def when(self) -> str:
-        game = self.table.game
-        return (f"Round {game.seats[game.turn.active].turns_taken}, {self.names[game.turn.active]}'s turn "
-                f"(table turn {game.turn.number}), {game.turn.step} step.")
+        return brief.when(self.table, self.names)
 
     def hand_facts(self, seat: int) -> str:
-        """What an opening hand holds, counted, and what players of the format keep. Two of four games of one deck began
-        with seven cards, two lands and nothing cheap, kept though the first mulligan was free; one of them never saw a
-        fourth land. The decision stays the pilot's, and its deck's primer may know better."""
-        cards = [self.database.find(self.table.game.objects[i].name) for i in self.table.game.seats[seat].hand]
-        known = [card for card in cards if card is not None]
-        lands = [card for card in known if "Land" in card.table_facts()["types"]]
-        spells = [card for card in known if card not in lands]
-        rocks = [card.name for card in spells if card.table_facts().get("produces") and card.table_facts()["mana_value"] <= 3]
-        cheap = [card.name for card in spells if card.table_facts()["mana_value"] <= 2]
-        # Colours, which no pilot can count at the table: one kept four lands without white for a commander that costs {R}{W}{B},
-        # sure that "the deck has plenty of white sources to draw into". It had 14 in 104 cards, and saw none in six turns.
-        def makes(card) -> set[str]:
-            facts = card.table_facts()
-            return set(facts.get("produces") or []) & set("WUBRG") if "Land" in facts["types"] or (facts.get("produces") and facts["mana_value"] <= 3) else set()
-        deck = self.decks[seat]
-        wanted = [c for c in "WUBRG" if any(c in (commander.table_facts().get("mana_cost") or "") for commander in deck.commanders)]
-        here = set().union(*(makes(card) for card in known)) if known else set()
-        in_list = {c: sum(count for card, count in deck.cards if c in makes(card)) for c in wanted}
-        size = sum(count for _, count in deck.cards) + len(deck.commanders)
-        colours = (f" Your commander costs {' and '.join(c.table_facts().get('mana_cost') or '?' for c in deck.commanders)}. This hand's mana makes "
-                   f"{', '.join(c for c in 'WUBRG' if c in here) or 'no colour'}" + (f" and not {', '.join(c for c in wanted if c not in here)}" if set(wanted) - here else "")
-                   + f". In the whole list of {size}, sources of each: " + ", ".join(f"{c} {n}" for c, n in in_list.items()) + " (lands that fetch are not counted).") if wanted else ""
-        return (f"Counted for you: {len(lands)} land(s), {len(rocks)} cheap mana source(s) besides ({', '.join(rocks) or 'none'}), "
-                f"{len(cheap)} spell(s) costing two or less, out of {len(cards)} cards.{colours} As the format is usually played, a hand to keep has "
-                "three or four lands, or two with cheap mana beside them, makes the colours of its first plays, and has something to do in "
-                "the first three turns; the free mulligan is there to be used on a hand that does not.")
+        return brief.hand_facts(self.table, self.database, self.decks[seat], seat)
 
-    def briefing(self, seat: int) -> str:
-        """Everything a seat would otherwise spend two or three round trips fetching."""
-        view = self.table.view(seat)
-        mine = view["seats"][seat]["hand"].get("cards", [])
-        in_play = [o.get("name") for o in view["battlefield"]] + [i["source"] for i in view["stack"]] \
-            + [o.get("name") for s in view["seats"] for zone in ("command", "graveyard", "exile") for o in s[zone]]
-        hand = []
-        for card in mine:
-            known = self.database.find(card["name"])
-            face = known.front if known else None
-            stats = f" {face.power}/{face.toughness}" if face and face.power is not None else ""
-            hand.append(f"- [{card['handle']}] {card['name']}" + (f" {known.mana_cost} [{face.type_line}{stats}] "
-                                                                   f"{' '.join(known.text.split())}" if known else ""))
-        waiting = [f"- [{t['handle']}] {t['text']}" for t in view["waiting_triggers"] if t["seat"] == seat]
-        asked = [f"- [{q['handle']}] from {self.names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
-                 for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat]
-        # A wake is a fresh session: without this a player repeats what it did a moment ago, such as
-        # putting the same end-step trigger on the stack again each time it gets priority in that step.
-        done = [f"- [{e['step']}] " + " ".join(e["public"]) for e in self.table.events
-                if e["seat"] == seat and e["turn"] == self.table.game.turn.number and e["public"]
-                and e["tool"] not in ("pass_priority", "write_notes")][-25:]
-        return "\n".join(["WHAT YOU HAVE ALREADY DONE THIS TURN (do not repeat it: each ability triggers once per event)",
-                          *(done or ["(nothing yet)"]), "",
-                          "THE TABLE (the codes in brackets are your handles; NOW is a creature's current power and toughness as "
-                          "the auditor last worked it out: trust it unless the board has changed since)",
-                          describe(view, self.database), "", "YOUR HAND", *(hand or ["(empty)"]),
-                          "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, extra costs, "
-                          "Treasures or X), with a payment you can use as it stands:",
-                          *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
-                             + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}"
-                             for a in self.table.affordable(seat)] or ["- nothing"]),
-                          *_before_attacking(self.table, seat),
-                          *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK", *waiting] if waiting else []),
-                          *(["", "QUESTIONS FOR YOU", *asked] if asked else []),
-                          *(["", "THE JUDGE'S RULINGS IN THIS GAME (they bind everyone, the auditor included)",
-                             *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] else []),
-                          "", "CARDS IN PLAY", card_reference([n for n in in_play if n], self.database, rulings_per_card=0) or "(none)",
-                          "", "YOUR NOTES", self.table.notes[seat] or "(none yet)"])
+    def reference(self, seat: int, view: dict | None = None) -> list[str]:
+        return brief.reference(self.table, self.database, seat, view)
+
+    def shown(self, seat: int) -> set[str]:
+        return brief.shown(self.table, self.database, seat)
+
+    def briefing(self, seat: int, *, known: set[str] | None = None) -> str:
+        return brief.briefing(self.table, self.database, self.names, seat, known=known)
 
     def news(self, seat: int) -> str:
-        events = self.table.act(seat, "get_log", {"since": self.seen[seat]})["events"]
-        lines = [f"[{e['step']}] " + " ".join(e["text"]) + (" (to you: " + " ".join(e["private"]) + ")" if e.get("private") else "")
-                 for e in events if (e["text"] and not e.get("passes") and (e["tool"] != "pass_priority" or len(e["text"]) > 1))
-                 or e.get("private")][-40:]  # passes are noise, unless the table did something by itself as one was made
-        return "Since your last wake:\n" + "\n".join(lines) if lines else "Nothing has happened since your last wake."
+        return brief.news(self.table, seat, self.seen[seat])
 
     def ask_all(self, prompts: dict[int, str], schema: dict, *, quick: bool = False, thorough: frozenset[int] | set[int] = frozenset()) -> list:
         """One question, no tools, to several seats at the same time: (seat, reply) for each. Every such
@@ -437,17 +340,7 @@ class _Pod:
             return list(pool.map(lambda seat: (seat, runner(seat).ask(self.systems[seat], prompts[seat], schema=schema)), prompts))
 
     def rule_zero(self, seat: int) -> str:
-        """What the other players said their decks do before the game, as players do: each deck's own summary of its plan
-        (the Gameplan section of its primer), or only its commander where it has none. A pilot who knows that Obeka takes
-        extra upkeeps can see Obeka's big turn coming."""
-        said = []
-        for other, (name, deck, primer) in enumerate(zip(self.names, self.decks, self.primers, strict=True)):
-            if other == seat:
-                continue
-            plan = re.search(r"^## Gameplan[^\n]*\n(.+?)(?=^## |\Z)", primer or "", re.S | re.M)
-            commanders = " and ".join(c.name for c in deck.commanders)
-            said.append(f"- {name} ({commanders}): " + (" ".join(plan[1].split()) if plan else "said nothing about its deck beyond its commander."))
-        return "\n\nWHAT THE OTHER PLAYERS SAID THEIR DECKS DO (before the game, as players do; their cards are theirs to know)\n" + "\n".join(said) if said else ""
+        return brief.rule_zero(self.names, self.decks, self.primers, seat)
 
     def big_turn(self, seat: int) -> bool:
         """Whether to ask a seat whose standing policy says not to: another player has cast three or more spells this turn,
@@ -659,7 +552,7 @@ class _Pod:
     def wake(self, server: McpServer, seat: int, kind: str, extra: str = "") -> None:
         token, handle = secrets.token_hex(16), self.table.open_wake(seat, kind)
         self.current.update(tools=SeatTools(self.table, seat, handle, database=self.database, rules=self.rules), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0)
+                       seat=seat, ended=False, replies=0, shown=self.shown(seat))
         game = self.table.game
         self.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
@@ -698,16 +591,6 @@ class _Pod:
         self.directory.append(f"transcript-seat-{seat}.jsonl", {**entry, "calls": self.current["tools"].calls})
         self.directory.write(f"notes-seat-{seat}.md", self.table.notes[seat])
         self.current.update(tools=None, token=None, wake=None)
-
-    def remember(self, hooks: dict[str, list[dict]]) -> None:
-        """Write these cards' hooks into the library. Other games may be writing too: merge into what is on disk now, and swap the file in whole."""
-        if not self.library or not hooks:
-            return
-        on_disk = json.loads(self.library.read_text(encoding="utf-8")) if self.library.is_file() else {}
-        self.library.parent.mkdir(parents=True, exist_ok=True)
-        scratch = self.library.with_suffix(f".{secrets.token_hex(4)}.tmp")
-        scratch.write_text(json.dumps({**on_disk, **hooks}, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        scratch.replace(self.library)
 
     def owed(self) -> tuple | None:
         """After a resume: the snapshot the audit still owed would have begun from, or None if nothing is owed.
@@ -766,7 +649,7 @@ class _Pod:
         note = ("The table is about to remove " + "; ".join(f"{self.names[seat]} ({reason})" for seat, reason in losing) + " from the game as a state-based "
                 "action. Nothing brings a player back, so the turn so far is checked first: say whether what led to it was played correctly. Do not "
                 "report that they are still in the game; that is what happens next.") if losing else ""
-        prompt, end, turn = self.auditor.prompt(self.table, snapshot, note=note), len(self.table.events), self.table.game.turn.number
+        prompt, end, turn = self.auditor.prompt(self.table, snapshot, note=note, incomplete=self.incomplete()), len(self.table.events), self.table.game.turn.number
         if defer and self.can_defer():
             # Between turns, and nothing arrived this turn that the next may need described first: the next turn starts at
             # once, and the verdict is applied when it comes. An audit was a fifth of a game, every second of it waited for.
@@ -781,23 +664,34 @@ class _Pod:
         self.apply_verdict(server, verdict, reply, snapshot=snapshot, unit=unit, end=end, turn=turn, losing=losing)
 
     def can_defer(self) -> bool:
-        """Whether this turn's audit can run while the next one is played: every permanent that arrived this turn is one the
-        auditor has nothing to write down for, so no trigger of the next turn waits on its description."""
+        """Whether this turn's audit can run while the next one is played: no permanent that arrived this turn is one the
+        auditor has yet to write hooks for, so no trigger of the next turn waits on its description."""
         return self.audit_every == "turn" and self.background is not None and not self.undescribed()
 
     def undescribed(self) -> list[str]:
-        """The permanents that arrived this turn that the auditor has yet to describe: what keeps its audit from the background."""
+        """The permanents that arrived this turn that the audit still owes hooks: what keeps it from the background. Not owed
+        any: a permanent whose text has nothing a hook could say (a land that enters tapped, a token with flying); and one
+        that took its hooks from the library as it arrived, all its triggers among them. The audit of such a turn finds
+        what was played wrongly just the same, a little later; what it could not do later is describe a card in time."""
         game, found = self.table.game, []
         for obj in (game.objects[i] for i in game.battlefield):
             if obj.entered_turn != game.turn.number:
                 continue
-            if obj.face_down or (obj.token is not None and str(obj.token.get("text") or "").strip()):
+            if obj.face_down:
                 found.append(obj.name if obj.public else "a face-down permanent")
-                continue
-            card = self.database.find(obj.name) if obj.token is None else None
-            if obj.token is None and (card is None or not _needs_nothing_written(card, self.known_hooks)):
+            elif not self.owes_no_hooks(obj):
                 found.append(obj.name)
         return found
+
+    def owes_no_hooks(self, obj) -> bool:
+        """Whether the auditor has nothing to write down for this permanent as it stands."""
+        return self.hooks.owes_nothing(obj, self.table.game.ledger)
+
+    def incomplete(self) -> dict[str, str]:
+        """The permanents whose hooks, as the library holds them, are fewer than the triggers in their card's text: by public
+        handle, with what is missing, for the auditor to write them again."""
+        game = self.table.game
+        return {self.table.handles[None].of("c", obj.id): lacks for obj in (game.objects[i] for i in game.battlefield) if (lacks := self.hooks.lacks(obj))}
 
     def settle_audit(self, server: McpServer, *, wait: bool) -> bool:
         """Apply a deferred audit's verdict if it has come, or with `wait` once it comes. Only where the table can stop: at
@@ -843,10 +737,11 @@ class _Pod:
                 source = self.table.game.objects.get(self.table.handles[None].resolve("c", hook.get("handle")) or -1)
                 if source is None or not hook.get("script"):
                     continue
-                known = next((h for h in self.known_hooks.get(source.name, []) if _hook_key(h) == _hook_key(hook)), {})
+                name = _library_key(source)
+                known = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(hook)), {})
                 times = (known.get("script_seen", 0) if known.get("script") == hook["script"] else 0) + 1
-                counts[(source.name, _hook_key(hook))] = times
-                hook["scripted"] = _script_trusted(self.database.find(source.name), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
+                counts[(name, _hook_key(hook))] = times
+                hook["scripted"] = _script_trusted(_printed(source, self.database), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
             try:
                 self.table.apply_hooks(verdict["hooks"])
             except ValueError as error:
@@ -857,15 +752,24 @@ class _Pod:
                 source = self.table.game.objects.get(entry.get("source"))
                 if source is not None and source.id in described:
                     self.hooked.add(source.id)
+                    name = _library_key(source)
                     learned = _own_trigger(source.name, _relative(entry, source.controller))
                     learned.pop("scripted", None)
                     if learned.get("script"):
-                        before = next((h for h in self.known_hooks.get(source.name, []) if _hook_key(h) == _hook_key(learned)), {})
-                        learned |= {"script_seen": counts.get((source.name, _hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
-                    if learned not in fresh.setdefault(source.name, []):
-                        fresh[source.name].append(learned)
+                        before = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(learned)), {})
+                        learned |= {"script_seen": counts.get((name, _hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
+                    if learned not in fresh.setdefault(name, []):
+                        fresh[name].append(learned)
+            for name in list(fresh):  # kept for other copies, in other games: a description that names a player of this one is not
+                source = next(o for o in self.table.game.objects.values() if o.id in described and _library_key(o) == name)
+                card = _printed(source, self.database)
+                own = f"{source.name}\n{card.text if card else (source.token or {}).get('text', '')}"
+                named = [who for hook in fresh[name] if (who := _names_a_player(hook, self.names, own))]
+                if named:
+                    del fresh[name]
+                    record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
             self.known_hooks.update(fresh)
-            self.remember(fresh)
+            self.hooks.remember(fresh)
         for finding in verdict.get("findings", []):
             # One finding against a scripted resolution and the script is never trusted again, in this game or a later one.
             told = self.table.events[finding["event"]]["public"] if isinstance(finding.get("event"), int) and 0 <= finding["event"] < len(self.table.events) else []
@@ -878,9 +782,9 @@ class _Pod:
                     for hook in self.known_hooks[blamed]:
                         hook["script_revoked"] = True
                     self.echo(f"         the script for {blamed} is revoked: {finding['summary'][:120]}")
-                    for obj in [o for o in self.table.game.objects.values() if o.zone == "battlefield" and o.name == blamed]:
+                    for obj in [o for o in self.table.game.objects.values() if o.zone == "battlefield" and _library_key(o) == blamed]:
                         self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[blamed], obj, self.database))
-                    self.remember({blamed: self.known_hooks[blamed]})
+                    self.hooks.remember({blamed: self.known_hooks[blamed]})
         self.table.apply_computed(verdict.get("computed") or [])
         self.stamped[0] = _characteristics_print(self.table)
         actors = [e["seat"] for e in unit if e["seat"] is not None]
@@ -923,7 +827,7 @@ class _Pod:
             self.report["ending"] = "stands: everything up to the last loss had been audited before it was applied"
             return
         self.echo(f"         auditing the {len(unit)} events that ended the game ...")
-        verdict, reply = self.auditor.audit(self.table, snapshot)
+        verdict, reply = self.auditor.audit(self.table, snapshot, incomplete=self.incomplete())
         record = {"turn": self.table.game.turn.number, "events": [snapshot[2], len(self.table.events)], **verdict, "seconds": round(reply.seconds, 1),
                   "final": True}
         self.report["audits"].append(record)
@@ -972,9 +876,10 @@ class _Pod:
         game = self.table.game
         for obj in [game.objects[i] for i in game.battlefield if i not in self.hooked]:
             self.hooked.add(obj.id)
-            if obj.face_down or obj.name not in self.known_hooks:
+            ready = None if obj.face_down else self.hooks.ready(obj)
+            if ready is None:
                 continue
-            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in _absolute(self.known_hooks[obj.name], obj, self.database)]
+            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in ready]
             try:
                 self.table.apply_hooks(hooks)
             except ValueError:
@@ -1045,8 +950,7 @@ class _Pod:
                 # Aang, Swift Savior came in during an attack and its controller never got to stack the trigger.
                 arrived = [o for o in (game.objects[i] for i in game.battlefield) if o.controller == seat and o.id not in self.greeted
                            and o.entered_turn == game.turn.number and o.token is None
-                           and not any(e.get("source") == o.id for e in game.ledger)
-                           and not ((card := self.database.find(o.name)) is not None and _needs_nothing_written(card, self.known_hooks))]
+                           and not any(e.get("source") == o.id for e in game.ledger) and not self.owes_no_hooks(o)]
                 self.greeted.update(o.id for o in game.objects.values() if o.controller == seat and o.zone == "battlefield")
                 if arrived:
                     if seat != me:
@@ -1059,6 +963,12 @@ class _Pod:
                 # to keep was told it had priority, in its upkeep, and played a land there.
                 self.table.act(seat, "pass_priority")
                 continue
+            if kind == "combat_damage" and _plain_combat(self.table):
+                # Nothing has happened since the attack that could change how damage is dealt, and the sums
+                # are the table's: no session is opened for the attacker to say yes to them, and one that is
+                # open is not asked to.
+                if "error" not in self.table.act(seat, "combat_damage", {"as_proposed": True}):
+                    continue
             if seat == me:
                 return "yours"
             if kind in ("priority", "declare_blockers") and _cannot_act(self.table, seat, kind):
@@ -1066,11 +976,6 @@ class _Pod:
                 continue
             if kind == "triggers" and seat != me and self.ask_about_triggers and self.waiting_triggers(seat):
                 continue
-            if kind == "combat_damage" and seat != me and _plain_combat(self.table):
-                # Nothing has happened since the attack that could change how damage is dealt, and the sums
-                # are the table's: no session is opened for the attacker to say yes to them.
-                if "error" not in self.table.act(seat, "combat_damage", {"as_proposed": True}):
-                    continue
             if kind == "declare_blockers" and self.refresh_before_blocks and self.stamped[0] != _characteristics_print(self.table):
                 if me is not None:
                     return "wake"  # the attacker's wake is over either way: somebody has to choose blocks
@@ -1173,41 +1078,9 @@ class _Pod:
         return self.report
 
 
-
-
 def _play(*args, **kwargs) -> dict:
     """Schedule seats and audits until the game ends or `cycles` more rounds have been played."""
     return _Pod(*args, **kwargs).run()
-
-
-def _before_attacking(table: Table, seat: int) -> list[str]:
-    """On a seat's own turn, before it declares attackers: what the others could swing back with, and what it would have
-    left to block. The table can count this much from printed values, counters and the auditor's numbers, and a pilot
-    left to count it did not: one attacked with everything two turns running and went from 40 life to out in two rounds."""
-    game, lookup = table.game, table.card_lookup
-    if game.turn.active != seat or game.turn.step not in ("main1", "begin_combat", "declare_attackers") or game.turn.attackers:
-        return []
-
-    def creatures(index: int) -> list:
-        return [game.objects[i] for i in game.battlefield
-                if game.objects[i].controller == index and "creature" in game.objects[i].type_line.lower() and not game.objects[i].phased_out]
-    lines = ["", "BEFORE YOU ATTACK (the table's count, from printed values, counters and the auditor's numbers; what cards do to combat is "
-                 "not counted). Each opponent untaps before it can attack you:"]
-    for other in game.seats:
-        if other.index == seat or other.status != "alive":
-            continue
-        known = [mechanics.stats(game, obj, lookup) for obj in creatures(other.index)]
-        power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
-        unsure = sum(1 for k in known if k is None)
-        lines.append(f"- {other.name}: {other.life} life; {len(known)} creature(s) with {power} power" + (f", {flying} of it flying" if flying else "")
-                     + (f", and {unsure} whose power the table does not know" if unsure else ""))
-    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in creatures(seat)]
-    stays = [obj.name for obj, k in mine if k and "vigilance" in k["keywords"]]
-    air = [obj.name for obj, k in mine if k and k["keywords"] & {"flying", "reach"}]
-    lines.append(f"- You: {game.seats[seat].life} life; {len(mine)} creature(s). Whatever attacks now without vigilance stays tapped through "
-                 "every other player's turn and cannot block" + (f"; vigilance: {', '.join(stays)}" if stays else "")
-                 + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + ".")
-    return lines
 
 
 def _must_lose(table: Table) -> list[tuple[int, str]]:
@@ -1226,18 +1099,6 @@ def _must_lose(table: Table) -> list[tuple[int, str]]:
     return lost
 
 
-def _arithmetic(table: Table, seat: int) -> str:
-    """What the table has worked out for the combat damage step it is waiting on, for the prompt of the player who deals it."""
-    proposal = table.proposed_damage(seat)
-    if proposal is None:
-        return ""
-    return (" THE TABLE'S ARITHMETIC for this " + ("first-strike " if proposal["first_strike_step"] else "") + "damage step, from "
-            + " and ".join(proposal["basis"]) + ": " + "; ".join(proposal["lines"]) + ". Call combat_damage with as_proposed true to deal "
-            "exactly this, unless a card changes how this combat's damage works"
-            + (f" or you want to divide the damage of {', '.join(proposal['needs_your_choice'])} among its blockers differently"
-               if proposal["needs_your_choice"] else "") + ".")
-
-
 def _plain_combat(table: Table) -> bool:
     """True when the table's arithmetic can simply be applied: it has the numbers, no attacker's damage
     needs dividing, nothing was cast, activated or resolved since attackers were declared, no creature
@@ -1254,120 +1115,6 @@ def _plain_combat(table: Table) -> bool:
         return False
     return not any(re.search(r"damage|prevent|protection|can't be blocked|assign", str(e.get("text", "")), re.I)
                    for e in game.ledger if e.get("kind") == "static")
-
-
-def _needs_nothing_written(card, known_hooks: dict) -> bool:
-    """A card the auditor has nothing to write down for: it only taps for mana or has keywords the
-    table is already told, or every hook an auditor wrote for it before is one the table handles."""
-    if any(h.get("script") and h.get("script_seen", 0) < 2 and not h.get("script_revoked") for h in known_hooks.get(card.name, [])):
-        return False  # its script is waiting for a second opinion, which only an audit can give
-    if card.name in known_hooks:
-        return all(h.get("kind") in ("step_trigger", "hold") or (h.get("kind") == "event_trigger" and (h.get("on") or {}).get("event"))
-                   for h in known_hooks[card.name])
-    keywords = {k.lower() for k in card.keywords}
-    for line in (re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()):
-        if not line or re.fullmatch(r"\{T\}: Add [^.]*\.", line):
-            continue
-        if not all(part.strip().lower() in keywords for part in re.split(r"[,;]", line)):
-            return False
-    return True
-
-
-_CHOICES = re.compile(r"\b(may|targets?|chooses?|up to|unless|if|random|any number|instead|x|that many|for each|equal to|where|or|each time|twice)\b", re.I)
-
-
-def _script_trusted(card, hook: dict) -> bool:
-    """Whether the table may carry this hook's script out by itself. All of: the script uses only the
-    table's own operations; the auditor has written the same script for this card at two audits or more;
-    no finding has ever been made against it; and the card's printed ability, found from the hook's
-    text, has no choice, target, condition or variable amount in its effect."""
-    if card is None or not hook.get("script") or scripts.problem(hook["script"]) or hook.get("script_revoked") or hook.get("script_seen", 0) < 2:
-        return False
-    lines = [re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()]
-    scored = [(difflib.SequenceMatcher(None, str(hook.get("text", "")).lower(), line.lower()).ratio(), line) for line in lines if line]
-    ratio, printed = max(scored, default=(0, ""))
-    effect = printed.split(", ", 1)[1] if ", " in printed else printed
-    if any(step.get(k) in scripts.AMOUNTS for step in hook["script"] if isinstance(step, dict) for k in ("count", "delta")):
-        effect = re.sub(r"\bthat (many|much)\b", "", effect, flags=re.I)  # a variable amount the table saw for itself is no unknown
-    return ratio >= 0.55 and not _CHOICES.search(effect)
-
-
-def _absolute(hooks: list[dict], obj, database: CardDatabase) -> list[dict]:
-    """Library hooks made ready for one permanent: its controller put back where the library says "its
-    controller", and each script marked trusted or not."""
-    ready = []
-    for hook in hooks:
-        made = {k: (obj.controller if v == "its controller" else v) for k, v in hook.items() if k not in ("script_seen", "script_revoked", "scripted")}
-        if hook.get("script"):
-            made["scripted"] = _script_trusted(database.find(obj.name), hook)
-        ready.append(made)
-    return ready
-
-
-def _hook_key(hook: dict) -> tuple | None:
-    """What makes two hooks the same ability: their kind and what they fire on, not their wording."""
-    on = hook.get("on") or {}
-    if not on and hook.get("kind") == "event_trigger":
-        return None
-    return (hook.get("kind"), hook.get("step"), str(hook.get("whose", hook.get("seat"))),
-            *(str(triggers.pattern(on).get(k)) for k in ("event", "from", "to", "who", "self", "attached", "other", "kind", "sign")), len(on.get("any_of") or []))
-
-
-def _tidy(hooks: list[dict]) -> list[dict]:
-    """One hook for one ability. Descriptions of the same card written at different times differ in
-    wording and in detail; of those that would fire on the same thing, the first stands. A hook that is
-    text alone is dropped when a patterned one says much the same."""
-    kept: list[dict] = []
-    for hook in hooks:
-        key = _hook_key(hook)
-        if key is not None and hook.get("kind") == "static":
-            key = (*key, hook.get("text"))
-        if key is None or not any(key == k for k, _ in kept):
-            kept.append((key, hook))
-    patterned = [h for k, h in kept if k is not None and h.get("kind") == "event_trigger"]
-    return [h for k, h in kept if k is not None or not any(
-        difflib.SequenceMatcher(None, str(h.get("text", "")).lower(), str(p.get("text", "")).lower()).ratio() > 0.5 for p in patterned)]
-
-
-def _own_trigger(name: str, hook: dict) -> dict:
-    """A backstop for a hook whose text plainly says it triggers on its own permanent ("Whenever The
-    Wise Mothman enters or attacks", "When this land enters") but whose `on` does not: without
-    `self` the table would offer it whenever anything entered or attacked."""
-    if hook.get("kind") != "event_trigger":
-        return hook
-    if re.search(r"\bwhen(?:ever)? (?:equipped|enchanted|fortified) (?:creature|land|permanent|artifact)\b", str(hook.get("text", "")), re.I):
-        # The same for what it is attached to: written as "anyone's creature attacks", Pip-Boy 3000 asked
-        # its controller about every attack at the table while it lay unattached.
-        on = {k: v for k, v in (hook.get("on") or {}).items() if k != "who"}
-        return {**hook, "on": {**on, "attached": True}} if on.get("event") or on.get("any_of") else hook
-    short = re.escape(name.split(",")[0])
-    found = re.search(rf"\bwhen(?:ever)? (?:this \w+|{re.escape(name)}|{short}) (enters|attacks|dies|leaves)", str(hook.get("text", "")), re.I)
-    if not found:
-        return hook
-    on = dict(hook.get("on") or {})
-    on.setdefault("event", found[1].lower())
-    on.setdefault("who", "you")
-    return {**hook, "on": {**on, "self": True}}
-
-
-def _relative(entry: dict, controller: int) -> dict:
-    """A ledger entry as a hook that can be written again for another copy of the card: whoever
-    controlled the permanent is remembered as "its controller", not as a seat number."""
-    hook = {k: v for k, v in entry.items() if k != "source"}
-    return {k: ("its controller" if k in ("controller", "seat", "whose") and v == controller else v) for k, v in hook.items()}
-
-
-def _correction(detail: dict) -> str:
-    """What a seat is told when the pen is handed to it to put the table right."""
-    if detail.get("final"):
-        return ("You contested the auditor's finding and the judge has ruled that there is something to correct. The ruling is "
-                "final. Put the table right with `act` (say what you are correcting in `because`), then call finish_step.\n- "
-                + detail["finding"])
-    return ("The rules auditor found a problem with what you did. If it is right, put the table right with `act` (say what you "
-            "are correcting in `because`), then call finish_step. If you are sure it is wrong, do not change anything: call "
-            "`contest` with your reason, quoting the card or the rule, and an independent judge will rule. The auditor does "
-            "raise false alarms, and a wrong correction damages the game as much as a missed one.\n"
-            + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
 
 
 def _characteristics_print(table: Table) -> tuple:
@@ -1453,39 +1200,3 @@ def _default_action(table: Table, seat: int) -> str | None:
     return None if "error" in result else f"the driver chose `{kind}` by default"
 
 
-def render(report: dict) -> str:
-    lines = [f"# Pod: {', '.join(report['seats'])}", "",
-             f"Seed {report['seed']}. {report.get('rounds', '?')} rounds ({report['turns_played']} table turns). "
-             + (f"Winner: {report['winner']}." if report["winner"] else "No winner yet."),
-             "", "| Seat | Status | Life | Hand | Permanents | Commander casts | Commander damage taken |", "| --- | --- | --- | --- | --- | --- | --- |"]
-    lines += [f"| {s['name']} | {s['status']} | {s['life']} | {s['hand']} | {s['permanents']} | "
-              f"{', '.join(f'{k}: {v}' for k, v in s['commander_casts'].items()) or '-'} | "
-              f"{', '.join(f'{k}: {v}' for k, v in s['commander_damage'].items()) or '-'} |" for s in report["standings"]]
-    lines += ["", "## What each player said they were doing", ""]
-    for entry in report["wakes"]:
-        summary = " ".join(entry["summary"].split())
-        if summary and entry["kind"] != "mulligan":
-            lines.append(f"- Turn {entry['turn']}, **{report['seats'][entry['seat']]}** ({entry['kind']}): {summary}"
-                         + (f" _({entry['forced']})_" if entry["forced"] else ""))
-    serious = [(a["turn"], f) for a in report["audits"] for f in a.get("findings", []) if f["kind"] in SERIOUS]
-    rulings = report.get("rulings", [])
-    lines += ["", "## Rules health", "",
-              f"The journal {report.get('journal', 'was not checked')}. {len(report['audits'])} audits; {len(serious)} finding(s); "
-              + (f"{len(rulings)} contested ({', '.join(f'{n} {d}' for d in ('uphold', 'overrule', 'amend') if (n := sum(1 for r in rulings if r['decision'] == d)))}); " if rulings else "") +
-              f"{sum(len(w['tool_errors']) for w in report['wakes'])} rejected tool call(s); "
-              f"{sum(1 for w in report['wakes'] if w['forced'])} wake(s) the driver had to finish."]
-    lines += [f"- Turn {turn}, {f['kind']}: {f['summary']}" for turn, f in serious]
-    if report.get("ending"):
-        lines += ["", f"**The ending {report['ending']}**" + (" Nothing can be corrected in a game that is over: read the result with that in mind."
-                                                           if report["ending"].startswith("contested") else "")]
-    lines += [f"- Turn {r['turn']}, the judge ({r['decision']}) on {report['seats'][r['seat']]}'s contest: {r['explanation']}" for r in rulings]
-    if report.get("rubric"):
-        lines += ["", rubric.render_markdown(report["rubric"]).rstrip()]
-    usage = report["usage"]
-    lines += ["", "## Usage", "", (f"{report['wall_seconds'] / 60:.0f} minutes on the clock ({report['wall_seconds'] / max(report['turns_played'], 1):.0f} s a "
-                                     "table turn); " if report.get("wall_seconds") else "") + f"{usage['calls']} model calls, {usage['seconds']:.0f} seconds of model time, "
-              f"{cost_summary(usage)}.",
-              "", "`log.md` has the play-by-play, table talk included."]
-    if report["stopped"]:
-        lines += ["", f"**Stopped early:** {report['stopped']}"]
-    return "\n".join(lines) + "\n"

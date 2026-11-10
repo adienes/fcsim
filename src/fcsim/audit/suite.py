@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from ..agents import BudgetExceeded, RunnerError, cost_summary
-from ..table import STEPS, ScriptedRunner, Table
+from ..table import STEPS, ScriptedRunner, Table, triggers
 from ..table.model import Control, Obj
 from .auditor import SERIOUS, Auditor
 
@@ -104,6 +104,33 @@ def _matches(finding: dict, expected: dict) -> bool:
         re.search(expected["mentions"], text, flags=re.IGNORECASE) is not None
 
 
+def _pattern_fits(on: dict | None, expected: dict | None) -> bool:
+    """Whether a hook's pattern says what the scenario pins down. A flag expected false is one that must not be set."""
+    if expected is None:
+        return True
+    written, wanted = triggers.pattern(on or {}), triggers.pattern(expected)
+    alternatives = [triggers.pattern({**{k: v for k, v in (on or {}).items() if k != "any_of"}, **a}) for a in (on or {}).get("any_of") or [] if isinstance(a, dict)]
+
+    def says(pattern: dict, key: str, value) -> bool:
+        if isinstance(value, bool):
+            return bool(pattern.get(key)) == value
+        if isinstance(value, list):
+            return {str(v).lower() for v in value} <= {str(v).lower() for v in triggers._as_list(pattern.get(key))}
+        return str(pattern.get(key)).lower() == str(value).lower()
+    keys = [k for k, v in wanted.items() if v not in (None, [], "") and (k in expected or k not in ("type", "not_type"))]
+    return any(all(says(pattern, key, wanted[key]) for key in keys) for pattern in ([written] if not alternatives else alternatives))
+
+
+def _script_fits(script: list | None, expected: list | None) -> bool:
+    """Whether a hook's script is the one the scenario expects: every field the scenario gives for a step is what the
+    step says. An expected script that is empty means the ability has a target, a choice or a "may", and gets none."""
+    if expected is None:
+        return True
+    script = [step for step in script or [] if isinstance(step, dict)]
+    return len(script) == len(expected) and all(str(step.get(k)).lower() == str(v).lower() for step, want in zip(script, expected, strict=True)
+                                                 for k, v in want.items())
+
+
 def score(scenario: dict, verdict: dict) -> dict:
     """Compare a verdict with the scenario's expectation."""
     expect = scenario["expect"]
@@ -115,9 +142,12 @@ def score(scenario: dict, verdict: dict) -> dict:
     hooks, wanted_hooks = verdict.get("hooks", []), expect.get("hooks", [])
 
     def hook_matches(hook: dict, expected: dict) -> bool:
-        """The kind, the words, and every behavioural field the scenario pins down (step, seat, whose)."""
+        """The kind, the words, and every behavioural field the scenario pins down: step, seat, whose; each key of the
+        pattern it gives under `on`, read through the aliases, so that "enters" and a move to the battlefield are one
+        answer; and the script, step for step, where an empty one means the ability must be given none."""
         return hook.get("kind") == expected["kind"] and re.search(expected["mentions"], json.dumps(hook), flags=re.IGNORECASE) \
-            and all(hook.get(key) == expected[key] for key in ("step", "seat", "whose") if key in expected)
+            and all(hook.get(key) == expected[key] for key in ("step", "seat", "whose") if key in expected) \
+            and _pattern_fits(hook.get("on"), expected.get("on")) and _script_fits(hook.get("script"), expected.get("script"))
 
     hook_misses = [e["mentions"] for e in wanted_hooks if not any(hook_matches(h, e) for h in hooks)]
     # A scenario lists every hook its new permanents need, so any other hook is a false alarm:

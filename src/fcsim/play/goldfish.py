@@ -10,13 +10,14 @@ import re
 import secrets
 from pathlib import Path
 
-from ..agents import Budget, BudgetExceeded, Runner, RunnerError, cost_summary
+from ..agents import BudgetExceeded, Runner, RunnerError, cost_summary
 from ..audit import Auditor
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer
 from ..rules import RulesReference
 from ..table import Table
 from ..tools import SeatTools
+from .briefing import deck_reference
 from .gamedir import GameDirectory
 
 PILOT, GOLDFISH = 0, 1
@@ -33,8 +34,9 @@ priority, and no card text. You carry out every rule and card effect yourself wi
 honestly and exactly, and a rules auditor reviews each of your turns afterwards. Read a card \
 with lookup_card before relying on what it does, and look a rule up when you are unsure.
 - get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: look again after acting.
-- When you cast a spell you keep priority. Pass priority to let it resolve. If you did not cast \
+Cards are named by handles, which change whenever a card changes zones: the result of the call \
+that moved a card gives its new handle (`moved`, `hand`, `stack`).
+- When you cast a spell, priority is passed for you and it resolves. If you did not cast \
 it as "auto_permanent", the table then waits for you to resolve it: use resolve, as many times \
 as the effect needs, then finish_resolution.
 - Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.
@@ -50,14 +52,7 @@ write_notes with what you are planning. When the table says your wake has ended,
 tools and reply with two or three sentences: what you did this turn and why."""
 
 
-def _deck_reference(deck, database: CardDatabase) -> str:
-    lines = []
-    for card, count in [(c, 1) for c in deck.commanders] + list(deck.cards):
-        face = card.front
-        stats = f" {face.power}/{face.toughness}" if face.power is not None else ""
-        text = " ".join(card.text.split())
-        lines.append(f"{count} {card.name} {card.mana_cost} [{face.type_line}{stats}] {text}")
-    return "\n".join(lines)
+_deck_reference = deck_reference  # the name the workshop imports it by
 
 
 _MECHANICAL = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",
