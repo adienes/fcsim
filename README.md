@@ -20,6 +20,7 @@ uv run fcsim deck describe decks/zuko                      # the table's hooks f
 uv run fcsim pod decks/zuko --random-opponents 3 --cycles 10       # a game: 30 to 60 minutes, into games/<game_dir>
 uv run fcsim status games/<game_dir>                       # where it stands and where its time went; works mid-game
 uv run fcsim pod --resume games/<game_dir> --cycles 4      # play a stopped game on, from its journal
+uv run fcsim recap games/<game_dir>                        # what happened, on one screen: who won, who went out to what, the swings; no model
 uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was piloted, turn by turn; no model
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
 uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
@@ -103,9 +104,14 @@ the verdict's own. A game can stop anywhere and be resumed, and plays on with th
 guidance it began with. A goldfish is the same driver with a second seat nobody plays, and
 `play_decision` the same driver for a single decision on a table that already stands.
 
-**Reading a game** (`fcsim.play`: `status`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
+**Reading a game** (`fcsim.play`: `status`, `recap`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
 `narrative`). All but the narrative are computed from the journal with no model, and read only
-what stands: a line of play a rewind took back happened to nobody. `rubric` scores the game as a
+what stands: a line of play a rewind took back happened to nobody. `recap` tells one game on one
+screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
+the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
+each commander's casts; the clock, the cost and the findings the directory records. It names a
+cause only where the journal does (what was resolving, the attackers of a damage step, who acted
+and why), and the narrative is given the same facts. `rubric` scores the game as a
 game (length, participation, interaction, how the losers went out). `pilot` tells how each seat
 was played: the hand it kept, land drops missed with a land in hand, turns ended with a castable
 card and the mana, attackers left at home, attacks that left nothing to block with. `report` adds

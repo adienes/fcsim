@@ -29,6 +29,8 @@ from .play.aggregate import aggregate, render_against
 from .play.aggregate import compare as compare_games
 from .play.aggregate import render as render_aggregate
 from .play.narrative import STYLES, summarize
+from .play.recap import recap
+from .play.recap import render as render_recap
 from .play.rubric import measure as measure_rubric
 from .play.rubric import render as render_rubric
 from .play.status import render as render_status
@@ -340,6 +342,11 @@ def _after_parsers(commands) -> None:
                          "is put side by side as counts, each with what it is out of")
     several.add_argument("--deck", help="Also list every card this deck's pilot saw (part of the seat's name); not with --against")
     several.add_argument("--json", action="store_true", help="Print the full result as JSON")
+
+    retold = commands.add_parser("recap", help="What happened in a game, on one screen, from its journal: who won or who stands where, each elimination and "
+                                 "what caused it, the biggest swings, each commander's casts, the clock and the cost; no model call")
+    retold.add_argument("game_dir")
+    retold.add_argument("--json", action="store_true", help="Print the same facts as JSON")
 
     scored = commands.add_parser("rubric", help="Score a game against the table-quality rubric, from its log; no model call")
     scored.add_argument("game_dir")
@@ -831,6 +838,12 @@ def _rubric(args: argparse.Namespace) -> int:
     return 0
 
 
+def _recap(args: argparse.Namespace) -> int:
+    result = recap(args.game_dir)
+    print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render_recap(result))
+    return 0
+
+
 def _summarize(args: argparse.Namespace) -> int:
     runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
     result = summarize(args.game_dir, runner, CardDatabase(), style=args.style)
@@ -841,4 +854,4 @@ def _summarize(args: argparse.Namespace) -> int:
 
 
 _COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "pilot-suite": _pilot_suite, "goldfish": _goldfish, "pod": _pod, "status": _status,
-             "summarize": _summarize, "rubric": _rubric, "pilot": _pilot, "review": _review, "report": _report}
+             "summarize": _summarize, "rubric": _rubric, "recap": _recap, "pilot": _pilot, "review": _review, "report": _report}

@@ -1,0 +1,294 @@
+"""`fcsim recap`: what happened in a game, from its journal alone and with no model.
+
+Who won, or who stands where in a game that was stopped; each elimination in order, with what last hurt the player
+who went and whose it was; the few biggest swings; each commander's casts; and what the directory records of the
+clock, the cost and the audits. `log.md` tells the same game in three thousand lines and `fcsim summarize` asks a
+model for it; this is one screen.
+
+Everything is read from state, not from the wording of the log: the journal is walked once (`Table.moments`), and
+each event that stands is told by what the table held before it and after it. What an event was the doing of is
+read from the table as well: the spell or ability that was resolving, the scripted ability that left the stack as
+the call was made, the creatures a combat damage step names, or else who acted and the reason they gave. Where the
+journal holds none of these, the recap gives the log's own sentences for the event and attributes nothing.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from ..agents import cost_summary
+from ..table import Table
+from .gamedir import GameDirectory
+from .status import held_against_play, round_of
+
+SWINGS = 3     # how many of each kind of swing are told
+_CLIP = 80     # a quoted reason or ability in the rendered text; the JSON has it whole
+_HURTS = {"life": "life", "poison": "poison counter(s)", "commander_damage": "commander damage"}   # what a player can lose a game to, counted
+
+
+def _before(table: Table, event: dict) -> dict:
+    """What is needed of the table as it stood when an event happened, copied: the replay goes on in place."""
+    game, tool, args = table.game, event["tool"], event["args"]
+    hits = [{"source": source.name, "controller": game.seats[source.controller].name, "commander": source.is_commander,
+             "amount": int(hit.get("amount") or 0), "seat": hit.get("target", {}).get("seat")}
+            for hit in (args.get("assignments") or [] if tool == "combat_damage" else []) if (source := game.objects.get(hit.get("source"))) is not None]
+    card = game.objects.get(args.get("card")) if tool == "cast" and isinstance(args.get("card"), int) else None
+    return {
+        "setup": game.control.kind == "setup",
+        "at": {"n": event["n"], "turn": game.turn.number, "round": round_of(game), "on_the_turn_of": game.seats[game.turn.active].name},
+        "seats": [{"alive": s.status == "alive", "life": s.life, "poison": s.counters.get("poison", 0),
+                   "commander_damage": sum(s.commander_damage.values()), "empty_library": s.drew_from_empty} for s in game.seats],
+        "zones": {obj.uid: obj.zone for obj in game.objects.values()},
+        "field": {obj.uid: {"name": obj.name, "controller": game.seats[obj.controller].name, "owner": obj.owner} for obj in map(game.objects.get, game.battlefield)},
+        "stack": {item.id: item for item in game.stack}, "resolving": game.resolution["item"] if game.resolution else None,
+        "correcting": game.control.kind == "correction", "waiting": {t["id"] for t in game.pending_triggers},
+        "losses": dict(table.pending_losses()), "hits": hits,
+        "cast": {"name": card.name, "commander": card.is_commander, "owner": card.owner, "from": card.zone} if card is not None else None}
+
+
+def _cause(event: dict, was: dict, after, asked_for: set[int]) -> dict:
+    """What an event was the doing of, as far as the journal says. `key` is the same for everything one spell or
+    ability did, however many calls its player took to carry it out."""
+    tool, args, names = event["tool"], event["args"], [seat.name for seat in after.seats]
+
+    def of(item) -> dict:
+        return {"kind": item.kind, "source": item.source_name, "controller": names[item.controller], "text": item.text, "key": f"item {item.id}",
+                **({"x": item.x} if item.x is not None else {}), **({"asked_for_by_the_auditor": True} if item.id in asked_for else {})}
+    here = {"key": f"event {event['n']}"}
+    actor = names[event["seat"]] if event["seat"] is not None else None
+    if tool == "combat_damage":
+        return {"kind": "combat", **here}
+    if tool == "patch":
+        return {"kind": "judge", "text": str(args.get("because", "")), **here}
+    if was["correcting"]:
+        return {"kind": "correction", "controller": actor, "text": str(args.get("because", "")), **here}
+    if was["resolving"] is not None:
+        return of(was["resolving"])
+    if tool == "act":
+        return {"kind": "act", "controller": actor, "text": str(args.get("because", "")), **here}
+    still = {item.id for item in after.stack}
+    scripted = [item for item_id, item in was["stack"].items() if item_id not in still and item.script]
+    if len(scripted) == 1:   # the table resolved it by its script as this call was made
+        return of(scripted[0])
+    return {"kind": "unnamed", "by": actor, "tool": tool, "text": " ".join(event["public"]), **here,
+            **({"scripted": [of(item) for item in scripted]} if scripted else {})}
+
+
+def _recorded(directory: GameDirectory, table_turn: int) -> dict:
+    """What the driver wrote down of the run, where it did: the clock, the model calls and their cost over every
+    run of the game, why it stopped, and what it said of the ending. A report older than the journal (a game taken up
+    again and still being played) says which table turn it was written at."""
+    report = directory.read("report.json") if (directory.path / "report.json").is_file() else {}
+    runs = [*report.get("earlier_usage", []), *([report["usage"]] if report.get("usage") else [])]
+    if not runs and (directory.path / "usage.json").is_file():
+        runs = [directory.read("usage.json")]
+    recorded: dict = {}
+    if runs:
+        costs = [run.get("estimated_cost_usd") for run in runs]
+        recorded = {"runs": len(runs), "model_calls": sum(run.get("calls", 0) for run in runs), "model_seconds": round(sum(run.get("seconds", 0) for run in runs)),
+                    "estimated_cost_usd": None if None in costs else round(sum(costs), 2), "unpriced_calls": sum(run.get("unpriced_calls", 0) for run in runs),
+                    "reported_cost_usd": round(sum(run.get("reported_cost_usd") or 0 for run in runs), 2)}
+    recorded |= {key: report[key] for key in ("wall_seconds", "stopped", "ending") if report.get(key)}
+    if report and report.get("turns_played") != table_turn:
+        recorded["as_of_table_turn"] = report.get("turns_played")
+    return recorded
+
+
+def recap(game_dir: str | Path) -> dict:
+    """The facts of one game (see the module): JSON-compatible, and what `render` prints."""
+    directory = GameDirectory.open(game_dir)
+    config = directory.read("config.json")
+    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    hurts: list[dict] = []          # each time a player lost life, took poison or commander damage, or drew from an empty library
+    gone: dict[str, dict] = {}      # permanents that left the battlefield, by what they left to
+    casts: dict[tuple, list] = {}   # (table turn, seat) -> the spells it cast
+    taken: dict[tuple, int] = {}    # (table turn, seat) -> cards that went from its library to its hand
+    turns: dict[int, dict] = {}     # table turn -> its round and whose it was
+    commanders = {(index, name): [] for index, seat in enumerate(config["table"]["seats"]) for name in seat.get("commanders", [])}
+    eliminations: list[dict] = []
+    queued: set[int] = set()        # waiting triggers the auditor queued,
+    asked_for: set[int] = set()     # and the stack items their players made of them
+    table = None
+    for moment in Table.moments(config["table"], directory.events(), card_lookup=directory.card_lookup()):
+        event, was = moment.event, _before(moment.table, moment.event)
+        table = moment.after()
+        game = table.game
+        if event["tool"] == "queue_trigger":
+            queued |= {t["id"] for t in game.pending_triggers} - was["waiting"]
+        elif event["tool"] == "add_trigger" and event["args"].get("pending") in queued:
+            asked_for |= {item.id for item in game.stack} - set(was["stack"])
+        if was["setup"]:
+            continue   # opening hands and mulligans are before the story
+        at, actor = was["at"], event["seat"]
+        turns.setdefault(at["turn"], {key: at[key] for key in ("turn", "round", "on_the_turn_of")})
+        cause = _cause(event, was, game, asked_for)
+        leaving = [s.index for s in game.seats if s.status != "alive" and was["seats"][s.index]["alive"]]
+        for seat, then in zip(game.seats, was["seats"], strict=True):
+            more = {"life": then["life"] - seat.life, "poison": seat.counters.get("poison", 0) - then["poison"],
+                    "commander_damage": sum(seat.commander_damage.values()) - then["commander_damage"]}
+            more = {what: amount for what, amount in more.items() if amount > 0}
+            emptied = seat.drew_from_empty and not then["empty_library"]
+            if then["alive"] and (more or emptied):
+                hurts.append({**at, "seat": seat.name, **more, **({"drew_from_an_empty_library": True} if emptied else {}), "life_before": then["life"],
+                              "cause": cause | ({"hits": [hit for hit in was["hits"] if hit["seat"] == seat.index]} if cause["kind"] == "combat" else {})})
+        for seat in leaving:
+            name = names[seat]
+            eliminations.append({**at, "name": name, "life": game.seats[seat].life, "conceded": game.seats[seat].status == "conceded",
+                                 "reason": was["losses"].get(seat), "said": [line for line in event["public"] if name in line],
+                                 "last": next((hurt for hurt in reversed(hurts) if hurt["seat"] == name), None)})
+        still = {game.objects[i].uid for i in game.battlefield}
+        left = [card for uid, card in was["field"].items() if uid not in still and card["owner"] not in leaving]   # a leaving player's things go with them
+        if left:
+            gone.setdefault(cause["key"], {**at, "cause": cause, "left": []})["left"] += [{"name": card["name"], "controller": card["controller"]} for card in left]
+        if was["cast"] is not None and actor is not None:
+            casts.setdefault((at["turn"], actor), []).append(was["cast"]["name"])
+            if was["cast"]["commander"] and (was["cast"]["owner"], was["cast"]["name"]) in commanders:
+                commanders[was["cast"]["owner"], was["cast"]["name"]].append({"round": at["round"], "turn": at["turn"], "from": was["cast"]["from"]})
+        for seat in game.seats:
+            drew = sum(1 for i in seat.hand if was["zones"].get(game.objects[i].uid) == "library")
+            if drew:
+                taken[at["turn"], seat.index] = taken.get((at["turn"], seat.index), 0) + drew
+    table = table or directory.replay()   # a journal with nothing after its setup
+    game = table.game
+
+    lost: dict[tuple, dict] = {}
+    for hurt in hurts:
+        if hurt.get("life"):
+            row = lost.setdefault((hurt["turn"], hurt["seat"]), {**turns[hurt["turn"]], "seat": hurt["seat"], "life": 0, "to": {}})
+            row["life"] += hurt["life"]
+            words = told_cause(hurt["cause"], hurt["seat"])   # three triggers of one kind are told once
+            part = row["to"].setdefault(words, {"life": 0, "times": 0, "to": words, "cause": hurt["cause"]})
+            part["life"], part["times"] = part["life"] + hurt["life"], part["times"] + 1
+    life_lost = sorted(lost.values(), key=lambda row: (-row["life"], row["turn"]))[:SWINGS]
+    for row in life_lost:
+        row["to"] = sorted(row["to"].values(), key=lambda part: -part["life"])
+    audits = [a for a in directory.lines("audits.jsonl") if "kind" not in a]
+    return {
+        "directory": str(directory.path), "seats": names, "over": game.control.kind == "over",
+        "winner": names[game.winner] if game.winner is not None else None,
+        "at": {"round": round_of(game), "turn": game.turn.number, "on_the_turn_of": names[game.turn.active], "step": game.turn.step},
+        "standings": [{"name": s.name, "status": s.status, "life": s.life, "hand": len(s.hand),
+                       "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == s.index)} for s in game.seats],
+        "eliminations": eliminations,
+        "swings": {
+            "life_lost": life_lost,
+            # Of two that took as many, the one that took them from more players comes first.
+            "permanents_gone": sorted((row for row in gone.values() if len(row["left"]) > 1),
+                                      key=lambda row: (-len(row["left"]), -len({card["controller"] for card in row["left"]}), row["n"]))[:SWINGS],
+            "spells_cast": [{**turns[turn], "seat": names[seat], "spells": cast}
+                            for (turn, seat), cast in sorted(casts.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SWINGS] if len(cast) > 1],
+            "cards_taken_from_library": [{**turns[turn], "seat": names[seat], "cards": count}
+                                         for (turn, seat), count in sorted(taken.items(), key=lambda kv: (-kv[1], kv[0]))[:SWINGS] if count > 1]},
+        "commanders": [{"seat": names[seat], "commander": name, "casts": cast} for (seat, name), cast in commanders.items()],
+        "audits": {"audits": len(audits), "findings_held_against_play": len(held_against_play(audits))},
+        "recorded": _recorded(directory, game.turn.number),
+    }
+
+
+def _clip(text: str, limit: int = _CLIP) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+
+
+def told_cause(cause: dict, victim: str | None = None) -> str:
+    """A cause in words: what it was and whose. `victim` is the player it happened to, whose own doing reads as its own."""
+    def whose(name: str | None) -> str:
+        return "its own" if name == victim else f"{name}'s"
+    kind, said = cause["kind"], f": \"{_clip(cause.get('text', ''))}\""
+    if kind == "combat":
+        hits: dict[tuple, int] = {}
+        for hit in cause.get("hits", []):
+            key = (hit["source"], hit["controller"], hit["commander"])
+            hits[key] = hits.get(key, 0) + hit["amount"]
+        return "combat damage" + (" from " + ", ".join(f"{source} {amount} ({whose(controller)}{' commander' * commander})"
+                                                       for (source, controller, commander), amount in hits.items()) if hits else "")
+    if cause.get("asked_for_by_the_auditor"):
+        return f"a trigger the auditor had {cause['controller']} put on the stack{said}"
+    if kind == "spell":
+        return f"{cause['source']} ({whose(cause['controller'])} spell" + (f", X={cause['x']}" if "x" in cause else "") + ")"
+    if kind in ("activated", "triggered"):
+        return f"{cause['source']} ({whose(cause['controller'])} {'trigger' if kind == 'triggered' else 'activated ability'}" + (said if cause.get("text") else "") + ")"
+    if kind == "judge":
+        return f"a correction by the judge or the driver{said}"
+    if kind == "correction":
+        return ("a correction it made itself" if cause["controller"] == victim else f"a correction {cause['controller']} made") + f" after an audit{said}"
+    if kind == "act":
+        return f"{whose(cause['controller'])} act{said}"
+    return f"nothing the journal names (the log of {cause['by'] or 'the table'}'s `{cause['tool']}`{said})"
+
+
+def _hurt(hurt: dict) -> str:
+    counted = [f"{hurt[what]} {words}" for what, words in _HURTS.items() if hurt.get(what)]
+    return " and ".join(counted + (["a draw from an empty library"] if hurt.get("drew_from_an_empty_library") else []))
+
+
+def _counted(names: list[str]) -> str:
+    """Names in the order they first came, one that comes several times said once with its number: "Treasure x4"."""
+    return ", ".join(name + (f" x{names.count(name)}" if names.count(name) > 1 else "") for name in dict.fromkeys(names))
+
+
+def _when(row: dict, whose: str | None = None) -> str:
+    return f"round {row['round']}, table turn {row['turn']}, " + ("its own turn" if row["on_the_turn_of"] == whose else f"{row['on_the_turn_of']}'s turn")
+
+
+def _clock(recorded: dict) -> str:
+    parts = [f"{recorded['wall_seconds'] / 60:.0f} min on the clock"] if recorded.get("wall_seconds") else []
+    if recorded.get("runs"):
+        parts.append(f"{recorded['model_calls']} model calls, {recorded['model_seconds']:,} s of model time, {cost_summary(recorded)}"
+                     + (f", over {recorded['runs']} runs" if recorded["runs"] > 1 else ""))
+    if not parts:
+        return "the directory records no clock and no cost"
+    return "; ".join(parts) + (f" (as recorded when it last stopped, at table turn {recorded['as_of_table_turn']})" if "as_of_table_turn" in recorded else "")
+
+
+def _left(out: dict) -> str:
+    """One elimination: who, when, why, and what last hurt them."""
+    why = "conceded" if out["conceded"] else out["reason"] or ("the log says \"" + _clip(" ".join(out["said"]), 2 * _CLIP) + "\"" if out["said"] else "the journal gives no reason")
+    last = out["last"]
+    if last is None or out["conceded"]:
+        return f"  {out['name']}, {_when(out, out['name'])}: {why}."
+    return (f"  {out['name']}, {_when(out, out['name'])}: {why}. The last of it: {_hurt(last)} to {told_cause(last['cause'], out['name'])}, from {last['life_before']} life"
+            + (f" (in table turn {last['turn']})" if last["turn"] != out["turn"] else "") + ".")
+
+
+def render(recap: dict) -> str:
+    """One screen of plain text."""
+    at, recorded, swings, audits = recap["at"], recap["recorded"], recap["swings"], recap["audits"]
+    current = "as_of_table_turn" not in recorded   # what the driver said of the stop and the ending is of the game as it stands
+    lines = [Path(recap["directory"]).name]
+    if recap["winner"]:
+        won = next(s for s in recap["standings"] if s["name"] == recap["winner"])
+        lines.append(f"{recap['winner']} won in {_when(at, recap['winner'])}: {won['life']} life, {won['hand']} card(s) in hand, {won['permanents']} permanent(s).")
+    elif recap["over"]:
+        lines.append(f"The game ended in {_when(at)} with no winner.")
+    else:
+        alive = [s for s in recap["standings"] if s["status"] == "alive"]
+        lines.append(f"Not finished: it stands in {_when(at)}, {at['step']}, with {len(alive)} of {len(recap['seats'])} players alive.")
+        lines += [f"  {s['name']:<24}{s['life']:>4} life  {s['hand']:>2} in hand  {s['permanents']:>2} permanent(s)" for s in alive]
+        lines += [f"  Why it stopped, as the driver recorded it: {_clip(recorded['stopped'])}"] if recorded.get("stopped") and current else []
+    lines.append(f"{at['turn']} table turns; {_clock(recorded)}; {audits['audits']} audit(s), {audits['findings_held_against_play']} finding(s) held against play (notes aside).")
+    if recorded.get("ending") and current:
+        lines.append(f"The driver recorded of the ending: {recorded['ending']}.")
+    lines += ["", "ELIMINATIONS, in order" + ("" if recap["eliminations"] else ": none"), *map(_left, recap["eliminations"])]
+    lines += ["", f"BIGGEST SWINGS  the {SWINGS} largest of each kind, where there were that many. Beside each is what the journal names for it: the spell or",
+              "                ability that was resolving, the attackers that dealt it, or who acted and the reason they gave.",
+              "  life one player lost in one table turn:"]
+    lines += [f"    {row['life']:>3}  {row['seat']}, {_when(row, row['seat'])}: "
+              + "; ".join(f"{part['life']} to {part['to']}" + (f" ({part['times']} times)" if part["times"] > 1 else "") for part in row["to"])
+              for row in swings["life_lost"]] or ["    none"]
+    lines.append("  permanents that left the battlefield at once (two or more; what a player owned when they lost is not counted):")
+    for row in swings["permanents_gone"]:
+        whose: dict[str, list] = {}
+        for card in row["left"]:
+            whose.setdefault(card["controller"], []).append(card["name"])
+        lines.append(f"    {len(row['left']):>3}  {_when(row)}, {told_cause(row['cause'])}: " + "; ".join(f"{name}'s {_counted(cards)}" for name, cards in whose.items()))
+    lines += [] if swings["permanents_gone"] else ["    none"]
+    lines.append("  spells one player cast in one table turn (two or more):")
+    lines += [f"    {len(row['spells']):>3}  {row['seat']}, {_when(row, row['seat'])}: {_counted(row['spells'])}" for row in swings["spells_cast"]] or ["    none"]
+    lines.append("  cards one player took from its library into its hand in one table turn (two or more; a card searched for counts as a card drawn does):")
+    lines += [f"    {row['cards']:>3}  {row['seat']}, {_when(row, row['seat'])}" for row in swings["cards_taken_from_library"]] or ["    none"]
+    lines += ["", "COMMANDERS"]
+    lines += [f"  {row['commander']} ({row['seat']}): " + (f"cast {len(row['casts'])} time(s), in round(s) " + ", ".join(
+        f"{cast['round']}" + (f" (from its owner's {cast['from']})" if cast["from"] != "command" else "") for cast in row["casts"]) if row["casts"] else "never cast")
+        for row in recap["commanders"]] or ["  none"]
+    return "\n".join(lines)

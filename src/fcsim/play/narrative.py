@@ -14,6 +14,8 @@ from pathlib import Path
 from ..cards import CardDatabase
 from ..table import Table
 from .gamedir import GameDirectory, table_lookup
+from .recap import recap
+from .recap import render as render_recap
 from .rubric import measure
 from .rubric import render as render_rubric
 
@@ -35,8 +37,9 @@ paragraphs only, with no headings."""
 
 STORY_SYSTEM = """\
 You are writing up a multiplayer game of Magic: The Gathering (Commander) played by AI agents, for \
-the person who built one of the decks. You are given the pod, the result, and a faithful account \
-of each round written with full information, and what was measured from the log. Write the \
+the person who built one of the decks. You are given the pod, the result, what was computed from \
+the journal (the eliminations and what caused them, the biggest swings), a faithful account of \
+each round written with full information, and what was measured from the log. Write the \
 narrative in Markdown with these sections:
 
 # <a short title for this game>
@@ -53,7 +56,7 @@ players interact with each other; power is around mid-to-high bracket 3, not tun
 strength. Say plainly which decks helped or hurt that, and what you would change first.
 
 Style: {style}
-Do not invent anything that is not in the round accounts."""
+Do not invent anything that is not in the round accounts or in what was computed from the journal."""
 
 
 _APPENDIX = "## Appendix: the round accounts this was written from"
@@ -124,6 +127,8 @@ def summarize(game_dir: str | Path, runner, database: CardDatabase, *, style: st
     echo(f"writing the narrative ({style}) from {len(accounts)} round accounts ...")
     reply = runner.ask(STORY_SYSTEM.format(style=STYLES[style]),
                        f"THE POD\n{standings}\n\nTHE RESULT\n{result} {len(accounts)} rounds were played.\n\n"
+                       f"WHAT HAPPENED, COMPUTED FROM THE JOURNAL (who went out, when and to what, and the biggest swings: where a round account "
+                       f"says otherwise, these are right)\n{render_recap(recap(directory.path))}\n\n"
                        f"MEASURED FROM THE LOG (start the last section from these; say where the story of the game disagrees)\n"
                        f"{render_rubric(measure(directory.path))}\n\n"
                        + "\n\n".join(f"ROUND {number}\n{text}" for number, text in accounts))

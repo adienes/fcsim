@@ -52,6 +52,12 @@ def lands_in_hand(game, seat: int, lookup) -> list[str]:
     return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
 
 
+def held_against_play(audits: list[dict]) -> list[dict]:
+    """The findings of these audits that were held against play: every one but a note, each with its audit's turn."""
+    return [{"turn": audit["turn"], "kind": finding["kind"], "seat": finding.get("seat"), "summary": finding["summary"]}
+            for audit in audits for finding in audit.get("findings", []) if finding["kind"] != "note"]
+
+
 _LOOKS = frozenset({"get_view", "get_notes", "get_log", "lookup_card", "lookup_rule"})
 
 
@@ -121,8 +127,7 @@ def status(game_dir: str | Path) -> dict:
         },
         "by_turn": {turn: {k: round(v, 1) if isinstance(v, float) else v for k, v in row.items()} for turn, row in sorted(by_turn.items())},
         "rulings": [{"turn": r["turn"], "seat": names[r["seat"]], "decision": r["decision"], "explanation": r["explanation"]} for r in rulings],
-        "findings": [{"turn": a["turn"], "kind": f["kind"], "seat": f.get("seat"), "summary": f["summary"]}
-                     for a in audits for f in a.get("findings", []) if f["kind"] != "note"],
+        "findings": held_against_play(audits),
     }
 
 
