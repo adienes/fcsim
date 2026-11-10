@@ -468,6 +468,7 @@ class Table:
                          modes=args.get("modes", []), payment=paid,
                          auto_permanent=args.get("resolves") == "auto_permanent")
         game.stack.append(item)
+        self._targets(game, item)
         turn.acted(game)
         told = ops.Told(public=[f"{self._name(seat)} casts {item.source_name} from {origin}"
                                 f"{ops.targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
@@ -514,6 +515,13 @@ class Table:
         return lints
 
     @staticmethod
+    def _targets(game: Game, item: StackItem) -> None:
+        """What a spell or ability just put on the stack targets, as facts a trigger can wait on ("whenever this creature
+        becomes the target of a spell"): `triggers.targeted_by`."""
+        if rules.targets_seen(game):
+            game.facts += triggers.targeted_by(game, item.targets, controller=item.controller, by="spell" if item.kind == "spell" else "ability", source=item.source_name)
+
+    @staticmethod
     def _declared(item: StackItem, *, hide_text: bool = False) -> str:
         """X, modes and the announced text, which an auditor needs once the item is off the stack."""
         parts = ([f"X={item.x}"] if item.x is not None else []) + ([f"modes: {', '.join(map(str, item.modes))}"] if item.modes else [])
@@ -548,6 +556,7 @@ class Table:
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
                          x=args.get("x"), payment=made.words)
         game.stack.append(item)
+        self._targets(game, item)
         if game.control.kind == "priority":
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} activates {label}{ops.targets_text(game, item.targets)}"
@@ -583,6 +592,7 @@ class Table:
                          targets=args.get("targets", []), script=script, bound=bound,
                          given=bool(script) and rules.given_script_must_act(game))
         game.stack.append(item)
+        self._targets(game, item)
         if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
             turn.trigger_handled(game, args["pending"], one_of_them=True)

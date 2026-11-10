@@ -3,8 +3,9 @@
 Magic has thousands of trigger conditions, and the table must not grow a case for each. It does
 not need to: the table can only ever see a handful of things happen, because it only has a handful
 of mutations. An object moves between zones; damage is dealt; life changes; counters change; a
-permanent taps or untaps; a creature attacks or blocks; a spell is cast. Every mutation records one
-such fact. A hook's `on` is a pattern over those facts, all of it data:
+permanent taps or untaps; a creature attacks or blocks; a spell is cast; a spell or ability is put
+on the stack with a target. Every mutation records one such fact. A hook's `on` is a pattern over
+those facts, all of it data:
 
     {"event": "moved", "from": "library", "to": "graveyard", "not_type": "Land", "once": true}
 
@@ -15,8 +16,22 @@ and what it does not mean: `except` is a narrower pattern, and a fact that fits 
 
     {"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": true, "nth": 1}}
 
-is "whenever an opponent draws a card except the first one they draw in each of their draw steps". A
-condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
+is "whenever an opponent draws a card except the first one they draw in each of their draw steps".
+
+`targeted` is one fact for each target a spell or ability is put on the stack with (`targeted_by`). Its
+object is what was targeted, so `self`, `other`, `attached`, `type` and `nontoken` say which permanent;
+`to` is "permanent", "player", "spell" (one on the stack) or "card" (one in a graveyard or in exile);
+`whom` is the player targeted or the controller of what was; `who` is whoever cast the spell or put the
+ability on the stack; `by` is "spell" or "ability".
+
+    {"event": "targeted", "self": true, "by": "spell"}
+    {"event": "targeted", "to": "permanent", "type": "Creature", "whom": "you", "who": "opponent"}
+
+are "whenever this creature becomes the target of a spell" and "whenever a creature you control becomes
+the target of a spell or ability an opponent controls". In game 0211 Arcane Denial targeted Goldspan
+Dragon and its trigger was never offered: `cast` recorded the target, and no pattern could wait on it.
+
+A condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
 after the fact. A loose match is safe, since the controller declines a trigger that does not apply; a
 missing one is what the auditor is for.
 """
@@ -30,9 +45,10 @@ from .model import Game
 
 # One thing the table saw happen, built only by `fact` below. Every fact has the first eight keys; the rest depend on the event.
 Fact = TypedDict("Fact", {
-    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped
+    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped, targeted
     "id": int | None, "old_id": int | None, "name": str, "type_line": str, "controller": int | None, "was_controller": int | None, "token": bool,
-    "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"
+    "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"; targeted: those, "spell" or "card"
+    "by": str, "source": str,                      # targeted: "spell" or "ability", and the name of what it is a spell or an ability of
     "amount": int, "combat": bool, "to_player": int | None, "target_id": int | None,   # damage
     "delta": int, "kind": str,                     # life and counters; the kind of counter
     "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step
@@ -60,6 +76,7 @@ ALIASES: dict[str, dict] = {
     "counters_removed": {"event": "counters", "sign": "loss"},
     "tapped": {"event": "tapped"},
     "untapped": {"event": "untapped"},
+    "targeted": {"event": "targeted"},
 }
 _PUBLIC_ZONES = {"battlefield", "graveyard", "exile", "stack", "command"}
 
@@ -100,7 +117,7 @@ def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True, nowhere: bo
         return False
     if nowhere and fact["event"] == "moved" and fact.get("from") is None and want.get("from") is not None:
         return False  # a move always says where from, and None is a token created: two Treasures once "entered from exile" and set off Fire Lord Zuko twice
-    for key in ("from", "to", "kind"):
+    for key in ("from", "to", "kind", "by"):
         if want.get(key) is not None and fact.get(key) is not None and str(want[key]).lower() != str(fact[key]).lower():
             return False
         if want.get(f"not_{key}") is not None and str(want[f"not_{key}"]).lower() == str(fact.get(key)).lower():
@@ -155,6 +172,9 @@ def because(game: Game, fact: dict) -> str:
         return f"{name} dealt {fact.get('amount')} {'combat ' if fact.get('combat') else ''}damage to {target}"
     if fact["event"] == "life":
         return f"{name} {'gained' if int(fact.get('delta') or 0) > 0 else 'lost'} {abs(int(fact.get('delta') or 0))} life"
+    if fact["event"] == "targeted":
+        whose = f" ({game.seats[fact['controller']].name})" if fact.get("controller") is not None else ""
+        return f"{name} became the target of {fact.get('source') or 'something'}{whose}" + (", an ability" if fact.get("by") == "ability" else "")
     if fact["event"] == "counters":
         return f"{name} {'got' if int(fact.get('delta') or 0) > 0 else 'lost'} {abs(int(fact.get('delta') or 0))} {fact.get('kind')} counter(s)"
     return f"{name} " + {"cast": "was cast", "attacks": "attacked", "blocks": "blocked", "tapped": "became tapped", "untapped": "untapped"}.get(fact["event"], fact["event"])
@@ -172,3 +192,24 @@ def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None,
             "type_line": ("Creature" if secret and obj.zone in ("battlefield", "stack") else "" if secret else obj.type_line) if obj is not None else "",
             "controller": controller, "was_controller": controller,
             "token": bool(obj is not None and obj.token is not None), **when, **more}
+
+
+def targeted_by(game: Game, targets: list[dict], *, controller: int, by: str, source: str) -> list[Fact]:
+    """The facts of a spell or an ability being put on the stack with these targets, one for each of them (rule 115:
+    a permanent, a player, a spell on the stack, a card in a graveyard or in exile). `controller` is who cast the
+    spell or put the ability on the stack, `by` "spell" or "ability", `source` the name it goes by on the stack. A
+    target that is no longer there is no fact."""
+    found = []
+    for target in targets:
+        if "seat" in target and 0 <= target["seat"] < len(game.seats):
+            found.append(fact(game, "targeted", name=game.seats[target["seat"]].name, controller=controller, to="player", to_player=target["seat"], by=by, source=source))
+        elif "item" in target:
+            item = next((i for i in game.stack if i.id == target["item"]), None)
+            if item is not None:
+                found.append(fact(game, "targeted", name=item.source_name, controller=controller, obj=game.objects.get(item.obj), to="spell", to_player=item.controller,
+                                  by=by, source=source))
+        elif target.get("obj") in game.objects:
+            obj = game.objects[target["obj"]]
+            found.append(fact(game, "targeted", name=obj.name, controller=controller, obj=obj, to="permanent" if obj.zone == "battlefield" else "card",
+                              to_player=obj.controller, by=by, source=source))
+    return found
