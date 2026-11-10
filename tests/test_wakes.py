@@ -289,32 +289,30 @@ def test_a_plan_that_stops_at_the_blocks_keeps_its_notes_and_its_policy_and_says
     assert "kept" not in runner.results[0] and pod.sitting.table.notes[me] == ""
 
 
-def test_a_trigger_a_plan_was_about_to_add_when_the_pen_moved_on_is_put_in_front_of_its_player_again(database, tmp_path, anyone_could_act):  # noqa: F811
+def test_a_plan_that_holds_priority_with_its_last_listed_trigger_adds_the_one_the_table_did_not_list(database, tmp_path, anyone_could_act):  # noqa: F811
     """"The Chulane draw from my last spell hasn't gone on the stack yet. The table stopped waiting for me before I could add
-    it": the last trigger the table listed took the pen with it, to a player who responded, and the one the pilot was to
-    add beside it waited for a later wake."""
+    it": the last trigger the table listed, put on the stack with "pass": false, took the pen with it all the same, to a
+    player who responded, and the one the pilot was to add beside it waited for a later wake. The table found the listed
+    trigger at the caster's pass; once it is on the stack the caster has priority again (`rules.pass_waits_for_triggers`),
+    and what the `pass` of a tool says of holding priority is so."""
+    assert "false: hold priority, to put something more on the stack above this" in next(t for t in PLAYER_TOOLS if t["name"] == "add_trigger")["inputSchema"]["properties"]["pass"]["description"]
     pod, me, at, _ = main_phase(database, tmp_path)
     table, other = pod.sitting.table, (me + 1) % 3
     table.queue_trigger(me, "Whenever you cast an artifact spell, you gain 1 life.")        # the trigger the table lists, once the cast has passed priority
     unlisted = "Whenever you cast an artifact spell, draw a card."
     steps = [{"tool": "cast", "args": {"card": at["Sol Ring"], "payment": "auto", "resolves": "auto_permanent"}},
              {"tool": "add_trigger", "args": {"pending": table.view(me)["waiting_triggers"][0]["handle"], "targets": [{"seat": other}], "pass": False}},
-             {"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": unlisted}},
+             {"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": unlisted, "targets": [{"seat": other}]}},
              {"tool": "pass_priority", "args": {"until": "cleanup", "notes": NOTES}}]
     runner = Scripted(lambda tool, _: tool("plan", steps=steps))
     responds = Scripted(answers={"respond": {"respond": True, "ask_again": True, "why": "before that resolves"}})
     play(pod, me, runner, responds)
     told = runner.results[0]
-    assert told["plan"]["made"] == 2 and told["plan"]["stopped"] == "after step 2 (`add_trigger`) the table stopped waiting for you"
-    assert "the trigger of step 3 is put in front of you again, and the table waits for it before anyone next receives priority" in told["kept"]
-    assert "your notes were written" in told["kept"] and table.notes[me] == NOTES
-    waiting = [t for t in table.game.pending_triggers if t["seat"] == me]
-    assert [t["text"] for t in waiting] == [f"Llanowar Elves: {unlisted} (because the table moved on before step 3 of your plan put it on the stack)"]
-    # Whoever responded passes after all: before anyone else has priority the table waits for the trigger, and its player is told whose doing it is.
-    assert table.expected() == [(other, "priority")] and "ok" in table.act(other, "pass_priority")
-    assert table.expected() == [(me, "triggers")]
-    briefing = pod.sitting.briefing(me)
-    assert f"Llanowar Elves: {unlisted}" in briefing and "What set them off: your own plan named this trigger, and the table moved on before that step was made." in briefing
+    assert told["plan"]["made"] == 3 and told["plan"]["stopped"] == "after step 3 (`add_trigger`) the table stopped waiting for you"
+    assert [(item.kind, item.text) for item in table.game.stack][1:] == [("triggered", "Whenever you cast an artifact spell, you gain 1 life."), ("triggered", unlisted)]
+    assert not table.game.pending_triggers and table.expected() == [(other, "priority")]         # both are on the stack before anyone else has priority
+    assert [(e["seat"], e["tool"]) for e in table.events[-5:]] == [(me, "pass_priority"), (me, "add_trigger"), (me, "add_trigger"), (me, "pass_priority"), (me, "write_notes")]
+    assert told["kept"] == "Of the steps not made: your notes were written." and table.notes[me] == NOTES
 
 
 def test_a_resolution_asked_for_while_its_spell_is_still_on_the_stack_is_preceded_by_the_pass_that_lets_it_resolve(database, tmp_path):  # noqa: F811

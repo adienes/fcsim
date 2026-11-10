@@ -228,11 +228,9 @@ class Sessions:
     def left_undone(self, request_id: str, steps: list[dict], made: int) -> str:
         """The wake is over and its plan has steps that were not made. What they said that needs no pen is done all the
         same, and the result says so: the notes and the response policy of a last pass are recorded, as a player's last
-        act is often to save its notes; and a trigger of its own that it was about to put on the stack beside the ones the
-        table listed is put in front of it again, to be dealt with before anyone next receives priority. In one game a
-        plan that stopped at the blocks left its player without notes or a policy, twice, and one whose last listed trigger
-        took the pen with it left a trigger to be added a wake later, "at my next chance"."""
-        table, me, wake = self.sitting.table, self.current["seat"], self.current["wake"]
+        act is often to save its notes. In one game a plan that stopped at the blocks left its player without notes or a
+        policy, twice."""
+        table, wake = self.sitting.table, self.current["wake"]
         undone, kept = [(number, step["tool"], step.get("args") or {}) for number, step in enumerate(steps[made:], made + 1)], []
         notes = next((args["text" if tool == "write_notes" else "notes"] for _, tool, args in reversed(undone)
                       if tool in ("write_notes", "pass_priority") and isinstance(args.get("text" if tool == "write_notes" else "notes"), str)), None)
@@ -242,13 +240,6 @@ class Sessions:
         if policy is not None and "error" not in table.call(wake, f"{request_id}:policy", "set_response_policy", {
                 "policy": policy["policy"], **({"hold_for_end_step": policy["hold_for_end_step"]} if "hold_for_end_step" in policy else {})}):
             kept.append(f"your response policy was set to \"{policy['policy']}\"")
-        answered = made and steps[made - 1]["tool"] in ("add_trigger", "skip_trigger")
-        for number, tool, args in undone if answered and table.game.control.kind != "over" else ():
-            if tool != "add_trigger" or args.get("pending") is not None or not str(args.get("text") or "").strip():
-                break
-            source = table.game.objects.get(table.handles[me].resolve("c", args.get("source")) or -1)
-            table.queue_trigger(me, moments.planned_trigger(str(args["text"]).strip(), source.name if source is not None else "", number))
-            kept.append(f"the trigger of step {number} is put in front of you again, and the table waits for it before anyone next receives priority")
         return "Of the steps not made: " + "; ".join(kept) + "." if kept else ""
 
     def wake(self, seat: int, kind: str, extra: str = "") -> None:

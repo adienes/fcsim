@@ -100,7 +100,7 @@ def test_at_a_checkpoint_a_trigger_can_be_queued_and_a_finding_corrected():
     runner.step(2, "add_trigger", {"pending": table.view(2)["waiting_triggers"][0]["handle"], "script": []})   # an empty script is no script
     assert table.awaiting_audit and table.game.stack[-1].script is None  # putting a trigger on the stack is auditable too
     table.release()
-    assert table.expected() == [(1, "priority")]
+    assert table.expected() == [(0, "priority")]                        # it was found at Ann's pass, and she has priority again with it on the stack
     assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
 
 
@@ -132,8 +132,8 @@ def test_the_table_queues_a_trigger_the_moment_its_event_happens():
     waiting = table.view(1)["waiting_triggers"]
     assert len(waiting) == 1 and waiting[0]["text"] == "Target player loses 1 life and you gain 1. (because Zombie died)"
     runner.step(1, "add_trigger", {"pending": waiting[0]["handle"], "targets": [{"seat": 0}]})
-    assert table.expected() == [(1, "priority")] and table.view(0)["stack"][0]["controller"] == 1
-    for seat in (1, 2, 0):
+    assert table.expected() == [(0, "priority")] and table.view(0)["stack"][0]["controller"] == 1   # Ann, whose pass it was found at, sees it on the stack first
+    for seat in (0, 1, 2):
         runner.step(seat, "pass_priority")
     runner.step(1, "finish_resolution")
 
@@ -406,7 +406,7 @@ def test_a_player_can_say_what_its_trigger_does_and_the_table_resolves_it():
     drain = [{"op": "life", "who": "each_opponent", "delta": -1}, {"op": "life", "who": "you", "delta": 1}]
     done = runner.step(0, "add_trigger", {"pending": pending, "script": drain})
     assert done["log"][0].endswith("to resolve by the script they gave.") and artist in done["log"][0]      # named from what the table knew triggered
-    for seat in (1, 2, 0):
+    for seat in (0, 1, 2):
         runner.step(seat, "pass_priority")
     assert [s["life"] for s in table.view(0)["seats"]] == [41, 39, 39] and table.expected() == [(0, "priority")]   # nobody was handed a resolution
     assert any("resolves by script" in line for line in table.events[-1]["public"])

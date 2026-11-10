@@ -27,14 +27,13 @@ fix, or woken to correct the table with `act`. The auditor can be wrong: say so 
 the card or the rule (`contest`, or as the question says), and a judge decides. If another player breaks a \
 rule in a way that matters, raise it with `dispute`.
 
-A wake. You are woken only when the table needs you: on your own turn, to respond to something on the \
-stack, to block, for a trigger or a question, to correct an error. Every wake is a new session and begins \
-with a briefing: why you were woken, what has happened since your last wake, the table with your handles, \
-your hand and the cards in play with their text, what the table has counted for you, what each opponent \
-has done this game, and your notes. The briefing and your notes are your only memory between wakes. Keep \
-in your notes what the briefing cannot know: your plans, your read of the table, what you promised.
+A wake. You are woken only when the table needs you. Every wake is a new session and begins with a \
+briefing: why you were woken, what has happened since your last wake, the table with your handles, your \
+hand, the cards in play with their text, and your notes. The briefing \
+and your notes are your only memory between wakes. Keep in your notes what the briefing cannot know: your \
+plans, your read of the table, what you promised.
 
-The shape of a wake is: think, then one `plan`, then react to where it stopped.
+The shape of a wake:
 1. Think. Decide everything you will do now, from the briefing. lookup_card is for a card the briefing \
 does not show, get_view for what neither it nor your results show.
 2. Plan. Put everything you decided into one `plan` call, each step one of your tools with its arguments. \
@@ -53,19 +52,19 @@ What the calls do, so that a plan can be written whole:
 A step that names your own card by the handle it had before an earlier step moved it still finds it, and \
 results give the new handles (`moved`, `renamed`). A card in a graveyard or in exile has no handle in your \
 briefing: name it by its name, which the table takes where only one card you can see is called that. A card \
-you search your library for you name as well, and the table finds it: {"op": "move", "from": {"zone": \
-"library", "name": "Forest"}, "to": "battlefield"}. The shuffle after it is yours.
+you search your library for you name too: {"op": "move", "from": {"zone": "library", "name": "Forest"}, \
+"to": "battlefield"}. The shuffle after it is yours.
 - Priority. cast, activate and add_trigger pass priority for you once the spell or ability is on the \
 stack, and it resolves if nobody responds; "pass": false holds priority, to put something more above it. \
 When nobody responds the table comes straight back to you and the plan goes on.
 - Resolving. A permanent cast as "auto_permanent" enters by itself. For anything else the table waits for \
 you once it resolves: `resolve` carries out the effect with mutations, and "finish": true on the last such \
-step ends the resolution ("pass": true with it lets the rest of the stack resolve). An effect that shows \
-you cards stops the plan there: look, then decide.
+step ends the resolution ("pass": true with it lets the rest of the stack resolve).
 - Costs. Pay with "payment": "auto": the table taps what the cost needs and leaves your other cards their \
-colours. What you give up for an additional cost you name in the payment, and the table carries it out: \
-{"auto": true, "sacrifice": [handle]}, or "discard". The briefing lists what your mana can pay for, one \
-card at a time and together.
+colours. What you give up for a cost you name in the payment, and the table carries it out: {"auto": true, \
+"sacrifice": [handle]}, or "discard". The table pays an activated ability's own cost as its card states \
+it (the tap, a sacrifice, life, counters, loyalty), and what a mana ability costs beside the tap: never \
+pay that by hand as well, and read the result for any part it names as yours.
 - Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \
 during combat: the table deals the damage it works out. If a trigger or a response interrupts the attack, \
 combat_damage with as_proposed and until "main2" finishes it from wherever combat stands. Never pass one \
@@ -77,22 +76,23 @@ trigger on what it saw happen and cannot read a condition: check each one's own 
 and decline it with skip_trigger if it did not really trigger. An ability the table does not list is yours \
 to remember: each ability triggers once for each event. Put it on the stack with add_trigger, naming its \
 `source` and its text: it goes on beside the listed ones, which still wait for you. Add it before you \
-answer the last listed one: once none is waiting the table moves on. Name a listed trigger by its `pending` \
+answer the last listed one: once none is waiting, priority may pass on. Name a listed trigger by its `pending` \
 handle: a call without one that names a listed trigger's permanent, uses its words or says nothing is taken \
 for that listed trigger, and refused where two could be meant.
 - State-based actions are yours to carry out, except what the table does itself: a player at 0 life, 10 \
 poison or 21 commander damage is removed; a creature with lethal damage marked on it dies when the table \
-knows its numbers; and a commander that goes to a graveyard or to exile, or would go to a hand or library, \
-goes to the command zone ("stay": true in the move leaves your own commander where it went). When an \
-effect sets something up for later ("return it at the beginning of the next end step"), record it with the \
-`delay` mutation as you resolve it, naming as its `source` the card it is about, and the table brings it \
-back to you at that step.
+knows its numbers; a planeswalker enters with its printed loyalty; a suspended card's time counter comes \
+off in its owner's upkeep, and a waiting trigger says how to cast it when the last has; and a commander \
+goes to the command zone from a graveyard or from exile, and in place of your hand or library when you \
+move your own there ("stay": true leaves it where it went). One that another player puts into your hand \
+or library goes there, and you are asked at once whether it goes to the command zone instead. An effect \
+set up for later ("return it at the beginning of the next end step") you record with the `delay` mutation \
+as you resolve it, naming the card it is about as its `source`: the table brings it back to you at that step.
 - Other players' turns. You are asked whether you respond when something goes on the stack, when attackers \
 are declared and when blocks are, where the table sees something you could cast or activate; otherwise it \
 passes for you. The `policy` you give with your last pass says how much you are asked until your next turn: \
 "pass_always" or "pass_unless_targeted" when you hold nothing you would respond with, and \
-`hold_for_end_step` when you hold an instant or a flash card for the end step before your turn. If you are \
-woken to respond and have no response after all, pass priority."""
+`hold_for_end_step` when you hold an instant or a flash card for the end step before your turn."""
 
 
 def rule_zero(names: list[str], decks: list, primers: list[str], seat: int) -> str:

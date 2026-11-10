@@ -78,7 +78,7 @@ def test_a_trigger_that_is_none_of_the_waiting_ones_goes_on_the_stack_beside_the
     assert table.events[-1]["args"]["pending"] is False                                              # said in the journal, so that a replay does not judge it again
     # Saying nothing, or naming the permanent that waits, still means the one that waits.
     runner.step(0, "add_trigger", {"source": "@Soul Warden"})
-    assert table.expected() == [(1, "priority")] and [item["source"] for item in table.view(0)["stack"]] == ["Impact Tremors", "Soul Warden"] and replays(table)
+    assert table.expected() == [(0, "priority")] and [item["source"] for item in table.view(0)["stack"]] == ["Impact Tremors", "Soul Warden"] and replays(table)
     # A waiting trigger with no permanent of its own is still the one meant by a call that names the card its text names, or uses its words.
     table, runner = started()
     pass_until(table, runner, "main1")
@@ -88,7 +88,7 @@ def test_a_trigger_that_is_none_of_the_waiting_ones_goes_on_the_stack_beside_the
         runner.step(0, "pass_priority")
         assert table.expected() == [(0, "triggers")]
         runner.step(0, "add_trigger", call)
-        assert table.expected() == [(1, "priority")] and not table.view(0)["waiting_triggers"]
+        assert table.expected() == [(0, "priority")] and not table.view(0)["waiting_triggers"]
         while table.expected() != [(0, "resolution")]:
             runner.step(table.expected()[0][0], "pass_priority")
         runner.step(0, "finish_resolution")
@@ -169,3 +169,45 @@ def test_a_delayed_trigger_remembers_the_card_it_is_about():
     for seat in (0, 1, 2):
         old.act(seat, "pass_priority")
     assert old.expected() == [(0, "resolution")] and replays(old)
+
+
+def _cast_with_a_trigger(mechanics: int | None = None):
+    """Ann has cast a spell and passed, and a "whenever you cast" trigger of hers is found at the pass."""
+    from fcsim.table import ScriptedRunner
+    from test_table import seats
+    table = Table(seats(), seed=5, first=0, mechanics=mechanics)
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    pass_until(table, runner, "main1")
+    runner.step(0, "act", {"because": "set-up", "mutations": [{"op": "create_token", "token": {"name": "Chronicler", "types": "Creature — Human"}}]})
+    table.apply_hooks([{"kind": "event_trigger", "source": "Chronicler", "on": {"event": "cast", "who": "you"}, "text": "Whenever you cast a spell, you gain 1 life."}])
+    runner.step(0, "cast", {"card": f"@{spell_in_hand(table, 0)}"})
+    runner.step(0, "pass_priority")
+    assert table.expected() == [(0, "triggers")]
+    return table, runner
+
+
+def test_a_player_whose_pass_found_its_triggers_has_priority_again_once_one_is_on_the_stack():
+    """Game 0211, event 972: a spell's "whenever you cast" triggers were found when its caster had passed, and the last of
+    them, put on the stack with the caster asking to hold priority, handed priority to the next player; the trigger the
+    caster meant to put on the stack beside them waited for a later turn of priority. What set them off happened before
+    the pass, and they go on the stack before the caster would have received the priority it passed (rules 117.3c and
+    603.3b): with one on the stack the caster has priority again, and where every one is declined the pass stands."""
+    table, runner = _cast_with_a_trigger()
+    assert table.game.control.detail == {"then": 1, "again": 0}
+    runner.step(0, "add_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"]})
+    assert table.expected() == [(0, "priority")] and len(table.game.stack) == 2
+    runner.step(0, "add_trigger", {"source": "@Chronicler", "text": "An ability the table does not list: draw a card."})     # beside it, before anyone else has priority
+    assert table.expected() == [(0, "priority")] and len(table.game.stack) == 3 and replays(table)
+    runner.step(0, "pass_priority")
+    assert table.expected() == [(1, "priority")]
+    # Declined, nothing is new on the stack, and the pass stands.
+    table, runner = _cast_with_a_trigger()
+    runner.step(0, "skip_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"], "because": "a may"})
+    assert table.expected() == [(1, "priority")] and len(table.game.stack) == 1 and replays(table)
+    # A journal from before replays as it was played: priority went on to the next player.
+    table, runner = _cast_with_a_trigger(mechanics=15)
+    assert table.game.control.detail == {"then": 1}
+    runner.step(0, "add_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"]})
+    assert table.expected() == [(1, "priority")] and replays(table)

@@ -286,9 +286,10 @@ class Control:
         return cls("resolution", [seat])
 
     @classmethod
-    def triggers(cls, seat: int, then: int) -> Control:
-        """`seat` has triggers to put on the stack; `then` is who gets priority once everyone has."""
-        return cls("triggers", [seat], {"then": then})
+    def triggers(cls, seat: int, then: int, again: int | None = None) -> Control:
+        """`seat` has triggers to put on the stack; `then` is who gets priority once everyone has. `again` is the player at
+        whose pass they were found, who has priority again in place of `then` if any of them goes on the stack."""
+        return cls("triggers", [seat], {"then": then, **({"again": again} if again is not None else {})})
 
     @classmethod
     def turn_action(cls, seats: list[int], action: str, waiting: list[int] | None = None) -> Control:

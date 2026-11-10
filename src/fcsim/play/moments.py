@@ -1,8 +1,7 @@
 """What a seat is told about the moment it is asked at: why the table waits for it, and what bears on that.
 
 The sentence that opens a wake (`WHY`), the table's arithmetic for a damage step, a correction, another player's
-question and the answers to one's own, a permanent that arrived, a trigger put back in front of its controller, and
-what set the waiting triggers off. Each is said where it applies and nowhere else. What every wake is given is the
+question and the answers to one's own, a permanent that arrived, and what set the waiting triggers off. Each is said where it applies and nowhere else. What every wake is given is the
 briefing (`briefing`), and what a seat is told once, the system prompt (`manual`).
 """
 
@@ -105,20 +104,11 @@ def when(table: Table, names: list[str]) -> str:
 _AFTER_THE_FACT = frozenset({"add_trigger", "skip_trigger", "write_notes", "say", "set_response_policy"})
 
 
-_PLANNED = "of your plan put it on the stack"
-
-
 def found_missed(handles: list[str]) -> str:
     """What a seat is told of the waiting triggers that an audit's finding put in front of it (`Corrections.declined`)."""
     return (f"[{'], ['.join(handles)}] {'is' if len(handles) == 1 else 'are'} there because the rules auditor found {'it' if len(handles) == 1 else 'them'} "
             "missed. The auditor can be wrong: if it did not trigger, decline it with your reason, quoting the card or the rule, and a judge rules on the "
             "finding before anything else is done; the ruling is final.")
-
-
-def planned_trigger(text: str, source: str, step: int) -> str:
-    """A trigger a seat's plan was about to put on the stack when the table moved on, as the table is told to wait for it
-    again (`Sessions.left_undone`): the seat's own words for it, with the permanent it named."""
-    return f"{source + ': ' if source and source not in text else ''}{text} (because the table moved on before step {step} {_PLANNED})"
 
 
 def set_off(table: Table) -> str:
@@ -135,9 +125,7 @@ def set_off(table: Table) -> str:
     if origin is None:
         return "What set them off: nothing in the record."
     if origin["tool"] == "queue_trigger":
-        return ("What set them off: your own plan named this trigger, and the table moved on before that step was made. Put it on the stack now, "
-                "unless what has happened since changes it." if _PLANNED in str(origin["args"].get("text")) else
-                "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you.")
+        return "What set them off: the auditor found that a trigger had been missed, and the table has put it in front of you."
     if origin["tool"] == "pass_priority" and origin["step"] != game.turn.step:
         return (f"What set them off: what the table did by itself as the {game.turn.step} step began (such as the untap, the turn's own "
                 "draw, the step's own triggers), not anything a player did in that step.")

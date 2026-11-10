@@ -195,7 +195,7 @@ def test_a_card_searched_for_in_ones_own_library_is_named_and_the_table_finds_it
     # What every seat is told of it once, made as it is written there.
     from fcsim.play.manual import SYSTEM
     said = " ".join(SYSTEM.split())
-    example = json.loads(re.search(r'you name as well, and the table finds it: (\{.*?"to": "battlefield"\})\. The shuffle after it is yours\.', said)[1])
+    example = json.loads(re.search(r'A card you search your library for you name too: (\{.*?"to": "battlefield"\})\. The shuffle after it is yours\.', said)[1])
     tools.call("r7", "act", {"because": "A made-up effect puts a Forest into its owner's library, to be searched for.", "mutations": [{"op": "move", "obj": at["Forest"], "to": "library"}]})
     found = tools.call("r8", "act", {"because": "A made-up effect: search for a Forest and put it onto the battlefield.", "mutations": [example]})
     assert found["ok"] and [c["name"] for c in found["shown"]] == ["Forest"] and [table.game.objects[i].name for i in table.game.battlefield].count("Forest") == 4

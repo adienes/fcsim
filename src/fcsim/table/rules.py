@@ -92,3 +92,5 @@ names_search = _since(16, "names_search", "A place that names a card ({zone: \"l
                                           "search of it; before, a name in a place was not read, and the top card was taken")
 scripts_say_more = _since(16, "scripts_say_more", "A script can add mana to its controller's pool, say how a token it creates enters, and name the tokens it has "
                                                   "made (\"token\"); before, a hook's script that said any of it was not kept")
+pass_waits_for_triggers = _since(16, "pass_waits_for_triggers", "Where triggers are found as a player passes priority and one of them goes on the stack, that player has "
+                                                                "priority again once they are answered (rules 117.3c and 603.3b); before, priority went on to the next")

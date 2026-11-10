@@ -272,7 +272,10 @@ def grant_priority(game: Game, seat: int) -> None:
     owed = {t["seat"] for t in game.pending_triggers}
     for candidate in game.turn_order_from(game.turn.active):
         if candidate in owed:
-            game.control = Control.triggers(candidate, then=seat)
+            # Found as a player passed: what set them off happened before the pass, and they go on the stack before that player
+            # would have received the priority it then passed (rules 117.3c and 603.3b). The pass was made without them in sight.
+            passed = game.turn.passed[-1] if game.turn.passed and rules.pass_waits_for_triggers(game) else None
+            game.control = Control.triggers(candidate, then=seat, again=passed)
             return
     game.pending_triggers.clear()  # any left belong to players who have gone
     _give_priority(game, game.turn_order_from(seat)[0])  # the seat itself, or the next living one in turn order
@@ -316,7 +319,11 @@ def trigger_handled(game: Game, pending_id: int, *, one_of_them: bool = False) -
                 return trigger
             del game.pending_triggers[index]
             if not any(t["seat"] == trigger["seat"] for t in game.pending_triggers):
-                grant_priority(game, game.control.detail["then"])
+                # A trigger that went on the stack emptied the list of who has passed: the player whose pass they were found at
+                # has priority again, with them in sight. Where every one was declined, nothing is new, and the pass stands.
+                again = game.control.detail.get("again")
+                back = again is not None and not game.turn.passed and game.seats[again].status == "alive"
+                grant_priority(game, again if back else game.control.detail["then"])
             return trigger
     raise TableError("no_such_trigger", "No waiting trigger of yours has that id. Look at the table again.")
 
