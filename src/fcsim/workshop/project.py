@@ -15,11 +15,21 @@ they came from, stay tentative until a second game bears them out, and only acce
 reaches the primer. The identity is the directory, not the list: swap ten cards and the deck still
 knows how it likes to be played, while a lesson that leans on a card no longer in the list is
 flagged rather than taught.
+
+A lesson's record, one JSON object to a line of lessons.jsonl:
+
+    id, claim, kind, cards, recorded     what it says, and when it was first written down
+    games, evidence                      the games in which there is evidence for it, and that evidence
+    against_games, against               the games whose evidence goes against it, and that evidence
+    status                               tentative, validated or contested: computed from the four above (`standing`)
+    stale                                whether every card it leans on has left the list
+    decks, restates_doubted              which decks taught a general lesson; a lesson it was said to restate, and was not merged into
+
+Nothing here asks a model anything. What is automatic is only what the records themselves can show.
 """
 
 from __future__ import annotations
 
-import difflib
 import hashlib
 import json
 import re
@@ -70,8 +80,16 @@ class DeckProject:
         return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
 
     def lessons(self) -> list[dict]:
-        path = self.path / "lessons.jsonl"
-        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+        return read_lessons(self.path / "lessons.jsonl")
+
+    def primer_problems(self, database: CardDatabase, text: str | None = None) -> list[str]:
+        """The cards the primer (or `text`) names that are not in the current list: a pilot told to play around
+        "Electrostatic Field effects" looks for a card its deck does not run. Found by `cards_named`, so only
+        full card names are checked, and of those only names of two words or more: a one-word card name (Ramp,
+        Lands, Attacking, X) is far more often a word of the sentence than the card."""
+        deck = resolve(read_decklist(self.list_path), database)
+        listed = {name for card in [*deck.commanders, *(c for c, _ in deck.cards)] for name in (card.name, *(face.name for face in card.faces))}
+        return [name for name in cards_named(self.primer() if text is None else text, database) if name not in listed and " " in name]
 
     def hashes(self, database: CardDatabase) -> dict:
         """What was played, however the file was formatted; and exactly what the pilot was told."""
@@ -81,8 +99,8 @@ class DeckProject:
                 "guidance_hash": hashlib.sha256(self.primer().encode()).hexdigest()[:16]}
 
     def record(self, lessons: list[dict], *, games: list[str], database: CardDatabase) -> dict:
-        """Add what a review observed. A lesson much like one already recorded from other games is the
-        same lesson borne out again, and becomes validated; a new one is tentative. Returns counts."""
+        """Add what a study of `games` observed (`merge_lessons`). Returns counts: lessons added, and lessons that
+        became validated."""
         deck = resolve(read_decklist(self.list_path), database)
         known, names = self.lessons(), {c.name for c, _ in deck.cards} | {c.name for c in deck.commanders}
         added, confirmed = merge_lessons(known, lessons, games=games, prefix="L")
@@ -96,36 +114,163 @@ class DeckProject:
             out.write(f"- {date.today()}: {line}\n")
 
 
+def mentions(text: str, game: str) -> bool:
+    """Whether a text names a game: by its directory's name, or by the number that name ends in ("Game 0034")."""
+    number = game.rsplit("_", 1)[-1]
+    return game in text or (number.isdigit() and re.search(rf"(?<!\d){number}(?!\d)", text) is not None)
+
+
+def cited_games(lesson: dict, games: list[str]) -> list[str]:
+    """Which of the games studied a lesson has evidence in: those it lists under `games` or names in its evidence. A
+    study of one game can only mean that game. From several, a lesson that names none of them is credited with none."""
+    said = " ".join([str(lesson.get("evidence", "")), *(str(g) for g in lesson.get("games") or [])])
+    return list(games) if len(games) == 1 else [game for game in games if mentions(said, game)]
+
+
+def standing(lesson: dict) -> str:
+    """A lesson's status, from the games for and against it: contested once it has been contradicted as often as
+    borne out, validated when two or more games bear it out, tentative otherwise. A contested lesson is kept and
+    not taught, like a stale one, and is taught again if later games outweigh the ones against it."""
+    support, against = len(lesson["games"]), len(lesson.get("against_games", []))
+    return "contested" if against and against >= support else "validated" if support >= 2 else "tentative"
+
+
+def read_lessons(path: Path) -> list[dict]:
+    """The lessons on record, each credited with the games its evidence is from and standing as those games leave it.
+
+    Lessons written before evidence was matched to games were credited with every game of each batch they were
+    studied in: thirteen games, for one with five pieces of evidence. Where the evidence names its games, those
+    are the games; where it names none, there is at most one game to a piece of evidence."""
+    lessons = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+    for lesson in lessons:
+        said = " ".join(lesson["evidence"])
+        lesson["games"] = [g for g in lesson["games"] if mentions(said, g)] or lesson["games"][:len(lesson["evidence"])]
+        lesson["status"] = standing(lesson)
+    return lessons
+
+
+_NEGATION = re.compile(r"\b(?:not|never|no|nor|without|avoid|stop|refuse|cannot|can't|don't|doesn't|won't|isn't|aren't|instead of|rather than)\b", re.IGNORECASE)
+
+
+def reversal(old: dict, new_claim: str, cards: list[str]) -> str | None:
+    """Why `new_claim` may say the opposite of the lesson `old`, or None: the cards both name come in another
+    order ("cast Zuko before Isshin", "cast Isshin before Zuko"), or one is put in the negative and the other is
+    not. Cheap, and wrong in the safe direction: a restatement it doubts is kept as a lesson of its own."""
+    def order(claim: str) -> list[str]:
+        at = {}
+        for card in {*old.get("cards", []), *cards}:
+            # A card is named in full, or by a word of its name that no other of these cards has ("Zuko", "Isshin").
+            others = {word for other in {*old.get("cards", []), *cards} - {card} for word in re.findall(r"\w{4,}", other)}
+            forms = [card, *(word for word in re.findall(r"\w{4,}", card) if word not in others and word[0].isupper())]
+            found = [m.start() for form in forms if (m := re.search(rf"\b{re.escape(form)}\b", claim))]
+            if found:
+                at[card] = min(found)
+        return sorted(at, key=at.get)
+    before, after = order(old["claim"]), order(new_claim)
+    shared = [card for card in before if card in after]
+    if len(shared) >= 2 and shared != [card for card in after if card in before]:
+        return "it names " + " and ".join(shared[:2]) + " in the other order"
+    if bool(_NEGATION.search(old["claim"])) != bool(_NEGATION.search(new_claim)):
+        return "one is put in the negative and the other is not"
+    return None
+
+
 def merge_lessons(known: list[dict], lessons: list[dict], *, games: list[str], prefix: str, deck_id: str | None = None) -> tuple[int, int]:
-    """Merge what a review observed into the lessons on record, in place: (added, validated). A lesson the writer says it
-    restates (`same_as`), or failing that one much like it in wording, is the same lesson; from a game it was not already
-    learned from it is borne out again and becomes validated. `deck_id` records which deck taught it, for lessons shared
-    by every deck."""
-    added = confirmed = 0
+    """Merge what a study of `games` observed into the lessons on record, in place: (added, newly validated).
+
+    Each lesson is credited only with the games it has evidence in (`cited_games`). It is an old lesson borne out
+    again only when its writer, who was shown the record, names that lesson in `same_as`, and no reversal shows
+    between the two claims (`reversal`); or when it is the old claim word for word. Likeness of wording decides
+    nothing: "cast Isshin before Zuko" is very like "cast Zuko before Isshin". Anything else is a new lesson,
+    tentative, and one whose `same_as` was doubted says which lesson under `restates_doubted`. The same games
+    studied again are not a second witness.
+
+    A lesson that names an old one in `contradicts` is evidence against it: recorded there under `against`, with its
+    games, and the old lesson's standing falls with it (`standing`). The new claim is still recorded as a lesson of
+    its own. `deck_id` records which deck taught it, for lessons shared by every deck."""
+    added = 0
+    was = {k["id"]: k["status"] for k in known}
     for lesson in lessons:
         claim = " ".join(str(lesson.get("claim", "")).split())
         if not claim:
             continue
-        # Whoever wrote the lesson was shown the ones on record and says which it restates. Likeness of wording is only the
-        # fallback: the same lesson learned from another game comes back in other words, and nothing was ever borne out.
-        named = next((k for k in known if k["id"] == str(lesson.get("same_as") or "").strip()), None)
-        match = named or max(known, key=lambda k: difflib.SequenceMatcher(None, k["claim"].lower(), claim.lower()).ratio(), default=None)
-        if match is not None and (named is not None or difflib.SequenceMatcher(None, match["claim"].lower(), claim.lower()).ratio() > 0.6):
-            fresh = [g for g in games if g not in match["games"]]
-            if fresh:  # the same games reviewed again are not a second witness
+        cited, evidence = cited_games(lesson, games), str(lesson.get("evidence", ""))
+        cards = [c for c in lesson.get("cards", []) if isinstance(c, str)]
+        opposed = next((k for k in known if k["id"] == str(lesson.get("contradicts") or "").strip()), None)
+        fresh = [g for g in cited if opposed is not None and g not in opposed.get("against_games", [])]
+        if fresh:
+            opposed["against_games"] = [*opposed.get("against_games", []), *fresh]
+            opposed["against"] = [*opposed.get("against", []), evidence]
+        named = next((k for k in known if k["id"] == str(lesson.get("same_as") or "").strip() and k is not opposed), None)
+        doubt = reversal(named, claim, cards) if named is not None else None
+        match = named if named is not None and doubt is None else next((k for k in known if k["claim"].lower() == claim.lower()), None)
+        if match is not None:
+            fresh = [g for g in cited if g not in match["games"]]
+            if fresh:
                 match["games"] += fresh
-                match["evidence"].append(str(lesson.get("evidence", "")))
+                match["evidence"].append(evidence)
                 if deck_id and deck_id not in match.setdefault("decks", []):
                     match["decks"].append(deck_id)
-                if match["status"] == "tentative":
-                    match["status"], confirmed = "validated", confirmed + 1
             continue
         number = max((int(k["id"][len(prefix):]) for k in known if re.fullmatch(rf"{prefix}\d+", k["id"])), default=0) + 1  # never an id in use
-        known.append({"id": f"{prefix}{number:03d}", "claim": claim, "kind": lesson.get("kind", "play"), "status": "tentative",
-                      "cards": [c for c in lesson.get("cards", []) if isinstance(c, str)], "evidence": [str(lesson.get("evidence", ""))],
-                      "games": list(games), "recorded": str(date.today()), **({"decks": [deck_id]} if deck_id else {})})
+        known.append({"id": f"{prefix}{number:03d}", "claim": claim, "kind": lesson.get("kind", "play"), "status": "tentative", "cards": cards,
+                      "evidence": [evidence], "games": cited, "recorded": str(date.today()), **({"decks": [deck_id]} if deck_id else {}),
+                      **({"restates_doubted": f"{named['id']}: {doubt}"} if doubt else {}), **({"contradicts": opposed["id"]} if opposed else {})})
         added += 1
-    return added, confirmed
+    for lesson in known:
+        lesson["status"] = standing(lesson)
+    return added, sum(1 for k in known if k["status"] == "validated" and was.get(k["id"], "tentative") != "validated")
+
+
+def cards_named(text: str, database: CardDatabase) -> list[str]:
+    """The card names a text mentions, each once, in the order met: every run of words that is exactly, capitals and
+    all, the name of a card or of a card's face in the database, the longest name that fits at each place."""
+    by_first: dict[str, list[str]] = {}
+    for name in database.names():
+        by_first.setdefault(re.match(r"\w+", name)[0] if re.match(r"\w+", name) else name[:1], []).append(name)
+    found, skip = [], 0
+    for word in re.finditer(r"\w+", text):
+        if word.start() < skip:
+            continue
+        for name in sorted(by_first.get(word[0], ()), key=len, reverse=True):
+            end = word.start() + len(name)
+            if text.startswith(name, word.start()) and not text[end:end + 1].isalnum():
+                found, skip = found + [name] * (name not in found), end
+                break
+    return found
+
+
+_TAG = re.compile(r"\s*\[((?:[A-Z]\d+|seed)(?:,\s*(?:[A-Z]\d+|seed))*)\]\s*$")
+_SEEN_ONCE = re.compile(r"\s*\*?\((?:seen|Seen) once\.?\)\*?\s*")
+SEEN_ONCE = "*(Seen once.)* "
+
+
+def mark_guide(text: str, lessons: list[dict]) -> str:
+    """A guide's bullets, each marked by what stands behind it. A bullet ends with the ids of the lessons it rests
+    on (`[G004]`, `[G001, G004]`), which whoever wrote the guide is asked for. From those and the record:
+
+    - a bullet resting only on lessons seen in one game begins "*(Seen once.)*", and no other bullet does;
+    - a bullet resting only on contested or stale lessons is taken out;
+    - a bullet with no lesson behind it ends `[seed]`: a line written by hand, or kept from a guide whose lesson is
+      gone. It is there on nobody's evidence, and the next rewrite is free to drop it.
+
+    Lines that are not bullets are left alone."""
+    by_id = {lesson["id"]: lesson for lesson in lessons}
+    lines = []
+    for line in text.splitlines():
+        bullet = re.match(r"(\s*[-*] )(.*)$", line)
+        if not bullet:
+            lines.append(line)
+            continue
+        tag = _TAG.search(bullet[2])
+        body = re.sub(r"\s+([.,;:])", r"\1", _SEEN_ONCE.sub(" ", bullet[2][:tag.start()] if tag else bullet[2])).strip()  # the writer's own mark goes
+        behind = [by_id[i] for i in re.findall(r"[A-Z]\d+", tag[1] if tag else "") if i in by_id]
+        taught = [k for k in behind if k["status"] != "contested" and not k.get("stale")]
+        if behind and not taught:
+            continue
+        once = bool(taught) and all(len(k["games"]) < 2 for k in taught)
+        lines.append(f"{bullet[1]}{SEEN_ONCE if once else ''}{body} [{', '.join(k['id'] for k in taught) or 'seed'}]")
+    return "\n".join(lines)
 
 
 class GenericGuide:
@@ -145,8 +290,7 @@ class GenericGuide:
         return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
 
     def lessons(self) -> list[dict]:
-        path = self.path / "lessons.jsonl"
-        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+        return read_lessons(self.path / "lessons.jsonl")
 
     def record(self, lessons: list[dict], *, games: list[str], deck_id: str) -> dict:
         known = self.lessons()

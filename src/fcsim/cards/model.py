@@ -8,6 +8,14 @@ from dataclasses import asdict, dataclass
 COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
 _CARD_TYPES = frozenset("Artifact Battle Creature Enchantment Instant Kindred Land Planeswalker Sorcery".split())
+_BASIC_LAND_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+# An activated ability, "cost: effect", after an ability word if there is one ("Metalcraft — {T}: Add ...").
+_ACTIVATED = re.compile(r"^(?:[^—:{]{1,40} — )?(?P<cost>[^:]+): (?P<effect>.+)$")
+# The first thing an effect adds: symbols ("{W}{U}", and the first of "{B}{B}, {B}{R}, or {R}{R}"), or mana counted in words.
+_ADDS = re.compile(r"\b[Aa]dds? (?:(?:an amount of |that much |X )?(?P<symbols>(?:\{[^}]+\})+)|(?:an additional )?(?P<count>an amount of|\w+) mana\b)")
+_VARIES = re.compile(r"for each|equal to|that much|\bX\b", re.IGNORECASE)
+_PAID_IN_MANA_OR_LIFE = re.compile(r"(?:\{[^}]+\})+|Pay \d+ life", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -77,12 +85,41 @@ class Card:
 
     def table_facts(self) -> dict:
         """What the table is handed about a card: numbers and words it carries and does sums with,
-        and never the text of what the card does."""
-        adds = [len(re.findall(r"\{", found)) for found in re.findall(r"Add ((?:\{[^}]+\})+)", self.text)]
-        words = [{"two": 2, "three": 3, "four": 4, "five": 5}[w.lower()] for w in re.findall(r"Add (two|three|four|five) mana", self.text, re.I)]
+        and never the text of what the card does. `produces` and `mana_amount` are what tapping it
+        for mana gives (`tap_source`): nothing for a card that makes mana some other way."""
+        source = self.tap_source or {"colors": [], "amount": 1}
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(self.keywords), "power": self.front.power, "toughness": self.front.toughness,
-                "mana_cost": self.front.mana_cost, "produces": sorted(self.produced_mana), "mana_amount": max([1, *adds, *words])}
+                "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"]}
+
+    @property
+    def mana_abilities(self) -> list[dict]:
+        """The activated abilities of this card that add mana, read from its oracle text (`mana_abilities`):
+        those of the front face, and of the land on the back of a modal card, which is played as itself."""
+        faces = self.faces if self.layout == "modal_dfc" else self.faces[:1]
+        return [ability for face in faces for ability in mana_abilities(face.oracle_text, face.type_line, self.produced_mana)]
+
+    @property
+    def tap_source(self) -> dict | None:
+        """What this card gives when it is simply tapped for mana: {"colors", "amount"}, or None.
+
+        Computed from the abilities whose whole cost is {T} with at most mana or life beside it. `amount`
+        is the best of them net of the mana its own cost takes, so a Signet or a filter land ({1}, {T}:
+        Add {W}{U}) is one mana and Sol Ring two; `colors` is every color any of them makes. Mana from a
+        trigger (firebending, "whenever this attacks, add"), from a sacrifice, or from tapping something
+        else is not this: it is no source to count on turn after turn. An ability with a condition on
+        activating it gives its colors but is never counted for more than one mana, and mana that may be
+        spent only on some things is counted like any other: both read a little generously, so that a
+        payment the rules allow is not refused.
+
+        A land with no mana ability of its own that Scryfall says makes mana has it from a static effect
+        (Urborg, Yavimaya: "each land is a Swamp"), and is one mana of those colors."""
+        abilities = self.mana_abilities
+        steady = [a for a in abilities if a["steady"] and a["net"] >= 1]
+        if not steady:
+            return {"colors": sorted(self.produced_mana), "amount": 1} if self.is_land and self.produced_mana and not abilities else None
+        return {"colors": sorted({color for a in steady for color in a["colors"]}),
+                "amount": max(min(a["net"], 1) if a["conditional"] else a["net"] for a in steady)}
 
     @property
     def text(self) -> str:
@@ -121,6 +158,51 @@ class Card:
 
 def symbols(mana_cost: str) -> list[str]:
     return _SYMBOL.findall(mana_cost)
+
+
+def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[str, ...] = ()) -> list[dict]:
+    """Every activated ability in a face's oracle text whose effect adds mana, as facts:
+
+        cost     the cost as printed ("{1}, {T}")
+        taps     whether {T} is part of the cost
+        steady   whether the cost is {T} with nothing but mana or life beside it: usable every turn
+        conditional  whether it says "Activate only if" (a Verge's second color, Temple of the False God)
+        restricted  whether the mana may be spent only on some things ("Spend this mana only ...")
+        adds     how much mana the effect adds (1 where it varies: "for each", X)
+        net      `adds` less the mana in the cost
+        varies   whether the amount depends on the board
+        colors   the colors (and "C") it can add
+
+    Only "cost: effect" is read. A triggered "add" is no ability to activate, an ability the card grants in
+    quotes belongs to something else, and reminder text is skipped, except where it is the whole of a line:
+    that is how a land with a basic type states its mana ability. A land's basic types give theirs whether
+    stated or not. Colors the text only describes ("any color", "the chosen color") are taken from
+    `produced_mana`, Scryfall's answer for the card."""
+    found, stated = [], set()
+    for line in oracle_text.splitlines():
+        line = line.strip()
+        line = line[1:-1] if line.startswith("(") and line.endswith(")") and line.count("(") == 1 else re.sub(r"\([^)]*\)", "", line)
+        match = _ACTIVATED.match(re.sub(r'"[^"]*"', "", line).strip())
+        adds = _ADDS.search(match["effect"]) if match else None
+        if not adds:
+            continue
+        parts = [part.strip() for part in match["cost"].split(",")]
+        mana_in = sum(int(s) if s.isdigit() else 0 if s.upper() in ("T", "Q", "X") else 1 for part in parts for s in _SYMBOL.findall(part))
+        clause = match["effect"][adds.start():].split(". ")[0]
+        varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in _NUMBER_WORDS
+        amount = 1 if varies else len(_SYMBOL.findall(adds["symbols"])) if adds["symbols"] else _NUMBER_WORDS[adds["count"].lower()]
+        colors = {s for s in _SYMBOL.findall(clause) if s in COLORS + "C"}
+        if re.search(r"\b(?:color|type)", clause):
+            colors |= set(produced_mana)
+        stated |= colors
+        found.append({"cost": match["cost"], "taps": "{T}" in parts, "adds": amount, "net": amount - mana_in, "varies": varies,
+                      "steady": "{T}" in parts and all(part == "{T}" or _PAID_IN_MANA_OR_LIFE.fullmatch(part) for part in parts),
+                      "conditional": "Activate only if" in match["effect"], "restricted": "Spend this mana only" in match["effect"], "colors": sorted(colors)})
+    for word in type_line.split("—")[-1].split() if "Land" in type_line.split("—")[0] else ():
+        color = _BASIC_LAND_TYPES.get(word)
+        if color and color not in stated:
+            found.append({"cost": "{T}", "taps": True, "adds": 1, "net": 1, "varies": False, "steady": True, "conditional": False, "restricted": False, "colors": [color]})
+    return found
 
 
 def color_pips(mana_cost: str) -> dict[str, float]:

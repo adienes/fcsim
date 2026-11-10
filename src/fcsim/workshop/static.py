@@ -43,7 +43,9 @@ _ROLE_PATTERNS = {
 _TUTOR = re.compile(r"search(?:es)? your library for [^.]*?\bcards?\b", re.IGNORECASE)
 _EXTRA_LAND = re.compile(r"\bplay (?:an|one|two|\w+) additional lands?\b", re.IGNORECASE)
 _LAND_TO_BATTLEFIELD = re.compile(r"\bland[^.]*?onto the battlefield\b", re.IGNORECASE)
-_TREASURE = re.compile(r"\bcreates? [^.]*?\bTreasure\b")
+# "Create": you do. "Its controller creates two Treasure tokens" is mana for somebody else, and no ramp.
+_TREASURE = re.compile(r"\bcreate [^.]*?\bTreasure\b")
+_OWN_LAND_SEARCH = re.compile(r"search your library for [^.]*?\b(?:land|plains|island|swamp|mountain|forest)\b", re.IGNORECASE)
 _FAST_MANA = frozenset((
     "Sol Ring", "Mana Crypt", "Mana Vault", "Grim Monolith", "Chrome Mox", "Mox Diamond", "Mox Opal",
     "Mox Amber", "Lotus Petal", "Jeweled Lotus", "Lion's Eye Diamond", "Ancient Tomb", "City of Traitors",
@@ -53,8 +55,11 @@ _FAST_MANA = frozenset((
 
 
 def produced_colors(card: Card, identity: frozenset[str]) -> frozenset[str]:
-    """Colors of mana this card can supply to this deck. Fetch lands count for what they find."""
-    produced = set(card.produced_mana)
+    """Colors of mana this card can supply to this deck when tapped: those of `Card.tap_source`, and those
+    a filter's ability turns other mana into ({1}, {T}: Add one mana of any color), which is no more mana
+    but is another color. Fetch lands count for what they find."""
+    produced = set((card.tap_source or {}).get("colors", ()))
+    produced |= {color for ability in card.mana_abilities if ability["steady"] and ability["net"] == 0 for color in ability["colors"]}
     if not produced and (face := card.land_face) and "search your library" in face.oracle_text.lower():
         named = {color for basic, color in _BASIC_TYPES.items() if basic in face.oracle_text}
         produced = named or set(COLORS)
@@ -62,17 +67,25 @@ def produced_colors(card: Card, identity: frozenset[str]) -> frozenset[str]:
 
 
 def is_mana_source(card: Card) -> bool:
-    """A nonland permanent that taps (or otherwise works) for mana: a rock or a dork."""
-    return not card.is_land and card.is_permanent and bool(card.produced_mana)
+    """A nonland permanent that taps for mana turn after turn (`Card.tap_source`): a rock or a dork. A creature
+    that adds mana when it attacks is not one, nor is anything sacrificed for its mana."""
+    return not card.is_land and card.is_permanent and card.tap_source is not None
+
+
+def puts_land_into_play(card: Card) -> bool:
+    """Whether the card searches its own controller's library for a land and puts it onto the battlefield."""
+    return bool(_OWN_LAND_SEARCH.search(card.text) and _LAND_TO_BATTLEFIELD.search(card.text))
 
 
 def roles(card: Card) -> set[str]:
-    """Heuristic roles. A card can have several, or none."""
+    """Heuristic roles. A card can have several, or none. Ramp is mana for whoever plays the card: a permanent
+    with an ability that adds mana, an extra land drop, Treasure it makes for its controller, a land it fetches
+    into play. What gives an opponent a land or a Treasure (Path to Exile) is not."""
     text = card.text
     found = {role for role, pattern in _ROLE_PATTERNS.items() if pattern.search(text)}
     finds_land = bool(_LAND_SEARCH.search(text))
-    if not card.is_land and (is_mana_source(card) or _EXTRA_LAND.search(text) or _TREASURE.search(text)
-                             or (finds_land and _LAND_TO_BATTLEFIELD.search(text))):
+    if not card.is_land and ((card.is_permanent and card.mana_abilities) or _EXTRA_LAND.search(text) or _TREASURE.search(text)
+                             or puts_land_into_play(card)):
         found.add("ramp")
     if _TUTOR.search(text) and not finds_land and not card.is_land:
         found.add("tutor")

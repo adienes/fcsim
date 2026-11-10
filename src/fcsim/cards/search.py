@@ -18,10 +18,7 @@ Commander unless it says `include:illegal`.
 
 from __future__ import annotations
 
-import json
 import re
-import sqlite3
-from pathlib import Path
 
 from .database import CardDatabase, CardsError
 from .model import Card
@@ -129,12 +126,7 @@ def search(query: str, database: CardDatabase | None = None, *, limit: int = 25)
     groups = [g for g in groups if g]
     if not groups:
         raise CardsError("An empty search would list every card.")
-    connection = sqlite3.connect(Path(database.path))
-    try:
-        cards = [Card.from_dict(json.loads(raw)) for (raw,) in connection.execute("select data from cards")]
-    finally:
-        connection.close()
-    found = [card for card in cards if (card.legality == "legal" or not legal_only) and any(all(test(card) for test in group) for group in groups)]
+    found = [card for card in database.all_cards() if (card.legality == "legal" or not legal_only) and any(all(test(card) for test in group) for group in groups)]
     key = {"edhrec": lambda c: c.edhrec_rank if c.edhrec_rank is not None else 10 ** 9, "usd": lambda c: c.price_usd if c.price_usd is not None else 10 ** 9,
            "mv": lambda c: c.mana_value, "cmc": lambda c: c.mana_value, "name": lambda c: c.name}[order]
     found.sort(key=lambda c: (key(c), c.name), reverse=descending)

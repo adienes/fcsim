@@ -10,7 +10,39 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from ..table import Table
 from .gamedir import GameDirectory
+
+LAND_DROP_ROUNDS = 6  # a seat's own first turns, in which a turn without a land drop is counted (pilot record, rubric, report)
+
+
+def standing(events: list[dict]) -> list[dict]:
+    """The events of a journal that stand: all but the lines a later rewind took back (`Table.undone`). The
+    rewind itself stands, and says in its public text where the table went back to and why. Everything that
+    counts or retells what happened in a game reads its journal through this, or through `replay` below."""
+    gone = Table.undone(events)
+    return [event for event in events if event["n"] not in gone]
+
+
+def replay(directory: GameDirectory, before=None) -> Table:
+    """Rebuild a game's table from its journal, calling `before(table, event)` ahead of each event that stands,
+    with the table as it stood when that event happened.
+
+    `Table.replay` already keeps an abandoned line's events from a reader. This also keeps back the rewind that
+    ended the line: ahead of it the table still stands where the abandoned line left it, with the life totals,
+    hands and battlefield of plays that were taken back, and a reader that looked then counted them."""
+    def reader(table: Table, event: dict) -> None:
+        if event["tool"] != "rewind":
+            before(table, event)
+    return Table.replay(directory.read("config.json")["table"], directory.events(), card_lookup=directory.card_lookup(),
+                        before=reader if before is not None else None)
+
+
+def lands_in_hand(game, seat: int, lookup) -> list[str]:
+    """The names of the land cards in a seat's hand, by what the table was told of each card (`lookup`)."""
+    def land(obj) -> bool:
+        return "land" in obj.type_line.lower() or "Land" in ((lookup(obj.name) if lookup else None) or {}).get("types", [])
+    return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
 
 
 def _lines(path: Path) -> list[dict]:

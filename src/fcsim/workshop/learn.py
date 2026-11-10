@@ -2,22 +2,29 @@
 
 Separate from `review`, which judges the list. This asks only how the deck should be played, keeps
 each answer with its evidence, and rewrites the primer from what has been borne out. Lessons are
-checked against the record by the same second pass as a review, because a lesson built on something
-that did not happen is worse than none: it would be taught to every later pilot.
+checked before they are recorded, because a lesson built on something that did not happen is worse
+than none: it would be taught to every later pilot. The check is made against what code computed
+from the journals and the card data (`review._game_facts`), not against the round accounts and
+notes the lessons were written from: first by code, for what code can check (`computed_notes`),
+then by a second pass of the model over those facts alone.
+
+What is recorded, and how a lesson comes to be validated, contested or left out, is in `project`.
 """
 
 from __future__ import annotations
 
 import difflib
 import json
+import re
 from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
 from ..play.gamedir import GameDirectory
 from ..play.goldfish import _deck_reference
-from .project import PRIMER_WORDS, DeckProject, GenericGuide
-from .review import CHECK_SYSTEM, _game_material, _list_numbers, _seat_of
+from ..play.pilotlog import pilot_record
+from .project import PRIMER_WORDS, DeckProject, GenericGuide, mark_guide, mentions
+from .review import CHECK_SYSTEM, _game_facts, _game_material, _list_numbers, _seat_of
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
 
@@ -40,7 +47,8 @@ lessons, and fewer if the games support fewer: a lesson taught to every later pi
 
 Start from HOW THIS SEAT WAS PILOTED, MEASURED. It is where a pilot's mistakes show without anyone's \
 opinion: the hand it kept (the first mulligan in Commander is free: a seven with two lands and \
-nothing cheap is rarely a keep), the land drops it missed afterwards, the turns it ended with mana \
+nothing cheap is rarely a keep), the turns it played no land though it held one (a turn with no land in \
+hand to play is the draw's doing and no mistake of the pilot's), the turns it ended with mana \
 untapped beside a card it could have cast, the turns it had attackers and sent none, or kept them \
 home from a player with no untapped blocker, and the turns it sent everything and what the table \
 took from it before it untapped again. Each of those is a lesson only if the pilot had no good \
@@ -56,7 +64,12 @@ kept has learned the smaller thing.
 LESSONS ALREADY RECORDED lists what earlier studies of this deck taught, each with an id. If a \
 lesson you would write is one of those, give its id in `same_as` and restate it only as far as these \
 games add to it: a lesson seen again in a different game is how it comes to be trusted, and one \
-written twice in other words is only clutter.
+written twice in other words is only clutter. Give `same_as` only for the same advice: a lesson that \
+says the opposite of a recorded one, or that these games show to be wrong, gives that lesson's id in \
+`contradicts` instead, with the evidence, and is written as the advice these games support. A lesson \
+contradicted as often as it was borne out stops being taught. In `games`, name each game in which \
+there is evidence for the lesson, by its directory name: a lesson is credited with those games and no \
+others, however many were studied together.
 
 Mark a lesson `general` when it would hold for any deck at any Commander table and depends on no \
 card of this list: about mulligans, spending mana, when to attack and what to keep home, whom to \
@@ -77,19 +90,27 @@ LESSONS_SCHEMA = {"type": "object", "additionalProperties": False, "required": [
         "type": "object", "additionalProperties": False, "required": ["game", "keep", "mana", "attacks"],
         "properties": {"game": {"type": "string", "description": "The game's directory name."},
                        "keep": {"type": "string", "description": "The hand that was kept, in numbers, and whether it should have gone back, with the reason."},
-                       "mana": {"type": "string", "description": "Land drops missed and turns ended with a castable card and the mana for it: a mistake, or not, and why."},
+                       "mana": {"type": "string", "description": "Land drops missed with a land in hand, and turns ended with a castable card and the mana for it: a mistake, or not, and why."},
                        "attacks": {"type": "string", "description": "Turns its attackers stayed home: a mistake, or not, and why."}}}},
     "lessons": {"type": "array", "items": {
         "type": "object", "additionalProperties": False, "required": ["claim", "kind", "cards", "evidence", "general"],
         "properties": {"claim": {"type": "string", "description": "The lesson, as an instruction to the next pilot, in one or two sentences."},
                        "kind": {"type": "string", "enum": KINDS}, "cards": {"type": "array", "items": {"type": "string"}},
                        "evidence": {"type": "string", "description": "Which game and round, and what happened."},
+                       "games": {"type": "array", "items": {"type": "string"}, "description": "The directory name of each game in which there is evidence for it."},
+                       "contradicts": {"type": "string", "description": "The id of a lesson already recorded that this evidence goes against, if it does."},
                        "general": {"type": "boolean", "description": "True if it holds for any deck at any table and names no card of this list."},
                        "same_as": {"type": "string", "description": "The id of the lesson already recorded that this one restates (L004), if it does."}}}}}}
 
 LESSON_CHECK = """
 
-These are lessons, numbered. For each problem give the number of the lesson it is in, and say in \
+These are lessons, numbered. You are given what was computed from each game's journal and from the \
+card data, and not the round accounts or the pilot's notes the lessons were written from: the \
+computed record is the authority here. Report a problem only where it contradicts a lesson's claim or \
+evidence (a round, a count, a land drop, a life total, what was cast, held or attacked with, what a \
+card's text says). What it does not speak of, such as what was said at the table or why a pilot chose \
+as it did, is no problem. WHAT CODE FOUND lists what was already checked without you. For each problem \
+give the number of the lesson it is in, and say in \
 `stands` whether the lesson still holds once the fact is put right: a count that is off by one or a \
 wrong round number does not undo advice that the record otherwise bears out, while a lesson built on \
 something that did not happen, or on a card that does not do what it says, falls. Where it stands, \
@@ -109,10 +130,14 @@ table and choosing the threat, when to use an answer, what to say. It names no c
 except inside a short account of what happened at this table, which is what makes advice stick. About \
 {words} words, and more only where every line earns its place.
 
-Keep what THE GUIDE AS IT STANDS says unless a lesson recorded since contradicts it. Add what the \
-validated lessons teach, in full; a tentative one (seen in one game) only briefly, marked as seen \
-once, or not at all if it is weak. Say nothing twice. Write for a strong player: concrete, no \
-platitudes, in headed sections of short bullets. Reply with the guide in Markdown and nothing else."""
+Teach what the validated lessons teach, in full; a tentative one (seen in one game) only briefly, or \
+not at all if it is weak; a contested one (contradicted as often as borne out) not at all. End every \
+bullet with the ids of the lessons it rests on, in square brackets: `[G004]`, `[G001, G007]`. Do not \
+write "seen once" yourself: that mark is added from the record. A line of THE GUIDE AS IT STANDS that \
+no recorded lesson supports (it ends `[seed]`, or has no ids) is there on nobody's evidence: keep it \
+only where it still earns its place and nothing recorded says otherwise, and end it `[seed]`. Say \
+nothing twice. Write for a strong player: concrete, no platitudes, in headed sections of short bullets. \
+Reply with the guide in Markdown and nothing else."""
 
 PRIMER_SYSTEM = """\
 You write the primer a pilot reads before every game with one Commander deck. It is short, because \
@@ -125,10 +150,32 @@ Mistakes this deck's pilots have made.
 You are given the list, the primer as it stands, and the lessons recorded from its games, each with \
 its standing. A validated lesson has been borne out in more than one game: teach it plainly. A \
 tentative one was seen once: include it only if it is clearly sound from the cards themselves, and \
-say "seen once". A stale one leans on a card no longer in the list: leave it out. Where no lesson \
+say "seen once". A stale one leans on a card no longer in the list: leave it out. A contested one has \
+been contradicted by games as often as it was borne out: leave it out too. Name only cards that are in \
+the list. Where no lesson \
 speaks, write from the list itself, and only what the cards' text supports; name cards exactly. \
 Keep what is still right in the old primer. Do not mention games, seats, auditors or tools. Answer \
 with the primer alone, in Markdown."""
+
+
+def computed_notes(lesson: dict, piloted: dict[str, dict]) -> list[str]:
+    """What code can check of a lesson against the computed record, and found wrong. `piloted` is, by game, this
+    seat's row of the pilot record. Two things are within reach of code: a round the lesson cites that the seat never
+    played in any game it cites, and a "missed land drop" where the record has no land drop missed with a land in
+    hand. Neither undoes a lesson by itself; each is put beside its evidence, and before the fact-checker."""
+    text = f"{lesson.get('claim', '')} {lesson.get('evidence', '')} {' '.join(str(g) for g in lesson.get('games') or [])}"
+    cited = {game: row for game, row in piloted.items() if mentions(text, game)} or (piloted if len(piloted) == 1 else {})
+    if not cited:
+        return []
+    notes, longest = [], max(row["totals"]["turns"] for row in cited.values())
+    beyond = sorted({int(n) for n in re.findall(r"\bround (\d+)", text, re.IGNORECASE) if int(n) > longest})
+    if beyond:
+        notes.append(f"it cites round {', '.join(map(str, beyond))}, and this seat took {longest} turn(s) at most in the game(s) it cites")
+    missed = sum(row["totals"]["land_drops_missed_with_a_land_in_hand"] for row in cited.values())
+    if re.search(r"\bmiss(?:ed|es|ing)?\b[^.]{0,40}\bland drops?\b", text, re.IGNORECASE) and not missed:
+        none = sum(row["totals"]["turns_with_no_land_to_play"] for row in cited.values())
+        notes.append(f"it speaks of missed land drops, and in the game(s) it cites no land drop was missed with a land in hand ({none} early turn(s) had no land to play)")
+    return notes
 
 
 def learn(project_path: str | Path, game_dirs: list[str | Path], runner, database: CardDatabase, *, echo=print, rewrite_guide: bool = True) -> dict:
@@ -158,13 +205,22 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     reply = runner.ask(LESSONS_SYSTEM, f"{materials}\n\nWrite the lessons.", schema=LESSONS_SCHEMA)
     lessons = list((reply.data or {}).get("lessons") or [])
     piloting = [row for row in (reply.data or {}).get("piloting") or [] if isinstance(row, dict)]
-    echo(f"checking {len(lessons)} lesson(s) against the record ...")
+    echo(f"checking {len(lessons)} lesson(s) against the computed record ...")
     numbered = [{"number": index + 1, **lesson} for index, lesson in enumerate(lessons)]
-    checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{materials}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
+    piloted = {path.name: pilot_record(path)["seats"][seat] for path, seat in games}
+    found = [computed_notes(lesson, piloted) for lesson in lessons]
+    facts = "\n\n".join([
+        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
+        "THE LIST IN NUMBERS\n" + _list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + _deck_reference(deck, database),
+        *("=" * 60 + "\n" + "\n\n".join(_game_facts(path, seat)) for path, seat in games),
+        *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
+    checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
                                                       f"evidence)\n{json.dumps(numbered, indent=1, ensure_ascii=False)}", schema=LESSON_CHECK_SCHEMA)
     problems = list((checked.data or {}).get("problems") or [])
     wrong, kept = [], []
     for index, lesson in enumerate(lessons):
+        if found[index]:
+            lesson = lessons[index] = {**lesson, "evidence": f"{lesson.get('evidence', '')} (The computed record: {'; '.join(found[index])}.)"}
         mine = [p for p in problems if p.get("lesson") == index + 1 or (p.get("lesson") is None and (
             p["claim"][:60].lower() in (lesson["claim"] + " " + lesson["evidence"]).lower() or lesson["claim"][:60].lower() in p["claim"].lower()))]
         if any(not p.get("stands") or not str(p.get("corrected") or "").strip() for p in mine):
@@ -179,11 +235,15 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         kept.append(lesson)
     general = [lesson for lesson in kept if lesson.get("general")]
     kept_here = [lesson for lesson in kept if not lesson.get("general")]
+    before = {k["id"]: k["status"] for k in [*project.lessons(), *generic.lessons()]}
     counts = project.record(kept_here, games=[path.name for path, _ in games], database=database)
     shared = generic.record(general, games=[path.name for path, _ in games], deck_id=project.deck_id) if general else {"added": 0, "validated": 0}
     if (shared["added"] or shared["validated"]) and rewrite_guide:
         rewrite_generic(generic, runner, echo=echo, why=f"from {project.deck_id}'s games {', '.join(path.name[-5:] for path, _ in games)}")
     standing = project.lessons()
+    contested = [k["id"] for k in [*standing, *generic.lessons()] if k["status"] == "contested" and before.get(k["id"]) != "contested"]
+    if contested:
+        echo(f"contradicted as often as borne out, and no longer taught: {', '.join(contested)}")
     echo(f"{counts['added']} new, {counts['validated']} borne out again, {len(wrong)} dropped by the fact check; "
          f"{len(general)} general, for every deck ({shared['added']} new, {shared['validated']} borne out again); rewriting the primer ...")
     primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
@@ -201,6 +261,9 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
                             f"guide of {PRIMER_WORDS}. Keep opening hands and every lesson that is not marked as seen once, in full, and every line that "
                             "earns its place; shorten or drop what was seen once, and say nothing twice. Write the primer.").text.strip() or primer
     (project.path / "primer.md").write_text(primer + "\n", encoding="utf-8")
+    strangers = project.primer_problems(database)  # a card the primer names and the list does not run: flagged, for its owner to put right
+    if strangers:
+        echo(f"the primer names card(s) that are not in the list: {', '.join(strangers)}")
     note = project.path / "reviews" / f"{date.today()}-lessons-{len(list((project.path / 'reviews').glob('*-lessons-*'))) + 1}.md"
     note.parent.mkdir(exist_ok=True)
     note.write_text("\n".join([f"# Lessons from {', '.join(path.name for path, _ in games)}", "",
@@ -210,29 +273,38 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
                                *([f"- `{row.get('game', '')}` **Keep:** {row.get('keep', '')} **Mana:** {row.get('mana', '')} **Attacks:** {row.get('attacks', '')}"
                                   for row in piloting] or ["- not said"]), "",
                                "## What the fact check found", "", *([f"- ({'put right' if p.get('stands') and p.get('corrected') else 'dropped'}) {p['claim']} Record: {p['record']}"
-                                                                       for p in problems] or ["- nothing"])]) + "\n", encoding="utf-8")
+                                                                       for p in problems] or ["- nothing"]),
+                               *(["", "## What code found against the computed record", "",
+                                  *(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else []),
+                               *(["", "## Contradicted as often as borne out, and no longer taught", "", *(f"- {i}" for i in contested)] if contested else []),
+                               *(["", "## Cards the primer names that are not in the list", "", *(f"- {name}" for name in strangers)] if strangers else [])]) + "\n",
+                    encoding="utf-8")
     project.log(f"studied {len(games)} game(s): {counts['added']} new lesson(s), {counts['validated']} validated, {len(wrong)} dropped by the fact "
-                f"check; primer rewritten ({len(primer.split())} words). See `{note.relative_to(project.path)}`.")
+                f"check; primer rewritten ({len(primer.split())} words)" + (f"; {', '.join(contested)} contested" if contested else "")
+                + (f"; THE PRIMER NAMES CARDS NOT IN THE LIST: {', '.join(strangers)}" if strangers else "") + f". See `{note.relative_to(project.path)}`.")
     return {"project": str(project.path), **counts, "general_added": shared["added"], "general_validated": shared["validated"],
-            "dropped": len(wrong), "primer_words": len(primer.split()), "note": str(note)}
+            "dropped": len(wrong), "primer_words": len(primer.split()), "note": str(note), "contested": contested, "primer_cards_not_in_list": strangers}
 
 
 def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "") -> str:
-    """The guide every pilot reads, rewritten from what it says now and the general lessons on record."""
+    """The guide every pilot reads, rewritten from what it says now and the general lessons on record. What comes
+    back is marked from the record, not by its writer (`project.mark_guide`): which bullets were seen once, which
+    rest on no lesson at all, and none that rests only on lessons no longer taught."""
     echo("rewriting the general guide every pilot reads ...")
     lessons = generic.lessons()
     guide = runner.ask(GENERIC_SYSTEM.format(words=GENERIC_WORDS), "\n\n".join([
         "THE GUIDE AS IT STANDS\n" + (generic.primer() or "(none yet)"),
-        "GENERAL LESSONS RECORDED\n" + ("\n".join(f"- [{k['status']}, {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), {k['kind']}] {k['claim']} "
+        "GENERAL LESSONS RECORDED\n" + ("\n".join(f"- {k['id']} [{k['status']}, {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), {k['kind']}] {k['claim']} "
                                                    f"(evidence: {' | '.join(k['evidence'])[:400]})" for k in lessons) or "(none)"),
         "Write the guide."])).text.strip()
     if len(guide.split()) > GENERIC_WORDS * 1.5:
         echo(f"the guide came back at {len(guide.split())} words against a guide of {GENERIC_WORDS}; asking once more ...")
         guide = runner.ask(GENERIC_SYSTEM.format(words=GENERIC_WORDS), f"THE GUIDE YOU WROTE\n{guide}\n\nIt is {len(guide.split())} words against a "
-                           f"guide of {GENERIC_WORDS}. Keep every lesson not marked as seen once, in full, and every line that earns its place; "
-                           "shorten or drop what was seen once, and say nothing twice. Write the guide.").text.strip() or guide
+                           f"guide of {GENERIC_WORDS}. Keep every validated lesson in full, and every line that earns its place; shorten or drop "
+                           "what rests on a tentative lesson or on none, say nothing twice, and keep each bullet's ids. Write the guide.").text.strip() or guide
     if not guide:
         return generic.primer()
+    guide = mark_guide(guide, lessons)
     generic.path.mkdir(parents=True, exist_ok=True)
     (generic.path / "primer.md").write_text(guide + "\n", encoding="utf-8")
     generic.log(f"guide rewritten {why} ({len(guide.split())} words; {sum(k['status'] == 'validated' for k in lessons)} validated lesson(s) of {len(lessons)}).")

@@ -21,6 +21,7 @@ from ..play.goldfish import _deck_reference
 from ..play.narrative import _accounts_in
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
+from ..play.status import standing
 from .static import analyze
 
 SYSTEM = """\
@@ -54,8 +55,8 @@ cards that did not pull their weight for this plan, not the pet cards that make 
 Never cut a commander.
 
 Tell the pilot from the deck. HOW THIS SEAT WAS PILOTED, MEASURED gives the hand that was kept, the \
-land drops missed, the turns that ended with mana untapped beside a castable card, and the turns \
-attackers stayed home. A card stuck in hand in a game where the pilot kept two lands and never had \
+land drops missed with a land in hand (a turn with no land in hand to play is the draw, not the pilot), \
+the turns that ended with mana untapped beside a castable card, and the turns attackers stayed home. A card stuck in hand in a game where the pilot kept two lands and never had \
 a fourth says nothing against the card; a deck that dealt no damage because its pilot never \
 attacked has not shown that it lacks reach. Where a loss was the pilot's, say so under The pilot, \
 and propose no swap on its evidence.
@@ -111,15 +112,28 @@ def _seat_of(directory: GameDirectory, names: list[str], deck_path: Path, comman
     return None
 
 
-def _game_material(game_dir: Path, seat: int) -> str:
+def _game_facts(game_dir: Path, seat: int) -> list[str]:
+    """What code computed of one seat's game from the journal and the card data, and nothing anyone wrote about it:
+    the sections a claim is checked against."""
     directory = GameDirectory.open(game_dir)
     config = directory.read("config.json")
     names = config.get("seats") or [s["name"] for s in config["table"]["seats"]]
+    return [f"GAME {directory.path.name}: this deck sat at seat {seat} as {names[seat]}; the pod was {', '.join(names)}.",
+            "MEASURED FROM THE LOG\n" + render_rubric(scored := measure(directory.path)),
+            "THIS SEAT TURN BY TURN\n" + render_turns(scored, seat),
+            "HOW THIS SEAT WAS PILOTED, MEASURED\n" + render_pilot(pilot_record(directory.path), seat),
+            "WHAT HAPPENED TO EACH CARD THE PILOT SAW\n" + render_cards(card_record(directory.path), seat)]
+
+
+def _game_material(game_dir: Path, seat: int) -> str:
+    """Everything a reviewer is given about one game: the computed facts, then the accounts written of it."""
+    directory = GameDirectory.open(game_dir)
+    header, *facts = _game_facts(game_dir, seat)
     accounts = _accounts_in(directory.path / "narrative.md")
     if accounts:
         story = "\n\n".join(f"Round {n}: {text}" for n, text in sorted(accounts.items()))
     else:  # no narrative yet: the table's own log, without the passing
-        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in directory.events()
+        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in standing(directory.events())
                           if e["public"] and e["tool"] not in ("pass_priority", "setup"))
     rows = [json.loads(line) for line in (directory.path / f"transcript-seat-{seat}.jsonl").read_text(encoding="utf-8").splitlines() if line] \
         if (directory.path / f"transcript-seat-{seat}.jsonl").is_file() else []
@@ -132,12 +146,9 @@ def _game_material(game_dir: Path, seat: int) -> str:
     notes = directory.path / f"notes-seat-{seat}.md"
     feedback = directory.path / "feedback.md"
     return "\n\n".join([
-        f"GAME {directory.path.name}: this deck sat at seat {seat} as {names[seat]}; the pod was {', '.join(names)}.",
+        header,
         *([f"THE OWNER'S OWN REACTION TO THIS GAME (the strongest evidence you have)\n{feedback.read_text(encoding='utf-8').strip()}"] if feedback.is_file() else []),
-        "MEASURED FROM THE LOG\n" + render_rubric(scored := measure(directory.path)),
-        "THIS SEAT TURN BY TURN\n" + render_turns(scored, seat),
-        "HOW THIS SEAT WAS PILOTED, MEASURED\n" + render_pilot(pilot_record(directory.path), seat),
-        "WHAT HAPPENED TO EACH CARD THE PILOT SAW\n" + render_cards(card_record(directory.path), seat),
+        *facts,
         "THE GAME, ROUND BY ROUND\n" + story,
         "WHAT THE PILOT SAID IT WAS DOING\n" + ("\n".join(said) or "(nothing recorded)"),
         "THE PILOT'S NOTES AT THE END\n" + (notes.read_text(encoding="utf-8").strip() if notes.is_file() else "(none)"),
