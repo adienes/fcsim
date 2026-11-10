@@ -30,6 +30,7 @@
 1 Forsaken Miner
 1 Frantic Search
 1 Ghoulish Procession
+1 Hullbreaker Horror
 1 Inspired Tinkering
 6 Island
 1 Jadar, Ghoulcaller of Nephalia
@@ -38,7 +39,6 @@
 1 Lórien Revealed
 1 Mana Drain
 1 Mana Geyser
-1 Mental Misstep
 1 Mishra's Bauble
 1 Morphic Pool
 4 Mountain
@@ -49,7 +49,6 @@
 1 Polluted Delta
 1 Ponder
 1 Preordain
-1 Hullbreaker Horror
 1 Reflecting Pool
 1 Riveteers Requisitioner
 1 Scalding Tarn
@@ -76,6 +75,7 @@
 1 The One Ring
 1 Thrill of Possibility
 1 Thunderclap Drake
+1 Timeline Culler
 1 Torment of Hailfire
 1 Toxic Deluge
 1 Tragic Slip

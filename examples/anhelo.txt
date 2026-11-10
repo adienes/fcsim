@@ -38,7 +38,7 @@
 1 Lórien Revealed
 1 Mana Drain
 1 Mana Geyser
-1 Mental Misstep
+1 Timeline Culler
 1 Mishra's Bauble
 1 Morphic Pool
 4 Mountain
@@ -99,7 +99,7 @@ SIDEBOARD:
 1 Past in Flames
 1 Rapturous Moment
 1 Splatter Technique
-1 Timeline Culler
+1 Mental Misstep
 1 Twinning Staff
 
 1 Anhelo, the Painter
