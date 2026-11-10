@@ -30,4 +30,6 @@ def test_the_readme_names_every_command_and_counts_the_pilot_suite_as_it_is():
     said = re.search(r"(\d+) scenarios in (\w+) tiers", README)
     assert int(said[1]) == len(scenarios) and said[2] == {4: "four", 5: "five", 6: "six"}[len({s["tier"] for s in scenarios})]
     assert re.search(r"pilot-suite show (\S+)", README)[1] in {s["id"] for s in scenarios}
+    planned = re.search(r"(\w+) right lines are\s+played a second time as a single `plan`", README)
+    assert planned[1] == {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}[sum(1 for s in scenarios if s.get("as_plan"))]
     assert "not built yet" not in README.lower() and "kept awake by default" not in README.lower()

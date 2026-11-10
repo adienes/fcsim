@@ -16,6 +16,7 @@ uv sync
 uv run fcsim cards update                                  # once: Scryfall's card data and rulings, into data/ (or $FCSIM_DATA)
 uv run fcsim deck check examples/zuko.txt                  # legality, composition, shuffle statistics; no model
 uv run fcsim deck init examples/zuko.txt --name zuko       # a deck project, decks/zuko/: the list, its primer, its lessons
+uv run fcsim deck describe decks/zuko                      # the table's hooks for its cards, written by the auditor before its first game
 uv run fcsim pod decks/zuko --random-opponents 3 --cycles 10       # a game: 30 to 60 minutes, into games/<game_dir>
 uv run fcsim status games/<game_dir>                       # where it stands and where its time went; works mid-game
 uv run fcsim pod --resume games/<game_dir> --cycles 4      # play a stopped game on, from its journal
@@ -38,7 +39,7 @@ charge). Nothing keeps the machine awake unless you ask: on a Mac, `--stay-awake
 labelled by where they came from (`cards_error`, `rules_error`, `model_error`, or the command),
 with exit status 2.
 
-Also there: `fcsim goldfish` (one pilot against a seat that never acts), `fcsim summarize` (the
+Also there: `fcsim goldfish` (one pilot against a seat nobody plays, on the pod's own driver), `fcsim summarize` (the
 story of a game), `fcsim cards search` (card research in Scryfall's syntax, offline), `fcsim deck
 average` and `deck random` (EDHREC's average lists, as opponents), `fcsim rules` (the rules
 reference), and `fcsim pod --games N` (several games of one pod, then one report).
@@ -59,30 +60,48 @@ its abilities, net of their costs, and says when its mana pays only for some thi
 **The table** (`fcsim.table`). One game's state and the calls a seat may make on it. It holds
 whatever depends on no card's text: zones and hidden information (each seat has its own handles,
 and another's hand is a count), the turn and priority, land and spell timing, who may attack and
-block, the arithmetic of combat damage, payment in mana, state-based losses, a commander's way
-home. Everything a card says, the players carry out themselves with a small vocabulary of
-mutations. Every accepted call is journalled with its random outcomes, so the journal replays to
-the same game, and `rewind` takes a game back to an earlier event.
+block, the arithmetic of combat damage, payment in mana, a commander's way home. A player who has
+lost is removed by the table, not by the driver or another player, and in an audited game only
+once the turn so far has been checked. Everything a card says, the players carry out themselves
+with a small vocabulary of mutations. What the table has been told of the cards in play is its
+ledger: triggers as patterns over the few things it can see happen, and replacement effects that
+only change an amount ("mill that many plus four instead") as data it applies to whatever it does
+by itself. Where an effect it cannot apply speaks of something it was about to do, it hands that
+step to a player. Every accepted call is journalled with its random outcomes, so the journal
+replays to the same game under the rules version it was played with, and `rewind` takes a game
+back to an earlier event.
 
 **Players' tools** (`fcsim.tools`, `fcsim.mcp`). A seat's agent gets the table through an MCP
 server, with a token that is its seat. One call does what a pilot would do next anyway: a cast
-passes priority, a whole attack is one call, and every result gives the handles that are new.
+passes priority, a whole attack is one call, and every result gives the handles that are new. A
+`plan` is a whole turn as an ordered list of such calls in one round trip, each made as if by
+hand, stopped where its author would have thought again: a refusal, another player acting, a card
+not seen before. What the games showed nobody calling is not offered: notes come with every
+briefing, a resolution is finished by `resolve`, a response policy is given with a pass. The
+manual of mutations is written by the table, from the registry that checks their arguments.
 
 **The auditor and the judge** (`fcsim.audit`). Since players carry out the rules, a non-playing
 auditor reads each turn with public information, card text and rulings, and answers with findings
-and with hooks: what each new permanent triggers on, as patterns the table can match, kept across
-games in `data/hooks.json`. A seat it faults corrects the table or contests; a judge with the
-rules reference decides, and the ruling binds everyone. `fcsim audit list | show ID | suite`
-measures an auditor on written scenarios with known answers, legal plays that look wrong among
-them, because a false alarm stalls a game as surely as a miss corrupts one.
+and with hooks: what each new permanent triggers on and what it replaces, in the table's own
+terms, kept across games in `data/hooks.json` (`deck describe` writes a deck's before its first
+game). A fix the auditor can state exactly, as mutations the table accepts on a copy, is put to
+the seat as one question and made for it on a yes; otherwise the seat corrects the table or
+contests, a judge with the rules reference decides, and the ruling binds everyone. `fcsim audit
+list | show ID | check | suite` measures an auditor on written scenarios with known answers, legal
+plays that look wrong among them, because a false alarm stalls a game as surely as a miss corrupts
+one; `check` holds the scenarios themselves to the card data, with no model.
 
-**The driver** (`fcsim.play.pod`, with `briefing`, `hooklib`, `report`, `gamedir`). It wakes
-whichever seat the table waits for, with a briefing that carries what the seat would otherwise
-fetch and counts what can be counted without reading a card: its land for the turn, what its
-mana pays for together, whom an attack kills. Whatever needs no judgement costs no model call.
-Other players' chances to act are one tool-less question each, asked of all at once, and only a
-yes is a session. A turn's audit runs while the next turn is played when nothing waits on it. A
-game can stop anywhere and be resumed, and plays on with the cards and guidance it began with.
+**The driver** (`fcsim.play`: `pod` puts together `scheduler`, `questions`, `auditflow` and
+`sessions` around one `sitting`; with `briefing`, `memory`, `hooklib`, `report`, `gamedir`). It
+wakes whichever seat the table waits for, with a briefing that carries what the seat would
+otherwise fetch and counts what can be counted without reading a card: its land for the turn,
+what its mana pays for together, whom an attack kills, what each opponent has done this game.
+Whatever needs no judgement costs no model call. Other players' chances to act are one tool-less
+question each, asked of all at once, and only a yes is a session. A turn's audit runs while the
+next turn is played when nothing waits on it, and while its verdict is applied the checkpoint is
+the verdict's own. A game can stop anywhere and be resumed, and plays on with the cards and
+guidance it began with. A goldfish is the same driver with a second seat nobody plays, and
+`play_decision` the same driver for a single decision on a table that already stands.
 
 **Reading a game** (`fcsim.play`: `status`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
 `narrative`). All but the narrative are computed from the journal with no model, and read only
@@ -111,19 +130,25 @@ table, put to the pilot by the game's own driver (the same system prompt, briefi
 tools), played to the end of the turn, and scored with no model by a small closed vocabulary of
 checks over what the table saw. 29 scenarios in five tiers: opening hands, sequencing, combat,
 interaction, multiplayer; several are mistakes real games recorded. Each carries a written right
-line that must pass its checks and a wrong line that must fail them.
+line that must pass its checks and a wrong line that must fail them, and seven right lines are
+played a second time as a single `plan`, which must leave the same game.
 
 ```sh
 uv run fcsim pilot-suite list
 uv run fcsim pilot-suite show counter-the-game-winner      # exactly what the pilot is shown; no model
-uv run fcsim pilot-suite check                             # every scenario's two written lines; no model
+uv run fcsim pilot-suite check                             # every scenario's written lines, by hand and as one plan; no model
 uv run fcsim pilot-suite run --tier opening --effort high --repeat 5
 uv run fcsim pilot-suite run --guide none --out without-guide.json   # the same pilots without the general guide
 ```
 
-**Backends** (`fcsim.agents`). A runner answers `ask(system, prompt, schema=..., tools=...)`.
-Claude Code is the default, at `claude-opus-5-5`; `--backend codex` and `--audit-backend` choose
-otherwise, per role. A game's `config.json` records the backend, model and effort of every role.
+**Backends and roles** (`fcsim.agents`). A runner answers `ask(system, prompt, schema=...,
+tools=...)`. Claude Code is the default, at `claude-opus-5-5`; `--backend codex` chooses
+otherwise. A game asks models in six roles (`agents.roles`): a seat's own wakes, its bookkeeping
+wakes that only carry something out, its quick questions (triage), the auditor, the judge, and the
+refresh of power and toughness before blocks. `--audit-model`, `--triage-effort`,
+`--bookkeeping-effort`, `--judge-model` and the like give a role a runner of its own; a role
+given none is played by the one it stands in for. A game's `config.json` records the backend,
+model and effort of every role.
 
 ## Development
 
