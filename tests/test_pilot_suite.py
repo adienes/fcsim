@@ -18,9 +18,10 @@ from fcsim.agents import Budget, FakeRunner
 from fcsim.cards import CardDatabase, parse_decklist, validate_deck
 from fcsim.cards.model import Card
 from fcsim.cli import main
-from fcsim.pilot import CHECKS, Switchboard, build, check_written, failed, load_scenarios, problems, render, run_line, run_scenario, run_suite, show
+from fcsim.pilot import CHECKS, build, check_written, failed, lines_of, load_scenarios, problems, render, run_line, run_scenario, run_suite, show
 from fcsim.pilot.checks import check_problems
 from fcsim.pilot.scenario import DECKS_DIR, deck_for
+from fcsim.play import tool_server
 
 FIXTURE = Path(__file__).parent / "data" / "pilot_cards.jsonl"
 SCENARIOS = load_scenarios()
@@ -61,8 +62,8 @@ def database(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def wires():
-    with Switchboard() as switchboard:
-        yield switchboard
+    with tool_server() as server:
+        yield server
 
 
 def test_the_suite_covers_every_kind_of_decision_and_names_each_scenario_once():
@@ -90,26 +91,35 @@ def test_every_scenario_is_a_legal_position_with_legal_decks(scenario, database)
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])
 def test_the_right_line_passes_the_checks_and_the_wrong_line_fails_them(scenario, database, wires):
-    right, wrong = (run_line(scenario, which, database, switchboard=wires) for which in ("right", "wrong"))
-    for line in (right, wrong):   # each line is played as written: the table took every step, and none was left over
+    played = {which: run_line(scenario, which, database, server=wires) for which in lines_of(scenario)}
+    for line in played.values():   # each line is played as written: the table took every step, and none was left over
         assert line["refused"] == [] and line["unplayed"] == []
+    right, wrong = played["right"], played["wrong"]
     assert right["passed"] and right["failed"] == []
     assert not wrong["passed"] and wrong["failed"]
+    if "plan" in played:   # the right line as one `plan` call: one round trip, and at the table exactly what the calls made by hand left
+        assert played["plan"]["passed"] and played["plan"]["tool_calls"] == 1 < right["tool_calls"] and played["plan"]["facts"] == right["facts"]
+
+
+def test_some_main_phase_scenarios_are_also_played_as_one_plan():
+    planned = [s for s in SCENARIOS if s.get("as_plan")]
+    assert len(planned) >= 5 and all(s["decision"] == "main" and len(s["lines"]["right"]["steps"]) > 1 for s in planned)
+    assert all(lines_of(s) == ("right", "wrong", "plan") for s in planned) and lines_of(BY_ID["opening-no-land"]) == ("right", "wrong")
 
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])
 def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, wires):
-    text = show(scenario, database, generic="Spend your mana.", switchboard=wires)
+    text = show(scenario, database, generic="Spend your mana.", server=wires)
     name = scenario["pilot"]
     shown = text.split("=== SYSTEM PROMPT")[1]
-    assert f"You are {name}, one of {len(scenario['seats'])} players" in shown and "HOW TO PLAY COMMANDER WELL" in shown and "Spend your mana." in shown
+    assert f"You are {name} (seat {[s['name'] for s in scenario['seats']].index(name)}), one of {len(scenario['seats'])} players" in shown and "HOW TO PLAY COMMANDER WELL" in shown and "Spend your mana." in shown
     assert "YOUR DECK (count, name, cost, type, text)" in shown and "YOUR HAND" in shown and "THE TABLE" in shown
     assert scenario["about"] not in shown and "lines" not in shown and '"expect"' not in shown   # nothing of the answer
     if scenario["decision"] == "opening":
         assert "one question, no tools; the answer is keep" in text and "This is your opening hand, after 0 mulligan(s)." in text
         assert all(card if isinstance(card, str) else card["card"] in shown for card in scenario["hand"][name])
     else:
-        assert "a session with tools: get_view" in text    # up to the session in which it can act
+        assert "a session with tools: plan, get_view" in text    # up to the session in which it can act
     if scenario["decision"] == "respond":
         assert "one question, no tools; the answer is" in text
     if scenario.get("script"):  # what the others just did is news to it; how the position was set up is not
@@ -160,9 +170,9 @@ def test_a_scenario_written_wrongly_is_said_to_be(database, wires):
     same = {**good, "lines": {"right": good["lines"]["right"], "wrong": good["lines"]["right"]}}
     assert check_written([same, good], database) == [{"id": "lethal-plain", "tier": "combat", "problems": ["the wrong line passes every check"]},
                                                      {"id": "lethal-plain", "tier": "combat", "problems": []}]
-    refused = {**good, "lines": {**good["lines"], "right": {"steps": [["declare_attackers", {"attacks": []}], ["pass_priority"]]}}}
+    refused = {**good, "lines": {**good["lines"], "right": {"steps": [["declare_blockers", {"blocks": []}], ["pass_priority"]]}}}
     told = check_written([refused], database)[0]["problems"]
-    assert "the table refused `declare_attackers`" in told[0] and any("the right line fails" in line for line in told)
+    assert "the table refused `declare_blockers`" in told[0] and any("the right line fails" in line for line in told)
 
 
 class Opener:
@@ -204,7 +214,7 @@ def test_a_pilot_asked_through_fakerunner_is_scored_from_the_table(database):
     passes = FakeRunner([{"respond": False, "ask_again": False, "why": "a rock"}], Budget(max_calls=5, max_cost_usd=None))
     result = run_scenario(scenario, passes, database)
     assert result["passed"] and "Bob's Arcane Signet is on top of the stack and you have priority" in passes.asked[0]["prompt"]
-    assert "You could cast now: Counterspell" in passes.asked[0]["prompt"] and passes.asked[0]["system"].startswith("You are Ann")
+    assert "You could cast now: Counterspell" in passes.asked[0]["prompt"] and "\nYou are Ann (seat 0), one of 3 players." in passes.asked[0]["system"]
     # The quick questions go to the runner a game would put them to, when one is given: here the window before blocks.
     quick = FakeRunner([{"act": False, "why": "nothing to do"}], Budget(max_calls=5, max_cost_usd=None))
     main_runner = FakeRunner([{}], Budget(max_calls=5, max_cost_usd=None))   # a session with tools, in which it does nothing

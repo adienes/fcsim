@@ -15,48 +15,63 @@ from pathlib import Path
 
 from ..agents import BudgetExceeded, RunnerError, cost_summary
 from ..cards import CardDatabase
+from ..play import tool_server
+from . import driver
 from .checks import failed
-from .driver import Session, Switchboard
 from .scenario import Position, build, problems
 from .scripted import Measured, Recorder, ScriptedPilot, StandIn
 
 
 def _play(scenario: dict, database: CardDatabase, pilot_for, *, quick=None, generic: str = "", rules=None, out_root: str | Path | None = None,
-          stop=None, max_wakes: int = 8, switchboard: Switchboard | None = None) -> tuple[dict, Measured]:
+          stop=None, max_wakes: int = 8, server=None) -> tuple[dict, Measured]:
     """Put the scenario on a table, seat `pilot_for(position)` as its pilot and stand-ins as the others, and play it:
     the outcome, and the pilot with what was asked of it counted. `quick` is the runner a game would put its quick
     questions to (a pod's --triage-model and --triage-effort); without one the pilot's own answers them. The game
-    directory the driver writes goes under `out_root`, or is thrown away."""
+    directory the driver writes goes under `out_root`, or is thrown away. `server` is the run's tool server, if it has
+    one; without it the driver starts one for this scenario."""
     with tempfile.TemporaryDirectory(prefix="fcsim-pilot-") as scratch:
         position = build(scenario, database)
         pilot = Measured(pilot_for(position), first_only=scenario["decision"] == "opening")
         seats = range(len(position.names))
         runners = [pilot if seat == position.pilot else StandIn() for seat in seats]
         quickly = [Measured(quick, into=pilot) if seat == position.pilot else StandIn() for seat in seats] if quick is not None else None
-        session = Session(position, runners, database, Path(out_root or scratch), quick=quickly, generic=generic, rules=rules)
-        with switchboard or Switchboard() as wires:   # a run's own is entered once, by whoever made it
-            session.play(wires, stop=stop(pilot.runner) if stop else lambda: False, max_wakes=max_wakes)
-        return session.outcome(), pilot
+        outcome = driver.play(position, runners, database, Path(out_root or scratch), quick=quickly, generic=generic, rules=rules,
+                              stop=stop(pilot.runner) if stop else lambda: False, max_wakes=max_wakes, server=server)
+        return outcome, pilot
 
 
 def run_scenario(scenario: dict, runner, database: CardDatabase, *, quick=None, generic: str = "", rules=None, out_root: str | Path | None = None,
-                 max_wakes: int = 8, switchboard: Switchboard | None = None) -> dict:
+                 max_wakes: int = 8, server=None) -> dict:
     """Put one scenario to the pilot `runner` and score it."""
     outcome, pilot = _play(scenario, database, lambda position: runner, quick=quick, generic=generic, rules=rules, out_root=out_root,
-                           max_wakes=max_wakes, switchboard=switchboard)
+                           max_wakes=max_wakes, server=server)
     wrong = failed(outcome, scenario["expect"])
     return {"id": scenario["id"], "tier": scenario["tier"], "decision": scenario["decision"], "about": scenario["about"], "passed": not wrong, "failed": wrong,
             "questions": pilot.asked, "tool_calls": outcome["tool_calls"], "errors": outcome["errors"], "forced": outcome["forced"],
             "seconds": round(pilot.seconds, 1), "estimated_cost_usd": round(pilot.cost, 4), "facts": outcome["facts"], "said": outcome["said"]}
 
 
-def run_line(scenario: dict, which: str, database: CardDatabase, *, switchboard: Switchboard | None = None) -> dict:
-    """Play one of a scenario's written lines ("right" or "wrong") in the pilot's seat, with no model, and score it.
+def lines_of(scenario: dict) -> tuple[str, ...]:
+    """The lines a scenario can be played by with no model: "right", "wrong", and "plan" where it says its right line
+    can be made as one `plan` call (`as_plan`)."""
+    return ("right", "wrong", *(("plan",) if scenario.get("as_plan") else ()))
+
+
+def _line(scenario: dict, which: str) -> dict:
+    """A written line. "plan" is the right line as a pilot that plans would make it: its steps, in order, as one `plan` call."""
+    if which != "plan":
+        return scenario["lines"][which]
+    right = scenario["lines"]["right"]
+    return {**right, "steps": [["plan", {"steps": [{"tool": tool, "args": rest[0] if rest else {}} for tool, *rest in right["steps"]]}]]}
+
+
+def run_line(scenario: dict, which: str, database: CardDatabase, *, server=None) -> dict:
+    """Play one of a scenario's written lines (see `lines_of`) in the pilot's seat, with no model, and score it.
     `refused` is what the table would not take of it and `unplayed` the steps it never came to: a line as written
     has neither."""
     def scripted(position: Position) -> ScriptedPilot:
-        return ScriptedPilot(scenario["lines"][which], position.table, position.pilot)
-    outcome, pilot = _play(scenario, database, scripted, switchboard=switchboard)
+        return ScriptedPilot(_line(scenario, which), position.table, position.pilot)
+    outcome, pilot = _play(scenario, database, scripted, server=server)
     wrong = failed(outcome, scenario["expect"])
     return {"id": scenario["id"], "line": which, "passed": not wrong, "failed": wrong, "refused": pilot.runner.refused, "unplayed": pilot.runner.steps,
             "tool_calls": outcome["tool_calls"], "facts": outcome["facts"]}
@@ -64,28 +79,29 @@ def run_line(scenario: dict, which: str, database: CardDatabase, *, switchboard:
 
 def check_written(scenarios: list[dict], database: CardDatabase) -> list[dict]:
     """Every scenario as it is written, with no model: what is wrong with its position (`problems`), and whether its right
-    line passes its checks and its wrong line fails them. A scenario whose wrong line passes measures nothing."""
+    line passes its checks, by hand and as one plan where it can be planned, and its wrong line fails them. A scenario
+    whose wrong line passes measures nothing."""
     found = []
-    with Switchboard() as wires:
+    with tool_server() as server:  # one tool server for them all
         for scenario in scenarios:
             wrong = [f"position: {problem}" for problem in problems(scenario, database)]
-            for which in ("right", "wrong") if not wrong else ():
-                line = run_line(scenario, which, database, switchboard=wires)
+            for which in lines_of(scenario) if not wrong else ():
+                line = run_line(scenario, which, database, server=server)
                 wrong += [f"the {which} line: the table refused `{r['tool']}`: {r['message']}" for r in line["refused"]]
                 wrong += [f"the {which} line: {len(line['unplayed'])} step(s) were never played"] if line["unplayed"] else []
-                if line["passed"] != (which == "right"):
-                    wrong.append("the right line fails: " + "; ".join(line["failed"]) if which == "right" else "the wrong line passes every check")
+                if line["passed"] != (which != "wrong"):
+                    wrong.append("the wrong line passes every check" if which == "wrong" else f"the {which} line fails: " + "; ".join(line["failed"]))
             found.append({"id": scenario["id"], "tier": scenario["tier"], "problems": wrong})
     return found
 
 
-def show(scenario: dict, database: CardDatabase, *, generic: str = "", rules=None, manual: bool = False, switchboard: Switchboard | None = None) -> str:
+def show(scenario: dict, database: CardDatabase, *, generic: str = "", rules=None, manual: bool = False, server=None) -> str:
     """Exactly what the pilot is shown, in the order it is shown it: the system prompt, then each question or session
     up to and including the first in which it could act. Made by the driver, for a pilot that only writes it down;
     where the decision is whether to respond, it says it would, so that the session a yes opens is shown too. With
     `manual`, the tools of a session are given as the server describes them, which is the pilot's manual for them."""
     _, pilot = _play(scenario, database, lambda position: Recorder(agree=scenario["decision"] == "respond"), generic=generic, rules=rules, stop=lambda recorder: lambda: recorder.woken,
-                     switchboard=switchboard)
+                     server=server)
     shown = pilot.runner.shown
     parts = [f"SCENARIO {scenario['id']} ({scenario['tier']}, {scenario['decision']}): {scenario['about']}", "",
              "=== SYSTEM PROMPT (opens every session of this seat)", shown[0]["system"] if shown else "(the pilot was never asked anything)"]
@@ -103,12 +119,12 @@ def run_suite(scenarios: list[dict], runner, database: CardDatabase, *, quick=No
     """Every scenario `repeat` times. A run that reaches its limit stops there and says so; a scenario the model could
     not be asked is an error, and is in no rate."""
     results, stopped = [], None
-    with Switchboard() as wires:  # one tool server for the run
+    with tool_server() as server:  # one tool server for the run
         for scenario in scenarios:
             runs = []
             for number in range(repeat):
                 try:  # a game directory is named by the second it was made in: each run of a scenario gets a place of its own
-                    runs.append(run_scenario(scenario, runner, database, quick=quick, generic=generic, rules=rules, switchboard=wires,
+                    runs.append(run_scenario(scenario, runner, database, quick=quick, generic=generic, rules=rules, server=server,
                                              out_root=Path(out_root) / f"run-{number + 1}" if out_root else None))
                 except BudgetExceeded as stop:
                     stopped = str(stop)

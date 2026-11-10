@@ -13,6 +13,7 @@
   },
   "hand": {"Ann": ["Forest"], "Bob": ["Swamp", "Terminate"]},
   "expect": [{"opponent_eliminated": "Bob"}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["play_land", {"card": "@Forest"}],
                        ["pass_priority", {"until": "declare_attackers"}],

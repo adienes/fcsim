@@ -18,13 +18,25 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .factory import make_runner
-from .runner import Budget, Runner
+from .runner import Budget, Reply, Runner, RunnerError
 
 STANDS_IN = {"bookkeeping": "seat", "triage": "seat", "judge": "auditor", "refresh": "auditor"}  # role -> the role that plays it when it has no runner
 PER_SEAT = ("seat", "bookkeeping", "triage")
 # The kinds of wake in which a seat carries out what is already decided: its triggers go on the stack, its spell resolves,
 # the table's combat damage is dealt, a step the table handed it is performed.
 BOOKKEEPING = frozenset({"triggers", "resolution", "combat_damage", "held_step"})
+
+
+class Nobody:
+    """Stands where a runner would, in a role nothing is asked of: a seat nobody plays, the auditor where nothing is
+    audited. Being asked is a bug in the driver, and is said as one."""
+    backend, model, effort = "none", None, None
+
+    def __init__(self) -> None:
+        self.budget = Budget(max_calls=0, max_cost_usd=None)
+
+    def ask(self, *_, **__) -> Reply:
+        raise RunnerError("A role nobody plays was asked something: the driver should never have asked.")
 
 
 @dataclass(frozen=True)

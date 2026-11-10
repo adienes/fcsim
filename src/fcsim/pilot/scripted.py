@@ -11,7 +11,8 @@ A written line, as a scenario gives it under `lines`:
 
 Steps are tool calls, made in order through the same MCP server a model's calls go through, whenever the line is woken
 with tools; "@Card Name" is the pilot's handle for that card and "$Card Name" the stack item of that name, read from
-its own view. A step the table refuses ends the line there. When the steps run out it stops, and the driver does for it
+its own view as the call is made. A step may be a `plan`, whose own steps are then all read from the view as it stood
+before the first of them. A step the table refuses ends the line there, and a plan that stops short counts as refused. When the steps run out it stops, and the driver does for it
 what it does for a model that stopped with the table still waiting.
 """
 
@@ -46,7 +47,7 @@ def _answer(schema: dict | None, said: dict) -> dict:
 
 class StandIn:
     """Another player at the table: keeps its hand, responds to nothing, says nothing. The suite never wakes it with
-    tools; what it does with the pen is the scenario's to say (`Session.others`)."""
+    tools; what it does with the pen is the scenario's to say (`driver.play`)."""
     backend, model, effort = "scripted", "stand-in", None
 
     def __init__(self) -> None:
@@ -83,6 +84,8 @@ class ScriptedPilot:
             if "error" in result:
                 self.refused.append({"tool": tool, **result["error"]})
                 self.steps.clear()
+            elif (result.get("plan") or {}).get("stopped"):  # a plan is written to be made whole: one that stopped short was not
+                self.refused.append({"tool": tool, "code": "plan_stopped", "message": result["plan"]["stopped"]})
             if "error" in result or "wake" in result:
                 break
         return Reply(data=None, text=f"Played {made} step(s) of a written line.", cost_usd=0.0, model=self.model)

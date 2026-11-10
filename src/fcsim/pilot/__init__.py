@@ -2,7 +2,6 @@
 
 from .checks import CHECKS, failed
 from .scenario import build, load_scenarios, problems
-from .driver import Switchboard
-from .suite import check_written, render, run_line, run_scenario, run_suite, show
+from .suite import check_written, lines_of, render, run_line, run_scenario, run_suite, show
 
-__all__ = ["CHECKS", "Switchboard", "build", "check_written", "failed", "load_scenarios", "problems", "render", "run_line", "run_scenario", "run_suite", "show"]
+__all__ = ["CHECKS", "build", "check_written", "failed", "lines_of", "load_scenarios", "problems", "render", "run_line", "run_scenario", "run_suite", "show"]

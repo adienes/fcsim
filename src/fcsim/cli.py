@@ -551,7 +551,9 @@ def _pilot_suite(args: argparse.Namespace) -> int:
         for row in found:
             print(f"  {'ok  ' if not row['problems'] else 'BAD '}  {row['tier']:<13}{row['id']}" + "".join(f"\n          {p}" for p in row["problems"]))
         bad = sum(1 for row in found if row["problems"])
-        print(f"\n{len(found) - bad} of {len(found)} scenarios are legal positions whose right line passes and whose wrong line fails.")
+        planned = sum(1 for s in scenarios if s.get("as_plan"))
+        print(f"\n{len(found) - bad} of {len(found)} scenarios are legal positions whose right line passes and whose wrong line fails; "
+              f"{planned} of them were also played with the right line as one `plan` call.")
         return 1 if bad else 0
     try:
         rules = RulesReference()

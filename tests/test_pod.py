@@ -880,7 +880,7 @@ def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database
 def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_game(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, _Pod
+    from fcsim.play.pod import _lookup, Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -889,7 +889,7 @@ def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_gam
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(names, lists, strict=True)],
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=20)
-    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None)
+    pod = Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     first = table.game.turn.active
@@ -1109,7 +1109,7 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
     from fcsim.audit.auditor import describe
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, _Pod
+    from fcsim.play.pod import _lookup, Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1118,7 +1118,7 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(names, lists, strict=True)],
                   seed=4, first=0, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=10)
-    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None)
+    pod = Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     commander = table.view(0)["seats"][0]["command"][0]["handle"]
@@ -1167,7 +1167,7 @@ def test_the_turn_so_far_is_audited_and_put_right_before_the_driver_removes_a_pl
 def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_report_says_what_is_held_against_it(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, _Pod
+    from fcsim.play.pod import _lookup, Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1178,7 +1178,7 @@ def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_repo
     budget = Budget(max_calls=10)
     finding = {"kind": "misresolved", "seat": 0, "summary": "the spell that won was countered", "basis": "test", "fix": "none now", "confidence": "high"}
     auditor = FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}], budget)
-    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], auditor), database, 1, None, lambda *_: None)
+    pod = Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], auditor), database, 1, None, lambda *_: None)
     for seat in range(3):
         table.act(seat, "keep")
     snapshot = pod.audits.auditor.snapshot(table)
@@ -1286,7 +1286,7 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
     """Miirym's pilot, holding Chaos Warp, said no ten times at low effort during Obeka's 122-action turn."""
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, _Pod
+    from fcsim.play.pod import _lookup, Pod
     from fcsim.table import ScriptedRunner, Table
 
     paths = decks(tmp_path)
@@ -1298,7 +1298,7 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
                   seed=4, first=0, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=20)
     full, quick = [ScriptedSeat(budget) for _ in names], [ScriptedSeat(budget) for _ in names]
-    pod = _Pod(directory, table, names, lists, Roles(full, FakeRunner([OK] * 5, budget), triage=quick), database, 1, None, lambda *_: None)
+    pod = Pod(directory, table, names, lists, Roles(full, FakeRunner([OK] * 5, budget), triage=quick), database, 1, None, lambda *_: None)
     runner = ScriptedRunner(table)
     for seat in range(3):
         runner.step(seat, "keep")
@@ -1329,7 +1329,7 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
 def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_their_decks_do(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, _Pod
+    from fcsim.play.pod import _lookup, Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1339,7 +1339,7 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
     budget = Budget(max_calls=5)
     primers = ["# Talrand\n\n## Gameplan\nCast instants and sorceries to make\nDrakes, then fly over.\n\n## Opening hands\nKeep counters.", "", ""]
-    pod = _Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None,
+    pod = Pod(directory, table, names, lists, Roles([ScriptedSeat(budget) for _ in names], FakeRunner([], budget)), database, 1, None, lambda *_: None,
                primers=primers, generic="## Attacking\nCount the crack-back.")
     for seat in (1, 2):
         told = pod.sitting.systems[seat]

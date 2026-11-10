@@ -55,6 +55,7 @@
   "script": [["Dan", "declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 0}}]}],
              ["*", "pass_until", {"seat": "Ann", "step": "main1"}]],
   "expect": [{"cast": "Dreadbore", "target": "Felidar Sovereign"}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["play_land", {"card": "@Swamp"}],
                        ["cast", {"card": "@Dreadbore", "targets": [{"object": "@Felidar Sovereign"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],

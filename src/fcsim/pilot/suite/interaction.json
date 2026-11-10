@@ -40,6 +40,7 @@
   },
   "hand": {"Ann": ["Dreadbore"]},
   "expect": [{"cast": "Dreadbore", "target": "Consecrated Sphinx"}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["cast", {"card": "@Dreadbore", "targets": [{"object": "@Consecrated Sphinx"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
                        ["resolve", {"mutations": [{"op": "move", "obj": "@Consecrated Sphinx", "to": "graveyard"}], "finish": true}],

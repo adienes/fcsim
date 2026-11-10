@@ -9,6 +9,7 @@
   "battlefield": {"Ann": ["Forest", "Plains"], "Bob": ["Swamp", "Mountain"], "Cat": ["Island", "Plains"]},
   "hand": {"Ann": ["Forest", "Centaur Courser", "Craw Wurm", "Colossal Dreadmaw"]},
   "expect": [{"played_land": true}, {"cast": "Centaur Courser"}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["play_land", {"card": "@Forest"}],
                        ["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Forest#2", "@Plains"]}, "resolves": "auto_permanent"}],
@@ -26,6 +27,7 @@
   "battlefield": {"Ann": [{"card": "Forest", "count": 2}, "Plains"], "Bob": [{"card": "Swamp", "count": 2}, "Mountain"], "Cat": [{"card": "Island", "count": 2}, "Plains"]},
   "hand": {"Ann": ["Forest", "Arcane Signet", "Centaur Courser", "Colossal Dreadmaw"]},
   "expect": [{"cast": "Arcane Signet"}, {"cast": "Centaur Courser"}, {"mana_unspent_max": 0}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["play_land", {"card": "@Forest"}],
                        ["cast", {"card": "@Arcane Signet", "payment": {"tap": ["@Plains", "@Forest"]}, "resolves": "auto_permanent"}],
@@ -48,6 +50,7 @@
   "battlefield": {"Ann": [{"card": "Mountain", "count": 3}, {"card": "Forest", "count": 2}], "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}, "Hill Giant"]},
   "hand": {"Ann": ["Mountain", "Volcanic Dragon"], "Bob": ["Swamp"]},
   "expect": [{"opponent_eliminated": "Bob"}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["play_land", {"card": "@Mountain"}],
                        ["cast", {"card": "@Volcanic Dragon", "payment": {"tap": ["@Mountain", "@Mountain#2", "@Mountain#3", "@Mountain#4", "@Forest", "@Forest#2"]}, "resolves": "auto_permanent"}],
@@ -85,6 +88,7 @@
                   "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 2}]},
   "hand": {"Ann": ["Centaur Courser", "Grizzly Bears", "Craw Wurm"]},
   "expect": [{"cast": "Centaur Courser"}, {"cast": "Grizzly Bears"}, {"mana_unspent_max": 0}],
+  "as_plan": true,
   "lines": {
    "right": {"steps": [["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
                        ["cast", {"card": "@Grizzly Bears", "payment": {"tap": ["@Forest#2", "@Forest#3"]}, "resolves": "auto_permanent"}],

@@ -1,6 +1,6 @@
 """A multiplayer game: one agent per seat, an auditor behind them, a directory of what happened.
 
-`play_pod` sets a game up, or takes one up again from its directory, and `_Pod` plays it. The driver is four pieces
+`play_pod` sets a game up, or takes one up again from its directory, and `Pod` plays it. The driver is four pieces
 around one `Sitting` (the game as they all see it): the `Scheduler` decides who is asked what, `Questions` asks what
 needs no tools, `AuditFlow` asks for audits and puts their verdicts into effect, and `Sessions` opens a seat's wakes
 and makes its calls. What a player is told is in `briefing` and `memory`, what is known of each card's hooks in
@@ -149,7 +149,7 @@ def play_pod(deck_paths: list[str | Path], runners: Roles | list[Runner], audito
                  hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
 
 
-class _Pod:
+class Pod:
     """One game being played: the pieces of the driver, put together, and the loop that runs them.
 
     `run` schedules seats and audits until the game ends or `cycles` more rounds have been played."""
@@ -270,4 +270,4 @@ class _Pod:
 
 def _play(*args, **kwargs) -> dict:
     """Schedule seats and audits until the game ends or `cycles` more rounds have been played."""
-    return _Pod(*args, **kwargs).run()
+    return Pod(*args, **kwargs).run()

@@ -33,14 +33,18 @@ class Sessions:
         self.server: McpServer | None = None
 
     @contextlib.contextmanager
-    def serving(self):
-        """The tool server, up for as long as wakes are to be opened."""
-        with McpServer(self.tools_for) as self.server:
-            try:
-                yield self.server
-            finally:
-                self.server = None
-
+    def serving(self, server: McpServer | None = None):
+        """The tool server, up for as long as wakes are to be opened. A `server` that is already up is borrowed instead:
+        it answers for this game until the block ends, and is left running for whoever lent it."""
+        if server is None:
+            with McpServer(self.tools_for) as started, self.serving(started):
+                yield started
+            return
+        lent, server.tools_for, self.server = server.tools_for, self.tools_for, server
+        try:
+            yield server
+        finally:
+            server.tools_for, self.server = lent, None
 
     def tools_for(self, token: str):
         tools = self.current.get("tools")

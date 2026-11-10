@@ -24,6 +24,8 @@ A scenario is a JSON object in a file of `suite/`; the file's name is its tier.
     lines                {"right": line, "wrong": line}: a line that is right and one that is the mistake, as a
                          scripted pilot plays them (`scripted`). They prove the checks measure what they say, and
                          no pilot is ever shown them.
+    as_plan              true where the right line can be made as one `plan` call (nothing in it waits on another
+                         player or on a card not yet seen): it is then also played that way, and must pass as well
 
 The position is put on a real table directly, as the auditor's scenarios are, and then played on by the game's own
 driver. Nothing here asks a model anything.
@@ -54,7 +56,7 @@ DECISIONS = ("opening", "main", "respond", "blocks")
 ZONES = ("battlefield", "hand", "graveyard", "exile")
 _BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
 _KEYS = {"id", "tier", "about", "from", "decision", "seats", "pilot", "active", "round", "step", "life", "commander_casts", "land_plays",
-         "commanders_in_play", "ledger", *ZONES, "library", "script", "blocks", "expect", "lines", "seed"}
+         "commanders_in_play", "ledger", *ZONES, "library", "script", "blocks", "expect", "lines", "as_plan", "seed"}
 # What a seat does when all it does is let the game go by.
 _QUIET = {"priority": ("pass_priority", {}), "declare_attackers": ("declare_attackers", {}), "declare_blockers": ("declare_blockers", {}),
           "combat_damage": ("combat_damage", {"as_proposed": True}), "discard": ("finish_step", {})}

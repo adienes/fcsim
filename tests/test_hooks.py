@@ -13,7 +13,7 @@ from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
 from fcsim.play.gamedir import table_lookup
 from fcsim.play.hooklib import _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, trigger_abilities
-from fcsim.play.pod import _Pod
+from fcsim.play.pod import Pod
 from fcsim.table import Table
 
 OK = {"verdict": "ok", "findings": [], "hooks": []}
@@ -32,7 +32,7 @@ def database(tmp_path_factory):
     return CardDatabase(path)
 
 
-def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains: int = 1) -> _Pod:
+def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains: int = 1) -> Pod:
     """A driver over a fresh three-player table, hands kept, in the first player's first main phase; no model is asked anything."""
     lists = []
     tmp_path.mkdir(parents=True, exist_ok=True)
@@ -44,7 +44,7 @@ def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains:
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(NAMES, lists, strict=True)],
                   seed=4, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
     budget = Budget(max_calls=20)
-    pod = _Pod(directory, table, NAMES, lists, Roles([FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None,
+    pod = Pod(directory, table, NAMES, lists, Roles([FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget)), database, 1, None, lambda *_: None,
                hook_library=library)
     for seat in range(3):
         table.act(seat, "keep")

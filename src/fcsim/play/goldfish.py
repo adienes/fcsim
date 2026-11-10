@@ -11,14 +11,14 @@ import re
 import secrets
 from pathlib import Path
 
-from ..agents import Roles, Runner, cost_summary
+from ..agents import Nobody, Roles, Runner, cost_summary
 from ..audit import SERIOUS
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
 from .briefing import deck_reference
 from .gamedir import GameDirectory, table_lookup
-from .pod import _Pod
+from .pod import Pod
 
 PILOT, GOLDFISH = 0, 1
 
@@ -32,14 +32,6 @@ CONTEXT = ("A solo test of Pilot's deck that stands in for a four-player Command
            "passes and declares no blocks for it.")
 
 _deck_reference = deck_reference  # the name the workshop imports it by
-
-
-class _Nobody:
-    """The runner of a seat nobody plays: it is never asked anything."""
-    backend, model, effort = "none", None, None
-
-    def ask(self, *_, **__):
-        raise AssertionError("the passive seat was asked something")
 
 
 def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, database: CardDatabase, *, turns: int = 5,
@@ -58,7 +50,7 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
     seats = [{"name": "Pilot", "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]},
              {"name": "Goldfish", "commanders": [], "library": ["Wastes"] * 60}]
     table = Table(seats, seed=seed, first=PILOT, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
-    roles = Roles(seats=[runner, _Nobody()], auditor=auditor_runner)
+    roles = Roles(seats=[runner, Nobody()], auditor=auditor_runner)
     directory.write("decks/seat-0.txt", decklist.to_mtgo())
     directory.pin_cards({c.name for c in deck.commanders} | {c.name for c, _ in deck.cards}, database)
     directory.pin_rules(rules)
@@ -69,7 +61,7 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
                                     "deck_issues": [i.to_dict() for i in issues]})
     for issue in issues:  # a playtest may use a list that is not tournament-legal, such as 104 cards mid-cut
         echo(f"note: {issue.message} Playing it as it is.")
-    pod = _Pod(directory, table, names, [deck, None], roles, database, turns, rules, echo, passive=frozenset({GOLDFISH}), context=CONTEXT, told=TOLD,
+    pod = Pod(directory, table, names, [deck, None], roles, database, turns, rules, echo, passive=frozenset({GOLDFISH}), context=CONTEXT, told=TOLD,
                hook_library=hook_library, background_audits=background_audits)
     played = pod.play()
     report = {"directory": str(directory.path), "seed": seed, "turns": _turns(played), "stopped": played["stopped"],
