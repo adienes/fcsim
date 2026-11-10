@@ -406,9 +406,9 @@ class Table:
                              + (f"It is your {game.turn.step} step: pass priority until \"main1\"." if game.turn.active == seat and not game.stack
                                 else "If an effect is putting this land onto the battlefield, move it there as part of resolving that effect."))
         origin, because = ops._where(game, obj), str(args.get("because", "")).strip()
-        if not (obj.owner == seat and obj.zone == "hand") and not because and not self._replaying:
-            raise TableError("say_why", f"{obj.name} is in {origin}, not in your hand. If an effect lets you play it from there, "
-                                        "call play_land again with `because` naming that effect.")
+        if not (obj.owner == seat and obj.zone == "hand") and not because:
+            self._refuse("say_why", f"{obj.name} is in {origin}, not in your hand. If an effect lets you play it from there, "
+                                    "call play_land again with `because` naming that effect.")
         land = mutations.move(game, obj, "battlefield", controller=seat, enters=args.get("enters"))
         game.turn.land_plays += 1
         turn.acted(game)
@@ -416,57 +416,27 @@ class Table:
                         show=[land.id])
         return told, lints
 
+    def _refuse(self, code: str, message: str) -> None:
+        """Refuse a call for something the table has learned to ask about since its first journals were written. A
+        live call is stopped; a journal holds calls that were accepted once, so in a replay the same call is let by.
+        This is the one place that difference is made: a check that must not stop an old journal raises through here."""
+        if not self._replaying:
+            raise TableError(code, message)
+
     def _do_cast(self, game: Game, seat: int, args: dict):
+        """Cast a card: may it be cast from there and now, can what was tapped pay for it, then the payment, and the
+        spell on the stack. What the table cannot check (a cost changed, an effect that allows it) the player says in
+        `because` or the payment's `note`, which is where the auditor reads it."""
         obj = mutations.get(game, args["card"])
-        face_down = bool(args.get("face_down"))
+        face_down, because = bool(args.get("face_down")), str(args.get("because", "")).strip()
         name, origin, from_command = obj.name, ops._where(game, obj), obj.zone == "command"
-        usual = obj.owner == seat and obj.zone in ("hand", "command")
-        because = str(args.get("because", "")).strip()
-        if not usual and not because and not self._replaying:
-            # A slip of a handle, or a real permission (flashback, a card exiled "you may play it", an
-            # opponent's card): only the player knows, so it has to say. In the second pod a player cast
-            # another player's exiled card by mistake and had to undo it by hand.
-            raise TableError("say_why", f"{name} is in {origin}, not in your hand or your command zone. If an effect lets you cast it "
-                                        "from there, call cast again with `because` naming that effect.")
-        if game.control.kind == "resolution" and not because:
-            # Cascade, Etali, Goliath Daydreamer: a spell cast while something resolves (rule 608.2g). The table had no way to
-            # say so, and a player moved the card to the stack by hand, where with no spell to go with it, it was in no zone at all.
-            raise TableError("say_why", f"You are resolving {game.resolution['item'].source_name}. If that is what has you cast {name} now, "
-                                        "call cast again with `because` naming it, and say in the payment's `note` what is or is not paid.")
-        info = self.card_lookup(name) if self.card_lookup else None
-        main_phase = game.turn.active == seat and game.turn.step in ("main1", "main2") and not game.stack
-        if info and info.get("types") and not main_phase and not because and not self._replaying and not face_down \
-                and "Instant" not in info["types"] and "Flash" not in info.get("keywords", []):
-            # The table is told a card's types, so this much of the timing rules it can ask about. In
-            # the second pod a creature was cast in the end of combat step.
-            raise TableError("say_why", f"{name} is not an instant and has no flash, and this is not your main phase with an empty stack "
-                                        f"(it is the {game.turn.step} step of {game.seats[game.turn.active].name}'s turn"
-                                        + (", with something on the stack" if game.stack else "") + "). If an effect lets you cast it "
-                                        "now, call cast again with `because` naming that effect.")
-        payment = args.get("payment") or {}
-        if info and (payment.get("tap") or payment.get("pool")) and not payment.get("note") and not self._replaying and not face_down:
-            tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
-            problem = mana.payment_problem(game, seat, info, payment.get("tap", []), x=int(args.get("x") or 0), tax=tax, lookup=self.card_lookup,
-                                           floating=mana.parse_mana(payment["pool"]) if payment.get("pool") else None)
-            if problem:
-                # In the third pod {2}{G}{G} was paid with Swamp, Swamp, Rogue's Passage and a Forest, and the auditor found it a turn later.
-                raise TableError("cannot_pay", f"{name}: {problem} Tap sources that can make it; or if something else pays or "
-                                               "changes the cost (a Treasure you sacrifice, a cost reducer), say what in the payment's `note`.")
+        info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
+        self._may_cast(game, seat, obj, info, because, face_down)
+        self._can_pay(game, seat, name, info, args, tax=2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0)
         paid = self._pay(game, seat, args.get("payment"))
-        lints = []
-        tapped = len((args.get("payment") or {}).get("tap", []))
-        owed = mana.parse_cost(info.get("mana_cost") or "", int(args.get("x") or 0)) if info and not face_down else None
-        if not paid and (owed not in (None, (0, [])) or (info and from_command and game.seats[seat].commander_casts.get(name))):
-            # A cast with no payment at all went through without a word, for the auditor to find or not.
-            lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
-                         "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
-        if info and tapped and not face_down and not (args.get("payment") or {}).get("note") and tapped < info.get("mana_value", 0):
-            lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
+        lints = self._cast_lints(game, seat, name, info, args, paid, from_command)
         if from_command:
-            casts = game.seats[seat].commander_casts
-            if casts.get(name):
-                lints.append(f"Commander tax: {name} costs {{{2 * casts[name]}}} more this time.")
-            casts[name] = casts.get(name, 0) + 1
+            game.seats[seat].commander_casts[name] = game.seats[seat].commander_casts.get(name, 0) + 1
         cast_from = obj.zone
         card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
@@ -484,6 +454,58 @@ class Table:
                                 + (f" (allowed by: {because})" if because else "")
                                 + self._declared(item, hide_text=face_down) + "."])
         return told, lints
+
+    def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool) -> None:
+        """Where the card is cast from and when: the usual place and time need no reason, anything else needs `because`."""
+        name, origin = obj.name, ops._where(game, obj)
+        if not (obj.owner == seat and obj.zone in ("hand", "command")) and not because:
+            # A slip of a handle, or a real permission (flashback, a card exiled "you may play it", an
+            # opponent's card): only the player knows, so it has to say. In the second pod a player cast
+            # another player's exiled card by mistake and had to undo it by hand.
+            self._refuse("say_why", f"{name} is in {origin}, not in your hand or your command zone. If an effect lets you cast it "
+                                    "from there, call cast again with `because` naming that effect.")
+        if game.control.kind == "resolution" and not because:
+            # Cascade, Etali, Goliath Daydreamer: a spell cast while something resolves (rule 608.2g). The table had no way to
+            # say so, and a player moved the card to the stack by hand, where with no spell to go with it, it was in no zone at all.
+            raise TableError("say_why", f"You are resolving {game.resolution['item'].source_name}. If that is what has you cast {name} now, "
+                                        "call cast again with `because` naming it, and say in the payment's `note` what is or is not paid.")
+        main_phase = game.turn.active == seat and game.turn.step in ("main1", "main2") and not game.stack
+        if info and info.get("types") and not main_phase and not because and not face_down \
+                and "Instant" not in info["types"] and "Flash" not in info.get("keywords", []):
+            # The table is told a card's types, so this much of the timing rules it can ask about. In
+            # the second pod a creature was cast in the end of combat step.
+            self._refuse("say_why", f"{name} is not an instant and has no flash, and this is not your main phase with an empty stack "
+                                    f"(it is the {game.turn.step} step of {game.seats[game.turn.active].name}'s turn"
+                                    + (", with something on the stack" if game.stack else "") + "). If an effect lets you cast it "
+                                    "now, call cast again with `because` naming that effect.")
+
+    def _can_pay(self, game: Game, seat: int, name: str, info: dict | None, args: dict, *, tax: int) -> None:
+        """Refuse a payment that the permanents tapped and the mana spent cannot make, where the table can tell: it has
+        the card's cost, and no `note` says something else pays or changes it."""
+        payment = args.get("payment") or {}
+        if not info or not (payment.get("tap") or payment.get("pool")) or payment.get("note") or self._replaying:
+            return
+        problem = mana.payment_problem(game, seat, info, payment.get("tap", []), x=int(args.get("x") or 0), tax=tax, lookup=self.card_lookup,
+                                       floating=mana.parse_mana(payment["pool"]) if payment.get("pool") else None)
+        if problem:
+            # In the third pod {2}{G}{G} was paid with Swamp, Swamp, Rogue's Passage and a Forest, and the auditor found it a turn later.
+            self._refuse("cannot_pay", f"{name}: {problem} Tap sources that can make it; or if something else pays or "
+                                       "changes the cost (a Treasure you sacrifice, a cost reducer), say what in the payment's `note`.")
+
+    def _cast_lints(self, game: Game, seat: int, name: str, info: dict | None, args: dict, paid: str, from_command: bool) -> list[str]:
+        """What the table lets by and marks for the auditor: a cast that paid nothing, too few permanents tapped, commander tax."""
+        lints, payment = [], args.get("payment") or {}
+        tapped, casts = len(payment.get("tap", [])), game.seats[seat].commander_casts.get(name, 0) if from_command else 0
+        owed = mana.parse_cost(info.get("mana_cost") or "", int(args.get("x") or 0)) if info else None
+        if not paid and (owed not in (None, (0, [])) or (info and casts)):
+            # A cast with no payment at all went through without a word, for the auditor to find or not.
+            lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
+                         "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
+        if info and tapped and not payment.get("note") and tapped < info.get("mana_value", 0):
+            lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
+        if casts:
+            lints.append(f"Commander tax: {name} costs {{{2 * casts}}} more this time.")
+        return lints
 
     @staticmethod
     def _declared(item: StackItem, *, hide_text: bool = False) -> str:
@@ -532,11 +554,11 @@ class Table:
             if args.get("targets"):
                 raise TableError("bad_script", "A trigger with targets is resolved by hand: leave `script` out.")
             named = _UNSCRIPTABLE.search(text.split(" (because ")[0])
-            if named and not self._replaying:
+            if named:
                 # The vocabulary has no word for a target, the enchanted or equipped one, or a choice, and a script for such an
                 # ability can only guess: three of one game's five findings were such guesses resolved by the table.
-                raise TableError("bad_script", f"This ability speaks of \"{named[0]}\", which a script cannot name. Leave `script` out and "
-                                                "resolve the trigger by hand, choosing its targets.")
+                self._refuse("bad_script", f"This ability speaks of \"{named[0]}\", which a script cannot name. Leave `script` out and "
+                                            "resolve the trigger by hand, choosing its targets.")
             if (wrong := scripts.problem(script)) is not None:
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
         item = StackItem(id=game.new_id(), kind="triggered", controller=seat, source=source.id if source else None,
@@ -610,9 +632,9 @@ class Table:
         for attack in args.get("attacks", []):
             attacker = self._own(game, seat, attack["attacker"], "attack")
             problem = mechanics.attack_problem(game, attacker, self.card_lookup)
-            if problem and self.card_lookup and not args.get("because") and not self._replaying:
-                raise TableError("say_why", f"{problem} If an effect lets it attack all the same, declare the attack again with `because` "
-                                            "naming that effect; nothing has been declared.")
+            if problem and self.card_lookup and not args.get("because"):
+                self._refuse("say_why", f"{problem} If an effect lets it attack all the same, declare the attack again with `because` "
+                                        "naming that effect; nothing has been declared.")
             if attacker.entered_turn == game.turn.number:
                 lints.append(f"{ops._named(attacker)} came under your control this turn; it needs haste to attack.")
             if attack.get("tap", True):
@@ -631,21 +653,24 @@ class Table:
             if block["attacker"] not in attacking:
                 raise TableError("not_attacking", "You can only block a creature that is attacking.")
             aimed = next(a["target"] for a in game.turn.attackers if a["attacker"] == block["attacker"])
-            if seat not in (aimed.get("seat"), turn.controller_of(game, aimed)) and not args.get("because") and not self._replaying:
-                raise TableError("say_why", f"{ops._named(mutations.get(game, block['attacker']))} is attacking{self._targets_text(game, [aimed])[10:]}, "
-                                            "not you or a permanent of yours, and only the player attacked blocks it. If an effect lets you block "
-                                            "it all the same, declare your blocks again with `because` naming that effect; nothing has been declared.")
+            if seat not in (aimed.get("seat"), turn.controller_of(game, aimed)) and not args.get("because"):
+                attacked = game.objects.get(aimed.get("obj", -1))   # a planeswalker that has since left is still what was attacked
+                whom = game.seats[aimed["seat"]].name if "seat" in aimed else \
+                    f"{ops._named(attacked)} ({game.seats[attacked.controller].name})" if attacked else "a permanent that has left"
+                self._refuse("say_why", f"{ops._named(mutations.get(game, block['attacker']))} is attacking {whom}, "
+                                        "not you or a permanent of yours, and only the player attacked blocks it. If an effect lets you block "
+                                        "it all the same, declare your blocks again with `because` naming that effect; nothing has been declared.")
             problem = mechanics.block_problem(game, blocker, mutations.get(game, block["attacker"]), self.card_lookup)
-            if problem and self.card_lookup and not args.get("because") and not self._replaying:
-                raise TableError("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
-                                            "`because` naming that effect; nothing has been declared.")
+            if problem and self.card_lookup and not args.get("because"):
+                self._refuse("say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
+                                        "`because` naming that effect; nothing has been declared.")
             game.turn.blockers.append({"blocker": blocker.id, "attacker": block["attacker"]})
             game.facts.append(triggers.fact(game, "blocks", name=blocker.name, controller=seat, obj=blocker))
             names.append(f"{ops._named(blocker)} blocks {ops._named(mutations.get(game, block['attacker']))}")
         problem = mechanics.menace_problem(game, args.get("blocks", []), self.card_lookup) if self.card_lookup else None
-        if problem and not args.get("because") and not self._replaying:
-            raise TableError("say_why", f"{problem} Declare your blocks again with two blockers on it or none; or with `because`, if an "
-                                        "effect allows this block. Nothing has been declared.")
+        if problem and not args.get("because"):
+            self._refuse("say_why", f"{problem} Declare your blocks again with two blockers on it or none; or with `because`, if an "
+                                    "effect allows this block. Nothing has been declared.")
         turn.turn_action_done(game)
         return ops.Told(public=[f"{self._name(seat)}: {', '.join(names) or 'no blocks'}."])
 

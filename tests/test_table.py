@@ -8,7 +8,7 @@ import pytest
 
 from fcsim.table import ScriptedRunner, Table, mutations, ops
 from fcsim.table.model import MECHANICS
-from fcsim.table.script import ScriptError
+from fcsim.table.runner import ScriptError
 
 
 def seats(prefix: str = "") -> list[dict]:
