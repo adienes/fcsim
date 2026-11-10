@@ -278,7 +278,7 @@ class Table:
         # A live call runs on a copy, so that one refused halfway leaves the table as it was. A replay runs on the game itself:
         # everything in a journal was accepted once, and a replay that fails fails whole. The copy was 98% of a replay's time,
         # nine seconds a game, paid again by every report, rubric and resume that rebuilt the game.
-        game = self.game if self._replaying else copy.deepcopy(self.game)
+        game = self.game if self._replaying else self.game.copy()
         before = copy.copy(self.game.turn)
         self.dice.begin(recorded)
         try:
@@ -951,7 +951,7 @@ class Table:
         stands and, for each list, why the table refused it, or None if it took it; a refused list changes nothing,
         and the next is tried on what stands. Nothing of this table is changed, journalled or told to anyone."""
         tried = copy.copy(self)
-        tried.game, tried.dice, tried.handles = copy.deepcopy(self.game), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
+        tried.game, tried.dice, tried.handles = self.game.copy(), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
         tried.events, tried.notes, tried._wakes, tried.on_event = list(self.events), dict(self.notes), {}, None
         tried.game.control = Control.correction(seat, because, resume("advance"))  # the pen, for as long as the copy lasts
         refused = []
@@ -978,7 +978,7 @@ class Table:
         past = _past or Table.replay(self.config, self.events[: to_event + 1], card_lookup=self.card_lookup)
 
         def run(game: Game):
-            restored = copy.deepcopy(past.game)
+            restored = past.game.copy()
             restored.next_id = game.next_id  # ids are never reused, so handles from the abandoned line stay dead
             for seat in restored.seats:
                 mutations.shuffle(restored, seat.index, self.dice, only_unknown=True)

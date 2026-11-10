@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pickle
 import random
 from dataclasses import asdict, dataclass, field
 from typing import TypedDict
@@ -337,6 +338,18 @@ class Game:
     def new_id(self) -> int:
         self.next_id += 1
         return self.next_id - 1
+
+    def copy(self) -> Game:
+        """The whole game again, sharing nothing with this one: what a call is applied to, so that one refused halfway
+        leaves the table as it was. Every live call makes one, and over a test suite that was most of the time spent:
+        a round trip through pickle makes the same copy in a third of what `copy.deepcopy` takes. What the table was
+        told about cards (`_lookup`, a function) is no part of the state, and is handed on as it is."""
+        again = pickle.loads(pickle.dumps(self, protocol=pickle.HIGHEST_PROTOCOL))
+        again._lookup = getattr(self, "_lookup", None)
+        return again
+
+    def __getstate__(self) -> dict:
+        return {key: value for key, value in self.__dict__.items() if key != "_lookup"}
 
     def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
         """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""
