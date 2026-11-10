@@ -53,6 +53,9 @@ class AuditFlow:
                          + (" (" + ", ".join(missing[:12]) + (", ..." if len(missing) > 12 else "") + "); describe_cards writes them before a game" if missing else ""))
         sitting.report["undescribed_cards"] = (sitting.earlier or {}).get("undescribed_cards", missing)
         self.pending: dict | None = None  # an audit being asked while the next turn is played
+        # The verdict being put into effect, as its record. While there is one, the checkpoint the table stands at is its
+        # own: every seat at fault is asked in turn, and the game goes on only when the last has answered.
+        self.applying: dict | None = None
         self.background = None            # the thread that asks it, while the game runs
         self.stamped = None               # what the battlefield looked like when power and toughness were last worked out
 
@@ -176,6 +179,22 @@ class AuditFlow:
         game = self.sitting.table.game
         return {self.sitting.table.handles[None].of("c", obj.id): lacks for obj in (game.objects[i] for i in game.battlefield) if (lacks := self.hooks.lacks(obj))}
 
+    def keeps_checkpoint(self) -> bool:
+        """Whether the checkpoint the table is stopped at is the audits' to release and nobody else's: a verdict is being
+        applied at it, or it is one an audit is asked at (the one between turns; any, when every checkpoint is audited).
+        Every other checkpoint, inside a turn that is audited whole, asks nothing of anybody."""
+        return self.applying is not None or self.sitting.audit_every == "checkpoint" \
+            or self.sitting.table.game.control.detail["resume"]["do"] == "next_turn"
+
+    def release(self) -> None:
+        """Let the game go on from the checkpoint it is stopped at: the one place the driver does. Never while a verdict
+        is being applied. In one game a late verdict held findings against two seats; the first made its correction and
+        finished it itself, the wake's own tidying-up released the checkpoint, and the second seat's correction had no
+        checkpoint to be opened at: the game stopped there, and that correction was never made."""
+        if self.applying is not None:
+            raise RuntimeError("A checkpoint was to be released while a verdict was being applied at it.")
+        self.sitting.table.release()
+
     def settle_audit(self, *, wait: bool) -> bool:
         """Apply a deferred audit's verdict if it has come, or with `wait` once it comes. Only where the table can stop: at
         a checkpoint, where a player would have priority (the table is stopped there for it), or at the end of the game,
@@ -200,19 +219,31 @@ class AuditFlow:
         self.apply_verdict(verdict, reply, snapshot=pending["snapshot"], unit=pending["unit"], end=pending["end"], turn=pending["turn"],
                            late=True)
         if stopped and self.sitting.table.awaiting_audit:
-            self.sitting.table.release()
+            self.release()
         return True
 
     def apply_verdict(self, verdict: dict, reply, *, snapshot: tuple, unit: list[dict], end: int, turn: int,
                       losing: list[tuple[int, str]] | None = None, late: bool = False) -> None:
-        """What an audit found, put into effect: hooks, stamps, missed triggers, answered disputes and corrections."""
+        """What an audit found, put into effect: hooks, stamps, missed triggers, answered disputes and corrections.
+
+        From its first change to its last correction the verdict is `applying`, and the checkpoint is its own (see
+        `release`). Its record goes into the report and audits.jsonl when all of it is done, with what was learned on
+        the way (hooks refused, fixes the table would not take). A game that stops part-way has no record of it, so the
+        stretch is still owed an audit when the game is taken up again (`owed`), and that audit reads the corrections
+        already made among what happened."""
         if losing:  # whatever the note said: a finding that the player about to go has not gone yet is no finding
             leaving = {seat for seat, _ in losing}
             verdict["findings"] = [f for f in verdict.get("findings", []) if not (f.get("kind") == "sba" and f.get("seat") in leaving)]
             verdict["verdict"] = "findings" if any(f.get("kind") in SERIOUS for f in verdict["findings"]) else "ok"
         record = {"turn": turn, "events": [snapshot[2], end], **verdict, "seconds": round(reply.seconds, 1), **({"late": True} if late else {})}
+        self.applying = record
+        self.put_into_effect(verdict, record, snapshot=snapshot, unit=unit)
+        self.applying = None
         self.sitting.report["audits"].append(record)
         self.sitting.directory.append("audits.jsonl", record)
+
+    def put_into_effect(self, verdict: dict, record: dict, *, snapshot: tuple, unit: list[dict]) -> None:
+        """Everything a verdict changes at the table and in the hook library; `record` is added to as it goes."""
         if verdict.get("hooks"):
             counts: dict[tuple, int] = {}
             for hook in verdict["hooks"]:

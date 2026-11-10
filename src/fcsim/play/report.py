@@ -42,4 +42,9 @@ def render(report: dict) -> str:
               "", "`log.md` has the play-by-play, table talk included."]
     if report["stopped"]:
         lines += ["", f"**Stopped early:** {report['stopped']}"]
+    if report.get("verdict_cut_short"):
+        cut = report["verdict_cut_short"]
+        lines += ["", f"The game stopped while the audit of turn {cut['turn']} was being put into effect, so its corrections may not all have been "
+                      "made. A resume asks for that audit again. What it had found:",
+                  *(f"- {f['kind']}: {f['summary']}" for f in cut.get("findings", []) if f["kind"] in SERIOUS)]
     return "\n".join(lines) + "\n"

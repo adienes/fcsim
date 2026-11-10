@@ -85,11 +85,11 @@ class Scheduler:
                             "state-based action: " + "; ".join(f"{self.sitting.names[seat]} loses ({reason})" for seat, reason in lost))
                 continue
             if self.sitting.table.awaiting_audit:
-                # By default a turn is audited whole, before the next one begins: that is when its
-                # hooks must exist. Checkpoints inside the turn are released at once.
-                if self.sitting.audit_every == "checkpoint" or game.control.detail["resume"]["do"] == "next_turn":
+                # By default a turn is audited whole, before the next one begins: that is when its hooks must exist. A
+                # checkpoint inside the turn is released at once, unless the audits have something to do at it.
+                if self.audits.keeps_checkpoint():
                     return "audit"
-                self.sitting.table.release()
+                self.audits.release()
                 continue
             if game.control.kind == "dispute":
                 return "dispute"  # only after a resume: a ruling normally follows the contest at once

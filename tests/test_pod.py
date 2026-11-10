@@ -1066,11 +1066,16 @@ def test_a_game_that_stopped_inside_an_audit_is_still_owed_that_audit_when_it_is
                       database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     directory = Path(report["directory"])
     assert report["stopped"].startswith("internal error") and "correct" not in (directory / "log.md").read_text().lower()
+    # A verdict is recorded once it has been applied whole. This one was not: the report keeps what it had found, and no file says the audit was made.
+    assert report["verdict_cut_short"]["findings"][0]["summary"] == "what Talrand did was wrong" and report["audits"] == []
+    assert "stopped while the audit of turn 1 was being put into effect" in (directory / "report.md").read_text()
+    began = report["verdict_cut_short"]["events"][0]
+    assert not (directory / "audits.jsonl").is_file() or all(json.loads(line).get("kind") == "deferred" for line in (directory / "audits.jsonl").read_text().splitlines())
     monkeypatch.undo()
     auditor = FakeRunner([{"verdict": "findings", "findings": [finding], "hooks": []}] + [OK] * 20, budget)
     resumed = play_pod([], [ScriptedSeat(budget, fidgets=True) for _ in range(3)], auditor, database, cycles=1, resume=directory, echo=lambda *_: None)
-    audits = [json.loads(line) for line in (directory / "audits.jsonl").read_text().splitlines()]
-    assert resumed["stopped"] is None and audits[1]["events"][0] == audits[0]["events"][0]      # the same stretch, from the board as it stood then
+    audits = [json.loads(line) for line in (directory / "audits.jsonl").read_text().splitlines() if "kind" not in json.loads(line)]
+    assert resumed["stopped"] is None and audits[0]["events"][0] == began and "verdict_cut_short" not in resumed   # the same stretch, from the board as it stood then
     assert "what Talrand did was wrong" in (directory / "log.md").read_text()                   # and this time the correction is made
     assert resumed["journal"] == "replays to the same game"
 

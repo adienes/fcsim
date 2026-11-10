@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import json
+
+import pytest
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import NAMES, database, pod_by_hand  # noqa: F401 - `database` is the fixture
 from test_plan import Scripted
 
-from fcsim.agents import Reply
+from fcsim.agents import FakeRunner, Reply, Roles, RunnerError
 from fcsim.audit import SYSTEM_PROMPT, VERDICT_SCHEMA, build, fixes, load_scenarios, play, score
+from fcsim.play.pod import Pod
+from fcsim.table import Table
 
 
 def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):  # noqa: F811
@@ -92,3 +97,88 @@ def test_the_auditor_is_asked_for_exact_fixes_and_the_suite_holds_them_to_the_ta
     more = {"summary": "Divination draws two cards, and three were drawn."}
     assert scored(choice, drawn, **more)["passed"] and not scored(choice, drawn, **more, fix_mutations=[{"op": "life", "seat": 0, "delta": 0}])["passed"]
     assert fixes.for_seat(table, 0, {"obj": "c9999", "text": "c1 is a word here"}) == {"obj": "c9999", "text": "c1 is a word here"}
+
+
+def a_late_verdict(pod, findings: list[dict]) -> int:
+    """The active seat does something; its audit is asked in the background at a checkpoint, as a turn's is, and the game
+    goes on; the verdict has come while that seat has priority. Returns the event the audited stretch begins at."""
+    table, first = pod.sitting.table, pod.sitting.table.game.turn.active
+    snapshot = pod.audits.auditor.snapshot(table)
+    table.act(first, "act", {"mutations": [{"op": "life", "seat": first, "delta": 0}], "because": "something for the auditor to read"})
+    pod.audits.auditor.runner.answers.insert(0, {"verdict": "findings", "hooks": [], "findings": findings})
+    pod.audits.start()
+    table.checkpoint()
+    pod.audits.audit(snapshot, defer=True)
+    pod.audits.release()
+    pod.audits.pending["future"].result()
+    assert table.game.control.kind == "priority" and not table.awaiting_audit
+    return snapshot[2]
+
+
+def paid_too_little(seat: int, *, exact: bool = False) -> dict:
+    return {"kind": "misresolved", "seat": seat, "summary": f"{NAMES[seat]} paid a life too few.", "basis": "test", "fix": "Lose 1 life.",
+            **({"fix_mutations": [{"op": "life", "seat": seat, "delta": -1}]} if exact else {})}
+
+
+def corrects_and_finishes(tool, prompt) -> None:
+    tool("act", because="I owed one more life.", mutations=[{"op": "life", "seat": tool("get_view")["you"], "delta": -1}])
+    assert "wake" in tool("finish_step")       # the seat ends its own correction, and its wake is over
+
+
+@pytest.mark.parametrize("exact", [None, "first", "second"])
+def test_a_late_verdict_against_two_seats_is_applied_whole_though_the_first_finishes_its_own_correction(database, tmp_path, exact):  # noqa: F811
+    """A game stopped here with `Corrections are made at an audit checkpoint`: the first seat finished its correction
+    itself, the tidying-up after its call released the checkpoint, and the second seat's correction could not be opened.
+    The same with a fix the auditor wrote exactly, accepted without a session, on either side of a correction made by hand."""
+    pod = pod_by_hand(database, tmp_path)
+    table = pod.sitting.table
+    first, second = table.game.turn.active, (table.game.turn.active + 1) % 3
+    for seat in (first, second):
+        pod.sitting.roles.seats[seat] = Scripted(corrects_and_finishes)
+    with pod.sessions.serving():
+        began = a_late_verdict(pod, [paid_too_little(first, exact=exact == "first"), paid_too_little(second, exact=exact == "second")])
+        before = len(table.events)
+        assert pod.audits.settle_audit(wait=False)
+    pod.audits.stop()
+    game, made = table.game, [e["tool"] for e in table.events[before:]]
+    assert made[0] == "checkpoint" and made[-1] == "release" and made.count("release") == 1 and made.count("open_correction") == 2
+    assert game.seats[first].life == game.seats[second].life == 39 and (game.control.kind, game.control.seats) == ("priority", [first])
+    by_hand = [NAMES[w["seat"]] for w in pod.sitting.report["wakes"] if w["kind"] == "correction"]
+    assert by_hand == [NAMES[seat] for seat, which in ((first, "first"), (second, "second")) if which != exact]
+    # The record is written when the verdict has been applied whole, and answers the audit that was asked in the background.
+    checks = [json.loads(line) for line in (pod.sitting.directory.path / "audits.jsonl").read_text().splitlines()]
+    assert pod.audits.applying is None and [c.get("kind") for c in checks] == ["deferred", None] and checks[1]["late"] and checks[1]["events"][0] == began
+    assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == game.to_dict()
+
+
+def test_a_checkpoint_is_nobodys_to_release_while_a_verdict_is_applied_and_a_game_stopped_part_way_still_owes_the_audit(database, tmp_path):  # noqa: F811
+    def no_session(tool, prompt):
+        raise RunnerError("You've hit your session limit")
+    pod = pod_by_hand(database, tmp_path)
+    table = pod.sitting.table
+    first, second = table.game.turn.active, (table.game.turn.active + 1) % 3
+    seen = []
+
+    def looks_around(tool, prompt) -> None:
+        seen.append((pod.audits.keeps_checkpoint(), pod.audits.applying is not None))
+        with pytest.raises(RuntimeError, match="while a verdict was being applied"):
+            pod.audits.release()
+        corrects_and_finishes(tool, prompt)
+    pod.sitting.roles.seats[first], pod.sitting.roles.seats[second] = Scripted(looks_around), Scripted(no_session)
+    with pod.sessions.serving():
+        began = a_late_verdict(pod, [paid_too_little(first), paid_too_little(second)])
+        with pytest.raises(RunnerError):
+            pod.audits.settle_audit(wait=False)
+    pod.audits.stop()
+    assert seen == [(True, True)] and table.game.seats[first].life == 39 and table.game.seats[second].life == 40
+    # The first correction is made and the second is open; the verdict has no record, and is still being applied.
+    assert table.game.control.kind == "correction" and pod.audits.applying["findings"][1]["seat"] == second
+    checks = [json.loads(line) for line in (pod.sitting.directory.path / "audits.jsonl").read_text().splitlines()]
+    assert [c.get("kind") for c in checks] == ["deferred"] and pod.sitting.report["audits"] == []
+    # Taken up again, the game owes the audit of that stretch, from the board as it stood before it.
+    directory = pod.sitting.directory
+    again = Table.replay(table.config, directory.events(), card_lookup=table.card_lookup)
+    resumed = Pod(directory, again, NAMES, pod.sitting.decks, Roles([FakeRunner([]) for _ in NAMES], FakeRunner([])), database, 1, None, lambda *_: None,
+                  earlier={"wakes": []})
+    owed = resumed.audits.owed()
+    assert owed is not None and owed[2] == began and resumed.scheduler.settle() == "wake" and again.expected() == [(second, "correction")]

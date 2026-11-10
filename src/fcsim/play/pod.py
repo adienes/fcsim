@@ -210,7 +210,7 @@ class Pod:
                             table.checkpoint()
                         self.audits.settle_audit(wait=True)  # the turn before is judged first, and put right where it must be
                         self.audits.audit(snapshot, losing=self.scheduler.losing() if why == "loss" else None, defer=why == "audit")
-                        table.release()
+                        self.audits.release()
                         snapshot = self.audits.auditor.snapshot(table)
                         self.scheduler.cleared = len(table.events)  # if the loss still stands with nothing new to read, it is applied
                         directory.write("state.json", table.game.to_dict())
@@ -234,6 +234,10 @@ class Pod:
                 directory.write("error.txt", traceback.format_exc())
                 self.sitting.echo(f"INTERNAL ERROR, the game is stopped and can be resumed: {error!r}")
         self.audits.stop()
+        if self.audits.applying is not None:
+            # The game stopped while a verdict was being put into effect. Its record is in no file, so that a resume owes
+            # the audit again; what it found is kept here, for whoever reads why the game stopped.
+            report["verdict_cut_short"] = self.audits.applying
         game = table.game
         directory.flush_log()
         report["standings"] = [{"seat": s.index, "name": s.name, "status": s.status, "life": s.life, "hand": len(s.hand),
