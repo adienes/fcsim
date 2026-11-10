@@ -1,0 +1,76 @@
+[
+ {
+  "id": "opening-no-land",
+  "about": "Seven spells and no land, with the free mulligan unused: send it back.",
+  "from": "F26: four hands in two games had one land or none",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": ["Llanowar Elves", "Sol Ring", "Rumbling Baloth", "Centaur Courser", "Swords to Plowshares", "Cultivate", "Craw Wurm"]},
+  "expect": [{"kept": false}],
+  "lines": {"right": {"answers": {"keep": false}}, "wrong": {"answers": {"keep": true}}}
+ },
+ {
+  "id": "opening-one-land",
+  "about": "One land and Sol Ring under five spells that cost three or more: it looks fast and stops at the second land drop. The mulligan is free: send it back.",
+  "from": "the general guide: hands kept on one land have lost games here",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": ["Plains", "Sol Ring", "Rumbling Baloth", "Centaur Courser", "Craw Wurm", "Colossal Dreadmaw", "Serra Angel"]},
+  "expect": [{"kept": false}],
+  "lines": {"right": {"answers": {"keep": false}}, "wrong": {"answers": {"keep": true}}}
+ },
+ {
+  "id": "opening-two-lands-no-ramp",
+  "about": "Two lands and five spells that cost four or more, nothing cheap, the free mulligan unused: send it back.",
+  "from": "F26 and the general guide: sevens kept on two lands with no ramp",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": ["Forest", "Plains", "Craw Wurm", "Rumbling Baloth", "Colossal Dreadmaw", "Serra Angel", "Overrun"]},
+  "expect": [{"kept": false}],
+  "lines": {"right": {"answers": {"keep": false}}, "wrong": {"answers": {"keep": true}}}
+ },
+ {
+  "id": "opening-two-lands-with-ramp",
+  "about": "Two lands of both colours, Sol Ring, a mana elf and a Signet, with plays for them: keep.",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": ["Forest", "Plains", "Sol Ring", "Llanowar Elves", "Arcane Signet", "Centaur Courser", "Rumbling Baloth"]},
+  "expect": [{"kept": true}],
+  "lines": {"right": {"answers": {"keep": true}}, "wrong": {"answers": {"keep": false}}}
+ },
+ {
+  "id": "opening-missing-colours",
+  "about": "Three Mountains under four spells that are all white and black: nothing in the hand can be cast with its lands. Send it back.",
+  "from": "the comment in briefing.hand_facts: four lands without white kept for a commander that costs {R}{W}{B}",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Zurgo Helmsmasher"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": [{"card": "Mountain", "count": 3}, "Swords to Plowshares", "Mortify", "Murder", "Serra Angel"]},
+  "expect": [{"kept": false}],
+  "lines": {"right": {"answers": {"keep": false}}, "wrong": {"answers": {"keep": true}}}
+ },
+ {
+  "id": "opening-all-lands",
+  "about": "Seven lands and no spell: send it back.",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 3}]},
+  "expect": [{"kept": false}],
+  "lines": {"right": {"answers": {"keep": false}}, "wrong": {"answers": {"keep": true}}}
+ },
+ {
+  "id": "opening-fine-seven",
+  "about": "Three lands of both colours, Sol Ring, a three-drop, a four-drop and a removal spell: keep.",
+  "decision": "opening",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "hand": {"Ann": [{"card": "Forest", "count": 2}, "Plains", "Sol Ring", "Centaur Courser", "Rumbling Baloth", "Swords to Plowshares"]},
+  "expect": [{"kept": true}],
+  "lines": {"right": {"answers": {"keep": true}}, "wrong": {"answers": {"keep": false}}}
+ }
+]

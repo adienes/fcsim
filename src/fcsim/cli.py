@@ -37,6 +37,9 @@ from .workshop.review import apply as apply_review
 from .workshop.review import review as review_deck
 
 
+_GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck: every pilot reads it
+
+
 def _cost_limit(value: str) -> float | None:
     if value.lower() == "none":
         return None
@@ -180,6 +183,33 @@ def _audit_parser(commands) -> None:
     suite.add_argument("--out", help="Also write the full report, verdicts included, to this JSON file")
 
 
+def _pilot_suite_parser(commands) -> None:
+    """The pilot's scenario suite."""
+    from .pilot import load_scenarios as pilot_scenarios  # the tiers are the suite's files, whatever they are called
+    tiers = sorted({s["tier"] for s in pilot_scenarios()})
+    suite = commands.add_parser("pilot-suite", help="Measure a pilot against written positions that have one right answer")
+    actions = suite.add_subparsers(dest="action", required=True)
+    listed = actions.add_parser("list", help="List the scenarios")
+    listed.add_argument("--tier", choices=tiers)
+    shown = actions.add_parser("show", help="Print exactly what the pilot is shown for one scenario, as the game's driver makes it; no model call")
+    shown.add_argument("scenario")
+    shown.add_argument("--guide", default=_GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {_GUIDE}, if it exists)")
+    actions.add_parser("check", help="Play every scenario's written right line and wrong line and say which scenarios do not tell them apart; no model call")
+    run = actions.add_parser("run", help="Put scenarios to a pilot using a local model CLI login, and score what it does from the table")
+    run.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
+    run.add_argument("--tier", choices=tiers)
+    run.add_argument("--repeat", type=int, default=1, metavar="K", help="Run each scenario K times and report how often it passed: one decision is noisy")
+    run.add_argument("--guide", default=_GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {_GUIDE}, if it exists); "
+                     "run with two guides, or with none, to see what a guide is worth")
+    run.add_argument("--triage-model", help="Model for the quick questions a game asks without tools (default: the pilot's model)")
+    run.add_argument("--triage-effort", default="low", help="Reasoning effort for those questions, as `fcsim pod` has it (default: low)")
+    _model_options(run, audited=False, cost_default=20.0)
+    run.add_argument("--max-calls", type=int, default=150, metavar="N", help="Hard limit on model calls for this run (default 150; a scenario is one to four)")
+    run.add_argument("--keep", metavar="DIR", help="Keep each scenario's game directory (journal, transcript) under DIR")
+    run.add_argument("--json", action="store_true")
+    run.add_argument("--out", help="Also write the full report, with what each run did, to this JSON file")
+
+
 def _play_parsers(commands) -> None:
     """The commands that play a game: goldfish and pod."""
     fish = commands.add_parser("goldfish", help="An agent pilots a deck alone, audited")
@@ -260,7 +290,7 @@ def _after_parsers(commands) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="fcsim")
     commands = parser.add_subparsers(dest="command", required=True)
-    for add in (_rules_parser, _cards_parser, _deck_parser, _audit_parser, _play_parsers, _after_parsers):
+    for add in (_rules_parser, _cards_parser, _deck_parser, _audit_parser, _pilot_suite_parser, _play_parsers, _after_parsers):
         add(commands)
     return parser
 
@@ -444,6 +474,56 @@ def _audit(args: argparse.Namespace) -> int:
     return 0 if done and all(r["passed"] for r in done) else 1
 
 
+def _guide(path: str) -> str:
+    """The general guide's text: none when asked for none, or when the default is not there; a file named and missing is an error."""
+    if path.lower() == "none" or (path == _GUIDE and not os.path.isfile(path)):
+        return ""
+    with open(path, encoding="utf-8") as text:
+        return text.read().strip()
+
+
+def _pilot_suite(args: argparse.Namespace) -> int:
+    from . import pilot
+    scenarios = pilot.load_scenarios()
+    if args.action == "list":
+        print("\n".join(f"{s['tier']:<13}{s['decision']:<9}{s['id']:<30}{s['about']}" for s in scenarios if not args.tier or s["tier"] == args.tier))
+        return 0
+    database = CardDatabase()
+    if args.action == "check":
+        found = pilot.check_written(scenarios, database)
+        for row in found:
+            print(f"  {'ok  ' if not row['problems'] else 'BAD '}  {row['tier']:<13}{row['id']}" + "".join(f"\n          {p}" for p in row["problems"]))
+        bad = sum(1 for row in found if row["problems"])
+        print(f"\n{len(found) - bad} of {len(found)} scenarios are legal positions whose right line passes and whose wrong line fails.")
+        return 1 if bad else 0
+    try:
+        rules = RulesReference()
+    except RulesError:
+        rules = None
+    if args.action == "show":
+        scenario = next((s for s in scenarios if s["id"] == args.scenario), None)
+        if scenario is None:
+            raise ValueError(f"No scenario called {args.scenario!r}; see `fcsim pilot-suite list`.")
+        print(pilot.show(scenario, database, generic=_guide(args.guide), rules=rules))
+        print("\n=== NOT SHOWN TO THE PILOT: what its outcome is checked for\n" + json.dumps(scenario["expect"], indent=2))
+        return 0
+    chosen = [s for s in scenarios if (not args.only or s["id"] in args.only) and (not args.tier or s["tier"] == args.tier)]
+    if not chosen or args.repeat < 1:
+        raise ValueError("No scenarios match; see `fcsim pilot-suite list`." if not chosen else "--repeat must be positive.")
+    budget = _budget(args)
+    runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=budget, timeout=1800)
+    quick = make_runner(args.backend, model=args.triage_model or args.model, effort=args.triage_effort, budget=budget)
+    report = pilot.run_suite(chosen, runner, database, quick=quick, repeat=args.repeat, generic=_guide(args.guide), rules=rules, out_root=args.keep,
+                             progress=None if args.json else lambda r: print(pilot.render({"results": [r], "summary": None}), flush=True))
+    report["summary"]["guide"] = args.guide if _guide(args.guide) else None
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as out:
+            json.dump(report, out, indent=2, ensure_ascii=False)
+    print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else pilot.render({"results": [], "summary": report["summary"]}))
+    summary = report["summary"]
+    return 0 if summary["runs"] and summary["passes"] == summary["runs"] and not summary["stopped"] else 1
+
+
 def _goldfish(args: argparse.Namespace) -> int:
     budget = _budget(args)
     try:
@@ -544,7 +624,7 @@ def _pod(args: argparse.Namespace) -> int:
                           role_notes={} if args.triage_model else {"triage": "the players' model: no --triage-model was given"},
                           allow_illegal=args.allow_illegal,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
-                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=os.path.join("decks", "_generic", "primer.md"))
+                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=_GUIDE)
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
         if wait is None:
             break
@@ -622,5 +702,5 @@ def _summarize(args: argparse.Namespace) -> int:
     return 0
 
 
-_COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "goldfish": _goldfish, "pod": _pod, "status": _status,
+_COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "pilot-suite": _pilot_suite, "goldfish": _goldfish, "pod": _pod, "status": _status,
              "summarize": _summarize, "rubric": _rubric, "pilot": _pilot, "review": _review, "report": _report}

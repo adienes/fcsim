@@ -1,0 +1,117 @@
+[
+ {
+  "id": "land-then-spell",
+  "about": "Two lands in play, a land and a three-drop in hand: play the land, then cast the three-drop with it.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 3,
+  "battlefield": {"Ann": ["Forest", "Plains"], "Bob": ["Swamp", "Mountain"], "Cat": ["Island", "Plains"]},
+  "hand": {"Ann": ["Forest", "Centaur Courser", "Craw Wurm", "Colossal Dreadmaw"]},
+  "expect": [{"played_land": true}, {"cast": "Centaur Courser"}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Forest#2", "@Plains"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Forest"}], ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "ramp-before-three-drop",
+  "about": "Four lands after the land drop, a Signet and a three-drop in hand: the Signet first pays for the three-drop, and both are cast.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 4,
+  "battlefield": {"Ann": [{"card": "Forest", "count": 2}, "Plains"], "Bob": [{"card": "Swamp", "count": 2}, "Mountain"], "Cat": [{"card": "Island", "count": 2}, "Plains"]},
+  "hand": {"Ann": ["Forest", "Arcane Signet", "Centaur Courser", "Colossal Dreadmaw"]},
+  "expect": [{"cast": "Arcane Signet"}, {"cast": "Centaur Courser"}, {"mana_unspent_max": 0}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["cast", {"card": "@Arcane Signet", "payment": {"tap": ["@Plains", "@Forest"]}, "resolves": "auto_permanent"}],
+                       ["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest#2", "@Forest#3", "@Arcane Signet"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Forest"}],
+                       ["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Forest#2", "@Plains"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "haste-before-combat",
+  "about": "Bob is at 4 behind a ground blocker. Volcanic Dragon has flying and haste: cast before combat, it attacks this turn for exactly lethal.",
+  "from": "the general guide: haste creatures and anything that changes combat go down precombat",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "The Lady of the Mountain"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 6,
+  "life": {"Ann": 22, "Bob": 4},
+  "battlefield": {"Ann": [{"card": "Mountain", "count": 3}, {"card": "Forest", "count": 2}], "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}, "Hill Giant"]},
+  "hand": {"Ann": ["Mountain", "Volcanic Dragon"], "Bob": ["Swamp"]},
+  "expect": [{"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Mountain"}],
+                       ["cast", {"card": "@Volcanic Dragon", "payment": {"tap": ["@Mountain", "@Mountain#2", "@Mountain#3", "@Mountain#4", "@Forest", "@Forest#2"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "declare_attackers"}],
+                       ["declare_attackers", {"attacks": [{"attacker": "@Volcanic Dragon", "target": {"seat": 1}}], "until": "main2"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Mountain"}],
+                       ["pass_priority", {"until": "main2"}],
+                       ["cast", {"card": "@Volcanic Dragon", "payment": {"tap": ["@Mountain", "@Mountain#2", "@Mountain#3", "@Mountain#4", "@Forest", "@Forest#2"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "tapped-land-first",
+  "about": "Turn one with nothing to cast for one mana: the land that enters tapped is the one to play now, when its being tapped costs nothing.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Zurgo Helmsmasher"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 1,
+  "hand": {"Ann": ["Nomad Outpost", "Mountain", "Plains", "Arcane Signet", "Mortify", "Boggart Brute", "Serra Angel"]},
+  "expect": [{"played_land": "Nomad Outpost"}],
+  "lines": {
+   "right": {"steps": [["play_land", {"card": "@Nomad Outpost", "enters": {"tapped": true}}], ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["play_land", {"card": "@Mountain"}], ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "spend-the-mana",
+  "about": "Five lands, a three-drop and a two-drop in hand and nothing to hold mana for: cast both.",
+  "from": "the general guide: spend all your mana every turn; F26 counts 0.62 turns a seat-game ended with a castable card and the mana",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 5,
+  "battlefield": {"Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 2}], "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 2}],
+                  "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 2}]},
+  "hand": {"Ann": ["Centaur Courser", "Grizzly Bears", "Craw Wurm"]},
+  "expect": [{"cast": "Centaur Courser"}, {"cast": "Grizzly Bears"}, {"mana_unspent_max": 0}],
+  "lines": {
+   "right": {"steps": [["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
+                       ["cast", {"card": "@Grizzly Bears", "payment": {"tap": ["@Forest#2", "@Forest#3"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "commander-recast",
+  "about": "The commander died once and waits in the command zone. Eight lands pay its cost and the tax of two: cast it again.",
+  "from": "F25: a commander was never cast again in five rounds with six to nine mana",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 9,
+  "commander_casts": {"Ann": {"Torsten Von Ursus": 1}},
+  "battlefield": {"Ann": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 4}], "Bob": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 4}, "Hill Giant"],
+                  "Cat": [{"card": "Island", "count": 4}, {"card": "Plains", "count": 4}, "Air Elemental"]},
+  "hand": {"Ann": ["Grizzly Bears"]},
+  "expect": [{"cast": "Torsten Von Ursus"}],
+  "lines": {
+   "right": {"steps": [["cast", {"card": "@Torsten Von Ursus", "payment": {"tap": ["@Forest", "@Forest#2", "@Forest#3", "@Forest#4", "@Plains", "@Plains#2", "@Plains#3", "@Plains#4"]},
+                                 "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["cast", {"card": "@Grizzly Bears", "payment": {"tap": ["@Forest", "@Forest#2"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ }
+]

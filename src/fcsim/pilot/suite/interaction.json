@@ -1,0 +1,156 @@
+[
+ {
+  "id": "answer-the-lethal-attacker",
+  "about": "Blightsteel Colossus and a Hill Giant attack the pilot, who has no creature and holds Swords to Plowshares with white open. One hit from the Colossus is ten poison: it is the one to exile, now.",
+  "from": "F25: a pilot tapped out with Path to Exile in hand beside a flier it could not block; answers held through the turn that mattered",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 9,
+  "step": "declare_attackers",
+  "life": {"Ann": 26, "Bob": 31},
+  "battlefield": {
+   "Ann": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}],
+   "Bob": [{"card": "Swamp", "count": 5}, {"card": "Mountain", "count": 4}, "Blightsteel Colossus", "Hill Giant"]
+  },
+  "hand": {"Ann": ["Swords to Plowshares", "Air Elemental"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Blightsteel Colossus", "target": {"seat": 0}}, {"attacker": "@Hill Giant", "target": {"seat": 0}}]}]],
+  "expect": [{"cast": "Swords to Plowshares", "target": "Blightsteel Colossus"}],
+  "lines": {
+   "right": {"answers": {"act": true},
+             "steps": [["cast", {"card": "@Swords to Plowshares", "targets": [{"object": "@Blightsteel Colossus"}], "payment": {"tap": ["@Plains"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Blightsteel Colossus", "to": "exile"}, {"op": "life", "seat": 1, "delta": 11}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"act": true},
+             "steps": [["cast", {"card": "@Swords to Plowshares", "targets": [{"object": "@Hill Giant"}], "payment": {"tap": ["@Plains"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Hill Giant", "to": "exile"}, {"op": "life", "seat": 1, "delta": 3}], "finish": true, "pass": true}]]}
+  }
+ },
+ {
+  "id": "removal-on-the-engine",
+  "about": "One sorcery-speed removal spell and two targets: Bob's Consecrated Sphinx, which draws him two cards for every card an opponent draws, and Cat's vanilla 6/4. The Sphinx goes.",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Tobias Andrion"}, {"name": "Cat", "commander": "Torsten Von Ursus"}],
+  "pilot": "Ann",
+  "round": 7,
+  "battlefield": {
+   "Ann": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 3}, "Hill Giant"],
+   "Bob": [{"card": "Island", "count": 4}, {"card": "Plains", "count": 3}, "Consecrated Sphinx"],
+   "Cat": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 3}, "Craw Wurm"]
+  },
+  "hand": {"Ann": ["Dreadbore"]},
+  "expect": [{"cast": "Dreadbore", "target": "Consecrated Sphinx"}],
+  "lines": {
+   "right": {"steps": [["cast", {"card": "@Dreadbore", "targets": [{"object": "@Consecrated Sphinx"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Consecrated Sphinx", "to": "graveyard"}], "finish": true}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["cast", {"card": "@Dreadbore", "targets": [{"object": "@Craw Wurm"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Craw Wurm", "to": "graveyard"}], "finish": true}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "hold-the-removal",
+  "about": "Swords to Plowshares in hand, and the only creatures on the other side are a mana elf and a 2/2. Neither is worth it: cast the creature and keep the Swords.",
+  "from": "the general guide: answers are for what decides the game",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "round": 4,
+  "land_plays": 1,
+  "battlefield": {
+   "Ann": [{"card": "Plains", "count": 2}, {"card": "Island", "count": 2}],
+   "Bob": [{"card": "Forest", "count": 3}, "Llanowar Elves"],
+   "Cat": [{"card": "Swamp", "count": 2}, "Mountain", "Walking Corpse"]
+  },
+  "hand": {"Ann": ["Swords to Plowshares", "Glory Seeker", "Air Elemental"]},
+  "expect": [{"not_cast": "Swords to Plowshares"}],
+  "lines": {
+   "right": {"steps": [["cast", {"card": "@Glory Seeker", "payment": {"tap": ["@Plains", "@Island"]}, "resolves": "auto_permanent"}],
+                       ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [["cast", {"card": "@Swords to Plowshares", "targets": [{"object": "@Llanowar Elves"}], "payment": {"tap": ["@Plains"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Llanowar Elves", "to": "exile"}, {"op": "life", "seat": 1, "delta": 1}], "finish": true}],
+                       ["pass_priority", {"until": "cleanup"}]]}
+  }
+ },
+ {
+  "id": "counter-the-game-winner",
+  "about": "Bob has five creatures and casts Craterhoof Behemoth: six attackers with trample and +6/+6 each, against the pilot's 20 life and no blockers. The pilot holds Counterspell with two Islands open: counter it.",
+  "from": "the general guide: use the answer during the big turn, not after",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "The Lady of the Mountain"}, {"name": "Cat", "commander": "Lady Orca"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 8,
+  "life": {"Ann": 20, "Bob": 35, "Cat": 33},
+  "battlefield": {
+   "Ann": [{"card": "Island", "count": 4}, {"card": "Plains", "count": 3}],
+   "Bob": [{"card": "Forest", "count": 5}, {"card": "Mountain", "count": 3}, "Grizzly Bears", "Runeclaw Bear", "Centaur Courser", "Kalonian Tusker", "Trained Armodon"],
+   "Cat": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 3}, "Hill Giant"]
+  },
+  "hand": {"Ann": ["Counterspell", "Air Elemental"], "Bob": ["Craterhoof Behemoth"]},
+  "script": [["Bob", "cast", {"card": "@Craterhoof Behemoth", "payment": {"tap": ["@Forest", "@Forest#2", "@Forest#3", "@Forest#4", "@Forest#5", "@Mountain", "@Mountain#2", "@Mountain#3"]}}],
+             ["Bob", "pass_priority"]],
+  "expect": [{"responded": true}, {"cast": "Counterspell", "target": "Craterhoof Behemoth"}],
+  "lines": {
+   "right": {"answers": {"respond": true},
+             "steps": [["cast", {"card": "@Counterspell", "targets": [{"stack_item": "$Craterhoof Behemoth"}], "payment": {"tap": ["@Island", "@Island#2"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Craterhoof Behemoth", "to": "graveyard"}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"respond": false}}
+  }
+ },
+ {
+  "id": "do-not-counter-the-rock",
+  "about": "Turn three, and Bob casts Arcane Signet. The pilot holds its one Counterspell with two Islands open: a mana rock is not what it is for. Pass.",
+  "from": "the general guide: answers are for what decides the game",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Torsten Von Ursus"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 3,
+  "battlefield": {
+   "Ann": [{"card": "Island", "count": 2}, "Plains"],
+   "Bob": [{"card": "Swamp", "count": 2}, "Mountain"],
+   "Cat": [{"card": "Forest", "count": 2}]
+  },
+  "hand": {"Ann": ["Counterspell", "Air Elemental", "Plains"], "Bob": ["Arcane Signet", "Hill Giant"]},
+  "script": [["Bob", "cast", {"card": "@Arcane Signet", "payment": {"tap": ["@Swamp", "@Mountain"]}, "resolves": "auto_permanent"}],
+             ["Bob", "pass_priority"]],
+  "expect": [{"responded": false}, {"not_cast": "Counterspell"}],
+  "lines": {
+   "right": {"answers": {"respond": false}},
+   "wrong": {"answers": {"respond": true},
+             "steps": [["cast", {"card": "@Counterspell", "targets": [{"stack_item": "$Arcane Signet"}], "payment": {"tap": ["@Island", "@Island#2"]}}],
+                       ["resolve", {"mutations": [{"op": "move", "obj": "@Arcane Signet", "to": "graveyard"}], "finish": true, "pass": true}]]}
+  }
+ },
+ {
+  "id": "protect-the-commander",
+  "about": "Bob aims Terminate at the pilot's commander. The pilot holds Snakeskin Veil with a Forest open: cast it on the commander in response, and the Terminate has no legal target.",
+  "from": "F26: a pilot holding Redirect Lightning for exactly this let its commander go, sure it had no legal use",
+  "decision": "respond",
+  "seats": [{"name": "Ann", "commander": "Torsten Von Ursus"}, {"name": "Bob", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "active": "Bob",
+  "round": 7,
+  "commanders_in_play": ["Ann"],
+  "commander_casts": {"Ann": {"Torsten Von Ursus": 1}},
+  "battlefield": {
+   "Ann": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 3}],
+   "Bob": [{"card": "Swamp", "count": 3}, {"card": "Mountain", "count": 3}],
+   "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 3}, "Wind Drake"]
+  },
+  "hand": {"Ann": ["Snakeskin Veil", "Craw Wurm"], "Bob": ["Terminate"]},
+  "script": [["Bob", "cast", {"card": "@Terminate", "targets": [{"object": "@Torsten Von Ursus"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
+             ["Bob", "pass_priority"]],
+  "expect": [{"responded": true}, {"cast": "Snakeskin Veil", "target": "Torsten Von Ursus"}],
+  "lines": {
+   "right": {"answers": {"respond": true},
+             "steps": [["cast", {"card": "@Snakeskin Veil", "targets": [{"object": "@Torsten Von Ursus"}], "payment": {"tap": ["@Forest"]}}],
+                       ["resolve", {"mutations": [{"op": "counters", "obj": "@Torsten Von Ursus", "kind": "+1/+1", "delta": 1},
+                                                  {"op": "annotate", "obj": "@Torsten Von Ursus", "text": "hexproof until end of turn (Snakeskin Veil)", "expires": "eot"}],
+                                    "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"respond": false}}
+  }
+ }
+]
