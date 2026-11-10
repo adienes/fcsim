@@ -4,13 +4,14 @@ The scheduler is simple on purpose. It wakes whichever seat the table is waiting
 for a seat that has priority on someone else's turn with nothing on the stack, audits at every
 checkpoint where something auditable happened, and turns the auditor's findings into waiting
 triggers and correction wakes. Narrower watches, triage and disputes come later (PLAN.md §6, §8).
+
+This module is the driver. What a player is told is in `briefing`, what is known about each card's
+hooks in `hooklib`, and the report a game leaves in `report`.
 """
 
 from __future__ import annotations
 
-import difflib
 import hashlib
-import itertools
 import json
 import random
 import re
@@ -20,80 +21,27 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..agents import BudgetExceeded, Runner, RunnerError, cost_summary
+from ..agents import BudgetExceeded, Runner, RunnerError
 from ..agents.runner import Reply, transient
-
-from ..audit import SERIOUS, Auditor, Judge, describe
-from ..audit.auditor import card_reference
+from ..audit import SERIOUS, Auditor, Judge
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer
 from ..rules import RulesReference
-from ..table import Table, mana, mechanics, scripts, triggers
+from ..table import Table
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
 from ..tools import SeatTools
+from . import briefing as brief
 from . import rubric
-from .gamedir import GameDirectory, table_facts
-from .goldfish import _deck_reference
+from .briefing import SYSTEM, _arithmetic, _before_attacking, _correction, _WHY  # noqa: F401 - some only for those who import them from here
+from .gamedir import GameDirectory
+from .gamedir import table_lookup as _lookup  # the name narrative.py and the tests know it by
+from .hooklib import (  # noqa: F401 - as above
+    TOKEN, HookLibrary, _absolute, _hook_key, _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, _own_trigger,
+    _printed, _relative, _script_trusted, _tidy, trigger_abilities,
+)
+from .report import render
 
-SYSTEM = """\
-You are {name}, one of {count} players in a game of Magic: The Gathering (Commander) at a virtual \
-table, played through tools. Play to win, as a strong and fair player would: develop your board, \
-judge who is the real threat, hold interaction for what matters, attack where it helps you most. \
-Talk to the table with `say` when it serves you: make deals, point at threats, bluff about what \
-you hold. Deals are not binding. If you name the players you are speaking to in `to`, they answer \
-at once and their answers come back in the result, so you can settle something before you act. Never misstate the public game state or the rules.
-
-How the table works. The table is a tabletop, not a rules engine: it knows zones, turns and \
-priority, and no card text. You carry out every rule and card effect yourself with your tools, \
-honestly and exactly, and a rules auditor checks each stretch of play. If it finds an error of \
-yours you will be asked to correct it; if you are sure it is the auditor that is wrong, `contest` \
-the finding instead and a judge decides. If another player breaks a rule in a way that matters, \
-raise it with `dispute`. Read a card with lookup_card before relying on what it \
-does, including opponents' cards, and look a rule up when you are unsure.
-- get_view shows everything you may see. `pen` says who the table is waiting for and for what. \
-Cards are named by handles, which change whenever a card changes zones: the result of the call \
-that moved a card gives its new handle.
-- When you cast a spell, priority is passed for you, and the spell resolves if nobody responds. \
-Unless you cast it as "auto_permanent", the table then waits for you to resolve it: use resolve, \
-as many times as the effect needs, then finish_resolution.
-- Pay costs by naming the permanents you tap in `payment`. Tap only what the cost needs.
-- Every tool call is a round trip of a few seconds, so one call does what you would do next anyway. \
-cast, activate and add_trigger pass priority for you once the spell or ability is on the stack: give \
-"pass": false only to hold priority and put something more on the stack above it. resolve takes \
-"finish": true when its mutations are all that is left, and "pass": true with it when you will let \
-the rest of the stack resolve. declare_attackers takes `pass`, or `until` "main2" when you have \
-nothing more to do in combat: the table then deals the damage it works out, and the attack is one \
-call. End your turn with one pass_priority carrying until "cleanup", your notes and your response policy.
-- The result of every call that changes the table gives the handles that are new: `moved` (each card \
-that changed zones, and where it now is), your `hand` and the `stack` when they changed, your \
-waiting triggers. Act on those; call get_view only for something they do not show.
-- On your own turn, do not pass one step at a time: use pass_priority with `until`, and when you \
-are finished use until "cleanup", which passes through the rest of your turn. The table passes \
-for you through your own upkeep and draw steps when nothing is waiting there.
-- Put your triggered abilities on the stack (add_trigger) and carry out state-based actions, except \
-two the table does itself: a player at 0 life, 10 poison or 21 commander damage is removed, and a \
-commander that goes to a graveyard or exile, or would go to a hand or library, goes to the command \
-zone, from where it can be cast again. If you want your own commander to stay where it went (to \
-reanimate it, or to recast it from exile for less), give "stay": true in the move that puts it there. When an \
-effect sets up something for later ("return it at the beginning of the next end step"), record it \
-with the `delay` mutation as you resolve it, and the table will bring it back to you at that step.
-
-You are woken only when the table needs you: on your own turn, when something is on the stack \
-that you may respond to, to block, for a trigger or a question, or to correct an error. If you \
-are woken to respond and have no response, just pass priority. Your private notes are your only \
-memory between wakes. Every wake begins with a briefing: the table as it stands, with the handles \
-you need; your hand and the cards in play, with their text; and your notes. Act on it directly, \
-and call lookup_card only for a card the briefing does not show. Update your notes with write_notes when your plans or your \
-read of the table change. When you pass priority and nobody responds, the same wake carries on: \
-the result says `carry_on` and shows the table again. A wake ends when the table stops waiting \
-for you: the result then says `wake`. When you end your turn tapped out, or hold nothing you would \
-respond with, call set_response_policy so the table stops asking you until your next turn. On \
-other players' turns you are asked whether you respond when something goes on the stack, when \
-attackers are declared and when blocks are; at other moments the table passes for you, except that \
-set_response_policy with hold_for_end_step gives you priority in the end step before your turn, \
-for an instant or a flash card you are holding for it. Then stop calling \
-tools and reply with one or two sentences on what you did and why; only you will see them."""
 
 _TRIAGE = {"type": "object", "additionalProperties": False, "required": ["respond", "ask_again", "why"],
            "properties": {"respond": {"type": "boolean"}, "ask_again": {"type": "boolean"},
@@ -106,7 +54,6 @@ _OPENING = {"type": "object", "additionalProperties": False, "required": ["keep"
 _REPLY = {"type": "object", "additionalProperties": False, "required": ["reply"],
           "properties": {"reply": {"type": "string", "description": "What you say back, in a sentence or two; empty to stay silent."}}}
 _REPLIES_PER_WAKE = 3
-TOKEN = "token:"  # how a token's entry in the hook library begins; no card's name does
 _TRIGGERS = {"type": "object", "additionalProperties": False, "required": ["triggers"], "properties": {"triggers": {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["pending", "action", "because"],
     "properties": {"pending": {"type": "string", "description": "The waiting trigger's handle, such as t12."},
@@ -119,20 +66,6 @@ _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", 
 _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",
              "declare_blockers": "declare_blockers", "combat_damage": "combat_damage", "discard": "finish_step",
              "held_step": "finish_step", "resolution": "finish_resolution", "correction": "finish_step"}
-_WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
-        "priority": "You have priority.", "resolution": "Your spell or ability is resolving: carry out its effect.",
-        "triggers": "One or more of your triggered abilities are waiting to go on the stack.",
-        "request": "Another player's effect asks you to choose.", "declare_attackers": "Declare your attackers.",
-        "declare_blockers": "You are being attacked: declare blockers.", "combat_damage": "Deal this step's combat damage.",
-        "discard": "It is your cleanup step and you have more than seven cards: discard down, then finish_step.",
-        "held_step": "The table has handed you a step it must not perform by itself."}
-
-
-def _lookup(database: CardDatabase):
-    def lookup(name: str) -> dict | None:
-        card = database.find(name)
-        return card and table_facts(card)
-    return lookup
 
 
 def _roles(runners: list, triage_runners: list | None, auditor_runner, judge_runner, notes: dict[str, str] | None = None) -> dict:
@@ -290,14 +223,7 @@ class _Pod:
         self.judge = Judge(self.judge_runner or self.auditor_runner, self.database, rules=self.rules, context=self.context)
         self.primers = primers or [""] * len(names)
         self.generic = generic
-        self.systems = [SYSTEM.format(name=name, count=self.count)
-                        + (f"\n\nHOW TO PLAY COMMANDER WELL (what the pilots at this table have learned, whatever the deck. It is advice, not "
-                           f"orders)\n{generic}" if generic else "")
-                        + (f"\n\nHOW THIS DECK LIKES TO BE PLAYED (guidance accepted from its earlier games. It is advice, not orders: check the "
-                           f"board and the cards as they are, and play to win)\n{primer}" if primer else "")
-                        + self.rule_zero(index)
-                        + "\n\nYOUR DECK (count, name, cost, type, text)\n" + _deck_reference(deck, self.database)
-                        for index, (name, deck, primer) in enumerate(zip(self.names, self.decks, self.primers, strict=True))]
+        self.systems = [brief.system_prompt(seat, self.names, self.decks, self.primers, generic, self.database) for seat in range(self.count)]
         self.current: dict = {}
         # Each seat's place in the log, so a wake can say what happened since its last one. After a
         # resume the players start from their notes and the board, not from the whole history again.
@@ -307,26 +233,18 @@ class _Pod:
         # What the auditor has written for each card so far, relative to its controller, so that another
         # copy of it, or the same card coming back, has its hooks from the moment it arrives and not from
         # the audit a turn later. In the second pod Wilhelt died, was recast, and missed his end-step trigger.
-        self.library = Path(self.hook_library) if self.hook_library else None
-        self.known_hooks: dict[str, list[dict]] = json.loads(self.library.read_text(encoding="utf-8")) if self.library and self.library.is_file() else {}
-        self.hooked: set[int] = set()
-        from_ledger: dict[str, list[dict]] = {}
-        for entry in self.table.game.ledger:  # a resumed game already has a ledger to learn from, where the library knows nothing better
-            source = self.table.game.objects.get(entry.get("source"))
-            if source is not None:
-                self.hooked.add(source.id)
-                from_ledger.setdefault(_library_key(source), []).append(_relative(entry, source.controller))
-        self.known_hooks = {name: _tidy([_own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known_hooks}.items()}
+        self.hooks = HookLibrary(self.hook_library, self.database)
+        self.hooked: set[int] = self.hooks.learn_ledger(self.table.game)  # a resumed game already has a ledger to learn from
         if self.earlier is not None and self.table.game.mechanics < MECHANICS:
             self.table.upgrade()  # from here on the game is played under the table's current rules; the journal says so
         if self.earlier is not None:
             # A resumed game may have been hooked from an older description of a card than the library now holds.
             for obj in [self.table.game.objects[i] for i in self.table.game.battlefield]:
                 mine = [_relative(e, obj.controller) for e in self.table.game.ledger if e.get("source") == obj.id]
-                known = self.known_hooks.get(_library_key(obj))
+                known = self.hooks.of(obj)
                 if known and mine and sorted(map(str, mine)) != sorted(map(str, known)):
                     try:
-                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(known, obj, self.database))
+                        self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), self.hooks.ready(obj))
                     except ValueError:
                         pass
         self.cleared = -1  # how long the journal was when the turn so far was last audited because a player stood to lose
@@ -342,6 +260,11 @@ class _Pod:
                         "triage": list((self.earlier or {}).get("triage", [])), "refreshes": list((self.earlier or {}).get("refreshes", [])),
                         "wakes": list((self.earlier or {}).get("wakes", [])), "audits": list((self.earlier or {}).get("audits", [])),
                         "earlier_usage": [*(self.earlier or {}).get("earlier_usage", []), *([self.earlier["usage"]] if (self.earlier or {}).get("usage") else [])]}
+
+    @property
+    def known_hooks(self) -> dict[str, list[dict]]:
+        """What the hook library holds, by card name or token definition."""
+        return self.hooks.known
 
     def holds_pen(self, seat: int) -> bool:
         return not self.table.awaiting_audit and seat in self.table.game.control.seats
@@ -386,109 +309,22 @@ class _Pod:
         return tools.definitions, call
 
     def when(self) -> str:
-        game = self.table.game
-        return (f"Round {game.seats[game.turn.active].turns_taken}, {self.names[game.turn.active]}'s turn "
-                f"(table turn {game.turn.number}), {game.turn.step} step.")
+        return brief.when(self.table, self.names)
 
     def hand_facts(self, seat: int) -> str:
-        """What an opening hand holds, counted, and what players of the format keep. Two of four games of one deck began
-        with seven cards, two lands and nothing cheap, kept though the first mulligan was free; one of them never saw a
-        fourth land. The decision stays the pilot's, and its deck's primer may know better."""
-        cards = [self.database.find(self.table.game.objects[i].name) for i in self.table.game.seats[seat].hand]
-        known = [card for card in cards if card is not None]
-        lands = [card for card in known if "Land" in card.table_facts()["types"]]
-        spells = [card for card in known if card not in lands]
-        rocks = [card.name for card in spells if card.table_facts().get("produces") and card.table_facts()["mana_value"] <= 3]
-        cheap = [card.name for card in spells if card.table_facts()["mana_value"] <= 2]
-        # Colours, which no pilot can count at the table: one kept four lands without white for a commander that costs {R}{W}{B},
-        # sure that "the deck has plenty of white sources to draw into". It had 14 in 104 cards, and saw none in six turns.
-        def makes(card) -> set[str]:
-            facts = card.table_facts()
-            return set(facts.get("produces") or []) & set("WUBRG") if "Land" in facts["types"] or (facts.get("produces") and facts["mana_value"] <= 3) else set()
-        deck = self.decks[seat]
-        wanted = [c for c in "WUBRG" if any(c in (commander.table_facts().get("mana_cost") or "") for commander in deck.commanders)]
-        here = set().union(*(makes(card) for card in known)) if known else set()
-        in_list = {c: sum(count for card, count in deck.cards if c in makes(card)) for c in wanted}
-        size = sum(count for _, count in deck.cards) + len(deck.commanders)
-        colours = (f" Your commander costs {' and '.join(c.table_facts().get('mana_cost') or '?' for c in deck.commanders)}. This hand's mana makes "
-                   f"{', '.join(c for c in 'WUBRG' if c in here) or 'no colour'}" + (f" and not {', '.join(c for c in wanted if c not in here)}" if set(wanted) - here else "")
-                   + f". In the whole list of {size}, sources of each: " + ", ".join(f"{c} {n}" for c, n in in_list.items()) + " (lands that fetch are not counted).") if wanted else ""
-        return (f"Counted for you: {len(lands)} land(s), {len(rocks)} cheap mana source(s) besides ({', '.join(rocks) or 'none'}), "
-                f"{len(cheap)} spell(s) costing two or less, out of {len(cards)} cards.{colours} As the format is usually played, a hand to keep has "
-                "three or four lands, or two with cheap mana beside them, makes the colours of its first plays, and has something to do in "
-                "the first three turns; the free mulligan is there to be used on a hand that does not.")
+        return brief.hand_facts(self.table, self.database, self.decks[seat], seat)
 
     def reference(self, seat: int, view: dict | None = None) -> list[str]:
-        """The cards whose text a seat's briefing gives under CARDS IN PLAY: the battlefield, the stack, the command zones, and
-        of the cards in graveyards and exile only those that can still do something from there. The rest are named under THE TABLE
-        and their text is a lookup_card away: by turn 32 of one game they were 177 cards and ten thousand tokens of every prompt."""
-        view = view or self.table.view(seat)
-        game, said = self.table.game, " ".join(str(e.get("text", "")) for e in self.table.game.ledger)
-        names = [o.get("name") for o in view["battlefield"]] + [i["source"] for i in view["stack"]] \
-            + [o.get("name") for s in view["seats"] for o in s["command"]]
-        for shown in (o for s in view["seats"] for zone in ("graveyard", "exile") for o in s[zone] if o.get("name")):
-            obj, card = game.objects.get(self.table.handles[seat].resolve("c", shown["handle"]) or -1), self.database.find(shown["name"])
-            if (obj is not None and obj.annotations) or re.search(rf"\b{re.escape(shown['name'])}\b", said) \
-                    or (card is not None and ({k.lower() for k in card.keywords} & _FROM_ELSEWHERE or _FROM_ITS_ZONE.search(card.text))):
-                names.append(shown["name"])
-        return list(dict.fromkeys(n for n in names if n))
+        return brief.reference(self.table, self.database, seat, view)
 
     def shown(self, seat: int) -> set[str]:
-        """Every card whose text a briefing of this seat gives now: those in play and its own hand."""
-        view = self.table.view(seat)
-        return set(self.reference(seat, view)) | {c["name"] for c in view["seats"][seat]["hand"].get("cards", [])}
+        return brief.shown(self.table, self.database, seat)
 
     def briefing(self, seat: int, *, known: set[str] | None = None) -> str:
-        """Everything a seat would otherwise spend two or three round trips fetching. With `known`, the cards whose text
-        this session has already been given, it is the short form for a wake that carries on: the table as it stands
-        now, and the text of what is new."""
-        view, again = self.table.view(seat), known is not None
-        mine = view["seats"][seat]["hand"].get("cards", [])
-        hand = []
-        for card in mine:
-            found = self.database.find(card["name"]) if not again or card["name"] not in known else None
-            face = found.front if found else None
-            stats = f" {face.power}/{face.toughness}" if face and face.power is not None else ""
-            hand.append(f"- [{card['handle']}] {card['name']}" + (f" {found.mana_cost} [{face.type_line}{stats}] "
-                                                                   f"{' '.join(found.text.split())}" if found else ""))
-        cards = card_reference([n for n in self.reference(seat, view) if not again or n not in known], self.database, rulings_per_card=0)
-        waiting = [f"- [{t['handle']}] {t['text']}" for t in view["waiting_triggers"] if t["seat"] == seat]
-        asked = [f"- [{q['handle']}] from {self.names[q['from']]}: {q['prompt']}" + (f" Options: {q['options']}" if q["options"] else "")
-                 for q in view["questions"] if q["waiting"] and q["waiting"][0] == seat]
-        # A wake is a fresh session: without this a player repeats what it did a moment ago, such as
-        # putting the same end-step trigger on the stack again each time it gets priority in that step.
-        done = [f"- [{e['step']}] " + " ".join(e["public"]) for e in self.table.events
-                if e["seat"] == seat and e["turn"] == self.table.game.turn.number and e["public"]
-                and e["tool"] not in ("pass_priority", "write_notes")][-25:]
-        affordable = self.table.affordable(seat)
-        return "\n".join([*([] if again else ["WHAT YOU HAVE ALREADY DONE THIS TURN (do not repeat it: each ability triggers once per event)",
-                                               *(done or ["(nothing yet)"]), ""]),
-                          "THE TABLE (the codes in brackets are your handles; NOW is a creature's current power and toughness as "
-                          "the auditor last worked it out: trust it unless the board has changed since)",
-                          describe(view, self.database), "", "STANDINGS (the table's count: printed values, counters and the auditor's numbers)",
-                          *_standings(self.table, seat), "", "YOUR HAND", *(hand or ["(empty)"]), *_land_for_turn(self.table, seat),
-                          "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, extra costs, "
-                          "Treasures or X), with a payment you can use as it stands:",
-                          *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
-                             + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}"
-                             for a in affordable] or ["- nothing"]),
-                          *_paid_together(self.table, seat, [a["name"] for a in affordable]),
-                          *_before_attacking(self.table, seat, self.database),
-                          *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK", *waiting] if waiting else []),
-                          *(["", "QUESTIONS FOR YOU", *asked] if asked else []),
-                          *(["", "THE JUDGE'S RULINGS IN THIS GAME (they bind everyone, the auditor included)",
-                             *(f"- {r['text']}" for r in view["rulings"])] if view["rulings"] and not again else []),
-                          *(["", "CARDS NEW SINCE YOUR BRIEFING", cards] if again and cards else []),
-                          *([] if again else ["", "CARDS IN PLAY (the battlefield, the stack, the command zones, and what can still be played from a "
-                                              "graveyard or from exile; the other cards there are named under THE TABLE, and lookup_card has their text)",
-                                              cards or "(none)", "", "YOUR NOTES", self.table.notes[seat] or "(none yet)"])])
+        return brief.briefing(self.table, self.database, self.names, seat, known=known)
 
     def news(self, seat: int) -> str:
-        events = self.table.act(seat, "get_log", {"since": self.seen[seat]})["events"]
-        lines = [f"[{e['step']}] " + " ".join(e["text"]) + (" (to you: " + " ".join(e["private"]) + ")" if e.get("private") else "")
-                 for e in events if (e["text"] and not e.get("passes") and (e["tool"] != "pass_priority" or len(e["text"]) > 1))
-                 or e.get("private")][-40:]  # passes are noise, unless the table did something by itself as one was made
-        return "Since your last wake:\n" + "\n".join(lines) if lines else "Nothing has happened since your last wake."
+        return brief.news(self.table, seat, self.seen[seat])
 
     def ask_all(self, prompts: dict[int, str], schema: dict, *, quick: bool = False, thorough: frozenset[int] | set[int] = frozenset()) -> list:
         """One question, no tools, to several seats at the same time: (seat, reply) for each. Every such
@@ -504,17 +340,7 @@ class _Pod:
             return list(pool.map(lambda seat: (seat, runner(seat).ask(self.systems[seat], prompts[seat], schema=schema)), prompts))
 
     def rule_zero(self, seat: int) -> str:
-        """What the other players said their decks do before the game, as players do: each deck's own summary of its plan
-        (the Gameplan section of its primer), or only its commander where it has none. A pilot who knows that Obeka takes
-        extra upkeeps can see Obeka's big turn coming."""
-        said = []
-        for other, (name, deck, primer) in enumerate(zip(self.names, self.decks, self.primers, strict=True)):
-            if other == seat:
-                continue
-            plan = re.search(r"^## Gameplan[^\n]*\n(.+?)(?=^## |\Z)", primer or "", re.S | re.M)
-            commanders = " and ".join(c.name for c in deck.commanders)
-            said.append(f"- {name} ({commanders}): " + (" ".join(plan[1].split()) if plan else "said nothing about its deck beyond its commander."))
-        return "\n\nWHAT THE OTHER PLAYERS SAID THEIR DECKS DO (before the game, as players do; their cards are theirs to know)\n" + "\n".join(said) if said else ""
+        return brief.rule_zero(self.names, self.decks, self.primers, seat)
 
     def big_turn(self, seat: int) -> bool:
         """Whether to ask a seat whose standing policy says not to: another player has cast three or more spells this turn,
@@ -766,16 +592,6 @@ class _Pod:
         self.directory.write(f"notes-seat-{seat}.md", self.table.notes[seat])
         self.current.update(tools=None, token=None, wake=None)
 
-    def remember(self, hooks: dict[str, list[dict]]) -> None:
-        """Write these cards' hooks into the library. Other games may be writing too: merge into what is on disk now, and swap the file in whole."""
-        if not self.library or not hooks:
-            return
-        on_disk = json.loads(self.library.read_text(encoding="utf-8")) if self.library.is_file() else {}
-        self.library.parent.mkdir(parents=True, exist_ok=True)
-        scratch = self.library.with_suffix(f".{secrets.token_hex(4)}.tmp")
-        scratch.write_text(json.dumps({**on_disk, **hooks}, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        scratch.replace(self.library)
-
     def owed(self) -> tuple | None:
         """After a resume: the snapshot the audit still owed would have begun from, or None if nothing is owed.
         A game can stop anywhere, and the second batch's second game stopped inside an audit, after the
@@ -869,26 +685,13 @@ class _Pod:
 
     def owes_no_hooks(self, obj) -> bool:
         """Whether the auditor has nothing to write down for this permanent as it stands."""
-        described = any(e.get("source") == obj.id and e.get("kind") != "delayed" for e in self.table.game.ledger)
-        if obj.token is not None:
-            return described or _hookless(str(obj.token.get("text") or ""), mechanics.KEYWORDS)
-        card = self.database.find(obj.name)
-        if card is None:
-            return False
-        if obj.name not in self.known_hooks:
-            return _needs_nothing_written(card, self.known_hooks) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
-        return _needs_nothing_written(card, self.known_hooks) or (described and _incomplete(card, self.known_hooks[obj.name]) is None)
+        return self.hooks.owes_nothing(obj, self.table.game.ledger)
 
     def incomplete(self) -> dict[str, str]:
         """The permanents whose hooks, as the library holds them, are fewer than the triggers in their card's text: by public
         handle, with what is missing, for the auditor to write them again."""
-        game, found = self.table.game, {}
-        for obj in (game.objects[i] for i in game.battlefield):
-            card = _printed(obj, self.database) if not obj.face_down else None
-            lacks = _incomplete(card, self.known_hooks[obj.name]) if card is not None and obj.name in self.known_hooks else None
-            if lacks:
-                found[self.table.handles[None].of("c", obj.id)] = lacks
-        return found
+        game = self.table.game
+        return {self.table.handles[None].of("c", obj.id): lacks for obj in (game.objects[i] for i in game.battlefield) if (lacks := self.hooks.lacks(obj))}
 
     def settle_audit(self, server: McpServer, *, wait: bool) -> bool:
         """Apply a deferred audit's verdict if it has come, or with `wait` once it comes. Only where the table can stop: at
@@ -966,7 +769,7 @@ class _Pod:
                     del fresh[name]
                     record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
             self.known_hooks.update(fresh)
-            self.remember(fresh)
+            self.hooks.remember(fresh)
         for finding in verdict.get("findings", []):
             # One finding against a scripted resolution and the script is never trusted again, in this game or a later one.
             told = self.table.events[finding["event"]]["public"] if isinstance(finding.get("event"), int) and 0 <= finding["event"] < len(self.table.events) else []
@@ -981,7 +784,7 @@ class _Pod:
                     self.echo(f"         the script for {blamed} is revoked: {finding['summary'][:120]}")
                     for obj in [o for o in self.table.game.objects.values() if o.zone == "battlefield" and _library_key(o) == blamed]:
                         self.table.rewrite_hooks(self.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[blamed], obj, self.database))
-                    self.remember({blamed: self.known_hooks[blamed]})
+                    self.hooks.remember({blamed: self.known_hooks[blamed]})
         self.table.apply_computed(verdict.get("computed") or [])
         self.stamped[0] = _characteristics_print(self.table)
         actors = [e["seat"] for e in unit if e["seat"] is not None]
@@ -1073,9 +876,10 @@ class _Pod:
         game = self.table.game
         for obj in [game.objects[i] for i in game.battlefield if i not in self.hooked]:
             self.hooked.add(obj.id)
-            if obj.face_down or _library_key(obj) not in self.known_hooks:
-                continue  # a token reads only what was written for a token made exactly as it was, never a card's entry or another token's
-            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in _absolute(self.known_hooks[_library_key(obj)], obj, self.database)]
+            ready = None if obj.face_down else self.hooks.ready(obj)
+            if ready is None:
+                continue
+            hooks = [{**hook, "handle": self.table.handles[None].of("c", obj.id)} for hook in ready]
             try:
                 self.table.apply_hooks(hooks)
             except ValueError:
@@ -1274,142 +1078,9 @@ class _Pod:
         return self.report
 
 
-
-
 def _play(*args, **kwargs) -> dict:
     """Schedule seats and audits until the game ends or `cycles` more rounds have been played."""
     return _Pod(*args, **kwargs).run()
-
-
-# Keywords that let a card be cast or used from a graveyard or from exile, and what a card's own text says when it can be.
-_FROM_ELSEWHERE = frozenset("flashback escape unearth disturb embalm eternalize jump-start retrace encore aftermath foretell plot suspend dredge "
-                            "scavenge harmonize warp".split())
-_FROM_ITS_ZONE = re.compile(r"\bthis card\b[^.]*\b(?:graveyard|exile)\b|\bcast (?:this card|this spell|it) from (?:your|a) graveyard", re.I)
-# A continuous effect that can change who attacks, who blocks or what combat damage does: with one in play the table's sums are not certain.
-_BENDS_COMBAT = re.compile(r"can't attack|can't block|can block|can't be blocked|unless|prevent|protection|redirect|instead|can't lose|life total", re.I)
-
-
-def _creatures(game, index: int) -> list:
-    return [game.objects[i] for i in game.battlefield
-            if game.objects[i].controller == index and "creature" in game.objects[i].type_line.lower() and not game.objects[i].phased_out]
-
-
-def _standings(table: Table, seat: int) -> list[str]:
-    """A line for each player still in: life, hand, creatures and their power, and commander damage taken, with what is
-    left of the 21 once a commander is past halfway."""
-    game, lookup, lines = table.game, table.card_lookup, []
-    for other in game.seats:
-        if other.status != "alive":
-            continue
-        known = [mechanics.stats(game, obj, lookup) for obj in _creatures(game, other.index)]
-        power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
-        unsure = sum(1 for k in known if k is None)
-        taken = [f"{n} commander damage from {source}" + (f" ({21 - n} more is lethal)" if n >= 11 else "") for source, n in other.commander_damage.items()]
-        lines.append(f"- {other.name}{' (you)' if other.index == seat else ''}: {other.life} life; {len(other.hand)} card(s) in hand; {len(known)} creature(s) "
-                     f"with {power} power" + (f", {flying} of it flying" if flying else "")
-                     + (f", and {unsure} whose power the table does not know" if unsure else "") + "".join(f"; {t}" for t in taken))
-    return lines
-
-
-def _land_for_turn(table: Table, seat: int) -> list[str]:
-    """On a seat's own turn: whether it has played a land, and the lands it holds. Pilots ended turns holding one."""
-    game, lookup = table.game, table.card_lookup or (lambda _: None)
-    if game.turn.active != seat:
-        return []
-    held = [f"{game.objects[i].name} [{table.handles[seat].of('c', i)}]" for i in game.seats[seat].hand
-            if "Land" in (lookup(game.objects[i].name) or {}).get("types", [])]
-    played = game.turn.land_plays
-    return [f"LAND FOR THE TURN: you have played {played} this turn" + (", and still hold " + ", ".join(held) if held else "") + "." if played else
-            "LAND FOR THE TURN: not played yet. You hold " + (", ".join(held) if held else "no land") + "."]
-
-
-def _mana_ready(table: Table, seat: int) -> list[dict]:
-    """The seat's untapped mana sources and floating mana, as the table's own `mana.affordable` counts them."""
-    game, lookup, ready = table.game, table.card_lookup, []
-    for obj in (game.objects[i] for i in game.battlefield):
-        told = (lookup(obj.name) if lookup and obj.token is None else None) or {}
-        sick = "Creature" in told.get("types", []) and obj.entered_turn == game.turn.number and "Haste" not in told.get("keywords", [])
-        made = mana.source(game, obj, lookup) if obj.controller == seat and not obj.tapped and obj.token is None and not sick else None
-        if made:
-            ready.append({**made, "id": obj.id})
-    return ready + [{"colors": {m[0]}, "amount": 1, "id": None} for m in game.seats[seat].pool]
-
-
-def _paid_together(table: Table, seat: int, names: list[str]) -> list[str]:
-    """What the seat's mana comes to, and which of the cards it could pay for it could pay for together: the largest sets,
-    so that a turn's mana is planned whole and not one spell at a time."""
-    game, lookup = table.game, table.card_lookup
-    if not lookup:
-        return []
-    ready, me = _mana_ready(table, seat), game.seats[seat]
-    total = sum(s["amount"] for s in ready)
-    by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["amount"] for s in ready if c in s["colors"]))]
-    lines = [f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + "."]
-    tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
-    costs = {name: (cost[0] + tax.get(name, 0), cost[1]) for name in names[:8] if (cost := mana.parse_cost((lookup(name) or {}).get("mana_cost") or ""))}
-    found: list[tuple[str, ...]] = []
-    for size in range(min(len(costs), 4), 1, -1):
-        for chosen in itertools.combinations(costs, size):
-            if len(found) < 4 and not any(set(chosen) <= set(f) for f in found) and mana.plan(
-                    (sum(costs[n][0] for n in chosen), [pip for n in chosen for pip in costs[n][1]]), ready) is not None:
-                found.append(chosen)
-    spent = {chosen: sum(costs[n][0] + len(costs[n][1]) for n in chosen) for chosen in found}
-    return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(found, key=spent.get, reverse=True)]
-
-
-def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
-    """The opponents this seat's attack kills whatever they block with, by the table's numbers. Said only where the sum is
-    certain: every creature that can attack is counted at its power, every untapped creature of the defender's is taken to
-    block and stop the largest attacker it could, and nothing is said at all while an effect in play could bend combat."""
-    game, lookup = table.game, table.card_lookup
-    if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold")):
-        return []
-    mine = [(obj, k) for obj in _creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
-            and mechanics.attack_problem(game, obj, lookup) is None and "infect" not in str((lookup(obj.name) if lookup else None) or obj.token or "").lower()]
-    lines = []
-    for other in game.seats:
-        if other.index == seat or other.status != "alive" or not mine:
-            continue
-        blockers = [(obj, mechanics.stats(game, obj, lookup)) for obj in game.objects.values()
-                    if obj.zone == "battlefield" and obj.controller == other.index and not obj.tapped and not obj.phased_out
-                    and ("creature" in obj.type_line.lower() or obj.annotations or obj.face_down)]
-        if any(database is not None and obj.token is None and (card := database.find(obj.name)) is not None
-               and re.search(r"can block (?:an additional|any number)", card.text) for obj, _ in blockers):
-            continue
-        anything = sum(1 for _, k in blockers if k is None or k["keywords"] & {"flying", "reach"})  # could block a flier too, for all the table knows
-        ground, air = sorted((k["power"] for _, k in mine if "flying" not in k["keywords"]), reverse=True), [k["power"] for _, k in mine if "flying" in k["keywords"]]
-        stopped = sum(ground[:len(blockers) - anything]) + sum(sorted(ground[len(blockers) - anything:] + air, reverse=True)[:anything])
-        through = sum(k["power"] for _, k in mine) - stopped
-        if through >= other.life:
-            lines.append(f"- LETHAL on {other.name}, by the table's numbers: all {len(mine)} of your creatures that can attack have "
-                         f"{sum(k['power'] for _, k in mine)} power, and {other.name}'s {len(blockers)} untapped creature(s) stop {stopped} of it at "
-                         f"most: {through} gets through against {other.life} life. Not counted: instants, flash blockers, what a card says of this combat.")
-            continue
-        for obj, k in mine:
-            taken = other.commander_damage.get(f"{obj.name} ({game.seats[obj.owner].name})", 0)
-            free = not blockers if "flying" not in k["keywords"] else not anything
-            if obj.is_commander and free and taken + k["power"] >= 21:
-                lines.append(f"- LETHAL on {other.name} by commander damage, by the table's numbers: {obj.name} has dealt {taken} and has "
-                             f"{k['power']} power, and nothing untapped of {other.name}'s can block it.")
-    return lines
-
-
-def _before_attacking(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
-    """On a seat's own turn, before it declares attackers: what it would have left to block, since STANDINGS says what the
-    others could swing back with, and whom its attack kills. The table can count this much from printed values, counters
-    and the auditor's numbers, and a pilot left to count it did not: one attacked with everything two turns running and
-    went from 40 life to out in two rounds."""
-    game, lookup = table.game, table.card_lookup
-    if game.turn.active != seat or game.turn.step not in ("main1", "begin_combat", "declare_attackers") or game.turn.attackers:
-        return []
-    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in _creatures(game, seat)]
-    stays = [obj.name for obj, k in mine if k and "vigilance" in k["keywords"]]
-    air = [obj.name for obj, k in mine if k and k["keywords"] & {"flying", "reach"}]
-    return ["", "BEFORE YOU ATTACK (the table's count; what cards do to combat is not counted). Each opponent untaps before it can attack you, "
-                "with what STANDINGS gives it.", *_lethal(table, seat, database),
-            f"- You: {game.seats[seat].life} life; {len(mine)} creature(s). Whatever attacks now without vigilance stays tapped through "
-            "every other player's turn and cannot block" + (f"; vigilance: {', '.join(stays)}" if stays else "")
-            + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + "."]
 
 
 def _must_lose(table: Table) -> list[tuple[int, str]]:
@@ -1428,18 +1099,6 @@ def _must_lose(table: Table) -> list[tuple[int, str]]:
     return lost
 
 
-def _arithmetic(table: Table, seat: int) -> str:
-    """What the table has worked out for the combat damage step it is waiting on, for the prompt of the player who deals it."""
-    proposal = table.proposed_damage(seat)
-    if proposal is None:
-        return ""
-    return (" THE TABLE'S ARITHMETIC for this " + ("first-strike " if proposal["first_strike_step"] else "") + "damage step, from "
-            + " and ".join(proposal["basis"]) + ": " + "; ".join(proposal["lines"]) + ". Call combat_damage with as_proposed true to deal "
-            "exactly this, unless a card changes how this combat's damage works"
-            + (f" or you want to divide the damage of {', '.join(proposal['needs_your_choice'])} among its blockers differently"
-               if proposal["needs_your_choice"] else "") + ".")
-
-
 def _plain_combat(table: Table) -> bool:
     """True when the table's arithmetic can simply be applied: it has the numbers, no attacker's damage
     needs dividing, nothing was cast, activated or resolved since attackers were declared, no creature
@@ -1456,191 +1115,6 @@ def _plain_combat(table: Table) -> bool:
         return False
     return not any(re.search(r"damage|prevent|protection|can't be blocked|assign", str(e.get("text", "")), re.I)
                    for e in game.ledger if e.get("kind") == "static")
-
-
-def _needs_nothing_written(card, known_hooks: dict) -> bool:
-    """A card the auditor has nothing to write down for: it only taps for mana or has keywords the
-    table is already told, or every hook an auditor wrote for it before is one the table handles."""
-    if any(h.get("script") and h.get("script_seen", 0) < 2 and not h.get("script_revoked") for h in known_hooks.get(card.name, [])):
-        return False  # its script is waiting for a second opinion, which only an audit can give
-    if card.name in known_hooks:
-        # Every trigger must be one the table can offer by itself, and there must be as many as the card's text has: Aang, the
-        # Last Airbender was "known" by its Lesson trigger alone, so its casts went unaudited and its enters trigger was never found.
-        return all(h.get("kind") in ("step_trigger", "hold") or (h.get("kind") == "event_trigger" and (h.get("on") or {}).get("event"))
-                   for h in known_hooks[card.name]) and _incomplete(card, known_hooks[card.name]) is None
-    keywords = {k.lower() for k in card.keywords}
-    for line in (re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()):
-        if not line or re.fullmatch(r"\{T\}: Add [^.]*\.", line):
-            continue
-        if not all(part.strip().lower() in keywords for part in re.split(r"[,;]", line)):
-            return False
-    return True
-
-
-# Keyword abilities that are triggered abilities of the permanent that has them: each is an ability a hook must stand for.
-TRIGGER_KEYWORDS = frozenset("""prowess exalted annihilator evolve extort mentor training melee myriad flanking bushido rampage afflict
-    afterlife renown ingest dethrone undying persist exploit fabricate decayed firebending echo vanishing fading modular enlist poisonous
-    ward soulshift mobilize backup""".split()) | {"battle cry", "cumulative upkeep", "living weapon"}
-_TRIGGER_LINE = re.compile(r"(?:[A-Z][\w' ,-]* — )?(?:When|Whenever|At the beginning of)\b")
-# Triggers that are no permanent's hook: from the stack, a hand or a graveyard; and triggered mana abilities, which use no stack.
-_NOT_A_HOOK = re.compile(r"\bthis card\b|\byou cast this spell\b|\byou cycle\b|\btaps? an? [\w ]+ for (?:mana|\{)", re.I)
-
-
-def trigger_abilities(card) -> int:
-    """How many triggered abilities a card's text gives the permanent, counted without reading what they do: its ability
-    lines that begin "When", "Whenever" or "At the beginning of" (after an ability word, reminder text removed), and its
-    keywords that are triggers. Of a card with several faces, the front."""
-    count = 0
-    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in card.front.oracle_text.splitlines()):
-        if _TRIGGER_LINE.match(line):
-            count += 0 if _NOT_A_HOOK.search(line.split(",")[0]) else 1
-        elif ":" not in line:  # a line of keywords; an activated ability that grants one is no trigger of this permanent
-            words = [re.match(r"\s*([a-z]+(?: [a-z]+)?)", part.lower()) for part in re.split(r"[,;]", line)]
-            count += sum(1 for m in words if m and (m[1] in TRIGGER_KEYWORDS or m[1].split()[0] in TRIGGER_KEYWORDS))
-    return count
-
-
-def _hookless(text: str, keywords, name: str = "") -> bool:
-    """Whether this text has nothing in it a hook could say. Every line is one of: keywords, none of them a trigger; an
-    activated ability, which its player uses by hand; or how the permanent itself enters ("This land enters tapped unless
-    ...", "As this land enters, you may pay 2 life"), which was over when it arrived. Anything else may be a trigger or
-    an effect on other things, and is the auditor's to read."""
-    known = {str(k).lower() for k in keywords} - TRIGGER_KEYWORDS
-    itself = "|".join(re.escape(n) for n in {name, name.split(",")[0]} if n)
-    enters = re.compile(rf"(?:As )?(?:this \w+{'|' + itself if itself else ''}) enters\b", re.I)
-    for line in (re.sub(r"\([^)]*\)", "", line).strip() for line in text.splitlines()):
-        if not line or enters.match(line) or (":" in line.split('"')[0] and not _TRIGGER_LINE.match(line)):
-            continue
-        if not all(any(part.strip().lower().startswith(k) for k in known) for part in re.split(r"[,;]", line)):
-            return False
-    return True
-
-
-def _incomplete(card, hooks: list[dict]) -> str | None:
-    """What a card's hooks lack, or None: fewer triggers written than its text has."""
-    printed, written = trigger_abilities(card), sum(1 for h in hooks if h.get("kind") in ("event_trigger", "step_trigger"))
-    return f"its text has {printed} triggered abilities and {written} are written" if written < printed else None
-
-
-def _names_a_player(hook: dict, names: list[str], own: str) -> str | None:
-    """The player a hook's text names, where it should speak as the card does: by a seat's number or by a seat's name that is
-    no word of the card itself. Such a hook reads wrongly on every other copy of the card ("Wilhelt draws a card")."""
-    text = str(hook.get("text", ""))
-    if found := re.search(r"\bseat \d+\b", text, re.I):
-        return found[0]
-    return next((name for name in names if re.search(rf"\b{re.escape(name)}\b", text) and not re.search(rf"\b{re.escape(name)}\b", own)), None)
-
-
-_CHOICES = re.compile(r"\b(may|targets?|chooses?|up to|unless|if|random|any number|instead|x|that many|for each|equal to|where|or|each time|twice)\b", re.I)
-
-
-def _script_trusted(card, hook: dict) -> bool:
-    """Whether the table may carry this hook's script out by itself. All of: the script uses only the
-    table's own operations; the auditor has written the same script for this card at two audits or more;
-    no finding has ever been made against it; and the card's printed ability, found from the hook's
-    text, has no choice, target, condition or variable amount in its effect."""
-    if card is None or not hook.get("script") or scripts.problem(hook["script"]) or hook.get("script_revoked") or hook.get("script_seen", 0) < 2:
-        return False
-    lines = [re.sub(r"\([^)]*\)", "", line).strip() for face in card.faces for line in face.oracle_text.splitlines()]
-    scored = [(difflib.SequenceMatcher(None, str(hook.get("text", "")).lower(), line.lower()).ratio(), line) for line in lines if line]
-    ratio, printed = max(scored, default=(0, ""))
-    effect = printed.split(", ", 1)[1] if ", " in printed else printed
-    if any(step.get(k) in scripts.AMOUNTS for step in hook["script"] if isinstance(step, dict) for k in ("count", "delta")):
-        effect = re.sub(r"\bthat (many|much)\b", "", effect, flags=re.I)  # a variable amount the table saw for itself is no unknown
-    return ratio >= 0.55 and not _CHOICES.search(effect)
-
-
-def _absolute(hooks: list[dict], obj, database: CardDatabase) -> list[dict]:
-    """Library hooks made ready for one permanent: its controller put back where the library says "its
-    controller", and each script marked trusted or not."""
-    ready = []
-    for hook in hooks:
-        made = {k: (obj.controller if v == "its controller" else v) for k, v in hook.items() if k not in ("script_seen", "script_revoked", "scripted")}
-        if hook.get("script"):
-            made["scripted"] = _script_trusted(_printed(obj, database), hook)
-        ready.append(made)
-    return ready
-
-
-def _library_key(obj) -> str:
-    """The name a permanent's hooks are kept under. A card's is its name. A token's is everything it was made with, so
-    that what an auditor wrote for one Zombie token with decayed is never read by a plain 2/2 Zombie, or by a card that
-    shares the name: three such entries in the library gave every later Soldier firebending."""
-    if obj.token is None:
-        return obj.name
-    made = {k: obj.token.get(k) for k in ("name", "types", "power", "toughness", "text", "copy") if obj.token.get(k) not in (None, "", False)}
-    return TOKEN + " ".join(json.dumps(made, sort_keys=True, ensure_ascii=False).lower().split())
-
-
-def _printed(obj, database: CardDatabase):
-    """The card a permanent is, for what is printed on it; None for a token, whatever card shares its name."""
-    return database.find(obj.name) if getattr(obj, "token", None) is None else None
-
-
-def _hook_key(hook: dict) -> tuple | None:
-    """What makes two hooks the same ability: their kind and what they fire on, not their wording."""
-    on = hook.get("on") or {}
-    if not on and hook.get("kind") == "event_trigger":
-        return None
-    return (hook.get("kind"), hook.get("step"), str(hook.get("whose", hook.get("seat"))),
-            *(str(triggers.pattern(on).get(k)) for k in ("event", "from", "to", "who", "self", "attached", "other", "kind", "sign")), len(on.get("any_of") or []))
-
-
-def _tidy(hooks: list[dict]) -> list[dict]:
-    """One hook for one ability. Descriptions of the same card written at different times differ in
-    wording and in detail; of those that would fire on the same thing, the first stands. A hook that is
-    text alone is dropped when a patterned one says much the same."""
-    kept: list[dict] = []
-    for hook in hooks:
-        key = _hook_key(hook)
-        if key is not None and hook.get("kind") == "static":
-            key = (*key, hook.get("text"))
-        if key is None or not any(key == k for k, _ in kept):
-            kept.append((key, hook))
-    patterned = [h for k, h in kept if k is not None and h.get("kind") == "event_trigger"]
-    return [h for k, h in kept if k is not None or not any(
-        difflib.SequenceMatcher(None, str(h.get("text", "")).lower(), str(p.get("text", "")).lower()).ratio() > 0.5 for p in patterned)]
-
-
-def _own_trigger(name: str, hook: dict) -> dict:
-    """A backstop for a hook whose text plainly says it triggers on its own permanent ("Whenever The
-    Wise Mothman enters or attacks", "When this land enters") but whose `on` does not: without
-    `self` the table would offer it whenever anything entered or attacked."""
-    if hook.get("kind") != "event_trigger":
-        return hook
-    if re.search(r"\bwhen(?:ever)? (?:equipped|enchanted|fortified) (?:creature|land|permanent|artifact)\b", str(hook.get("text", "")), re.I):
-        # The same for what it is attached to: written as "anyone's creature attacks", Pip-Boy 3000 asked
-        # its controller about every attack at the table while it lay unattached.
-        on = {k: v for k, v in (hook.get("on") or {}).items() if k != "who"}
-        return {**hook, "on": {**on, "attached": True}} if on.get("event") or on.get("any_of") else hook
-    short = re.escape(name.split(",")[0])
-    found = re.search(rf"\bwhen(?:ever)? (?:this \w+|{re.escape(name)}|{short}) (enters|attacks|dies|leaves)", str(hook.get("text", "")), re.I)
-    if not found:
-        return hook
-    on = dict(hook.get("on") or {})
-    on.setdefault("event", found[1].lower())
-    on.setdefault("who", "you")
-    return {**hook, "on": {**on, "self": True}}
-
-
-def _relative(entry: dict, controller: int) -> dict:
-    """A ledger entry as a hook that can be written again for another copy of the card: whoever
-    controlled the permanent is remembered as "its controller", not as a seat number."""
-    hook = {k: v for k, v in entry.items() if k != "source"}
-    return {k: ("its controller" if k in ("controller", "seat", "whose") and v == controller else v) for k, v in hook.items()}
-
-
-def _correction(detail: dict) -> str:
-    """What a seat is told when the pen is handed to it to put the table right."""
-    if detail.get("final"):
-        return ("You contested the auditor's finding and the judge has ruled that there is something to correct. The ruling is "
-                "final. Put the table right with `act` (say what you are correcting in `because`), then call finish_step.\n- "
-                + detail["finding"])
-    return ("The rules auditor found a problem with what you did. If it is right, put the table right with `act` (say what you "
-            "are correcting in `because`), then call finish_step. If you are sure it is wrong, do not change anything: call "
-            "`contest` with your reason, quoting the card or the rule, and an independent judge will rule. The auditor does "
-            "raise false alarms, and a wrong correction damages the game as much as a missed one.\n"
-            + "\n".join(f"- {problem}" for problem in detail["finding"].split(" | ")))
 
 
 def _characteristics_print(table: Table) -> tuple:
@@ -1726,39 +1200,3 @@ def _default_action(table: Table, seat: int) -> str | None:
     return None if "error" in result else f"the driver chose `{kind}` by default"
 
 
-def render(report: dict) -> str:
-    lines = [f"# Pod: {', '.join(report['seats'])}", "",
-             f"Seed {report['seed']}. {report.get('rounds', '?')} rounds ({report['turns_played']} table turns). "
-             + (f"Winner: {report['winner']}." if report["winner"] else "No winner yet."),
-             "", "| Seat | Status | Life | Hand | Permanents | Commander casts | Commander damage taken |", "| --- | --- | --- | --- | --- | --- | --- |"]
-    lines += [f"| {s['name']} | {s['status']} | {s['life']} | {s['hand']} | {s['permanents']} | "
-              f"{', '.join(f'{k}: {v}' for k, v in s['commander_casts'].items()) or '-'} | "
-              f"{', '.join(f'{k}: {v}' for k, v in s['commander_damage'].items()) or '-'} |" for s in report["standings"]]
-    lines += ["", "## What each player said they were doing", ""]
-    for entry in report["wakes"]:
-        summary = " ".join(entry["summary"].split())
-        if summary and entry["kind"] != "mulligan":
-            lines.append(f"- Turn {entry['turn']}, **{report['seats'][entry['seat']]}** ({entry['kind']}): {summary}"
-                         + (f" _({entry['forced']})_" if entry["forced"] else ""))
-    serious = [(a["turn"], f) for a in report["audits"] for f in a.get("findings", []) if f["kind"] in SERIOUS]
-    rulings = report.get("rulings", [])
-    lines += ["", "## Rules health", "",
-              f"The journal {report.get('journal', 'was not checked')}. {len(report['audits'])} audits; {len(serious)} finding(s); "
-              + (f"{len(rulings)} contested ({', '.join(f'{n} {d}' for d in ('uphold', 'overrule', 'amend') if (n := sum(1 for r in rulings if r['decision'] == d)))}); " if rulings else "") +
-              f"{sum(len(w['tool_errors']) for w in report['wakes'])} rejected tool call(s); "
-              f"{sum(1 for w in report['wakes'] if w['forced'])} wake(s) the driver had to finish."]
-    lines += [f"- Turn {turn}, {f['kind']}: {f['summary']}" for turn, f in serious]
-    if report.get("ending"):
-        lines += ["", f"**The ending {report['ending']}**" + (" Nothing can be corrected in a game that is over: read the result with that in mind."
-                                                           if report["ending"].startswith("contested") else "")]
-    lines += [f"- Turn {r['turn']}, the judge ({r['decision']}) on {report['seats'][r['seat']]}'s contest: {r['explanation']}" for r in rulings]
-    if report.get("rubric"):
-        lines += ["", rubric.render_markdown(report["rubric"]).rstrip()]
-    usage = report["usage"]
-    lines += ["", "## Usage", "", (f"{report['wall_seconds'] / 60:.0f} minutes on the clock ({report['wall_seconds'] / max(report['turns_played'], 1):.0f} s a "
-                                     "table turn); " if report.get("wall_seconds") else "") + f"{usage['calls']} model calls, {usage['seconds']:.0f} seconds of model time, "
-              f"{cost_summary(usage)}.",
-              "", "`log.md` has the play-by-play, table talk included."]
-    if report["stopped"]:
-        lines += ["", f"**Stopped early:** {report['stopped']}"]
-    return "\n".join(lines) + "\n"

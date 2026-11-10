@@ -35,6 +35,14 @@ def table_facts(card: Card) -> dict:
     return card.table_facts()
 
 
+def table_lookup(database: CardDatabase):
+    """The lookup a live table is given: what the card data says of each card today, as `table_facts` puts it."""
+    def lookup(name: str) -> dict | None:
+        card = database.find(name)
+        return card and table_facts(card)
+    return lookup
+
+
 class GameDirectory:
     """The event journal is appended at every commit, so an interrupted game loses nothing the
     table accepted. Snapshots and reports are written to a temporary file and moved into place."""

@@ -17,6 +17,7 @@ from ..mcp import McpServer
 from ..rules import RulesReference
 from ..table import Table
 from ..tools import SeatTools
+from .briefing import deck_reference
 from .gamedir import GameDirectory
 
 PILOT, GOLDFISH = 0, 1
@@ -51,14 +52,7 @@ write_notes with what you are planning. When the table says your wake has ended,
 tools and reply with two or three sentences: what you did this turn and why."""
 
 
-def _deck_reference(deck, database: CardDatabase) -> str:
-    lines = []
-    for card, count in [(c, 1) for c in deck.commanders] + list(deck.cards):
-        face = card.front
-        stats = f" {face.power}/{face.toughness}" if face.power is not None else ""
-        text = " ".join(card.text.split())
-        lines.append(f"{count} {card.name} {card.mana_cost} [{face.type_line}{stats}] {text}")
-    return "\n".join(lines)
+_deck_reference = deck_reference  # the name the workshop imports it by
 
 
 _MECHANICAL = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",

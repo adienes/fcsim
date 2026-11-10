@@ -11,7 +11,9 @@ from fcsim.agents import Budget, FakeRunner, Reply
 from fcsim.cards import CardDatabase, read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
-from fcsim.play.pod import _incomplete, _library_key, _lookup, _names_a_player, _needs_nothing_written, _Pod, trigger_abilities
+from fcsim.play.gamedir import table_lookup
+from fcsim.play.hooklib import _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, trigger_abilities
+from fcsim.play.pod import _Pod
 from fcsim.table import Table
 
 OK = {"verdict": "ok", "findings": [], "hooks": []}
@@ -40,7 +42,7 @@ def pod_by_hand(database, tmp_path: Path, library: Path | None = None, *, mains:
         lists.append(resolve(read_decklist(tmp_path / f"{name}.txt"), database))
     directory = GameDirectory(tmp_path / "games", "pod_by-hand", 4)
     table = Table([{"name": n, "commanders": [c.name for c in d.commanders], "library": [c.name for c in d.library()]} for n, d in zip(NAMES, lists, strict=True)],
-                  seed=4, gated="turn", on_event=directory.journal, card_lookup=_lookup(database))
+                  seed=4, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
     budget = Budget(max_calls=20)
     pod = _Pod(directory, table, NAMES, lists, [FakeRunner([], budget) for _ in NAMES], FakeRunner([OK] * 5, budget), database, 1, None, lambda *_: None,
                hook_library=library)
@@ -148,7 +150,6 @@ def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_pa
 
 def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_path):
     """In one game 5 of 28 turn-end audits ran in the background: most of the rest waited for a land that enters tapped, which no hook describes."""
-    from fcsim.play.pod import _hookless
     assert _hookless("({T}: Add {R} or {W}.)\nThis land enters tapped unless you control a Mountain or a Plains.", ())                 # Clifftop Retreat
     assert _hookless("({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.", ())            # Steam Vents
     assert _hookless("This land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)", ("Cycling",))                      # a Triome
