@@ -31,6 +31,8 @@ from ..table import Table
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
 from ..tools import SeatTools
+from ..tools import plan as plans
+from ..tools.player import STEP_TOOLS
 from . import briefing as brief
 from . import rubric
 from .briefing import SYSTEM, _arithmetic, _before_attacking, _correction, _WHY  # noqa: F401 - some only for those who import them from here
@@ -275,38 +277,79 @@ class _Pod:
             return None
 
         def call(request_id: str, name: str, arguments: dict) -> dict:
-            result = tools.call(request_id, name, arguments)
-            me = self.current["seat"]
-            if name == "say" and result.get("ok") and arguments.get("to") and self.current["replies"] < _REPLIES_PER_WAKE:
-                self.current["replies"] += 1
-                try:
-                    result = {**result, "replies": self.table_talk(me, str(arguments.get("text", "")), arguments["to"])}
-                except RunnerError:
-                    pass  # talk is a courtesy: a failed question must not cost the speaker its turn
-            if not self.holds_pen(me) and not self.current["ended"]:
-                # The pen has left this seat. A new session costs seconds of start-up and a fresh read of
-                # everything, so first do what needs no other player's full attention: if nobody responds
-                # and the pen comes straight back, this wake simply carries on.
-                try:
-                    back = self.settle(me) == "yours"
-                except RunnerError:
-                    back = False  # a failed respond-or-pass question; the main loop will meet it again and report it
-                if back:
-                    control = self.table.game.control
-                    why = control.detail.get("action", control.kind)
-                    result = {**result, "pen": {"kind": why, "seats": control.seats},
-                              "carry_on": f"Nobody else acted and the table is waiting for you again: {_WHY.get(why, why)}{_arithmetic(self.table, me)} "
-                                          "Here is the table as it now stands.", "news": self.news(me),
-                              "table": self.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
-                    self.current["shown"] |= self.shown(me)
-                    self.seen[me] = len(self.table.events)
-                else:
-                    self.table.close_wake(self.current["wake"])
-                    self.current["ended"] = True
-            if isinstance(result, dict) and "pen" in result and self.current["ended"]:
-                result["wake"] = "The table is no longer waiting for you. Stop calling tools and give your summary."
-            return result
+            if name != "plan":
+                return self.told(*self.one(request_id, name, arguments))
+            plans = self.current["plans"]  # a request repeated (a retry over the wire) is answered as it was, and acts once
+            if request_id not in plans:
+                plans[request_id] = self.plan(request_id, arguments)
+            return plans[request_id]
         return tools.definitions, call
+
+    def one(self, request_id: str, name: str, arguments: dict, *, within: str | None = None) -> tuple[dict, bool]:
+        """One call of the seat whose wake this is, and what needs no other player's full attention after it. Returns the
+        result, and whether the pen left this seat and came straight back (nobody responded). Every call a player makes
+        comes through here, a step of a plan included."""
+        tools, me = self.current["tools"], self.current["seat"]
+        first = _comes_first(self.table, me, name)
+        if first is not None:
+            # Asked for a step early: the call that brings its moment is made first, as an explicit call of its own.
+            led, back = self.one(f"{request_id}:first", *first, within=within or name)
+            if "error" in led or self.current["ended"] or self.table.game.control.detail.get("action") != name:
+                return {**led, "refused": f"`{name}` was not made: `{first[0]}` was made first to reach it, and the table did not come to it."}, back
+            result, back = self.one(request_id, name, arguments, within=within)
+            return {**result, **({"log": [*led.get("log", []), *result.get("log", [])]} if "log" in result else {})}, back
+        result = tools.call(request_id, name, arguments, within=within)
+        if name == "say" and result.get("ok") and arguments.get("to") and self.current["replies"] < _REPLIES_PER_WAKE:
+            self.current["replies"] += 1
+            try:
+                result = {**result, "replies": self.table_talk(me, str(arguments.get("text", "")), arguments["to"])}
+            except RunnerError:
+                pass  # talk is a courtesy: a failed question must not cost the speaker its turn
+        back = False
+        if not self.holds_pen(me) and not self.current["ended"]:
+            # The pen has left this seat. A new session costs seconds of start-up and a fresh read of
+            # everything, so first do what needs no other player's full attention: if nobody responds
+            # and the pen comes straight back, this wake simply carries on.
+            try:
+                back = self.settle(me) == "yours"
+            except RunnerError:
+                back = False  # a failed respond-or-pass question; the main loop will meet it again and report it
+            if not back:
+                self.table.close_wake(self.current["wake"])
+                self.current["ended"] = True
+        return result, back
+
+    def told(self, result: dict, back: bool, *, planned: bool = False) -> dict:
+        """A result as the player reads it: with the table as it now stands when the wake carries on (after a plan, or
+        when the pen left and came straight back), and with the word to stop when the table is no longer waiting."""
+        me = self.current["seat"]
+        if self.current["ended"]:
+            return {**result, "wake": "The table is no longer waiting for you. Stop calling tools and give your summary."} \
+                if "pen" in result or planned else result
+        if not (back or planned):
+            return result
+        control = self.table.game.control
+        why = control.detail.get("action", control.kind)
+        result = {**result, "pen": {"kind": why, "seats": control.seats},
+                  "carry_on": ("The table is waiting for you: " if planned else "Nobody else acted and the table is waiting for you again: ")
+                              + f"{_WHY.get(why, why)}{_arithmetic(self.table, me)} Here is the table as it now stands.", "news": self.news(me),
+                  "table": self.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
+        self.current["shown"] |= self.shown(me)
+        self.seen[me] = len(self.table.events)
+        return result
+
+    def plan(self, request_id: str, arguments: dict) -> dict:
+        """A list of calls made one after another for the seat whose wake this is (see `tools.plan`)."""
+        tools, me = self.current["tools"], self.current["seat"]
+        record, steps = tools.begin_plan(arguments), arguments.get("steps")
+        wrong = plans.problem(steps, STEP_TOOLS)
+        if wrong is not None:
+            record["error"] = "bad_plan"
+            return {"error": {"code": "bad_plan", "message": f"That is not a plan: {wrong}. Nothing was done."}}
+        result = plans.run(self.table, me, steps, lambda index, tool, args: self.one(f"{request_id}:{index}", tool, args, within="plan")[0],
+                           lambda: not self.current["ended"])
+        record["plan"] = result["plan"]
+        return self.told(result, False, planned=True)
 
     def when(self) -> str:
         return brief.when(self.table, self.names)
@@ -552,7 +595,7 @@ class _Pod:
     def wake(self, server: McpServer, seat: int, kind: str, extra: str = "") -> None:
         token, handle = secrets.token_hex(16), self.table.open_wake(seat, kind)
         self.current.update(tools=SeatTools(self.table, seat, handle, database=self.database, rules=self.rules), token=token, wake=handle,
-                       seat=seat, ended=False, replies=0, shown=self.shown(seat))
+                       seat=seat, ended=False, replies=0, shown=self.shown(seat), plans={})
         game = self.table.game
         self.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
@@ -569,7 +612,7 @@ class _Pod:
             except RunnerError as error:
                 if not transient(str(error)) or pause is None:
                     raise
-                if any(not c["error"] and c["tool"] not in ("get_view", "get_log", "get_notes", "lookup_card", "lookup_rule")
+                if any(not c["error"] and c["tool"] not in ("get_view", "get_log", "get_notes", "lookup_card", "lookup_rule", "plan")
                        for c in self.current["tools"].calls):
                     # It acted before the session failed. Asked again with the same prompt it would act from a board that has
                     # moved; so the wake ends as it stands, and the table, still waiting for this seat, wakes it with a fresh briefing.
@@ -585,7 +628,7 @@ class _Pod:
             forced = _default_action(self.table, seat)  # it stopped while the table still waited for it
         self.seen[seat] = len(self.table.events)
         entry = {"seat": seat, "turn": game.turn.number, "kind": kind, "summary": reply.text, "events": [started, len(self.table.events)],
-                 "tool_calls": len(self.current["tools"].calls), "tool_errors": [c for c in self.current["tools"].calls if c["error"]],
+                 "tool_calls": self.current["tools"].round_trips, "tool_errors": [c for c in self.current["tools"].calls if c["error"]],
                  "forced": forced, "seconds": round(reply.seconds, 1), "estimated_cost_usd": reply.estimated_cost_usd}
         self.report["wakes"].append(entry)
         self.directory.append(f"transcript-seat-{seat}.jsonl", {**entry, "calls": self.current["tools"].calls})
@@ -1081,6 +1124,17 @@ class _Pod:
 def _play(*args, **kwargs) -> dict:
     """Schedule seats and audits until the game ends or `cycles` more rounds have been played."""
     return _Pod(*args, **kwargs).run()
+
+
+def _comes_first(table: Table, seat: int, name: str) -> tuple[str, dict] | None:
+    """The call that must be made before this one, where a player asks for something a step early and means both. An
+    attack declared from a main phase is the one case the games show: seven of one game's eight calls refused for the pen
+    were `declare_attackers` made while the player still had priority in its main phase."""
+    game = table.game
+    if name == "declare_attackers" and game.control.kind == "priority" and game.control.seats == [seat] and game.turn.active == seat \
+            and not game.stack and game.turn.step in ("main1", "begin_combat"):
+        return "pass_priority", {"until": "declare_attackers"}
+    return None
 
 
 def _must_lose(table: Table) -> list[tuple[int, str]]:

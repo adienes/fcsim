@@ -196,6 +196,22 @@ PLAYER_TOOLS = [
           {"text": {"type": "string"}}, ("text",)),
     _tool("concede", "Leave the game."),
 ]
+# The calls a step of a plan can be: everything that acts at the table. Looking something up is done before planning.
+STEP_TOOLS = frozenset(t["name"] for t in PLAYER_TOOLS) - {"get_view", "get_log", "get_notes", "lookup_card", "lookup_rule", "mulligan", "keep",
+                                                           "contest", "dispute", "concede"}
+PLAN = _tool("plan", "Everything you have decided to do, as one call: an ordered list of steps, each one of your other tools with its "
+             "arguments, made for you one after another exactly as if you had called them. Use it for the whole of what you have decided: a "
+             "turn is usually one plan (land, spells with their resolutions, the attack, the pass that ends the turn with your notes). The "
+             "plan stops, and tells you where and why, at a step the table refuses; when the table stops waiting for you (another player "
+             "responds, the turn ends); and after a step that showed you something new (a card drawn, looked at, revealed, milled or "
+             "searched for; a shuffle, coin or die; another player acting), because the steps after it were written without knowing "
+             "it. Nothing after the stop is made: read the result, which gives what each step told and the table as it now stands, and go on "
+             "from there with a new plan. Name cards by the handles in your briefing; a handle that changes because an earlier step moved "
+             "the card (the land you play, then tap) is followed for you. A spell cast with \"resolves\": \"auto_permanent\" needs no step "
+             "to resolve it; any other spell is followed by its `resolve` step with \"finish\": true.",
+             {"steps": {"type": "array", "description": "In order. Each is {\"tool\": name, \"args\": {...}} with the arguments that tool takes.",
+                        "items": {"type": "object", "properties": {"tool": {"type": "string", "enum": sorted(STEP_TOOLS)}, "args": {"type": "object"}},
+                                  "required": ["tool"]}}}, ("steps",))
 
 
 class SeatTools:
@@ -207,10 +223,11 @@ class SeatTools:
         self.table, self.seat, self.wake, self.database, self.rules = table, seat, wake, database, rules
         self.calls: list[dict] = []
         self._answered: dict[str, dict] = {}
-        self.definitions = [t for t in PLAYER_TOOLS if (t["name"] != "lookup_card" or database)
-                            and (t["name"] != "lookup_rule" or rules)]
+        self.definitions = [PLAN, *(t for t in PLAYER_TOOLS if (t["name"] != "lookup_card" or database)
+                                    and (t["name"] != "lookup_rule" or rules))]
 
-    def call(self, request_id: str, name: str, arguments: dict) -> dict:
+    def call(self, request_id: str, name: str, arguments: dict, *, within: str | None = None) -> dict:
+        """One call. `within` names the plan a call is a step of, for the record of what the model itself asked for."""
         if name == "lookup_card":
             card = self.database.find(str(arguments.get("name", "")))
             if card is None:
@@ -227,8 +244,18 @@ class SeatTools:
                 result = {"error": {"code": "rules_error", "message": str(error)}}
         else:  # a request repeated (a retry over the wire) is answered as it was the first time, and acts once
             result = self._answered[request_id] = self._answered.get(request_id) or self._chained(request_id, name, dict(arguments))
-        self.calls.append({"tool": name, "arguments": arguments, "error": (result.get("error") or {}).get("code")})
+        self.calls.append({"tool": name, "arguments": arguments, "error": (result.get("error") or {}).get("code"), **({"within": within} if within else {})})
         return result
+
+    def begin_plan(self, arguments: dict) -> dict:
+        """The record of a plan, as the one call the model made; the steps it stands for follow it, each marked `within`."""
+        self.calls.append({"tool": "plan", "arguments": arguments, "error": None})
+        return self.calls[-1]
+
+    @property
+    def round_trips(self) -> int:
+        """The calls the model made itself: a plan is one, whatever it stood for."""
+        return sum(1 for call in self.calls if not call.get("within"))
 
     def _chained(self, request_id: str, name: str, arguments: dict) -> dict:
         """One tool call that stands for the two or three the pilots made one after another in nearly every wake, each a
@@ -247,6 +274,9 @@ class SeatTools:
                                                             {"policy": policy, **({"hold_for_end_step": hold} if hold is not None else {})})):
                 return done
             return self._enriched(call("", name, arguments), before)
+        if name == "resolve" and arguments.get("finish") and not arguments.get("mutations"):
+            # Nothing left to do but finish: said as a resolve with no mutations, which the table refuses as an empty batch.
+            name, arguments = "finish_resolution", {k: v for k, v in arguments.items() if k in ("card_to", "enters", "pass")}
         passes, finish, steps = arguments.pop("pass", None), arguments.pop("finish", False), []
         passes = passes if name in _PASSES else None
         until = arguments.pop("until", None) if name in _PASSES and _PASSES[name] == "asked" else None
