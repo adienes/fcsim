@@ -245,6 +245,10 @@ def test_a_repeated_call_acts_once_and_a_closed_wake_cannot_act():
     first = table.call(wake, "call-1", "play_land", {"card": island})
     assert first["ok"] and table.call(wake, "call-1", "play_land", {"card": island}) is first  # a retry
     assert len(table.events) == count + 1
+    said = table.call(wake, "call-1", "say", {"text": "an id used again for another call is another call"})
+    assert said["ok"] and said is not first and len(table.events) == count + 2
+    assert table.call(wake, "call-1", "say", {"text": "and so are other words"})["rev"] == said["rev"] + 1
+    count += 2
     table.close_wake(wake)
     assert table.call(wake, "call-2", "pass_priority")["error"]["code"] == "stale_wake"
     assert table.act(0, "cast", {"card": 12})["error"]["code"] == "unknown_handle"

@@ -107,17 +107,19 @@ class Table:
             self._wakes[token]["alive"] = False
 
     def call(self, token: str, call_id: str, tool: str, args: dict | None = None) -> dict:
-        """A call made inside a wake. A dead wake cannot act, and a repeated call id returns the
-        first result instead of acting twice."""
+        """A call made inside a wake. A dead wake cannot act, and a call repeated whole (the same id, tool and
+        arguments: a retry) returns the first result instead of acting twice. An id used again for a different
+        call is a different call: on the id alone, it was answered with the earlier call's result and never made."""
         wake = self._wakes.get(token)
         if wake is not None and not wake["alive"] and tool in _AFTER_WAKE:
             return self.act(wake["seat"], tool, args)  # a player's last act is often to save its notes
         if wake is None or not wake["alive"]:
             return TableError("stale_wake", "This wake has ended or the table was corrected under it. "
                                             "Stop; you will be woken again if you are needed.").to_dict()
-        if call_id not in wake["calls"]:
-            wake["calls"][call_id] = self.act(wake["seat"], tool, args)
-        return wake["calls"][call_id]
+        key = json.dumps([call_id, tool, args], sort_keys=True, default=str)
+        if key not in wake["calls"]:
+            wake["calls"][key] = self.act(wake["seat"], tool, args)
+        return wake["calls"][key]
 
     def expected(self) -> list[tuple[int, str]]:
         """The seats the table is waiting for, and the kind of wake each needs."""
