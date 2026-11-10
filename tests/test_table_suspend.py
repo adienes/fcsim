@@ -1,7 +1,7 @@
 """The suspend tick is the table's (F38, rules version 15): rule 702.62a depends on no card's text.
 
 In game 0023 a suspended Ancestral Vision's upkeep trigger was missed four upkeeps of four, and the pilot suite's
-`tick-the-table-does-not-list` was failed in both of its runs."""
+scenario for it was failed in both of its runs (it is now `the-tick-is-the-tables`: the tick is not to be made twice)."""
 
 from __future__ import annotations
 

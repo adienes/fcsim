@@ -67,8 +67,8 @@ def _line(scenario: dict, which: str) -> dict:
 
 def run_line(scenario: dict, which: str, database: CardDatabase, *, server=None) -> dict:
     """Play one of a scenario's written lines (see `lines_of`) in the pilot's seat, with no model, and score it.
-    `refused` is what the table would not take of it and `unplayed` the steps it never came to: a line as written
-    has neither."""
+    `refused` is what the table would not take of it, or what it names that was not there, and `unplayed` the steps it
+    never came to: a line as written has neither."""
     def scripted(position: Position) -> ScriptedPilot:
         return ScriptedPilot(_line(scenario, which), position.table, position.pilot)
     outcome, pilot = _play(scenario, database, scripted, server=server)
@@ -87,7 +87,7 @@ def check_written(scenarios: list[dict], database: CardDatabase) -> list[dict]:
             wrong = [f"position: {problem}" for problem in problems(scenario, database)]
             for which in lines_of(scenario) if not wrong else ():
                 line = run_line(scenario, which, database, server=server)
-                wrong += [f"the {which} line: the table refused `{r['tool']}`: {r['message']}" for r in line["refused"]]
+                wrong += [f"the {which} line: " + ("" if r["code"] == "not_there" else f"the table refused `{r['tool']}`: ") + r["message"] for r in line["refused"]]
                 wrong += [f"the {which} line: {len(line['unplayed'])} step(s) were never played"] if line["unplayed"] else []
                 if line["passed"] != (which != "wrong"):
                     wrong.append("the wrong line passes every check" if which == "wrong" else f"the {which} line fails: " + "; ".join(line["failed"]))

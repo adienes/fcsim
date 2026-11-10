@@ -13,8 +13,9 @@ Steps are tool calls, made in order through the same MCP server a model's calls 
 with tools; "@Card Name" is the pilot's handle for that card, "$Card Name" the stack item of that name, "!words" its
 waiting trigger whose text has those words and "?" the question waiting for it, each read from its own view as the call
 is made. A step may be a `plan`, whose own steps are then all read from the view as it stood
-before the first of them. A step the table refuses ends the line there, and a plan that stops short counts as refused. When the steps run out it stops, and the driver does for it
-what it does for a model that stopped with the table still waiting.
+before the first of them. A step the table refuses ends the line there, and so does one that names a card, a stack item,
+a trigger or a question that is not there (`NotThere`); a plan that stops short counts as refused. When the steps run
+out it stops, and the driver does for it what it does for a model that stopped with the table still waiting.
 """
 
 from __future__ import annotations
@@ -23,7 +24,11 @@ import json
 import urllib.request
 
 from ..agents import Budget, Reply
-from ..table import ScriptedRunner, Table
+from ..table import ScriptedRunner, ScriptError, Table
+
+
+class NotThere(ValueError):
+    """A written line names something its player cannot see as the step is made: the line is wrong, or the table has changed under it."""
 
 
 def _call(tools, method: str, params: dict, call_id: str = "1") -> dict:
@@ -73,13 +78,17 @@ class ScriptedPilot:
             return [self._fill(item) for item in value]
         if not isinstance(value, str) or value[:1] not in ("@", "$", "!", "?"):
             return value
+        name = self.table.game.seats[self.seat].name
         if value[:1] in ("@", "$"):
-            return ScriptedRunner(self.table).handle(self.seat, value)
+            try:
+                return ScriptedRunner(self.table).handle(self.seat, value)
+            except ScriptError:
+                raise NotThere(f"The written line names {value!r}, and {name} can see nothing of that name.") from None
         view = self.table.view(self.seat)
         waiting = [t["handle"] for t in view["waiting_triggers"] if t["seat"] == self.seat and value[1:] in t["text"]] if value[:1] == "!" else \
             [q["handle"] for q in view["questions"] if q["waiting"][:1] == [self.seat]]
         if not waiting:
-            raise ValueError(f"The written line names {value!r}, and nothing of that kind is waiting for {self.table.game.seats[self.seat].name}.")
+            raise NotThere(f"The written line names {value!r}, and nothing of that kind is waiting for {name}.")
         return waiting[0]
 
     def ask(self, system: str, prompt: str, *, schema: dict | None = None, tools=None) -> Reply:
@@ -88,8 +97,14 @@ class ScriptedPilot:
         made = 0
         while self.steps:
             tool, *rest = self.steps.pop(0)
+            try:
+                arguments = self._fill(rest[0] if rest else {})
+            except NotThere as missing:  # the line ends here, as at a refusal: whoever checks the scenario is told, and the next scenario is still played
+                self.refused.append({"tool": tool, "code": "not_there", "message": str(missing)})
+                self.steps.clear()
+                break
             made += 1
-            answer = _call(tools, "tools/call", {"name": tool, "arguments": self._fill(rest[0] if rest else {})}, f"{id(self)}-{len(self.steps)}")
+            answer = _call(tools, "tools/call", {"name": tool, "arguments": arguments}, f"{id(self)}-{len(self.steps)}")
             result = json.loads(answer["content"][0]["text"])
             if "error" in result:
                 self.refused.append({"tool": tool, **result["error"]})

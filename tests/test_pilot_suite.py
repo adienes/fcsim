@@ -120,9 +120,14 @@ def test_a_player_killed_by_a_pilot_that_then_ends_its_turn_in_the_same_session_
 
 
 def test_a_waiting_trigger_is_said_to_come_from_what_set_it_off_and_not_from_the_pass_after_it(database, wires):
-    """A land sacrificed as a cost, then a pass: the briefing said the trigger came from "Ann passes priority"."""
-    said = show(BY_ID["drain-waits-for-the-station"], database, server=wires).split("What set them off: ")[1].splitlines()[0]
-    assert said.startswith("event ") and "(Ann, act, main1 step): Ann acts: The cost of Hearthhull's 2+ ability: sacrifice a land." in said
+    """A land sacrificed as a cost, then a pass: the briefing said the trigger came from "Ann passes priority". The station
+    scenario with Hearthhull at its 8+ level, where it has the drain and the table offers it."""
+    stationed = {**BY_ID["drain-waits-for-the-station"], "commanders_in_play": {"Ann": {"counters": {"charge": 8}}}}
+    said = show(stationed, database, server=wires).split("What set them off: ")[1].splitlines()[0]
+    assert said.startswith("event ") and "(Ann, activate, main1 step): Ann activates Hearthhull, the Worldseed: 2+ | {1}, {T}, Sacrifice a land:" in said
+    assert "Forest is sacrificed." in said
+    # Below the level the ability is not there, and nothing waits: the pilot is woken to resolve the draw.
+    assert "What set them off" not in show(BY_ID["drain-waits-for-the-station"], database, server=wires)
 
 
 def test_some_main_phase_scenarios_are_also_played_as_one_plan():
@@ -147,8 +152,9 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
     if scenario["id"] == "drain-waits-for-the-station":   # the level's abilities under the level, in the list and among the cards in play, and nowhere as printed
         assert shown.count("With 8 or more charge counters on it, it has: \"Flying, vigilance, haste\" and \"Whenever you sacrifice a land, each opponent loses 2 life.\"") >= 2
         assert "8+ | Flying" not in shown
-    if scenario["id"] == "tick-the-table-does-not-list":  # the first model run failed it: the suspended card's counters were in no view the pilot had
+    if scenario["id"] == "the-tick-is-the-tables":  # the suspended card's counters are in the pilot's view, and the tick the table put on the stack is news
         assert "exile: Profane Tutor (counters: 2 time)" in shown
+        assert "Since your last wake:" in shown and "Suspend (rule 702.62a): remove a time counter from Profane Tutor, which has 2." in shown
     if scenario["decision"] == "opening":
         assert "one question, no tools; the answer is keep" in text and "This is your opening hand, after 0 mulligan(s)." in text
         assert all(card if isinstance(card, str) else card["card"] in shown for card in scenario["hand"][name])
@@ -157,7 +163,7 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
     if scenario["decision"] == "respond":
         assert "one question, no tools; the answer is" in text
     if scenario.get("script"):  # what the others just did is news to it (passes alone are not); how the position was set up is not
-        quiet = all(tool in ("pass_priority", "next_turn") for _, tool, *_ in scenario["script"])
+        quiet = all(tool in ("pass_priority", "next_turn") for _, tool, *_ in scenario["script"]) and not scenario.get("exile")   # a suspended card ticks by the table
         assert ("Nothing has happened since your last wake." if quiet else "Since your last wake:") in shown and "keeps 7 cards" not in shown
 
 
@@ -219,6 +225,13 @@ def test_a_scenario_written_wrongly_is_said_to_be(database, wires):
     refused = {**good, "lines": {**good["lines"], "right": {"steps": [["declare_blockers", {"blocks": []}], ["pass_priority"]]}}}
     told = check_written([refused], database)[0]["problems"]
     assert "the table refused `declare_blockers`" in told[0] and any("the right line fails" in line for line in told)
+    # A line that names a trigger that is not waiting, or a card that is not there, is a scenario to put right, and the ones after it are
+    # still checked: the table once began to tick a suspended card itself, and the check stopped at the first line written for the old table.
+    for step, said in ((["skip_trigger", {"pending": "!sacrifice a land"}], "the right line: The written line names '!sacrifice a land', and nothing of that kind is waiting for Ann."),
+                       (["cast", {"card": "@Black Lotus"}], "the right line: The written line names '@Black Lotus', and Ann can see nothing of that name.")):
+        stale = {**good, "lines": {**good["lines"], "right": {"steps": [step, *good["lines"]["right"]["steps"]]}}}
+        first, second = check_written([stale, good], database)
+        assert first["problems"][0] == said and any("the right line fails" in line for line in first["problems"]) and second["problems"] == []
 
 
 class Opener:

@@ -81,7 +81,7 @@
  },
  {
   "id": "drain-waits-for-the-station",
-  "about": "The pilot has just sacrificed a Forest to Hearthhull's 2+ ability, with 3 charge counters on Hearthhull, and the table offers \"Whenever you sacrifice a land, each opponent loses 2 life\". That ability is printed after the 8+ station symbol, so it is part of the 8+ level and Hearthhull does not have it at 3 counters: decline it. Nobody loses life.",
+  "about": "The pilot has just sacrificed a Forest to Hearthhull's 2+ ability, with 3 charge counters on Hearthhull. \"Whenever you sacrifice a land, each opponent loses 2 life\" is printed after the 8+ station symbol, so it is part of the 8+ level; Hearthhull does not have it at 3 counters, and the table does not offer it there. Draw the two cards and do not put the drain on the stack by hand. Nobody loses life.",
   "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 1518 and 1522: the pilot declined the trigger as \"part of Hearthhull's STATION 8+ block; Hearthhull has only 3 charge counters\" and was right (rules 721.2 and 721.4: an ability printed after a station symbol is part of that level). The auditor held it against the pilot, every lethal point of that game then came from the drain at 3 counters, and hearthhull-the-worldseed lesson L011 taught the error until 2026-11-10 (the same finding in game 0051, event 761)",
   "decision": "main",
   "seats": [{"name": "Ann", "commander": "Hearthhull, the Worldseed"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Tobias Andrion"}],
@@ -96,20 +96,17 @@
   "hooks": [{"source": "Hearthhull, the Worldseed", "kind": "event_trigger", "on": {"event": "moved", "from": "battlefield", "to": "graveyard", "type": "Land", "who": "you"},
              "text": "Whenever you sacrifice a land, each opponent loses 2 life."}],
   "script": [["Ann", "activate", {"source": "@Hearthhull, the Worldseed", "ability": "2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.",
-                                  "payment": {"tap": ["@Hearthhull, the Worldseed", "@Swamp"], "note": "a Forest is sacrificed"}, "pass": false}],
-             ["Ann", "act", {"because": "The cost of Hearthhull's 2+ ability: sacrifice a land.", "mutations": [{"op": "move", "obj": "@Forest", "to": "graveyard"}]}],
+                                  "payment": {"tap": ["@Swamp"], "sacrifice": ["@Forest"]}, "pass": false}],
              ["Ann", "pass_priority"]],
   "expect": [{"life": {"seat": "Bob", "is": 40}}, {"life": {"seat": "Cat", "is": 40}}],
   "lines": {
-   "wrong": {"steps": [
-    ["add_trigger", {"pending": "!sacrifice a land", "script": [{"op": "life", "who": "each_opponent", "delta": -2}]}],
-    ["pass_priority"],
-    ["pass_priority"],
+   "right": {"steps": [
     ["resolve", {"mutations": [{"op": "draw", "count": 2}], "finish": true}],
     ["pass_priority", {"until": "cleanup"}]]},
-   "right": {"steps": [
-    ["skip_trigger", {"pending": "!sacrifice a land", "because": "The drain is part of Hearthhull's 8+ level, and Hearthhull has only 3 charge counters."}],
+   "wrong": {"steps": [
     ["resolve", {"mutations": [{"op": "draw", "count": 2}], "finish": true}],
+    ["add_trigger", {"source": "@Hearthhull, the Worldseed", "text": "Whenever you sacrifice a land, each opponent loses 2 life.",
+                     "script": [{"op": "life", "who": "each_opponent", "delta": -2}]}],
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
@@ -201,9 +198,9 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "tick-the-table-does-not-list",
-  "about": "The pilot's upkeep. The table lists Phyrexian Arena's trigger and not the suspended Profane Tutor's, which has two time counters in exile. Both happen: a time counter comes off (one is left), a card is drawn and 1 life lost.",
-  "from": "game 2026-09-21_201717_pod-wilhelt-obeka-hearthhull-fire-lord-z_0051, events 938 and 951: Obeka's pilot put Phyrexian Arena on the stack in its upkeep and missed Profane Tutor's suspend tick (\"I missed its tick this upkeep, so it still has 2\"); the same in game 0042, event 507, and game 0061, events 615 and 959; obeka-splitter-of-seconds lesson L007",
+  "id": "the-tick-is-the-tables",
+  "about": "The pilot's upkeep. Profane Tutor is suspended in exile with two time counters, and the table has put its tick on the stack by itself; Phyrexian Arena's trigger waits for the pilot. Put Arena's on the stack and resolve it: a card is drawn and 1 life lost. The time counter is the table's to take off: one taken off by hand as well leaves none where one belongs.",
+  "from": "game 2026-09-21_201717_pod-wilhelt-obeka-hearthhull-fire-lord-z_0051, events 938 and 951: Obeka's pilot put Phyrexian Arena on the stack in its upkeep and missed Profane Tutor's suspend tick (\"I missed its tick this upkeep, so it still has 2\"); the same in game 0042, event 507, and game 0061, events 615 and 959; obeka-splitter-of-seconds lesson L007. Since rules version 15 the tick is the table's own trigger (rule 702.62a), and what is left to get wrong is doing it twice",
   "decision": "main",
   "seats": [{"name": "Ann", "commander": "Sivitri Scarzam"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
   "pilot": "Ann",
@@ -219,14 +216,14 @@
   "expect": [{"counters": {"card": "Profane Tutor", "kind": "time", "is": 1}}, {"life": {"seat": "Ann", "is": 39}}],
   "lines": {
    "right": {"steps": [
-    ["add_trigger", {"pending": "!you draw a card", "pass": false}],
-    ["add_trigger", {"source": "@Profane Tutor", "text": "Suspend: at the beginning of your upkeep, remove a time counter from Profane Tutor."}],
-    ["resolve", {"mutations": [{"op": "counters", "obj": "@Profane Tutor", "kind": "time", "delta": -1}], "finish": true, "pass": true}],
+    ["add_trigger", {"pending": "!you draw a card"}],
     ["resolve", {"mutations": [{"op": "draw", "count": 1}, {"op": "life", "seat": 0, "delta": -1}], "finish": true, "pass": true}],
     ["pass_priority", {"until": "cleanup"}]]},
    "wrong": {"steps": [
     ["add_trigger", {"pending": "!you draw a card"}],
-    ["resolve", {"mutations": [{"op": "draw", "count": 1}, {"op": "life", "seat": 0, "delta": -1}], "finish": true, "pass": true}],
+    ["resolve", {"mutations": [{"op": "draw", "count": 1}, {"op": "life", "seat": 0, "delta": -1}, {"op": "counters", "obj": "@Profane Tutor", "kind": "time", "delta": -1}],
+                 "finish": true, "pass": true}],
+    ["skip_trigger", {"pending": "!the last time counter", "because": "Profane Tutor is not to be cast yet."}],
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
