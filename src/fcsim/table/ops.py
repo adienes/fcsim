@@ -47,7 +47,7 @@ def _who(game: Game, seat: int) -> str:
     return game.seats[seat].name
 
 
-def _named(obj: Obj) -> str:
+def public_name(obj: Obj) -> str:
     return obj.name if obj.public else "a face-down card" if obj.face_down else "a card"
 
 
@@ -311,11 +311,11 @@ def _move(s: Step) -> None:
     game, op, actor = s.game, s.op, s.actor
     for obj in s.objects():
         if op.get("to") == "stack" and obj.zone != "stack" and rules.cast_not_moved(game) and not s.by_table:
-            raise TableError("cast_it", f"{_named(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
+            raise TableError("cast_it", f"{public_name(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                         "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                         "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
         # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
-        before, origin, knew = _named(obj), _where(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
+        before, origin, knew = public_name(obj), _where(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
         hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")
         if op.get("reveal"):
             obj.public = True
@@ -348,7 +348,7 @@ def _tap(s: Step) -> None:
         if obj.tapped != (kind == "tap"):
             s.game.facts.append(triggers.fact(s.game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
         obj.tapped = kind == "tap"
-    s.say(f"{s.me} {kind}s {', '.join(_named(o) for o in objs)}.")
+    s.say(f"{s.me} {kind}s {', '.join(public_name(o) for o in objs)}.")
 
 
 mutation("tap", selects=True)(_tap)
@@ -365,13 +365,13 @@ def _counters(s: Step) -> None:
         raise TableError("bad_counter", "Name the kind of counter, e.g. '+1/+1', 'loyalty', 'poison'.")
     value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
     on_object = isinstance(holder, Obj)
-    game.facts.append(triggers.fact(game, "counters", name=_named(holder) if on_object else holder.name, obj=holder if on_object else None,
+    game.facts.append(triggers.fact(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
                                     controller=holder.controller if on_object else holder.index, kind=name,
                                     delta=value - holder.counters.get(name, 0)))
     holder.counters[name] = value
     if value <= 0:
         del holder.counters[name]
-    s.say(f"{_named(holder) if on_object else holder.name} now has {max(value, 0)} {name} counter(s){s.because}.")
+    s.say(f"{public_name(holder) if on_object else holder.name} now has {max(value, 0)} {name} counter(s){s.because}.")
 
 
 @mutation("life", "seat!", "delta", "set", doc="`delta` for life gained or lost, `set` for a life total that becomes a number.")
@@ -403,7 +403,7 @@ def _attach(s: Step) -> None:
     obj = s.objects()[0]
     host = mutations.get(s.game, s.op["host"]) if s.op.get("host") is not None else None
     obj.attached_to = host.id if host else None
-    s.say(f"{s.me} attaches {_named(obj)} to {_named(host)}." if host else f"{s.me} unattaches {_named(obj)}.")
+    s.say(f"{s.me} attaches {public_name(obj)} to {public_name(host)}." if host else f"{s.me} unattaches {public_name(obj)}.")
 
 
 @mutation("mana", "add=text: \"RRG\"", "remove=text", "until=text: " + " | ".join(f'"{t}"' for t in mana.LIFETIMES), "keep=text", "colors=text", "seat",
@@ -462,14 +462,14 @@ def _delay(s: Step) -> None:
 def _annotate(s: Step) -> None:
     obj = s.objects()[0]
     obj.annotations.append({"text": str(s.op.get("text", "")), "expires": s.op.get("expires")})
-    s.say(f"{_named(obj)}: {s.op.get('text', '')}" + (f" (until {s.op['expires']})" if s.op.get("expires") else "") + ".")
+    s.say(f"{public_name(obj)}: {s.op.get('text', '')}" + (f" (until {s.op['expires']})" if s.op.get("expires") else "") + ".")
 
 
 @mutation("clear_annotations", selects=True)
 def _clear_annotations(s: Step) -> None:
     obj = s.objects()[0]
     obj.annotations = []
-    s.say(f"{s.me} clears the notes on {_named(obj)}.")
+    s.say(f"{s.me} clears the notes on {public_name(obj)}.")
 
 
 @mutation("set_controller", "controller!", selects=True)
@@ -477,7 +477,7 @@ def _set_controller(s: Step) -> None:
     obj = s.objects()[0]
     mutations.control(s.game, obj, s.seat("controller"))
     obj.entered_turn = s.game.turn.number  # it has not been under this control since the turn began
-    s.say(f"{_who(s.game, obj.controller)} now controls {_named(obj)}{s.because}.")
+    s.say(f"{_who(s.game, obj.controller)} now controls {public_name(obj)}{s.because}.")
 
 
 @mutation("face", "face_down=flag", "transformed=flag", selects=True)
@@ -497,7 +497,7 @@ def _face(s: Step) -> None:
 def _phase(s: Step) -> None:
     obj = s.objects()[0]
     obj.phased_out = bool(s.op.get("out", True))
-    s.say(f"{_named(obj)} phases {'out' if obj.phased_out else 'in'}.")
+    s.say(f"{public_name(obj)} phases {'out' if obj.phased_out else 'in'}.")
 
 
 @mutation("damage", "amount", selects=True, doc="damage marked on a permanent.")
@@ -506,7 +506,7 @@ def _damage(s: Step) -> None:
     obj.damage += _count(s.op, "amount")
     s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
                                       amount=_count(s.op, "amount"), combat=False))
-    s.say(f"{_named(obj)} has {obj.damage} damage marked on it{s.because}.")
+    s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
 
 
 @mutation("draw", "seat", "count")
@@ -669,7 +669,7 @@ def _counter(s: Step) -> None:
     to = str(op.get("to") or "graveyard")
     if to not in _COUNTERED_TO:
         raise TableError("bad_zone", f"A countered spell's card goes to one of: {', '.join(_COUNTERED_TO)} (its owner's graveyard if you say nothing).")
-    name, owner = _named(card), _who(game, card.owner)
+    name, owner = public_name(card), _who(game, card.owner)
     if card.token is not None:
         mutations.cease(game, card)
         s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: a token, it ceases to exist.")

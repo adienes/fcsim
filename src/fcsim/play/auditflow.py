@@ -8,7 +8,6 @@ contests before the judge. The hook library is kept here because audits are what
 
 from __future__ import annotations
 
-import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -16,7 +15,7 @@ from pathlib import Path
 from ..audit import SERIOUS, Auditor, Judge, fixes
 from ..table import Table
 from .hooklib import (
-    HookLibrary, _absolute, _hook_key, _library_key, _names_a_player, _needs_nothing_written, _own_trigger, _printed, _relative, _script_trusted,
+    HookLibrary, absolute, hook_key, library_key, names_a_player, needs_nothing_written, own_trigger, printed, relative, script_trusted,
 )
 from .questions import Questions
 from .sitting import Sitting
@@ -38,7 +37,7 @@ class AuditFlow:
         if sitting.earlier is not None:
             # A resumed game may have been hooked from an older description of a card than the library now holds.
             for obj in [table.game.objects[i] for i in table.game.battlefield]:
-                mine = [_relative(e, obj.controller) for e in table.game.ledger if e.get("source") == obj.id]
+                mine = [relative(e, obj.controller) for e in table.game.ledger if e.get("source") == obj.id]
                 known = self.hooks.of(obj)
                 if known and mine and sorted(map(str, mine)) != sorted(map(str, known)):
                     try:
@@ -88,8 +87,7 @@ class AuditFlow:
         since = max((e["n"] + 1 for e in events if e["tool"] == "release" and e["n"] not in gone),
                     default=next((e["n"] for e in events if e["turn"] >= 1), None))  # no audit yet: from the first turn's first event
         # A turn audited in the background was released before its verdict came. One whose verdict never came is owed too.
-        checks = [json.loads(line) for line in (self.sitting.directory.path / "audits.jsonl").read_text(encoding="utf-8").splitlines() if line] \
-            if (self.sitting.directory.path / "audits.jsonl").is_file() else []
+        checks = self.sitting.directory.lines("audits.jsonl")
         done = {c["events"][0] for c in checks if "kind" not in c and c.get("events")}
         unanswered = [c["events"][0] for c in checks if c.get("kind") == "deferred" and c["events"][0] not in done]
         if unanswered and since is not None:
@@ -132,7 +130,7 @@ class AuditFlow:
             if card is None or (tool == "cast" and (args.get("resolves") != "auto_permanent" or args.get("targets") or args.get("x") is not None
                                                     or (args.get("payment") or {}).get("note"))):
                 return False
-            return _needs_nothing_written(card, self.known_hooks)
+            return needs_nothing_written(card, self.known_hooks)
         if all(needs_no_audit(e) for e in unit):
             return
         actions = sum(1 for e in unit if e["seat"] is not None and e["tool"] not in ("pass_priority", "say", "write_notes", "set_response_policy"))
@@ -257,11 +255,11 @@ class AuditFlow:
                 source = self.sitting.table.game.objects.get(self.sitting.table.handles[None].resolve("c", hook.get("handle")) or -1)
                 if source is None or not hook.get("script"):
                     continue
-                name = _library_key(source)
-                known = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(hook)), {})
+                name = library_key(source)
+                known = next((h for h in self.known_hooks.get(name, []) if hook_key(h) == hook_key(hook)), {})
                 times = (known.get("script_seen", 0) if known.get("script") == hook["script"] else 0) + 1
-                counts[(name, _hook_key(hook))] = times
-                hook["scripted"] = _script_trusted(_printed(source, self.sitting.database), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
+                counts[(name, hook_key(hook))] = times
+                hook["scripted"] = script_trusted(printed(source, self.sitting.database), {**hook, "script_seen": times, "script_revoked": known.get("script_revoked")})
             try:
                 self.sitting.table.apply_hooks(verdict["hooks"])
             except ValueError as error:
@@ -272,19 +270,19 @@ class AuditFlow:
                 source = self.sitting.table.game.objects.get(entry.get("source"))
                 if source is not None and source.id in described:
                     self.hooked.add(source.id)
-                    name = _library_key(source)
-                    learned = _own_trigger(source.name, _relative(entry, source.controller))
+                    name = library_key(source)
+                    learned = own_trigger(source.name, relative(entry, source.controller))
                     learned.pop("scripted", None)
                     if learned.get("script"):
-                        before = next((h for h in self.known_hooks.get(name, []) if _hook_key(h) == _hook_key(learned)), {})
-                        learned |= {"script_seen": counts.get((name, _hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
+                        before = next((h for h in self.known_hooks.get(name, []) if hook_key(h) == hook_key(learned)), {})
+                        learned |= {"script_seen": counts.get((name, hook_key(learned)), 1), "script_revoked": bool(before.get("script_revoked"))}
                     if learned not in fresh.setdefault(name, []):
                         fresh[name].append(learned)
             for name in list(fresh):  # kept for other copies, in other games: a description that names a player of this one is not
-                source = next(o for o in self.sitting.table.game.objects.values() if o.id in described and _library_key(o) == name)
-                card = _printed(source, self.sitting.database)
+                source = next(o for o in self.sitting.table.game.objects.values() if o.id in described and library_key(o) == name)
+                card = printed(source, self.sitting.database)
                 own = f"{source.name}\n{card.text if card else (source.token or {}).get('text', '')}"
-                named = [who for hook in fresh[name] if (who := _names_a_player(hook, self.sitting.names, own))]
+                named = [who for hook in fresh[name] if (who := names_a_player(hook, self.sitting.names, own))]
                 if named:
                     del fresh[name]
                     record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
@@ -302,8 +300,8 @@ class AuditFlow:
                     for hook in self.known_hooks[blamed]:
                         hook["script_revoked"] = True
                     self.sitting.echo(f"         the script for {blamed} is revoked: {finding['summary'][:120]}")
-                    for obj in [o for o in self.sitting.table.game.objects.values() if o.zone == "battlefield" and _library_key(o) == blamed]:
-                        self.sitting.table.rewrite_hooks(self.sitting.table.handles[None].of("c", obj.id), _absolute(self.known_hooks[blamed], obj, self.sitting.database))
+                    for obj in [o for o in self.sitting.table.game.objects.values() if o.zone == "battlefield" and library_key(o) == blamed]:
+                        self.sitting.table.rewrite_hooks(self.sitting.table.handles[None].of("c", obj.id), absolute(self.known_hooks[blamed], obj, self.sitting.database))
                     self.hooks.remember({blamed: self.known_hooks[blamed]})
         self.sitting.table.apply_computed(verdict.get("computed") or [])
         self.stamped = board_print(self.sitting.table)

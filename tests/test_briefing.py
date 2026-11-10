@@ -136,10 +136,10 @@ def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is
         def proposed_damage(self, seat):
             return {"lines": ["Llanowar Elves deals 1 to Pir"], "first_strike_step": False, "basis": ["printed values and counters"], "changed": [],
                     "unsure": [], "needs_your_choice": [], **self.more}
-    assert "Call combat_damage with as_proposed true to deal exactly this" in brief._arithmetic(Sums(), me)
-    unsure = brief._arithmetic(Sums(unsure=['Fog Bank says "Prevent all combat damage that would be dealt to and dealt by this creature."']), me)
+    assert "Call combat_damage with as_proposed true to deal exactly this" in brief.arithmetic(Sums(), me)
+    unsure = brief.arithmetic(Sums(unsure=['Fog Bank says "Prevent all combat damage that would be dealt to and dealt by this creature."']), me)
     assert "The table is NOT sure of these sums: Fog Bank says" in unsure and "give the `assignments` yourself" in unsure and "to deal exactly this" not in unsure
-    assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in brief._arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)
+    assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in brief.arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)
 
 
 def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longer_has_as_the_workshop_reads_a_primer(database, tmp_path):  # noqa: F811

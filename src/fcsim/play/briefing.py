@@ -92,7 +92,7 @@ instant or a flash card for the end step before your turn. If you are woken to r
 response after all, pass priority."""
 
 
-_WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
+WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
         "priority": "You have priority.", "resolution": "Your spell or ability is resolving: carry out its effect.",
         "triggers": "One or more of your triggered abilities are waiting to go on the stack.",
         "request": "Another player's effect asks you to choose.", "declare_attackers": "Declare your attackers.",
@@ -233,7 +233,7 @@ def _before_attacking(table: Table, seat: int, database: CardDatabase | None = N
             + (f"; can block fliers: {', '.join(air)}" if air else "; nothing of yours can block a flier") + "."]
 
 
-def _arithmetic(table: Table, seat: int) -> str:
+def arithmetic(table: Table, seat: int) -> str:
     """What the table has worked out for the combat damage step it is waiting on, for the prompt of the player who deals it."""
     proposal = table.proposed_damage(seat)
     if proposal is None:
@@ -250,7 +250,7 @@ def _arithmetic(table: Table, seat: int) -> str:
                if proposal["needs_your_choice"] else "") + ".")
 
 
-def _correction(detail: dict) -> str:
+def correction(detail: dict) -> str:
     """What a seat is told when the pen is handed to it to put the table right."""
     if detail.get("final"):
         return ("You contested the auditor's finding and the judge has ruled that there is something to correct. The ruling is "

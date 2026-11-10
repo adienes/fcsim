@@ -25,7 +25,7 @@ from ..table import ledger, mechanics, scripts, triggers
 
 class HookLibrary:
     """The hooks known for each card and token: read from a JSON file if there is one, taught by a game's own ledger,
-    and written back as audits describe more. `known` maps a library key (see `_library_key`) to that card's hooks."""
+    and written back as audits describe more. `known` maps a library key (see `library_key`) to that card's hooks."""
 
     def __init__(self, path: str | Path | None, database: CardDatabase) -> None:
         self.path, self.database = (Path(path) if path else None), database
@@ -39,8 +39,8 @@ class HookLibrary:
             source = game.objects.get(entry.get("source"))
             if source is not None:
                 hooked.add(source.id)
-                from_ledger.setdefault(_library_key(source), []).append(_relative(entry, source.controller))
-        self.known = {name: _tidy([_own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known}.items()}
+                from_ledger.setdefault(library_key(source), []).append(relative(entry, source.controller))
+        self.known = {name: _tidy([own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known}.items()}
         return hooked
 
     def remember(self, hooks: dict[str, list[dict]]) -> None:
@@ -56,16 +56,16 @@ class HookLibrary:
     def of(self, obj) -> list[dict] | None:
         """The library's hooks for this permanent, as kept (relative to its controller), or None if it has none. A token
         reads only what was written for a token made exactly as it was, never a card's entry or another token's."""
-        return self.known.get(_library_key(obj))
+        return self.known.get(library_key(obj))
 
     def ready(self, obj) -> list[dict] | None:
-        """The library's hooks made ready for this permanent (see `_absolute`), or None if the library has none for it."""
+        """The library's hooks made ready for this permanent (see `absolute`), or None if the library has none for it."""
         kept = self.of(obj)
-        return None if kept is None else _absolute(kept, obj, self.database)
+        return None if kept is None else absolute(kept, obj, self.database)
 
     def lacks(self, obj) -> str | None:
         """What this permanent's entry lacks, if its card has more triggered abilities or replacement effects than the entry has."""
-        card = _printed(obj, self.database) if not obj.face_down else None
+        card = printed(obj, self.database) if not obj.face_down else None
         return _incomplete(card, self.known[obj.name]) if card is not None and obj.name in self.known else None
 
     def described(self, card) -> bool:
@@ -93,8 +93,8 @@ class HookLibrary:
         if card is None:
             return False
         if obj.name not in self.known:
-            return _needs_nothing_written(card, self.known) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
-        return _needs_nothing_written(card, self.known) or (described and _incomplete(card, self.known[obj.name]) is None)
+            return needs_nothing_written(card, self.known) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
+        return needs_nothing_written(card, self.known) or (described and _incomplete(card, self.known[obj.name]) is None)
 
 
 def _a_permanent(card) -> bool:
@@ -128,7 +128,7 @@ def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: in
                         hook |= {"script_seen": 1, "script_revoked": False}
                     else:
                         del hook["script"]
-                hooks.append(_own_trigger(card.name, hook))
+                hooks.append(own_trigger(card.name, hook))
             fresh[card.name] = _tidy(hooks)
             if _incomplete(card, fresh[card.name]) is not None:
                 incomplete.append(card.name)
@@ -142,7 +142,7 @@ def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: in
 TOKEN = "token:"  # how a token's entry in the hook library begins; no card's name does
 
 
-def _library_key(obj) -> str:
+def library_key(obj) -> str:
     """The name a permanent's hooks are kept under. A card's is its name. A token's is everything it was made with, so
     that what an auditor wrote for one Zombie token with decayed is never read by a plain 2/2 Zombie, or by a card that
     shares the name: three such entries in the library gave every later Soldier firebending."""
@@ -152,12 +152,12 @@ def _library_key(obj) -> str:
     return TOKEN + " ".join(json.dumps(made, sort_keys=True, ensure_ascii=False).lower().split())
 
 
-def _printed(obj, database: CardDatabase):
+def printed(obj, database: CardDatabase):
     """The card a permanent is, for what is printed on it; None for a token, whatever card shares its name."""
     return database.find(obj.name) if getattr(obj, "token", None) is None else None
 
 
-def _hook_key(hook: dict) -> tuple | None:
+def hook_key(hook: dict) -> tuple | None:
     """What makes two hooks the same ability: their kind and what they fire on, not their wording. A replacement is also
     what it does to the amount; one the table cannot apply, like a continuous effect, is only its words."""
     on, kind = hook.get("on") or {}, hook.get("kind")
@@ -176,7 +176,7 @@ def _tidy(hooks: list[dict]) -> list[dict]:
     text alone is dropped when a patterned one says much the same."""
     kept: list[dict] = []
     for hook in hooks:
-        key = _hook_key(hook)
+        key = hook_key(hook)
         if key is None or not any(key == k for k, _ in kept):
             kept.append((key, hook))
     patterned = [h for k, h in kept if k is not None and h.get("kind") == "event_trigger"]
@@ -184,7 +184,7 @@ def _tidy(hooks: list[dict]) -> list[dict]:
         difflib.SequenceMatcher(None, str(h.get("text", "")).lower(), str(p.get("text", "")).lower()).ratio() > 0.5 for p in patterned)]
 
 
-def _own_trigger(name: str, hook: dict) -> dict:
+def own_trigger(name: str, hook: dict) -> dict:
     """A backstop for a hook whose text plainly says it triggers on its own permanent ("Whenever The
     Wise Mothman enters or attacks", "When this land enters") but whose `on` does not: without
     `self` the table would offer it whenever anything entered or attacked."""
@@ -205,7 +205,7 @@ def _own_trigger(name: str, hook: dict) -> dict:
     return {**hook, "on": {**on, "self": True}}
 
 
-def _relative(entry: dict, controller: int) -> dict:
+def relative(entry: dict, controller: int) -> dict:
     """A ledger entry as a hook that can be written again for another copy of the card: whoever
     controlled the permanent is remembered as "its controller", not as a seat number."""
     hook = {k: v for k, v in entry.items() if k != "source"}
@@ -215,7 +215,7 @@ def _relative(entry: dict, controller: int) -> dict:
 _CHOICES = re.compile(r"\b(may|targets?|chooses?|up to|unless|if|random|any number|instead|x|that many|for each|equal to|where|or|each time|twice)\b", re.I)
 
 
-def _script_trusted(card, hook: dict) -> bool:
+def script_trusted(card, hook: dict) -> bool:
     """Whether the table may carry this hook's script out by itself. All of: the script uses only the
     table's own operations; the auditor has written the same script for this card at two audits or more;
     no finding has ever been made against it; and the card's printed ability, found from the hook's
@@ -231,14 +231,14 @@ def _script_trusted(card, hook: dict) -> bool:
     return ratio >= 0.55 and not _CHOICES.search(effect)
 
 
-def _absolute(hooks: list[dict], obj, database: CardDatabase) -> list[dict]:
+def absolute(hooks: list[dict], obj, database: CardDatabase) -> list[dict]:
     """Library hooks made ready for one permanent: its controller put back where the library says "its
     controller", and each script marked trusted or not."""
     ready = []
     for hook in hooks:
         made = {k: (obj.controller if v == "its controller" else v) for k, v in hook.items() if k not in ("script_seen", "script_revoked", "scripted")}
         if hook.get("script"):
-            made["scripted"] = _script_trusted(_printed(obj, database), hook)
+            made["scripted"] = script_trusted(printed(obj, database), hook)
         ready.append(made)
     return ready
 
@@ -315,7 +315,7 @@ def _incomplete(card, hooks: list[dict]) -> str | None:
     return "; ".join(lacks) or None
 
 
-def _names_a_player(hook: dict, names: list[str], own: str) -> str | None:
+def names_a_player(hook: dict, names: list[str], own: str) -> str | None:
     """The player a hook's text names, where it should speak as the card does: by a seat's number or by a seat's name that is
     no word of the card itself. Such a hook reads wrongly on every other copy of the card ("Wilhelt draws a card")."""
     text = str(hook.get("text", ""))
@@ -324,7 +324,7 @@ def _names_a_player(hook: dict, names: list[str], own: str) -> str | None:
     return next((name for name in names if re.search(rf"\b{re.escape(name)}\b", text) and not re.search(rf"\b{re.escape(name)}\b", own)), None)
 
 
-def _needs_nothing_written(card, known_hooks: dict) -> bool:
+def needs_nothing_written(card, known_hooks: dict) -> bool:
     """A card the auditor has nothing to write down for: it only taps for mana or has keywords the
     table is already told, or every hook an auditor wrote for it before is one the table handles."""
     if any(h.get("script") and h.get("script_seen", 0) < 2 and not h.get("script_revoked") for h in known_hooks.get(card.name, [])):

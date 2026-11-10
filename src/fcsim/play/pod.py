@@ -23,8 +23,7 @@ from ..table import Table
 from ..table.model import MECHANICS
 from . import rubric
 from .auditflow import AuditFlow
-from .gamedir import GameDirectory
-from .gamedir import table_lookup as _lookup  # the name narrative.py knows it by
+from .gamedir import GameDirectory, table_lookup
 from .questions import Questions
 from .report import render
 from .scheduler import Scheduler
@@ -93,14 +92,13 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         config, events = earlier.read("config.json"), earlier.events()
         # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
         # journal down another path; the live data answers only for a name the game never pinned.
-        table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(_lookup(database)))
+        table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
         earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {"at_event": len(events), "roles": roles.record()}]})
-        return _play(earlier, table,
-                     config["seats"], decks, roles, database, cycles, rules, echo,
-                     earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
-                     audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
-                     hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
-                     generic=generic, background_audits=background_audits)
+        return Pod(earlier, table, config["seats"], decks, roles, database, cycles, rules, echo,
+                   earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
+                   audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
+                   hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
+                   generic=generic, background_audits=background_audits).run()
     issues = [validate_deck(deck, database) for deck in decks]
     broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
               for path, found in zip(deck_paths, issues, strict=True) if any(i.severity == "error" for i in found)]
@@ -118,7 +116,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     table = Table([{"name": name, "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]}
                    for name, deck in zip(names, decks, strict=True)], seed=seed,
                   gated=True if audit_every == "checkpoint" else "turn", on_event=directory.journal,
-                  card_lookup=_lookup(database))
+                  card_lookup=table_lookup(database))
     for index, path in enumerate(deck_paths):
         directory.write(f"decks/seat-{index}.txt", read_decklist(path).to_mtgo())
         if primers[index]:
@@ -135,9 +133,9 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
                                     "projects": [project.hashes(database) if project else None for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
                                     "deck_issues": [[i.to_dict() for i in found] for found in issues]})
-    return _play(directory, table, names, decks, roles, database, cycles, rules, echo,
-                 audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
-                 hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits)
+    return Pod(directory, table, names, decks, roles, database, cycles, rules, echo,
+               audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
+               hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits).run()
 
 
 class Pod:
@@ -255,8 +253,3 @@ class Pod:
             directory.write("report.json", report)
             directory.write("report.md", render(report))
         return report
-
-
-def _play(*args, **kwargs) -> dict:
-    """Schedule seats and audits until the game ends or `cycles` more rounds have been played."""
-    return Pod(*args, **kwargs).run()

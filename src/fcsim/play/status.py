@@ -11,7 +11,6 @@ round trip, and a record has `tool_calls` alone.
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from pathlib import Path
 
@@ -53,10 +52,6 @@ def lands_in_hand(game, seat: int, lookup) -> list[str]:
     return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
 
 
-def _lines(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
-
-
 _LOOKS = frozenset({"get_view", "get_notes", "get_log", "lookup_card", "lookup_rule"})
 
 
@@ -75,11 +70,11 @@ def status(game_dir: str | Path) -> dict:
     config, events = directory.read("config.json"), directory.events()
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     state = directory.read("state.json") if (directory.path / "state.json").is_file() else None
-    rows = [row for index in range(len(names)) for row in _lines(directory.path / f"transcript-seat-{index}.jsonl")]
+    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
     wakes = [r for r in rows if "tool_calls" in r and "seconds" in r]  # the other rows are tool-less questions
     talk = [r for r in rows if r.get("kind") == "reply"]
     triage = [r for r in rows if r.get("kind") == "triage"]
-    checks = _lines(directory.path / "audits.jsonl")
+    checks = directory.lines("audits.jsonl")
     audits = [a for a in checks if "kind" not in a]
     rulings = [a for a in checks if a.get("kind") == "ruling"]      # a judge's decisions on contested findings
     refreshes = [a for a in checks if a.get("kind") == "characteristics"]  # power and toughness, before blocks

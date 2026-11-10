@@ -16,7 +16,6 @@ from ..audit import SERIOUS
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
-from .briefing import deck_reference
 from .gamedir import GameDirectory, table_lookup
 from .pod import Pod
 
@@ -30,8 +29,6 @@ Goldfish when you have attackers. Sequence carefully and do not waste mana."""
 CONTEXT = ("A solo test of Pilot's deck that stands in for a four-player Commander game, so multiplayer rules apply: the "
            "player who goes first draws on their first turn. Goldfish is a stand-in opponent that never acts; the driver "
            "passes and declares no blocks for it.")
-
-_deck_reference = deck_reference  # the name the workshop imports it by
 
 
 def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, database: CardDatabase, *, turns: int = 5,

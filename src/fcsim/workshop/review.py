@@ -18,7 +18,7 @@ from ..play.pilotlog import pilot_record, render_pilot
 from ..play.cardlog import render as render_cards
 from ..play.gamedir import GameDirectory
 from ..play.briefing import deck_reference
-from ..play.narrative import _accounts_in
+from ..play.narrative import accounts_in
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
 from ..table import Table
@@ -129,18 +129,16 @@ def _game_material(game_dir: Path, seat: int) -> str:
     """Everything a reviewer is given about one game: the computed facts, then the accounts written of it."""
     directory = GameDirectory.open(game_dir)
     header, *facts = _game_facts(game_dir, seat)
-    accounts = _accounts_in(directory.path / "narrative.md")
+    accounts = accounts_in(directory.path / "narrative.md")
     if accounts:
         story = "\n\n".join(f"Round {n}: {text}" for n, text in sorted(accounts.items()))
     else:  # no narrative yet: the table's own log, without the passing
         story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in Table.standing(directory.events())
                           if e["public"] and e["tool"] not in ("pass_priority", "setup"))
-    rows = [json.loads(line) for line in (directory.path / f"transcript-seat-{seat}.jsonl").read_text(encoding="utf-8").splitlines() if line] \
-        if (directory.path / f"transcript-seat-{seat}.jsonl").is_file() else []
+    rows = directory.lines(f"transcript-seat-{seat}.jsonl")
     said = [f"- turn {r.get('table_turn', r.get('turn'))} ({r['kind']}): {' '.join(r['summary'].split())}" for r in rows
             if r.get("summary") and r.get("kind") not in ("triage", "mulligan")]
-    checks = [json.loads(line) for line in (directory.path / "audits.jsonl").read_text(encoding="utf-8").splitlines() if line] \
-        if (directory.path / "audits.jsonl").is_file() else []
+    checks = directory.lines("audits.jsonl")
     found = [f"- turn {a['turn']}, {f['kind']}: {f['summary']}" for a in checks for f in a.get("findings", []) if f.get("seat") == seat]
     found += [f"- turn {a['turn']}, the judge ({a['decision']}): {a['explanation']}" for a in checks if a.get("kind") == "ruling" and a.get("seat") == seat]
     notes = directory.path / f"notes-seat-{seat}.md"

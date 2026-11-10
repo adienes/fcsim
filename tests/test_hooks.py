@@ -12,7 +12,7 @@ from fcsim.cards import CardDatabase, read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
 from fcsim.play.gamedir import table_lookup
-from fcsim.play.hooklib import HookLibrary, _hookless, _incomplete, _library_key, _names_a_player, _needs_nothing_written, _tidy, describe_cards, replacement_effects, trigger_abilities
+from fcsim.play.hooklib import HookLibrary, _hookless, _incomplete, library_key, names_a_player, needs_nothing_written, _tidy, describe_cards, replacement_effects, trigger_abilities
 from fcsim.play.pod import Pod
 from fcsim.table import Table
 
@@ -64,10 +64,10 @@ def test_a_token_reads_only_what_was_written_for_a_token_made_exactly_as_it_was(
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
     decayed, plain = [table.game.objects[i] for i in table.game.battlefield][-2:]
-    assert _library_key(decayed).startswith("token:") and _library_key(decayed) != _library_key(plain) and "decayed" in _library_key(decayed)
-    assert _library_key(type("C", (), {"token": None, "name": "Zombie"})()) == "Zombie"
+    assert library_key(decayed).startswith("token:") and library_key(decayed) != library_key(plain) and "decayed" in library_key(decayed)
+    assert library_key(type("C", (), {"token": None, "name": "Zombie"})()) == "Zombie"
     # A library poisoned as the real one was: the bare name gives nothing to either token. The decayed token's own entry gives it its trigger.
-    library.write_text(json.dumps({"Zombie": [ATTACKS], _library_key(decayed): [ATTACKS]}))
+    library.write_text(json.dumps({"Zombie": [ATTACKS], library_key(decayed): [ATTACKS]}))
     pod = pod_by_hand(database, tmp_path / "second", library)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     table.patch([{"op": "create_token", "token": DECAYED, "controller": me}, {"op": "create_token", "token": PLAIN, "controller": me}], "test")
@@ -86,7 +86,7 @@ def test_what_an_audit_writes_for_a_token_is_kept_under_the_tokens_definition_ne
     verdict = {**OK, "hooks": [{"kind": "event_trigger", "handle": handle, "source": "Zombie", "text": ATTACKS["text"], "on": ATTACKS["on"]}]}
     pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
     kept = json.loads(library.read_text())
-    assert list(kept) == [_library_key(token)] and "Zombie" not in kept and kept[_library_key(token)][0]["controller"] == "its controller"
+    assert list(kept) == [library_key(token)] and "Zombie" not in kept and kept[library_key(token)][0]["controller"] == "its controller"
 
 
 def test_a_cards_triggered_abilities_are_counted_from_its_text_and_fewer_hooks_are_incomplete(database):
@@ -103,7 +103,7 @@ def test_a_cards_triggered_abilities_are_counted_from_its_text_and_fewer_hooks_a
     enters = {"kind": "event_trigger", "text": "When Aang enters, airbend up to one other target nonland permanent.", "on": {"event": "enters", "self": True, "who": "you"}}
     assert _incomplete(aang, [lesson]) == "its text has 2 triggered abilities and 1 are written" and _incomplete(aang, [lesson, enters]) is None
     # Every hook a pattern, and still not "fully described": its cast goes on being audited until the enters trigger is written too.
-    assert not _needs_nothing_written(aang, {aang.name: [lesson]}) and _needs_nothing_written(aang, {aang.name: [lesson, enters]})
+    assert not needs_nothing_written(aang, {aang.name: [lesson]}) and needs_nothing_written(aang, {aang.name: [lesson, enters]})
 
 
 def test_the_auditor_is_told_which_permanents_have_fewer_hooks_than_triggers(database, tmp_path):
@@ -128,9 +128,9 @@ def test_the_auditor_is_told_which_permanents_have_fewer_hooks_than_triggers(dat
 
 
 def test_a_hook_that_names_a_player_is_not_kept_for_other_games(database, tmp_path):
-    assert _names_a_player({"text": "Whenever a creature dies, Wilhelt draws a card."}, ["Wilhelt", "Pir"], "Cryptbreaker\nWhenever ...") == "Wilhelt"
-    assert _names_a_player({"text": "Whenever Wilhelt attacks, create a Zombie."}, ["Wilhelt"], "Wilhelt, the Rotcleaver\n...") is None   # the card's own name
-    assert _names_a_player({"text": "At the beginning of seat 2's upkeep, draw."}, ["Wilhelt"], "") == "seat 2"
+    assert names_a_player({"text": "Whenever a creature dies, Wilhelt draws a card."}, ["Wilhelt", "Pir"], "Cryptbreaker\nWhenever ...") == "Wilhelt"
+    assert names_a_player({"text": "Whenever Wilhelt attacks, create a Zombie."}, ["Wilhelt"], "Wilhelt, the Rotcleaver\n...") is None   # the card's own name
+    assert names_a_player({"text": "At the beginning of seat 2's upkeep, draw."}, ["Wilhelt"], "") == "seat 2"
     library = tmp_path / "hooks.json"
     pod = pod_by_hand(database, tmp_path, library)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -205,7 +205,7 @@ def test_a_replacement_sentence_is_something_to_describe_and_is_kept_with_its_ad
     assert _incomplete(crystal, [static, as_words]) == 'its text has 1 replacement effect(s) ("If ... would ..., ... instead") and 0 are written as hooks of kind replacement'
     assert _incomplete(crystal, [static, PLUS_FOUR]) is None and _incomplete(crystal, [static, {"kind": "replacement", "text": PLUS_FOUR["text"]}]) is None
     # Written as data the table applies, the card needs nothing more of an audit; as words alone it is described, and still the auditor's to read.
-    assert _needs_nothing_written(crystal, {crystal.name: [PLUS_FOUR]}) and not _needs_nothing_written(crystal, {crystal.name: [{"kind": "replacement", "text": "..."}]})
+    assert needs_nothing_written(crystal, {crystal.name: [PLUS_FOUR]}) and not needs_nothing_written(crystal, {crystal.name: [{"kind": "replacement", "text": "..."}]})
     # One hook for one effect: the same pattern and adjustment written twice in other words is one; another adjustment, or words alone, is another.
     other_words = {**PLUS_FOUR, "text": "Opponents mill four more."}
     assert _tidy([PLUS_FOUR, other_words, {**PLUS_FOUR, "adjust": {"times": 2}}, {"kind": "replacement", "text": "a"}, {"kind": "replacement", "text": "b"}]) == [

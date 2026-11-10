@@ -112,7 +112,8 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
     text = show(scenario, database, generic="Spend your mana.", server=wires)
     name = scenario["pilot"]
     shown = text.split("=== SYSTEM PROMPT")[1]
-    assert f"You are {name} (seat {[s['name'] for s in scenario['seats']].index(name)}), one of {len(scenario['seats'])} players" in shown and "HOW TO PLAY COMMANDER WELL" in shown and "Spend your mana." in shown
+    seat = [s["name"] for s in scenario["seats"]].index(name)
+    assert f"You are {name} (seat {seat}), one of {len(scenario['seats'])} players" in shown and "HOW TO PLAY COMMANDER WELL" in shown and "Spend your mana." in shown
     assert "YOUR DECK (count, name, cost, type, text)" in shown and "YOUR HAND" in shown and "THE TABLE" in shown
     assert scenario["about"] not in shown and "lines" not in shown and '"expect"' not in shown   # nothing of the answer
     if scenario["decision"] == "opening":

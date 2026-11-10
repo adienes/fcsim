@@ -11,7 +11,7 @@ from test_plan import Scripted
 from test_tools import seat_tools
 
 from fcsim.agents import FakeRunner
-from fcsim.audit import Auditor, build, play
+from fcsim.audit import Auditor, build
 from fcsim.play.hooklib import HookLibrary, describe_cards
 from fcsim.tools import scripting
 
@@ -179,3 +179,13 @@ def test_a_wake_that_only_carries_something_out_goes_to_the_bookkeeping_runner_i
         pod.sessions.wake(me, "triggers")
         pod.sessions.wake(me, "priority")
     assert len(keeper.prompts) == 1 and "triggered abilities are waiting" in keeper.prompts[0] and len(pilot.prompts) == 1
+
+
+def test_the_script_vocabulary_a_player_is_given_is_stated_once_and_names_every_operation_the_table_runs():
+    from fcsim.play import questions
+    from fcsim.table import scripts
+    from fcsim.tools import PLAYER_TOOLS
+    assert all(f"{op} {{" in scripting.VOCABULARY for op in scripts._SHAPES)
+    assert all(f'"{word}"' in scripting.VOCABULARY for word in ("self", "you", "each_opponent", "each_player", "that_player", "that_many", "minus_that_many"))
+    assert scripting.VOCABULARY in next(t for t in PLAYER_TOOLS if t["name"] == "add_trigger")["description"]
+    assert "scripting.VOCABULARY" in __import__("inspect").getsource(questions.Questions.waiting_triggers)

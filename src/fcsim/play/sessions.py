@@ -18,7 +18,7 @@ from ..table import Table
 from ..tools import STEP_TOOLS, SeatTools
 from ..tools import plan as plans
 from . import briefing as brief
-from .briefing import _WHY, _arithmetic, _correction
+from .briefing import WHY, arithmetic, correction
 from .questions import Questions
 from .scheduler import Scheduler, default_action
 from .sitting import Sitting
@@ -54,10 +54,10 @@ class Sessions:
         def call(request_id: str, name: str, arguments: dict) -> dict:
             if name != "plan":
                 return self.told(*self.one(request_id, name, arguments))
-            plans = self.current["plans"]  # a request repeated (a retry over the wire) is answered as it was, and acts once
-            if request_id not in plans:
-                plans[request_id] = self.plan(request_id, arguments)
-            return plans[request_id]
+            answered = self.current["plans"]  # a request repeated (a retry over the wire) is answered as it was, and acts once
+            if request_id not in answered:
+                answered[request_id] = self.plan(request_id, arguments)
+            return answered[request_id]
         return tools.definitions, call
 
     def one(self, request_id: str, name: str, arguments: dict, *, within: str | None = None) -> tuple[dict, bool]:
@@ -107,7 +107,7 @@ class Sessions:
         why = control.detail.get("action", control.kind)
         result = {**result, "pen": {"kind": why, "seats": control.seats},
                   "carry_on": ("The table is waiting for you: " if planned else "Nobody else acted and the table is waiting for you again: ")
-                              + f"{_WHY.get(why, why)}{_arithmetic(self.sitting.table, me)} Here is the table as it now stands.", "news": self.sitting.news(me),
+                              + f"{WHY.get(why, why)}{arithmetic(self.sitting.table, me)} Here is the table as it now stands.", "news": self.sitting.news(me),
                   "table": self.sitting.briefing(me, known=self.current["shown"])}  # the cards it was briefed on are in its session already
         self.current["shown"] |= self.sitting.shown(me)
         self.sitting.seen[me] = len(self.sitting.table.events)
@@ -137,10 +137,10 @@ class Sessions:
         game = table.game
         self.scheduler.windows.get((game.turn.number, game.turn.step), set()).discard(seat)
         if kind == "correction" and not extra:
-            extra = _correction(game.control.detail)
+            extra = correction(game.control.detail)
         if kind == "priority" and not extra and self.scheduler.arrived.get(seat):
             extra = brief.arrival(self.scheduler.arrived.pop(seat))
-        prompt = f"{at.when()} {extra or _WHY.get(kind, 'The table is waiting for you.')}{_arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
+        prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
         at.echo(f"turn {game.turn.number} {game.turn.step}: {at.names[seat]} ({kind}) ...")
         started = len(table.events)
         failed = None
@@ -152,7 +152,7 @@ class Sessions:
             except RunnerError as error:
                 if not transient(str(error)) or pause is None:
                     raise
-                if any(not c["error"] and c["tool"] not in ("get_view", "get_log", "get_notes", "lookup_card", "lookup_rule", "plan")
+                if any(not c["error"] and c["tool"] not in ("get_view", "get_log", "lookup_card", "lookup_rule", "plan")
                        for c in self.current["tools"].calls):
                     # It acted before the session failed. Asked again with the same prompt it would act from a board that has
                     # moved; so the wake ends as it stands, and the table, still waiting for this seat, wakes it with a fresh briefing.

@@ -8,7 +8,7 @@ table then puts the trigger on the stack and resolves it with no model in the lo
 
 Only what is certain is scripted. The vocabulary below is all a script may use; anything outside
 it is refused here, and whether a card's ability may be scripted at all is decided elsewhere, from
-its printed text and the auditor's repeated agreement (see `fcsim.play.pod`). A script that finds
+its printed text and the auditor's repeated agreement (see `fcsim.play.hooklib`). A script that finds
 its subject gone does nothing, which is what the rules say of most such effects.
 """
 

@@ -88,7 +88,7 @@ def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_wa
         pod, me, at, lands = main_phase(database, tmp_path / how.replace(" ", "-"))
         victim = (me + 1) % 3
         steps = the_turn(at, lands, victim)
-        script = (lambda tool, _: tool("plan", steps=steps)) if how == "plan" else (lambda tool, _: [tool(s["tool"], **s["args"]) for s in steps])
+        script = (lambda tool, _, steps=steps: tool("plan", steps=steps)) if how == "plan" else (lambda tool, _, steps=steps: [tool(s["tool"], **s["args"]) for s in steps])
         runner = Scripted(script)
         wake = play(pod, me, runner)
         game = pod.sitting.table.game

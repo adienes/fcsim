@@ -31,16 +31,11 @@ def _passer(event: dict) -> str:
     return text.split(" passes priority")[0] + (f" (until {until[1]})" if until else "")
 
 
-def table_facts(card: Card) -> dict:
-    """What the card-blind table is handed about a card: numbers and words it carries but never interprets."""
-    return card.table_facts()
-
-
 def table_lookup(database: CardDatabase):
-    """The lookup a live table is given: what the card data says of each card today, as `table_facts` puts it."""
+    """The lookup a live table is given: what the card data says of each card today, as `Card.table_facts` puts it."""
     def lookup(name: str) -> dict | None:
         card = database.find(name)
-        return card and table_facts(card)
+        return card and card.table_facts()
     return lookup
 
 
@@ -64,8 +59,13 @@ class GameDirectory:
     def read(self, name: str):
         return json.loads((self.path / name).read_text(encoding="utf-8"))
 
+    def lines(self, name: str) -> list[dict]:
+        """The records of one of the game's .jsonl files, in order; none if the game has no such file yet."""
+        path = self.path / name
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
+
     def events(self) -> list[dict]:
-        return [json.loads(line) for line in (self.path / "events.jsonl").read_text(encoding="utf-8").splitlines() if line]
+        return self.lines("events.jsonl")
 
     def write(self, name: str, content: str | dict | list) -> None:
         text = content if isinstance(content, str) else json.dumps(content, indent=1, ensure_ascii=False)
@@ -96,27 +96,6 @@ class GameDirectory:
                 out.write(f"- `{event['n']}` turn {event['turn']} {event['step']}: " + " ".join(event["public"]) + "\n")
                 out.writelines(f"  - table warning: {lint}\n" for lint in event["lints"])
 
-    def rewrite_log(self) -> None:
-        """Write log.md again from the journal, for a game logged before passes were told in runs."""
-        events = self.events()
-        (self.path / "log.md").write_text("", encoding="utf-8")
-        self._passes = []
-        for event in events:
-            passes = self._passes
-            if _plain_pass(event) and (not passes or passes[-1]["turn"] == event["turn"]):
-                self._passes = [*passes, event]
-                continue
-            if not event["public"] and not event["lints"]:
-                continue
-            self.flush_log()
-            if _plain_pass(event):
-                self._passes = [event]
-            elif event["public"] or event["lints"]:
-                with (self.path / "log.md").open("a", encoding="utf-8") as out:
-                    out.write(f"- `{event['n']}` turn {event['turn']} {event['step']}: " + " ".join(event["public"]) + "\n")
-                    out.writelines(f"  - table warning: {lint}\n" for lint in event["lints"])
-        self.flush_log()
-
     def flush_log(self) -> None:
         """Write the run of passes held back so far. Call it when a game stops."""
         passes, self._passes = getattr(self, "_passes", []), []
@@ -146,7 +125,7 @@ class GameDirectory:
         if not (self.path / "cards.json").is_file():
             return fallback
         cards = {name: Card.from_dict({k: v for k, v in data.items() if k != "rulings"}) for name, data in self.read("cards.json").items()}
-        return lambda name: table_facts(cards[name]) if name in cards else fallback(name) if fallback else None
+        return lambda name: cards[name].table_facts() if name in cards else fallback(name) if fallback else None
 
     def replay(self, see=None) -> Table:
         """The game's table as its journal leaves it, rebuilt with the cards as the game pinned them. On the way

@@ -9,7 +9,6 @@ the round accounts it was written from, which are reused when the story is rewri
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from ..cards import CardDatabase
@@ -60,7 +59,7 @@ Do not invent anything that is not in the round accounts."""
 _APPENDIX = "## Appendix: the round accounts this was written from"
 
 
-def _accounts_in(path: Path) -> dict[int, str]:
+def accounts_in(path: Path) -> dict[int, str]:
     """The round accounts at the end of an existing narrative, by round number."""
     if not path.is_file() or _APPENDIX not in (text := path.read_text(encoding="utf-8")):
         return {}
@@ -70,10 +69,6 @@ def _accounts_in(path: Path) -> dict[int, str]:
         if number.strip().isdigit():
             accounts[int(number)] = body.strip()
     return accounts
-
-
-def _jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
 
 
 def _round_material(round_number: int, events: list[dict], wakes: list[dict], audits: list[dict], names: list[str]) -> str:
@@ -108,10 +103,10 @@ def summarize(game_dir: str | Path, runner, database: CardDatabase, *, style: st
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     table = Table.replay(config["table"], directory.events(), card_lookup=directory.card_lookup() or table_lookup(database))  # replaying numbers the rounds
     events = [e for e in Table.standing(table.events) if e.get("round")]  # a line a rewind took back is no part of the story
-    rows = [row for index in range(len(names)) for row in _jsonl(directory.path / f"transcript-seat-{index}.jsonl")]
+    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
     wakes = [{"seat": row.get("seat", 0), **row, "turn": row.get("table_turn", row.get("turn"))} for row in rows]
-    audits = _jsonl(directory.path / "audits.jsonl")
-    existing = _accounts_in(directory.path / "narrative.md")
+    audits = directory.lines("audits.jsonl")
+    existing = accounts_in(directory.path / "narrative.md")
     accounts = []
     for number in sorted({e["round"] for e in events}):
         in_round = [e for e in events if e["round"] == number]

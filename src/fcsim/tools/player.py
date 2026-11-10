@@ -36,10 +36,6 @@ _HOLD = {"type": "boolean", "description": "Give false only to hold priority and
 _THEN_PASS = {"type": "boolean", "description": "Pass priority straight after."}
 _THEN_UNTIL = {**_STEP, "description": "Pass priority straight after and keep passing until this step."}
 _POLICIES = ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]
-_SCRIPT = ("counters {on, kind, delta}; life {who, delta}; draw {who, count}; mill {who, count}; create_token {token, count}; move {what, to}; "
-           "tap {what}; untap {what}; delay {step, text, script}. `what` is \"self\"; `on` is \"self\", \"each_creature_you_control\", "
-           "\"each_other_creature_you_control\" or a player; a player is \"you\", \"each_opponent\", \"each_player\" or \"that_player\" (whom the "
-           "trigger was about); a count or delta may be \"that_many\"; `to` is battlefield, graveyard, exile, hand or command")
 PLAYER_TOOLS = [
     _tool("get_view", "Everything you may see, as data: the turn, `pen` (whom the table waits for), each player's life and zones, the "
           "battlefield, the stack, your hand, triggers and questions waiting for you, continuing effects, warnings. Your briefing and each "
@@ -82,7 +78,7 @@ PLAYER_TOOLS = [
           "you so that it resolves if nobody responds. For a trigger the table has waiting, give its handle in `pending`; one that says "
           "it triggered several times stands for that many, and each call puts one of them on the stack. For a trigger marked "
           "\"script: yes\", `script` gives its whole effect in the table's own operations and the table resolves it by itself: "
-          + _SCRIPT + ".",
+          + scripting.VOCABULARY + ".",
           {"source": _HANDLE, "text": {"type": "string"}, "targets": _AS_CAST["targets"], "pending": {"type": "string"},
            "script": {"type": "array", "items": {"type": "object"}}, "pass": _HOLD}),
     _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, one whose condition is false, or all that remain of one "

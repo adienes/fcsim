@@ -197,14 +197,8 @@ class Questions:
                     "on what it saw, and cannot read a condition), or it is a \"may\" you do not want; say why in `because`. "
                     "\"script\": only for a trigger marked \"script: yes\", when it applies, leaves nothing to choose, and these "
                     "operations say ALL it does; give them in "
-                    "`script` and the table puts it on the stack and resolves it for you: counters {on, kind, delta}; life {who, delta}; "
-                    "draw {who, count}; mill {who, count}; create_token {token: {name, types, power, toughness, text}, count}; move {what, "
-                    "to}; tap {what}; untap {what}; delay {step, text, script}. `what` is \"self\" (the permanent the ability is on); `on` is "
-                    "\"self\", \"each_creature_you_control\", \"each_other_creature_you_control\" or a player; a player (`who`) is \"you\", "
-                    "\"each_opponent\", \"each_player\" or, for a trigger about one thing, \"that_player\" (who lost the life, was dealt the "
-                    "damage, cast the spell); a `count` may be \"that_many\" and a `delta` \"that_many\" or \"minus_that_many\" for the amount "
-                    "it was about; `to` is battlefield, graveyard, exile, hand or command. A script that turns out to do nothing is handed back "
-                    "to you to resolve by hand. \"wake\": anything else "
+                    f"`script` and the table puts it on the stack and resolves it for you: {scripting.VOCABULARY}. "
+                    "A script that turns out to do nothing is handed back to you to resolve by hand. \"wake\": anything else "
                     "(a target, a choice, a card to look at, an effect these operations cannot say): you are woken to do it by hand. If "
                     "in doubt, \"wake\". For a trigger that says it triggered several times, `times` says how many go on the stack.")
         (_, reply), = self.ask_all({seat: f"{question}\n\n{self.sitting.news(seat)}\n\n{self.sitting.briefing(seat)}"}, _TRIGGERS, quick=True)

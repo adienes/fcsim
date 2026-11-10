@@ -9,7 +9,7 @@ which. It is simple on purpose, and knows no card.
 from __future__ import annotations
 
 from ..table import Table
-from ..table.ops import _named as ops_named
+from ..table.ops import public_name
 from .auditflow import AuditFlow
 from .questions import Questions
 from .sitting import Sitting
@@ -195,18 +195,18 @@ def _window(table: Table, seat: int) -> str | None:
         return None
 
     def named(target: dict) -> str:
-        return game.seats[target["seat"]].name if "seat" in target else ops_named(game.objects[target["obj"]]) if target.get("obj") in game.objects else "?"
+        return game.seats[target["seat"]].name if "seat" in target else public_name(game.objects[target["obj"]]) if target.get("obj") in game.objects else "?"
     attacks = [a for a in turn.attackers if a["attacker"] in game.objects]
     if turn.step == "declare_attackers" and attacks:
         at_me = any(a["target"].get("seat") == seat or (a["target"].get("obj") in game.objects and game.objects[a["target"]["obj"]].controller == seat)
                     for a in attacks)
         if me.response_policy == "pass_unless_targeted" and not at_me:
             return None
-        return "Attackers have been declared: " + "; ".join(f"{ops_named(game.objects[a['attacker']])} at {named(a['target'])}" for a in attacks) \
+        return "Attackers have been declared: " + "; ".join(f"{public_name(game.objects[a['attacker']])} at {named(a['target'])}" for a in attacks) \
             + ". Blockers have not been chosen yet."
     blocks = [b for b in turn.blockers if b["blocker"] in game.objects and b["attacker"] in game.objects]
     if turn.step == "declare_blockers" and blocks and me.response_policy == "ask":
-        return "Blockers have been declared: " + "; ".join(f"{ops_named(game.objects[b['blocker']])} blocks {ops_named(game.objects[b['attacker']])}"
+        return "Blockers have been declared: " + "; ".join(f"{public_name(game.objects[b['blocker']])} blocks {public_name(game.objects[b['attacker']])}"
                                                            for b in blocks) + ". Combat damage comes next."
     order = game.turn_order_from(turn.active)
     if turn.step == "end" and me.holds_for_end_step and len(order) > 1 and order[1] == seat:

@@ -217,7 +217,7 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
     directory = GameDirectory.open(first["directory"])
     events = directory.events()
     assert [e["n"] for e in events] == list(range(len(events)))                  # one unbroken journal
-    from fcsim.play.pod import _lookup
+    from fcsim.play.gamedir import table_lookup as _lookup
     replayed = Table.replay(directory.read("config.json")["table"], events, card_lookup=_lookup(database)).game.to_dict()
     assert json.loads(json.dumps(replayed)) == directory.read("state.json")    # the saved state is the journal's state
     with pytest.raises(ValueError, match="not a game directory"):
@@ -225,7 +225,6 @@ def test_a_pod_game_can_be_resumed_from_its_directory(database, tmp_path):
 
 
 def test_a_wake_starts_with_a_briefing_and_responses_are_triaged_in_parallel(database, tmp_path):
-    from fcsim.play import pod
 
     budget = Budget(max_calls=400)
     seats = [ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)]
@@ -259,7 +258,8 @@ def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_p
     from fcsim.play.status import render, status
     budget = Budget(max_calls=300)
     wrong = {"kind": "illegal", "seat": 0, "summary": "Talrand paid no life", "basis": "test", "fix": "set life to 39", "confidence": "high"}
-    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)], FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 80, budget)), database,
+    seats = [ScriptedSeat(budget, cast_commander=True, fidgets=True), ScriptedSeat(budget, fidgets=True), ScriptedSeat(budget)]
+    report = play_pod(decks(tmp_path), Roles(seats, FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 80, budget)), database,
                       cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
     seen = status(report["directory"])
     assert seen["seats"] == ["Talrand", "Pir", "Thrasios"] and seen["standings"][0]["life"] == 39 and seen["winner"] is None
@@ -274,7 +274,6 @@ def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_p
 
 
 def test_a_standing_policy_stops_the_respond_or_pass_questions(database, tmp_path):
-    from fcsim.play import pod
     from fcsim.table import Table
     table = Table([{"name": n, "commanders": [], "library": ["Island"] * 40} for n in ("Ann", "Bob", "Cat")], seed=1, first=0)
     for seat in range(3):
@@ -341,7 +340,6 @@ def test_summarize_condenses_each_round_once_and_writes_the_story(database, tmp_
 
 
 def test_the_driver_applies_a_loss_before_anyone_gets_priority(database, tmp_path):
-    from fcsim.play import pod
     from fcsim.table import Table
     table = Table([{"name": n, "commanders": [], "library": ["Island"] * 40} for n in ("Ann", "Bob", "Cat")], seed=1, first=0)
     for seat in range(3):
@@ -459,7 +457,7 @@ def test_a_game_is_scored_against_the_rubric_from_its_log(combat_game, database,
     from fcsim.play import pod
     from fcsim.play.gamedir import GameDirectory
     pinned = GameDirectory.open(directory).card_lookup()
-    assert pinned("Talrand, Sky Summoner") == pod._lookup(database)("Talrand, Sky Summoner") and pinned("A card nobody played") is None
+    assert pinned("Talrand, Sky Summoner") == pod.table_lookup(database)("Talrand, Sky Summoner") and pinned("A card nobody played") is None
     talrand, pir, thrasios = scored["seats"]
     # Both attacks were dealt by the table itself, from the auditor's 4/4 stamp: every combat, not only the game's first.
     assert (talrand["attackers"], talrand["damage_to_players"], talrand["spells"], talrand["idle_turns"]) == (2, 8, 1, 1)
@@ -489,7 +487,8 @@ def test_a_player_can_contest_a_finding_and_a_judge_rules(database, tmp_path, de
     auditor = FakeRunner([{"verdict": "findings", "findings": [wrong], "hooks": []}] + [OK] * 60, budget)
     judge = FakeRunner([{"decision": decision, "explanation": "Nothing in the record cost life.", "fix": "",
                          "ruling": "A land drop costs no life."}], budget)
-    report = play_pod(decks(tmp_path), Roles(seats, auditor, judge=judge), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, background_audits=False, rules=RulesReference(Path(__file__).resolve().parents[1] / "rules"))
+    report = play_pod(decks(tmp_path), Roles(seats, auditor, judge=judge), database, cycles=2, seed=4, out_root=tmp_path / "games", echo=lambda *_: None,
+                      background_audits=False, rules=RulesReference(Path(__file__).resolve().parents[1] / "rules"))
     assert report["stopped"] is None and report["standings"][0]["life"] == life
     ruling = report["rulings"][0]
     assert (ruling["decision"], ruling["seat"], ruling["objection"][:17]) == (decision, 0, "I paid 1 life, as")
@@ -641,14 +640,14 @@ def events_turn_active(events: list[dict], turn: int) -> int:
 
 
 def test_what_the_table_verified_and_needs_nothing_written_is_not_sent_to_the_auditor(database):
-    from fcsim.play.hooklib import _needs_nothing_written
-    assert _needs_nothing_written(database.find("Island"), {}) and _needs_nothing_written(database.find("Command Tower"), {})
-    assert not _needs_nothing_written(database.find("Talrand, Sky Summoner"), {})                 # "Whenever you cast ..." wants a hook
-    assert not _needs_nothing_written(database.find("Evolving Wilds"), {}) and not _needs_nothing_written(database.find("Mystic Sanctuary"), {})
+    from fcsim.play.hooklib import needs_nothing_written
+    assert needs_nothing_written(database.find("Island"), {}) and needs_nothing_written(database.find("Command Tower"), {})
+    assert not needs_nothing_written(database.find("Talrand, Sky Summoner"), {})                 # "Whenever you cast ..." wants a hook
+    assert not needs_nothing_written(database.find("Evolving Wilds"), {}) and not needs_nothing_written(database.find("Mystic Sanctuary"), {})
     patterned = {"Talrand, Sky Summoner": [{"kind": "event_trigger", "text": "...", "on": {"event": "cast", "who": "you", "type": "Instant"}}]}
-    assert _needs_nothing_written(database.find("Talrand, Sky Summoner"), patterned)             # known, and the table can queue it
+    assert needs_nothing_written(database.find("Talrand, Sky Summoner"), patterned)             # known, and the table can queue it
     text_only = {"Talrand, Sky Summoner": [{"kind": "event_trigger", "text": "Whenever you cast your second spell each turn, ..."}]}
-    assert not _needs_nothing_written(database.find("Talrand, Sky Summoner"), text_only)
+    assert not needs_nothing_written(database.find("Talrand, Sky Summoner"), text_only)
 
 
 def test_a_turn_that_is_only_a_basic_land_is_not_sent_to_the_auditor(database, tmp_path):
@@ -747,11 +746,13 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
     assert [(entry["kind"], entry["controller"], entry["on"]["who"]) for entry in state["ledger"]] == [("event_trigger", 0, "you")]
     # What one game's auditor wrote is kept, relative to the controller, and the next game has it from the card's first arrival.
     library = tmp_path / "hooks.json"
-    first = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], HooksOnce([OK] * 150, budget)), database, cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    first = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], HooksOnce([OK] * 150, budget)), database,
+                     cycles=5, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     kept = json.loads(library.read_text())
     assert kept["Talrand, Sky Summoner"][0]["controller"] == "its controller" and first["stopped"] is None
     never = FakeRunner([OK] * 150, budget)   # this game's auditor writes no hooks at all
-    second = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], never), database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    second = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], never), database,
+                     cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     ledger = json.loads((Path(second["directory"]) / "state.json").read_text())["ledger"]
     assert [(entry["kind"], entry["on"]["event"]) for entry in ledger] == [("event_trigger", "cast")]
     # A known card's own "when this enters" is put in front of its controller as it arrives: the table had matched
@@ -759,24 +760,25 @@ def test_a_card_the_auditor_has_seen_gets_its_hooks_the_moment_it_comes_back(dat
     kept["Talrand, Sky Summoner"].append({"kind": "event_trigger", "controller": "its controller", "text": "When Talrand enters, scry 1.",
                                          "on": {"event": "enters", "who": "you", "self": True}})
     library.write_text(json.dumps(kept))
-    third = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], FakeRunner([OK] * 150, budget)), database, cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
+    third = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget, cast_commander=True), ScriptedSeat(budget), ScriptedSeat(budget)], FakeRunner([OK] * 150, budget)), database,
+                     cycles=5, seed=9, out_root=tmp_path / "games", echo=lambda *_: None, hook_library=library)
     log = (Path(third["directory"]) / "log.md").read_text()
     assert log.count("A trigger is waiting for Talrand: When Talrand enters, scry 1. (because Talrand, Sky Summoner entered)") == 1
     assert log.count("Talrand puts a trigger on the stack") == 1 and "Pir plays Forest" in log and "does not put a trigger" not in log
 
 
 def test_a_hook_that_plainly_triggers_on_its_own_permanent_is_marked_so():
-    from fcsim.play.hooklib import _own_trigger
-    moth = _own_trigger("The Wise Mothman", {"kind": "event_trigger", "on": {"event": "enters"}, "text": "Whenever The Wise Mothman enters or attacks, each player gets a rad counter."})
+    from fcsim.play.hooklib import own_trigger
+    moth = own_trigger("The Wise Mothman", {"kind": "event_trigger", "on": {"event": "enters"}, "text": "Whenever The Wise Mothman enters or attacks, each player gets a rad counter."})
     assert moth["on"] == {"event": "enters", "who": "you", "self": True}
-    bog = _own_trigger("Bojuka Bog", {"kind": "event_trigger", "text": "When this land enters, exile target player's graveyard."})
+    bog = own_trigger("Bojuka Bog", {"kind": "event_trigger", "text": "When this land enters, exile target player's graveyard."})
     assert bog["on"] == {"event": "enters", "who": "you", "self": True}
-    laelia = _own_trigger("Laelia, the Blade Reforged", {"kind": "event_trigger", "text": "Whenever Laelia attacks, exile the top card of your library."})
+    laelia = own_trigger("Laelia, the Blade Reforged", {"kind": "event_trigger", "text": "Whenever Laelia attacks, exile the top card of your library."})
     assert laelia["on"]["event"] == "attacks" and laelia["on"]["self"]
-    pip = _own_trigger("Pip-Boy 3000", {"kind": "event_trigger", "on": {"event": "attacks", "who": "any"}, "text": "Whenever equipped creature attacks, choose one — ..."})
+    pip = own_trigger("Pip-Boy 3000", {"kind": "event_trigger", "on": {"event": "attacks", "who": "any"}, "text": "Whenever equipped creature attacks, choose one — ..."})
     assert pip["on"] == {"event": "attacks", "attached": True}   # not "anyone's creature attacks"
     anthem = {"kind": "event_trigger", "on": {"event": "enters", "who": "you", "type": "Dragon"}, "text": "Whenever a Dragon you control enters, it deals damage."}
-    assert _own_trigger("Lathliss, Dragon Queen", anthem) == anthem and _own_trigger("X", {"kind": "static", "text": "When this enters"}) == {"kind": "static", "text": "When this enters"}
+    assert own_trigger("Lathliss, Dragon Queen", anthem) == anthem and own_trigger("X", {"kind": "static", "text": "When this enters"}) == {"kind": "static", "text": "When this enters"}
 
 
 def test_the_seating_can_be_drawn_from_the_seed_as_well_as_who_goes_first(database, tmp_path):
@@ -804,21 +806,21 @@ def test_an_untargeted_trigger_is_not_asked_about_unless_a_player_wants_everythi
 
 
 def test_a_script_is_trusted_only_when_the_card_the_vocabulary_and_two_audits_all_agree(database):
-    from fcsim.play.hooklib import _absolute, _script_trusted
+    from fcsim.play.hooklib import absolute, script_trusted
     scry = [{"op": "draw", "who": "you", "count": 1}]
     talrand = database.find("Talrand, Sky Summoner")   # "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
     drake = [{"op": "create_token", "token": {"name": "Drake", "types": "Creature — Drake", "power": 2, "toughness": 2, "text": "Flying"}, "count": 1}]
     hook = {"kind": "event_trigger", "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
             "on": {"event": "cast", "who": "you", "type": "Instant"}, "script": drake}
-    assert not _script_trusted(talrand, {**hook, "script_seen": 1})                         # written once: not yet
-    assert _script_trusted(talrand, {**hook, "script_seen": 2})                             # twice, a plain effect, the table's own operations
-    assert not _script_trusted(talrand, {**hook, "script_seen": 5, "script_revoked": True})  # one finding against it, and never again
-    assert not _script_trusted(talrand, {**hook, "script_seen": 2, "script": [{"op": "shuffle"}]})
-    assert not _script_trusted(talrand, {**hook, "script_seen": 2, "text": "Whenever a land enters, draw a card."})   # not what the card says
+    assert not script_trusted(talrand, {**hook, "script_seen": 1})                         # written once: not yet
+    assert script_trusted(talrand, {**hook, "script_seen": 2})                             # twice, a plain effect, the table's own operations
+    assert not script_trusted(talrand, {**hook, "script_seen": 5, "script_revoked": True})  # one finding against it, and never again
+    assert not script_trusted(talrand, {**hook, "script_seen": 2, "script": [{"op": "shuffle"}]})
+    assert not script_trusted(talrand, {**hook, "script_seen": 2, "text": "Whenever a land enters, draw a card."})   # not what the card says
     rhystic = database.find("Rhystic Study")           # "... you may draw a card unless that player pays {1}."
-    assert not _script_trusted(rhystic, {"kind": "event_trigger", "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+    assert not script_trusted(rhystic, {"kind": "event_trigger", "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
                                          "on": {"event": "cast", "who": "opponent"}, "script": scry, "script_seen": 9})
-    made = _absolute([{**hook, "controller": "its controller", "script_seen": 2}], type("P", (), {"controller": 2, "name": "Talrand, Sky Summoner"})(), database)
+    made = absolute([{**hook, "controller": "its controller", "script_seen": 2}], type("P", (), {"controller": 2, "name": "Talrand, Sky Summoner"})(), database)
     assert made[0]["scripted"] is True and made[0]["controller"] == 2 and "script_seen" not in made[0]
 
 
@@ -876,7 +878,8 @@ def test_a_waiting_trigger_is_settled_with_one_question_where_it_can_be(database
 def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_game(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, Pod
+    from fcsim.play.gamedir import table_lookup as _lookup
+    from fcsim.play.pod import Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -897,7 +900,6 @@ def test_the_driver_is_an_object_whose_pieces_can_be_tried_without_playing_a_gam
 
 
 def test_a_bug_in_the_driver_stops_the_game_where_it_can_be_resumed_instead_of_losing_it(database, tmp_path, monkeypatch):
-    from fcsim.play import pod
     budget = Budget(max_calls=100)
     calls = {"n": 0}
 
@@ -1049,7 +1051,6 @@ def test_a_finding_at_a_scripted_resolution_that_is_in_no_library_stops_nothing(
 def test_a_game_that_stopped_inside_an_audit_is_still_owed_that_audit_when_it_is_resumed(database, tmp_path, monkeypatch):
     """The second batch's second game: the auditor found Cyclonic Rift resolved against the wrong permanent, the
     driver died before the correction, and the resume audited only what had happened since it began: nothing."""
-    from fcsim.play import pod
     budget = Budget(max_calls=300)
     finding = {"kind": "misresolved", "seat": 0, "summary": "what Talrand did was wrong", "basis": "test", "fix": "put it right", "confidence": "high"}
     real, calls = auditing.board_print, {"n": 0}
@@ -1112,7 +1113,8 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
     from fcsim.audit.auditor import describe
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, Pod
+    from fcsim.play.gamedir import table_lookup as _lookup
+    from fcsim.play.pod import Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1144,7 +1146,6 @@ def test_a_missed_trigger_written_as_text_alone_unmarks_its_card_so_the_next_aud
 def test_the_turn_so_far_is_audited_and_put_right_before_the_table_removes_a_player(database, tmp_path, monkeypatch, held):
     """Nothing brings a player back. Zaxara was removed at 0 life by combat damage dealt twice; the audit a turn later had
     the damage undone, and the player stayed out."""
-    from fcsim.play import pod
     budget = Budget(max_calls=200)
 
     seats = [ScriptedSeat(budget, fidgets=True) for _ in range(3)]
@@ -1177,7 +1178,8 @@ def test_the_turn_so_far_is_audited_and_put_right_before_the_table_removes_a_pla
 def test_a_game_a_player_ended_by_hand_has_its_last_stretch_audited_and_the_report_says_what_is_held_against_it(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, Pod
+    from fcsim.play.gamedir import table_lookup as _lookup
+    from fcsim.play.pod import Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1296,7 +1298,8 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
     """Miirym's pilot, holding Chaos Warp, said no ten times at low effort during Obeka's 122-action turn."""
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, Pod
+    from fcsim.play.gamedir import table_lookup as _lookup
+    from fcsim.play.pod import Pod
     from fcsim.table import ScriptedRunner, Table
 
     paths = decks(tmp_path)
@@ -1339,7 +1342,8 @@ def test_a_seat_holding_an_answer_it_could_cast_is_asked_to_think_it_through(dat
 def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_their_decks_do(database, tmp_path):
     from fcsim.cards import read_decklist, resolve
     from fcsim.play.gamedir import GameDirectory
-    from fcsim.play.pod import _lookup, Pod
+    from fcsim.play.gamedir import table_lookup as _lookup
+    from fcsim.play.pod import Pod
     from fcsim.table import Table
 
     lists = [resolve(read_decklist(path), database) for path in decks(tmp_path)]
@@ -1421,7 +1425,6 @@ def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(
 
 def test_a_pilots_session_that_fails_on_the_apis_side_is_tried_again_or_woken_again_but_never_repeated(database, tmp_path, monkeypatch):
     from fcsim.agents import RunnerError
-    from fcsim.play import pod
     slept = []
     monkeypatch.setattr(waking.time, "sleep", slept.append)
 
@@ -1498,7 +1501,8 @@ def test_the_game_records_what_was_run_for_every_role_and_a_resume_adds_its_own(
     budget = Budget(max_calls=300)
     auditor = FakeRunner([OK] * 40, budget)
     auditor.effort = "medium"
-    report = play_pod(decks(tmp_path), Roles([ScriptedSeat(budget) for _ in range(3)], auditor, notes={"triage": "the players' model: no --triage-model was given"}), database, cycles=1, seed=4, out_root=tmp_path / "games",
+    roles = Roles([ScriptedSeat(budget) for _ in range(3)], auditor, notes={"triage": "the players' model: no --triage-model was given"})
+    report = play_pod(decks(tmp_path), roles, database, cycles=1, seed=4, out_root=tmp_path / "games",
                       echo=lambda *_: None)
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     roles = config["roles"]
@@ -1544,7 +1548,7 @@ def test_a_resumed_game_is_replayed_with_the_cards_as_it_pinned_them(database, t
     def changed(_database):
         """The live card data after an update that would send the journal down another path: every card is now a creature."""
         return lambda name: asked.append(name) or {"mana_value": 9, "types": ["Creature"], "type_line": "Creature", "keywords": [], "mana_cost": "{9}"}
-    monkeypatch.setattr(pod, "_lookup", changed)
+    monkeypatch.setattr(pod, "table_lookup", changed)
     again = play_pod([], Roles([ScriptedSeat(budget) for _ in range(3)], FakeRunner([OK] * 40, budget)), database, cycles=1, resume=report["directory"],
                      echo=lambda *_: None)
     assert again["stopped"] is None and again["journal"] == "replays to the same game" and asked == []     # every name was in the game's own cards.json
