@@ -231,16 +231,33 @@ def _because(obj: Obj, source: str) -> str:
     return "" if source == obj.name else f" ({source} says so)"
 
 
+def summoning_sick(game: Game, obj: Obj, lookup, *, attacking: bool = False) -> bool:
+    """Rule 302.6, the "summoning sickness" rule: a creature cannot attack, and no ability of it with the tap symbol in
+    its cost can be activated, unless it has been under its controller's control continuously since that player's most
+    recent turn began; haste lifts both (702.10). Since the player's own turn began, not since this turn did: an Elf
+    that arrived on its controller's turn was counted as mana on the next player's. True only where the table knows
+    it: of a permanent it knows to be a creature (with `attacking`, whatever is declared as an attacker), with no haste
+    by its card or by the auditor's stamp. A card it was told nothing about may have haste."""
+    known = told.known(obj, lookup)
+    if not known or not (attacking or "Creature" in known.get("types", [])):
+        return False
+    began = game.seats[obj.controller].turn_began
+    if obj.entered_turn is not None and began is not None and obj.entered_turn < began:
+        return False
+    stamped = stamp(obj) or {}
+    listed = {str(k).lower() for k in stamped["keywords"]} if isinstance(stamped.get("keywords"), list) else told.keywords(known, ("haste",))
+    return "haste" not in listed
+
+
 def attack_problem(game: Game, obj: Obj, lookup) -> str | None:
     """Why this creature cannot be declared as an attacker, as far as the table can tell."""
     known = stats(game, obj, lookup)
-    keywords = known["keywords"] if known else set()
     if obj.tapped:
         return f"{obj.name} is tapped."
-    if known and "defender" in keywords:
+    if known and "defender" in known["keywords"]:
         return f"{obj.name} has defender."
-    if known and obj.entered_turn == game.turn.number and "haste" not in keywords:  # a card it was told nothing about may have haste
-        return f"{obj.name} came under your control this turn and the table knows of no haste."
+    if summoning_sick(game, obj, lookup, attacking=True):
+        return f"{obj.name} has not been under your control since your turn began (rule 302.6) and the table knows of no haste."
     return None
 
 

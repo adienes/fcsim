@@ -26,6 +26,9 @@ CARDS = {
     "Sink into Stupor": facts("Sink into Stupor", type_line="Instant", cost="{1}{U}{U}"),
     "Snap": facts("Snap", type_line="Instant", cost="{1}{U}"),
     "Opt": facts("Opt", type_line="Instant", cost="{U}"),
+    "Profane Tutor": facts("Profane Tutor", "Suspend 2—{1}{B}\nSearch your library for a card, put that card into your hand, then shuffle.", type_line="Sorcery"),
+    "Blue Sun's Zenith": facts("Blue Sun's Zenith", "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.", type_line="Instant", cost="{X}{U}{U}{U}"),
+    "Llanowar Elves": facts("Llanowar Elves", "{T}: Add {G}.", type_line="Creature — Elf Druid", cost="{G}", produced="G") | {"power": "1", "toughness": "1"},
     "Ornithopter": facts("Ornithopter", type_line="Artifact Creature — Thopter", cost="{0}"),
     "Talisman of Creativity": facts("Talisman of Creativity", "{T}: Add {C}.\n{T}: Add {U} or {R}. This artifact deals 1 damage to you.", cost="{2}", produced="CUR"),
     "Talisman of Indulgence": facts("Talisman of Indulgence", "{T}: Add {C}.\n{T}: Add {B} or {R}. This artifact deals 1 damage to you.", cost="{2}", produced="CBR"),
@@ -348,3 +351,60 @@ def test_an_additional_cost_the_payment_does_not_name_is_left_to_the_player_and_
     table, runner = position([], ["Swamp", "Ornithopter"])
     done = runner.step(0, "activate", {"source": "@Swamp", "ability": "Sacrifice a creature: Draw a card.", "payment": {"sacrifice": ["@Ornithopter"]}})
     assert done["log"] == ["Ann activates Swamp: Sacrifice a creature: Draw a card. (sacrificing Ornithopter).", "Ornithopter is sacrificed."] and replays(table)
+
+
+def test_a_creature_is_summoning_sick_until_its_controllers_own_next_turn_begins_wherever_the_table_asks():
+    """Rule 302.6 counts from when its controller's most recent turn began. The table asked whether a creature had arrived
+    this turn: an Elf cast on its player's turn was mana on the next player's turn, and a payment that tapped it was taken."""
+    from fcsim.table import mechanics
+    table, runner = position(["Llanowar Elves", "Opt", "Opt"], ["Forest", "Island", "Island"])
+    cast(table, runner, "@Llanowar Elves", {"tap": ["@Forest"]})
+    elves = lambda: next(o for o in table.game.objects.values() if o.name == "Llanowar Elves")  # noqa: E731
+    ready = lambda: sum(source["amount"] for source in table.mana_ready(0))  # noqa: E731
+    assert mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2                 # its own turn: the two Islands
+    pass_until(table, runner, "end"), pass_until(table, runner, "main1")
+    assert table.game.turn.active == 1 and mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2    # Bob's turn: still not the Elves
+    runner.step(1, "pass_priority"), runner.step(2, "pass_priority")
+    assert table.expected() == [(0, "priority")]
+    tapping = {"tap": [runner.handle(0, "@Llanowar Elves")]}
+    refused = table.act(0, "cast", {"card": runner.handle(0, "@Opt"), "payment": tapping})["error"]
+    assert refused["code"] == "summoning_sick" and "rule 302.6" in refused["message"] and "`note`" in refused["message"]
+    assert "ok" in table.act(0, "cast", {"card": runner.handle(0, "@Opt"), "payment": {**tapping, "note": "A made-up effect gives it haste."}})
+    while table.game.stack or table.game.resolution:
+        holder, kind = table.expected()[0]
+        runner.step(holder, "finish_resolution" if kind == "resolution" else "pass_priority")
+    while table.game.turn.active != 0 or table.game.turn.number == 1:                                         # round to Ann's next turn
+        pass_until(table, runner, "end"), pass_until(table, runner, "main1")
+    assert not mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 4
+    assert mechanics.attack_problem(table.game, elves(), table.card_lookup) is None
+
+
+def test_a_card_with_no_mana_cost_is_not_payable_and_a_spell_with_x_is_offered_only_where_one_can_be_paid_for_x():
+    """A card that can only be suspended has no mana cost, which is a cost nobody can pay (rule 202.1b), and was offered as
+    castable for nothing; a spell with X in its cost was offered at X = 0, on every turn its other symbols were there."""
+    from fcsim.table import mana
+    assert mana.cost_of(CARDS["Profane Tutor"]) is None and mana.cost_of(CARDS["Forest"]) is None and mana.cost_of(CARDS["Ornithopter"]) == (0, [])
+    assert mana.cost_of(CARDS["Blue Sun's Zenith"]) == (1, [{"U"}] * 3) and mana.cost_of(CARDS["Blue Sun's Zenith"], 2, x=0) == (2, [{"U"}] * 3)
+    table, runner = position(["Profane Tutor", "Blue Sun's Zenith", "Opt"], ["Island", "Island", "Island"])
+    assert [a["name"] for a in table.affordable(0)] == ["Opt"] and table.payable_together(0) == [["Opt"]]             # three Islands pay {U}{U}{U}, and X is then 0
+    refused = table.act(0, "cast", {"card": runner.handle(0, "@Profane Tutor"), "payment": "auto"})["error"]
+    assert refused["code"] == "cannot_pay" and "does not know what Profane Tutor costs" in refused["message"]
+    table, runner = position(["Blue Sun's Zenith", "Opt"], ["Island", "Island", "Island", "Island"])
+    assert [a["name"] for a in table.affordable(0)] == ["Blue Sun's Zenith", "Opt"] and len(table.affordable(0)[0]["tap"]) == 4       # with a fourth, X is 1
+    done = runner.step(0, "cast", {"card": "@Blue Sun's Zenith", "x": 0, "payment": "auto"})                          # what is cast is paid at the X its player says
+    assert "ok" in done and sum(1 for i in table.game.battlefield if table.game.objects[i].tapped) == 3
+
+
+def test_the_table_says_whether_a_seat_could_play_a_land_now():
+    table, runner = position(["Forest", "Opt"], ["Island"])
+    assert table.land_play_open(0) and not table.land_play_open(1)                 # Ann's main phase, the stack empty, no land played: hers to play, and nobody else's
+    runner.step(0, "cast", {"card": "@Opt", "payment": "auto"})
+    assert not table.land_play_open(0)                                             # with a spell on the stack, not now
+    while table.game.stack or table.game.resolution:
+        holder, kind = table.expected()[0]
+        runner.step(holder, "finish_resolution" if kind == "resolution" else "pass_priority")
+    assert table.land_play_open(0)
+    runner.step(0, "play_land", {"card": "@Forest"})
+    assert not table.land_play_open(0)                                             # one land a turn (rule 305.2), as far as the table can tell
+    pass_until(table, runner, "end"), pass_until(table, runner, "main1")
+    assert table.land_play_open(1) and not table.land_play_open(0)

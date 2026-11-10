@@ -163,6 +163,7 @@ class Seat:
     command: list[int] = field(default_factory=list)
     mulligans: int = 0
     turns_taken: int = 0       # this seat's own turn count: the "round" a player means by "turn five"
+    turn_began: int | None = None  # the table turn that was this seat's most recent own turn: rule 302.6 counts from when it began
     response_policy: str = "ask"   # ask, pass_unless_targeted or pass_always; private, and reset on the seat's own turn
     kept: bool = False
     drew_from_empty: bool = False

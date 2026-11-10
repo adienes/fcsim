@@ -54,6 +54,7 @@ def begin_turn(game: Game, seat: int) -> None:
     turn = game.turn
     turn.number += 1
     game.seats[seat].turns_taken += 1
+    game.seats[seat].turn_began = turn.number
     game.seats[seat].response_policy = "ask"  # a standing "pass for me" lasts until one's own next turn
     game.seats[seat].holds_for_end_step = False
     turn.active, turn.remaining, turn.passed = seat, list(STEPS), []

@@ -40,7 +40,7 @@ def _place(table: Table, seat: int, zone: str, spec: str | dict) -> list[Obj]:
                   is_commander=bool(spec.get("commander")), tapped=bool(spec.get("tapped")),
                   counters=dict(spec.get("counters", {})), damage=spec.get("damage", 0),
                   annotations=[{"text": n, "expires": "eot"} if isinstance(n, str) else n for n in spec.get("notes", [])],
-                  entered_turn=game.turn.number if spec.get("new") else game.turn.number - 1,
+                  entered_turn=game.turn.number if spec.get("new") else 0,   # this turn, or since before anyone's last turn began
                   public=zone != "hand", known_by={seat} if zone == "hand" else set())
         obj.uid = obj.id
         game.objects[obj.id] = obj
@@ -69,6 +69,8 @@ def build(scenario: dict, database=None) -> tuple[Table, ScriptedRunner]:
         seat.commander_casts = dict(scenario.get("commander_casts", {}).get(seat.name, {}))
     step = scenario.get("step", "main1")
     game.turn.number, game.turn.active, game.turn.step = scenario.get("turn", 4), active, step
+    for seat in game.seats:   # each player's most recent turn, counted back from this one in turn order
+        seat.turn_began = max(1, game.turn.number - (active - seat.index) % len(names))
     game.turn.remaining = list(STEPS[STEPS.index(step) + 1:])
     game.turn.passed, game.turn.land_plays = [], scenario.get("land_plays", 0)
     game.control = Control("priority", [scenario.get("priority", active)])
@@ -86,7 +88,7 @@ def build(scenario: dict, database=None) -> tuple[Table, ScriptedRunner]:
         for obj_id in list(seat.command):
             seat.command.remove(obj_id)
             obj = game.objects[obj_id]
-            obj.zone, obj.entered_turn = "battlefield", game.turn.number - 1
+            obj.zone, obj.entered_turn = "battlefield", 0
             game.battlefield.append(obj_id)
     for obj, host in attach:
         obj.attached_to = placed[host].id

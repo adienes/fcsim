@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 
 from ..cards.model import tapped_for
-from . import ledger, rules, told
+from . import ledger, mechanics, rules, told
 from .model import Game, Obj, TableError
 from .told import Lookup
 
@@ -229,7 +229,8 @@ def _floating(pool: list) -> list[Use]:
 def usable(game: Game, seat: int, lookup: Lookup | None) -> list[tuple[Obj, dict, tuple[frozenset[str], ...]]]:
     """Every mana ability a seat could use now and the table could pay for whole, as (permanent, ability, the mana it
     gives): its cost is the tap, mana, life or the permanent itself, and nothing only its player can pay. An ability
-    that taps needs its permanent untapped, and on a creature that came under its control this turn, haste. One that
+    that taps needs its permanent untapped, and on a creature not there since its controller's turn began, haste
+    (`mechanics.summoning_sick`). One that
     sacrifices its permanent is counted only where the table carries the sacrifice out (`rules.sources_pay`): before
     that a Treasure was its player's to sacrifice, and no mana the table offered. An ability that neither taps nor
     sacrifices could be used any number of times, which is a judgement, and is left out."""
@@ -237,8 +238,7 @@ def usable(game: Game, seat: int, lookup: Lookup | None) -> list[tuple[Obj, dict
     for obj in (game.objects[i] for i in game.battlefield):
         if obj.controller != seat or obj.phased_out:
             continue
-        known = told.known(obj, lookup)
-        sick = "Creature" in known.get("types", []) and obj.entered_turn == game.turn.number and not told.keywords(known, ("haste",))
+        sick = mechanics.summoning_sick(game, obj, lookup)
         for way in ways(game, obj, lookup):
             if way["owed"] or not (way["taps"] or way["sacrifice"]) or (way["taps"] and (obj.tapped or sick)) or (way["sacrifice"] and not rules.sources_pay(game)):
                 continue
@@ -431,8 +431,14 @@ def settle(game: Game, cost: Cost | None, tapped: list[Obj], floating: list[str]
 
 # ---- what a hand's cards cost, and what the mana ready pays for ------------------------------------------------------
 
-def cost_of(card: dict | None, tax: int) -> Cost | None:
-    cost = parse_cost((card or {}).get("mana_cost") or "") if card and "Land" not in card.get("types", []) else None
+def cost_of(card: dict | None, tax: int = 0, *, x: int | None = None) -> Cost | None:
+    """What casting a card costs in mana, as far as the table was told, with its commander tax: None for a card it knows
+    nothing of, one whose cost it cannot read, and one with no mana cost printed, which is a cost nobody can pay (rule
+    202.1b: a land, a card that can only be suspended). `x` is the X its player declared. Asked without one, a spell
+    with {X} in its cost is costed at X = 1, the least worth asking about: at X = 0 every such spell was affordable,
+    and a card with no mana cost was castable for nothing."""
+    printed = str((card or {}).get("mana_cost") or "")
+    cost = parse_cost(printed, (1 if "{X}" in printed.upper() else 0) if x is None else x) if printed else None
     return (cost[0] + tax, cost[1]) if cost is not None else None
 
 

@@ -182,8 +182,8 @@ def _payable(table: Table, seat: int) -> list[str]:
     (`Table.payments_together`) only where the table's own choice for one of its cards, in some order of casting them,
     would take what another needs (`Table.payments_in_turn`)."""
     game, lookup = table.game, table.card_lookup
-    lines = ["", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (before cost reducers or X; a card whose additional cost you have no way of "
-                 "paying is left out). Pay with \"payment\": \"auto\" and the table taps for you. One at a time:",
+    lines = ["", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (before cost reducers; a spell with X is counted at X = 1; a card whose "
+                 "additional cost you have no way of paying is left out). Pay with \"payment\": \"auto\" and the table taps for you. One at a time:",
              *([f"- {offer['name']}{_beside_mana(offer)}" for offer in table.affordable(seat)] or ["- nothing"])]
     if not lookup:
         return lines
@@ -196,8 +196,8 @@ def _payable(table: Table, seat: int) -> list[str]:
     tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
 
     def takes(name: str) -> int:
-        cost = mana.parse_cost((lookup(name) or {}).get("mana_cost") or "") or (0, [])
-        return cost[0] + len(cost[1]) + tax.get(name, 0)
+        cost = mana.cost_of(lookup(name), tax.get(name, 0)) or (0, [])
+        return cost[0] + len(cost[1])
 
     def together(chosen: tuple[str, ...]) -> str:
         said = f"- together: {' + '.join(chosen)} ({sum(takes(name) for name in chosen)} of the {total})"

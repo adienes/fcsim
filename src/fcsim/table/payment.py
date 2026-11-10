@@ -22,7 +22,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import ledger, mana, mutations, ops, rules, triggers
+from . import ledger, mana, mechanics, mutations, ops, rules, triggers
 from .model import Game, Obj, TableError
 from .told import Lookup
 
@@ -38,13 +38,6 @@ class Paid:
     words: str = ""                                    # for the line of the log that tells the cast: "tapping Island, Treasure"
     told: list[str] = field(default_factory=list)      # what the table did besides, and what the mana made carries with it, a sentence each
     owed: list[str] = field(default_factory=list)      # what the payment's player still has to pay or do, for the result and the auditor
-
-
-def bill(card: dict | None, *, x: int = 0, tax: int = 0) -> mana.Cost | None:
-    """What casting a card costs in mana, as far as the table was told: None for a card it knows nothing of, one whose
-    cost it cannot read, and one with no mana cost printed."""
-    cost = mana.parse_cost(card.get("mana_cost") or "", x) if card and card.get("mana_cost") else None
-    return (cost[0] + tax, cost[1]) if cost is not None else None
 
 
 def stated(ability: str, x: int = 0) -> mana.Cost | None:
@@ -169,6 +162,9 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     for index, obj in enumerate(tapped):
         if obj.tapped or obj in tapped[:index]:
             raise TableError("already_tapped", f"{obj.name} is already tapped.")
+        if not replaying and not payment.get("note") and mechanics.summoning_sick(game, obj, lookup) and all(way["taps"] for way in mana.ways(game, obj, lookup)):
+            raise TableError("summoning_sick", f"{obj.name} has not been under your control since your most recent turn began, and the table knows of no haste: "
+                                               "it cannot be tapped for mana (rule 302.6). If an effect lets it, say which in the payment's `note`.")
     floating = mana.parse_mana(payment["pool"]) if payment.get("pool") else []
     if floating is None:
         raise TableError("bad_mana", "`pool` is the floating mana you spend, such as \"RR\" or \"{R}{R}\".")

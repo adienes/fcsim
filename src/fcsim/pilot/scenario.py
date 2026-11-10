@@ -144,7 +144,7 @@ def _take(game, seat: int, spec: dict, zone: str, lookup) -> list[Obj]:
         if zone == "battlefield":
             obj.tapped, obj.damage = bool(spec.get("tapped")), spec.get("damage", 0)
             obj.annotations = [{"text": n, "expires": "eot"} if isinstance(n, str) else n for n in spec.get("notes", [])]
-            obj.entered_turn = game.turn.number if spec.get("new") else game.turn.number - 1
+            obj.entered_turn = game.turn.number if spec.get("new") else 0   # this turn, or since before anyone's last turn began
         made.append(obj)
     return made
 
@@ -227,6 +227,8 @@ def build(scenario: dict, database: CardDatabase) -> Position:
         seat.commander_casts = dict(scenario.get("commander_casts", {}).get(seat.name, {}))
         seat.turns_taken = own_turn - (1 if seat.index > active else 0)   # seat 0 began the game
     game.turn.number, game.turn.active, game.turn.step = (own_turn - 1) * count + active + 1, active, step
+    for seat in game.seats:   # each player's most recent turn, counted back from this one in turn order; none for a seat that has had no turn
+        seat.turn_began = game.turn.number - (active - seat.index) % count if seat.turns_taken else None
     game.turn.remaining, game.turn.passed, game.turn.land_plays = list(STEPS[STEPS.index(step) + 1:]), [], scenario.get("land_plays", 0)
     game.control = Control("turn_action", [active], {"action": step}) if step in ("declare_attackers", "combat_damage") else Control("priority", [active])
     for zone in ZONES:
@@ -237,7 +239,7 @@ def build(scenario: dict, database: CardDatabase) -> Position:
         for obj_id in list(seat.command):
             seat.command.remove(obj_id)
             obj = game.objects[obj_id]
-            obj.zone, obj.entered_turn = "battlefield", game.turn.number - 1
+            obj.zone, obj.entered_turn = "battlefield", 0
             obj.tapped, obj.counters = bool(how.get("tapped")), dict(how.get("counters", {}))
             game.battlefield.append(obj_id)
     for name, cards in scenario.get("library", {}).items():  # the top of a library, where a draw matters

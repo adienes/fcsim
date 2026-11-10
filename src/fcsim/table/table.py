@@ -403,9 +403,9 @@ class Table:
         lints = []
         if game.turn.land_plays >= 1:
             lints.append(f"This is land number {game.turn.land_plays + 1} this turn.")
-        if self._replaying and (game.turn.active != seat or game.turn.step not in ("main1", "main2") or game.stack):
+        if self._replaying and not self._own_main_phase(game, seat):
             lints.append("A land is normally played in your own main phase with an empty stack.")
-        elif game.turn.active != seat or game.turn.step not in ("main1", "main2") or game.stack:
+        elif not self._own_main_phase(game, seat):
             # The table knows the turn, so this much of rule 305 it can hold: no effect lets a land be
             # played, as a land play, at another time. An effect that puts a land onto the battlefield is a move.
             raise TableError("not_now", "A land can be played only in your own main phase while the stack is empty (rule 305.1). "
@@ -422,6 +422,18 @@ class Table:
                         show=[land.id])
         return told, lints
 
+    @staticmethod
+    def _own_main_phase(game: Game, seat: int) -> bool:
+        """A main phase of the seat's own turn with the stack empty: when a land is played and a spell that is no instant is cast."""
+        return game.turn.active == seat and game.turn.step in ("main1", "main2") and not game.stack
+
+    def land_play_open(self, seat: int) -> bool:
+        """Whether `seat` could play a land now as its land play for the turn, as far as the table can tell (rules 305.1
+        and 305.2): it has priority in a main phase of its own turn with the stack empty, and has played no land this
+        turn. A land play beyond the first is an effect's to allow and its player's to name; the table then takes it."""
+        game = self.game
+        return self._own_main_phase(game, seat) and game.control.kind == "priority" and seat in game.control.seats and game.turn.land_plays < 1
+
     def _refuse(self, code: str, message: str) -> None:
         """Refuse a live call for something a replayed journal is let by (`model.refuse`)."""
         refuse(self._replaying, code, message)
@@ -436,7 +448,7 @@ class Table:
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
-        cost = payment.bill(info, x=int(args.get("x") or 0), tax=tax)
+        cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
         others = self._kept_for(seat, game, cost, info, {obj.id}) if payment.automatic(args) and cost is not None else []
         made = payment.pay(game, seat, args, name=name, cost=cost, card=info, spell=obj, lookup=self.card_lookup,
                            shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
@@ -476,8 +488,7 @@ class Table:
             # say so, and a player moved the card to the stack by hand, where with no spell to go with it, it was in no zone at all.
             raise TableError("say_why", f"You are resolving {game.resolution['item'].source_name}. If that is what has you cast {name} now, "
                                         "call cast again with `because` naming it, and say in the payment's `note` what is or is not paid.")
-        main_phase = game.turn.active == seat and game.turn.step in ("main1", "main2") and not game.stack
-        if info and info.get("types") and not main_phase and not because and not face_down \
+        if info and info.get("types") and not self._own_main_phase(game, seat) and not because and not face_down \
                 and "Instant" not in info["types"] and "Flash" not in info.get("keywords", []):
             # The table is told a card's types, so this much of the timing rules it can ask about. In
             # the second pod a creature was cast in the end of combat step.
@@ -773,7 +784,7 @@ class Table:
         for name in names:
             found = next((entry for entry in held if self.game.objects[entry[0]].name == name and entry not in cast), None)
             card = self.card_lookup(name)
-            cost = payment.bill(card, tax=found[1]) if found is not None else None
+            cost = mana.cost_of(card, found[1]) if found is not None else None
             if cost is None:
                 return None
             cast.append(found)
