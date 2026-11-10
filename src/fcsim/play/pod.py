@@ -23,7 +23,7 @@ from pathlib import Path
 
 from ..agents import BudgetExceeded, Runner, RunnerError
 from ..agents.runner import Reply, transient
-from ..audit import SERIOUS, Auditor, Judge
+from ..audit import SERIOUS, Auditor, Judge, fixes
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer
 from ..rules import RulesReference
@@ -62,6 +62,8 @@ _TRIGGERS = {"type": "object", "additionalProperties": False, "required": ["trig
                    "because": {"type": "string", "description": "One short sentence."},
                    "times": {"type": "integer", "description": "For a trigger that triggered several times: how many to put on the stack. The rest are declined."},
                    "script": {"type": "array", "items": {"type": "object"}}}}}}}
+_FIX = {"type": "object", "additionalProperties": False, "required": ["accept", "why"],
+        "properties": {"accept": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
 _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", "why"],
            "properties": {"act": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
 _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",
@@ -841,7 +843,7 @@ class _Pod:
         self.table.apply_computed(verdict.get("computed") or [])
         self.stamped[0] = _characteristics_print(self.table)
         actors = [e["seat"] for e in unit if e["seat"] is not None]
-        at_fault: dict[int, list[str]] = {}
+        at_fault: dict[int, list[tuple[str, dict]]] = {}
         for finding in verdict.get("findings", []):
             seat = finding.get("seat")
             seat = seat if isinstance(seat, int) and 0 <= seat < self.count and self.table.game.seats[seat].status == "alive" else None
@@ -852,7 +854,7 @@ class _Pod:
             elif finding["kind"] in SERIOUS and finding["kind"] != "trigger":
                 seat = seat if seat is not None else (actors[-1] if actors else None)
                 if seat is not None:
-                    at_fault.setdefault(seat, []).append(f"{finding['summary']} Basis: {finding['basis']} What should happen: {finding['fix']}")
+                    at_fault.setdefault(seat, []).append((f"{finding['summary']} Basis: {finding['basis']} What should happen: {finding['fix']}", finding))
         if self.table.game.control.kind != "audit":
             return  # the game is over: nothing can be put right, and the findings stand in the record
         for answer in verdict.get("disputes") or []:
@@ -860,14 +862,64 @@ class _Pod:
             if raised is not None and raised["tool"] == "dispute":
                 self.table.answer_dispute(raised["seat"], answer["upheld"], answer["answer"])
         for seat, problems in at_fault.items():
-            self.table.open_correction(seat, " | ".join(problems))
-            self.wake(server, seat, "correction")
-            if self.table.game.control.kind == "dispute":
-                self.adjudicate(snapshot[2])
-                if self.table.game.control.kind == "correction":
-                    self.wake(server, seat, "correction")  # the judge agreed there was a problem: no appeal this time
+            # A finding whose fix the auditor wrote as mutations the table accepts is put to the seat as one question, and made
+            # for it on a yes. Thirteen corrections in one game were thirteen sessions, most of them to type in what the
+            # auditor had already said exactly. Only what is contested, or has no such fix, opens a session.
+            given = [finding.get("fix_mutations") or None for _, finding in problems]
+            refused = fixes.dry_run(self.table, seat, [fix for fix in given if fix])[1] if any(given) else []
+            why = iter(refused)
+            exact = [(text, finding) for (text, finding), fix in zip(problems, given, strict=True) if fix and next(why) is None]
+            if any(refused):
+                record["fixes_refused"] = [r for r in refused if r]  # why a fix the auditor wrote was not offered
+            by_hand = [text for text, finding in problems if (text, finding) not in exact]
+            if exact and not self.offer_fix(seat, exact):
+                by_hand = [text for text, _ in problems]
             if self.table.game.control.kind == "correction":
-                self.table.act(seat, "finish_step")
+                self.correct(server, seat, snapshot[2])  # an accepted fix the table then refused: what is left of it is made by hand
+                by_hand = [text for text, finding in problems if (text, finding) not in exact]
+            if by_hand and self.table.game.control.kind == "audit":
+                self.table.open_correction(seat, " | ".join(by_hand))
+                self.correct(server, seat, snapshot[2])
+
+    def correct(self, server: McpServer, seat: int, since: int) -> None:
+        """A correction is open for this seat: it is woken to make it or to contest it, and a contest is ruled on."""
+        self.wake(server, seat, "correction")
+        if self.table.game.control.kind == "dispute":
+            self.adjudicate(since)
+            if self.table.game.control.kind == "correction":
+                self.wake(server, seat, "correction")  # the judge agreed there was a problem: no appeal this time
+        if self.table.game.control.kind == "correction":
+            self.table.act(seat, "finish_step")
+
+    def offer_fix(self, seat: int, exact: list[tuple[str, dict]]) -> bool:
+        """Put the auditor's fixes to the seat they are for, with one question and no tools: accept, and the table makes
+        them as that seat's correction, each an `act` with the finding as its reason; or not, and the seat is woken to
+        contest or to correct by hand. Returns whether they were accepted and made."""
+        listed = "\n".join(f"- {text}\n  The fix, as changes to the table: {json.dumps(finding['fix_mutations'], ensure_ascii=False)}" for text, finding in exact)
+        question = (f"{self.when()} The rules auditor found a problem with what you did, and has written down exactly how to put the table right:\n"
+                    f"{listed}\nAnswer accept=true and the table makes exactly these changes for you, at once. Answer accept=false only if you "
+                    "are sure the auditor is wrong, or that these changes are not what should happen: you are then woken to contest the finding "
+                    "before a judge, or to correct the table yourself. The auditor does raise false alarms, and a wrong correction damages the "
+                    "game as much as a missed one.")
+        (_, reply), = self.ask_all({seat: f"{question}\n\n{self.news(seat)}\n\n{self.briefing(seat)}"}, _FIX)
+        data = reply.data or {}
+        accepted = bool(data.get("accept"))
+        entry = {"turn": self.table.game.turn.number, "seat": seat, "respond": not accepted, "why": data.get("why", ""), "about": "the auditor's fix",
+                 "stack": len(self.table.game.stack), "seconds": round(reply.seconds, 1)}
+        self.report["triage"].append(entry)
+        self.directory.append(f"transcript-seat-{seat}.jsonl", {"kind": "triage", **entry, "fixes": [finding["fix_mutations"] for _, finding in exact]})
+        self.echo(f"         {self.names[seat]} {'accepts' if accepted else 'does not accept'} the auditor's fix: {data.get('why', '')[:120]}")
+        if not accepted:
+            return False
+        self.table.open_correction(seat, " | ".join(text for text, _ in exact))
+        for _, finding in exact:
+            made = self.table.act(seat, "act", {"mutations": fixes.for_seat(self.table, seat, finding["fix_mutations"]),
+                                                "because": f"the auditor's fix, accepted: {finding['summary']}"[:400]})
+            if "error" in made:
+                return False  # tried on a copy a moment ago, so this is not expected; the correction stays open, to be made by hand
+        self.table.act(seat, "finish_step")
+        self.seen[seat] = len(self.table.events)
+        return True
 
     def last_audit(self, snapshot: tuple) -> None:
         """The stretch that ended the game, checked like any other. It never was: the loop stopped the moment somebody had

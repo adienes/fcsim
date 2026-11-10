@@ -84,6 +84,22 @@ False alarms stall the game as much as misses corrupt it: do not report legal pl
 report style, and do not report the table's bookkeeping conventions as errors. If everything \
 is correct, the verdict is "ok" with no findings.
 
+Fixes. Say in `fix` what should happen instead. Where that is exactly a change to the table that you can \
+write down now, also give it as `fix_mutations`: the player is then asked only to accept it, and the table \
+makes the change, where otherwise a whole session is opened for the player to type it in. Leave \
+`fix_mutations` out when the fix needs the player to choose something, depends on cards that are hidden or \
+not yet seen (what a mill will turn over, which card goes back), or is anything you are not certain of; and \
+never give them for a missed trigger, which goes on the stack. They are made all together, as if the seat \
+the finding names had made them, and must be the whole of the fix. Name objects by the handles under THE \
+TABLE NOW and always give `seat`. Each is an object with `op`: move {obj | objs, to, controller?, enters?} \
+(`to` is library, hand, graveyard, exile, command or battlefield; cards go to their owner's zones); tap / \
+untap {objs}; counters {obj | seat, kind, delta | set}; life {seat, delta | set}; damage {obj, amount}; \
+create_token {token: {name, types, power, toughness, text}, count, controller}; attach {obj, host}; annotate \
+{obj, text, expires?: "eot"}; clear_annotations {obj}; set_controller {obj, controller}; draw {seat, count}; \
+mill {seat, count}; commander_damage {seat, commander: handle, set}; mana {seat, add | remove}; \
+remove_from_stack {item: handle}. Example, a Lightning Bolt resolved for 2 at seat 1: [{"op": "life", "seat": \
+1, "delta": -1}].
+
 Hooks. For each permanent that entered the battlefield during the record, write the hooks \
 the card-blind table needs in order to act correctly later when no agent is looking. Name the \
 permanent by its handle, the code in brackets after its name under THE TABLE NOW, because two \
@@ -215,7 +231,9 @@ VERDICT_SCHEMA = {
                                                            "or the player whose action was wrong."},
                 "summary": {"type": "string", "description": "One or two sentences: what is wrong."},
                 "basis": {"type": "string", "description": "The quoted oracle text, ruling or rule number it rests on."},
-                "fix": {"type": "string", "description": "What should happen instead, concretely."}}}},
+                "fix": {"type": "string", "description": "What should happen instead, concretely."},
+                "fix_mutations": {"type": "array", "items": {"type": "object"},
+                                  "description": "Only where the fix is exactly this change to the table: the whole of it, as mutations."}}}},
         "hooks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "handle", "source", "text"],
             "properties": {
