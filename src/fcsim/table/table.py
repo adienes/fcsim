@@ -436,9 +436,9 @@ class Table:
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
-        others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] \
-            if payment.automatic(args) and self.card_lookup else []  # what the table's own payment leaves the other cards held
-        made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, spell=obj, lookup=self.card_lookup,
+        cost = payment.bill(info, x=int(args.get("x") or 0), tax=tax)
+        others = self._kept_for(seat, game, cost, info, {obj.id}) if payment.automatic(args) and cost is not None else []
+        made = payment.pay(game, seat, args, name=name, cost=cost, card=info, spell=obj, lookup=self.card_lookup,
                            shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
         paid = made.words
         lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
@@ -687,6 +687,13 @@ class Table:
         me = game.seats[seat]
         return [(i, 0) for i in me.hand] + [(i, 2 * me.commander_casts.get(game.objects[i].name, 0)) for i in me.command]
 
+    def _kept_for(self, seat: int, game: Game, cost: mana.Cost, card: dict | None, but: set[int], spent: frozenset[int] | set[int] = frozenset()) -> list[mana.Cost | None]:
+        """What a payment the table chooses for one card is to leave the colors for (`mana.beside`): the costs of the
+        other cards its player holds, all but those in `but`, that could be paid for beside it."""
+        if not self.card_lookup:
+            return []
+        return mana.beside(game, seat, cost, card, self._costed([entry for entry in self._held(seat, game) if entry[0] not in but], game), self.card_lookup, spent=spent)
+
     def _castable(self, seat: int) -> list[tuple[int, int]]:
         """`_held`, without the cards whose additional cost the board shows no way of paying."""
         def unmet(obj_id: int) -> bool:
@@ -694,8 +701,9 @@ class Table:
             return extra is not None and extra[0] == payment.UNMET
         return [(obj_id, tax) for obj_id, tax in self._held(seat) if not unmet(obj_id)]
 
-    def _costed(self, held: list[tuple[int, int]]) -> list[tuple[str, dict | None, int]]:
-        return [(self.game.objects[i].name, self.card_lookup(self.game.objects[i].name), tax) for i, tax in held]
+    def _costed(self, held: list[tuple[int, int]], game: Game | None = None) -> list[tuple[str, dict | None, int]]:
+        game = game or self.game
+        return [(game.objects[i].name, self.card_lookup(game.objects[i].name), tax) for i, tax in held]
 
     def mana_ready(self, seat: int) -> list[dict]:
         """The mana `seat` could spend now, source by source: each permanent with a mana ability it could use now and the
@@ -752,6 +760,29 @@ class Table:
             chosen.append(found)
         paid = mana.together(self.game, seat, self._costed(chosen), self.card_lookup, others=self._costed([entry for entry in held if entry not in chosen]))
         return None if paid is None else [self._offer(seat, obj_id, used) for (obj_id, _), used in zip(chosen, paid, strict=True)]
+
+    def payments_in_turn(self, seat: int, names: list[str]) -> list[dict] | None:
+        """The payments the table would choose by itself (`"payment": "auto"`) for these cards of `seat`'s, cast one after
+        another in the order given: an entry each, as `affordable` gives one. None where the table's own choice for one
+        card leaves a later one unpaid, or one of them is not a card the seat could cast: cards that `payable_together`
+        lists are then paid for only by payments chosen together (`payments_together`). Each choice is made as the cast
+        would make it, on the mana as it stands now: what a spell does once it has resolved is not foreseen."""
+        if not self.card_lookup:
+            return None
+        held, cast, spent, offers = self._castable(seat), [], set(), []
+        for name in names:
+            found = next((entry for entry in held if self.game.objects[entry[0]].name == name and entry not in cast), None)
+            card = self.card_lookup(name)
+            cost = payment.bill(card, tax=found[1]) if found is not None else None
+            if cost is None:
+                return None
+            cast.append(found)
+            used = payment.choice(self.game, seat, cost, card, self.card_lookup, self._kept_for(seat, self.game, cost, card, {i for i, _ in cast}, spent), spent=spent)
+            if used is None:
+                return None
+            spent |= {use.slot for use in used}
+            offers.append(self._offer(seat, found[0], used))
+        return offers
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of

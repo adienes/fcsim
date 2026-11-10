@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
 
 from fcsim.audit.suite import _place as _put
@@ -158,10 +160,11 @@ def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longe
 def test_the_briefing_says_what_a_castable_card_costs_besides_and_the_pilot_record_tells_mana_alone_apart():
     from fcsim.play import briefing as brief
     from fcsim.play.pilotlog import MEASURES, render_pilot
-    assert brief._also({"name": "Opt"}) == ""
-    assert brief._also({"name": "Diabolic Intent", "also": "sacrifice a creature"}) == " (and its additional cost, which you can pay: sacrifice a creature)"
-    assert "by mana alone: it also costs \"exile a creature card from your graveyard\", which the table could not check" in brief._also(
+    assert brief._beside_mana({"name": "Opt"}) == ""
+    assert brief._beside_mana({"name": "Diabolic Intent", "also": "sacrifice a creature"}) == " (and its additional cost, which you can pay: sacrifice a creature)"
+    assert "by mana alone: it also costs \"exile a creature card from your graveyard\", which the table could not check" in brief._beside_mana(
         {"name": "Pact", "also": "exile a creature card from your graveyard", "unchecked": True})
+    assert brief._beside_mana({"name": "Opt", "costs": ["Treasure: it is sacrificed"]}) == " (as the table would pay: Treasure: it is sacrificed)"
     turn = {"turn": 3, "round": 1, "life": 40, "hand": 5, "lands": 3, "other_sources": 0, "played_land": True, "cast": [], "could_attack": [], "attacked_with": 0,
             "untapped_blockers": {}, "lands_in_hand_at_end": [], "untapped_sources": 3, "castable_left": [], "castable_left_at_instant_speed": [],
             "castable_by_mana_alone": ["Pact"], "hand_at_end": 5, "creatures_left_untapped": 0, "life_at_end": 40}
@@ -169,3 +172,41 @@ def test_the_briefing_says_what_a_castable_card_costs_besides_and_the_pilot_reco
     totals = {"turns": 1, **{m.total: 0 for m in MEASURES.values()}, "life_lost_after_such_turns": 0}
     told = render_pilot({"seats": [{"name": "Ann", "kept": None, "turns": [turn], "left": None, "totals": totals}]}, 0)
     assert "ended with 3 mana source(s) untapped (the mana alone for Pact, whose additional cost the table cannot check)" in told
+
+
+def _board(database, battlefield: list, hand: list[str]):  # noqa: F811
+    from fcsim.audit import build
+    return build({"id": "board", "about": "", "battlefield": {"Ann": battlefield}, "hand": {"Ann": hand}, "script": [], "expect": {}}, database)
+
+
+def test_what_the_mana_pays_for_is_named_and_paid_by_the_table_and_a_set_is_given_payments_only_where_the_tables_own_choice_could_fail(database):  # noqa: F811
+    """The payments printed for each card alone tapped the same lands, and a pilot that copied two of them was refused the
+    second. Nothing is printed to copy: "auto" pays. What the block claims is played here, every order of every set."""
+    from fcsim.play import briefing as brief
+    lands, hand = ["Forest", "Island"], ["Sol Ring", "Opt", "Llanowar Elves", "Wrath of God"]
+    table, runner = _board(database, lands, hand)
+    said = brief._payable(table, 0)
+    assert "Pay with \"payment\": \"auto\" and the table taps for you." in said[1] and "Treasures" not in said[1]
+    assert said[2:6] == ["- Sol Ring", "- Opt", "- Llanowar Elves", "Your untapped mana comes to 2 (of which could be U 1, G 1)."]       # a name each, and no payment to copy
+    sets = {tuple(line.split(": ")[1].split(" (")[0].split(" + ")): line for line in said[6:]}
+    assert set(sets) == {("Sol Ring", "Opt"), ("Sol Ring", "Llanowar Elves"), ("Opt", "Llanowar Elves")}
+    chosen = [names for names, line in sets.items() if "but only as paid here" in line]
+    assert len(chosen) == 1 and "Sol Ring" in chosen[0]          # {1} is paid with one land or the other: one of the cards beside it would be left without its colour
+
+    def cast(on, at, names, payments) -> list[dict]:
+        return [on.act(0, "cast", {"card": at.handle(0, f"@{name}"), "payment": payment, "because": "tried"}) for name, payment in zip(names, payments, strict=True)]
+    for names in sets:          # the table's own choice pays for every set not given payments, in either order, and in one order at least fails the set that is
+        played = [cast(*_board(database, lands, hand), order, ["auto", "auto"]) for order in (names, names[::-1])]
+        assert all("ok" in result for results in played for result in results) == (names not in chosen)
+    given = [json.loads(part.split(" ", len(name.split()))[-1]) for name, part in zip(chosen[0], sets[chosen[0]].split("needs: ")[1].split("; "), strict=True)]
+    assert given == [{"tap": offer["tap"]} for offer in table.payments_together(0, list(chosen[0]))]
+    assert all("ok" in result for result in cast(table, runner, chosen[0], given))        # and the payments it is given are the table's, and work
+
+
+def test_a_payment_the_table_chooses_taps_nothing_the_cost_is_paid_without_and_keeps_colours_only_for_what_could_still_be_cast(database):  # noqa: F811
+    table, runner = _board(database, ["Forest", "Sol Ring"], ["Arcane Signet"])
+    assert "tapping Sol Ring." in table.act(0, "cast", {"card": runner.handle(0, "@Arcane Signet"), "payment": "auto"})["log"][0]   # not the Forest as well: three mana for {2}
+    # Counterspell and Time Warp cannot be cast this turn, so their four blue symbols are nothing to keep the Island for; the Elves can be, and want the Forest.
+    table, runner = _board(database, ["Island", "Forest"], ["Sol Ring", "Llanowar Elves", "Counterspell", "Time Warp"])
+    assert "tapping Island." in table.act(0, "cast", {"card": runner.handle(0, "@Sol Ring"), "payment": "auto"})["log"][0]
+    assert [a["name"] for a in table.affordable(0)] == ["Llanowar Elves"]

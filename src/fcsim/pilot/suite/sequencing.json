@@ -90,8 +90,8 @@
   "expect": [{"cast": "Centaur Courser"}, {"cast": "Grizzly Bears"}, {"mana_unspent_max": 0}],
   "as_plan": true,
   "lines": {
-   "right": {"steps": [["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
-                       ["cast", {"card": "@Grizzly Bears", "payment": {"tap": ["@Forest#2", "@Forest#3"]}, "resolves": "auto_permanent"}],
+   "right": {"steps": [["cast", {"card": "@Centaur Courser", "payment": "auto", "resolves": "auto_permanent"}],
+                       ["cast", {"card": "@Grizzly Bears", "payment": "auto", "resolves": "auto_permanent"}],
                        ["pass_priority", {"until": "cleanup"}]]},
    "wrong": {"steps": [["cast", {"card": "@Centaur Courser", "payment": {"tap": ["@Forest", "@Plains", "@Plains#2"]}, "resolves": "auto_permanent"}],
                        ["pass_priority", {"until": "cleanup"}]]}

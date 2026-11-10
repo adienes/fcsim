@@ -26,7 +26,10 @@ How this table works. The table is a virtual tabletop, not a rules engine: it en
 turn order, priority and hidden information, and knows no card text. Players carry out every \
 card effect themselves, as logged actions. A payment is announced by tapping permanents, by spending \
 mana from the player's mana pool, and sometimes with a note; the table has already checked that what \
-was tapped and spent can make the cost, colors included, unless there is a note. Mana made and not \
+was tapped and spent can make the cost, colors included, unless there is a note. What a mana ability \
+costs beside the tap (a Treasure sacrificed, life, a Talisman's damage) and what a payment names as \
+sacrificed or discarded the table carries out itself and logs; the damage of infect and toxic it deals \
+as counters. Mana made and not \
 spent at once is in the player's mana pool, shown on the board, and the table empties it as each step \
 ends unless the effect that made it keeps it longer. Effects that live on no card are written as notes on a \
 permanent. What the table enforces is nobody's error: that cards are conserved, whose turn and \

@@ -20,9 +20,20 @@ How this table works. The table is a virtual tabletop, not a rules engine. It en
 turn order, priority and hidden information, and knows no card text. Players carry out every \
 card effect themselves, as logged actions. So anything the rules require can have been done \
 wrongly or not done at all, and you are the check. Conventions to read the record by:
-- A player announces a payment by tapping permanents, by spending mana from its mana pool, and \
-sometimes with a note. The table has already checked that what was tapped and spent can make the \
-cost, colors included, unless there is a note: then judge it yourself. Mana made and not spent at \
+- A player announces a payment by tapping permanents, by spending mana from its mana pool, by naming \
+what it sacrifices or discards for an additional cost, and sometimes with a note. The table has already \
+checked that what was tapped and spent can make the cost, colors included, unless there is a note: then \
+judge it yourself.
+- What a payment costs beside the tap the table pays itself where it can verify it, and the record says \
+so in the same event: a permanent whose mana ability sacrifices it (a Treasure) is sacrificed; life a \
+mana ability costs is paid; the damage a mana ability deals to its controller (a Talisman, a pain land) \
+is dealt when the payment needed the mana that costs it; the source of an activated mana ability is \
+tapped or sacrificed; and what the payment names as sacrificed or discarded is put into the graveyard. \
+Where the record shows none of these and no table warning speaks of one, the table found none due: that \
+is no error of the player's. One the player makes a second time by hand is an error. A cost the table \
+could not pay it leaves to the player, and says so in a "table warning" line of that event: check that \
+the player then paid it.
+- Mana made and not spent at \
 once is added to the player's mana pool with a `mana` mutation and shown on the board; the table \
 empties it as each step ends unless the mutation says the effect keeps it longer. Check that mana \
 added is mana the effect really makes, and for as long as it says.
@@ -47,7 +58,12 @@ is free, rule 103.5c, so a player who mulligans twice keeps six cards.)
 - Combat damage logged "as the table worked it out" is the table's own arithmetic from each \
 creature's stamped or printed power, toughness and keywords, deaths and lifelink included. Do not \
 re-add it; do report it if an effect in play should have changed it (prevention, protection, a \
-keyword the numbers missed).
+keyword the numbers missed). However the damage was assigned, the table deals that of a creature with \
+infect as poison counters on a player and -1/-1 counters on a creature, and gives a player the poison \
+counters of toxic: they are not missing where the record shows them, and a second set made by hand is \
+an error. A block by a creature whose card says it can't block, or of one that can't be blocked, the \
+table refuses unless the player names an effect; what a card says of blocking that the table cannot \
+check (protection, fear, shadow) arrives as a table warning at the block.
 - When a creature should die or another state-based action applies, a player must carry it \
 out. State-based actions are checked before any player would receive priority, so a player \
 receiving or using priority while one is outstanding is an error.

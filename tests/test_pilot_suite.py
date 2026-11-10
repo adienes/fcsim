@@ -129,6 +129,10 @@ def test_some_main_phase_scenarios_are_also_played_as_one_plan():
     planned = [s for s in SCENARIOS if s.get("as_plan")]
     assert len(planned) >= 5 and all(s["decision"] == "main" and len(s["lines"]["right"]["steps"]) > 1 for s in planned)
     assert all(lines_of(s) == ("right", "wrong", "plan") for s in planned) and lines_of(BY_ID["opening-no-land"]) == ("right", "wrong")
+    # One of them pays as a pilot is told to, with the table choosing what is tapped: the scenario whose two printed payments tapped the same
+    # lands in the first run against a model. Its right line is played by hand and as one plan like any other (`test_the_right_line_passes...`).
+    paid = [step[1].get("payment") for step in BY_ID["spend-the-mana"]["lines"]["right"]["steps"] if step[0] == "cast"]
+    assert paid == ["auto", "auto"] and BY_ID["spend-the-mana"] in planned
 
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])

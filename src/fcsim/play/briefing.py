@@ -8,6 +8,7 @@ attack kills. All of it is computed from the table, with no model.
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 
@@ -67,8 +68,12 @@ When nobody responds the table comes straight back to you and the plan goes on.
 you once it resolves: `resolve` carries out the effect with mutations, and "finish": true on the last such \
 step ends the resolution ("pass": true with it lets the rest of the stack resolve). An effect that shows \
 you cards stops the plan there: look, then decide.
-- Costs. Pay by naming the permanents you tap in `payment`, and tap only what the cost needs. The briefing \
-lists what your mana can pay for, each with a payment that works.
+- Costs. Pay with "payment": "auto": the table taps what the cost needs and leaves your other cards their \
+colours. Name what you `tap` yourself only when you have a reason to choose. The table also pays what a mana \
+ability costs beside the tap (a Treasure is sacrificed, life is paid, a Talisman's damage is dealt): never \
+do that again by hand. What you give up for an additional cost you name in the payment, and the table \
+carries it out: {"auto": true, "sacrifice": [handle]}, or "discard". The briefing lists what your mana can \
+pay for, one card at a time and together.
 - Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \
 during combat: the table deals the damage it works out. If a trigger or a response interrupts the attack, \
 combat_damage with as_proposed and until "main2" finishes it from wherever combat stands. Never pass one \
@@ -152,18 +157,41 @@ def _land_for_turn(table: Table, seat: int) -> list[str]:
             "LAND FOR THE TURN: not played yet. You hold " + (", ".join(held) if held else "no land") + "."]
 
 
-def _paid_together(table: Table, seat: int) -> list[str]:
-    """What the seat's mana comes to, and which of the cards it could pay for it could pay for together: the largest sets,
-    so that a turn's mana is planned whole and not one spell at a time. Both are the table's own count (`Table.mana_ready`,
-    `Table.payable_together`): mana that may be spent only on some things is in the total only as far as it pays for
-    anything, and is said beside it in the card's own words."""
+def _written(offer: dict) -> str:
+    """A payment the table worked out, as a pilot would write it."""
+    return json.dumps({"tap": offer["tap"], **({"pool": offer["pool"]} if offer.get("pool") else {})})
+
+
+def _beside_mana(offer: dict) -> str:
+    """What a card the mana pays for costs besides, as the table found it (`Table.affordable`): what its own choice of
+    sources would cost beside the tap, and the card's additional cost."""
+    dear = f" (as the table would pay: {'; '.join(offer['costs'])})" if offer.get("costs") else ""
+    if "also" not in offer:
+        return dear
+    return dear + (f" (by mana alone: it also costs \"{offer['also']}\", which the table could not check)" if offer.get("unchecked") else
+                   f" (and its additional cost, which you can pay: {offer['also']})")
+
+
+def _payable(table: Table, seat: int) -> list[str]:
+    """WHAT YOUR UNTAPPED MANA CAN PAY FOR: the cards it pays for one at a time, what it comes to, and the largest sets of
+    them it pays for together, so that a turn's mana is planned whole and not one spell at a time. All of it is the
+    table's own count (`Table.affordable`, `mana_ready`, `payable_together`): mana that may be spent only on some things
+    is in the total only as far as it pays for anything, and is said beside it in the card's own words.
+
+    No payment is printed for a pilot to copy: "auto" has the table choose. The payments printed for each card alone
+    tapped the same lands, and a pilot that cast two cards by them was refused the second. A set is given its payments
+    (`Table.payments_together`) only where the table's own choice for one of its cards, in some order of casting them,
+    would take what another needs (`Table.payments_in_turn`)."""
     game, lookup = table.game, table.card_lookup
+    lines = ["", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (before cost reducers or X; a card whose additional cost you have no way of "
+                 "paying is left out). Pay with \"payment\": \"auto\" and the table taps for you. One at a time:",
+             *([f"- {offer['name']}{_beside_mana(offer)}" for offer in table.affordable(seat)] or ["- nothing"])]
     if not lookup:
-        return []
+        return lines
     ready, me = table.mana_ready(seat), game.seats[seat]
     total = sum(s["amount"] for s in ready)
     by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["amount"] for s in ready if c in s["colors"]))]
-    lines = [f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + "."]
+    lines.append(f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + ".")
     lines += [f"- not all of it counted: {game.objects[table.handles[seat].resolve('c', s['card'])].name} [{s['card']}] gives {s['restricted']['amount']} where "
               f"its mana may be spent, and {s['amount']} of that pays for anything. {s['restricted']['text']}" for s in ready if s.get("restricted")]
     tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
@@ -171,16 +199,20 @@ def _paid_together(table: Table, seat: int) -> list[str]:
     def takes(name: str) -> int:
         cost = mana.parse_cost((lookup(name) or {}).get("mana_cost") or "") or (0, [])
         return cost[0] + len(cost[1]) + tax.get(name, 0)
-    spent = {tuple(chosen): sum(takes(name) for name in chosen) for chosen in table.payable_together(seat) if len(chosen) > 1}
-    return lines + [f"- together: {' + '.join(chosen)} ({spent[chosen]} of the {total})" for chosen in sorted(spent, key=spent.get, reverse=True)[:4]]
+
+    def together(chosen: tuple[str, ...]) -> str:
+        said = f"- together: {' + '.join(chosen)} ({sum(takes(name) for name in chosen)} of the {total})"
+        if len(chosen) <= _ORDERS_TRIED and all(table.payments_in_turn(seat, list(order)) is not None for order in set(itertools.permutations(chosen))):
+            return said
+        paid = table.payments_together(seat, list(chosen)) or []
+        return said + ", but only as paid here, since the table's own choice for one could tap what another needs: " \
+            + "; ".join(f"{offer['name']} {_written(offer)}" for offer in paid)
+    sets = sorted((tuple(chosen) for chosen in table.payable_together(seat) if len(chosen) > 1), key=lambda chosen: sum(takes(name) for name in chosen), reverse=True)
+    return lines + [together(chosen) for chosen in sets[:4]]
 
 
-def _also(castable: dict) -> str:
-    """What a card the mana pays for costs besides, as the table found it (`Table.affordable`)."""
-    if "also" not in castable:
-        return ""
-    return f" (by mana alone: it also costs \"{castable['also']}\", which the table could not check)" if castable.get("unchecked") else \
-        f" (and its additional cost, which you can pay: {castable['also']})"
+# A set of more cards than this is not tried in every order of casting them, and is given its payments.
+_ORDERS_TRIED = 4
 
 
 def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> list[str]:
@@ -191,7 +223,7 @@ def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> li
     if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold", "replacement")):
         return []
     mine = [(obj, k) for obj in _creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
-            and mechanics.attack_problem(game, obj, lookup) is None and "infect" not in str((lookup(obj.name) if lookup else None) or obj.token or "").lower()]
+            and mechanics.attack_problem(game, obj, lookup) is None and not mechanics.facts(game, obj, lookup)["as_counters"]]  # infect takes no life
     lines = []
     for other in game.seats:
         if other.index == seat or other.status != "alive" or not mine:
@@ -385,19 +417,13 @@ def briefing(table: Table, database: CardDatabase, names: list[str], seat: int, 
     done = [f"- [{e['step']}] " + " ".join(e["public"]) for e in table.events
             if e["seat"] == seat and e["turn"] == table.game.turn.number and e["public"]
             and e["tool"] not in ("pass_priority", "write_notes")][-25:]
-    affordable = table.affordable(seat)
     return "\n".join([*([] if again else ["WHAT YOU HAVE ALREADY DONE THIS TURN (do not repeat it: each ability triggers once per event)",
                                            *(done or ["(nothing yet)"]), ""]),
                       "THE TABLE (the codes in brackets are your handles; NOW is a creature's current power and toughness as "
                       "the auditor last worked it out: trust it unless the board has changed since)",
                       describe(view, database), "", "STANDINGS (the table's count: printed values, counters and the auditor's numbers)",
                       *_standings(table, seat), "", "YOUR HAND", *(hand or ["(empty)"]), *_land_for_turn(table, seat),
-                      "", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (one at a time; before cost reducers, Treasures or X; a card "
-                      "whose additional cost you have no way of paying is left out), with a payment you can use as it stands:",
-                      *([f"- {a['name']}: cast {{\"card\": \"{a['card']}\", \"payment\": "
-                         + json.dumps({"tap": a["tap"], **({"pool": a["pool"]} if a.get("pool") else {})}) + "}" + _also(a)
-                         for a in affordable] or ["- nothing"]),
-                      *_paid_together(table, seat),
+                      *_payable(table, seat),
                       *_before_attacking(table, seat, database),
                       *(["", "YOUR TRIGGERS WAITING TO GO ON THE STACK (offered on what the table saw happen: a condition in a trigger's own "
                              "text is yours to check)", *waiting, set_off(table)] if waiting else []),

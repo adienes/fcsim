@@ -304,7 +304,8 @@ def plan(bills: list[Cost], available: list[Use], *, need: dict[str, int] | None
     nothing over one that costs life, and that over one that costs its permanent; mana that may be spent on little
     else; then the colors the cards not being paid for want least (`need`: symbols of each color among them), so that
     generic mana is not paid with the one Forest another card in hand is waiting for; then a source of one color over
-    one of several, and a small one over a large. The same board and the same costs give the same payment."""
+    one of several, and a small one over a large. Nothing is tapped that the cost is paid as well without (`_needed`).
+    The same board and the same costs give the same payment."""
     need = need or {}
 
     def rank(use: Use) -> tuple:
@@ -362,7 +363,19 @@ def plan(bills: list[Cost], available: list[Use], *, need: dict[str, int] | None
             if found is not None:
                 return found
         return None
-    return place(0, order, ((),) * len(bills), ((),) * len(bills), (0,) * len(bills))
+    found = place(0, order, ((),) * len(bills), ((),) * len(bills), (0,) * len(bills))
+    return None if found is None else [_needed(bill, used) for bill, used in zip(bills, found, strict=True)]
+
+
+def _needed(cost: Cost, used: list[Use]) -> list[Use]:
+    """A payment without the uses the cost is paid as well without. Sources are taken smallest first, so {2} was paid
+    with a Forest and then a Sol Ring, three mana for two, and the mana over was lost."""
+    kept = list(used)
+    for use in used:
+        rest = [other for other in kept if other is not use]
+        if pays(cost, rest):
+            kept = rest
+    return kept
 
 
 @dataclass
@@ -421,6 +434,22 @@ def settle(game: Game, cost: Cost | None, tapped: list[Obj], floating: list[str]
 def cost_of(card: dict | None, tax: int) -> Cost | None:
     cost = parse_cost((card or {}).get("mana_cost") or "") if card and "Land" not in card.get("types", []) else None
     return (cost[0] + tax, cost[1]) if cost is not None else None
+
+
+def beside(game: Game, seat: int, cost: Cost, card: dict | None, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None, *,
+           spent: frozenset[int] | set[int] = frozenset()) -> list[Cost | None]:
+    """The costs a payment for one card (`cost`, and what the table was told of it) should leave the colors for: of
+    `cards` (as for `affordable`), those that could be paid for beside it, since mana left untapped is of use to no
+    other; all of them where none could. A card too dear to cast this turn used to count: with six green symbols held
+    and unpayable, {1} was paid with the Plains that the white card beside it needed. `spent` are the uses
+    (`Use.slot`) already taken."""
+    costs = [(cost_of(other, tax), other) for _, other, tax in cards]
+    ready = usable(game, seat, lookup)
+
+    def fits_beside(other_cost: Cost | None, other: dict | None) -> bool:
+        available = [use for use in uses(game, seat, lookup, paying=[card, other], ready=ready) if use.slot not in spent]
+        return other_cost is not None and plan([cost, other_cost], available) is not None
+    return [other_cost for other_cost, other in costs if fits_beside(other_cost, other)] or [other_cost for other_cost, _ in costs]
 
 
 def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None) -> list[tuple[str, list[Use]]]:

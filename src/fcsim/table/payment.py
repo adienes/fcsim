@@ -119,17 +119,27 @@ def automatic(args: dict) -> bool:
     return written == "auto" or (isinstance(written, dict) and bool(written.get("auto")))
 
 
+def choice(game: Game, seat: int, cost: mana.Cost, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None], *, source: Obj | None = None,
+           spent: frozenset[int] | set[int] = frozenset()) -> list[mana.Use] | None:
+    """The payment the table makes by itself for "auto", or None where the seat's untapped mana and pool cannot pay: see
+    `mana.plan` for what it spends first. `others` are the costs of the cards its player holds beside this one, whose
+    colors it leaves where it can; `source` is the permanent whose ability is being paid for, never tapped for its own
+    cost; `spent` are the uses (`mana.Use.slot`) an earlier choice has taken, for whoever asks about several in a row."""
+    available = [use for use in mana.uses(game, seat, lookup, paying=[card]) if (source is None or use.id != source.id) and use.slot not in spent]
+    found = mana.plan([cost], available, need=mana.need_of(others))
+    return found[0] if found is not None else None
+
+
 def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None],
             source: Obj | None) -> list[mana.Use]:
-    """The payment the table makes by itself for "auto": see `mana.plan` for what it spends first."""
+    """`choice`, for a call: refused in words where the table cannot make one."""
     if cost is None:
         raise TableError("cannot_pay", f"The table does not know what {name} costs in mana, so it cannot choose the payment: give `tap` and `pool` yourself.")
-    available = [use for use in mana.uses(game, seat, lookup, paying=[card]) if source is None or use.id != source.id]
-    found = mana.plan([cost], available, need=mana.need_of(others))
+    found = choice(game, seat, cost, card, lookup, others, source=source)
     if found is None:
         raise TableError("cannot_pay", f"{name}: your untapped mana and your pool cannot pay {shown}, as far as the table can tell. If something else pays or "
                                        "changes the cost, give the payment yourself, with a `note` saying what.")
-    return found[0]
+    return found
 
 
 def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, spell: Obj | None = None,
