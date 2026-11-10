@@ -106,7 +106,11 @@ guidance it began with. A goldfish is the same driver with a second seat nobody 
 
 **Reading a game** (`fcsim.play`: `status`, `recap`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
 `narrative`). All but the narrative are computed from the journal with no model, and read only
-what stands: a line of play a rewind took back happened to nobody. `recap` tells one game on one
+what stands: a line of play a rewind took back happened to nobody. `status` says where a game
+stands and where its time went, while it is played or after, and how the players' calls ran: the
+plans and how far each got, the wakes that were one round trip, the pairs of round trips that most
+often followed one another, and how far each pass moved the game before the same player called
+again, which is where a round trip that could have been spared shows. `recap` tells one game on one
 screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
 the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
 each commander's casts; the clock, the cost and the findings the directory records. It names a
