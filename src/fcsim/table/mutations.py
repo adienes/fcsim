@@ -175,6 +175,16 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
     return obj
 
 
+def control(game: Game, obj: Obj, seat: int) -> None:
+    """A permanent changes controller where it stands, and what the ledger says of it goes with it: whose trigger it
+    is, who its "you" and "opponent" are, whose step it holds. A stolen permanent's hooks used to stay with the player
+    it was stolen from."""
+    was, obj.controller = obj.controller, seat
+    for entry in game.ledger if game.mechanics >= 10 else ():
+        if entry.get("source") == obj.id:
+            entry.update({key: seat for key in ("controller", "seat", "whose") if type(entry.get(key)) is int and entry[key] == was})
+
+
 def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
     """A player leaves: everything they own leaves with them, and their spells leave the stack."""
     player = game.seats[seat]
@@ -188,7 +198,7 @@ def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
         del game.objects[obj.id]
     for obj in game.objects.values():
         if obj.controller == seat:
-            obj.controller = obj.owner
+            control(game, obj, obj.owner)
         if obj.attached_to is not None and obj.attached_to not in game.objects:
             obj.attached_to = None
     game.stack[:] = [item for item in game.stack if item.controller != seat]

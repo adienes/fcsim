@@ -188,7 +188,7 @@ def apply_op(game: Game, dice: Dice, actor: int, op: dict, told: Told, *, by_tab
             told.public.append(f"{me} clears the notes on {_named(obj)}.")
         case "set_controller":
             obj = _selected(game, dice, actor, op)[0]
-            obj.controller = _seat(game, op.get("controller"))
+            mutations.control(game, obj, _seat(game, op.get("controller")))
             obj.entered_turn = game.turn.number  # it has not been under this control since the turn began
             told.public.append(f"{_who(game, obj.controller)} now controls {_named(obj)}{because}.")
         case "face":

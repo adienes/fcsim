@@ -157,6 +157,21 @@ def test_moving_a_card_within_a_library_shows_it_to_nobody():
     assert table.view(0)["seats"][0]["library"]["known"][0]["from_top"] == 31 and "known" not in table.view(1)["seats"][0]["library"]
 
 
+def test_a_stolen_permanents_hooks_follow_it_to_its_new_controller():
+    def stolen(mechanics: int | None) -> Table:
+        table, runner = with_tokens((0, "Sentinel"), mechanics=mechanics)
+        table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, "Sentinel"), "text": "Whenever an opponent casts a spell, draw.",
+                            "on": {"event": "cast", "who": "opponent"}}])
+        runner.step(0, "act", {"because": "Bob steals it", "mutations": [{"op": "set_controller", "obj": "@Sentinel", "controller": 1}]})
+        runner.step(0, "cast", {"card": f"@{spell_in_hand(table, 0)}"})
+        runner.step(0, "pass_priority")
+        assert replays(table)
+        return table
+    table = stolen(None)
+    assert table.view(0)["ledger"][0]["controller"] == 1 and table.expected() == [(1, "triggers")]   # Ann is now the opponent
+    assert stolen(9).expected() == [(1, "priority")]                                                  # as it was played
+
+
 def test_a_question_asked_as_combat_damage_is_dealt_ends_the_step_when_it_is_answered():
     table, runner, n = combat_table({})
     to_damage(table, runner, [(n["A1"], 1)], [])

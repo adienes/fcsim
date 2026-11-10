@@ -29,6 +29,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # The auditor's stamp on a creature moves with the +1/+1 and -1/-1 counters put on or taken off after it was made.
 # A spell cast face down enters face down, and a face-down object is nameless to the facts triggers are matched against. A card
 # moved between hidden zones is known afterwards to those who knew it before, not to whoever moved it.
+# A permanent's hooks follow it to a new controller.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 MECHANICS = 10
 
