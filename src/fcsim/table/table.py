@@ -564,16 +564,26 @@ class Table:
                 [f"{ops.public_name(source)} has more than one mana ability, and the table cannot tell which this is: what it costs beside mana is yours to pay."] if unsure else
                 [f"{ops.public_name(source)} has more than one mana ability that costs \"{ability['cost']}\", and the table cannot tell which this is: it has paid that cost, "
                  "and what the one you used does besides (damage to you, a rider) is yours to carry out."] if ability is not None and "among" in ability else unread)
+        level, lints = (ability or {}).get("level") if rules.class_levels(game) and source.zone == "battlefield" else None, []
+        if level is not None:
+            # Rule 716.2a: "[Cost]: This Class's level becomes N. Activate only if this Class is level N-1 and only as a sorcery."
+            noted = isinstance(args.get("payment"), dict) and bool(args["payment"].get("note"))
+            if (source.level or 1) != level - 1 and not noted:
+                self._refuse("not_at_level", f"{ops.public_name(source)} is level {source.level or 1} as the table has it, and its level {level} ability can be activated only at "
+                                             f"level {level - 1} (rule 716.2a). If it gained a level some other way, say how in the payment's `note`. Nothing was done.")
+            if not self._own_main_phase(game, seat):
+                lints.append(f"{ops.public_name(source)}'s level ability can be activated only as a sorcery (rule 716.2a), and this is not {self._name(seat)}'s main phase with "
+                             "an empty stack.")
         # The card the ability came from, wherever paying its cost has sent it: a delayed trigger made as it resolves is about that card.
         item = StackItem(id=game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
-                         x=args.get("x"), payment=made.words)
+                         x=args.get("x"), payment=made.words, level=level)
         game.stack.append(item)
         self._targets(game, item)
         if game.control.kind == "priority":
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} activates {label}{ops.targets_text(game, item.targets)}"
-                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed + unread
+                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed + unread + lints
 
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None

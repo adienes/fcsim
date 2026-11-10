@@ -510,6 +510,16 @@ def _begin_resolution(game: Game) -> None:
             mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
         game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) has resolved and is on the battlefield.")
         return grant_priority(game, game.turn.active)
+    if item.level is not None:
+        # Rule 716.2a: "This Class's level becomes N." Nobody chooses anything in it, and the table then knows the level, which no counter shows.
+        source = game.objects.get(item.source)
+        if source is not None and source.zone == "battlefield":
+            source.level = item.level
+            with triggers.doing(game, triggers.of_item(item)):
+                triggers.saw(game, "level", name=source.name, controller=source.controller, obj=source, nth=item.level)
+        game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) has resolved: " + (
+            f"it is now level {item.level} (rule 716.2a)." if source is not None and source.zone == "battlefield" else "it is no longer on the battlefield, and nothing happens."))
+        return grant_priority(game, game.turn.active)
     if item.script and rules.modifiers_apply(game):
         from . import scripts
         why = ledger.unsure(game, scripts.concrete(game, item.script, item.controller, item.bound), item.controller)

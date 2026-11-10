@@ -80,5 +80,6 @@ targets_seen = _since(15, "targets_seen", "A spell or ability put on the stack w
                                           "(`targeted`)")
 doings_recorded = _since(15, "doings_recorded", "A journal event holds what the table saw happen in it (`facts`), each with what it was the doing of, and a "
                                                 "player's leaving with its reason")
+class_levels = _since(15, "class_levels", "A Class's level ability resolves by the table: the Class becomes that level (rule 716.2a), which the table then knows")
 loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
                                                   "there says how many")

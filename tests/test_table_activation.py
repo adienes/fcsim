@@ -330,6 +330,46 @@ def test_a_sacrifice_is_left_to_its_player_while_an_effect_speaks_of_where_it_go
     assert tapped(table) == ["Scalding Tarn"] and table.game.seats[0].life == 39 and "sacrifice Scalding Tarn: the table has not moved it" in done["lints"][0]
 
 
+GUILD = {"Tinkers' Guild": facts("Tinkers' Guild", "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, draw a card.\n{1}: Level 2\n{T}: Add {G}.\n"
+                                 "{2}: Level 3\nWhen this Class becomes level 3, create a 1/1 colorless Thopter artifact creature token with flying.",
+                                 type_line="Enchantment — Class", cost="{G}", produced="G")}
+
+
+def test_a_class_becomes_the_level_its_own_ability_gives_it_and_the_table_then_knows_it():
+    """A Class's level is a designation no counter shows (rule 716.2b). Its level ability is printed with its cost, which the table now reads, and "this Class's level
+    becomes N" leaves nothing to choose (716.2a): the table resolves it, and from then on counts what the Class has at that level."""
+    table, runner = position([], ["Tinkers' Guild", "Island", "Island", "Island"], cards={**MORE, **GUILD})
+
+    def guild(of: Table = table) -> dict:
+        return next(card for card in of.view(0)["battlefield"] if card["name"] == "Tinkers' Guild")
+    table.apply_hooks([{"kind": "event_trigger", "source": "Tinkers' Guild", "text": "When this Class becomes level 3, create a Thopter.", "on": {"event": "level", "self": True, "nth": 3}}])
+    assert "level" not in guild() and [s for s in table.mana_ready(0) if s["card"] == guild()["handle"]] == []         # at level 1 it makes no mana
+    early = runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{2}: Level 3", "payment": "auto"}, error="not_at_level")
+    assert "is level 1 as the table has it, and its level 3 ability can be activated only at level 2 (rule 716.2a)" in early["error"]["message"]
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{1}: Level 2", "payment": "auto"})
+    for seat in (0, 1, 2):
+        done = runner.step(seat, "pass_priority")
+    assert "Tinkers' Guild (Ann) has resolved: it is now level 2 (rule 716.2a)." in done["log"] and table.expected() == [(0, "priority")]      # nobody was asked to resolve it
+    assert guild()["level"] == 2 and [s["colors"] for s in table.mana_ready(0) if s["card"] == guild()["handle"]] == [["G"]] and not table.view(0)["waiting_triggers"]
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{2}: Level 3", "payment": "auto"})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert guild()["level"] == 3 and [t["text"] for t in table.view(0)["waiting_triggers"]] == ["When this Class becomes level 3, create a Thopter. (because Tinkers' Guild became level 3)"]
+    assert replays(table)
+    runner.step(0, "skip_trigger", {"pending": table.view(0)["waiting_triggers"][0]["handle"]})
+    runner.step(0, "act", {"because": "bounced and replayed", "mutations": [{"op": "move", "obj": "@Tinkers' Guild", "to": "hand"}]})
+    runner.step(0, "act", {"because": "bounced and replayed", "mutations": [{"op": "move", "obj": "@Tinkers' Guild", "to": "battlefield"}]})
+    assert "level" not in guild()                                                                    # a new object: level 1 again
+    # A level gained some other way is said in the payment's note; and a game of before resolves the ability by hand, as it did.
+    said = runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{2}: Level 3", "payment": {"note": "level 2 was given by an effect; paid with floating mana"}})
+    assert "lints" not in said
+    old, runner = position([], ["Tinkers' Guild", "Island"], cards={**MORE, **GUILD}, mechanics=14)
+    runner.step(0, "activate", {"source": "@Tinkers' Guild", "ability": "{1}: Level 2", "payment": {"tap": ["@Island"]}})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert old.expected() == [(0, "resolution")] and "level" not in guild(old) and replays(old)
+
+
 @pytest.mark.parametrize("kinds, line, fits", [([["Elve"]], "Creature — Elf Warrior", True), ([["Mercenarie"]], "Creature — Human Mercenary", True),
                                                ([["Zombie"]], "Creature — Zombie", True), ([["Elve"]], "Creature — Eldrazi", False), ([["Sphinxe"]], "Creature — Sphinx", True)])
 def test_a_kind_named_in_the_plural_is_the_word_whose_plural_it_was(kinds, line, fits):

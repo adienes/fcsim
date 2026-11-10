@@ -78,12 +78,14 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
 
 
 def _at_its_level(card: dict, obj: Obj) -> dict:
-    """A card with levels (`Card.table_facts`: a leveler, a station card) as it is with the counters on this permanent:
-    what it always has, and with it the keywords, mana abilities and combat facts of each level its counters reach, and
-    a leveler's power and toughness there. A level the table cannot count (a Class's) is never reached: what it gives
-    is its player's to say, as an effect on no card is."""
-    reached = [level for level in card.get("levels") or () if level["counter"] is not None and obj.zone == "battlefield"
-               and level["min"] <= obj.counters.get(level["counter"], 0) and (level["max"] is None or obj.counters.get(level["counter"], 0) <= level["max"])]
+    """A card with levels (`Card.table_facts`: a leveler, a Class, a station card) as it is at the level of this
+    permanent: what it always has, and with it the keywords, mana abilities, other abilities and combat facts of each
+    level it has reached, and a leveler's power and toughness there. A leveler's and a station card's level is the
+    counters on it; a Class's is the level its own level abilities have given it as they resolved (`Obj.level`, rule
+    716.2), and 1 for a Class that has gained none."""
+    def at(level: dict) -> int:
+        return obj.counters.get(level["counter"], 0) if level["counter"] is not None else obj.level or 1
+    reached = [level for level in card.get("levels") or () if obj.zone == "battlefield" and level["min"] <= at(level) and (level["max"] is None or at(level) <= level["max"])]
     for level in reached:
         combat, more = card.get("combat") or {}, level["combat"]
         card = {**card, "keywords": [*card.get("keywords", []), *level["keywords"]], "mana": [*(card.get("mana") or []), *level["mana"]],

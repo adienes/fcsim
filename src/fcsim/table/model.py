@@ -116,6 +116,7 @@ class Obj:
     entered_turn: int | None = None
     computed: dict | None = None                      # current power and toughness as the auditor last worked them out
     stays: bool = False                               # a commander its owner chose to leave in this zone (rule 903.9a is a "may")
+    level: int | None = None                          # a Class's level, a designation and no counter (rule 716.2b); None is level 1 (716.2d)
     public: bool = False                              # everyone knows its face
     known_by: set[int] = field(default_factory=set)   # seats that know its face while it is not public
 
@@ -145,6 +146,7 @@ class StackItem:
     script: list | None = None    # a triggered ability the table resolves itself (see `scripts`)
     bound: dict = field(default_factory=dict)  # what "self" and "it" meant when it triggered, by uid
     given: bool = False           # the script is its controller's own, written for this one trigger, not a card's trusted one
+    level: int | None = None      # a Class's level ability (rule 716.2a): the level its Class becomes as this resolves, with nothing for anyone to do
 
 
 @dataclass

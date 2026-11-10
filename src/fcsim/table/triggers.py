@@ -31,6 +31,9 @@ are "whenever this creature becomes the target of a spell" and "whenever a creat
 the target of a spell or ability an opponent controls". In game 0211 Arcane Denial targeted Goldspan
 Dragon and its trigger was never offered: `cast` recorded the target, and no pattern could wait on it.
 
+`level` is a Class becoming a level as its level ability resolves (rule 716.2a), with the level as `nth`:
+{"event": "level", "self": true, "nth": 2} is "when this Class becomes level 2".
+
 A condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
 after the fact. A loose match is safe, since the controller declines a trigger that does not apply; a
 missing one is what the auditor is for.
@@ -46,13 +49,13 @@ from .model import Game
 
 # One thing the table saw happen, built only by `fact` below. Every fact has the first eight keys; the rest depend on the event.
 Fact = TypedDict("Fact", {
-    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped, targeted
+    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped, targeted, level
     "id": int | None, "old_id": int | None, "name": str, "type_line": str, "controller": int | None, "was_controller": int | None, "token": bool,
     "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"; targeted: those, "spell" or "card"
     "by": str, "source": str,                      # targeted: "spell" or "ability", and the name of what it is a spell or an ability of
     "amount": int, "combat": bool, "to_player": int | None, "target_id": int | None,   # damage
     "delta": int, "kind": str,                     # life and counters; the kind of counter
-    "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step
+    "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step; level: the level a Class became
     "step": str, "turn_of": int,                   # when: the step it happened in, and whose turn it was
     "attachments": list[int],                      # what was attached to the object
 }, total=False)
@@ -78,6 +81,7 @@ ALIASES: dict[str, dict] = {
     "tapped": {"event": "tapped"},
     "untapped": {"event": "untapped"},
     "targeted": {"event": "targeted"},
+    "level": {"event": "level"},
 }
 _PUBLIC_ZONES = {"battlefield", "graveyard", "exile", "stack", "command"}
 
@@ -173,6 +177,8 @@ def because(game: Game, fact: dict) -> str:
         return f"{name} dealt {fact.get('amount')} {'combat ' if fact.get('combat') else ''}damage to {target}"
     if fact["event"] == "life":
         return f"{name} {'gained' if int(fact.get('delta') or 0) > 0 else 'lost'} {abs(int(fact.get('delta') or 0))} life"
+    if fact["event"] == "level":
+        return f"{name} became level {fact.get('nth')}"
     if fact["event"] == "targeted":
         whose = f" ({game.seats[fact['controller']].name})" if fact.get("controller") is not None else ""
         return f"{name} became the target of {fact.get('source') or 'something'}{whose}" + (", an ability" if fact.get("by") == "ability" else "")
