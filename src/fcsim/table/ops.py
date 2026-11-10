@@ -451,11 +451,11 @@ def _attach(s: Step) -> None:
 
 
 @mutation("mana", "add=text: \"RRG\"", "remove=text", "until=text: " + " | ".join(f'"{t}"' for t in mana.LIFETIMES), "keep=text", "colors=text", "seat", own=True,
-          doc="mana that is made and not spent at once (firebending, a ritual, a Treasure cracked early) goes into your mana pool, which "
-              "everyone can see; spend it with `pool` in a payment. It empties as the step ends unless `until` says the effect keeps it longer "
-              "(\"kept\": while a permanent of yours says unspent mana is not lost). `remove` takes mana out again. `keep` (with `colors`, e.g. "
-              "\"R\") makes what is already in your pool last that long: a spell that says \"until end of turn, you don't lose unspent red "
-              "mana\" is {keep: \"end_of_turn\", colors: \"R\"}.")
+          doc="mana made and not spent at once (firebending, a ritual, a mana ability activated by itself) goes into your mana pool, which "
+              "everyone sees; spend it with `pool` in a payment. It empties as the step ends unless `until` says an effect keeps it longer "
+              "(\"kept\": while a permanent of yours says unspent mana is not lost). `remove` takes mana out again. `keep` with `colors` "
+              "makes what is already in your pool last that long: \"until end of turn, you don't lose unspent red mana\" is {keep: "
+              "\"end_of_turn\", colors: \"R\"}.")
 def _mana(s: Step) -> None:
     # Floating mana had nowhere to live: it was a note on a permanent, and the auditor twice caught it spent twice.
     op = s.op
@@ -485,9 +485,8 @@ _DELAY_STEPS = ("upkeep", "draw", "main1", "begin_combat", "end_combat", "main2"
 
 
 @mutation("delay", "step!: " + " | ".join(_DELAY_STEPS), "text!", "whose=any: \"mine\" | seat", "source=obj: the card it is about",
-          doc="a delayed trigger (\"return it at the beginning of the next end step\", \"at the beginning of your next upkeep, sacrifice "
-              "it\"): the table puts it in front of you when that step next begins, on anyone's turn unless `whose` says otherwise. "
-              "Without `source` it is about what you are resolving.")
+          doc="a delayed trigger (\"return it at the beginning of the next end step\"): the table puts it in front of you when that "
+              "step next begins, on anyone's turn unless `whose` says otherwise. Without `source` it is about what you are resolving.")
 def _delay(s: Step) -> None:
     # A delayed triggered ability belongs to no permanent ("return it at the beginning of the next end
     # step", after the card that said so has left), so no hook can carry it. In the fifth pod Norin the
@@ -704,8 +703,8 @@ _COUNTERED_TO = ("graveyard", "exile", "hand", "library", "command")
 
 
 @mutation("counter", "item!: stack handle", "to: " + " | ".join(_COUNTERED_TO), "position: \"top\" | \"bottom\" (library)", aliases=("remove_from_stack",),
-          doc="takes a spell or ability off the stack, countered or not. A spell's card goes to its owner's graveyard, or where `to` says "
-              "(\"hand\" for a spell returned to it); a copy or a token ceases to exist; an ability just goes.")
+          doc="takes a spell or ability off the stack, countered or not. A spell's card goes to its owner's graveyard, or where `to` "
+              "says; a copy or a token ceases to exist; an ability just goes.")
 def _counter(s: Step) -> None:
     game, op = s.game, s.op
     item = next((i for i in game.stack if i.id == op.get("item")), None)

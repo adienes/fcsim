@@ -10,6 +10,7 @@ from test_plan import Scripted, main_phase, play, the_turn
 
 from fcsim.play.briefing import SYSTEM
 from fcsim.table import ledger
+from fcsim.tools.player import PLAYER_TOOLS
 
 DRAIN = {"text": "Whenever you sneeze, each opponent loses 1 life.", "script": [{"op": "life", "who": "each_opponent", "delta": -1}]}
 
@@ -124,27 +125,39 @@ def test_a_card_in_a_graveyard_is_named_by_its_name_as_the_pilot_is_told(databas
     assert runner.results[0]["ok"] and not wake["tool_errors"] and "Counterspell" in {table.game.objects[i].name for i in table.game.seats[me].hand}
 
 
-def test_a_trigger_the_table_does_not_list_goes_on_after_the_listed_ones_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
+def test_a_trigger_the_table_does_not_list_goes_on_beside_the_listed_ones_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
     """One pilot, with three listed triggers waiting, could not add a fourth the table had not listed ("add_trigger without
-    pending refused"), and the ability was missed. What the system prompt says of it is held here to what the table does."""
-    said = " ".join(SYSTEM.split())
-    assert "Put it on the stack once the listed ones have gone on or been declined" in said and "is taken for a listed one, or refused" in said
+    pending refused"), and the ability was missed. What the system prompt and the tool say of it is held here to what the
+    table does, clause by clause."""
+    said, tool = " ".join(SYSTEM.split()), next(t for t in PLAYER_TOOLS if t["name"] == "add_trigger")["description"]
+    assert "naming its `source` and its text: it goes on beside the listed ones, which still wait for you" in said
+    assert "a call without one that names a listed trigger's permanent, uses its words or says nothing is taken for that listed trigger, and refused where two could be meant" in said
+    assert "goes on beside the waiting ones" in tool and "give its handle in `pending`" in tool
     pod, me, at, lands = main_phase(database, tmp_path)
     table = pod.sitting.table
     table.act(me, "cast", {"card": at["Sol Ring"], "payment": {"tap": [lands[0]]}, "resolves": "auto_permanent"})
     table.act(me, "pass_priority")
     table.act((me + 1) % 3, "pass_priority")
-    table.queue_trigger(me, "A listed ability: you gain 1 life.")              # as if the permanent's arrival set two abilities off
-    table.queue_trigger(me, "Another listed ability: you gain 2 life.")
+    table.queue_trigger(me, "A listed ability: you gain 1 life.")              # as if the permanent's arrival set three abilities off
+    table.queue_trigger(me, "Whenever Sol Ring enters, you gain 2 life.")
+    table.queue_trigger(me, "A third trigger: scry 1.")
     table.act((me + 2) % 3, "pass_priority")
-    assert table.expected() == [(me, "triggers")]                # the spell has resolved, and two listed triggers wait before its player has priority
-    unlisted = {"text": "An ability the table did not list: draw a card."}
-    assert table.act(me, "add_trigger", unlisted)["error"]["code"] == "pending_required"      # with two listed, a call without `pending` is refused
-    first, second = [t["handle"] for t in table.view(me)["waiting_triggers"]]
-    assert "ok" in table.act(me, "add_trigger", {"pending": first})
-    assert "ok" in table.act(me, "add_trigger", unlisted)                                     # with one listed, it is taken for that one, which is used up
-    assert not table.game.pending_triggers and table.expected() == [(me, "priority")] and second not in [t["handle"] for t in table.view(me)["waiting_triggers"]]
-    assert "ok" in table.act(me, "add_trigger", unlisted) and len(table.game.stack) == 3     # with none waiting, it goes on as itself
+    assert table.expected() == [(me, "triggers")]                # the spell has resolved, and the listed triggers wait before its player has priority
+    waiting = lambda: [t["handle"] for t in table.view(me)["waiting_triggers"]]  # noqa: E731
+    first, second, third = waiting()
+    unlisted = {"text": "Something the table did not see: draw a card."}
+    assert "ok" in table.act(me, "add_trigger", unlisted)                                     # other words: a trigger of its own, beside the listed ones
+    assert len(table.game.stack) == 1 and waiting() == [first, second, third] and table.expected() == [(me, "triggers")]
+    assert table.events[-1]["args"]["pending"] is False                                       # and the journal says it was none of them
+    assert table.act(me, "add_trigger", {})["error"]["code"] == "pending_required"            # says nothing, and three could be meant: refused
+    sol_ring = next(o["handle"] for o in table.view(me)["battlefield"] if o.get("name") == "Sol Ring")
+    assert "ok" in table.act(me, "add_trigger", {"source": sol_ring})                         # names the permanent a listed trigger is about: that one
+    assert waiting() == [first, third] and len(table.game.stack) == 2
+    assert "ok" in table.act(me, "add_trigger", {"text": "The listed ability: I gain 1 life."})   # uses a listed trigger's words: that one
+    assert waiting() == [third] and len(table.game.stack) == 3
+    assert "ok" in table.act(me, "add_trigger", {})                                           # says nothing, and one waits: that one
+    assert not table.game.pending_triggers and table.expected() == [(me, "priority")] and len(table.game.stack) == 4
+    assert "ok" in table.act(me, "add_trigger", unlisted) and len(table.game.stack) == 5     # with none waiting, it goes on as itself
 
 
 def attack(at: dict, victim: int) -> dict:

@@ -128,9 +128,11 @@ that speak of cards now gone reported, and with `--strip-primer` exactly those s
 made the pilots better. A scenario is one decision with one right answer: a position put on a real
 table, put to the pilot by the game's own driver (the same system prompt, briefing, questions and
 tools), played to the end of the turn, and scored with no model by a small closed vocabulary of
-checks over what the table saw. 29 scenarios in five tiers: opening hands, sequencing, combat,
-interaction, multiplayer; several are mistakes real games recorded. Each carries a written right
-line that must pass its checks and a wrong line that must fail them, and seven right lines are
+checks over what the table saw. 44 scenarios in seven tiers: opening hands, sequencing, combat,
+interaction, multiplayer, bookkeeping (an effect carried out exactly: who loses what, which trigger
+is real, the one the table does not list) and turns (more than one decision, where the order
+matters); most of the last two are mistakes real games recorded. Each carries a written right
+line that must pass its checks and a wrong line that must fail them, and eleven right lines are
 played a second time as a single `plan`, which must leave the same game.
 
 ```sh

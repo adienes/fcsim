@@ -78,9 +78,10 @@ through your own upkeep and draw steps when nothing is waiting there.
 table has waiting for you, and says of each whether a `script` can resolve it for you. The table offers a \
 trigger on what it saw happen and cannot read a condition: check each one's own text against what happened, \
 and decline it with skip_trigger if it did not really trigger. An ability the table does not list is yours \
-to remember: each ability triggers once for each event. Put it on the stack once the listed ones have gone \
-on or been declined (hold priority after the last with "pass": false), naming its `source` and its text: \
-without `pending`, a call made while listed triggers wait is taken for a listed one, or refused.
+to remember: each ability triggers once for each event. Put it on the stack with add_trigger, naming its \
+`source` and its text: it goes on beside the listed ones, which still wait for you. Name a listed trigger \
+by its `pending` handle: a call without one that names a listed trigger's permanent, uses its words or \
+says nothing is taken for that listed trigger, and refused where two could be meant.
 - State-based actions are yours to carry out, except what the table does itself: a player at 0 life, 10 \
 poison or 21 commander damage is removed; a creature with lethal damage marked on it dies when the table \
 knows its numbers; and a commander that goes to a graveyard or to exile, or would go to a hand or library, \

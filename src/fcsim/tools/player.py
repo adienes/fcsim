@@ -7,20 +7,27 @@ from ..rules import RulesError, RulesReference
 from ..table import Table, ops
 from . import scripting
 
-_HANDLE = {"type": "string", "description": "A handle, such as \"c12\"."}
+_HANDLE = {"type": "string"}  # a handle, such as "c12": the system prompt says what handles are
 _TARGETS = {"type": "array", "description": "Each is {\"object\": handle}, {\"seat\": number} or {\"stack_item\": handle}.", "items": {"type": "object"}}
-_PAYMENT = {"type": "object", "description": "`tap`: permanents you control to tap for the cost. `pool`: mana spent from your mana pool (\"RR\"). "
-            "The table checks that together they make the cost, colors included. `note`: anything else (life paid, a card discarded, a "
-            "Treasure sacrificed, a cost reducer); with a note the sums are the auditor's to check.",
-            "properties": {"tap": {"type": "array", "items": _HANDLE}, "pool": {"type": "string"}, "note": {"type": "string"}}}
+_HANDLES = {"type": "array", "items": _HANDLE}
+# A payment as `table.payment` takes it. What the table charged by itself and what it left owed come back in `log` and `lints`.
+_PAYMENT = {"type": ["string", "object"],
+            "description": "\"auto\": the table chooses what to tap; pay so unless you have a reason to choose. Or an object: `tap`, handles of "
+            "the permanents you tap, and `pool`, mana from your pool (\"RR\"), checked against the cost, colors included; `sacrifice` and "
+            "`discard`, handles of what you give up for an additional cost, which the table carries out (`auto` true beside them: it "
+            "chooses the mana); `note`, whatever else pays or changes the cost: the sums are then the auditor's. The table pays what a "
+            "mana ability costs beside the tap (a Treasure sacrificed, life, a Talisman's damage): never do that by hand as well. `log` "
+            "says what was charged, `lints` what is still yours to pay.",
+            "properties": {"tap": _HANDLES, "pool": {"type": "string"}, "sacrifice": _HANDLES, "discard": _HANDLES, "auto": {"type": "boolean"},
+                           "note": {"type": "string"}}}
 _AS_CAST = {"targets": {"type": "array", "items": {"type": "object"}, "description": "As for cast."},
-            "payment": {"type": "object", "description": "As for cast."}}
+            "payment": {"type": ["string", "object"], "description": "As for cast."}}
 _ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\": true, \"counters\": {\"+1/+1\": 2}, \"attached_to\": handle}."}
 # The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
 State-based actions are yours to carry out, except what the table does itself (it removes a player who has lost, sends a commander \
-home, and destroys a creature with lethal damage when it knows the creature's numbers): look before you move a creature that may \
+home, and destroys a creature with lethal damage when it knows its numbers): look before you move a creature that may \
 already have gone."""
 
 
@@ -29,104 +36,107 @@ def _tool(name: str, description: str, properties: dict | None = None, required:
             "inputSchema": {"type": "object", "properties": properties or {}, "required": list(required)}}
 
 
-_BATCH = {"type": "array", "items": {"type": "object"}, "description": "A list of mutations."}
+_BATCH = {"type": "array", "items": {"type": "object"}}  # a list of mutations, which `resolve` describes
 _STEP = {"type": "string", "enum": ["draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
                                     "combat_damage", "end_combat", "main2", "end", "cleanup"]}
 _HOLD = {"type": "boolean", "description": "Give false only to hold priority and put something more on the stack above this."}
 _THEN_PASS = {"type": "boolean", "description": "Pass priority straight after."}
-_THEN_UNTIL = {**_STEP, "description": "Pass priority straight after and keep passing until this step."}
+_THEN_UNTIL = {"type": "string", "enum": _STEP["enum"][4:], "description": "Pass straight after, and keep passing until this step."}
 _POLICIES = ["ask", "ask_everything", "pass_unless_targeted", "pass_always"]
 PLAYER_TOOLS = [
-    _tool("get_view", "Everything you may see, as data: the turn, `pen` (whom the table waits for), each player's life and zones, the "
-          "battlefield, the stack, your hand, triggers and questions waiting for you, continuing effects, warnings. Your briefing and "
-          "results already tell you this: call it only for what they do not show."),
+    _tool("get_view", "Everything you may see, as data: the turn, `pen` (whom the table waits for), every zone, the stack, triggers and "
+          "questions waiting for you, continuing effects, warnings. Call it only for what your briefing and results do not show."),
     _tool("get_log", "What has happened, as the table saw it, with what was private to you.",
           {"since": {"type": "integer", "description": "First event number wanted; use the last `next`."}}),
     _tool("lookup_card", "Oracle text, type, cost and official rulings for a card by name.", {"name": {"type": "string"}}, ("name",)),
     _tool("lookup_rule", "The Comprehensive Rules by rule number (\"117.3c\"), glossary term or search phrase.", {"query": {"type": "string"}}, ("query",)),
-    _tool("pass_priority", "Pass priority. When every player passes in succession the top of the stack resolves, or with an empty stack "
+    _tool("pass_priority", "Pass priority. When all players pass in succession the top of the stack resolves, or with an empty stack "
           "the game moves to the next step. `until` keeps passing for you up to that later step of this turn (through combat it attacks "
-          "with nothing; \"cleanup\" ends your turn): what is on the stack resolves on the way, and you are stopped only by something "
-          "new that is yours to decide.",
+          "with nothing; \"cleanup\" ends your turn): the stack resolves on the way, and only something new that is yours to decide "
+          "stops you.",
           {"until": _STEP,
            "notes": {"type": "string", "description": "Replace your notes first, as write_notes does."},
            "policy": {"type": "string", "enum": _POLICIES,
-                      "description": "Set first how the table asks you about other players' spells, until your next turn begins. \"ask\" (the "
-                      "default): every spell and activated ability, and a triggered ability that targets you or yours. \"ask_everything\": "
-                      "every triggered ability too. \"pass_unless_targeted\": only what targets you or yours. \"pass_always\": nothing; use it "
-                      "when you are tapped out or hold nothing to respond with. Blocks, triggers and questions always come to you."},
-           "hold_for_end_step": {"type": "boolean", "description": "With `policy`: you hold an instant, a flash card or an ability for the end "
-                                 "step of the turn before yours, and are given priority there."}}),
+                      "description": "Set first what you are asked about on other players' turns, until your next turn begins. \"ask\" (the "
+                      "default): every spell and activated ability, and a trigger that targets you or yours. \"ask_everything\": every "
+                      "trigger too. \"pass_unless_targeted\": only what targets you or yours. \"pass_always\": nothing (tapped out, or "
+                      "nothing to respond with). Blocks, triggers and questions always come to you."},
+           "hold_for_end_step": {"type": "boolean", "description": "With `policy`: you hold something for the end step of the turn before "
+                                 "yours, and are given priority there."}}),
     _tool("play_land", "Play a land from your hand, or from anywhere else an effect lets you play it, with `because` naming that effect. "
           "It uses your land play for the turn.", {"card": _HANDLE, "enters": _ENTERS, "because": {"type": "string"}}, ("card",)),
     _tool("cast", "Cast a spell: it goes on the stack, and priority is passed for you so that it resolves if nobody responds. With "
           "`resolves` \"auto_permanent\" (only for a permanent that enters with nothing to decide: not tapped, no counters, choices or "
           "copy) it enters by itself; otherwise the table waits for you to `resolve` it. A spell an effect has you cast while it "
-          "resolves (cascade) is cast with this too, during the resolution. Never move a card to the stack yourself.",
+          "resolves (cascade) is cast with this too. Never move a card to the stack.",
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
            "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": _HOLD,
-           "because": {"type": "string", "description": "Only for a cast the table would not expect: the effect that lets you cast a card "
-                       "from anywhere but your hand or command zone (flashback, \"you may play it this turn\"), or a card that is no instant "
-                       "and has no flash outside your own main phase or with something on the stack, or any spell while another resolves "
-                       "(then the payment's `note` says what is or is not paid)."}}, ("card",)),
-    _tool("activate", "Activate an ability of a permanent. A mana ability (`mana_ability` true) does not use the stack; anything else "
-          "goes on the stack, and priority is passed for you so that it resolves if nobody responds.",
+           "because": {"type": "string", "description": "Only for a cast the table would not expect, naming the effect that allows it: "
+                       "from anywhere but your hand or command zone (flashback, \"you may play it this turn\"); at instant speed for a "
+                       "card that is no instant and has no flash; while another spell resolves (the payment's `note` then says what is "
+                       "or is not paid)."}}, ("card",)),
+    _tool("activate", "Activate an ability of a permanent. A mana ability (`mana_ability` true) does not use the stack: the table taps or "
+          "sacrifices its source as the ability says, and adding the mana (the `mana` mutation) is yours. Anything else goes on the "
+          "stack, and priority is passed for you so that it resolves if nobody responds.",
           {"source": _HANDLE, "ability": {"type": "string", "description": "The ability's text."}, **_AS_CAST,
            "x": {"type": "integer"}, "mana_ability": {"type": "boolean"}, "pass": _HOLD}, ("source", "ability")),
     _tool("add_trigger", "Put a triggered ability of yours on the stack. Once no other trigger of yours is waiting, priority is passed for "
           "you so that it resolves if nobody responds. For a trigger the table has waiting, give its handle in `pending`; one that says "
-          "it triggered several times stands for that many, and each call puts one of them on the stack. For a trigger marked "
-          "\"script: yes\", `script` gives its whole effect in the table's own operations and the table resolves it by itself: "
+          "it triggered several times stands for that many, and each call puts one of them on the stack. One the table does not list, "
+          "named by `source` and `text`, goes on beside the waiting ones. For a trigger marked \"script: yes\", `script` gives its "
+          "whole effect in the table's own operations and the table resolves it by itself: "
           + scripting.VOCABULARY + ".",
           {"source": _HANDLE, "text": {"type": "string"}, "targets": _AS_CAST["targets"], "pending": {"type": "string"},
            "script": {"type": "array", "items": {"type": "object"}}, "pass": _HOLD}),
-    _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, one whose condition is false, or all that remain of one "
-          "that triggered several times. Say why.", {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
+    _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, one whose condition is false, or all that is left of one "
+          "that triggered several times.", {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
     _tool("resolve", "Carry out the effect of your spell or ability that is resolving, in one call or in several (draw, see the cards, "
-          "then choose). With `finish` true the resolution ends once these mutations are made (give none if nothing is left to do): a "
+          "then choose). With `finish` true the resolution ends once these mutations are made (none if nothing is left to do): a "
           "spell's card goes to `card_to`, \"graveyard\" by default or \"battlefield\" for a permanent (with `enters`), and `pass` "
           "true then passes priority. " + MUTATIONS,
-          {"mutations": _BATCH, "finish": {"type": "boolean"}, "card_to": {"type": "string"}, "enters": _ENTERS,
-           "pass": {"type": "boolean", "description": "With `finish`: pass priority after, when you will let the rest of the stack resolve "
-                    "or are done on another player's turn. With the stack empty on your own turn a pass ends the step."}}),
+          {"mutations": {**_BATCH, "description": "A list of mutations."}, "finish": {"type": "boolean"}, "card_to": {"type": "string"},
+           "enters": {"type": "object", "description": "As for play_land."},
+           "pass": {"type": "boolean", "description": "With `finish`: pass priority after, to let the rest of the stack resolve or when "
+                    "you are done on another player's turn. With the stack empty on your own turn a pass ends the step."}}),
     _tool("act", "Change the table outside a resolution: a special action, a state-based action, a cost, a correction, a step the "
-          "table handed you. `because` must name the rule or effect. The mutations are those of `resolve`.",
+          "table handed you. `because` must name the rule or effect. The mutations are those of `resolve`. While a question waits for "
+          "your answer, only what is yours: your cards, permanents, life, counters and mana.",
           {"mutations": _BATCH, "because": {"type": "string"}}, ("mutations", "because")),
     _tool("finish_step", "You have finished a step the table handed you (a held untap or draw, the cleanup discard, a correction)."),
     _tool("declare_attackers", "Declare attackers; an empty list attacks with nothing. From your main phase, priority is passed for you "
-          "first to reach the step. Attackers are tapped unless `tap` is false (vigilance). A tapped creature, one with defender, and "
+          "first to reach the step. Attackers are tapped unless `tap` is false (vigilance). A tapped creature, one with defender and "
           "one that arrived this turn without haste are refused unless `because` names the effect that lets it attack. With `until` "
           "\"main2\" the whole combat is this one call: blocks are declared, the table deals the damage it works out, and you are stopped "
           "only if something goes on the stack or the damage needs a decision of yours.",
           {"pass": _THEN_PASS, "until": _THEN_UNTIL, "because": {"type": "string"}, "attacks": {"type": "array", "items": {"type": "object"},
                        "description": "Each is {\"attacker\": handle, \"target\": {\"seat\": n} or {\"object\": planeswalker handle}, \"tap\"?: false}."}}),
-    _tool("declare_blockers", "Declare blockers; an empty list blocks nothing. A tapped blocker, and one without flying or reach against "
-          "a flier, are refused unless `because` names the effect that allows it.",
+    _tool("declare_blockers", "Declare blockers; an empty list blocks nothing. A block the table knows to be illegal (a tapped blocker, a "
+          "flier blocked without flying or reach, a creature that can't block or can't be blocked) is refused unless `because` names "
+          "the effect that allows it.",
           {"because": {"type": "string"}, "blocks": {"type": "array", "items": {"type": "object"}, "description": "Each is {\"blocker\": handle, \"attacker\": handle}."}}),
-    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage. With priority after your attack is "
-          "declared, it first passes for you to reach it. The table shows what it worked out from each "
-          "creature's power, toughness and keywords, and `as_proposed` true deals exactly that: it moves the creatures that die, gains "
-          "lifelink life and handles a first-strike step. Give `assignments` yourself only when a card changes how this combat's damage "
-          "works (prevention, protection, another division among blockers). The table updates life, marked damage and commander damage "
-          "from them, so never repeat those as mutations; `then` is for what follows that the table did not do.",
+    _tool("combat_damage", "As the attacking player, deal this combat damage step's damage: send `as_proposed` true or `assignments`. "
+          "With priority after your attack is declared, it first passes for you to reach the step. `as_proposed` deals exactly what the "
+          "table worked out from power, toughness and keywords: it moves the creatures that die, gains lifelink life and handles a "
+          "first-strike step. Give `assignments` only when a card changes how this combat's damage works (prevention, protection, "
+          "another division among blockers); an empty list deals none. The table updates life, marked damage, commander damage and the "
+          "counters of infect and toxic from them: never repeat those as mutations. `then` is for what follows that the table did not do.",
           {"as_proposed": {"type": "boolean"}, "assignments": {"type": "array", "items": {"type": "object"},
                            "description": "Each is {\"source\": handle, \"target\": {\"seat\": n} or {\"object\": handle}, \"amount\": n}."},
            "then": _BATCH, "another_step": {"type": "boolean", "description": "After a first-strike step you dealt by hand."},
            "pass": _THEN_PASS, "until": _THEN_UNTIL}),
-    _tool("answer", "Answer a question another player's effect asks you (QUESTIONS FOR YOU). `mutations`: your own part of your "
-          "choice, made as you answer where your briefing says so.",
+    _tool("answer", "Answer a question another player's effect asks you (QUESTIONS FOR YOU). `mutations`: what your choice has you do "
+          "with what is yours (a card discarded, a permanent sacrificed, life paid), made as your own `act` before the answer.",
           {"request": {"type": "string"}, "answer": {}, "mutations": _BATCH}, ("request", "answer")),
     _tool("say", "Say something to the table; everyone sees it. Players you name in `to` answer at once, in `replies`; a few times a "
           "turn at most.",
-          {"text": {"type": "string"}, "to": {"type": "array", "items": {"type": "integer"}, "description": "Seats addressed."}}, ("text",)),
+          {"text": {"type": "string"}, "to": {"type": "array", "items": {"type": "integer"}}}, ("text",)),
     _tool("contest", "Only when woken to correct the table and sure the auditor is wrong: say why, quoting the card or the rule. A judge "
-          "rules, and the ruling is final. Do not correct and contest both. After three lost contests or disputes you may raise no "
-          "more.", {"reason": {"type": "string"}}, ("reason",)),
+          "rules, finally. Do not correct and contest both. After three lost contests or disputes you may raise no more.", {"reason": {"type": "string"}}, ("reason",)),
     _tool("dispute", "Say that another player broke the rules or carried an effect out wrongly: what and why, with the event number "
-          "if you have it. The auditor answers at its next audit, in public; if it agrees, the player puts it right. For rules "
-          "errors, not for strategy.", {"claim": {"type": "string"}, "event": {"type": "integer"}}, ("claim",)),
+          "if you have it. The auditor answers in public at its next audit; if it agrees, the player puts it right. For rules "
+          "errors, not strategy.", {"claim": {"type": "string"}, "event": {"type": "integer"}}, ("claim",)),
     _tool("write_notes", "Replace your private notes: your plans and your read of the table. Every briefing gives them back to you.",
           {"text": {"type": "string"}}, ("text",)),
     _tool("concede", "Leave the game."),
@@ -134,11 +144,10 @@ PLAYER_TOOLS = [
 # The calls a step of a plan can be: everything that acts at the table. Looking something up is done before planning.
 STEP_TOOLS = frozenset(t["name"] for t in PLAYER_TOOLS) - {"get_view", "get_log", "lookup_card", "lookup_rule", "contest", "dispute", "concede"}
 PLAN = _tool("plan", "Everything you have decided to do, as one call: an ordered list of steps, each one of your other tools with its "
-             "arguments, made for you one after another exactly as if you had called them. The plan stops, and says where and why, "
-             "at a step the table refuses; when the table stops waiting for you (another player responds, the turn ends); and after a "
-             "step that showed you something new (a card drawn, looked at, revealed, milled or searched for; a shuffle, a coin, a die; "
-             "another player acting), because the later steps were written without knowing it. Nothing after the stop is made. The "
-             "result gives what each step told you and the table as it now stands: go on from there with a new plan.",
+             "arguments, made one after another exactly as if you had called them. It stops, and says where and why, at a step the "
+             "table refuses, when the table stops waiting for you, and after a step that showed you something new (a card, a random "
+             "outcome, another player acting): the later steps were written without knowing it. Nothing after the stop is made: go on "
+             "from the result, which gives what each step told you and the table as it stands, with a new plan.",
              {"steps": {"type": "array", "description": "In order. Each is {\"tool\": name, \"args\": {...}} with the arguments that tool takes.",
                         "items": {"type": "object", "properties": {"tool": {"type": "string", "enum": sorted(STEP_TOOLS)}, "args": {"type": "object"}},
                                   "required": ["tool"]}}}, ("steps",))

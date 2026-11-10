@@ -436,7 +436,8 @@ class Table:
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
-        others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] if args.get("payment") == "auto" else []
+        others = [mana.cost_of(self.card_lookup(game.objects[i].name), more) for i, more in self._held(seat, game) if i != obj.id] \
+            if payment.automatic(args) and self.card_lookup else []  # what the table's own payment leaves the other cards held
         made = payment.pay(game, seat, args, name=name, cost=payment.bill(info, x=int(args.get("x") or 0), tax=tax), card=info, spell=obj, lookup=self.card_lookup,
                            shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others)
         paid = made.words

@@ -30,7 +30,7 @@ from .told import Lookup
 _SYMBOLS = re.compile(r"(?:\{[^}]+\})+")
 # What a player writes in a payment, the last two since the table carries them out (`rules.sources_pay`); `paid`, `owed` and `later` are the
 # table's own record of the payment as it was made.
-_WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard")
+WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard")
 
 
 @dataclass
@@ -113,6 +113,12 @@ def _shortfall(game: Game, name: str, shown: str, tapped: list[Obj], floating: l
                                     "or changes the cost (a cost reducer, mana an effect gives), say what in the payment's `note`.")
 
 
+def automatic(args: dict) -> bool:
+    """Whether a call asks the table to choose what is tapped: its payment is the word "auto", or has `auto` true."""
+    written = args.get("payment")
+    return written == "auto" or (isinstance(written, dict) and bool(written.get("auto")))
+
+
 def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None],
             source: Obj | None) -> list[mana.Use]:
     """The payment the table makes by itself for "auto": see `mana.plan` for what it spends first."""
@@ -136,7 +142,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     as it was made is left in `args`, for the journal."""
     payment = {"auto": True} if args.get("payment") == "auto" else dict(args.get("payment") or {})
     carries_out = rules.sources_pay(game)
-    stray = [key for key in payment if key not in _WRITTEN[:None if carries_out else 4]] if not replaying else []
+    stray = [key for key in payment if key not in WRITTEN[:None if carries_out else 4]] if not replaying else []
     if stray:
         raise TableError("bad_arguments", "A payment has `tap`, `pool` and `note`" + (", and `sacrifice` and `discard` for what is given up beside mana" if carries_out else "")
                          + f", or is the word \"auto\": it has no {', '.join(f'`{key}`' for key in stray)}. Whatever else is paid, say in `note` and carry out yourself. "

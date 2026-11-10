@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+from test_hooks import database  # noqa: F401 - the fixture
+
 from fcsim.audit import build
 from fcsim.table import Table
 from fcsim.tools import SeatTools
@@ -101,6 +103,29 @@ def test_the_tool_descriptions_say_what_is_passed_by_default():
     # About 5,700 before, without `plan`. Of this, some 1,100 are the mutation manual, written by the table from the registry that
     # checks a mutation's arguments, so that it names every argument there is and none there is not.
     assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5200
+
+
+def test_the_payment_a_tool_describes_is_the_payment_the_table_takes(database):  # noqa: F811
+    from fcsim.table import payment
+    described = {t["name"]: t for t in PLAYER_TOOLS}["cast"]["inputSchema"]["properties"]["payment"]
+    assert set(described["properties"]) == set(payment.WRITTEN) and described["type"] == ["string", "object"]
+    assert all(f"`{key}`" in described["description"] for key in payment.WRITTEN) and '"auto": the table chooses what to tap' in described["description"]
+    table, tools, at = seat_tools()
+    refused = tools.call("r0", "cast", {"card": at["Runeclaw Bear"], "payment": "auto"})["error"]     # a table told nothing of the cards cannot choose, and says so
+    assert refused["code"] == "cannot_pay" and "does not know what Runeclaw Bear costs" in refused["message"]
+    table, runner = build({**BOARD, "hand": {"Ann": ["Arcane Signet"]}}, database)
+    tools = SeatTools(table, 0, table.open_wake(0))
+    result = tools.call("r1", "cast", {"card": runner.handle(0, "@Arcane Signet"), "payment": "auto", "resolves": "auto_permanent"})
+    cast = next(e for e in table.events if e["tool"] == "cast")
+    assert result["ok"] and len(cast["args"]["payment"]["tap"]) == 2 and cast["args"]["payment"]["auto"] is True      # the journal holds what was tapped
+    assert sum(1 for i in table.game.battlefield if table.game.objects[i].tapped) == 2
+    # What a mana ability costs beside the tap is the table's to pay, as the description says: `log` tells it, and nothing is left in `lints`.
+    table, runner = build({**BOARD, "battlefield": {"Ann": ["Forest", {"token": {"name": "Treasure", "types": "Artifact — Treasure"}}]}, "hand": {"Ann": ["Arcane Signet"]}}, database)
+    tools = SeatTools(table, 0, table.open_wake(0))
+    result = tools.call("r1", "cast", {"card": runner.handle(0, "@Arcane Signet"), "resolves": "auto_permanent",
+                                       "payment": {"tap": [runner.handle(0, "@Forest"), runner.handle(0, "@Treasure")]}})
+    assert result["ok"] and any("Treasure is sacrificed" in line for line in result["log"]) and not result.get("lints")
+    assert "Treasure" not in {table.game.objects[i].name for i in table.game.battlefield}
 
 
 def test_the_mutation_manual_a_player_reads_is_the_tables_own_with_advice_after_it():
