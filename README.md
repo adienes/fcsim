@@ -174,7 +174,9 @@ stopped game's do, it has no winner, a player the table already said had lost is
 who went out later is, and a finding put to its player from there on is no finding. What the run
 cost is still told, of the whole run. Without `--from` the whole game is void: shown under the
 mark by a command that reads one game, left out by whatever adds games up or studies them, which
-says so. `--lift` takes the mark off. A finding is likewise told with what became of it
+says so. `--lift` takes the mark off, and a game taken back to before the event and played on
+(`pod --resume GAME --rewind-to EVENT`) is read whole again: the rewind has undone what the mark
+was for. A finding is likewise told with what became of it
 (`play.findings`): overruled by the judge, taken back on a dispute, or held to by the auditor that
 made it with no judge asked, and only one that stands is counted.
 

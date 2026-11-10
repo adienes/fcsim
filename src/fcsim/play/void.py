@@ -26,6 +26,11 @@ What it means, for everything that reads a played game:
 
 The event a game is void from must stand: a line of play a rewind took back happened to nobody already. For such an
 event every rewind that comes after it goes back no further than it, so the journal cut there replays as the game did.
+
+A mark is for a game nobody will play on. The other remedy is the journal's own: `fcsim pod --resume GAME --rewind-to
+EVENT` takes the game back to before the wrong ruling and plays on. A rewind that takes back the event a game is void
+from has undone what the mark was for, and the mark is then no longer in force (`read`): the game is read whole again,
+the line that was taken back counted by nobody, as after any rewind.
 """
 
 from __future__ import annotations
@@ -41,10 +46,19 @@ from .gamedir import GameDirectory
 FILE = "void.json"
 
 
-def read(game_dir: str | Path) -> dict | None:
-    """The mark on a game, or None for a game that has none."""
+def written(game_dir: str | Path) -> dict | None:
+    """The mark as it lies in a game's directory, in force or not; None for a game that has none."""
     path = Path(game_dir) / FILE
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def read(game_dir: str | Path) -> dict | None:
+    """The mark in force on a game: None for a game that has none, and for one void from an event that a rewind has
+    since taken back (see the module)."""
+    mark = written(game_dir)
+    if mark is None or mark["from"] is None:
+        return mark
+    return None if mark["from"] in Table.undone(GameDirectory.open(game_dir).events()) else mark
 
 
 class Believed(GameDirectory):
@@ -104,7 +118,7 @@ def mark(game_dir: str | Path, *, because: str, from_event: int | None = None, b
 
 def lift(game_dir: str | Path) -> dict | None:
     """Take the mark off a game: the mark that was there, or None if there was none."""
-    void, path = read(game_dir), Path(game_dir) / FILE
+    void, path = written(game_dir), Path(game_dir) / FILE
     if void is not None:
         path.unlink()
     return void

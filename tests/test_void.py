@@ -22,6 +22,7 @@ from fcsim.play.aggregate import render as render_report
 from fcsim.play.cardlog import card_record
 from fcsim.play.cardlog import render as render_cards
 from fcsim.play.findings import became, findings, held_against_play
+from fcsim.play.gamedir import GameDirectory
 from fcsim.play.narrative import summarize
 from fcsim.play.pilotlog import pilot_record, render_pilot
 from fcsim.play.recap import recap
@@ -186,6 +187,27 @@ def test_void_from_an_event_the_game_stopped_there_for_every_reader(played, game
     shown = render_status(seen)
     assert mark in shown and "winner" not in shown and f"the journal runs on to event {played['events'] - 1}, table turn 5" in shown
     assert "FINDINGS THAT DID NOT STAND" in shown and f"NOT BELIEVED: it was put to its player at event {cut}, in the part of the game that is void" in shown
+
+
+def test_a_rewind_that_takes_back_the_event_a_game_is_void_from_puts_the_mark_out_of_force(played, game, capsys):
+    """The other remedy for a wrong ruling is the journal's own: take the game back to before it and play on. The line
+    that was taken back is then counted by nobody, as after any rewind, and the game as it was played on is believed."""
+    cut = played["cut"]
+    void.mark(game, because=BECAUSE, from_event=cut, by="andy")
+    assert recap(game)["winner"] is None
+    table = void.Believed.open(game).replay()                 # the game as far as it is believed: just before the trigger was queued
+    assert len(table.events) == cut
+    whole = GameDirectory.open(game).events()
+    table = Table.replay(table.config, whole, card_lookup=table.card_lookup)
+    table.rewind(cut - 1, "the trigger had resolved already: played on from before it was queued")
+    table.release()                                           # the checkpoint the rewind went back to: Cat, at 0 life, is removed, and Bob has only Ann left
+    (game / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in table.events), encoding="utf-8")
+    assert void.written(game)["from"] == cut and void.read(game) is None
+    told = recap(game)
+    assert told["void"] is None and "VOID" not in render_recap(told) and [out["name"] for out in told["eliminations"]] == ["Cat"] and told["standings"][ANN]["life"] == 40
+    assert main(["game", "void", str(game)]) == 0
+    assert f"carries a mark that is no longer in force: it is void from event {cut}, which a rewind has since taken back" in capsys.readouterr().out
+    assert main(["game", "void", str(game), "--lift"]) == 0 and void.written(game) is None
 
 
 def test_void_from_an_event_it_is_added_up_as_the_game_that_stopped_and_said_to_be(played, game):

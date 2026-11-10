@@ -7,7 +7,12 @@ says which function a command is, and `main` runs it and turns an error into a l
 
 What several commands share comes first: the options of a command that asks a model, a game's roles as options give
 them, the one budget a run's models share, and how a result is printed. Three commands only read a game and print what
-they found (`_GAME_READERS`): to add another is to add a line there.
+they found (`_GAME_READERS`): to add another is to add a line there. `deck` is the one command with a table of its own
+(`_DECK_ACTIONS`), since it is a dozen: those that read a list, those that keep a project, and those that study its
+games (`learn`, `lessons`, `rule`).
+
+The file is long and stays one file on purpose: tests of the game's driver stand a fake where `learn_lessons` and
+`make_runner` are named here, so a command's function has to find those names in this module.
 """
 
 import argparse
@@ -897,7 +902,10 @@ def _game(args: argparse.Namespace) -> int:
     if args.because is None:
         if args.from_event is not None:
             raise ValueError("A game is marked void for a reason: say it with --because.")
-        print("\n".join(void.said(void.read(args.game_dir))) or f"{args.game_dir} carries no mark.")
+        lying, in_force = void.written(args.game_dir), void.read(args.game_dir)
+        print("\n".join(void.said(in_force)) or (f"{args.game_dir} carries no mark." if lying is None else
+              f"{args.game_dir} carries a mark that is no longer in force: it is void from event {lying['from']}, which a rewind has since taken back, and the game "
+              f"played on from before it is read whole. It said: {lying['because']} `--lift` removes it."))
         return 0
     marked = void.mark(args.game_dir, because=args.because, from_event=args.from_event, by=args.by)
     print("\n".join(void.said(marked)))
