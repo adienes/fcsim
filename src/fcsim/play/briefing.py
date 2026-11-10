@@ -385,6 +385,13 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
     """Everything that stays the same for a seat through the game, in one text that opens every one of its sessions, so
     that the model's cache holds it: how the table works, the guides, what the others said of their decks, its list."""
     primer = primers[seat]
+    if primer:
+        from ..workshop.project import cards_named  # the workshop reads games, so it is imported here and not at the top
+        held = {name for card in [*decks[seat].commanders, *(c for c, _ in decks[seat].cards)] for name in (card.name, *(f.name for f in card.faces))}
+        gone = [name for name in cards_named(primer, database) if name not in held and " " in name]  # a one-word name is mostly just a word
+        if gone:  # a list revised since its primer was written: Zuko's named nine cards its pilot no longer had
+            primer += ("\n\nThis guidance was written for an earlier list. It speaks of cards that are NOT in your deck now: "
+                       + ", ".join(gone) + ". Ignore what it says of them; the list below is what you have.")
     return (SYSTEM.format(name=names[seat], count=len(names))
             + (f"\n\nHOW TO PLAY COMMANDER WELL (what the pilots at this table have learned, whatever the deck. It is advice, not "
                f"orders)\n{generic}" if generic else "")

@@ -35,7 +35,7 @@ reveal {obj | objs | from | seat (a whole hand)} - everyone learns the cards
 roll {sides, count} · flip_coin {count} · designate {key: "monarch" and the like, seat | null}
 commander_damage {seat, commander: handle, amount | set} - only for damage the table did not count itself, or \
 with `set` to correct a wrong total · eliminate {seat, reason}
-extra_turn {seat?} · extra_combat · end_turn · skip_step {step} · remove_from_stack {item: handle}
+extra_turn {seat?} · extra_combat · extra_step {step: upkeep|draw|main1|main2|end, count?} (this turn, yours) · end_turn · skip_step {step} · remove_from_stack {item: handle}
 mana {add: "RRG", until?: "step" | "end_of_combat" | "end_of_turn" | "kept", seat?} - mana that is made and not spent at once \
 (firebending, a ritual, a Treasure cracked early) goes into your mana pool, which everyone can see; spend it with `pool` in a payment. It \
 empties as the step ends unless `until` says the effect keeps it longer ("kept": while a permanent of yours says unspent mana is not \
