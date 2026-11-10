@@ -135,6 +135,8 @@ def test_what_bears_on_a_kind_of_event_is_one_notion_read_from_data():
     assert bears("Prevent all combat damage that would be dealt to you.", "combat") and bears("Creatures you control have indestructible.", "death")
     assert bears("You don't lose unspent red mana as steps and phases end.", "unspent_mana")
     assert not bears("Whenever you draw a card, you would gain 1 life instead.", "draw", "event_trigger")    # a trigger replaces nothing
+    assert not bears("{T}, Pay 2 life: Draw a card. This creature can't be blocked.", "draw")              # the mark is in another sentence
+    assert not bears("Creature cards in your graveyard can't be the targets of spells.", "mill")
     assert not bears("x", "draw") and set(ledger.CONCERNS) >= {"draw", "mill", "life", "counters", "token", "damage", "untap", "loss", "combat", "death"}
 
 

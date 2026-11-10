@@ -134,14 +134,20 @@ class Concern:
     would: dict | None = None
 
     def spoken_of(self, text: str) -> bool:
-        return bool(re.search(self.words, text, re.I)) and (not self.marked or bool(_MARKED.search(text)))
+        if not self.marked:
+            return bool(re.search(self.words, text, re.I))
+        # The words and the mark in one sentence: "{T}, Pay 2 life: Draw a card. This creature can't be blocked." changes no
+        # draw. And a "can't" or a "don't" must be about the words: "creatures with +1/+1 counters can't be blocked" changes no counter.
+        forbidden = re.compile(_FORBIDS + "(?:" + self.words + ")", re.I)
+        return any(re.search(self.words, sentence, re.I) and (_MARKED.search(sentence) or forbidden.search(sentence))
+                   for sentence in re.split(r"(?<=[.!?])\s+|\n", text))
 
 
-_MARKED = re.compile(r"\binstead\b|\bwould\b|\bcan(?:'|’)t\b|\bcannot\b|\bdo(?:es)?n(?:'|’)t\b|\bskips?\b|\btwice\b|\bdoubled?\b|\badditional\b|\bprevent"
-                     r"|\bthat (?:many|much)\b|\bno more than\b|\bonly\b", re.I)
+_MARKED = re.compile(r"\binstead\b|\bwould\b|\btwice\b|\bdoubled?\b|\bprevent|\bthat (?:many|much)\b", re.I)   # it replaces or changes an amount
+_FORBIDS = r"(?:\bcan(?:'|’)t|\bcannot|\bdo(?:es)?n(?:'|’)t|\bskips?|\bno more than)\W+(?:\w+\W+){0,3}?"            # or forbids, a few words before
 CONCERNS: dict[str, Concern] = {
     "draw": Concern(r"\bdr(?:aws?|awn|ew)\b", would={"event": "moved", "from": "library", "to": "hand"}),
-    "mill": Concern(r"\bmill(?:s|ed)?\b|\bgraveyards?\b", would={"event": "moved", "from": "library", "to": "graveyard"}),
+    "mill": Concern(r"\bmill(?:s|ed)?\b|\bwould\b[^.]*\bgraveyards?\b", would={"event": "moved", "from": "library", "to": "graveyard"}),
     "life": Concern(r"\blife\b", would={"event": "life"}),
     "counters": Concern(r"\bcounters?\b", would={"event": "counters"}),
     "token": Concern(r"\btokens?\b", would={"event": "moved", "to": "battlefield", "token": True}),
