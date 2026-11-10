@@ -175,3 +175,23 @@ def test_what_the_journal_does_not_name_is_given_in_the_logs_own_words():
     assert told_cause({"kind": "correction", "controller": "Ann", "text": "a point too many", "key": "event 3"}, "Ann") == \
         "a correction it made itself after an audit: \"a point too many\""
     assert told_cause({"kind": "activated", "source": "Mire", "controller": "Bob", "text": "", "key": "item 4"}, "Ann") == "Mire (Bob's activated ability)"
+
+
+def test_the_narrative_is_written_with_the_recaps_facts_before_it(games, tmp_path):
+    """The model that tells the story is given who went out to what, as computed, and told that it outranks the round accounts."""
+    import shutil
+
+    from fcsim.agents import Reply
+    from fcsim.play.narrative import summarize
+    game = shutil.copytree(games["finished"], tmp_path / "told")       # the narrative is written into the game's directory
+    asked = []
+
+    class Writer:
+        def ask(self, system, prompt, **_):
+            asked.append((system, prompt))
+            return Reply(data=None, text="An account.")
+    summarize(game, Writer(), None, style="recap", echo=lambda *_: None)
+    system, prompt = asked[-1]
+    assert "what was computed from the journal" in system
+    assert "WHAT HAPPENED, COMPUTED FROM THE JOURNAL" in prompt and prompt.index("WHAT HAPPENED, COMPUTED") < prompt.index("MEASURED FROM THE LOG") < prompt.index("ROUND 1\n")
+    assert "Bob won in round 3, table turn 6, Ann's turn" in prompt and "a trigger the auditor had Bob put on the stack" in prompt
