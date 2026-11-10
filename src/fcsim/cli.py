@@ -150,6 +150,14 @@ def _deck_parser(commands) -> None:
     begun.add_argument("path")
     begun.add_argument("--name", help="The project's name (default: the commander's)")
     begun.add_argument("--root", default="decks")
+    revised = deck_actions.add_parser("revise", help="Replace a deck project's list with a new one, as one recorded step: the list is checked, CHANGELOG.md "
+                                      "gets the cards in and out, and the lessons and primer sentences that speak of cards now gone are reported; no model call")
+    revised.add_argument("project", help="A deck project directory")
+    revised.add_argument("new_list", help="The list that replaces current.txt; it stays where it is")
+    revised.add_argument("--allow-illegal", action="store_true", help="Take a list that breaks a deck-building rule (size, colour identity, a banned "
+                         "card). By default it is refused and nothing is changed")
+    revised.add_argument("--strip-primer", action="store_true", help="Delete from primer.md exactly the sentences that name a card no longer in the list, "
+                         "and a bullet left empty with them. Nothing is written in their place")
     taught = deck_actions.add_parser("learn", help="Study finished games for piloting lessons and rewrite the project's primer (uses the model)")
     taught.add_argument("project", help="A deck project directory, or `all` for every deck project that played in these games: each learns "
                                         "from its own games, three model calls a project")
@@ -370,82 +378,124 @@ def _cards(args: argparse.Namespace) -> int:
     return 0
 
 
-def _deck(args: argparse.Namespace) -> int:
-    if args.action == "init":
-        project = DeckProject.init(args.path, CardDatabase(), root=args.root, name=args.name)
-        print(f"Made {project.path}: current.txt, primer.md (empty until `fcsim deck learn`), lessons.jsonl, CHANGELOG.md.\n"
-              f"Play it with `fcsim pod {project.path} ...`; its pilot is given the primer.")
-        return 0
-    if args.action == "learn" and args.project == "all":
-        # The opponents' pilots meet their decks as strangers too, and a playtest is only as good as the table it is played
-        # at. Every project that sat in these games learns from the ones it sat in.
-        played: dict[str, list[str]] = {}
-        for game_dir in args.game_dirs:
-            with open(os.path.join(game_dir, "config.json"), encoding="utf-8") as config:
-                for project in json.load(config).get("projects") or []:
-                    if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
-                        played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
-        if not played:
-            raise ValueError(f"No deck project under {args.root} played in these games.")
-        changed = False
-        for project, games in played.items():
-            runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
-            result = learn_lessons(project, games, runner, CardDatabase(), rewrite_guide=False)
-            changed |= bool(result.get("general_added") or result.get("general_validated"))
-            print(json.dumps(result, indent=2), flush=True)
-        if changed:  # the guide every pilot reads, once, from everything these games taught
-            from .workshop.learn import rewrite_generic
-            from .workshop.project import GenericGuide
-            rewrite_generic(GenericGuide(args.root), make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args)),
-                            why=f"after studying {len(args.game_dirs)} game(s) for {len(played)} deck(s)")
-        return 0
-    if args.action == "learn":
+def _deck_init(args: argparse.Namespace) -> int:
+    project = DeckProject.init(args.path, CardDatabase(), root=args.root, name=args.name)
+    print(f"Made {project.path}: current.txt, primer.md (empty until `fcsim deck learn`), lessons.jsonl, CHANGELOG.md.\n"
+          f"Play it with `fcsim pod {project.path} ...`; its pilot is given the primer.")
+    return 0
+
+
+def _deck_revise(args: argparse.Namespace) -> int:
+    done = DeckProject(args.project).revise(args.new_list, CardDatabase(), allow_illegal=args.allow_illegal, strip_primer=args.strip_primer, online=True)
+
+    def told(cards: list) -> str:
+        return ", ".join(f"{count} {name}" if count > 1 else name for name, count in cards) or "nothing"
+    if not done["cards_in"] and not done["cards_out"]:
+        print(f"{args.new_list} has the cards {done['project']} already has: nothing was changed.")
+    else:
+        print(f"{done['project']}/current.txt is now {args.new_list}; CHANGELOG.md has the change.\n"
+              f"  in  ({sum(n for _, n in done['cards_in'])}): {told(done['cards_in'])}\n  out ({sum(n for _, n in done['cards_out'])}): {told(done['cards_out'])}")
+    for issue in done["issues"]:
+        print(f"  ALLOWED THOUGH ILLEGAL: {issue}")
+    if done["stale_lessons"]:
+        print("Lessons that lean only on cards the list does not run. They are kept in lessons.jsonl, marked stale, and not taught:")
+        for lesson in done["stale_lessons"]:
+            print(f"  {lesson['id']}{'' if lesson['left_now'] else ' (stale before this revision)'} [{', '.join(lesson['cards'])}] {lesson['claim']}")
+    if done["primer"]:
+        print("Sentences of primer.md that name a card no longer in the list" + (", now taken out:" if done["stripped"] else
+              " (still there: --strip-primer deletes exactly these, and `fcsim deck learn` rewrites the primer):"))
+        for sentence in done["primer"]:
+            print(f"  line {sentence['line']} [{', '.join(sentence['cards'])}] {sentence['text']}")
+    return 0
+
+
+def _deck_learn(args: argparse.Namespace) -> int:
+    if args.project != "all":
         runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
         result = learn_lessons(args.project, args.game_dirs, runner, CardDatabase())
         print(json.dumps(result, indent=2))
         with open(os.path.join(args.project, "primer.md"), encoding="utf-8") as text:
             print("\n" + text.read())
         return 0
-    if args.action == "apply":
-        decklist, made, refused = apply_review(args.path, args.review, CardDatabase(), everything=args.all)
-        for swap in made:
-            print(f"cut {swap['cut']}, add {swap['add']}")
-        for line in refused:
-            print(f"refused: {line}")
-        if not made:
-            print("No swaps to make: tick the ones you want in the review, or pass --all.")
-            return 1
-        target = args.path if args.in_place else args.out
+    # The opponents' pilots meet their decks as strangers too, and a playtest is only as good as the table it is played
+    # at. Every project that sat in these games learns from the ones it sat in.
+    played: dict[str, list[str]] = {}
+    for game_dir in args.game_dirs:
+        with open(os.path.join(game_dir, "config.json"), encoding="utf-8") as config:
+            for project in json.load(config).get("projects") or []:
+                if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
+                    played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
+    if not played:
+        raise ValueError(f"No deck project under {args.root} played in these games.")
+    changed = False
+    for project, games in played.items():
+        runner = make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args))
+        result = learn_lessons(project, games, runner, CardDatabase(), rewrite_guide=False)
+        changed |= bool(result.get("general_added") or result.get("general_validated"))
+        print(json.dumps(result, indent=2), flush=True)
+    if changed:  # the guide every pilot reads, once, from everything these games taught
+        from .workshop.learn import rewrite_generic
+        from .workshop.project import GenericGuide
+        rewrite_generic(GenericGuide(args.root), make_runner(args.backend, model=args.model, effort=args.effort, budget=_budget(args)),
+                        why=f"after studying {len(args.game_dirs)} game(s) for {len(played)} deck(s)")
+    return 0
+
+
+def _deck_apply(args: argparse.Namespace) -> int:
+    decklist, made, refused = apply_review(args.path, args.review, CardDatabase(), everything=args.all)
+    for swap in made:
+        print(f"cut {swap['cut']}, add {swap['add']}")
+    for line in refused:
+        print(f"refused: {line}")
+    if not made:
+        print("No swaps to make: tick the ones you want in the review, or pass --all.")
+        return 1
+    target = args.path if args.in_place else args.out
+    with open(target, "w", encoding="utf-8") as out:
+        out.write(decklist.to_mtgo())
+    print(f"Wrote {target}; check it with `fcsim deck check {target}`.")
+    return 0
+
+
+def _deck_random(args: argparse.Namespace) -> int:
+    database, written = CardDatabase(), []
+    for pick in random_commanders(args.count, seed=args.seed, exclude=tuple(args.exclude), window=args.window):
+        target = os.path.join(args.out, f"{pick['slug']}.txt")
+        os.makedirs(args.out, exist_ok=True)
         with open(target, "w", encoding="utf-8") as out:
-            out.write(decklist.to_mtgo())
-        print(f"Wrote {target}; check it with `fcsim deck check {target}`.")
-        return 0
-    if args.action == "random":
-        database, written = CardDatabase(), []
-        for pick in random_commanders(args.count, seed=args.seed, exclude=tuple(args.exclude), window=args.window):
-            target = os.path.join(args.out, f"{pick['slug']}.txt")
-            os.makedirs(args.out, exist_ok=True)
-            with open(target, "w", encoding="utf-8") as out:
-                out.write(average_deck(pick["name"], page_slug=pick["slug"]))
-            checked = check_deck(target, database, trials=0, online=True)
-            written.append(target)
-            print(f"{pick['name']} ({pick['decks']:,} decks on EDHREC) -> {target}: " + ("legal" if checked["legal"] else
-                  "; ".join(issue["message"] for issue in checked["issues"])))
-        print(" ".join(written))
-        return 0
-    if args.action == "average":
-        text = average_deck(args.commander)
-        if args.out:
-            with open(args.out, "w", encoding="utf-8") as out:
-                out.write(text)
-            print(f"Wrote {args.out}: {sum(int(line.split()[0]) for line in text.splitlines() if line)} cards")
-        else:
-            print(text, end="")
-        return 0
+            out.write(average_deck(pick["name"], page_slug=pick["slug"]))
+        checked = check_deck(target, database, trials=0, online=True)
+        written.append(target)
+        print(f"{pick['name']} ({pick['decks']:,} decks on EDHREC) -> {target}: " + ("legal" if checked["legal"] else
+              "; ".join(issue["message"] for issue in checked["issues"])))
+    print(" ".join(written))
+    return 0
+
+
+def _deck_average(args: argparse.Namespace) -> int:
+    text = average_deck(args.commander)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as out:
+            out.write(text)
+        print(f"Wrote {args.out}: {sum(int(line.split()[0]) for line in text.splitlines() if line)} cards")
+    else:
+        print(text, end="")
+    return 0
+
+
+def _deck_check(args: argparse.Namespace) -> int:
     result = check_deck(args.path, CardDatabase(), commanders=tuple(args.commander), trials=args.trials,
                         turns=args.turns, seed=args.seed, online=True)
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render(result, verbose=args.verbose))
     return 0 if result["legal"] else 1
+
+
+_DECK_ACTIONS = {"check": _deck_check, "init": _deck_init, "revise": _deck_revise, "apply": _deck_apply, "learn": _deck_learn,
+                 "random": _deck_random, "average": _deck_average}
+
+
+def _deck(args: argparse.Namespace) -> int:
+    return _DECK_ACTIONS[args.action](args)
 
 
 def _audit(args: argparse.Namespace) -> int:
