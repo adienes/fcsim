@@ -101,6 +101,16 @@ def test_the_right_line_passes_the_checks_and_the_wrong_line_fails_them(scenario
         assert played["plan"]["passed"] and played["plan"]["tool_calls"] == 1 < right["tool_calls"] and played["plan"]["facts"] == right["facts"]
 
 
+def test_a_player_killed_by_a_pilot_that_then_ends_its_turn_in_the_same_session_is_out_of_the_game(database, wires):
+    """The suite's first run against a model failed `lethal-with-pump` for the harness: the pilot dealt the 6, kept the pen,
+    and passed to cleanup in the same session, and the checkpoint between turns, where the table removes a player who has
+    lost, was never released. "Bob is still in the game, at 0 life." """
+    scenario = BY_ID["lethal-with-pump"]
+    as_played = {"steps": [*scenario["lines"]["right"]["steps"], ["pass_priority", {"until": "cleanup"}]]}
+    played = run_line({**scenario, "lines": {**scenario["lines"], "right": as_played}}, "right", database, server=wires)
+    assert played["passed"] and played["refused"] == [] and played["unplayed"] == []
+
+
 def test_some_main_phase_scenarios_are_also_played_as_one_plan():
     planned = [s for s in SCENARIOS if s.get("as_plan")]
     assert len(planned) >= 5 and all(s["decision"] == "main" and len(s["lines"]["right"]["steps"]) > 1 for s in planned)
