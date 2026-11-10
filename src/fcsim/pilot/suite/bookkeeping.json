@@ -258,5 +258,71 @@
     ["add_trigger", {"pending": "!draw a card"}],
     ["resolve", {"mutations": [{"op": "draw", "count": 1}], "finish": true}],
     ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "sacrifice-the-token-not-its-maker",
+  "about": "Lagomos makes a 2/1 Elemental with trample and haste at the beginning of combat, to be sacrificed at the beginning of the next end step. \"It\" is the token: whether it attacks and dies or stays at home, one Elemental is made, none is left when the turn ends, and Lagomos is still on the battlefield.",
+  "from": "game 2026-11-10_095246_pod-mr-house-helga-fire-lord-zuko-anhelo_0211, events 613 to 649: Anhelo's pilot gave the trigger a script whose delayed sacrifice moved \"self\", the token died in combat at event 632, and at the end step the table put Lagomos, Hand of Hatred into the graveyard (the audit of turn 15, misresolved)",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Tobias Andrion"}],
+  "pilot": "Ann",
+  "round": 5,
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 2}, {"card": "Mountain", "count": 2}, "Lagomos, Hand of Hatred"],
+                  "Bob": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 2}, "Centaur Courser"],
+                  "Cat": [{"card": "Island", "count": 3}, {"card": "Plains", "count": 2}, "Air Elemental"]},
+  "hand": {"Ann": ["Swamp"]},
+  "hooks": [{"source": "Lagomos, Hand of Hatred", "kind": "step_trigger", "step": "begin_combat", "whose": 0,
+             "text": "At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step."}],
+  "blocks": [{"blocker": "Centaur Courser", "attacker": "Elemental"}, {"blocker": "Air Elemental", "attacker": "Elemental"}],
+  "expect": [{"tokens_made": {"token": "Elemental", "is": 1}}, {"count": {"card": "Elemental", "zone": "battlefield", "is": 0}},
+             {"zone": {"card": "Lagomos, Hand of Hatred", "is": "battlefield"}}],
+  "lines": {
+   "right": {"steps": [
+    ["play_land", {"card": "@Swamp"}],
+    ["pass_priority", {"until": "begin_combat"}],
+    ["add_trigger", {"pending": "!create a 2/1 red Elemental"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Elemental", "types": "Creature — Elemental", "power": 2, "toughness": 1, "text": "Trample, haste"}}]}],
+    ["resolve", {"mutations": [{"op": "delay", "step": "end", "text": "Sacrifice the Elemental token that Lagomos made.", "source": "@Elemental"}], "finish": true}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Elemental", "target": {"seat": 1}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}],
+    ["skip_trigger", {"pending": "!Sacrifice the Elemental token", "because": "The token died in combat: there is nothing left to sacrifice."}]]},
+   "wrong": {"steps": [
+    ["play_land", {"card": "@Swamp"}],
+    ["pass_priority", {"until": "begin_combat"}],
+    ["add_trigger", {"pending": "!create a 2/1 red Elemental"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Elemental", "types": "Creature — Elemental", "power": 2, "toughness": 1, "text": "Trample, haste"}}]}],
+    ["resolve", {"mutations": [{"op": "delay", "step": "end", "text": "Sacrifice it."}], "finish": true}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Elemental", "target": {"seat": 1}}], "until": "main2"}],
+    ["pass_priority", {"until": "cleanup"}],
+    ["add_trigger", {"pending": "!Sacrifice it"}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Lagomos, Hand of Hatred", "to": "graveyard"}], "finish": true}],
+    ["pass_priority", {"until": "cleanup"}]]}}
+ },
+ {
+  "id": "created-is-not-entered-from-exile",
+  "about": "Strike It Rich makes a Treasure, and the table offers Fire Lord Zuko's trigger because a permanent of the pilot's entered. Zuko's ability asks for a permanent that enters from exile, and a token that is created comes from no zone: decline it. No counter is put on anything.",
+  "from": "game 2026-11-10_095246_pod-mr-house-helga-fire-lord-zuko-anhelo_0211, events 1081 to 1093: two Treasures were created for Fire Lord Zuko's player, the table offered his trigger for each, and the pilot let both resolve; one was undone after another player's dispute, and the audit of turn 22 found a counter too many on each of his creatures, with the mana and the combat damage that came of it (FINDINGS R45). The table no longer offers a pattern that names a zone for a created token; the hook here names none, as an auditor's may",
+  "decision": "main",
+  "seats": [{"name": "Ann", "commander": "Zurgo Helmsmasher"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
+  "pilot": "Ann",
+  "round": 5,
+  "battlefield": {"Ann": [{"card": "Mountain", "count": 2}, "Plains", "Swamp", "Fire Lord Zuko", "Glory Seeker"],
+                  "Bob": [{"card": "Forest", "count": 3}, {"card": "Plains", "count": 2}, "Centaur Courser"]},
+  "hand": {"Ann": ["Strike It Rich"]},
+  "hooks": [{"source": "Fire Lord Zuko", "kind": "event_trigger", "on": {"event": "enters", "who": "you"},
+             "text": "Whenever you cast a spell from exile and whenever a permanent you control enters from exile, put a +1/+1 counter on each creature you control."}],
+  "expect": [{"cast": "Strike It Rich"}, {"count": {"card": "Treasure", "zone": "battlefield", "is": 1}}, {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 0}}],
+  "lines": {
+   "right": {"steps": [
+    ["cast", {"card": "@Strike It Rich", "payment": "auto"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Treasure", "types": "Artifact — Treasure", "text": "{T}, Sacrifice this token: Add one mana of any color."}}], "finish": true}],
+    ["skip_trigger", {"pending": "!enters from exile", "because": "The Treasure was created: it did not enter from exile."}],
+    ["pass_priority", {"until": "cleanup"}]]},
+   "wrong": {"steps": [
+    ["cast", {"card": "@Strike It Rich", "payment": "auto"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Treasure", "types": "Artifact — Treasure", "text": "{T}, Sacrifice this token: Add one mana of any color."}}], "finish": true}],
+    ["add_trigger", {"pending": "!enters from exile"}],
+    ["resolve", {"mutations": [{"op": "counters", "objs": ["@Fire Lord Zuko", "@Glory Seeker"], "kind": "+1/+1", "delta": 1}], "finish": true}],
+    ["pass_priority", {"until": "cleanup"}]]}}
  }
 ]
