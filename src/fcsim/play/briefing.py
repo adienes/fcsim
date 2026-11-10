@@ -184,7 +184,7 @@ def _payable(table: Table, seat: int) -> list[str]:
         return lines
     ready, me = table.mana_ready(seat), game.seats[seat]
     total = sum(s["amount"] for s in ready)
-    by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["amount"] for s in ready if c in s["colors"]))]
+    by_colour = [f"{c} {n}" for c in mana.COLORS + "C" if (n := sum(s["of_each"].get(c, 0) for s in ready))]
     lines.append(f"Your untapped mana comes to {total}" + (f" (of which could be {', '.join(by_colour)})" if by_colour else "") + ".")
     lines += [f"- not all of it counted: {game.objects[table.handles[seat].resolve('c', s['card'])].name} [{s['card']}] gives {s['restricted']['amount']} where "
               f"its mana may be spent, and {s['amount']} of that pays for anything. {s['restricted']['text']}" for s in ready if s.get("restricted")]

@@ -424,3 +424,10 @@ def test_the_table_says_how_each_card_held_stands_to_being_paid_for():
                     "Blue Sun's Zenith": ("short", 4),                                   # asked at X = 1
                     "The Great Henge": ("short", 9)}                                     # and Profane Tutor, with no mana cost, is asked about nowhere
     assert set(PAYABILITY) == {can for can, _ in said.values()} and {a["name"] for a in table.affordable(0)} == {"Opt", "Made-up Rite"}
+
+
+def test_the_mana_ready_is_counted_by_colour_as_each_source_can_make_it():
+    """A land that makes {G}{U} is two mana, one of them green: the briefing had said "of which could be U 2, G 2"."""
+    table, _ = position([], ["Simic Growth Chamber", "Izzet Signet", "Island"])
+    ready = {table.game.objects[table.handles[0].resolve("c", source["card"])].name: (source["amount"], source["of_each"]) for source in table.mana_ready(0)}
+    assert ready == {"Simic Growth Chamber": (2, {"U": 1, "G": 1}), "Izzet Signet": (1, {"U": 1, "R": 1}), "Island": (1, {"U": 1})}

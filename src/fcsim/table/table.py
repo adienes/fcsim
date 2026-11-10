@@ -719,10 +719,11 @@ class Table:
 
     def mana_ready(self, seat: int) -> list[dict]:
         """The mana `seat` could spend now, source by source: each permanent with a mana ability it could use now and the
-        table could pay for whole (`mana.usable`) as {"colors", "amount", "card": its handle}, and each floating mana as
-        {"colors", "amount": 1, "card": None, "floating": color}. `amount` is what the source nets, less the mana its own
-        ability takes (Cabal Coffers with five Swamps is 3), and with `colors` it is what pays for anything, which is what
-        `affordable` counts when it is not told what is paid for. A source whose mana may be spent only on some things
+        table could pay for whole (`mana.usable`) as {"colors", "amount", "of_each", "card": its handle}, and each floating
+        mana as {"colors", "amount": 1, "of_each", "card": None, "floating": color}. `amount` is what the source nets, less
+        the mana its own ability takes (Cabal Coffers with five Swamps is 3), and with `colors` it is what pays for
+        anything, which is what `affordable` counts when it is not told what is paid for. `of_each` is how much of
+        `amount` could be each of those colors: a land that makes {R}{G} is two mana, one of them red. A source whose mana may be spent only on some things
         also has "restricted": {"amount", "colors", "text"}, the most it gives where its restriction fits and what the
         card says that restriction is; its `amount` is then 0 if none of its mana pays for anything. A source whose mana
         costs more than a tap has "costs", a sentence for each ability that does ("{U}{R}: it deals 1 damage to its
@@ -732,20 +733,24 @@ class Table:
 
         def most(found: list) -> tuple[int, set[str]]:
             return max([0, *(len(units) - way["mana_in"] for way, units in found)]), {color for _, units in found for unit in units for color in unit}
+
+        def of_each(found: list, amount: int) -> dict[str, int]:
+            return {color: min(amount, max(sum(1 for unit in units if color in unit) for _, units in found)) for color in colors(most(found)[1])}
         by_source: dict[int, list] = {}
         for obj, way, units in mana.usable(self.game, seat, self.card_lookup):
             by_source.setdefault(obj.id, []).append((way, units))
         ready = []
         for obj_id, found in by_source.items():
-            (amount, free), (limit, any_colors) = most([(way, units) for way, units in found if not way["restricted"]]), most(found)
+            plain = [(way, units) for way, units in found if not way["restricted"]]
+            (amount, free), (limit, any_colors) = most(plain), most(found)
             limited = limit > amount or (any_colors != free and limit > 0)
             dear = ["".join(f"{{{c}}}" for c in colors(way["colors"])) + ": " + ", ".join(mana.price(way)) for way, _ in found if mana.price(way)]
             if amount or limited:
-                ready.append({"colors": colors(free) if amount else [], "amount": amount, "card": self.handles[seat].of("c", obj_id),
+                ready.append({"colors": colors(free) if amount else [], "amount": amount, "of_each": of_each(plain, amount) if amount else {}, "card": self.handles[seat].of("c", obj_id),
                               **({"restricted": {"amount": limit, "colors": colors(any_colors),
                                                  "text": " ".join(dict.fromkeys(way["restriction"] for way, _ in found if way["restricted"]))}} if limited else {}),
                               **({"costs": dear} if dear else {})})
-        return ready + [{"colors": [m[0]], "amount": 1, "card": None, "floating": m[0]} for m in self.game.seats[seat].pool]
+        return ready + [{"colors": [m[0]], "amount": 1, "of_each": {m[0]: 1}, "card": None, "floating": m[0]} for m in self.game.seats[seat].pool]
 
     def payable_together(self, seat: int, *, among: int = 10) -> list[list[str]]:
         """The largest sets of the cards in `seat`'s hand and command zone that its ready mana pays for together, by
