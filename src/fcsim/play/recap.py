@@ -23,6 +23,8 @@ from .status import held_against_play, round_of
 
 SWINGS = 3     # how many of each kind of swing are told
 _CLIP = 80     # a quoted reason or ability in the rendered text; the JSON has it whole
+_BRIEF = 44    # the same in the row of a swing, which may name several
+_LISTED = 6    # how many names, or sources of one swing, a line lists before it says how many more there were
 _HURTS = {"life": "life", "poison": "poison counter(s)", "commander_damage": "commander damage"}   # what a player can lose a game to, counted
 
 
@@ -52,7 +54,9 @@ def _cause(event: dict, was: dict, after, asked_for: set[int]) -> dict:
     tool, args, names = event["tool"], event["args"], [seat.name for seat in after.seats]
 
     def of(item) -> dict:
+        # `named` is whether the item has a card or a permanent to be called by: a trigger put on the stack with no source is told by its text.
         return {"kind": item.kind, "source": item.source_name, "controller": names[item.controller], "text": item.text, "key": f"item {item.id}",
+                "named": item.source is not None or item.obj is not None,
                 **({"x": item.x} if item.x is not None else {}), **({"asked_for_by_the_auditor": True} if item.id in asked_for else {})}
     here = {"key": f"event {event['n']}"}
     actor = names[event["seat"]] if event["seat"] is not None else None
@@ -156,9 +160,13 @@ def recap(game_dir: str | Path) -> dict:
         if hurt.get("life"):
             row = lost.setdefault((hurt["turn"], hurt["seat"]), {**turns[hurt["turn"]], "seat": hurt["seat"], "life": 0, "to": {}})
             row["life"] += hurt["life"]
-            words = told_cause(hurt["cause"], hurt["seat"])   # three triggers of one kind are told once
-            part = row["to"].setdefault(words, {"life": 0, "times": 0, "to": words, "cause": hurt["cause"]})
+            # One line for one source: a permanent that triggered sixteen times in a turn, or a turn's two damage steps, is told once,
+            # by the first of them, with how many times it was.
+            cause = hurt["cause"]
+            same = (cause["kind"], cause.get("source"), cause.get("controller"), cause.get("asked_for_by_the_auditor"), None if cause.get("named", True) else cause.get("text"))
+            part = row["to"].setdefault(same, {"life": 0, "times": 0, "cause": {**cause, "hits": []} if cause["kind"] == "combat" else cause})
             part["life"], part["times"] = part["life"] + hurt["life"], part["times"] + 1
+            part["cause"].get("hits", []).extend(cause.get("hits", []) if cause["kind"] == "combat" else [])
     life_lost = sorted(lost.values(), key=lambda row: (-row["life"], row["turn"]))[:SWINGS]
     for row in life_lost:
         row["to"] = sorted(row["to"].values(), key=lambda part: -part["life"])
@@ -167,6 +175,7 @@ def recap(game_dir: str | Path) -> dict:
         "directory": str(directory.path), "seats": names, "over": game.control.kind == "over",
         "winner": names[game.winner] if game.winner is not None else None,
         "at": {"round": round_of(game), "turn": game.turn.number, "on_the_turn_of": names[game.turn.active], "step": game.turn.step},
+        "table_turns": len(turns),   # those something happened in: a game stopped at its cap has begun one more
         "standings": [{"name": s.name, "status": s.status, "life": s.life, "hand": len(s.hand),
                        "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == s.index)} for s in game.seats],
         "eliminations": eliminations,
@@ -190,18 +199,19 @@ def _clip(text: str, limit: int = _CLIP) -> str:
     return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
 
 
-def told_cause(cause: dict, victim: str | None = None) -> str:
-    """A cause in words: what it was and whose. `victim` is the player it happened to, whose own doing reads as its own."""
+def told_cause(cause: dict, victim: str | None = None, *, quoting: int = _CLIP) -> str:
+    """A cause in words: what it was and whose. `victim` is the player it happened to, whose own doing reads as its own;
+    `quoting` is how much of an ability's text or a player's reason is quoted."""
     def whose(name: str | None) -> str:
         return "its own" if name == victim else f"{name}'s"
-    kind, said = cause["kind"], f": \"{_clip(cause.get('text', ''))}\""
+    kind, said = cause["kind"], f": \"{_clip(cause.get('text', ''), quoting)}\""
     if kind == "combat":
         hits: dict[tuple, int] = {}
         for hit in cause.get("hits", []):
             key = (hit["source"], hit["controller"], hit["commander"])
             hits[key] = hits.get(key, 0) + hit["amount"]
-        return "combat damage" + (" from " + ", ".join(f"{source} {amount} ({whose(controller)}{' commander' * commander})"
-                                                       for (source, controller, commander), amount in hits.items()) if hits else "")
+        return "combat damage" + (" from " + _some([f"{source} {amount} ({whose(controller)}{' commander' * commander})"
+                                                    for (source, controller, commander), amount in hits.items()]) if hits else "")
     if cause.get("asked_for_by_the_auditor"):
         return f"a trigger the auditor had {cause['controller']} put on the stack{said}"
     if kind == "spell":
@@ -222,9 +232,14 @@ def _hurt(hurt: dict) -> str:
     return " and ".join(counted + (["a draw from an empty library"] if hurt.get("drew_from_an_empty_library") else []))
 
 
+def _some(told: list[str], joined: str = ", ") -> str:
+    """The first few of a list, and how many more there were."""
+    return joined.join(told[:_LISTED]) + (f"{joined}and {len(told) - _LISTED} more" if len(told) > _LISTED else "")
+
+
 def _counted(names: list[str]) -> str:
     """Names in the order they first came, one that comes several times said once with its number: "Treasure x4"."""
-    return ", ".join(name + (f" x{names.count(name)}" if names.count(name) > 1 else "") for name in dict.fromkeys(names))
+    return _some([name + (f" x{names.count(name)}" if names.count(name) > 1 else "") for name in dict.fromkeys(names)])
 
 
 def _when(row: dict, whose: str | None = None) -> str:
@@ -243,7 +258,9 @@ def _clock(recorded: dict) -> str:
 
 def _left(out: dict) -> str:
     """One elimination: who, when, why, and what last hurt them."""
-    why = "conceded" if out["conceded"] else out["reason"] or ("the log says \"" + _clip(" ".join(out["said"]), 2 * _CLIP) + "\"" if out["said"] else "the journal gives no reason")
+    # The table's reason where it gave one. Else what is plain from the state, a life total at or under zero; else the log's last words of the player.
+    why = "conceded" if out["conceded"] else out["reason"] or (f"left at {out['life']} life" if out["life"] <= 0 else
+                                                                "the log says \"" + _clip(out["said"][-1], 2 * _CLIP) + "\"" if out["said"] else "the journal gives no reason")
     last = out["last"]
     if last is None or out["conceded"]:
         return f"  {out['name']}, {_when(out, out['name'])}: {why}."
@@ -266,7 +283,7 @@ def render(recap: dict) -> str:
         lines.append(f"Not finished: it stands in {_when(at)}, {at['step']}, with {len(alive)} of {len(recap['seats'])} players alive.")
         lines += [f"  {s['name']:<24}{s['life']:>4} life  {s['hand']:>2} in hand  {s['permanents']:>2} permanent(s)" for s in alive]
         lines += [f"  Why it stopped, as the driver recorded it: {_clip(recorded['stopped'])}"] if recorded.get("stopped") and current else []
-    lines.append(f"{at['turn']} table turns; {_clock(recorded)}; {audits['audits']} audit(s), {audits['findings_held_against_play']} finding(s) held against play (notes aside).")
+    lines.append(f"{recap['table_turns']} table turns; {_clock(recorded)}; {audits['audits']} audit(s), {audits['findings_held_against_play']} finding(s) held against play (notes aside).")
     if recorded.get("ending") and current:
         lines.append(f"The driver recorded of the ending: {recorded['ending']}.")
     lines += ["", "ELIMINATIONS, in order" + ("" if recap["eliminations"] else ": none"), *map(_left, recap["eliminations"])]
@@ -274,14 +291,15 @@ def render(recap: dict) -> str:
               "                ability that was resolving, the attackers that dealt it, or who acted and the reason they gave.",
               "  life one player lost in one table turn:"]
     lines += [f"    {row['life']:>3}  {row['seat']}, {_when(row, row['seat'])}: "
-              + "; ".join(f"{part['life']} to {part['to']}" + (f" ({part['times']} times)" if part["times"] > 1 else "") for part in row["to"])
+              + _some([f"{part['life']} to {told_cause(part['cause'], row['seat'], quoting=_BRIEF)}" + (f", {part['times']} times" if part["times"] > 1 else "")
+                       for part in row["to"]], "; ")
               for row in swings["life_lost"]] or ["    none"]
     lines.append("  permanents that left the battlefield at once (two or more; what a player owned when they lost is not counted):")
     for row in swings["permanents_gone"]:
         whose: dict[str, list] = {}
         for card in row["left"]:
             whose.setdefault(card["controller"], []).append(card["name"])
-        lines.append(f"    {len(row['left']):>3}  {_when(row)}, {told_cause(row['cause'])}: " + "; ".join(f"{name}'s {_counted(cards)}" for name, cards in whose.items()))
+        lines.append(f"    {len(row['left']):>3}  {_when(row)}, {told_cause(row['cause'], quoting=_BRIEF)}: " + "; ".join(f"{name}'s {_counted(cards)}" for name, cards in whose.items()))
     lines += [] if swings["permanents_gone"] else ["    none"]
     lines.append("  spells one player cast in one table turn (two or more):")
     lines += [f"    {len(row['spells']):>3}  {row['seat']}, {_when(row, row['seat'])}: {_counted(row['spells'])}" for row in swings["spells_cast"]] or ["    none"]
