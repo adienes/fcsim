@@ -34,7 +34,7 @@ def declare_attackers(game: Game, seat: int, args: dict, *, lookup: Lookup | Non
         if attack.get("tap", True):
             attacker.tapped = True
         game.turn.attackers.append(Attack(attacker=attacker.id, target=attack["target"]))
-        game.facts.append(triggers.fact(game, "attacks", name=attacker.name, controller=seat, obj=attacker))
+        triggers.saw(game, "attacks", name=attacker.name, controller=seat, obj=attacker)
         names.append(f"{ops.public_name(attacker)}{ops.targets_text(game, [attack['target']]).replace(' targeting', ' at')}")
     lints += _unchecked(game, lookup, "attack", [a["attacker"] for a in game.turn.attackers], "attack")
     turn.turn_action_done(game)
@@ -68,7 +68,7 @@ def declare_blockers(game: Game, seat: int, args: dict, *, lookup: Lookup | None
             refuse(replaying, "say_why", f"{problem} If an effect allows this block all the same, declare your blocks again with "
                                          "`because` naming that effect; nothing has been declared.")
         game.turn.blockers.append(Block(blocker=blocker.id, attacker=block["attacker"]))
-        game.facts.append(triggers.fact(game, "blocks", name=blocker.name, controller=seat, obj=blocker))
+        triggers.saw(game, "blocks", name=blocker.name, controller=seat, obj=blocker)
         names.append(f"{ops.public_name(blocker)} blocks {ops.public_name(mutations.get(game, block['attacker']))}")
     problem = mechanics.menace_problem(game, args.get("blocks", []), lookup) if lookup else None
     if problem and not args.get("because"):
@@ -93,14 +93,18 @@ def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | No
     if rules.strikers_remembered(game) and game.turn.damage_steps == 1:
         game.turn.struck_first = proposal["strikers"] if proposal else \
             sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
-    for hit in args.get("assignments", []):
-        _deal(game, dice, seat, mutations.get(game, hit["source"]), hit["target"], ops.amount_of(hit, "amount"), told, lookup)
-    if proposal:
-        _after_proposed(game, proposal, told, lookup)
-    if args.get("then"):
-        followup = ops.apply_batch(game, dice, seat, args["then"], replaying=replaying)
-        told.public += followup.public
-        told.show += followup.show
+    fought = {"kind": "combat", "attackers": [game.objects[entry["attacker"]].name for entry in game.turn.attackers if entry["attacker"] in game.objects]}
+    with triggers.doing(game, fought):
+        for hit in args.get("assignments", []):
+            source = mutations.get(game, hit["source"])
+            with triggers.doing(game, {**fought, "source": source.name, "controller": source.controller, "commander": source.is_commander}):
+                _deal(game, dice, seat, source, hit["target"], ops.amount_of(hit, "amount"), told, lookup)
+        if proposal:
+            _after_proposed(game, proposal, told, lookup)
+        if args.get("then"):
+            followup = ops.apply_batch(game, dice, seat, args["then"], replaying=replaying)
+            told.public += followup.public
+            told.show += followup.show
     if args.get("another_step"):
         game.turn.remaining.insert(0, "combat_damage")
     if game.control.kind == "turn_action":  # unless a follow-up ended the game or asked a question
@@ -134,7 +138,7 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
     player its poison counters besides (702.164c): the card data says which creatures have them (`mechanics.facts`)."""
     def dealt(**to) -> None:
         if amount:
-            game.facts.append(triggers.fact(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to))
+            triggers.saw(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to)
 
     def as_the_ledger_has_it(would: dict, amount: int) -> ledger.Adjusted:
         changed = ledger.adjusted(game, would) if rules.modifiers_apply(game) else ledger.Adjusted(amount)
@@ -154,10 +158,10 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
                                                                                               f"{player.counters.get('poison', 0) + poison})." if poison else ".")))
         dealt(to="player", to_player=player.index)
         if lost.amount:
-            game.facts.append(triggers.fact(game, "life", name=player.name, controller=player.index, delta=-lost.amount))
+            triggers.saw(game, "life", name=player.name, controller=player.index, delta=-lost.amount)
         if poison:
             player.counters["poison"] = player.counters.get("poison", 0) + poison
-            game.facts.append(triggers.fact(game, "counters", name=player.name, controller=player.index, kind="poison", delta=poison))
+            triggers.saw(game, "counters", name=player.name, controller=player.index, kind="poison", delta=poison)
         if source.is_commander and amount:
             ops.apply_op(game, dice, seat, {"op": "commander_damage", "seat": player.index, "commander": source.id, "amount": amount}, told)
         return
@@ -169,13 +173,14 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
         told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)}, which has {left} loyalty left.")
         dealt(to="permanent", target_id=victim.id)
         if left == 0 and rules.loyalty_death(game):
-            mutations.move(game, victim, "graveyard")
+            with triggers.doing(game, {"kind": "state_based", "rule": "704.5i"}):
+                mutations.move(game, victim, "graveyard")
             told.public.append(f"{ops.public_name(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
         return
     dealt(to="permanent", target_id=victim.id)
     if infect and ("creature" in victim.type_line.lower() or victim.face_down):
         victim.counters["-1/-1"] = victim.counters.get("-1/-1", 0) + amount
-        game.facts.append(triggers.fact(game, "counters", name=ops.public_name(victim), controller=victim.controller, obj=victim, kind="-1/-1", delta=amount))
+        triggers.saw(game, "counters", name=ops.public_name(victim), controller=victim.controller, obj=victim, kind="-1/-1", delta=amount)
         told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)} as {amount} -1/-1 counter(s) (infect).")
         return
     victim.damage += amount
@@ -187,7 +192,7 @@ def _after_proposed(game: Game, proposal: dict, told: ops.Told, lookup: Lookup |
     anyone is left to deal regular damage after a first-strike step."""
     for who, amount in proposal["gains"].items():
         game.seats[who].life += amount
-        game.facts.append(triggers.fact(game, "life", name=game.seats[who].name, controller=who, delta=amount))
+        triggers.saw(game, "life", name=game.seats[who].name, controller=who, delta=amount)
         told.public.append(f"{game.seats[who].name} gains {amount} life (lifelink) and is at {game.seats[who].life}.")
     for obj_id in proposal["deaths"]:
         dead = game.objects[obj_id]

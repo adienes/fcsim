@@ -3,8 +3,9 @@
 Magic has thousands of trigger conditions, and the table must not grow a case for each. It does
 not need to: the table can only ever see a handful of things happen, because it only has a handful
 of mutations. An object moves between zones; damage is dealt; life changes; counters change; a
-permanent taps or untaps; a creature attacks or blocks; a spell is cast. Every mutation records one
-such fact. A hook's `on` is a pattern over those facts, all of it data:
+permanent taps or untaps; a creature attacks or blocks; a spell is cast; a spell or ability is put
+on the stack with a target. Every mutation records one such fact. A hook's `on` is a pattern over
+those facts, all of it data:
 
     {"event": "moved", "from": "library", "to": "graveyard", "not_type": "Land", "once": true}
 
@@ -15,14 +16,32 @@ and what it does not mean: `except` is a narrower pattern, and a fact that fits 
 
     {"event": "drawn", "who": "opponent", "except": {"step": "draw", "active": true, "nth": 1}}
 
-is "whenever an opponent draws a card except the first one they draw in each of their draw steps". A
-condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
+is "whenever an opponent draws a card except the first one they draw in each of their draw steps".
+
+`targeted` is one fact for each target a spell or ability is put on the stack with (`targeted_by`). Its
+object is what was targeted, so `self`, `other`, `attached`, `type` and `nontoken` say which permanent;
+`to` is "permanent", "player", "spell" (one on the stack) or "card" (one in a graveyard or in exile);
+`whom` is the player targeted or the controller of what was; `who` is whoever cast the spell or put the
+ability on the stack; `by` is "spell" or "ability".
+
+    {"event": "targeted", "self": true, "by": "spell"}
+    {"event": "targeted", "to": "permanent", "type": "Creature", "whom": "you", "who": "opponent"}
+
+are "whenever this creature becomes the target of a spell" and "whenever a creature you control becomes
+the target of a spell or ability an opponent controls". In game 0211 Arcane Denial targeted Goldspan
+Dragon and its trigger was never offered: `cast` recorded the target, and no pattern could wait on it.
+
+`level` is a Class becoming a level as its level ability resolves (rule 716.2a), with the level as `nth`:
+{"event": "level", "self": true, "nth": 2} is "when this Class becomes level 2".
+
+A condition no pattern can state stays what it always was: text on the ledger, which the auditor checks
 after the fact. A loose match is safe, since the controller declines a trigger that does not apply; a
 missing one is what the auditor is for.
 """
 
 from __future__ import annotations
 
+import contextlib
 from typing import TypedDict
 
 from . import rules
@@ -30,12 +49,13 @@ from .model import Game
 
 # One thing the table saw happen, built only by `fact` below. Every fact has the first eight keys; the rest depend on the event.
 Fact = TypedDict("Fact", {
-    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped
+    "event": str,              # moved, cast, attacks, blocks, damage, life, counters, tapped, untapped, targeted, level
     "id": int | None, "old_id": int | None, "name": str, "type_line": str, "controller": int | None, "was_controller": int | None, "token": bool,
-    "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"
+    "from": str | None, "to": str | None,          # moved: zones; damage: "to" is "player" or "permanent"; targeted: those, "spell" or "card"
+    "by": str, "source": str,                      # targeted: "spell" or "ability", and the name of what it is a spell or an ability of
     "amount": int, "combat": bool, "to_player": int | None, "target_id": int | None,   # damage
     "delta": int, "kind": str,                     # life and counters; the kind of counter
-    "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step
+    "nth": int,                                    # cast: which spell of its caster's turn; a draw: which card of its drawer's step; level: the level a Class became
     "step": str, "turn_of": int,                   # when: the step it happened in, and whose turn it was
     "attachments": list[int],                      # what was attached to the object
 }, total=False)
@@ -60,6 +80,8 @@ ALIASES: dict[str, dict] = {
     "counters_removed": {"event": "counters", "sign": "loss"},
     "tapped": {"event": "tapped"},
     "untapped": {"event": "untapped"},
+    "targeted": {"event": "targeted"},
+    "level": {"event": "level"},
 }
 _PUBLIC_ZONES = {"battlefield", "graveyard", "exile", "stack", "command"}
 
@@ -100,7 +122,7 @@ def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True, nowhere: bo
         return False
     if nowhere and fact["event"] == "moved" and fact.get("from") is None and want.get("from") is not None:
         return False  # a move always says where from, and None is a token created: two Treasures once "entered from exile" and set off Fire Lord Zuko twice
-    for key in ("from", "to", "kind"):
+    for key in ("from", "to", "kind", "by"):
         if want.get(key) is not None and fact.get(key) is not None and str(want[key]).lower() != str(fact[key]).lower():
             return False
         if want.get(f"not_{key}") is not None and str(want[f"not_{key}"]).lower() == str(fact.get(key)).lower():
@@ -155,6 +177,11 @@ def because(game: Game, fact: dict) -> str:
         return f"{name} dealt {fact.get('amount')} {'combat ' if fact.get('combat') else ''}damage to {target}"
     if fact["event"] == "life":
         return f"{name} {'gained' if int(fact.get('delta') or 0) > 0 else 'lost'} {abs(int(fact.get('delta') or 0))} life"
+    if fact["event"] == "level":
+        return f"{name} became level {fact.get('nth')}"
+    if fact["event"] == "targeted":
+        whose = f" ({game.seats[fact['controller']].name})" if fact.get("controller") is not None else ""
+        return f"{name} became the target of {fact.get('source') or 'something'}{whose}" + (", an ability" if fact.get("by") == "ability" else "")
     if fact["event"] == "counters":
         return f"{name} {'got' if int(fact.get('delta') or 0) > 0 else 'lost'} {abs(int(fact.get('delta') or 0))} {fact.get('kind')} counter(s)"
     return f"{name} " + {"cast": "was cast", "attacks": "attacked", "blocks": "blocked", "tapped": "became tapped", "untapped": "untapped"}.get(fact["event"], fact["event"])
@@ -172,3 +199,98 @@ def fact(game: Game, event: str, *, name: str, controller: int | None, obj=None,
             "type_line": ("Creature" if secret and obj.zone in ("battlefield", "stack") else "" if secret else obj.type_line) if obj is not None else "",
             "controller": controller, "was_controller": controller,
             "token": bool(obj is not None and obj.token is not None), **when, **more}
+
+
+def saw(game: Game, event: str, **about) -> Fact:
+    """Record one thing the table saw happen, as every mutation that makes a fact does: the fact itself (`fact`), kept
+    for the triggers that wait on it, and for the journal the same fact with what it was the doing of (`doing`)."""
+    found = fact(game, event, **about)
+    game.facts.append(found)
+    _note(game, found, about.get("obj"))
+    return found
+
+
+def _note(game: Game, found: dict, obj=None) -> None:
+    """For the journal event of the call this happens in (`happened`): what happened, the card it happened to, and what it was the doing of."""
+    record = game.__dict__.get("_happened")
+    if record is not None:
+        doings = game.__dict__.get("_doing") or [None]
+        record.append((found, obj.uid if obj is not None else None, doings[-1]))
+
+
+@contextlib.contextmanager
+def doing(game: Game, cause: dict | None):
+    """While this runs, whatever the table sees happen is the doing of `cause`, one of:
+
+        {"kind": "spell" | "activated" | "triggered", "source", "controller", "item", "text", and "x", "script": true}
+                                                the spell or ability that is resolving (`of_item`), by hand or by its script
+        {"kind": "combat", "attackers": [names], and for one creature's damage "source", "controller", "commander"}
+        {"kind": "cost", "for": "spell" | "ability", "source", "controller", "item", and for an ability "text"}
+                                                given up or done to pay for that spell or ability (`cost_of`): `item` is the
+                                                one its own doings will name; a mana ability, which uses no stack, has none
+        {"kind": "state_based", "rule": "704.5g"}   a state-based action, with its rule
+        {"kind": "replacement", "rule": "903.9b"}   a replacement effect of the rules that its player chose to apply
+        {"kind": "turn", "step": "draw"}            what the turn does by itself in a step
+        {"kind": "setup"}                           opening hands and mulligans
+        {"kind": "correction", "controller", "finding"}   a player putting the table right after an audit
+
+    None is the call itself: the journal event's own `tool`, `seat` and `args` say what it was. A cause is not part
+    of the game: it lives for one call, and is written into that call's journal event with each fact (`happened`).
+    Before this the recap inferred it: from `game.resolution`, from differences in the stack (several scripted
+    abilities resolving in one event could not be told apart), and a loss's reason by asking again before the event."""
+    stack = game.__dict__.setdefault("_doing", [])
+    stack.append(cause)
+    try:
+        yield
+    finally:
+        stack.pop()
+
+
+def of_item(item, *, script: bool = False) -> dict:
+    """A spell or ability, as what something was the doing of."""
+    return {"kind": item.kind, "source": item.source_name, "controller": item.controller, "item": item.id, "text": item.text,
+            **({"x": item.x} if item.x is not None else {}), **({"script": True} if script else {})}
+
+
+def cost_of(what: str, source: str, controller: int, *, item: int | None = None, text: str | None = None) -> dict:
+    """Paying for a spell or an ability ("spell" or "ability"), as what something was the doing of: `source` is the
+    spell's name, or the permanent or card whose ability it is; `item` the stack item it becomes, by the same number its
+    resolution's doings carry, so that what a player gave up to cast a spell is laid to that spell with nothing inferred."""
+    return {"kind": "cost", "for": what, "source": source, "controller": controller, **({"item": item} if item is not None else {}), **({"text": text} if text is not None else {})}
+
+
+def left(game: Game, seat: int, status: str, reason: str | None) -> None:
+    """A player leaving the game, for the journal alone: {"event": "left", "name", "controller": the seat, "status":
+    "eliminated" or "conceded", "reason"}, with what it was the doing of. No trigger waits on it."""
+    _note(game, {"event": "left", "name": game.seats[seat].name, "controller": seat, "status": status, "reason": reason})
+
+
+def begin(game: Game, cause: dict | None) -> None:
+    """A call begins: from here on what happens is noted for its journal event, as the doing of `cause` unless a narrower one is named."""
+    game.__dict__["_happened"], game.__dict__["_doing"] = [], [cause]
+
+
+def happened(game: Game) -> list[dict]:
+    """What the table saw happen in the call just made, for its journal event: each fact as it now stands (a draw knows
+    which card of the step it was by now), with `uid`, the card it happened to, and `cause` (`doing`)."""
+    noted = game.__dict__.pop("_happened", None) or []
+    game.__dict__.pop("_doing", None)
+    return [{**found, "uid": uid, "cause": cause} for found, uid, cause in noted]
+
+
+def targeted_by(game: Game, targets: list[dict], *, controller: int, by: str, source: str) -> None:
+    """A spell or an ability was put on the stack with these targets: one fact for each of them (rule 115: a permanent,
+    a player, a spell on the stack, a card in a graveyard or in exile). `controller` is who cast the spell or put the
+    ability on the stack, `by` "spell" or "ability", `source` the name it goes by on the stack. A target that is no
+    longer there is no fact."""
+    for target in targets:
+        if "seat" in target and 0 <= target["seat"] < len(game.seats):
+            saw(game, "targeted", name=game.seats[target["seat"]].name, controller=controller, to="player", to_player=target["seat"], by=by, source=source)
+        elif "item" in target:
+            item = next((i for i in game.stack if i.id == target["item"]), None)
+            if item is not None:
+                saw(game, "targeted", name=item.source_name, controller=controller, obj=game.objects.get(item.obj), to="spell", to_player=item.controller, by=by, source=source)
+        elif target.get("obj") in game.objects:
+            obj = game.objects[target["obj"]]
+            saw(game, "targeted", name=obj.name, controller=controller, obj=obj, to="permanent" if obj.zone == "battlefield" else "card", to_player=obj.controller,
+                by=by, source=source)

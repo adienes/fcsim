@@ -358,6 +358,11 @@ def _move(s: Step) -> None:
             raise TableError("cast_it", f"{public_name(obj)} gets onto the stack by being cast, not moved: call `cast`, which works during a "
                                         "resolution too (name the effect in `because`; say in the payment's `note` if its mana cost is not "
                                         "paid). A card moved there has no spell to go with it and is in no zone anyone can see.")
+        if obj.zone == "graveyard" and op.get("to") == "graveyard" and rules.no_move_to_where_it_is(game):
+            # What the table sacrificed or discarded for a cost, done once more by hand with the handle the card had: its player's old
+            # handle is followed to the graveyard, and a second "put into a graveyard" would be a fact for a trigger to see.
+            s.say(f"{public_name(obj)} is already in {_who(game, obj.owner)}'s graveyard: nothing was moved.")
+            continue
         # Who is told the name of a card moved unseen: those who knew it. Its owner knows its own hand, not its library.
         before, origin, knew = public_name(obj), whereabouts(game, obj), ({obj.owner} if obj.zone != "library" else set()) | obj.known_by
         hidden_trip = obj.zone in HIDDEN_ZONES and op.get("to") in HIDDEN_ZONES and not op.get("reveal")
@@ -366,7 +371,11 @@ def _move(s: Step) -> None:
             before = obj.name
         name, to = obj.name, op.get("to", "")
         kept_out = bool(op.get("stay")) and actor == obj.owner  # to reanimate it, or to recast it from exile for less
-        replaced = obj.is_commander and to in ("hand", "library") and rules.commander_goes_home(game) and not kept_out
+        home = obj.is_commander and to in ("hand", "library") and rules.commander_goes_home(game)
+        # Rule 903.9b is its owner's "may". Whoever moves its own commander says which (`stay`); another player's effect chooses nothing
+        # for the owner, who is asked. In game 0061 a commander bounced by Cyclonic Rift went to the command zone, and its owner wanted it in hand.
+        asked = home and actor != obj.owner and rules.owner_chooses_home(game)
+        replaced = home and not kept_out and not asked
         to = "command" if replaced else to
         moved = mutations.move(game, obj, to, position=op.get("position", "top"),
                                controller=op.get("controller"), enters=op.get("enters"),
@@ -380,6 +389,8 @@ def _move(s: Step) -> None:
               f"{whereabouts(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
         if replaced:
             s.say(f"{name} is a commander: its owner puts it into the command zone instead of {op.get('to')} (rule 903.9b).")
+        if asked and moved is not None and turn.ask_home(game, actor, moved):
+            s.say(f"{name} is {_who(game, moved.owner)}'s commander: {_who(game, moved.owner)} may put it into the command zone instead (rule 903.9b), and is asked.")
         if moved is not None and not seen and before != name:
             s.told.secretly((knew | moved.known_by) - {None}, f"That card is {name}.")
         if moved is not None and moved.face_known_to(actor):
@@ -390,7 +401,7 @@ def _tap(s: Step) -> None:
     kind, objs = s.op["op"], s.objects()
     for obj in objs:
         if obj.tapped != (kind == "tap"):
-            s.game.facts.append(triggers.fact(s.game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj))
+            triggers.saw(s.game, "tapped" if kind == "tap" else "untapped", name=obj.name, controller=obj.controller, obj=obj)
         obj.tapped = kind == "tap"
     s.say(f"{s.me} {kind}s {', '.join(public_name(o) for o in objs)}.")
 
@@ -409,9 +420,8 @@ def _counters(s: Step) -> None:
     for holder in [game.seats[s.seat()]] if "seat" in op else s.each():
         value = int(op["set"]) if "set" in op else holder.counters.get(name, 0) + int(op.get("delta", 0))
         on_object = isinstance(holder, Obj)
-        game.facts.append(triggers.fact(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
-                                        controller=holder.controller if on_object else holder.index, kind=name,
-                                        delta=value - holder.counters.get(name, 0)))
+        triggers.saw(game, "counters", name=public_name(holder) if on_object else holder.name, obj=holder if on_object else None,
+                     controller=holder.controller if on_object else holder.index, kind=name, delta=value - holder.counters.get(name, 0))
         holder.counters[name] = value
         if value <= 0:
             del holder.counters[name]
@@ -424,7 +434,7 @@ def _life(s: Step) -> None:
     was = player.life
     player.life = int(s.op["set"]) if "set" in s.op else player.life + int(s.op.get("delta", 0))
     if player.life != was:
-        s.game.facts.append(triggers.fact(s.game, "life", name=player.name, controller=player.index, delta=player.life - was))
+        triggers.saw(s.game, "life", name=player.name, controller=player.index, delta=player.life - was)
     s.say(f"{player.name} is at {player.life} life{s.because}.")
 
 
@@ -555,8 +565,7 @@ def _phase(s: Step) -> None:
 def _damage(s: Step) -> None:
     for obj in s.each():
         obj.damage += amount_of(s.op, "amount")
-        s.game.facts.append(triggers.fact(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id,
-                                          amount=amount_of(s.op, "amount"), combat=False))
+        triggers.saw(s.game, "damage", name="A source", controller=None, to="permanent", target_id=obj.id, amount=amount_of(s.op, "amount"), combat=False)
         s.say(f"{public_name(obj)} has {obj.damage} damage marked on it{s.because}.")
 
 
@@ -658,7 +667,7 @@ def _eliminate(s: Step) -> None:
         raise TableError("table_does_it", f"{loser.name} has lost by a state-based action, which the table sees for itself: it removes them "
                                           "as soon as anyone would get priority, once the turn so far has been checked. Leave this out "
                                           "and finish what you are doing.")
-    mutations.eliminate(s.game, seat)
+    mutations.eliminate(s.game, seat, reason=str(s.op["reason"]) if s.op.get("reason") else None)
     s.say(f"{_who(s.game, seat)} is out of the game: {s.op.get('reason', 'no reason given')}.")
 
 
@@ -725,10 +734,13 @@ def _counter(s: Step) -> None:
         mutations.cease(game, card)
         s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: a token, it ceases to exist.")
         return
-    home = card.is_commander and to in ("hand", "library")  # rule 903.9b; from a graveyard or exile it goes home when priority is next given
+    asked = card.is_commander and to in ("hand", "library") and s.actor != card.owner and rules.owner_chooses_home(game)
+    home = card.is_commander and to in ("hand", "library") and not asked  # rule 903.9b; from a graveyard or exile it goes home when priority is next given
     moved = mutations.move(game, card, "command" if home else to, position=op.get("position", "top"))
     s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: it goes to {owner}'s {moved.zone}"
           + (" zone, as a commander may instead of " + to if home else "") + ".")
+    if asked and turn.ask_home(game, s.actor, moved):
+        s.say(f"{name} is {owner}'s commander: {owner} may put it into the command zone instead (rule 903.9b), and is asked.")
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list",

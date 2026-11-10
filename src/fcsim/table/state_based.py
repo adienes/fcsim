@@ -8,9 +8,11 @@ creature's numbers, the table does nothing, and the players carry the rule out a
 
 from __future__ import annotations
 
-from . import ledger, mechanics, mutations, rules
+from . import ledger, mechanics, mutations, rules, triggers
 from .model import Game, Obj
 from .told import Lookup
+
+_HOME = {"kind": "state_based", "rule": "903.9a"}  # what a commander's way to the command zone is the doing of
 
 
 def lost(game: Game) -> list[tuple[int, str]]:
@@ -18,6 +20,11 @@ def lost(game: Game) -> list[tuple[int, str]]:
     library (704.5b), ten poison counters (704.5c), 21 combat damage from one commander (903.10a). A player whose loss
     the ledger holds (a hook of kind hold with step "loss": Platinum Angel) has not lost, and nobody has while an
     effect the table cannot apply speaks of losing the game."""
+    return [(seat, reason) for seat, reason, _ in _lost(game)]
+
+
+def _lost(game: Game) -> list[tuple[int, str, str]]:
+    """`lost`, each with the rule that says so."""
     if ledger.bearing(game, "loss"):
         return []
     found = []
@@ -25,11 +32,11 @@ def lost(game: Game) -> list[tuple[int, str]]:
         if seat.status != "alive" or ledger.hold(game, "loss", seat.index) is not None:
             continue
         lethal = next((f"21 or more commander damage from {source}" for source, n in seat.commander_damage.items() if n >= 21), None)
-        reason = f"{seat.life} life, rule 704.5a" if seat.life <= 0 else \
-            f"{seat.counters['poison']} poison counters, rule 704.5c" if seat.counters.get("poison", 0) >= 10 else \
-            "drew from an empty library, rule 704.5b" if seat.drew_from_empty else lethal
+        reason, rule = (f"{seat.life} life, rule 704.5a", "704.5a") if seat.life <= 0 else \
+            (f"{seat.counters['poison']} poison counters, rule 704.5c", "704.5c") if seat.counters.get("poison", 0) >= 10 else \
+            ("drew from an empty library, rule 704.5b", "704.5b") if seat.drew_from_empty else (lethal, "903.10a")
         if reason:
-            found.append((seat.index, reason))
+            found.append((seat.index, reason, rule))
     return found
 
 
@@ -45,9 +52,10 @@ def remove_losers(game: Game) -> None:
     a checkpoint is released, never between two, and the driver calls one (`Table.checkpoint`) when it sees a loss
     pending (`Table.pending_losses`). Until then the player who has lost is given no priority. The driver used to
     remove players itself, by a patch; and the table, knowing nothing of it, would hand a player at 0 life the pen."""
-    for seat, reason in lost(game):
+    for seat, reason, rule in _lost(game):
         name = game.seats[seat].name
-        mutations.eliminate(game, seat)
+        with triggers.doing(game, {"kind": "state_based", "rule": rule}):
+            mutations.eliminate(game, seat, reason=reason)
         game.announcements.append(f"The table applies a state-based action: {name} loses ({reason}). {name} is out of the game.")
 
 
@@ -80,10 +88,12 @@ def bury(game: Game) -> None:
         return
     for obj, why in doomed(game, lookup):
         name = obj.name if obj.public else "A creature"
-        gone = mutations.move(game, obj, "graveyard")
+        with triggers.doing(game, {"kind": "state_based", "rule": "704.5f" if "704.5f" in why else "704.5g"}):
+            gone = mutations.move(game, obj, "graveyard")
         game.announcements.append(f"{name} {why}.")
         if gone is not None and gone.is_commander:
-            mutations.move(game, gone, "command")
+            with triggers.doing(game, _HOME):
+                mutations.move(game, gone, "command")
             game.announcements.append(f"{gone.name} is a commander, and goes from the graveyard to the command zone (rule 903.9a).")
 
 
@@ -94,6 +104,7 @@ def commanders_home(game: Game) -> None:
     not be recast, never cast its commander again in five rounds with six to nine mana."""
     for obj in [o for o in game.objects.values() if o.is_commander and o.zone in ("graveyard", "exile") and not o.stays and not o.face_down]:
         came_from = obj.zone
-        mutations.move(game, obj, "command")
+        with triggers.doing(game, _HOME):
+            mutations.move(game, obj, "command")
         game.announcements.append(f"{obj.name} is a commander, and goes from {game.seats[obj.owner].name}'s {came_from} to the command zone "
                                   "(rule 903.9a).")

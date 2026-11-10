@@ -160,9 +160,18 @@ def concrete(game: Game, script: list[dict], controller: int, bound: dict) -> li
             found += [{"op": "mill", "seat": controller, "count": sum(game.seats[controller].counters[k] for k in kinds)},
                       {"op": "life", "seat": controller, "delta": None},
                       *({"op": "counters", "seat": controller, "kind": kind, "delta": None} for kind in kinds)]
+        elif step["op"] == "tick":
+            found += _tick(game, controller, bound)
         else:
             found += _mutations(game, _amounts(step, bound), controller, bound)
     return found
+
+
+def _tick(game: Game, controller: int, bound: dict) -> list[dict]:
+    """Rule 702.62a, which only the table puts on the stack: a time counter comes off the card, if it is still
+    suspended as the trigger resolves (in exile, with a time counter: 702.62b)."""
+    return [{"op": "counters", "obj": obj.id, "kind": kind, "delta": -1} for obj in _objects(game, "self", controller, bound) if obj.zone == "exile"
+            for kind in [k for k, n in obj.counters.items() if k.lower().startswith("time") and n > 0][:1]]
 
 
 def run(game: Game, script: list[dict], controller: int, bound: dict, apply) -> None:
@@ -188,6 +197,9 @@ def run(game: Game, script: list[dict], controller: int, bound: dict, apply) -> 
                 if taken:
                     apply({"op": "counters", "seat": controller, "kind": kind, "delta": -taken})
                 nonland -= taken
+        elif op == "tick":
+            for mutation in _tick(game, controller, bound):
+                apply(mutation)
         elif op in _SHAPES:
             for mutation in _mutations(game, step, controller, bound):
                 apply(mutation)

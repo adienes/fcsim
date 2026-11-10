@@ -7,7 +7,7 @@ here is that cards are conserved and hidden information only flows where a call 
 
 from __future__ import annotations
 
-from . import rules, triggers
+from . import ledger, rules, told, triggers
 from .model import HIDDEN_ZONES, PUBLIC_ZONES, SEAT_ZONES, STEPS, Dice, Game, Obj, TableError
 
 ZONES = (*SEAT_ZONES, "battlefield", "stack")
@@ -79,15 +79,14 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
             other.attached_to = None
     game.stack[:] = [item for item in game.stack if item.obj != obj.id or to == "stack"]
     if obj.token is not None and to != "battlefield" and came_from == "battlefield":
-        game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to,
-                                        attachments=attachments, **{"from": came_from}))
+        triggers.saw(game, "moved", name=obj.name, controller=was_controller, obj=obj, id=None, old_id=old_id, to=to, attachments=attachments, **{"from": came_from})
         del game.objects[obj.id]
         return None
 
     obj.zone = to
     obj.tapped = obj.transformed = obj.phased_out = False
     obj.counters, obj.annotations, obj.damage, obj.attached_to, obj.computed = {}, [], 0, None, None
-    obj.stays = False
+    obj.stays, obj.level = False, None
     obj.controller = obj.owner if to != "battlefield" and to != "stack" else \
         (controller if controller is not None else obj.controller)
     obj.entered_turn = game.turn.number if to == "battlefield" else None
@@ -118,9 +117,29 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         else:
             target.append(obj.id)
     renew(game, obj)
-    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to,
-                                    was_controller=was_controller, attachments=attachments, **{"from": came_from}))
+    if to == "battlefield" and "loyalty" not in obj.counters and rules.loyalty_at_entry(game):
+        _printed_loyalty(game, obj)
+    triggers.saw(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to, was_controller=was_controller, attachments=attachments,
+                 **{"from": came_from})
     return obj
+
+
+def _printed_loyalty(game: Game, obj: Obj) -> None:
+    """Rule 306.5b: a planeswalker enters with as many loyalty counters as its printed loyalty, which the card data
+    gives as a number. Whoever moves it there may say otherwise (`enters`: {"counters": {"loyalty": n}}), and where an
+    effect the table cannot apply speaks of counters, the counters are its controller's to put on. Four of the nine
+    planeswalkers in 25 recorded games had no loyalty counter until their first ability had been activated."""
+    printed = str(told.known(obj, getattr(game, "_lookup", None)).get("loyalty") or "")
+    if not printed.isdigit() or obj.face_down:
+        return
+    changed = ledger.adjusted(game, ledger.would(game, "counters", seat=obj.controller, obj=obj, amount=int(printed), kind="loyalty", delta=int(printed)))
+    if changed.unsure:
+        game.announcements.append(f"{obj.name} enters with {printed} loyalty counters by its printed loyalty (rule 306.5b), which the table has not put on it "
+                                  f"({changed.unsure}): its controller does.")
+        return
+    if changed.amount > 0:
+        obj.counters["loyalty"] = changed.amount
+    game.announcements.append(f"{obj.name} enters with {changed.amount} loyalty counter(s) (rule 306.5b" + (f": {changed.why}" if changed.why else "") + ").")
 
 
 def cease(game: Game, obj: Obj) -> None:
@@ -192,7 +211,7 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
               attached_to=(enters or {}).get("attached_to"))
     game.objects[obj.id] = obj
     game.battlefield.append(obj.id)
-    game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None}))
+    triggers.saw(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None})
     return obj
 
 
@@ -206,12 +225,13 @@ def control(game: Game, obj: Obj, seat: int) -> None:
             entry.update({key: seat for key in ("controller", "seat", "whose") if type(entry.get(key)) is int and entry[key] == was})
 
 
-def eliminate(game: Game, seat: int, status: str = "eliminated") -> None:
-    """A player leaves: everything they own leaves with them, and their spells leave the stack."""
+def eliminate(game: Game, seat: int, status: str = "eliminated", *, reason: str | None = None) -> None:
+    """A player leaves: everything they own leaves with them, and their spells leave the stack. `reason` is why, for the journal."""
     player = game.seats[seat]
     if player.status != "alive":
         return
     player.status = status
+    triggers.left(game, seat, status, reason)
     for obj in [o for o in game.objects.values() if o.owner == seat]:
         zone = _zone_list(game, obj)
         if obj.id in zone:

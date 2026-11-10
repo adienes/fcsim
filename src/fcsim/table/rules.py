@@ -72,3 +72,19 @@ every_object_named = _since(13, "every_object_named", "A mutation that names sev
 delayed_knows_its_card = _since(13, "delayed_knows_its_card", "A delayed trigger remembers the card it was made about, which a script written for it calls \"self\"")
 scripts_return_the_dead = _since(13, "scripts_return_the_dead", "A script that returns a card to the battlefield finds it in a graveyard as well as in exile")
 created_from_nowhere = _since(14, "created_from_nowhere", "A token that is created comes from no zone, and fits no pattern that asks where a permanent came from")
+activations_pay = _since(15, "activations_pay", "An activated ability's own cost is paid by the table where the card data reads it: its permanent is tapped, "
+                                                "untapped, sacrificed or exiled, life is paid, counters come off it or go on, its card is discarded")
+suspend_ticks = _since(15, "suspend_ticks", "A suspended card loses a time counter in its owner's upkeep by the table's own trigger (rule 702.62a), and the cast "
+                                            "when the last comes off waits for its owner")
+targets_seen = _since(15, "targets_seen", "A spell or ability put on the stack with a target is a fact for each target, which a trigger's pattern can wait on "
+                                          "(`targeted`)")
+doings_recorded = _since(15, "doings_recorded", "A journal event holds what the table saw happen in it (`facts`), each with what it was the doing of, and a "
+                                                "player's leaving with its reason")
+class_levels = _since(15, "class_levels", "A Class's level ability resolves by the table: the Class becomes that level (rule 716.2a), which the table then knows")
+levels_hold_triggers = _since(15, "levels_hold_triggers", "A hook whose text is an ability its permanent has only at a level is matched only at that level, and such a "
+                                                          "trigger put on the stack by hand below the level is remarked on")
+owner_chooses_home = _since(15, "owner_chooses_home", "A commander another player's effect puts into its owner's hand or library goes there, and its owner is asked "
+                                                      "whether it goes to the command zone instead (rule 903.9b is a may)")
+no_move_to_where_it_is = _since(15, "no_move_to_where_it_is", "A card moved to the graveyard it is already in stays as it is, and nothing is seen to happen")
+loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
+                                                  "there says how many")

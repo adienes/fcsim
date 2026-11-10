@@ -599,3 +599,66 @@ def test_the_table_resolves_rad_counters_itself_when_it_knows_which_cards_are_la
             break
         runner.step(seat, {"priority": "pass_priority", "discard": "finish_step"}.get(kind, kind))
     assert old.expected() == [(1, "triggers")]                                                   # a game begun before still asks its player
+
+
+TARGETED = [("Dragon", "Whenever this creature becomes the target of a spell, create a Treasure token.", {"event": "targeted", "self": True, "by": "spell"}),
+            ("Warden", "Whenever a creature you control becomes the target of a spell or ability an opponent controls, draw a card.",
+             {"event": "targeted", "to": "permanent", "type": "Creature", "whom": "you", "who": "opponent"}),
+            ("Mage", "Whenever you become the target of a spell or ability, you gain 1 life.", {"event": "targeted", "to": "player", "whom": "you"})]
+
+
+def _offered(table: Table) -> list[str]:
+    return sorted(t["text"] for t in table.view(None)["waiting_triggers"])
+
+
+def _replays(table: Table) -> bool:
+    return Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
+
+
+def _targeting(mechanics: int | None = None) -> tuple[Table, ScriptedRunner]:
+    """Ann with a Dragon and a Warden, Bob with a Mage and a Wand, the first three with the trigger of their name."""
+    from test_table_fixes import handle_of, with_tokens
+    table, runner = with_tokens((0, "Dragon"), (0, "Warden"), (1, "Mage"), (1, "Wand"), mechanics=mechanics)
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, name), "text": text, "on": on} for name, text, on in TARGETED])
+    return table, runner
+
+
+def test_a_trigger_can_wait_on_a_permanent_or_a_player_becoming_the_target_of_a_spell_or_ability():
+    """Game 0211, turn 20: Arcane Denial targeted Goldspan Dragon, and its "becomes the target of a spell" trigger was never offered."""
+    table, runner = _targeting()
+    spell = spell_in_hand(table, 0)
+    runner.step(0, "cast", {"card": f"@{spell}", "targets": [{"object": "@Dragon"}, {"seat": 1}]})    # her own spell at her own Dragon, and at Bob
+    runner.step(0, "pass_priority")
+    assert _offered(table) == sorted([f"{TARGETED[0][1]} (because Dragon became the target of {spell} (Ann))", f"{TARGETED[2][1]} (because Bob became the target of {spell} (Ann))"])
+    assert table.expected() == [(0, "triggers")] and _replays(table)
+    # An opponent's ability at the Dragon: no spell, so not the Dragon's own trigger; the Warden's is about any creature of Ann's.
+    table, runner = _targeting()
+    runner.step(0, "pass_priority")
+    runner.step(1, "activate", {"source": "@Wand", "ability": "{T}: This deals 1 damage to any target.", "targets": [{"object": "@Dragon"}]})
+    runner.step(1, "pass_priority")
+    assert _offered(table) == [f"{TARGETED[1][1]} (because Dragon became the target of Wand (Bob), an ability)"] and table.expected() == [(0, "triggers")]
+    # A triggered ability targets too, and the trigger it sets off goes on the stack above it.
+    table, runner = _targeting()
+    runner.step(0, "add_trigger", {"source": "@Warden", "text": "When this enters, target player mills a card.", "targets": [{"seat": 1}]})
+    runner.step(0, "pass_priority")
+    assert _offered(table) == [f"{TARGETED[2][1]} (because Bob became the target of Warden (Ann), an ability)"] and table.expected() == [(1, "triggers")]
+    runner.step(1, "add_trigger", {})
+    assert [item["source"] for item in table.view(None)["stack"]] == ["Warden", "Mage"] and _replays(table)
+    old, runner = _targeting(mechanics=14)                                                             # a journal of before: a target was no fact
+    runner.step(0, "cast", {"card": f"@{spell_in_hand(old, 0)}", "targets": [{"object": "@Dragon"}]})
+    runner.step(0, "pass_priority")
+    assert _offered(old) == [] and _replays(old)
+
+
+def test_one_ability_that_waits_on_an_attack_or_on_being_targeted_is_one_hook_and_ward_is_a_pattern():
+    """The words the auditor is given: Goldspan Dragon's "attacks or becomes the target of a spell" as alternatives, and ward (rule 702.21a) as a pattern."""
+    from test_table_fixes import handle_of, with_tokens
+    table, runner = with_tokens((0, "Dragon"), (1, "Sphinx"))
+    gold, ward = "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.", "Ward {2}"
+    table.apply_hooks([{"kind": "event_trigger", "handle": handle_of(table, "Dragon"), "text": gold,
+                        "on": {"event": "attacks", "any_of": [{"event": "attacks", "self": True}, {"event": "targeted", "self": True, "by": "spell"}]}},
+                       {"kind": "event_trigger", "handle": handle_of(table, "Sphinx"), "text": ward, "on": {"event": "targeted", "self": True, "who": "opponent"}}])
+    spell = spell_in_hand(table, 0)
+    runner.step(0, "cast", {"card": f"@{spell}", "targets": [{"object": "@Dragon"}, {"object": "@Sphinx"}]})
+    runner.step(0, "pass_priority")
+    assert _offered(table) == sorted([f"{gold} (because Dragon became the target of {spell} (Ann))", f"{ward} (because Sphinx became the target of {spell} (Ann))"])

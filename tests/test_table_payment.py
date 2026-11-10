@@ -13,9 +13,9 @@ from test_table import pass_until
 from test_table_fixes import replays
 
 
-def facts(name: str, text: str = "", *, type_line: str = "Artifact", cost: str = "", produced: str = "") -> dict:
+def facts(name: str, text: str = "", *, type_line: str = "Artifact", cost: str = "", produced: str = "", **more) -> dict:
     return Card.from_scryfall({"oracle_id": name, "name": name, "oracle_text": text, "type_line": type_line, "mana_cost": cost,
-                               "produced_mana": list(produced)}).table_facts()
+                               "produced_mana": list(produced), **more}).table_facts()
 
 
 CARDS = {
@@ -52,11 +52,11 @@ CARDS = {
 TREASURE = {"name": "Treasure", "types": "Artifact — Treasure"}
 
 
-def position(hand: list[str], battlefield: list[str], *, mechanics: int | None = None, treasures: int = 0) -> tuple[Table, ScriptedRunner]:
-    """Ann in her first main phase holding exactly `hand`, with `battlefield` and that many Treasure tokens in play."""
-    filler = [f"Filler {n}" for n in range(30)]
+def position(hand: list[str], battlefield: list[str], *, mechanics: int | None = None, treasures: int = 0, cards: dict | None = None) -> tuple[Table, ScriptedRunner]:
+    """Ann in her first main phase holding exactly `hand`, with `battlefield` and that many Treasure tokens in play. `cards` are cards beside the ones above."""
+    filler, known = [f"Filler {n}" for n in range(30)], {**CARDS, **(cards or {})}
     table = Table([{"name": "Ann", "commanders": [], "library": [*hand, *battlefield, *filler]}, {"name": "Bob", "commanders": [], "library": filler},
-                   {"name": "Cat", "commanders": [], "library": filler}], seed=5, first=0, mechanics=mechanics, card_lookup=lambda name: CARDS.get(name))
+                   {"name": "Cat", "commanders": [], "library": filler}], seed=5, first=0, mechanics=mechanics, card_lookup=known.get)
     runner = ScriptedRunner(table)
     for seat in range(3):
         runner.step(seat, "keep")
@@ -240,7 +240,7 @@ def test_cabal_coffers_is_tapped_when_it_is_activated_and_counts_for_what_it_net
 def test_a_mana_ability_activated_by_itself_pays_its_own_costs():
     table, runner = position([], ["Talisman of Creativity", "Mana Confluence", "Izzet Signet", "Island"], treasures=1)
     done = runner.step(0, "activate", {"source": "@Treasure", "ability": PREDEFINED["Treasure"], "mana_ability": True})
-    assert done["log"][1:] == ["Treasure is tapped for it.", "Treasure is sacrificed for its mana."] and "Treasure" not in in_play(table)
+    assert done["log"][1:] == ["Treasure is tapped for it.", "Treasure is sacrificed."] and "Treasure" not in in_play(table)
     runner.step(0, "activate", {"source": "@Mana Confluence", "ability": "{T}, Pay 1 life: Add one mana of any color.", "mana_ability": True})
     assert table.game.seats[0].life == 39
     hurt = runner.step(0, "activate", {"source": "@Talisman of Creativity", "ability": "{T}: Add {U} or {R}. This artifact deals 1 damage to you.", "mana_ability": True})
@@ -248,10 +248,13 @@ def test_a_mana_ability_activated_by_itself_pays_its_own_costs():
     # The table pays the {1} of a Signet from what is ready, and never with the Signet itself.
     signet = runner.step(0, "activate", {"source": "@Izzet Signet", "ability": "{1}, {T}: Add {U}{R}.", "mana_ability": True, "payment": "auto"})
     assert "tapping Island" in signet["log"][0] and tapped(table) == ["Island", "Izzet Signet", "Mana Confluence", "Talisman of Creativity"] and replays(table)
-    # Said in words that fit two abilities, the table cannot tell which, and says so.
+    # Said in words that fit two abilities, the table cannot tell which, and says so: it pays the cost they share, and deals no damage.
     table, runner = position([], ["Talisman of Creativity"])
     vague = runner.step(0, "activate", {"source": "@Talisman of Creativity", "ability": "{T}: Add mana", "mana_ability": True})
-    assert "more than one mana ability" in vague["lints"][0] and tapped(table) == []
+    assert "more than one mana ability that costs \"{T}\"" in vague["lints"][0] and tapped(table) == ["Talisman of Creativity"] and table.game.seats[0].life == 40
+    old, runner = position([], ["Talisman of Creativity"], mechanics=14)                       # as it was: nothing of it paid
+    vague = runner.step(0, "activate", {"source": "@Talisman of Creativity", "ability": "{T}: Add mana", "mana_ability": True})
+    assert "more than one mana ability, and the table cannot tell" in vague["lints"][0] and tapped(old) == [] and replays(old)
 
 
 def test_mana_is_counted_as_the_abilities_make_it():

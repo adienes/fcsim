@@ -35,7 +35,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 14
+MECHANICS = 15
 
 
 class TableError(ValueError):
@@ -116,6 +116,7 @@ class Obj:
     entered_turn: int | None = None
     computed: dict | None = None                      # current power and toughness as the auditor last worked them out
     stays: bool = False                               # a commander its owner chose to leave in this zone (rule 903.9a is a "may")
+    level: int | None = None                          # a Class's level, a designation and no counter (rule 716.2b); None is level 1 (716.2d)
     public: bool = False                              # everyone knows its face
     known_by: set[int] = field(default_factory=set)   # seats that know its face while it is not public
 
@@ -145,6 +146,7 @@ class StackItem:
     script: list | None = None    # a triggered ability the table resolves itself (see `scripts`)
     bound: dict = field(default_factory=dict)  # what "self" and "it" meant when it triggered, by uid
     given: bool = False           # the script is its controller's own, written for this one trigger, not a card's trusted one
+    level: int | None = None      # a Class's level ability (rule 716.2a): the level its Class becomes as this resolves, with nothing for anyone to do
 
 
 @dataclass
@@ -241,6 +243,8 @@ Request = TypedDict("Request", {
     "answers": dict,           # by seat number, as a string
     "status": str,             # pending or answered
     "return_to": dict,         # the pen as it was held when the question was asked: Control's fields
+    "commander": int,          # the table's own question to a commander's owner (rule 903.9b): the card, which the answer "command zone" moves there
+    "then": str,               # "grant": asked while the table resolved a script, so priority is granted once it is answered
 }, total=False)
 Request.__doc__ = "A question an effect has some players answer, and the pen to give back when they have."
 
@@ -350,7 +354,8 @@ class Game:
         return again
 
     def __getstate__(self) -> dict:
-        return {key: value for key, value in self.__dict__.items() if key != "_lookup"}
+        """The game, and nothing that only goes with it for a while: the lookup, and what one call notes for its journal event (`triggers.doing`)."""
+        return {key: value for key, value in self.__dict__.items() if not key.startswith("_")}
 
     def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
         """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""

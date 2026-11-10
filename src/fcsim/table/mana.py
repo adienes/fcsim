@@ -128,9 +128,15 @@ def spend(game: Game, seat: int, wanted: list[str]) -> None:
 def of_a_kind(type_line: str, kinds: list[list[str]] | None) -> bool:
     """Whether a type line is of one of these kinds, each kind the words the line must have: [["artifact"], ["Elf",
     "creature"]] is an artifact or an Elf creature. No kinds at all is any card. It is how the card data tells the table
-    what a sentence of a card is about, so that the table matches words and reads no sentence."""
+    what a sentence of a card is about, so that the table matches words and reads no sentence. A kind the card named in
+    the plural reaches here less its last letter, whatever its plural is ("Elve", "Mercenarie"): it is the word of
+    the line whose plural it was."""
     line = set(re.findall(r"[a-z'-]+", str(type_line or "").lower()))
-    return not kinds or any(all(str(word).lower() in line for word in kind) for kind in kinds)
+
+    def named(word: str) -> bool:
+        return word in line or any(word + "s" in (has + "es", has[:-1] + "ies" if has.endswith("y") else "", has[:-1] + "ves" if has.endswith("f") else "",
+                                                  has[:-2] + "ves" if has.endswith("fe") else "") for has in line)
+    return not kinds or any(all(named(str(word).lower()) for word in kind) for kind in kinds)
 
 
 def ways(game: Game, obj: Obj, lookup: Lookup | None) -> list[dict]:
