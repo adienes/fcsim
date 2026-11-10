@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fcsim"
 version = "0.1.0"
-description = "Local, versioned rules reference for Commander playtesting"
+description = "Commander playtesting with model agents at a card-blind table: decks, an audited table, pods of pilots, and a workshop that learns from the games"
 requires-python = ">=3.12"
 dependencies = []
 
@@ -26,3 +26,17 @@ include = ["src", "rules", "scripts", "tests", "pyproject.toml", "README.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Ruff is not a dependency: run it with `uvx ruff check`. The configuration describes the code as it is written, and
+# nothing here reformats it. Long lines are the house style: a sentence of a prompt or a comprehension is kept whole.
+[tool.ruff]
+line-length = 210
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "BLE", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E731", "F841", "B905"]         # a lambda named for the line it shortens; a value unpacked to say what is there
+"src/fcsim/play/rubric.py" = ["F841"]        # one assignment nothing reads

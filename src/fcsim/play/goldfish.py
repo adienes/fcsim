@@ -10,7 +10,7 @@ import re
 import secrets
 from pathlib import Path
 
-from ..agents import Budget, BudgetExceeded, Runner, RunnerError, cost_summary
+from ..agents import BudgetExceeded, Runner, RunnerError, cost_summary
 from ..audit import Auditor
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..mcp import McpServer

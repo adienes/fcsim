@@ -147,7 +147,7 @@ class ClaudeCodeRunner:
         the API's side, or hangs, is asked again, up to three more times with a pause between; everything else is raised at
         once. A session with tools is not: it may have acted at the table before it failed, and asked again with the same
         prompt it would act from a board that has moved. Its caller knows what it did, and decides."""
-        for attempt, pause in enumerate((*_PAUSES, None)):
+        for pause in (*_PAUSES, None):
             try:
                 return self._ask(system, prompt, schema=schema, tools=tools)
             except RunnerError as error:

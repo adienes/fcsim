@@ -81,7 +81,7 @@ class McpServer:
             try:
                 with self._lock:
                     result = call(str(message["id"]), params["name"], params.get("arguments") or {})
-            except Exception as error:  # a bug in a tool must reach the caller as an error, not a dropped connection
+            except Exception as error:  # noqa: BLE001 - a bug in a tool must reach the caller as an error, not a dropped connection
                 result = {"error": {"code": "internal_error", "message": f"{type(error).__name__}: {error}"}}
             return {"result": {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                                "isError": isinstance(result, dict) and "error" in result}}

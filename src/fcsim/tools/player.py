@@ -206,6 +206,7 @@ class SeatTools:
                  rules: RulesReference | None = None):
         self.table, self.seat, self.wake, self.database, self.rules = table, seat, wake, database, rules
         self.calls: list[dict] = []
+        self._answered: dict[str, dict] = {}
         self.definitions = [t for t in PLAYER_TOOLS if (t["name"] != "lookup_card" or database)
                             and (t["name"] != "lookup_rule" or rules)]
 
@@ -224,8 +225,8 @@ class SeatTools:
                 result = self.rules.lookup_rule(str(arguments.get("query", "")), limit=5)
             except RulesError as error:
                 result = {"error": {"code": "rules_error", "message": str(error)}}
-        else:
-            result = self._chained(request_id, name, dict(arguments))
+        else:  # a request repeated (a retry over the wire) is answered as it was the first time, and acts once
+            result = self._answered[request_id] = self._answered.get(request_id) or self._chained(request_id, name, dict(arguments))
         self.calls.append({"tool": name, "arguments": arguments, "error": (result.get("error") or {}).get("code")})
         return result
 

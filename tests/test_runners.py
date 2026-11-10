@@ -225,3 +225,14 @@ def test_an_error_on_the_apis_own_side_is_tried_again_and_the_rest_are_not(monke
     with pytest.raises(RunnerError, match="529"):                                               # a session with tools is its caller's to retry
         ClaudeCodeRunner().ask("system", "prompt", tools=McpConnection(name="table", url="http://127.0.0.1:1/mcp", headers={}, allowed_tools=("pass_priority",)))
     assert slept == [30, 90, 30, 90, 180]
+
+
+def test_an_error_is_labelled_by_where_it_came_from(capsys, tmp_path):
+    from fcsim import cli
+    from fcsim.cards import CardsError
+    from fcsim.rules import RulesError
+    assert main(["rubric", str(tmp_path / "no-such-game")]) == 2
+    assert json.loads(capsys.readouterr().err)["error"]["code"] == "rubric_error"          # once every error was a cards_error
+    assert cli._error_code(CardsError("x"), "pod") == "cards_error" and cli._error_code(RulesError("x"), "pod") == "rules_error"
+    assert cli._error_code(RunnerError("x"), "pod") == "model_error" and cli._error_code(OSError("x"), "pod") == "pod_error"
+    assert set(cli._COMMANDS) == set(cli._parser()._subparsers._group_actions[0].choices)   # every command has its parser and its function
