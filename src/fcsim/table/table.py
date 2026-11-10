@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Callable, Iterator
 
-from . import combat, costs, ledger, mana, mechanics, mutations, ops, payment, rules, scripts, state_based, triggers, turn
+from . import combat, ledger, mana, mechanics, mutations, ops, payment, rules, scripts, state_based, triggers, turn
 from .model import MECHANICS, PUBLIC_ZONES, STEPS, Control, Dice, Game, Obj, Seat, StackItem, TableError, refuse, resume
 from .views import Handles, obj_view, view
 
@@ -675,10 +675,10 @@ class Table:
         game, handles, name = self.game, self.handles[seat], self.game.objects[obj_id].name
         floating = "".join(use.floating for use in used if use.floating)
         dear = [f"{game.objects[use.id].name}: {', '.join(mana.price(use.way))}" for use in used if use.way is not None and mana.price(use.way)]
-        extra = costs.additional(game, seat, game.objects[obj_id], self.card_lookup(name))
+        extra = payment.additional(game, seat, game.objects[obj_id], self.card_lookup(name))
         return {"name": name, "card": handles.of("c", obj_id), "tap": [handles.of("c", use.id) for use in used if use.id is not None],
                 **({"pool": floating} if floating else {}), **({"costs": dear} if dear else {}),
-                **({"also": extra[1], **({"unchecked": True} if extra[0] == costs.UNCHECKED else {})} if extra else {})}
+                **({"also": extra[1], **({"unchecked": True} if extra[0] == payment.UNCHECKED else {})} if extra else {})}
 
     def _held(self, seat: int, game: Game | None = None) -> list[tuple[int, int]]:
         """The cards a seat could cast in the ordinary way, each with its commander tax: its hand and its command zone."""
@@ -689,8 +689,8 @@ class Table:
     def _castable(self, seat: int) -> list[tuple[int, int]]:
         """`_held`, without the cards whose additional cost the board shows no way of paying."""
         def unmet(obj_id: int) -> bool:
-            extra = costs.additional(self.game, seat, self.game.objects[obj_id], self.card_lookup(self.game.objects[obj_id].name))
-            return extra is not None and extra[0] == costs.UNMET
+            extra = payment.additional(self.game, seat, self.game.objects[obj_id], self.card_lookup(self.game.objects[obj_id].name))
+            return extra is not None and extra[0] == payment.UNMET
         return [(obj_id, tax) for obj_id, tax in self._held(seat) if not unmet(obj_id)]
 
     def _costed(self, held: list[tuple[int, int]]) -> list[tuple[str, dict | None, int]]:

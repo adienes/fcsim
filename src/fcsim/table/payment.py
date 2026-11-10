@@ -10,6 +10,11 @@ works out which ability each permanent was used for (`mana.settle`) and pays wha
 act: a Treasure is sacrificed, life is paid, a Talisman tapped for a color deals its damage. What it cannot verify it
 leaves, and says in the result what the player still owes. What it charged and said is written into the call as well
 (`paid`, `owed`, `later`), and a replay charges that again without working it out.
+
+What a spell costs beside its mana reaches the table as data (`additional_cost` in what the lookup says of a card:
+the ways of paying it, each something a board can be checked for), and the table reads no sentence. `additional`
+says of a card in hand what counting mana cannot, that its player has no creature to sacrifice for it: one pilot
+record said a seat "could still have cast Diabolic Intent" on every turn it controlled no creature.
 """
 
 from __future__ import annotations
@@ -17,7 +22,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import ledger, mana, mutations, rules, triggers
+from . import ledger, mana, mutations, ops, rules, triggers
 from .model import Game, Obj, TableError
 from .told import Lookup
 
@@ -64,6 +69,33 @@ def ability_of(game: Game, source: Obj, text: str, lookup: Lookup | None) -> dic
         if len(same) == 1:
             return same[0]
     return None
+
+
+MET, UNMET, UNCHECKED = "met", "unmet", "unchecked"
+
+
+def _way_open(game: Game, seat: int, card: Obj, way: dict) -> bool | None:
+    """Whether the seat could pay an additional cost this way now; None where the table cannot tell."""
+    if "sacrifice" in way:
+        mine = [obj for obj in (game.objects[i] for i in game.battlefield) if obj.controller == seat and not obj.phased_out]
+        return sum(1 for obj in mine if mana.of_a_kind("Creature" if obj.face_down else obj.type_line, way.get("types"))) >= way["sacrifice"]
+    if "discard" in way:
+        others = [game.objects[i] for i in game.seats[seat].hand if i != card.id]
+        return sum(1 for obj in others if mana.of_a_kind(obj.type_line, way.get("types"))) >= way["discard"]
+    if "life" in way:
+        return game.seats[seat].life >= way["life"]
+    return None
+
+
+def additional(game: Game, seat: int, card: Obj, told: dict | None) -> tuple[str, str] | None:
+    """How the additional cost of casting `card` stands for `seat`, with the cost in the card's words: MET (some way
+    of paying it is there on the board), UNMET (every way can be checked, and none is there) or UNCHECKED (no way that
+    can be checked is there, and one cannot be checked). None for a card with no additional cost."""
+    cost = (told or {}).get("additional_cost")
+    if not cost:
+        return None
+    met = [_way_open(game, seat, card, way) for way in cost["ways"]]
+    return (MET if any(met) else UNCHECKED if None in met else UNMET), str(cost.get("text", ""))
 
 
 def _mana(colors) -> str:
@@ -144,20 +176,20 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
                 raise TableError("already_tapped", f"{source.name} is already tapped, and this ability taps it.")
             ways = settled.used | ({source.id: ability} if own else {})
             charges, result.owed = _charges(game, seat, [*tapped, *([source] if own else [])], ways, settled.unsure, lookup)
-            beside, unpaid = _additional(game, seat, name, (card or {}).get("additional_cost"), given, thrown, x=int(args.get("x") or 0),
+            beside, unpaid = _given_for(game, seat, name, (card or {}).get("additional_cost"), given, thrown, x=int(args.get("x") or 0),
                                          refuse=not payment.get("note") and not replaying)
             charges = [*([{"obj": source.id, "tap": True}] if own and ability["taps"] else []), *charges, *beside]
             result.owed += unpaid
-            later = [f"{_name(obj)}'s mana: {' '.join(ways[obj.id]['later'])}" for obj in [*tapped, *([source] if own else [])] if ways.get(obj.id, {}).get("later")]
+            later = [f"{ops.public_name(obj)}'s mana: {' '.join(ways[obj.id]['later'])}" for obj in [*tapped, *([source] if own else [])] if ways.get(obj.id, {}).get("later")]
             payment |= {"paid": charges, "owed": list(result.owed), **({"later": later} if later else {})} if charges or result.owed or later else {}
     if payment:
         args["payment"] = payment
     for obj in tapped:
         obj.tapped = True
     mana.spend(game, seat, floating)
-    result.words = "; ".join(([f"tapping {', '.join(_name(o) for o in tapped)}"] if tapped else [])
+    result.words = "; ".join(([f"tapping {', '.join(ops.public_name(o) for o in tapped)}"] if tapped else [])
                              + ([f"spending {_mana(floating)} from their mana pool"] if floating else [])
-                             + ([f"sacrificing {', '.join(_name(o) for o in given)}"] if given else [])
+                             + ([f"sacrificing {', '.join(ops.public_name(o) for o in given)}"] if given else [])
                              + ([f"discarding {len(thrown)} card(s)"] if thrown else [])
                              + ([str(payment["note"])] if payment.get("note") else []))
     result.told = _charge(game, seat, charges) + later
@@ -175,7 +207,7 @@ def _given_up(game: Game, seat: int, payment: dict, spell: Obj | None) -> tuple[
     return given, thrown
 
 
-def _additional(game: Game, seat: int, name: str, cost: dict | None, given: list[Obj], thrown: list[Obj], *, x: int, refuse: bool) -> tuple[list[dict], list[str]]:
+def _given_for(game: Game, seat: int, name: str, cost: dict | None, given: list[Obj], thrown: list[Obj], *, x: int, refuse: bool) -> tuple[list[dict], list[str]]:
     """What a payment gives up beside mana, as charges, and where the card data gives the additional cost of the spell
     (`additional_cost`: the ways of paying it), whether that pays it. A cost that is life and nothing else is charged
     unasked. A cost that what is named does not pay is refused where a kind or a number is wrong (with `refuse`: a note
@@ -184,7 +216,7 @@ def _additional(game: Game, seat: int, name: str, cost: dict | None, given: list
     kept = ledger.reason(game, "death")
     for obj in given:
         if kept and obj.token is None:  # where it goes is an effect's to say: see `_charges`
-            owed.append(f"{_name(obj)} is sacrificed for this, and the table has not moved it ({kept}): put it where it goes.")
+            owed.append(f"{ops.public_name(obj)} is sacrificed for this, and the table has not moved it ({kept}): put it where it goes.")
         else:
             charges.append({"obj": obj.id, "sacrifice": True, "cost": True})
     ways = (cost or {}).get("ways") or []
@@ -209,10 +241,6 @@ def _additional(game: Game, seat: int, name: str, cost: dict | None, given: list
                             "payment (`sacrifice`, `discard`), or carry the cost out yourself."]
 
 
-def _name(obj: Obj) -> str:
-    return obj.name if obj.public else "a face-down card" if obj.face_down else "a card"
-
-
 def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], unsure: dict[int, list[dict]], lookup: Lookup | None) -> tuple[list[dict], list[str]]:
     """What the abilities a payment used cost beside the tap, as the charges the table makes ({"obj", and one of
     "life", "damage" with the life it "loses", "sacrifice"}) and the sentences for what it leaves to the player."""
@@ -221,7 +249,7 @@ def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], u
         way = used.get(obj.id)
         if obj.id in unsure:
             could = "; or ".join(f"\"{w['cost']}\" for {_mana(w['colors'])}" + (f" ({', '.join(mana.price(w))})" if mana.price(w) else "") for w in unsure[obj.id])
-            owed.append(f"{_name(obj)} has more than one mana ability, and the table cannot tell from this payment which was used: {could}. "
+            owed.append(f"{ops.public_name(obj)} has more than one mana ability, and the table cannot tell from this payment which was used: {could}. "
                         "What the one you used costs beside the tap is yours to pay.")
         if way is None:
             continue
@@ -229,26 +257,26 @@ def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], u
         if way["life"]:
             lost = ledger.adjusted(game, ledger.would(game, "life", seat=seat, amount=way["life"], delta=-way["life"]))
             if lost.unsure:
-                owed.append(f"{_name(obj)}'s mana costs {way['life']} life, which the table has not taken ({lost.unsure}): it is yours to pay.")
+                owed.append(f"{ops.public_name(obj)}'s mana costs {way['life']} life, which the table has not taken ({lost.unsure}): it is yours to pay.")
             else:
                 charges.append({"obj": obj.id, "life": lost.amount})
         if way["damage"]:
             dealt = ledger.adjusted(game, ledger.would(game, "damage", seat=seat, obj=obj, amount=way["damage"], combat=False, to="player", to_player=seat, target_id=None))
             lost = ledger.adjusted(game, ledger.would(game, "life", seat=seat, amount=dealt.amount, delta=-dealt.amount)) if not dealt.unsure else dealt
             if lost.unsure:
-                owed.append(f"{_name(obj)} deals {way['damage']} damage to you as it makes this mana, which the table has not dealt ({lost.unsure}): it is yours to apply.")
+                owed.append(f"{ops.public_name(obj)} deals {way['damage']} damage to you as it makes this mana, which the table has not dealt ({lost.unsure}): it is yours to apply.")
             elif dealt.amount > 0:
                 charges.append({"obj": obj.id, "damage": dealt.amount, "loses": lost.amount, **({"needed": True} if several else {})})
         if way["sacrifice"]:
             kept = ledger.reason(game, "death") if obj.token is None else None  # a token ceases to exist wherever it would go
             if kept:
-                owed.append(f"{_name(obj)} is sacrificed for its mana, and the table has not moved it ({kept}): put it where it goes.")
+                owed.append(f"{ops.public_name(obj)} is sacrificed for its mana, and the table has not moved it ({kept}): put it where it goes.")
             else:
                 charges.append({"obj": obj.id, "sacrifice": True})
         if way["owed"]:
-            owed.append(f"{_name(obj)}: the ability also costs \"{', '.join(way['owed'])}\", which the table has not paid: it is yours to pay.")
+            owed.append(f"{ops.public_name(obj)}: the ability also costs \"{', '.join(way['owed'])}\", which the table has not paid: it is yours to pay.")
         if way["riders"]:
-            owed.append(f"{_name(obj)}: the ability also says \"{' '.join(way['riders'])}\" That is yours to carry out.")
+            owed.append(f"{ops.public_name(obj)}: the ability also says \"{' '.join(way['riders'])}\" That is yours to carry out.")
     return charges, owed
 
 
@@ -257,7 +285,7 @@ def _charge(game: Game, seat: int, charges: list[dict]) -> list[str]:
     player, said = game.seats[seat], []
     for charge in sorted(charges, key=lambda charge: bool(charge.get("sacrifice") or charge.get("discard"))):
         obj = mutations.get(game, charge["obj"]) if "obj" in charge else None
-        name = _name(obj) if obj is not None else ""
+        name = ops.public_name(obj) if obj is not None else ""
         if charge.get("tap"):
             obj.tapped = True
             said.append(f"{name} is tapped for it.")

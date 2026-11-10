@@ -4,10 +4,10 @@ Delayed Blast Fireball with `remove_from_stack` and the card was nowhere until t
 from __future__ import annotations
 
 import pytest
-from test_table import pass_until, seats, spell_in_hand
-from test_table_fixes import replays
 
 from fcsim.table import ScriptedRunner, Table, mutations
+from test_table import pass_until, seats, spell_in_hand
+from test_table_fixes import replays
 
 
 def countering(mechanics: int | None = None, **how) -> tuple[Table, ScriptedRunner, str]:

@@ -5,12 +5,12 @@ The cards are read from their text by the card data's own reader, so each test r
 from __future__ import annotations
 
 import pytest
-from test_table import pass_until
-from test_table_fixes import replays
 
 from fcsim.cards.model import Card
 from fcsim.table import ScriptedRunner, Table, mana
 from fcsim.table.told import PREDEFINED
+from test_table import pass_until
+from test_table_fixes import replays
 
 
 def facts(name: str, text: str = "", *, type_line: str = "Artifact", cost: str = "", produced: str = "") -> dict:
@@ -260,6 +260,21 @@ def test_mana_is_counted_as_the_abilities_make_it():
     runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Izzet Signet"]}}, error="cannot_pay")          # nothing pays the Signet's own {1}
     runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Izzet Signet", "@Mountain"]}})                # the Mountain does: {U}{R} for {1}{U}
     assert tapped(table) == ["Izzet Signet", "Mountain"]
+
+
+def test_a_token_makes_the_mana_its_definition_or_the_card_it_copies_says():
+    """No card is known by its name: a Treasure is what rule 111.10a says, a token with text is read like a card, and a copy is the card it copies."""
+    table, runner = position([], ["Mana Confluence"])
+    runner.step(0, "act", {"because": "tokens", "mutations": [
+        {"op": "create_token", "token": {"name": "Treasure"}}, {"op": "create_token", "token": {"name": "Loot", "types": "Artifact — Treasure"}},
+        {"op": "create_token", "token": {"name": "Eldrazi Spawn", "types": "Creature — Eldrazi Spawn", "power": "0", "toughness": "1", "text": "Sacrifice this token: Add {C}."}},
+        {"op": "create_token", "token": {"name": "Powerstone", "types": "Artifact — Powerstone"}}, {"op": "create_token", "copy_of": "@Mana Confluence"},
+        {"op": "create_token", "token": {"name": "Treasure", "types": "Artifact", "text": "A keepsake with no ability."}}]})
+    made = [(o.name, source and (sorted(source["colors"]), source["amount"])) for o in table.game.objects.values() if o.token is not None
+            for source in [mana.source(table.game, o, table.card_lookup)]]
+    assert made == [("Treasure", (list("BGRUW"), 1)), ("Loot", (list("BGRUW"), 1)), ("Eldrazi Spawn", (["C"], 1)), ("Powerstone", (["C"], 1)),
+                    ("Mana Confluence", (list("BGRUW"), 1)), ("Treasure", None)]                       # text of its own is taken at its word
+    assert sum(1 for s in table.mana_ready(0) if s.get("costs")) == 5 and [s["amount"] for s in table.mana_ready(0)] == [1, 1, 1, 1, 0, 1]   # the Powerstone's is for artifacts
 
 
 @pytest.mark.parametrize(("name", "text"), list(PREDEFINED.items()))

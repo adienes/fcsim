@@ -4,10 +4,10 @@ and is given no priority meanwhile. From the game in which a pilot watched a pla
 from __future__ import annotations
 
 import pytest
-from test_table import pass_until, seats
-from test_table_fixes import handle_of, replays
 
 from fcsim.table import ScriptedRunner, Table
+from test_table import pass_until, seats
+from test_table_fixes import handle_of, replays
 
 
 def at_main(**more) -> tuple[Table, ScriptedRunner]:

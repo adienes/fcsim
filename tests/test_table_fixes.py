@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_table import combat_table, hand, pass_until, seats, spell_in_hand, started, to_damage
 
 from fcsim.table import ScriptedRunner, Table, mana, mechanics
 from fcsim.table.model import MECHANICS
+from test_table import combat_table, hand, pass_until, seats, spell_in_hand, started, to_damage
 
 
 def replays(table: Table) -> bool:

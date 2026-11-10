@@ -3,10 +3,9 @@ actions, mutations that name several objects, and what a view shows of a card ou
 
 from __future__ import annotations
 
+from fcsim.table import Table
 from test_table import hand, pass_until, spell_in_hand, started
 from test_table_fixes import replays
-
-from fcsim.table import Table
 
 
 def asked(prompt: str = "Sacrifice a nonland permanent, discard a card or lose 3 life.") -> tuple[Table, object]:

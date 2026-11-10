@@ -3,11 +3,10 @@ table says it cannot check. The cards are read from their oracle text by the car
 
 from __future__ import annotations
 
-from test_table import pass_until
-from test_table_payment import facts
-
 from fcsim.cards.model import combat_facts
 from fcsim.table import ScriptedRunner, Table
+from test_table import combat_table, pass_until, seats, started, to_damage
+from test_table_payment import facts
 
 CARDS = {
     "Grizzly Bears": facts("Grizzly Bears", type_line="Creature — Bear", cost="{1}{G}") | {"power": "2", "toughness": "2"},
@@ -184,6 +183,19 @@ def test_a_damage_step_with_attackers_standing_has_to_say_what_is_dealt():
     assert table.game.seats[1].life == 40 and table.game.turn.step == "combat_damage" and table.expected() == [(0, "priority")] and replays(table)
 
 
+def test_a_token_that_is_a_copy_is_the_card_it_copies():
+    """A copy was a card the table knew nothing of: it had no numbers for combat, no keywords, and made no mana."""
+    from fcsim.table import mana, mechanics
+    table, runner = battle(["Plague Stinger", "Hill Giant"], [])
+    runner.step(0, "act", {"because": "copies", "mutations": [{"op": "create_token", "copy_of": "@Plague Stinger"},
+                                                             {"op": "create_token", "copy_of": "@Hill Giant", "token": {"power": "5", "toughness": "5"}}]})
+    stinger, giant = (next(o for o in table.game.objects.values() if o.token is not None and o.name == name) for name in ("Plague Stinger", "Hill Giant"))
+    assert mechanics.stats(table.game, stinger, table.card_lookup) | {"power": 1, "toughness": 1, "keywords": {"flying"}} == mechanics.stats(table.game, stinger, table.card_lookup)
+    assert mechanics.facts(table.game, stinger, table.card_lookup)["as_counters"] == "Plague Stinger"
+    assert mechanics.stats(table.game, giant, table.card_lookup)["power"] == 5                      # what its definition changes, changed
+    assert mana.source(table.game, giant, table.card_lookup) is None
+
+
 def test_the_card_data_reads_what_a_permanent_says_of_combat():
     read = lambda text, name="": {k: v for k, v in combat_facts(text, name).items() if v and k != "host"} | {f"host {k}": v for k, v in combat_facts(text, name)["host"].items() if v}
     assert read("This creature can't block and can't be blocked.") == {"cant_block": True, "unblockable": True}
@@ -199,3 +211,192 @@ def test_the_card_data_reads_what_a_permanent_says_of_combat():
     # Triggers, activated abilities, what is granted in quotes and reminder text are not what a permanent always says.
     assert read("Whenever this creature attacks, it gets +1/+0.\n{4}, {T}: Target creature can't be blocked this turn.\nCreature tokens you control have \"This creature can't block.\"\n"
                 "Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)") == {}
+
+
+def test_auto_permanent_combat_and_commander_damage():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    runner.step(0, "cast", {"card": "@Ann's Commander", "resolves": "auto_permanent"})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.view(1)["battlefield"][0]["name"] == "Ann's Commander" and table.expected() == [(0, "priority")]
+    pass_until(table, runner, "begin_combat")
+    runner.step(0, "pass_priority"), runner.step(1, "pass_priority"), runner.step(2, "pass_priority")
+    attack = {"attacks": [{"attacker": "@Ann's Commander", "target": {"seat": 1}}]}
+    assert "needs haste" in runner.step(0, "declare_attackers", attack)["lints"][0]
+    assert table.view(0)["battlefield"][0]["tapped"]
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    assert table.expected() == [(1, "declare_blockers")]
+    runner.step(1, "declare_blockers", {"blocks": []})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "combat_damage", {"assignments": [{"source": "@Ann's Commander", "target": {"seat": 1}, "amount": 21}]})
+    view = table.view(2)
+    assert view["seats"][1]["life"] == 19 and view["seats"][1]["commander_damage"] == {"Ann's Commander (Ann)": 21}
+    assert view["warnings"] == []                                # the table has seen the loss for itself (rule 903.10a), and applied it
+    assert "Bob loses (21 or more commander damage from Ann's Commander (Ann))" in " ".join(table.events[-1]["public"])
+    assert table.view(2)["seats"][1]["status"] == "eliminated" and table.game.alive() == [0, 2]
+    runner.step(1, "say", {"text": "gg"}, error="not_playing")
+    runner.step(2, "concede")
+    assert table.game.winner == 0 and table.expected() == []
+
+
+def test_the_table_does_the_arithmetic_of_combat():
+    table, runner, n = combat_table({"A1": {"power": "4", "toughness": "4", "keywords": ["Trample"]},
+                                     "A2": {"power": "2", "toughness": "2", "keywords": ["Lifelink"]},
+                                     "B1": {"power": "1", "toughness": "2", "keywords": ["Deathtouch"]}})
+    to_damage(table, runner, [(n["A1"], 1), (n["A2"], 1)], [(n["B1"], n["A1"])])
+    offered = table.proposed_damage(0)
+    assert offered["lines"] == [f"{n['A1']} deals 2 to {n['B1']}", f"{n['A1']} deals 2 to Bob", f"{n['B1']} deals 1 to {n['A1']}",
+                                f"{n['A2']} deals 2 to Bob", "Ann gains 2 (lifelink)", f"{n['B1']} dies", f"{n['A1']} dies"]
+    assert offered["basis"] == ["printed values and counters"] and offered["needs_your_choice"] == []
+    done = runner.step(0, "combat_damage", {"as_proposed": True})
+    assert done["log"][0] == "Combat damage as the table worked it out from printed values and counters:"
+    view = table.view(2)
+    assert view["seats"][1]["life"] == 36 and view["seats"][0]["life"] == 42
+    assert [c["name"] for c in view["seats"][0]["graveyard"]] == [n["A1"]] and [c["name"] for c in view["seats"][1]["graveyard"]] == [n["B1"]]
+    assert table.game.turn.step != "combat_damage" or table.expected() != [(0, "combat_damage")]   # one step: nobody had first strike
+
+
+def test_first_strike_makes_two_steps_only_when_someone_is_left_to_strike_second():
+    table, runner, n = combat_table({"A1": {"power": "2", "toughness": "2", "keywords": ["First strike"]},
+                                     "A2": {"power": "3", "toughness": "3"}, "B1": {"power": "2", "toughness": "2"}})
+    to_damage(table, runner, [(n["A1"], 1), (n["A2"], 1)], [(n["B1"], n["A1"])])
+    assert table.proposed_damage(0)["first_strike_step"] and table.proposed_damage(0)["lines"] == [f"{n['A1']} deals 2 to {n['B1']}", f"{n['B1']} dies"]
+    runner.step(0, "combat_damage", {"as_proposed": True})
+    for seat in (0, 1, 2):
+        if table.expected() and table.expected()[0] == (seat, "priority"):
+            runner.step(seat, "pass_priority")
+    assert table.expected() == [(0, "combat_damage")]                       # the 3/3 has yet to strike
+    assert table.proposed_damage(0)["lines"] == [f"{n['A2']} deals 3 to Bob"]
+    runner.step(0, "combat_damage", {"as_proposed": True})
+    assert table.view(0)["seats"][1]["life"] == 37 and n["A1"] in [c["name"] for c in table.view(0)["battlefield"]]
+    # The next combat starts clean: on Ann's next turn the table works the damage out again.
+    for _ in range(80):
+        seat, kind = table.expected()[0]
+        if table.game.turn.active == 0 and table.game.turn.step == "begin_combat" and table.game.turn.number > 1:
+            break
+        runner.step(seat, {"priority": "pass_priority", "discard": "finish_step", "declare_attackers": "declare_attackers"}.get(kind, kind))
+    assert table.game.turn.damage_steps == 0 and table.game.turn.attackers == []
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n['A2']}", "target": {"seat": 2}}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    while table.expected() and table.expected()[0][1] != "combat_damage":
+        seat, kind = table.expected()[0]
+        runner.step(seat, {"priority": "pass_priority"}.get(kind, kind))
+    assert table.proposed_damage(0)["lines"] == [f"{n['A2']} deals 3 to Cat"]
+
+
+def test_the_auditors_stamp_a_commander_and_what_the_table_refuses():
+    table, runner, n = combat_table({"A1": {"power": "2", "toughness": "2"}, "A2": {"power": "1", "toughness": "1", "keywords": ["Flying"]},
+                                     "B1": {"power": "3", "toughness": "3"}, "B2": {"power": "*", "toughness": "*"}})
+    handles = {o["name"]: o["handle"] for o in table.view(None)["battlefield"]}
+    table.apply_computed([{"handle": handles[n["A1"]], "power": "5", "toughness": "5", "keywords": ["indestructible"], "because": "an Equipment"}])
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    table.game.objects[next(o.id for o in table.game.objects.values() if o.name == n["A2"])].entered_turn = table.game.turn.number
+    sick = table.act(0, "declare_attackers", {"attacks": [{"attacker": table.view(0)["battlefield"][1]["handle"], "target": {"seat": 1}}]})
+    assert sick["error"]["code"] == "say_why" and "no haste" in sick["error"]["message"]
+    table.game.objects[next(o.id for o in table.game.objects.values() if o.name == n["A2"])].entered_turn = 0
+    runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n['A1']}", "target": {"seat": 1}}, {"attacker": f"@{n['A2']}", "target": {"seat": 1}}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    grounded = table.act(1, "declare_blockers", {"blocks": [{"blocker": table.view(1)["battlefield"][2]["handle"], "attacker": table.view(1)["battlefield"][1]["handle"]}]})
+    assert grounded["error"]["code"] == "say_why" and "has flying" in grounded["error"]["message"]
+    runner.step(1, "declare_blockers", {"blocks": [{"blocker": f"@{n['B1']}", "attacker": f"@{n['A1']}"}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    offered = table.proposed_damage(0)
+    assert f"{n['A1']} deals 5 to {n['B1']}" in offered["lines"] and f"{n['B1']} dies" in offered["lines"] and f"{n['A1']} dies" not in offered["lines"]
+    assert any(b.startswith("the auditor's numbers as of turn 1") for b in offered["basis"])
+    # A creature the table has no numbers for (a printed "*") in combat: no proposal, and the player deals damage by hand.
+    table.game.turn.blockers.append({"blocker": next(o.id for o in table.game.objects.values() if o.name == n["B2"]), "attacker": table.game.turn.attackers[1]["attacker"]})
+    assert table.proposed_damage(0) is None and table.act(0, "combat_damage", {"as_proposed": True})["error"]["code"] == "no_proposal"
+
+
+def test_lethal_damage_kills_before_anyone_gets_priority_where_the_table_is_sure():
+    table, runner, n = combat_table({"A1": {"power": "2", "toughness": "2"}, "A2": {"power": "3", "toughness": "3"},
+                                     "B1": {"power": "1", "toughness": "1", "keywords": ["Indestructible"]}, "B2": {"power": "4", "toughness": "4"}})
+    for obj in table.game.objects.values():     # the helper reaches into the state for Bob's creatures; give them their type lines too
+        if obj.zone == "battlefield":
+            obj.type_line = "Creature — Test"
+    runner.step(0, "act", {"because": "a burn spell resolves", "mutations": [
+        {"op": "damage", "obj": f"@{n['A1']}", "amount": 2}, {"op": "damage", "obj": f"@{n['A2']}", "amount": 2},
+        {"op": "damage", "obj": f"@{n['B1']}", "amount": 5}, {"op": "annotate", "obj": f"@{n['B2']}", "text": "prevent all damage to it this turn"},
+        {"op": "damage", "obj": f"@{n['B2']}", "amount": 9}]})
+    runner.step(0, "pass_priority")     # the next time anyone would receive priority, the table applies what it is sure of
+    told = " ".join(table.events[-1]["public"])
+    assert f"{n['A1']} has lethal damage marked on it and is destroyed (rule 704.5g)." in told
+    on_board = [o["name"] for o in table.view(0)["battlefield"]]
+    assert n["A1"] not in on_board and n["A2"] in on_board          # 2 damage on a 3/3 is not lethal
+    assert n["B1"] in on_board and n["B2"] in on_board              # indestructible; and a creature carrying a note is left to the players
+    runner.step(1, "act", {"because": "-3/-3 until end of turn", "mutations": [{"op": "counters", "obj": f"@{n['A2']}", "kind": "-1/-1", "delta": 3}]})
+    runner.step(1, "pass_priority")
+    assert n["A2"] not in [o["name"] for o in table.view(0)["battlefield"]] and "toughness 0 or less" in " ".join(table.events[-1]["public"])
+
+
+def test_a_lone_blocker_cannot_block_a_creature_with_menace():
+    table, runner, n = combat_table({"A1": {"power": "3", "toughness": "3", "keywords": ["Menace"]}, "B1": {"power": "1", "toughness": "1"}, "B2": {"power": "1", "toughness": "1"}})
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n['A1']}", "target": {"seat": 1}}]})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    handles = {o["name"]: o["handle"] for o in table.view(1)["battlefield"]}
+    alone = table.act(1, "declare_blockers", {"blocks": [{"blocker": handles[n["B1"]], "attacker": handles[n["A1"]]}]})
+    assert alone["error"]["code"] == "say_why" and "menace" in alone["error"]["message"] and table.game.turn.blockers == []
+    assert "error" not in table.act(1, "declare_blockers", {"blocks": [{"blocker": handles[n[b]], "attacker": handles[n["A1"]]} for b in ("B1", "B2")]})
+    # What everyone is told must be what happened: for a whole batch of games every block was announced as "no blocks",
+    # and the auditor, who reads the announcement, had correct combat "corrected".
+    assert table.events[-1]["public"] == [f"Bob: {n['B1']} blocks {n['A1']}, {n['B2']} blocks {n['A1']}."]
+
+
+def test_combat_damage_to_a_planeswalker_takes_its_loyalty_and_the_arithmetic_copes():
+    table, runner, n = combat_table({"A1": {"power": "3", "toughness": "3"}, "B1": {"power": "0", "toughness": "0"}})
+    oko = next(o for o in table.game.objects.values() if o.name == n["B1"])
+    oko.type_line, oko.counters = "Legendary Planeswalker — Oko", {"loyalty": 4}
+    pass_until(table, runner, "begin_combat")
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n['A1']}", "target": {"object": f"@{n['B1']}"}}]})
+    while table.expected()[0][1] != "combat_damage":
+        seat, kind = table.expected()[0]
+        runner.step(seat, {"priority": "pass_priority"}.get(kind, kind))
+    assert table.proposed_damage(0)["lines"] == [f"{n['A1']} deals 3 to {n['B1']}"]          # this raised, and took a real game down with it
+    done = runner.step(0, "combat_damage", {"as_proposed": True})
+    assert f"{n['A1']} deals 3 to {n['B1']}, which has 1 loyalty left." in done["log"] and oko.id in table.game.objects
+
+
+def test_an_additional_combat_made_during_combat_comes_after_that_combat_not_in_the_middle_of_it():
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    pass_until(table, runner, "declare_attackers")
+    assert table.game.turn.step == "declare_attackers"
+    combat = ["begin_combat", "declare_attackers", "declare_blockers", "combat_damage", "end_combat"]
+    before = list(table.game.turn.remaining)
+    rest = before.index("end_combat") + 1                  # what is left of this combat
+    assert rest >= 1 and before[rest:] == ["main2", "end", "cleanup"]
+    runner.step(0, "act", {"because": "Great Train Heist: after this phase, there is an additional combat phase", "mutations": [{"op": "extra_combat"}]})
+    assert table.game.turn.remaining == before[:rest] + combat + ["main2"] + before[rest:]
+    runner.step(0, "act", {"because": "Hellkite Charger again", "mutations": [{"op": "extra_combat"}]})       # a second one also waits for this combat to end
+    assert table.game.turn.remaining == before[:rest] + (combat + ["main2"]) * 2 + before[rest:]
+    assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
+    main = Table(seats(), seed=5, first=0)
+    other = ScriptedRunner(main)
+    for seat in range(3):
+        other.step(seat, "keep")
+    pass_until(main, other, "main1")
+    other.step(0, "act", {"because": "Aggravated Assault: after this main phase", "mutations": [{"op": "extra_combat"}]})
+    assert main.game.turn.remaining[:7] == ["begin_combat", "declare_attackers", "declare_blockers", "combat_damage", "end_combat", "main2", "begin_combat"]
+    old = Table(seats(), seed=5, first=0, mechanics=5)      # a journal from before replays as it was played, wrong as that was
+    before = ScriptedRunner(old)
+    for seat in range(3):
+        before.step(seat, "keep")
+    pass_until(old, before, "declare_attackers")
+    before.step(0, "act", {"because": "as it was", "mutations": [{"op": "extra_combat"}]})
+    assert old.game.turn.remaining[:2] == ["begin_combat", "declare_attackers"]
