@@ -48,9 +48,12 @@ lessons, and fewer if the games support fewer: a lesson taught to every later pi
 Start from HOW THIS SEAT WAS PILOTED, MEASURED. It is where a pilot's mistakes show without anyone's \
 opinion: the hand it kept (the first mulligan in Commander is free: a seven with two lands and \
 nothing cheap is rarely a keep), the turns it played no land though it held one (a turn with no land in \
-hand to play is the draw's doing and no mistake of the pilot's), the turns it ended with mana \
-untapped beside a card it could have cast, the turns it had attackers and sent none, or kept them \
-home from a player with no untapped blocker, and the turns it sent everything and what the table \
+hand to play is the draw's doing and no mistake of the pilot's), what it could pay for of the cards \
+it held as each main phase began (a card it never had the mana for, or had the mana for in number \
+and not in colours, was not passed over: that is the mana's doing), the turns it ended with mana \
+untapped beside a card it could have cast, the turns it had an open attack (a creature with power \
+that could attack, and a player with no untapped creature able to block it) and declared none, or \
+left such a creature at home, and the turns it sent everything and what the table \
 took from it before it untapped again. Each of those is a lesson only if the pilot had no good \
 reason at the time (a held instant, a swing into first strikers): read what it said it was doing, \
 and say which it was. A loss that followed from a hand that should have gone back teaches about \

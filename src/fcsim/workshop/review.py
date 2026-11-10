@@ -56,10 +56,15 @@ Never cut a commander.
 
 Tell the pilot from the deck. HOW THIS SEAT WAS PILOTED, MEASURED gives the hand that was kept, the \
 land drops missed with a land in hand (a turn with no land in hand to play is the draw, not the pilot), \
-the turns that ended with mana untapped beside a castable card, and the turns attackers stayed home. A card stuck in hand in a game where the pilot kept two lands and never had \
-a fourth says nothing against the card; a deck that dealt no damage because its pilot never \
-attacked has not shown that it lacks reach. Where a loss was the pilot's, say so under The pilot, \
-and propose no swap on its evidence.
+what each card held as a main phase began could be paid with that turn, the turns that ended with mana \
+untapped beside a castable card, and the turns a creature with an open attack (power, able to attack, \
+and a player with no untapped creature able to block it) stayed home. A card stuck in hand in a game \
+where the pilot kept two lands and never had a fourth says nothing against the card, and neither does \
+one that was never payable: too little mana is the draw or the curve, and the mana in number without \
+the colours is the mana base, which is a finding about the deck's lands and not about that card. A card \
+that was payable turn after turn and never cast is the one to ask about. A deck that dealt no damage \
+because its pilot never attacked has not shown that it lacks reach. Where a loss was the pilot's, say \
+so under The pilot, and propose no swap on its evidence.
 
 Facts. The sections headed MEASURED, THIS SEAT TURN BY TURN, HOW THIS SEAT WAS PILOTED, WHAT HAPPENED TO EACH CARD and THE \
 LIST IN NUMBERS are computed from the log and the card data. Never state anything they contradict, \

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
+from journals import dealt_in_order, main_phase, play_until, write_game
 
 from fcsim.cards.model import Card
 from fcsim.cli import main
@@ -17,7 +18,8 @@ from fcsim.play.gamedir import GameDirectory
 from fcsim.play.pilotlog import MEASURES, pilot_record, render_pilot
 from fcsim.play.rubric import measure, render_turns
 from fcsim.play.rubric import render as render_rubric
-from fcsim.play.status import LAND_DROP_ROUNDS
+from fcsim.play.status import LAND_DROP_ROUNDS, status
+from fcsim.play.status import render as render_status
 from fcsim.table import ScriptedRunner, Table
 
 ANN, BOB, CAT = 0, 1, 2
@@ -147,14 +149,18 @@ def test_mana_left_untapped_is_counted_as_the_table_counts_it(game):
     assert [t["other_sources"] for t in record["seats"][BOB]["turns"]] == [0, 0]
 
 
-def test_the_last_turn_of_a_game_is_closed_and_said_to_be_cut_short(game):
+def test_the_last_turn_of_a_game_is_said_to_be_cut_short_and_nothing_is_said_of_what_it_left(game):
+    """A turn the game ended in never ran its course. Its line once said what its player "could still have cast" and, in
+    capitals, that no land was played with one in hand: of the turn a player won on."""
     record = pilot_record(game)
     last = record["seats"][CAT]["turns"][-1]
-    assert last["cut_short"] == "the game ended on this turn" and last["untapped_sources"] == 2
+    assert last["cut_short"] == "the game ended on this turn" and not {"untapped_sources", "castable_left", "life_at_end"} & set(last)
     assert record["seats"][BOB]["turns"][-1]["cut_short"] == "it left the game during this turn"
     assert all("?" not in render_pilot(record, seat) for seat in (ANN, BOB, CAT))
-    assert "the game ended on this turn; ended with 2 mana source(s) untapped" in render_pilot(record, CAT)
-    assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0   # nor is the last turn counted for the land it did not play
+    line = render_pilot(record, CAT).splitlines()[-2]
+    assert line.endswith("could attack with 0, attacked with 0; the game ended on this turn") and "no land played;" in line and "NO LAND PLAYED" not in line
+    assert last["lands_it_could_have_played"] and not last["played_land"]                # she held a land and played none, on the turn she won
+    assert record["seats"][CAT]["totals"]["turns_with_no_land_to_play"] == 0             # nor is the last turn counted for the land it did not play
 
 
 def test_a_round_is_one_thing_in_the_rubric_and_in_the_pilot_record(game):
@@ -206,3 +212,30 @@ def test_two_sets_of_games_are_put_side_by_side_as_counts_with_their_sample_size
     assert "PILOTING, A against B" in capsys.readouterr().out
     apart = render_against({"a": both["a"], "b": {**both["b"], "pilots": {"Dee": both["b"]["pilots"]["Ann"]}}})
     assert "No deck played in both sets" in apart
+
+
+def test_a_long_seat_name_keeps_its_column_in_every_report(tmp_path):
+    """A name longer than the eighteen characters its column had ran into the number or the word after it."""
+    long = "A Commander with a Name of Forty Letters"
+    table = dealt_in_order([{"name": long, "commanders": [], "library": ["Island"] * 30}, {"name": "Bob", "commanders": [], "library": ["Island"] * 30}], CARDS)
+    runner = ScriptedRunner(table)
+    for seat in (0, 1):
+        runner.step(seat, "keep")
+    main_phase(table, runner, 3)
+    game = write_game(tmp_path, "long-names", table, CARDS, state_json=table.game.to_dict())
+    for text in (render_rubric(measure(game)), render_report(aggregate([game])), render_status(status(game))):
+        assert f"  {long}  " in text and f"  {'Bob':<{len(long)}}  " in text
+
+
+def test_the_turn_a_capped_game_stopped_at_is_no_turn_of_its_players(tmp_path):
+    """A game stopped at its cap has begun a turn with nothing played in it. The rubric counted it among its player's
+    turns, and as a turn on which the seat did nothing."""
+    table = dealt_in_order([{"name": name, "commanders": [], "library": ["Island"] * 40} for name in ("Ann", "Bob")], CARDS)
+    runner = ScriptedRunner(table)
+    for seat in (ANN, BOB):
+        runner.step(seat, "keep")
+    play_until(table, runner, lambda holder, kind: table.game.turn.number == 7)        # six turns passed through, and the seventh begun
+    scored = measure(write_game(tmp_path, "capped", table, CARDS))
+    assert scored["rounds"] == 3 and [turn["turn"] for turn in scored["turns"]] == [1, 2, 3, 4, 5, 6]
+    assert [(seat["turns"], seat["turns_from_third"], seat["idle_turns"]) for seat in scored["seats"]] == [(3, 1, 1), (3, 1, 1)]   # Ann's fourth turn is none
+    assert [len(seat["turns"]) for seat in pilot_record(tmp_path / "capped")["seats"]] == [3, 3]

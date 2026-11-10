@@ -23,8 +23,13 @@ def check_deck(path: str | Path, database: CardDatabase, *, commanders: tuple[st
         "analysis": analyze(deck),
     }
     # Shuffling a deck with missing or unknown cards would give numbers about a different deck.
-    if deck.commanders and not deck.unknown and len(deck.library()) >= 7 + turns and trials:
+    why_not = (f"{len(deck.unknown)} card(s) are not recognized" if deck.unknown else "no commander is set" if not deck.commanders else
+               f"the library is too small to draw seven cards and {turns} turns from" if len(deck.library()) < 7 + turns else
+               "no trials were asked for (--trials 0)" if not trials else None)
+    if why_not is None:
         result["shuffle_simulation"] = simulate(deck, trials=trials, turns=turns, seed=seed)
+    else:
+        result["shuffle_simulation_skipped"] = why_not
     return result
 
 
@@ -87,5 +92,5 @@ def render(result: dict, *, verbose: bool = False) -> str:
         else:
             out.append("  These numbers describe a fixed, stated policy; --verbose prints it.")
     else:
-        out += ["", "SHUFFLE SIMULATION  skipped until every card is recognized and a commander is set"]
+        out += ["", f"SHUFFLE SIMULATION  skipped: {result['shuffle_simulation_skipped']}"]
     return "\n".join(out)

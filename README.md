@@ -18,10 +18,12 @@ uv run fcsim deck check examples/zuko.txt                  # legality, compositi
 uv run fcsim deck init examples/zuko.txt --name zuko       # a deck project, decks/zuko/: the list, its primer, its lessons
 uv run fcsim deck describe decks/zuko                      # the table's hooks for its cards, written by the auditor before its first game
 uv run fcsim pod decks/zuko --random-opponents 3 --cycles 10       # a game: 30 to 60 minutes, into games/<game_dir>
-uv run fcsim status games/<game_dir>                       # where it stands and where its time went; works mid-game
+uv run fcsim status games/<game_dir>                       # where it stands, where its time went, how the players' calls ran; works mid-game
 uv run fcsim pod --resume games/<game_dir> --cycles 4      # play a stopped game on, from its journal
+uv run fcsim recap games/<game_dir>                        # what happened, on one screen: who won, who went out to what, the swings; no model
 uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was piloted, turn by turn; no model
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
+uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
 uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
 uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked; the primer rewritten
 uv run fcsim review decks/zuko/current.txt games/<a> games/<b>     # how the deck fared, and a few swaps as checkboxes
@@ -103,18 +105,40 @@ the verdict's own. A game can stop anywhere and be resumed, and plays on with th
 guidance it began with. A goldfish is the same driver with a second seat nobody plays, and
 `play_decision` the same driver for a single decision on a table that already stands.
 
-**Reading a game** (`fcsim.play`: `status`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
+**Reading a game** (`fcsim.play`: `status`, `recap`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
 `narrative`). All but the narrative are computed from the journal with no model, and read only
-what stands: a line of play a rewind took back happened to nobody. `rubric` scores the game as a
+what stands: a line of play a rewind took back happened to nobody. `status` says where a game
+stands and where its time went, while it is played or after, and how the players' calls ran: the
+plans and how far each got, the wakes that were one round trip, the pairs of round trips that most
+often followed one another, and how far each pass moved the game before the same player called
+again, which is where a round trip that could have been spared shows. `recap` tells one game on one
+screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
+the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
+each commander's casts; the clock, the cost and the findings the directory records. It names a
+cause only where the journal does (what was resolving, the attackers of a damage step, who acted
+and why), and the narrative is given the same facts. `rubric` scores the game as a
 game (length, participation, interaction, how the losers went out). `pilot` tells how each seat
-was played: the hand it kept, land drops missed with a land in hand, turns ended with a castable
-card and the mana, attackers left at home, attacks that left nothing to block with. `report` adds
-several games up, each count with what it is out of and the games it came from; with `--against`
-it sets two sets of games side by side and says how many seat-games stand behind each, and makes
-no claim of significance. A round means one thing in all of them: the active player's own turn
-number, as the table says it.
+was played: the hand it kept, land drops missed with a land in hand, what each card it held as a
+main phase began could be paid with that turn, turns ended with a castable card and the mana,
+attacks that left nothing to block with, and open attacks left at home. An open attack is what
+the record can call worth making without judging a combat: a creature with power that could
+attack, and a player none of whose untapped creatures could block it. Each count is read at the
+moment its player could have done otherwise, not from how the turn was left: a land drawn in the
+end step is no land drop missed, mana from a creature that arrived that turn is no mana left, a
+spell with X is asked about at X = 1, and a spell that asks for a target is told apart, since no
+journal says whether one was there. `report` adds several games
+up, each count with what it is out of and the games it came from; it says for every deck which
+cards it held with the mana for them in number and not in colours, and with `--deck` gives each
+card's own turns in hand as cast, payable and passed over, short of mana, or short of a colour.
+With `--against` it sets two sets of games side by side and says how many seat-games stand behind
+each, and makes no claim of significance. A round means one thing in all of them: the active
+player's own turn number, as the table says it.
 
-**Deck projects and the workshop** (`fcsim.workshop`). A project (`decks/<name>/`) is a deck's
+**Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
+before a card is drawn: legality, curve, colours against the lands that make them, a shuffle
+simulation under a stated policy, and roles guessed from card text by pattern, never by name (a
+card exiled from the top of your library that you may play is card draw). A project
+(`decks/<name>/`) is a deck's
 identity across revisions of its list. A lesson is recorded with its evidence, is tentative until
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
 once no card it leans on is in the list. Only the primer reaches a pilot, and
@@ -161,5 +185,6 @@ uv build
 ```
 
 Tests drive the table with scripts and stand a scripted seat or a list of answers where a model
-would be. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex CLI
+would be. What reads a journal is tested on small games written by hand (`tests/journals.py`: made-up
+cards, libraries dealt in the order written), never on a recorded game. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex CLI
 against a local mock endpoint. Not built: `ask_judge`, and a judge's rewind as a remedy.

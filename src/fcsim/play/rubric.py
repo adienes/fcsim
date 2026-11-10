@@ -14,7 +14,7 @@ from statistics import median
 
 from ..table import Table
 from .gamedir import GameDirectory
-from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
+from .status import LAND_DROP_ROUNDS, Leavers, land_drop_open, lands_in_hand, round_of
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
@@ -22,8 +22,10 @@ _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "dec
 
 def measure(game_dir: str | Path) -> dict:
     """Per seat and per table turn, what the journal shows was done, and the scores made from that. A turn's row
-    is begun from the table as its first event happened; `lands_held` is added as the next turn begins (the lands
-    in its player's hand when it ended), and stays None for the game's last turn, which never ran its course."""
+    is begun from the table as its first event happened. `lands_held` is the lands its player held when it could have
+    played one (`status.land_drop_open`), as the pilot record counts a land drop: a land drawn in the end step was never
+    there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
+    and for one its player left the game in, none of which ran its course."""
     directory = GameDirectory.open(game_dir)
     config = directory.read("config.json")
     lookup = directory.card_lookup()
@@ -37,19 +39,19 @@ def measure(game_dir: str | Path) -> dict:
     leavers = Leavers()
 
     def before(table: Table, event: dict) -> None:
-        game, was = table.game, leavers.last["turn"]
+        game = table.game
         leavers.see(game)  # whoever has left since the last event left during it
         if game.control.kind == "setup":
             return
         active, number = game.turn.active, game.turn.number
         this_round = round_of(game)
-        if number != was and (ended := turns.get(was)) and game.seats[ended["seat"]].status == "alive":
-            ended["lands_held"] = lands_in_hand(game, ended["seat"], lookup)  # the turn before is over: what its player still held
         life_at_start.setdefault(number, [s.life for s in game.seats])
         turn = turns.setdefault(number, {"seat": active, "round": this_round, "land": False, "spells": 0, "abilities": 0,
                                          "attackers": 0, "actions": 0, "lands_played": [], "cast": [], "lands_held": None,
                                          "lands_at_start": sum(1 for i in game.battlefield if game.objects[i].controller == active
                                                                and "Land" in game.objects[i].type_line.split("—")[0])})
+        if land_drop_open(game):   # the last such moment that it held a land is what stands
+            turn["lands_held"] = lands_in_hand(game, active, lookup) or turn["lands_held"] or []
         seat, tool, args = event["seat"], event["tool"], event["args"]
         if seat is None:
             return
@@ -101,8 +103,14 @@ def measure(game_dir: str | Path) -> dict:
     before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
     over = game.control.kind == "over"
     out = {seat: {**gone, "life_at_start_of_turn": life_at_start.get(gone["turn"], [None] * count)[seat]} for seat, gone in leavers.out.items()}
-    # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken.
+    # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken,
+    # and no turn of its player's either. It was counted as one, and as a turn on which the seat did nothing.
     unplayed = not over and game.turn.number in turns and not turns[game.turn.number]["actions"] and not turns[game.turn.number]["land"]
+    if unplayed:
+        del turns[game.turn.number]
+    for number, turn in turns.items():   # the turns that never ran their course
+        if number == game.turn.number or out.get(turn["seat"], {}).get("turn") == number:
+            turn["lands_held"] = None
     rounds = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
     for index, row in enumerate(seats):
         own = [t for t in turns.values() if t["seat"] == index]
@@ -208,9 +216,10 @@ def render_markdown(result: dict) -> str:
 def render(result: dict) -> str:
     lines = [f"RUBRIC  {result['rounds']} rounds" + (f", won by {result['winner']}" if result["winner"] else "" if result["over"] else ", unfinished")]
     lines += [f"  {s['verdict']:<14}{s['measure']:<17}{s['finding']}" for s in result["scores"]]
+    wide = max(len(s["name"]) for s in result["seats"]) + 2
     lines += ["", f"  (land drops: in a seat's first {LAND_DROP_ROUNDS} turns, those missed with a land in hand / turns with no land to play)",
-              "  seat               turns  idle  land drops missed  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
-    lines += [f"  {s['name']:<18}{s['turns']:>6}{s['idle_turns']:>6}{str(s['land_drops_missed']) + ' / ' + str(s['turns_with_no_land_to_play']):>19}{s['spells']:>8}{s['attackers']:>11}"
+              f"  {'seat':<{wide}} turns  idle  land drops missed  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
+    lines += [f"  {s['name']:<{wide}}{s['turns']:>6}{s['idle_turns']:>6}{str(s['land_drops_missed']) + ' / ' + str(s['turns_with_no_land_to_play']):>19}{s['spells']:>8}{s['attackers']:>11}"
               f"{s['blockers']:>10}{s['damage_to_players']:>19}{s['aimed_at_others']:>17} / {s['aimed_at_by_others'] + s['attacked_by_others']:<9}"
               f"{s['left_in_round'] or '-':>14}" for s in result["seats"]]
     return "\n".join(lines)

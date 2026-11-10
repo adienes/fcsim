@@ -19,7 +19,11 @@ _NUMBER = r"(?:a|an|one|two|three|four|five|six|seven|x|\d+)"
 _LAND_SEARCH = re.compile(r"search(?:es)? (?:your|their) library for [^.]*?\b(?:land|plains|island|swamp|mountain|forest)\b",
                           re.IGNORECASE)
 _ROLE_PATTERNS = {
-    "draw": re.compile(rf"\bdraws? {_NUMBER} (?:additional )?cards?\b|\bdraws? cards equal\b|\bdraw that many\b",
+    # Cards exiled from the top of your own library that you may then play are cards drawn in all but name ("exile the top
+    # two cards of your library. You may play them this turn"): the permission is in the same paragraph, which is one
+    # ability, though a sentence or two may come between. A deck built on such cards read as having four pieces of draw.
+    "draw": re.compile(rf"\bdraws? {_NUMBER} (?:additional )?cards?\b|\bdraws? cards equal\b|\bdraw that many\b"
+                       rf"|\bexile the top (?:{_NUMBER} )?cards? of your library\b[^\n]*?\byou may [^.\n]*?\b(?:play|cast)\b",
                        re.IGNORECASE),
     "removal": re.compile(
         r"\b(?:destroy|exile) (?:up to \w+ )?(?:another )?target (?!land|card|player|spell)[^.]*?"
