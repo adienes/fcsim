@@ -7,7 +7,7 @@ here is that cards are conserved and hidden information only flows where a call 
 
 from __future__ import annotations
 
-from . import rules, triggers
+from . import ledger, rules, told, triggers
 from .model import HIDDEN_ZONES, PUBLIC_ZONES, SEAT_ZONES, STEPS, Dice, Game, Obj, TableError
 
 ZONES = (*SEAT_ZONES, "battlefield", "stack")
@@ -118,9 +118,29 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         else:
             target.append(obj.id)
     renew(game, obj)
+    if to == "battlefield" and "loyalty" not in obj.counters and rules.loyalty_at_entry(game):
+        _printed_loyalty(game, obj)
     game.facts.append(triggers.fact(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to,
                                     was_controller=was_controller, attachments=attachments, **{"from": came_from}))
     return obj
+
+
+def _printed_loyalty(game: Game, obj: Obj) -> None:
+    """Rule 306.5b: a planeswalker enters with as many loyalty counters as its printed loyalty, which the card data
+    gives as a number. Whoever moves it there may say otherwise (`enters`: {"counters": {"loyalty": n}}), and where an
+    effect the table cannot apply speaks of counters, the counters are its controller's to put on. Four of the nine
+    planeswalkers in 25 recorded games had no loyalty counter until their first ability had been activated."""
+    printed = str(told.known(obj, getattr(game, "_lookup", None)).get("loyalty") or "")
+    if not printed.isdigit() or obj.face_down:
+        return
+    changed = ledger.adjusted(game, ledger.would(game, "counters", seat=obj.controller, obj=obj, amount=int(printed), kind="loyalty", delta=int(printed)))
+    if changed.unsure:
+        game.announcements.append(f"{obj.name} enters with {printed} loyalty counters by its printed loyalty (rule 306.5b), which the table has not put on it "
+                                  f"({changed.unsure}): its controller does.")
+        return
+    if changed.amount > 0:
+        obj.counters["loyalty"] = changed.amount
+    game.announcements.append(f"{obj.name} enters with {changed.amount} loyalty counter(s) (rule 306.5b" + (f": {changed.why}" if changed.why else "") + ").")
 
 
 def cease(game: Game, obj: Obj) -> None:

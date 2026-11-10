@@ -67,7 +67,7 @@ def stats(game: Game, obj: Obj, lookup: Callable[[str], dict | None] | None) -> 
             "basis": f"the auditor's numbers as of {stamped['as_of']}" if stamped else "printed values and counters"}
 
 
-_FLAT = ("cant_block", "unblockable", "as_counters")
+_FLAT = ("cant_block", "unblockable", "as_counters", "haste")
 
 
 def _attached(game: Game, obj: Obj) -> list[Obj]:
@@ -77,9 +77,9 @@ def _attached(game: Game, obj: Obj) -> list[Obj]:
 def facts(game: Game, obj: Obj, lookup: Lookup | None) -> dict:
     """What the card data says of this permanent in combat beyond its keywords (`cards.model.combat_facts`): what its
     own text says of it, and what the text of whatever is attached to it says of "enchanted creature" or "equipped
-    creature". Each of `cant_block`, `unblockable` and `as_counters` (infect) is the name of the
-    permanent that says so, or None; `toxic` is a number; `says` is what else is said of it that the table cannot
-    apply, each as (the permanent that says it, {"text", "on"})."""
+    creature". Each of `cant_block`, `unblockable`, `as_counters` (infect) and `haste` (which only what is attached to it
+    gives here: its own is a keyword) is the name of the permanent that says so, or None; `toxic` is a number; `says` is
+    what else is said of it that the table cannot apply, each as (the permanent that says it, {"text", "on"})."""
     found: dict = {**dict.fromkeys(_FLAT), "toxic": 0, "says": []}
     for source, said in [(obj, told.known(obj, lookup).get("combat")), *((other, (told.known(other, lookup).get("combat") or {}).get("host")) for other in _attached(game, obj))]:
         for fact in _FLAT if said else ():
@@ -237,7 +237,9 @@ def summoning_sick(game: Game, obj: Obj, lookup, *, attacking: bool = False) -> 
     recent turn began; haste lifts both (702.10). Since the player's own turn began, not since this turn did: an Elf
     that arrived on its controller's turn was counted as mana on the next player's. True only where the table knows
     it: of a permanent it knows to be a creature (with `attacking`, whatever is declared as an attacker), with no haste
-    by its card or by the auditor's stamp. A card it was told nothing about may have haste."""
+    by its card, by the auditor's stamp or by what is attached to it ("Equipped creature has haste": a creature given
+    Lightning Greaves the turn it came was refused its attack and its own {T}). A card it was told nothing about may
+    have haste."""
     known = told.known(obj, lookup)
     if not known or not (attacking or "Creature" in known.get("types", [])):
         return False
@@ -246,7 +248,7 @@ def summoning_sick(game: Game, obj: Obj, lookup, *, attacking: bool = False) -> 
         return False
     stamped = stamp(obj) or {}
     listed = {str(k).lower() for k in stamped["keywords"]} if isinstance(stamped.get("keywords"), list) else told.keywords(known, ("haste",))
-    return "haste" not in listed
+    return "haste" not in listed and not facts(game, obj, lookup)["haste"]
 
 
 def attack_problem(game: Game, obj: Obj, lookup) -> str | None:

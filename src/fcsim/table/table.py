@@ -521,21 +521,29 @@ class Table:
         return f" [{'; '.join(parts)}]" if parts else ""
 
     def _do_activate(self, game: Game, seat: int, args: dict):
-        """Activate an ability: its payment, then the ability on the stack, or for a mana ability nothing more. The cost
-        is what the text given states, which the payment is held to. A mana ability the card data knows (`payment.ability_of`)
-        has the rest of its cost paid by the table: its permanent is tapped or sacrificed, life is paid, its damage dealt."""
+        """Activate an ability: its payment, then the ability on the stack, or for a mana ability nothing more. Where the
+        text given names an ability the card data has (`payment.activated`), the table pays its own cost as part of the
+        activation, and the mana is held to what the card states; otherwise the mana is held to what the text states,
+        and the rest of the cost is its player's, which the result says."""
         source, text, makes_mana = mutations.get(game, args["source"]), str(args.get("ability", "")), bool(args.get("mana_ability"))
         if game.control.kind != "priority" and not makes_mana:
             raise TableError("not_now", "Only a mana ability can be activated while something is resolving.")
+        x = int(args.get("x") or 0)
         mine = makes_mana and rules.sources_pay(game) and source.zone == "battlefield" and source.controller == seat
-        ability = payment.ability_of(game, source, text, self.card_lookup) if mine else None
-        made = payment.pay(game, seat, args, name=f"{ops.public_name(source)}'s ability", cost=payment.stated(text, int(args.get("x") or 0)), shown=text.partition(":")[0],
-                           lookup=self.card_lookup, replaying=self._replaying, source=source, ability=ability)
+        ability = payment.activated(game, seat, source, text, self.card_lookup, makes_mana=makes_mana, replaying=self._replaying)
+        read = ability is not None and rules.activations_pay(game)
+        made = payment.pay(game, seat, args, name=f"{ops.public_name(source)}'s ability", cost=mana.parse_cost(ability["price"]["mana"], x) if read else payment.stated(text, x),
+                           shown=ability["cost"] if read else text.partition(":")[0], lookup=self.card_lookup, replaying=self._replaying, source=source, ability=ability,
+                           at_once=makes_mana)
         label = f"{ops.public_name(source)}: {text}" + (f" ({made.words})" if made.words else "")
+        unread = payment.unread(source, text) if ability is None and rules.activations_pay(game) else []
         if makes_mana:
             unsure = mine and ability is None and len(mana.ways(game, source, self.card_lookup)) > 1
             return ops.Told(public=[f"{self._name(seat)} activates a mana ability of {label}.", *made.told]), made.owed + (
-                [f"{ops.public_name(source)} has more than one mana ability, and the table cannot tell which this is: what it costs beside mana is yours to pay."] if unsure else [])
+                [f"{ops.public_name(source)} has more than one mana ability, and the table cannot tell which this is: what it costs beside mana is yours to pay."] if unsure else
+                [f"{ops.public_name(source)} has more than one mana ability that costs \"{ability['cost']}\", and the table cannot tell which this is: it has paid that cost, "
+                 "and what the one you used does besides (damage to you, a rider) is yours to carry out."] if ability is not None and "among" in ability else unread)
+        # The card the ability came from, wherever paying its cost has sent it: a delayed trigger made as it resolves is about that card.
         item = StackItem(id=game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
                          x=args.get("x"), payment=made.words)
@@ -543,7 +551,7 @@ class Table:
         if game.control.kind == "priority":
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} activates {label}{ops.targets_text(game, item.targets)}"
-                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed
+                                + (f" [X={item.x}]" if item.x is not None else "") + ".", *made.told]), made.owed + unread
 
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None

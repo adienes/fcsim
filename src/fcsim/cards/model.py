@@ -9,7 +9,8 @@ COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
 _CARD_TYPES = frozenset("Artifact Battle Creature Enchantment Instant Kindred Land Planeswalker Sorcery".split())
 _BASIC_LAND_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+                 "thirteen": 13, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
 # An activated ability, "cost: effect", after an ability word if there is one ("Metalcraft — {T}: Add ...").
 _ACTIVATED = re.compile(r"^(?:[^—:{]{1,40} — )?(?P<cost>[^:]+): (?P<effect>.+)$")
 # The first thing an effect adds: symbols ("{W}{U}", and the first of "{B}{B}, {B}{R}, or {R}{R}"), or mana counted in words.
@@ -19,6 +20,23 @@ _MANA_PAID = re.compile(r"(?:\{[^}]+\})+")
 _LIFE_PAID = re.compile(r"Pay (\d+) life", re.IGNORECASE)
 # The permanent an ability is on, as its own text names it: "this artifact", "this token", "it", or (to be put in) its name.
 _ITSELF = r"(?:this [A-Za-z]+|it{name})"
+# A loyalty cost (rule 606.4), as the card data writes the symbol: "+1", "−2" with a minus sign, "0", "−X".
+_LOYALTY = re.compile(r"(?P<sign>[+−-]?)(?P<n>\d+|X)")
+# The keyword abilities that are activated abilities with a cost of their own, each with the cost its rule gives it
+# (702.6a, 702.67a, 702.87a, 702.151a, 702.84a, 702.29a and e, 702.53a, 702.107a, 702.97a, 702.128a, 702.129a, 702.141a, 702.122a,
+# 702.171a, 702.184a): "Cycling [cost]" means "[Cost], Discard this card: Draw a card." A rule's list, not cards.
+_KEYWORD_COSTS = {
+    "equip": "{cost}", "fortify": "{cost}", "level up": "{cost}", "reconfigure": "{cost}", "unearth": "{cost}",
+    "cycling": "{cost}, Discard this card", "transmute": "{cost}, Discard this card", "outlast": "{cost}, {{T}}",
+    "scavenge": "{cost}, Exile this card from your graveyard", "embalm": "{cost}, Exile this card from your graveyard",
+    "eternalize": "{cost}, Exile this card from your graveyard", "encore": "{cost}, Exile this card from your graveyard",
+    "crew": "Tap any number of other untapped creatures you control with total power {cost} or greater",
+    "saddle": "Tap any number of other untapped creatures you control with total power {cost} or greater",
+    "station": "Tap another untapped creature you control",
+}
+# Such a keyword as a line of text: "Equip {2}", "Basic landcycling {1}{G}", "Crew 3", "Station", "Equip—Pay 3 life.", "Equip legendary creature {1}".
+_KEYWORD_ABILITY = re.compile(r"(?P<keyword>(?:[A-Z][a-z]+ )?[A-Za-z]*?(?P<cycling>[Cc]ycling)|" + "|".join(k.capitalize() for k in _KEYWORD_COSTS if k != "cycling")
+                              + r")(?:(?: [a-z][a-z ]*?)? (?P<cost>(?:\{[^}]+\})+|\d+)|—(?P<words>[^.]+)\.?)?")
 _OF_THE_MANA = re.compile(r"\b(?:that|this) mana\b|\bnext cast\b")  # a sentence about the mana being spent, not about it being made
 _FOR_EACH = re.compile(r"\bfor each (?P<what>[A-Za-z][\w '-]*?) you control(?P<narrowed>[^.]*)")
 # What an ability says of where its mana may go: 191 cards say the first and some 50 the second (Jegantha, the Powerstones).
@@ -115,12 +133,15 @@ class Card:
         `mana_amount` are the short answer for whoever only asks what tapping it gives turn after turn
         (`tap_source`): nothing for a card that makes mana some other way. `additional_cost` is what
         casting it costs beside its mana, as ways a board can be checked for. `combat` is what a
-        permanent's text says of combat beyond its keywords (`combat_facts`).
+        permanent's text says of combat beyond its keywords (`combat_facts`). `abilities` is its other
+        activated abilities, those that add no mana, each with its text and what it costs
+        (`activated_abilities`): a Class's level bars are among them, each with the `level` it gives.
 
         All of that is what the card has at all times. What a leveler, a Class or a station card has
         only at a level (`striations`) is in `levels`, each {"counter", "min", "max", "keywords", "mana",
-        "combat", and for a leveler's level its "power" and "toughness"}: `counter` is the kind of
-        counter that is counted ("level", "charge"), or None for a Class's level, which no counter shows."""
+        "abilities", "combat", and for a leveler's level its "power" and "toughness"}: `counter` is the
+        kind of counter that is counted ("level", "charge"), or None for a Class's level, which is a
+        designation and no counter (rule 716.2b)."""
         source = self.tap_source or {"colors": [], "amount": 1}
         plain, levels = self.striations(self.front)
         always, inside = "\n".join(plain), "\n".join(line for level in levels for line in level["lines"])
@@ -128,15 +149,21 @@ class Card:
         def only_at_a_level(keyword: str) -> bool:
             named = re.compile(rf"\b{re.escape(keyword)}\b", re.IGNORECASE)
             return bool(named.search(inside)) and not named.search(always)
+
+        def abilities(lines: list[str], mana: list[dict], face: Face = self.front) -> list[dict]:
+            return [ability for ability in activated_abilities("\n".join(lines), face.name) if not any(ability["text"] == way["text"] for way in mana)]
+        # Every face's, since a permanent may be either and an activation names its ability by its text; a Class's level bars with them.
+        printed = [ability for face in self.faces for before, steps in [self.striations(face)]
+                   for ability in abilities([*before, *(step["bar"] for step in steps if step["bar"])], self.mana_abilities, face)]
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
                 "keywords": sorted(keyword for keyword in self.keywords if not only_at_a_level(keyword)),
-                "power": self.front.power, "toughness": self.front.toughness,
+                "power": self.front.power, "toughness": self.front.toughness, "loyalty": self.front.loyalty,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],
                 "mana": self.mana_abilities, "additional_cost": additional_cost(self.front.oracle_text),
-                "combat": combat_facts(always, self.front.name) if self.is_permanent else None,
+                "abilities": printed, "combat": combat_facts(always, self.front.name) if self.is_permanent else None,
                 **({"levels": [{"counter": level["counter"], "min": level["min"], "max": level["max"], "keywords": _keywords_listed(level["lines"]),
-                                "mana": mana_abilities("\n".join(level["lines"]), produced_mana=self.produced_mana, name=self.front.name),
-                                "combat": combat_facts("\n".join(level["lines"]), self.front.name),
+                                "mana": (mana := mana_abilities("\n".join(level["lines"]), produced_mana=self.produced_mana, name=self.front.name)),
+                                "abilities": abilities(level["lines"], mana), "combat": combat_facts("\n".join(level["lines"]), self.front.name),
                                 **({"power": level["box"][0], "toughness": level["box"][1]} if level["box"] else {})} for level in levels]} if levels else {})}
 
     def striations(self, face: Face) -> tuple[list[str], list[dict]]:
@@ -305,12 +332,13 @@ def _kinds(named: str, plural: bool) -> list[list[str]] | None:
 
 
 def _way(words: str) -> dict:
-    """One way of paying an additional cost, as something a table can check against a board; or {"unknown": True}."""
+    """One way of paying an additional cost, as something a table can check against a board; or {"unknown": True}. A
+    sacrifice that may not be the permanent whose cost it is ("sacrifice another creature") says so with `other`."""
     def count(found) -> int | None:
         return _HOW_MANY.get(found["n"].lower(), int(found["n"]) if found["n"].isdigit() else None)
-    if (found := re.fullmatch(rf"sacrifice {_COUNT} (?P<what>.+?)(?: you control)?", words)) and (n := count(found)) is not None \
-            and (kinds := _kinds(found["what"], n != 1)) is not None:
-        return {"sacrifice": n, "types": kinds}
+    if (found := re.fullmatch(rf"sacrifice (?:(?P<another>another)|{_COUNT}(?P<others> other)?) (?P<what>.+?)(?: you control)?", words)) \
+            and (n := 1 if found["another"] else count(found)) is not None and (kinds := _kinds(found["what"].replace(" and/or ", " or "), n != 1)) is not None:
+        return {"sacrifice": n, "types": kinds, **({"other": True} if found["another"] or found["others"] else {})}
     if (found := re.fullmatch(rf"discard {_COUNT} (?P<what>(?:.+ )?cards?)(?: at random)?", words)) and (n := count(found)) is not None \
             and (kinds := _kinds(found["what"], n != 1)) is not None:
         return {"discard": n, "types": kinds}
@@ -329,6 +357,7 @@ _NOT_STATIC = re.compile(r"(?:[^—]{1,40} — )?(?:When|Whenever|At)\b|[IVX]+(?
 _ONLY_NONCOMBAT = re.compile(r"^(?=.*\bnoncombat damage\b)(?!.*\b(?:block|attack|combat damage\b))", re.IGNORECASE)
 _CONDITION = re.compile(r"\b(?:as long as|unless|if|while|during|except|only)\b", re.IGNORECASE)
 _ATTACHED_TO = re.compile(r"(?:Enchanted|Equipped) (?:creature|permanent)\b")
+_GIVES_HASTE = re.compile(r"\bha(?:s|ve)\b[^.]*\bhaste\b", re.IGNORECASE)
 # What a sentence about one permanent says flatly, each with the fact it is: the rest of what the table applies to a creature in combat.
 _FLATLY = (("unblockable", re.compile(r"\bcan't be blocked\b(?! by\b)", re.IGNORECASE)),
            ("cant_block", re.compile(r"\bcan't (?:attack or )?block\b(?! (?:creatures|more|alone)\b)", re.IGNORECASE)),
@@ -342,7 +371,7 @@ _BEARS_ON = (("block", re.compile(r"\bcan(?:'t)? (?:attack or )?block\b|\bcan(?:
 
 
 def _no_facts() -> dict:
-    return {"cant_block": False, "unblockable": False, "as_counters": False, "toxic": 0, "says": []}
+    return {"cant_block": False, "unblockable": False, "as_counters": False, "haste": False, "toxic": 0, "says": []}
 
 
 def combat_facts(oracle_text: str, name: str = "") -> dict:
@@ -358,7 +387,8 @@ def combat_facts(oracle_text: str, name: str = "") -> dict:
                       player to read; `on` says what it bears on, of "block", "attack" and "damage".
 
     `host` is the same facts for the permanent it is attached to, from its sentences about "enchanted creature" and "equipped
-    creature" (Aqueous Form, Whispersilk Cloak, Grafted Exoskeleton). `others` is what it says, as `says` has it, of anything
+    creature" (Aqueous Form, Whispersilk Cloak, Grafted Exoskeleton), and with them `haste`, where it says flatly that the
+    creature has it: nothing of combat, and what rule 302.6 asks of a creature that came this turn. `others` is what it says, as `says` has it, of anything
     else: "Creatures you control ...", "Each creature assigns combat damage equal to its toughness ...".
 
     Nothing under a `says` or in `others` is something a table can apply: each is there so that a table knows not to trust its
@@ -386,6 +416,8 @@ def combat_facts(oracle_text: str, name: str = "") -> dict:
                     facts["says"].append(said(part))
             continue
         for sentence in (sentence.strip() for sentence in re.split(r"(?<=\.) ", line)):
+            if _ATTACHED_TO.match(sentence) and _GIVES_HASTE.search(sentence) and not _CONDITION.search(sentence):
+                facts["host"]["haste"] = True  # no word of combat, and one a table needs for rule 302.6: "Equipped creature has haste and shroud."
             if not _SPEAKS_OF_COMBAT.search(sentence) or _ONLY_NONCOMBAT.search(sentence):
                 continue
             about = facts if re.match(rf"{itself}\b", sentence, re.IGNORECASE) else facts["host"] if _ATTACHED_TO.match(sentence) else None
@@ -445,9 +477,99 @@ def restricted_to(sentence: str) -> list[list[str]]:
     return found
 
 
+def _is_mana(symbol: str) -> bool:
+    """Whether a symbol in braces is mana to be paid: a number, X, a color, colorless, snow, or a hybrid or Phyrexian of those."""
+    return all(part in (*COLORS, "C", "S", "P", "X") or part.isdigit() for part in symbol.upper().split("/"))
+
+
+def cost_facts(cost: str, name: str = "") -> dict:
+    """An activation cost, the words before an ability's colon, as facts a table can pay it by. Every part of the cost
+    is read as one of these, or is `owed`:
+
+        taps, untaps  whether {T} and {Q} are part of it
+        mana          the mana it takes, as printed ("{2}{U}", "{X}"); "" for none
+        life          life paid ("Pay 2 life" is 2; "Pay X life" is "X")
+        loyalty       a loyalty cost (rule 606.4), the counters put on its permanent or taken off: 1, -2, 0, "-X"; None for any other cost
+        counters      counters taken off its permanent or put on it, each {"kind", "delta"}: "Remove a charge counter from
+                      this artifact" is {"kind": "charge", "delta": -1}, and "Remove X ..." has "delta": "-X"
+        sacrifice, exile, discard  whether the permanent or card itself is sacrificed ("Sacrifice this artifact"), exiled
+                      ("Exile this card from your graveyard") or discarded ("Discard this card")
+        gives         what else is given up, which only its player can choose, each as `additional_cost` gives a way:
+                      {"sacrifice": n, "types": kinds, "other": True where it may not be the permanent itself},
+                      {"discard": n, "types": kinds}, or {"tap": n, "types": kinds, "other"} for "Tap three untapped
+                      Zombies you control" and "Tap another untapped creature you control"
+        owed          every other part, in the card's words ("Exile two cards from your graveyard", "{E}{E}"): nobody
+                      but its player can pay those
+
+    `name` is the face's own, which a card uses for itself ("Sacrifice Boromir"). Nothing here says whether the cost
+    can be paid: that is a board's to answer."""
+    itself = "(?:this [A-Za-z]+" + "".join("|" + re.escape(n) for n in dict.fromkeys((name, name.split(",")[0])) if n) + ")"
+    facts: dict = {"taps": False, "untaps": False, "mana": "", "life": 0, "loyalty": None, "counters": [], "sacrifice": False, "exile": False, "discard": False,
+                   "gives": [], "owed": []}
+    kept = name.replace(",", "\0")  # a comma in the card's own name parts no cost: "Exile Wilson, Ardent Bear from your graveyard"
+    parts = [part.strip().replace("\0", ",") for part in (cost.replace(name, kept) if name else cost).split(",") if part.strip()]
+
+    def amount(word: str) -> int | str | None:
+        return "X" if word.upper() == "X" else _HOW_MANY.get(word.lower()) or (int(word) if word.isdigit() and int(word) else None)
+    for part in parts:
+        symbols = _SYMBOL.findall(part) if _MANA_PAID.fullmatch(part) else None
+        if symbols is not None and all(symbol.upper() in ("T", "Q") or _is_mana(symbol) for symbol in symbols):
+            facts["taps"], facts["untaps"] = facts["taps"] or "T" in map(str.upper, symbols), facts["untaps"] or "Q" in map(str.upper, symbols)
+            facts["mana"] += "".join(f"{{{symbol}}}" for symbol in symbols if symbol.upper() not in ("T", "Q"))
+        elif len(parts) == 1 and (found := _LOYALTY.fullmatch(part)):
+            facts["loyalty"] = "-X" if found["n"] == "X" else int(found["n"]) * (1 if found["sign"] in ("+", "") else -1)
+        elif found := re.fullmatch(r"Pay (\d+|X) life", part, re.IGNORECASE):
+            facts["life"] = "X" if found[1].upper() == "X" else int(found[1])
+        elif re.fullmatch(rf"Sacrifice {itself}", part, re.IGNORECASE):
+            facts["sacrifice"] = True
+        elif re.fullmatch(rf"Exile {itself}(?: from your (?:graveyard|hand))?", part, re.IGNORECASE):
+            facts["exile"] = True
+        elif re.fullmatch(r"Discard this card", part, re.IGNORECASE):
+            facts["discard"] = True
+        elif (found := re.fullmatch(rf"(?P<verb>Remove|Put) {_COUNT} (?P<kind>\S+) counters? (?:from|on) {itself}", part, re.IGNORECASE)) and (n := amount(found["n"])):
+            taken = found["verb"].lower() == "remove"
+            facts["counters"].append({"kind": found["kind"], "delta": ("-X" if taken else "X") if n == "X" else -n if taken else n})
+        elif "at random" not in part and (way := _way(part[:1].lower() + part[1:])) and way.get("sacrifice", way.get("discard")):
+            facts["gives"].append(way)  # a number of them: X, "all" and "any number of" are nothing a table can hold a payment to
+        elif (found := re.fullmatch(rf"Tap (?:(?P<another>another)|{_COUNT}) untapped (?P<what>.+?) you control", part, re.IGNORECASE)) \
+                and (n := 1 if found["another"] else amount(found["n"])) not in (None, "X") and (kinds := _kinds(found["what"], n != 1)) is not None:
+            facts["gives"].append({"tap": n, "types": kinds, **({"other": True} if found["another"] else {})})
+        else:
+            facts["owed"].append(part)
+    return facts
+
+
+def activated_abilities(oracle_text: str, name: str = "") -> list[dict]:
+    """Every activated ability in a face's oracle text, mana abilities included, each as {"text": the ability as printed,
+    less its reminder text; "cost": the cost as printed; "price": that cost as facts (`cost_facts`)}. An ability written
+    "cost: effect" is read as written, after an ability word if it has one ("Channel — {3}{U}, Discard this card: ...");
+    a keyword that stands for an activated ability is read with the cost its rule gives it: "Cycling {2}" costs "{2},
+    Discard this card", "Equip {1}" costs "{1}", "Crew 3" costs tapping creatures, which is `owed`. A Class's level bar
+    ("{1}{R}: Level 2", rule 716.2a) also says which level the Class becomes, as `level`.
+
+    An ability the card grants in quotes belongs to something else and is left out. The text is not checked for when
+    the ability may be activated (a zone, a sorcery's timing, "only once each turn"): a table is told what it costs."""
+    found = []
+    for line in oracle_text.splitlines():
+        line = re.sub(r'"[^"]*"', "", re.sub(r"\([^)]*\)", "", line)).strip()
+        keyword = _KEYWORD_ABILITY.fullmatch(line)
+        if keyword:
+            template = _KEYWORD_COSTS["cycling" if keyword["cycling"] else keyword["keyword"].lower()]
+            given = keyword["cost"] or keyword["words"]
+            if given or "{cost}" not in template:
+                cost = template.format(cost=given)
+                found.append({"text": line, "cost": cost, "price": cost_facts(cost, name)})
+            continue
+        match = _ACTIVATED.match(line)
+        if match:
+            level = re.fullmatch(r"Level (\d+)", match["effect"])
+            found.append({"text": match[0], "cost": match["cost"], "price": cost_facts(match["cost"], name), **({"level": int(level[1])} if level else {})})
+    return found
+
+
 def tapped_for(colors: list[str], amount: int = 1) -> dict:
     """The plainest mana ability there is, "{T}: Add" that much mana of any of these colors, as `mana_abilities` gives one."""
-    return {"text": "{T}: Add " + (" or ".join(f"{{{color}}}" for color in colors) or "mana") + ".", "cost": "{T}", "taps": True, "mana_in": 0,
+    return {"text": "{T}: Add " + (" or ".join(f"{{{color}}}" for color in colors) or "mana") + ".", "cost": "{T}", "price": cost_facts("{T}"), "taps": True, "mana_in": 0,
             "life": 0, "sacrifice": False, "owed": [], "steady": True, "conditional": False, "restricted": False, "restriction": None, "spells": [],
             "makes": [list(colors)] * amount, "adds": amount, "net": amount, "varies": False, "per": None, "colors": list(colors), "damage": 0, "riders": [], "later": []}
 
@@ -504,6 +626,8 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         mana_in = sum(int(s) if s.isdigit() else 0 if s.upper() in ("T", "Q", "X") else 1 for part in parts for s in _SYMBOL.findall(part))
         life = sum(int(paid[1]) for part in parts if (paid := _LIFE_PAID.fullmatch(part)))
         sacrificed = [part for part in parts if re.fullmatch("Sacrifice " + itself, part, re.IGNORECASE)]
+        # What a payment that taps this permanent for its mana cannot pay with it, which is more than an activation of the ability
+        # by itself leaves owed (`price`): counters taken off it, something else given up.
         owed = [part for part in parts if part not in sacrificed and not _LIFE_PAID.fullmatch(part) and not (_MANA_PAID.fullmatch(part) and "{Q}" not in part)]
         clause = match["effect"][adds.start():].split(". ")[0]
         varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in _NUMBER_WORDS
@@ -524,7 +648,8 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         rest = [sentence for sentence in after if not re.match(rf"Activate\b|Spend this mana only\b|This mana can't be spent\b|{itself} deals \d+ damage to you\.$"
                                                                r"|If\b[^.]*\badd\b", sentence, re.IGNORECASE)]
         later = [sentence for sentence in rest if _OF_THE_MANA.search(sentence)]
-        found.append({"text": match[0], "cost": match["cost"], "taps": "{T}" in parts, "mana_in": mana_in, "life": life, "sacrifice": bool(sacrificed), "owed": owed,
+        found.append({"text": match[0], "cost": match["cost"], "price": cost_facts(match["cost"], name),
+                      "taps": "{T}" in parts, "mana_in": mana_in, "life": life, "sacrifice": bool(sacrificed), "owed": owed,
                       "steady": "{T}" in parts and all(part == "{T}" or _MANA_PAID.fullmatch(part) or _LIFE_PAID.fullmatch(part) for part in parts),
                       "conditional": "Activate only if" in match["effect"], "restricted": limits is not None, "restriction": limits[0] if limits else None,
                       "spells": restricted_to(limits[0]) if limits else [], "makes": makes, "adds": amount, "net": amount - mana_in, "varies": varies,

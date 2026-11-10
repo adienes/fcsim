@@ -11,7 +11,7 @@ from __future__ import annotations
 import functools
 from collections.abc import Callable
 
-from ..cards.model import combat_facts, mana_abilities
+from ..cards.model import activated_abilities, combat_facts, mana_abilities
 from .model import Obj
 
 Lookup = Callable[[str], dict | None]
@@ -25,7 +25,7 @@ PREDEFINED = {
     "Powerstone": "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",             # 111.10h
     "Vibranium": "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",   # 111.10w
 }
-_FACE_DOWN = {"types": ["Creature"], "type_line": "Creature", "power": "2", "toughness": "2", "keywords": [], "mana": [], "combat": None, "text": ""}
+_FACE_DOWN = {"types": ["Creature"], "type_line": "Creature", "power": "2", "toughness": "2", "keywords": [], "mana": [], "abilities": [], "combat": None, "text": ""}
 _CARD_TYPES = ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker")
 
 
@@ -33,6 +33,13 @@ _CARD_TYPES = ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planesw
 def _mana(text: str, type_line: str, name: str) -> tuple[dict, ...]:
     """A token's mana abilities, read once for each text: a board of forty Treasures is asked about on every briefing."""
     return tuple(mana_abilities(text, type_line, name=name))
+
+
+@functools.lru_cache(maxsize=512)
+def _abilities(text: str, type_line: str, name: str) -> tuple[dict, ...]:
+    """A token's activated abilities that add no mana, as the card data reads a card's."""
+    mana = {way["text"] for way in _mana(text, type_line, name)}
+    return tuple(ability for ability in activated_abilities(text, name) if ability["text"] not in mana)
 
 
 @functools.lru_cache(maxsize=512)
@@ -50,8 +57,9 @@ def text_of(obj: Obj) -> str:
 
 def known(obj: Obj, lookup: Lookup | None) -> dict:
     """What the table knows of this object, in the shape the lookup gives a card (`Card.table_facts`): its types, type
-    line, power, toughness, keywords, mana abilities and what it says of combat, as far as they are known. A token's also has
-    `text`, its rules text, since nothing else says what a token's keywords are. Empty for a card the table was told nothing about."""
+    line, power, toughness, keywords, mana abilities, other activated abilities and what it says of combat, as far as
+    they are known. A token's also has `text`, its rules text, since nothing else says what a token's keywords are.
+    Empty for a card the table was told nothing about."""
     if obj.face_down:
         return _FACE_DOWN
     card = _at_its_level((lookup(obj.name) if lookup else None) or {}, obj)
@@ -59,13 +67,14 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
         return card
     token, text = obj.token, text_of(obj)
     mine = {"type_line": obj.type_line, "types": [word for word in obj.type_line.split("—")[0].split() if word in _CARD_TYPES],
-            "keywords": [str(k) for k in token.get("keywords", [])], "text": text, "mana": list(_mana(text, obj.type_line, obj.name)), "combat": _combat(text, obj.name),
+            "keywords": [str(k) for k in token.get("keywords", [])], "text": text, "mana": list(_mana(text, obj.type_line, obj.name)),
+            "abilities": list(_abilities(text, obj.type_line, obj.name)), "combat": _combat(text, obj.name),
             **{key: token[key] for key in ("power", "toughness") if token.get(key) is not None}}
     if not token.get("copy"):
         return {"power": None, "toughness": None, **mine}
     # A copy is the card it copies, and whatever its definition adds or changes.
-    return {**card, **{key: value for key, value in mine.items() if value and key not in ("mana", "combat")}, "keywords": [*card.get("keywords", []), *mine["keywords"]],
-            **({"mana": [*card.get("mana", []), *mine["mana"]]} if "mana" in card or mine["mana"] else {})}
+    return {**card, **{key: value for key, value in mine.items() if value and key not in ("mana", "abilities", "combat")}, "keywords": [*card.get("keywords", []), *mine["keywords"]],
+            **({"mana": [*card.get("mana", []), *mine["mana"]]} if "mana" in card or mine["mana"] else {}), "abilities": [*card.get("abilities", []), *mine["abilities"]]}
 
 
 def _at_its_level(card: dict, obj: Obj) -> dict:
@@ -78,6 +87,7 @@ def _at_its_level(card: dict, obj: Obj) -> dict:
     for level in reached:
         combat, more = card.get("combat") or {}, level["combat"]
         card = {**card, "keywords": [*card.get("keywords", []), *level["keywords"]], "mana": [*(card.get("mana") or []), *level["mana"]],
+                "abilities": [*(card.get("abilities") or []), *level.get("abilities", [])],
                 "combat": {**more, **{key: combat[key] or more[key] for key in ("cant_block", "unblockable", "as_counters") if key in combat},
                            "toxic": combat.get("toxic", 0) + more["toxic"], "says": [*combat.get("says", []), *more["says"]], "others": [*combat.get("others", []), *more["others"]],
                            "host": combat.get("host") or more["host"]},
