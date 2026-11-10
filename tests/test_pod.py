@@ -94,10 +94,12 @@ class ScriptedSeat:
             if self.disputes and waiting_for == "priority":
                 tool("dispute", claim=self.disputes)
                 self.disputes = ""
+            # A standing policy is given with a pass, as the tools take it: with the first pass of each of its own turns.
+            standing = {}
             if self.policy and waiting_for == "priority" and view["turn"]["active"] == me and view["seats"][me]["response_policy"] != self.policy:
-                tool("set_response_policy", policy=self.policy)
+                standing = {"policy": self.policy}
             if self.holds and waiting_for == "priority" and view["turn"]["active"] == me and not view["seats"][me]["holds_for_end_step"]:
-                tool("set_response_policy", policy="ask", hold_for_end_step=True)
+                standing = {"policy": "ask", "hold_for_end_step": True}
             if self.asks and waiting_for == "priority" and view["turn"]["active"] == me:
                 self.heard.append(tool("say", text=self.asks, to=[1, 2]).get("replies"))
                 self.asks = ""
@@ -130,7 +132,7 @@ class ScriptedSeat:
                 self.with_trigger = False
                 result = tool("add_trigger", text="Whenever you cast your commander, scry 1.")
             elif waiting_for == "priority" and view["turn"]["active"] == me and view["stack"]:
-                result = tool("pass_priority")   # my own spell is on the stack: let it resolve
+                result = tool("pass_priority", **standing)   # my own spell is on the stack: let it resolve
             elif waiting_for == "declare_attackers" and self.attack is not None:
                 result = tool("declare_attackers", attacks=[{"attacker": c["handle"], "target": {"seat": self.attack}} for c in view["battlefield"]
                                                             if c["controller"] == me and c.get("is_commander") and not c.get("entered_this_turn")])
@@ -139,14 +141,14 @@ class ScriptedSeat:
                                                             for a in view["turn"]["attackers"]])
             elif self.attack is not None and waiting_for == "priority" and view["turn"]["active"] == me and not view["stack"] \
                     and view["turn"]["step"] in ("main1", "begin_combat"):
-                result = tool("pass_priority", until="begin_combat") if view["turn"]["step"] == "main1" else tool("pass_priority")
+                result = tool("pass_priority", until="begin_combat", **standing) if view["turn"]["step"] == "main1" else tool("pass_priority", **standing)
             elif waiting_for == "priority" and view["turn"]["active"] == me and not view["stack"]:
                 step = view["turn"]["step"]
-                result = tool("pass_priority", until="main1") if step in ("upkeep", "draw") else \
-                    tool("pass_priority") if step == "end" else tool("pass_priority", until="end")
+                result = tool("pass_priority", until="main1", **standing) if step in ("upkeep", "draw") else \
+                    tool("pass_priority", **standing) if step == "end" else tool("pass_priority", until="end", **standing)
             else:
-                result = tool({"priority": "pass_priority", "discard": "finish_step", "held_step": "finish_step",
-                               "resolution": "finish_resolution"}.get(waiting_for, waiting_for))
+                result = tool("resolve", finish=True) if waiting_for == "resolution" else \
+                    tool({"priority": "pass_priority", "discard": "finish_step", "held_step": "finish_step"}.get(waiting_for, waiting_for))
             if "wake" in result or "error" in result:
                 break
         reply = Reply(data=None, text="Played a land if I could.", cost_usd=0.02, seconds=1.0, model=self.model)

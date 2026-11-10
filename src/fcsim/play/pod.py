@@ -30,9 +30,8 @@ from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
 from ..table.ops import _named as ops_named
-from ..tools import SeatTools
+from ..tools import STEP_TOOLS, SeatTools
 from ..tools import plan as plans
-from ..tools.player import STEP_TOOLS
 from . import briefing as brief
 from . import rubric
 from .briefing import SYSTEM, _arithmetic, _before_attacking, _correction, _WHY  # noqa: F401 - some only for those who import them from here
@@ -594,7 +593,7 @@ class _Pod:
 
     def wake(self, server: McpServer, seat: int, kind: str, extra: str = "") -> None:
         token, handle = secrets.token_hex(16), self.table.open_wake(seat, kind)
-        self.current.update(tools=SeatTools(self.table, seat, handle, database=self.database, rules=self.rules), token=token, wake=handle,
+        self.current.update(tools=SeatTools(self.table, seat, handle, database=self.database, rules=self.rules, opening=kind == "mulligan"), token=token, wake=handle,
                        seat=seat, ended=False, replies=0, shown=self.shown(seat), plans={})
         game = self.table.game
         self.windows.get((game.turn.number, game.turn.step), set()).discard(seat)

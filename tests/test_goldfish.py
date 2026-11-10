@@ -65,8 +65,8 @@ class ScriptedPilot:
                 elif island and view["turn"]["step"] == "main1" and waiting_for == "priority":
                     result = tool("play_land", card=island)
                 else:
-                    result = tool({"priority": "pass_priority", "discard": "finish_step", "held_step": "finish_step",
-                                   "resolution": "finish_resolution"}.get(waiting_for, waiting_for))
+                    result = tool("resolve", finish=True) if waiting_for == "resolution" else \
+                        tool({"priority": "pass_priority", "discard": "finish_step", "held_step": "finish_step"}.get(waiting_for, waiting_for))
                 island = None if "ok" in result and result["log"][0].startswith("Pilot plays") else island
                 if "wake" in result or "error" in result:
                     assert tool("pass_priority")["error"]["code"] == "stale_wake" if "wake" in result else True

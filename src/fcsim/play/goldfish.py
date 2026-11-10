@@ -167,7 +167,7 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
                     continue
                 turn_number, own_turn = table.game.turn.number, table.game.turn.active == PILOT or kind == "mulligan"
                 token, wake = secrets.token_hex(16), table.open_wake(PILOT, kind)
-                current.update(tools=SeatTools(table, PILOT, wake, database=database, rules=rules), token=token, wake=wake,
+                current.update(tools=SeatTools(table, PILOT, wake, database=database, rules=rules, opening=kind == "mulligan"), token=token, wake=wake,
                                turn=turn_number, ended_at=None, mode="turn" if own_turn else "decision")
                 snapshot = auditor.snapshot(table)
                 label = 0 if kind == "mulligan" else (turn_number + 1) // 2

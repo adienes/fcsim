@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
+
 from fcsim.audit import build
 from fcsim.table import Table
 from fcsim.tools import SeatTools
-from fcsim.tools.player import PLAYER_TOOLS
+from fcsim.tools.player import OPENING_TOOLS, PLAN, PLAYER_TOOLS
 
 BOARD = {"id": "tools", "about": "", "battlefield": {"Ann": [{"card": "Forest", "count": 4}, "Grizzly Bears"]},
          "hand": {"Ann": ["Runeclaw Bear", "Rampant Growth"]}, "script": [], "expect": {}}
@@ -67,7 +69,7 @@ def test_a_later_call_of_a_chain_that_is_refused_leaves_the_first_done_and_says_
     table.act(1, "pass_priority")
     result = tools.call("r2", "resolve", {"mutations": [{"op": "life", "seat": 0, "delta": 1}], "pass": True})   # a pass with no finish is no pass
     assert result["ok"] and table.game.control.kind == "resolution" and table.game.seats[0].life == 41
-    result = tools.call("r3", "finish_resolution", {"pass": True})
+    result = tools.call("r3", "resolve", {"finish": True, "pass": True})                                      # nothing left to do but finish
     assert result["ok"] and made(table, len(table.events) - 2) == [(0, "finish_resolution"), (0, "pass_priority")]
     assert tools.call("r4", "cast", {"card": "c999"}).get("error")                                           # the first refusal is returned as it is
 
@@ -91,4 +93,9 @@ def test_the_tool_descriptions_say_what_is_passed_by_default():
         assert "priority is passed for you" in tools[name]["description"] and "false" in tools[name]["inputSchema"]["properties"]["pass"]["description"]
     for name in ("declare_attackers", "combat_damage"):
         assert {"pass", "until"} <= set(tools[name]["inputSchema"]["properties"])
-    assert "pass" in tools["finish_resolution"]["inputSchema"]["properties"] and "pass" in tools["resolve"]["inputSchema"]["properties"]
+    assert {"finish", "pass", "card_to", "enters"} <= set(tools["resolve"]["inputSchema"]["properties"])
+    # What the games showed nobody calling is not offered: the notes come with every briefing, a resolution is finished by
+    # `resolve`, and a response policy is given with a pass. The table still takes each as an explicit call of its own.
+    assert not {"get_notes", "finish_resolution", "set_response_policy", "mulligan", "keep"} & set(tools)
+    assert {t["name"] for t in OPENING_TOOLS} == {"get_view", "lookup_card", "mulligan", "keep"}
+    assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5000                                 # about 5,700 before, without `plan`
