@@ -40,7 +40,8 @@ lessons, and fewer if the games support fewer: a lesson taught to every later pi
 
 Start from HOW THIS SEAT WAS PILOTED, MEASURED. It is where a pilot's mistakes show without anyone's \
 opinion: the hand it kept (the first mulligan in Commander is free: a seven with two lands and \
-nothing cheap is rarely a keep), the land drops it missed afterwards, the turns it ended with mana \
+nothing cheap is rarely a keep), the turns it played no land though it held one (a turn with no land in \
+hand to play is the draw's doing and no mistake of the pilot's), the turns it ended with mana \
 untapped beside a card it could have cast, the turns it had attackers and sent none, or kept them \
 home from a player with no untapped blocker, and the turns it sent everything and what the table \
 took from it before it untapped again. Each of those is a lesson only if the pilot had no good \
@@ -77,7 +78,7 @@ LESSONS_SCHEMA = {"type": "object", "additionalProperties": False, "required": [
         "type": "object", "additionalProperties": False, "required": ["game", "keep", "mana", "attacks"],
         "properties": {"game": {"type": "string", "description": "The game's directory name."},
                        "keep": {"type": "string", "description": "The hand that was kept, in numbers, and whether it should have gone back, with the reason."},
-                       "mana": {"type": "string", "description": "Land drops missed and turns ended with a castable card and the mana for it: a mistake, or not, and why."},
+                       "mana": {"type": "string", "description": "Land drops missed with a land in hand, and turns ended with a castable card and the mana for it: a mistake, or not, and why."},
                        "attacks": {"type": "string", "description": "Turns its attackers stayed home: a mistake, or not, and why."}}}},
     "lessons": {"type": "array", "items": {
         "type": "object", "additionalProperties": False, "required": ["claim", "kind", "cards", "evidence", "general"],

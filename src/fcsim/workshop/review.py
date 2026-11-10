@@ -21,6 +21,7 @@ from ..play.goldfish import _deck_reference
 from ..play.narrative import _accounts_in
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
+from ..play.status import standing
 from .static import analyze
 
 SYSTEM = """\
@@ -54,8 +55,8 @@ cards that did not pull their weight for this plan, not the pet cards that make 
 Never cut a commander.
 
 Tell the pilot from the deck. HOW THIS SEAT WAS PILOTED, MEASURED gives the hand that was kept, the \
-land drops missed, the turns that ended with mana untapped beside a castable card, and the turns \
-attackers stayed home. A card stuck in hand in a game where the pilot kept two lands and never had \
+land drops missed with a land in hand (a turn with no land in hand to play is the draw, not the pilot), \
+the turns that ended with mana untapped beside a castable card, and the turns attackers stayed home. A card stuck in hand in a game where the pilot kept two lands and never had \
 a fourth says nothing against the card; a deck that dealt no damage because its pilot never \
 attacked has not shown that it lacks reach. Where a loss was the pilot's, say so under The pilot, \
 and propose no swap on its evidence.
@@ -119,7 +120,7 @@ def _game_material(game_dir: Path, seat: int) -> str:
     if accounts:
         story = "\n\n".join(f"Round {n}: {text}" for n, text in sorted(accounts.items()))
     else:  # no narrative yet: the table's own log, without the passing
-        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in directory.events()
+        story = "\n".join(f"[turn {e['turn']} {e['step']}] " + " ".join(e["public"]) for e in standing(directory.events())
                           if e["public"] and e["tool"] not in ("pass_priority", "setup"))
     rows = [json.loads(line) for line in (directory.path / f"transcript-seat-{seat}.jsonl").read_text(encoding="utf-8").splitlines() if line] \
         if (directory.path / f"transcript-seat-{seat}.jsonl").is_file() else []

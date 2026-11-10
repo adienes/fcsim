@@ -4,6 +4,7 @@ Only what a card-blind log can show is measured here: how long the game ran, who
 sat out, how much the players did to each other, whom the table leaned on, how heavy the turns
 were and how the losers went out. Whether each deck got to do its thing is for a reader to judge;
 these numbers are what that judgement should start from. The thresholds are stated with each score.
+Only events that stand are read: a line of play a rewind took back is in none of the numbers.
 """
 
 from __future__ import annotations
@@ -13,14 +14,19 @@ from statistics import median
 
 from ..table import Table
 from .gamedir import GameDirectory
+from .status import LAND_DROP_ROUNDS, lands_in_hand, replay
 
 _STARTING_LIFE = 40  # Commander
 _PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
 
 
 def measure(game_dir: str | Path) -> dict:
+    """Per seat and per table turn, what the journal shows was done, and the scores made from that. A turn's row
+    is begun from the table as its first event happened; `lands_held` is added as the next turn begins (the lands
+    in its player's hand when it ended), and stays None for the game's last turn, which never ran its course."""
     directory = GameDirectory.open(game_dir)
     config = directory.read("config.json")
+    lookup = directory.card_lookup()
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     count = len(names)
     turns: dict[int, dict] = {}       # table turn -> what its active player did with it
@@ -41,10 +47,12 @@ def measure(game_dir: str | Path) -> dict:
             return
         active, number = game.turn.active, game.turn.number
         this_round = game.seats[active].turns_taken
+        if number != last["turn"] and (ended := turns.get(last["turn"])) and game.seats[ended["seat"]].status == "alive":
+            ended["lands_held"] = lands_in_hand(game, ended["seat"], lookup)  # the turn before is over: what its player still held
         last.update(turn=number, round=this_round)
         life_at_start.setdefault(number, [s.life for s in game.seats])
         turn = turns.setdefault(number, {"seat": active, "round": this_round, "land": False, "spells": 0, "abilities": 0,
-                                         "attackers": 0, "actions": 0, "lands_played": [], "cast": [],
+                                         "attackers": 0, "actions": 0, "lands_played": [], "cast": [], "lands_held": None,
                                          "lands_at_start": sum(1 for i in game.battlefield if game.objects[i].controller == active
                                                                and "Land" in game.objects[i].type_line.split("—")[0])})
         seat, tool, args = event["seat"], event["tool"], event["args"]
@@ -93,7 +101,7 @@ def measure(game_dir: str | Path) -> dict:
                 if "seat" in hit.get("target", {}) and source is not None and source.controller != hit["target"]["seat"]:
                     seats[source.controller]["damage_to_players"] += int(hit.get("amount") or 0)
 
-    table = Table.replay(config["table"], directory.events(), card_lookup=directory.card_lookup(), before=before)
+    table = replay(directory, before)
     game = table.game
     before(table, {"seat": None, "tool": "end", "args": {}})  # whoever left during the last event
     over = game.control.kind == "over"
@@ -103,7 +111,9 @@ def measure(game_dir: str | Path) -> dict:
     for index, row in enumerate(seats):
         own = [t for t in turns.values() if t["seat"] == index]
         settled = [t for t in own if t["round"] >= 3]  # a land and a pass is a normal first or second turn
-        row.update(turns=len(own), missed_land_drops_in_first_five=sum(1 for t in own if t["round"] <= 5 and not t["land"]),
+        early = [t for t in own if t["round"] <= LAND_DROP_ROUNDS and not t["land"] and t["lands_held"] is not None]
+        # A land drop is missed when a land was in hand. With none to play it is the draw, and is counted apart.
+        row.update(turns=len(own), land_drops_missed=sum(1 for t in early if t["lands_held"]), turns_with_no_land_to_play=sum(1 for t in early if not t["lands_held"]),
                    idle_turns=sum(1 for t in settled if not (t["spells"] or t["abilities"] or t["attackers"])), turns_from_third=len(settled),
                    status=game.seats[index].status, left_in_round=out.get(index, {}).get("round"),
                    rounds_sat_out=rounds - out[index]["round"] if index in out else 0)
@@ -172,10 +182,16 @@ def _scores(names: list[str], seats: list[dict], turns: dict, pressure: dict, ou
     return scores
 
 
+def _no_land(turn: dict) -> str:
+    if turn["land"] or turn["lands_held"] is None:
+        return "no land"
+    return f"no land though it held {', '.join(turn['lands_held'])}" if turn["lands_held"] else "no land, having none in hand"
+
+
 def render_turns(result: dict, seat: int) -> str:
     """One seat's own turns as the log has them: the facts a reviewer most easily gets wrong."""
     lines = [f"{result['seats'][seat]['name']}'s own turns (lands it controlled as the turn began; the land it played; the spells it cast)"]
-    lines += [f"  round {t['round']} (table turn {t['turn']}): {t['lands_at_start']} lands; played {', '.join(t['lands_played']) or 'no land'}; "
+    lines += [f"  round {t['round']} (table turn {t['turn']}): {t['lands_at_start']} lands; played {', '.join(t['lands_played']) or _no_land(t)}; "
               f"cast {', '.join(t['cast']) or 'nothing'}; attacked with {t['attackers']}" for t in result["turns"] if t["seat"] == seat]
     return "\n".join(lines)
 
@@ -185,9 +201,10 @@ def render_markdown(result: dict) -> str:
     lines = ["## Against the rubric", "", "Measured from the log; the thresholds are in `rubric.json`. Whether each deck got to do its "
              "thing is for a reader to judge.", "", "| Measure | Verdict | What the log shows |", "| --- | --- | --- |"]
     lines += [f"| {s['measure']} | {s['verdict']} | {s['finding']} |" for s in result["scores"]]
-    lines += ["", "| Seat | Turns | Idle turns | Missed land drops (first 5) | Spells | Attackers | Blockers | Damage to players | "
-              "Aimed at others | Aimed at or attacked by others | Left in round |", "| --- " * 11 + "|"]
-    lines += [f"| {s['name']} | {s['turns']} | {s['idle_turns']} | {s['missed_land_drops_in_first_five']} | {s['spells']} | {s['attackers']} | "
+    lines += ["", f"In a seat's first {LAND_DROP_ROUNDS} turns: land drops missed with a land in hand, and turns it had no land to play.", "",
+              "| Seat | Turns | Idle turns | Land drops missed | No land to play | Spells | Attackers | Blockers | Damage to players | "
+              "Aimed at others | Aimed at or attacked by others | Left in round |", "| --- " * 12 + "|"]
+    lines += [f"| {s['name']} | {s['turns']} | {s['idle_turns']} | {s['land_drops_missed']} | {s['turns_with_no_land_to_play']} | {s['spells']} | {s['attackers']} | "
               f"{s['blockers']} | {s['damage_to_players']} | {s['aimed_at_others']} | {s['aimed_at_by_others'] + s['attacked_by_others']} | "
               f"{s['left_in_round'] or '-'} |" for s in result["seats"]]
     return "\n".join(lines) + "\n"
@@ -196,8 +213,9 @@ def render_markdown(result: dict) -> str:
 def render(result: dict) -> str:
     lines = [f"RUBRIC  {result['rounds']} rounds" + (f", won by {result['winner']}" if result["winner"] else "" if result["over"] else ", unfinished")]
     lines += [f"  {s['verdict']:<14}{s['measure']:<17}{s['finding']}" for s in result["scores"]]
-    lines += ["", "  seat               turns  idle  no land (first 5)  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
-    lines += [f"  {s['name']:<18}{s['turns']:>6}{s['idle_turns']:>6}{s['missed_land_drops_in_first_five']:>19}{s['spells']:>8}{s['attackers']:>11}"
+    lines += ["", f"  (land drops: in a seat's first {LAND_DROP_ROUNDS} turns, those missed with a land in hand / turns with no land to play)",
+              "  seat               turns  idle  land drops missed  spells  attackers  blockers  damage to players  aimed at others / by others  left in round"]
+    lines += [f"  {s['name']:<18}{s['turns']:>6}{s['idle_turns']:>6}{str(s['land_drops_missed']) + ' / ' + str(s['turns_with_no_land_to_play']):>19}{s['spells']:>8}{s['attackers']:>11}"
               f"{s['blockers']:>10}{s['damage_to_players']:>19}{s['aimed_at_others']:>17} / {s['aimed_at_by_others'] + s['attacked_by_others']:<9}"
               f"{s['left_in_round'] or '-':>14}" for s in result["seats"]]
     return "\n".join(lines)

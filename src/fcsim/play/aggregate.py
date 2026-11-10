@@ -9,7 +9,7 @@ from pathlib import Path
 from .cardlog import card_record
 from .pilotlog import pilot_record
 from .rubric import measure
-from .status import status
+from .status import LAND_DROP_ROUNDS, status
 
 
 def aggregate(game_dirs: list[str | Path]) -> dict:
@@ -33,10 +33,12 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
             if seat["left_in_round"]:
                 deck["left_in_rounds"].append(seat["left_in_round"])
             flown, kept = piloted["seats"][index]["totals"], piloted["seats"][index]["kept"] or {}
-            hands = pilots.setdefault(seat["name"], {"games": 0, "thin_keeps": 0, "land_drops_missed": 0, "castable_left": 0, "no_attack": 0, "held_back": 0})
+            hands = pilots.setdefault(seat["name"], {"games": 0, "thin_keeps": 0, "land_drops_missed": 0, "no_land_to_play": 0, "castable_left": 0,
+                                                     "no_attack": 0, "held_back": 0})
             hands["games"] += 1
             hands["thin_keeps"] += len(kept.get("cards", [])) >= 7 and kept.get("lands", 9) + len(kept.get("mana_rocks", [])) <= 2
-            for key, measured in (("land_drops_missed", "land_drops_missed_in_first_six"), ("castable_left", "turns_ended_with_a_castable_card_and_the_mana_for_it"),
+            for key, measured in (("land_drops_missed", "land_drops_missed_with_a_land_in_hand"), ("no_land_to_play", "turns_with_no_land_to_play"),
+                                  ("castable_left", "turns_ended_with_a_castable_card_and_the_mana_for_it"),
                                   ("no_attack", "turns_with_attackers_and_no_attack"), ("held_back", "turns_with_attackers_held_back_from_a_player_without_blockers")):
                 hands[key] += flown[measured]
             for row in seen["seats"][index]["cards"]:
@@ -75,10 +77,11 @@ def render(report: dict, *, deck: str | None = None) -> str:
     lines += ["", "DECKS   games  wins  turns  idle  spells  damage to players  aimed at others  at instant speed  left in round"]
     lines += [f"  {name:<18}{d['games']:>3}{d['wins']:>6}{d['turns']:>7}{d['idle_turns']:>6}{d['spells']:>8}{d['damage_to_players']:>19}"
               f"{d['aimed_at_others']:>17}{d['responses']:>18}  {', '.join(map(str, d['left_in_rounds'])) or '-'}" for name, d in report["decks"].items()]
-    lines += ["", "PILOTS  what was played, not what was in the list: sevens kept on two mana sources or fewer; land drops missed in the first six turns;",
-              "        turns ended with a castable card, the mana for it and no instant to hold it for; turns with attackers and no attack; turns attackers stayed home from an open player",
-              "  deck               games  thin keeps  land drops missed  castable left  no attack  held back"]
-    lines += [f"  {name:<18}{p['games']:>6}{p['thin_keeps']:>12}{p['land_drops_missed']:>19}{p['castable_left']:>15}{p['no_attack']:>11}{p['held_back']:>11}"
+    lines += ["", f"PILOTS  what was played, not what was in the list: sevens kept on two mana sources or fewer; land drops missed in the first {LAND_DROP_ROUNDS} turns with a land in hand;",
+              "        turns ended with a castable card, the mana for it and no instant to hold it for; turns with attackers and no attack; turns attackers stayed home from an open player.",
+              f"        The draws, which are no pilot's doing: turns in the first {LAND_DROP_ROUNDS} with no land in hand to play.",
+              "  deck               games  thin keeps  land drops missed  castable left  no attack  held back  no land to play"]
+    lines += [f"  {name:<18}{p['games']:>6}{p['thin_keeps']:>12}{p['land_drops_missed']:>19}{p['castable_left']:>15}{p['no_attack']:>11}{p['held_back']:>11}{p.get('no_land_to_play', 0):>17}"
               for name, p in report.get("pilots", {}).items()]
     for name, rows in report["cards"].items():
         if deck is None or deck.casefold() not in name.casefold():
