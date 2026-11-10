@@ -113,12 +113,17 @@ each commander's casts; the clock, the cost and the findings the directory recor
 cause only where the journal does (what was resolving, the attackers of a damage step, who acted
 and why), and the narrative is given the same facts. `rubric` scores the game as a
 game (length, participation, interaction, how the losers went out). `pilot` tells how each seat
-was played: the hand it kept, land drops missed with a land in hand, turns ended with a castable
-card and the mana, attackers left at home, attacks that left nothing to block with. `report` adds
-several games up, each count with what it is out of and the games it came from; with `--against`
-it sets two sets of games side by side and says how many seat-games stand behind each, and makes
-no claim of significance. A round means one thing in all of them: the active player's own turn
-number, as the table says it.
+was played: the hand it kept, land drops missed with a land in hand, what each card it held as a
+main phase began could be paid with that turn, turns ended with a castable card and the mana,
+attacks that left nothing to block with, and open attacks left at home. An open attack is what
+the record can call worth making without judging a combat: a creature with power that could
+attack, and a player none of whose untapped creatures could block it. `report` adds several games
+up, each count with what it is out of and the games it came from; it says for every deck which
+cards it held with the mana for them in number and not in colours, and with `--deck` gives each
+card's own turns in hand as cast, payable and passed over, short of mana, or short of a colour.
+With `--against` it sets two sets of games side by side and says how many seat-games stand behind
+each, and makes no claim of significance. A round means one thing in all of them: the active
+player's own turn number, as the table says it.
 
 **Deck projects and the workshop** (`fcsim.workshop`). A project (`decks/<name>/`) is a deck's
 identity across revisions of its list. A lesson is recorded with its evidence, is tentative until
