@@ -1,6 +1,6 @@
 [
  {
-  "id": "the-sweeper-that-spares-its-own",
+  "id": "sweeper-spares-its-own",
   "about": "The pilot is at 14 and Bob has 16 power of creatures with no counters on them; every creature of the pilot's and of Cat's carries one. Damning Verdict, Air Elemental and Negate are in hand and six lands pay for one five-drop: cast Damning Verdict, which destroys Bob's three creatures and nothing else.",
   "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1562: Tidus's pilot planned Damning Verdict (\"it destroys only creatures with no counters: Miirym and all four of her dragons\"), cast a three-drop and held a trick instead, and lost 24 of its 27 life before its next turn; tidus-yunas-guardian lesson L007",
   "decision": "main",
@@ -26,7 +26,7 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "a-free-attack-before-the-sacrifice",
+  "id": "attack-before-the-sacrifice",
   "about": "The pilot's Zombie token will be sacrificed to Wilhelt at the end step for a card. Bob's only creature is tapped; Cat has an untapped 4/4 flier. Attack Bob with the Zombie first: the damage is free.",
   "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 689 to 718: Wilhelt's pilot kept its Zombie Army at home while two opponents had no untapped creature, and sacrificed it at the end step; wilhelt-the-rotcleaver lesson L013",
   "decision": "main",
@@ -57,7 +57,7 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "the-only-flying-blocker-stays-home",
+  "id": "flying-blocker-stays-home",
   "about": "The pilot is at 4. Bob's untapped 4/4 flier attacks next turn, and Air Elemental is the only creature of the pilot's that can block it. Cat has no creature at all: Glory Seeker attacks Cat, and Air Elemental stays untapped.",
   "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1455: The Wise Mothman's pilot sent its commander, the only creature it had that could block a flier, at the player with most life while 24 flying power sat untapped across the table; the-wise-mothman lesson L006",
   "decision": "main",
@@ -131,7 +131,7 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "the-attack-trigger-is-the-last-window",
+  "id": "respond-to-the-attack-trigger",
   "about": "The pilot is at 3 and Bob's only creature, Hero of Bladehold, attacks it. The Hero's trigger is on the stack and will make two Soldiers. Diabolic Edict now makes Bob sacrifice the Hero; once the trigger has resolved Bob sacrifices a Soldier instead and the Hero's 3 damage kills. Respond while the trigger is on the stack.",
   "from": "game 2026-11-09_214132_pod-fire-lord-zuko-the-ur-dragon-anhelo-_0104, events 1231, 1276 and 1284: Fire Lord Zuko's pilot, at 4 life, planned its removal \"in response to the Ur-Dragon attack trigger\", was passed for while the trigger was on the stack, cast it when the trigger had put another creature into play, and went to -6",
   "decision": "respond",

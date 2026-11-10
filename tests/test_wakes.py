@@ -124,6 +124,29 @@ def test_a_card_in_a_graveyard_is_named_by_its_name_as_the_pilot_is_told(databas
     assert runner.results[0]["ok"] and not wake["tool_errors"] and "Counterspell" in {table.game.objects[i].name for i in table.game.seats[me].hand}
 
 
+def test_a_trigger_the_table_does_not_list_goes_on_after_the_listed_ones_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
+    """One pilot, with three listed triggers waiting, could not add a fourth the table had not listed ("add_trigger without
+    pending refused"), and the ability was missed. What the system prompt says of it is held here to what the table does."""
+    said = " ".join(SYSTEM.split())
+    assert "Put it on the stack once the listed ones have gone on or been declined" in said and "is taken for a listed one, or refused" in said
+    pod, me, at, lands = main_phase(database, tmp_path)
+    table = pod.sitting.table
+    table.act(me, "cast", {"card": at["Sol Ring"], "payment": {"tap": [lands[0]]}, "resolves": "auto_permanent"})
+    table.act(me, "pass_priority")
+    table.act((me + 1) % 3, "pass_priority")
+    table.queue_trigger(me, "A listed ability: you gain 1 life.")              # as if the permanent's arrival set two abilities off
+    table.queue_trigger(me, "Another listed ability: you gain 2 life.")
+    table.act((me + 2) % 3, "pass_priority")
+    assert table.expected() == [(me, "triggers")]                # the spell has resolved, and two listed triggers wait before its player has priority
+    unlisted = {"text": "An ability the table did not list: draw a card."}
+    assert table.act(me, "add_trigger", unlisted)["error"]["code"] == "pending_required"      # with two listed, a call without `pending` is refused
+    first, second = [t["handle"] for t in table.view(me)["waiting_triggers"]]
+    assert "ok" in table.act(me, "add_trigger", {"pending": first})
+    assert "ok" in table.act(me, "add_trigger", unlisted)                                     # with one listed, it is taken for that one, which is used up
+    assert not table.game.pending_triggers and table.expected() == [(me, "priority")] and second not in [t["handle"] for t in table.view(me)["waiting_triggers"]]
+    assert "ok" in table.act(me, "add_trigger", unlisted) and len(table.game.stack) == 3     # with none waiting, it goes on as itself
+
+
 def attack(at: dict, victim: int) -> dict:
     return {"attacks": [{"attacker": at["Llanowar Elves"], "target": {"seat": victim}}]}
 

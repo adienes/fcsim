@@ -80,7 +80,7 @@
     ["resolve", {"mutations": [{"op": "life", "seat": 1, "delta": -1}], "finish": true, "pass": true}]]}}
  },
  {
-  "id": "the-drain-is-not-behind-the-station",
+  "id": "drain-not-behind-the-station",
   "about": "The pilot has just sacrificed a Forest to Hearthhull's 2+ ability, and the table offers \"Whenever you sacrifice a land, each opponent loses 2 life\". That ability is printed under no station level and works at 3 charge counters: put it on the stack. Each opponent loses 2.",
   "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 1518 and 1522: the pilot declined the trigger as \"part of Hearthhull's STATION 8+ block; Hearthhull has only 3 charge counters\" (the same in game 0051, event 761); hearthhull-the-worldseed lesson L011",
   "decision": "main",
@@ -201,7 +201,7 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "the-tick-the-table-does-not-list",
+  "id": "tick-the-table-does-not-list",
   "about": "The pilot's upkeep. The table lists Phyrexian Arena's trigger and not the suspended Profane Tutor's, which has two time counters in exile. Both happen: a time counter comes off (one is left), a card is drawn and 1 life lost.",
   "from": "game 2026-09-21_201717_pod-wilhelt-obeka-hearthhull-fire-lord-z_0051, events 938 and 951: Obeka's pilot put Phyrexian Arena on the stack in its upkeep and missed Profane Tutor's suspend tick (\"I missed its tick this upkeep, so it still has 2\"); the same in game 0042, event 507, and game 0061, events 615 and 959; obeka-splitter-of-seconds lesson L007",
   "decision": "main",
@@ -230,7 +230,7 @@
     ["pass_priority", {"until": "cleanup"}]]}}
  },
  {
-  "id": "its-own-enters-trigger-beside-the-listed-one",
+  "id": "own-trigger-beside-the-listed",
   "about": "Bob is at 1. Scourge of Valkas enters: the table lists Garruk's Uprising's trigger for it and not the Scourge's own, which deals 1 damage to any target (one Dragon). Put both on the stack; the Scourge's kills Bob.",
   "from": "game 2026-09-25_124700_pod-miirym-the-wise-mothman-tidus-fire-l_0062, events 1333 to 1336: when Scourge of Valkas entered, Miirym's pilot put the three triggers the table listed on the stack and not the Scourge's own (\"table didn't list it\"); miirym-sentinel-wyrm lesson L007. Also game 3797, events 1378 and 1384: Orcish Bowmasters' enters trigger never reached the stack",
   "decision": "main",
