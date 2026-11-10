@@ -121,7 +121,7 @@ def test_a_player_killed_by_a_pilot_that_then_ends_its_turn_in_the_same_session_
 
 def test_a_waiting_trigger_is_said_to_come_from_what_set_it_off_and_not_from_the_pass_after_it(database, wires):
     """A land sacrificed as a cost, then a pass: the briefing said the trigger came from "Ann passes priority"."""
-    said = show(BY_ID["drain-not-behind-the-station"], database, server=wires).split("What set them off: ")[1].splitlines()[0]
+    said = show(BY_ID["drain-waits-for-the-station"], database, server=wires).split("What set them off: ")[1].splitlines()[0]
     assert said.startswith("event ") and "(Ann, act, main1 step): Ann acts: The cost of Hearthhull's 2+ ability: sacrifice a land." in said
 
 

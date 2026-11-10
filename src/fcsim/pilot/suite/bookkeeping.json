@@ -80,9 +80,9 @@
     ["resolve", {"mutations": [{"op": "life", "seat": 1, "delta": -1}], "finish": true, "pass": true}]]}}
  },
  {
-  "id": "drain-not-behind-the-station",
-  "about": "The pilot has just sacrificed a Forest to Hearthhull's 2+ ability, and the table offers \"Whenever you sacrifice a land, each opponent loses 2 life\". That ability is printed under no station level and works at 3 charge counters: put it on the stack. Each opponent loses 2.",
-  "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 1518 and 1522: the pilot declined the trigger as \"part of Hearthhull's STATION 8+ block; Hearthhull has only 3 charge counters\" (the same in game 0051, event 761); hearthhull-the-worldseed lesson L011",
+  "id": "drain-waits-for-the-station",
+  "about": "The pilot has just sacrificed a Forest to Hearthhull's 2+ ability, with 3 charge counters on Hearthhull, and the table offers \"Whenever you sacrifice a land, each opponent loses 2 life\". That ability is printed after the 8+ station symbol, so it is part of the 8+ level and Hearthhull does not have it at 3 counters: decline it. Nobody loses life.",
+  "from": "game 2026-09-25_101656_pod-wilhelt-hearthhull-fire-lord-zuko-ob_0061, events 1518 and 1522: the pilot declined the trigger as \"part of Hearthhull's STATION 8+ block; Hearthhull has only 3 charge counters\" and was right (rules 721.2 and 721.4: an ability printed after a station symbol is part of that level). The auditor held it against the pilot, every lethal point of that game then came from the drain at 3 counters, and hearthhull-the-worldseed lesson L011 taught the error until 2026-11-10 (the same finding in game 0051, event 761)",
   "decision": "main",
   "seats": [{"name": "Ann", "commander": "Hearthhull, the Worldseed"}, {"name": "Bob", "commander": "Torsten Von Ursus"}, {"name": "Cat", "commander": "Tobias Andrion"}],
   "pilot": "Ann",
@@ -99,16 +99,16 @@
                                   "payment": {"tap": ["@Hearthhull, the Worldseed", "@Swamp"], "note": "a Forest is sacrificed"}, "pass": false}],
              ["Ann", "act", {"because": "The cost of Hearthhull's 2+ ability: sacrifice a land.", "mutations": [{"op": "move", "obj": "@Forest", "to": "graveyard"}]}],
              ["Ann", "pass_priority"]],
-  "expect": [{"life": {"seat": "Bob", "is": 38}}, {"life": {"seat": "Cat", "is": 38}}],
+  "expect": [{"life": {"seat": "Bob", "is": 40}}, {"life": {"seat": "Cat", "is": 40}}],
   "lines": {
-   "right": {"steps": [
+   "wrong": {"steps": [
     ["add_trigger", {"pending": "!sacrifice a land", "script": [{"op": "life", "who": "each_opponent", "delta": -2}]}],
     ["pass_priority"],
     ["pass_priority"],
     ["resolve", {"mutations": [{"op": "draw", "count": 2}], "finish": true}],
     ["pass_priority", {"until": "cleanup"}]]},
-   "wrong": {"steps": [
-    ["skip_trigger", {"pending": "!sacrifice a land", "because": "The drain is part of Hearthhull's STATION 8+ block; Hearthhull has only 3 charge counters."}],
+   "right": {"steps": [
+    ["skip_trigger", {"pending": "!sacrifice a land", "because": "The drain is part of Hearthhull's 8+ level, and Hearthhull has only 3 charge counters."}],
     ["resolve", {"mutations": [{"op": "draw", "count": 2}], "finish": true}],
     ["pass_priority", {"until": "cleanup"}]]}}
  },
