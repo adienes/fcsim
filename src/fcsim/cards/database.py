@@ -100,6 +100,13 @@ class CardDatabase:
             self._cache[norm] = Card.from_dict(json.loads(row[0])) if row else None
         return self._cache[norm]
 
+    def names(self) -> frozenset[str]:
+        """Every card name and face name in the database, as printed: what a text can be searched for."""
+        if getattr(self, "_names", None) is None:
+            faces = (face["name"] for (raw,) in self._db.execute("SELECT data FROM cards WHERE data LIKE '% // %'") for face in json.loads(raw)["faces"])
+            self._names = frozenset([name for (name,) in self._db.execute("SELECT name FROM cards")] + list(faces))
+        return self._names
+
     def get(self, name: str) -> Card:
         card = self.find(name)
         if card is None:
