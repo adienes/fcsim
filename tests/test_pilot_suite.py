@@ -10,6 +10,7 @@ had them. After adding a card to a scenario, write it again from the real card d
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -69,8 +70,15 @@ def wires():
 def test_the_suite_covers_every_kind_of_decision_and_names_each_scenario_once():
     assert len(SCENARIOS) >= 24 and len(BY_ID) == len(SCENARIOS)
     assert {s["decision"] for s in SCENARIOS} == {"opening", "main", "respond", "blocks"}
-    assert {s["tier"] for s in SCENARIOS} == {"opening", "sequencing", "combat", "interaction", "multiplayer"}
+    assert {s["tier"] for s in SCENARIOS} == {"opening", "sequencing", "combat", "interaction", "multiplayer", "bookkeeping", "turns"}
     assert sum(1 for s in SCENARIOS if s.get("from")) >= 8                       # drawn from mistakes real games recorded
+    # The two tiers a pilot can fail: each scenario says the game and the events it was taken from, or that it was built.
+    hard = [s for s in SCENARIOS if s["tier"] in ("bookkeeping", "turns")]
+    assert len(hard) >= 14 and all(re.search(r"game \S+, events? \d+", s["from"]) or s["from"].startswith("built from") for s in hard)
+    assert sum(1 for s in hard if not s["from"].startswith("built")) >= 12
+    # Bookkeeping is scored from the table as the turn left it: life totals, counters, zones, hands.
+    scored = {key for s in hard if s["tier"] == "bookkeeping" for check in s["expect"] for key in check}
+    assert {"life", "counters", "count", "hand", "zone"} <= scored
     assert any(len(s["seats"]) == 4 for s in SCENARIOS)
     kept = [s["expect"][0]["kept"] for s in SCENARIOS if s["decision"] == "opening"]
     assert True in kept and False in kept                                         # a pilot that always mulligans fails some
@@ -111,6 +119,12 @@ def test_a_player_killed_by_a_pilot_that_then_ends_its_turn_in_the_same_session_
     assert played["passed"] and played["refused"] == [] and played["unplayed"] == []
 
 
+def test_a_waiting_trigger_is_said_to_come_from_what_set_it_off_and_not_from_the_pass_after_it(database, wires):
+    """A land sacrificed as a cost, then a pass: the briefing said the trigger came from "Ann passes priority"."""
+    said = show(BY_ID["the-drain-is-not-behind-the-station"], database, server=wires).split("What set them off: ")[1].splitlines()[0]
+    assert said.startswith("event ") and "(Ann, act, main1 step): Ann acts: The cost of Hearthhull's 2+ ability: sacrifice a land." in said
+
+
 def test_some_main_phase_scenarios_are_also_played_as_one_plan():
     planned = [s for s in SCENARIOS if s.get("as_plan")]
     assert len(planned) >= 5 and all(s["decision"] == "main" and len(s["lines"]["right"]["steps"]) > 1 for s in planned)
@@ -133,8 +147,9 @@ def test_show_prints_what_the_driver_would_put_to_the_pilot(scenario, database, 
         assert "a session with tools: plan, get_view" in text    # up to the session in which it can act
     if scenario["decision"] == "respond":
         assert "one question, no tools; the answer is" in text
-    if scenario.get("script"):  # what the others just did is news to it; how the position was set up is not
-        assert "Since your last wake:" in shown and "keeps 7 cards" not in shown
+    if scenario.get("script"):  # what the others just did is news to it (passes alone are not); how the position was set up is not
+        quiet = all(tool in ("pass_priority", "next_turn") for _, tool, *_ in scenario["script"])
+        assert ("Nothing has happened since your last wake." if quiet else "Since your last wake:") in shown and "keeps 7 cards" not in shown
 
 
 def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
@@ -143,7 +158,9 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
     assert "does not take" in check_problems([{"kept": True, "target": "x"}], ["Ann"])[0]
     assert check_problems([], ["Ann"]) and check_problems([{"any": [[{"nonsense": 1}]]}], ["Ann"])
     outcome = {"pilot": 0, "names": ["Ann", "Bob"], "status": {"Ann": "alive", "Bob": "eliminated"}, "life": {"Ann": 12, "Bob": -1},
-               "where": {"Craw Wurm": ["graveyard"]}, "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
+               "hand": {"Ann": 7, "Bob": 2}, "counters": [{"card": "Grizzly Bears", "controller": "Ann", "+1/+1": 2}, {"card": "Glory Seeker", "controller": "Ann", "+1/+1": 1},
+                                                          {"card": "Profane Tutor", "controller": None, "time": 1}],
+               "where": {"Craw Wurm": ["graveyard"], "Zombie": ["battlefield", "battlefield"]}, "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
                    {"seat": 0, "tool": "play_land", "turn": 3, "step": "main1", "card": "Forest"},
                    {"seat": 0, "tool": "cast", "turn": 3, "step": "main1", "card": "Swords to Plowshares", "responding": False,
                     "targets": [{"name": "Craw Wurm", "controller": "Bob"}]},
@@ -156,13 +173,20 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"blocked": {"attacker": "Hill Giant", "with": "Typhoid Rats"}}, {"blocks_max": 1}, {"responded": False}, {"opponent_eliminated": "Bob"},
              {"survived": True}, {"zone": {"card": "Craw Wurm", "is": "graveyard"}}, {"mana_unspent_max": 1}, {"tool_calls_max": 5}, {"errors_max": 1},
              {"any": [[{"kept": True}], [{"blocks_max": 1}, {"survived": True}]]},
+             {"life": {"seat": "Ann", "is": 12}}, {"life": {"seat": 1, "is": -1}}, {"hand": {"seat": "Ann", "max": 7}}, {"hand": {"seat": "Bob", "is": 2}},
+             {"counters": {"card": "Grizzly Bears", "kind": "+1/+1", "is": 2}}, {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 3}},
+             {"counters": {"card": "Profane Tutor", "kind": "time", "is": 1}}, {"counters": {"card": "Craw Wurm", "kind": "+1/+1", "is": 0}},
+             {"count": {"card": "Zombie", "zone": "battlefield", "is": 2}}, {"count": {"card": "Orc Army", "zone": "battlefield", "is": 0}},
              {"opponent_eliminated": 1}, {"attacked": {"seat": 1, "min_power": 6}}, {"attackers_max": 0, "seat": 0}]   # a seat by its number
     fails = [{"cast": "Counterspell"}, {"cast": "Swords to Plowshares", "target": "Hill Giant"}, {"cast": "Swords to Plowshares", "target": {"seat": "Bob"}},
              {"not_cast": "Swords to Plowshares"}, {"played_land": False}, {"played_land": "Plains"}, {"attacked": {"seat": "Bob", "min_power": 7}},
              {"attacked": {"seat": "Ann"}}, {"attacked": {"seat": "Bob", "with": ["Llanowar Elves"]}}, {"attackers_max": 1}, {"attackers_max": 0, "seat": "Bob"},
              {"blocked": {"attacker": "Craw Wurm"}}, {"blocked": {"attacker": "Hill Giant", "with": "Llanowar Elves"}}, {"blocks_max": 0}, {"kept": True},
              {"responded": True}, {"opponent_eliminated": "Ann"}, {"survived": False}, {"zone": {"card": "Craw Wurm", "is": "exile"}}, {"mana_unspent_max": 0},
-             {"tool_calls_max": 4}, {"errors_max": 0}, {"any": [[{"kept": True}], [{"blocks_max": 0}]]}]
+             {"tool_calls_max": 4}, {"errors_max": 0}, {"any": [[{"kept": True}], [{"blocks_max": 0}]]},
+             {"life": {"seat": "Ann", "is": 14}}, {"hand": {"seat": "Ann", "max": 6}}, {"hand": {"seat": "Ann", "is": 8}},
+             {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 2}}, {"counters": {"card": "Profane Tutor", "kind": "time", "is": 2}},
+             {"count": {"card": "Zombie", "zone": "battlefield", "is": 1}}]
     assert {key for check in holds + fails for key in check if key in CHECKS} == set(CHECKS)    # every check of the vocabulary, both ways
     assert failed(outcome, holds) == []
     assert len(failed(outcome, fails)) == len(fails) and "Swords to Plowshares was cast at Craw Wurm, not at Hill Giant" in failed(outcome, fails)[1]

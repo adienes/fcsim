@@ -387,7 +387,12 @@ def set_off(table: Table) -> str:
     began to wait for them. Said so that a condition the table cannot check ("except the first one they draw in each of
     their draw steps") can be checked by the player against what actually happened."""
     game = table.game
-    origin = next((e for e in reversed(table.events) if e["tool"] not in _AFTER_THE_FACT and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
+
+    def quiet(event: dict) -> bool:
+        """Sets nothing off: an answer to a waiting trigger, or a pass in this step at which the table did nothing by itself.
+        A land sacrificed as a cost and then a pass: the triggers were said to come from "Ann passes priority"."""
+        return event["tool"] in _AFTER_THE_FACT or (event["tool"] == "pass_priority" and event["step"] == game.turn.step and len(event["public"]) <= 1)
+    origin = next((e for e in reversed(table.events) if not quiet(e) and (e["seat"] is not None or e["tool"] == "queue_trigger")), None)
     if origin is None:
         return "What set them off: nothing in the record."
     if origin["tool"] == "queue_trigger":

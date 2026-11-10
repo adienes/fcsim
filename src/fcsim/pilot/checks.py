@@ -22,6 +22,12 @@ A scenario's `expect` is a list of checks that must all hold. Each check is one 
     {"opponent_eliminated": NAME}                     that player is out of the game
     {"survived": true}                                the pilot is still in it
     {"zone": {"card": NAME, "is": ZONE}}              where that card ended: battlefield, graveyard, exile, hand, command, library
+    {"count": {"card": NAME, "zone": ZONE, "is": N}}  how many cards or tokens of that name ended there
+    {"life": {"seat": NAME, "is": N}}                 that player's life total as the scenario ended
+    {"counters": {"card": NAME | "seat": NAME, "kind": KIND, "is": N}}
+                                                      the counters of that kind on the cards of that name, wherever they
+                                                      are, or on everything that player controls, in all
+    {"hand": {"seat": NAME, "is": N, "max": N}}       the cards in that player's hand (exactly N; at most N)
     {"mana_unspent_max": N}                           the mana of the pilot's sources left untapped as its turn ended
     {"tool_calls_max": N}, {"errors_max": N}          tool calls the pilot made, and calls the table refused
     {"any": [[checks], [checks]]}                     several acceptable lines: every check of at least one list holds
@@ -96,6 +102,10 @@ class Observer:
             where.setdefault(obj.name, []).append(obj.zone)
         return {"pilot": self.pilot, "names": [seat.name for seat in game.seats], "facts": self.facts,
                 "status": {seat.name: seat.status for seat in game.seats}, "life": {seat.name: seat.life for seat in game.seats},
+                "hand": {seat.name: len(seat.hand) for seat in game.seats},
+                # Every card and token that carries a counter, with who controls it if it is in play.
+                "counters": [{"card": obj.name, "controller": game.seats[obj.controller].name if obj.zone == "battlefield" else None, **obj.counters}
+                             for obj in game.objects.values() if obj.counters],
                 "where": where, "unspent": self.unspent, "tool_calls": tool_calls, "errors": errors}
 
 
@@ -207,6 +217,34 @@ def _zone(outcome: dict, spec: dict) -> str | None:
     return None if wanted["is"] in zones else f"{wanted['card']} is in {', '.join(zones) or 'no zone'}, not {wanted['is']}"
 
 
+def _count(outcome: dict, spec: dict) -> str | None:
+    wanted = spec["count"]
+    found = outcome["where"].get(wanted["card"], []).count(wanted["zone"])
+    return None if found == wanted["is"] else f"{found} {wanted['card']} in {wanted['zone']}, not {wanted['is']}"
+
+
+def _life(outcome: dict, spec: dict) -> str | None:
+    name = _seat(outcome, spec["life"]["seat"])
+    return None if outcome["life"].get(name) == spec["life"]["is"] else f"{name} is at {outcome['life'].get(name)} life, not {spec['life']['is']}"
+
+
+def _counters(outcome: dict, spec: dict) -> str | None:
+    wanted = spec["counters"]
+    whose = {"controller": _seat(outcome, wanted["seat"])} if "seat" in wanted else {"card": wanted["card"]}
+    found = sum(entry.get(wanted["kind"], 0) for entry in outcome["counters"] if all(entry[key] == value for key, value in whose.items()))
+    on = f"what {whose['controller']} controls" if "seat" in wanted else wanted["card"]
+    return None if found == wanted["is"] else f"{found} {wanted['kind']} counter(s) on {on}, not {wanted['is']}"
+
+
+def _hand(outcome: dict, spec: dict) -> str | None:
+    wanted = spec["hand"]
+    name = _seat(outcome, wanted["seat"])
+    held = outcome["hand"].get(name)
+    if "is" in wanted and held != wanted["is"]:
+        return f"{name} holds {held} card(s), not {wanted['is']}"
+    return f"{name} holds {held} card(s), over the {wanted['max']} allowed" if "max" in wanted and held > wanted["max"] else None
+
+
 def _mana_unspent_max(outcome: dict, spec: dict) -> str | None:
     if outcome["unspent"] is None:
         return "the pilot's turn never ended, so what it left is not known"
@@ -230,6 +268,7 @@ def _any(outcome: dict, spec: dict) -> str | None:
 CHECKS = {"cast": (("target",), _cast), "not_cast": ((), _not_cast), "played_land": ((), _played_land), "attacked": ((), _attacked),
           "attackers_max": (("seat",), _attackers_max), "blocked": ((), _blocked), "blocks_max": ((), _blocks_max), "kept": ((), _kept),
           "responded": ((), _responded), "opponent_eliminated": ((), _opponent_eliminated), "survived": ((), _survived), "zone": ((), _zone),
+          "count": ((), _count), "life": ((), _life), "counters": ((), _counters), "hand": ((), _hand),
           "mana_unspent_max": ((), _mana_unspent_max), "tool_calls_max": ((), _tool_calls_max), "errors_max": ((), _errors_max), "any": ((), _any)}
 
 

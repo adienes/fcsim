@@ -10,14 +10,19 @@ A scenario is a JSON object in a file of `suite/`; the file's name is its tier.
                          commander's list under `suite/decks/`, with the cards the scenario names for it put in
     pilot                the name of the seat that is measured
     active, round, step  whose turn it is (default: the pilot's), that player's own turn number, and the step
-    life, commander_casts, land_plays, commanders_in_play, ledger
+    life, commander_casts, land_plays, ledger
+    commanders_in_play   [seat names], or {seat name: {"tapped", "counters"}}: whose commander is on the battlefield
     battlefield, hand, graveyard, exile       {seat name: [card name | {"card" | "token", "count", "tapped", "new",
                          "counters", "notes", "damage", "attached_to", "owner"}]}
     library              {seat name: [card names]}: the top of that library, first card first
-    script               [[seat name, tool, args], ...]: what the others do before the pilot is asked, each a call the
-                         table accepts; "@Card Name" is that seat's handle for the card, "$Card Name" the stack item.
+    hooks                what the table has been told of the cards in play, as an auditor writes it (`Table.apply_hooks`):
+                         [{"source": card name, "kind", "on" | "step", "text", ...}]. A trigger with a hook is offered by
+                         the table; one without is the pilot's to remember, as in a game
+    script               [[seat name, tool, args], ...]: what happens before the pilot is asked, each a call the table
+                         accepts; "@Card Name" is that seat's handle for the card, "$Card Name" the stack item.
                          ["*", "pass_until", {"seat", "step"}] has everybody pass, attack with nothing and take combat
-                         damage as the table works it out, until that seat has priority in that step of its own turn
+                         damage as the table works it out, until that seat has priority in that step of its own turn;
+                         ["*", "next_turn"] has them do so until the next turn has begun, wherever the table then waits
     blocks               [{"blocker", "attacker"}]: how the other seats block if the pilot attacks them, by card name;
                          a block whose attacker did not come, or that the table refuses, is not made
     expect               the checks its outcome must pass (`checks`)
@@ -56,7 +61,7 @@ DECISIONS = ("opening", "main", "respond", "blocks")
 ZONES = ("battlefield", "hand", "graveyard", "exile")
 _BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
 _KEYS = {"id", "tier", "about", "from", "decision", "seats", "pilot", "active", "round", "step", "life", "commander_casts", "land_plays",
-         "commanders_in_play", "ledger", *ZONES, "library", "script", "blocks", "expect", "lines", "as_plan", "seed"}
+         "commanders_in_play", "ledger", "hooks", *ZONES, "library", "script", "blocks", "expect", "lines", "as_plan", "seed"}
 # What a seat does when all it does is let the game go by.
 _QUIET = {"priority": ("pass_priority", {}), "declare_attackers": ("declare_attackers", {}), "declare_blockers": ("declare_blockers", {}),
           "combat_damage": ("combat_damage", {"as_proposed": True}), "discard": ("finish_step", {})}
@@ -135,8 +140,9 @@ def _take(game, seat: int, spec: dict, zone: str, lookup) -> list[Obj]:
             (game.battlefield if zone == "battlefield" else getattr(game.seats[owner], zone)).append(obj.id)
             obj.type_line = obj.type_line or str((lookup(obj.name) or {}).get("type_line", ""))
         obj.public, obj.known_by = zone != "hand", {obj.owner} if zone == "hand" else set()
+        obj.counters = dict(spec.get("counters", {}))   # a suspended card has its counters in exile
         if zone == "battlefield":
-            obj.tapped, obj.counters, obj.damage = bool(spec.get("tapped")), dict(spec.get("counters", {})), spec.get("damage", 0)
+            obj.tapped, obj.damage = bool(spec.get("tapped")), spec.get("damage", 0)
             obj.annotations = [{"text": n, "expires": "eot"} if isinstance(n, str) else n for n in spec.get("notes", [])]
             obj.entered_turn = game.turn.number if spec.get("new") else game.turn.number - 1
         made.append(obj)
@@ -150,20 +156,35 @@ def _empty_hand(game, seat) -> None:
         game.objects[obj_id].zone, game.objects[obj_id].known_by = "library", set()
 
 
-def _pass_until(table: Table, seat: int, step: str) -> None:
-    """Everybody does the least the table will take, turn after turn, until `seat` has priority in `step` of its own turn."""
+def _quietly(table: Table, there, what: str) -> None:
+    """Everybody does the least the table will take, turn after turn, until `there()` says the table is where it should be."""
     for _ in range(400):
         if table.awaiting_audit:
             table.release()
             continue
-        holder, kind = table.expected()[0]
-        turn = table.game.turn
-        if (holder, kind, turn.active, turn.step) == (seat, "priority", seat, step) and not table.game.stack:
+        if there():
             return
+        holder, kind = table.expected()[0]
+        if kind not in _QUIET:
+            raise ValueError(f"{what}: the table waits for {table.game.seats[holder].name} ({kind}), which nobody does quietly")
         tool, args = _QUIET[kind]
         if "error" in (result := table.act(holder, tool, args)):
-            raise ValueError(f"pass_until: {table.game.seats[holder].name} could not `{tool}`: {result['error']['message']}")
-    raise ValueError(f"pass_until: {table.game.seats[seat].name} never had priority in its {step} step")
+            raise ValueError(f"{what}: {table.game.seats[holder].name} could not `{tool}`: {result['error']['message']}")
+    raise ValueError(f"{what}: the table never came to it")
+
+
+def _pass_until(table: Table, seat: int, step: str) -> None:
+    """Until `seat` has priority in `step` of its own turn."""
+    def there() -> bool:
+        turn = table.game.turn
+        return (*table.expected()[0], turn.active, turn.step) == (seat, "priority", seat, step) and not table.game.stack
+    _quietly(table, there, f"pass_until {table.game.seats[seat].name}'s {step} step")
+
+
+def _next_turn(table: Table) -> None:
+    """Until the next turn has begun: its untap is done, and the table waits for whatever its upkeep brings first."""
+    began = table.game.turn.number
+    _quietly(table, lambda: table.game.turn.number > began, "next_turn")
 
 
 def build(scenario: dict, database: CardDatabase) -> Position:
@@ -210,12 +231,14 @@ def build(scenario: dict, database: CardDatabase) -> Position:
     game.control = Control("turn_action", [active], {"action": step}) if step in ("declare_attackers", "combat_damage") else Control("priority", [active])
     for zone in ZONES:
         place(zone)
-    for name in scenario.get("commanders_in_play", []):
+    in_play = scenario.get("commanders_in_play", [])
+    for name, how in (in_play.items() if isinstance(in_play, dict) else dict.fromkeys(in_play, {}).items()):
         seat = game.seats[by_name[name]]
         for obj_id in list(seat.command):
             seat.command.remove(obj_id)
             obj = game.objects[obj_id]
             obj.zone, obj.entered_turn = "battlefield", game.turn.number - 1
+            obj.tapped, obj.counters = bool(how.get("tapped")), dict(how.get("counters", {}))
             game.battlefield.append(obj_id)
     for name, cards in scenario.get("library", {}).items():  # the top of a library, where a draw matters
         seat = game.seats[by_name[name]]
@@ -224,10 +247,14 @@ def build(scenario: dict, database: CardDatabase) -> Position:
             seat.library.remove(found)
             seat.library.insert(position, found)
     game.ledger += scenario.get("ledger", [])
+    if scenario.get("hooks"):
+        table.apply_hooks(scenario["hooks"])
     runner, stood = ScriptedRunner(table), len(table.events)
     for who, tool, *rest in scenario.get("script", []):
         if tool == "pass_until":
             _pass_until(table, by_name[rest[0]["seat"]], rest[0]["step"])
+        elif tool == "next_turn":
+            _next_turn(table)
         else:
             runner.step(by_name[who], tool, rest[0] if rest else None)
     return Position(table, names, decks, pilot, scenario, stood)
@@ -265,7 +292,8 @@ def problems(scenario: dict, database: CardDatabase) -> list[str]:
             found.append(f"an opening hand is seven cards before the game begins; this is {len(hand)}")
         return found
     found += [f"{seat.name} begins at {seat.life} life" for seat in game.seats if seat.life <= 0]
-    found += [f"{seat.name} holds {len(seat.hand)} cards" for seat in game.seats if len(seat.hand) > 7]
+    # Seven at most as a turn begins, and the player whose turn it is has drawn for it.
+    found += [f"{seat.name} holds {len(seat.hand)} cards" for seat in game.seats if len(seat.hand) > 7 + (seat.index == game.turn.active)]
     for seat in game.seats:
         lands = sum(1 for i in game.battlefield if game.objects[i].controller == seat.index and "Land" in game.objects[i].type_line.split("—")[0])
         if lands > seat.turns_taken + 2:
