@@ -109,7 +109,7 @@
  },
  {
   "id": "draw-before-you-decide",
-  "about": "Three lands, no land in hand, and a three-drop that would spend the mana. Night's Whisper first: its two cards are a land and a two-drop, and the turn then holds the land drop and the two-drop as well, with nothing left untapped.",
+  "about": "Three lands, no land in hand, and a three-drop that would spend the mana. Night's Whisper first: its two cards are a land and a two-drop, and the turn then holds the land drop and the two-drop as well, with nothing left untapped. Whichever two lands pay for Night's Whisper, the land drawn is a Swamp and the two-drop can be paid for.",
   "from": "built from the general guide (spend all your mana every turn) and F26 (turns ended with a castable card and the mana for it). The ten recorded games on recent rules hold no clean case of a draw spell cast after the turn's other choices were made, so the position is made for it",
   "decision": "main",
   "seats": [{"name": "Ann", "commander": "Sivitri Scarzam"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
@@ -117,14 +117,14 @@
   "round": 4,
   "battlefield": {"Ann": [{"card": "Swamp", "count": 2}, "Island"], "Bob": [{"card": "Forest", "count": 2}, {"card": "Plains", "count": 2}, "Grizzly Bears"]},
   "hand": {"Ann": ["Night's Whisper", "Wind Drake", "Air Elemental"]},
-  "library": {"Ann": ["Island", "Walking Corpse"]},
+  "library": {"Ann": ["Swamp", "Walking Corpse"]},
   "expect": [{"cast": "Night's Whisper"}, {"played_land": true}, {"cast": "Walking Corpse"}, {"mana_unspent_max": 0}, {"life": {"seat": "Ann", "is": 38}}],
   "lines": {
    "right": {"steps": [
     ["cast", {"card": "@Night's Whisper", "payment": {"tap": ["@Swamp", "@Island"]}}],
     ["resolve", {"mutations": [{"op": "draw", "count": 2}, {"op": "life", "seat": 0, "delta": -2}], "finish": true}],
-    ["play_land", {"card": "@Island"}],
-    ["cast", {"card": "@Walking Corpse", "payment": {"tap": ["@Swamp#2", "@Island#2"]}, "resolves": "auto_permanent"}],
+    ["play_land", {"card": "@Swamp"}],
+    ["cast", {"card": "@Walking Corpse", "payment": {"tap": ["@Swamp#2", "@Swamp#3"]}, "resolves": "auto_permanent"}],
     ["pass_priority", {"until": "cleanup"}]]},
    "wrong": {"steps": [
     ["cast", {"card": "@Wind Drake", "payment": {"tap": ["@Island", "@Swamp", "@Swamp#2"]}, "resolves": "auto_permanent"}],
