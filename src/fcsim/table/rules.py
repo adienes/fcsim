@@ -83,5 +83,7 @@ doings_recorded = _since(15, "doings_recorded", "A journal event holds what the 
 class_levels = _since(15, "class_levels", "A Class's level ability resolves by the table: the Class becomes that level (rule 716.2a), which the table then knows")
 levels_hold_triggers = _since(15, "levels_hold_triggers", "A hook whose text is an ability its permanent has only at a level is matched only at that level, and such a "
                                                           "trigger put on the stack by hand below the level is remarked on")
+owner_chooses_home = _since(15, "owner_chooses_home", "A commander another player's effect puts into its owner's hand or library goes there, and its owner is asked "
+                                                      "whether it goes to the command zone instead (rule 903.9b is a may)")
 loyalty_at_entry = _since(15, "loyalty_at_entry", "A planeswalker enters with as many loyalty counters as its printed loyalty (rule 306.5b), unless whoever puts it "
                                                   "there says how many")

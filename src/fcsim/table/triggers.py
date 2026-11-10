@@ -229,6 +229,7 @@ def doing(game: Game, cause: dict | None):
                                                 given up or done to pay for that spell or ability (`cost_of`): `item` is the
                                                 one its own doings will name; a mana ability, which uses no stack, has none
         {"kind": "state_based", "rule": "704.5g"}   a state-based action, with its rule
+        {"kind": "replacement", "rule": "903.9b"}   a replacement effect of the rules that its player chose to apply
         {"kind": "turn", "step": "draw"}            what the turn does by itself in a step
         {"kind": "setup"}                           opening hands and mulligans
         {"kind": "correction", "controller", "finding"}   a player putting the table right after an audit

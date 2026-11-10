@@ -366,7 +366,11 @@ def _move(s: Step) -> None:
             before = obj.name
         name, to = obj.name, op.get("to", "")
         kept_out = bool(op.get("stay")) and actor == obj.owner  # to reanimate it, or to recast it from exile for less
-        replaced = obj.is_commander and to in ("hand", "library") and rules.commander_goes_home(game) and not kept_out
+        home = obj.is_commander and to in ("hand", "library") and rules.commander_goes_home(game)
+        # Rule 903.9b is its owner's "may". Whoever moves its own commander says which (`stay`); another player's effect chooses nothing
+        # for the owner, who is asked. In game 0061 a commander bounced by Cyclonic Rift went to the command zone, and its owner wanted it in hand.
+        asked = home and actor != obj.owner and rules.owner_chooses_home(game)
+        replaced = home and not kept_out and not asked
         to = "command" if replaced else to
         moved = mutations.move(game, obj, to, position=op.get("position", "top"),
                                controller=op.get("controller"), enters=op.get("enters"),
@@ -380,6 +384,8 @@ def _move(s: Step) -> None:
               f"{whereabouts(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
         if replaced:
             s.say(f"{name} is a commander: its owner puts it into the command zone instead of {op.get('to')} (rule 903.9b).")
+        if asked and moved is not None and turn.ask_home(game, actor, moved):
+            s.say(f"{name} is {_who(game, moved.owner)}'s commander: {_who(game, moved.owner)} may put it into the command zone instead (rule 903.9b), and is asked.")
         if moved is not None and not seen and before != name:
             s.told.secretly((knew | moved.known_by) - {None}, f"That card is {name}.")
         if moved is not None and moved.face_known_to(actor):
@@ -723,10 +729,13 @@ def _counter(s: Step) -> None:
         mutations.cease(game, card)
         s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: a token, it ceases to exist.")
         return
-    home = card.is_commander and to in ("hand", "library")  # rule 903.9b; from a graveyard or exile it goes home when priority is next given
+    asked = card.is_commander and to in ("hand", "library") and s.actor != card.owner and rules.owner_chooses_home(game)
+    home = card.is_commander and to in ("hand", "library") and not asked  # rule 903.9b; from a graveyard or exile it goes home when priority is next given
     moved = mutations.move(game, card, "command" if home else to, position=op.get("position", "top"))
     s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: it goes to {owner}'s {moved.zone}"
           + (" zone, as a commander may instead of " + to if home else "") + ".")
+    if asked and turn.ask_home(game, s.actor, moved):
+        s.say(f"{name} is {owner}'s commander: {owner} may put it into the command zone instead (rule 903.9b), and is asked.")
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list",

@@ -9,7 +9,7 @@ right moments.
 from __future__ import annotations
 
 from . import ledger, mana, mutations, offers, rules, state_based, triggers
-from .model import STEPS, Control, Dice, Game, Request, Resolution, Resume, StackItem, TableError, resume
+from .model import STEPS, Control, Dice, Game, Obj, Request, Resolution, Resume, StackItem, TableError, resume
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
 _HOLDABLE = frozenset({"untap", "draw", "cleanup"})
@@ -374,6 +374,9 @@ def _begin_resolution(game: Game) -> None:
         if told.public or len(game.ledger) != written or not item.given:
             game.announcements.append(f"{item.source_name} ({game.seats[item.controller].name}) resolves by script: "
                                       + (" ".join(told.public) or "it does nothing now."))
+            if game.control.kind == "request":  # what the script did put a question to a player (a commander's owner, rule 903.9b)
+                game.requests[-1]["then"] = "grant"
+                return None
             return grant_priority(game, game.turn.active)
         # A card's own script may find nothing to do. One a player wrote a moment ago for this very trigger meant something,
         # and the table's few operations could not say it: "that player mills that many cards" was written as a mill that
@@ -412,6 +415,23 @@ def request_choice(game: Game, requester: int, seats: list[int], prompt: str, op
     return request
 
 
+HOME = "command zone"  # the answer that takes a commander there (`ask_home`)
+
+
+def ask_home(game: Game, requester: int, commander: Obj) -> bool:
+    """Rule 903.9b: "If a commander would be put into its owner's hand or library from anywhere, its owner may put it
+    into the command zone instead." Another player's effect has put this commander into its owner's hand or library:
+    its owner is asked, as an effect asks a player anything, and the table carries the answer out (`answer`). False
+    where there is nobody to ask."""
+    if game.seats[commander.owner].status != "alive":
+        return False
+    where = commander.zone
+    request = request_choice(game, requester, [commander.owner], f"{game.seats[requester].name} puts your commander {commander.name} into your {where}. You may put it into the "
+                             f"command zone instead (rule 903.9b). Answer \"{HOME}\", or \"{where}\" to leave it there.", [HOME, where])
+    request["commander"] = commander.uid
+    return True
+
+
 def answer(game: Game, seat: int, request_id: int, value) -> None:
     request = next((r for r in game.requests if r["id"] == request_id and r["status"] == "pending"), None)
     if request is None or not request["waiting"] or request["waiting"][0] != seat:
@@ -419,6 +439,12 @@ def answer(game: Game, seat: int, request_id: int, value) -> None:
     if request["options"] and value not in request["options"]:
         raise TableError("bad_answer", f"Answer with one of: {request['options']}.")
     request["answers"][str(seat)] = value
+    commander = next((o for o in game.objects.values() if o.uid == request.get("commander") and o.owner == seat and o.zone in ("hand", "library")), None)
+    if commander is not None and value == HOME:
+        came_from = commander.zone
+        with triggers.doing(game, {"kind": "replacement", "rule": "903.9b"}):
+            mutations.move(game, commander, "command")
+        game.announcements.append(f"{commander.name} is a commander: {game.seats[seat].name} puts it into the command zone instead of their {came_from} (rule 903.9b).")
     request["waiting"].pop(0)
     request["waiting"][:] = [s for s in request["waiting"] if game.seats[s].status == "alive"]
     if request["waiting"]:
@@ -435,6 +461,8 @@ def _answered(game: Game, request: dict) -> None:
     game.control = Control(**request.pop("return_to"))
     if game.control.kind == "turn_action" and game.control.detail.pop("done", False):
         turn_action_done(game)  # the action the question was part of was complete but for the answer
+    elif request.pop("then", None) == "grant":
+        grant_priority(game, game.turn.active)  # asked while the table resolved a script: the game goes on from where that resolution ended
 
 
 def turn_action_done(game: Game) -> None:

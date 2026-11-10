@@ -243,6 +243,8 @@ Request = TypedDict("Request", {
     "answers": dict,           # by seat number, as a string
     "status": str,             # pending or answered
     "return_to": dict,         # the pen as it was held when the question was asked: Control's fields
+    "commander": int,          # the table's own question to a commander's owner (rule 903.9b): the card, which the answer "command zone" moves there
+    "then": str,               # "grant": asked while the table resolved a script, so priority is granted once it is answered
 }, total=False)
 Request.__doc__ = "A question an effect has some players answer, and the pen to give back when they have."
 
