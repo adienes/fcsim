@@ -13,11 +13,13 @@ from pathlib import Path
 
 from ..cards import CardDatabase
 from ..table import Table
-from .gamedir import GameDirectory, table_lookup
+from .findings import became, findings
+from .gamedir import table_lookup
 from .recap import recap
 from .recap import render as render_recap
 from .rubric import measure
 from .rubric import render as render_rubric
+from .void import Believed
 
 STYLES = {
     "recap": "A clear recap a player could skim in two minutes: plain, chronological, no flourish.",
@@ -31,8 +33,9 @@ AI agents, for the person who built one of the decks. You have full information:
 cards drawn and looked at in private, each player's own account of what it did and why, and the \
 rules auditor's findings. Condense ONE ROUND into a faithful account of 150 to 300 words in plain \
 prose: what each player did on their turn and why, anything said at the table, anything the \
-auditor corrected, and anything that with hindsight was a mistake or a turning point. Name cards \
-exactly. Do not invent anything that is not in the record, and do not pad a quiet round. Write \
+auditor corrected, and anything that with hindsight was a mistake or a turning point. A finding \
+of the auditor's marked as overruled, taken back or not believed was wrong: say that it was, and do \
+not tell it as a correction. Name cards exactly. Do not invent anything that is not in the record, and do not pad a quiet round. Write \
 paragraphs only, with no headings."""
 
 STORY_SYSTEM = """\
@@ -74,7 +77,7 @@ def accounts_in(path: Path) -> dict[int, str]:
     return accounts
 
 
-def _round_material(round_number: int, events: list[dict], wakes: list[dict], audits: list[dict], names: list[str]) -> str:
+def _round_material(round_number: int, events: list[dict], wakes: list[dict], found: list[dict], names: list[str]) -> str:
     turns = sorted({e["turn"] for e in events})
     lines = [f"ROUND {round_number} (table turns {turns[0]} to {turns[-1]})", "", "THE LOG (full information)"]
     for event in events:
@@ -89,26 +92,27 @@ def _round_material(round_number: int, events: list[dict], wakes: list[dict], au
     if accounts:
         lines += ["", "THE PLAYERS' OWN ACCOUNTS (private; written right after each wake)"]
         lines += [f"- {names[w['seat']]} (turn {w['turn']}, {w['kind']}): {' '.join(w['summary'].split())}" for w in accounts]
-    found = [(a["turn"], f) for a in audits if a["turn"] in turns for f in a.get("findings", [])]
-    if found:
-        lines += ["", "THE RULES AUDITOR'S FINDINGS"]
-        lines += [f"- turn {turn}, {f['kind']}: {f['summary']} Fix: {f.get('fix', '')}" for turn, f in found]
+    here = [finding for finding in found if finding["turn"] in turns]
+    if here:
+        lines += ["", "THE RULES AUDITOR'S FINDINGS (each is one auditor's reading on the day; what became of it is in brackets)"]
+        lines += [f"- turn {f['turn']}, {f['kind']}: {f['summary']}" + (f" [{became(f)}]" if became(f) else "") for f in here]
     return "\n".join(lines)
 
 
 def summarize(game_dir: str | Path, runner, database: CardDatabase, *, style: str = "story", echo=print) -> dict:
     """Write `narrative.md` into the game directory. The accounts of finished rounds in an existing
-    `narrative.md` are reused, so only a new style or new rounds cost anything."""
+    `narrative.md` are reused, so only a new style or new rounds cost anything. A game that is void from an event is
+    told as far as it is believed (`play.void`), and the recap the story is written from says so."""
     if style not in STYLES:
         raise ValueError(f"The style is one of: {', '.join(STYLES)}.")
-    directory = GameDirectory.open(game_dir)
+    directory = Believed.open(game_dir)
     config = directory.read("config.json")
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     table = Table.replay(config["table"], directory.events(), card_lookup=directory.card_lookup() or table_lookup(database))  # replaying numbers the rounds
     events = [e for e in Table.standing(table.events) if e.get("round")]  # a line a rewind took back is no part of the story
-    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
+    rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl") if directory.before_the_cut(row)]
     wakes = [{"seat": row.get("seat", 0), **row, "turn": row.get("table_turn", row.get("turn"))} for row in rows]
-    audits = directory.lines("audits.jsonl")
+    found = findings(directory)
     existing = accounts_in(directory.path / "narrative.md")
     accounts = []
     for number in sorted({e["round"] for e in events}):
@@ -118,7 +122,7 @@ def summarize(game_dir: str | Path, runner, database: CardDatabase, *, style: st
             accounts.append((number, existing[number]))
             continue
         echo(f"condensing round {number} ({len(in_round)} events) ...")
-        reply = runner.ask(ROUND_SYSTEM, _round_material(number, in_round, wakes, audits, names))
+        reply = runner.ask(ROUND_SYSTEM, _round_material(number, in_round, wakes, found, names))
         accounts.append((number, reply.text.strip()))
     game = table.game
     standings = "\n".join(f"- {s.name}: {s.status}, {s.life} life; commander: "

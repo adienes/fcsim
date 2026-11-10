@@ -11,13 +11,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from ..table import Table
-from .gamedir import GameDirectory
 from .status import round_of
+from .void import Believed, said
 
 
 def card_record(game_dir: str | Path) -> dict:
     """Per seat, one row per physical card that left the library or the command zone."""
-    directory = GameDirectory.open(game_dir)
+    directory = Believed.open(game_dir)
     config = directory.read("config.json")
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     cards: dict[int, dict] = {}   # by uid, which a card keeps as it changes zones
@@ -72,12 +72,12 @@ def card_record(game_dir: str | Path) -> dict:
         seats[row["seat"]]["cards"].append({k: v for k, v in row.items() if not k.startswith("_") and k != "seat"})
     for seat in seats:
         seat["cards"].sort(key=lambda r: (r["seen_round"] is None, r["seen_round"] or 0, r["name"]))
-    return {"directory": str(directory.path), "rounds": last_round, "seats": seats}
+    return {"directory": str(directory.path), "void": directory.void, "rounds": last_round, "seats": seats}
 
 
 def render(record: dict, seat: int) -> str:
     rows = record["seats"][seat]["cards"]
-    lines = [f"{record['seats'][seat]['name']}: cards seen in {record['rounds']} rounds (round 0 is the opening hand)",
+    lines = [*said(record.get("void")), f"{record['seats'][seat]['name']}: cards seen in {record['rounds']} rounds (round 0 is the opening hand)",
              "  seen  played  held  ended in     card"]
     lines += [f"  {'-' if r['seen_round'] is None else r['seen_round']:>4}  {'-' if r['played_round'] is None else r['played_round']:>6}"
               f"  {r['rounds_in_hand']:>4}  {r['ended_in']:<11}  {r['name']}"

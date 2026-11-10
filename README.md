@@ -25,6 +25,7 @@ uv run fcsim pilot games/<game_dir> --seat zuko            # how a seat was pilo
 uv run fcsim rubric games/<game_dir>                       # how the game went as a game; no model
 uv run fcsim report games/<a> games/<b> --deck zuko        # several games added up, and each card Zuko held: cast, payable, short of mana or of a colour
 uv run fcsim report games/<a> games/<b> --against games/<c> games/<d>   # two sets of games, their piloting side by side
+uv run fcsim game void games/<game_dir> --from 1885 --because "the auditor queued a trigger that had resolved"   # an ending that did not happen: every command reads the game as stopped before that event
 uv run fcsim deck learn decks/zuko games/<a> games/<b>     # piloting lessons from its games, fact-checked; the primer rewritten
 uv run fcsim review decks/zuko/current.txt games/<a> games/<b>     # how the deck fared, and a few swaps as checkboxes
 uv run fcsim deck apply decks/zuko/current.txt decks/zuko/current.review.md -o zuko-v2.txt   # the swaps you ticked
@@ -120,8 +121,8 @@ guidance it began with. A goldfish is the same driver with a second seat nobody 
 `play_decision` the same driver for a single decision on a table that already stands.
 
 **Reading a game** (`fcsim.play`: `status`, `recap`, `rubric`, `pilotlog`, `cardlog`, `aggregate`,
-`narrative`). All but the narrative are computed from the journal with no model, and read only
-what stands: a line of play a rewind took back happened to nobody. `status` says where a game
+`narrative`, with `void` and `findings`). All but the narrative are computed from the journal with
+no model, and read only what stands: a line of play a rewind took back happened to nobody. `status` says where a game
 stands and where its time went, while it is played or after, and how the players' calls ran: the
 plans and how far each got, the wakes that were one round trip, the pairs of round trips that most
 often followed one another, and how far each pass moved the game before the same player called
@@ -148,6 +149,19 @@ card's own turns in hand as cast, payable and passed over, short of mana, or sho
 With `--against` it sets two sets of games side by side and says how many seat-games stand behind
 each, and makes no claim of significance. A round means one thing in all of them: the active
 player's own turn number, as the table says it.
+
+A journal records what the table accepted, and the table accepts what an auditor rules: a game
+decided by a wrong ruling replays and reports a winner like any other. `fcsim game void GAME --from
+EVENT --because "..."` writes a person's mark into the game's directory (`void.json`: from which
+event, why, who, when), and every command above, the review and the lesson study then read the
+game as one that stopped just before that event (`play.void`): its turns up to there count as any
+stopped game's do, it has no winner, a player the table already said had lost is out and nobody
+who went out later is, and a finding put to its player from there on is no finding. What the run
+cost is still told, of the whole run. Without `--from` the whole game is void: shown under the
+mark by a command that reads one game, left out by whatever adds games up or studies them, which
+says so. `--lift` takes the mark off. A finding is likewise told with what became of it
+(`play.findings`): overruled by the judge, taken back on a dispute, or held to by the auditor that
+made it with no judge asked, and only one that stands is counted.
 
 **Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
 before a card is drawn: legality, curve, colours against the lands that make them, a shuffle

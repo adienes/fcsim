@@ -20,11 +20,10 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
-from ..play.gamedir import GameDirectory
 from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
 from .project import PRIMER_WORDS, DeckProject, GenericGuide, mark_guide, mentions
-from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, seat_of
+from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, played_in
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
 
@@ -187,13 +186,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     project = DeckProject(project_path)
     generic = GenericGuide(project.path.parent)
     deck = resolve(read_decklist(project.list_path), database, online=True)
-    games = []
-    for game_dir in game_dirs:
-        directory = GameDirectory.open(game_dir)
-        seat = seat_of(directory, [], project.list_path, {card.name for card in deck.commanders})
-        if seat is None:
-            raise ValueError(f"{project.path.name} did not play in {game_dir}: no seat has its list or its commander.")
-        games.append((directory.path, seat))
+    games = played_in(project.list_path, game_dirs, {card.name for card in deck.commanders}, echo=echo)
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
         "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),

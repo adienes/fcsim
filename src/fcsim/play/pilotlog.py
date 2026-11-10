@@ -59,8 +59,8 @@ from typing import NamedTuple
 
 from ..table import Table, mechanics
 from ..table.table import PAYABILITY
-from .gamedir import GameDirectory
 from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
+from .void import Believed, said
 
 # What a card held as the main phase began came to that turn, the best first: a turn gives a card the best of these it reached.
 # All but the first are the table's own answers (`Table.payability`), in its order.
@@ -162,7 +162,7 @@ def _better(verdict: str, other: str | None) -> str:
 def pilot_record(game_dir: str | Path) -> dict:
     """Per seat: the hand it kept, one row for each of its own turns, when it left, and totals over the turns.
     A turn's row is begun from the table as the turn began and closed from the table as the next turn began."""
-    directory = GameDirectory.open(game_dir)
+    directory = Believed.open(game_dir)
     config = directory.read("config.json")
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     lookup = directory.card_lookup()
@@ -280,8 +280,9 @@ def pilot_record(game_dir: str | Path) -> dict:
     if now["row"] is not None:  # the last turn with an event in it: no later event closed it
         # A game stopped at its cap stops as the next turn begins, with nothing done in it: the turn before ran its course, and is counted.
         close(table, "the game ended on this turn" if table.game.control.kind == "over" else
+              f"the game is void from event {directory.cut}, in this turn" if directory.cut is not None else
               "the game was stopped during this turn" if table.game.turn.number == now["turn"] else None)
-    leavers.see(table.game)  # whoever left during the last event
+    leavers.close(table)  # whoever left during the last event, and whoever the table says has lost as the journal ends
     for index, gone in leavers.out.items():
         seats[index]["left"] = {"turn": gone["turn"], "round": gone["round"], "on_the_turn_of": names[gone["active"]] if gone["active"] is not None else None}
     for index, seat in enumerate(seats):
@@ -294,7 +295,7 @@ def pilot_record(game_dir: str | Path) -> dict:
         seat["counted"] = {name: {"count": sum(1 for t in turns if m.could(t) and m.shows(t)), "of": sum(1 for t in turns if m.could(t))} for name, m in MEASURES.items()}
         seat["totals"] = {"turns": len(turns), **{m.total: seat["counted"][name]["count"] for name, m in MEASURES.items()},
                           "life_lost_after_such_turns": sum(t.get("life_lost_before_next_turn", 0) for t in turns if MEASURES["all_in"].could(t) and MEASURES["all_in"].shows(t))}
-    return {"directory": str(directory.path), "seats": seats}
+    return {"directory": str(directory.path), "void": directory.void, "seats": seats}
 
 
 def _land_drop(turn: dict) -> str:
@@ -325,7 +326,8 @@ def render_pilot(record: dict, seat: int) -> str:
     """One seat's piloting, as the numbers have it."""
     row = record["seats"][seat]
     kept, totals = row["kept"], row["totals"]
-    lines = [f"How {row['name']} was piloted (computed from the journal; told, not judged). An open attack is a creature with power that could attack and a player "
+    lines = [*said(record.get("void")),
+             f"How {row['name']} was piloted (computed from the journal; told, not judged). An open attack is a creature with power that could attack and a player "
              "with no untapped creature able to block it."]
     if kept:
         lines.append(f"  opening hand kept after {kept['mulligans']} mulligan(s): {kept['lands']} land(s), {len(kept['mana_rocks'])} mana rock(s), "

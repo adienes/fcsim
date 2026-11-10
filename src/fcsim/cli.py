@@ -48,6 +48,7 @@ from .play.rubric import measure as measure_rubric
 from .play.rubric import render as render_rubric
 from .play.status import render as render_status
 from .play.status import status
+from .play import void
 from .rules import RulesError, RulesReference
 from .workshop import learn as learning
 from .workshop.check import check_deck
@@ -777,6 +778,20 @@ def _after_parsers(commands) -> None:
         reader.add_argument("game_dir")
         reader.add_argument("--json", action="store_true", help="Print the full result as JSON")
 
+    game = commands.add_parser("game", help="Mark a played game as one that did not happen, or did not end as its journal says")
+    game_actions = game.add_subparsers(dest="action", required=True)
+    voided = game_actions.add_parser("void", help="Mark a game void, as a whole or from one event on; show the mark; or lift it. No model call",
+                                     description="A game decided by a wrong ruling replays and reports a winner like any other. Marked void from an event, it is read "
+                                     "by every command as the game that stopped just before that event: its turns up to there count, it has no winner, and nobody "
+                                     "went out after it. Marked void with no event, it is shown under the mark and left out of whatever adds games up or studies "
+                                     "them. The mark is void.json in the game's directory. With neither --because nor --lift, the mark is shown.")
+    voided.add_argument("game_dir")
+    voided.add_argument("--from", dest="from_event", type=int, metavar="EVENT", help="The number of the first event that is not to be believed, as log.md and "
+                        "`fcsim status` give it. Left out, the whole game is void")
+    voided.add_argument("--because", help="Why, in your words: every command that shows the game repeats it")
+    voided.add_argument("--by", help="Who marks it (default: the user running this)")
+    voided.add_argument("--lift", action="store_true", help="Take the mark off")
+
     piloted = commands.add_parser("pilot", help="How each seat of one game was piloted, turn by turn, from its journal: the hand it kept, land drops, what each "
                                   "card it held could be paid with, mana left unused beside castable cards, open attacks left at home; no model call "
                                   "(the scenario suite is `fcsim pilot-suite`)")
@@ -812,6 +827,26 @@ def _after_parsers(commands) -> None:
 def _read_game(args: argparse.Namespace) -> int:
     compute, render, _ = _GAME_READERS[args.command]
     _show(args, compute(args.game_dir), render)
+    return 0
+
+
+def _game(args: argparse.Namespace) -> int:
+    """`fcsim game void`: lift the mark, show it, or put it on and say what was marked."""
+    if args.lift:
+        was = void.lift(args.game_dir)
+        print(f"The mark is lifted: {args.game_dir} is read whole again. It said: {was['because']}" if was else f"{args.game_dir} carries no mark.")
+        return 0
+    if args.because is None:
+        if args.from_event is not None:
+            raise ValueError("A game is marked void for a reason: say it with --because.")
+        print("\n".join(void.said(void.read(args.game_dir))) or f"{args.game_dir} carries no mark.")
+        return 0
+    marked = void.mark(args.game_dir, because=args.because, from_event=args.from_event, by=args.by)
+    print("\n".join(void.said(marked)))
+    if marked["from"] is not None:
+        event = void.Believed.open(args.game_dir).whole()[marked["from"]]
+        print(f"The event it is void from: `{event['n']}` turn {event['turn']} {event['step']}, {event['tool']}: " + (" ".join(event["public"]) or "(nothing said at the table)")[:400])
+    print(f"`fcsim game void {args.game_dir} --lift` takes the mark off.")
     return 0
 
 
@@ -855,7 +890,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 _COMMANDS = {"rules": _rules, "cards": _cards, "deck": _deck, "audit": _audit, "pilot-suite": _pilot_suite, "goldfish": _goldfish, "pod": _pod,
-             **dict.fromkeys(_GAME_READERS, _read_game), "pilot": _pilot, "report": _report, "summarize": _summarize, "review": _review}
+             **dict.fromkeys(_GAME_READERS, _read_game), "game": _game, "pilot": _pilot, "report": _report, "summarize": _summarize, "review": _review}
 
 
 def _error_code(error: Exception, command: str) -> str:

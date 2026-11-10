@@ -131,7 +131,7 @@ def test_the_clock_the_cost_and_the_findings_are_what_the_directory_records(game
     told = recap(games["finished"])
     assert told["recorded"] == {"runs": 2, "model_calls": 20, "model_seconds": 201, "estimated_cost_usd": 2.5, "unpriced_calls": 0, "reported_cost_usd": 2.5,
                                 "wall_seconds": 600, "ending": "stands: the stretch that ended the game was audited"}
-    assert told["audits"] == {"audits": 2, "findings_held_against_play": 1}                 # a deferred audit is no audit, and a note is held against nobody
+    assert told["audits"] == {"audits": 2, "findings_held_against_play": 1, "findings_that_did_not_stand": 0}   # a deferred audit is no audit, and a note is held against nobody
     text = render(told)
     assert "6 table turns; 10 min on the clock; 20 model calls, 201 s of model time, $2.50 estimated at list prices (subscription usage, not a charge), over 2 runs; " \
            "2 audit(s), 1 finding(s) held against play (notes aside)." in text

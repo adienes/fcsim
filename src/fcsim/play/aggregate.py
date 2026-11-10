@@ -22,6 +22,8 @@ from .cardlog import card_record
 from .pilotlog import MEASURES, VERDICTS, pilot_record
 from .rubric import measure
 from .status import LAND_DROP_ROUNDS, status
+from .void import in_a_row
+from .void import read as read_void
 
 # The hands a seat kept, by what the general guide says of them: each kept hand is in exactly one group.
 HANDS = (("one land or none", lambda k: k["lands"] <= 1),
@@ -89,16 +91,23 @@ def pooled(pilots: dict) -> dict:
 
 
 def aggregate(game_dirs: list[str | Path]) -> dict:
-    games, decks, cards, held, unread, pilots = [], {}, {}, {}, [], {}
+    """Several games added up. A game marked void as a whole (`play.void`) is in `void` and in nothing else. A game void
+    from an event is added up as the game that stopped there, which is what each record read of it: no winner, no
+    elimination after the event, its turns up to it; its row says so (`void`)."""
+    games, decks, cards, held, unread, pilots, voided = [], {}, {}, {}, [], {}, []
     for game_dir in game_dirs:
         try:
+            mark = read_void(game_dir)
+            if mark is not None and mark["from"] is None:
+                voided.append({"directory": Path(game_dir).name, "void": mark})
+                continue
             scored, seen, piloted = measure(game_dir), card_record(game_dir), pilot_record(game_dir)
         except Exception as error:  # noqa: BLE001 - one journal that does not replay must not cost the report of the others
             unread.append({"directory": Path(game_dir).name, "error": f"{type(error).__name__}: {error}"[:300]})
             continue
         verdicts = {s["measure"]: s["verdict"] for s in scored["scores"]}
         name = Path(scored["directory"]).name
-        games.append({"directory": name, "rounds": scored["rounds"], "over": scored["over"],
+        games.append({"directory": name, "rounds": scored["rounds"], "over": scored["over"], "void": mark,
                       "winner": scored["winner"], "verdicts": verdicts, "pace": _pace(game_dir)})
         for index, seat in enumerate(scored["seats"]):
             deck = decks.setdefault(seat["name"], {"games": 0, "wins": 0, "turns": 0, "idle_turns": 0, "spells": 0, "damage_to_players": 0,
@@ -125,7 +134,7 @@ def aggregate(game_dirs: list[str | Path]) -> dict:
                     card["mana_cost"] = flown["mana_costs"].get(in_hand, "")
     tally = {measure_: dict(Counter(g["verdicts"].get(measure_, "-") for g in games)) for measure_ in
              ("length", "participation", "interaction", "threat rotation", "turn weight", "ending")}
-    return {"games": games, "decks": decks, "cards": cards, "held": held, "verdicts": tally, "unread": unread, "pilots": pilots}
+    return {"games": games, "decks": decks, "cards": cards, "held": held, "verdicts": tally, "unread": unread, "pilots": pilots, "void": voided}
 
 
 def compare(game_dirs: list[str | Path], against: list[str | Path]) -> dict:
@@ -137,7 +146,7 @@ def _pace(game_dir: str | Path) -> dict:
     """What a game cost in the models' own time, which games played side by side do not share the
     way they share the clock on the wall: a batch's games are compared by this, not by when they ended."""
     told = status(game_dir)
-    time, turns = told["time"], max(told["at"]["table_turn"], 1)
+    time, turns = told["time"], max(told["run"]["table_turn"], 1)   # the whole run's turns under the whole run's seconds, whatever of it is believed
     seconds = sum(time[key] for key in ("wake_seconds", "audit_seconds", "refresh_seconds", "ruling_seconds", "triage_seconds", "talk_seconds"))
     return {"table_turns": turns, "model_seconds": seconds, "seconds_per_turn": round(seconds / turns), "wakes_per_turn": round(time["wakes"] / turns, 1),
             "audits": time["audits"], "findings": len(told["findings"]), "rulings": time["rulings"]}
@@ -196,11 +205,22 @@ def _cards(name: str, seen: dict, held: dict) -> list[str]:
     return lines
 
 
+def _ended(game: dict) -> str:
+    """How a game's row says it ended: who won, or that it is unfinished, and for a game void from an event, that."""
+    return (f"won by {game['winner']}" if game["winner"] else "unfinished") + (f"  {in_a_row(game['void'])}: counted as the game that stopped there" if game.get("void") else "")
+
+
+def _left_out(report: dict, indent: str = "  ") -> list[str]:
+    """The games given that are in no number: those marked void as a whole, and those that could not be read."""
+    void = [f"{indent}{_number(g['directory'])}  VOID and is in none of the numbers below: {g['void']['because']} (marked by {g['void']['by']}, {g['void']['at']})" for g in report.get("void", [])]
+    return void + [f"{indent}{_number(g['directory'])}  COULD NOT BE READ and is in none of the numbers below: {g['error']}" for g in report.get("unread", [])]
+
+
 def render(report: dict, *, deck: str | None = None) -> str:
     n = len(report["games"])
     lines = [f"{n} game(s). With so few, read these as observations, not rates.", "",
-             "GAMES"] + [f"  {_named(g['directory'])}  {g['rounds']:>2} rounds  " + (f"won by {g['winner']}" if g["winner"] else "unfinished") for g in report["games"]]
-    lines += [f"  {_number(g['directory'])}  COULD NOT BE READ and is in none of the numbers below: {g['error']}" for g in report.get("unread", [])]
+             "GAMES"] + [f"  {_named(g['directory'])}  {g['rounds']:>2} rounds  {_ended(g)}" for g in report["games"]]
+    lines += _left_out(report)
     wide = max([len(_number(g["directory"])) for g in report["games"]] + [5]) + 2
     lines += ["", "PACE    in the models' own seconds, so games played side by side compare",
               f"  {'game':<{wide}}table turns  seconds a turn  wakes a turn  audits  findings  rulings"]
@@ -227,8 +247,9 @@ def render_against(both: dict) -> str:
     for label, side in sides.items():
         seats = sum(deck["games"] for deck in side["pilots"].values())
         lines.append(f"{label}: {len(side['games'])} game(s), {seats} seat-game(s): " + ", ".join(
-            f"{_number(g['directory'])} ({g['rounds']} rounds, " + (f"won by {g['winner']}" if g["winner"] else "unfinished") + ")" for g in side["games"]))
-        lines += [f"   {g['directory']} COULD NOT BE READ and is in no number: {g['error']}" for g in side.get("unread", [])]
+            f"{_number(g['directory'])} ({g['rounds']} rounds, " + (f"won by {g['winner']}" if g["winner"] else "unfinished")
+            + (f", {in_a_row(g['void'])}" if g.get("void") else "") + ")" for g in side["games"]))
+        lines += _left_out(side, "   ")
     seats = [sum(deck["games"] for deck in side["pilots"].values()) for side in (a, b)]
     lines += ["", f"PILOTING, A against B. These are counts, each with what it is out of, from {seats[0]} seat-game(s) against {seats[1]}. Nothing here tests whether a",
               "difference is real: with samples this size a difference of a few is what the draws alone produce. Read them as what happened, and",

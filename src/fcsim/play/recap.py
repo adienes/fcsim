@@ -18,8 +18,9 @@ from pathlib import Path
 
 from ..agents import cost_summary
 from ..table import Table
-from .gamedir import GameDirectory
-from .status import held_against_play, round_of
+from .findings import findings, held_against_play, undone
+from .status import round_of
+from .void import Believed, said
 
 SWINGS = 3     # how many of each kind of swing are told
 _CLIP = 80     # a quoted reason or ability in the rendered text; the JSON has it whole
@@ -78,10 +79,12 @@ def _cause(event: dict, was: dict, after, asked_for: set[int]) -> dict:
             **({"scripted": [of(item) for item in scripted]} if scripted else {})}
 
 
-def _recorded(directory: GameDirectory, table_turn: int) -> dict:
+def _recorded(directory: Believed, table_turn: int) -> dict:
     """What the driver wrote down of the run, where it did: the clock, the model calls and their cost over every
     run of the game, why it stopped, and what it said of the ending. A report older than the journal (a game taken up
-    again and still being played) says which table turn it was written at."""
+    again and still being played) says which table turn it was written at. Of a game that is void from an event, the
+    clock and the cost are still the run's; why it stopped and how it ended are of a part that is not believed, and
+    are left out."""
     report = directory.read("report.json") if (directory.path / "report.json").is_file() else {}
     runs = [*report.get("earlier_usage", []), *([report["usage"]] if report.get("usage") else [])]
     if not runs and (directory.path / "usage.json").is_file():
@@ -92,15 +95,24 @@ def _recorded(directory: GameDirectory, table_turn: int) -> dict:
         recorded = {"runs": len(runs), "model_calls": sum(run.get("calls", 0) for run in runs), "model_seconds": round(sum(run.get("seconds", 0) for run in runs)),
                     "estimated_cost_usd": None if None in costs else round(sum(costs), 2), "unpriced_calls": sum(run.get("unpriced_calls", 0) for run in runs),
                     "reported_cost_usd": round(sum(run.get("reported_cost_usd") or 0 for run in runs), 2)}
-    recorded |= {key: report[key] for key in ("wall_seconds", "stopped", "ending") if report.get(key)}
-    if report and report.get("turns_played") != table_turn:
+    recorded |= {key: report[key] for key in ("wall_seconds", *(("stopped", "ending") if directory.cut is None else ())) if report.get(key)}
+    if report and report.get("turns_played") != table_turn and directory.cut is None:
         recorded["as_of_table_turn"] = report.get("turns_played")
     return recorded
 
 
+def _journal_goes_on(directory: Believed) -> dict | None:
+    """Of a game that is void from an event: how far its journal goes on, and who it says won, where a saved state says."""
+    if directory.cut is None:
+        return None
+    state = directory.read("state.json") if (directory.path / "state.json").is_file() else {}
+    names = [seat["name"] for seat in directory.read("config.json")["table"]["seats"]]
+    return {"events": len(directory.whole()) - directory.cut, "winner": names[state["winner"]] if state.get("winner") is not None else None}
+
+
 def recap(game_dir: str | Path) -> dict:
     """The facts of one game (see the module): JSON-compatible, and what `render` prints."""
-    directory = GameDirectory.open(game_dir)
+    directory = Believed.open(game_dir)
     config = directory.read("config.json")
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     hurts: list[dict] = []          # each time a player lost life, took poison or commander damage, or drew from an empty library
@@ -154,6 +166,11 @@ def recap(game_dir: str | Path) -> dict:
                 taken[at["turn"], seat.index] = taken.get((at["turn"], seat.index), 0) + drew
     table = table or directory.replay()   # a journal with nothing after its setup
     game = table.game
+    # A living player the table says has lost as the journal ends: only the removal was still to come (`Leavers.close`).
+    owed = dict(table.pending_losses())
+    ends = {"n": len(directory.events()), "turn": game.turn.number, "round": round_of(game), "on_the_turn_of": names[game.turn.active]}
+    eliminations += [{**ends, "name": names[seat], "life": game.seats[seat].life, "conceded": False, "reason": reason, "said": [], "not_yet_removed": True,
+                      "last": next((hurt for hurt in reversed(hurts) if hurt["seat"] == names[seat]), None)} for seat, reason in owed.items()]
 
     lost: dict[tuple, dict] = {}
     for hurt in hurts:
@@ -170,13 +187,14 @@ def recap(game_dir: str | Path) -> dict:
     life_lost = sorted(lost.values(), key=lambda row: (-row["life"], row["turn"]))[:SWINGS]
     for row in life_lost:
         row["to"] = sorted(row["to"].values(), key=lambda part: -part["life"])
-    audits = [a for a in directory.lines("audits.jsonl") if "kind" not in a]
+    audits = [a for a in directory.lines("audits.jsonl") if "kind" not in a and directory.before_the_cut(a)]
+    found = findings(directory)
     return {
-        "directory": str(directory.path), "seats": names, "over": game.control.kind == "over",
+        "directory": str(directory.path), "void": directory.void, "journal_goes_on": _journal_goes_on(directory), "seats": names, "over": game.control.kind == "over",
         "winner": names[game.winner] if game.winner is not None else None,
         "at": {"round": round_of(game), "turn": game.turn.number, "on_the_turn_of": names[game.turn.active], "step": game.turn.step},
         "table_turns": len(turns),   # those something happened in: a game stopped at its cap has begun one more
-        "standings": [{"name": s.name, "status": s.status, "life": s.life, "hand": len(s.hand),
+        "standings": [{"name": s.name, "status": "lost" if s.index in owed else s.status, "life": s.life, "hand": len(s.hand),
                        "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == s.index)} for s in game.seats],
         "eliminations": eliminations,
         "swings": {
@@ -189,7 +207,7 @@ def recap(game_dir: str | Path) -> dict:
             "cards_taken_from_library": [{**turns[turn], "seat": names[seat], "cards": count}
                                          for (turn, seat), count in sorted(taken.items(), key=lambda kv: (-kv[1], kv[0]))[:SWINGS] if count > 1]},
         "commanders": [{"seat": names[seat], "commander": name, "casts": cast} for (seat, name), cast in commanders.items()],
-        "audits": {"audits": len(audits), "findings_held_against_play": len(held_against_play(audits))},
+        "audits": {"audits": len(audits), "findings_held_against_play": len(held_against_play(found)), "findings_that_did_not_stand": len(undone(found))},
         "recorded": _recorded(directory, game.turn.number),
     }
 
@@ -261,6 +279,7 @@ def _left(out: dict) -> str:
     # The table's reason where it gave one. Else what is plain from the state, a life total at or under zero; else the log's last words of the player.
     why = "conceded" if out["conceded"] else out["reason"] or (f"left at {out['life']} life" if out["life"] <= 0 else
                                                                 "the log says \"" + _clip(out["said"][-1], 2 * _CLIP) + "\"" if out["said"] else "the journal gives no reason")
+    why += " (the table had still to remove the player where this reading of the journal ends)" if out.get("not_yet_removed") else ""
     last = out["last"]
     if last is None or out["conceded"]:
         return f"  {out['name']}, {_when(out, out['name'])}: {why}."
@@ -272,7 +291,8 @@ def render(recap: dict) -> str:
     """One screen of plain text."""
     at, recorded, swings, audits = recap["at"], recap["recorded"], recap["swings"], recap["audits"]
     current = "as_of_table_turn" not in recorded   # what the driver said of the stop and the ending is of the game as it stands
-    lines = [Path(recap["directory"]).name]
+    lines = [Path(recap["directory"]).name, *said(recap.get("void"))]
+    on = recap.get("journal_goes_on")
     if recap["winner"]:
         won = next(s for s in recap["standings"] if s["name"] == recap["winner"])
         lines.append(f"{recap['winner']} won in {_when(at, recap['winner'])}: {won['life']} life, {won['hand']} card(s) in hand, {won['permanents']} permanent(s).")
@@ -280,10 +300,15 @@ def render(recap: dict) -> str:
         lines.append(f"The game ended in {_when(at)} with no winner.")
     else:
         alive = [s for s in recap["standings"] if s["status"] == "alive"]
-        lines.append(f"Not finished: it stands in {_when(at)}, {at['step']}, with {len(alive)} of {len(recap['seats'])} players alive.")
+        lines.append(("As far as it is believed, not finished" if on else "Not finished") + f": it stands in {_when(at)}, {at['step']}, with {len(alive)} of "
+                     f"{len(recap['seats'])} players alive.")
         lines += [f"  {s['name']:<24}{s['life']:>4} life  {s['hand']:>2} in hand  {s['permanents']:>2} permanent(s)" for s in alive]
         lines += [f"  Why it stopped, as the driver recorded it: {_clip(recorded['stopped'])}"] if recorded.get("stopped") and current else []
-    lines.append(f"{recap['table_turns']} table turns; {_clock(recorded)}; {audits['audits']} audit(s), {audits['findings_held_against_play']} finding(s) held against play (notes aside).")
+    if on:
+        lines.append(f"  The journal goes on for {on['events']} more event(s)" + (f", to a win by {on['winner']}" if on["winner"] else "") + ": none of that is believed.")
+    lines.append(f"{recap['table_turns']} table turns; {_clock(recorded)}" + (" (the whole run, the part that is void included)" if on and recorded else "")
+                 + f"; {audits['audits']} audit(s), {audits['findings_held_against_play']} finding(s) held against play (notes aside)"
+                 + (f", and {audits['findings_that_did_not_stand']} more that did not stand" if audits.get("findings_that_did_not_stand") else "") + ".")
     if recorded.get("ending") and current:
         lines.append(f"The driver recorded of the ending: {recorded['ending']}.")
     lines += ["", "ELIMINATIONS, in order" + ("" if recap["eliminations"] else ": none"), *map(_left, recap["eliminations"])]

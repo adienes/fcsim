@@ -20,7 +20,8 @@ from collections import Counter
 from pathlib import Path
 
 from ..table import STEPS
-from .gamedir import GameDirectory
+from .findings import became, findings, held_against_play, undone
+from .void import Believed, said
 
 LAND_DROP_ROUNDS = 6  # a seat's own first turns, in which a turn without a land drop is counted (pilot record, rubric, report)
 
@@ -50,18 +51,21 @@ class Leavers:
         if game.control.kind != "setup":
             self.last = {"turn": game.turn.number, "round": round_of(game), "active": game.turn.active}
 
+    def close(self, table) -> None:
+        """The journal has ended. Whoever is found gone left during its last event. A living player the table says has
+        lost (`Table.pending_losses`) is out as well, as of the journal's last moment, with the table's reason under
+        `owed`: only the removal was still to come, at the next checkpoint, and a journal that ends first (a game that
+        was stopped there, or is void from there) never shows it."""
+        self.see(table.game)
+        for seat, reason in table.pending_losses():
+            self.out.setdefault(seat, {**self.last, "conceded": False, "owed": reason})
+
 
 def lands_in_hand(game, seat: int, lookup) -> list[str]:
     """The names of the land cards in a seat's hand, by what the table was told of each card (`lookup`)."""
     def land(obj) -> bool:
         return "land" in obj.type_line.lower() or "Land" in ((lookup(obj.name) if lookup else None) or {}).get("types", [])
     return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
-
-
-def held_against_play(audits: list[dict]) -> list[dict]:
-    """The findings of these audits that were held against play: every one but a note, each with its audit's turn."""
-    return [{"turn": audit["turn"], "kind": finding["kind"], "seat": finding.get("seat"), "summary": finding["summary"]}
-            for audit in audits for finding in audit.get("findings", []) if finding["kind"] != "note"]
 
 
 _LOOKS = frozenset({"get_view", "get_notes", "get_log", "lookup_card", "lookup_rule"})
@@ -127,11 +131,34 @@ def call_sequences(wakes: list[dict], events: list[dict], names: list[str]) -> d
             "passes": _passes(wakes, events)}
 
 
-def status(game_dir: str | Path) -> dict:
-    directory = GameDirectory.open(game_dir)
-    config, events = directory.read("config.json"), directory.events()
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+def _standings(directory: Believed, names: list[str]) -> dict:
+    """Who stands where, when, and who has won. A game being played, or played to its end, has them in `state.json`,
+    which the driver saves at each turn's end, and no replay is needed. A game that is void from an event has them
+    nowhere: its journal is replayed as far as it is believed, and a player the table says has lost there is told so."""
+    if directory.cut is not None:
+        table = directory.replay()
+        game, owed = table.game, dict(table.pending_losses())
+        return {"standings_at_table_turn": game.turn.number, "winner": None, "round": round_of(game), "standings": [
+            {"name": s.name, "status": f"lost ({owed[s.index]})" if s.index in owed else s.status, "life": s.life, "hand": len(s.hand),
+             "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == s.index), "commander_casts": dict(s.commander_casts)} for s in game.seats]}
     state = directory.read("state.json") if (directory.path / "state.json").is_file() else None
+    if state is None:
+        return {"standings_at_table_turn": None, "winner": None, "round": None, "standings": []}
+    return {"standings_at_table_turn": state["turn"]["number"], "winner": names[state["winner"]] if state.get("winner") is not None else None,
+            "round": state["seats"][state["turn"]["active"]].get("turns_taken"), "standings": [
+                {"name": s["name"], "status": s["status"], "life": s["life"], "hand": len(s["hand"]),
+                 "permanents": sum(1 for o in state["objects"].values() if o["zone"] == "battlefield" and o["controller"] == s["index"]),
+                 "commander_casts": s["commander_casts"]} for s in state["seats"]]}
+
+
+def status(game_dir: str | Path) -> dict:
+    """Where a game stands and where its time went. Where it stands is read no further than the game is believed
+    (`play.void`); the wakes, the calls, the audits and their seconds are those of the whole run, which were spent
+    whatever became of the game, and `run` says how far that run went."""
+    directory = Believed.open(game_dir)
+    config, events, whole = directory.read("config.json"), directory.events(), directory.whole()
+    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    stands = _standings(directory, names)
     rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl")]
     wakes = [r for r in rows if "tool_calls" in r and "seconds" in r]  # the other rows are tool-less questions
     talk = [r for r in rows if r.get("kind") == "reply"]
@@ -148,23 +175,20 @@ def status(game_dir: str | Path) -> dict:
         turn["seconds"] += wake["seconds"]
         turn["tool_calls"] += wake["tool_calls"]
         turn["calls_made"] += calls_made(wake)
-    for audit in checks:
-        by_turn.setdefault(audit["turn"], {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0})["audit_seconds"] = \
-            by_turn[audit["turn"]].get("audit_seconds", 0) + (audit.get("seconds") or 0)
+    for audit in checks:   # a turn that was audited and had no wake of its own has a row too: looked up before it was made, it stopped the command
+        row = by_turn.setdefault(audit["turn"], {"wakes": 0, "seconds": 0.0, "tool_calls": 0, "calls_made": 0})
+        row["audit_seconds"] = row.get("audit_seconds", 0) + (audit.get("seconds") or 0)
     idle = [w for w in wakes if not any(c["tool"] not in _LOOKS | {"pass_priority", "write_notes"} for c in made(w))]
-    calls = call_sequences(wakes, events, names)
+    calls = call_sequences(wakes, whole, names)
+    found = findings(directory)
     return {
-        "directory": str(directory.path), "seats": names, "events": len(events),
+        "directory": str(directory.path), "seats": names, "events": len(events), "void": directory.void,
+        "run": {"events": len(whole), "table_turn": whole[-1]["turn"]},
         # Where the journal stands, by its last event's own stamp. The round was once the most turns any seat had taken, which is a
         # round later than the table's once a capped game has begun the turn it stopped at; a journal from before events
         # carried their round says what its saved state says of the active player.
-        "at": {"round": last.get("round") or (state["seats"][state["turn"]["active"]].get("turns_taken") if state else None) or "?",
-               "table_turn": last["turn"], "step": last["step"]},
-        "standings_at_table_turn": state["turn"]["number"] if state else None,
-        "standings": [{"name": s["name"], "status": s["status"], "life": s["life"], "hand": len(s["hand"]),
-                       "permanents": sum(1 for o in state["objects"].values() if o["zone"] == "battlefield" and o["controller"] == s["index"]),
-                       "commander_casts": s["commander_casts"]} for s in state["seats"]] if state else [],
-        "winner": names[state["winner"]] if state and state.get("winner") is not None else None,
+        "at": {"round": last.get("round") or stands["round"] or "?", "table_turn": last["turn"], "step": last["step"]},
+        "standings_at_table_turn": stands["standings_at_table_turn"], "standings": stands["standings"], "winner": stands["winner"],
         "time": {
             "wakes": len(wakes), "wake_seconds": round(sum(w["seconds"] for w in wakes)),
             "seconds_per_wake": round(sum(w["seconds"] for w in wakes) / len(wakes), 1) if wakes else None,
@@ -188,7 +212,9 @@ def status(game_dir: str | Path) -> dict:
         "by_turn": {turn: {k: round(v, 1) if isinstance(v, float) else v for k, v in row.items()} for turn, row in sorted(by_turn.items())},
         "calls": calls,
         "rulings": [{"turn": r["turn"], "seat": names[r["seat"]], "decision": r["decision"], "explanation": r["explanation"]} for r in rulings],
-        "findings": held_against_play(audits),
+        # Those held against play, each as short as it always was; and those that were made and did not stand, each with what became of it.
+        "findings": [{key: finding[key] for key in ("turn", "kind", "seat", "summary")} for finding in held_against_play(found)],
+        "findings_undone": [{**{key: finding[key] for key in ("turn", "kind", "seat", "summary")}, "became": became(finding)} for finding in undone(found)],
     }
 
 
@@ -213,9 +239,11 @@ def _sequences(calls: dict) -> list[str]:
 
 
 def render(report: dict) -> str:
-    at, time = report["at"], report["time"]
-    lines = [f"{report['directory']}", f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
-             + (f"; winner: {report['winner']}" if report["winner"] else ""), ""]
+    at, time, run = report["at"], report["time"], report["run"]
+    lines = [f"{report['directory']}", *said(report["void"]), f"{report['events']} events; round {at['round']} (table turn {at['table_turn']}), {at['step']}"
+             + (f"; winner: {report['winner']}" if report["winner"] else "")
+             + (f"; the journal runs on to event {run['events'] - 1}, table turn {run['table_turn']}, and TIME, CALLS and BY TABLE TURN below are of that whole run"
+                if run["events"] > report["events"] else ""), ""]
     wide = max((len(s["name"]) for s in report["standings"]), default=0) + 2   # a name longer than its column ran into the word after it
     lines += [f"  {s['name']:<{wide}}{s['status']:<11}{s['life']:>4} life  {s['hand']} in hand  {s['permanents']:>2} permanents"
               + (f"  commander cast x{sum(s['commander_casts'].values())}" if s["commander_casts"] else "") for s in report["standings"]]
@@ -239,6 +267,9 @@ def render(report: dict) -> str:
               for turn, row in report["by_turn"].items()]
     if report["findings"]:
         lines += ["", "AUDITOR FINDINGS"] + [f"  turn {f['turn']} {f['kind']} (seat {f['seat']}): {f['summary'][:150]}" for f in report["findings"]]
+    if report["findings_undone"]:
+        lines += ["", "FINDINGS THAT DID NOT STAND, and are counted nowhere"]
+        lines += [f"  turn {f['turn']} {f['kind']} (seat {f['seat']}): {f['summary'][:110]}\n      {f['became'][:260]}" for f in report["findings_undone"]]
     if report["rulings"]:
         lines += ["", "THE JUDGE'S RULINGS"] + [f"  turn {r['turn']} {r['decision']} ({r['seat']} contested): {r['explanation'][:200]}" for r in report["rulings"]]
     return "\n".join(lines)
