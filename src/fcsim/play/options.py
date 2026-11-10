@@ -6,9 +6,11 @@ have done. Whether a seat would act is its own to judge; whether it could is mos
 `options` reads what a seat holds and controls and says what it could cast or activate now:
 
 - the cards in its hand and command zone that are instants or have flash, and that its mana pays for (`Table.payability`);
-- the activated abilities of its permanents, of the cards in its hand and of its cards in a graveyard or in exile whose
-  cost it could pay: the mana by the table's count, the tap, the counters to be removed. Every other part of a cost is
-  taken to be payable, and a condition on activating it to be met;
+- the activated abilities of its permanents, of the cards in its hand and of its cards in a graveyard or in exile, as
+  the table was told them (`Card.table_facts`: each ability with its cost read as facts, the zone it functions in and
+  whether it is a sorcery's in its timing), whose cost it could pay: the mana by the table's count, the tap, the
+  life, the counters to be removed. Every other part of a cost is taken to be payable, and a condition on activating
+  it to be met;
 - its cards in a graveyard or in exile that could be cast from there at instant speed.
 
 It errs toward asking. Whatever it cannot read is `unsure`: a card whose text speaks of another way of paying for it, a
@@ -25,22 +27,13 @@ from dataclasses import dataclass, field
 
 from ..cards import CardDatabase
 from ..table import Table, ledger, mana, mechanics, rules
-from ..table.told import text_of
+from ..table.told import known, text_of
 
 # Keywords that let a card be cast or used from a graveyard or from exile, and what a card's own text says when it can be.
 FROM_ELSEWHERE = frozenset("flashback escape unearth disturb embalm eternalize jump-start retrace encore aftermath foretell plot suspend dredge "
                            "scavenge harmonize warp".split())
 FROM_ITS_ZONE = re.compile(r"\bthis card\b[^.]*\b(?:graveyard|exile)\b|\bcast (?:this card|this spell|it) from (?:your|a) graveyard", re.I)
 
-# An activated ability as a card's text gives it, "cost: effect", after an ability word if there is one; a keyword's is in its reminder text.
-_ABILITY = re.compile(r"^(?:[^—:{\"]{1,40} — )?(?P<cost>[^:.\"]+): (?P<effect>.+)$")
-_REMINDER = re.compile(r"\(([^()]*)\)")
-_LOYALTY = re.compile(r"[+−–-]?(?:\d+|X)")
-_SYMBOL = re.compile(r"\{[^}]+\}")
-_REMOVES = re.compile(r"remove (?P<n>\w+) (?P<kind>[\w/+-]+) counters? from (?:this \w+|it)\b", re.I)
-_HOW_MANY = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "x": 0, "all": 0, "any": 0}
-_AS_A_SORCERY = re.compile(r"\bas a sorcery\b", re.I)
-_ON_ITS_OWN_TURN = re.compile(r"\bonly during your (?:own )?(?:turn|upkeep|main phase)", re.I)
 # A card's own words for being paid for otherwise, or for less: the table's count of what it costs is then no verdict.
 _PAID_OTHERWISE = re.compile(r"rather than pay|without paying|\bcosts? [^.]*\bless\b|\bconvoke\b|\bdelve\b|\bimprovise\b|\baffinity\b|\bas though\b", re.I)
 # What an effect in play says that makes a player's mana go further than the table counts: spells that cost less, mana added to mana.
@@ -66,26 +59,6 @@ class Options:
         """In words, for a record: what the seat could do, and what the table could not tell."""
         parts = [*([f"cast {', '.join(self.cast)}"] if self.cast else []), *([f"activate {', '.join(self.use)}"] if self.use else [])]
         return "; ".join([*parts, *([f"not read by the table: {', '.join(self.unsure)}"] if self.unsure else [])]) or "nothing"
-
-
-def abilities(text: str) -> list[tuple[str, str, str]]:
-    """The activated abilities in a card's or a token's text, each as (cost, effect, the whole of what is said of it). A
-    keyword ability's are read from its reminder text ("Cycling {2} ({2}, Discard this card: Draw a card.)")."""
-    found = []
-    for line in str(text).splitlines():
-        for part in (_REMINDER.sub("", line).strip(), *_REMINDER.findall(line)):
-            ability = _ABILITY.match(part)
-            if ability:
-                found.append((ability["cost"].strip(), ability["effect"].strip(), part))
-    return found
-
-
-def _place(cost: str, effect: str) -> str:
-    """Where a card must be for this ability of its to be used: a card says "this card" of itself only outside the battlefield."""
-    said = f"{cost}: {effect}".lower()
-    if "this card" not in said:
-        return "battlefield"
-    return "hand" if "discard this card" in said or "from your hand" in said else "exile" if "exile" in said and "graveyard" not in said else "graveyard"
 
 
 def nothing_to_counter(table: Table, text: str) -> bool:
@@ -131,28 +104,35 @@ class _Seat:
         card = self.card(obj)
         return card.text if card is not None else ""
 
+    def abilities(self, obj) -> list[dict]:
+        """The activated abilities of this permanent or card that add no mana, as the table was told them: a permanent's at
+        the level the table counts it to be at, a token's from its definition (`told.known`). A mana ability is no response."""
+        return known(obj, self.lookup).get("abilities") or []
+
     def pays(self, cost: str, but: int | None = None) -> bool | None:
-        """Whether the seat's ready mana pays the mana in this cost, with X at 0; None where the table cannot read the cost
-        or its count of the mana may be short. `but` is a permanent the cost itself taps."""
-        wanted = mana.parse_cost("".join(symbol for symbol in _SYMBOL.findall(cost) if symbol.upper() not in ("{T}", "{Q}")), 0)
+        """Whether the seat's ready mana pays this mana, with X at 0; None where the table cannot read it or its count of
+        the mana may be short. `but` is a permanent the cost itself taps."""
+        wanted = mana.parse_cost(cost, 0)
         if wanted is None:
             return None
         if wanted == (0, []) or mana.plan([wanted], [use for use in self.uses if use.slot != but]) is not None:
             return True
         return None if self.short else False
 
-    def usable(self, obj, cost: str, effect: str, said: str) -> bool | None:
-        """Whether this ability of `obj` could be activated now, as far as its cost can be read; None where it cannot."""
-        game = self.game
-        if _LOYALTY.fullmatch(cost) or re.match(r"Add\b", effect) or _AS_A_SORCERY.search(said) or (_ON_ITS_OWN_TURN.search(said) and game.turn.active != self.seat):
-            return False  # a loyalty ability and one used as a sorcery are for one's own main phase; a mana ability is no response
-        taps, untaps = "{T}" in cost.upper(), "{Q}" in cost.upper()
-        if obj.zone == "battlefield" and ((taps and (obj.tapped or mechanics.summoning_sick(game, obj, self.lookup))) or (untaps and not obj.tapped)):
+    def usable(self, obj, ability: dict) -> bool | None:
+        """Whether this ability of `obj` could be activated now, by what the card data read of its cost (`cost_facts`) and of
+        when it can be activated; None where the table cannot tell. A loyalty ability and one used as a sorcery are for
+        one's own main phase with the stack empty, which a moment to respond at never is."""
+        game, price = self.game, ability["price"]
+        if ability["timing"] == "sorcery" or (ability["timing"] == "own_turn" and game.turn.active != self.seat) or ability["zone"] != obj.zone:
             return False
-        for removed in _REMOVES.finditer(cost):
-            if obj.counters.get(removed["kind"], 0) < _HOW_MANY.get(removed["n"].lower(), 11):  # a number in a word not listed is more than ten
-                return False
-        return self.pays(cost, obj.id if taps else None)
+        if obj.zone == "battlefield" and ((price["taps"] and (obj.tapped or mechanics.summoning_sick(game, obj, self.lookup))) or (price["untaps"] and not obj.tapped)):
+            return False
+        if isinstance(price["life"], int) and price["life"] > game.seats[self.seat].life:
+            return False
+        if any(isinstance(part["delta"], int) and obj.counters.get(part["kind"], 0) < -part["delta"] for part in price["counters"]):
+            return False
+        return self.pays(price["mana"], obj.id if price["taps"] else None)
 
 
 def options(table: Table, database: CardDatabase, seat: int) -> Options:
@@ -177,10 +157,10 @@ def options(table: Table, database: CardDatabase, seat: int) -> Options:
     elsewhere = [obj for obj in game.objects.values() if obj.zone in ("graveyard", "exile")
                  and (obj.owner == seat or any(game.seats[seat].name in str(note.get("text", "")) for note in obj.annotations))]
     for obj in [*(obj for obj in me.mine if not obj.face_down), *(game.objects[i] for i in game.seats[seat].hand), *(obj for obj in elsewhere if obj.face_known_to(seat))]:
-        for cost, effect, said in abilities(me.text(obj)):
-            could = me.usable(obj, cost, effect, said) if _place(cost, effect) == obj.zone else False
+        for ability in me.abilities(obj):
+            could = me.usable(obj, ability)
             if could is not False:
-                (found.use if could else found.unsure).append(f"{obj.name} ({cost}" + ("" if obj.zone == "battlefield" else f", from its {obj.zone}") + ")")
+                (found.use if could else found.unsure).append(f"{obj.name} ({ability['cost']}" + ("" if obj.zone == "battlefield" else f", from its {obj.zone}") + ")")
     found.unsure += ["a face-down permanent" for obj in me.mine if obj.face_down]
     found.unsure += [f"an ability {obj.name} gives" for obj in (game.objects[i] for i in game.battlefield)
                      if not obj.face_down and (obj.controller == seat or (obj.attached_to in game.objects and game.objects[obj.attached_to].controller == seat))

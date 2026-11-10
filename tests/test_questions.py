@@ -8,7 +8,7 @@ from test_briefing import _place
 from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
 from test_plan import Scripted, main_phase, play
 
-from fcsim.play.options import abilities, nothing_to_counter, options
+from fcsim.play.options import nothing_to_counter, options
 
 
 def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents(database, tmp_path):  # noqa: F811
@@ -75,13 +75,54 @@ def test_a_card_that_only_counters_a_spell_is_no_option_without_a_spell_it_could
     assert not nothing_to_counter(table, "Destroy target creature.") and not nothing_to_counter(table, "Choose one —\n• Counter target spell.\n• Draw two cards.")
 
 
-def test_activated_abilities_are_read_from_a_text_with_the_reminder_of_a_keyword():
+def test_where_and_when_an_ability_can_be_activated_is_the_card_datas_to_read_and_the_drivers_to_ask():
+    """What a seat could activate was parsed from each card's text by the driver, reminder text and all. The table is told
+    every activated ability with its cost as facts (`Card.table_facts`); the zone an ability functions in and whether it
+    is a sorcery's in its timing are read there too, a keyword's from its rule, and the driver asks."""
+    from fcsim.cards.model import activated_abilities
     text = ("Flying\nCycling {2} ({2}, Discard this card: Draw a card.)\n{1}{R}, {T}: This creature deals 1 damage to any target.\n"
             "Channel — {1}{G}, Discard this card: Destroy target artifact.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)\n"
-            "Lands you control have \"{T}: Add one mana of any color.\"\n−2: Draw a card.")
-    assert [(cost, effect) for cost, effect, _ in abilities(text)] == [
-        ("{2}, Discard this card", "Draw a card."), ("{1}{R}, {T}", "This creature deals 1 damage to any target."),
-        ("{1}{G}, Discard this card", "Destroy target artifact."), ("{2}", "Attach to target creature you control. Equip only as a sorcery."), ("−2", "Draw a card.")]
+            "Lands you control have \"{T}: Add one mana of any color.\"\n−2: Draw a card.\nUnearth {B}\n{2}{B}: Return this card from your graveyard to your hand.\n"
+            "{G}: Regenerate this creature. Activate only during your turn.\n{3}, Exile this card from your hand: Draw a card. Activate only as a sorcery.")
+    assert [(a["cost"], a["zone"], a["timing"]) for a in activated_abilities(text, "A Made-Up Card")] == [
+        ("{2}, Discard this card", "hand", None), ("{1}{R}, {T}", "battlefield", None), ("{1}{G}, Discard this card", "hand", None), ("{2}", "battlefield", "sorcery"),
+        ("−2", "battlefield", "sorcery"), ("{B}", "graveyard", "sorcery"), ("{2}{B}", "graveyard", None), ("{G}", "battlefield", "own_turn"),
+        ("{3}, Exile this card from your hand", "hand", "sorcery")]
+
+
+def test_an_ability_is_an_option_only_where_its_card_is_and_when_it_can_be_activated(database, tmp_path):  # noqa: F811
+    from test_table_payment import facts
+    made_up = {"Cycler": facts("Cycler", "Draw two cards.\nCycling {U} ({U}, Discard this card: Draw a card.)", type_line="Instant", cost="{4}{U}", keywords=["Cycling"]),
+               "Boots": facts("Boots", "Equipped creature has haste.\nEquip {0}", type_line="Artifact — Equipment", cost="{2}", keywords=["Equip"]),
+               "Walker": facts("Walker", "+1: Draw a card.\n−2: Target player draws a card.", type_line="Legendary Planeswalker — Jace", cost="{1}{U}{U}", loyalty="3"),
+               "Pinger": facts("Pinger", "{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+                               type_line="Artifact Creature — Construct", cost="{X}{X}", power="0", toughness="0")}
+    pod = pod_by_hand(database, tmp_path)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    seat, told = (me + 1) % 3, table.card_lookup
+    table.card_lookup = table.game._lookup = lambda name: made_up.get(name) or told(name)
+
+    def could():
+        return options(table, database, seat)
+    _place(table, seat, "battlefield", {"card": "Island", "count": 3})
+    cycler, = _place(table, seat, "hand", "Cycler")
+    assert could().use == ["Cycler ({U}, Discard this card, from its hand)"] and not could().cast      # five mana to cast it, and three Islands: it can be cycled
+    table.game.seats[seat].hand.remove(cycler.id)
+    table.game.seats[seat].graveyard.append(cycler.id)
+    cycler.zone, cycler.public = "graveyard", True
+    assert not could()                                                           # cycling functions in a hand, and nowhere else
+    _place(table, seat, "battlefield", "Boots")
+    _place(table, seat, "battlefield", {"card": "Walker", "counters": {"loyalty": 3}})
+    assert not could()                                                           # equip is a sorcery's in its timing, and so is a loyalty ability: neither is a response
+    pinger, = _place(table, seat, "battlefield", "Pinger")
+    assert not could()                                                           # {4} with three Islands, and no counter on it to take off
+    pinger.counters["+1/+1"] = 1
+    assert could().use == ["Pinger (Remove a +1/+1 counter from this creature)"]
+    table.game.seats[seat].life = 0                                              # what a cost has its player pay in life it must have
+    delta, = _place(table, seat, "battlefield", "Polluted Delta")
+    assert could().use == ["Pinger (Remove a +1/+1 counter from this creature)"]
+    table.game.seats[seat].life = 1
+    assert "Polluted Delta ({T}, Pay 1 life, Sacrifice this land)" in could().use
 
 
 def cast_a_rock(pod, me, at, others: Scripted, *more) -> None:

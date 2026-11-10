@@ -28,20 +28,25 @@ def _itself(name: str, *, it: bool = False) -> str:
 
 # A loyalty cost (rule 606.4), as the card data writes the symbol: "+1", "−2" with a minus sign, "0", "−X".
 _LOYALTY = re.compile(r"(?P<sign>[+−-]?)(?P<n>\d+|X)")
-# The keyword abilities that are activated abilities with a cost of their own, each with the cost its rule gives it
-# (702.6a, 702.67a, 702.87a, 702.151a, 702.84a, 702.29a and e, 702.53a, 702.107a, 702.97a, 702.128a, 702.129a, 702.141a, 702.122a,
-# 702.171a, 702.184a): "Cycling [cost]" means "[Cost], Discard this card: Draw a card." A rule's list, not cards.
-_KEYWORD_COSTS = {
-    "equip": "{cost}", "fortify": "{cost}", "level up": "{cost}", "reconfigure": "{cost}", "unearth": "{cost}",
-    "cycling": "{cost}, Discard this card", "transmute": "{cost}, Discard this card", "outlast": "{cost}, {{T}}",
-    "scavenge": "{cost}, Exile this card from your graveyard", "embalm": "{cost}, Exile this card from your graveyard",
-    "eternalize": "{cost}, Exile this card from your graveyard", "encore": "{cost}, Exile this card from your graveyard",
-    "crew": "Tap any number of other untapped creatures you control with total power {cost} or greater",
-    "saddle": "Tap any number of other untapped creatures you control with total power {cost} or greater",
-    "station": "Tap another untapped creature you control",
+# The keyword abilities that are activated abilities with a cost of their own, each as its rule gives it (702.6a, 702.67a,
+# 702.87a, 702.151a, 702.84a, 702.29a and e, 702.53a, 702.107a, 702.97a, 702.128a, 702.129a, 702.141a, 702.122a, 702.171a,
+# 702.184a): the cost, where the card is while the ability functions, and whether it says "Activate only as a sorcery".
+# "Cycling [cost]" means "[Cost], Discard this card: Draw a card", and functions only in a hand. A rule's list, not cards.
+_FROM_GRAVEYARD = "{cost}, Exile this card from your graveyard"
+_CREW = "Tap any number of other untapped creatures you control with total power {cost} or greater"
+_KEYWORDS = {
+    "equip": ("{cost}", "battlefield", True), "fortify": ("{cost}", "battlefield", True), "level up": ("{cost}", "battlefield", True),
+    "reconfigure": ("{cost}", "battlefield", True), "unearth": ("{cost}", "graveyard", True),
+    "cycling": ("{cost}, Discard this card", "hand", False), "transmute": ("{cost}, Discard this card", "hand", True), "outlast": ("{cost}, {{T}}", "battlefield", True),
+    "scavenge": (_FROM_GRAVEYARD, "graveyard", True), "embalm": (_FROM_GRAVEYARD, "graveyard", True), "eternalize": (_FROM_GRAVEYARD, "graveyard", True),
+    "encore": (_FROM_GRAVEYARD, "graveyard", True), "crew": (_CREW, "battlefield", False), "saddle": (_CREW, "battlefield", True),
+    "station": ("Tap another untapped creature you control", "battlefield", True),
 }
+# What an activated ability's own text says of when it can be activated (rule 602.5d), and of the turn it can be activated in.
+_AS_A_SORCERY = re.compile(r"\bonly as a sorcery\b", re.IGNORECASE)
+_ON_ONES_OWN_TURN = re.compile(r"\bonly during your (?:own )?(?:turn|upkeep|main phase)", re.IGNORECASE)
 # Such a keyword as a line of text: "Equip {2}", "Basic landcycling {1}{G}", "Crew 3", "Station", "Equip—Pay 3 life.", "Equip legendary creature {1}".
-_KEYWORD_ABILITY = re.compile(r"(?P<keyword>(?:[A-Z][a-z]+ )?[A-Za-z]*?(?P<cycling>[Cc]ycling)|" + "|".join(k.capitalize() for k in _KEYWORD_COSTS if k != "cycling")
+_KEYWORD_ABILITY = re.compile(r"(?P<keyword>(?:[A-Z][a-z]+ )?[A-Za-z]*?(?P<cycling>[Cc]ycling)|" + "|".join(k.capitalize() for k in _KEYWORDS if k != "cycling")
                               + r")(?:(?: [a-z][a-z ]*?)? (?P<cost>(?:\{[^}]+\})+|\d+)|—(?P<words>[^.]+)\.?)?")
 _OF_THE_MANA = re.compile(r"\b(?:that|this) mana\b|\bnext cast\b")  # a sentence about the mana being spent, not about it being made
 _FOR_EACH = re.compile(r"\bfor each (?P<what>[A-Za-z][\w '-]*?) you control(?P<narrowed>[^.]*)")
@@ -553,31 +558,45 @@ def cost_facts(cost: str, name: str = "") -> dict:
     return facts
 
 
+def _functions_in(ability: str) -> str:
+    """The zone a card is in while this ability of it, written "cost: effect", can be activated (rule 113.6): the
+    battlefield, unless it speaks of "this card", which a card says of itself only where it is no permanent: its hand
+    where it is discarded or goes from there, exile where it is there, and else its graveyard."""
+    said = ability.lower()
+    if "this card" not in said:
+        return "battlefield"
+    return "hand" if "discard this card" in said or "from your hand" in said else "exile" if "exile" in said and "graveyard" not in said else "graveyard"
+
+
 def activated_abilities(oracle_text: str, name: str = "") -> list[dict]:
     """Every activated ability in a face's oracle text, mana abilities included, each as {"text": the ability as printed,
-    less its reminder text; "cost": the cost as printed; "price": that cost as facts (`cost_facts`)}. An ability written
-    "cost: effect" is read as written, after an ability word if it has one ("Channel — {3}{U}, Discard this card: ...");
-    a keyword that stands for an activated ability is read with the cost its rule gives it: "Cycling {2}" costs "{2},
-    Discard this card", "Equip {1}" costs "{1}", "Crew 3" costs tapping creatures, which is `owed`. A Class's level bar
-    ("{1}{R}: Level 2", rule 716.2a) also says which level the Class becomes, as `level`.
+    less its reminder text; "cost": the cost as printed; "price": that cost as facts (`cost_facts`); "zone": where the
+    card is while the ability can be activated; "timing": "sorcery" where it can be activated only as a sorcery could
+    be cast, "own_turn" where only in its controller's own turn, else None}. An ability written "cost: effect" is read
+    as written, after an ability word if it has one ("Channel — {3}{U}, Discard this card: ..."); a keyword that stands
+    for an activated ability is read as its rule gives it (`_KEYWORDS`): "Cycling {2}" costs "{2}, Discard this card"
+    from a hand at any time, "Equip {1}" costs "{1}" as a sorcery, "Crew 3" costs tapping creatures, which is `owed`. A
+    loyalty ability is a sorcery's in its timing (rule 606.3), and so is a Class's level bar ("{1}{R}: Level 2", rule
+    716.2a), which also says which level the Class becomes, as `level`.
 
-    An ability the card grants in quotes belongs to something else and is left out. The text is not checked for when
-    the ability may be activated (a zone, a sorcery's timing, "only once each turn"): a table is told what it costs."""
+    An ability the card grants in quotes belongs to something else and is left out. Whether it has been activated
+    already this turn ("only once each turn", a second loyalty ability) is nothing a card's text can say."""
     found = []
     for line in oracle_text.splitlines():
         line = re.sub(r'"[^"]*"', "", re.sub(r"\([^)]*\)", "", line)).strip()
         keyword = _KEYWORD_ABILITY.fullmatch(line)
         if keyword:
-            template = _KEYWORD_COSTS["cycling" if keyword["cycling"] else keyword["keyword"].lower()]
+            template, zone, sorcery = _KEYWORDS["cycling" if keyword["cycling"] else keyword["keyword"].lower()]
             given = keyword["cost"] or keyword["words"]
             if given or "{cost}" not in template:
                 cost = template.format(cost=given)
-                found.append({"text": line, "cost": cost, "price": cost_facts(cost, name)})
+                found.append({"text": line, "cost": cost, "price": cost_facts(cost, name), "zone": zone, "timing": "sorcery" if sorcery else None})
             continue
         match = _ACTIVATED.match(line)
         if match:
-            level = re.fullmatch(r"Level (\d+)", match["effect"])
-            found.append({"text": match[0], "cost": match["cost"], "price": cost_facts(match["cost"], name), **({"level": int(level[1])} if level else {})})
+            level, price = re.fullmatch(r"Level (\d+)", match["effect"]), cost_facts(match["cost"], name)
+            timing = "sorcery" if level or price["loyalty"] is not None or _AS_A_SORCERY.search(match["effect"]) else "own_turn" if _ON_ONES_OWN_TURN.search(match["effect"]) else None
+            found.append({"text": match[0], "cost": match["cost"], "price": price, "zone": _functions_in(match[0]), "timing": timing, **({"level": int(level[1])} if level else {})})
     return found
 
 
