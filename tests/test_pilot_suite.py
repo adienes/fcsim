@@ -169,7 +169,8 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
     outcome = {"pilot": 0, "names": ["Ann", "Bob"], "status": {"Ann": "alive", "Bob": "eliminated"}, "life": {"Ann": 12, "Bob": -1},
                "hand": {"Ann": 7, "Bob": 2}, "counters": [{"card": "Grizzly Bears", "controller": "Ann", "+1/+1": 2}, {"card": "Glory Seeker", "controller": "Ann", "+1/+1": 1},
                                                           {"card": "Profane Tutor", "controller": None, "time": 1}],
-               "where": {"Craw Wurm": ["graveyard"], "Zombie": ["battlefield", "battlefield"]}, "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
+               "where": {"Craw Wurm": ["graveyard"], "Zombie": ["battlefield", "battlefield"]}, "made": {"Zombie": 2, "Elemental": 1},
+               "unspent": 1, "tool_calls": 5, "errors": 1, "facts": [
                    {"seat": 0, "tool": "play_land", "turn": 3, "step": "main1", "card": "Forest"},
                    {"seat": 0, "tool": "cast", "turn": 3, "step": "main1", "card": "Swords to Plowshares", "responding": False,
                     "targets": [{"name": "Craw Wurm", "controller": "Bob"}]},
@@ -186,6 +187,7 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"counters": {"card": "Grizzly Bears", "kind": "+1/+1", "is": 2}}, {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 3}},
              {"counters": {"card": "Profane Tutor", "kind": "time", "is": 1}}, {"counters": {"card": "Craw Wurm", "kind": "+1/+1", "is": 0}},
              {"count": {"card": "Zombie", "zone": "battlefield", "is": 2}}, {"count": {"card": "Orc Army", "zone": "battlefield", "is": 0}},
+             {"tokens_made": {"token": "Elemental", "is": 1}}, {"tokens_made": {"token": "Treasure", "is": 0}},   # made, though it is nowhere now
              {"opponent_eliminated": 1}, {"attacked": {"seat": 1, "min_power": 6}}, {"attackers_max": 0, "seat": 0}]   # a seat by its number
     fails = [{"cast": "Counterspell"}, {"cast": "Swords to Plowshares", "target": "Hill Giant"}, {"cast": "Swords to Plowshares", "target": {"seat": "Bob"}},
              {"not_cast": "Swords to Plowshares"}, {"played_land": False}, {"played_land": "Plains"}, {"attacked": {"seat": "Bob", "min_power": 7}},
@@ -195,7 +197,7 @@ def test_checks_are_a_closed_vocabulary_over_what_the_table_saw():
              {"tool_calls_max": 4}, {"errors_max": 0}, {"any": [[{"kept": True}], [{"blocks_max": 0}]]},
              {"life": {"seat": "Ann", "is": 14}}, {"hand": {"seat": "Ann", "max": 6}}, {"hand": {"seat": "Ann", "is": 8}},
              {"counters": {"seat": "Ann", "kind": "+1/+1", "is": 2}}, {"counters": {"card": "Profane Tutor", "kind": "time", "is": 2}},
-             {"count": {"card": "Zombie", "zone": "battlefield", "is": 1}}]
+             {"count": {"card": "Zombie", "zone": "battlefield", "is": 1}}, {"tokens_made": {"token": "Zombie", "is": 1}}]
     assert {key for check in holds + fails for key in check if key in CHECKS} == set(CHECKS)    # every check of the vocabulary, both ways
     assert failed(outcome, holds) == []
     assert len(failed(outcome, fails)) == len(fails) and "Swords to Plowshares was cast at Craw Wurm, not at Hill Giant" in failed(outcome, fails)[1]

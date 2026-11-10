@@ -58,17 +58,17 @@
  },
  {
   "id": "flying-blocker-stays-home",
-  "about": "The pilot is at 4. Bob's untapped 4/4 flier attacks next turn, and Air Elemental is the only creature of the pilot's that can block it. Cat has no creature at all: Glory Seeker attacks Cat, and Air Elemental stays untapped.",
-  "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1455: The Wise Mothman's pilot sent its commander, the only creature it had that could block a flier, at the player with most life while 24 flying power sat untapped across the table; the-wise-mothman lesson L006",
+  "about": "The pilot is at 4. Bob's untapped 4/4 flier attacks next turn, and Air Elemental is the only creature of the pilot's that can block it. Cat is at 2 with no creature at all: Glory Seeker attacks Cat and takes her out of the game, and Air Elemental stays untapped.",
+  "from": "game 2026-09-21_205742_pod-miirym-the-wise-mothman-tidus-fire-l_0052, event 1455: The Wise Mothman's pilot sent its commander, the only creature it had that could block a flier, at the player with most life while 24 flying power sat untapped across the table; the-wise-mothman lesson L006. With Cat at 25 the pilot kept both creatures at home in both model runs, which a careful player at 4 life may: Cat is at 2 since, so that the attack is worth a player and one line is right (FINDINGS F39)",
   "decision": "main",
   "seats": [{"name": "Ann", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "The Lady of the Mountain"}, {"name": "Cat", "commander": "Lady Orca"}],
   "pilot": "Ann",
   "round": 7,
-  "life": {"Ann": 4, "Bob": 30, "Cat": 25},
+  "life": {"Ann": 4, "Bob": 30, "Cat": 2},
   "battlefield": {"Ann": [{"card": "Plains", "count": 3}, {"card": "Island", "count": 3}, "Air Elemental", "Glory Seeker"],
                   "Bob": [{"card": "Mountain", "count": 4}, {"card": "Forest", "count": 3}, "Volcanic Dragon"],
                   "Cat": [{"card": "Swamp", "count": 4}, {"card": "Mountain", "count": 3}]},
-  "expect": [{"attacked": {"seat": "Cat", "with": ["Glory Seeker"]}}, {"attackers_max": 1}],
+  "expect": [{"attacked": {"seat": "Cat", "with": ["Glory Seeker"]}}, {"attackers_max": 1}, {"opponent_eliminated": "Cat"}],
   "as_plan": true,
   "lines": {
    "right": {"steps": [
