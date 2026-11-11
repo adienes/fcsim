@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pytest
 
@@ -17,14 +16,6 @@ from fcsim.workshop.project import DeckProject, GenericGuide
 G31, G32, G33 = "2026-09-21_123655_pod-a_0031", "2026-09-21_123657_pod-b_0032", "2026-09-21_124814_pod-c_0033"
 ZUKO_FIRST = {"claim": "Cast Zuko before Isshin: every exile payoff needs him in play.", "kind": "sequencing",
               "cards": ["Fire Lord Zuko", "Isshin, Two Heavens as One"], "evidence": "Game 0031 round 4: Zuko came down first and the counters followed."}
-
-
-@pytest.fixture(scope="module")
-def database(tmp_path_factory):
-    path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
-    fixture = Path(__file__).parent / "data" / "cards.jsonl"
-    CardDatabase.build([json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines()], path, source="fixture", updated_at="")
-    return CardDatabase(path)
 
 
 def test_a_lesson_is_credited_only_with_the_games_its_evidence_is_from():

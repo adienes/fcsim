@@ -6,6 +6,7 @@ import pytest
 
 from fcsim.table import ScriptedRunner, Table
 from test_table import hand, pass_until, seats, spell_in_hand, started
+from test_table_fixes import replays
 
 
 def test_holds_and_step_triggers_hand_mechanical_steps_to_a_seat():
@@ -456,7 +457,7 @@ def test_a_script_names_the_token_it_made_and_never_the_permanent_that_made_it(d
         runner.step(seat, {"priority": "pass_priority", "declare_attackers": "declare_attackers", "discard": "finish_step"}.get(kind, kind))
     names = [c.get("name") for c in table.view(0)["battlefield"]]
     assert "Elemental" not in names and maker in names                                         # the token is gone either way, and its maker never is
-    assert _replays(table)
+    assert replays(table)
 
 
 def test_a_script_adds_mana_to_its_controllers_pool_for_as_long_as_it_says():
@@ -470,7 +471,7 @@ def test_a_script_adds_mana_to_its_controllers_pool_for_as_long_as_it_says():
     for seat in (0, 1, 2):
         runner.step(seat, "pass_priority")
     assert table.view(1)["seats"][0]["mana_pool"] == "{R}{R}" and table.game.seats[0].pool == [["R", "end_of_combat"], ["R", "end_of_combat"]]
-    assert any("resolves by script" in line and "adds {R}{R} (until end of combat)" in line for line in table.events[-1]["public"]) and _replays(table)
+    assert any("resolves by script" in line and "adds {R}{R} (until end of combat)" in line for line in table.events[-1]["public"]) and replays(table)
 
 
 def test_a_hook_of_a_journal_from_before_scripts_said_more_keeps_no_script_that_says_it():
@@ -481,7 +482,7 @@ def test_a_hook_of_a_journal_from_before_scripts_said_more_keeps_no_script_that_
         handle = next(o["handle"] for o in table.view(None)["battlefield"] if o["name"] == maker)
         table.apply_hooks([{"kind": "step_trigger", "handle": handle, "step": "begin_combat", "whose": 0, "text": MAKER, "script": ELEMENTAL, "scripted": True},
                            {"kind": "event_trigger", "handle": handle, "on": {"event": "attacks", "self": True}, "text": "Firebending 1", "script": [{"mana": {"add": "R"}}]}])
-        assert ["script" in entry for entry in table.game.ledger] == [kept, kept] and _replays(table)
+        assert ["script" in entry for entry in table.game.ledger] == [kept, kept] and replays(table)
     assert "is not one of" in __import__("fcsim.table.scripts", fromlist=["x"]).problem([{"op": "mana", "add": "R"}], says_more=False)
 
 
@@ -683,10 +684,6 @@ def _offered(table: Table) -> list[str]:
     return sorted(t["text"] for t in table.view(None)["waiting_triggers"])
 
 
-def _replays(table: Table) -> bool:
-    return Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
-
-
 def _targeting(mechanics: int | None = None) -> tuple[Table, ScriptedRunner]:
     """Ann with a Dragon and a Warden, Bob with a Mage and a Wand, the first three with the trigger of their name."""
     from test_table_fixes import handle_of, with_tokens
@@ -702,7 +699,7 @@ def test_a_trigger_can_wait_on_a_permanent_or_a_player_becoming_the_target_of_a_
     runner.step(0, "cast", {"card": f"@{spell}", "targets": [{"object": "@Dragon"}, {"seat": 1}]})    # her own spell at her own Dragon, and at Bob
     runner.step(0, "pass_priority")
     assert _offered(table) == sorted([f"{TARGETED[0][1]} (because Dragon became the target of {spell} (Ann))", f"{TARGETED[2][1]} (because Bob became the target of {spell} (Ann))"])
-    assert table.expected() == [(0, "triggers")] and _replays(table)
+    assert table.expected() == [(0, "triggers")] and replays(table)
     # An opponent's ability at the Dragon: no spell, so not the Dragon's own trigger; the Warden's is about any creature of Ann's.
     table, runner = _targeting()
     runner.step(0, "pass_priority")
@@ -715,11 +712,11 @@ def test_a_trigger_can_wait_on_a_permanent_or_a_player_becoming_the_target_of_a_
     runner.step(0, "pass_priority")
     assert _offered(table) == [f"{TARGETED[2][1]} (because Bob became the target of Warden (Ann), an ability)"] and table.expected() == [(1, "triggers")]
     runner.step(1, "add_trigger", {})
-    assert [item["source"] for item in table.view(None)["stack"]] == ["Warden", "Mage"] and _replays(table)
+    assert [item["source"] for item in table.view(None)["stack"]] == ["Warden", "Mage"] and replays(table)
     old, runner = _targeting(mechanics=14)                                                             # a journal of before: a target was no fact
     runner.step(0, "cast", {"card": f"@{spell_in_hand(old, 0)}", "targets": [{"object": "@Dragon"}]})
     runner.step(0, "pass_priority")
-    assert _offered(old) == [] and _replays(old)
+    assert _offered(old) == [] and replays(old)
 
 
 def test_one_ability_that_waits_on_an_attack_or_on_being_targeted_is_one_hook_and_ward_is_a_pattern():

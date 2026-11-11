@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from test_hooks import anyone_could_act, at_the_command_line, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
-from test_pod import OK, ScriptedSeat, combat_game, database, decks  # noqa: F401 - `database` and `combat_game` are fixtures
+from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
 
 from fcsim import cli
 from fcsim.cli import shared
@@ -42,7 +42,7 @@ def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(comba
     assert "game 3 of 3 (seed 12)" in out and "3 game(s). With so few" in out and "RUBRIC  how many games got each verdict" in out
 
 
-def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(database, tmp_path, monkeypatch):  # noqa: F811
+def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(database, tmp_path, monkeypatch):
     from fcsim.workshop.project import DeckProject
 
     source = tmp_path / "talrand.txt"
@@ -80,7 +80,7 @@ def test_a_game_stopped_by_the_session_limit_can_wait_for_the_reset_and_take_its
     assert cli.main(["pod", "a.txt", "b.txt", "c.txt", "--cycles", "10"]) == 1 and len(calls) == 1      # not asked to wait: it stops, as before
 
 
-def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_played_can_be_taught(database, tmp_path, monkeypatch, capsys):  # noqa: F811
+def test_an_opponent_drawn_at_random_is_a_deck_project_and_every_project_that_played_can_be_taught(database, tmp_path, monkeypatch, capsys):
     """The opponents' pilots met their decks as strangers every game, and a playtest is only as good as the table it is played at."""
     monkeypatch.chdir(tmp_path)
     mine = decks(tmp_path)[0]

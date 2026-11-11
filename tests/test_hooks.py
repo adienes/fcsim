@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
-from fcsim.cards import CardDatabase, read_decklist, resolve
+from fcsim.cards import read_decklist, resolve
 from fcsim.cards.model import Card, Face
 from fcsim.play.gamedir import GameDirectory
 from fcsim.play.gamedir import table_lookup
@@ -22,14 +22,6 @@ DECAYED = {"name": "Zombie", "types": "Creature — Zombie", "power": 2, "toughn
 PLAIN = {"name": "Zombie", "types": "Creature — Zombie", "power": 2, "toughness": 2}
 ATTACKS = {"controller": "its controller", "kind": "event_trigger", "on": {"event": "attacks", "self": True, "who": "you"},
            "text": "Decayed — When this creature attacks, sacrifice it at end of combat."}
-
-
-@pytest.fixture(scope="module")
-def database(tmp_path_factory):
-    path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
-    fixture = Path(__file__).parent / "data" / "cards.jsonl"
-    CardDatabase.build([json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines()], path, source="fixture", updated_at="")
-    return CardDatabase(path)
 
 
 def at_the_command_line(monkeypatch, name: str, replacement) -> None:

@@ -5,18 +5,9 @@ from __future__ import annotations
 
 import pytest
 
-from fcsim.table import ScriptedRunner, Table
-from test_table import pass_until, seats
+from test_table import pass_until
 from test_table_fixes import handle_of, replays
-
-
-def at_main(**more) -> tuple[Table, ScriptedRunner]:
-    table = Table(seats(), seed=5, first=0, **more)
-    runner = ScriptedRunner(table)
-    for seat in range(3):
-        runner.step(seat, "keep")
-    pass_until(table, runner, "main1")
-    return table, runner
+from test_table_rules import at_main
 
 
 @pytest.mark.parametrize(("mutation", "reason"), [({"op": "life", "seat": 1, "set": 0}, "0 life, rule 704.5a"),

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import pod_by_hand
 from test_plan import Scripted
 
 from fcsim.play.auditflow import AuditFlow
@@ -13,7 +13,7 @@ from fcsim.play.sessions import Sessions
 from fcsim.play.sitting import Sitting
 
 
-def test_each_piece_of_the_driver_works_on_a_sitting_with_only_the_pieces_it_names(database, tmp_path):  # noqa: F811
+def test_each_piece_of_the_driver_works_on_a_sitting_with_only_the_pieces_it_names(database, tmp_path):
     sitting: Sitting = pod_by_hand(database, tmp_path).sitting
     table, me = sitting.table, sitting.table.game.turn.active
     others = [seat for seat in range(3) if seat != me]

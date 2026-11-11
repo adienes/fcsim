@@ -7,7 +7,7 @@ import re
 
 import pytest
 from test_briefing import _place
-from test_hooks import NAMES, database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import NAMES, pod_by_hand
 from test_plan import Scripted
 
 from fcsim.agents import FakeRunner, Reply, Roles, RunnerError
@@ -16,7 +16,7 @@ from fcsim.play.pod import Pod
 from fcsim.table import Table
 
 
-def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):  # noqa: F811
+def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):
     """A driver stopped at a checkpoint, the verdict with these findings against the active seat put into effect."""
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -40,7 +40,7 @@ LIFE = {"summary": "Two life was not paid.", "fix_mutations": [{"op": "life", "s
 TAP = {"summary": "The Island should be tapped.", "fix_mutations": [{"op": "tap", "objs": "THE ISLAND"}]}
 
 
-def test_an_exact_fix_is_one_question_and_the_table_makes_it_as_the_seats_own_correction(database, tmp_path):  # noqa: F811
+def test_an_exact_fix_is_one_question_and_the_table_makes_it_as_the_seats_own_correction(database, tmp_path):
     runner = Scripted()
     pod, me, island = at_an_audit(database, tmp_path, [LIFE, TAP], runner)
     game, events = pod.sitting.table.game, pod.sitting.table.events
@@ -53,7 +53,7 @@ def test_an_exact_fix_is_one_question_and_the_table_makes_it_as_the_seats_own_co
     assert pod.sitting.report["triage"][-1]["about"] == "the auditor's fix" and pod.sitting.report["triage"][-1]["respond"] is False
 
 
-def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_hand(database, tmp_path):  # noqa: F811
+def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_hand(database, tmp_path):
     def by_hand(tool, prompt):
         assert "The rules auditor found a problem with what you did" in prompt and "Two life was not paid." in prompt
         tool("act", because="I paid one life, not two.", mutations=[{"op": "life", "seat": tool("get_view")["you"], "delta": -1}])
@@ -64,7 +64,7 @@ def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_han
     assert pod.sitting.report["triage"][-1]["respond"] is True
 
 
-def test_a_fix_the_table_refuses_is_never_offered_and_a_finding_without_one_is_corrected_in_a_session(database, tmp_path):  # noqa: F811
+def test_a_fix_the_table_refuses_is_never_offered_and_a_finding_without_one_is_corrected_in_a_session(database, tmp_path):
     seen = []
     runner = Scripted(lambda tool, prompt: seen.append(prompt) or tool("finish_step"))
     broken = {"summary": "A card that is nowhere should be exiled.", "fix_mutations": [{"op": "move", "obj": "c9999", "to": "exile"}]}
@@ -127,7 +127,7 @@ def corrects_and_finishes(tool, prompt) -> None:
 
 
 @pytest.mark.parametrize("exact", [None, "first", "second"])
-def test_a_late_verdict_against_two_seats_is_applied_whole_though_the_first_finishes_its_own_correction(database, tmp_path, exact):  # noqa: F811
+def test_a_late_verdict_against_two_seats_is_applied_whole_though_the_first_finishes_its_own_correction(database, tmp_path, exact):
     """A game stopped here with `Corrections are made at an audit checkpoint`: the first seat finished its correction
     itself, the tidying-up after its call released the checkpoint, and the second seat's correction could not be opened.
     The same with a fix the auditor wrote exactly, accepted without a session, on either side of a correction made by hand."""
@@ -152,7 +152,7 @@ def test_a_late_verdict_against_two_seats_is_applied_whole_though_the_first_fini
     assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == game.to_dict()
 
 
-def test_a_checkpoint_is_nobodys_to_release_while_a_verdict_is_applied_and_a_game_stopped_part_way_still_owes_the_audit(database, tmp_path):  # noqa: F811
+def test_a_checkpoint_is_nobodys_to_release_while_a_verdict_is_applied_and_a_game_stopped_part_way_still_owes_the_audit(database, tmp_path):
     def no_session(tool, prompt):
         raise RunnerError("You've hit your session limit")
     pod = pod_by_hand(database, tmp_path)
@@ -197,7 +197,7 @@ def ruling(pod, decision: str) -> FakeRunner:
 
 
 @pytest.mark.parametrize("decision", ["overrule", "uphold"])
-def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_ruled_on_again_before_it_ends_a_game(database, tmp_path, decision):  # noqa: F811
+def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_ruled_on_again_before_it_ends_a_game(database, tmp_path, decision):
     """A late audit of a turn's second stretch was not shown the first, reported as never put on the stack a trigger that
     had resolved there, and the trigger queued for it took a player from 6 life to -3: that ended the game."""
     pod = pod_by_hand(database, tmp_path)
@@ -274,7 +274,7 @@ def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_rul
         f"LOOKED AT A SECOND TIME BY THE JUDGE before {NAMES[victim]} (0 life, rule 704.5a) was removed, AND NOT UPHELD: what had been done for it was taken back")
 
 
-def test_a_fix_or_a_correction_that_would_take_a_player_out_is_put_to_the_judge_and_not_made_if_it_is_not_upheld(database, tmp_path):  # noqa: F811
+def test_a_fix_or_a_correction_that_would_take_a_player_out_is_put_to_the_judge_and_not_made_if_it_is_not_upheld(database, tmp_path):
     def at_the_audit(where, finding: dict, runner: Scripted, decision: str):
         pod = pod_by_hand(database, tmp_path / where)
         table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -323,7 +323,7 @@ def judged(pod, decision: str) -> FakeRunner:
 
 
 @pytest.mark.parametrize("decision", ["overrule", "uphold"])
-def test_an_objection_given_with_a_no_to_the_auditors_fix_goes_to_the_judge_at_once_and_no_session_is_opened(database, tmp_path, decision, monkeypatch):  # noqa: F811
+def test_an_objection_given_with_a_no_to_the_auditors_fix_goes_to_the_judge_at_once_and_no_session_is_opened(database, tmp_path, decision, monkeypatch):
     import fcsim.play.corrections as correcting
     rulers = {}
     real = correcting.Corrections.__init__
@@ -349,7 +349,7 @@ def test_an_objection_given_with_a_no_to_the_auditors_fix_goes_to_the_judge_at_o
     assert pod.sitting.report["rulings"][-1]["decision"] == decision and table.game.rulings[-1]["text"] == "No life is owed for a land."
 
 
-def test_a_trigger_the_auditor_found_missed_is_declined_in_a_session_only_if_the_judge_overrules_the_finding(database, tmp_path):  # noqa: F811
+def test_a_trigger_the_auditor_found_missed_is_declined_in_a_session_only_if_the_judge_overrules_the_finding(database, tmp_path):
     def queued(where: str, decision: str, declines):
         pod = pod_by_hand(database, tmp_path / where)
         table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -382,7 +382,7 @@ def test_a_trigger_the_auditor_found_missed_is_declined_in_a_session_only_if_the
     assert pod.sitting.table.game.seats[me].failed_disputes == 1
 
 
-def test_a_dispute_about_a_finding_is_answered_by_the_judge_and_not_by_the_auditor_that_made_it(database, tmp_path):  # noqa: F811
+def test_a_dispute_about_a_finding_is_answered_by_the_judge_and_not_by_the_auditor_that_made_it(database, tmp_path):
     """In one game the finding that decided it was objected to, and the auditor that had made it answered that it stood."""
     from fcsim.tools import PLAYER_TOOLS
     assert "or a judge where your claim is against a finding of the auditor's" in next(t for t in PLAYER_TOOLS if t["name"] == "dispute")["description"]

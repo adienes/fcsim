@@ -4,24 +4,13 @@ import json
 import urllib.request
 from pathlib import Path
 
-import pytest
 
 from fcsim.agents import Budget, FakeRunner, Reply
-from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
 from fcsim.play import goldfish
 from fcsim.play.goldfish import GOLDFISH
 
 DECK = "1 Sol Ring\n1 Counterspell\n1 Opt\n96 Island\n\n1 Talrand, Sky Summoner\n"
-
-
-@pytest.fixture(scope="module")
-def database(tmp_path_factory):
-    path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
-    fixture = Path(__file__).parent / "data" / "cards.jsonl"
-    CardDatabase.build([json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines()], path,
-                       source="fixture", updated_at="")
-    return CardDatabase(path)
 
 
 class ScriptedPilot:

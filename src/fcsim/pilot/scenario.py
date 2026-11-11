@@ -44,11 +44,11 @@ look like a deck are part of what a game puts to it: asked whether to keep two l
 
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..audit.suite import load_scenarios as read_suite
 from ..cards import CardDatabase, Deck, parse_decklist, resolve, validate_deck
 from ..play.gamedir import table_lookup
 from ..table import STEPS, ScriptedRunner, Table, mutations
@@ -68,11 +68,8 @@ _QUIET = {"priority": ("pass_priority", {}), "declare_attackers": ("declare_atta
 
 
 def load_scenarios(directory: Path = SUITE_DIR) -> list[dict]:
-    scenarios = []
-    for path in sorted(directory.glob("*.json")):
-        for scenario in json.loads(path.read_text(encoding="utf-8")):
-            scenarios.append({"tier": path.stem, **scenario})
-    return scenarios
+    """The pilot suite's scenarios, read as the audit suite's are: each file of the directory is a tier."""
+    return read_suite(directory)
 
 
 @dataclass

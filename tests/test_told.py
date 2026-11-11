@@ -166,6 +166,19 @@ def test_what_the_auditor_is_told_the_table_pays_and_does_is_in_the_record_as_th
     assert re.search(r"Tinkers' Guild \[c\d+\]; .*level 2", describe(table.view(None)))                 # and the board the auditor reads says which level it is
 
 
+def test_the_judge_is_told_the_same_of_the_table_as_the_auditor_whose_findings_it_rules_on():
+    """The judge reads the same record, and a second ruling of its decides whether a player leaves the game: what the
+    table did by itself must not look to it like something a player left undone, or did twice."""
+    from fcsim.audit import judge
+    for prompt in (judge.SYSTEM, *(text for name, text in vars(judge).items() if name.isupper() and isinstance(text, str) and "How this table works" in text)):
+        said = " ".join(prompt.split())
+        assert ("An activated ability's own cost it pays as well, where the ability is one printed on the card (the tap or untap of its source, its sacrifice or exile, "
+                "a discard, life, counters, a planeswalker's loyalty), and a part it did not pay is a \"table warning\" of that event.") in said
+        assert ("A planeswalker's printed loyalty as it enters, a suspended card's time counter in its owner's upkeep and a Class's level as its level ability resolves "
+                "are the table's own doing too; and a commander that another player's effect puts into its owner's hand or library goes there, with the table's "
+                "question to its owner, and the answer, in the record.") in said
+
+
 def test_a_commander_another_player_moves_is_in_the_record_with_the_tables_question_and_its_owners_answer_as_the_auditor_is_told():
     assert ("The table makes the move from a graveyard or from exile itself, and replaces a move to hand or library that the commander's own owner makes: it stays "
             "out of the command zone there only where its owner said so. Where another player's effect puts a commander into its owner's hand or library, the card "

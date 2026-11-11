@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import pod_by_hand
 
-from fcsim.audit.suite import _place as _put
+from fcsim.audit.suite import place as _put
 
 
 def _place(table, seat: int, zone: str, spec) -> list:
@@ -21,7 +21,7 @@ def cards_section(briefing: str) -> str:
     return briefing.split("CARDS IN PLAY")[1].split("YOUR NOTES")[0]
 
 
-def test_cards_in_graveyards_and_exile_are_named_and_only_the_live_ones_are_given_in_full(database, tmp_path):  # noqa: F811
+def test_cards_in_graveyards_and_exile_are_named_and_only_the_live_ones_are_given_in_full(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     _place(table, me, "battlefield", "Rhystic Study")
@@ -42,7 +42,7 @@ def test_cards_in_graveyards_and_exile_are_named_and_only_the_live_ones_are_give
     assert f"  command: {mine['name']} [{mine['handle']}]" in told
 
 
-def test_what_a_seat_alone_was_told_is_not_repeated_at_length_in_the_news(database, tmp_path):  # noqa: F811
+def test_what_a_seat_alone_was_told_is_not_repeated_at_length_in_the_news(database, tmp_path):
     """A library looked through is ninety names in the result of the look, and was ninety names again in the news that
     headed the next result."""
     from fcsim.play import briefing as brief
@@ -55,7 +55,7 @@ def test_what_a_seat_alone_was_told_is_not_repeated_at_length_in_the_news(databa
     assert len(" ".join(table.events[-1]["private"][str(me)])) > 700               # the table told it all, once
 
 
-def test_a_wake_that_carries_on_is_told_the_table_and_only_the_cards_that_are_new(database, tmp_path):  # noqa: F811
+def test_a_wake_that_carries_on_is_told_the_table_and_only_the_cards_that_are_new(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     _place(table, me, "battlefield", "Rhystic Study")
@@ -69,7 +69,7 @@ def test_a_wake_that_carries_on_is_told_the_table_and_only_the_cards_that_are_ne
     assert again.split("CARDS NEW SINCE YOUR BRIEFING")[1].strip().splitlines() == ["Sol Ring {1} — Artifact", "    {T}: Add {C}{C}."]
 
 
-def test_the_briefing_says_whether_the_land_for_the_turn_is_played_and_what_the_mana_pays_for_together(database, tmp_path):  # noqa: F811
+def test_the_briefing_says_whether_the_land_for_the_turn_is_played_and_what_the_mana_pays_for_together(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     assert "LAND FOR THE TURN: not played yet. You hold " in pod.sitting.briefing(me) and "LAND FOR THE TURN" not in pod.sitting.briefing((me + 1) % 3)
@@ -92,7 +92,7 @@ def test_the_briefing_says_whether_the_land_for_the_turn_is_played_and_what_the_
                         "- together: Opt + Counterspell (3 of the 4)"]                     # the fullest first, and never three: that is six or more
 
 
-def test_standings_and_lethal_are_counted_only_from_what_the_table_knows(database, tmp_path):  # noqa: F811
+def test_standings_and_lethal_are_counted_only_from_what_the_table_knows(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     victim, other = (me + 1) % 3, (me + 2) % 3
@@ -119,7 +119,7 @@ def test_standings_and_lethal_are_counted_only_from_what_the_table_knows(databas
     assert "LETHAL" not in pod.sitting.briefing(victim) and "BEFORE YOU ATTACK" not in pod.sitting.briefing(victim)   # only on one's own turn
 
 
-def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_cards_it_already_gave(database, tmp_path):  # noqa: F811
+def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_cards_it_already_gave(database, tmp_path):
     from fcsim.tools import SeatTools
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -133,7 +133,7 @@ def test_the_result_that_carries_a_wake_on_shows_the_table_again_but_not_the_car
     assert "CARDS IN PLAY" not in result["table"] and "YOUR NOTES" not in result["table"] and "Whenever an opponent casts" not in result["table"]
 
 
-def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is_unsure_of_are_said_to_be(database, tmp_path):  # noqa: F811
+def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is_unsure_of_are_said_to_be(database, tmp_path):
     from fcsim.play import moments
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
@@ -160,7 +160,7 @@ def test_mana_that_pays_only_for_some_things_is_told_apart_and_sums_the_table_is
     assert "(changed as it is dealt: Pir: 1, times 2 for Furnace of Rath)" in moments.arithmetic(Sums(changed=["Pir: 1, times 2 for Furnace of Rath"]), me)
 
 
-def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longer_has_as_the_workshop_reads_a_primer(database, tmp_path):  # noqa: F811
+def test_a_pilot_is_told_which_cards_its_primer_speaks_of_that_its_list_no_longer_has_as_the_workshop_reads_a_primer(database, tmp_path):
     from fcsim.play import manual
     pod = pod_by_hand(database, tmp_path)
     decks, names = pod.sitting.decks, pod.sitting.names
@@ -190,12 +190,12 @@ def test_the_briefing_says_what_a_castable_card_costs_besides_and_the_pilot_reco
     assert "ended with 3 mana source(s) untapped (the mana alone for Pact, whose additional cost the table cannot check)" in told
 
 
-def _board(database, battlefield: list, hand: list[str]):  # noqa: F811
+def _board(database, battlefield: list, hand: list[str]):
     from fcsim.audit import build
     return build({"id": "board", "about": "", "battlefield": {"Ann": battlefield}, "hand": {"Ann": hand}, "script": [], "expect": {}}, database)
 
 
-def test_what_the_mana_pays_for_is_named_and_paid_by_the_table_and_a_set_is_given_payments_only_where_the_tables_own_choice_could_fail(database):  # noqa: F811
+def test_what_the_mana_pays_for_is_named_and_paid_by_the_table_and_a_set_is_given_payments_only_where_the_tables_own_choice_could_fail(database):
     """The payments printed for each card alone tapped the same lands, and a pilot that copied two of them was refused the
     second. Nothing is printed to copy: "auto" pays. What the block claims is played here, every order of every set."""
     from fcsim.play import briefing as brief
@@ -219,7 +219,7 @@ def test_what_the_mana_pays_for_is_named_and_paid_by_the_table_and_a_set_is_give
     assert all("ok" in result for result in cast(table, runner, chosen[0], given))        # and the payments it is given are the table's, and work
 
 
-def test_a_payment_the_table_chooses_taps_nothing_the_cost_is_paid_without_and_keeps_colours_only_for_what_could_still_be_cast(database):  # noqa: F811
+def test_a_payment_the_table_chooses_taps_nothing_the_cost_is_paid_without_and_keeps_colours_only_for_what_could_still_be_cast(database):
     table, runner = _board(database, ["Forest", "Sol Ring"], ["Arcane Signet"])
     assert "tapping Sol Ring." in table.act(0, "cast", {"card": runner.handle(0, "@Arcane Signet"), "payment": "auto"})["log"][0]   # not the Forest as well: three mana for {2}
     # Counterspell and Time Warp cannot be cast this turn, so their four blue symbols are nothing to keep the Island for; the Elves can be, and want the Forest.
@@ -228,7 +228,7 @@ def test_a_payment_the_table_chooses_taps_nothing_the_cost_is_paid_without_and_k
     assert [a["name"] for a in table.affordable(0)] == ["Llanowar Elves"]
 
 
-def test_the_attacks_nothing_untapped_could_block_are_listed_as_the_table_counts_them_and_nothing_is_said_where_there_is_none(database, tmp_path):  # noqa: F811
+def test_the_attacks_nothing_untapped_could_block_are_listed_as_the_table_counts_them_and_nothing_is_said_where_there_is_none(database, tmp_path):
     """In the first model run of the suite a pilot kept home a token it was to sacrifice at the end step although one
     opponent had no untapped creature. The briefing states which attacks are open; whether to make one stays the pilot's."""
     pod = pod_by_hand(database, tmp_path)

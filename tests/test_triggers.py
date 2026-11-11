@@ -6,7 +6,7 @@ import json
 
 import pytest
 from test_briefing import _place
-from test_hooks import OK, database, pod_by_hand, wherever_bound  # noqa: F401 - `database` is the fixture
+from test_hooks import OK, pod_by_hand, wherever_bound
 from test_plan import Scripted
 from test_tools import seat_tools
 
@@ -39,7 +39,7 @@ def test_the_driver_says_no_to_exactly_the_scripts_the_table_refuses(text, scrip
     assert not any(call["error"] for call in tools.calls)
 
 
-def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_what_the_table_did_not_check(database, tmp_path):  # noqa: F811
+def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_what_the_table_did_not_check(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     bowmasters = ("When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, "
@@ -65,7 +65,7 @@ def test_a_waiting_trigger_is_marked_with_whether_a_script_may_resolve_it_and_wh
     assert "script: no" in pod.sitting.roles.seats[me].prompts[0] and 'only for a trigger marked "script: yes"' in pod.sitting.roles.seats[me].prompts[0]
 
 
-def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(database, tmp_path):  # noqa: F811
+def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(database, tmp_path):
     from fcsim.play import moments
     pod = pod_by_hand(database, tmp_path)
     table = pod.sitting.table
@@ -80,7 +80,7 @@ def test_a_draw_the_table_made_for_the_turn_is_said_to_be_the_tables_own(databas
     assert moments.set_off(table) == "What set them off: the table learned what this permanent triggers on after it had entered, and puts its trigger in front of you now."
 
 
-def test_a_permanent_that_arrives_on_anothers_turn_is_seen_to_by_its_controller_whoevers_wake_was_ending(database, tmp_path):  # noqa: F811
+def test_a_permanent_that_arrives_on_anothers_turn_is_seen_to_by_its_controller_whoevers_wake_was_ending(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, active = pod.sitting.table, pod.sitting.table.game.turn.active
     owner = table.game.turn_order_from(active)[1]
@@ -98,7 +98,7 @@ def test_a_permanent_that_arrives_on_anothers_turn_is_seen_to_by_its_controller_
     assert pod.scheduler.arrived == {} and study.id in pod.scheduler.greeted
 
 
-def test_an_audit_that_begins_inside_a_turn_is_given_the_part_of_the_turn_audited_before(database):  # noqa: F811
+def test_an_audit_that_begins_inside_a_turn_is_given_the_part_of_the_turn_audited_before(database):
     scenario = {"id": "two-stretches", "about": "", "battlefield": {"Ann": [{"card": "Island", "count": 4}]}, "hand": {"Ann": ["Sol Ring", "Arcane Signet"]},
                 "script": [], "expect": {}}
     table, runner = build(scenario, database)
@@ -116,7 +116,7 @@ def test_an_audit_that_begins_inside_a_turn_is_given_the_part_of_the_turn_audite
     assert "EARLIER THIS TURN, when it is given" in SYSTEM_PROMPT and "Report nothing in it." in SYSTEM_PROMPT
 
 
-def test_cards_are_described_before_a_game_several_to_a_call_and_only_those_the_library_lacks(database, tmp_path):  # noqa: F811
+def test_cards_are_described_before_a_game_several_to_a_call_and_only_those_the_library_lacks(database, tmp_path):
     library = HookLibrary(tmp_path / "hooks.json", database)
     names = ["Rhystic Study", "Halimar Depths", "Tymna the Weaver", "Sol Ring", "Opt", "Island", "No Such Card"]
     assert library.undescribed(database.find(n) for n in names[:-1]) == ["Halimar Depths", "Rhystic Study", "Tymna the Weaver"]
@@ -144,7 +144,7 @@ def test_cards_are_described_before_a_game_several_to_a_call_and_only_those_the_
     assert describe_cards(names, Auditor(FakeRunner([]), database), again)["asked"] == [] and again.undescribed(database.find(n) for n in names[:-1]) == []
 
 
-def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_library(database, tmp_path, capsys, monkeypatch):  # noqa: F811
+def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_library(database, tmp_path, capsys, monkeypatch):
     from fcsim import cli
     (tmp_path / "scryfall").mkdir()
     (tmp_path / "scryfall" / "cards.sqlite").write_bytes(database.path.read_bytes())
@@ -167,12 +167,12 @@ def test_the_deck_describe_command_has_the_auditor_write_a_lists_hooks_into_the_
     assert cli.main(["deck", "describe", str(tmp_path / "missing.txt")]) == 2
 
 
-def test_a_game_says_at_its_start_how_many_of_its_cards_the_hook_library_does_not_describe(database, tmp_path):  # noqa: F811
+def test_a_game_says_at_its_start_how_many_of_its_cards_the_hook_library_does_not_describe(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     assert "Talrand, Sky Summoner" in pod.sitting.report["undescribed_cards"] and "Island" not in pod.sitting.report["undescribed_cards"]
 
 
-def test_a_wake_that_only_carries_something_out_goes_to_the_bookkeeping_runner_if_there_is_one(database, tmp_path):  # noqa: F811
+def test_a_wake_that_only_carries_something_out_goes_to_the_bookkeeping_runner_if_there_is_one(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     keeper, pilot = Scripted(lambda tool, _: tool("skip_trigger", pending=table.view(me)["waiting_triggers"][0]["handle"], because="scripted")), Scripted()

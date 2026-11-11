@@ -413,8 +413,8 @@ def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
     table.card_lookup = cards.get
     student, joraga, patrol, hearthhull, bears = (next(o.id for o in table.game.objects.values() if o.name == name and o.zone == "battlefield")
                                                   for name in ("Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed", "Grizzly Bears"))
-    at = lambda obj_id: table.game.objects[obj_id]  # noqa: E731
-    known = lambda obj_id: mechanics.stats(table.game, at(obj_id), table.card_lookup)  # noqa: E731
+    at = lambda obj_id: table.game.objects[obj_id]
+    known = lambda obj_id: mechanics.stats(table.game, at(obj_id), table.card_lookup)
     assert (known(student)["power"], known(student)["keywords"]) == (1, set()) and mana.ways(table.game, at(joraga), table.card_lookup) == []
     assert mechanics.block_problem(table.game, at(bears), at(patrol), table.card_lookup) is None and known(hearthhull)["keywords"] == set()
     table.patch([{"op": "counters", "obj": obj, "kind": kind, "set": n} for obj, kind, n in ((student, "level", 2), (joraga, "level", 1), (patrol, "level", 1), (hearthhull, "charge", 7))], "set up")
@@ -433,7 +433,7 @@ def test_the_table_says_who_could_attack_and_which_attacks_nothing_untapped_coul
     assert [(a["name"], a["power"]) for a in table.attackers(0)] == [("Grizzly Bears", 2), ("Slither Blade", 1), ("Plague Stinger", 1)]
     assert table.could_block(by_name["Hill Giant"], by_name["Grizzly Bears"]) and not table.could_block(by_name["Hill Giant"], by_name["Slither Blade"])   # it can't be blocked
     assert not table.could_block(by_name["Hill Giant"], by_name["Plague Stinger"]) and not table.could_block(by_name["Bloodghast"], by_name["Grizzly Bears"])   # a flier; it can't block
-    open_at = lambda: {attack["name"]: attack["at"] for attack in table.open_attacks(0)}  # noqa: E731
+    open_at = lambda: {attack["name"]: attack["at"] for attack in table.open_attacks(0)}
     assert open_at() == {"Grizzly Bears": [2], "Slither Blade": [1, 2], "Plague Stinger": [1, 2]}       # Cat has no creature; Bob's Giant stops only the Bears
     table.patch([{"op": "tap", "obj": by_name["Hill Giant"]}, {"op": "tap", "obj": by_name["Slither Blade"]}], "set up")
     assert open_at() == {"Grizzly Bears": [1, 2], "Plague Stinger": [1, 2]}                             # tapped, the Giant blocks nothing; and a tapped creature attacks nobody

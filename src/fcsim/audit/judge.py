@@ -29,7 +29,12 @@ mana from the player's mana pool, and sometimes with a note; the table has alrea
 was tapped and spent can make the cost, colors included, unless there is a note. What a mana ability \
 costs beside the tap (a Treasure sacrificed, life, a Talisman's damage) and what a payment names as \
 sacrificed or discarded the table carries out itself and logs; the damage of infect and toxic it deals \
-as counters. Mana made and not \
+as counters. An activated ability's own cost it pays as well, where the ability is one printed on the card (the \
+tap or untap of its source, its sacrifice or exile, a discard, life, counters, a planeswalker's loyalty), \
+and a part it did not pay is a "table warning" of that event. A planeswalker's printed loyalty as it \
+enters, a suspended card's time counter in its owner's upkeep and a Class's level as its level ability \
+resolves are the table's own doing too; and a commander that another player's effect puts into its owner's \
+hand or library goes there, with the table's question to its owner, and the answer, in the record. Mana made and not \
 spent at once is in the player's mana pool, shown on the board, and the table empties it as each step \
 ends unless the effect that made it keeps it longer. Effects that live on no card are written as notes on a \
 permanent. What the table enforces is nobody's error: that cards are conserved, whose turn and \

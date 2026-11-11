@@ -6,7 +6,7 @@ import json
 import urllib.request
 
 from test_briefing import _place
-from test_hooks import anyone_could_act, database, pod_by_hand  # noqa: F401 - `database` and `anyone_could_act` are fixtures
+from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
 
 from fcsim.agents import Budget, Reply
 from fcsim.table import Table
@@ -46,7 +46,7 @@ class Scripted:
         return Reply(data=None, text="scripted", cost_usd=0.0, seconds=0.1, model=self.model)
 
 
-def main_phase(database, tmp_path):  # noqa: F811
+def main_phase(database, tmp_path):
     """A driver in the first player's main phase: three untapped lands and a creature that can attack on its side, two
     artifacts in its hand beside its land for the turn. Returns the pod, the seat and its handles by card name."""
     pod = pod_by_hand(database, tmp_path)
@@ -82,7 +82,7 @@ def play(pod, seat: int, runner: Scripted, others: Scripted | None = None) -> di
     return pod.sitting.report["wakes"][-1]
 
 
-def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_was_five_calls(database, tmp_path):  # noqa: F811
+def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_was_five_calls(database, tmp_path):
     counts, journals = {}, {}
     for how in ("plan", "by hand"):
         pod, me, at, lands = main_phase(database, tmp_path / how.replace(" ", "-"))
@@ -111,7 +111,7 @@ def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_wa
     assert counts == {"plan": 1, "by hand": 5} and journals["plan"] == journals["by hand"]      # one round trip for five, and the same game
 
 
-def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made(database, tmp_path):  # noqa: F811
+def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     steps = [{"tool": "act", "args": {"because": "A made-up effect: draw a card.", "mutations": [{"op": "draw", "count": 1}]}},
              {"tool": "play_land", "args": {"card": at["land"]}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
@@ -126,7 +126,7 @@ def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made
     assert result["pen"] == {"kind": "priority", "seats": [me]}
 
 
-def test_a_plan_stops_at_a_refused_step_and_at_a_random_outcome(database, tmp_path):  # noqa: F811
+def test_a_plan_stops_at_a_refused_step_and_at_a_random_outcome(database, tmp_path):
     pod, me, at, lands = main_phase(database, tmp_path)
     steps = [{"tool": "play_land", "args": {"card": at["land"]}}, {"tool": "cast", "args": {"card": "c9999"}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
     die = [{"tool": "act", "args": {"because": "A made-up effect: roll a die.", "mutations": [{"op": "roll", "sides": 6}]}}, {"tool": "cast", "args": {"card": at["Sol Ring"]}}]
@@ -161,7 +161,7 @@ def test_a_plan_is_interrupted_when_another_seat_responds(database, tmp_path, an
     assert "Arcane Signet" in {game.objects[i].name for i in game.seats[me].hand}
 
 
-def test_a_plan_repeated_over_the_wire_acts_once(database, tmp_path):  # noqa: F811
+def test_a_plan_repeated_over_the_wire_acts_once(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     pod.sitting.roles.seats[:] = [Scripted() for _ in range(3)]
     pod.sessions.current.update(tools=None)

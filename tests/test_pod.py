@@ -19,20 +19,10 @@ import fcsim.play.sessions as waking
 from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
-from fcsim.cards import CardDatabase
 from fcsim.mcp import McpConnection
 from fcsim.play import play_pod
 
 OK = {"verdict": "ok", "findings": [], "hooks": []}
-
-
-@pytest.fixture(scope="module")
-def database(tmp_path_factory):
-    path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
-    fixture = Path(__file__).parent / "data" / "cards.jsonl"
-    CardDatabase.build([json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines()], path,
-                       source="fixture", updated_at="")
-    return CardDatabase(path)
 
 
 def decks(tmp_path: Path) -> list[Path]:

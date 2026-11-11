@@ -363,8 +363,8 @@ def test_a_creature_is_summoning_sick_until_its_controllers_own_next_turn_begins
     from fcsim.table import mechanics
     table, runner = position(["Llanowar Elves", "Opt", "Opt"], ["Forest", "Island", "Island"])
     cast(table, runner, "@Llanowar Elves", {"tap": ["@Forest"]})
-    elves = lambda: next(o for o in table.game.objects.values() if o.name == "Llanowar Elves")  # noqa: E731
-    ready = lambda: sum(source["amount"] for source in table.mana_ready(0))  # noqa: E731
+    elves = lambda: next(o for o in table.game.objects.values() if o.name == "Llanowar Elves")
+    ready = lambda: sum(source["amount"] for source in table.mana_ready(0))
     assert mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2                 # its own turn: the two Islands
     pass_until(table, runner, "end"), pass_until(table, runner, "main1")
     assert table.game.turn.active == 1 and mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2    # Bob's turn: still not the Elves

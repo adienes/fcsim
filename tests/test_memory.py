@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import pod_by_hand
 
 from fcsim.play import memory
 
 
-def a_turn_with_secrets(database, tmp_path):  # noqa: F811
+def a_turn_with_secrets(database, tmp_path):
     """The active player aims a spell at the next player's creature and a face-down one at the third, talks to the next
     player, looks at that player's hand, and holds a card nobody has seen."""
     pod = pod_by_hand(database, tmp_path)
@@ -17,7 +17,7 @@ def a_turn_with_secrets(database, tmp_path):  # noqa: F811
     bolt, warp, _ = (_place(table, a, "hand", name)[0] for name in ("Lightning Bolt", "Time Warp", "Counterspell"))
     dwarves, = _place(table, b, "battlefield", "Seven Dwarves")
     _place(table, b, "hand", "Wrath of God")
-    at = lambda obj: table.handles[a].of("c", obj.id)  # noqa: E731
+    at = lambda obj: table.handles[a].of("c", obj.id)
     assert table.act(a, "cast", {"card": at(bolt), "targets": [{"object": at(dwarves)}], "payment": {"note": "free, for the test"}})["ok"]
     assert table.act(a, "cast", {"card": at(warp), "face_down": True, "targets": [{"seat": c}], "payment": {"note": "free"}, "because": "a test"})["ok"]
     assert table.act(a, "say", {"text": "Leave me alone and I leave you alone.", "to": [b]})["ok"]
@@ -31,7 +31,7 @@ def a_turn_with_secrets(database, tmp_path):  # noqa: F811
     return pod, a, b, c
 
 
-def test_each_opponent_is_remembered_in_a_few_lines_from_what_the_journal_shows(database, tmp_path):  # noqa: F811
+def test_each_opponent_is_remembered_in_a_few_lines_from_what_the_journal_shows(database, tmp_path):
     pod, a, b, c = a_turn_with_secrets(database, tmp_path)
     names = pod.sitting.names
     told, = [line for line in memory.opponents(pod.sitting.table, b) if line.startswith(f"- {names[a]}:")]
@@ -49,7 +49,7 @@ def test_each_opponent_is_remembered_in_a_few_lines_from_what_the_journal_shows(
     assert "WHAT EACH OPPONENT HAS DONE" not in pod.sitting.briefing(b, known=set())
 
 
-def test_nothing_is_remembered_for_a_seat_that_the_seat_was_not_shown(database, tmp_path, monkeypatch):  # noqa: F811
+def test_nothing_is_remembered_for_a_seat_that_the_seat_was_not_shown(database, tmp_path, monkeypatch):
     pod, a, b, c = a_turn_with_secrets(database, tmp_path)
     table, names = pod.sitting.table, pod.sitting.names
     for viewer in (a, b, c):

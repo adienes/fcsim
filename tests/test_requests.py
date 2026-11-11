@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import pod_by_hand
 from test_plan import Scripted
 
 from fcsim.table import Table, ops
@@ -36,7 +36,7 @@ def discards(prompt: str) -> dict:
     return {"answer": f"I discard {card}.", "mutations": [{"op": "move", "obj": card, "to": "graveyard"}], "why": "a land I do not need"}
 
 
-def test_each_seat_asked_answers_with_one_question_and_makes_its_own_change_and_the_asker_is_told(database, tmp_path):  # noqa: F811
+def test_each_seat_asked_answers_with_one_question_and_makes_its_own_change_and_the_asker_is_told(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     first, second = (me + 1) % 3, (me + 2) % 3
@@ -69,7 +69,7 @@ def test_each_seat_asked_answers_with_one_question_and_makes_its_own_change_and_
     assert again.game.to_dict() == game.to_dict()
 
 
-def test_a_seat_that_wants_its_tools_answers_in_a_session_with_its_own_change_in_the_same_call(database, tmp_path):  # noqa: F811
+def test_a_seat_that_wants_its_tools_answers_in_a_session_with_its_own_change_in_the_same_call(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     first = (me + 1) % 3
@@ -96,7 +96,7 @@ def test_a_seat_that_wants_its_tools_answers_in_a_session_with_its_own_change_in
     assert "and made its own changes" in heard and json.dumps(discards(asked.prompts[1])["answer"]) in heard
 
 
-def test_a_seat_that_answers_may_change_only_what_is_its_own_and_one_that_says_only_words_leaves_the_rest_to_the_asker(database, tmp_path):  # noqa: F811
+def test_a_seat_that_answers_may_change_only_what_is_its_own_and_one_that_says_only_words_leaves_the_rest_to_the_asker(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     first, second = (me + 1) % 3, (me + 2) % 3

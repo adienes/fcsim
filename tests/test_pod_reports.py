@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
-from test_pod import OK, ScriptedSeat, combat_game, database, decks  # noqa: F401 - `database` and `combat_game` are fixtures
+from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.play import play_pod
@@ -35,7 +35,7 @@ def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_p
     assert main(["status", report["directory"]]) == 0 and main(["status", str(tmp_path)]) == 2
 
 
-def test_summarize_condenses_each_round_once_and_writes_the_story(database, tmp_path):  # noqa: F811
+def test_summarize_condenses_each_round_once_and_writes_the_story(database, tmp_path):
     from fcsim.play.narrative import summarize
 
     class Writer:

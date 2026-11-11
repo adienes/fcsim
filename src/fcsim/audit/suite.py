@@ -23,6 +23,8 @@ SUITE_DIR = Path(__file__).with_name("suite")
 
 
 def load_scenarios(directory: Path = SUITE_DIR) -> list[dict]:
+    """A suite of written scenarios, as its directory holds it: each JSON file is a tier, named by the file, and a list of
+    scenarios. The pilot suite is read by this too."""
     scenarios = []
     for path in sorted(directory.glob("*.json")):
         for scenario in json.loads(path.read_text(encoding="utf-8")):
@@ -30,7 +32,9 @@ def load_scenarios(directory: Path = SUITE_DIR) -> list[dict]:
     return scenarios
 
 
-def _place(table: Table, seat: int, zone: str, spec: str | dict) -> list[Obj]:
+def place(table: Table, seat: int, zone: str, spec: str | dict) -> list[Obj]:
+    """Put cards or tokens straight into a zone of a table, unlogged: a name, or {"card" | "token", "count", "tapped",
+    "counters", "notes", "new", ...}. How a scenario's board is set up, and a test's."""
     game = table.game
     spec = {"card": spec} if isinstance(spec, str) else dict(spec)
     made = []
@@ -79,7 +83,7 @@ def build(scenario: dict, database=None) -> tuple[Table, ScriptedRunner]:
     for zone in ("battlefield", "hand", "graveyard", "exile"):
         for name, specs in scenario.get(zone, {}).items():
             for spec in specs:
-                for obj in _place(table, names.index(name), zone, spec):
+                for obj in place(table, names.index(name), zone, spec):
                     placed[obj.name] = obj
                     if isinstance(spec, dict) and spec.get("attached_to"):
                         attach.append((obj, spec["attached_to"]))

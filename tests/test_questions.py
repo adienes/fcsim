@@ -5,13 +5,13 @@ from __future__ import annotations
 import re
 
 from test_briefing import _place
-from test_hooks import database, pod_by_hand  # noqa: F401 - `database` is the fixture
+from test_hooks import pod_by_hand
 from test_plan import Scripted, main_phase, play
 
 from fcsim.play.options import nothing_to_counter, options
 
 
-def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents(database, tmp_path):  # noqa: F811
+def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     seat = (me + 1) % 3
@@ -56,7 +56,7 @@ def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents
     assert could().unsure == ["Opt (what it costs here)"]
 
 
-def test_a_card_that_only_counters_a_spell_is_no_option_without_a_spell_it_could_counter(database, tmp_path):  # noqa: F811
+def test_a_card_that_only_counters_a_spell_is_no_option_without_a_spell_it_could_counter(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     seat = (me + 1) % 3
@@ -90,7 +90,7 @@ def test_where_and_when_an_ability_can_be_activated_is_the_card_datas_to_read_an
         ("{3}, Exile this card from your hand", "hand", "sorcery")]
 
 
-def test_an_ability_is_an_option_only_where_its_card_is_and_when_it_can_be_activated(database, tmp_path):  # noqa: F811
+def test_an_ability_is_an_option_only_where_its_card_is_and_when_it_can_be_activated(database, tmp_path):
     from test_table_payment import facts
     made_up = {"Cycler": facts("Cycler", "Draw two cards.\nCycling {U} ({U}, Discard this card: Draw a card.)", type_line="Instant", cost="{4}{U}", keywords=["Cycling"]),
                "Boots": facts("Boots", "Equipped creature has haste.\nEquip {0}", type_line="Artifact — Equipment", cost="{2}", keywords=["Equip"]),
@@ -130,7 +130,7 @@ def cast_a_rock(pod, me, at, others: Scripted, *more) -> None:
     play(pod, me, Scripted(lambda tool, _: [tool("cast", card=at["Sol Ring"], payment="auto", resolves="auto_permanent"), *(step(tool) for step in more)]), others)
 
 
-def test_a_seat_with_nothing_it_could_do_is_passed_for_and_one_that_holds_an_instant_is_asked(database, tmp_path):  # noqa: F811
+def test_a_seat_with_nothing_it_could_do_is_passed_for_and_one_that_holds_an_instant_is_asked(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     table, holder, other = pod.sitting.table, (me + 1) % 3, (me + 2) % 3
     _place(table, holder, "hand", "Opt")
@@ -144,7 +144,7 @@ def test_a_seat_with_nothing_it_could_do_is_passed_for_and_one_that_holds_an_ins
     assert "Sol Ring" in {table.game.objects[i].name for i in table.game.battlefield}       # both passed, one of them unasked
 
 
-def test_an_ability_activated_again_in_a_turn_is_asked_about_once_unless_the_seat_wants_asking_again(database, tmp_path):  # noqa: F811
+def test_an_ability_activated_again_in_a_turn_is_asked_about_once_unless_the_seat_wants_asking_again(database, tmp_path):
     def again(tool):
         return [tool("activate", source=at["Llanowar Elves"], ability="{0}: This creature gets +0/+0 until end of turn."), tool("resolve", finish=True)]
     for ask_again, questions in ((False, 1), (True, 3)):
@@ -153,7 +153,7 @@ def test_an_ability_activated_again_in_a_turn_is_asked_about_once_unless_the_sea
         _place(table, holder, "hand", "Opt")
         _place(table, holder, "battlefield", "Island")
         others = Scripted(answers={"respond": {"respond": False, "ask_again": ask_again, "why": "scripted"}})
-        play(pod, me, Scripted(lambda tool, _: [again(tool), again(tool), again(tool)]), others)   # noqa: B023 - played before the loop goes on
+        play(pod, me, Scripted(lambda tool, _: [again(tool), again(tool), again(tool)]), others)
         asked = pod.sitting.report["triage"]
         assert [(r["seat"], r["about"]) for r in asked] == [(holder, "Llanowar Elves")] * questions
         assert "activated again this turn, the table passes for you again unasked" in others.prompts[0]
@@ -161,7 +161,7 @@ def test_an_ability_activated_again_in_a_turn_is_asked_about_once_unless_the_sea
         assert sum(1 for e in table.events if e["tool"] == "activate") == 3 and not table.game.stack       # all three resolved
 
 
-def test_an_ability_let_by_is_asked_about_again_when_it_is_aimed_at_the_seat(database, tmp_path):  # noqa: F811
+def test_an_ability_let_by_is_asked_about_again_when_it_is_aimed_at_the_seat(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     table, holder = pod.sitting.table, (me + 1) % 3
     _place(table, holder, "hand", "Opt")
@@ -175,7 +175,7 @@ def test_an_ability_let_by_is_asked_about_again_when_it_is_aimed_at_the_seat(dat
     assert pod.sitting.report["spared"] == {"nothing it could do": 3, "an ability it let resolve, activated again": 1}
 
 
-def test_a_seat_that_wants_its_tools_for_its_triggers_is_asked_once_and_then_woken(database, tmp_path):  # noqa: F811
+def test_a_seat_that_wants_its_tools_for_its_triggers_is_asked_once_and_then_woken(database, tmp_path):
     """A seat that answered "wake" to the question about its waiting triggers inside another player's session was asked the
     same question again by the main loop, three times in one game."""
     pod, me, at, _ = main_phase(database, tmp_path)

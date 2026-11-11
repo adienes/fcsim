@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from test_briefing import _place
-from test_hooks import anyone_could_act, database, pod_by_hand  # noqa: F401 - `database` and `anyone_could_act` are fixtures
+from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
 from test_plan import Scripted, main_phase, play, the_turn
 
 from fcsim.play.manual import SYSTEM
@@ -19,7 +19,7 @@ def at_one_life(pod, *seats: int) -> None:
     pod.sitting.table.patch([{"op": "life", "seat": seat, "set": 1} for seat in seats], "set up")
 
 
-def test_a_seat_whose_play_kills_a_player_plays_on_and_is_not_passed_for(database, tmp_path):  # noqa: F811
+def test_a_seat_whose_play_kills_a_player_plays_on_and_is_not_passed_for(database, tmp_path):
     """The two wakes of one game that "the driver had to finish" were the two in which a seat had just killed a player: the
     driver ended the wake for the audit, told the seat the table no longer waited for it, and then passed priority for it
     as for a player who had walked away."""
@@ -43,7 +43,7 @@ def test_a_seat_whose_play_kills_a_player_plays_on_and_is_not_passed_for(databas
     assert table.game.seats[victim].status == "eliminated"
 
 
-def test_a_loss_that_decides_the_game_ends_the_wake_and_the_driver_makes_no_move_for_the_winner(database, tmp_path):  # noqa: F811
+def test_a_loss_that_decides_the_game_ends_the_wake_and_the_driver_makes_no_move_for_the_winner(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     at_one_life(pod, (me + 1) % 3, (me + 2) % 3)
@@ -58,14 +58,14 @@ def test_a_loss_that_decides_the_game_ends_the_wake_and_the_driver_makes_no_move
     assert table.game.control.kind == "over" and table.game.winner == me
 
 
-def test_a_seat_that_stops_while_the_table_waits_for_it_still_has_the_default_made(database, tmp_path):  # noqa: F811
+def test_a_seat_that_stops_while_the_table_waits_for_it_still_has_the_default_made(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     me = pod.sitting.table.game.turn.active
     wake = play(pod, me, Scripted(lambda tool, _: None))
     assert wake["forced"] == "the driver chose `priority` by default"
 
 
-def test_a_pass_until_a_later_step_is_made_again_for_what_was_on_the_stack_when_it_was_asked(database, tmp_path):  # noqa: F811
+def test_a_pass_until_a_later_step_is_made_again_for_what_was_on_the_stack_when_it_was_asked(database, tmp_path):
     """`until` lapses at the table as soon as anything is on the stack, the seat's own spell and trigger too: with two of
     them there, "pass until end" resolved one and came back, and the same call made again was a round trip that decided nothing."""
     pod, me, at, lands = main_phase(database, tmp_path)
@@ -94,7 +94,7 @@ def another_players_trigger_at_the_end_step(pod, me: int, at: dict, lands: list[
     return play(pod, me, runner, Scripted(answers=scripted)), runner.results[-1], other
 
 
-def test_what_another_player_puts_on_the_stack_meanwhile_is_answered_by_the_seats_own_policy(database, tmp_path):  # noqa: F811
+def test_what_another_player_puts_on_the_stack_meanwhile_is_answered_by_the_seats_own_policy(database, tmp_path):
     pod, me, at, lands = main_phase(database, tmp_path / "quiet")
     wake, told, other = another_players_trigger_at_the_end_step(pod, me, at, lands, "ask")
     table = pod.sitting.table
@@ -111,7 +111,7 @@ def test_what_another_player_puts_on_the_stack_meanwhile_is_answered_by_the_seat
     assert [item.controller for item in table.game.stack] == [other] and table.game.turn.step == "end" and table.game.seats[other].life == 40
 
 
-def test_a_card_in_a_graveyard_is_named_by_its_name_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
+def test_a_card_in_a_graveyard_is_named_by_its_name_as_the_pilot_is_told(database, tmp_path):
     """Two of three `get_view` calls in the last turns of one game were made to find the handle of a card in the caller's own
     graveyard, after a move "from the top of the graveyard" had been refused: the briefing names such cards and gives no handle."""
     pod, me, _, _ = main_phase(database, tmp_path)
@@ -136,7 +136,7 @@ def test_what_a_seat_is_told_once_is_no_longer_than_it_was():
         assert said.count(once) == 1
 
 
-def test_a_trigger_the_table_does_not_list_goes_on_beside_the_listed_ones_as_the_pilot_is_told(database, tmp_path):  # noqa: F811
+def test_a_trigger_the_table_does_not_list_goes_on_beside_the_listed_ones_as_the_pilot_is_told(database, tmp_path):
     """One pilot, with three listed triggers waiting, could not add a fourth the table had not listed ("add_trigger without
     pending refused"), and the ability was missed. What the system prompt and the tool say of it is held here to what the
     table does, clause by clause."""
@@ -154,7 +154,7 @@ def test_a_trigger_the_table_does_not_list_goes_on_beside_the_listed_ones_as_the
     table.queue_trigger(me, "A third trigger: scry 1.")
     table.act((me + 2) % 3, "pass_priority")
     assert table.expected() == [(me, "triggers")]                # the spell has resolved, and the listed triggers wait before its player has priority
-    waiting = lambda: [t["handle"] for t in table.view(me)["waiting_triggers"]]  # noqa: E731
+    waiting = lambda: [t["handle"] for t in table.view(me)["waiting_triggers"]]
     first, second, third = waiting()
     unlisted = {"text": "Something the table did not see: draw a card."}
     assert "ok" in table.act(me, "add_trigger", unlisted)                                     # other words: a trigger of its own, beside the listed ones
@@ -197,7 +197,7 @@ def interrupted(tool, at: dict, me: int, victim: int) -> list[dict]:
             tool("act", because="A made-up attack trigger that changes nothing.", mutations=[{"op": "life", "seat": me, "delta": 0}])]
 
 
-def test_the_damage_of_an_attack_that_something_interrupted_is_one_call_from_wherever_combat_stands(database, tmp_path):  # noqa: F811
+def test_the_damage_of_an_attack_that_something_interrupted_is_one_call_from_wherever_combat_stands(database, tmp_path):
     """A pass "until main2" after an attack trigger had resolved stopped at the damage step, and the plan it was a step of
     went on into a refusal; the plan after it dealt the damage and was told that was "made only in part"."""
     pod, me, at, _ = main_phase(database, tmp_path / "early")
@@ -223,7 +223,7 @@ def test_the_damage_of_an_attack_that_something_interrupted_is_one_call_from_whe
     assert table.game.seats[victim].life == 39 and table.game.turn.step == "main2" and table.game.turn.land_plays == 1
 
 
-def test_a_seat_that_stops_at_its_combat_damage_has_the_tables_damage_dealt_for_it(database, tmp_path):  # noqa: F811
+def test_a_seat_that_stops_at_its_combat_damage_has_the_tables_damage_dealt_for_it(database, tmp_path):
     """The default made for a seat that walked away there was a damage step with no damage in it: its attackers hit nobody."""
     pod, me, at, _ = main_phase(database, tmp_path)
     table, victim = pod.sitting.table, (me + 1) % 3
@@ -232,7 +232,7 @@ def test_a_seat_that_stops_at_its_combat_damage_has_the_tables_damage_dealt_for_
     assert [e["args"].get("as_proposed") for e in table.events if e["tool"] == "combat_damage"] == [True]
 
 
-def test_no_default_is_made_at_a_damage_step_the_table_cannot_work_out_and_a_plan_step_that_says_nothing_is_refused(database, tmp_path):  # noqa: F811
+def test_no_default_is_made_at_a_damage_step_the_table_cannot_work_out_and_a_plan_step_that_says_nothing_is_refused(database, tmp_path):
     """The table refuses a damage step that does not say what is dealt while attackers stand. The driver's default is held
     to that: where the table has sums it deals them, and where it has none it makes no call at all."""
     from fcsim.play.scheduler import default_action
@@ -250,7 +250,7 @@ def test_no_default_is_made_at_a_damage_step_the_table_cannot_work_out_and_a_pla
     assert "ok" in table.act(me, "combat_damage", {"assignments": []}) and table.game.seats[victim].life == 40      # no damage is dealt where its player says so
 
 
-def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_be_refused(database, tmp_path):  # noqa: F811
+def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_be_refused(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     table, victim = pod.sitting.table, (me + 1) % 3
     runner = Scripted(lambda tool, _: [tool("declare_attackers", **attack(at, victim)), tool("combat_damage", as_proposed=True, until="main2")])
@@ -263,7 +263,7 @@ def test_damage_asked_for_early_that_the_driver_deals_on_the_way_is_not_said_to_
 NOTES = "Turn 1: Elves in. Holding nothing; the Signet next turn."
 
 
-def test_a_plan_that_stops_at_the_blocks_keeps_its_notes_and_its_policy_and_says_the_attack_is_not_over(database, tmp_path):  # noqa: F811
+def test_a_plan_that_stops_at_the_blocks_keeps_its_notes_and_its_policy_and_says_the_attack_is_not_over(database, tmp_path):
     """"The plan stopped right after the attack, so my notes didn't get written and my response setting for other players'
     turns didn't get set. I'll need to do both at my next wake": twice in one game, and a third pilot took the end of its
     wake at the blocks for its combat damage not happening."""
@@ -315,7 +315,7 @@ def test_a_plan_that_holds_priority_with_its_last_listed_trigger_adds_the_one_th
     assert told["kept"] == "Of the steps not made: your notes were written." and table.notes[me] == NOTES
 
 
-def test_a_resolution_asked_for_while_its_spell_is_still_on_the_stack_is_preceded_by_the_pass_that_lets_it_resolve(database, tmp_path):  # noqa: F811
+def test_a_resolution_asked_for_while_its_spell_is_still_on_the_stack_is_preceded_by_the_pass_that_lets_it_resolve(database, tmp_path):
     """Three of one game's seven calls refused for the pen were a `resolve` by a player with priority and its own spell or
     ability on top of the stack; each was followed by the pass, and then by the same `resolve`."""
     pod, me, at, _ = main_phase(database, tmp_path)
@@ -349,7 +349,7 @@ def upkeep_of(pod, seat: int, text: str) -> None:
     raise AssertionError("the table never came to that upkeep")
 
 
-def test_a_step_of_a_plan_written_for_the_upkeep_is_made_in_the_upkeep(database, tmp_path):  # noqa: F811
+def test_a_step_of_a_plan_written_for_the_upkeep_is_made_in_the_upkeep(database, tmp_path):
     """One plan put its upkeep trigger on the stack with a script, and was passed for through its upkeep and its draw as the
     trigger resolved: the next step, written for the upkeep, was made in the main phase, "missed in upkeep, correcting"."""
     gain = {"text": "At the beginning of your upkeep, you gain 1 life.", "script": [{"op": "life", "who": "you", "delta": 1}]}
@@ -378,7 +378,7 @@ def test_a_step_of_a_plan_written_for_the_upkeep_is_made_in_the_upkeep(database,
     assert told["plan"]["made"] == 1 and "step 1 (`add_trigger`) showed you" in told["plan"]["stopped"] and table.game.turn.step == "main1"
 
 
-def test_a_plan_stops_at_a_trigger_that_went_on_the_stack_without_its_script(database, tmp_path):  # noqa: F811
+def test_a_plan_stops_at_a_trigger_that_went_on_the_stack_without_its_script(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     text = "When this creature dies, target opponent loses 1 life."
     steps = [{"tool": "add_trigger", "args": {"source": at["Llanowar Elves"], "text": text, "script": [{"op": "life", "who": "each_opponent", "delta": -1}]}},

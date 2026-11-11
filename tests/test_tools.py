@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 
-from test_hooks import database  # noqa: F401 - the fixture
 
 from fcsim.audit import build
 from fcsim.table import Table
@@ -106,7 +105,7 @@ def test_the_tool_descriptions_say_what_is_passed_by_default():
     assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5200
 
 
-def test_the_payment_a_tool_describes_is_the_payment_the_table_takes(database):  # noqa: F811
+def test_the_payment_a_tool_describes_is_the_payment_the_table_takes(database):
     from fcsim.table import payment
     described = {t["name"]: t for t in PLAYER_TOOLS}["cast"]["inputSchema"]["properties"]["payment"]
     assert set(described["properties"]) == set(payment.WRITTEN) and described["type"] == ["string", "object"]
