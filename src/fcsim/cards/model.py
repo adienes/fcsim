@@ -154,7 +154,17 @@ class Card:
         are the level's abilities as printed, by which a table tells that a trigger someone speaks of
         is one the card has only there; `counter` is the
         kind of counter that is counted ("level", "charge"), or None for a Class's level, which is a
-        designation and no counter (rule 716.2b)."""
+        designation and no counter (rule 716.2b).
+
+        Read from the card's text once: a table asks for it at every payment and every count of mana, a game through,
+        and reading it again each time was a quarter of the time a scripted game took. Whoever is handed it reads it
+        and changes nothing in it."""
+        read = self.__dict__.get("_table_facts")   # beside the fields of a frozen card, and no part of what it is
+        if read is None:
+            read = self.__dict__["_table_facts"] = self._read()
+        return read
+
+    def _read(self) -> dict:
         source = self.tap_source or {"colors": [], "amount": 1}
         plain, levels = self.striations(self.front)
         always, inside = "\n".join(plain), "\n".join(line for level in levels for line in level["lines"])

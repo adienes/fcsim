@@ -36,7 +36,7 @@ def seconds_until_reset(message: str, now: datetime.datetime | None = None) -> i
 _QUIET = {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1"}
 
 DEFAULT_MODEL = "claude-opus-5-5"
-AUDIT_EFFORT = "medium"  # never left to the CLI's default, which drifted: see cli._model_options
+AUDIT_EFFORT = "medium"  # never left to the CLI's default, which drifted: see `cli.shared.model_options`
 
 _TRANSIENT = re.compile(r"\b(500|502|503|504|529)\b|overloaded|server-side issue|internal server error|try again in a moment"
                         r"|did not answer within", re.I)  # a hung call too: a sixth game stopped on an audit that never came back

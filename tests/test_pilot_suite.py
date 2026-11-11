@@ -227,11 +227,12 @@ def test_a_scenario_written_wrongly_is_said_to_be(database, wires):
     assert "the table refused `declare_blockers`" in told[0] and any("the right line fails" in line for line in told)
     # A line that names a trigger that is not waiting, or a card that is not there, is a scenario to put right, and the ones after it are
     # still checked: the table once began to tick a suspended card itself, and the check stopped at the first line written for the old table.
-    for step, said in ((["skip_trigger", {"pending": "!sacrifice a land"}], "the right line: The written line names '!sacrifice a land', and nothing of that kind is waiting for Ann."),
-                       (["cast", {"card": "@Black Lotus"}], "the right line: The written line names '@Black Lotus', and Ann can see nothing of that name.")):
-        stale = {**good, "lines": {**good["lines"], "right": {"steps": [step, *good["lines"]["right"]["steps"]]}}}
-        first, second = check_written([stale, good], database)
-        assert first["problems"][0] == said and any("the right line fails" in line for line in first["problems"]) and second["problems"] == []
+    stale = [{**good, "lines": {**good["lines"], "right": {"steps": [step, *good["lines"]["right"]["steps"]]}}}
+             for step in (["skip_trigger", {"pending": "!sacrifice a land"}], ["cast", {"card": "@Black Lotus"}])]
+    trigger, card, after = check_written([*stale, good], database)
+    assert trigger["problems"][0] == "the right line: The written line names '!sacrifice a land', and nothing of that kind is waiting for Ann."
+    assert card["problems"][0] == "the right line: The written line names '@Black Lotus', and Ann can see nothing of that name."
+    assert all(any("the right line fails" in line for line in found["problems"]) for found in (trigger, card)) and after["problems"] == []
 
 
 class Opener:
