@@ -59,9 +59,11 @@ ranked text search. It quotes; it does not interpret. Players and the judge reac
 
 **Cards and decks** (`fcsim.cards`). A local index of Scryfall's Oracle data. A decklist is MTGO
 text; Moxfield, Archidekt and Arena exports are read too. What the table needs of a card it gets
-as data, read from the card's text here and nowhere else (`Card.table_facts`): every mana ability
-with what it makes and all it costs, what casting the card costs beside mana, and what it says of
-combat (can't block, can't be blocked, infect, toxic, and by name what no table can check). What a
+as data, read from the card's text here and nowhere else (`Card.table_facts`): every activated
+ability with its cost in the parts a table can pay, the zone it functions in and when it may be
+activated (a keyword's from its rule), every mana ability with what it makes, what casting the
+card costs beside mana, a planeswalker's loyalty, and what it says of combat (can't block, can't be
+blocked, infect, toxic, and by name what no table can check). What a
 leveler, a Class or a station card has only at a level is told apart from what it always has
 (rules 711, 716 and 721), for the table, which counts the counters, and for every model that is
 shown the card, which reads each level as one line (`Card.reading`). `cards search` is Scryfall's
@@ -72,27 +74,45 @@ whatever depends on no card's text: zones and hidden information (each seat has 
 and another's hand is a count), the turn and priority, land and spell timing, who may attack and
 block, the arithmetic of combat damage, payment, a commander's way home. A payment is checked
 against the cost, colours included, and with `"payment": "auto"` the table chooses what to tap,
-leaving the other cards in hand their colours; it pays what a mana ability costs beside the tap
-where it can verify it (a Treasure is sacrificed, life is paid, a Talisman tapped for a colour
-deals its damage) and carries out a sacrifice or discard the payment names for an additional
-cost. A block is held to what the cards say flatly, infect and toxic are dealt as counters, and
-what the table cannot check it names where it matters. A player who has
-lost is removed by the table, not by the driver or another player, and in an audited game only
-once the turn so far has been checked. Everything a card says, the players carry out themselves
-with a small vocabulary of mutations. What the table has been told of the cards in play is its
-ledger: triggers as patterns over the few things it can see happen, and replacement effects that
-only change an amount ("mill that many plus four instead") as data it applies to whatever it does
-by itself. Where an effect it cannot apply speaks of something it was about to do, it hands that
-step to a player. Every accepted call is journalled with its random outcomes, so the journal
-replays to the same game under the rules version it was played with, and `rewind` takes a game
-back to an earlier event.
+leaving the other cards in hand their colours. It pays what an activated ability costs beside its
+mana, as the card states it (the source tapped, untapped, sacrificed or exiled, a card discarded,
+life, counters, a planeswalker's loyalty, what the payment names to tap or give up; a Talisman
+tapped for a colour deals its damage), refuses an activation it can see cannot be paid, says in a
+warning which part of a cost it did not read and left to the player, and carries out a sacrifice
+or discard the payment names for an additional cost. A block is held to what the cards say
+flatly, infect and toxic are dealt as counters, and what the table cannot check it names where it
+matters. A player who has lost is removed by the table, not by the driver or another player, and
+in an audited game only once the turn so far has been checked.
+
+Everything else a card says, the players carry out themselves with a small vocabulary of
+mutations; a triggered ability whose whole effect is certain can carry it as a script over a few
+such operations, which the table carries out when the ability resolves. A card named in a
+mutation that nobody can see is one in the player's own library, so a search is one call. What
+the table has been told of the cards in play is its ledger: triggers as patterns over the few
+things it can see happen (a permanent becoming the target of a spell or an ability and a Class
+reaching a level among them), and replacement effects that only change an amount ("mill that many
+plus four instead") as data it applies to whatever it does by itself. Where an effect it cannot
+apply speaks of something it was about to do, it hands that step to a player. A few things the data
+lets it do alone: a planeswalker enters with its printed loyalty, a suspended card's time counter
+comes off in its owner's upkeep, a Class's level ability resolves and the level is kept, and an
+ability a permanent has only at a level is not offered below it, and draws a warning if it is put
+on the stack there by hand. A commander another player's effect puts into its owner's hand or
+library goes there, and the owner is asked at once whether it goes to the command zone instead
+(rule 903.9b).
+
+Every accepted call is journalled with its random outcomes, so the journal replays to the same
+game under the rules version it was played with (16 now; what the table does by itself changes
+only with a new one), and `rewind` takes a game back to an earlier event. An event also holds
+what the table saw happen in it and what each thing was the doing of: the spell or ability that
+was resolving, a cost and what it was paid for, combat, a state-based action by its rule, a
+correction and the finding it was made for.
 
 **Players' tools** (`fcsim.tools`, `fcsim.mcp`). A seat's agent gets the table through an MCP
 server, with a token that is its seat. One call does what a pilot would do next anyway: a cast
 passes priority, a whole attack is one call, and every result gives the handles that are new. A
 `plan` is a whole turn as an ordered list of such calls in one round trip, each made as if by
 hand, stopped where its author would have thought again: a refusal, another player acting, a card
-not seen before. A seat asked to choose by another player's effect answers and, in the same
+it had not seen and did not itself name; the result says what the table now waits for. A seat asked to choose by another player's effect answers and, in the same
 call, carries out its own part of the choice: its discard, its sacrifice, its life. What the games
 showed nobody calling is not offered: notes come with every
 briefing, a resolution is finished by `resolve`, a response policy is given with a pass. The
@@ -103,20 +123,27 @@ auditor reads each turn with public information, card text and rulings, and answ
 and with hooks: what each new permanent triggers on and what it replaces, in the table's own
 terms, kept across games in `data/hooks.json` (`deck describe` writes a deck's before its first
 game). A fix the auditor can state exactly, as mutations the table accepts on a copy, is put to
-the seat as one question and made for it on a yes; otherwise the seat corrects the table or
-contests, a judge with the rules reference decides, and the ruling binds everyone. `fcsim audit
+the seat as one question and made for it on a yes; otherwise the seat corrects the table.
+Whoever objects to a finding, in whichever way a seat can (a contest, a no to a fix, a queued
+trigger declined, a dispute), is heard by a judge with the rules reference and never by the
+auditor that made it, and the ruling binds everyone. A finding nobody objected to is put to the
+judge all the same before a player is removed because of it, with the whole turn it is about, and
+where it is not upheld what was done for it is taken back. `fcsim audit
 list | show ID | check | suite` measures an auditor on written scenarios with known answers, legal
 plays that look wrong among them, because a false alarm stalls a game as surely as a miss corrupts
 one; `check` holds the scenarios themselves to the card data, with no model.
 
-**The driver** (`fcsim.play`: `pod` puts together `scheduler`, `questions`, `auditflow` and
-`sessions` around one `sitting`; with `briefing`, `memory`, `hooklib`, `report`, `gamedir`). It
+**The driver** (`fcsim.play`: `pod` puts together `scheduler`, `questions`, `auditflow`,
+`corrections` and `sessions` around one `sitting`; with `manual`, `briefing`, `moments`, `options`,
+`memory`, `hooklib`, `report`, `gamedir`). It
 wakes whichever seat the table waits for, with a briefing that carries what the seat would
 otherwise fetch and counts what can be counted without reading a card: its land for the turn,
 which cards and which sets of them its mana pays for, whom an attack kills, which of its attacks
 nothing untapped could block, what each opponent has done this game.
 Whatever needs no judgement costs no model call. Other players' chances to act are one tool-less
-question each, asked of all at once, and only a yes is a session. A turn's audit runs while the
+question each, asked of all at once, and only a yes is a session; a seat is asked only where the
+table and the card data show something it could cast or activate then (`options`), whatever they
+cannot read is asked, and the game's report counts what was not asked, by reason. A turn's audit runs while the
 next turn is played when nothing waits on it, and while its verdict is applied the checkpoint is
 the verdict's own. A game can stop anywhere and be resumed, and plays on with the cards and
 guidance it began with. A goldfish is the same driver with a second seat nobody plays, and
@@ -132,12 +159,16 @@ again, which is where a round trip that could have been spared shows; and how th
 without tools ran: how many and how many a table turn, their seconds, what they were about (what
 was on the stack by name, a seat's waiting triggers, a window, the auditor's fix, another player's
 question), how many each seat was asked, how many were answered with a yes or a request to be
-woken, and how many of those went to a seat that then did nothing in the wake it was given. `recap` tells one game on one
+woken, how many of those went to a seat that then did nothing in the wake it was given, and how
+many were not asked because the seat could have done nothing. It lists the judge's rulings, a
+second ruling before a player's removal among them. `recap` tells one game on one
 screen: who won, or who stands where in a game that stopped; each elimination with what last hurt
 the player and whose it was; the largest swings of life, of permanents, of spells and of cards;
 each commander's casts; the clock, the cost and the findings the directory records. It names a
-cause only where the journal does (what was resolving, the attackers of a damage step, the spell
-a player was paying for, who acted and why), and the narrative is given the same facts. What a
+cause only where the journal does: a game under rules version 15 or later records it with each
+thing that happened, and of an older journal the recap reads what the table's state shows (what
+was resolving, the attackers of a damage step, the spell a player was paying for, who acted and
+why). The narrative is given the same facts. What a
 player gave up to pay for its own spell is a cost and no swing. A line of it is a line: a swing
 of several things is told a thing to a line, a long list is folded, and cards are parted by a
 semicolon, since a card's name may have a comma of its own. `rubric` scores the game as a
@@ -174,11 +205,15 @@ stopped game's do, it has no winner, a player the table already said had lost is
 who went out later is, and a finding put to its player from there on is no finding. What the run
 cost is still told, of the whole run. Without `--from` the whole game is void: shown under the
 mark by a command that reads one game, left out by whatever adds games up or studies them, which
-says so. `--lift` takes the mark off, and a game taken back to before the event and played on
-(`pod --resume GAME --rewind-to EVENT`) is read whole again: the rewind has undone what the mark
-was for. A finding is likewise told with what became of it
-(`play.findings`): overruled by the judge, taken back on a dispute, or held to by the auditor that
-made it with no judge asked, and only one that stands is counted.
+says so. `--lift` takes the mark off. `pod --resume` refuses a game void as a whole, and one void from an
+event unless it is taken back to before it (`--rewind-to EVENT`); a game so taken back and played
+on is read whole again by everyone: the rewind has undone what the mark was for, and the file
+stays as the record. A
+finding is likewise told with what became of it (`play.findings`): overruled by the judge, not
+upheld on a second ruling, taken back on a dispute, or, in an older game, held to by the auditor
+that made it with no judge asked; and only one that stands is counted. The journal and each
+ruling's record name the finding they are for (the audit by its turn and its stretch of events,
+the finding by its place in the verdict), which is how one is found.
 
 **Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
 before a card is drawn: legality, curve, colours against the lands that make them, a shuffle
@@ -240,6 +275,11 @@ uv build
 ```
 
 Tests drive the table with scripts and stand a scripted seat or a list of answers where a model
-would be. What reads a journal is tested on small games written by hand (`tests/journals.py`: made-up
-cards, libraries dealt in the order written), never on a recorded game. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex CLI
-against a local mock endpoint. Not built: `ask_judge`, and a judge's rewind as a remedy.
+would be. What reads a journal is tested on small games written by hand (`tests/journals.py`:
+made-up cards, libraries dealt in the order written), never on a recorded game. What a model is
+told the table does, in the system prompt, the tool descriptions, the auditor's prompt and the
+judge's, is held to the table sentence by sentence (`tests/test_told.py`), and the first two to a
+budget of tokens. The command line is the package `fcsim.cli`, a module for each group of
+commands. `FCSIM_TEST_CODEX=1 uv run pytest tests/test_codex_cli.py` checks the installed Codex
+CLI against a local mock endpoint. Not built: `ask_judge`, and a rewind as a remedy a judge can
+order for a contested play.
