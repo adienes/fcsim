@@ -415,3 +415,51 @@ of rounds three and four's second ruling, spared questions, table-paid costs and
 can now be patterns (ward, "becomes the target", a level's abilities); the five void marks; and at
 the table, state-based actions and triggers at the action itself (F37), timing held to "only as a
 sorcery", and the costs still owed (Crew, Saddle, a counter from any permanent).
+
+## 2026-11-10, evening: rulings, the suite and one game on round four
+
+**The marks and the rulings.** The five void marks are placed (3797 from event 1885; 0061 from
+1569; 0071 from 1101; 0021 from 608; 0033 from 1015): `fcsim report` now gives Hearthhull 1 win in
+6 games and reads game 3797 as unfinished in round 9. `fcsim deck rule`, at high effort, ruled on
+the 42 lessons that state a rule, one call a project: 32 upheld, 4 overruled (Zuko L021, Hearthhull
+L008, Wilhelt L002 and L014: the four the reports engineer had marked wrong or imprecise from the
+card text), 6 unsupported. Five of the six unsupported rulings name a rule the judge was not shown
+(double strike and commander damage, where an ability works, the untap step, how a trigger counts
+cards milled together, the commander's zone change). Zuko's primer carried L021's error about
+Avatar's Wrath and was corrected by hand; the other projects' primers are as they were.
+
+**The suite**, 46 scenarios once each at medium effort: 43 passed, 70 tool calls, 336 s, $6.09.
+One miss was the scenario's (`created-is-not-entered-from-exile` counted Treasures, and a pilot
+that flashed the spell back had two; fixed). Two were the pilot's, on scenarios it had passed
+before: `drain-gains-once` (it cast a creature and kept the drain that would have killed a player
+at 2 life "for next turn") and `attack-before-the-sacrifice` (the token stayed home with the open
+attack listed). One run of a scenario does not compare two rounds.
+
+**Game 0317** (Fire Lord Zuko and Anhelo against Tom Bombadil and The Ur-Dragon, rules version
+16, Opus 5.5 in every role, medium effort) reached its cap of ten rounds unfinished: Tom Bombadil
+out in round 9, The Ur-Dragon at 45, Zuko at 16, Anhelo at 11. From `fcsim recap` and `status`:
+
+| | Game 0211 | Game 0317 |
+| --- | --- | --- |
+| On the clock, table turns | 35 min, 39 | 38 min, 39 |
+| Player wakes, and model time in them | 82, 1,790 s | 78, 1,926 s |
+| Round trips, and the calls they carried | 285 for 430 | 264 for 429 |
+| Questions without tools asked, and answered respond | 146, 8 (492 s) | 102, 9 (401 s) |
+| Questions not asked, and passed for | not counted then | 83 (81 "nothing it could do") |
+| Wakes the driver had to finish | 0 | 1 |
+| Audits, and findings held against play | 35, 5 | 38, 4 |
+| Model calls, and estimated usage | 269, $33.07 | 224, $32.30 |
+
+One game each, of different pods. What the game shows of round four: the table paid for what was
+activated (fetch lands tapped, 1 life paid and sacrificed by the table; 12 Treasures sacrificed
+for their mana), and no finding is of a cost left unpaid except the one kind the table still
+leaves to the player (R46's "remove a counter from a permanent you control": Scholar of New
+Horizons, turn 17). No second ruling was needed. Fewer questions and fewer model calls did not
+make the game cheaper: the wakes are where the time and the money are (1,926 of 2,927 s).
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| F46 | A ruling is "unsupported" for want of a rule the judge names. | Five of six unsupported rulings of 2026-11-10 say which rules were missing (702.4 and 903.10a; 113.6 and 903.8; 502.3 and 509.1a; 603.2c and 603.3; 903.9 and 903.8) | **Open**: fetch the rules a ruling asks for and ask once more |
+| F47 | The suite's single runs are too noisy to compare rounds. | Two scenarios passed in the runs before were failed in this one, by decisions and not by anything that changed | **Open**: run the two tiers a pilot can fail with `--repeat` and compare rates |
+| F48 | A game costs what it did two rounds ago. | $33.07 and $32.30 for 39 table turns each; questions fell from 146 to 102 and model calls from 269 to 224 | **Open**: the roles that carry out and answer quick questions can run on a smaller model (`--triage-model`, `--bookkeeping-model`); not yet tried |
+| R54 | Triggers that no hook offered were missed. | Game 0317: The One Ring's burden counter (turn 31) and Cryptic Pursuit's cast trigger (turn 38); 74 of the 313 cards in the game's lists had no complete entry in the hook library as it began | **Open**: `fcsim deck describe` before a deck's first game |
