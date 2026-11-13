@@ -98,15 +98,17 @@ passes for you. The `policy` you give with your last pass says how much you are 
 def rule_zero(names: list[str], decks: list, primers: list[str], seat: int) -> str:
     """What the other players said their decks do before the game, as players do: each deck's own summary of its plan
     (the Gameplan section of its primer), or only its commander where it has none. A pilot who knows that Obeka takes
-    extra upkeeps can see Obeka's big turn coming."""
-    said = []
+    extra upkeeps can see Obeka's big turn coming. Where nobody said anything, as in a game played without primers,
+    nothing is said here: the commanders are in every briefing with their text."""
+    said, plans = [], 0
     for other, (name, deck, primer) in enumerate(zip(names, decks, primers, strict=True)):
         if other == seat or deck is None:  # a seat nobody plays has no deck to speak of
             continue
         plan = re.search(r"^## Gameplan[^\n]*\n(.+?)(?=^## |\Z)", primer or "", re.S | re.M)
+        plans += bool(plan)
         commanders = " and ".join(c.name for c in deck.commanders)
         said.append(f"- {name} ({commanders}): " + (" ".join(plan[1].split()) if plan else "said nothing about its deck beyond its commander."))
-    return "\n\nWHAT THE OTHER PLAYERS SAID THEIR DECKS DO (before the game, as players do; their cards are theirs to know)\n" + "\n".join(said) if said else ""
+    return "\n\nWHAT THE OTHER PLAYERS SAID THEIR DECKS DO (before the game, as players do; their cards are theirs to know)\n" + "\n".join(said) if plans else ""
 
 
 def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], generic: str, database: CardDatabase, *, told: str = "") -> str:

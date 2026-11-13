@@ -1034,7 +1034,8 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
         told = pod.sitting.systems[seat]
         assert told.index("HOW TO PLAY COMMANDER WELL") < told.index("WHAT THE OTHER PLAYERS SAID") < told.index("YOUR DECK")
         assert "- Talrand (Talrand, Sky Summoner): Cast instants and sorceries to make Drakes, then fly over." in told and "Keep counters." not in told
-    assert "Pir (Pir, Imaginative Rascal): said nothing about its deck beyond its commander." in pod.sitting.systems[0]
+    assert "- Thrasios (Thrasios, Triton Hero): said nothing about its deck beyond its commander." in pod.sitting.systems[1]   # one said, one did not
+    assert "WHAT THE OTHER PLAYERS SAID" not in pod.sitting.systems[0]                 # nobody it plays against said anything, so nothing is reported
     assert "- Talrand (" not in pod.sitting.systems[0] and "HOW THIS DECK LIKES TO BE PLAYED" in pod.sitting.systems[0]      # its own plan is in its own primer
 
     guide = tmp_path / "generic.md"
@@ -1072,10 +1073,9 @@ def test_a_pod_tells_its_pilots_the_guide_and_the_primers_only_when_asked_and_sa
     assert kept == ["generic.primer.md", "seat-0.primer.md"] and config["generic_hash"] and len(config["projects"][0]["guidance_hash"]) == 16
 
     seats, kept, config = played()
-    for seat in seats:  # asked for neither: the manual, the game and the list, and of the others only their commanders
+    for seat in seats:  # asked for neither: the manual, the game and the list; the others' commanders are in every briefing
         assert "How the table works." in seat.told and "YOUR DECK" in seat.told
-        assert not any(heading in seat.told for heading in ("HOW TO PLAY COMMANDER WELL", "HOW THIS DECK LIKES TO BE PLAYED", "Make Drakes"))
-    assert "Talrand (Talrand, Sky Summoner): said nothing about its deck beyond its commander." in seats[1].told
+        assert not any(heading in seat.told for heading in ("HOW TO PLAY COMMANDER WELL", "HOW THIS DECK LIKES TO BE PLAYED", "WHAT THE OTHER PLAYERS SAID", "Make Drakes"))
     assert kept == [] and config["generic_hash"] is None
     assert config["projects"][0]["deck_id"] == "talrand" and config["projects"][0]["guidance_hash"] is None   # the deck is the project's, and its pilot was told nothing
 
