@@ -15,21 +15,24 @@ from ..agents import BACKENDS, Budget, Role, Roles, make_runner
 from ..agents.roles import STANDS_IN
 from ..rules import RulesError, RulesReference
 
-GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck: every pilot reads it
+GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck, as `deck learn` writes it from finished games
 
 
 def guide_option(parser: argparse.ArgumentParser, why: str = "") -> None:
-    parser.add_argument("--guide", default=GUIDE, metavar="FILE|none",
-                        help=f"The general guide in the pilot's prompt (default: {GUIDE}, if it exists)" + (f"; {why}" if why else ""))
+    # None by default. Put to the pilot suite in November 2026, the pilots passed 90 of 92 runs without the guide and no more
+    # with it, and one game played twice from the same shuffles was the livelier without guide and primers (FINDINGS.md, F49).
+    parser.add_argument("--guide", default="none", metavar="FILE",
+                        help=f"A general guide to put in every pilot's prompt, such as {GUIDE}, which `deck learn` writes from finished "
+                             "games (default: none, and the pilots play on what they know)" + (f"; {why}" if why else ""))
 
 
 def guide_file(path: str) -> str | None:
-    """The general guide a command was asked for: none when asked for none, or when the default is not there; a file
-    named and missing is an error, since a game played without the guide it was to be measured with measures nothing."""
-    if path.lower() == "none" or (path == GUIDE and not os.path.isfile(path)):
+    """The general guide a command was asked for, or none. A file named and missing is an error, since a game played
+    without the guide it was to be measured with measures nothing."""
+    if path.lower() == "none":
         return None
     if not os.path.isfile(path):
-        raise ValueError(f"There is no guide at {path}; pass a file, or 'none' for no guide.")
+        raise ValueError(f"There is no guide at {path}; pass a file, or leave --guide out for no guide.")
     return path
 
 

@@ -1045,7 +1045,7 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
     assert (game / "decks" / "generic.primer.md").read_text() == "## Opening hand\nUse the free mulligan." and json.loads((game / "config.json").read_text())["generic_hash"]
 
 
-def test_a_pod_played_without_the_guide_and_the_primers_tells_its_pilots_neither_and_says_so(database, tmp_path):
+def test_a_pod_tells_its_pilots_the_guide_and_the_primers_only_when_asked_and_says_what_it_told(database, tmp_path):
     from fcsim.workshop.project import DeckProject
 
     class Listens(ScriptedSeat):
@@ -1067,12 +1067,12 @@ def test_a_pod_played_without_the_guide_and_the_primers_tells_its_pilots_neither
 
     guide = tmp_path / "generic.md"
     guide.write_text("## Attacking\nCount the crack-back.\n", encoding="utf-8")
-    seats, kept, config = played(generic_guide=guide)
+    seats, kept, config = played(generic_guide=guide, deck_primers=True)
     assert "HOW THIS DECK LIKES TO BE PLAYED" in seats[0].told and "Make Drakes, then fly over." in seats[1].told and "HOW TO PLAY COMMANDER WELL" in seats[1].told
     assert kept == ["generic.primer.md", "seat-0.primer.md"] and config["generic_hash"] and len(config["projects"][0]["guidance_hash"]) == 16
 
-    seats, kept, config = played(deck_primers=False)
-    for seat in seats:  # the manual, the game and the list, and of the others only their commanders
+    seats, kept, config = played()
+    for seat in seats:  # asked for neither: the manual, the game and the list, and of the others only their commanders
         assert "How the table works." in seat.told and "YOUR DECK" in seat.told
         assert not any(heading in seat.told for heading in ("HOW TO PLAY COMMANDER WELL", "HOW THIS DECK LIKES TO BE PLAYED", "Make Drakes"))
     assert "Talrand (Talrand, Sky Summoner): said nothing about its deck beyond its commander." in seats[1].told

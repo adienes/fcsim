@@ -60,9 +60,10 @@ def parsers(commands) -> None:
     pod.add_argument("--keep-seating", action="store_true",
                      help="Seat the decks in the order given. By default the seating is drawn from the seed, like who goes first")
     shared.guide_option(pod, "a game keeps the guide it began with")
-    pod.add_argument("--no-primers", action="store_true",
-                     help="Give no pilot its deck's primer, and tell the others only its commander. With --guide none the pilots play on what "
-                          "they know of the game: the table's manual, the position as the table counts it, and their own list")
+    pod.add_argument("--primers", action="store_true",
+                     help="Give each pilot its deck's primer (decks/NAME/primer.md, what `deck learn` wrote from its earlier games) and tell the "
+                          "others its Gameplan. Off by default: a pilot plays on the table's manual, the position as the table counts it and "
+                          "its own list, and the others know only its commander")
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     shared.model_options(pod, audited=True, cost_default=40.0)
@@ -88,8 +89,8 @@ def _goldfish(args: argparse.Namespace) -> int:
 
 def _random_opponents(args: argparse.Namespace) -> list[str]:
     """Opponents drawn from EDHREC's most built commanders, other than the ones already at the table: each a deck project
-    like any other, so that the next pilot of the same commander is given what the last ones learned. Drawn again, an
-    opponent plays the list and the primer it has."""
+    like any other, so that what its games teach has somewhere to be kept. Drawn again, an opponent plays the list it
+    has, and with --primers the primer."""
     mine = tuple(entry.name for path in args.decks for entry in read_decklist(deck_argument(path)[0]).commanders)
     drawn = []
     for pick in random_commanders(args.random_opponents, seed=args.seed, exclude=mine):
@@ -124,7 +125,7 @@ def _pod(args: argparse.Namespace) -> int:
                           allow_illegal=args.allow_illegal, background_audits=not args.no_background_audits,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
                           rewind_to=rewind_to, rewind_because=args.because, generic_guide=shared.guide_file(args.guide),
-                          deck_primers=not args.no_primers)
+                          deck_primers=args.primers)
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
         if wait is None:
             break

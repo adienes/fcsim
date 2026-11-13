@@ -3,7 +3,7 @@
 Playtest and tune Commander decks with LLM agents. One agent per seat plays a real multiplayer game
 at a table that knows zones, turns and priority and no card's text; a rules auditor checks each
 turn; every game leaves a directory that can be read, replayed and resumed. A workshop then turns
-games into piloting lessons, a primer for each deck's next pilot, and proposed swaps. `PLAN.md` is
+games into piloting lessons, a primer for each deck, and proposed swaps. `PLAN.md` is
 the design and `FINDINGS.md` what real games have shown about the harness.
 
 Python 3.12+, no runtime dependencies. Model calls go through your local Claude Code login (or
@@ -222,10 +222,13 @@ card exiled from the top of your library that you may play is card draw). A proj
 (`decks/<name>/`) is a deck's
 identity across revisions of its list. A lesson is recorded with its evidence, is tentative until
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
-once no card it leans on is in the list. Only the primer reaches a pilot, and
-`decks/_generic/primer.md`, what holds for any deck, reaches every pilot. Neither has to:
-`fcsim pod --guide none --no-primers` plays a game on the table's manual, the position as the
-table counts it and each pilot's own list, which is how to find out what the guidance is worth.
+once no card it leans on is in the list. The primer, and `decks/_generic/primer.md` for what
+holds for any deck, are what the lessons come to, written for whoever owns the deck. A pilot is
+given neither unless the game is asked to (`fcsim pod --primers --guide decks/_generic/primer.md`):
+by default it plays on the table's manual, the position as the table counts it and its own list.
+Measured, the guidance bought nothing: the pilot suite passed 90 of 92 runs without the guide
+and no more with it, and one game played twice from the same shuffles was the livelier without
+guide and primers (FINDINGS.md, F49).
 `deck learn` writes
 both from finished games and checks its own claims against the computed record. That check is of
 a lesson's account of the games; whether what it says of a card is true no game can show, since a
@@ -257,7 +260,7 @@ uv run fcsim pilot-suite list
 uv run fcsim pilot-suite show counter-the-game-winner      # exactly what the pilot is shown; no model
 uv run fcsim pilot-suite check                             # every scenario's written lines, by hand and as one plan; no model
 uv run fcsim pilot-suite run --tier opening --effort high --repeat 5
-uv run fcsim pilot-suite run --guide none --out without-guide.json   # the same pilots without the general guide
+uv run fcsim pilot-suite run --guide decks/_generic/primer.md --out with-guide.json   # the same pilots with the general guide, to see what it is worth
 ```
 
 **Backends and roles** (`fcsim.agents`). A runner answers `ask(system, prompt, schema=...,

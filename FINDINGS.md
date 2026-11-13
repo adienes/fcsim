@@ -463,3 +463,54 @@ make the game cheaper: the wakes are where the time and the money are (1,926 of 
 | F47 | The suite's single runs are too noisy to compare rounds. | Two scenarios passed in the runs before were failed in this one, by decisions and not by anything that changed | **Open**: run the two tiers a pilot can fail with `--repeat` and compare rates |
 | F48 | A game costs what it did two rounds ago. | $33.07 and $32.30 for 39 table turns each; questions fell from 146 to 102 and model calls from 269 to 224 | **Open**: the roles that carry out and answer quick questions can run on a smaller model (`--triage-model`, `--bookkeeping-model`); not yet tried |
 | R54 | Triggers that no hook offered were missed. | Game 0317: The One Ring's burden counter (turn 31) and Cryptic Pursuit's cast trigger (turn 38); 74 of the 313 cards in the game's lists had no complete entry in the hook library as it began | **Open**: `fcsim deck describe` before a deck's first game |
+
+## 2026-11-12: what the guidance is worth
+
+Asked by the owner: why are the pilots given so much guidance, and can they not play on what they
+know? What a pilot is told is of three kinds: how the table works (the manual and the tools),
+what the table counts of the position (what the mana pays for, open attacks, standings), and
+advice on how to play (the general guide, 853 words, and each deck's primer, 960 words for Zuko).
+Only the third was in question, and it had never been measured (F26 to F28 moved by less than one
+event a seat-game). Two measurements, Opus 5.5 in every role:
+
+**The pilot suite without the guide**, all 46 scenarios twice, medium effort: 90 of 92 runs
+passed, and every run of the tiers the guide speaks to (opening 14/14, combat 16/16, interaction
+12/12, multiplayer 4/4, sequencing 12/12). The three runs with the guide this week passed 27 of
+29, 42 of 44 and 43 of 46. The one scenario failed without it, `attack-before-the-sacrifice`
+(0 of 2), failed 2 of 3 times with it. $7.27.
+
+**The five scenarios that failed at least once this week, at high effort, without the guide**:
+15 of 15, the one above 3 of 3, at 21 s a run against 19 s at medium. $0.91. Every game this
+week was played at medium, chosen for speed.
+
+**Game 0317 played twice from the same shuffles** (`--keep-seating --seed 317`, the same four
+lists, medium effort): once with the guide and the primers (2026-11-10) and once with neither
+(2026-11-12). The seven opening-hand decisions were the same in both. From `fcsim report
+--against`, `fcsim recap` and the journals:
+
+| | With guide and primers | With neither |
+| --- | --- | --- |
+| After ten rounds | nobody had won; one seat out (round 9) | nobody had won; two seats out (rounds 8 and 10) |
+| Life taken off opponents, in table turns | 80 in 40 | 103 in 39 |
+| Attacks declared | 10 | 15 |
+| Turns with an open attack and none declared | 7 of 15 | 2 of 15 |
+| Turns ended with mana open beside an instant | 17 of 39 | 11 of 38 |
+| Fire Lord Zuko: spells, attacks, life taken off opponents | 11, 3, 7 | 15, 7, 40 (it put out both seats) |
+| Tom Bombadil: spells, attacks, life taken | 10, 1, 4 | 14, 4, 25 |
+| Anhelo: spells, attacks, life taken | 33, 2, 6 | 18, 1, 2 (out in round 8) |
+| The Ur-Dragon: spells, attacks, life taken | 18, 4, 63 | 13, 3, 36 |
+| Findings held against play | 4 | 7 |
+| Player wakes, and model time in them | 78, 1,926 s | 84, 2,708 s |
+| On the clock, and estimated usage | 38 min, $32.30 | 52 min, $37.56 |
+
+One pair of games: the draws were the same and the play was not, so a difference is what happened
+and no more. What it shows is that nothing got worse for want of the guidance, and that the two
+seats that had done least did most without it: Zuko's pilot made 111 calls at the table against
+45, Tom Bombadil's 95 against 22. The game without guidance took longer and cost more because
+more was played in it, and more findings came of more play.
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| F49 | The guide and the primers bought nothing that could be measured, and the game without them was the livelier. | The suite at 90 of 92 without the guide; game 0317 twice from one seed, as above | **Changed**: a game gives neither unless asked (`fcsim pod --guide FILE --primers`), and the suite runs without the guide unless given one. The lessons and primers are still written, for the deck's owner |
+| F50 | Medium effort fails decisions that high effort gets right, for little time. | `attack-before-the-sacrifice` 1 of 5 at medium with and without the guide, 3 of 3 at high; the five flaky scenarios 15 of 15 at high | **Open**: one game at high effort from seed 317 would say what it costs over a game; not yet played |
+| F51 | What the guide taught was drawn from losses. | Its section on attacking is three warnings; the lesson that taught an illegal play (L011, Hearthhull) decided four games before it was caught | **Changed** with F49: a lesson no longer reaches a pilot by default |

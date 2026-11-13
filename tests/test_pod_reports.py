@@ -260,11 +260,11 @@ def test_a_deck_project_teaches_its_pilot_what_earlier_games_learned(combat_game
     assert project.record([reworded], games=["another-game"], database=database) == {"added": 0, "validated": 1, "total": 4}
     assert project.lessons()[0]["status"] == "validated" and project.lessons()[0]["games"] == [Path(game).name, "another-game"]
 
-    # the next game's pilot is told, and the game keeps exactly what it was told
+    # the next game's pilot is told where the game is asked to tell it, and the game keeps exactly what it was told
     budget = Budget(max_calls=60)
     seats = [ScriptedSeat(budget) for _ in range(3)]
     others = decks(tmp_path)[1:]
-    report = play_pod([project.path, *others], Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None)
+    report = play_pod([project.path, *others], Roles(seats, FakeRunner([OK] * 20, budget)), database, cycles=1, seed=4, out_root=tmp_path / "games", echo=lambda *_: None, deck_primers=True)
     directory = Path(report["directory"])
     assert (directory / "decks" / "seat-0.primer.md").read_text().startswith("## Gameplan") and not (directory / "decks" / "seat-1.primer.md").exists()
     config = json.loads((directory / "config.json").read_text())

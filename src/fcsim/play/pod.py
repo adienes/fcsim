@@ -46,7 +46,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
              resume: str | Path | None = None, audit_every: str = "turn", refresh_before_blocks: bool = True,
              hook_library: str | Path | None = None, shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
-             generic_guide: str | Path | None = None, deck_primers: bool = True, background_audits: bool = True,
+             generic_guide: str | Path | None = None, deck_primers: bool = False, background_audits: bool = True,
              allow_illegal: bool = False, echo=lambda line: print(line, flush=True)) -> dict:
     """Play up to `cycles` turns per seat. `roles` says who plays each seat, who answers its quick questions, who
     audits, who judges and who works the numbers out before blocks (see `fcsim.agents.roles`): `roles.seats[i]`
@@ -64,10 +64,11 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     in it has its triggers and holds from the moment it arrives, and the file learns from this game.
     With `background_audits` a turn's audit is asked while the next turn is played, when nothing that arrived needs
     describing first, and its verdict is applied at the next point where a player would have priority.
-    `generic_guide` is a file every pilot reads before its own deck's primer: how to play Commander well, whatever
-    the deck (decks/_generic/primer.md); the game keeps the text it began with. Without `deck_primers` no pilot is
-    given its deck's primer and the others are told only its commander: with no `generic_guide` either, the pilots play
-    on what they know of the game, which is how to find out what the guidance is worth.
+    `generic_guide` is a file every pilot reads: how to play Commander well, whatever the deck (decks/_generic/primer.md
+    is the one `deck learn` writes). With `deck_primers` each pilot is given its deck's primer after it, and the others
+    are told its Gameplan. Neither is given unless asked for: a pilot plays on the table's manual, the position as the
+    table counts it and its own list, which measured no worse and played the livelier game (FINDINGS.md, F49). A game
+    keeps the texts it began with.
     With `shuffle_seats` the decks are seated in an order drawn from the seed, so that who sits to whose
     left changes from game to game as well as who goes first; the roles of a seat go with its deck.
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
