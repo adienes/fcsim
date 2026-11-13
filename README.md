@@ -223,7 +223,10 @@ card exiled from the top of your library that you may play is card draw). A proj
 identity across revisions of its list. A lesson is recorded with its evidence, is tentative until
 a second game bears it out, contested when games go against it, and stale, kept but not taught,
 once no card it leans on is in the list. Only the primer reaches a pilot, and
-`decks/_generic/primer.md`, what holds for any deck, reaches every pilot. `deck learn` writes
+`decks/_generic/primer.md`, what holds for any deck, reaches every pilot. Neither has to:
+`fcsim pod --guide none --no-primers` plays a game on the table's manual, the position as the
+table counts it and each pilot's own list, which is how to find out what the guidance is worth.
+`deck learn` writes
 both from finished games and checks its own claims against the computed record. That check is of
 a lesson's account of the games; whether what it says of a card is true no game can show, since a
 table does what an auditor rules. A lesson that states how a card or a rule works (its kind, a

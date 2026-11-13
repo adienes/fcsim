@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 
 from .. import pilot
 from ..audit import Auditor, build, load_scenarios, materials, play, run_suite
@@ -89,15 +88,14 @@ def _pilot_suite_parser(commands) -> None:
     listed.add_argument("--tier", choices=tiers)
     shown = actions.add_parser("show", help="Print exactly what the pilot is shown for one scenario, as the game's driver makes it; no model call")
     shown.add_argument("scenario")
-    shown.add_argument("--guide", default=shared.GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {shared.GUIDE}, if it exists)")
+    shared.guide_option(shown)
     shown.add_argument("--tools", action="store_true", help="Also print each tool of the session as the server describes it: the pilot's manual, some 3,000 words")
     actions.add_parser("check", help="Play every scenario's written right line and wrong line and say which scenarios do not tell them apart; no model call")
     run = actions.add_parser("run", help="Put scenarios to a pilot using a local model CLI login, and score what it does from the table")
     run.add_argument("--only", nargs="+", metavar="ID", help="Run just these scenarios")
     run.add_argument("--tier", choices=tiers)
     run.add_argument("--repeat", type=int, default=1, metavar="K", help="Run each scenario K times and report how often it passed: one decision is noisy")
-    run.add_argument("--guide", default=shared.GUIDE, metavar="FILE|none", help=f"The general guide in the pilot's prompt (default: {shared.GUIDE}, if it exists); "
-                     "run with two guides, or with none, to see what a guide is worth")
+    shared.guide_option(run, "run with two guides, or with none, to see what a guide is worth")
     run.add_argument("--triage-model", help="Model for the quick questions a game asks without tools (default: the pilot's model)")
     run.add_argument("--triage-effort", default="low", help="Reasoning effort for those questions, as `fcsim pod` has it (default: low)")
     shared.model_options(run, audited=False, cost_default=20.0)
@@ -105,14 +103,6 @@ def _pilot_suite_parser(commands) -> None:
     run.add_argument("--keep", metavar="DIR", help="Keep each scenario's game directory (journal, transcript) under DIR")
     run.add_argument("--json", action="store_true", help="Print the full report as JSON")
     run.add_argument("--out", help="Also write the full report, with what each run did, to this JSON file")
-
-
-def _guide(path: str) -> str:
-    """The general guide's text: none when asked for none, or when the default is not there; a file named and missing is an error."""
-    if path.lower() == "none" or (path == shared.GUIDE and not os.path.isfile(path)):
-        return ""
-    with open(path, encoding="utf-8") as text:
-        return text.read().strip()
 
 
 def _pilot_suite(args: argparse.Namespace) -> int:
@@ -133,7 +123,7 @@ def _pilot_suite(args: argparse.Namespace) -> int:
     rules = shared.rules_reference()
     if args.action == "show":
         scenario = _named(scenarios, args.scenario, "pilot-suite")
-        print(pilot.show(scenario, database, generic=_guide(args.guide), rules=rules, manual=args.tools))
+        print(pilot.show(scenario, database, generic=shared.guide_text(args.guide), rules=rules, manual=args.tools))
         print("\n=== NOT SHOWN TO THE PILOT: what its outcome is checked for\n" + json.dumps(scenario["expect"], indent=2))
         return 0
     chosen = _chosen(scenarios, args, "pilot-suite")
@@ -141,9 +131,9 @@ def _pilot_suite(args: argparse.Namespace) -> int:
         raise ValueError("--repeat must be positive.")
     budget = shared.budget_of(args)   # the pilot's runner has a turn's time; the quick questions of a game go to one of their own
     runner, quick = shared.runner_of(args, budget, timeout=1800), shared.runner_of(args, budget, model=args.triage_model or args.model, effort=args.triage_effort)
-    report = pilot.run_suite(chosen, runner, database, quick=quick, repeat=args.repeat, generic=_guide(args.guide), rules=rules, out_root=args.keep,
+    report = pilot.run_suite(chosen, runner, database, quick=quick, repeat=args.repeat, generic=shared.guide_text(args.guide), rules=rules, out_root=args.keep,
                              progress=None if args.json else lambda r: print(pilot.render({"results": [r], "summary": None}), flush=True))
-    report["summary"]["guide"] = args.guide if _guide(args.guide) else None
+    report["summary"]["guide"] = args.guide if shared.guide_text(args.guide) else None
     _suite_report(args, report, pilot.render)
     summary = report["summary"]
     return 0 if summary["runs"] and summary["passes"] == summary["runs"] and not summary["stopped"] else 1

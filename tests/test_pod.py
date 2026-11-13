@@ -1045,6 +1045,41 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
     assert (game / "decks" / "generic.primer.md").read_text() == "## Opening hand\nUse the free mulligan." and json.loads((game / "config.json").read_text())["generic_hash"]
 
 
+def test_a_pod_played_without_the_guide_and_the_primers_tells_its_pilots_neither_and_says_so(database, tmp_path):
+    from fcsim.workshop.project import DeckProject
+
+    class Listens(ScriptedSeat):
+        def ask(self, system, prompt, **more):
+            self.told = system
+            return super().ask(system, prompt, **more)
+
+    paths = decks(tmp_path)
+    project = DeckProject.init(paths[0], database, root=tmp_path / "projects", name="talrand")
+    (project.path / "primer.md").write_text("# Talrand\n\n## Gameplan\nMake Drakes, then fly over.\n", encoding="utf-8")
+
+    def played(**guidance):
+        budget = Budget(max_calls=5)
+        seats = [Listens(budget) for _ in paths]
+        report = play_pod([project.path, *paths[1:]], Roles(seats, FakeRunner([OK] * 5, Budget(max_calls=40))), database, cycles=1, seed=4,
+                          out_root=tmp_path / "games", echo=lambda *_: None, **guidance)
+        game = Path(report["directory"])
+        return seats, sorted(found.name for found in (game / "decks").glob("*.primer.md")), json.loads((game / "config.json").read_text())
+
+    guide = tmp_path / "generic.md"
+    guide.write_text("## Attacking\nCount the crack-back.\n", encoding="utf-8")
+    seats, kept, config = played(generic_guide=guide)
+    assert "HOW THIS DECK LIKES TO BE PLAYED" in seats[0].told and "Make Drakes, then fly over." in seats[1].told and "HOW TO PLAY COMMANDER WELL" in seats[1].told
+    assert kept == ["generic.primer.md", "seat-0.primer.md"] and config["generic_hash"] and len(config["projects"][0]["guidance_hash"]) == 16
+
+    seats, kept, config = played(deck_primers=False)
+    for seat in seats:  # the manual, the game and the list, and of the others only their commanders
+        assert "How the table works." in seat.told and "YOUR DECK" in seat.told
+        assert not any(heading in seat.told for heading in ("HOW TO PLAY COMMANDER WELL", "HOW THIS DECK LIKES TO BE PLAYED", "Make Drakes"))
+    assert "Talrand (Talrand, Sky Summoner): said nothing about its deck beyond its commander." in seats[1].told
+    assert kept == [] and config["generic_hash"] is None
+    assert config["projects"][0]["deck_id"] == "talrand" and config["projects"][0]["guidance_hash"] is None   # the deck is the project's, and its pilot was told nothing
+
+
 def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(combat_game):
     report, seats, _ = combat_game
     own = [p for p in seats[0].prompts if "BEFORE YOU ATTACK" in p]

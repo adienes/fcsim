@@ -59,6 +59,10 @@ def parsers(commands) -> None:
                      help="Play a list that breaks a deck-building rule (size, colour identity, a banned card) as it is. By default it is refused")
     pod.add_argument("--keep-seating", action="store_true",
                      help="Seat the decks in the order given. By default the seating is drawn from the seed, like who goes first")
+    shared.guide_option(pod, "a game keeps the guide it began with")
+    pod.add_argument("--no-primers", action="store_true",
+                     help="Give no pilot its deck's primer, and tell the others only its commander. With --guide none the pilots play on what "
+                          "they know of the game: the table's manual, the position as the table counts it, and their own list")
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     shared.model_options(pod, audited=True, cost_default=40.0)
@@ -119,7 +123,8 @@ def _pod(args: argparse.Namespace) -> int:
                           seed=args.seed, out_root=args.out, rules=rules, resume=resume, audit_every=args.audit_every,
                           allow_illegal=args.allow_illegal, background_audits=not args.no_background_audits,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
-                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=shared.GUIDE)
+                          rewind_to=rewind_to, rewind_because=args.because, generic_guide=shared.guide_file(args.guide),
+                          deck_primers=not args.no_primers)
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
         if wait is None:
             break

@@ -46,8 +46,8 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
              resume: str | Path | None = None, audit_every: str = "turn", refresh_before_blocks: bool = True,
              hook_library: str | Path | None = None, shuffle_seats: bool = False, rewind_to: int | None = None, rewind_because: str = "",
-             generic_guide: str | Path | None = None, background_audits: bool = True, allow_illegal: bool = False,
-             echo=lambda line: print(line, flush=True)) -> dict:
+             generic_guide: str | Path | None = None, deck_primers: bool = True, background_audits: bool = True,
+             allow_illegal: bool = False, echo=lambda line: print(line, flush=True)) -> dict:
     """Play up to `cycles` turns per seat. `roles` says who plays each seat, who answers its quick questions, who
     audits, who judges and who works the numbers out before blocks (see `fcsim.agents.roles`): `roles.seats[i]`
     pilots `deck_paths[i]`. Share one Budget across them all to cap the whole game.
@@ -65,7 +65,9 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     With `background_audits` a turn's audit is asked while the next turn is played, when nothing that arrived needs
     describing first, and its verdict is applied at the next point where a player would have priority.
     `generic_guide` is a file every pilot reads before its own deck's primer: how to play Commander well, whatever
-    the deck (decks/_generic/primer.md); the game keeps the text it began with.
+    the deck (decks/_generic/primer.md); the game keeps the text it began with. Without `deck_primers` no pilot is
+    given its deck's primer and the others are told only its commander: with no `generic_guide` either, the pilots play
+    on what they know of the game, which is how to find out what the guidance is worth.
     With `shuffle_seats` the decks are seated in an order drawn from the seed, so that who sits to whose
     left changes from game to game as well as who goes first; the roles of a seat go with its deck.
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
@@ -99,7 +101,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     else:
         given = [deck_argument(path) for path in deck_paths]
         deck_paths, projects = [path for path, _ in given], [project for _, project in given]
-        primers = [project.primer() if project else "" for project in projects]
+        primers = [project.primer() if project and deck_primers else "" for project in projects]
         generic = Path(generic_guide).read_text(encoding="utf-8").strip() if generic_guide and Path(generic_guide).is_file() else ""
     decks = [resolve(read_decklist(path), database, online=True) for path in deck_paths]
     for path, deck in zip(deck_paths, decks, strict=True):
@@ -149,7 +151,9 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
                                     "backends": [getattr(r, "backend", "custom") for r in roles.seats],
                                     "auditor_model": roles.auditor.model,
                                     "auditor_backend": getattr(roles.auditor, "backend", "custom"), "roles": roles.record(),
-                                    "projects": [project.hashes(database) if project else None for project in projects],
+                                    # What each pilot was told, and a pilot given no primer was told nothing.
+                                    "projects": [{**project.hashes(database), **({} if deck_primers else {"guidance_hash": None})} if project else None
+                                                 for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
                                     "deck_issues": [[i.to_dict() for i in found] for found in issues]})
     return Pod(directory, table, names, decks, roles, database, cycles, rules, echo,

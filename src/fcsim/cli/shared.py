@@ -18,6 +18,29 @@ from ..rules import RulesError, RulesReference
 GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck: every pilot reads it
 
 
+def guide_option(parser: argparse.ArgumentParser, why: str = "") -> None:
+    parser.add_argument("--guide", default=GUIDE, metavar="FILE|none",
+                        help=f"The general guide in the pilot's prompt (default: {GUIDE}, if it exists)" + (f"; {why}" if why else ""))
+
+
+def guide_file(path: str) -> str | None:
+    """The general guide a command was asked for: none when asked for none, or when the default is not there; a file
+    named and missing is an error, since a game played without the guide it was to be measured with measures nothing."""
+    if path.lower() == "none" or (path == GUIDE and not os.path.isfile(path)):
+        return None
+    if not os.path.isfile(path):
+        raise ValueError(f"There is no guide at {path}; pass a file, or 'none' for no guide.")
+    return path
+
+
+def guide_text(path: str) -> str:
+    found = guide_file(path)
+    if found is None:
+        return ""
+    with open(found, encoding="utf-8") as text:
+        return text.read().strip()
+
+
 def _cost_limit(value: str) -> float | None:
     if value.lower() == "none":
         return None
