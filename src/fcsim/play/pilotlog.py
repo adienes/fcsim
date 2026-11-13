@@ -80,6 +80,7 @@ class Measure(NamedTuple):
     shows: object
     words: str
     of: str
+    marked: bool = True   # whether a turn's own lines point at it ("counted below"): a turn that attacked says so already
 
 
 def _whole(turn: dict) -> bool:
@@ -107,6 +108,9 @@ MEASURES = {
     "mana_held_for_an_instant": Measure("turns_ended_holding_mana_for_an_instant", _whole,
                                         lambda t: bool(t.get("castable_left_at_instant_speed") and (t.get("untapped_sources") or t.get("mana_floating"))),
                                         "turns ended with mana open beside an instant", "turns"),
+    # Of every turn it had a creature that could attack, the last of a game among them: an attack that ended the game was an attack.
+    "attacked": Measure("turns_it_attacked", lambda t: bool(t.get("could_attack")), lambda t: bool(t["attacked_with"]),
+                        "turns it attacked", "turns it could attack", marked=False),
     "no_attack": Measure("turns_with_attackers_and_no_attack", _had_an_open_attack, lambda t: not t["attacked_with"],
                          "turns with an open attack and no attack declared", "turns it had an open attack"),
     "held_back": Measure("turns_with_attackers_held_back_from_a_player_without_blockers", _had_an_open_attack, lambda t: bool(t.get("stayed_home")),
@@ -159,6 +163,29 @@ def _better(verdict: str, other: str | None) -> str:
     return verdict if other is None or order.index(verdict) < order.index(other) else other
 
 
+# What a seat did to the game, summed over the whole of it: the names the record gives each sum, and how a report says it.
+TEMPO = {"spells_cast": "spells cast", "life_taken_in_combat": "life taken off other players in combat", "life_taken_otherwise": "life taken off other players otherwise"}
+
+
+def _happened(seats: list[dict], facts: list[dict]) -> None:
+    """One event's part of what each seat did to the game, from what the journal says happened in it: the spells a seat
+    cast, on any player's turn, and the life its cards took off other players, in combat and otherwise. Life a player
+    paid, or lost to a card of its own, is nobody's doing but its own. A journal from before the table recorded what
+    happened has no such facts, and its seats' `tempo` stays None: not known, which is not nothing done."""
+    for seat in seats:
+        seat["tempo"] = seat["tempo"] or dict.fromkeys(TEMPO, 0)
+    for fact in facts:
+        who = fact.get("controller")
+        if who is None:
+            continue
+        if fact["event"] == "cast":
+            seats[who]["tempo"]["spells_cast"] += 1
+        elif fact["event"] == "life" and fact.get("delta", 0) < 0:
+            cause = fact.get("cause") or {}
+            if cause.get("controller") not in (None, who):
+                seats[cause["controller"]]["tempo"]["life_taken_in_combat" if cause.get("kind") == "combat" else "life_taken_otherwise"] -= fact["delta"]
+
+
 def pilot_record(game_dir: str | Path) -> dict:
     """Per seat: the hand it kept, one row for each of its own turns, when it left, and totals over the turns.
     A turn's row is begun from the table as the turn began and closed from the table as the next turn began."""
@@ -167,7 +194,7 @@ def pilot_record(game_dir: str | Path) -> dict:
     names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
     lookup = directory.card_lookup()
     printed = directory.read("cards.json") if (directory.path / "cards.json").is_file() else {}   # the cards as the game pinned them, text and all
-    seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}} for name in names]
+    seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}, "tempo": None} for name in names]
     now: dict = {"turn": None, "row": None, "seat": None, "open": {}, "attackers": set(), "declared": False, "held": set(), "left": None}
     leavers = Leavers()
 
@@ -230,6 +257,8 @@ def pilot_record(game_dir: str | Path) -> dict:
                 "cheap_mana": [obj.name for obj in spells if told(obj.name).get("produces") and told(obj.name).get("mana_value", 99) <= 3],
                 "plays_costing_two_or_less": [obj.name for obj in spells if told(obj.name).get("mana_value", 99) <= 2]}
         leavers.see(game)
+        if "facts" in event:
+            _happened(seats, event["facts"])
         if game.turn.number != now["turn"]:
             if now["row"] is not None:
                 close(table)
@@ -354,7 +383,7 @@ def _turn(turn: dict) -> list[str]:
         lines.append(f"      left {turn['creatures_left_untapped']} creature(s) untapped and lost {turn.get('life_lost_before_next_turn', 0)} life before its next turn")
     lines += [f"      {turn['cut_short']}"] if turn.get("cut_short") else []
     lines += [f"      {_left(turn)}"] if "untapped_sources" in turn else []
-    counted = [m.words for m in MEASURES.values() if m.could(turn) and m.shows(turn)]
+    counted = [m.words for m in MEASURES.values() if m.marked and m.could(turn) and m.shows(turn)]
     return lines + ([f"      >> counted below: {_AND.join(counted)}"] if counted else [])
 
 
@@ -385,6 +414,12 @@ def render_pilot(record: dict, seat: int, *, mark: bool = True) -> str:
               f"{totals['turns_with_attackers_held_back_from_a_player_without_blockers']} turn(s) a creature with an open attack stayed home",
               f"      {totals['turns_ended_with_creatures_but_none_untapped']} turn(s) it attacked and left no creature untapped, losing {totals['life_lost_after_such_turns']} life "
               "in all before its next turns"]
+    could, tempo = (row.get("counted") or {}).get("attacked", {}).get("of"), row.get("tempo")
+    if could is not None:
+        lines.append(f"      it attacked on {totals['turns_it_attacked']} of the {could} turn(s) it had a creature that could")
+    if tempo is not None:  # a journal that says what happened as well as what was called
+        lines.append(f"      over the game it cast {tempo['spells_cast']} spell(s), and its cards took {tempo['life_taken_in_combat']} life off other players in combat "
+                     f"and {tempo['life_taken_otherwise']} otherwise")
     return "\n".join(lines)
 
 

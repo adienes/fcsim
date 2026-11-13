@@ -293,6 +293,21 @@ def test_how_each_seat_was_piloted_is_measured_from_the_journal(combat_game):  #
     assert talrand["totals"]["turns_ended_with_creatures_but_none_untapped"] >= 1
     told = render_pilot(record, 0)
     assert "opening hand kept after 0 mulligan(s):" in told and "could attack with" in told and "in all:" in told
+    # What each seat did to the game, from what the journal says happened: the turns it attacked of those it could, the spells
+    # it cast, and the life its cards took off the others. The seat that only played lands did nothing, and is said to have.
+    attacked = talrand["counted"]["attacked"]
+    assert attacked["count"] == len(swung) and attacked["of"] >= attacked["count"] and talrand["totals"]["turns_it_attacked"] == attacked["count"]
+    assert talrand["tempo"]["spells_cast"] == len(cast) and thrasios["tempo"] == {"spells_cast": 0, "life_taken_in_combat": 0, "life_taken_otherwise": 0}
+    lost = 40 * 2 - pir_and_thrasios_life(combat_game)
+    assert talrand["tempo"]["life_taken_in_combat"] + pir["tempo"]["life_taken_in_combat"] >= 1 and talrand["tempo"]["life_taken_in_combat"] <= lost
+    assert f"it attacked on {attacked['count']} of the {attacked['of']} turn(s) it had a creature that could" in told
+    assert f"over the game it cast {len(cast)} spell(s), and its cards took {talrand['tempo']['life_taken_in_combat']} life off other players in combat" in told
+    assert ">> counted below: turns it attacked" not in told   # an attack is told on its turn's own line, and pointed at by nothing
+
+
+def pir_and_thrasios_life(combat_game) -> int:  # noqa: F811
+    state = json.loads((Path(combat_game[0]["directory"]) / "state.json").read_text())
+    return sum(seat["life"] for seat in state["seats"][1:])
 
 
 def test_a_general_lesson_goes_to_the_guide_every_pilot_reads_and_another_deck_can_bear_it_out(combat_game, database, tmp_path):  # noqa: F811

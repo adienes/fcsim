@@ -26,7 +26,7 @@ from collections import Counter
 from pathlib import Path
 
 from .cardlog import card_record
-from .pilotlog import MEASURES, VERDICTS, pilot_record
+from .pilotlog import MEASURES, TEMPO, VERDICTS, pilot_record
 from .recap import usage
 from .rubric import measure
 from .status import LAND_DROP_ROUNDS, status
@@ -55,7 +55,9 @@ def _named(game: str) -> str:
 
 def _blank() -> dict:
     return {"games": 0, "from": [], "mulligans": 0, "hands": [], "thin_keeps": 0, **dict.fromkeys(MEASURES, 0), "of": dict.fromkeys(MEASURES, 0),
-            "where": {name: {} for name in MEASURES}, "life_lost_after_all_in": 0}
+            "where": {name: {} for name in MEASURES}, "life_lost_after_all_in": 0,
+            # What its seats did to their games, over the turns of the seat-games whose journals say what happened.
+            "tempo": {"turns": 0, "from": [], **dict.fromkeys(TEMPO, 0)}}
 
 
 def _held() -> dict:
@@ -80,6 +82,14 @@ def _add(into: dict, game: str, seat: dict) -> None:
         if counted["count"]:
             into["where"][name][game] = counted["count"]
     into["life_lost_after_all_in"] += seat["totals"]["life_lost_after_such_turns"]
+    if seat.get("tempo") is not None:
+        _sum_tempo(into["tempo"], {"turns": seat["totals"]["turns"], "from": [game], **seat["tempo"]})
+
+
+def _sum_tempo(into: dict, more: dict) -> None:
+    into["from"] = list(dict.fromkeys(into["from"] + more["from"]))
+    for key in ("turns", *TEMPO):
+        into[key] += more[key]
 
 
 def pooled(pilots: dict) -> dict:
@@ -91,6 +101,7 @@ def pooled(pilots: dict) -> dict:
         whole["hands"] += deck["hands"]
         for key in ("mulligans", "thin_keeps", "life_lost_after_all_in", *MEASURES):
             whole[key] += deck[key]
+        _sum_tempo(whole["tempo"], deck["tempo"])
         for name in MEASURES:
             whole["of"][name] += deck["of"][name]
             for game, count in deck["where"][name].items():
@@ -239,7 +250,10 @@ def _counts(piloting: dict) -> list[tuple[str, int, str, str]]:
         here = [h for h in hands if h["group"] == label]
         rows.append((f"kept: {label}", len(here), f"of {len(hands)}", _came_from(Counter(h["game"] for h in here))))
     rows += [(m.words, piloting[name], f"of {piloting['of'][name]} {m.of}", _came_from(piloting["where"][name])) for name, m in MEASURES.items()]
-    return [*rows, ("life lost before its next turn after such attacks", piloting["life_lost_after_all_in"], "", "")]
+    tempo = piloting["tempo"]   # sums over whole games, each beside the turns of its own the seats had in them
+    over = f"over {tempo['turns']} turn(s) of its own" if tempo["from"] else "not recorded by these journals"
+    return [*rows, ("life lost before its next turn after such attacks", piloting["life_lost_after_all_in"], "", ""),
+            *((words, tempo[name], over, _came_from(dict.fromkeys(tempo["from"], 1)) if len(tempo["from"]) < piloting["games"] else "") for name, words in TEMPO.items())]
 
 
 def _piloting(pilots: dict) -> list[str]:
