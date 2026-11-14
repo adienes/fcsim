@@ -219,6 +219,14 @@ class SeatTools:
             if policy is not None and "error" in (done := call(":policy", "set_response_policy",
                                                             {"policy": policy, **({"hold_for_end_step": hold} if hold is not None else {})})):
                 return done
+            game, control = self.table.game, self.table.game.control
+            if arguments.get("until") == game.turn.step and game.turn.active == self.seat and not game.stack \
+                    and control.kind == "priority" and control.seats == [self.seat]:
+                # It asked to be in the step it is in, with nothing to pass through: it is there, and no pass is made. Taken
+                # as a pass it left the step: a plan that began "pass until main1" after the table had already brought its
+                # seat to its main phase went on in the beginning of combat, and cast a creature and a sorcery there.
+                return {"ok": True, "pen": {"kind": control.waits_for, "seats": control.seats},
+                        "lints": [f"It is already your {game.turn.step} step and the stack is empty: nothing was passed, and you have priority here."]}
             result = self._enriched(call("", name, arguments), before)
             kept = " and ".join(what for what, given in (("notes", notes), ("response policy", policy)) if given is not None)
             # A pass the table refuses has still saved what came with it: one pilot, refused, planned again without its notes.

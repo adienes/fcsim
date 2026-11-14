@@ -111,6 +111,22 @@ def test_a_main_phase_of_a_land_two_spells_and_an_attack_is_one_plan_where_it_wa
     assert counts == {"plan": 1, "by hand": 5} and journals["plan"] == journals["by hand"]      # one round trip for five, and the same game
 
 
+def test_a_pass_until_the_step_a_seat_is_already_in_leaves_it_there(database, tmp_path):
+    """Game 6833, turns 31 and 38: a plan began "pass until main1" after the table had already brought its seat to its main phase.
+    Taken as a pass it left the phase, and the plan went on in the beginning of combat, where it cast a creature and then a
+    sorcery (FINDINGS.md, F55)."""
+    pod, me, at, lands = main_phase(database, tmp_path)
+    steps = [{"tool": "pass_priority", "args": {"until": "main1"}},
+             {"tool": "cast", "args": {"card": at["Sol Ring"], "payment": {"tap": [lands[0]]}, "resolves": "auto_permanent"}}]
+    runner = Scripted(lambda tool, _: tool("plan", steps=steps))
+    play(pod, me, runner)
+    game, events = pod.sitting.table.game, pod.sitting.table.events
+    assert next(e for e in events if e["tool"] == "cast")["step"] == "main1" and "Sol Ring" in {game.objects[i].name for i in game.battlefield}
+    assert not [e for e in events if e["seat"] == me and e["tool"] == "pass_priority" and e["args"].get("until") == "main1"]
+    told = runner.results[-1]
+    assert told["plan"]["made"] == 2 and "already your main1 step" in told["results"][0]["lints"][0]
+
+
 def test_a_plan_stops_after_a_step_that_showed_a_card_and_says_what_was_not_made(database, tmp_path):
     pod, me, at, _ = main_phase(database, tmp_path)
     steps = [{"tool": "act", "args": {"because": "A made-up effect: draw a card.", "mutations": [{"op": "draw", "count": 1}]}},
