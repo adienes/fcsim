@@ -1,3 +1,6 @@
+1 Boros Signet
+1 Rakdos Signet
+1 Fellwar Stone
 1 Abandoned Air Temple
 1 Aggravated Assault
 1 Arcane Signet
@@ -9,7 +12,6 @@
 1 Bloodstained Mire
 1 Bojuka Bog
 1 Bonehoard Dracosaur
-1 Bulk Up
 1 Cait Sith, Fortune Teller
 1 Chandra's Ignition
 1 Chandra, Pyromaster
@@ -38,7 +40,6 @@
 1 Flawless Maneuver
 1 Franklin Richards, Ascendant
 1 Galaxy Sword
-1 Great Train Heist
 1 Haste Magic
 1 Headliner Scarlett
 1 Heartfire Hero
@@ -62,7 +63,6 @@
 5 Plains
 1 Prosper, Tome-Bound
 1 Raucous Theater
-1 Redirect Lightning
 1 Sacred Foundry
 1 Savage Beating
 1 Savai Triome

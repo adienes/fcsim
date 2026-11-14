@@ -1,3 +1,7 @@
+1 Resonating Lute
+1 Goblin Electromancer
+1 Abstract Paintmage
+1 Rapturous Moment
 1 An Offer You Can't Refuse
 1 Arcane Denial
 1 Arcane Signet
@@ -25,7 +29,6 @@
 1 Dig Through Time
 1 Exotic Orchard
 1 Expressive Iteration
-1 Fire Covenant
 1 Foreboding Ruins
 1 Forsaken Miner
 1 Frantic Search
@@ -43,8 +46,6 @@
 1 Morphic Pool
 4 Mountain
 1 Mystic Remora
-1 Narset's Reversal
-1 Negate
 1 Orcish Bowmasters
 1 Polluted Delta
 1 Ponder
@@ -61,7 +62,6 @@
 1 Snapcaster Mage
 1 Sol Ring
 1 Soul Shatter
-1 Spell Pierce
 1 Spell Swindle
 1 Startle
 1 Steam Vents
