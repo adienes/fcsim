@@ -259,7 +259,7 @@ played a second time as a single `plan`, which must leave the same game.
 uv run fcsim pilot-suite list
 uv run fcsim pilot-suite show counter-the-game-winner      # exactly what the pilot is shown; no model
 uv run fcsim pilot-suite check                             # every scenario's written lines, by hand and as one plan; no model
-uv run fcsim pilot-suite run --tier opening --effort high --repeat 5
+uv run fcsim pilot-suite run --tier turns --repeat 5        # one decision is noisy: how often each is got right, at the effort a game's pilots have (high)
 uv run fcsim pilot-suite run --guide decks/_generic/primer.md --out with-guide.json   # the same pilots with the general guide, to see what it is worth
 ```
 

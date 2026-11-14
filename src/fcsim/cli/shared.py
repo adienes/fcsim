@@ -56,11 +56,21 @@ def _cost_limit(value: str) -> float | None:
     return amount
 
 
-def model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_default: float) -> None:
-    """The options of a command that asks a model: which, at what effort, up to what cost, and whether the machine is kept awake."""
+# The effort of a pilot, where the command line gives none. At medium the suite's `attack-before-the-sacrifice` passed 1 run of 5
+# and at high 3 of 3; game 0317 played from one seed at both had 7 findings against play and no winner in ten rounds at medium,
+# and 1 finding and a winner in round 9 at high, for $24 against $38 (FINDINGS.md, F50). Left unset it is the CLI's own
+# default, which has changed under this project three times.
+PILOT_EFFORT = "high"
+
+
+def model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_default: float, effort_default: str | None = None) -> None:
+    """The options of a command that asks a model: which, at what effort, up to what cost, and whether the machine is kept awake.
+    `effort_default` is the effort where none is given: a command that seats pilots gives `PILOT_EFFORT`, and the others leave
+    it to the backend."""
     parser.add_argument("--backend", choices=BACKENDS, default="claude", help="Model CLI backend (default: claude)")
     parser.add_argument("--model", help="Model ID for this backend (default: Claude Opus 5.5 or Codex's built-in default)")
-    parser.add_argument("--effort", help="Backend reasoning effort, e.g. low, medium, high or xhigh")
+    parser.add_argument("--effort", default=effort_default, help="Backend reasoning effort, e.g. low, medium, high or xhigh"
+                        + (f" (default: {effort_default})" if effort_default else " (default: the backend's own)"))
     if audited:
         parser.add_argument("--audit-backend", choices=BACKENDS, help="Auditor backend (default: inherit --backend)")
         parser.add_argument("--audit-model", help="Auditor model (default: its backend's default)")

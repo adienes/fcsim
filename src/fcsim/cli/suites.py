@@ -98,7 +98,7 @@ def _pilot_suite_parser(commands) -> None:
     shared.guide_option(run, "run with two guides, or with none, to see what a guide is worth")
     run.add_argument("--triage-model", help="Model for the quick questions a game asks without tools (default: the pilot's model)")
     run.add_argument("--triage-effort", default="low", help="Reasoning effort for those questions, as `fcsim pod` has it (default: low)")
-    shared.model_options(run, audited=False, cost_default=20.0)
+    shared.model_options(run, audited=False, cost_default=20.0, effort_default=shared.PILOT_EFFORT)
     run.add_argument("--max-calls", type=int, default=150, metavar="N", help="Hard limit on model calls for this run (default 150; a scenario is one to four)")
     run.add_argument("--keep", metavar="DIR", help="Keep each scenario's game directory (journal, transcript) under DIR")
     run.add_argument("--json", action="store_true", help="Print the full report as JSON")

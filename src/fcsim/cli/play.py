@@ -31,7 +31,7 @@ def parsers(commands) -> None:
     fish.add_argument("--turns", type=int, default=5,
                       help="Pilot turns to play. Past five or so a real game would have had interaction.")
     fish.add_argument("--seed", type=int, help="Seed for the shuffle (default: drawn at random and recorded)")
-    shared.model_options(fish, audited=True, cost_default=15.0)
+    shared.model_options(fish, audited=True, cost_default=15.0, effort_default=shared.PILOT_EFFORT)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
     fish.add_argument("--no-background-audits", action="store_true", help=_NO_BACKGROUND)
@@ -66,7 +66,7 @@ def parsers(commands) -> None:
                           "its own list, and the others know only its commander")
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
-    shared.model_options(pod, audited=True, cost_default=40.0)
+    shared.model_options(pod, audited=True, cost_default=40.0, effort_default=shared.PILOT_EFFORT)
     pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
     pod.add_argument("--out", default="games", help="Directory to create the game directory in (default: games)")
 

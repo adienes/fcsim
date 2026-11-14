@@ -512,5 +512,46 @@ more was played in it, and more findings came of more play.
 | # | Finding | Evidence | Status |
 | --- | --- | --- | --- |
 | F49 | The guide and the primers bought nothing that could be measured, and the game without them was the livelier. | The suite at 90 of 92 without the guide; game 0317 twice from one seed, as above | **Changed**: a game gives neither unless asked (`fcsim pod --guide FILE --primers`), and the suite runs without the guide unless given one. The lessons and primers are still written, for the deck's owner |
-| F50 | Medium effort fails decisions that high effort gets right, for little time. | `attack-before-the-sacrifice` 1 of 5 at medium with and without the guide, 3 of 3 at high; the five flaky scenarios 15 of 15 at high | **Open**: one game at high effort from seed 317 would say what it costs over a game; not yet played |
+| F50 | Medium effort fails decisions that high effort gets right. | `attack-before-the-sacrifice` 1 of 5 at medium with and without the guide, 3 of 3 at high; the five flaky scenarios 15 of 15 at high; the game of 2026-11-13, below | **Changed** (2026-11-13): `fcsim pod`, `goldfish` and `pilot-suite run` ask for high effort where none is given |
 | F51 | What the guide taught was drawn from losses. | Its section on attacking is three warnings; the misreading of Hearthhull that decided game 0061 became lesson L011, and the primer and the hook carried it into three more games before it was caught | **Changed** with F49: a lesson no longer reaches a pilot by default |
+
+## 2026-11-13: the same game a third time, at high effort
+
+Game 0317 once more from its seed and seating, without guide or primers, every role but the
+auditor (medium) and the quick questions (low) at high effort. The machine slept in round 7 and
+the game was taken up again from its journal eight hours later. Beside the two games above:
+
+| | Guide and primers, medium | Neither, medium | Neither, high |
+| --- | --- | --- | --- |
+| How it ended | no winner in ten rounds, one seat out | no winner in ten rounds, two seats out | Anhelo won in round 9 |
+| Table turns | 39 | 38 | 33 |
+| Player wakes, model time in them, a wake | 78, 1,926 s, 24.7 s | 84, 2,708 s, 32.2 s | 62, 2,402 s, 38.7 s |
+| Round trips a wake | 3.38 | 3.87 | 2.69 |
+| Questions without tools asked | 102 | 86 | 54 |
+| Findings held against play | 4 | 7 | 1 |
+| Attacks declared | 10 | 15 | 8 |
+| Life taken off opponents | 80 | 103 | 147, 105 of it one spell |
+| All model time a table turn | 75 s | 103 s | 95 s |
+| On the clock, and estimated usage | 38 min, $32.30 | 52 min, $37.56 | 46 min in two runs, $24.02 |
+
+The win was a line and not a race: Kess cast Inspired Tinkering from the graveyard with a
+casualty copy (six Treasures, six cards exiled to play), Cabal Ritual paid for Dark Petition,
+which fetched Mana Geyser, and its 21 red (every land of Zuko's and Tom Bombadil's tapped, seven
+of The Ur-Dragon's nine, counted again by replay) paid for Crackle with Power at X=7 in the
+second main phase. Two players went out to it and the third to the next attack.
+
+Two things said on 2026-11-12 are corrected by this game and by a second look at the first two:
+
+- **High effort does cost time a wake**, and the suite's single decisions did not show it: over
+  the first 26 table turns the wakes took 1,477 s at high against 650 s and 770 s at medium. Over
+  the whole game it was made back in fewer round trips, fewer questions, fewer corrections and
+  four fewer rounds, and the game cost less than either of the others.
+- **The game without guidance was the livelier only late.** Through table turn 26 the three
+  games had four attacks declared each, and the game with the guidance had taken the most life
+  (42, against 17 and 28). What F49 counted came in rounds 7 to 10. It stands that nothing got
+  worse for want of the guidance; that the guidance made pilots passive, one pair of games does
+  not show.
+
+One game at each setting, from one seed. What they bear out together with the suite is the
+default changed under F50; what a game costs and how long it runs at high effort wants more
+games than one before it is quoted.

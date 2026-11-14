@@ -134,3 +134,14 @@ def test_nothing_keeps_the_machine_awake_unless_its_owner_asks(monkeypatch, tmp_
     monkeypatch.setenv("FCSIM_STAY_AWAKE", "1")
     cli.main(["pod", "a.txt", "b.txt"])
     assert len(spawned) == 2
+
+
+def test_a_command_that_seats_pilots_asks_for_high_effort_and_gives_no_guidance_unless_told():
+    """What a game is played with where the command line says nothing: measured, not left to the backend (FINDINGS.md, F49 and F50)."""
+    made = cli.parser()
+    pod = made.parse_args(["pod", "a.txt", "b.txt"])
+    assert (pod.effort, pod.audit_effort, pod.guide, pod.primers) == ("high", "medium", "none", False)
+    assert made.parse_args(["goldfish", "a.txt"]).effort == "high" and made.parse_args(["pilot-suite", "run"]).effort == "high"
+    assert made.parse_args(["pilot-suite", "run"]).guide == "none"
+    assert made.parse_args(["pod", "a.txt", "b.txt", "--effort", "medium", "--primers", "--guide", "g.md"]).effort == "medium"
+    assert made.parse_args(["deck", "learn", "decks/zuko", "games/a"]).effort is None   # a command that seats nobody leaves it to the backend
