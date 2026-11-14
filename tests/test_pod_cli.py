@@ -11,6 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 from test_hooks import anyone_could_act, at_the_command_line, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
 
@@ -145,3 +147,14 @@ def test_a_command_that_seats_pilots_asks_for_high_effort_and_gives_no_guidance_
     assert made.parse_args(["pilot-suite", "run"]).guide == "none"
     assert made.parse_args(["pod", "a.txt", "b.txt", "--effort", "medium", "--primers", "--guide", "g.md"]).effort == "medium"
     assert made.parse_args(["deck", "learn", "decks/zuko", "games/a"]).effort is None   # a command that seats nobody leaves it to the backend
+
+
+def test_a_pod_may_make_more_model_calls_the_more_rounds_it_is_asked_to_play(monkeypatch):
+    """A limit that stood at 120 whatever --cycles said stopped a ten-round game in its seventh round (FINDINGS.md, 2026-11-14)."""
+    from fcsim.cli import play, shared
+    seen = []
+    monkeypatch.setattr(shared, "budget_of", lambda args: seen.append(args.max_calls) or (_ for _ in ()).throw(ValueError("far enough")))
+    for words, limit in ([], 120), (["--cycles", "10"], 400), (["--cycles", "10", "--max-calls", "50"], 50):
+        with pytest.raises(ValueError, match="far enough"):
+            play._pod(cli.parser().parse_args(["pod", "a.txt", "b.txt", *words]))
+        assert seen[-1] == limit

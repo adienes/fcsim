@@ -555,3 +555,33 @@ Two things said on 2026-11-12 are corrected by this game and by a second look at
 One game at each setting, from one seed. What they bear out together with the suite is the
 default changed under F50; what a game costs and how long it runs at high effort wants more
 games than one before it is quoted.
+
+## 2026-11-14: two more games at high effort, opponents drawn at random
+
+Asked for: two games of high quality with Anhelo and Zuko, before conclusions on the two lists.
+Pilots at high effort, no guide and no primers; the respond-or-pass questions raised from low to
+high effort for these two games (not measured against low).
+
+| Game | Seats, in turn order | Rounds | Ending | Table turns | Findings | Minutes | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6517 | Anhelo, Fire Lord Zuko, Atla Palani, Toph | 8 | Anhelo won | 29 | 2 in 24 audits (1 contested, amended) | 27 | $20.37 |
+| 8117 | Hope Estheim, Anhelo, Fire Lord Zuko, Toph | 10 | unfinished; Zuko out in round 10 | 40 | 2 in 37 audits | 68 | $41.57 |
+
+- **6517.** Anhelo won with Hullbreaker Horror, Sol Ring and Mishra's Bauble (each cast returns
+  the other to hand, one mana gained a loop, shortcut under rule 727) and Ribbons from the
+  graveyard at X=50. Zuko kept two lands after a mulligan with no black source, cast its
+  commander in round 6 and never attacked.
+- **8117.** Zuko kept five lands, had two rocks and its commander by round 3, took 14 off Toph
+  in round 6 and 24 off Hope Estheim in round 7 with 22 red from firebending; Anhelo countered
+  the Chandra's Ignition that followed, Toph's attack took Zuko from 29 to 7 and Hour of
+  Revelation cleared the table. Anhelo cast its commander in round 7 only; its pilot's all-in
+  turn in round 6 rested on a misreading of Narset's Reversal, by its own account.
+
+With game 0317 of 2026-11-13, three games at high effort now cost $24.02, $20.37 and $41.57 for
+33, 29 and 40 table turns: $0.70 to $1.04 a table turn.
+
+| # | Finding | Evidence | State |
+| --- | --- | --- | --- |
+| F52 | A pod's limit on model calls did not grow with the rounds it was asked to play. | Game 6517 stopped at 120 calls in round 7 of the 10 asked for, and was taken up again | **Fixed**: 40 calls for each round asked for where `--max-calls` is not given, so 120 for the default three; the cost limit bounds the spending |
+| F53 | A trigger the table puts on the stack itself resolves twice when the pilot adds it by hand as well. | 8117, turns 19, 31 and 35: Fire Lord Zuko's cast-from-exile trigger, added with `add_trigger` naming its source right after the cast, and again by the table; the pilot took the extra counters off each time | **Open**: the manual says such a call is taken for the listed trigger; here the table's own was listed after the call |
+| F54 | The table does not let one player search another's library, and nobody then does it. | 8117, turn 31: Winds of Abandon exiled Sinister Concierge and its controller never fetched the basic land, though both seats said it would | **Open** |

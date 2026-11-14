@@ -21,6 +21,7 @@ from ..workshop.project import DeckProject, deck_argument
 from . import shared
 
 
+CALLS_A_ROUND = 40   # model calls a pod may make for each round it is asked to play: four-seat games at high effort made 18 to 27 a round
 _NO_BACKGROUND = ("Wait for each turn's audit before the next turn begins. By default it is asked while the next turn is played, when nothing "
                   "that arrived needs describing first, and its verdict is applied where a player would next have priority")
 
@@ -67,7 +68,9 @@ def parsers(commands) -> None:
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     shared.model_options(pod, audited=True, cost_default=40.0, effort_default=shared.PILOT_EFFORT)
-    pod.add_argument("--max-calls", type=int, default=120, help="Hard limit on model calls for this game")
+    pod.add_argument("--max-calls", type=int, default=None,
+                     help=f"Hard limit on model calls for this game (default: {CALLS_A_ROUND} for each round asked for with --cycles, "
+                          "so 120 for the default three; --max-cost is what bounds the spending)")
     pod.add_argument("--out", default="games", help="Directory to create the game directory in (default: games)")
 
 
@@ -116,6 +119,8 @@ def _pod(args: argparse.Namespace) -> int:
         args.decks += _random_opponents(args)
     if not args.resume and not 2 <= len(args.decks) <= 4:
         raise ValueError("A pod is two to four decks.")
+    if args.max_calls is None:  # a limit that did not grow with the rounds stopped a ten-round game in its seventh
+        args.max_calls = CALLS_A_ROUND * args.cycles
     budget, rules = shared.budget_of(args), shared.rules_reference()
     resume, cycles, rewind_to = args.resume, args.cycles, args.rewind_to if args.resume else None
     cap = rounds_begun(resume) - 1 + cycles if resume else cycles   # the round the game is to end with, however often it is taken up again
