@@ -585,3 +585,40 @@ With game 0317 of 2026-11-13, three games at high effort now cost $24.02, $20.37
 | F52 | A pod's limit on model calls did not grow with the rounds it was asked to play. | Game 6517 stopped at 120 calls in round 7 of the 10 asked for, and was taken up again | **Fixed**: 40 calls for each round asked for where `--max-calls` is not given, so 120 for the default three; the cost limit bounds the spending |
 | F53 | A trigger the table puts on the stack itself resolves twice when the pilot adds it by hand as well. | 8117, turns 19, 31 and 35: Fire Lord Zuko's cast-from-exile trigger, added with `add_trigger` naming its source right after the cast, and again by the table; the pilot took the extra counters off each time | **Open**: the manual says such a call is taken for the listed trigger; here the table's own was listed after the call |
 | F54 | The table does not let one player search another's library, and nobody then does it. | 8117, turn 31: Winds of Abandon exiled Sinister Concierge and its controller never fetched the basic land, though both seats said it would | **Open** |
+
+## 2026-11-14, afternoon: two games on the revised lists
+
+Zuko with Boros Signet, Rakdos Signet and Fellwar Stone for Bulk Up, Great Train Heist and
+Redirect Lightning; Anhelo with Resonating Lute, Goblin Electromancer, Abstract Paintmage and
+Rapturous Moment for Narset's Reversal, Spell Pierce, Negate and Fire Covenant. Settings as in
+the morning.
+
+| Game | Seats, in turn order | Rounds | Ending | Table turns | Findings | Minutes | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6833 | Glarb, Anhelo, Fire Lord Zuko, Breya | 10 | unfinished; Glarb out in round 9 | 40 | 9 in 38 audits (1 contested, upheld) | 67 | $42.64 |
+| 0556 | Fire Lord Zuko, Wilhelt, Tom Bombadil, Anhelo | 8 | Anhelo won | 32 | 8 in 30 audits (1 contested, overruled) | 66 | $45.34 |
+
+- **Zuko had its mana in both and won neither.** It kept its first seven in both and made its
+  land drop in every round to the seventh. In 6833 (Sol Ring on turn 1, Wild Wasteland on turn
+  2) its commander came down in round 5, died to a copied Soul Shatter in round 6 and was not
+  cast again: twice its pilot's notes planned to, and each turn the two cards Wild Wasteland had
+  exiled took the mana. In 0556 the commander was out in round 3 and the seat was attacked or
+  aimed at 23 times; it was the first out. Ten red from firebending went unspent in round 6, as
+  nine of ten had in game 8117: the hand was a land.
+- **How Zuko's pilots used the cards that exile to play**, counted over the six games whose
+  journals hold facts: of 49 own turns 8 had no land drop. On four of those it had nothing that
+  digs in hand or in play (two of them in 6517, the game it sat on three lands, where it held
+  no such card from round 1 to round 6); on one it cast the one it held; on three Wild Wasteland
+  was in play and exiled two cards that were not lands. Lands it exiled were played ahead of
+  lands in hand.
+- **Anhelo** won 0556 with Torment of Hailfire at X=15 and a casualty copy, the turn after
+  Resonating Lute came down: seven lands paid fourteen of it. Abstract Paintmage was cast in
+  round 3 of 6833, paid toward two spells and was sacrificed for a copy; in 0556 it was in the
+  opening hand and was discarded to hand size in round 5. Rapturous Moment was not drawn.
+
+| # | Finding | Evidence | State |
+| --- | --- | --- | --- |
+| F55 | A pass "until" the step its seat was already in was taken as a pass, and left the step. | 6833, turns 31 and 38: a plan began "pass until main1" after a finished draw step had already brought the seat to its main phase; it went on in the beginning of combat and cast a creature, then a sorcery, there. The auditor found both | **Fixed**: on its own turn, with priority and an empty stack, such a pass is not made, the result says so and the plan goes on |
+| F56 | A cost one player may pay to stop another's trigger is settled by talk, and then not paid. | 6833: four findings on Rhystic Study, each "said he would pay {1}" with nothing tapped; the question was a `say` and the answer a reply without tools | **Open**: the asking needs to be a request whose answer carries the payment |
+| F57 | A land that enters tapped entered untapped where its hook was missing. | 0556: Bojuka Bog (turn 21) and Nomad Outpost (turn 25), both noticed by their own pilot | **Open**: with R54, `fcsim deck describe` before a game |
+| F58 | A cost paid by delve named its cards and did not exile them. | 6833, turn 22: Dig Through Time, five cards still in the graveyard until the pilot moved them a turn later | **Open** |
