@@ -47,15 +47,17 @@ def play(position: Position, runners: list, database: CardDatabase, out_root: st
     seat i at lower effort: whether it responds while holding nothing it could cast, whether it acts in a window, what
     its waiting triggers do. `server` is a tool server lent for the run (`fcsim.play.tool_server`)."""
     table, pilot = position.table, position.pilot
-    own = table.game.turn.active == pilot   # whether the turn the scenario is about is the pilot's own
+    turns = position.scenario.get("turns", 1)
+    last_turn = table.game.turn.number + turns - 1
     observer = Observer(table, pilot)
     decision = play_decision(table, pilot, position.names, position.decks, runners, database,
                              GameDirectory(out_root, "pilot_" + position.scenario["id"], position.scenario.get("seed", 1)),
                              quick=quick, others=lambda seat, kind: _blocks(position, seat, kind), news_from=position.news_from, generic=generic,
-                             rules=rules, on_event=observer.see, stop=stop, max_wakes=max_wakes, server=server)
-    if decision.turn_over and own:
+                             rules=rules, on_event=observer.see, stop=stop, max_wakes=max_wakes, turns=turns, server=server)
+    if decision.turn_over and table.game.seats[pilot].turn_began == last_turn:
         observer.turn_ended()
     return {**observer.outcome(tool_calls=sum(w["tool_calls"] for w in decision.wakes), errors=sum(len(w["tool_errors"]) for w in decision.wakes)),
+            "complete": position.scenario["decision"] == "opening" or decision.turn_over,
             "wakes": len(decision.wakes), "forced": [w["forced"] for w in decision.wakes if w["forced"]],
             # The pilot's own words, for whoever reads why a run failed: what it said of each question and at the end of each session.
             "said": [asked["why"] for asked in decision.questions if asked.get("why")] + [w["summary"] for w in decision.wakes if w["summary"]]}

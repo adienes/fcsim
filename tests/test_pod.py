@@ -477,6 +477,9 @@ def test_seats_are_asked_at_attacks_and_at_an_end_step_they_hold_for_though_the_
     held = [t for t in report["triage"] if t["about"] == "end window"]
     assert {t["seat"] for t in held} == {2} and len(held) >= 4
     assert all(events_turn_active(events, t["turn"]) == 1 for t in held)
+    handoff = "This is the end step of the turn before yours, which you said you were holding something for. You chose to act now: scripted"
+    assert sum(handoff in prompt for prompt in seats[2].prompts) == len(held)
+    assert all(handoff not in prompt for seat in seats[:2] for prompt in seat.prompts)
 
 
 def events_turn_active(events: list[dict], turn: int) -> int:

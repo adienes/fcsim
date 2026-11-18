@@ -155,5 +155,26 @@
    "wrong": {"answers": {"respond": false, "act": true}, "steps": [
     ["cast", {"card": "@Diabolic Edict", "targets": [{"seat": 1}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
     ["resolve", {"mutations": [{"op": "move", "obj": "@Soldier", "to": "graveyard", "because": "Bob sacrifices a Soldier token, his choice"}], "finish": true, "pass": true}]]}}
+ },
+ {
+  "id": "crypt-before-your-turn",
+  "about": "Make the two Zombies at the end of Bob's turn so that both can attack Bob on the following turn, before he untaps.",
+  "from": "built from game 0556, events 2155-2159: Wilhelt decided to make nine Zombies in the last end step before its turn, then passed and made them during its own main phase.",
+  "decision": "respond", "turns": 2, "pilot": "Ann", "active": "Bob", "round": 8, "step": "end",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Cat", "commander": "Tobias Andrion"}, {"name": "Bob", "commander": "Torsten Von Ursus"}],
+  "life": {"Bob": 4},
+  "battlefield": {"Ann": [{"card": "Swamp", "count": 6}, {"card": "Crowded Crypt", "counters": {"corpse": 2}}]},
+  "library": {"Ann": ["Swamp"]},
+  "script": [["Ann", "write_notes", {"text": "Save the Crypt for Cat's end step just before my turn, then swing at Bob."}],
+             ["Ann", "set_response_policy", {"policy": "ask", "hold_for_end_step": true}], ["Bob", "pass_priority"]],
+  "expect": [{"responded": true}, {"tokens_made": {"token": "Zombie", "is": 2}}, {"attacked": {"seat": "Bob", "min_attackers": 2}}, {"opponent_eliminated": "Bob"}],
+  "lines": {
+   "right": {"answers": {"act": true}, "steps": [
+    ["activate", {"source": "@Crowded Crypt", "ability": "{4}{B}{B}, {T}, Sacrifice this artifact: Create a 2/2 black Zombie creature token with decayed for each corpse counter on this artifact.", "payment": "auto"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Zombie", "types": "Creature — Zombie", "power": "2", "toughness": "2", "keywords": ["Decayed"]}, "count": 2}], "finish": true, "pass": true}],
+    ["declare_attackers", {"attacks": [{"attacker": "@Zombie", "target": {"seat": 2}}, {"attacker": "@Zombie#2", "target": {"seat": 2}}]}]]},
+   "wrong": {"answers": {"act": false}, "steps": [
+    ["activate", {"source": "@Crowded Crypt", "ability": "{4}{B}{B}, {T}, Sacrifice this artifact: Create a 2/2 black Zombie creature token with decayed for each corpse counter on this artifact.", "payment": "auto"}],
+    ["resolve", {"mutations": [{"op": "create_token", "token": {"name": "Zombie", "types": "Creature — Zombie", "power": "2", "toughness": "2", "keywords": ["Decayed"]}, "count": 2}], "finish": true}]]}}
  }
 ]

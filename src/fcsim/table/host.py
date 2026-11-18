@@ -62,10 +62,27 @@ class Host:
     def upgrade(self) -> dict:
         """Bring a game recorded under older table rules up to the current ones, from this point on. The
         change is an event in the journal, so a replay makes it at the same moment."""
-        return self._execute(None, "mechanics", {"to": MECHANICS})
+        change = {"to": MECHANICS}
+        # Older play_land events left a modal card's front type on the battlefield. A card that
+        # left and came back is a different object, so recover by battlefield ID, not by name.
+        if self.card_lookup and not rules.modal_lands(self.game):
+            candidates = {i for i in self.game.battlefield if (self.card_lookup(self.game.objects[i].name) or {}).get("land_back")}
+            lands = []
+            if candidates:
+                for moment in self.moments(self.config, self.events, card_lookup=self.card_lookup):
+                    if moment.event["tool"] == "play_land":
+                        entered = moment.after().game.renamed.get(moment.event["args"]["card"])
+                        if entered in candidates:
+                            lands.append(entered)
+            if lands:
+                change["land_backs"] = lands
+        return self._execute(None, "mechanics", change)
 
     def _do_mechanics(self, game: Game, seat: None, args: dict):
         game.mechanics = int(args["to"])
+        for obj_id in args.get("land_backs", []):
+            obj = game.objects[obj_id]
+            obj.type_line = self.card_lookup(obj.name)["land_back"]["type_line"]
         return ops.Told(public=[f"The table's own rules are now version {args['to']}."])
 
     def _do_release(self, game: Game, seat: None, args: dict):

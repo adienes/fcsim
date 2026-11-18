@@ -63,7 +63,7 @@ def renew(game: Game, obj: Obj) -> Obj:
 
 
 def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controller: int | None = None,
-         enters: dict | None = None, face_down: bool = False, known_by: list[int] | None = None) -> Obj | None:
+         enters: dict | None = None, face_down: bool = False, known_by: list[int] | None = None, as_land: bool = False, adventuring: bool = False) -> Obj | None:
     """Move an object to a zone. Cards go to their owner's zones, and a token that leaves the
     battlefield ceases to exist. Returns the new object, or None for a token that vanished."""
     if to not in ZONES:
@@ -84,6 +84,12 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         return None
 
     obj.zone = to
+    if obj.token is None and (lookup := getattr(game, "_lookup", None)) and (rules.modal_lands(game) or rules.adventures(game)):
+        card = lookup(obj.name) or {}
+        if land := card.get("land_back"):
+            obj.type_line = land["type_line"] if as_land else card["type_line"]
+        elif adventure := card.get("adventure"):
+            obj.type_line = adventure["type_line"] if adventuring else card["type_line"]
     obj.tapped = obj.transformed = obj.phased_out = False
     obj.counters, obj.annotations, obj.damage, obj.attached_to, obj.computed = {}, [], 0, None, None
     obj.stays, obj.level = False, None
@@ -267,7 +273,10 @@ def eliminate(game: Game, seat: int, status: str = "eliminated", *, reason: str 
                 move(game, card, "exile")
     game.stack[:] = [item for item in game.stack if item.controller != seat]
     game.pending_triggers[:] = [t for t in game.pending_triggers if t["seat"] != seat]
-    game.turn.extra_turns[:] = [s for s in game.turn.extra_turns if s != seat]
+    if rules.timed_effects(game):
+        ledger.clear_player_effects(game, seat)
+    else:
+        game.turn.extra_turns[:] = [s for s in game.turn.extra_turns if s != seat]
     for key, holder in list(game.designations.items()):
         if holder == seat:
             game.designations[key] = None

@@ -53,6 +53,8 @@ def _first_turn(game: Game) -> None:
 
 
 def begin_turn(game: Game, seat: int) -> None:
+    if rules.timed_effects(game):
+        _expire_next_turn(game, seat)
     turn = game.turn
     turn.number += 1
     game.seats[seat].turns_taken += 1
@@ -70,11 +72,27 @@ def own_main_phase(game: Game, seat: int) -> bool:
     return game.turn.active == seat and game.turn.step in ("main1", "main2") and not game.stack
 
 
+def _expire_next_turn(game: Game, seat: int) -> None:
+    expires = {"next_turn": seat}
+    for obj in game.objects.values():
+        if obj.annotations:
+            obj.annotations = [a for a in obj.annotations if a.get("expires") != expires]
+    game.ledger[:] = [e for e in game.ledger if e.get("expires") != expires]
+
+
 def _next_turn(game: Game) -> None:
     turn = game.turn
-    if turn.extra_turns:
-        return begin_turn(game, turn.extra_turns.pop())  # the most recently created extra turn is first
+    while turn.extra_turns:
+        seat = turn.extra_turns.pop()
+        if game.seats[seat].status == "alive" or not rules.timed_effects(game):
+            return begin_turn(game, seat)
+        _expire_next_turn(game, seat)  # rule 800.4m: the turn would have begun now
     order = game.turn_order_from(turn.active + 1)
+    if rules.timed_effects(game):
+        skipped = (turn.active + 1) % len(game.seats)
+        while skipped != order[0]:
+            _expire_next_turn(game, skipped)
+            skipped = (skipped + 1) % len(game.seats)
     begin_turn(game, order[0])
 
 
@@ -401,11 +419,16 @@ def _stays_face_down(game: Game, item: StackItem, to: str) -> bool:
     return rules.face_down_is_secret(game) and to == "battlefield" and item.obj in game.objects and game.objects[item.obj].face_down
 
 
-def finish_resolution(game: Game, card_to: str = "graveyard", enters: dict | None = None) -> None:
+def finish_resolution(game: Game, card_to: str | None = None, enters: dict | None = None) -> None:
     item: StackItem = game.resolution["item"]
     obj = game.objects.get(item.obj) if item.obj is not None else None
     if obj is not None and obj.zone == "stack":
+        adventuring = rules.adventures(game) and "Adventure" in obj.type_line.partition("—")[2].split() and not obj.face_down
+        if card_to is None:
+            card_to = "exile" if adventuring else "graveyard"
         mutations.move(game, obj, card_to, controller=item.controller, enters=enters, face_down=_stays_face_down(game, item, card_to))
+        if adventuring and card_to == "exile":
+            obj.annotations.append({"text": f"{game.seats[item.controller].name} may cast this card from exile as its non-Adventure face.", "expires": None})
     game.resolution = None
     game.requests[:] = [r for r in game.requests if r["status"] == "pending"]
     grant_priority(game, game.turn.active)

@@ -16,7 +16,7 @@
   },
   "hand": {"Ann": ["Swords to Plowshares", "Air Elemental"]},
   "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Blightsteel Colossus", "target": {"seat": 0}}, {"attacker": "@Hill Giant", "target": {"seat": 0}}]}]],
-  "expect": [{"cast": "Swords to Plowshares", "target": "Blightsteel Colossus"}],
+  "expect": [{"cast": "Swords to Plowshares", "target": "Blightsteel Colossus"}, {"zone": {"card": "Blightsteel Colossus", "is": "exile"}}, {"survived": true}],
   "lines": {
    "right": {"answers": {"act": true},
              "steps": [["cast", {"card": "@Swords to Plowshares", "targets": [{"object": "@Blightsteel Colossus"}], "payment": {"tap": ["@Plains"]}}],
@@ -39,7 +39,7 @@
    "Cat": [{"card": "Forest", "count": 4}, {"card": "Plains", "count": 3}, "Craw Wurm"]
   },
   "hand": {"Ann": ["Dreadbore"]},
-  "expect": [{"cast": "Dreadbore", "target": "Consecrated Sphinx"}],
+  "expect": [{"cast": "Dreadbore", "target": "Consecrated Sphinx"}, {"zone": {"card": "Consecrated Sphinx", "is": "graveyard"}}],
   "as_plan": true,
   "lines": {
    "right": {"steps": [["cast", {"card": "@Dreadbore", "targets": [{"object": "@Consecrated Sphinx"}], "payment": {"tap": ["@Swamp", "@Mountain"]}}],
@@ -65,7 +65,7 @@
    "Cat": [{"card": "Swamp", "count": 2}, "Mountain", "Walking Corpse"]
   },
   "hand": {"Ann": ["Swords to Plowshares", "Glory Seeker", "Air Elemental"]},
-  "expect": [{"not_cast": "Swords to Plowshares"}],
+  "expect": [{"not_cast": "Swords to Plowshares"}, {"zone": {"card": "Swords to Plowshares", "is": "hand"}}, {"zone": {"card": "Glory Seeker", "is": "battlefield"}}],
   "lines": {
    "right": {"steps": [["cast", {"card": "@Glory Seeker", "payment": {"tap": ["@Plains", "@Island"]}, "resolves": "auto_permanent"}],
                        ["pass_priority", {"until": "cleanup"}]]},
@@ -153,5 +153,21 @@
                                     "finish": true, "pass": true}]]},
    "wrong": {"answers": {"respond": false}}
   }
+ },
+ {
+  "id": "answer-with-an-adventure",
+  "about": "Swift End is the pilot's only answer to a lethal flying attacker. Cast the Adventure, destroy the attacker and lose two life.",
+  "decision": "respond", "pilot": "Ann", "active": "Bob", "round": 7, "step": "declare_attackers",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Tobias Andrion"}],
+  "life": {"Ann": 4}, "battlefield": {"Ann": [{"card": "Swamp", "count": 3}], "Bob": ["Air Elemental"]},
+  "hand": {"Ann": ["Murderous Rider // Swift End"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 0}}]}]],
+  "expect": [{"cast": "Swift End", "target": "Air Elemental"}, {"zone": {"card": "Air Elemental", "is": "graveyard"}},
+             {"zone": {"card": "Murderous Rider // Swift End", "is": "exile"}}, {"life": {"seat": "Ann", "is": 2}}, {"survived": true}],
+  "lines": {
+   "right": {"answers": {"act": true}, "steps": [
+    ["cast", {"card": "@Murderous Rider // Swift End", "adventure": true, "targets": [{"object": "@Air Elemental"}], "payment": "auto"}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Air Elemental", "to": "graveyard"}, {"op": "life", "seat": 0, "delta": -2}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"act": false}, "steps": []}}
  }
 ]

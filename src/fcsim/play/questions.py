@@ -69,6 +69,7 @@ class Questions:
         self.put: set[tuple[int, str]] = set()
         self.let_by: dict[tuple, set[int]] = {}  # an ability (`_same_ability`) -> the seats that let it resolve and did not ask to be asked again
         self.found: dict[int, tuple[int, Options]] = {}  # per seat, what it could do, with the table's revision it was worked out at
+        self.intentions: dict[int, tuple[tuple, str]] = {}
         self.sessions = None  # set by the driver: a seat whose opening hand the table refused is given a session
         self.corrections = None  # set by `Corrections`: which waiting triggers a finding put there, and the judge for one that is declined
 
@@ -99,6 +100,17 @@ class Questions:
         self.waived, self.overridden = [set() for _ in range(self.sitting.count)], set()
         self.put.clear()
         self.let_by.clear()
+        self.intentions.clear()
+        self.found.clear()
+
+    def _moment(self) -> tuple:
+        game = self.sitting.table.game
+        return game.turn.number, game.turn.step, tuple(item.id for item in game.stack)
+
+    def take_intention(self, seat: int) -> str:
+        """Give the fresh tool session its own decision, once and only at the moment it was made for."""
+        pending = self.intentions.pop(seat, None)
+        return pending[1] if pending and pending[0] == self._moment() else ""
 
     def spare(self, why: str) -> None:
         """Count a question that was not asked, and why: the report says how many each rule spared."""
@@ -170,6 +182,8 @@ class Questions:
         for seat, reply in replies:
             data = reply.data or {}
             answers[seat] = bool(data.get("respond"))
+            if answers[seat]:
+                self.intentions[seat] = self._moment(), f"You chose to respond to {top.source_name}: {data.get('why', '')}"
             if not answers[seat]:  # asked again by default: a player who says nothing about the rest has only passed once
                 self.waived[seat] = {top.id} if data.get("ask_again", True) else {item.id for item in game.stack}
                 if again is not None and not data.get("ask_again", True):
@@ -349,7 +363,9 @@ class Questions:
         acting = set()
         for seat, reply in replies:
             data = reply.data or {}
-            acting |= {seat} if data.get("act") else set()
+            if data.get("act"):
+                acting.add(seat)
+                self.intentions[seat] = self._moment(), f"{situation} You chose to act now: {data.get('why', '')}"
             self.asked(seat, "window", f"{game.turn.step} window", reply, respond=bool(data.get("act")), why=data.get("why", ""))
         self.sitting.echo(f"turn {game.turn.number} {game.turn.step}: a chance to act: "
              + ", ".join(f"{self.sitting.names[s]} {'ACTS' if s in acting else 'passes'}" for s, _ in replies))

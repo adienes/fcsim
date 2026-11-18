@@ -61,19 +61,18 @@ PLAYER_TOOLS = [
                       "triggers and questions always come to you."},
            "hold_for_end_step": {"type": "boolean", "description": "With `policy`: you hold something for the end step of the turn before "
                                  "yours, and are given priority there."}}),
-    _tool("play_land", "Play a land from your hand, or from anywhere else an effect lets you play it, with `because` naming that effect. "
-          "It uses your land play for the turn.", {"card": _HANDLE, "enters": _ENTERS, "because": {"type": "string"}}, ("card",)),
+    _tool("play_land", "Use your land play. Outside your hand, name the permission in `because`.",
+          {"card": _HANDLE, "enters": _ENTERS, "because": {"type": "string"}}, ("card",)),
     _tool("cast", "Cast a spell: it goes on the stack, and priority is passed for you so that it resolves if nobody responds. With "
           "`resolves` \"auto_permanent\" (only for a permanent that enters with nothing to decide: not tapped, no counters, choices or "
           "copy) it enters by itself; otherwise the table waits for you to `resolve` it.",
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
+           "adventure": {"type": "boolean", "description": "Cast the Adventure half. It resolves to exile."},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
            "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": _HOLD,
-           "because": {"type": "string", "description": "Only for a cast the table would not expect, naming the effect that allows it: "
-                       "from anywhere but your hand or command zone (flashback, \"you may play it this turn\"); at instant speed for a "
-                       "card that is no instant and has no flash; while another spell resolves (cascade; the payment's `note` then says "
-                       "what is or is not paid)."}}, ("card",)),
+           "because": {"type": "string", "description": "Name the permission for an unusual zone or timing, including during resolution "
+                       "(e.g. flashback or cascade). Put cost changes in payment.note."}}, ("card",)),
     _tool("activate", "Activate an ability, giving its text as printed. The table pays its own cost as the card states it (the tap or untap, "
           "the sacrifice, exile or discard of its source, life, counters, loyalty): never pay that by hand as well. What the cost has you "
           "choose goes in the payment: `sacrifice`, `discard`, and in `tap` what it has you tap. A "

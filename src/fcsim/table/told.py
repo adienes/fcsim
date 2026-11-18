@@ -64,6 +64,8 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
     if obj.face_down:
         return _FACE_DOWN
     card = _at_its_level((lookup(obj.name) if lookup else None) or {}, obj)
+    if (back := card.get("land_back")) and obj.type_line == back["type_line"] and obj.zone == "battlefield":
+        card = back
     if obj.token is None:
         return card
     token, text = obj.token, text_of(obj)

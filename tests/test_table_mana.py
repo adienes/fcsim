@@ -4,11 +4,41 @@ from __future__ import annotations
 
 import time
 
+from fcsim.cards import Card
 from fcsim.cards.model import tapped_for
 from fcsim.table import ScriptedRunner, Table, mana
 from test_table import hand, pass_until, seats, spell_in_hand, started
 
 COSTS = ["{U}", "{1}{U}", "{2}", "{U}{U}", "{3}{U}", "{R}", "{1}", "{2}{U}"]
+
+
+def test_modal_land_mana_depends_on_the_face_played_and_survives_upgrade(database):
+    witch = Card.from_scryfall({"oracle_id": "witch", "name": "Witch Enchanter // Witch-Blessed Meadow", "layout": "modal_dfc",
+                                "card_faces": [{"name": "Witch Enchanter", "type_line": "Creature — Human Warlock", "power": "2", "toughness": "2", "mana_cost": "{3}{W}"},
+                                               {"name": "Witch-Blessed Meadow", "type_line": "Land", "oracle_text": "{T}: Add {W}."}]})
+    lookup = {witch.name: witch.table_facts(), "Sol Ring": database.get("Sol Ring").table_facts()}.get
+    players = seats()
+    players[0].update(library=[witch.name] * 20, commanders=["Sol Ring"])
+    for version in (16, None):
+        table = Table(players, first=0, seed=5, mechanics=version, card_lookup=lookup)
+        runner = ScriptedRunner(table)
+        for seat in range(3):
+            runner.step(seat, "keep")
+        pass_until(table, runner, "main1")
+        cards = table.view(0)["seats"][0]["hand"]["cards"]
+        runner.step(0, "play_land", {"card": cards[0]["handle"]})
+        runner.step(0, "act", {"because": "return the creature to play", "mutations": [{"op": "move", "obj": cards[1]["handle"], "to": "battlefield"}]})
+        if version == 16:
+            assert [obj["type_line"] for obj in table.view(0)["battlefield"]] == [witch.front.type_line] * 2
+            table.upgrade()
+        land, creature = table.view(0)["battlefield"]
+        assert land["type_line"] == "Land" and creature["type_line"] == witch.front.type_line
+        assert [(source["card"], source["colors"]) for source in table.mana_ready(0)] == [(land["handle"], ["W"])]
+        runner.step(0, "cast", {"card": "@Sol Ring", "payment": {"tap": [creature["handle"]]}}, error="cannot_pay")
+        runner.step(0, "cast", {"card": "@Sol Ring", "payment": {"tap": [land["handle"]]}})
+        runner.step(0, "act", {"because": "bounce the land", "mutations": [{"op": "move", "obj": land["handle"], "to": "hand"}]})
+        assert all(card["type_line"] == witch.front.type_line for card in table.view(0)["seats"][0]["hand"]["cards"])
+        assert Table.replay(table.config, table.events, card_lookup=lookup).game.to_dict() == table.game.to_dict()
 
 
 def table_with(lands: int, told: dict) -> tuple[Table, list[str]]:

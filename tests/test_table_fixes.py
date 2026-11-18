@@ -31,6 +31,33 @@ def with_tokens(*tokens: tuple[int, str], mechanics: int | None = None) -> tuple
     return table, runner
 
 
+def test_ring_protection_lasts_until_the_named_seats_next_turn_even_when_the_ring_leaves():
+    from fcsim.audit.tabletext import describe
+
+    table, runner = with_tokens((0, "Ring"))
+    ring = "@Ring"
+    stale = {"op": "annotate", "obj": ring, "text": "Ann has protection from everything until Ann's next turn."}
+    runner.step(0, "act", {"because": "ETB", "mutations": [stale]}, error="bad_duration")
+    runner.step(0, "act", {"because": "ETB", "mutations": [
+        {"op": "annotate", "seat": 0, "text": "Protection from everything", "expires": {"next_turn": 0}},
+        {"op": "move", "obj": ring, "to": "graveyard"}]})
+    assert "Ann (seat 0): Protection from everything (until Ann (seat 0)'s next turn)" in describe(table.view(1))
+    assert table.bearing("combat")
+    pass_until(table, runner, "end")
+    pass_until(table, runner, "upkeep")
+    assert table.game.turn.active == 1 and table.bearing("combat")
+    # An extra turn for Ann brings the expiry forward, before her upkeep.
+    runner.step(1, "act", {"because": "extra turn", "mutations": [{"op": "extra_turn", "seat": 0}]})
+    pass_until(table, runner, "end")
+    pass_until(table, runner, "upkeep")
+    assert table.game.turn.active == 0 and not table.bearing("combat")
+    assert "Protection from everything" not in describe(table.view(1))
+    assert replays(table)
+    old, runner = with_tokens((0, "Ring"), mechanics=16)
+    runner.step(0, "act", {"because": "ETB", "mutations": [stale]})
+    assert replays(old)
+
+
 @pytest.mark.parametrize("how", ["act", "resolve"])
 def test_a_permanent_sacrificed_by_hand_still_has_its_dies_trigger(how):
     table, runner = with_tokens((0, "Martyr"), (0, "Mourner"), (0, "Bystander"))

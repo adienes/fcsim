@@ -40,7 +40,7 @@ class Entry(TypedDict, total=False):
     seat: int                  # hold: whose step
     whose: int | str           # step_trigger: "each" or a seat; delayed: "any" or a seat
     bound: dict                # delayed: what "self" and "it" meant when it was made
-    expires: str
+    expires: str | dict
 
 
 KINDS = ("hold", "step_trigger", "event_trigger", "static", "replacement")  # what a hook may be
@@ -122,6 +122,11 @@ def forget(game: Game, sources) -> None:
     game.ledger[:] = [e for e in game.ledger if e.get("source") not in sources]
 
 
+def clear_player_effects(game: Game, seat: int) -> None:
+    """Remove the temporary effects recorded directly on this player."""
+    game.ledger[:] = [e for e in game.ledger if not (e.get("kind") == "static" and e.get("source") is None and "expires" in e and e.get("controller") == seat)]
+
+
 def forget_gone(game: Game) -> None:
     """A hook lasts as long as its permanent."""
     game.ledger[:] = [e for e in game.ledger if e.get("source") is None or e["source"] in game.objects]
@@ -194,7 +199,8 @@ def bearing(game: Game, kind: str, *, controller: int | None = None, present: bo
     player's permanents count. `present` is False only to replay a journal from when an entry counted for the rest
     of the call in which its permanent left."""
     return [e for e in game.ledger if bears_on(e, kind) and (controller is None or e.get("controller") == controller)
-            and (not present or (e.get("source") in game.objects and game.objects[e["source"]].zone == "battlefield"))]
+            and (not present or (e.get("source") is None and "expires" in e)
+                 or (e.get("source") in game.objects and game.objects[e["source"]].zone == "battlefield"))]
 
 
 def named(game: Game, entry: Entry) -> str:

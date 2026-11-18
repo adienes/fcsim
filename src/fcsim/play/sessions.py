@@ -267,6 +267,8 @@ class Sessions:
                               *([f"The judge has ruled on [{'], ['.join(ruled)}], and the ruling is final: put it on the stack."] if ruled else [])])
         if kind == "resolution" and not extra and (heard := self.heard_back(seat)):
             extra = f"{WHY[kind]} {heard}"
+        if kind == "priority" and (intention := self.questions.take_intention(seat)):
+            extra = f"{extra or WHY[kind]} {intention}"
         prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
         at.echo(f"turn {game.turn.number} {game.turn.step}: {at.names[seat]} ({kind}) ...")
         started = len(table.events)

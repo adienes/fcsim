@@ -292,7 +292,10 @@ def _key(check: dict) -> str | None:
 
 def failed(outcome: dict, checks: list[dict]) -> list[str]:
     """The checks that do not hold, each as the check and what was seen instead; empty when every one holds."""
-    return [f"{check}: {said}" for check in checks if (said := CHECKS[_key(check)][1](outcome, check))]
+    missed = [f"{check}: {said}" for check in checks if (said := CHECKS[_key(check)][1](outcome, check))]
+    if outcome.get("complete") is False:
+        missed.append("the scenario stopped before its final turn ended")
+    return missed
 
 
 def check_problems(checks, names: list[str]) -> list[str]:

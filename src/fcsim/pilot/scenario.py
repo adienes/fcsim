@@ -10,6 +10,7 @@ A scenario is a JSON object in a file of `suite/`; the file's name is its tier.
                          commander's list under `suite/decks/`, with the cards the scenario names for it put in
     pilot                the name of the seat that is measured
     active, round, step  whose turn it is (default: the pilot's), that player's own turn number, and the step
+    turns                number of consecutive table turns to play, including the starting turn (default 1)
     life, commander_casts, land_plays, ledger
     commanders_in_play   [seat names], or {seat name: {"tapped", "counters"}}: whose commander is on the battlefield
     battlefield, hand, graveyard, exile       {seat name: [card name | {"card" | "token", "count", "tapped", "new",
@@ -60,7 +61,7 @@ DECKS_DIR = SUITE_DIR / "decks"
 DECISIONS = ("opening", "main", "respond", "blocks")
 ZONES = ("battlefield", "hand", "graveyard", "exile")
 _BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
-_KEYS = {"id", "tier", "about", "from", "decision", "seats", "pilot", "active", "round", "step", "life", "commander_casts", "land_plays",
+_KEYS = {"id", "tier", "about", "from", "decision", "seats", "pilot", "active", "round", "step", "turns", "life", "commander_casts", "land_plays",
          "commanders_in_play", "ledger", "hooks", *ZONES, "library", "script", "blocks", "expect", "lines", "as_plan", "seed"}
 # What a seat does when all it does is let the game go by.
 _QUIET = {"priority": ("pass_priority", {}), "declare_attackers": ("declare_attackers", {}), "declare_blockers": ("declare_blockers", {}),
@@ -268,6 +269,9 @@ def problems(scenario: dict, database: CardDatabase) -> list[str]:
     names = [seat["name"] for seat in scenario.get("seats", [])]
     if not 2 <= len(names) <= 4 or scenario.get("pilot") not in names or scenario.get("active", scenario.get("pilot")) not in names:
         return [*found, "seats must be two to four, and the pilot and the active player among them"]
+    turns = scenario.get("turns", 1)
+    if type(turns) is not int or turns not in (1, 2) or (scenario["decision"] == "opening" and turns != 1):
+        found.append("turns must be one or two, and one for an opening hand")
     for zone in (*ZONES, "library", "life", "commander_casts"):
         found += [f"{zone}: no seat called {name!r}" for name in scenario.get(zone, {}) if name not in names]
     for name in names:

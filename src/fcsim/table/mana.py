@@ -144,6 +144,8 @@ def ways(game: Game, obj: Obj, lookup: Lookup | None) -> list[dict]:
     described at `cards.model.mana_abilities`). Where it was told only what tapping the card gives (`produces` and
     `mana_amount`), that is one ability with no cost but the tap."""
     known = told.known(obj, lookup)
+    if rules.modal_lands(game) and "front_mana" in known:
+        return known["front_mana"]
     if known.get("mana") is not None:
         return known["mana"]
     return [tapped_for(list(known["produces"]), int(known.get("mana_amount") or 1))] if known.get("produces") else []

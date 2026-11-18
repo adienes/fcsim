@@ -251,6 +251,8 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
         if obj.tapped or obj in tapped[:index]:
             raise TableError("already_tapped", f"{obj.name} is already tapped.")
         ways = mana.ways(game, obj, lookup)  # a creature with no mana ability is tapped for something else the payment's player knows of: rule 302.6 is about its own {T}
+        if not ways and rules.modal_lands(game) and not replaying and not payment.get("note") and "front_mana" in told.known(obj, lookup):
+            raise TableError("cannot_pay", f"{obj.name} is on its spell face and has no printed mana ability. If another effect lets it pay, name that effect in payment.note.")
         if not replaying and not payment.get("note") and ways and all(way["taps"] for way in ways) and mechanics.summoning_sick(game, obj, lookup):
             raise TableError("summoning_sick", f"{obj.name} has not been under your control since your most recent turn began, and the table knows of no haste: "
                                                "it cannot be tapped for mana (rule 302.6). If an effect lets it, say which in the payment's `note`.")

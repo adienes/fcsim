@@ -125,7 +125,7 @@ TABLE NOW and always give `seat`. Each is an object with `op`: move {obj | objs,
 (`to` is library, hand, graveyard, exile, command or battlefield; cards go to their owner's zones); tap / \
 untap {objs}; counters {obj | seat, kind, delta | set}; life {seat, delta | set}; damage {obj, amount}; \
 create_token {token: {name, types, power, toughness, text}, count, controller}; attach {obj, host}; annotate \
-{obj, text, expires?: "eot"}; clear_annotations {obj}; set_controller {obj, controller}; draw {seat, count}; \
+{obj or seat, text, expires?: "eot" or {"next_turn": seat}}; clear_annotations {obj or seat}; set_controller {obj, controller}; draw {seat, count}; \
 mill {seat, count}; commander_damage {seat, commander: handle, set}; mana {seat, add | remove}; \
 counter {item: handle, to?: where a spell's card goes if not its owner's graveyard}. Example, a Lightning Bolt \
 resolved for 2 at seat 1: [{"op": "life", "seat": 1, "delta": -1}].

@@ -15,6 +15,8 @@ def _object_line(obj: dict, names: dict[str, str], combat: dict[str, str], datab
     card = database.find(obj["name"]) if database is not None and obj.get("name") and not obj.get("token") else None
     if card is not None:  # what is printed on it, so nobody has to look the card up to read the board
         face = card.front
+        if card.layout == "modal_dfc" and (land := card.land_face) and obj.get("type_line") == land.type_line:
+            face = land
         parts.append(face.type_line + (f" {face.power}/{face.toughness} printed" if face.power is not None else ""))
     if obj.get("computed"):
         now = obj["computed"]
@@ -109,10 +111,17 @@ def describe(view: dict, database: CardDatabase | None = None, incomplete: dict[
                   for obj in mine]
     effects = [e for e in view["ledger"] if e.get("kind") in ("static", "replacement")]
     if effects:
+        def effect_line(e: dict) -> str:
+            seat, text = who(e["controller"]), e.get("text", "")
+            if "expires" in e and not e.get("source"):
+                expires = e["expires"]
+                until = who(expires["next_turn"]) + "'s next turn" if isinstance(expires, dict) else "end of turn"
+                return f"  - {seat}: {text} (until {until})"
+            line = f"  - {names.get(e.get('source'), 'a permanent')} [{e.get('source')}], {seat}: {text}"
+            return line + (" (the table applies this to what it does by itself; in what a player carries out, it is the player's to apply)" if ledger.expressed(e) else "")
+
         lines = ["CONTINUOUS EFFECTS IN PLAY (they change what is printed on other cards, or what happens as it happens)",
-                 *(f"  - {names.get(e.get('source'), 'a permanent')} [{e.get('source')}], {who(e['controller'])}: {e.get('text', '')}"
-                   + (" (the table applies this to what it does by itself; in what a player carries out, it is the player's to apply)" if ledger.expressed(e) else "")
-                   for e in effects), ""] + lines
+                 *(effect_line(e) for e in effects), ""] + lines
     others = [e for e in view["ledger"] if e.get("kind") not in ("static", "replacement")]
     if others:
         lines.append("Ledger: " + "; ".join(f"{e.get('kind')}: {e.get('text', '')}" for e in others))

@@ -460,7 +460,7 @@ class Table(Answers, Host, Journal):
         if not (obj.owner == seat and obj.zone == "hand") and not because:
             self._refuse("say_why", f"{obj.name} is in {origin}, not in your hand. If an effect lets you play it from there, "
                                     "call play_land again with `because` naming that effect.")
-        land = mutations.move(game, obj, "battlefield", controller=seat, enters=args.get("enters"))
+        land = mutations.move(game, obj, "battlefield", controller=seat, enters=args.get("enters"), as_land=True)
         game.turn.land_plays += 1
         turn.acted(game)
         told = ops.Told(public=[f"{self._name(seat)} plays {land.name} from {origin}" + (f" (allowed by: {because})" if because else "") + "."],
@@ -479,8 +479,14 @@ class Table(Answers, Host, Journal):
         face_down, because = bool(args.get("face_down")), str(args.get("because", "")).strip()
         name, origin, from_command = obj.name, ops.whereabouts(game, obj), obj.zone == "command"
         info = (self.card_lookup(name) if self.card_lookup else None) if not face_down else None  # a face-down spell is no card the table knows
+        adventuring = rules.adventures(game) and bool(args.get("adventure"))
+        if adventuring:
+            info = (info or {}).get("adventure")
+            if not info or args.get("resolves") == "auto_permanent":
+                raise TableError("bad_adventure", "An Adventure needs a card with an Adventure spell and resolves as an instant or sorcery.")
+            name = info["name"]
         self._may_cast(game, seat, obj, info, because, face_down)
-        tax = 2 * game.seats[seat].commander_casts.get(name, 0) if from_command else 0
+        tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if from_command else 0
         cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
         others = self._kept_for(seat, game, cost, info, {obj.id}) if payment.automatic(args) and cost is not None else []
         ahead = game.new_id() if rules.doings_recorded(game) else None  # the spell's place on the stack, named before it is paid for: what the payment gives up is laid to it
@@ -488,11 +494,11 @@ class Table(Answers, Host, Journal):
                            shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others,
                            paid_for=triggers.cost_of("spell", "a face-down spell" if face_down else name, seat, item=ahead))
         paid = made.words
-        lints = self._cast_lints(game, seat, name, info, args, paid, from_command) + made.owed
+        lints = self._cast_lints(name, info, args, paid, from_command, tax) + made.owed
         if from_command:
-            game.seats[seat].commander_casts[name] = game.seats[seat].commander_casts.get(name, 0) + 1
+            game.seats[seat].commander_casts[obj.name] = game.seats[seat].commander_casts.get(obj.name, 0) + 1
         cast_from = obj.zone
-        card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down)
+        card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down, adventuring=adventuring)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
         triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from})
         item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="spell", controller=seat,
@@ -532,19 +538,20 @@ class Table(Answers, Host, Journal):
                                     + (", with something on the stack" if game.stack else "") + "). If an effect lets you cast it "
                                     "now, call cast again with `because` naming that effect.")
 
-    def _cast_lints(self, game: Game, seat: int, name: str, info: dict | None, args: dict, paid: str, from_command: bool) -> list[str]:
+    @staticmethod
+    def _cast_lints(name: str, info: dict | None, args: dict, paid: str, from_command: bool, tax: int) -> list[str]:
         """What the table lets by and marks for the auditor: a cast that paid nothing, too few permanents tapped, commander tax."""
         lints, payment = [], args.get("payment") or {}
-        tapped, casts = len(payment.get("tap", [])), game.seats[seat].commander_casts.get(name, 0) if from_command else 0
+        tapped = len(payment.get("tap", []))
         owed = mana.parse_cost(info.get("mana_cost") or "", int(args.get("x") or 0)) if info else None
-        if not paid and (owed not in (None, (0, [])) or (info and casts)):
+        if not paid and (owed not in (None, (0, [])) or (info and tax)):
             # A cast with no payment at all went through without a word, for the auditor to find or not.
             lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
                          "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
         if info and tapped and not payment.get("note") and tapped < info.get("mana_value", 0):
             lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
-        if casts:
-            lints.append(f"Commander tax: {name} costs {{{2 * casts}}} more this time.")
+        if tax:
+            lints.append(f"Commander tax: {name} costs {{{tax}}} more this time.")
         return lints
 
     @staticmethod
@@ -700,7 +707,7 @@ class Table(Answers, Host, Journal):
 
     def _do_finish_resolution(self, game: Game, seat: int, args: dict):
         item = game.resolution["item"]
-        turn.finish_resolution(game, args.get("card_to", "graveyard"), args.get("enters"))
+        turn.finish_resolution(game, args.get("card_to"), args.get("enters"))
         return ops.Told(public=[f"{item.source_name} ({self._name(seat)}) has resolved."])
 
     def _do_answer(self, game: Game, seat: int, args: dict):

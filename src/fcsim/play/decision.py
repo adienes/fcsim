@@ -43,9 +43,9 @@ def tool_server() -> McpServer:
 def play_decision(table: Table, seat: int, names: list[str], decks: list, runners: list[Runner], database: CardDatabase,
                   directory: GameDirectory, *, quick: list[Runner] | None = None, others: Callable[[int, str], bool] | None = None,
                   news_from: int = 0, generic: str = "", rules: RulesReference | None = None, on_event: Callable[[dict], None] | None = None,
-                  stop: Callable[[], bool] = lambda: False, max_wakes: int = 8, server: McpServer | None = None,
+                  stop: Callable[[], bool] = lambda: False, max_wakes: int = 8, turns: int = 1, server: McpServer | None = None,
                   echo: Callable[[str], None] = lambda line: None) -> Decision:
-    """Play on from where `table` stands until the turn it is in is over, the game is, `stop()` says so, or `seat` has
+    """Play on from where `table` stands until `turns` table turns end, the game ends, `stop()` says so, or `seat` has
     had `max_wakes` sessions. `seat` is woken whenever the table waits for it; of the seats, only it is ever given tools.
 
     `runners[i]` answers for seat i, and `quick[i]`, if given, answers the questions a game asks seat i without tools at
@@ -63,17 +63,17 @@ def play_decision(table: Table, seat: int, names: list[str], decks: list, runner
             journal(event)
             on_event(event)
         table.on_event = committed
-    report, turn = pod.sitting.report, table.game.turn.number
+    report, last_turn = pod.sitting.report, table.game.turn.number + turns - 1
 
     def woken() -> int:
         return sum(1 for wake in report["wakes"] if wake["seat"] == seat and wake["kind"] != "mulligan")
 
     def turn_played() -> bool:
-        """The loop a game makes round the driver's pieces, cut to one turn. Returns whether the turn ran to its end."""
+        """Run the game's scheduler through the final turn, including its end-of-turn checkpoint."""
         for _ in range(200):
-            if table.game.turn.number != turn or table.game.control.kind == "over":
+            if table.game.turn.number > last_turn or table.game.control.kind == "over":
                 return True
-            if stop() or woken() >= max_wakes:
+            if stop():
                 return False
             why = pod.scheduler.settle()
             if why == "over":
@@ -89,6 +89,8 @@ def play_decision(table: Table, seat: int, names: list[str], decks: list, runner
                 who, kind = table.expected()[0]
                 before = len(table.events)
                 if who == seat:
+                    if woken() >= max_wakes:
+                        return False
                     pod.sessions.wake(who, kind)
                 elif not (others is not None and others(who, kind)):
                     default_action(table, who)

@@ -109,6 +109,25 @@ def test_the_right_line_passes_the_checks_and_the_wrong_line_fails_them(scenario
         assert played["plan"]["passed"] and played["plan"]["tool_calls"] == 1 < right["tool_calls"] and played["plan"]["facts"] == right["facts"]
 
 
+@pytest.mark.parametrize("name", ["answer-the-lethal-attacker", "removal-on-the-engine", "hold-the-removal"])
+def test_interaction_requires_the_board_change(name, database, wires):
+    scenario = BY_ID[name]
+    line = dict(scenario["lines"]["right"])
+    if name == "hold-the-removal":
+        line["steps"] = [["pass_priority", {"until": "cleanup"}]]
+    else:
+        cast, (resolve, args), *rest = line["steps"]
+        line["steps"] = [cast, [resolve, {**args, "mutations": []}], *rest]
+    result = run_line({**scenario, "lines": {"right": line}}, "right", database, server=wires)
+    assert not result["passed"] and not result["unplayed"] and not result["refused"]
+
+
+def test_a_turn_cut_short_cannot_pass_a_negative_check(database, wires):
+    scenario = {**BY_ID["hold-the-removal"], "expect": [{"not_cast": "Swords to Plowshares"}]}
+    result = run_scenario(scenario, FakeRunner([]), database, max_wakes=0, server=wires)
+    assert not result["passed"] and result["failed"] == ["the scenario stopped before its final turn ended"]
+
+
 def test_a_player_killed_by_a_pilot_that_then_ends_its_turn_in_the_same_session_is_out_of_the_game(database, wires):
     """The suite's first run against a model failed `lethal-with-pump` for the harness: the pilot dealt the 6, kept the pen,
     and passed to cleanup in the same session, and the checkpoint between turns, where the table removes a player who has

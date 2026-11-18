@@ -161,7 +161,20 @@ class Card:
         and changes nothing in it."""
         read = self.__dict__.get("_table_facts")   # beside the fields of a frozen card, and no part of what it is
         if read is None:
-            read = self.__dict__["_table_facts"] = self._read()
+            read = self._read()
+            if self.layout == "adventure" and "Adventure" in self.faces[-1].type_line.split():
+                face = self.faces[-1]
+                read["adventure"] = {"name": face.name, "mana_cost": face.mana_cost, "type_line": face.type_line,
+                                     "types": sorted(_CARD_TYPES.intersection(face.type_line.split("—")[0].split())),
+                                     "additional_cost": additional_cost(face.oracle_text)}
+            if self.layout == "modal_dfc" and not self.is_land and (land := self.land_face):
+                land_mana = mana_abilities(land.oracle_text, land.type_line, self.produced_mana, name=land.name)
+                mana_lines = {way["text"] for way in land_mana}
+                read["land_back"] = {"name": land.name, "type_line": land.type_line, "types": sorted(_CARD_TYPES.intersection(land.type_line.split("—")[0].split())), "mana": land_mana,
+                                     "abilities": [a for a in activated_abilities(land.oracle_text, land.name)
+                                                   if a["text"] not in mana_lines]}
+                read["front_mana"] = mana_abilities(self.front.oracle_text, self.front.type_line, self.produced_mana, name=self.front.name)
+            self.__dict__["_table_facts"] = read
         return read
 
     def _read(self) -> dict:

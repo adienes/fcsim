@@ -144,6 +144,17 @@ def options(table: Table, database: CardDatabase, seat: int) -> Options:
     def fast(obj) -> bool:
         facts = lookup(obj.name) or {}
         return "Instant" in facts.get("types", []) or "Flash" in facts.get("keywords", []) or any_time or bool(_FLASH_FOR_OTHERS.search(me.text(obj)))
+    for obj_id in [*game.seats[seat].hand, *game.seats[seat].command]:
+        obj = game.objects[obj_id]
+        adventure = (lookup(obj.name) or {}).get("adventure")
+        if not adventure or not rules.adventures(game) or ("Instant" not in adventure["types"] and not any_time):
+            continue
+        tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if obj.zone == "command" else 0
+        cost = mana.cost_of(adventure, tax, x=0)
+        if mana.reach(game, seat, cost, adventure, lookup) == "payable" and not adventure["additional_cost"]:
+            found.cast.append(f"{adventure['name']} (cast with adventure=true)")
+        elif cost is None or me.short or adventure["additional_cost"] or _PAID_OTHERWISE.search(me.text(obj)):
+            found.unsure.append(f"{adventure['name']} (Adventure cost)")
     for held in table.payability(seat):
         obj = game.objects[table.handles[seat].resolve("c", held["card"])]
         if not fast(obj):

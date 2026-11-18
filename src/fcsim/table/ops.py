@@ -9,6 +9,7 @@ manual players read (`manual()`), so the three cannot drift apart.
 from __future__ import annotations
 
 import difflib
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
@@ -516,16 +517,42 @@ def _delay(s: Step) -> None:
           + ("" if whose == "any" else f" of {_who(s.game, whose)}'s turn") + f": {text}")
 
 
-@mutation("annotate", "text", "expires=any: \"eot\"", selects=True, own=True,
-          doc="for an effect that lives on no card (\"gets +3/+3 until end of turn\", expires \"eot\").")
+@mutation("annotate", "text", "seat", 'expires=any: "eot" | {"next_turn": seat}', selects=True, own=True,
+          doc="put a note on an object, or a timed effect on its affected player using seat (e.g. The One Ring's protection).")
 def _annotate(s: Step) -> None:
+    text, expires = str(s.op.get("text", "")), s.op.get("expires")
+    duration = f" (until {expires})" if expires else ""
+    if rules.timed_effects(s.game):
+        if isinstance(expires, dict) and expires.keys() == {"next_turn"}:
+            until = seat_number(s.game, expires["next_turn"])
+            duration = f" (until {_who(s.game, until)}'s next turn)"
+        elif expires not in (None, "eot"):
+            raise TableError("bad_duration", 'Use expires "eot" or {"next_turn": seat}.')
+        elif expires is None and not s.by_table:
+            seats = "|".join(re.escape(seat.name) for seat in s.game.seats)
+            if re.search(rf"\buntil (?:your|their|(?:{seats})['’]s) next turn\b", text, re.I):
+                raise TableError("bad_duration", 'Give {"expires": {"next_turn": seat}} for that duration. For a player effect name the affected seat instead of an object.')
+        if "seat" in s.op:
+            if not expires or any(key in s.op for key in _SELECTED) or not text.strip():
+                raise TableError("bad_arguments", "A player effect needs seat, text and expires, with no object selected.")
+            seat = s.seat()
+            s.game.ledger.append({"kind": "static", "source": None, "controller": seat, "text": text, "expires": expires})
+            s.say(f"{_who(s.game, seat)}: {text}{duration}.")
+            return
     for obj in s.each():
-        obj.annotations.append({"text": str(s.op.get("text", "")), "expires": s.op.get("expires")})
-        s.say(f"{public_name(obj)}: {s.op.get('text', '')}" + (f" (until {s.op['expires']})" if s.op.get("expires") else "") + ".")
+        obj.annotations.append({"text": text, "expires": expires})
+        s.say(f"{public_name(obj)}: {text}{duration}.")
 
 
-@mutation("clear_annotations", selects=True)
+@mutation("clear_annotations", "seat", selects=True)
 def _clear_annotations(s: Step) -> None:
+    if rules.timed_effects(s.game) and "seat" in s.op:
+        if any(key in s.op for key in _SELECTED):
+            raise TableError("bad_arguments", "Choose a seat or objects to clear.")
+        seat = s.seat()
+        ledger.clear_player_effects(s.game, seat)
+        s.say(f"{s.me} clears the effects noted on {_who(s.game, seat)}.")
+        return
     for obj in s.each():
         obj.annotations = []
         s.say(f"{s.me} clears the notes on {public_name(obj)}.")
