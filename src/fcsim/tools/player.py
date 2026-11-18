@@ -124,9 +124,8 @@ PLAYER_TOOLS = [
                            "description": "Each is {\"source\": handle, \"target\": {\"seat\": n} or {\"object\": handle}, \"amount\": n}."},
            "then": _BATCH, "another_step": {"type": "boolean", "description": "After a first-strike step you dealt by hand."},
            "pass": _THEN_PASS, "until": _THEN_UNTIL}),
-    _tool("answer", "Answer a question another player's effect asks you (QUESTIONS FOR YOU). `mutations`: what your choice has you do "
-          "with what is yours (a card discarded, a permanent sacrificed, life paid), made as your own `act` before the answer.",
-          {"request": {"type": "string"}, "answer": {}, "mutations": _BATCH}, ("request", "answer")),
+    _tool("answer", "Answer an effect's question. Pay spends mana automatically. Use mana_sources to limit eligible permanents. For ordinary choices, mutations carry out your part.",
+          {"request": {"type": "string"}, "answer": {}, "mana_sources": _HANDLES, "mutations": _BATCH}, ("request", "answer")),
     _tool("say", "Say something to the table; everyone sees it. Players you name in `to` answer at once, in `replies`; a few times a "
           "turn at most.",
           {"text": {"type": "string"}, "to": {"type": "array", "items": {"type": "integer"}}}, ("text",)),

@@ -25,7 +25,7 @@ from .model import MECHANICS, NAMELESS, PUBLIC_ZONES, STEPS, Dice, Game, Obj, Se
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
-                          "commander", "host", "bottom", "tap", "sacrifice", "discard", "delve"})
+                          "commander", "host", "bottom", "tap", "sacrifice", "discard", "delve", "mana_sources"})
 _SEARCHES = ("obj", "objs")  # where a name can mean a card in the caller's own library: the objects of a mutation
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
@@ -38,6 +38,7 @@ _SHAPES = {
     "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "sacrifice": ["c3"], "note": "what else pays or changes the cost"}, or "auto" for the '
                             'table to choose what to tap'),
     "payment.tap": _HANDLES, "payment.sacrifice": _HANDLES, "payment.discard": _HANDLES, "payment.delve": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "mana_sources": _HANDLES,
     "mutations": _MUTATIONS, "then": _MUTATIONS,
     "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
     "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
@@ -272,7 +273,7 @@ class Table(Answers, Host, Journal):
         of ninety cards, eight times in one game. None where no card is meant."""
         game, same = self.game, name.casefold()
         seen = [o for o in game.objects.values() if o.zone != "library" and o.addressable_by(seat) and o.face_known_to(seat) and o.name.casefold() == same]
-        if len(seen) > 1 and key in ("tap", "sacrifice"):
+        if len(seen) > 1 and key in ("tap", "sacrifice", "mana_sources"):
             seen = [o for o in seen if o.zone == "battlefield" and o.controller == seat] or seen
         if len(seen) > 1 and key == "delve":
             seen = [o for o in seen if o.zone == "graveyard" and o.owner == seat] or seen
@@ -346,12 +347,16 @@ class Table(Answers, Host, Journal):
             raise
         told = outcome if isinstance(outcome, ops.Told) else outcome[0]
         lints = [] if isinstance(outcome, ops.Told) else outcome[1]
+        # A payer leaving can resolve a draw. Log the public result and the private card in the event that caused it.
+        if rules.payment_choices(game):
+            turn.repair_after_elimination(game)
         told.public += game.announcements
         game.announcements = []
         for whispered_to, sentence in game.whispers:
             told.secretly([whispered_to], sentence)
         game.whispers = []
-        turn.repair_after_elimination(game)
+        if not rules.payment_choices(game):
+            turn.repair_after_elimination(game)
         if rules.last_triggers(game):
             offers.last(game)
         ledger.forget_gone(game)
@@ -698,6 +703,8 @@ class Table(Answers, Host, Journal):
                                 f"({args.get('because', 'no reason given')})."])
 
     def _do_act(self, game: Game, seat: int, args: dict):
+        if game.control.kind == "request" and any(r["id"] == game.control.detail["request"] and (r.get("mana_cost") or r.get("then") == "optional_draw") for r in game.requests):
+            raise TableError("bad_answer", "Answer this choice directly. The table carries out the payment or draw with your answer.")
         if not args.get("because"):
             raise TableError("because_required", "`act` needs a `because`: the rule or effect you are carrying out.")
         told = ops.apply_batch(game, self.dice, seat, args.get("mutations"), replaying=self._replaying, own_only=game.control.kind == "request")
@@ -718,9 +725,19 @@ class Table(Answers, Host, Journal):
         return ops.Told(public=[f"{item.source_name} ({self._name(seat)}) has resolved."])
 
     def _do_answer(self, game: Game, seat: int, args: dict):
-        request = next((r for r in game.requests if r["id"] == args.get("request")), None)
-        turn.answer(game, seat, args.get("request"), args.get("answer"))
-        return ops.Told(public=[f"{self._name(seat)} answers {request['prompt']!r}: {args.get('answer')!r}"])
+        request = next((r for r in game.requests if r["id"] == args.get("request") and r["waiting"][:1] == [seat]), None)
+        if request is None:
+            raise TableError("no_such_request", "No question is waiting for your answer with that id.")
+        value = args.get("answer")
+        lines = [f"{self._name(seat)} answers {request['prompt']!r}: {value!r}"]
+        if request.get("mana_cost") and value == "pay":
+            lines.extend(payment.pay_choice(game, seat, args, request["mana_cost"], self.card_lookup, replaying=self._replaying))
+        elif "mana_sources" in args or ("payment" in args and rules.payment_choices(game)):
+            raise TableError("bad_answer", "Only a pay answer to a mana payment question takes mana sources.")
+        if self.gated and (request.get("mana_cost") or request.get("then") == "optional_draw"):
+            game.audit_pending = True
+        turn.answer(game, seat, request, value)
+        return ops.Told(public=lines)
 
     def _do_finish_step(self, game: Game, seat: int, args: dict):
         what = game.control.detail.get("step") or game.control.action

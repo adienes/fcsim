@@ -26,6 +26,7 @@ from .told import Lookup
 COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
 Cost = tuple[int, list[set[str]]]   # generic mana, and for every other symbol the ways of paying it (`parse_cost`)
+FIXED_COST = r"(?:\{(?:[0-9]+|[WUBRGC])\})+"
 
 
 def parse_cost(cost: str, x: int = 0) -> Cost | None:
@@ -384,6 +385,53 @@ def _needed(cost: Cost, used: list[Use]) -> list[Use]:
         if pays(cost, rest):
             kept = rest
     return kept
+
+
+def fixed_payment(cost: Cost, available: list[Use]) -> tuple[list[Use], str] | None:
+    """Plan an unrestricted, fixed resolution cost and return the mana left over. A filter needs mana up front."""
+    proposed = plan([cost], available)
+    if proposed is None:
+        return None
+    chosen = proposed[0]
+    need = need_of([cost])
+
+    def settle_fixed(uses: list[Use]) -> tuple[list[Use], str] | None:
+        units = []
+        for use in sorted(uses, key=lambda u: u.mana_in):
+            if use.mana_in:
+                if len(units) < use.mana_in:
+                    return None
+                units.sort(key=lambda colors: (sum(need.get(c, 0) for c in colors), len(colors)))
+                del units[:use.mana_in]
+            units.extend(use.units)
+        # Each unit already produced can now pay just one symbol. Use the usual colour assignment.
+        spent = plan([cost], [Use.plain(i, colors) for i, colors in enumerate(units, 1)])
+        if spent is None:
+            return None
+        slots = {use.slot for use in spent[0]}
+        change = "".join(min(colors, key=(COLORS + "C").index) for i, colors in enumerate(units, 1) if i not in slots)
+        return uses, change
+
+    if settled := settle_fixed(chosen):
+        return settled
+    # The net-mana estimate may have counted a Signet without the mana to start it. Try direct sources first,
+    # then fund the proposed filters from additional sources. Keep only the ones actually needed.
+    direct = [u for u in available if not u.mana_in]
+    alternative = plan([cost], direct)
+    if alternative is not None:
+        return settle_fixed(alternative[0])
+    slots = {use.slot for use in chosen}
+    for use in sorted(direct, key=lambda u: (_burden(u.way), u.floating is None, len(u.units))):
+        if use.slot in slots:
+            continue
+        slots.add(use.slot)
+        chosen.append(use)
+        if settled := settle_fixed(chosen):
+            for used in list(reversed(chosen)):
+                if smaller := settle_fixed([u for u in settled[0] if u is not used]):
+                    settled = smaller
+            return settled
+    return None
 
 
 @dataclass

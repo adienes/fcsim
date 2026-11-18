@@ -219,9 +219,48 @@ def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str
     return found
 
 
+def pay_choice(game: Game, seat: int, args: dict, shown: str, lookup: Lookup | None, *, replaying: bool) -> list[str]:
+    """Settle an answer from the payer's own sources. Record both the charges and the unspent mana for replay."""
+    cost, planned = mana.parse_cost(shown), None
+    if not replaying:
+        if "payment" in args:
+            raise TableError("bad_answer", "To choose which permanents may pay, name them in mana_sources.")
+        available = mana.uses(game, seat, lookup)
+        # A binding answer needs a source the table can actually activate. The ordinary estimate also includes
+        # conditional sources and treats an unread variable output as one mana.
+        available = [u for u in available if u.way is None or
+                     (not u.way["conditional"] and (not u.way["varies"] or u.way["per"] is not None)
+                      and u.way["life"] <= game.seats[seat].life and (not u.mana_in or re.fullmatch(r"(?:\{\d+\})+", u.way.get("price", {}).get("mana", ""))))]
+        if args.get("mana_sources") is not None:
+            allowed = {mutations.controlled(game, seat, i, "pay").id for i in args["mana_sources"]}
+            available = [use for use in available if use.id is None or use.id in allowed]
+        found = mana.fixed_payment(cost, available)
+        if found is None:
+            raise TableError("cannot_pay", f"The table cannot make {shown} with the available sources. Choose other sources or answer decline.")
+        planned, change = found
+        if sum(u.way["life"] for u in planned if u.way) > game.seats[seat].life:
+            raise TableError("cannot_pay", "Those mana abilities cost more life than you have. Choose other sources or decline.")
+        args["payment"] = "auto"
+    cause = triggers.of_item(game.resolution["item"]) if game.resolution else None
+    made = pay(game, seat, args, name="the payment", cost=cost, shown=shown, lookup=lookup, replaying=replaying, planned=planned, paid_for=cause)
+    if made.owed and not replaying:
+        raise TableError("cannot_pay", "The table cannot settle that mana source fully. Choose other sources or decline. " + " ".join(made.owed))
+    lines = [f"{game.seats[seat].name} pays {shown}" + (f" by {made.words}" if made.words else "") + ".", *made.told]
+    if replaying:
+        change = args["payment"].get("unspent", "")
+    else:
+        args["payment"].setdefault("paid", [])
+        if change:
+            args["payment"]["unspent"] = change
+    if change:
+        game.seats[seat].pool.extend([color, "step"] for color in change)
+        lines.append(f"{_mana(change)} remains in {game.seats[seat].name}'s mana pool.")
+    return lines
+
+
 def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, spell: Obj | None = None,
         lookup: Lookup | None, replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None,
-        at_once: bool = False, paid_for: dict) -> Paid:
+        at_once: bool = False, paid_for: dict | None, planned: list[mana.Use] | None = None) -> Paid:
     """Make the payment of a cast or an activation, `args["payment"]`, for `cost` (None where the table does not know
     it; `shown` is how the cost is written, for a refusal). `card` is what the table was told of a card being cast,
     `spell` that card and `others` the costs of the cards its player holds beside it. `source` is the permanent whose
@@ -244,7 +283,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     if payment.get("auto") and not replaying:
         if payment.get("tap") or payment.get("pool"):
             raise TableError("bad_arguments", "A payment is \"auto\", for the table to choose what is tapped, or it names `tap` and `pool` itself: not both. Nothing was done.")
-        chosen = _chosen(game, seat, name, cost, shown, card, lookup, list(others), source)
+        chosen = planned if planned is not None else _chosen(game, seat, name, cost, shown, card, lookup, list(others), source)
         used = {use.slot: use.way for use in chosen if use.way is not None}
         pool = "".join(use.floating for use in chosen if use.floating)
         payment |= {"tap": list(used), **({"pool": pool} if pool else {})}

@@ -84,6 +84,13 @@ flatly, infect and toxic are dealt as counters, and what the table cannot check 
 matters. A player who has lost is removed by the table, not by the driver or another player, and
 in an audited game only once the turn so far has been checked.
 
+An effect can ask for a fixed mana payment with `request_choice`, for example
+`{"op":"request_choice","seats":[1],"prompt":"Pay to prevent the effect?","mana_cost":"{2}{U}"}`.
+The player answers `pay` or `decline`. A pay answer spends mana immediately, and the player can
+limit which permanents the table uses with `mana_sources`. For cast triggers such as Rhystic Study
+and Mystic Remora, the table asks the caster when the trigger resolves. If the caster declines,
+the controller still chooses whether to draw.
+
 Everything else a card says, the players carry out themselves with a small vocabulary of
 mutations; a triggered ability whose whole effect is certain can carry it as a script over a few
 such operations, which the table carries out when the ability resolves. A card named in a

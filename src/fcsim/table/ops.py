@@ -787,9 +787,8 @@ def _copy(s: Step) -> None:
           + (f" under {_who(game, controller)}'s control" if controller != s.actor else "") + f"{targets_text(game, copy.targets)}.")
 
 
-@mutation("request_choice", "seats!", "prompt!", "options=list",
-          doc="asks other players something an effect makes them choose; each carries out its own part. It must be last in its list: "
-              "the answers come back in the result, or your wake ends and you are woken with them.")
+@mutation("request_choice", "seats!", "prompt!", "options=list", "mana_cost",
+          doc="ask for an effect's choice. With mana_cost (e.g. {2}{U}), pay spends that mana and decline spends nothing. Must be last. Answers return to you.")
 def _request_choice(s: Step) -> None:
-    request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"))
+    request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")

@@ -60,6 +60,11 @@ def asked(table: Table, names: list[str], seat: int) -> str:
     question = next((q for q in table.view(seat)["questions"] if q["waiting"][:1] == [seat]), None)
     if question is None:
         return WHY["request"]
+    if cost := question.get("mana_cost"):
+        return (f"{question['prompt']} Answer pay to spend {cost} now or decline to spend nothing. The table chooses the mana. "
+                "To limit it to particular permanents and your floating mana, include their handles in mana_sources.")
+    if question.get("optional_draw"):
+        return f"{question['prompt']} Answer draw or decline. The table carries out your choice."
     asker, own = names[question["from"]], ", ".join(name for name, known in ops.MUTATIONS.items() if known.own)
     return (f"{WHY['request']} Whatever your choice has you do with what is yours, you carry out yourself, now: give those changes as `mutations` "
             f"with your answer. The table makes them as you answer, and {asker} is told they are made. A permanent sacrificed "
@@ -75,6 +80,9 @@ def answered(table: Table, names: list[str], requests: set[int]) -> str:
     lines = []
     for index, event in enumerate(table.events):
         if event["tool"] != "answer" or event["args"].get("request") not in requests:
+            continue
+        if "payment" in event["args"]:
+            lines.append(f"- {names[event['seat']]} paid. " + " ".join(event["public"][1:]))
             continue
         own, before = [], index - 1
         while before >= 0 and table.events[before]["seat"] == event["seat"] and table.events[before]["tool"] != "answer":

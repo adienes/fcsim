@@ -43,6 +43,7 @@ _WINDOW = {"type": "object", "additionalProperties": False, "required": ["act", 
            "properties": {"act": {"type": "boolean"}, "why": {"type": "string", "description": "One short sentence."}}}
 _REQUEST = {"type": "object", "additionalProperties": False, "required": ["answer", "why"],
             "properties": {"answer": {"type": "string", "description": "What you choose: one of the options, where options are given."},
+                           "mana_sources": {"type": "array", "items": {"type": "string"}, "description": "Optional permanents available to a pay answer, plus floating mana."},
                            "mutations": {"type": "array", "items": {"type": "object"}, "description": "What your choice has you do with what is yours: the table makes them as your own `act`, then answers."},
                            "wake": {"type": "boolean", "description": "true, with an empty answer, if you need your tools to decide or to carry it out."},
                            "why": {"type": "string", "description": "One short sentence."}}}
@@ -338,7 +339,7 @@ class Questions:
         data = reply.data or {}
         said = not data.get("wake") and data.get("answer") not in (None, "")
         result = own_part_and_answer(lambda _, tool, args: table.act(seat, tool, args), table, seat,
-                                     {"request": question["handle"], "answer": data["answer"], **({"mutations": data["mutations"]} if data.get("mutations") else {})}) if said else {}
+                                     {"request": question["handle"], "answer": data["answer"], **{k: data[k] for k in ("mutations", "mana_sources") if k in data}}) if said else {}
         record = self.asked(seat, "request", f"a question from {self.sitting.names[question['from']]}", reply, respond=False, event=at, why=str(data.get("why", ""))[:300],
                             answer=data.get("answer"), **({"refused": result["error"].get("code")} if "error" in result else {}), **({"wake": True} if not said else {}),
                             only_in_transcript={"mutations": data["mutations"]} if data.get("mutations") else None)

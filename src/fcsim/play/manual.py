@@ -62,6 +62,7 @@ you once it resolves: `resolve` carries out the effect with mutations, and "fini
 step ends the resolution ("pass": true with it lets the rest of the stack resolve).
 - Costs. "payment": "auto" preserves colours for your other spells. Choose cards with {"auto": true, \
 "sacrifice": [handle]}, "discard", or "delve" to exile graveyard cards for {1} each. \
+Ask another player to pay with request_choice and mana_cost. \
 The table pays an activated ability's own cost as its card states \
 it (the tap, a sacrifice, life, counters, loyalty), and what a mana ability costs beside the tap: never \
 pay that by hand as well, and read the result for any part it names as yours.

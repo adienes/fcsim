@@ -8,6 +8,8 @@ right moments.
 
 from __future__ import annotations
 
+import re
+
 from . import ledger, mana, mutations, offers, rules, state_based, triggers
 from .model import STEPS, Control, Dice, Game, Obj, Request, Resolution, Resume, StackItem, TableError, resume
 
@@ -367,6 +369,16 @@ def pass_priority(game: Game, seat: int) -> None:
 def _begin_resolution(game: Game) -> None:
     item: StackItem = game.stack.pop()
     game.turn.passed = []
+    if tax := item.bound.get("unless_paid"):
+        game.resolution = Resolution(item=item, batches=0, status="open")
+        game.control = Control.resolution(item.controller)
+        payer = item.bound["player"]
+        if payer in game.alive():
+            request = request_choice(game, item.controller, [payer], f"Pay {tax['cost']} to prevent the draw from {item.source_name}?", None, mana_cost=tax["cost"])
+            request["then"] = "unless_paid"
+        else:
+            _draw_unpaid(game, item)
+        return
     if item.auto_permanent and item.obj in game.objects:
         with triggers.doing(game, triggers.of_item(item)):
             mutations.move(game, game.objects[item.obj], "battlefield", controller=item.controller, face_down=_stays_face_down(game, item, "battlefield"))
@@ -434,11 +446,19 @@ def finish_resolution(game: Game, card_to: str | None = None, enters: dict | Non
     grant_priority(game, game.turn.active)
 
 
-def request_choice(game: Game, requester: int, seats: list[int], prompt: str, options: list | None) -> Request:
+def request_choice(game: Game, requester: int, seats: list[int], prompt: str, options: list | None, *, mana_cost: str | None = None) -> Request:
     order = [s for s in game.turn_order_from(game.turn.active) if s in seats]
     if not order:
         raise TableError("bad_request", "Name at least one living seat to ask.")
+    if mana_cost is not None:
+        if not rules.payment_choices(game) or not isinstance(mana_cost, str) or not re.fullmatch(mana.FIXED_COST, mana_cost):
+            raise TableError("bad_request", "A payment question needs a fixed mana cost such as {2}{U} and rules version 19 or later.")
+        if options is not None:
+            raise TableError("bad_request", "A payment question supplies its own options, decline and pay.")
+        options = ["decline", "pay"]
     request = game.ask(requester, order, prompt, options)
+    if mana_cost is not None:
+        request["mana_cost"] = mana_cost
     if game.resolution:
         game.resolution["status"] = "suspended"
     game.control = Control.request(order[0], request["id"])
@@ -462,10 +482,7 @@ def ask_home(game: Game, requester: int, commander: Obj) -> bool:
     return True
 
 
-def answer(game: Game, seat: int, request_id: int, value) -> None:
-    request = next((r for r in game.requests if r["id"] == request_id and r["status"] == "pending"), None)
-    if request is None or not request["waiting"] or request["waiting"][0] != seat:
-        raise TableError("no_such_request", "No question is waiting for your answer with that id.")
+def answer(game: Game, seat: int, request: Request, value) -> None:
     if request["options"] and value not in request["options"]:
         raise TableError("bad_answer", f"Answer with one of: {request['options']}.")
     request["answers"][str(seat)] = value
@@ -478,7 +495,7 @@ def answer(game: Game, seat: int, request_id: int, value) -> None:
     request["waiting"].pop(0)
     request["waiting"][:] = [s for s in request["waiting"] if game.seats[s].status == "alive"]
     if request["waiting"]:
-        game.control = Control.request(request["waiting"][0], request_id)
+        game.control = Control.request(request["waiting"][0], request["id"])
         return
     if game.resolution:
         game.resolution["status"] = "open"
@@ -489,10 +506,47 @@ def _answered(game: Game, request: dict) -> None:
     """Everyone asked has answered, or left: the pen goes back to where the question was asked from."""
     request["status"] = "answered"
     game.control = Control(**request.pop("return_to"))
+    then = request.pop("then", None)
+    if game.control.kind == "resolution" and game.resolution and rules.payment_choices(game):
+        game.resolution["status"] = "open"
+        item = game.resolution["item"]
+        if then == "unless_paid":
+            if "pay" in request["answers"].values():
+                game.announcements.append(f"{item.source_name} resolves. Its payment was made.")
+                finish_resolution(game)
+            else:
+                _draw_unpaid(game, item)
+            return
+        if then == "optional_draw":
+            if "draw" in request["answers"].values():
+                _draw_unpaid(game, item, chosen=True)
+            else:
+                finish_resolution(game)
+            return
     if game.control.kind == "turn_action" and game.control.detail.pop("done", False):
         turn_action_done(game)  # the action the question was part of was complete but for the answer
-    elif request.pop("then", None) == "grant":
+    elif then == "grant":
         grant_priority(game, game.turn.active)  # asked while the table resolved a script: the game goes on from where that resolution ended
+
+
+def _draw_unpaid(game: Game, item: StackItem, *, chosen: bool = False) -> None:
+    """Continue the same resolution after the payer declines or leaves. The controller still owns any optional draw."""
+    from . import ops
+
+    tax = item.bound["unless_paid"]
+    if tax["optional"] and not chosen:
+        request = request_choice(game, item.controller, [item.controller], f"{item.source_name} was unpaid. Draw {tax['draw']} card(s)?", ["decline", "draw"])
+        request["then"] = "optional_draw"
+        return
+    draw = {"op": "draw", "seat": item.controller, "count": tax["draw"]}
+    if why := ledger.unsure(game, [draw], item.controller):
+        game.announcements.append(f"{item.source_name} was unpaid. Resolve its draw by hand because {why}.")
+        return
+    told = ops.Told()
+    with triggers.doing(game, triggers.of_item(item)):
+        ops.apply_op(game, None, item.controller, draw, told, own=True)
+    game.announcements.extend(told.public)
+    finish_resolution(game)
 
 
 def turn_action_done(game: Game) -> None:
@@ -535,6 +589,8 @@ def repair_after_elimination(game: Game) -> None:
         control.seats[:] = [s for s in control.seats if s in alive]
         return None if control.seats else _first_turn(game)
     if game.resolution and game.resolution["item"].controller not in alive:
+        if rules.payment_choices(game):
+            game.requests[:] = [r for r in game.requests if r["from"] in alive]
         game.resolution = None
         return grant_priority(game, turn.active)
     if control.seats and not set(control.seats) & alive:

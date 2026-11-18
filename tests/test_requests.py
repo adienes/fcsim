@@ -36,6 +36,29 @@ def discards(prompt: str) -> dict:
     return {"answer": f"I discard {card}.", "mutations": [{"op": "move", "obj": card, "to": "graveyard"}], "why": "a land I do not need"}
 
 
+def test_a_payment_request_from_a_resolving_effect_spends_the_quick_respondents_chosen_source(database, tmp_path):
+    pod = pod_by_hand(database, tmp_path)
+    table = pod.sitting.table
+    caster = table.game.turn.active
+    payer = (caster + 1) % 3
+    table.patch([{"op": "create_token", "controller": payer, "token": {"name": "Treasure", "types": "Artifact — Treasure"}}], "a mana source for the payer")
+
+    def resolve(tool, _):
+        tool("add_trigger", text="An effect asks for a mana payment.")
+        result = tool("resolve", mutations=[{"op": "request_choice", "seats": [payer], "prompt": "Pay one mana?", "mana_cost": "{1}"}])
+        assert "Treasure is sacrificed" in result["carry_on"]
+        tool("resolve", finish=True)
+
+    pod.sitting.roles.seats[caster] = Scripted(resolve)
+    respondent = pod.sitting.roles.seats[payer] = Scripted(answers={"answer": {"answer": "pay", "mana_sources": ["Treasure"], "why": "Prevent the effect."}})
+    with pod.sessions.serving():
+        pod.sessions.wake(caster, "priority")
+    assert "Answer pay to spend {1} now" in respondent.prompts[0]
+    assert [e["tool"] for e in table.events if e["tool"] in ("act", "answer")] == ["answer"]
+    assert not any(o.zone == "battlefield" and o.name == "Treasure" for o in table.game.objects.values())
+    assert table.game.resolution is None and Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
+
+
 def test_each_seat_asked_answers_with_one_question_and_makes_its_own_change_and_the_asker_is_told(database, tmp_path):
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active

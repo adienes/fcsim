@@ -12,8 +12,31 @@ patterns over facts, see `triggers`), and a permanent leaving with a trigger of 
 
 from __future__ import annotations
 
-from . import mutations, rules, told, triggers
+import re
+
+from . import mana, mutations, rules, told, triggers
 from .model import NAMELESS, Game, Obj, StackItem
+
+
+# Match the whole trigger. Additional conditions or instructions need the controller to resolve it.
+_CAST_DRAW = re.compile(r"Whenever (an opponent|a player) casts an? (?:(non)?(creature|artifact|enchantment|instant|sorcery) )?spell, "
+                       rf"(you may )?draw (a card|two cards|three cards) unless that player pays ({mana.FIXED_COST})\.", re.I)
+
+
+def _draw_unless_paid(game: Game, hook: dict, fact: dict) -> dict | None:
+    if fact["event"] != "cast" or not rules.payment_choices(game):
+        return None
+    match = _CAST_DRAW.fullmatch(hook.get("text", "").strip())
+    if not match:
+        return None
+    who, non, kind, optional, cards, cost = match.groups()
+    if who.lower() == "an opponent" and hook["controller"] == fact["controller"]:
+        return None
+    if kind:
+        types = fact.get("type_line", "").lower().split(" — ")[0].split()
+        if not types or (kind.lower() in types) == bool(non):
+            return None
+    return {"cost": cost.upper(), "draw": {"a card": 1, "two cards": 2, "three cards": 3}[cards.lower()], "optional": bool(optional)}
 
 
 def at_step(game: Game, step: str) -> None:
@@ -144,6 +167,9 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             if not (on.get("event") or on.get("any_of")) or _below_its_level(game, hook):
                 continue
             cause = triggers.because(game, fact)
+            if tax := _draw_unless_paid(game, hook, fact):
+                _stack_script(game, hook, cause, fact, unless_paid=tax)
+                continue
             if rules.scripts_resolve(game) and hook.get("scripted") and hook.get("script"):
                 _stack_script(game, hook, cause, fact)
                 continue
@@ -174,17 +200,19 @@ def about(game: Game, fact: dict | None) -> dict:
     return {"it": it.uid if it else None, "player": player, "amount": abs(int((fact or {}).get("amount") or (fact or {}).get("delta") or 0))}
 
 
-def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None) -> None:
+def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None, *, unless_paid: dict | None = None) -> None:
     """A trigger whose effect the table carries out itself goes straight on the stack: nobody has to be
     woken to put it there, and nobody to resolve it. It can still be responded to."""
     source = game.objects.get(entry.get("source"))
     card = source or mutations.successor(game, entry.get("source"))  # a permanent that has just left is still that card, wherever it went
     bound = dict(entry.get("bound") or {"self": card.uid if card else None, **about(game, fact)})
+    if unless_paid:
+        bound.update(player=fact["controller"], unless_paid=unless_paid)
     if source is None:  # a delayed trigger belongs to no permanent, but the card it came from is still somewhere ("return Norin the Wary")
         source = next((o for o in game.objects.values() if bound.get("self") is not None and o.uid == bound["self"]), None)
     game.stack.append(StackItem(id=game.new_id(), kind="triggered", controller=entry["controller"], source=entry.get("source"),
                                 source_name=source.name if source is not None and source.public else NAMELESS,
-                                text=str(entry.get("text", "")), script=list(entry["script"]), bound=bound))
+                                text=str(entry.get("text", "")), script=None if unless_paid else list(entry["script"]), bound=bound))
     game.turn.passed = []
     game.announcements.append(f"The table puts {game.seats[entry['controller']].name}'s trigger on the stack: {entry.get('text', '')} (because {cause})")
 

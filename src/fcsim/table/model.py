@@ -35,7 +35,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 18
+MECHANICS = 19
 
 
 NAMELESS = "a triggered ability"  # what an ability with no permanent or card to its name goes by on the stack, and wherever the journal names it
@@ -247,7 +247,8 @@ Request = TypedDict("Request", {
     "status": str,             # pending or answered
     "return_to": dict,         # the pen as it was held when the question was asked: Control's fields
     "commander": int,          # the table's own question to a commander's owner (rule 903.9b): the card, which the answer "command zone" moves there
-    "then": str,               # "grant": asked while the table resolved a script, so priority is granted once it is answered
+    "mana_cost": str,          # choosing "pay" spends this mana within the answer
+    "then": str,               # continuation for a scripted resolution, a payment, or its optional draw
 }, total=False)
 Request.__doc__ = "A question an effect has some players answer, and the pen to give back when they have."
 

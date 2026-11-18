@@ -144,7 +144,8 @@ def view(game: Game, viewer: int | None, handles: Handles, rev: int) -> dict:
         "stack": [item_view(game, item, handles) for item in game.stack],
         "resolving": item_view(game, game.resolution["item"], handles) if game.resolution else None,
         "questions": [{"handle": handles.of("q", r["id"]), "from": r["from"], "prompt": r["prompt"],
-                       "options": r["options"], "answers": r["answers"], "waiting": r["waiting"]}
+                       "options": r["options"], "answers": r["answers"], "waiting": r["waiting"],
+                       **({"mana_cost": r["mana_cost"]} if r.get("mana_cost") else {}), **({"optional_draw": True} if r.get("then") == "optional_draw" else {})}
                       for r in game.requests],
         "waiting_triggers": [{"handle": handles.of("t", t["id"]), "seat": t["seat"], "text": t["text"], **({"count": t["count"]} if t.get("count", 1) > 1 else {}),
                               **({"excepted": True} if t.get("excepted") else {})} for t in game.pending_triggers],
