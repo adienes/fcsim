@@ -97,3 +97,4 @@ pass_waits_for_triggers = _since(16, "pass_waits_for_triggers", "Where triggers 
 timed_effects = _since(17, "timed_effects", "Effects on a player or object can expire as a named player's next turn begins")
 modal_lands = _since(17, "modal_lands", "A spell with a land on its back produces that land's mana only when played as the land")
 adventures = _since(17, "adventures", "An Adventure can be cast for its own cost and goes to exile on resolution")
+delve_pays = _since(18, "delve_pays", "Each card chosen for delve is exiled from the caster's graveyard to pay one generic mana")

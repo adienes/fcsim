@@ -4,7 +4,8 @@ A payment is `{"tap": [permanents], "pool": "RR", "note": "..."}`, or the word "
 `tap` and `pool`), for which the table chooses the permanents itself (`mana.plan`) and writes the payment it made into
 the call, so that the journal holds what was tapped and not how it was chosen. With `sacrifice` and `discard` it names
 what is given up beside mana, which the table carries out and, for a spell whose additional cost the card data gives,
-holds to that cost. The table checks that what is tapped makes the cost, where it knows the cost
+holds to that cost. A spell's `delve` payment names cards in its caster's graveyard to exile for generic mana.
+The table checks that what is tapped makes the cost, where it knows the cost
 and no note says something else pays or changes it. And since a mana ability can cost more than a tap, the table
 works out which ability each permanent was used for (`mana.settle`) and pays what it can verify as part of the same
 act: a Treasure is sacrificed, life is paid, a Talisman tapped for a color deals its damage. What it cannot verify it
@@ -38,9 +39,8 @@ from .told import Lookup
 
 
 _SYMBOLS = re.compile(r"(?:\{[^}]+\})+")
-# What a player writes in a payment, the last two since the table carries them out (`rules.sources_pay`); `paid`, `owed` and `later` are the
-# table's own record of the payment as it was made.
-WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard")
+# Newer rules also move the cards a player gives up. The table records its own charges separately in `paid`, `owed` and `later`.
+WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard", "delve")
 
 
 @dataclass
@@ -183,6 +183,19 @@ def automatic(args: dict) -> bool:
     return written == "auto" or (isinstance(written, dict) and bool(written.get("auto")))
 
 
+def after_delve(game: Game, seat: int, spell: Obj, card: dict | None, cost: mana.Cost | None, chosen: list[int]) -> mana.Cost:
+    """Check the cards chosen for delve and return the mana still due (rule 702.66a)."""
+    if "Delve" not in (card or {}).get("keywords", []):
+        raise TableError("cannot_pay", "Only a spell with delve can use payment.delve.")
+    if len(set(chosen)) != len(chosen):
+        raise TableError("cannot_pay", "Choose each card for delve only once.")
+    if any(i == spell.id or i not in game.seats[seat].graveyard for i in chosen):
+        raise TableError("cannot_pay", "Choose other cards in your own graveyard for delve.")
+    if cost is None or len(chosen) > cost[0]:
+        raise TableError("cannot_pay", "Delve can only pay generic mana in the spell's cost. Choose fewer cards.")
+    return cost[0] - len(chosen), cost[1]
+
+
 def choice(game: Game, seat: int, cost: mana.Cost, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None], *, source: Obj | None = None,
            spent: frozenset[int] | set[int] = frozenset()) -> list[mana.Use] | None:
     """The payment the table makes by itself for "auto", or None where the seat's untapped mana and pool cannot pay: see
@@ -219,7 +232,10 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     (`triggers.cost_of`). The payment as it was made is left in `args`, for the journal."""
     payment = {"auto": True} if args.get("payment") == "auto" else dict(args.get("payment") or {})
     carries_out = rules.sources_pay(game)
-    stray = [key for key in payment if key not in WRITTEN[:None if carries_out else 4]] if not replaying else []
+    allowed = WRITTEN[:-1] if carries_out else WRITTEN[:4]
+    if spell is not None and rules.delve_pays(game):
+        allowed = WRITTEN
+    stray = [key for key in payment if key not in allowed] if not replaying else []
     if stray:
         raise TableError("bad_arguments", "A payment has `tap`, `pool` and `note`" + (", and `sacrifice` and `discard` for what is given up beside mana" if carries_out else "")
                          + f", or is the word \"auto\": it has no {', '.join(f'`{key}`' for key in stray)}. Whatever else is paid, say in `note` and carry out yourself. "
@@ -266,7 +282,12 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     if replaying and not (carries_out and "paid" not in payment):
         charges, result.owed, later = payment.get("paid", []), list(payment.get("owed", [])), list(payment.get("later", []))  # a journal holds what was charged
     else:
-        settled = mana.Settled(used=used) if used is not None else mana.settle(game, cost if tapped or floating else None, tapped, floating, lookup)
+        claimed_delve = (rules.delve_pays(game) and "Delve" in (card or {}).get("keywords", []) and not payment.get("delve")
+                         and re.search(r"\bdelv(?:e[ds]?|ing)\b", str(payment.get("note", "")), re.I))
+        check_cost = cost if tapped or floating or payment.get("delve") or claimed_delve else None
+        settled = mana.Settled(used=used) if used is not None else mana.settle(game, check_cost, tapped, floating, lookup)
+        if settled.short and claimed_delve and not replaying:
+            raise TableError("cannot_pay", "Choose the graveyard cards in payment.delve so the table exiles them as you cast. Name any other cost change in payment.note.")
         if settled.short and not payment.get("note") and not replaying:
             raise _shortfall(game, name, shown, tapped, floating, lookup)
         if settled.short:
@@ -288,6 +309,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
             beside, unpaid = _given_as_asked(game, name, source, ability, given, thrown, refuse=not lenient) if priced else \
                 _given_for(game, seat, name, (card or {}).get("additional_cost"), given, thrown, x=int(args.get("x") or 0), refuse=not lenient)
             charges = [*its_own, *({"obj": obj.id, "tap": True, "cost": True} for obj in for_it), *charges, *beside]
+            charges.extend({"obj": i, "exile": True} for i in payment.get("delve") or [])
             result.owed = [*owed_by_it, *untapped, *result.owed, *unpaid]
             later = [f"{ops.public_name(obj)}'s mana: {' '.join(ways[obj.id]['later'])}" for obj in used_up if ways.get(obj.id, {}).get("later")]
             # What was charged for an activation is always written down, so that no replay reads the card for it again, whatever a later reader finds there.
@@ -302,6 +324,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
                              + ([f"spending {_mana(floating)} from their mana pool"] if floating else [])
                              + ([f"sacrificing {', '.join(ops.public_name(o) for o in given)}"] if given else [])
                              + ([f"discarding {len(thrown)} card(s)"] if thrown else [])
+                             + ([f"delving {len(payment['delve'])} card(s)"] if payment.get("delve") else [])
                              + ([str(payment["note"])] if payment.get("note") else []))
     with triggers.doing(game, paid_for):
         result.told = _charge(game, seat, charges) + later

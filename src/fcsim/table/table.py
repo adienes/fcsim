@@ -25,7 +25,7 @@ from .model import MECHANICS, NAMELESS, PUBLIC_ZONES, STEPS, Dice, Game, Obj, Se
 from .views import Handles, obj_view, view
 
 _OBJECT_KEYS = frozenset({"card", "source", "obj", "objs", "attacker", "blocker", "attached_to", "copy_of",
-                          "commander", "host", "bottom", "tap", "sacrifice", "discard"})
+                          "commander", "host", "bottom", "tap", "sacrifice", "discard", "delve"})
 _SEARCHES = ("obj", "objs")  # where a name can mean a card in the caller's own library: the objects of a mutation
 _OTHER_KEYS = {"item": "s", "pending": "t", "request": "q"}
 _RENAMED = {"object": "obj", "stack_item": "item"}
@@ -37,7 +37,7 @@ _HANDLES = (list, (str, int), 'a list of handles, like ["c1", "c2"]')
 _SHAPES = {
     "payment": (dict, None, 'an object like {"tap": ["c1", "c2"], "pool": "RR", "sacrifice": ["c3"], "note": "what else pays or changes the cost"}, or "auto" for the '
                             'table to choose what to tap'),
-    "payment.tap": _HANDLES, "payment.sacrifice": _HANDLES, "payment.discard": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
+    "payment.tap": _HANDLES, "payment.sacrifice": _HANDLES, "payment.discard": _HANDLES, "payment.delve": _HANDLES, "objs": _HANDLES, "bottom": _HANDLES,
     "mutations": _MUTATIONS, "then": _MUTATIONS,
     "attacks": (list, dict, 'a list like [{"attacker": "c1", "target": {"seat": 1}}]'),
     "blocks": (list, dict, 'a list like [{"blocker": "c1", "attacker": "c2"}]'),
@@ -274,6 +274,8 @@ class Table(Answers, Host, Journal):
         seen = [o for o in game.objects.values() if o.zone != "library" and o.addressable_by(seat) and o.face_known_to(seat) and o.name.casefold() == same]
         if len(seen) > 1 and key in ("tap", "sacrifice"):
             seen = [o for o in seen if o.zone == "battlefield" and o.controller == seat] or seen
+        if len(seen) > 1 and key == "delve":
+            seen = [o for o in seen if o.zone == "graveyard" and o.owner == seat] or seen
         if len(seen) == 1:
             return seen[0].id
         if seen:
@@ -488,10 +490,15 @@ class Table(Answers, Host, Journal):
         self._may_cast(game, seat, obj, info, because, face_down)
         tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if from_command else 0
         cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
+        shown = str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else "")
+        written = args.get("payment")
+        if rules.delve_pays(game) and isinstance(written, dict) and written.get("delve") and not self._replaying:
+            cost = payment.after_delve(game, seat, obj, info, cost, written["delve"])
+            shown += f" less {{{len(written['delve'])}}} paid by delve"
         others = self._kept_for(seat, game, cost, info, {obj.id}) if payment.automatic(args) and cost is not None else []
         ahead = game.new_id() if rules.doings_recorded(game) else None  # the spell's place on the stack, named before it is paid for: what the payment gives up is laid to it
         made = payment.pay(game, seat, args, name=name, cost=cost, card=info, spell=obj, lookup=self.card_lookup,
-                           shown=str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else ""), replaying=self._replaying, others=others,
+                           shown=shown, replaying=self._replaying, others=others,
                            paid_for=triggers.cost_of("spell", "a face-down spell" if face_down else name, seat, item=ahead))
         paid = made.words
         lints = self._cast_lints(name, info, args, paid, from_command, tax) + made.owed
@@ -548,7 +555,7 @@ class Table(Answers, Host, Journal):
             # A cast with no payment at all went through without a word, for the auditor to find or not.
             lints.append(f"{name} costs {info.get('mana_cost') or 'nothing'}" + (" and commander tax" if from_command else "") + ", and this cast paid "
                          "nothing: it has no `payment`. If something pays or waives the cost, the payment's `note` is where to say what.")
-        if info and tapped and not payment.get("note") and tapped < info.get("mana_value", 0):
+        if info and tapped and not payment.get("note") and not payment.get("delve") and tapped < info.get("mana_value", 0):
             lints.append(f"{name} has mana value {info['mana_value']:g} and {tapped} permanent(s) were tapped for it.")
         if tax:
             lints.append(f"Commander tax: {name} costs {{{tax}}} more this time.")

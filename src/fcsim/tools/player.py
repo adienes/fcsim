@@ -12,13 +12,12 @@ _TARGETS = {"type": "array", "description": "Each is {\"object\": handle}, {\"se
 _HANDLES = {"type": "array", "items": _HANDLE}
 # A payment as `table.payment` takes it. What the table charged by itself and what it left owed come back in `log` and `lints`.
 _PAYMENT = {"type": ["string", "object"],
-            "description": "\"auto\": the table chooses what to tap; pay so unless you have a reason to choose. Or an object: `tap`, the "
-            "permanents you tap, and `pool`, mana from your pool (\"RR\"), checked against the cost, colors included; `sacrifice` and "
-            "`discard`, what you give up for a cost, which the table carries out (`auto` true beside them: it chooses the mana); `note`, "
-            "whatever else pays or changes the cost: the sums are then the auditor's. The table pays what a mana ability costs beside the "
-            "tap (a Treasure sacrificed, life, a Talisman's damage): never do that by hand as well. `log` says what was charged, `lints` "
-            "what is still yours to pay.",
+            "description": "\"auto\": the table chooses what to tap. Or name permanents in `tap` and floating mana in `pool` (\"RR\"). "
+            "List cards to give up in `sacrifice`, `discard` or, for a spell with delve, `delve` (each graveyard card exiled pays {1}). "
+            "With `auto` true the table pays the remaining mana. Explain other cost changes in `note` for the auditor. "
+            "The table also charges mana abilities' costs, including Treasure sacrifices and Talisman damage. Read `log` for charges and `lints` for costs still owed.",
             "properties": {"tap": _HANDLES, "pool": {"type": "string"}, "sacrifice": _HANDLES, "discard": _HANDLES, "auto": {"type": "boolean"},
+                           "delve": _HANDLES,
                            "note": {"type": "string"}}}
 _AS_CAST = {"targets": {"type": "array", "items": {"type": "object"}, "description": "As for cast."},
             "payment": {"type": ["string", "object"], "description": "As for cast."}}

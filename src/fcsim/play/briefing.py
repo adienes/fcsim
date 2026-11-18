@@ -80,9 +80,13 @@ def _payable(table: Table, seat: int) -> list[str]:
     (`Table.payments_together`) only where the table's own choice for one of its cards, in some order of casting them,
     would take what another needs (`Table.payments_in_turn`)."""
     game, lookup = table.game, table.card_lookup
+    offers = [f"- {offer['name']}{_beside_mana(offer)}" for offer in table.affordable(seat)]
+    for obj_id, count in table.delve_options(seat).items():
+        name = game.objects[obj_id].name
+        offers.append(f"- {name} with delve. Choose at least {count} graveyard {'card' if count == 1 else 'cards'} in payment.delve and use auto for the remaining mana.")
     lines = ["", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (before cost reducers; a spell with X is counted at X = 1; a card whose "
                  "additional cost you have no way of paying is left out). Pay with \"payment\": \"auto\" and the table taps for you. One at a time:",
-             *([f"- {offer['name']}{_beside_mana(offer)}" for offer in table.affordable(seat)] or ["- nothing"])]
+             *(offers or ["- nothing"])]
     if not lookup:
         return lines
     ready, me = table.mana_ready(seat), game.seats[seat]

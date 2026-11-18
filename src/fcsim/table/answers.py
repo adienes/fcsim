@@ -10,7 +10,7 @@ to. Each is the table's own answer, the one a call would meet: `affordable` offe
 
 from __future__ import annotations
 
-from . import combat, ledger, mana, mechanics, payment, turn
+from . import combat, ledger, mana, mechanics, payment, rules, turn
 from .model import Game
 
 
@@ -37,6 +37,29 @@ class Answers:
         held = self._castable(seat)
         by_name = {self.game.objects[i].name: i for i, _ in reversed(held)}
         return [self._offer(seat, by_name[name], used) for name, used in mana.affordable(self.game, seat, self._costed(held), self.card_lookup)]
+
+    def delve_options(self, seat: int) -> dict[int, int]:
+        """For each spell brought within reach by delve, its object ID and the fewest cards needed before other cost changes."""
+        game = self.game
+        available = len(game.seats[seat].graveyard)
+        if not (rules.delve_pays(game) and self.card_lookup and available):
+            return {}
+        offers = {}
+        for obj_id, tax in self._held(seat):
+            name = game.objects[obj_id].name
+            card = self.card_lookup(name)
+            if "Delve" not in (card or {}).get("keywords", []):
+                continue
+            cost = mana.cost_of(card, tax)
+            if cost is None:
+                continue
+            sources = mana.uses(game, seat, self.card_lookup, paying=[card])
+            for count in range(min(cost[0], available) + 1):
+                if mana.plan([(cost[0] - count, cost[1])], sources) is not None:
+                    if count:
+                        offers[obj_id] = count
+                    break
+        return offers
 
     def _offer(self, seat: int, obj_id: int, used: list[mana.Use]) -> dict:
         """A card with the payment the table worked out for it, as `affordable` gives it."""
@@ -162,7 +185,7 @@ class Answers:
         {"name", "card": its handle, "can", "needs": the mana its cost takes, commander tax included and X at 1}.
         `can` is one of `PAYABILITY`, the best first:
 
-            payable      the table would take a payment for it now (`affordable` offers it)
+            payable      the table would take a payment for it now (`affordable` or `delve_options` offers it)
             mana_alone   its mana is there, and it has an additional cost the table cannot check
             extra_cost   its mana is there, and the board shows no way of paying its additional cost
             colours      there is as much mana as its cost has symbols, and not in the colours
@@ -172,16 +195,18 @@ class Answers:
         if not self.card_lookup:
             return []
         game, found, ready = self.game, [], mana.usable(self.game, seat, self.card_lookup)
+        delve = self.delve_options(seat)
         for obj_id, tax in self._held(seat):
             obj = game.objects[obj_id]
             card = self.card_lookup(obj.name)
             cost = mana.cost_of(card, tax)
-            reach = mana.reach(game, seat, cost, card, self.card_lookup, ready=ready)
+            reach = "payable" if obj_id in delve else mana.reach(game, seat, cost, card, self.card_lookup, ready=ready)
             if reach is None:
                 continue
             extra = payment.additional(game, seat, obj, card)
             can = reach if reach != "payable" or extra is None or extra[0] == payment.MET else "mana_alone" if extra[0] == payment.UNCHECKED else "extra_cost"
-            found.append({"name": obj.name, "card": self.handles[seat].of("c", obj_id), "can": can, "needs": cost[0] + len(cost[1])})
+            found.append({"name": obj.name, "card": self.handles[seat].of("c", obj_id), "can": can, "needs": cost[0] + len(cost[1]) - delve.get(obj_id, 0),
+                          **({"delve": delve[obj_id]} if obj_id in delve else {})})
         return found
 
     def attackers(self, seat: int) -> list[dict]:

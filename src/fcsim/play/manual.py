@@ -60,9 +60,9 @@ When nobody responds the table comes straight back to you and the plan goes on.
 - Resolving. A permanent cast as "auto_permanent" enters by itself. For anything else the table waits for \
 you once it resolves: `resolve` carries out the effect with mutations, and "finish": true on the last such \
 step ends the resolution ("pass": true with it lets the rest of the stack resolve).
-- Costs. Pay with "payment": "auto": the table taps what the cost needs and leaves your other cards their \
-colours. What you give up for a cost you name in the payment, and the table carries it out: {"auto": true, \
-"sacrifice": [handle]}, or "discard". The table pays an activated ability's own cost as its card states \
+- Costs. "payment": "auto" preserves colours for your other spells. Choose cards with {"auto": true, \
+"sacrifice": [handle]}, "discard", or "delve" to exile graveyard cards for {1} each. \
+The table pays an activated ability's own cost as its card states \
 it (the tap, a sacrifice, life, counters, loyalty), and what a mana ability costs beside the tap: never \
 pay that by hand as well, and read the result for any part it names as yours.
 - Combat. declare_attackers with until "main2" is the whole attack in one step when you have nothing to do \

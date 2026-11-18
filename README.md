@@ -249,7 +249,7 @@ made the pilots better. A scenario is one decision with one right answer: a posi
 table, put to the pilot by the game's own driver (the same system prompt, briefing, questions and
 tools), and scored from the actions and the resulting board. Most positions run to the end of
 one turn. Crowded Crypt starts in an opponent's end step and runs through the pilot's next attack.
-The suite has 48 scenarios in seven tiers: opening hands, sequencing, combat,
+The suite has 49 scenarios in seven tiers: opening hands, sequencing, combat,
 interaction, multiplayer, bookkeeping (an effect carried out exactly: who loses what, which trigger
 is real, the one the table does not list, the one it has already made) and turns (more than one
 decision, where the order matters); most of the last two are mistakes real games recorded. Each carries a written right

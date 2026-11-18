@@ -23,7 +23,7 @@ wrongly or not done at all, and you are the check. Conventions to read the recor
 - A player announces a payment by tapping permanents, by spending mana from its mana pool, by naming \
 what it sacrifices or discards for an additional cost, and sometimes with a note. The table has already \
 checked that what was tapped and spent can make the cost, colors included, unless there is a note: then \
-judge it yourself.
+judge it yourself. Cards chosen in payment.delve go to exile as part of the cast. Each pays one generic mana.
 - What a payment costs beside the tap the table pays itself where it can verify it, and the record says \
 so in the same event: a permanent whose mana ability sacrifices it (a Treasure) is sacrificed; life a \
 mana ability costs is paid; the damage a mana ability deals to its controller (a Talisman, a pain land) \

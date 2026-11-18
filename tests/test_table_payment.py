@@ -26,6 +26,7 @@ CARDS = {
     "Sink into Stupor": facts("Sink into Stupor", type_line="Instant", cost="{1}{U}{U}"),
     "Snap": facts("Snap", type_line="Instant", cost="{1}{U}"),
     "Opt": facts("Opt", type_line="Instant", cost="{U}"),
+    "Dig Through Time": facts("Dig Through Time", "Delve", type_line="Instant", cost="{6}{U}{U}", keywords=["Delve"]),
     "Made-up Rite": facts("Made-up Rite", "As an additional cost to cast this spell, exile a creature card from your graveyard.\nDraw a card.", type_line="Sorcery", cost="{B}"),
     "Profane Tutor": facts("Profane Tutor", "Suspend 2—{1}{B}\nSearch your library for a card, put that card into your hand, then shuffle.", type_line="Sorcery"),
     "Blue Sun's Zenith": facts("Blue Sun's Zenith", "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.", type_line="Instant", cost="{X}{U}{U}{U}"),
@@ -89,6 +90,64 @@ def in_play(table: Table) -> list[str]:
 
 def tapped(table: Table) -> list[str]:
     return sorted(c["name"] for c in table.view(0)["battlefield"] if c["tapped"])
+
+
+def delve_position(*battlefield: str, mechanics: int | None = None):
+    table, runner = position(["Dig Through Time", "Opt"], list(battlefield), mechanics=mechanics)
+    mine = [f"Filler {n}" for n in range(7)]
+    buried = [obj for obj in table.game.objects.values() if (obj.name in mine and obj.owner == 0) or (obj.name == "Filler 9" and obj.owner == 1)]
+    table.patch([{"op": "move", "obj": o.id, "to": "graveyard"} for o in buried], "graveyards before the cast")
+    return table, runner, mine
+
+
+def test_delve_exiles_the_chosen_cards_as_a_cast_cost_and_preserves_the_rest():
+    from fcsim.play.briefing import _payable
+
+    table, runner, mine = delve_position("Island", "Island", "Forest")
+    dig = next(c for c in table.payability(0) if c["name"] == "Dig Through Time")
+    assert (dig["can"], dig["delve"], dig["needs"]) == ("payable", 5, 3)
+    assert any("at least 5 graveyard cards in payment.delve" in line for line in _payable(table, 0))
+    before = table.game.to_dict()
+    note_only = {"tap": ["@Island", "@Island#2", "Forest"], "note": "Delve exiles five cards from my graveyard"}
+    result = runner.step(0, "cast", {"card": "Dig Through Time", "payment": note_only}, error="cannot_pay")
+    assert "payment.delve" in result["error"]["message"] and table.game.to_dict() == before
+    result = runner.step(0, "cast", {"card": "Dig Through Time", "payment": {"auto": True, "delve": mine[:5]}})
+    exiles = [f for f in table.events[-1]["facts"] if f.get("to") == "exile"]
+    assert [f["name"] for f in exiles] == mine[:5]
+    assert all(f["from"] == "graveyard" and f["cause"]["item"] == table.game.stack[-1].id and f["cause"]["kind"] == "cost" for f in exiles)
+    assert {table.game.objects[i].name for i in table.game.seats[0].graveyard} == set(mine[5:])
+    assert tapped(table) == ["Forest", "Island", "Island"] and not result.get("lints") and replays(table)
+
+
+def test_invalid_delve_leaves_graveyards_mana_and_the_stack_unchanged():
+    table, runner, mine = delve_position("Island", "Forest")
+    assert not table.delve_options(0)  # enough graveyard cards and enough lands, but only one blue
+    before, events = table.game.to_dict(), len(table.events)
+    for spell, chosen in [("Opt", mine[:1]), ("Dig Through Time", ["Filler 9"]), ("Dig Through Time", ["Forest"]),
+                          ("Dig Through Time", mine[:1] * 2), ("Dig Through Time", mine), ("Dig Through Time", mine[:6])]:
+        runner.step(0, "cast", {"card": spell, "payment": {"auto": True, "delve": chosen}}, error="cannot_pay")
+    runner.step(0, "cast", {"card": "Dig Through Time", "payment": {"delve": mine[:6]}}, error="cannot_pay")
+    runner.step(0, "cast", {"card": "Dig Through Time", "payment": {"tap": ["Forest"], "delve": mine[:6]}}, error="cannot_pay")
+    assert table.game.to_dict() == before and len(table.events) == events
+
+
+def test_delve_and_a_separately_declared_cost_reduction_share_one_cast():
+    table, runner, mine = delve_position("Island", "Island", "Goblin Electromancer")
+    payment = {"tap": ["@Island", "@Island#2"], "delve": mine[:5]}
+    runner.step(0, "cast", {"card": "Dig Through Time", "payment": payment}, error="cannot_pay")
+    # The cost reduction, as in game 6833, is the auditor's to verify. Exiling the five cards is the table's.
+    runner.step(0, "cast", {"card": "Dig Through Time", "payment": {**payment, "note": "Goblin Electromancer reduces the cost by one."}})
+    assert [table.game.objects[i].name for i in table.game.seats[0].exile] == mine[:5]
+    assert replays(table)
+
+
+def test_old_delve_note_replays_and_upgrade_applies_only_to_future_casts():
+    table, runner, mine = delve_position("Island", "Island", mechanics=17)
+    args = {"card": "Dig Through Time", "payment": {"tap": ["@Island", "@Island#2"], "note": "Delve six cards."}}
+    assert not table.delve_options(0)
+    runner.step(0, "cast", args)
+    table.upgrade()
+    assert len(table.game.seats[0].graveyard) == len(mine) and not table.game.seats[0].exile and replays(table)
 
 
 def test_a_payment_offered_for_one_card_leaves_the_other_its_color():

@@ -169,5 +169,23 @@
     ["cast", {"card": "@Murderous Rider // Swift End", "adventure": true, "targets": [{"object": "@Air Elemental"}], "payment": "auto"}],
     ["resolve", {"mutations": [{"op": "move", "obj": "@Air Elemental", "to": "graveyard"}, {"op": "life", "seat": 0, "delta": -2}], "finish": true, "pass": true}]]},
    "wrong": {"answers": {"act": false}, "steps": []}}
+ },
+ {
+  "id": "delve-to-survive",
+  "about": "One Swamp and four cards in the graveyard can pay for Murderous Cut before a lethal attacker deals damage.",
+  "from": "Game 6833, event 1258. The pilot named the cards it was delving and they stayed in the graveyard.",
+  "decision": "respond", "pilot": "Ann", "active": "Bob", "round": 7, "step": "declare_attackers",
+  "seats": [{"name": "Ann", "commander": "Lady Orca"}, {"name": "Bob", "commander": "Tobias Andrion"}],
+  "life": {"Ann": 4}, "battlefield": {"Ann": ["Swamp"], "Bob": ["Air Elemental"]},
+  "hand": {"Ann": ["Murderous Cut"]}, "graveyard": {"Ann": ["Mountain", "Mind Stone", "Terminate", "Hill Giant"]},
+  "script": [["Bob", "declare_attackers", {"attacks": [{"attacker": "@Air Elemental", "target": {"seat": 0}}]}]],
+  "expect": [{"cast": "Murderous Cut", "target": "Air Elemental"}, {"zone": {"card": "Air Elemental", "is": "graveyard"}},
+             {"zone": {"card": "Mountain", "is": "exile"}}, {"zone": {"card": "Mind Stone", "is": "exile"}},
+             {"zone": {"card": "Terminate", "is": "exile"}}, {"zone": {"card": "Hill Giant", "is": "exile"}}, {"survived": true}],
+  "lines": {
+   "right": {"answers": {"act": true}, "steps": [
+    ["cast", {"card": "@Murderous Cut", "targets": [{"object": "@Air Elemental"}], "payment": {"auto": true, "delve": ["@Mountain", "@Mind Stone", "@Terminate", "@Hill Giant"]}}],
+    ["resolve", {"mutations": [{"op": "move", "obj": "@Air Elemental", "to": "graveyard"}], "finish": true, "pass": true}]]},
+   "wrong": {"answers": {"act": false}, "steps": []}}
  }
 ]
