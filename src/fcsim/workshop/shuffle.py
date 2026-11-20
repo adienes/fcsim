@@ -7,11 +7,10 @@ results say how a deck's mana behaves under that policy, not how a thoughtful pi
 from __future__ import annotations
 
 import random
-import re
 from dataclasses import dataclass
 from statistics import median
 
-from ..cards.model import COLORS, Card, symbols
+from ..cards.model import COLORS, Card, always_enters_tapped, symbols
 from ..cards.validate import Deck
 from .static import is_mana_source, produced_colors, puts_land_into_play
 
@@ -30,15 +29,6 @@ POLICY = (
     "payable when total mana covers it and, for each color, enough sources make that color (either "
     "color of a hybrid symbol). Sources are not matched to costs exactly, so multicolor costs read slightly easy.",
 )
-_ENTERS_TAPPED = re.compile(r"[^.\n]*\benters (?:the battlefield )?tapped\b[^.\n]*", re.IGNORECASE)
-_CONDITION = re.compile(r"\b(?:unless|if)\b", re.IGNORECASE)
-
-
-def always_enters_tapped(text: str) -> bool:
-    """Whether some sentence says the card enters tapped with no "unless" or "if" about it. A shock land's
-    "If you don't, it enters tapped" and a check land's "unless you control" are conditions; a Thriving
-    land's "This land enters tapped. As it enters, choose a color" is none."""
-    return any(not _CONDITION.search(sentence) for sentence in _ENTERS_TAPPED.findall(text))
 
 
 @dataclass(frozen=True)
@@ -63,7 +53,7 @@ class SimCard:
             kind = "dork" if "Creature" in card.types else "rock"
         else:
             kind = "flex" if face else "other"
-        text = face.oracle_text if face and kind in ("land", "flex") else card.text
+        played = face if face and kind in ("land", "flex") else card.front
         colors = produced_colors(card, identity) if kind != "ramp_spell" else frozenset(identity or {"C"})
         if kind in ("land", "flex") and not colors:
             colors = frozenset({"C"})
@@ -74,7 +64,7 @@ class SimCard:
             # then it is no source in a shuffle that asks whether the deck's cards can be cast. A land is left at what it taps for.
             kind, amount = (kind, source["unrestricted"]) if source["unrestricted"] else ("other", 1)
         return cls(card.name, kind, int(card.mana_value), _pips(card), colors, amount=amount,
-                   tapped=always_enters_tapped(text) or kind in ("dork", "ramp_spell"))
+                   tapped=always_enters_tapped(played.oracle_text, played.name) or kind in ("dork", "ramp_spell"))
 
 
 def _pips(card: Card) -> tuple[tuple[frozenset[str], int], ...]:

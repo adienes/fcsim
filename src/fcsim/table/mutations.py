@@ -62,6 +62,15 @@ def renew(game: Game, obj: Obj) -> Obj:
     return obj
 
 
+def _enters_tapped(game: Game, obj: Obj, enters: dict) -> bool:
+    if "tapped" in enters:
+        return bool(enters["tapped"])
+    if rules.tapped_entry(game) and told.known(obj, getattr(game, "_lookup", None)).get("enters_tapped"):
+        game.announcements.append(f"{obj.name} enters tapped.")
+        return True
+    return False
+
+
 def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controller: int | None = None,
          enters: dict | None = None, face_down: bool = False, known_by: list[int] | None = None, as_land: bool = False, adventuring: bool = False) -> Obj | None:
     """Move an object to a zone. Cards go to their owner's zones, and a token that leaves the
@@ -110,7 +119,7 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         obj.public, obj.known_by = False, (set(known_by) if known_by is not None else knew) if placed else set()
     if to == "battlefield":
         enters = enters or {}
-        obj.tapped = bool(enters.get("tapped"))
+        obj.tapped = _enters_tapped(game, obj, enters)
         obj.counters = {kind: int(n) for kind, n in (enters.get("counters") or {}).items()}
         obj.attached_to = enters.get("attached_to")
         game.battlefield.append(obj.id)
@@ -227,9 +236,10 @@ def create_token(game: Game, controller: int, definition: dict, *, enters: dict 
     obj = Obj(id=game.new_id(), uid=game.new_id(), owner=controller, controller=controller, zone="battlefield",
               name=definition.get("name", "Token"), token=dict(definition), public=True,
               type_line=" ".join(str(definition.get(k, "")) for k in ("types", "type_line", "subtypes")).strip(),
-              entered_turn=game.turn.number, tapped=bool((enters or {}).get("tapped")),
+              entered_turn=game.turn.number,
               counters={k: int(n) for k, n in ((enters or {}).get("counters") or {}).items()},
               attached_to=(enters or {}).get("attached_to"))
+    obj.tapped = _enters_tapped(game, obj, enters or {})
     game.objects[obj.id] = obj
     game.battlefield.append(obj.id)
     triggers.saw(game, "moved", name=obj.name, controller=controller, obj=obj, to="battlefield", **{"from": None})

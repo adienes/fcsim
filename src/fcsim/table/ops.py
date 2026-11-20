@@ -15,6 +15,7 @@ from dataclasses import dataclass, field, replace
 
 from . import ledger, mana, mutations, rules, triggers, turn
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
+from .told import known
 
 
 @dataclass
@@ -444,7 +445,14 @@ def _create_token(s: Step) -> None:
     controller = s.seat("controller", mine=True)
     definition = dict(op.get("token") or {})
     if "copy_of" in op:
-        definition = {"name": mutations.get(game, op["copy_of"]).name, "copy": True, **definition}
+        source = mutations.get(game, op["copy_of"])
+        definition = {"name": source.name, "copy": True, **definition}
+        if rules.tapped_entry(game):
+            lookup = getattr(game, "_lookup", None)
+            source_tapped = bool(known(source, lookup).get("enters_tapped"))
+            printed = (lookup(definition["name"]) if lookup else None) or {}
+            if source_tapped != bool(printed.get("enters_tapped")):
+                definition["enters_tapped"] = source_tapped
     if not definition.get("name"):
         raise TableError("bad_token", "Give the token a definition: {name, types, power, toughness, text}.")
     made = [mutations.create_token(game, controller, definition, enters=op.get("enters")) for _ in range(amount_of(op))]

@@ -12,6 +12,62 @@ from test_table import hand, pass_until, seats, spell_in_hand, started
 COSTS = ["{U}", "{1}{U}", "{2}", "{U}{U}", "{3}{U}", "{R}", "{1}", "{2}{U}"]
 
 
+def test_printed_tapped_entry_spans_land_plays_moves_and_token_copies():
+    from test_table_fixes import replays
+    from test_table_payment import facts, position
+
+    bog = "Bojuka Bog"
+    cards = {bog: facts(bog, "This land enters tapped.\nWhen this land enters, exile target player's graveyard.\n{T}: Add {B}.", type_line="Land", produced="B")}
+    table, runner = position([bog, "Opt"], [], cards=cards)
+    played = runner.step(0, "play_land", {"card": bog})
+    assert f"{bog} enters tapped." in played["log"] and not table.mana_ready(0)
+    runner.step(0, "act", {"because": "copy the land", "mutations": [{"op": "create_token", "copy_of": f"@{bog}"}]})
+    assert all(c["tapped"] for c in table.view(0)["battlefield"])
+    land = next(o for o in table.game.objects.values() if o.name == bog and not o.token)
+    for enters, face_down, tapped in [({}, True, False), ({"counters": {"charge": 1}}, False, True), ({"tapped": False}, False, False)]:
+        # Return it face down, then face up with counters, then with a replacement that lets it enter untapped.
+        table.patch([{"op": "move", "obj": land.id, "to": "graveyard"}], "remove the land")
+        land = next(o for o in table.game.objects.values() if o.name == bog and not o.token)
+        result = table.patch([{"op": "move", "obj": land.id, "to": "battlefield", "face_down": face_down, "enters": enters}], "return the land")
+        land = next(o for o in table.game.objects.values() if o.name == bog and not o.token)
+        assert land.tapped == tapped and land.counters == enters.get("counters", {})
+        assert (f"{bog} enters tapped." in result["log"]) == tapped
+        if face_down:
+            table.patch([{"op": "create_token", "copy_of": land.id}], "copy the face-down permanent")
+            assert not table.view(0)["battlefield"][-1]["tapped"]
+    assert replays(table)
+
+
+def test_entry_with_counters_also_taps_the_permanent():
+    from test_table_payment import facts, position
+
+    land = "Peat Bog"
+    cards = {land: facts(land, "This land enters tapped with two depletion counters on it.", type_line="Land")}
+    table, runner = position([land], [], cards=cards)
+    runner.step(0, "play_land", {"card": land, "enters": {"counters": {"depletion": 2}}})
+    permanent, = table.view(0)["battlefield"]
+    assert permanent["tapped"] and permanent["counters"] == {"depletion": 2}
+
+
+def test_modal_tapped_entry_applies_to_the_chosen_face_and_only_to_new_entries_after_upgrade():
+    from test_table_fixes import replays
+    from test_table_payment import position
+
+    witch = Card.from_scryfall({"oracle_id": "witch", "name": "Witch Enchanter // Witch-Blessed Meadow", "layout": "modal_dfc",
+                                "card_faces": [{"name": "Witch Enchanter", "type_line": "Creature — Human Warlock", "mana_cost": "{3}{W}"},
+                                               {"name": "Witch-Blessed Meadow", "type_line": "Land", "oracle_text": "This land enters tapped.\n{T}: Add {W}."}]})
+    for version in (19, None):
+        table, runner = position([witch.name, witch.name], [], cards={witch.name: witch.table_facts()}, mechanics=version)
+        first, second = table.view(0)["seats"][0]["hand"]["cards"]
+        runner.step(0, "play_land", {"card": first["handle"]})
+        runner.step(0, "act", {"because": "put the front face into play", "mutations": [{"op": "move", "obj": second["handle"], "to": "battlefield"}]})
+        table.upgrade()
+        land, creature = table.view(0)["battlefield"]
+        assert land["tapped"] == (version is None) and not creature["tapped"]
+        runner.step(0, "act", {"because": "copy the land face", "mutations": [{"op": "create_token", "copy_of": land["handle"]}]})
+        assert table.view(0)["battlefield"][-1]["tapped"] and replays(table)
+
+
 def test_modal_land_mana_depends_on_the_face_played_and_survives_upgrade(database):
     witch = Card.from_scryfall({"oracle_id": "witch", "name": "Witch Enchanter // Witch-Blessed Meadow", "layout": "modal_dfc",
                                 "card_faces": [{"name": "Witch Enchanter", "type_line": "Creature — Human Warlock", "power": "2", "toughness": "2", "mana_cost": "{3}{W}"},

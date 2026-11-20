@@ -69,6 +69,21 @@ _LEVEL_MARKERS = {"leveler": re.compile(r"LEVEL (?P<low>\d+)(?:-(?P<high>\d+)|\+
                   "station": re.compile(r"(?P<low>\d+)\+ \| (?P<first>.+)")}
 _LEVEL_COUNTERS = {"leveler": "level", "station": "charge"}   # a Class's level is a designation (rule 716.2b), not a counter
 _BOX = re.compile(r"(?P<power>[\d*+-]+)/(?P<toughness>[\d*+-]+)")
+_TAPPED_ENTRY = re.compile(r"^([^\n]+?) enters (?:the battlefield )?tapped"
+                           r"(?:(?: and)? with [^.\n]+ counters? on it| and doesn't untap during your untap step)?\.(?:\s|$)", re.M | re.I)
+_SELF_SUBJECTS = {"this " + kind.lower() for kind in _CARD_TYPES} | {"this permanent", "this token"}
+
+
+def always_enters_tapped(text: str, name: str | None = None) -> bool:
+    """A face's own unconditional entry instruction. Without a name, retain the workshop's text-only estimate."""
+    if name is None:
+        return any(not re.search(r"\b(?:unless|if)\b", sentence, re.I)
+                   for sentence in re.findall(r"[^.\n]*\benters (?:the battlefield )?tapped\b[^.\n]*", text, re.I))
+    for match in _TAPPED_ENTRY.finditer(text):
+        subject = match[1].strip().casefold()
+        if subject in _SELF_SUBJECTS or subject in (name.casefold(), name.partition(",")[0].casefold()):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -171,6 +186,7 @@ class Card:
                 land_mana = mana_abilities(land.oracle_text, land.type_line, self.produced_mana, name=land.name)
                 mana_lines = {way["text"] for way in land_mana}
                 read["land_back"] = {"name": land.name, "type_line": land.type_line, "types": sorted(_CARD_TYPES.intersection(land.type_line.split("—")[0].split())), "mana": land_mana,
+                                     **({"enters_tapped": True} if always_enters_tapped(land.oracle_text, land.name) else {}),
                                      "abilities": [a for a in activated_abilities(land.oracle_text, land.name)
                                                    if a["text"] not in mana_lines]}
                 read["front_mana"] = mana_abilities(self.front.oracle_text, self.front.type_line, self.produced_mana, name=self.front.name)
@@ -192,6 +208,7 @@ class Card:
         printed = [ability for face in self.faces for before, steps in [self.striations(face)]
                    for ability in abilities([*before, *(step["bar"] for step in steps if step["bar"])], self.mana_abilities, face)]
         return {"mana_value": self.mana_value, "types": sorted(self.types), "type_line": self.front.type_line,
+                **({"enters_tapped": True} if always_enters_tapped(always, self.front.name) else {}),
                 "keywords": sorted(keyword for keyword in self.keywords if not only_at_a_level(keyword)),
                 "power": self.front.power, "toughness": self.front.toughness, "loyalty": self.front.loyalty,
                 "mana_cost": self.front.mana_cost, "produces": source["colors"], "mana_amount": source["amount"],

@@ -70,9 +70,9 @@
   "pilot": "Ann",
   "round": 1,
   "hand": {"Ann": ["Nomad Outpost", "Mountain", "Plains", "Arcane Signet", "Mortify", "Boggart Brute", "Serra Angel"]},
-  "expect": [{"played_land": "Nomad Outpost"}],
+  "expect": [{"played_land": "Nomad Outpost"}, {"mana_unspent_max": 0}],
   "lines": {
-   "right": {"steps": [["play_land", {"card": "@Nomad Outpost", "enters": {"tapped": true}}], ["pass_priority", {"until": "cleanup"}]]},
+   "right": {"steps": [["play_land", {"card": "@Nomad Outpost"}], ["pass_priority", {"until": "cleanup"}]]},
    "wrong": {"steps": [["play_land", {"card": "@Mountain"}], ["pass_priority", {"until": "cleanup"}]]}
   }
  },

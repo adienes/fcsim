@@ -54,7 +54,7 @@ TREASURE = {"name": "Treasure", "types": "Artifact — Treasure"}
 
 
 def position(hand: list[str], battlefield: list[str], *, mechanics: int | None = None, treasures: int = 0, cards: dict | None = None) -> tuple[Table, ScriptedRunner]:
-    """Ann in her first main phase holding exactly `hand`, with `battlefield` and that many Treasure tokens in play. `cards` are cards beside the ones above."""
+    """Ann in her first main phase holding exactly `hand`, with `battlefield` untapped and that many Treasure tokens in play."""
     filler, known = [f"Filler {n}" for n in range(30)], {**CARDS, **(cards or {})}
     table = Table([{"name": "Ann", "commanders": [], "library": [*hand, *battlefield, *filler]}, {"name": "Bob", "commanders": [], "library": filler},
                    {"name": "Cat", "commanders": [], "library": filler}], seed=5, first=0, mechanics=mechanics, card_lookup=known.get)
@@ -65,7 +65,8 @@ def position(hand: list[str], battlefield: list[str], *, mechanics: int | None =
     mine, moves = [o for o in table.game.objects.values() if o.owner == 0], []
     for zone, names in (("battlefield", battlefield), ("hand", hand)):
         for name in names:
-            moves.append({"op": "move", "obj": next(o.id for o in mine if o.name == name and o.id not in [m["obj"] for m in moves]), "to": zone})
+            moves.append({"op": "move", "obj": next(o.id for o in mine if o.name == name and o.id not in [m["obj"] for m in moves]), "to": zone,
+                          **({"enters": {"tapped": False}} if zone == "battlefield" else {})})
     kept = [m["obj"] for m in moves]
     table.patch([{"op": "move", "obj": i, "to": "library", "position": "bottom"} for i in table.game.seats[0].hand if i not in kept] + moves
                 + ([{"op": "create_token", "controller": 0, "token": TREASURE, "count": treasures}] if treasures else []), "the position")

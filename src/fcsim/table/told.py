@@ -12,7 +12,7 @@ import functools
 import re
 from collections.abc import Callable
 
-from ..cards.model import activated_abilities, combat_facts, mana_abilities
+from ..cards.model import activated_abilities, always_enters_tapped, combat_facts, mana_abilities
 from .model import Obj
 
 Lookup = Callable[[str], dict | None]
@@ -70,12 +70,15 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
         return card
     token, text = obj.token, text_of(obj)
     mine = {"type_line": obj.type_line, "types": [word for word in obj.type_line.split("—")[0].split() if word in _CARD_TYPES],
+            **({"enters_tapped": True} if always_enters_tapped(text, obj.name) else {}),
             "keywords": [str(k) for k in token.get("keywords", [])], "text": text, "mana": list(_mana(text, obj.type_line, obj.name)),
             "abilities": list(_abilities(text, obj.type_line, obj.name)), "combat": _combat(text, obj.name),
             **{key: token[key] for key in ("power", "toughness") if token.get(key) is not None}}
     if not token.get("copy"):
         return {"power": None, "toughness": None, **mine}
     # A copy is the card it copies, and whatever its definition adds or changes.
+    if "enters_tapped" in token:
+        card = {**card, "enters_tapped": token["enters_tapped"]}
     return {**card, **{key: value for key, value in mine.items() if value and key not in ("mana", "abilities", "combat")}, "keywords": [*card.get("keywords", []), *mine["keywords"]],
             **({"mana": [*card.get("mana", []), *mine["mana"]]} if "mana" in card or mine["mana"] else {}), "abilities": [*card.get("abilities", []), *mine["abilities"]]}
 

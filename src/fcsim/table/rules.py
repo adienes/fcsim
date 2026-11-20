@@ -99,3 +99,4 @@ modal_lands = _since(17, "modal_lands", "A spell with a land on its back produce
 adventures = _since(17, "adventures", "An Adventure can be cast for its own cost and goes to exile on resolution")
 delve_pays = _since(18, "delve_pays", "Each card chosen for delve is exiled from the caster's graveyard to pay one generic mana")
 payment_choices = _since(19, "payment_choices", "A pay-or-decline answer spends the mana as it is given. A draw unless a spell's caster pays waits for that decision on resolution")
+tapped_entry = _since(20, "tapped_entry", "A permanent whose own face says it enters tapped does so as it arrives, unless its entry state is specified")
