@@ -101,3 +101,4 @@ delve_pays = _since(18, "delve_pays", "Each card chosen for delve is exiled from
 payment_choices = _since(19, "payment_choices", "A pay-or-decline answer spends the mana as it is given. A draw unless a spell's caster pays waits for that decision on resolution")
 tapped_entry = _since(20, "tapped_entry", "A permanent whose own face says it enters tapped does so as it arrives, unless its entry state is specified")
 recognize_stacked_triggers = _since(21, "recognize_stacked_triggers", "A player reporting an ability the table already triggered acknowledges its stack item")
+answer_mutations = _since(22, "answer_mutations", "An ordinary answer and the respondent's own mutations commit together")

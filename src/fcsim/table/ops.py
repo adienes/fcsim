@@ -797,7 +797,7 @@ def _copy(s: Step) -> None:
 
 
 @mutation("request_choice", "seats!", "prompt!", "options=list", "mana_cost",
-          doc="ask for an effect's choice. With mana_cost (e.g. {2}{U}), pay spends that mana and decline spends nothing. Must be last. Answers return to you.")
+          doc="pause for each seat to act, e.g. search its library and shuffle with its answer. With mana_cost (e.g. {2}{U}), pay spends that mana. Must be last.")
 def _request_choice(s: Step) -> None:
     request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")

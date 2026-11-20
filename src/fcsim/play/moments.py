@@ -84,7 +84,7 @@ def answered(table: Table, names: list[str], requests: set[int]) -> str:
         if "payment" in event["args"]:
             lines.append(f"- {names[event['seat']]} paid. " + " ".join(event["public"][1:]))
             continue
-        own, before = [], index - 1
+        own, before = list(event["public"][1:]) if event["args"].get("mutations") else [], index - 1
         while before >= 0 and table.events[before]["seat"] == event["seat"] and table.events[before]["tool"] != "answer":
             own = (table.events[before]["public"][1:] if table.events[before]["tool"] == "act" else []) + own
             before -= 1

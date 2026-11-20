@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..cards import CardDatabase
 from ..rules import RulesError, RulesReference
-from ..table import Table, ops
+from ..table import Table, ops, rules
 from . import scripting
 
 _HANDLE = {"type": "string"}  # a handle, such as "c12": the system prompt says what handles are
@@ -305,12 +305,9 @@ class SeatTools:
 
 
 def own_part_and_answer(call, table: Table, seat: int, arguments: dict) -> dict:
-    """An answer to another player's question, and with it what the answer has this seat do with what is its own (a
-    permanent sacrificed, a card discarded, life paid): `call(suffix, tool, args)` makes each as that seat's own explicit
-    call, the changes first as an `act`, which the table takes from a seat it is asking for what is that seat's own, then
-    the answer. In one game nine choices were answered in words; the player who had asked was left to carry them out and
-    could not name a card in another player's hand, so a discard was never made. Changes the table refuses are told as
-    they are, and nothing is answered."""
+    """An answer includes the respondent's mutations. Older tables took them in a separate act before the answer."""
+    if rules.answer_mutations(table.game):
+        return call("", "answer", arguments)
     mine = arguments.get("mutations")
     made: dict = {}
     if mine:

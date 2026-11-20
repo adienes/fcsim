@@ -5,7 +5,7 @@ answered in words, in a session of its own; the caster was woken to carry their 
 card one of them had chosen to discard, so the discard was never made, and the auditor found it a turn later.
 
 The table takes an `act` from a seat it is asking, for what is that seat's own; the seat gives those changes with its
-answer, and the driver makes them as the seat's own call before the answer.
+answer, and the table commits both together.
 """
 
 from __future__ import annotations
@@ -20,6 +20,38 @@ from fcsim.table import Table, ops
 
 TORMENT = "Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card."
 QUESTION = "A made-up Torment: sacrifice a nonland permanent, discard a card, or lose 3 life?"
+
+
+def test_a_library_search_and_shuffle_commit_only_with_the_owners_accepted_answer(database, tmp_path):
+    table = pod_by_hand(database, tmp_path).sitting.table
+    caster = table.game.turn.active
+    owner = (caster + 1) % 3
+    assert table.act(caster, "add_trigger", {"text": "Another player searches their library for a basic land."})["ok"]
+    while table.game.stack:
+        assert table.act(table.expected()[0][0], "pass_priority")["ok"]
+    chat = table.act(caster, "say", {"to": [owner], "text": "Please search your library for a basic land."})
+    assert "request_choice" in chat["private"][0] and table.expected() == [(caster, "resolution")]
+    ask = {"op": "request_choice", "seats": [owner], "prompt": "Find a basic land, put it onto the battlefield tapped, then shuffle.",
+           "options": ["found", "failed to find"]}
+    assert table.act(caster, "resolve", {"mutations": [ask]})["ok"]
+    assert table.act(caster, "finish_resolution")["error"]["code"] == "not_your_pen"
+    land = table.game.objects[table.game.seats[owner].library[0]].name
+    q = table.view(owner)["questions"][0]["handle"]
+    args = {"request": q, "answer": "found", "mutations": [{"op": "move", "from": {"zone": "library", "name": land},
+                                                           "to": "battlefield", "enters": {"tapped": True}}, {"op": "shuffle"}]}
+    before, count = table.game.to_dict(), len(table.events)
+    assert table.act(owner, "answer", {**args, "answer": "invalid"})["error"]["code"] == "bad_answer"
+    assert table.game.to_dict() == before and len(table.events) == count
+    clean = Table.replay(table.config, table.events, card_lookup=table.card_lookup)
+    assert clean.act(owner, "answer", {**args, "request": clean.view(owner)["questions"][0]["handle"]})["ok"]
+    wake = table.open_wake(owner)
+    accepted = table.call(wake, "search", "answer", args)
+    assert accepted["ok"] and table.call(wake, "search", "answer", args) == accepted
+    assert len(table.events) == count + 1 and table.events[-1]["random"] == clean.events[-1]["random"]
+    assert table.game.to_dict() == clean.game.to_dict() and table.expected() == [(caster, "resolution")]
+    permanent, = table.view(owner)["battlefield"]
+    assert permanent["name"] == land and permanent["controller"] == owner and permanent["tapped"]
+    assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
 
 
 def asks(others: list[int]):
@@ -84,7 +116,7 @@ def test_each_seat_asked_answers_with_one_question_and_makes_its_own_change_and_
     assert re.search(r"answered \"I discard c\d+\.\", and made its own changes: \w+ moves (Forest|Island) from \w+'s hand to \w+'s graveyard", told["carry_on"])
     assert "answered \"I lose 3 life.\", and made its own changes:" in told["carry_on"] and "is at 37 life" in told["carry_on"]
     made = [(e["seat"], e["tool"]) for e in table.events if e["tool"] in ("act", "answer")]
-    assert made == [(first, "act"), (first, "answer"), (second, "act"), (second, "answer")]      # each its own explicit calls, the change before the answer
+    assert made == [(first, "answer"), (second, "answer")]
     assert asker.results[2]["ok"] and game.resolution is None and not pod.sitting.report["wakes"][0]["tool_errors"]
     assert pod.sitting.report["wakes"][0]["tool_calls"] == 3
     # The journal replays: the seats' own changes are calls the table accepted.

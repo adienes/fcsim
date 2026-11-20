@@ -740,18 +740,24 @@ class Table(Answers, Host, Journal):
 
     def _do_answer(self, game: Game, seat: int, args: dict):
         request = next((r for r in game.requests if r["id"] == args.get("request") and r["waiting"][:1] == [seat]), None)
-        if request is None:
+        if request is None or (rules.answer_mutations(game) and game.control.detail.get("request") != request["id"]):
             raise TableError("no_such_request", "No question is waiting for your answer with that id.")
         value = args.get("answer")
-        lines = [f"{self._name(seat)} answers {request['prompt']!r}: {value!r}"]
+        own = args.get("mutations") if rules.answer_mutations(game) else None
+        if own and (request.get("mana_cost") or request.get("then") == "optional_draw" or "commander" in request):
+            raise TableError("bad_answer", "Answer this choice directly. The table carries it out with your answer.")
+        result = ops.apply_batch(game, self.dice, seat, own, replaying=self._replaying, own_only=True) if own else ops.Told()
+        if own and game.control.detail.get("request") != request["id"]:
+            raise TableError("bad_answer", "These changes ask another player to choose. Make them with act, then answer after that choice.")
+        result.public.insert(0, f"{self._name(seat)} answers {request['prompt']!r}: {value!r}")
         if request.get("mana_cost") and value == "pay":
-            lines.extend(payment.pay_choice(game, seat, args, request["mana_cost"], self.card_lookup, replaying=self._replaying))
+            result.public.extend(payment.pay_choice(game, seat, args, request["mana_cost"], self.card_lookup, replaying=self._replaying))
         elif "mana_sources" in args or ("payment" in args and rules.payment_choices(game)):
             raise TableError("bad_answer", "Only a pay answer to a mana payment question takes mana sources.")
-        if self.gated and (request.get("mana_cost") or request.get("then") == "optional_draw"):
+        if self.gated and (own or request.get("mana_cost") or request.get("then") == "optional_draw"):
             game.audit_pending = True
         turn.answer(game, seat, request, value)
-        return ops.Told(public=lines)
+        return result
 
     def _do_finish_step(self, game: Game, seat: int, args: dict):
         what = game.control.detail.get("step") or game.control.action
@@ -787,7 +793,12 @@ class Table(Answers, Host, Journal):
             raise TableError("empty", "Say something.")
         to = [ops.seat_number(game, s) for s in args.get("to", [])]
         address = f" (to {', '.join(game.seats[s].name for s in to)})" if to else ""
-        return ops.Told(public=[f"{self._name(seat)}{address}: {text}"])
+        result = ops.Told(public=[f"{self._name(seat)}{address}: {text}"])
+        if (rules.answer_mutations(game) and game.control.kind == "resolution" and seat in game.control.seats
+                and any(other != seat for other in to)):
+            result.secretly([seat], "You still control this resolution. If a recipient needs to choose or act, use request_choice "
+                            "as the last mutation in resolve. They can search their library, move cards, or shuffle with their answer.")
+        return result
 
     def _may_dispute(self, game: Game, seat: int) -> None:
         if game.seats[seat].failed_disputes >= _DISPUTES:

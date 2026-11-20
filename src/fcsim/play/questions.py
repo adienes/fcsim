@@ -324,7 +324,7 @@ class Questions:
     def request(self, seat: int) -> bool:
         """The table is waiting for this seat's answer to a question another player's effect asks it, and the seat has no
         session open. One question, no tools: what it chooses, and with it what the choice has it do with what is its own,
-        which the table makes as that seat's own calls before the answer (`own_part_and_answer`). Two such answers were
+        which the table commits with its answer (`own_part_and_answer`). Two such answers were
         two sessions of half a minute, each a single `answer` call. Returns False when a wake is needed after all: the
         seat asks for its tools, or the table refuses what it said."""
         table = self.sitting.table

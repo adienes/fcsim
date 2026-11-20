@@ -584,7 +584,7 @@ With game 0317 of 2026-11-13, three games at high effort now cost $24.02, $20.37
 | --- | --- | --- | --- |
 | F52 | A pod's limit on model calls did not grow with the rounds it was asked to play. | Game 6517 stopped at 120 calls in round 7 of the 10 asked for, and was taken up again | **Fixed**: 40 calls for each round asked for where `--max-calls` is not given, so 120 for the default three; the cost limit bounds the spending |
 | F53 | A trigger the table puts on the stack itself resolves twice when the pilot adds it by hand as well. | Game 8117, turns 19, 23, 27, 31 and 35. Zuko's pilot reported its ability after three casts and two land plays from exile. | Mechanics 21 recognizes a report of an ability already on the stack. Replaying each play gave Zuko one counter, down from two. |
-| F54 | The table does not let one player search another's library, and nobody then does it. | 8117, turn 31: Winds of Abandon exiled Sinister Concierge and its controller never fetched the basic land, though both seats said it would | **Open** |
+| F54 | A search promised in chat happened a turn late. | In 8117, Winds of Abandon exiled Sinister Concierge on turn 31. Anhelo fetched a tapped Island and shuffled during the turn 32 audit correction (event 2232). | Mechanics 22 points the caster to `request_choice` during directed table talk and commits the respondent's actions with their answer. In a replay using that handoff, Anhelo fetched and shuffled during resolution on turn 31. A live pilot still has to initiate the request. |
 
 ## 2026-11-14, afternoon: two games on the revised lists
 
