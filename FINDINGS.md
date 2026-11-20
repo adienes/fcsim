@@ -622,3 +622,50 @@ the morning.
 | F56 | A cost one player may pay to stop another's trigger is settled by talk, and then not paid. | 6833: four findings on Rhystic Study, each "said he would pay {1}" with nothing tapped; the question was a `say` and the answer a reply without tools | Mechanics 19 asks the caster at resolution and charges the payment with the answer. Other effects can use `request_choice.mana_cost` for the same transaction. |
 | F57 | A land that enters tapped entered untapped where its hook was missing. | 0556: Bojuka Bog (turn 21) and Nomad Outpost (turn 25), both noticed by their own pilot | Mechanics 20 applies a face's unconditional tapped entry as it arrives. Replaying both land plays removed them from the mana available that turn. |
 | F58 | A cost paid by delve named its cards and did not exile them. | 6833, turn 22: Dig Through Time, five cards still in the graveyard until the pilot moved them a turn later | Mechanics 18 exiles the cards chosen in `payment.delve` during the cast. The briefing shows how many cards would bring a spell within reach. |
+
+## 2026-11-19: one game on mechanics 22, Anhelo and three opponents drawn at random
+
+Asked for: another playtest after the fixes for F53 to F58, with Anhelo kept and another deck in
+Zuko's place. Anhelo's list as on 2026-11-14 afternoon; settings as then (high effort, no guide,
+no primers, respond-or-pass questions at high effort, ten rounds asked for).
+
+| Game | Seats, in turn order | Rounds | Ending | Table turns | Findings | Minutes | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1006 | Y'shtola, Esika, Go-Shintai of Life's Origin, Anhelo | 9 | Go-Shintai won | 34 | 2 in 31 audits (1 ruled on twice, upheld) | 53 | $35.55 |
+
+The minutes are the game's own clock. On the wall it ran from 21:07 to 06:13: the lid was closed
+at 21:45 and the game moved only while the machine was briefly awake.
+
+- **Anhelo** kept seven (three lands, Talisman of Dominance), made its land drop in every round
+  to the eighth, cast its commander in rounds 3 and 7 (Honden of Infinite Rage killed it on turn
+  20) and cast 24 spells. In round 9 it cast Ribbons from the graveyard at X=17 with a casualty
+  copy, 34 to each opponent: Y'shtola (23) and Esika (1) were out, Go-Shintai went from 50 to 16.
+  Anhelo was at 17 with no hand and nothing untapped; Go-Shintai's attack on turn 34 (16 in
+  combat after 2 from Northern Air Temple) ended the game. Its cards took 85 life off the others
+  outside combat and 7 in it.
+- **The four cards of 2026-11-14.** Rapturous Moment was cast in round 5 with a casualty copy,
+  the turn Anhelo took nine cards into hand and cast Hullbreaker Horror. Resonating Lute, Goblin
+  Electromancer and Abstract Paintmage were not drawn.
+- **The two findings held against play.** Faeburrow Elder's death on arrival (F61, the table's
+  doing) and Y'shtola's end-step trigger, skipped on turn 32 because its pilot counted 1 life
+  lost by Esika where the journal has 12. The games of 2026-11-14 afternoon had 9 findings in 38
+  audits and 8 in 30; this is one game with other decks.
+
+**What the fixes for F53 to F58 did in play.**
+
+| Fix | In this game |
+| --- | --- |
+| Mechanics 18, delve | No spell with delve was cast. |
+| Mechanics 19, a payment asked at resolution | No trigger of the shape it reads by itself was in play. The payment question was asked once by hand (Smothering Tithe, turn 28): Go-Shintai answered `pay` and two lands were tapped with the answer. See F60 for the other eight Tithe triggers. |
+| Mechanics 20, printed tapped entry | Spara's Headquarters (turn 11) was played with no `enters` and the table tapped it. The other eight lands with a choice or a tapped entry were declared by their pilots. |
+| Mechanics 21, a trigger already stacked | Not met: the table stacked two triggers itself and neither was reported again. |
+| Mechanics 22, a respondent's changes with the answer | Twice: Tataru Taru's draw (turn 6, the answer `draw` and the card drawn in one call) and the Tithe payment. |
+
+| # | Finding | Evidence | State |
+| --- | --- | --- | --- |
+| F59 | Combat damage that left a planeswalker without loyalty removed it before the rest of the step's damage was dealt. | 1006, turn 28: five 1/1s attacked Ugin at 4 loyalty. `combat_damage` was refused three times with `gone` (as proposed twice, with assignments once), and Go-Shintai's pilot took the loyalty off and moved Ugin with `act` | **Fixed**: mechanics 23 puts the planeswalker in its graveyard once all of the step's damage is dealt (rule 510.2). The turn replayed under 23 deals all six attackers' damage as proposed |
+| F60 | A cost another player may pay is asked only where the trigger's controller chooses to ask. | 1006: nine Smothering Tithe triggers went on the stack. One used the payment question, after two refusals (`seat` for `seats`; `options` beside `mana_cost`). Two were asked by `say`. Five resolved by a script their controller gave with `add_trigger`, nobody asked (the auditor noted two), and one on the controller's word that the drawer had no mana | Open. Mechanics 19 reads one sentence ("draw ... unless that player pays" on a cast). Proposed: read the payer's option from the trigger's text as a pattern, whatever the effect ("that player may pay {N}. If the player doesn't, ...", "... unless that player pays {N}"), and ask at resolution; refuse a script given for a trigger whose text gives another player a choice; read `seat` as `seats` |
+| F61 | A creature printed 0/0 whose own text raises its toughness died as it arrived. | 1006, turn 27: Faeburrow Elder ("gets +1/+1 for each color among permanents you control"), put onto the battlefield by Ugin's −10, went to the graveyard under rule 704.5f at event 1482. The auditor had it returned as a 5/5 | Open. The table is sure of printed numbers and counters where there is no stamp. Proposed: it is not sure of a toughness of 0 or less where the creature's own text changes its power and toughness and no auditor has stamped it |
+| F62 | The hook library keeps, under a card's name, an ability that another card gave one copy of it. | `data/hooks.json` has "Earthbend: When it dies or is exiled, return it to the battlefield tapped" under Plains and under Forest, from an earlier game. Three Plains took it in 1006 (events 203, 556, 1489), with an auditor's note each time. None died or was exiled | Open. Proposed: a card whose own text has nothing a hook could say neither gives the library hooks nor takes them from it; what an audit writes for one copy stays in that game's ledger |
+| F63 | The table does not know which half of a split card is cast. | 1006, Cut // Ribbons. Cut from hand (turn 29) drew the lint "mana value 4 and 2 permanent(s) were tapped". Ribbons from the graveyard at X=17 (turn 33) was paid automatically with two mana, Cut's {1}{R}; its pilot tapped the other 17 by hand in the next call | Open. Proposed: as for Adventures under mechanics 17, the cast names the half, and its cost, X and types come from that half |
+| F64 | A random opponent's list was refused as illegal by card data older than the list. | The first start of this game stopped before play: EDHREC's average list for Betor, Ancestor's Voice had two cards the Scryfall copy of 2026-09-20 called not legal | `fcsim cards update` was run and the list is legal. Open: whether a drawn list that fails only on cards not yet legal in old card data should say how old the data is |
