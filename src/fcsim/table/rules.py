@@ -102,3 +102,4 @@ payment_choices = _since(19, "payment_choices", "A pay-or-decline answer spends 
 tapped_entry = _since(20, "tapped_entry", "A permanent whose own face says it enters tapped does so as it arrives, unless its entry state is specified")
 recognize_stacked_triggers = _since(21, "recognize_stacked_triggers", "A player reporting an ability the table already triggered acknowledges its stack item")
 answer_mutations = _since(22, "answer_mutations", "An ordinary answer and the respondent's own mutations commit together")
+damage_dealt_together = _since(23, "damage_dealt_together", "A planeswalker left without loyalty by combat damage leaves once all of that step's damage is dealt (rule 510.2)")

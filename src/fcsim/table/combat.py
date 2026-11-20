@@ -95,10 +95,13 @@ def damage(game: Game, dice: Dice, seat: int, args: dict, *, lookup: Lookup | No
             sorted({hit["source"] for hit in args.get("assignments", [])}) if args.get("another_step") else []
     fought = {"kind": "combat", "attackers": [game.objects[entry["attacker"]].name for entry in game.turn.attackers if entry["attacker"] in game.objects]}
     with triggers.doing(game, fought):
+        spent: dict[int, Obj] = {}  # planeswalkers this step's damage leaves without loyalty: they go once all of it is dealt
         for hit in args.get("assignments", []):
             source = mutations.get(game, hit["source"])
             with triggers.doing(game, {**fought, "source": source.name, "controller": source.controller, "commander": source.is_commander}):
-                _deal(game, dice, seat, source, hit["target"], ops.amount_of(hit, "amount"), told, lookup)
+                _deal(game, dice, seat, source, hit["target"], ops.amount_of(hit, "amount"), told, lookup, spent)
+        for walker in spent.values():
+            _bury_walker(game, walker, told)
         if proposal:
             _after_proposed(game, proposal, told, lookup)
         if args.get("then"):
@@ -132,10 +135,18 @@ def _take_proposal(game: Game, args: dict, told: ops.Told, lookup: Lookup | None
     return proposal
 
 
-def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: int, told: ops.Told, lookup: Lookup | None) -> None:
+def _bury_walker(game: Game, walker: Obj, told: ops.Told) -> None:
+    with triggers.doing(game, {"kind": "state_based", "rule": "704.5i"}):
+        mutations.move(game, walker, "graveyard")
+    told.public.append(f"{ops.public_name(walker)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
+
+
+def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: int, told: ops.Told, lookup: Lookup | None, spent: dict[int, Obj]) -> None:
     """Combat damage from one source to one player or permanent, and what the table does about it at once. Damage from
     a source with infect is poison counters on a player and -1/-1 counters on a creature (rule 702.90), and toxic gives a
-    player its poison counters besides (702.164c): the card data says which creatures have them (`mechanics.facts`)."""
+    player its poison counters besides (702.164c): the card data says which creatures have them (`mechanics.facts`).
+    A planeswalker left without loyalty is put in `spent` and stays until the whole step's damage is dealt (rule 510.2):
+    removed at once, it was "gone" to the next attacker's damage, and a combat with more damage than loyalty could not be dealt."""
     def dealt(**to) -> None:
         if amount:
             triggers.saw(game, "damage", name=source.name, controller=source.controller, obj=source, amount=amount, combat=True, **to)
@@ -173,9 +184,10 @@ def _deal(game: Game, dice: Dice, seat: int, source: Obj, target: dict, amount: 
         told.public.append(f"{ops.public_name(source)} deals {amount} to {ops.public_name(victim)}, which has {left} loyalty left.")
         dealt(to="permanent", target_id=victim.id)
         if left == 0 and rules.loyalty_death(game):
-            with triggers.doing(game, {"kind": "state_based", "rule": "704.5i"}):
-                mutations.move(game, victim, "graveyard")
-            told.public.append(f"{ops.public_name(victim)} has no loyalty left and is put into its owner's graveyard (rule 704.5i).")
+            if rules.damage_dealt_together(game):
+                spent[victim.id] = victim
+            else:
+                _bury_walker(game, victim, told)
         return
     dealt(to="permanent", target_id=victim.id)
     if infect and ("creature" in victim.type_line.lower() or victim.face_down):

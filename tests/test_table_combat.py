@@ -372,6 +372,33 @@ def test_combat_damage_to_a_planeswalker_takes_its_loyalty_and_the_arithmetic_co
     assert f"{n['A1']} deals 3 to {n['B1']}, which has 1 loyalty left." in done["log"] and oko.id in table.game.objects
 
 
+def test_a_planeswalker_takes_all_of_a_steps_damage_before_it_leaves():
+    """Game 1006, turn 28: five 1/1s attacked Ugin at 4 loyalty. The fourth hit removed it, the fifth found it "gone",
+    and the step could not be dealt by the table at all; its player took the loyalty off by hand."""
+    def attacked(mechanics: int | None = None):
+        table, runner, n = combat_table({"A1": {"power": "3", "toughness": "3"}, "A2": {"power": "2", "toughness": "2"}, "B1": {"power": "0", "toughness": "0"}})
+        if mechanics is not None:
+            table.game.mechanics = mechanics
+        oko = next(o for o in table.game.objects.values() if o.name == n["B1"])
+        oko.type_line, oko.counters = "Legendary Planeswalker — Oko", {"loyalty": 2}
+        pass_until(table, runner, "begin_combat")
+        for seat in (0, 1, 2):
+            runner.step(seat, "pass_priority")
+        runner.step(0, "declare_attackers", {"attacks": [{"attacker": f"@{n[a]}", "target": {"object": f"@{n['B1']}"}} for a in ("A1", "A2")]})
+        while table.expected()[0][1] != "combat_damage":
+            seat, kind = table.expected()[0]
+            runner.step(seat, {"priority": "pass_priority"}.get(kind, kind))
+        return table, runner, n, oko
+    table, runner, n, oko = attacked()
+    done = runner.step(0, "combat_damage", {"as_proposed": True})
+    dealt = [line for line in done["log"] if " deals " in line]
+    assert dealt == [f"{n['A1']} deals 3 to {n['B1']}, which has 0 loyalty left.", f"{n['A2']} deals 2 to {n['B1']}, which has 0 loyalty left."]
+    assert done["log"].index(f"{n['B1']} has no loyalty left and is put into its owner's graveyard (rule 704.5i).") > done["log"].index(dealt[-1])
+    assert oko.id not in table.game.objects and n["B1"] in [c["name"] for c in table.view(0)["seats"][1]["graveyard"]]
+    old = attacked(22)[0]                                   # as it was: the second attacker's damage had nothing to be dealt to
+    assert old.act(0, "combat_damage", {"as_proposed": True})["error"]["code"] == "gone"
+
+
 def test_an_additional_combat_made_during_combat_comes_after_that_combat_not_in_the_middle_of_it():
     table, runner = started()
     pass_until(table, runner, "main1")
