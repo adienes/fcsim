@@ -788,6 +788,7 @@ def _copy(s: Step) -> None:
     copy = replace(item, id=game.new_id(), controller=controller, obj=None, payment="", auto_permanent=False, bound=dict(item.bound),
                                targets=[dict(target) for target in (op["targets"] if op.get("targets") is not None else item.targets)],
                                modes=list(item.modes), script=list(item.script) if item.script else None)
+    copy.bound.pop("trigger_cause", None)  # the copy was put there by this effect, independently of the reported event
     game.stack.append(copy)
     game.turn.passed = []  # something new is on the stack: everyone gets priority again
     triggers.aimed(game, copy)

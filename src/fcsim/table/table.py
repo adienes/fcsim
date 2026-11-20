@@ -621,9 +621,23 @@ class Table(Answers, Host, Journal):
     def _do_add_trigger(self, game: Game, seat: int, args: dict):
         source = mutations.get(game, args["source"]) if args.get("source") is not None else None
         waiting, answering = None, game.control.kind == "triggers"
-        if answering:
+        recognize = rules.recognize_stacked_triggers(game)
+        additional = str(args.get("additional") or "").strip() if recognize else ""
+        if recognize:
+            if not answering:
+                offers.collect(game)  # the previous play can already have put this very ability on the stack
+            report = str(args.get("text") or "")
+            if additional and args.get("pending"):
+                raise TableError("bad_arguments", "Use pending for a listed trigger, or additional for another instance.")
+            if source and report and not additional and args.get("pending") is None:
+                match = offers.reported(game, seat, source, report)
+                if isinstance(match, str):
+                    return ops.Told(public=[match])
+                if match is not None:
+                    args["pending"] = match["id"]
+        if answering or (recognize and (game.pending_triggers or args.get("pending") is not None)):
             if args.get("pending") is None:  # which waiting trigger is meant, written into the call: a replay does not work it out again
-                args["pending"] = self._meant(game, seat, source, str(args.get("text") or ""))
+                args["pending"] = False if additional else self._meant(game, seat, source, str(args.get("text") or ""))
             waiting = next((t for t in game.pending_triggers if t["id"] == args["pending"]), None) if args["pending"] is not False else None
             answering = args["pending"] is not False  # False: none of them, and this trigger goes on the stack beside the ones still waiting
             if source is None and waiting and waiting.get("source") in game.objects:
@@ -653,18 +667,18 @@ class Table(Answers, Host, Journal):
         if answering:
             game.turn.passed = []  # something new is on the stack: everyone gets priority again, whoever passed before
             turn.trigger_handled(game, args["pending"], one_of_them=True)
-        elif game.control.kind == "triggers":
-            game.turn.passed = []  # the waiting triggers are still this seat's to put on the stack or decline
         else:
-            # Put on the stack by hand before the table asked: the matching queued trigger is this one.
-            offers.collect(game)
-            queued = next((t for t in game.pending_triggers if t["seat"] == seat and source is not None
-                           and t.get("source") == source.id), None)
-            if queued:
-                game.pending_triggers.remove(queued)
+            if not recognize and game.control.kind != "triggers":
+                # Older journals collected after adding the item and consumed the first offer from that source.
+                offers.collect(game)
+                queued = next((t for t in game.pending_triggers if t["seat"] == seat and source is not None
+                               and t.get("source") == source.id), None)
+                if queued:
+                    game.pending_triggers.remove(queued)
             turn.acted(game)
         return ops.Told(public=[f"{self._name(seat)} puts a trigger on the stack ({item.source_name}): {text}"
-                                f"{ops.targets_text(game, item.targets)}" + (", to resolve by the script they gave" if script else "") + "."]), lints
+                                f"{ops.targets_text(game, item.targets)}" + (f" (additional trigger: {additional})" if additional else "")
+                                + (", to resolve by the script they gave" if script else "") + "."]), lints
 
     def _level_lints(self, game: Game, seat: int, source: Obj | None, text: str) -> list[str]:
         """What the table says of a trigger whose text is an ability its permanent has only at a level it has not reached

@@ -338,7 +338,7 @@ def trigger_handled(game: Game, pending_id: int, *, one_of_them: bool = False) -
                 trigger["text"] = trigger["text"].split(" [triggered ")[0] + (f" [triggered {trigger['count']} more times]" if trigger["count"] > 1 else " [once more]")
                 return trigger
             del game.pending_triggers[index]
-            if not any(t["seat"] == trigger["seat"] for t in game.pending_triggers):
+            if game.control.kind == "triggers" and not any(t["seat"] == trigger["seat"] for t in game.pending_triggers):
                 # A trigger that went on the stack emptied the list of who has passed: the player whose pass they were found at
                 # has priority again, with them in sight. Where every one was declined, nothing is new, and the pass stands.
                 again = game.control.detail.get("again")

@@ -83,11 +83,12 @@ PLAYER_TOOLS = [
     _tool("add_trigger", "Put a triggered ability of yours on the stack. Once no other trigger of yours is waiting, priority is passed for "
           "you so that it resolves if nobody responds. For a trigger the table has waiting, give its handle in `pending`; one that says "
           "it triggered several times stands for that many, and each call puts one of them on the stack. One the table does not list, "
-          "named by `source` and `text`, goes on beside the waiting ones. For a trigger marked \"script: yes\", `script` gives its "
+          "named by `source` and `text`, goes on beside the waiting ones. Reporting an ability the table already stacked acknowledges it. "
+          "If another instance is due, name the event or effect in `additional`. For a trigger marked \"script: yes\", `script` gives its "
           "whole effect in the table's own operations and the table resolves it by itself: "
           + scripting.VOCABULARY + ".",
           {"source": _HANDLE, "text": {"type": "string"}, "targets": _AS_CAST["targets"], "pending": {"type": "string"},
-           "script": {"type": "array", "items": {"type": "object"}}, "pass": _HOLD}),
+           "script": {"type": "array", "items": {"type": "object"}}, "additional": {"type": "string"}, "pass": _HOLD}),
     _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, one whose condition is false, or all that is left of one "
           "that triggered several times.", {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
     _tool("resolve", "Carry out the effect of your spell or ability that is resolving, in one call or in several (draw, see the cards, "

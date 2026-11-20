@@ -583,7 +583,7 @@ With game 0317 of 2026-11-13, three games at high effort now cost $24.02, $20.37
 | # | Finding | Evidence | State |
 | --- | --- | --- | --- |
 | F52 | A pod's limit on model calls did not grow with the rounds it was asked to play. | Game 6517 stopped at 120 calls in round 7 of the 10 asked for, and was taken up again | **Fixed**: 40 calls for each round asked for where `--max-calls` is not given, so 120 for the default three; the cost limit bounds the spending |
-| F53 | A trigger the table puts on the stack itself resolves twice when the pilot adds it by hand as well. | 8117, turns 19, 31 and 35: Fire Lord Zuko's cast-from-exile trigger, added with `add_trigger` naming its source right after the cast, and again by the table; the pilot took the extra counters off each time | **Open**: the manual says such a call is taken for the listed trigger; here the table's own was listed after the call |
+| F53 | A trigger the table puts on the stack itself resolves twice when the pilot adds it by hand as well. | Game 8117, turns 19, 23, 27, 31 and 35. Zuko's pilot reported its ability after three casts and two land plays from exile. | Mechanics 21 recognizes a report of an ability already on the stack. Replaying each play gave Zuko one counter, down from two. |
 | F54 | The table does not let one player search another's library, and nobody then does it. | 8117, turn 31: Winds of Abandon exiled Sinister Concierge and its controller never fetched the basic land, though both seats said it would | **Open** |
 
 ## 2026-11-14, afternoon: two games on the revised lists

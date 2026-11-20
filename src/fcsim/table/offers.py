@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 
 from . import mana, mutations, rules, told, triggers
-from .model import NAMELESS, Game, Obj, StackItem
+from .model import NAMELESS, Game, Obj, StackItem, Waiting
 
 
 # Match the whole trigger. Additional conditions or instructions need the controller to resolve it.
@@ -206,6 +206,8 @@ def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None,
     source = game.objects.get(entry.get("source"))
     card = source or mutations.successor(game, entry.get("source"))  # a permanent that has just left is still that card, wherever it went
     bound = dict(entry.get("bound") or {"self": card.uid if card else None, **about(game, fact)})
+    if rules.recognize_stacked_triggers(game) and entry.get("source") is not None:
+        bound["trigger_cause"] = cause
     if unless_paid:
         bound.update(player=fact["controller"], unless_paid=unless_paid)
     if source is None:  # a delayed trigger belongs to no permanent, but the card it came from is still somewhere ("return Norin the Wary")
@@ -215,6 +217,33 @@ def _stack_script(game: Game, entry: dict, cause: str, fact: dict | None = None,
                                 text=str(entry.get("text", "")), script=None if unless_paid else list(entry["script"]), bound=bound))
     game.turn.passed = []
     game.announcements.append(f"The table puts {game.seats[entry['controller']].name}'s trigger on the stack: {entry.get('text', '')} (because {cause})")
+
+
+def _same_ability(printed: str, reported: str) -> bool:
+    """A report can quote just the applicable condition of a compound trigger, then note what happened in parentheses."""
+    def wording(text: str) -> str:
+        return re.sub(r"\. \([^()]*\)\.?$", "", " ".join(text.casefold().split())).rstrip(".")
+
+    ability, report = wording(printed), wording(reported)
+    if ability == report:
+        return bool(report)
+    conditions, comma, effect = ability.partition(", ")
+    return bool(comma) and any(report == condition + comma + effect
+                               for condition in re.split(r" (?:and|or) (?=whenever |when |at )", conditions))
+
+
+def reported(game: Game, seat: int, source: Obj, text: str) -> Waiting | str | None:
+    """Return the outstanding occurrence, or tell the reporter what the table already stacked. Each occurrence keeps its own stack item."""
+    waiting = [t for t in game.pending_triggers if t["seat"] == seat and t.get("source") == source.id and _same_ability(t["text"].split(" (because ")[0], text)]
+    if waiting:
+        return waiting[0] if len(waiting) == 1 else None  # the normal pending-handle check disambiguates several
+    stacked = [i for i in game.stack if i.controller == seat and i.source == source.id and "trigger_cause" in i.bound and _same_ability(i.text, text)]
+    if len(stacked) == 1:
+        item = stacked[0]
+        return f"{item.source_name}'s ability is already on the stack because {item.bound['trigger_cause']}."
+    if stacked:
+        return f"{len(stacked)} instances of {stacked[0].source_name}'s ability are already on the stack."
+    return None
 
 
 def _describe(waiting: dict, hook: dict) -> None:

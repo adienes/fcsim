@@ -159,6 +159,68 @@ def test_a_trigger_put_on_the_stack_by_hand_is_not_asked_for_again():
     assert table.expected() == [(1, "priority")] and len(table.view(0)["stack"]) == 2 and table.game.pending_triggers == []
 
 
+def test_reporting_an_automatic_trigger_keeps_each_occurrence_and_its_bound_amount():
+    from test_table_fixes import with_tokens
+
+    table, runner = with_tokens((0, "Observer"))
+    ability = "Whenever an opponent loses life and whenever you gain life, put that many charge counters on this creature."
+    report = "Whenever an opponent loses life, put that many charge counters on this creature."
+    script = [{"op": "counters", "on": "self", "kind": "charge", "delta": "that_many"}]
+    table.apply_hooks([{"kind": "event_trigger", "source": "Observer", "text": ability, "on": {"any_of": [
+        {"event": "loses_life", "who": "opponent"}, {"event": "gains_life", "who": "you"}]}, "scripted": True, "script": script}])
+    for seat, amount in [(1, 2), (2, 3)]:
+        runner.step(0, "act", {"because": "life loss", "mutations": [{"op": "life", "seat": seat, "delta": -amount}]})
+        for _ in range(2):  # the same report again while holding priority
+            reply = runner.step(0, "add_trigger", {"source": "@Observer", "text": f"{report} ({table.game.seats[seat].name} lost life)"})
+            assert "already on the stack" in reply["log"][0]
+    assert [item.bound["amount"] for item in table.game.stack] == [2, 3]
+    while table.game.stack:
+        runner.step(table.expected()[0][0], "pass_priority")
+    assert table.view(0)["battlefield"][0]["counters"] == {"charge": 5} and replays(table)
+
+
+def test_another_ability_source_or_explicit_extra_trigger_can_share_the_automatic_effect():
+    from test_table_fixes import with_tokens
+
+    table, runner = with_tokens((0, "Observer"), (0, "Companion"))
+    text = "Whenever an opponent loses life, you gain 1 life."
+    script = [{"op": "life", "who": "you", "delta": 1}]
+    table.apply_hooks([{"kind": "event_trigger", "source": "Observer", "text": text, "on": {"event": "loses_life", "who": "opponent"}, "scripted": True, "script": script}])
+    runner.step(0, "act", {"because": "life loss", "mutations": [{"op": "life", "seat": 1, "delta": -1}]})
+    args = {"source": "@Observer", "text": text, "script": script}
+    runner.step(0, "add_trigger", args)
+    runner.step(0, "add_trigger", {**args, "text": "Whenever you draw a card, you gain 1 life."})
+    runner.step(0, "add_trigger", {**args, "source": "@Companion"})
+    runner.step(0, "add_trigger", {**args, "additional": "An effect makes this ability trigger an additional time."})
+    assert len(table.game.stack) == 4
+    while table.game.stack:
+        runner.step(table.expected()[0][0], "pass_priority")
+    assert table.game.seats[0].life == 44 and replays(table)
+
+
+def test_reporting_a_stacked_trigger_leaves_its_sources_other_pending_occurrences_for_the_player():
+    from test_table_fixes import with_tokens
+
+    table, runner = with_tokens((0, "Observer"))
+    automatic = "Whenever an opponent loses life, you gain 1 life."
+    manual = "Whenever an opponent loses life, you may draw a card."
+    hook = {"kind": "event_trigger", "source": "Observer", "on": {"event": "loses_life", "who": "opponent"}}
+    table.apply_hooks([{**hook, "text": automatic, "scripted": True, "script": [{"op": "life", "who": "you", "delta": 1}]},
+                       {**hook, "text": manual}])
+    runner.step(0, "act", {"because": "each opponent loses 1 life", "mutations": [{"op": "life", "seat": s, "delta": -1} for s in (1, 2)]})
+    runner.step(0, "add_trigger", {"source": "@Observer", "text": automatic})
+    waiting, = table.view(0)["waiting_triggers"]
+    assert waiting["count"] == 2 and len(table.game.stack) == 2
+    runner.step(0, "add_trigger", {"source": "@Observer", "text": manual})
+    assert len(table.game.stack) == 3 and table.game.pending_triggers[0]["count"] == 1
+    runner.step(0, "pass_priority")
+    assert table.expected() == [(0, "triggers")]
+    runner.step(0, "add_trigger", {"source": "@Observer", "text": automatic})
+    assert table.expected() == [(0, "triggers")] and len(table.game.stack) == 3
+    runner.step(0, "add_trigger", {"pending": waiting["handle"]})
+    assert len(table.game.stack) == 4 and not table.game.pending_triggers and replays(table)
+
+
 def test_an_event_trigger_can_depend_on_where_the_spell_was_cast_from():
     table, runner = started()
     pass_until(table, runner, "main1")
