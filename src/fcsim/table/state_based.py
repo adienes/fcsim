@@ -8,7 +8,7 @@ creature's numbers, the table does nothing, and the players carry the rule out a
 
 from __future__ import annotations
 
-from . import ledger, mechanics, mutations, rules, triggers
+from . import ledger, mechanics, mutations, rules, told, triggers
 from .model import Game, Obj
 from .told import Lookup
 
@@ -76,7 +76,9 @@ def doomed(game: Game, lookup: Lookup | None) -> list[tuple[Obj, str]]:
         if "creature" not in obj.type_line.lower() or obj.annotations or obj.phased_out or obj.face_down:
             continue
         known = mechanics.stats(game, obj, lookup)
-        if known is None:
+        if known is None or known["toughness"] > max(0, obj.damage):
+            continue
+        if rules.static_toughness(game) and not obj.computed and (told.known(obj, lookup).get("combat") or {}).get("modifies_own_toughness"):
             continue
         if known["toughness"] <= 0:
             found.append((obj, "has toughness 0 or less and is put into its owner's graveyard (rule 704.5f)"))

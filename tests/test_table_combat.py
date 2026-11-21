@@ -372,6 +372,27 @@ def test_combat_damage_to_a_planeswalker_takes_its_loyalty_and_the_arithmetic_co
     assert f"{n['A1']} deals 3 to {n['B1']}, which has 1 loyalty left." in done["log"] and oko.id in table.game.objects
 
 
+def test_printed_toughness_can_kill_only_when_its_own_static_modifier_is_accounted_for():
+    from test_table_fixes import replays
+    from test_table_payment import position
+
+    creatures = [("Faeburrow Elder", "Faeburrow Elder gets +1/+1 for each color among permanents you control.", "0"),
+                 ("Kird Ape", "This creature gets +1/+2 as long as you control a Forest.", "1"),
+                 ("Basking Rootwalla", "{1}{G}: This creature gets +2/+2 until end of turn.", "1"),
+                 ("Walking Ballista", "This creature enters with X +1/+1 counters on it.", "0")]
+    cards = {name: facts(name, text, type_line="Creature") | {"power": size, "toughness": size} for name, text, size in creatures}
+    table, runner = position([], list(cards), cards=cards)
+    ids = {o.name: o.id for o in table.game.objects.values() if o.zone == "battlefield"}
+    table.patch([{"op": "damage", "obj": ids[name], "amount": 1} for name in ("Kird Ape", "Basking Rootwalla")], "one damage each")
+    runner.step(0, "pass_priority")
+    remaining = {o["name"]: o["handle"] for o in table.view(None)["battlefield"]}
+    assert set(remaining) == {"Faeburrow Elder", "Kird Ape"}
+    table.apply_computed([{"handle": remaining["Kird Ape"], "power": 1, "toughness": 1, "because": "no Forest"},
+                          {"handle": remaining["Faeburrow Elder"], "power": 2, "toughness": 2, "because": "two colors"}])
+    runner.step(1, "pass_priority")
+    assert [o["name"] for o in table.view(None)["battlefield"]] == ["Faeburrow Elder"] and replays(table)
+
+
 def test_a_planeswalker_takes_all_of_a_steps_damage_before_it_leaves():
     """Game 1006, turn 28: five 1/1s attacked Ugin at 4 loyalty. The fourth hit removed it, the fifth found it "gone",
     and the step could not be dealt by the table at all; its player took the loyalty off by hand."""

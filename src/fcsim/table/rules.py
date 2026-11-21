@@ -103,3 +103,4 @@ tapped_entry = _since(20, "tapped_entry", "A permanent whose own face says it en
 recognize_stacked_triggers = _since(21, "recognize_stacked_triggers", "A player reporting an ability the table already triggered acknowledges its stack item")
 answer_mutations = _since(22, "answer_mutations", "An ordinary answer and the respondent's own mutations commit together")
 damage_dealt_together = _since(23, "damage_dealt_together", "A planeswalker left without loyalty by combat damage leaves once all of that step's damage is dealt (rule 510.2)")
+static_toughness = _since(24, "static_toughness", "An unstamped creature whose own static ability modifies its toughness cannot be buried on printed toughness alone")

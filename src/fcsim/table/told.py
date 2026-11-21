@@ -96,7 +96,7 @@ def _at_its_level(card: dict, obj: Obj) -> dict:
         combat, more = card.get("combat") or {}, level["combat"]
         card = {**card, "keywords": [*card.get("keywords", []), *level["keywords"]], "mana": [*(card.get("mana") or []), *level["mana"]],
                 "abilities": [*(card.get("abilities") or []), *level.get("abilities", [])],
-                "combat": {**more, **{key: combat[key] or more[key] for key in ("cant_block", "unblockable", "as_counters") if key in combat},
+                "combat": {**more, **{key: combat[key] or more[key] for key in ("cant_block", "unblockable", "as_counters", "modifies_own_toughness") if key in combat},
                            "toxic": combat.get("toxic", 0) + more["toxic"], "says": [*combat.get("says", []), *more["says"]], "others": [*combat.get("others", []), *more["others"]],
                            "host": combat.get("host") or more["host"]},
                 **{key: level[key] for key in ("power", "toughness") if key in level}}

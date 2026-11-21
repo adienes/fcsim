@@ -433,6 +433,7 @@ def combat_facts(oracle_text: str, name: str = "") -> dict:
         cant_block    it can't block ("This creature can't block.", and decayed, which rule 702.147a defines as that)
         unblockable   it can't be blocked, said flatly
         as_counters   it has infect: its damage is poison counters to a player and -1/-1 counters on a creature (rule 702.90)
+        modifies_own_toughness   its static text gives itself a toughness modifier the table cannot calculate
         toxic         the poison counters its combat damage gives a player besides (rule 702.164c), all its toxic added up
         says          whatever else it says of itself in combat that is always true while it is in play: a keyword that limits
                       blocking or changes damage (fear, shadow, protection from red), and each sentence that speaks of its
@@ -469,6 +470,8 @@ def combat_facts(oracle_text: str, name: str = "") -> dict:
                     facts["says"].append(said(part))
             continue
         for sentence in (sentence.strip() for sentence in re.split(r"(?<=\.) ", line)):
+            if re.search(rf"(?:^|, | — ){itself} gets [+-](?:\d+|X)/[+-](?:[1-9]\d*|X)\b", sentence, re.I):
+                facts["modifies_own_toughness"] = True
             if _ATTACHED_TO.match(sentence) and _GIVES_HASTE.search(sentence) and not _CONDITION.search(sentence):
                 facts["host"]["haste"] = True  # no word of combat, and one a table needs for rule 302.6: "Equipped creature has haste and shroud."
             if not _SPEAKS_OF_COMBAT.search(sentence) or _ONLY_NONCOMBAT.search(sentence):
