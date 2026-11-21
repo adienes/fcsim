@@ -80,7 +80,7 @@ def _payable(table: Table, seat: int) -> list[str]:
     (`Table.payments_together`) only where the table's own choice for one of its cards, in some order of casting them,
     would take what another needs (`Table.payments_in_turn`)."""
     game, lookup = table.game, table.card_lookup
-    offers = [f"- {offer['name']}{_beside_mana(offer)}" for offer in table.affordable(seat)]
+    offers = [f"- {offer['name']}" + (f" (cast with half={offer['half']})" if "half" in offer else "") + _beside_mana(offer) for offer in table.affordable(seat)]
     for obj_id, count in table.delve_options(seat).items():
         name = game.objects[obj_id].name
         offers.append(f"- {name} with delve. Choose at least {count} graveyard {'card' if count == 1 else 'cards'} in payment.delve and use auto for the remaining mana.")

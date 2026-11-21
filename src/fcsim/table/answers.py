@@ -34,9 +34,21 @@ class Answers:
         them may tap the same land (`payments_together` gives payments that do not)."""
         if not self.card_lookup:
             return []
-        held = self._castable(seat)
-        by_name = {self.game.objects[i].name: i for i, _ in reversed(held)}
-        return [self._offer(seat, by_name[name], used) for name, used in mana.affordable(self.game, seat, self._costed(held), self.card_lookup)]
+        costs, spells = [], {}
+        for obj_id, tax in self._held(seat):
+            obj = self.game.objects[obj_id]
+            card = self.card_lookup(obj.name)
+            halves = (card or {}).get("halves", []) if rules.split_spells(self.game) else []
+            for face in halves or [card]:
+                if halves and "Aftermath" in face["keywords"]:
+                    continue
+                extra = payment.additional(self.game, seat, obj, face)
+                if extra and extra[0] == payment.UNMET:
+                    continue
+                name = face["name"] if halves else obj.name
+                costs.append((name, face, tax))
+                spells.setdefault(name, (obj_id, face if halves else None))
+        return [self._offer(seat, spells[name][0], used, half=spells[name][1]) for name, used in mana.affordable(self.game, seat, costs, self.card_lookup)]
 
     def delve_options(self, seat: int) -> dict[int, int]:
         """For each spell brought within reach by delve, its object ID and the fewest cards needed before other cost changes."""
@@ -61,13 +73,13 @@ class Answers:
                     break
         return offers
 
-    def _offer(self, seat: int, obj_id: int, used: list[mana.Use]) -> dict:
+    def _offer(self, seat: int, obj_id: int, used: list[mana.Use], *, half: dict | None = None) -> dict:
         """A card with the payment the table worked out for it, as `affordable` gives it."""
         game, handles, name = self.game, self.handles[seat], self.game.objects[obj_id].name
         floating = "".join(use.floating for use in used if use.floating)
         dear = [f"{game.objects[use.id].name}: {', '.join(mana.price(use.way))}" for use in used if use.way is not None and mana.price(use.way)]
-        extra = payment.additional(game, seat, game.objects[obj_id], self.card_lookup(name))
-        return {"name": name, "card": handles.of("c", obj_id), "tap": [handles.of("c", use.id) for use in used if use.id is not None],
+        extra = payment.additional(game, seat, game.objects[obj_id], half or self.card_lookup(name))
+        return {"name": name, **({"half": half["name"]} if half else {}), "card": handles.of("c", obj_id), "tap": [handles.of("c", use.id) for use in used if use.id is not None],
                 **({"pool": floating} if floating else {}), **({"costs": dear} if dear else {}),
                 **({"also": extra[1], **({"unchecked": True} if extra[0] == payment.UNCHECKED else {})} if extra else {})}
 

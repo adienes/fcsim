@@ -182,6 +182,14 @@ class Card:
                 read["adventure"] = {"name": face.name, "mana_cost": face.mana_cost, "type_line": face.type_line,
                                      "types": sorted(_CARD_TYPES.intersection(face.type_line.split("—")[0].split())),
                                      "additional_cost": additional_cost(face.oracle_text)}
+            if self.layout == "split" and all({"Instant", "Sorcery"}.intersection(f.type_line.split()) for f in self.faces):
+                read["halves"] = []
+                for face in self.faces:
+                    symbols = re.findall(r"\{([^}]+)\}", face.mana_cost)
+                    value = sum(int(part) if part.isdigit() else int(part != "X") for part in (s.partition("/")[0] for s in symbols))
+                    read["halves"].append({"name": face.name, "mana_cost": face.mana_cost, "mana_value": value, "type_line": face.type_line,
+                                           "types": sorted(_CARD_TYPES.intersection(face.type_line.partition("—")[0].split())),
+                                           "keywords": _keywords_listed(face.oracle_text.splitlines()), "additional_cost": additional_cost(face.oracle_text)})
             if self.layout == "modal_dfc" and not self.is_land and (land := self.land_face):
                 land_mana = mana_abilities(land.oracle_text, land.type_line, self.produced_mana, name=land.name)
                 mana_lines = {way["text"] for way in land_mana}

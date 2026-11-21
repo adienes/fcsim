@@ -374,10 +374,12 @@ def _begin_resolution(game: Game) -> None:
         game.control = Control.resolution(item.controller)
         payer = item.bound["player"]
         if payer in game.alive():
-            request = request_choice(game, item.controller, [payer], f"Pay {tax['cost']} to prevent the draw from {item.source_name}?", None, mana_cost=tax["cost"])
+            prompt = (f"{item.source_name}: pay {tax['cost']}? If unpaid, its controller resolves “{tax['effect']}”" if "effect" in tax
+                      else f"Pay {tax['cost']} to prevent the draw from {item.source_name}?")
+            request = request_choice(game, item.controller, [payer], prompt, None, mana_cost=tax["cost"])
             request["then"] = "unless_paid"
         else:
-            _draw_unpaid(game, item)
+            _resolve_unpaid(game, item)
         return
     if item.auto_permanent and item.obj in game.objects:
         with triggers.doing(game, triggers.of_item(item)):
@@ -453,7 +455,7 @@ def request_choice(game: Game, requester: int, seats: list[int], prompt: str, op
     if mana_cost is not None:
         if not rules.payment_choices(game) or not isinstance(mana_cost, str) or not re.fullmatch(mana.FIXED_COST, mana_cost):
             raise TableError("bad_request", "A payment question needs a fixed mana cost such as {2}{U} and rules version 19 or later.")
-        if options is not None:
+        if options is not None and not (rules.trigger_payments(game) and options in (["pay", "decline"], ["decline", "pay"])):
             raise TableError("bad_request", "A payment question supplies its own options, decline and pay.")
         options = ["decline", "pay"]
     request = game.ask(requester, order, prompt, options)
@@ -515,11 +517,11 @@ def _answered(game: Game, request: dict) -> None:
                 game.announcements.append(f"{item.source_name} resolves. Its payment was made.")
                 finish_resolution(game)
             else:
-                _draw_unpaid(game, item)
+                _resolve_unpaid(game, item)
             return
         if then == "optional_draw":
             if "draw" in request["answers"].values():
-                _draw_unpaid(game, item, chosen=True)
+                _resolve_unpaid(game, item, chosen=True)
             else:
                 finish_resolution(game)
             return
@@ -529,22 +531,26 @@ def _answered(game: Game, request: dict) -> None:
         grant_priority(game, game.turn.active)  # asked while the table resolved a script: the game goes on from where that resolution ended
 
 
-def _draw_unpaid(game: Game, item: StackItem, *, chosen: bool = False) -> None:
+def _resolve_unpaid(game: Game, item: StackItem, *, chosen: bool = False) -> None:
     """Continue the same resolution after the payer declines or leaves. The controller still owns any optional draw."""
     from . import ops
 
     tax = item.bound["unless_paid"]
-    if tax["optional"] and not chosen:
+    if "effect" in tax and "operation" not in tax:
+        game.announcements.append(f"{item.source_name} was unpaid. Resolve the remaining effect: {tax['effect']}")
+        return
+    if tax.get("optional") and not chosen:
         request = request_choice(game, item.controller, [item.controller], f"{item.source_name} was unpaid. Draw {tax['draw']} card(s)?", ["decline", "draw"])
         request["then"] = "optional_draw"
         return
-    draw = {"op": "draw", "seat": item.controller, "count": tax["draw"]}
-    if why := ledger.unsure(game, [draw], item.controller):
-        game.announcements.append(f"{item.source_name} was unpaid. Resolve its draw by hand because {why}.")
+    op = tax.get("operation") or {"op": "draw", "seat": item.controller, "count": tax["draw"]}
+    if why := ledger.unsure(game, [op], item.controller):
+        effect = tax.get("effect", "its draw")
+        game.announcements.append(f"{item.source_name} was unpaid. Resolve {effect} by hand because {why}.")
         return
     told = ops.Told()
     with triggers.doing(game, triggers.of_item(item)):
-        ops.apply_op(game, None, item.controller, draw, told, own=True)
+        ops.apply_op(game, None, item.controller, op, told, own=True)
     game.announcements.extend(told.public)
     finish_resolution(game)
 

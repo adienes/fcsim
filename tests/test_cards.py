@@ -527,3 +527,13 @@ def test_what_a_card_has_only_at_a_level_is_told_to_the_table_by_level_and_not_a
     hearthhull = striated("Hearthhull, the Worldseed").table_facts()
     assert [(level["counter"], level["min"], level["keywords"]) for level in hearthhull["levels"]] == [("charge", 2, []), ("charge", 8, ["Flying", "Vigilance", "Haste"])]
     assert [level["counter"] for level in striated("Stormchaser's Talent").table_facts()["levels"]] == [None, None]      # a Class's level is no counter the table can count
+
+
+def test_legality_error_identifies_its_snapshot(database):
+    from dataclasses import replace
+    from fcsim.cards.validate import Deck
+
+    newer = replace(database.get("Opt"), legality="not_legal")
+    deck = Deck((database.get("Talrand, Sky Summoner"),), ((newer, 1), (database.get("Island"), 98)))
+    issue, = validate_deck(deck, database)
+    assert issue.code == "not_legal" and "2026-09-20" in issue.message and "fcsim cards update" in issue.message

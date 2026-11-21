@@ -244,3 +244,22 @@ def test_a_replacement_sentence_is_something_to_describe_and_is_kept_with_its_ad
     entry, = table.game.ledger
     assert (entry["kind"], entry["on"], entry["adjust"], entry["controller"]) == ("replacement", PLUS_FOUR["on"], {"plus": 4}, me)
     assert "[the table applies it" in " ".join(table.events[-1]["public"])
+
+
+def test_granted_land_trigger_stays_on_the_copy_across_audits_and_resume(database, tmp_path):
+    from test_briefing import _place
+
+    path = tmp_path / "hooks.json"
+    grant = {"kind": "event_trigger", "on": {"event": "dies", "self": True}, "text": "When this land dies, return it tapped."}
+    path.write_text(json.dumps({"Forest": [grant]}))
+    pod = pod_by_hand(database, tmp_path, path)
+    table = pod.sitting.table
+    first, second = [_place(table, 0, "battlefield", "Forest")[0] for _ in range(2)]
+    library = pod.audits.hooks
+    assert library.ready(first) == []
+    verdict = {**OK, "hooks": [{**grant, "source": "Forest", "handle": table.handles[None].of("c", first.id)}]}
+    pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+    assert [entry["source"] for entry in table.game.ledger] == [first.id]
+    assert library.ready(second) == [] and json.loads(path.read_text())["Forest"] == []
+    resumed = HookLibrary(None, database)
+    assert first.id in resumed.learn_ledger(table.game) and resumed.ready(second) == []

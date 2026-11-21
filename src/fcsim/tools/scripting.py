@@ -33,6 +33,8 @@ def refusal(text: str, script=None, targets=None) -> str | None:
     `targets`, why it would refuse this script on this call."""
     if targets:
         return "a trigger with targets is resolved by hand"
+    if scripts.payer_choice(text):
+        return "the payer must decide whether to spend mana"
     named = scripts.unscriptable(text)
     if named:
         return f"its text speaks of \"{named}\", which a script cannot name"

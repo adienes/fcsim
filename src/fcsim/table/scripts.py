@@ -54,6 +54,11 @@ def signatures() -> str:
 _NO_WORD_FOR = re.compile(r"\b(target|targets|enchanted|equipped|chosen|choose|chooses)\b", re.I)
 
 
+def payer_choice(text: str):
+    """A script has no operation for another player's decision to spend mana."""
+    return re.search(r"\b(?:that player may pay|unless that player pays)\b", text, re.I)
+
+
 def unscriptable(text: str) -> str | None:
     """The word in a triggered ability's text that no script can stand for, or None if a script may resolve it. Only
     the ability's own text is read: what set it off, which the table adds as "(because ...)", is no part of it."""

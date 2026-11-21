@@ -189,3 +189,18 @@ def test_a_seat_that_wants_its_tools_for_its_triggers_is_asked_once_and_then_wok
     assert [r["about"] for r in pod.sitting.report["triage"]] == ["its waiting triggers"] and table.expected() == [(other, "triggers")]
     assert pod.scheduler.settle() == "wake" and len(pod.sitting.report["triage"]) == 1 and len(others.prompts) == 1      # the main loop does not ask again
     assert pod.sitting.report["spared"] == {"its waiting triggers, which it had asked its tools for": 1}
+
+
+def test_blue_mana_keeps_priority_for_the_blue_half_of_fire_ice(database, tmp_path):
+    table = pod_by_hand(database, tmp_path).sitting.table
+    seat = (table.game.turn.active + 1) % 3
+    card, = _place(table, seat, "hand", "Fire // Ice")
+    _place(table, seat, "battlefield", {"card": "Island", "count": 2})
+    assert options(table, database, seat).cast == ["Ice (cast with half=Ice)"]
+    assert [offer["half"] for offer in table.affordable(seat) if offer["name"] == card.name] == ["Ice"]
+    spell = {"card": table.handles[seat].of("c", card.id), "payment": "auto"}
+    while table.expected() != [(seat, "priority")]:
+        assert table.act(table.expected()[0][0], "pass_priority")["ok"]
+    assert table.act(seat, "cast", spell)["error"]["code"] == "bad_half"
+    assert table.act(seat, "cast", {**spell, "half": "Ice"})["ok"]
+    assert table.game.stack[-1].source_name == "Ice"

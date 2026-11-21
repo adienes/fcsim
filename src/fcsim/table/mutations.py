@@ -72,11 +72,18 @@ def _enters_tapped(game: Game, obj: Obj, enters: dict) -> bool:
 
 
 def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controller: int | None = None,
-         enters: dict | None = None, face_down: bool = False, known_by: list[int] | None = None, as_land: bool = False, adventuring: bool = False) -> Obj | None:
+         enters: dict | None = None, face_down: bool = False, known_by: list[int] | None = None, as_land: bool = False, adventuring: bool = False,
+         spell_half: dict | None = None) -> Obj | None:
     """Move an object to a zone. Cards go to their owner's zones, and a token that leaves the
     battlefield ceases to exist. Returns the new object, or None for a token that vanished."""
     if to not in ZONES:
         raise TableError("bad_zone", f"Unknown zone {to!r}. Zones are: {', '.join(ZONES)}.")
+    if obj.zone == "stack" and to != "stack" and rules.split_spells(game):
+        item = next((i for i in game.stack if i.obj == obj.id), None)
+        if item is None and game.resolution and game.resolution["item"].obj == obj.id:
+            item = game.resolution["item"]
+        if item and item.bound.get("aftermath"):
+            to = "exile"
     source = _zone_list(game, obj)
     if obj.id in source:
         source.remove(obj.id)
@@ -95,7 +102,9 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
     obj.zone = to
     if obj.token is None and (lookup := getattr(game, "_lookup", None)) and (rules.modal_lands(game) or rules.adventures(game)):
         card = lookup(obj.name) or {}
-        if land := card.get("land_back"):
+        if card.get("halves") and rules.split_spells(game):
+            obj.type_line = (spell_half or card)["type_line"]
+        elif land := card.get("land_back"):
             obj.type_line = land["type_line"] if as_land else card["type_line"]
         elif adventure := card.get("adventure"):
             obj.type_line = adventure["type_line"] if adventuring else card["type_line"]
@@ -135,7 +144,7 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
     if to == "battlefield" and "loyalty" not in obj.counters and rules.loyalty_at_entry(game):
         _printed_loyalty(game, obj)
     triggers.saw(game, "moved", name=obj.name, controller=obj.controller, obj=obj, old_id=old_id, to=to, was_controller=was_controller, attachments=attachments,
-                 **{"from": came_from})
+                 **({"draw": False} if rules.trigger_payments(game) and came_from == "library" and to == "hand" else {}), **{"from": came_from})
     return obj
 
 
@@ -190,6 +199,8 @@ def draw(game: Game, seat: int, count: int = 1) -> list[Obj]:
             game.seats[seat].drew_from_empty = True
             break
         drawn.append(move(game, game.objects[library[0]], "hand"))
+        if rules.trigger_payments(game):
+            game.facts[-1]["draw"] = True
         if rules.patterns_know_when(game):  # which card of this step it is for its drawer, as a cast says which spell of the turn
             game.turn.draws[seat] = game.turn.draws.get(seat, 0) + 1
             game.facts[-1]["nth"] = game.turn.draws[seat]

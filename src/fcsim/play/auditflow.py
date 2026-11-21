@@ -294,7 +294,6 @@ class AuditFlow:
                 if named:
                     del fresh[name]
                     record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
-            self.known_hooks.update(fresh)
             self.hooks.remember(fresh)
         for finding in verdict.get("findings", []):
             # One finding against a scripted resolution and the script is never trusted again, in this game or a later one.

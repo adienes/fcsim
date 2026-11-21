@@ -66,6 +66,7 @@ PLAYER_TOOLS = [
           "`resolves` \"auto_permanent\" (only for a permanent that enters with nothing to decide: not tapped, no counters, choices or "
           "copy) it enters by itself; otherwise the table waits for you to `resolve` it.",
           {"card": _HANDLE, "targets": _TARGETS, "payment": _PAYMENT, "x": {"type": "integer"},
+           "half": {"type": "string", "description": "Split spell half by name."},
            "adventure": {"type": "boolean", "description": "Cast the Adventure half. It resolves to exile."},
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},

@@ -513,3 +513,31 @@ def test_a_name_in_a_payment_is_the_payers_own_permanent_where_several_players_h
     assert runner.step(0, "activate", {"source": "@Llanowar Elves", "ability": "{T}: Add {G}.", "mana_ability": True, "payment": {"tap": ["Treasure"]}},
                        error="unknown_handle")["error"]["message"].startswith("2 cards you can point at are called 'Treasure'")   # two of her own: which, she says
     assert "3 cards you can point at" in runner.step(0, "resolve", {"mutations": [{"op": "tap", "obj": "Treasure"}]}, error="unknown_handle")["error"]["message"]
+
+
+@pytest.mark.parametrize("countered", [False, True])
+def test_split_spell_charges_its_chosen_half_and_aftermath_exiles_on_any_exit(countered):
+    card = Card.from_scryfall({"name": "Cut // Ribbons", "oracle_id": "split", "cmc": 4, "layout": "split", "card_faces": [
+        {"name": "Cut", "type_line": "Sorcery", "mana_cost": "{1}{R}"},
+        {"name": "Ribbons", "type_line": "Sorcery", "mana_cost": "{X}{B}{B}", "oracle_text": "Aftermath (Cast this spell only from your graveyard.)"}]})
+    table, runner = position([card.name], ["Mountain", "Island"], treasures=19, cards={card.name: card.table_facts()})
+    before = table.game.to_dict()
+    runner.step(0, "cast", {"card": card.name, "half": "Ribbons", "payment": "auto"}, error="bad_half")
+    assert table.game.to_dict() == before
+    first = runner.step(0, "cast", {"card": card.name, "half": "Cut", "payment": {"tap": ["@Mountain", "@Island"]}})
+    assert table.game.stack[-1].source_name == "Cut" and not first.get("lints")
+    from test_table_payment_choices import passes
+    passes(table, runner)
+    runner.step(0, "finish_resolution")
+    before = table.game.to_dict()
+    runner.step(0, "cast", {"card": card.name, "half": "Ribbons", "x": 18, "payment": "auto"}, error="cannot_pay")
+    assert table.game.to_dict() == before
+    runner.step(0, "cast", {"card": card.name, "half": "Ribbons", "x": 17, "payment": "auto"})
+    item = table.game.stack[-1]
+    assert (item.source_name, item.x) == ("Ribbons", 17) and "Treasure" not in in_play(table)
+    if countered:
+        runner.step(0, "act", {"because": "counter and return to hand", "mutations": [{"op": "counter", "item": "$Ribbons", "to": "hand"}]})
+    else:
+        passes(table, runner)
+        runner.step(0, "finish_resolution")
+    assert [table.game.objects[i].name for i in table.game.seats[0].exile] == [card.name] and replays(table)

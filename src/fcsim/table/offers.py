@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from . import mana, mutations, rules, told, triggers
+from . import mana, mutations, rules, scripts, told, triggers
 from .model import NAMELESS, Game, Obj, StackItem, Waiting
 
 
@@ -37,6 +37,40 @@ def _draw_unless_paid(game: Game, hook: dict, fact: dict) -> dict | None:
         if not types or (kind.lower() in types) == bool(non):
             return None
     return {"cost": cost.upper(), "draw": {"a card": 1, "two cards": 2, "three cards": 3}[cards.lower()], "optional": bool(optional)}
+
+
+_PAYMENT_EVENT = re.compile(r"Whenever (an opponent|a player) (draws a card|casts a spell), (.+)", re.I)
+_MAY_PAY = re.compile(rf"that player may pay ({mana.FIXED_COST})\. If (?:the player|that player|they) (?:doesn't|don't), ([^.]+)\.", re.I)
+_UNLESS = re.compile(rf"([^.]+) unless that player pays ({mana.FIXED_COST})\.", re.I)
+
+
+def _payment_trigger(game: Game, hook: dict, fact: dict) -> dict | None:
+    if draw := _draw_unless_paid(game, hook, fact):
+        return draw
+    if not rules.trigger_payments(game):
+        return None
+    match = _PAYMENT_EVENT.fullmatch(hook.get("text", "").strip().replace("’", "'"))
+    if not match or (match[1].lower() == "an opponent" and hook["controller"] == fact["controller"]):
+        return None
+    event = "cast" if match[2].lower() == "casts a spell" else "moved"
+    if fact["event"] != event or (event == "moved" and not (fact.get("from") == "library" and fact.get("to") == "hand" and fact.get("nth"))):
+        return None
+    if paid := _MAY_PAY.fullmatch(match[3]):
+        cost, effect = paid.groups()
+    elif unless := _UNLESS.fullmatch(match[3]):
+        effect, cost = unless.groups()
+        if re.search(r"[,;:]|\b(?:then|and|unless|if)\b", effect, re.I):
+            return None  # the payment may govern only the last part of a compound instruction
+    else:
+        return None
+    # Targets and modes must be selected as the ability goes on the stack.
+    if re.search(r"\b(?:target|choose)\b", effect, re.I):
+        return None
+    tax = {"cost": cost.upper(), "effect": effect + "."}
+    token = re.fullmatch(r"(?:you create|create) an? (\w+) token", effect, re.I)
+    if token and (name := token[1].capitalize()) in told.PREDEFINED:
+        tax["operation"] = {"op": "create_token", "token": {"name": name, "types": f"Artifact — {name}"}}
+    return tax
 
 
 def at_step(game: Game, step: str) -> None:
@@ -167,10 +201,10 @@ def _match(game: Game, facts: list[dict], hooks: list[dict]) -> None:
             if not (on.get("event") or on.get("any_of")) or _below_its_level(game, hook):
                 continue
             cause = triggers.because(game, fact)
-            if tax := _draw_unless_paid(game, hook, fact):
+            if tax := _payment_trigger(game, hook, fact):
                 _stack_script(game, hook, cause, fact, unless_paid=tax)
                 continue
-            if rules.scripts_resolve(game) and hook.get("scripted") and hook.get("script"):
+            if rules.scripts_resolve(game) and hook.get("scripted") and hook.get("script") and not (rules.trigger_payments(game) and scripts.payer_choice(hook.get("text", ""))):
                 _stack_script(game, hook, cause, fact)
                 continue
             if on.get("once") or rules.triggers_grouped(game):

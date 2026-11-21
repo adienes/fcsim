@@ -29,7 +29,24 @@ class HookLibrary:
 
     def __init__(self, path: str | Path | None, database: CardDatabase) -> None:
         self.path, self.database = (Path(path) if path else None), database
-        self.known: dict[str, list[dict]] = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.is_file() else {}
+        saved = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.is_file() else {}
+        self.known = self._reusable(saved)
+
+    def _reusable(self, entries: dict[str, list[dict]]) -> dict[str, list[dict]]:
+        """Exclude grants we can rule out from the printed faces. The original object keeps its full ledger."""
+        kept = {}
+        for name, hooks in entries.items():
+            card = self.database.find(name) if hooks and not name.startswith("token:") else None
+            if card:
+                lines = [line.strip() for face in card.faces for line in re.sub(r"\([^)]*\)", "", face.oracle_text).splitlines() if line.strip()]
+                if all(re.fullmatch(r"\{T\}: Add [^.]*\.", line) for line in lines):
+                    hooks = []
+                elif all(_hookless(face.oracle_text, (), face.name) and
+                         not re.search(r'\b(?:when|whenever|at|gains?|has|have)\b|"', face.oracle_text, re.I) for face in card.faces):
+                    # Entry conditions and activated abilities can coexist with a grant. Preserve their own entry hooks.
+                    hooks = [h for h in hooks if h.get("kind") not in ("event_trigger", "step_trigger")]
+            kept[name] = hooks
+        return kept
 
     def learn_ledger(self, game) -> set[int]:
         """Take up what a game's ledger already holds, where the library knows nothing better: a resumed game has a
@@ -40,17 +57,18 @@ class HookLibrary:
             if source is not None:
                 hooked.add(source.id)
                 from_ledger.setdefault(library_key(source), []).append(relative(entry, source.controller))
-        self.known = {name: _tidy([own_trigger(name, hook) for hook in hooks]) for name, hooks in {**from_ledger, **self.known}.items()}
+        self.known = {name: _tidy([own_trigger(name, hook) for hook in hooks]) for name, hooks in self._reusable({**from_ledger, **self.known}).items()}
         return hooked
 
     def remember(self, hooks: dict[str, list[dict]]) -> None:
         """Write these cards' hooks into the library. Other games may be writing too: merge into what is on disk now, and swap the file in whole."""
+        self.known.update(self._reusable(hooks))
         if not self.path or not hooks:
             return
         on_disk = json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else {}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         scratch = self.path.with_suffix(f".{secrets.token_hex(4)}.tmp")
-        scratch.write_text(json.dumps({**on_disk, **hooks}, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        scratch.write_text(json.dumps(self._reusable({**on_disk, **hooks}), indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         scratch.replace(self.path)
 
     def of(self, obj) -> list[dict] | None:
@@ -132,7 +150,6 @@ def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: in
             fresh[card.name] = _tidy(hooks)
             if _incomplete(card, fresh[card.name]) is not None:
                 incomplete.append(card.name)
-        library.known.update(fresh)
         library.remember(fresh)
         written |= fresh
     return {"asked": [card.name for card in todo], "written": sorted(written), "incomplete": incomplete,

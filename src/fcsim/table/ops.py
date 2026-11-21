@@ -303,6 +303,9 @@ def _shaped(op: dict) -> dict:
             return op
         inner = op[named[0]] if isinstance(op[named[0]], dict) else {}
         op = {"op": named[0], **inner, **{k: v for k, v in op.items() if k != named[0]}}
+    if op.get("op") == "request_choice" and "seat" in op and "seats" not in op:
+        op = dict(op)
+        op["seats"] = [op.pop("seat")]
     return {**op, "op": ALIASES[op["op"]]} if isinstance(op.get("op"), str) and op["op"] in ALIASES else op
 
 

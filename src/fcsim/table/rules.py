@@ -104,3 +104,5 @@ recognize_stacked_triggers = _since(21, "recognize_stacked_triggers", "A player 
 answer_mutations = _since(22, "answer_mutations", "An ordinary answer and the respondent's own mutations commit together")
 damage_dealt_together = _since(23, "damage_dealt_together", "A planeswalker left without loyalty by combat damage leaves once all of that step's damage is dealt (rule 510.2)")
 static_toughness = _since(24, "static_toughness", "An unstamped creature whose own static ability modifies its toughness cannot be buried on printed toughness alone")
+trigger_payments = _since(25, "trigger_payments", "A fixed payment offered to a drawer or caster is theirs to answer before the unpaid effect resolves")
+split_spells = _since(25, "split_spells", "A split instant or sorcery is cast as one half with that half's cost and characteristics")

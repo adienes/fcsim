@@ -156,3 +156,53 @@ def test_an_unread_draw_replacement_returns_the_unpaid_draw_to_its_controller():
     result = answer(table, runner, 1, "draw")
     assert any("Resolve its draw by hand" in line for line in result["log"])
     assert table.expected() == [(1, "resolution")] and len(table.game.seats[1].hand) == hand and replays(table)
+
+
+@pytest.mark.parametrize("choice", ["pay", "decline"])
+@pytest.mark.parametrize("clause", ["that player may pay {2}. If the player doesn't, you create a Treasure token.",
+                                     "you create a Treasure token unless that player pays {2}."])
+def test_drawer_chooses_before_the_unpaid_effect(choice, clause):
+    table, runner = position([], ["Island", "Island", "Unfamiliar enchantment"])
+    source = next(o for o in table.game.objects.values() if o.name == "Unfamiliar enchantment")
+    table.patch([{"op": "set_controller", "obj": source.id, "controller": 1}], "Bob controls it")
+    table.apply_hooks([{"kind": "event_trigger", "source": source.name, "on": {"event": "drawn", "who": "opponent"},
+                        "text": "Whenever an opponent draws a card, " + clause}])
+    # Putting a searched card into hand is a zone change with the same endpoints as a draw.
+    table.patch([{"op": "move", "obj": table.game.seats[0].library[0], "to": "hand"}, {"op": "draw", "seat": 0, "count": 1}], "search, then draw")
+    passes(table, runner)
+    assert table.expected() == [(0, "request")] and not table.game.stack
+    answer(table, runner, 0, choice)
+    if choice == "pay":
+        assert tapped(table) == ["Island", "Island"] and table.game.resolution is None
+    else:
+        assert not tapped(table) and table.game.resolution is None
+    treasures = [obj for obj in table.game.objects.values() if obj.name == "Treasure" and obj.zone == "battlefield"]
+    assert [obj.controller for obj in treasures] == ([1] if choice == "decline" else [])
+    assert replays(table)
+
+
+def test_unknown_unpaid_effect_returns_to_controller_and_a_script_cannot_bypass_the_payer():
+    table, runner = position(["Opt"], ["Island", "Other enchantment"])
+    source = next(o for o in table.game.objects.values() if o.name == "Other enchantment")
+    table.patch([{"op": "set_controller", "obj": source.id, "controller": 1}], "Bob controls it")
+    text = "Whenever a player casts a spell, that player may pay {2}. If the player doesn't, you gain 3 life."
+    runner.step(0, "add_trigger", {"text": text, "script": [{"op": "life", "who": "you", "delta": 3}]}, error="bad_script")
+    table.apply_hooks([{"kind": "event_trigger", "source": source.name, "on": {"event": "cast"}, "text": text}])
+    runner.step(0, "cast", {"card": "Opt", "payment": "auto"})
+    passes(table, runner)
+    answer(table, runner, 0, "decline")
+    assert table.expected() == [(1, "resolution")] and table.game.seats[1].life == 40
+    runner.step(1, "resolve", {"mutations": [{"op": "life", "seat": 1, "delta": 3}]})
+    runner.step(1, "finish_resolution")
+    assert table.game.seats[1].life == 43 and replays(table)
+
+
+def test_single_seat_and_redundant_payment_options():
+    table, runner = position([], ["Island"])
+    runner.step(0, "add_trigger", {"text": "The controller asks a player to pay."})
+    passes(table, runner)
+    ask = {"op": "request_choice", "seat": 1, "prompt": "Pay?", "mana_cost": "{2}"}
+    runner.step(0, "resolve", {"mutations": [{**ask, "options": ["yes", "no"]}]}, error="bad_request")
+    runner.step(0, "resolve", {"mutations": [{**ask, "options": ["pay", "decline"]}]})
+    answer(table, runner, 1, "decline")
+    assert table.expected() == [(0, "resolution")] and replays(table)

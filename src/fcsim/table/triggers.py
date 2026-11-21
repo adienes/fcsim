@@ -117,6 +117,8 @@ def matches(on: dict, fact: dict, hook: dict, *, alternatives_alone: bool = True
 
 
 def _fits(on: dict, fact: dict, hook: dict, exceptions: bool = True, nowhere: bool = True) -> bool:
+    if on.get("event") == "drawn" and fact.get("draw") is False:
+        return False
     want = pattern(on)
     if not want.get("event") or want["event"] != fact.get("event"):
         return False
@@ -168,6 +170,8 @@ def because(game: Game, fact: dict) -> str:
         if origin not in _PUBLIC_ZONES and to not in _PUBLIC_ZONES:
             name = "a card"
         told = {("library", "graveyard"): "was milled", ("hand", "graveyard"): "was discarded", ("library", "hand"): "was drawn"}.get((origin, to))
+        if fact.get("draw") is False:
+            told = "went from library to hand"
         if told is None:
             told = "entered" if to == "battlefield" else "died" if (origin, to) == ("battlefield", "graveyard") else \
                 "was exiled" if to == "exile" else "left the battlefield" if origin == "battlefield" else f"went from {origin} to {to}"

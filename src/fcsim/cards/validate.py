@@ -171,7 +171,9 @@ def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issu
         if card.legality == "banned":
             error("banned", f"{card.name} is banned in Commander.")
         elif card.legality != "legal":
-            error("not_legal", f"{card.name} is not legal in Commander.")
+            updated = database.info().get("scryfall_updated_at") if database else None
+            source = f" according to card data dated {updated[:10]}" if updated else ""
+            error("not_legal", f"{card.name} is not legal in Commander{source}. Run `fcsim cards update` to refresh legality data.")
     if deck.commanders:
         identity = deck.identity
         for card, _ in deck.cards:

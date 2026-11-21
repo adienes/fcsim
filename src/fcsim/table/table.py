@@ -492,7 +492,24 @@ class Table(Answers, Host, Journal):
             if not info or args.get("resolves") == "auto_permanent":
                 raise TableError("bad_adventure", "An Adventure needs a card with an Adventure spell and resolves as an instant or sorcery.")
             name = info["name"]
-        self._may_cast(game, seat, obj, info, because, face_down)
+        halves = (info or {}).get("halves", []) if rules.split_spells(game) else []
+        aftermath = False
+        if halves or (rules.split_spells(game) and "half" in args):
+            named = args.get("half")
+            if named is None:
+                from_grave = obj.zone == "graveyard" and any("Aftermath" in f["keywords"] for f in halves)
+                choices = [f for f in halves if ("Aftermath" in f["keywords"]) == from_grave]
+            else:
+                choices = [f for f in halves if f["name"].casefold() == str(named).strip().casefold()]
+            if len(choices) != 1 or args.get("resolves") == "auto_permanent":
+                names = " or ".join(f["name"] for f in halves)
+                raise TableError("bad_half", f"Cast a single instant or sorcery half using `half` ({names or 'no spell halves available'}).")
+            info = choices[0]
+            name = info["name"]
+            aftermath = "Aftermath" in info["keywords"]
+            if aftermath and obj.zone != "graveyard":
+                raise TableError("bad_half", f"{name} has aftermath and can only be cast from a graveyard.")
+        self._may_cast(game, seat, obj, info, because, face_down, aftermath=aftermath and obj.owner == seat)
         tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if from_command else 0
         cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
         shown = str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else "")
@@ -510,13 +527,13 @@ class Table(Answers, Host, Journal):
         if from_command:
             game.seats[seat].commander_casts[obj.name] = game.seats[seat].commander_casts.get(obj.name, 0) + 1
         cast_from = obj.zone
-        card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down, adventuring=adventuring)
+        card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down, adventuring=adventuring, spell_half=info if halves else None)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
         triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from})
         item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=card.id, targets=args.get("targets", []), x=args.get("x"),
-                         modes=args.get("modes", []), payment=paid,
+                         modes=args.get("modes", []), payment=paid, bound={"aftermath": True} if aftermath else {},
                          auto_permanent=args.get("resolves") == "auto_permanent")
         game.stack.append(item)
         triggers.aimed(game, item)
@@ -527,10 +544,10 @@ class Table(Answers, Host, Journal):
                                 + self._declared(item, hide_text=face_down) + ".", *made.told])
         return told, lints
 
-    def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool) -> None:
+    def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool, *, aftermath: bool = False) -> None:
         """Where the card is cast from and when: the usual place and time need no reason, anything else needs `because`."""
         name, origin = obj.name, ops.whereabouts(game, obj)
-        if not (obj.owner == seat and obj.zone in ("hand", "command")) and not because:
+        if not (obj.owner == seat and obj.zone in ("hand", "command")) and not because and not aftermath:
             # A slip of a handle, or a real permission (flashback, a card exiled "you may play it", an
             # opponent's card): only the player knows, so it has to say. In the second pod a player cast
             # another player's exiled card by mistake and had to undo it by hand.
@@ -649,6 +666,8 @@ class Table(Answers, Host, Journal):
             # has to be woken to resolve it. Anything else it needs is resolved by hand, as ever.
             if args.get("targets"):
                 raise TableError("bad_script", "A trigger with targets is resolved by hand: leave `script` out.")
+            if rules.trigger_payments(game) and any(scripts.payer_choice(words) for words in (text, (waiting or {}).get("text", ""))):
+                self._refuse("bad_script", "The payer must decide whether to pay. Resolve this trigger with a payment question.")
             named = scripts.unscriptable(text)
             if named:
                 self._refuse("bad_script", f"This ability speaks of \"{named}\", which a script cannot name. Leave `script` out and "

@@ -144,20 +144,25 @@ def options(table: Table, database: CardDatabase, seat: int) -> Options:
     def fast(obj) -> bool:
         facts = lookup(obj.name) or {}
         return "Instant" in facts.get("types", []) or "Flash" in facts.get("keywords", []) or any_time or bool(_FLASH_FOR_OTHERS.search(me.text(obj)))
-    for obj_id in [*game.seats[seat].hand, *game.seats[seat].command]:
+    for obj_id in [*game.seats[seat].hand, *game.seats[seat].command, *game.seats[seat].graveyard]:
         obj = game.objects[obj_id]
-        adventure = (lookup(obj.name) or {}).get("adventure")
-        if not adventure or not rules.adventures(game) or ("Instant" not in adventure["types"] and not any_time):
-            continue
+        facts = lookup(obj.name) or {}
+        faces = [(face, f"half={face['name']}") for face in facts.get("halves", []) if rules.split_spells(game)
+                 and ("Aftermath" in face["keywords"]) == (obj.zone == "graveyard")]
+        if obj.zone != "graveyard" and rules.adventures(game) and (adventure := facts.get("adventure")):
+            faces.append((adventure, "adventure=true"))
         tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if obj.zone == "command" else 0
-        cost = mana.cost_of(adventure, tax, x=0)
-        if mana.reach(game, seat, cost, adventure, lookup) == "payable" and not adventure["additional_cost"]:
-            found.cast.append(f"{adventure['name']} (cast with adventure=true)")
-        elif cost is None or me.short or adventure["additional_cost"] or _PAID_OTHERWISE.search(me.text(obj)):
-            found.unsure.append(f"{adventure['name']} (Adventure cost)")
+        for face, selection in faces:
+            if "Instant" not in face["types"] and not any_time:
+                continue
+            cost = mana.cost_of(face, tax, x=0)
+            if mana.reach(game, seat, cost, face, lookup) == "payable" and not face["additional_cost"]:
+                found.cast.append(f"{face['name']} (cast with {selection})")
+            elif cost is None or me.short or face["additional_cost"] or _PAID_OTHERWISE.search(me.text(obj)):
+                found.unsure.append(f"{face['name']} (what it costs here)")
     for held in table.payability(seat):
         obj = game.objects[table.handles[seat].resolve("c", held["card"])]
-        if not fast(obj):
+        if (rules.split_spells(game) and (lookup(obj.name) or {}).get("halves")) or not fast(obj):
             continue
         if len(getattr(me.card(obj), "faces", ())) == 1 and nothing_to_counter(table, me.text(obj)):
             continue  # a card of one face that only counters a spell, and no spell here that it could
