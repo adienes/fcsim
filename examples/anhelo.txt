@@ -101,5 +101,6 @@ SIDEBOARD:
 1 Splatter Technique
 1 Mental Misstep
 1 Twinning Staff
+1 Resonating Lute
 
 1 Anhelo, the Painter
