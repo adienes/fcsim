@@ -12,17 +12,17 @@
 1 Growth Spiral
 1 Cultivate
 1 Kodama's Reach
-1 Selvala, Explorer Returned
+1 Clever Concealment
 1 Hikaru Sulu, Peerless Pilot
 1 La abundancia de Yucahú
-1 Kami of the Crescent Moon
+1 Pursuit of Knowledge
 1 Flawless Maneuver
 1 Faerie Mastermind
 1 Sages of the Anima
 1 Joined Researchers
 1 Sonya Gomez, Learning Together
 1 Cut a Deal
-1 Tomorrow, Azami's Familiar
+1 Words of Wilding
 1 Trouble in Pairs
 1 Guardian Project
 1 Garruk's Uprising
@@ -55,8 +55,8 @@
 1 Serra's Emissary
 1 Vaultborn Tyrant
 1 Zopandrel, Hunger Dominus
-1 Ghalta and Mavren
-1 Nezahal, Primal Tide
+1 End-Raze Forerunners
+1 Last March of the Ents
 1 Wall of Blossoms
 1 Ancient Silver Dragon
 1 Sylvan Caryatid
