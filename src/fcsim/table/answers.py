@@ -243,7 +243,7 @@ class Answers:
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of
-        `ledger.CONCERNS`: draw, mill, life, counters, token, damage, untap, loss, combat, death, unspent_mana), each as
+        `ledger.CONCERNS`: draw, mill, life, counters, token, damage, untap, loss, combat, death, unspent_mana, sacrifice), each as
         {source, controller, text}. While the list is not empty the table does not perform such an event by itself,
         and a driver should not have it do so either: `not table.bearing("combat")` is what a driver asks before it
         applies the table's combat arithmetic unasked. For combat the list also has what the card data shows a card in

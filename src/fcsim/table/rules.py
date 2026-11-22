@@ -106,3 +106,4 @@ damage_dealt_together = _since(23, "damage_dealt_together", "A planeswalker left
 static_toughness = _since(24, "static_toughness", "An unstamped creature whose own static ability modifies its toughness cannot be buried on printed toughness alone")
 trigger_payments = _since(25, "trigger_payments", "A fixed payment offered to a drawer or caster is theirs to answer before the unpaid effect resolves")
 split_spells = _since(25, "split_spells", "A split instant or sorcery is cast as one half with that half's cost and characteristics")
+deaths_read_closely = _since(26, "deaths_read_closely", "An effect's \"instead\" keeps the table from burying a creature only in a sentence of dying, a graveyard or damage, and a sacrifice is left to its player only for where it goes")

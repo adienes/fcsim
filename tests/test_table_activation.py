@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from fcsim.cards.model import Card, activated_abilities, cost_facts
-from fcsim.table import ScriptedRunner, Table, mana
+from fcsim.table import ScriptedRunner, Table, ledger, mana
 from test_table_fixes import replays
 from test_table_payment import facts, in_play, position, tapped
 
@@ -332,6 +332,22 @@ def test_a_sacrifice_is_left_to_its_player_while_an_effect_speaks_of_where_it_go
     table.apply_hooks([{"kind": "replacement", "source": "Rest in Peace", "text": "If a card or token would be put into a graveyard from anywhere, exile it instead."}])
     done = runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
     assert tapped(table) == ["Scalding Tarn"] and table.game.seats[0].life == 39 and "sacrifice Scalding Tarn: the table has not moved it" in done["lints"][0]
+
+
+def test_an_instead_about_drawing_leaves_a_sacrifice_to_the_table():
+    """Game 8954, event 1569: Pavel Chekov's "If you would draw a card, you may instead ..." kept the table from moving a
+    sacrificed Verdant Catacombs, and would have kept it from burying a creature with lethal damage."""
+    said = {"kind": "replacement", "source": "Abundance", "text": "If you would draw a card, you may instead choose land or nonland and reveal cards from the top "
+                                                                  "of your library until you reveal a card of the chosen kind."}
+    table, runner = at([], ["Scalding Tarn", "Abundance"])
+    table.apply_hooks([said])
+    done = runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
+    assert done["log"][-1] == "Scalding Tarn is sacrificed." and "lints" not in done and in_play(table) == ["Abundance"] and replays(table)
+    assert ledger.bearing(table.game, "death") == [] and ledger.bearing(table.game, "sacrifice") == []
+    old, runner = at([], ["Scalding Tarn", "Abundance"], mechanics=25)                              # as it was played before: left to its player
+    old.apply_hooks([said])
+    done = runner.step(0, "activate", {"source": "@Scalding Tarn", "ability": FETCH})
+    assert "sacrifice Scalding Tarn: the table has not moved it" in done["lints"][0] and in_play(old) == ["Abundance", "Scalding Tarn"] and replays(old)
 
 
 GUILD = {"Tinkers' Guild": facts("Tinkers' Guild", "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, draw a card.\n{1}: Level 2\n{T}: Add {G}.\n"

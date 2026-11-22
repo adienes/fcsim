@@ -385,7 +385,7 @@ def _given(game: Game, given: list[Obj], thrown: list[Obj]) -> tuple[list[dict],
     """What a payment gives up beside mana, as charges: each card it discards and each permanent it sacrifices, unless an
     effect the table cannot apply speaks of where a permanent that is sacrificed goes."""
     owed, charges = [], [{"obj": obj.id, "discard": True} for obj in thrown]
-    kept = ledger.reason(game, "death")
+    kept = ledger.sacrifice_reason(game)
     for obj in given:
         if kept and obj.token is None:  # where it goes is an effect's to say: see `_charges`
             owed.append(f"{ops.public_name(obj)} is sacrificed for this, and the table has not moved it ({kept}): put it where it goes.")
@@ -533,7 +533,7 @@ def _priced(game: Game, seat: int, source: Obj, ability: dict, *, x, lenient: bo
             else:
                 charges.append({"obj": source.id, "counters": kind, "delta": delta, "cost": True})
     if price["sacrifice"]:
-        kept = ledger.reason(game, "death") if source.token is None else None  # a token ceases to exist wherever it would go
+        kept = ledger.sacrifice_reason(game) if source.token is None else None  # a token ceases to exist wherever it would go
         if kept or not on_table:
             owed.append(f"sacrifice {name}" + (f": the table has not moved it ({kept}), put it where it goes" if kept else ""))
         else:
@@ -580,7 +580,7 @@ def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], u
             elif dealt.amount > 0:
                 charges.append({"obj": obj.id, "damage": dealt.amount, "loses": lost.amount, **({"needed": True} if several else {})})
         if way["sacrifice"]:
-            kept = ledger.reason(game, "death") if obj.token is None else None  # a token ceases to exist wherever it would go
+            kept = ledger.sacrifice_reason(game) if obj.token is None else None  # a token ceases to exist wherever it would go
             if kept:
                 owed.append(f"{ops.public_name(obj)} is sacrificed for its mana, and the table has not moved it ({kept}): put it where it goes.")
             else:

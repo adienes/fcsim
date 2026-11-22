@@ -171,7 +171,16 @@ CONCERNS: dict[str, Concern] = {
     "combat": Concern(r"damage|prevent|protection|can't be blocked|assign", marked=False),
     "death": Concern(r"indestructible|prevent|regenerat|can't be destroyed|umbra armor|totem armor|damage can't|instead", marked=False),
     "unspent_mana": Concern(r"unspent", marked=False),
+    # Where a sacrificed permanent goes, asked since `rules.deaths_read_closely` (before, by "death"): no indestructibility or
+    # regeneration stops a sacrifice (rule 701.21a), so only an effect that would send it elsewhere bears on it.
+    "sacrifice": Concern(r"\bdie[sd]?\b|\bdestroyed\b|\bgraveyards?\b|\bleaves? the battlefield\b"),
 }
+# "death" as it is read since `rules.deaths_read_closely`: the same words, but an "instead" only in a sentence of dying, a
+# graveyard or damage. Game 8954, event 1569: Pavel Chekov's "If you would draw a card, you may instead ..." kept the table
+# from moving a sacrificed fetch land, and would have kept it from burying any creature with lethal damage.
+_GOES = r"\bdie[sd]?\b|\bdestroyed\b|\bgraveyards?\b|\bleaves? the battlefield\b|\bdamage\b"
+_DEATH_CLOSELY = Concern(r"indestructible|prevent|regenerat|can't be destroyed|umbra armor|totem armor|damage can't|"
+                         rf"(?:{_GOES})[^.\n]*\binstead\b|\binstead\b[^.\n]*(?:{_GOES})", marked=False)
 
 
 def _fits_kind(on: dict, concern: Concern) -> bool:
@@ -185,12 +194,14 @@ def expressed(entry: Entry) -> bool:
     return entry.get("kind") == "replacement" and "on" in entry and "adjust" in entry
 
 
-def bears_on(entry: Entry, kind: str) -> bool:
+def bears_on(entry: Entry, kind: str, *, closely: bool = False) -> bool:
     """Whether this entry, which the table cannot apply itself, speaks of events of this kind. Only a continuous or a
-    replacement effect can: a trigger changes nothing as it happens."""
+    replacement effect can: a trigger changes nothing as it happens. `closely` reads "death" as
+    `rules.deaths_read_closely` has it."""
     if entry.get("kind") not in ("static", "replacement") or expressed(entry):
         return False
-    return CONCERNS[kind].spoken_of(str(entry.get("text", "")))
+    concern = _DEATH_CLOSELY if closely and kind == "death" else CONCERNS[kind]
+    return concern.spoken_of(str(entry.get("text", "")))
 
 
 def bearing(game: Game, kind: str, *, controller: int | None = None, present: bool = True) -> list[Entry]:
@@ -198,7 +209,8 @@ def bearing(game: Game, kind: str, *, controller: int | None = None, present: bo
     apply: while there is one, the table does not perform such an event by itself. With `controller`, only that
     player's permanents count. `present` is False only to replay a journal from when an entry counted for the rest
     of the call in which its permanent left."""
-    return [e for e in game.ledger if bears_on(e, kind) and (controller is None or e.get("controller") == controller)
+    closely = rules.deaths_read_closely(game)
+    return [e for e in game.ledger if bears_on(e, kind, closely=closely) and (controller is None or e.get("controller") == controller)
             and (not present or (e.get("source") is None and "expires" in e)
                  or (e.get("source") in game.objects and game.objects[e["source"]].zone == "battlefield"))]
 
@@ -216,6 +228,11 @@ def said(game: Game, entry: Entry) -> str:
 def reason(game: Game, kind: str, *, controller: int | None = None) -> str | None:
     """Why the table does not perform an event of this kind by itself, or None if nothing on the ledger bears on it."""
     return "; ".join(said(game, e) for e in bearing(game, kind, controller=controller)) or None
+
+
+def sacrifice_reason(game: Game) -> str | None:
+    """Why the table does not move a permanent sacrificed for a cost by itself, or None."""
+    return reason(game, "sacrifice" if rules.deaths_read_closely(game) else "death")
 
 
 # ---- replacement effects written as data -----------------------------------------------------------------------------

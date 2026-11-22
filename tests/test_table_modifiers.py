@@ -138,6 +138,15 @@ def test_what_bears_on_a_kind_of_event_is_one_notion_read_from_data():
     assert not bears("{T}, Pay 2 life: Draw a card. This creature can't be blocked.", "draw")              # the mark is in another sentence
     assert not bears("Creature cards in your graveyard can't be the targets of spells.", "mill")
     assert not bears("x", "draw") and set(ledger.CONCERNS) >= {"draw", "mill", "life", "counters", "token", "damage", "untap", "loss", "combat", "death"}
+    # Since `rules.deaths_read_closely`, an "instead" bears on a death only in a sentence of dying, a graveyard or damage,
+    # and a sacrifice only on where it goes: no indestructibility stops one (rule 701.21a).
+    def closely(text: str, kind: str = "death") -> bool:
+        return ledger.bears_on({"kind": "replacement", "text": text, "source": 1, "controller": 0}, kind, closely=True)
+    abundance = "If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library."
+    assert bears(abundance, "death", "replacement") and not closely(abundance) and not closely(abundance, "sacrifice")
+    assert closely("If a creature would die, exile it instead.") and closely("If a card would be put into a graveyard from anywhere, exile it instead.", "sacrifice")
+    assert closely("If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.")
+    assert closely("Creatures you control have indestructible.") and not closely("Creatures you control have indestructible.", "sacrifice")
 
 
 def test_combat_damage_the_table_works_out_is_changed_as_it_is_dealt_and_says_what_it_is_unsure_of():
