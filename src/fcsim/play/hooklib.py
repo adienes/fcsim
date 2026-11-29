@@ -33,11 +33,14 @@ class HookLibrary:
         self.known = self._reusable(saved)
 
     def _reusable(self, entries: dict[str, list[dict]]) -> dict[str, list[dict]]:
-        """Exclude grants we can rule out from the printed faces. The original object keeps its full ledger."""
+        """Exclude grants we can rule out from the printed faces, and every entry for a card that enters as a copy. The
+        original object keeps its full ledger."""
         kept = {}
         for name, hooks in entries.items():
-            card = self.database.find(name) if hooks and not name.startswith("token:") else None
-            if card:
+            card = self.database.find(name) if not name.startswith("token:") else None
+            if card is not None and enters_as_a_copy(card):
+                continue
+            if card and hooks:
                 lines = [line.strip() for face in card.faces for line in re.sub(r"\([^)]*\)", "", face.oracle_text).splitlines() if line.strip()]
                 if all(re.fullmatch(r"\{T\}: Add [^.]*\.", line) for line in lines):
                     hooks = []
@@ -90,8 +93,8 @@ class HookLibrary:
         """Whether a permanent of this card arrives with nothing owed: the library holds an entry for it with as many
         triggers and replacement effects as its text has, or its text has nothing a hook could say. A card that is never
         a permanent owes none."""
-        if not _a_permanent(card):
-            return True
+        if not _a_permanent(card) or enters_as_a_copy(card):
+            return True  # a copy is described in its own game, as what it copied
         if card.name in self.known:
             return _incomplete(card, self.known[card.name]) is None
         return trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name)
@@ -110,6 +113,8 @@ class HookLibrary:
         card = self.database.find(obj.name)
         if card is None:
             return False
+        if enters_as_a_copy(card):
+            return described
         if obj.name not in self.known:
             return needs_nothing_written(card, self.known) or (trigger_abilities(card) == 0 and _hookless(card.front.oracle_text, card.keywords, card.name))
         return needs_nothing_written(card, self.known) or (described and _incomplete(card, self.known[obj.name]) is None)
@@ -117,6 +122,21 @@ class HookLibrary:
 
 def _a_permanent(card) -> bool:
     return not {"Instant", "Sorcery"} & set(card.table_facts().get("types") or [])
+
+
+# A permanent whose abilities are settled as it enters, by a copy or by a choice. What an audit writes for one describes that
+# game's copy or choice, and is no description of the card: kept in the library, Sakashima the Impostor and Spark Double were
+# Archon of Cruelty in every later game, and Herald's Horn and Urza's Incubator favoured Dragons and Slivers in decks of Wizards.
+def enters_as_a_copy(card) -> bool:
+    """Whether this card's permanent may enter as a copy of something: it is whatever it copied, and nothing the library could hold."""
+    return bool(re.search(r"\benters? as a copy\b", card.front.oracle_text, re.I))
+
+
+def chooses_as_it_enters(card) -> bool:
+    """Whether this card's permanent makes a choice as it enters ("As Herald's Horn enters, choose a creature type"): what
+    is written for it outside a game says "the chosen type"; what an audit writes may say which, and is not kept."""
+    itself = "|".join(re.escape(n) for n in {card.name, card.front.name, card.front.name.split(",")[0]})
+    return bool(re.search(rf"\bAs (?:this \w+|{itself}) enters, choose\b", card.front.oracle_text, re.I))
 
 
 def describe_cards(names: list[str], auditor, library: HookLibrary, *, batch: int = 8, echo=lambda line: None) -> dict:
@@ -344,6 +364,8 @@ def names_a_player(hook: dict, names: list[str], own: str) -> str | None:
 def needs_nothing_written(card, known_hooks: dict) -> bool:
     """A card the auditor has nothing to write down for: it only taps for mana or has keywords the
     table is already told, or every hook an auditor wrote for it before is one the table handles."""
+    if enters_as_a_copy(card):
+        return False  # what it copies is chosen as it resolves, and its hooks are that thing's
     if any(h.get("script") and h.get("script_seen", 0) < 2 and not h.get("script_revoked") for h in known_hooks.get(card.name, [])):
         return False  # its script is waiting for a second opinion, which only an audit can give
     if card.name in known_hooks:

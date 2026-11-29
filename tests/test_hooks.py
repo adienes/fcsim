@@ -203,6 +203,35 @@ def test_an_audit_waits_only_for_a_permanent_it_still_owes_hooks(database, tmp_p
     assert pod.audits.undescribed() == ["Zombie"]                              # a token whose keyword is a trigger, made as no token in the library was
 
 
+def test_what_a_permanent_copied_or_chose_as_it_entered_is_never_kept_for_another_game(database, tmp_path):
+    """Sakashima the Impostor copied Archon of Cruelty in one game, and the library gave every later Sakashima, and Spark
+    Double, Archon's trigger and told the auditor it owed nothing more; Herald's Horn favoured Dragons in a deck of Wizards."""
+    archon = {"controller": "its controller", "kind": "event_trigger", "on": {"event": "enters", "self": True, "who": "you"},
+              "text": "Whenever this creature enters or attacks, target opponent sacrifices a creature or planeswalker of their choice."}
+    library = tmp_path / "hooks.json"
+    library.write_text(json.dumps({"Sakashima the Impostor": [archon], "Spark Double": [archon]}))   # as the real one was
+    pod = pod_by_hand(database, tmp_path, library)
+    table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    assert not {"Sakashima the Impostor", "Spark Double"} & set(pod.audits.known_hooks)
+    assert not needs_nothing_written(database.find("Sakashima the Impostor"), {"Sakashima the Impostor": []})   # its cast is audited
+    ids = table.game.seats[me].library[:2]
+    table.game.objects[ids[0]].name, table.game.objects[ids[1]].name = "Sakashima the Impostor", "Herald's Horn"
+    table.patch([{"op": "move", "objs": ids, "to": "battlefield"}], "test")
+    pod.audits.rehook()
+    assert table.game.ledger == [] and set(pod.audits.undescribed()) == {"Sakashima the Impostor", "Herald's Horn"}
+    handle = {table.game.objects[i].name: table.handles[None].of("c", i) for i in table.game.battlefield}
+    verdict = {**OK, "hooks": [{**archon, "handle": handle["Sakashima the Impostor"], "source": "Sakashima the Impostor"},
+                               {"kind": "static", "handle": handle["Herald's Horn"], "source": "Herald's Horn",
+                                "text": "Creature spells you cast of the chosen type (Wizard) cost {1} less to cast."}]}
+    pod.audits.apply_verdict(verdict, Reply(data=verdict, text="", seconds=0.0), snapshot=("", [], len(table.events)), unit=[], end=len(table.events), turn=1)
+    assert len(table.game.ledger) == 2 and pod.audits.undescribed() == ["Herald's Horn"]   # this game has both; the Horn's upkeep trigger is still owed
+    assert not {"Sakashima the Impostor", "Herald's Horn"} & set(pod.audits.known_hooks)
+    # Outside a game nothing has been chosen: the Horn's description is kept, and a copy's is not.
+    generic = {"controller": "its controller", "kind": "static", "text": "Creature spells you cast of the chosen type cost {1} less to cast."}
+    pod.audits.hooks.remember({"Herald's Horn": [generic], "Spark Double": [archon]})
+    assert json.loads(library.read_text()) == {"Herald's Horn": [generic]}
+
+
 CRYSTAL = ("Blue spells you cast cost {1} less to cast.\nIf an opponent would mill one or more cards, they mill that many cards plus four instead.\n"
            "{4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.")
 PLUS_FOUR = {"kind": "replacement", "controller": "its controller", "on": {"event": "milled", "who": "opponent"}, "adjust": {"plus": 4},

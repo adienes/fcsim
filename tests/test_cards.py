@@ -31,7 +31,7 @@ TALRAND = """1 Sol Ring
 def database(tmp_path_factory):
     path = tmp_path_factory.mktemp("cards") / "cards.sqlite"
     objects = [json.loads(line) for line in FIXTURE.read_text(encoding="utf-8").splitlines()]
-    assert CardDatabase.build(objects, path, source="fixture", updated_at="2026-09-20T00:00:00+00:00") == 37
+    assert CardDatabase.build(objects, path, source="fixture", updated_at="2026-09-20T00:00:00+00:00") == 40
     return CardDatabase(path)
 
 
@@ -278,8 +278,8 @@ def test_a_second_search_does_not_parse_every_card_again(database, monkeypatch):
     real = model.Card.from_dict.__func__
     monkeypatch.setattr(model.Card, "from_dict", classmethod(lambda cls, data: parsed.append(data["name"]) or real(cls, data)))
     first = search("t:instant", fresh)
-    assert len(parsed) == 37
-    assert search("t:instant", fresh) == first and search("o:counter", fresh)["total"] >= 1 and len(parsed) == 37   # parsed once per database
+    assert len(parsed) == 40
+    assert search("t:instant", fresh) == first and search("o:counter", fresh)["total"] >= 1 and len(parsed) == 40   # parsed once per database
 
 
 def _card(name, text, *, type_line="Artifact", cost="", produced=(), **more):

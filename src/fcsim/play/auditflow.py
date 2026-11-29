@@ -16,7 +16,8 @@ from ..audit import SERIOUS, Auditor
 from ..table import Table
 from .corrections import Corrections
 from .hooklib import (
-    HookLibrary, absolute, hook_key, library_key, names_a_player, needs_nothing_written, own_trigger, printed, relative, script_trusted,
+    HookLibrary, absolute, chooses_as_it_enters, hook_key, library_key, names_a_player, needs_nothing_written, own_trigger, printed, relative,
+    script_trusted,
 )
 from .questions import Questions
 from .sitting import Sitting
@@ -294,6 +295,8 @@ class AuditFlow:
                 if named:
                     del fresh[name]
                     record.setdefault("hooks_refused", []).append(f"{source.name}: its hooks name {named[0]}; the library keeps what it had")
+                elif card is not None and chooses_as_it_enters(card):
+                    del fresh[name]  # they may say what was chosen in this game; a copy is never kept at all (see `enters_as_a_copy`)
             self.hooks.remember(fresh)
         for finding in verdict.get("findings", []):
             # One finding against a scripted resolution and the script is never trusted again, in this game or a later one.
