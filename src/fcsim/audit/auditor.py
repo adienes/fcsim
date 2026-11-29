@@ -76,7 +76,7 @@ def record(table: Table, since_event: int, until_event: int | None = None) -> li
             continue
         flush_passes()
         actor = table.game.seats[event["seat"]].name if event["seat"] is not None else "the table"
-        lines.append(f"event {event['n']} ({actor}, {event['tool']}, during {event['step']}): " + " ".join(event["public"]))
+        lines.append(f"event {event['n']} ({actor}, {event['tool']}, during {event['step']}): " + " ".join(event["public"] + event.get("judged", [])))
         lines += [f"    table warning: {lint}" for lint in event["lints"]]
     flush_passes()
     return lines

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
+from fcsim.audit.auditor import record
 from fcsim.table import ScriptedRunner, Table
 from test_table import hand, pass_until, seats, spell_in_hand, started
 from test_table_fixes import replays
@@ -143,6 +146,10 @@ def test_the_table_queues_a_trigger_the_moment_its_event_happens():
     assert table.expected() == [(1, "triggers")] and "made-up cast trigger" in table.view(1)["waiting_triggers"][0]["text"]
     runner.step(1, "skip_trigger", {"pending": table.view(1)["waiting_triggers"][0]["handle"], "because": "does not apply"})
     assert table.expected() == [(1, "priority")]
+    # Game 5177: a reason can speak of a hand, so the table hears only that it was declined; the auditor and the seat hear why.
+    assert "does not apply" not in json.dumps([table.act(0, "get_log"), table.act(2, "get_log")])
+    assert "does not apply" in json.dumps(table.act(1, "get_log"))
+    assert any("does not put a trigger on the stack" in line and "does not apply" in line for line in record(table, 0))
     assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
 
 

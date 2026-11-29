@@ -21,9 +21,12 @@ from .told import known
 @dataclass
 class Told:
     """What a batch produced: a public sentence per op, private sentences by seat, objects the
-    caller should be shown, and plain values (rolls, flips) to return."""
+    caller should be shown, and plain values (rolls, flips) to return. `judged` is what a seat says to the auditor
+    and to no other player: a reason, which may speak of its hand (game 5177: a declined trigger's reason, "only
+    Call Forth the Tempest, MV 8", was read aloud to the table, and an opponent attacked on it)."""
     public: list[str] = field(default_factory=list)
     private: dict[int, list[str]] = field(default_factory=dict)
+    judged: list[str] = field(default_factory=list)
     show: list[int] = field(default_factory=list)
     values: list = field(default_factory=list)
 

@@ -90,8 +90,9 @@ PLAYER_TOOLS = [
           + scripting.VOCABULARY + ".",
           {"source": _HANDLE, "text": {"type": "string"}, "targets": _AS_CAST["targets"], "pending": {"type": "string"},
            "script": {"type": "array", "items": {"type": "object"}}, "additional": {"type": "string"}, "pass": _HOLD}),
-    _tool("skip_trigger", "Decline a waiting trigger: a \"may\" you do not want, one whose condition is false, or all that is left of one "
-          "that triggered several times.", {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
+    _tool("skip_trigger", "Decline a waiting trigger: an unwanted \"may\", a false condition, or the rest of one that triggered several "
+          "times. Only the auditor sees `because`.",
+          {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
     _tool("resolve", "Carry out the effect of your spell or ability that is resolving, in one call or in several (draw, see the cards, "
           "then choose). With `finish` true the resolution ends once these mutations are made (none if nothing is left to do): a "
           "spell's card goes to `card_to`, \"graveyard\" by default or \"battlefield\" for a permanent (with `enters`). With priority "

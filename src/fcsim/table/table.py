@@ -372,6 +372,7 @@ class Table(Answers, Host, Journal):
                  "round": self.game.seats[before.active].turns_taken if before.number else 0,
                  "random": list(self.dice.recorded), "public": told.public,
                  "private": {str(s): lines for s, lines in told.private.items()}, "lints": lints,
+                 **({"judged": told.judged} if told.judged else {}),
                  # What the table saw happen in the call, each with what it was the doing of (`triggers.doing`): a reader need not work it out again.
                  # `cause` is what the call itself was the doing of: a state-based action that follows a spell's resolution is told with the spell.
                  **({"facts": saw, "cause": doing} if rules.doings_recorded(game) else {})}
@@ -731,9 +732,12 @@ class Table(Answers, Host, Journal):
         return found[0]["id"] if found else False
 
     def _do_skip_trigger(self, game: Game, seat: int, args: dict):
+        # The table hears that it was declined; why is for the auditor, as a player at a real table says only "no".
         trigger = turn.trigger_handled(game, args["pending"])
-        return ops.Told(public=[f"{self._name(seat)} does not put a trigger on the stack: {trigger['text']} "
-                                f"({args.get('because', 'no reason given')})."])
+        because = str(args.get("because") or "no reason given")
+        return ops.Told(public=[f"{self._name(seat)} does not put a trigger on the stack: {trigger['text']}"],
+                        private={seat: [f"Your reason, told to the auditor and to no other player: {because}"]},
+                        judged=[f"Reason given to the auditor: {because}"])
 
     def _do_act(self, game: Game, seat: int, args: dict):
         if game.control.kind == "request" and any(r["id"] == game.control.detail["request"] and (r.get("mana_cost") or r.get("then") == "optional_draw") for r in game.requests):
