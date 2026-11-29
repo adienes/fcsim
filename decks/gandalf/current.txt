@@ -10,7 +10,7 @@
 1 Barrin, Tolarian Archmage
 1 Bloodstained Mire
 1 Boros Charm
-1 Brainstorm
+1 Stock Up
 1 Chameleon, Master of Disguise
 1 City of Brass
 1 Clever Concealment
@@ -35,7 +35,7 @@
 1 Jace, Vryn's Prodigy
 1 Kaza, Roil Chaser
 1 Kitsa, Otterball Elite
-1 Krile Baldesion
+1 Recurring Insight
 1 Kykar, Wind's Fury
 1 Lier, Disciple of the Drowned
 1 Lórien Revealed
