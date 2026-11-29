@@ -5,8 +5,8 @@
 1 Arcane Signet
 1 Arid Mesa
 1 Ashling, Rekindled
-1 Baral, Chief of Compliance
 1 Baral's Expertise
+1 Baral, Chief of Compliance
 1 Barrin, Tolarian Archmage
 1 Bloodstained Mire
 1 Boros Charm
@@ -14,6 +14,7 @@
 1 Call Forth the Tempest
 1 Clever Concealment
 1 Command Tower
+1 Counterspell
 1 Cryptic Command
 1 Echocasting Symposium
 1 Fellwar Stone
@@ -21,6 +22,7 @@
 1 Flooded Strand
 1 Flowering of the White Tree
 1 Full Throttle
+1 Gandalf the White
 1 Gandalf, Goblins' Bane
 1 Generous Gift
 1 Glasspool Mimic
@@ -28,13 +30,11 @@
 1 Great Train Heist
 1 Hallowed Fountain
 1 Harmonic Prodigy
-1 Harmonized Crescendo
 1 Hurkyl, Master Wizard
 1 Improvisation Capstone
 5 Island
 1 Kaza, Roil Chaser
 1 Kitsa, Otterball Elite
-1 Krile Baldesion
 1 Kykar, Wind's Fury
 1 Lier, Disciple of the Drowned
 1 Mana Confluence
@@ -44,6 +44,7 @@
 5 Mountain
 1 Naru Meha, Master Wizard
 1 Niv-Mizzet, Parun
+1 Path to Exile
 5 Plains
 1 Plateau
 1 Plaza of Heroes
@@ -64,7 +65,6 @@
 1 Sol Ring
 1 Spark Double
 1 Steam Vents
-1 Stenn, Paranoid Partisan
 1 Step Through
 1 Sublime Epiphany
 1 Swords to Plowshares
