@@ -107,3 +107,5 @@ static_toughness = _since(24, "static_toughness", "An unstamped creature whose o
 trigger_payments = _since(25, "trigger_payments", "A fixed payment offered to a drawer or caster is theirs to answer before the unpaid effect resolves")
 split_spells = _since(25, "split_spells", "A split instant or sorcery is cast as one half with that half's cost and characteristics")
 deaths_read_closely = _since(26, "deaths_read_closely", "An effect's \"instead\" keeps the table from burying a creature only in a sentence of dying, a graveyard or damage, and a sacrifice is left to its player only for where it goes")
+permanent_spells_enter = _since(27, "permanent_spells_enter", "A permanent spell whose resolution is finished with nowhere named enters the battlefield (rule 608.3)")
+copies_enter_as_copies = _since(27, "copies_enter_as_copies", "A permanent that enters as a copy of another (`enters`: copy_of) is what it copies to the table (rule 707.2)")

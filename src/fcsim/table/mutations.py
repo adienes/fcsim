@@ -100,6 +100,9 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         return None
 
     obj.zone = to
+    if obj.copying is not None:  # a copy effect ends as its permanent leaves: Spark Double is a 0/0 Illusion again
+        obj.type_line = ((getattr(game, "_lookup", None) or (lambda name: None))(obj.name) or {}).get("type_line", obj.type_line)
+        obj.copying = None
     if obj.token is None and (lookup := getattr(game, "_lookup", None)) and (rules.modal_lands(game) or rules.adventures(game)):
         card = lookup(obj.name) or {}
         if card.get("halves") and rules.split_spells(game):
@@ -131,6 +134,12 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
         obj.tapped = _enters_tapped(game, obj, enters)
         obj.counters = {kind: int(n) for kind, n in (enters.get("counters") or {}).items()}
         obj.attached_to = enters.get("attached_to")
+        if enters.get("copy_of") is not None and rules.copies_enter_as_copies(game):
+            # Glasspool Mimic entered as a copy of Harmonic Prodigy, its player said so, and the table buried it as a 0/0.
+            copied = get(game, enters["copy_of"])
+            obj.copying = copied.copying or {"name": copied.name, "type_line": copied.type_line, **({"token": copied.token} if copied.token else {})}
+            obj.type_line = obj.copying["type_line"]
+            obj.annotations.append({"text": f"A copy of {obj.copying['name']} (rule 707.2).", "expires": None})
         game.battlefield.append(obj.id)
     elif to != "stack":
         target = getattr(game.seats[obj.owner], to)

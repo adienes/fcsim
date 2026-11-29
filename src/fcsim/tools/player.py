@@ -21,7 +21,7 @@ _PAYMENT = {"type": ["string", "object"],
                            "note": {"type": "string"}}}
 _AS_CAST = {"targets": {"type": "array", "items": {"type": "object"}, "description": "As for cast."},
             "payment": {"type": ["string", "object"], "description": "As for cast."}}
-_ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\": true, \"counters\": {\"+1/+1\": 2}, \"attached_to\": handle}."}
+_ENTERS = {"type": "object", "description": "How a permanent enters: {\"tapped\": true, \"counters\": {\"+1/+1\": 2}, \"attached_to\": handle, \"copy_of\": handle}."}
 # The mutation manual is the table's own, written from the registry that checks a mutation's arguments (`ops.manual`); what
 # follows it here is advice on using them that no single mutation's line can give.
 MUTATIONS = ops.manual() + """
@@ -93,10 +93,10 @@ PLAYER_TOOLS = [
     _tool("skip_trigger", "Decline a waiting trigger: an unwanted \"may\", a false condition, or the rest of one that triggered several "
           "times. Only the auditor sees `because`.",
           {"pending": {"type": "string"}, "because": {"type": "string"}}, ("pending", "because")),
-    _tool("resolve", "Carry out the effect of your spell or ability that is resolving, in one call or in several (draw, see the cards, "
-          "then choose). With `finish` true the resolution ends once these mutations are made (none if nothing is left to do): a "
-          "spell's card goes to `card_to`, \"graveyard\" by default or \"battlefield\" for a permanent (with `enters`). With priority "
-          "and your own spell or ability on top of the stack, it first passes for you. " + MUTATIONS,
+    _tool("resolve", "Carry out the effect of your resolving spell or ability, in one call or in several (draw, see the cards, "
+          "then choose). With `finish` true the resolution ends after these mutations (none if nothing is left to do): a "
+          "spell's card goes to `card_to`, by default the battlefield for a permanent (with `enters`), else the graveyard. With priority "
+          "and your own spell or ability on top of the stack, it passes first. " + MUTATIONS,
           {"mutations": _BATCH, "finish": {"type": "boolean"}, "card_to": {"type": "string"},
            "enters": {"type": "object", "description": "As for play_land."},
            "pass": {"type": "boolean", "description": "With `finish`: pass priority after, to let the rest of the stack resolve or when "

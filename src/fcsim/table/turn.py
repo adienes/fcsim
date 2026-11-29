@@ -12,6 +12,7 @@ import re
 
 from . import ledger, mana, mutations, offers, rules, state_based, triggers
 from .model import STEPS, Control, Dice, Game, Obj, Request, Resolution, Resume, StackItem, TableError, resume
+from .told import CARD_TYPES
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
 _HOLDABLE = frozenset({"untap", "draw", "cleanup"})
@@ -438,8 +439,9 @@ def finish_resolution(game: Game, card_to: str | None = None, enters: dict | Non
     obj = game.objects.get(item.obj) if item.obj is not None else None
     if obj is not None and obj.zone == "stack":
         adventuring = rules.adventures(game) and "Adventure" in obj.type_line.partition("—")[2].split() and not obj.face_down
-        if card_to is None:
-            card_to = "exile" if adventuring else "graveyard"
+        if card_to is None:  # Roaming Throne resolved by hand, its resolution was finished, and it went to the graveyard
+            permanent = rules.permanent_spells_enter(game) and any(word in CARD_TYPES for word in obj.type_line.split("//")[0].split("—")[0].split())
+            card_to = "exile" if adventuring else "battlefield" if permanent else "graveyard"
         mutations.move(game, obj, card_to, controller=item.controller, enters=enters, face_down=_stays_face_down(game, item, card_to))
         if adventuring and card_to == "exile":
             obj.annotations.append({"text": f"{game.seats[item.controller].name} may cast this card from exile as its non-Adventure face.", "expires": None})

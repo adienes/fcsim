@@ -35,7 +35,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 26
+MECHANICS = 27
 
 
 NAMELESS = "a triggered ability"  # what an ability with no permanent or card to its name goes by on the stack, and wherever the journal names it
@@ -121,6 +121,7 @@ class Obj:
     stays: bool = False                               # a commander its owner chose to leave in this zone (rule 903.9a is a "may")
     level: int | None = None                          # a Class's level, a designation and no counter (rule 716.2b); None is level 1 (716.2d)
     public: bool = False                              # everyone knows its face
+    copying: dict | None = None                       # what it entered as a copy of (rule 707.2): {"name", "type_line"}, and a token's "token"
     known_by: set[int] = field(default_factory=set)   # seats that know its face while it is not public
 
     def face_known_to(self, viewer: int | None) -> bool:

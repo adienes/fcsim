@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import functools
 import re
+from dataclasses import replace
 from collections.abc import Callable
 
 from ..cards.model import activated_abilities, always_enters_tapped, combat_facts, mana_abilities
@@ -27,7 +28,7 @@ PREDEFINED = {
     "Vibranium": "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",   # 111.10w
 }
 _FACE_DOWN = {"types": ["Creature"], "type_line": "Creature", "power": "2", "toughness": "2", "keywords": [], "mana": [], "abilities": [], "combat": None, "text": ""}
-_CARD_TYPES = ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker")
+CARD_TYPES = ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker")
 
 
 @functools.lru_cache(maxsize=512)
@@ -63,13 +64,15 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
     Empty for a card the table was told nothing about."""
     if obj.face_down:
         return _FACE_DOWN
+    if obj.copying is not None:  # a permanent that entered as a copy is what it copies, as a token copy is
+        return known(replace(obj, name=obj.copying["name"], token=obj.copying.get("token"), copying=None), lookup)
     card = _at_its_level((lookup(obj.name) if lookup else None) or {}, obj)
     if (back := card.get("land_back")) and obj.type_line == back["type_line"] and obj.zone == "battlefield":
         card = back
     if obj.token is None:
         return card
     token, text = obj.token, text_of(obj)
-    mine = {"type_line": obj.type_line, "types": [word for word in obj.type_line.split("—")[0].split() if word in _CARD_TYPES],
+    mine = {"type_line": obj.type_line, "types": [word for word in obj.type_line.split("—")[0].split() if word in CARD_TYPES],
             **({"enters_tapped": True} if always_enters_tapped(text, obj.name) else {}),
             "keywords": [str(k) for k in token.get("keywords", [])], "text": text, "mana": list(_mana(text, obj.type_line, obj.name)),
             "abilities": list(_abilities(text, obj.type_line, obj.name)), "combat": _combat(text, obj.name),
