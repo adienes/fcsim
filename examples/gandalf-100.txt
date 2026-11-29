@@ -1,0 +1,89 @@
+1 Alisaie Leveilleur
+1 Alphinaud Leveilleur
+1 Ancestral Vision
+1 Approach of the Second Sun
+1 Arcane Signet
+1 Arid Mesa
+1 Ashling, Rekindled
+1 Baral, Chief of Compliance
+1 Baral's Expertise
+1 Barrin, Tolarian Archmage
+1 Bloodstained Mire
+1 Boros Charm
+1 Cadric, Soul Kindler
+1 Call Forth the Tempest
+1 Clever Concealment
+1 Command Tower
+1 Cryptic Command
+1 Echocasting Symposium
+1 Fellwar Stone
+1 Flame of Anor
+1 Flooded Strand
+1 Flowering of the White Tree
+1 Full Throttle
+1 Gandalf, Goblins' Bane
+1 Generous Gift
+1 Glasspool Mimic
+1 Gogo, Master of Mimicry
+1 Great Train Heist
+1 Hallowed Fountain
+1 Harmonic Prodigy
+1 Harmonized Crescendo
+1 Hurkyl, Master Wizard
+1 Improvisation Capstone
+5 Island
+1 Kaza, Roil Chaser
+1 Kitsa, Otterball Elite
+1 Krile Baldesion
+1 Kykar, Wind's Fury
+1 Lier, Disciple of the Drowned
+1 Mana Confluence
+1 Marsh Flats
+1 Minamo, School at Water's Edge
+1 Misty Rainforest
+5 Mountain
+1 Naru Meha, Master Wizard
+1 Niv-Mizzet, Parun
+5 Plains
+1 Plateau
+1 Plaza of Heroes
+1 Polluted Delta
+1 Prismatic Vista
+1 Quantum Misalignment
+1 Raff, Weatherlight Stalwart
+1 Raise the Palisade
+1 Raugrin Triome
+1 Relic of Legends
+1 Roaming Throne
+1 Sacred Foundry
+1 Sakashima of a Thousand Faces
+1 Sakashima the Impostor
+1 Scalding Tarn
+1 Sea Gate Restoration
+1 Seize the Day
+1 Sol Ring
+1 Spark Double
+1 Steam Vents
+1 Stenn, Paranoid Partisan
+1 Step Through
+1 Sublime Epiphany
+1 Swords to Plowshares
+1 Talisman of Conviction
+1 Talisman of Creativity
+1 Talisman of Progress
+1 The Arkenstone
+1 The Emperor of Palamecia
+1 Three Steps Ahead
+1 Time Warp
+1 Tundra
+1 Urza's Ruinous Blast
+1 Venser, Shaper Savant
+1 Vivi Ornitier
+1 Volcanic Island
+1 Waves of Aggression
+1 Windswept Heath
+1 Wizard's Staff
+1 Wooded Foothills
+1 World at War
+
+1 Gandalf, Party Guest
