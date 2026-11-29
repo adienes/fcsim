@@ -11,7 +11,6 @@
 1 Bloodstained Mire
 1 Boros Charm
 1 Cadric, Soul Kindler
-1 Call Forth the Tempest
 1 Clever Concealment
 1 Command Tower
 1 Counterspell
@@ -19,6 +18,7 @@
 1 Echocasting Symposium
 1 Fellwar Stone
 1 Flame of Anor
+1 Flawless Maneuver
 1 Flooded Strand
 1 Flowering of the White Tree
 1 Full Throttle
