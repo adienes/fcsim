@@ -180,3 +180,25 @@ def test_a_question_is_read_by_the_kind_and_the_event_its_record_gives_and_what_
     assert "  turn 2 overrule (a finding about Bob that nobody had contested, before Ann (0 life, rule 704.5a) was removed): It had resolved." in text
     (game / "report.json").unlink()
     assert "not asked, and passed for" not in render(status(game))            # a game still being played has no report yet, and nothing is said of what nobody has counted
+
+
+def test_a_modal_card_with_a_land_on_its_back_is_a_land_in_hand():
+    """Game 7618: Gandalf held Sea Gate Restoration // Sea Gate, Reborn and no other land, and was reported as having none to play."""
+    from types import SimpleNamespace
+
+    from fcsim.cards.model import Card
+    from fcsim.play.status import lands_in_hand
+
+    face = {"power": None, "toughness": None, "loyalty": None}
+    sea_gate = Card.from_dict({
+        "oracle_id": "x", "name": "Sea Gate Restoration // Sea Gate, Reborn", "layout": "modal_dfc", "mana_cost": "{4}{U}{U}{U}",
+        "mana_value": 7.0, "type_line": "Sorcery // Land", "color_identity": ["U"], "keywords": [], "produced_mana": ["U"],
+        "legality": "legal", "game_changer": False, "edhrec_rank": None, "price_usd": None, "scryfall_uri": "",
+        "faces": [{**face, "name": "Sea Gate Restoration", "mana_cost": "{4}{U}{U}{U}", "type_line": "Sorcery",
+                   "oracle_text": "Draw cards equal to the number of cards in your hand plus one."},
+                  {**face, "name": "Sea Gate, Reborn", "mana_cost": "", "type_line": "Land",
+                   "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}."}]})
+    cards = {sea_gate.name: sea_gate.table_facts()}
+    objects = {1: SimpleNamespace(name=sea_gate.name, type_line="Sorcery"), 2: SimpleNamespace(name="Swords to Plowshares", type_line="Instant")}
+    game = SimpleNamespace(objects=objects, seats=[SimpleNamespace(hand=[1, 2])])
+    assert lands_in_hand(game, 0, cards.get) == [sea_gate.name]
