@@ -1,4 +1,4 @@
-1 Aether Gale
+1 Krile Baldesion
 1 Alisaie Leveilleur
 1 Alphinaud Leveilleur
 1 Ancestral Vision
@@ -21,7 +21,7 @@
 1 Fellwar Stone
 1 Flame of Anor
 1 Flooded Strand
-1 Full Throttle
+1 Cadric, Soul Kindler
 1 Gadwick, the Wizened
 1 Gandalf, Goblins' Bane
 1 Generous Gift
