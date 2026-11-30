@@ -10,12 +10,12 @@
 1 Barrin, Tolarian Archmage
 1 Bloodstained Mire
 1 Boros Charm
-1 Stock Up
+1 Brainstorm
 1 Chameleon, Master of Disguise
 1 City of Brass
 1 Clever Concealment
 1 Command Tower
-1 Echocasting Symposium
+1 Ponder
 1 Exotic Orchard
 1 Fact or Fiction
 1 Fellwar Stone
