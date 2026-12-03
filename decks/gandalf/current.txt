@@ -1,28 +1,28 @@
-1 Krile Baldesion
-1 Alisaie Leveilleur
-1 Alphinaud Leveilleur
+1 Akroma's Will
+1 Alania, Divergent Storm
 1 Ancestral Vision
+1 Apex of Power
 1 Arcane Signet
 1 Arid Mesa
 1 Ashling, Rekindled
+1 Azami, Lady of Scrolls
+1 Balmor, Battlemage Captain
 1 Baral, Chief of Compliance
 1 Baral's Expertise
 1 Barrin, Tolarian Archmage
+1 Big Score
 1 Bloodstained Mire
-1 Boros Charm
 1 Brainstorm
+1 Call Forth the Tempest
 1 Chameleon, Master of Disguise
 1 City of Brass
-1 Clever Concealment
 1 Command Tower
-1 Ponder
+1 Delay
 1 Exotic Orchard
-1 Fact or Fiction
 1 Fellwar Stone
 1 Flame of Anor
 1 Flooded Strand
-1 Cadric, Soul Kindler
-1 Gadwick, the Wizened
+1 Frantic Search
 1 Gandalf, Goblins' Bane
 1 Generous Gift
 1 Glasspool Mimic
@@ -33,57 +33,57 @@
 1 Improvisation Capstone
 5 Island
 1 Jace, Vryn's Prodigy
+1 Jori En, Ruin Diver
+1 Karn's Temporal Sundering
 1 Kaza, Roil Chaser
 1 Kitsa, Otterball Elite
-1 Recurring Insight
 1 Kykar, Wind's Fury
-1 Lier, Disciple of the Drowned
 1 Lórien Revealed
 1 Mana Confluence
 1 Mana Sculpt
+1 March of Swirling Mist
 1 Marsh Flats
 1 Minamo, School at Water's Edge
 1 Misty Rainforest
+1 Mizzix's Mastery
 5 Mountain
-1 Naru Meha, Master Wizard
+1 Narset's Reversal
+1 Negate
+1 Pact of Negation
 1 Path to Exile
 5 Plains
 1 Plaza of Heroes
 1 Polluted Delta
 1 Prismatic Vista
-1 Quantum Misalignment
 1 Raff, Weatherlight Stalwart
 1 Raise the Palisade
 1 Ral, Monsoon Mage
 1 Raugrin Triome
+1 Recurring Insight
+1 Redirect Lightning
 1 Relic of Legends
 1 River's Rebuke
-1 Roaming Throne
 1 Sacred Foundry
-1 Sakashima of a Thousand Faces
 1 Sakashima the Impostor
+1 Savage Beating
 1 Scalding Tarn
 1 Sea Gate Restoration
 1 Sol Ring
-1 Spark Double
+1 Solve the Equation
 1 Steam Vents
-1 Stenn, Paranoid Partisan
-1 Step Through
+1 Surge to Victory
 1 Swan Song
 1 Swords to Plowshares
 1 Talisman of Conviction
 1 Talisman of Creativity
 1 Talisman of Progress
 1 Temporal Manipulation
-1 The Arkenstone
 1 The Emperor of Palamecia
 1 Urza's Ruinous Blast
-1 Venat, Heart of Hydaelyn
 1 Venser, Shaper Savant
 1 Vivi Ornitier
 1 Wear/Tear
 1 Wizard's Staff
 1 Wooded Foothills
-1 World at War
 
 1 Gandalf, Party Guest
