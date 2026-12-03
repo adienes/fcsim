@@ -31,7 +31,7 @@
 1 Hallowed Fountain
 1 Harmonic Prodigy
 1 Improvisation Capstone
-5 Island
+7 Island
 1 Jace, Vryn's Prodigy
 1 Jori En, Ruin Diver
 1 Karn's Temporal Sundering
@@ -51,7 +51,7 @@
 1 Negate
 1 Pact of Negation
 1 Path to Exile
-5 Plains
+3 Plains
 1 Plaza of Heroes
 1 Polluted Delta
 1 Prismatic Vista
