@@ -126,3 +126,19 @@ def test_a_copy_of_a_card_is_cast_and_the_card_stays_where_it_was():
     assert not table.game.stack and sorcery in [c["name"] for c in table.view(0)["seats"][0]["exile"]]
     assert sorcery not in [table.game.objects[i].name for i in table.game.seats[0].graveyard]
     assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
+
+
+def test_an_aura_is_attached_to_a_card_and_a_player_given_instead_is_refused():
+    """Game 9705: Trespasser's Curse resolved "attached to" {"seat": 2}. The table kept the seat as the Aura's host, and
+    every call after that, a look at the game included, failed with an internal error."""
+    table, runner = started()
+    pass_until(table, runner, "main1")
+    spell = spell_in_hand(table, 0)
+    runner.step(0, "cast", {"card": f"@{spell}"})
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    refused = table.act(0, "finish_resolution", {"enters": {"attached_to": {"seat": 2}}})
+    assert refused["error"]["code"] == "bad_arguments" and "annotate the Aura" in refused["error"]["message"]
+    assert "error" not in table.act(0, "finish_resolution", {"enters": {}})
+    assert "error" not in table.act(0, "get_view", {})
+    assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()

@@ -47,6 +47,11 @@ _SHAPES = {
     "target": (dict, None, 'an object: {"seat": 1} for a player or {"object": "c1"} for a permanent'),
     "from": (dict, None, 'a place, like {"seat": 0, "zone": "library", "position": "top", "count": 1}'),
     "enters": (dict, None, 'an object like {"tapped": true, "counters": {"+1/+1": 1}}'),
+    # Game 9705: a Curse was entered "attached to" {"seat": 2}, the table kept that, and every call after it failed.
+    "attached_to": ((str, int), None, 'a card handle, like "c12": the permanent it is attached to. An Aura that enchants a player, such as a '
+                                      'Curse, is attached to no permanent: leave attached_to out, and annotate the Aura with the player it enchants'),
+    "host": ((str, int), None, 'a card handle, like "c12", or null to unattach'),
+    "copy_of": ((str, int), None, 'a card handle, like "c12"'),
     "token": (dict, None, 'an object like {"name": "Soldier", "types": "Creature — Soldier", "power": "1", "toughness": "1"}'),
     "seats": (list, int, "a list of seat numbers, like [0, 2]"), "viewers": (list, int, "a list of seat numbers, like [0, 2]"),
 }
