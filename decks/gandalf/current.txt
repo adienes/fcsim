@@ -17,7 +17,7 @@
 1 Chameleon, Master of Disguise
 1 City of Brass
 1 Command Tower
-1 Delay
+1 Flawless Maneuver
 1 Exotic Orchard
 1 Fellwar Stone
 1 Flame of Anor
@@ -60,7 +60,7 @@
 1 Ral, Monsoon Mage
 1 Raugrin Triome
 1 Recurring Insight
-1 Redirect Lightning
+1 Talrand, Sky Summoner
 1 Relic of Legends
 1 River's Rebuke
 1 Sacred Foundry
