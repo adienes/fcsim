@@ -71,6 +71,8 @@ PLAYER_TOOLS = [
            "modes": {"type": "array", "items": {"type": "string"}},
            "text": {"type": "string", "description": "What the spell will do as cast, including how damage is divided."},
            "resolves": {"type": "string", "enum": ["auto_permanent"]}, "face_down": {"type": "boolean"}, "pass": _HOLD,
+           "copy": {"type": "boolean", "description": "Cast a copy of the card, as Mizzix's Mastery or Surge to Victory has you: "
+                    "the card stays put. Name the effect in `because`."},
            "because": {"type": "string", "description": "Name the permission for an unusual zone or timing, including during resolution "
                        "(e.g. flashback or cascade). Put cost changes in payment.note."}}, ("card",)),
     _tool("activate", "Activate an ability, giving its text as printed. The table pays its own cost as the card states it (the tap or untap, "

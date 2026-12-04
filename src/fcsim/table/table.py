@@ -511,6 +511,10 @@ class Table(Answers, Host, Journal):
             if aftermath and obj.zone != "graveyard":
                 raise TableError("bad_half", f"{name} has aftermath and can only be cast from a graveyard.")
         self._may_cast(game, seat, obj, info, because, face_down, aftermath=aftermath and obj.owner == seat)
+        as_copy = bool(args.get("copy"))
+        if as_copy:
+            self._may_cast_copy(game, name, info, because, face_down or adventuring)
+            from_command = False  # a copy is no casting of the commander: no tax, and no cast counted for it
         tax = 2 * game.seats[seat].commander_casts.get(obj.name, 0) if from_command else 0
         cost = mana.cost_of(info, tax, x=int(args.get("x") or 0))
         shown = str((info or {}).get("mana_cost") or "") + (f" plus {{{tax}}} commander tax" if tax else "")
@@ -528,22 +532,40 @@ class Table(Answers, Host, Journal):
         if from_command:
             game.seats[seat].commander_casts[obj.name] = game.seats[seat].commander_casts.get(obj.name, 0) + 1
         cast_from = obj.zone
-        card = mutations.move(game, obj, "stack", controller=seat, face_down=face_down, adventuring=adventuring, spell_half=info if halves else None)
+        # Rule 707.12: a copy of a card is made in the card's zone and cast from there; the card itself stays put.
+        card = obj if as_copy else mutations.move(game, obj, "stack", controller=seat, face_down=face_down, adventuring=adventuring,
+                                                  spell_half=info if halves else None)
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
-        triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from})
+        triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from},
+                     **({"id": None, "copy": True} if as_copy else {}))
         item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
-                         obj=card.id, targets=args.get("targets", []), x=args.get("x"),
+                         obj=None if as_copy else card.id, targets=args.get("targets", []), x=args.get("x"),
                          modes=args.get("modes", []), payment=paid, bound={"aftermath": True} if aftermath else {},
                          auto_permanent=args.get("resolves") == "auto_permanent")
         game.stack.append(item)
         triggers.aimed(game, item)
         turn.acted(game)
-        told = ops.Told(public=[f"{self._name(seat)} casts {item.source_name} from {origin}"
+        told = ops.Told(public=[f"{self._name(seat)} casts {'a copy of ' if as_copy else ''}{item.source_name} from {origin}"
                                 f"{ops.targets_text(game, item.targets)}" + (f", {paid}" if paid else "")
                                 + (f" (allowed by: {because})" if because else "")
                                 + self._declared(item, hide_text=face_down) + ".", *made.told])
         return told, lints
+
+    @staticmethod
+    def _may_cast_copy(game: Game, name: str, info: dict | None, because: str, unusual: bool) -> None:
+        """A copy of a card is cast only where an effect says so (Mizzix's Mastery, Surge to Victory, a Paradigm). The
+        table used to have no such cast: in game 5778 the copies were cast as the cards themselves, which then went to
+        the graveyard as they resolved, and Surge to Victory exiled from there a card that should have stayed in exile."""
+        if not rules.cast_copies(game):
+            raise TableError("bad_copy", "This game's table has no casting of a copy of a card: cast the card, and correct what follows by hand.")
+        if not because:
+            raise TableError("say_why", f"A copy of {name} is cast only because an effect says so: call cast again with `because` naming it.")
+        if unusual:
+            raise TableError("bad_copy", "A copy is cast face up, and as the card's own spell, not its Adventure.")
+        if info and info.get("types") and not {"Instant", "Sorcery"} & set(info["types"]):
+            raise TableError("bad_copy", f"{name} is not an instant or sorcery. A copy of a permanent spell becomes a token as it resolves, "
+                                         "which this cast does not do: cast it as the card, and correct what follows by hand.")
 
     def _may_cast(self, game: Game, seat: int, obj: Obj, info: dict | None, because: str, face_down: bool, *, aftermath: bool = False) -> None:
         """Where the card is cast from and when: the usual place and time need no reason, anything else needs `because`."""

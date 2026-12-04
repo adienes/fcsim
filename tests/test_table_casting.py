@@ -95,3 +95,34 @@ def test_a_spell_cast_while_another_resolves_waits_on_the_stack_and_no_card_is_m
         runner.step(seat, "pass_priority")
     assert table.expected() == [(0, "resolution")] and table.game.resolution["item"].source_name == second
     assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
+
+
+def test_a_copy_of_a_card_is_cast_and_the_card_stays_where_it_was():
+    """Game 5778: Mizzix's Mastery and Surge to Victory each have their player cast a copy of an exiled card. With no way
+    to say so, the cards themselves were cast, went to the graveyard as they resolved, and Surge to Victory exiled one
+    from there."""
+    kinds: dict[str, dict] = {}
+    table = Table(seats(), seed=5, first=0, card_lookup=lambda name: kinds.get(name))
+    runner = ScriptedRunner(table)
+    for seat in range(3):
+        runner.step(seat, "keep")
+    sorcery, creature = [name for name in hand(table, 0) if "spell" in name][:2]
+    kinds.update({sorcery: {"types": ["Sorcery"], "keywords": []}, creature: {"types": ["Creature"], "keywords": []}})
+    pass_until(table, runner, "main1")
+    runner.step(0, "act", {"because": "test: exiled by Surge to Victory", "mutations": [
+        {"op": "move", "obj": f"@{sorcery}", "to": "exile"}, {"op": "move", "obj": f"@{creature}", "to": "exile"}]})
+    exiled = {c["name"]: c["handle"] for c in table.view(0)["seats"][0]["exile"]}
+    runner.step(0, "cast", {"card": exiled[sorcery], "copy": True}, error="say_why")
+    runner.step(0, "cast", {"card": exiled[creature], "copy": True, "because": "Surge to Victory"}, error="bad_copy")
+    runner.step(0, "cast", {"card": exiled[sorcery], "copy": True, "because": "Surge to Victory: cast a copy of the exiled card",
+                            "payment": {"note": "without paying its mana cost"}})
+    assert "casts a copy of" in table.events[-1]["public"][0]
+    assert [i.source_name for i in table.game.stack] == [sorcery] and table.game.stack[0].obj is None
+    assert [c["name"] for c in table.view(0)["seats"][0]["exile"]] == [sorcery, creature]   # the card never left exile
+    assert table.game.facts[-1]["event"] == "cast" and table.game.facts[-1]["copy"] and table.game.facts[-1]["id"] is None
+    for seat in (0, 1, 2):
+        runner.step(seat, "pass_priority")
+    runner.step(0, "finish_resolution")
+    assert not table.game.stack and sorcery in [c["name"] for c in table.view(0)["seats"][0]["exile"]]
+    assert sorcery not in [table.game.objects[i].name for i in table.game.seats[0].graveyard]
+    assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()

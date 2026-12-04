@@ -109,3 +109,4 @@ split_spells = _since(25, "split_spells", "A split instant or sorcery is cast as
 deaths_read_closely = _since(26, "deaths_read_closely", "An effect's \"instead\" keeps the table from burying a creature only in a sentence of dying, a graveyard or damage, and a sacrifice is left to its player only for where it goes")
 permanent_spells_enter = _since(27, "permanent_spells_enter", "A permanent spell whose resolution is finished with nowhere named enters the battlefield (rule 608.3)")
 copies_enter_as_copies = _since(27, "copies_enter_as_copies", "A permanent that enters as a copy of another (`enters`: copy_of) is what it copies to the table (rule 707.2)")
+cast_copies = _since(28, "cast_copies", "A copy of a card can be cast (`cast` with `copy`), as Mizzix's Mastery or Surge to Victory has its player do: the card stays where it is, and the copy ceases to exist as it leaves the stack (rules 707.12, 704.5e)")

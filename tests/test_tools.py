@@ -102,7 +102,8 @@ def test_the_tool_descriptions_say_what_is_passed_by_default():
     assert {t["name"] for t in OPENING_TOOLS} == {"get_view", "lookup_card", "mulligan", "keep"}
     # About 5,700 before, without `plan`. Of this, some 1,100 are the mutation manual, written by the table from the registry that
     # checks a mutation's arguments, so that it names every argument there is and none there is not.
-    assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5200
+    # Casting a copy of a card (`cast` with `copy`, rules version 28) took it past 5,200.
+    assert sum(len(json.dumps(t)) for t in [PLAN, *PLAYER_TOOLS]) // 4 < 5300
 
 
 def test_the_payment_a_tool_describes_is_the_payment_the_table_takes(database):

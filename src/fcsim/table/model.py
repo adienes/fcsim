@@ -35,7 +35,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A player who concedes before keeping a hand is not waited for, and the game then begins with the first player still in it.
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
-MECHANICS = 27
+MECHANICS = 28
 
 
 NAMELESS = "a triggered ability"  # what an ability with no permanent or card to its name goes by on the stack, and wherever the journal names it
