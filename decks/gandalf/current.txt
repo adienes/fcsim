@@ -27,7 +27,7 @@
 1 Generous Gift
 1 Taunt from the Rampart
 1 Gogo, Master of Mimicry
-1 Great Train Heist
+1 Veyran, Voice of Duality
 1 Hallowed Fountain
 1 Harmonic Prodigy
 1 Improvisation Capstone
@@ -38,7 +38,7 @@
 1 Kaza, Roil Chaser
 1 Kitsa, Otterball Elite
 1 Kykar, Wind's Fury
-1 Gandalf the Grey
+1 Whirlwind of Thought
 1 Mana Confluence
 1 Mana Sculpt
 1 March of Swirling Mist
