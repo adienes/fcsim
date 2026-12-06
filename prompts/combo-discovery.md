@@ -124,6 +124,12 @@ HTTP 429.
 In order:
 
 - Not beaten outright beats beaten outright.
+- Specific beats generic. A piece that loops with almost anything, such as Displacer Kitten, makes
+  every combo it is in that piece's discovery rather than a new one. Report how many known combos
+  each piece is already in, from `curl -sG https://backend.commanderspellbook.com/cards/
+  --data-urlencode 'q=<name>'` (the `variantCount` field): Displacer Kitten is in 1,909, Lwaxana
+  Troi in 0. Rank by the highest count among the pieces, and don't spend effort on loops whose work
+  is done by a piece in hundreds of known combos.
 - New beats a variant.
 - Fewer pieces.
 - Cheap to assemble and to run.

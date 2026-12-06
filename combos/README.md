@@ -4,68 +4,71 @@ Searches run with `prompts/combo-discovery.md`. Each folder holds one search's f
 seeds tried (`seeds.md`) and its scripts. This page ranks the combos from all of them together. The
 card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 and 2026-12-06.
 
-"Beaten outright" means a known combo with the same result, in the same colours or fewer, is at
-least as good on every count. "Sidegrade" means it wins on at least one count that matters to some
-deck; the count is named.
+**How they are ranked.**
 
-## Round 1 (seeds: new mechanics, rare counters, new cards)
+- **Beaten outright:** a known combo with the same result, in the same colours or fewer, is at
+  least as good on every count. **Sidegrade:** it wins on at least one count that matters to some
+  deck; the count is named.
+- **Specific or generic:** a combo whose work is done by a piece that already loops with almost
+  anything is that piece's discovery, not a new one. The measure is the number of Spellbook combos
+  each piece is already in (`variantCount` from Spellbook's cards endpoint, 2026-12-06), and the
+  "most-used piece" column gives the highest. Displacer Kitten is in 1,909; Lwaxana Troi is in 0.
 
-### Sidegrades
+## Specific: every piece in fewer than 100 known combos
 
-| Combo | Colours | Status | Competes with | Wins on |
+| Combo | Colours | Status | Most-used piece | Competes with | Wins on |
+| --- | --- | --- | --- | --- | --- |
+| Lwaxana Troi, Charming Guest (commander) + Runaway Steam-Kin + Grinning Ignus | R | not in Spellbook | Grinning Ignus, 95 | Reiterate + Jeska's Will | no condition on opponents' hands or lands, $2.53, and the commander is a piece; Lwaxana doubles Steam-Kin's counter trigger, which turns a known break-even storm loop into unlimited red mana |
+| Doctor Doom, Unrivaled (commander) + Demonic Consultation | B | variant (Thassa's Oracle's role) | Demonic Consultation, 10 | Doctor Doom + Leveler; Thassa's Oracle + Demonic Consultation | an instant win for {B} against Leveler's 5-mana creature; against Thassa's Oracle, mono-black, no Game Changer, and always available from the command zone |
+| Starving Revenant + Lich's Mastery | B | variant (Sheoldred's role) | Starving Revenant, 71 | Sheoldred, the Apocalypse + Lich's Mastery | about $1 against $83, and it drains an opponent for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
+| Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
+
+## One piece in a few hundred known combos
+
+| Combo | Colours | Status | Most-used piece | Wins on |
 | --- | --- | --- | --- | --- |
-| Displacer Kitten + Skycoach Conductor + Cloud of Faeries (or Peregrine Drake) | U | not in Spellbook | Ghostly Flicker + Archaeomancer + Peregrine Drake; Deadeye Navigator + Peregrine Drake | cheaper (9 mana value against 11), nothing held in hand, all creatures (creature tutors find it), and the deck's other Kitten + Conductor combos share two pieces |
-| Rok-Tahk, Budding Scientist + Pili-Pala | G | variant (Careful Cultivation's role) | Selvala, Heart of the Wilds + Staff of Domination | one piece is the commander, so it is always available; the other costs 2 |
-| Displacer Kitten + Elite Interceptor + Bloom Tender | WUG | not in Spellbook | Displacer Kitten + Teferi, Time Raveler + Mox Opal | draws cards as well as making mana, so it wins on its own with Thassa's Oracle; the draw is mandatory, so stop before the library runs out |
+| Rok-Tahk, Budding Scientist (commander) + Pili-Pala | G | variant (Careful Cultivation's role) | Pili-Pala, 306 | the commander is a piece; against Selvala + Staff of Domination |
+| Lwaxana Troi (commander) + Birgi, God of Storytelling + Grinning Ignus | R | not in Spellbook | Birgi, 476 | as the Steam-Kin version, with a piece that is stronger alone and costs $26 |
+| Lwaxana Troi (commander) + Hellkite Charger + Fire Nation Palace (or Avatar Roku) | R | variant (Roaming Throne's role) | not counted | unlimited combats with a reusable engine and a land as the second piece; a weak sidegrade to Hellkite Charger + Sozin's Comet |
 
-### Narrow sidegrades
+## Generic: built on Displacer Kitten (1,909 combos) or Flickering Hound (685)
 
-- **Flickering Hound + Shrieking Drake + Peregrine Drake** (WU). Not in Spellbook, but MTGRocks
-  described it in September 2026. It loses to the mono-blue Peregrine Drake lines on colours and
-  pieces, and wins only on making unlimited creature casts, for decks with creature-cast payoffs.
-- **Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more** (GU). A variant of
-  Witherbloom, the Balancer + Sprout Swarm. It loses to Earthcraft + Squirrel Nest on pieces, and
-  wins on spell-cast triggers (storm, magecraft) at instant speed.
-- **Spiritcall Enthusiast + Storm-Kiln Artist + Birgi, God of Storytelling** (RW, breaks even on
-  mana). A variant of the Kykar version, without blue.
+These pass the checks but rest on a universal engine. Details are in `new-mechanics/` and
+`blink-engines/`.
 
-### Beaten outright or low value
+- Displacer Kitten + Emeritus of Ideation + Smothering Tithe (WU, not in Spellbook): decks each
+  opponent and makes Treasures, at instant speed.
+- Displacer Kitten + Skycoach Conductor + Cloud of Faeries or Peregrine Drake (U, not in
+  Spellbook): unlimited mana.
+- Displacer Kitten + Elite Interceptor + Bloom Tender (WUG, not in Spellbook): mana and cards.
+- Displacer Kitten + Heroes for Hire + Crown of Flames (UR), + Arcade Gannon + Lotus Petal (WU),
+  + Emeritus of Abundance + Lion's Eye Diamond (GU), + The Holodeck + Lotus Petal (U): variants.
+- Flickering Hound + Shrieking Drake + Peregrine Drake (WU): not in Spellbook, but described by
+  MTGRocks in September 2026.
 
-- **Foreboding Statue + Freed from the Real + All Will Be One** (UR, 3 cards). Beaten by All Will
-  Be One + The Red Terror (R, 2 cards, the most popular All Will Be One combo).
-- **Displacer Kitten + Molten-Core Maestro + Strife Scholar** (UR). Needs the Maestro grown to
-  power 5 and 6 mana to start; two-card Izzet mana combos such as Hullbreaker Horror + Mox Amber
-  need no setup.
-- **Displacer Kitten + Emergency Phytomedic + Berta, Wise Extrapolator** (WUG, breaks even). The
-  known version with Crystalline Crawler has the same colours, and Berta can't be the commander.
-- **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG, breaks even). A variant of a combo
-  almost nobody plays (Aerid Konstrari's, popularity 65), and it needs a fourth card to win.
+## Beaten outright or low value
 
-## Round 2 (seeds: colour gaps, blink engines; commanders still running)
+- **Foreboding Statue + Freed from the Real + All Will Be One** (UR): beaten by All Will Be One +
+  The Red Terror (R, 2 cards).
+- **Displacer Kitten + Molten-Core Maestro + Strife Scholar** (UR): needs setup that two-card Izzet
+  mana combos don't.
+- **Displacer Kitten + Emergency Phytomedic + Berta** (WUG) and **Spiritcall Enthusiast +
+  Storm-Kiln Artist + Birgi** (RW): break even on mana.
+- **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG): breaks even, and needs a fourth card
+  to win.
+- **D'Vana Tendi** as a commander copy of Kiora's Follower (GU): its combos lose to Hullbreaker
+  Horror + Mox Amber and Marvin + Ioreth.
 
-### Sidegrades
+## What the searches showed
 
-| Combo | Colours | Status | Competes with | Wins on |
-| --- | --- | --- | --- | --- |
-| Displacer Kitten + Emeritus of Ideation + Smothering Tithe | WU | not in Spellbook | Faerie Mastermind + Smothering Tithe + Mirrormade | works one on one, you never draw, and it wins by itself by decking each opponent three cards a pass, at instant speed; Tithe is a Game Changer, and the pieces total 13 mana value |
-| Starving Revenant + Lich's Mastery | B | variant (the Horizon Chimera and Sheoldred + Lich's Mastery loop) | Sheoldred, the Apocalypse + Lich's Mastery; Peer into the Abyss + Alhammarret's Archive | about $1 against $83, and it drains an opponent of your choice for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
-| Displacer Kitten + Heroes for Hire + Crown of Flames | UR | variant (Priest of Urabrask's role) | Blazing Firesinger + Displacer Kitten | mana of any colour, and the spare Treasures dig through the whole library |
-| Displacer Kitten + Arcade Gannon + Lotus Petal | WU | variant (Lurrus's role) | Displacer Kitten + Teferi, Time Raveler + Mox Amber | coloured mana without an $82 Mox Amber, and Arcade can be the commander |
-| Displacer Kitten + Emeritus of Abundance + Lion's Eye Diamond | GU | variant (Tamiyo's role) | Tamiyo, Collector of Tales + Displacer Kitten + Lion's Eye Diamond | a spare blink each pass, so it also gives unlimited enter triggers of a permanent you choose |
-| Displacer Kitten + The Holodeck + Lotus Petal | U | variant (Lurrus's role) | Hullbreaker Horror + Mox Amber | price and no legendary needed; possibly a two-card combo if The Holodeck's casual "outside the game" ruling holds in Commander (unsettled) |
-
-### What the gap map showed
-
-`colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
-four results. Colourless combos fill every cell, and seven of the eight thin cells are closed by
-the colour pie itself: white can't turn lifegain into cards, black can't untap, red only draws by
-rummaging, and blue and green have no card that drains each opponent. The eighth, black card draw,
-gave the combo above.
-
-### What round 1 showed
-
-- Spellbook keeps up with new sets: of about 70 candidates read closely, most were already listed.
-- What it missed were loops where a new card's effect closes an older engine. A creature that
-  "enters prepared", reset by Displacer Kitten, closed four of the five combos in that vein.
-- A combo whose piece is a commander is a sidegrade by construction, which makes commanders with
-  no Spellbook entries a good place to look.
+- Spellbook keeps up with new sets: most loops built on popular new cards were already listed.
+- What it misses: a new card that copies an old combo piece's role (Rok-Tahk, Lwaxana, Doctor
+  Doom), and a new card's effect closing an older engine (the "enters prepared" creatures).
+- Commanders are the richest seed for sidegrades. A commander that is a combo piece is always
+  available, and 96 of 344 loop-capable commanders checked have no Spellbook entries at all.
+- Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
+  used Displacer Kitten. Rank by the most-used piece.
+- `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
+  four results. Seven of the eight thin cells are closed by the colour pie itself: white can't turn
+  lifegain into cards, black can't untap, red only draws by rummaging, and blue and green have no
+  card that drains each opponent.
