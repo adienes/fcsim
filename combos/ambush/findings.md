@@ -102,8 +102,11 @@ combos).
    no untapper under 150 combos costs red or colourless mana without tapping.
 3. **Curse of Bounty on yourself + Strionic Resonator or Lithoform Engine**: every copy also untaps the
    attacker's nonland permanents. A variant of Weaver of Harmony + Curse of Bounty.
-4. **Reveille Squad + Gogo, Master of Mimicry + a creature tapping for 3+**: Gogo's X=1 costs {2}, so
-   Lavinia only breaks even. A worse version of finding 1.
+4. **Reveille Squad + Gogo, Master of Mimicry + Lavinia + Prodigal Sorcerer** (corrected after review).
+   Gogo ({X}{X}, {T}, X can't be 0) copies the Squad's trigger for {2}, which Lavinia's {C}{C} pays
+   exactly. The mana breaks even, but the Sorcerer's ping costs nothing, so the kill still works;
+   only the surplus mana is lost. A creature tapping for 3 or more restores the surplus. Gogo copies
+   from any source, costs $3.24 against Echo's $0.20, and is in 80 Spellbook combos against Echo's 0.
 
 ## Best combos
 
