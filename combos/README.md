@@ -18,6 +18,8 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 
 | Combo | Colours | Status | Most-used piece | Competes with | Wins on |
 | --- | --- | --- | --- | --- | --- |
+| Splinter Twin + Nimbleclaw Adept (+ any land) | UR | not in Spellbook or on the web | Splinter Twin, 132 | Splinter Twin + Deceiver Exarch; Hullbreaker Horror + Mox Amber | each hasty token copy is a new object with its own "only once each turn", so it untaps the original and a land: +1 mana and a hasty 2/3 a pass, the only two-card Twin line that makes mana. Sorcery speed. Kiki-Jiki (834) works too |
+| Reflection of Kiki-Jiki + Nimbleclaw Adept + Sol Ring (or another permanent tapping for 2+) | UR | not in Spellbook or on the web | Sol Ring, 141 (a replaceable slot) | Splinter Twin + Nimbleclaw Adept | the same loop with a {1} copier: every piece is good alone, and the tokens die at end step |
 | Splinter Twin + Infernal Captor (+ a death or ETB payoff) | R | not in Spellbook; one Archidekt deck note pairs Captor with Kiki-Jiki and Twin | Splinter Twin, 132 | Splinter Twin + Zealous Conscripts; Kiki-Jiki + Zealous Conscripts | the token copy exploits itself, and its trigger untaps the original (both by Captor's rulings): free, at instant speed, a death and a sacrifice every pass with no outlet, where the Conscripts lines only get deaths at end step; $0.10 for Captor. With Kiki-Jiki (834) it's the same loop from the command zone |
 | Gul Dukat, Colonial Prefect (commander) + Fraying Omnipotence | B | variant (Wound Reflection's role); Spellbook's tag covers Dukat but no combo is published | Fraying Omnipotence, 6 | Fraying Omnipotence + Wound Reflection; Vito + Exquisite Blood | every opponent loses at your end step with a commander piece, for $2; not a loop |
 | Troi, Winging It + Dire Undercurrents | WUB | not in Spellbook or on the web | Dire Undercurrents, 8 | Mind Over Matter + Temple Bell | two cards, free to run: each blue Faerie entering makes an opponent draw, and each opponent draw on your turn makes a blue Faerie. Only opponents draw, so it decks them and leaves you a flying army; the mirror of the known The Watcher in the Water + Dire Undercurrents, which draws your own deck |
@@ -116,6 +118,10 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
 - Cost reducers stack in any order you choose (CR 601.2f), so a reducer that says it can't go below
   one mana, applied first, plus one with no floor, reaches {0}. Narrow reducers with no floor (Mutagen
   Man for artifact tokens, Éowyn and Steelshaper for equip) are where the free loops are.
+- Each new object has its own "only once each turn" (Volrath's Shapeshifter and Carnival Barker
+  rulings). Spellbook tags Kiora's Follower as an untapper but not Nimbleclaw Adept, whose untap is
+  once each turn, so pairs that make a fresh Nimbleclaw every pass are missing: Hazel's Brewmaster's
+  Foods, Splinter Twin's tokens.
 - Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
   used Displacer Kitten. Rank by the most-used piece.
 - `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
