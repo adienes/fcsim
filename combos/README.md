@@ -29,6 +29,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Weaver of Harmony + Unstoppable Plan + nonland mana sources | GU | variant (Strionic Resonator's role) | Weaver of Harmony, 24 | Strionic Resonator + Unstoppable Plan | one mana less a pass, $5 cheaper, no artifact |
 | Gemstone Array + Lt. Cmdr. Geordi La Forge (commander) + Optimization Annex | U | variant (Pir + Doubling Season's roles) | Gemstone Array, 142 | Hullbreaker Horror + Mox Amber | instant speed, no legendary needed, mana of any colour; two charge-counter replacements turn Array's {2} into four counters |
 | The Vision and Scarlet Witch + Grinning Ignus + Lwaxana Troi | R | variant | The Vision and Scarlet Witch, 104 | the Steam-Kin version above | a built-in win: the loop also grows Vision into an arbitrarily large flyer |
+| Clive, Ifrit's Dominant + Barbara Wright + Metastatic Evangel + any haste source | RW | variant (Terra, Magical Adept's role) | Barbara Wright, 78; Clive 0; the fourth is any haste source | Terra + Barbara + haste; Storm-Kiln Artist + Haze of Rage | Clive turns into a Saga that read ahead starts at chapter II; Evangel's proliferate reaches chapter III, which returns Clive: {6} in, {8} out, plus two proliferates and an optional wheel a pass. Terra's back face makes it five-colour, so this is the pattern in two colours, with Barbara as a commander beside The War Doctor; loses on pieces (4) |
 | Hazel's Brewmaster + Mutagen Man, Living Ooze + Bog Initiate (exiled by Hazel) | BG | variant (Sam, Loyal Attendant's role) | Hazel's Brewmaster, 52 | Magus of the Coffers + Staff of Domination; Hazel + Sam + Bog Initiate | Hazel's Food gets Bog Initiate's "{1}: Add {B}" and Mutagen Man makes it free: unlimited black mana with no Swamp count, and without Sam's white |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
@@ -84,6 +85,13 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
 - A cheap way to a sidegrade: a known pair that only breaks even, plus a new trigger or counter
   doubler with no Spellbook combos of its own (Lwaxana Troi, Geordi La Forge, Optimization Annex).
   Spellbook seems not to store such supersets at all, so their novelty has to be checked on the web.
+- A colour identity wider than the combo needs leaves the pattern open in fewer colours. Terra,
+  Magical Adept's back face adds all five colours, so every Terra combo is five-colour; Clive does the
+  same job in RW.
+- Forcing opponents to act is the bottleneck for loops through their triggers: nothing forces an
+  opponent to cast, gifts are one-shot, and most effects that hand them cards say "may". The loop
+  that closed (Troi + Dire Undercurrents) uses an effect that targets a player, with no choice for
+  them.
 - Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
   used Displacer Kitten. Rank by the most-used piece.
 - `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
