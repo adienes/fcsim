@@ -60,12 +60,12 @@ creature", which Captor doesn't carry. Web: one Archidekt Kiki-Jiki deck note
 infinite creatures and lists Splinter Twin; no combo site or article names it. Worth submitting to
 Spellbook.
 
-**Competition.** Twin + Conscripts gives unlimited hasty tokens and ETB triggers but no death
-triggers, because Twin exiles its tokens. The best mono-R combos with death triggers (Kiki +
-Conscripts pop 28767, Dualcaster Mage + Molten Duplication pop 51683) only get their deaths at the end
-step, when the tokens are sacrificed. Captor wins on: death and sacrifice triggers whenever you hold
-priority, with two cards and no sacrifice outlet; 1 mana cheaper than Conscripts; $0.10. It loses on
-needing a payoff to win, where Conscripts' hasty army can win in combat.
+**Competition** (corrected in round 6). Twin + Goblin Sharpshooter (1228-4702, R, popularity 1502;
+Sharpshooter $26.57) and Twin + Marvin, Murderous Mimic (4702-5963, popularity 941) already give
+unlimited deaths at instant speed, by damage and by the legend rule. Captor wins only on real
+sacrifice triggers (Korvold, Fae-Cursed King as commander draws a card a pass), on price ($0.10),
+and on stealing an opponent's artifact or creature on the last pass. It loses on needing a payoff,
+where Sharpshooter needs only one extra death. A weak sidegrade.
 
 **Highest variantCount:** 132 (Splinter Twin).
 
@@ -201,8 +201,8 @@ life sink is covered by Spellbook template 84. Highest variantCount 32.
 
 ## Best combos
 
-1. **Splinter Twin + Infernal Captor** (R): a free loop of death and sacrifice triggers at instant
-   speed with no outlet. Not in Spellbook; one deck note on the web. Highest piece 132.
+1. **Splinter Twin + Infernal Captor** (R): a free loop of sacrifice triggers at instant speed with
+   no outlet; Twin + Goblin Sharpshooter already gives the deaths. Not in Spellbook. Highest 132.
 2. **Kiki-Jiki + Infernal Captor** (R): the same loop with the engine in the command zone; a sidegrade
    of Kiki + Conscripts on cost and on instant-speed deaths. Kiki-Jiki is in 834 combos.
 3. **Gul Dukat + Fraying Omnipotence** (B, $2): all opponents lose at your end step, with a commander
