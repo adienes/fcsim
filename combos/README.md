@@ -1,0 +1,50 @@
+# Combo search: results
+
+Searches run with `prompts/combo-discovery.md`. Each folder holds one search's findings, its log of
+seeds tried (`seeds.md`) and its scripts. This page ranks the combos from all of them together. The
+card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 and 2026-12-06.
+
+"Beaten outright" means a known combo with the same result, in the same colours or fewer, is at
+least as good on every count. "Sidegrade" means it wins on at least one count that matters to some
+deck; the count is named.
+
+## Round 1 (seeds: new mechanics, rare counters, new cards)
+
+### Sidegrades
+
+| Combo | Colours | Status | Competes with | Wins on |
+| --- | --- | --- | --- | --- |
+| Displacer Kitten + Skycoach Conductor + Cloud of Faeries (or Peregrine Drake) | U | not in Spellbook | Ghostly Flicker + Archaeomancer + Peregrine Drake; Deadeye Navigator + Peregrine Drake | cheaper (9 mana value against 11), nothing held in hand, all creatures (creature tutors find it), and the deck's other Kitten + Conductor combos share two pieces |
+| Rok-Tahk, Budding Scientist + Pili-Pala | G | variant (Careful Cultivation's role) | Selvala, Heart of the Wilds + Staff of Domination | one piece is the commander, so it is always available; the other costs 2 |
+| Displacer Kitten + Elite Interceptor + Bloom Tender | WUG | not in Spellbook | Displacer Kitten + Teferi, Time Raveler + Mox Opal | draws cards as well as making mana, so it wins on its own with Thassa's Oracle; the draw is mandatory, so stop before the library runs out |
+
+### Narrow sidegrades
+
+- **Flickering Hound + Shrieking Drake + Peregrine Drake** (WU). Not in Spellbook, but MTGRocks
+  described it in September 2026. It loses to the mono-blue Peregrine Drake lines on colours and
+  pieces, and wins only on making unlimited creature casts, for decks with creature-cast payoffs.
+- **Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more** (GU). A variant of
+  Witherbloom, the Balancer + Sprout Swarm. It loses to Earthcraft + Squirrel Nest on pieces, and
+  wins on spell-cast triggers (storm, magecraft) at instant speed.
+- **Spiritcall Enthusiast + Storm-Kiln Artist + Birgi, God of Storytelling** (RW, breaks even on
+  mana). A variant of the Kykar version, without blue.
+
+### Beaten outright or low value
+
+- **Foreboding Statue + Freed from the Real + All Will Be One** (UR, 3 cards). Beaten by All Will
+  Be One + The Red Terror (R, 2 cards, the most popular All Will Be One combo).
+- **Displacer Kitten + Molten-Core Maestro + Strife Scholar** (UR). Needs the Maestro grown to
+  power 5 and 6 mana to start; two-card Izzet mana combos such as Hullbreaker Horror + Mox Amber
+  need no setup.
+- **Displacer Kitten + Emergency Phytomedic + Berta, Wise Extrapolator** (WUG, breaks even). The
+  known version with Crystalline Crawler has the same colours, and Berta can't be the commander.
+- **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG, breaks even). A variant of a combo
+  almost nobody plays (Aerid Konstrari's, popularity 65), and it needs a fourth card to win.
+
+### What round 1 showed
+
+- Spellbook keeps up with new sets: of about 70 candidates read closely, most were already listed.
+- What it missed were loops where a new card's effect closes an older engine. A creature that
+  "enters prepared", reset by Displacer Kitten, closed four of the five combos in that vein.
+- A combo whose piece is a commander is a sidegrade by construction, which makes commanders with
+  no Spellbook entries a good place to look.

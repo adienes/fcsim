@@ -28,7 +28,11 @@ paragraph.
 Spellbook is maintained by the community and is thorough for well-known cards. Spend your time
 where it is thin:
 
-- **New cards.** Spellbook and EDHREC take time to catch up with new sets.
+- **New cards.** Spellbook lists popular new cards within weeks. It misses loops where a new card's
+  effect, rather than just its cost, closes an older engine, and it misses new lookalikes of old
+  combo pieces.
+- **Gaps.** A commander or colour identity whose best combo for some result needs many pieces or
+  poor cards. A combo that fills a gap is a sidegrade from the start.
 - **Rare resources.** If only a few cards make a counter type, token type or keyword and only a few
   use it, nobody has paired them.
 - **Unusual wording.** An effect that is worded differently from the usual template slips past the
@@ -93,11 +97,33 @@ sessions may share that file: add to it, never rewrite it.
    first.
 4. **Check that it is legal.** No piece may be banned in Commander, and the pieces' combined colour
    identity is the deck's.
+5. **Check that a known combo doesn't beat it outright.** List the most popular known combos with
+   the same result in the same colours or fewer:
+
+   ```sh
+   curl -sG https://backend.commanderspellbook.com/variants/ --data-urlencode 'q=ci:wu result:"Infinite colored mana"' \
+        --data-urlencode 'ordering=-popularity' --data-urlencode 'limit=10'
+   ```
+
+   `ci:` keeps to combos whose colour identity is within the colours given. Take the result's name
+   from the `produces` field of a known combo like yours, such as "Infinite colored mana", "Infinite
+   mana lands you control can produce", "Infinite creature ETB" or "Infinite death triggers". A known
+   combo beats yours outright if it is at least as good on every count: pieces, colours, mana to
+   assemble and to run, setup, timing, what stops it (a board wipe, graveyard hate, artifact
+   removal, a counterspell), what it produces, how useful each piece is alone, and price. Yours is
+   a sidegrade if it wins on at least one count that matters to some deck: say which, and which
+   known combo it competes with. A piece that can be the commander counts in its favour, because it
+   is always available. A combo that is beaten outright goes in a short list, with the combo that
+   beats it.
+
+Query Spellbook one request at a time, a couple of seconds apart, and wait a minute if it answers
+HTTP 429.
 
 ## What makes a combo worth building around
 
 In order:
 
+- Not beaten outright beats beaten outright.
 - New beats a variant.
 - Fewer pieces.
 - Cheap to assemble and to run.
@@ -111,12 +137,15 @@ under the current bracket rules; look those rules up rather than recall them.
 ## Output
 
 Write `combos/findings.md` as you go, one entry per combo that passes the checks, so nothing is
-lost if the session ends. Each entry has:
+lost if the session ends. If the harness won't let you write it, which it refuses to subagents, put
+its contents in your final report instead, and don't work around the refusal. Each entry has:
 
 - the pieces (exact names), their combined colour identity, total mana value and price
 - the starting conditions, and the loop as a numbered walkthrough with the ledger
 - what it produces, and the outlet it needs to win
 - novelty (new, a variant of a named Spellbook combo, or known), with the queries you ran
+- the known combo it competes with, and the count on which it wins, or the combo that beats it
+  outright
 - the limits you checked and the rulings that matter
 - commander candidates, and one line on the deck it suggests
 - your confidence, and anything you could not settle
