@@ -18,6 +18,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 
 | Combo | Colours | Status | Most-used piece | Competes with | Wins on |
 | --- | --- | --- | --- | --- | --- |
+| Troi, Winging It + Dire Undercurrents | WUB | not in Spellbook or on the web | Dire Undercurrents, 8 | Mind Over Matter + Temple Bell | two cards, free to run: each blue Faerie entering makes an opponent draw, and each opponent draw on your turn makes a blue Faerie. Only opponents draw, so it decks them and leaves you a flying army; the mirror of the known The Watcher in the Water + Dire Undercurrents, which draws your own deck |
 | Lwaxana Troi, Charming Guest (commander) + Runaway Steam-Kin + Grinning Ignus | R | variant: not in Spellbook, but an Arena guide says two Steam-Kin-like triggers make Ignus infinite, and Lwaxana is the new second trigger | Grinning Ignus, 95 | Reiterate + Jeska's Will; Birgi + Steam-Kin + Ignus | no condition on opponents' hands or lands, $2.53, and the commander is a piece; found independently by the commander and break-even searches. Twinflame Travelers (UR) can replace Lwaxana and needs no activation |
 | Doctor Doom, Unrivaled (commander) + Demonic Consultation | B | variant (Thassa's Oracle's role) | Demonic Consultation, 10 | Doctor Doom + Leveler; Thassa's Oracle + Demonic Consultation | an instant win for {B} against Leveler's 5-mana creature; against Thassa's Oracle, mono-black, no Game Changer, and always available from the command zone |
 | Starving Revenant + Lich's Mastery | B | variant (Sheoldred's role) | Starving Revenant, 71 | Sheoldred, the Apocalypse + Lich's Mastery | about $1 against $83, and it drains an opponent for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
@@ -38,6 +39,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Rok-Tahk, Budding Scientist (commander) + Pili-Pala | G | variant (Careful Cultivation's role) | Pili-Pala, 306 | the commander is a piece; against Selvala + Staff of Domination |
 | Lwaxana Troi (commander) + Birgi, God of Storytelling + Grinning Ignus | R | not in Spellbook | Birgi, 476 | as the Steam-Kin version, with a piece that is stronger alone and costs $26 |
 | Lwaxana Troi (commander) + Hellkite Charger + Fire Nation Palace (or Avatar Roku) | R | variant (Roaming Throne's role) | not counted | unlimited combats with a reusable engine and a land as the second piece; a weak sidegrade to Hellkite Charger + Sozin's Comet |
+| Troi, Winging It + Krav, the Unredeemed (commander, with Regna) + Smothering Tithe | WB | variant (Orcish Bowmasters' and Pitiless Plunderer's roles) | Smothering Tithe, 146 | Treasures one on one, and Krav grows from the command zone; Tithe is a $61 Game Changer, so it's a weak sidegrade |
 | Goldspan Dragon + Crown of Flames + Lwaxana Troi (or Runaway Steam-Kin) | R | not in Spellbook or on the web | Goldspan Dragon, 374 | mana of any colour from the known break-even Goldspan + Crown pair, with no combat needed |
 
 ## Generic: built on Displacer Kitten (1,909 combos) or Flickering Hound (685)
