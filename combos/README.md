@@ -25,6 +25,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Echo, Perceptive Prodigy (commander) + Fleet Captain Christopher Pike + any creature that taps for 2+ mana | U | not in Spellbook or on the web | Echo 0, Pike 0; the third piece is any such creature | Basalt Monolith + Forensic Gadgeteer | instant-speed mana with either dedicated piece as commander, $0.79 for the two, and no artifacts with Kozilek's Channeler or Omen Hawker. Pike untaps Echo and the mana creature; Echo copies Pike's ability, still on the stack, for {1} a time |
 | Weaver of Harmony + Grim Reaper's Sprint + creatures making {G} and one more mana | RG | not in Spellbook or on the web | Weaver of Harmony, 24 | Combat Celebrant + Helm of the Host | Weaver copies the Aura's "untap each creature you control; extra combat" trigger for {G} a time: unlimited main-phase mana and combats, assembled in one turn (Sprint gives Weaver haste) for 4–7 mana |
 | Echo, Perceptive Prodigy + Nimbleclaw Adept + Sol Ring or Lotus Field | U | not in Spellbook or on the web | Nimbleclaw Adept, 41 | Basalt Monolith + Forensic Gadgeteer | a copied ability isn't activated, so Adept's "only once each turn" doesn't stop Echo's copies; the third piece is a staple, or a land |
+| Adric, Mathematical Genius + The Thirteenth Doctor (both commanders) + mana creatures with counters making 4+ | UG | variant (Gogo, Master of Mimicry's role) | Adric 59, Thirteenth 57 | The Thirteenth Doctor + Gogo | both dedicated pieces start in the command zone: in your end step Adric copies Team TARDIS for {2}{U}, untapping himself and the mana creatures. Loses {U} a pass to Gogo, and needs counters on Adric and on the mana creatures |
 | Echo + The Fifth Doctor + any mana creature | WU | variant (Adric's role); likely played already | The Fifth Doctor, 2 | Adric + The Fifth Doctor | breaks even at {1} a pass, so one mana creature gives unlimited +1/+1 counters |
 | Weaver of Harmony + Unstoppable Plan + nonland mana sources | GU | variant (Strionic Resonator's role) | Weaver of Harmony, 24 | Strionic Resonator + Unstoppable Plan | one mana less a pass, $5 cheaper, no artifact |
 | Gemstone Array + Lt. Cmdr. Geordi La Forge (commander) + Optimization Annex | U | variant (Pir + Doubling Season's roles) | Gemstone Array, 142 | Hullbreaker Horror + Mox Amber | instant speed, no legendary needed, mana of any colour; two charge-counter replacements turn Array's {2} into four counters |
@@ -68,6 +69,12 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   Storm-Kiln Artist + Birgi** (RW): break even on mana.
 - **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG): breaks even, and needs a fourth card
   to win.
+- **Dargo, the Shipwrecker + Jeska, Thrice Reborn (both commanders) + Phyrexian Altar or Thermopod**
+  (R): Dargo's known loop gives unlimited commander casts, so Jeska enters with that much loyalty and
+  her −X kills three opponents. Known on the web (edh-combos.com 7363, deck lists) but missing from
+  Spellbook, where Jeska has no combos; worth submitting.
+- **Abdel Adrian + Agent of the Iron Throne (both commanders) + Animate Dead** (WB): known, the
+  standard combo for that pair.
 - **D'Vana Tendi** as a commander copy of Kiora's Follower (GU): its combos lose to Hullbreaker
   Horror + Mox Amber and Marvin + Ioreth.
 
