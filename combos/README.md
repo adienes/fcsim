@@ -54,6 +54,8 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Echo, Perceptive Prodigy + Jorn, God of Winter + Thermal Flux (or Rimefeather Owl) on Echo | BGU | 7 (13 with Rimefeather Owl) | your declare-attackers step, T+1 | variant (Strionic Resonator's role) | Rimefeather Owl, 8 (Jorn 7) | Strionic Resonator + Jorn + Thermal Flux | Echo made snow copies Jorn's attack trigger, untapping every snow permanent; {1} a copy against {2}, $0.86, and Strionic is in 163 combos. Jorn can be the commander |
 | Abstruse Archaic + Sands of Time | colourless | 8 | your upkeep, T+1 | variant (Strionic Resonator's role) | Abstruse Archaic, 9 | Strionic Resonator + Sands of Time; Tawnos + Sands of Time | in your upkeep, tap everything, then Abstruse copies the Sands trigger for {1}; the copy untaps it all. Coloured mana in any deck, every piece under 150, {1} a copy against {2}; Sands is symmetric stax |
 | Echo, Perceptive Prodigy + The Thirteenth Doctor + creatures with counters tapping for 2+ | GU | 6 + mana creatures (8 with Incubation Druid) | your end step, T+1 | variant (Gogo's role) | The Thirteenth Doctor, 57 | The Thirteenth Doctor + Gogo | {1} a copy against Gogo's {2}: Incubation Druid with a counter alone nets +2 a pass. Rishkar, Peema Renegade (46) needs no mana creature: every creature with a counter taps for {G}, and its ETB places two of the counters, so Echo, the Doctor and Rishkar net +1 a pass on their own |
+| Meathook Massacre II + Sanctuary Warden + Righteous Valkyrie + a free sacrifice outlet (Cartel Aristocrat or Martyr's Cause) | WB | 15 (16 with Martyr's Cause) | instant, same turn | not in Spellbook or on the web | Righteous Valkyrie, 12 | Mikaeus, the Unhallowed + Solemnity + Ashnod's Altar | Warden removes Meathook's finality counter from itself as it returns, so no Solemnity is needed, and it flies, so Luminous Broodmoth can't do Meathook's job. Each pass: pay 3 life, Valkyrie gains 5 (7 under its own anthem), draw a card, make a Citizen, two deaths. Bounded by your library; every step is optional. Purging Stormbrood + Sultai Flayer in place of Warden and Valkyrie is unbounded (+1 life a pass) but WBG and draws nothing |
+| Venser, Visionary Traveler (commander) + Kithkin Spellduster or River Kelpie + Martyr's Cause or Fanatical Devotion | WU | 13 | instant, same turn | variant (Denry Klin's role in Denry + Kelpie + Ashnod's Altar) | River Kelpie 19 (Spellduster 3) | Denry Klin + River Kelpie + Ashnod's Altar; Spark Double + Kelpie + Ashnod's Altar | Venser's two extra +1/+1 counters cancel persist's −1/−1 counter, so the creature persists every time. The outlet is a $1 white enchantment instead of Ashnod's Altar (6,724), and Venser is a planeswalker, so creature removal and wipes miss the engine. Unlimited deaths and ETBs with Spellduster; Kelpie draws your library. No mana |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | 4 + a creature with power 4 or more | instant (after a sorcery-speed equip), same turn | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
 ## One piece in a few hundred known combos
@@ -103,12 +105,14 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   Station), but Spellbook has withdrawn those ids and lists only blink versions. The outlet-free form,
   where any one removal spell, blink or Green Sun's Zenith starts it, is unlisted. Ashaya has 1,380
   combos.
-- **Venser, Visionary Traveler + a persist creature + a free sacrifice outlet** (WU): Venser's "two
-  additional +1/+1 counters if not cast from your hand" cancels persist's −1/−1 counter, as Denry Klin
-  and Grumgully do in listed combos. A variant with a planeswalker commander; the outlet is generic.
 - **Meathook Massacre II + Solemnity** (B): every creature you control comes back for 3 life, and no
-  Spellbook combo uses it. Only Azorius Herald (+4 life when returned) closes a loop, and known
-  lifegain and death-trigger combos beat that.
+  Spellbook combo uses it. With Solemnity only Azorius Herald closes a loop, and known lifegain and
+  death-trigger combos beat that. Round 9's Sanctuary Warden row above needs no Solemnity.
+- **Mikaeus, the Unhallowed + Sanctuary Warden + a free outlet** (WB): Warden removes its own undying
+  counter, drawing a card and making a Citizen each pass; Medicine Runner's role in 628-3826-4050.
+  Unlisted, but Mikaeus is in 1,038 combos. **Meathook Massacre II + Suncleanser + Righteous
+  Valkyrie** also loops (+1 life a pass), but Luminous Broodmoth + Suncleanser (listed) does it
+  without the life cost.
 - **Gogo or Adric + Virtue of Loyalty** (WU): Weaver of Harmony + Virtue's loop moved into Azorius,
   untapping attackers too; Gogo is in 80 combos. Weaker Echo lines: Moraug's delayed combat untap,
   Unswerving Sloth's saddled attack, Caetus's end-step untap.
