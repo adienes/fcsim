@@ -41,13 +41,18 @@ deck; the count is named.
 - **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG, breaks even). A variant of a combo
   almost nobody plays (Aerid Konstrari's, popularity 65), and it needs a fourth card to win.
 
-## Round 2 (seeds: colour gaps; commanders and blink engines still running)
+## Round 2 (seeds: colour gaps, blink engines; commanders still running)
 
 ### Sidegrades
 
 | Combo | Colours | Status | Competes with | Wins on |
 | --- | --- | --- | --- | --- |
+| Displacer Kitten + Emeritus of Ideation + Smothering Tithe | WU | not in Spellbook | Faerie Mastermind + Smothering Tithe + Mirrormade | works one on one, you never draw, and it wins by itself by decking each opponent three cards a pass, at instant speed; Tithe is a Game Changer, and the pieces total 13 mana value |
 | Starving Revenant + Lich's Mastery | B | variant (the Horizon Chimera and Sheoldred + Lich's Mastery loop) | Sheoldred, the Apocalypse + Lich's Mastery; Peer into the Abyss + Alhammarret's Archive | about $1 against $83, and it drains an opponent of your choice for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
+| Displacer Kitten + Heroes for Hire + Crown of Flames | UR | variant (Priest of Urabrask's role) | Blazing Firesinger + Displacer Kitten | mana of any colour, and the spare Treasures dig through the whole library |
+| Displacer Kitten + Arcade Gannon + Lotus Petal | WU | variant (Lurrus's role) | Displacer Kitten + Teferi, Time Raveler + Mox Amber | coloured mana without an $82 Mox Amber, and Arcade can be the commander |
+| Displacer Kitten + Emeritus of Abundance + Lion's Eye Diamond | GU | variant (Tamiyo's role) | Tamiyo, Collector of Tales + Displacer Kitten + Lion's Eye Diamond | a spare blink each pass, so it also gives unlimited enter triggers of a permanent you choose |
+| Displacer Kitten + The Holodeck + Lotus Petal | U | variant (Lurrus's role) | Hullbreaker Horror + Mox Amber | price and no legendary needed; possibly a two-card combo if The Holodeck's casual "outside the game" ruling holds in Commander (unsettled) |
 
 ### What the gap map showed
 
