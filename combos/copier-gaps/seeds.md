@@ -67,8 +67,9 @@ break-even); Rings and Kurkesh → Locus (covered by Locus's listed subsets).
   Mimic 231, Feldon 301, Worldgorger 377, Mirror of the Morning 781, Corridor Monitor 205, Myr
   Battlesphere 203, Gonti 187, Palinchron 278, Minamo 168, Intruder Alarm 1,543, Combat Celebrant 471,
   Ioreth 197, Moritte 177.
-- Strionic and Lithoform copying Moraug, Sloth, Xolatoyac or the Thirteenth Doctor: the untap misses
-  the artifact.
+- Strionic and Lithoform copying Moraug, Sloth or the Thirteenth Doctor: the untap misses the
+  artifact. (Corrected in round 9: Xolatoyac untaps every permanent with a counter, so a Strionic with a
+  counter on it loops; see `combos/counter-untaps/findings.md`.)
 - Echo on enchantment or artifact triggers (Virtue, Sands, Curse of Bounty, Awakening): creature
   sources only.
 - Mister Fantastic: triggered only and four colours.
