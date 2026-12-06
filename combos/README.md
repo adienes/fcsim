@@ -14,13 +14,15 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
   each piece is already in (`variantCount` from Spellbook's cards endpoint, 2026-12-06), and the
   "most-used piece" column gives the highest. Displacer Kitten is in 1,909; Lwaxana Troi is in 0.
 
-## Specific: every piece in fewer than 100 known combos
+## Specific: every piece in fewer than 150 known combos
 
 | Combo | Colours | Status | Most-used piece | Competes with | Wins on |
 | --- | --- | --- | --- | --- | --- |
-| Lwaxana Troi, Charming Guest (commander) + Runaway Steam-Kin + Grinning Ignus | R | not in Spellbook | Grinning Ignus, 95 | Reiterate + Jeska's Will | no condition on opponents' hands or lands, $2.53, and the commander is a piece; Lwaxana doubles Steam-Kin's counter trigger, which turns a known break-even storm loop into unlimited red mana |
+| Lwaxana Troi, Charming Guest (commander) + Runaway Steam-Kin + Grinning Ignus | R | variant: not in Spellbook, but an Arena guide says two Steam-Kin-like triggers make Ignus infinite, and Lwaxana is the new second trigger | Grinning Ignus, 95 | Reiterate + Jeska's Will; Birgi + Steam-Kin + Ignus | no condition on opponents' hands or lands, $2.53, and the commander is a piece; found independently by the commander and break-even searches. Twinflame Travelers (UR) can replace Lwaxana and needs no activation |
 | Doctor Doom, Unrivaled (commander) + Demonic Consultation | B | variant (Thassa's Oracle's role) | Demonic Consultation, 10 | Doctor Doom + Leveler; Thassa's Oracle + Demonic Consultation | an instant win for {B} against Leveler's 5-mana creature; against Thassa's Oracle, mono-black, no Game Changer, and always available from the command zone |
 | Starving Revenant + Lich's Mastery | B | variant (Sheoldred's role) | Starving Revenant, 71 | Sheoldred, the Apocalypse + Lich's Mastery | about $1 against $83, and it drains an opponent for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
+| Gemstone Array + Lt. Cmdr. Geordi La Forge (commander) + Optimization Annex | U | variant (Pir + Doubling Season's roles) | Gemstone Array, 142 | Hullbreaker Horror + Mox Amber | instant speed, no legendary needed, mana of any colour; two charge-counter replacements turn Array's {2} into four counters |
+| The Vision and Scarlet Witch + Grinning Ignus + Lwaxana Troi | R | variant | The Vision and Scarlet Witch, 104 | the Steam-Kin version above | a built-in win: the loop also grows Vision into an arbitrarily large flyer |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
 ## One piece in a few hundred known combos
@@ -30,6 +32,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Rok-Tahk, Budding Scientist (commander) + Pili-Pala | G | variant (Careful Cultivation's role) | Pili-Pala, 306 | the commander is a piece; against Selvala + Staff of Domination |
 | Lwaxana Troi (commander) + Birgi, God of Storytelling + Grinning Ignus | R | not in Spellbook | Birgi, 476 | as the Steam-Kin version, with a piece that is stronger alone and costs $26 |
 | Lwaxana Troi (commander) + Hellkite Charger + Fire Nation Palace (or Avatar Roku) | R | variant (Roaming Throne's role) | not counted | unlimited combats with a reusable engine and a land as the second piece; a weak sidegrade to Hellkite Charger + Sozin's Comet |
+| Goldspan Dragon + Crown of Flames + Lwaxana Troi (or Runaway Steam-Kin) | R | not in Spellbook or on the web | Goldspan Dragon, 374 | mana of any colour from the known break-even Goldspan + Crown pair, with no combat needed |
 
 ## Generic: built on Displacer Kitten (1,909 combos) or Flickering Hound (685)
 
@@ -66,6 +69,9 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   Doom), and a new card's effect closing an older engine (the "enters prepared" creatures).
 - Commanders are the richest seed for sidegrades. A commander that is a combo piece is always
   available, and 96 of 344 loop-capable commanders checked have no Spellbook entries at all.
+- A cheap way to a sidegrade: a known pair that only breaks even, plus a new trigger or counter
+  doubler with no Spellbook combos of its own (Lwaxana Troi, Geordi La Forge, Optimization Annex).
+  Spellbook seems not to store such supersets at all, so their novelty has to be checked on the web.
 - Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
   used Displacer Kitten. Rank by the most-used piece.
 - `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and

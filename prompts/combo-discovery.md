@@ -89,7 +89,9 @@ sessions may share that file: add to it, never rewrite it.
    curl -sG https://backend.commanderspellbook.com/variants/ --data-urlencode 'q=card:"A" card:"B"'
    ```
 
-   Empty `results` do not prove a combo is new. Spellbook also stores combos as templates, such as
+   Empty `results` do not prove a combo is new. Spellbook seems not to store a known combo plus a
+   card that only pays off its output (Gravecrawler + Phyrexian Altar is listed, the famous triple
+   with Pitiless Plunderer is not), so for that shape the web search decides. Spellbook also stores combos as templates, such as
    "a creature with an untap ability". Query each piece alone and read its known combos, including
    their `requires` field, to see whether yours is a known loop with one piece swapped for a
    lookalike. Then search the web for the card names together. Classify each combo as **new**, a
