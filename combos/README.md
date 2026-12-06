@@ -18,6 +18,8 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 
 | Combo | Colours | Status | Most-used piece | Competes with | Wins on |
 | --- | --- | --- | --- | --- | --- |
+| Splinter Twin + Infernal Captor (+ a death or ETB payoff) | R | not in Spellbook; one Archidekt deck note pairs Captor with Kiki-Jiki and Twin | Splinter Twin, 132 | Splinter Twin + Zealous Conscripts; Kiki-Jiki + Zealous Conscripts | the token copy exploits itself, and its trigger untaps the original (both by Captor's rulings): free, at instant speed, a death and a sacrifice every pass with no outlet, where the Conscripts lines only get deaths at end step; $0.10 for Captor. With Kiki-Jiki (834) it's the same loop from the command zone |
+| Gul Dukat, Colonial Prefect (commander) + Fraying Omnipotence | B | variant (Wound Reflection's role); Spellbook's tag covers Dukat but no combo is published | Fraying Omnipotence, 6 | Fraying Omnipotence + Wound Reflection; Vito + Exquisite Blood | every opponent loses at your end step with a commander piece, for $2; not a loop |
 | Troi, Winging It + Dire Undercurrents | WUB | not in Spellbook or on the web | Dire Undercurrents, 8 | Mind Over Matter + Temple Bell | two cards, free to run: each blue Faerie entering makes an opponent draw, and each opponent draw on your turn makes a blue Faerie. Only opponents draw, so it decks them and leaves you a flying army; the mirror of the known The Watcher in the Water + Dire Undercurrents, which draws your own deck |
 | Lwaxana Troi, Charming Guest (commander) + Runaway Steam-Kin + Grinning Ignus | R | variant: not in Spellbook, but an Arena guide says two Steam-Kin-like triggers make Ignus infinite, and Lwaxana is the new second trigger | Grinning Ignus, 95 | Reiterate + Jeska's Will; Birgi + Steam-Kin + Ignus | no condition on opponents' hands or lands, $2.53, and the commander is a piece; found independently by the commander and break-even searches. Twinflame Travelers (UR) can replace Lwaxana and needs no activation |
 | Doctor Doom, Unrivaled (commander) + Demonic Consultation | B | variant (Thassa's Oracle's role) | Demonic Consultation, 10 | Doctor Doom + Leveler; Thassa's Oracle + Demonic Consultation | an instant win for {B} against Leveler's 5-mana creature; against Thassa's Oracle, mono-black, no Game Changer, and always available from the command zone |
@@ -42,6 +44,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Lwaxana Troi (commander) + Birgi, God of Storytelling + Grinning Ignus | R | not in Spellbook | Birgi, 476 | as the Steam-Kin version, with a piece that is stronger alone and costs $26 |
 | Lwaxana Troi (commander) + Hellkite Charger + Fire Nation Palace (or Avatar Roku) | R | variant (Roaming Throne's role) | not counted | unlimited combats with a reusable engine and a land as the second piece; a weak sidegrade to Hellkite Charger + Sozin's Comet |
 | Troi, Winging It + Krav, the Unredeemed (commander, with Regna) + Smothering Tithe | WB | variant (Orcish Bowmasters' and Pitiless Plunderer's roles) | Smothering Tithe, 146 | Treasures one on one, and Krav grows from the command zone; Tithe is a $61 Game Changer, so it's a weak sidegrade |
+| Doctor Strange, Surgeon (commander) + Aetherflux Reservoir + Purity | W | variant (Rhox Faithmender's role) | Aetherflux Reservoir, 209 | the only mono-white commander in the Aetherflux + Purity lifegain-doubler slot |
 | Goldspan Dragon + Crown of Flames + Lwaxana Troi (or Runaway Steam-Kin) | R | not in Spellbook or on the web | Goldspan Dragon, 374 | mana of any colour from the known break-even Goldspan + Crown pair, with no combat needed |
 
 ## Generic: built on Displacer Kitten (1,909 combos) or Flickering Hound (685)
@@ -75,6 +78,8 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   Spellbook, where Jeska has no combos; worth submitting.
 - **Abdel Adrian + Agent of the Iron Throne (both commanders) + Animate Dead** (WB): known, the
   standard combo for that pair.
+- **Georgiou, Terran Emperor + Soul Conduit + Wall of Blood** (B) and **Georgiou + Ad Nauseam**:
+  Platinum Angel's role, unlisted on Spellbook but in Draftsim's Georgiou guide.
 - **D'Vana Tendi** as a commander copy of Kiora's Follower (GU): its combos lose to Hullbreaker
   Horror + Mox Amber and Marvin + Ioreth.
 
@@ -99,6 +104,10 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   opponent to cast, gifts are one-shot, and most effects that hand them cards say "may". The loop
   that closed (Troi + Dire Undercurrents) uses an effect that targets a player, with no choice for
   them.
+- Spellbook generates combos from feature tags, and new cards lag: Georgiou lacks "Lich", Doctor
+  Strange lacks "Doubler - Lifegain". A card that already carries the tag has its variants coming,
+  so check `features` before calling a swap unlisted. Popular new legends also get combo write-ups
+  on Draftsim and mtgrocks within weeks.
 - Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
   used Displacer Kitten. Rank by the most-used piece.
 - `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
