@@ -34,8 +34,9 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Gemstone Array + Lt. Cmdr. Geordi La Forge (commander) + Optimization Annex | U | variant (Pir + Doubling Season's roles) | Gemstone Array, 142 | Hullbreaker Horror + Mox Amber | instant speed, no legendary needed, mana of any colour; two charge-counter replacements turn Array's {2} into four counters |
 | The Vision and Scarlet Witch + Grinning Ignus + Lwaxana Troi | R | variant | The Vision and Scarlet Witch, 104 | the Steam-Kin version above | a built-in win: the loop also grows Vision into an arbitrarily large flyer |
 | Clive, Ifrit's Dominant + Barbara Wright + Metastatic Evangel + any haste source | RW | variant (Terra, Magical Adept's role) | Barbara Wright, 78; Clive 0; the fourth is any haste source | Terra + Barbara + haste; Storm-Kiln Artist + Haze of Rage | Clive turns into a Saga that read ahead starts at chapter II; Evangel's proliferate reaches chapter III, which returns Clive: {6} in, {8} out, plus two proliferates and an optional wheel a pass. Terra's back face makes it five-colour, so this is the pattern in two colours, with Barbara as a commander beside The War Doctor; loses on pieces (4) |
-| Hazel's Brewmaster + Mutagen Man, Living Ooze + Bog Initiate (exiled by Hazel) | BG | variant (Sam, Loyal Attendant's role) | Hazel's Brewmaster, 52 | Magus of the Coffers + Staff of Domination; Hazel + Sam + Bog Initiate | Hazel's Food gets Bog Initiate's "{1}: Add {B}" and Mutagen Man makes it free: unlimited black mana with no Swamp count, and without Sam's white |
+| Hazel's Brewmaster + Mutagen Man, Living Ooze + Bog Initiate (exiled by Hazel; or Dollhouse of Horrors copying Bog Initiate from your graveyard) | BG | variant (Sam, Loyal Attendant's role) | Hazel's Brewmaster, 52 | Magus of the Coffers + Staff of Domination; Hazel + Sam + Bog Initiate | Hazel's Food gets Bog Initiate's "{1}: Add {B}" and Mutagen Man makes it free: unlimited black mana with no Swamp count, and without Sam's white |
 | Urabrask // The Great Work + Barbara Wright + Dathon, His Heart Open + Crime Novelist or Reckless Fireweaver | WURG | not in Spellbook or on the web | Urabrask, 92 | Hullbreaker Horror + Mox Amber | read ahead starts the Saga at chapter II (three Treasures), Dathon's {2} lore counter reaches chapter III, which returns Urabrask; Novelist turns the Treasures into +3 a pass. A weak sidegrade: 4 pieces, and three instants or sorceries cast first |
+| One with the Kami + Skullclamp + Éowyn, Lady of Rohan or Auriok Steelshaper (or Firion, Wild Rose Warrior) | GW (RG with Firion) | variant (Pitiless Plunderer's role) | One with the Kami, 120 | One with the Kami + Skullclamp + Pitiless Plunderer; Peregrin Took + Nuka-Cola Vending Machine | an equip reducer makes Skullclamp's {1} equip free; each 1/1 dies as a 2/0 and One with the Kami makes two Spirits: draw your library and keep a Spirit army, for about $4. Bounded by the library |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
 ## One piece in a few hundred known combos
@@ -112,6 +113,9 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   on Draftsim and mtgrocks within weeks.
 - Of 83 near misses logged by the first ten searches, 12 closed and 3 passed. One missing card would
   close five of them: an artifact untapper with no tap cost, payable in colourless. None exists yet.
+- Cost reducers stack in any order you choose (CR 601.2f), so a reducer that says it can't go below
+  one mana, applied first, plus one with no floor, reaches {0}. Narrow reducers with no floor (Mutagen
+  Man for artifact tokens, Éowyn and Steelshaper for equip) are where the free loops are.
 - Universal engines dominate any search that doesn't filter them: four of five round 2 blink finds
   used Displacer Kitten. Rank by the most-used piece.
 - `colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
