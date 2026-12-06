@@ -28,6 +28,7 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | Weaver of Harmony + Unstoppable Plan + nonland mana sources | GU | variant (Strionic Resonator's role) | Weaver of Harmony, 24 | Strionic Resonator + Unstoppable Plan | one mana less a pass, $5 cheaper, no artifact |
 | Gemstone Array + Lt. Cmdr. Geordi La Forge (commander) + Optimization Annex | U | variant (Pir + Doubling Season's roles) | Gemstone Array, 142 | Hullbreaker Horror + Mox Amber | instant speed, no legendary needed, mana of any colour; two charge-counter replacements turn Array's {2} into four counters |
 | The Vision and Scarlet Witch + Grinning Ignus + Lwaxana Troi | R | variant | The Vision and Scarlet Witch, 104 | the Steam-Kin version above | a built-in win: the loop also grows Vision into an arbitrarily large flyer |
+| Hazel's Brewmaster + Mutagen Man, Living Ooze + Bog Initiate (exiled by Hazel) | BG | variant (Sam, Loyal Attendant's role) | Hazel's Brewmaster, 52 | Magus of the Coffers + Staff of Domination; Hazel + Sam + Bog Initiate | Hazel's Food gets Bog Initiate's "{1}: Add {B}" and Mutagen Man makes it free: unlimited black mana with no Swamp count, and without Sam's white |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
 ## One piece in a few hundred known combos

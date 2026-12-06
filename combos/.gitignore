@@ -1,2 +1,3 @@
 # Spellbook response caches written by the search scripts
 .sb_cache.json
+__pycache__/
