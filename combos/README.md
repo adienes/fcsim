@@ -82,6 +82,12 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   (R): Dargo's known loop gives unlimited commander casts, so Jeska enters with that much loyalty and
   her −X kills three opponents. Known on the web (edh-combos.com 7363, deck lists) but missing from
   Spellbook, where Jeska has no combos; worth submitting.
+- **Toph, Greatest Earthbender + Ashaya, Soul of the Wild** (RG): once Toph dies or enters without
+  being cast, X is 0, so she earthbends herself into a 0/0, dies and returns, with no outlet. The loop
+  was published with a sacrifice outlet (Toph + Ashaya + Altar of Dementia, Zuran Orb, Blasting
+  Station), but Spellbook has withdrawn those ids and lists only blink versions. The outlet-free form,
+  where any one removal spell, blink or Green Sun's Zenith starts it, is unlisted. Ashaya has 1,380
+  combos.
 - **Abdel Adrian + Agent of the Iron Throne (both commanders) + Animate Dead** (WB): known, the
   standard combo for that pair.
 - **Georgiou, Terran Emperor + Soul Conduit + Wall of Blood** (B) and **Georgiou + Ad Nauseam**:
