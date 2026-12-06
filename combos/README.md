@@ -41,6 +41,8 @@ card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 an
 | One with the Kami + Skullclamp + Éowyn, Lady of Rohan or Auriok Steelshaper (or Firion, Wild Rose Warrior) | GW (RG with Firion) | variant (Pitiless Plunderer's role) | One with the Kami, 120 | One with the Kami + Skullclamp + Pitiless Plunderer; Peregrin Took + Nuka-Cola Vending Machine | an equip reducer makes Skullclamp's {1} equip free; each 1/1 dies as a 2/0 and One with the Kami makes two Spirits: draw your library and keep a Spirit army, for about $4. Bounded by the library |
 | Splinter Twin + Infernal Captor (+ a sacrifice or death payoff) | R | not in Spellbook; one Archidekt deck note pairs Captor with Kiki-Jiki and Twin | Splinter Twin, 132 | Splinter Twin + Goblin Sharpshooter; Splinter Twin + Marvin, Murderous Mimic | the token copy exploits itself, and its trigger untaps the original (both by Captor's rulings). The listed Sharpshooter and Marvin lines already give instant-speed deaths, so Captor wins only on real sacrifice triggers (Korvold as commander), price ($0.10 against Sharpshooter's $27) and stealing a creature on the last pass. A weak sidegrade |
 | Reveille Squad + Echo, Perceptive Prodigy + Lavinia, Foil to Conspiracy + Prodigal Sorcerer | WU | not in Spellbook or on the web | Prodigal Sorcerer, 2 | an ambush: it goes off only when an opponent attacks you. Echo copies the Squad's untap-all trigger, Lavinia pays for Echo, and the Sorcerer pings once per pass, killing everyone in the attacker's combat. Alluring Siren or Trove of Temptation forces the attack. Gogo, Master of Mimicry also works in Echo's place: it breaks even on mana, but the pings are free. Loses to Echo + Pike on reliability; wins on the trigger condition and $2.36 |
+| Avatar Roku, Firebender + Echo, Perceptive Prodigy + Aura of Dominion (on Echo) + Torchling, with Comet Storm | UR | not in Spellbook or on the web | Aura of Dominion, 70 | goes off whenever any player attacks, even an opponent attacking another opponent: Echo copies Roku's six-red trigger, and the Aura (paid by tapping Torchling, which untaps itself for {R}) untaps Echo. +3 red a pass until end of combat; Comet Storm kills every opponent before blockers. Goad (Red Death) forces the spark |
+| Avatar Roku, Firebender + Gogo, Master of Mimicry + Aura of Dominion (on Gogo) + Fire Nation Archers | UR | not in Spellbook or on the web | Gogo, 80 | the same spark, and it kills by itself: each Archers activation deals 2 to each opponent and makes the Soldier that pays the Aura to untap Gogo, and Gogo's two copies make 12. +2 a pass |
 | Glamdring, Foe-hammer + Sprout Swarm, on a creature with power 4 or more | GU | variant (Witherbloom, the Balancer's role) | Sprout Swarm, 69 | Earthcraft + Squirrel Nest | spell-cast triggers (storm, magecraft) with the tokens, at instant speed; loses on pieces |
 
 ## One piece in a few hundred known combos
@@ -90,6 +92,12 @@ These pass the checks but rest on a universal engine. Details are in `new-mechan
   Station), but Spellbook has withdrawn those ids and lists only blink versions. The outlet-free form,
   where any one removal spell, blink or Green Sun's Zenith starts it, is unlisted. Ashaya has 1,380
   combos.
+- **Venser, Visionary Traveler + a persist creature + a free sacrifice outlet** (WU): Venser's "two
+  additional +1/+1 counters if not cast from your hand" cancels persist's −1/−1 counter, as Denry Klin
+  and Grumgully do in listed combos. A variant with a planeswalker commander; the outlet is generic.
+- **Meathook Massacre II + Solemnity** (B): every creature you control comes back for 3 life, and no
+  Spellbook combo uses it. Only Azorius Herald (+4 life when returned) closes a loop, and known
+  lifegain and death-trigger combos beat that.
 - **Abdel Adrian + Agent of the Iron Throne (both commanders) + Animate Dead** (WB): known, the
   standard combo for that pair.
 - **Georgiou, Terran Emperor + Soul Conduit + Wall of Blood** (B) and **Georgiou + Ad Nauseam**:
