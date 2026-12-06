@@ -343,7 +343,8 @@ Each says what is missing.
   creatures keep attacking. Karlach shares a deck with Echo only through a blue Background.
 - **Echo + Ioreth of the Healing House (0/197).** "{T}: Untap two other target legendary
   creatures." Missing: a legendary creature that taps for 2+. Ioreth is also generic.
-- **Echo or Gogo + Xolatoyac, the Smiling Flood or The Thirteenth Doctor.** Both untap "each
+- **Echo or Gogo + Xolatoyac, the Smiling Flood or The Thirteenth Doctor.** (Closed in round 8,
+  `copier-gaps/`: the counter on the copier is setup, as in Spellbook's Gogo + Thirteenth Doctor.) Both untap "each
   permanent with a counter". Missing: a creature copier that keeps a counter on itself. Gogo +
   Thirteenth Doctor is known.
 - **Weaver + Faces of the Past (24/99).** It untaps creatures that share a type with a dying
