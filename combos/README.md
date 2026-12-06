@@ -41,6 +41,22 @@ deck; the count is named.
 - **Noggle Robber + Nim Deathmantle + Ashnod's Altar** (RG, breaks even). A variant of a combo
   almost nobody plays (Aerid Konstrari's, popularity 65), and it needs a fourth card to win.
 
+## Round 2 (seeds: colour gaps; commanders and blink engines still running)
+
+### Sidegrades
+
+| Combo | Colours | Status | Competes with | Wins on |
+| --- | --- | --- | --- | --- |
+| Starving Revenant + Lich's Mastery | B | variant (the Horizon Chimera and Sheoldred + Lich's Mastery loop) | Sheoldred, the Apocalypse + Lich's Mastery; Peer into the Abyss + Alhammarret's Archive | about $1 against $83, and it drains an opponent of your choice for every card drawn; it needs eight permanent cards in your graveyard, and the loop is mandatory and empties your library |
+
+### What the gap map showed
+
+`colour-gaps/gap-map.md` lists Spellbook's best combo for each mono and two-colour identity and
+four results. Colourless combos fill every cell, and seven of the eight thin cells are closed by
+the colour pie itself: white can't turn lifegain into cards, black can't untap, red only draws by
+rummaging, and blue and green have no card that drains each opponent. The eighth, black card draw,
+gave the combo above.
+
 ### What round 1 showed
 
 - Spellbook keeps up with new sets: of about 70 candidates read closely, most were already listed.
