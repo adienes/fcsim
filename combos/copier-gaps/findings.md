@@ -129,6 +129,15 @@ M − 1 a pass. Tap everything again before letting the original resolve, so it 
 your turn. Abstruse must be untapped at the start: under Sands nobody untaps, so don't tap it between
 your upkeeps.
 
+**Correction (2026-12-07, `combos/sands-deck/`).** Abstruse can't be tapped "again" except by
+activating it, and each copy of the Sands trigger untaps it. So it is untapped when the original
+resolves, the original taps it, and it is still tapped at your next upkeep: the loop runs only every
+other turn. The same holds for Strionic + Sands and Lithoform + Sands. Fixes:
+- The last activation copies a different colourless ability: Coalition Relic's charge counter,
+  Temple Bell, Tezzeret's Simulacrum, Scrawling Crawler's upkeep trigger, Lux Cannon.
+- Paradox Haze on yourself: the first upkeep's toggle untaps the copier, and the loop runs in the
+  second.
+
 **Novelty: variant** of Strionic Resonator + Sands (2751-3737, popularity 211), Lithoform Engine +
 Sands (153) and Tawnos + Sands (39). `card:"Abstruse Archaic" card:"Sands of Time"`: 0 (rechecked).
 Web: nothing.
