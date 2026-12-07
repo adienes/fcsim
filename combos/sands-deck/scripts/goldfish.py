@@ -5,7 +5,8 @@ usage: python3 -I goldfish.py [--trials N] [--seed S] [--variant NAME] [--sands-
        the pilot get Sands out before any other line; --naive restores the old upkeep model below;
        --why T prints what was missing at the end of turn T in the games not won by turn T + 1)
 
-The headline: python3 -I goldfish.py --variant zellix-v3+pilot --sands-first (the second version: zellix-fast)
+The headline: python3 -I goldfish.py --variant zellix-v3+pilot --sands-first (the second version: zellix-fast;
+with Vohar as commander: vohar-v3+pilot)
 
 Counts are by round: an extra turn (Savor the Moment, Time Warp, Time Sieve) shares its round, so a win
 in it counts a round early. Without extra turns, rounds are turns.
@@ -14,6 +15,10 @@ Commanders (COMMANDERS):
   zellix   Zellix, Sanity Flayer with the Background Scion of Halaster: wins with Sands and a copier
            alone (each copy untaps him; {1} mills three). Scion ({1}{B}, cast from the command zone
            after Zellix) looks at two on the first draw each turn while Zellix is on the battlefield.
+  vohar    Vohar, Vodalian Desecrator alone (a 99-card library): each copy untaps him for a free loot, which
+           draws the library while the loop's spare mana builds; Blue Sun's Zenith then draws each opponent
+           out. He loots once a turn from the turn after he's cast (voharnl: he doesn't). The pilot casts
+           Demonic Consultation only once the Zenith is in hand. +drumcmd: Springleaf Drum taps him instead.
   irulan   Princess Irulan Corrino: a payoff that needs a bank or finisher; digs two cards a turn.
   badgey   Badgey, Malicious Glitch (drains 1 each time a copy taps her) and
   reveka   Reveka, Wizard Savant (2 damage each time a copy untaps her) win with Sands and a copier.
@@ -194,6 +199,10 @@ CARDS = {
     "Urza's Saga": dict(kind=L, mana=1, saga=True),
     # three games in four (you're not the starting player): on the battlefield before turn one, exiling a card
     "Gemstone Caverns": dict(kind=L, mana=1, caverns=True),
+    # Vohar's payoff: with the loop's spare mana, loot to it, then each opponent draws out (it shuffles back)
+    "Blue Sun's Zenith": dict(kind=S, cost=4, finisher=True),
+    # {T}: draw a card, then discard a card (in the 99: a looter from the turn after it's cast)
+    "Vohar, Vodalian Desecrator": dict(kind=C, cost=2),
 }
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
 # Vision Charm, Stifle; Spectral Adversary, Reality Ripple, Mana Drain, Swiftfoot Boots, Conqueror's Flail;
@@ -214,6 +223,14 @@ COMMANDERS = {
                    select=True, library=98),
     # the same pair with Scion's look at two switched off, to measure it
     "zellixns": dict(name="Zellix + Scion, without the look at two", cost=3, role="self", background=2, library=98),
+    # Vohar, Vodalian Desecrator alone ({U}{B}, no Background, so a 99-card library): each copy untaps him,
+    # and his free loot draws the library while the loop's spare mana builds; Blue Sun's Zenith then
+    # makes each opponent draw out. He loots once a turn from the turn after he's cast.
+    "vohar": dict(name="Vohar, Vodalian Desecrator", cost=2, role="self", loot=True,
+                  finisher="Blue Sun's Zenith", library=99),
+    # the same without the loot before the loop, to measure it
+    "voharnl": dict(name="Vohar, without the loot before the loop", cost=2, role="self",
+                    finisher="Blue Sun's Zenith", library=99),
 }
 BACKUP_PAYOFFS = ["Walking Ballista", "Tezzeret's Simulacrum"]
 # instants and sorceries of mana value 2 or less among the tutors
@@ -369,11 +386,17 @@ VARIANTS = {
     # the recommended third version: the open slots filled with OPEN_V3, played by the improved pilot
     "zellix-v3+pilot": FAST + OPEN_V3,
     "zellix-v3": FAST + OPEN_V3,
+    "zellix-v3+vohar+pilot": FAST + OPEN_V3 + ["Vohar, Vodalian Desecrator"],
+    "vohar-v3+pilot": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
+    "vohar-v3+pilot+drumcmd": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
+    "voharnl-v3+pilot": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
+    # Springleaf Drum has nothing to tap while Vohar loots: a land instead
+    "vohar-v3land+pilot": [("Land" if c == "Springleaf Drum" else c) for c in FAST + OPEN_V3] + ["Blue Sun's Zenith"],
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
 VARIANT_COMMANDER = {v: v.split("+")[0].split("-")[0] for v in VARIANTS
-                     if v.split("+")[0].split("-")[0] in ("badgey", "reveka", "merieke", "zellix")}
+                     if v.split("+")[0].split("-")[0] in ("badgey", "reveka", "merieke", "zellix", "vohar", "voharnl")}
 VARIANT_COMMANDER["badgey14"] = "badgey"
 VARIANT_COMMANDER["zellixns-fast"] = "zellixns"
 
@@ -438,6 +461,7 @@ class Game:
         self.mull = "lands"         # "speed": the free mulligan also throws back a hand without fast mana, tutor or Sands
         self.extra = False          # an extra turn follows this one
         self.drum_turn = None       # the turn Springleaf Drum last tapped a creature other than Disciple
+        self.drum_cmd = False       # Springleaf Drum taps a looting commander instead of letting him loot
         role = self.cmdr["role"]
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" else
                        [["Sands of Time"], ALL_COPIERS, PAYOFFS + BANK_LANDS] if role == "irulan" else
@@ -538,6 +562,18 @@ class Game:
     def price(self, c):
         return max(0, cost(c) - 1) if is_art(c) and "Etherium Sculptor" in self.bf else cost(c)
 
+    def payoff_ok(self):
+        """A commander that needs a finisher (Vohar) wins only while it is in hand or the library."""
+        f = self.cmdr.get("finisher")
+        return f is None or f in self.hand or f in self.lib
+
+    def loots(self, t):
+        """Does a looter tap to loot this turn? Vohar as commander (unless Springleaf Drum taps him for
+        mana instead), or in the 99, from the turn after he's cast."""
+        if self.cmdr.get("loot") and self.cmd is not None and self.cmd < t:
+            return not (self.drum_cmd and self.on("Springleaf Drum"))
+        return self.on("Vohar, Vodalian Desecrator", t, since=True)
+
     def missing(self, slots):
         return [s for s in slots if not any(self.held(x) for x in s)]
 
@@ -607,7 +643,7 @@ class Game:
             if not any(has(x) for x in s):
                 return False
         if self.cmdr["role"] == "self":
-            return self.cmd is not None or extra == CMD or any(has(x) for x in BACKUP_PAYOFFS)
+            return (self.cmd is not None or extra == CMD) and self.payoff_ok() or any(has(x) for x in BACKUP_PAYOFFS)
         return True
 
     def won_upkeep(self, t):
@@ -622,18 +658,19 @@ class Game:
         if self.cmd is None or self.cmd >= t:
             return False
         if self.cmdr["role"] == "self":
-            return True
+            return self.payoff_ok()
         if self.cmdr["role"] == "irulan":
             return any(self.on(c) for c in ["Coalition Relic", "Psychosis Crawler", "Laboratory Maniac"] + BANK_LANDS)
         return False
 
     def won_main(self, t):
+        mill = not self.cmdr.get("finisher")       # the commander is Zellix, whose mill is the payoff
         if self.imprinted and self.on("Isochron Scepter") and self.rock_mana() >= 3 and self.mana >= 2 and (
-                self.cmd is not None and self.cmd < t or self.on("Walking Ballista") or "Walking Ballista" in self.hand):
+                mill and self.cmd is not None and self.cmd < t or self.on("Walking Ballista") or "Walking Ballista" in self.hand):
             # Scepter's {2} casts Reversal, which untaps the rocks and Zellix: more mana each pass
             return True
         gogo = "Gogo, Master of Mimicry"
-        gogo_mill = self.on(gogo, t, since=True) and self.cmd is not None and self.cmd < t and (
+        gogo_mill = mill and self.on(gogo, t, since=True) and self.cmd is not None and self.cmd < t and (
             self.sands_since is None or self.sands_since >= t or self.copier_untapped(gogo, t + 1))
         if self.on("Walking Ballista") or "Walking Ballista" in self.hand or gogo_mill:
             # from a tapped Monolith: Power Artifact needs {2} to start, Rings needs {3} + {2}; then Ballista,
@@ -719,6 +756,8 @@ class Game:
             ex = card(tut)
             if ex.get("how") == "grave":
                 continue                          # Entomb is played by act(), with a reanimation spell
+            if ex.get("how") in ("consult", "spoils") and self.cmdr.get("finisher") in self.lib:
+                continue                          # it would likely exile Vohar's finisher
             if ex.get("dig"):
                 if self.afford(cost(tut), False):
                     self.pay(cost(tut), False)
@@ -820,6 +859,8 @@ class Game:
 
     def worth(self, c):
         name, slots, miss = self.best_line()
+        if card(c).get("finisher"):
+            return 5
         if c in self.topset or any(c in s for s in miss):
             return 4
         k = card(c)["kind"]
@@ -911,6 +952,13 @@ class Game:
             self.draw()
         if self.cmdr.get("dig") and self.cmd is not None and self.cmd < t - 1:
             self.draw(self.cmdr["dig"])
+        if self.loots(t) and self.lib:
+            self.draw()
+            name, slots, miss = self.best_line()
+            pieces = {x for sl in slots for x in sl} | set(ALL_COPIERS) | {"Sands of Time"}
+            junk = min(self.hand, key=lambda c: 4 if c in pieces else self.worth(c))
+            self.hand.remove(junk)
+            self.gy.append(junk)
         if self.sands_since is not None and self.sands_since < t:
             self.spent.clear()
         lands = [c for c in self.hand if card(c)["kind"] == L]
@@ -992,7 +1040,7 @@ class Game:
                 self.mana += 1
                 return True
             return False
-        if self.drum_turn != t and (self.cmd is not None or any(
+        if self.drum_turn != t and (self.cmd is not None and (not self.cmdr.get("loot") or self.drum_cmd) or any(
                 self.on(c) for c in ("Walking Ballista", "Tezzeret's Simulacrum", "Dark Confidant", "Palladium Myr"))):
             self.drum_turn = t
             self.mana += 1
@@ -1062,7 +1110,8 @@ class Game:
         for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber", "Mox Opal"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
-        if "Springleaf Drum" in h and self.cmd is not None and self.afford(1, True):
+        if "Springleaf Drum" in h and self.cmd is not None and (not self.cmdr.get("loot") or self.drum_cmd) \
+                and self.afford(1, True):
             return self.cast("Springleaf Drum", t)
         if "Chrome Mox" in h and any(card(c)["kind"] == B for c in h):
             h.remove(next(c for c in h if card(c)["kind"] == B))   # imprint a lock or protection card
@@ -1091,7 +1140,7 @@ class Game:
                 return self.cast("Sands of Time", t)
             if self.sands_needed_now() and self.tutor_for(["Sands of Time"], t):
                 return True
-        for c in ("Disciple of Deceit", "Springleaf Drum", "Dark Confidant"):
+        for c in ("Disciple of Deceit", "Springleaf Drum", "Dark Confidant", "Vohar, Vodalian Desecrator"):
             if c in h and (c != "Springleaf Drum" or self.held("Disciple of Deceit")) and self.afford(cost(c), is_art(c)):
                 self.cast(c, t)
                 self.drum(t)
@@ -1171,8 +1220,10 @@ def why(g, t):
         return "no copier cast (one in hand)" if any(c in g.hand for c in ALL_COPIERS) else "no copier found"
     if not g.ready(t + 1):
         return "copier left tapped by Sands"
+    if not g.payoff_ok() and not any(g.on(c) for c in BACKUP_PAYOFFS):
+        return "finisher exiled"
     if g.cmd is None:
-        return "Zellix not cast"
+        return g.cmdr["name"].split(",")[0].split(" +")[0] + " not cast"
     if g.start_mana(t + 1) < min(COPY_COST[c] for c in g.ready(t + 1)):
         return "no mana held for the first copy"
     return "other"
@@ -1192,6 +1243,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
         g.attack = "noattack" not in variant
         g.hold_rituals = "oldpilot" not in variant
         g.savor_chase = "chase" in variant
+        g.drum_cmd = "drumcmd" in variant
         for k in variant.split("+"):
             if k.startswith("ramptutor"):
                 g.ramp_tutor = int(k[-1])

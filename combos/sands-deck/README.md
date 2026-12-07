@@ -9,7 +9,8 @@ strategy. Can you improve it more? Turn 7 is still kinda slow". The second revis
 - It said what limits the speed.
 
 Then: "How can we improve the zellix deck? Be creative", and "Keep looking. Be tenacious and
-thorough". The third revision is the result of that search.
+thorough". The third revision is the result of that search. Then: "Is vohar, vodalian desecrator
+another good option?" It is the faster commander; see "Vohar instead of Zellix and Scion".
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
@@ -28,6 +29,78 @@ blue-black.
 - **Scion of Halaster** ({1}{B}) adds black, and with it the tutors. While Zellix is on the
   battlefield, it also replaces your first draw each turn: look at the top two, put one in the
   graveyard, draw the other. It is worth 4 points of win-by-turn-7.
+
+## Vohar instead of Zellix and Scion
+
+**Vohar, Vodalian Desecrator** ({U}{B}, 1/2): "{T}: Draw a card, then discard a card. If you
+discarded an instant or sorcery card this way, each opponent loses 1 life and you gain 1 life." He
+has no Background, so he is the only commander, and blue-black on his own.
+
+- **The loop is the same.**
+  - Each copy of the Sands trigger untaps him, so each pass is a free loot.
+  - With lands and rocks making the copy's cost plus {1}, each pass leaves a spare mana. That is
+    the same condition Zellix's {1} mill sets.
+  - Loot through the library while the mana builds. Then cast **Blue Sun's Zenith** ("Target
+    player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.") at each opponent.
+  - A player who draws from an empty library loses the next time state-based actions are
+    checked, so each opponent is out at once, in your upkeep.
+  - The Zenith shuffles itself back, and the loot finds it again. Stop looting before your own
+    library runs out.
+- **The Zenith takes the 99th card.** One commander means a 99-card library, so the lock and
+  protection keep their 16 slots.
+- **Before the loop, he loots every turn,** from the turn after he's cast.
+  - Under Sands he still loots once a turn: loot in response to your upkeep trigger if he's
+    untapped, and the toggle untaps him.
+  - That is the command zone digging for the copier in every game, which the oracle runs above
+    said it couldn't do.
+
+Measured with the third build and the improved pilot, 20,000 games on each of two seeds (a range
+where the seeds differ):
+
+| Version | Win by round 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- |
+| **Vohar, with Blue Sun's Zenith** | 21% | **58–59%** | **82–83%** | 91% |
+| Zellix + Scion (the third build) | 13–14% | 43% | 70–71% | 83% |
+| Vohar without his loot before the loop | 17% | 46–47% | 67% | 77% |
+| Vohar in the 99 of the Zellix build | 13% | 43% | 71% | 83% |
+| Vohar, with Springleaf Drum tapping him for mana instead of the loot | 21% | 58–59% | 82% | 90% |
+| Vohar, with a land instead of Springleaf Drum | 21% | 58–60% | 83% | 92% |
+
+- **The loot is the gain.**
+  - A two-mana commander alone is worth about 4 points by round 6, then falls behind, as Scion's
+    look at two is gone. The loot adds about 12 more.
+  - Games not won by round 7 fall from 29% to 18%. No copier found goes from 10% to 6%, and a
+    copier in hand not cast from 7% to 4%.
+- **In the 99 he is one more card:** 0 to 1 point, like every single card.
+- **Springleaf Drum is neutral.** Tapping Vohar for mana measures the same as letting him loot,
+  and so does a land in its place.
+
+What changes in play:
+- **Blue Sun's Zenith is a spell; Zellix's mill is an ability.**
+  - A counterspell stops a Zenith, and a countered Zenith goes to the graveyard instead of
+    shuffling back.
+  - By then you have looted your library, so your own counterspells are in hand and the mana has
+    no limit.
+  - Walking Ballista and Tezzeret's Simulacrum on the battlefield stay as backups.
+  - A second draw-X spell, such as Stroke of Genius, would cost a lock slot.
+- **Demonic Consultation waits for the Zenith.** It would likely exile it, so the simulated pilot
+  casts it only once the Zenith is in hand.
+- **The loot costs cards in a real game.** The goldfish discards lock and protection cards for free.
+  In a real game those cards matter, so the true gain is smaller than measured.
+- **Colours:** Vohar needs {U} and {B} on turn 2, where Zellix needed {2}{U}. The simulation
+  ignores colours.
+- **What still works:** Mox Amber (Vohar is legendary), and Fierce Guardianship stays free.
+- **Rona, Herald of Invasion** ({1}{U}, 1/3) loots the same way.
+  - Her identity is blue-black from the {B/P} in her transform cost, so she fits the same 99.
+  - The simulation can't tell her from Vohar.
+  - Her cost is easier to pay with this deck's colourless mana, and she untaps whenever you cast a
+    legendary spell.
+  - Vohar's extras are the drain, and "{2}, Sacrifice Vohar" to recast a tutor from the graveyard.
+- **The other blue-black looters fall short:**
+  - Kitsa, Otterball Elite is mono-blue, so the black tutors go.
+  - Jace, Vryn's Prodigy transforms once your graveyard holds five cards.
+  - Evie Frye, Urza, Powerstone Prodigy and Leonardo da Vinci pay mana for each loot.
+  - Arni, Humble Scribe costs three.
 
 ## What changed in the third revision
 
@@ -111,6 +184,7 @@ Sands changes a commander in two ways. It erases a "doesn't untap" drawback, or 
 | **Zellix + Scion of Halaster** | UB | Each copy untaps him: mill 3 for {1} | **38%** (56% in the faster build) | Chosen |
 | Princess Irulan Corrino | WUB | A payoff that needs a bank or finisher. She draws two for you and two for an opponent | 30% (55% if you skip Sands) | The first plan |
 | Badgey, Malicious Glitch | B | Every second copy taps her: each opponent loses 1 | 29% | Mono-black has three copiers, as Gogo is blue |
+| Vohar, Vodalian Desecrator | UB | Each copy untaps him: a free loot, which draws the library; then Blue Sun's Zenith | 83% in the third build (Zellix: 70%) | Faster: see "Vohar instead of Zellix and Scion" |
 | Reveka, Wizard Savant | U | Her "doesn't untap" drawback disappears; each copy is 2 damage | 17% | Blue's tutors cost more |
 | Merieke Ri Berit | WUB | Untapping destroys the creature she stole, then she steals another | 12% | Not a piece of the win, so the 99 must hold Sands, a copier and a payoff |
 | King Macar, the Gold-Cursed | B | Untapping exiles a creature and makes a Gold token | not run | Same shape as Merieke |
@@ -542,6 +616,8 @@ Gogo, not for Sands, Lithoform or Abstruse.
   - Third revision: `zellix-fast+savor`, `+ruins`, `+drum`, `+opal`, `+isle`, `+bmc`, `+power`,
     `+saga+pilot`; `zellix-fast-N+pilot` takes out one card (the list is in the script); `+pilot`,
     `+mull`, `+ramptutorN`, `+rampfirstN` are the pilot changes, and `-oldpilot` the old pilot.
+  - Vohar: `vohar-v3+pilot`, `voharnl-v3+pilot` (no loot before the loop),
+    `vohar-v3+pilot+drumcmd`, `vohar-v3land+pilot`, and `zellix-v3+vohar+pilot` (Vohar in the 99).
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.
