@@ -19,6 +19,8 @@ Commanders (COMMANDERS):
            draws the library while the loop's spare mana builds; Blue Sun's Zenith then draws each opponent
            out. He loots once a turn from the turn after he's cast (voharnl: he doesn't). The pilot casts
            Demonic Consultation only once the Zenith is in hand. +drumcmd: Springleaf Drum taps him instead.
+           With no Zenith in the deck (vohar-v3nz), Walking Ballista or Tezzeret's Simulacrum cast beforehand
+           is the payoff. +transit, +scour and the rest of VOHAR_TUTORS add one artifact tutor.
   irulan   Princess Irulan Corrino: a payoff that needs a bank or finisher; digs two cards a turn.
   badgey   Badgey, Malicious Glitch (drains 1 each time a copy taps her) and
   reveka   Reveka, Wizard Savant (2 damage each time a copy untaps her) win with Sands and a copier.
@@ -203,7 +205,16 @@ CARDS = {
     "Blue Sun's Zenith": dict(kind=S, cost=4, finisher=True),
     # {T}: draw a card, then discard a card (in the 99: a looter from the turn after it's cast)
     "Vohar, Vodalian Desecrator": dict(kind=C, cost=2),
+    # artifact tutors not yet in the list (Tinker is banned in Commander)
+    "Transit Mage": dict(kind=T, cost=3, how="hand", find="mv45art"),      # a Wizard: an artifact of mana value 4 or 5
+    "Scour for Scrap": dict(kind=T, cost=4, how="hand", find="artifact"),  # instant
+    "Dimir Infiltrator": dict(kind=T, cost=3, lib_mv=2, how="hand", find="mv2"),   # transmute {1}{U}{B}
+    "Dimir Machinations": dict(kind=T, cost=3, how="hand", find="mv3"),    # transmute {1}{B}{B}
+    "Step Through": dict(kind=T, cost=2, lib_mv=5, how="hand", find="wizard"),     # wizardcycling {2}
+    "Loyal Inventor": dict(kind=T, cost=3, how="top", find="artifact"),    # no Assassin: on top
+    "Trinket Mage": dict(kind=T, cost=3, how="hand", find="mv1art"),       # a Wizard: Sol Ring, Mana Vault, a Mox
 }
+WIZARDS = {"Gogo, Master of Mimicry", "Spellseeker", "Tribute Mage", "Transit Mage", "Trinket Mage"}
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
 # Vision Charm, Stifle; Spectral Adversary, Reality Ripple, Mana Drain, Swiftfoot Boots, Conqueror's Flail;
 # Vodalian Illusionist, Tangle Wire, Fierce Guardianship; Teferi, Padeem, Tidal Barracuda; Force of Will
@@ -285,6 +296,9 @@ OPEN7 = ["Scorched Ruins", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor
 OPEN7B = ["Scorched Ruins", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment", "Brainstorm", "Ponder"]
 OPEN_V3 = ["Scorched Ruins", "Urza's Saga", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment"]
 without = lambda deck, cut: [c for c in deck if c not in cut]
+VOHAR_TUTORS = {"transit": "Transit Mage", "scour": "Scour for Scrap", "infiltrator": "Dimir Infiltrator",
+                "shred": "Shred Memory", "machinations": "Dimir Machinations", "drift": "Drift of Phantasms",
+                "stepthrough": "Step Through", "inventor": "Loyal Inventor", "trinket": "Trinket Mage"}
 
 VARIANTS = {
     "sands": LANDS + ROCKS + SANDS + TUTORS,
@@ -391,6 +405,14 @@ VARIANTS = {
     "vohar-v3+pilot+drumcmd": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
     "voharnl-v3+pilot": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
     # Springleaf Drum has nothing to tap while Vohar loots: a land instead
+    # Vohar with no finisher: only Walking Ballista and Tezzeret's Simulacrum, cast beforehand, win
+    "vohar-v3nz+pilot": FAST + OPEN_V3,
+    # one more artifact tutor in place of a lock or protection slot, then the best of them together
+    **{f"vohar-v3+pilot+{k}": FAST + OPEN_V3 + ["Blue Sun's Zenith", c] for k, c in VOHAR_TUTORS.items()},
+    "vohar-v3+pilot+tutors3": FAST + OPEN_V3 + ["Blue Sun's Zenith", "Transit Mage", "Step Through", "Scour for Scrap"],
+    "vohar-v3+pilot+tutors5": FAST + OPEN_V3 + ["Blue Sun's Zenith", "Transit Mage", "Step Through", "Scour for Scrap",
+                                                "Dimir Infiltrator", "Shred Memory"],
+    "zellix-v3+pilot+tutors3": FAST + OPEN_V3 + ["Transit Mage", "Step Through", "Scour for Scrap"],
     "vohar-v3land+pilot": [("Land" if c == "Springleaf Drum" else c) for c in FAST + OPEN_V3] + ["Blue Sun's Zenith"],
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
@@ -428,9 +450,12 @@ def finds(tut, target):
         "mv3": mvlib(target) == 3,
         "seeker": target in SEEKER_TARGETS,
         "mv3art": is_art(target) and mvlib(target) == 3,
+        "mv45art": is_art(target) and mvlib(target) in (4, 5),
+        "mv1art": is_art(target) and mvlib(target) <= 1,
+        "wizard": target in WIZARDS,
         "instsorc": target in INSTSORC_TUTORS,
         "blueinstant": target in ("Whir of Invention", "Perplex", "Muddle the Mixture", "Mystical Tutor",
-                                  "Clutch of the Undercity", "Lim-Dûl's Vault", "Dramatic Reversal"),
+                                  "Clutch of the Undercity", "Lim-Dûl's Vault", "Dramatic Reversal", "Scour for Scrap"),
     }[card(tut)["find"]]
 
 
@@ -438,7 +463,8 @@ INSTSORC_TUTORS = {"Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Se
                    "Fabricate", "Whir of Invention", "Transmute Artifact", "Reshape", "Perplex", "Muddle the Mixture",
                    "Demonic Consultation", "Demonic Consultation (as tutor)", "Lim-Dûl's Vault",
                    "Clutch of the Undercity", "Merchant Scroll", "Shred Memory", "Diabolic Tutor", "Cruel Tutor",
-                   "Scheming Symmetry", "Spoils of the Vault", "Beseech the Mirror", "Dramatic Reversal"}
+                   "Scheming Symmetry", "Spoils of the Vault", "Beseech the Mirror", "Dramatic Reversal",
+                   "Scour for Scrap", "Dimir Machinations", "Step Through"}
 
 
 class Game:
@@ -463,7 +489,8 @@ class Game:
         self.drum_turn = None       # the turn Springleaf Drum last tapped a creature other than Disciple
         self.drum_cmd = False       # Springleaf Drum taps a looting commander instead of letting him loot
         role = self.cmdr["role"]
-        sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" else
+        fin = self.cmdr.get("finisher")
+        sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" and (fin is None or fin in self.deckset) else
                        [["Sands of Time"], ALL_COPIERS, PAYOFFS + BANK_LANDS] if role == "irulan" else
                        [["Sands of Time"], ALL_COPIERS, BACKUP_PAYOFFS])
         out = {

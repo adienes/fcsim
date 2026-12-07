@@ -10,7 +10,9 @@ strategy. Can you improve it more? Turn 7 is still kinda slow". The second revis
 
 Then: "How can we improve the zellix deck? Be creative", and "Keep looking. Be tenacious and
 thorough". The third revision is the result of that search. Then: "Is vohar, vodalian desecrator
-another good option?" It is the faster commander; see "Vohar instead of Zellix and Scion".
+another good option?" It is the faster commander; see "Vohar instead of Zellix and Scion". Then:
+"Also aren't there a bunch of artifact tutors? ... Why do we need blue sun's zenith? BTW another win
+con could be mathemagics". See "Why the Zenith" and "More artifact tutors".
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
@@ -74,6 +76,34 @@ where the seeds differ):
 - **In the 99 he is one more card:** 0 to 1 point, like every single card.
 - **Springleaf Drum is neutral.** Tapping Vohar for mana measures the same as letting him loot,
   and so does a land in its place.
+
+### Why the Zenith
+
+Vohar's loot draws your library but kills no one, and the loop's mana exists only in your upkeep:
+mana empties at the end of each step. So the finisher must be castable at instant speed, or already
+on the battlefield. It must also work from wherever it sits in the library, because the loot is
+what finds it.
+
+| Finisher | Instant speed | Works from the library | Kills all three | Verdict |
+| --- | --- | --- | --- | --- |
+| **Blue Sun's Zenith** | yes | yes | yes: it shuffles back and the loot redraws it | The pick |
+| Stroke of Genius | yes | yes | one opponent; then it's in the graveyard | A hedge against a countered Zenith |
+| Thassa's Oracle | main phase, after the loop | yes | yes | Works: leave one card for your draw step. A Game Changer, and it also wins with Demonic Consultation alone, without Sands |
+| Laboratory Maniac, Walking Ballista, Tezzeret's Simulacrum | they act in the loop | no: cast a turn ahead | yes | Ballista and Simulacrum are in the deck as backups |
+| Vohar's own drain | yes | yes | no | Under 30 instants and sorceries in the deck, against 40 life |
+| Mathemagics | no: a sorcery | — | — | It can't use the loop's mana |
+
+With no finisher, only the backups cast beforehand win: **15% by round 6 and 41% by round 7**,
+against 58–59% and 82–83% with the Zenith. That undercounts a little: the loop still draws your
+library, and Ballista cast from it wins a later upkeep. Even so, the Zenith is worth about 40
+points by round 7 for one slot.
+
+**Mathemagics** ({X}{X}{U}{U} sorcery, "Target player draws 2ˣ cards"):
+- **As a finisher**, it needs X = 7, which is 16 mana, to draw out one opponent. It does nothing in
+  the upkeep, when the mana is unlimited.
+- **Aimed at yourself**, it digs: two cards for 4 mana, four for 6. That is dearer than the tutors.
+  It wins only with Laboratory Maniac or Thassa's Oracle, and Vohar's loop already draws your
+  library for free.
 
 What changes in play:
 - **Blue Sun's Zenith is a spell; Zellix's mill is an ability.**
@@ -484,6 +514,35 @@ simulation counts that game as lost.
 Correction from the version before last: Perplex is {1}{U}{B}, mana value 3, so it transmutes for
 Gogo, not for Sands, Lithoform or Abstruse.
 
+### More artifact tutors
+
+There are many more. Tinker would be the best, but it is banned in Commander. Each candidate was
+measured in place of one lock or protection card, with Vohar and the third build:
+
+| Card | What it finds | Win by round 6 | 7 |
+| --- | --- | --- | --- |
+| None (Vohar, the third build) | | 58–59% | 82–83% |
+| Transit Mage ({2}{U}, a Wizard) | An artifact of mana value 4 or 5: Sands or Lithoform | 60% | 84% |
+| Scour for Scrap ({3}{U} instant) | Any artifact | 59% | 84% |
+| Dimir Infiltrator, Shred Memory (transmute, 3) | Mana value 2: Strionic | 59% | 84% |
+| Loyal Inventor ({2}{U}) | Any artifact, on top of the library | 59% | 84% |
+| Step Through (wizardcycling {2}) | A Wizard: Gogo, Transit Mage, Tribute Mage, Spellseeker | 59% | 83% |
+| Dimir Machinations, Drift of Phantasms (transmute, 3) | Mana value 3: Gogo | 59% | 83% |
+| Trinket Mage ({2}{U}) | Mana value 1 or less: Sol Ring, Mana Vault, a Mox | 58% | 82% |
+| Transit Mage, Step Through and Scour for Scrap together | | 59–60% | 84–85% |
+| The same three, with Zellix | | 44–45% (from 43%) | 73–74% (from 70–71%) |
+
+Each is a point at most, and three together are worth one or two points. That is about what a
+lock or protection card is worth as a land. With 20 tutors, and with Vohar's loot, finding the
+pieces is mostly solved. Zellix, with no loot, gains slightly more.
+
+Also read and set aside:
+- Tezzeret, Cruel Captain, Moonsilver Key, Artificer's Intuition, Tolaria West and Dizzy Spell find
+  only cheap mana.
+- Repurposing Bay, Kuldotha Forgemaster, Transmutation Font, Vexing Puzzlebox and Dyfed are too
+  slow.
+- Tezzeret, Agent of Bolas, Reality Heist and Muzzio only look at the top of the library.
+
 ### Cast it
 
 - **Fast mana:** Sol Ring, Mana Vault, Grim Monolith, Basalt Monolith, Ancient Tomb, Mishra's
@@ -616,7 +675,8 @@ Gogo, not for Sands, Lithoform or Abstruse.
   - Third revision: `zellix-fast+savor`, `+ruins`, `+drum`, `+opal`, `+isle`, `+bmc`, `+power`,
     `+saga+pilot`; `zellix-fast-N+pilot` takes out one card (the list is in the script); `+pilot`,
     `+mull`, `+ramptutorN`, `+rampfirstN` are the pilot changes, and `-oldpilot` the old pilot.
-  - Vohar: `vohar-v3+pilot`, `voharnl-v3+pilot` (no loot before the loop),
+  - Vohar: `vohar-v3+pilot`, `voharnl-v3+pilot` (no loot before the loop), `vohar-v3nz+pilot` (no
+    finisher), `vohar-v3+pilot+transit` and the other tutors (`VOHAR_TUTORS`), `+tutors3`,
     `vohar-v3+pilot+drumcmd`, `vohar-v3land+pilot`, and `zellix-v3+vohar+pilot` (Vohar in the 99).
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
