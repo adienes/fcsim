@@ -51,6 +51,12 @@ out. Lotus Petal and the rituals are spent only when the extra mana lets the pil
 Etherium Sculptor makes artifact spells cost {1} less. Necropotence replaces the draw with paying
 life (down to 20) at the end of the turn until the line is in hand.
 
+Engines: Disciple of Deceit, once it has attacked (or Springleaf Drum has tapped it), discards a
+card to find a wanted card of the same mana value at the start of each turn; the blanks carry the
+mana values of the lock and protection suite (BLANK_MVS) so the discard can match. Dark Confidant
+puts the top card into hand each upkeep. Entomb puts a creature copier into the graveyard when a
+reanimation spell (Reanimate, Animate Dead) is in hand; Scion bins a creature copier on purpose then.
+
 Simplifications: generic mana (colours ignored); a draw every turn; Irulan digs two cards a turn from
 the second turn after she is cast; the mulligan keeps 2 to 5 lands (the first mulligan is free);
 Mana Vault and the Monoliths make mana once until Sands is out, then every turn; rituals are not held
@@ -60,6 +66,7 @@ import random, sys
 from collections import Counter
 
 A, C, E, L, T, S, B, R = "artifact", "creature", "enchantment", "land", "tutor", "spell", "blank", "ritual"
+RE = "reanimation"
 CMD = "(commander)"
 CARDS = {
     "Chrome Mox": dict(kind=A, cost=0, rock=1, imprint=True),     # exiles a nonartifact, nonland card
@@ -143,7 +150,19 @@ CARDS = {
     "Ponder": dict(kind=T, cost=1, dig=3),
     "Preordain": dict(kind=T, cost=1, dig=3),
     "Blank": dict(kind=B, cost=99),
+    # blanks with the mana values of the lock and protection suite, for Disciple of Deceit's discard
+    **{f"Blank (mv {k})": dict(kind=B, cost=99, lib_mv=k) for k in range(6)},
+    "Disciple of Deceit": dict(kind=C, cost=2),     # inspired: discard a nonland card, find one of its mana value
+    "Springleaf Drum": dict(kind=A, cost=1),        # {T}, tap an untapped creature you control: one mana
+    "Dark Confidant": dict(kind=C, cost=2),         # upkeep: top card to hand, lose life equal to its mana value
+    "Entomb": dict(kind=T, cost=1, how="grave", find="any"),
+    "Reanimate": dict(kind=RE, cost=1, life=True),
+    "Animate Dead": dict(kind=RE, cost=2),
 }
+# the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
+# Vision Charm, Stifle; Spectral Adversary, Reality Ripple, Mana Drain, Swiftfoot Boots, Conqueror's Flail;
+# Vodalian Illusionist, Tangle Wire, Fierce Guardianship; Teferi, Padeem, Tidal Barracuda; Force of Will
+BLANK_MVS = [0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5]
 COPIERS = ["Strionic Resonator", "Gogo, Master of Mimicry", "Abstruse Archaic", "Lithoform Engine"]
 BANK_LANDS = ["Dreadship Reef", "Calciform Pools", "Mage-Ring Network"]
 PAYOFFS = ["Walking Ballista", "Coalition Relic", "Tezzeret's Simulacrum", "Laboratory Maniac", "Psychosis Crawler"]
@@ -263,6 +282,16 @@ VARIANTS = {
     "zellix+turbine": ZELLIX + ["Thran Turbine"],
     "zellix-fast+supreme": FAST + ["Scientist Supreme of A.I.M."],
     "zellixns-fast": FAST,
+    "zellix-fast+disciple": FAST + ["Disciple of Deceit"],
+    "zellix-fast+disciple+drum": FAST + ["Disciple of Deceit", "Springleaf Drum"],
+    "zellix-fast+disciple+drum-noattack": FAST + ["Disciple of Deceit", "Springleaf Drum"],
+    "zellix-fast+disciple-noattack": FAST + ["Disciple of Deceit"],
+    "zellix-fast+bob": FAST + ["Dark Confidant"],
+    "zellix-fast+grave": FAST + ["Entomb", "Reanimate", "Animate Dead"],
+    "zellix-fast+1land": FAST + ["Land"],
+    "zellix-fast+2lands": FAST + ["Land"] * 2,
+    "zellix-fast+3lands": FAST + ["Land"] * 3,
+    "zellix-fast+creative": FAST + ["Disciple of Deceit", "Springleaf Drum", "Entomb", "Reanimate", "Animate Dead"],
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
@@ -322,6 +351,9 @@ class Game:
         self.mana = self.wmana = 0
         self.naive = False          # True: the old model (no mana or untapped copier needed to start)
         self.imprinted = False      # Dramatic Reversal under Isochron Scepter
+        self.gy = []                # your graveyard: Scion's bin, Disciple's discards, Entomb
+        self.drummed = None         # the turn Springleaf Drum last tapped Disciple of Deceit
+        self.attack = True          # Disciple attacks once it can, so it untaps (and tutors) each turn
         role = self.cmdr["role"]
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" else
                        [["Sands of Time"], ALL_COPIERS, PAYOFFS + BANK_LANDS] if role == "irulan" else
@@ -355,7 +387,7 @@ class Game:
             lands = sum(card(c)["kind"] == L for c in self.hand)
             if 2 <= lands <= 5 or size == 5:
                 for _ in range(7 - size):
-                    pick = next((c for c in self.hand if c == "Blank"), None) or max(
+                    pick = next((c for c in self.hand if card(c)["kind"] == B), None) or max(
                         self.hand, key=lambda c: card(c)["kind"] == L)
                     self.hand.remove(pick)
                     self.lib.insert(0, pick)
@@ -538,9 +570,12 @@ class Game:
     def tutor_for(self, wanted, t):
         # second-order targets: a tutor in the library that would find a wanted card
         lib_tutors = [c for c in sorted(set(self.lib)) if card(c)["kind"] == T and "find" in card(c)
+                      and card(c)["how"] != "grave"
                       and c not in self.topset and any(finds(c, w) for w in wanted if w in self.lib)]
         for tut in sorted((c for c in self.hand if card(c)["kind"] == T), key=cost):
             ex = card(tut)
+            if ex.get("how") == "grave":
+                continue                          # Entomb is played by act(), with a reanimation spell
             if ex.get("dig"):
                 if self.afford(cost(tut), False):
                     self.pay(cost(tut), False)
@@ -667,6 +702,35 @@ class Game:
                 best = (score, name, slots, miss)
         return best[1:]
 
+    def reanimatable(self, c):
+        """Would putting c in the graveyard be as good as drawing it? A creature copier, with a
+        reanimation spell in hand, while no copier is ready."""
+        return card(c)["kind"] == C and c in ALL_COPIERS and any(card(x)["kind"] == RE for x in self.hand) \
+            and not any(self.on(x) for x in ALL_COPIERS)
+
+    def disciple(self):
+        """Disciple of Deceit untapped: discard a nonland card, find a wanted card of the same mana value
+        (a missing piece, else a tutor that finds one)."""
+        name, slots, miss = self.best_line()
+        wanted = [x for s in miss for x in s if x in self.lib and x not in self.topset]
+        if not wanted:
+            return
+        lib_tutors = sorted((c for c in set(self.lib) if card(c)["kind"] == T and "find" in card(c)
+                             and card(c)["how"] != "grave" and c not in self.topset and any(finds(c, w) for w in wanted)), key=lambda c: (cost(c), c))
+        keep = {x for s in slots for x in s} | set(ALL_COPIERS) | set(BACKUP_PAYOFFS) | {
+            "Sands of Time", "Disciple of Deceit", "Springleaf Drum"}
+        order = {B: 0, A: 1, R: 1, T: 2}
+        for target in wanted + lib_tutors:
+            fodder = [c for c in self.hand if card(c)["kind"] != L and c not in keep and c != target
+                      and mvlib(c) == mvlib(target)]
+            if fodder:
+                f = min(fodder, key=lambda c: (order.get(card(c)["kind"], 3), c))
+                self.hand.remove(f)
+                self.gy.append(f)
+                self.lib.remove(target)
+                self.hand.append(target)
+                return
+
     def necro_dig(self):
         # Necropotence: pay life for cards (they arrive at the end step) until the line is in hand
         name, slots, miss = self.best_line()
@@ -685,9 +749,20 @@ class Game:
             # Scion of Halaster: look at the top two, bin one, draw the other
             if self.worth(self.lib[-2]) > self.worth(self.lib[-1]):
                 self.lib[-1], self.lib[-2] = self.lib[-2], self.lib[-1]
+            if self.reanimatable(self.lib[-1]) and not self.reanimatable(self.lib[-2]):
+                self.lib[-1], self.lib[-2] = self.lib[-2], self.lib[-1]
             binned = self.lib.pop(-2)
+            self.gy.append(binned)
             if binned not in self.lib:
                 self.topset.discard(binned)
+        if self.on("Dark Confidant") and self.cast_turn["Dark Confidant"] < t and self.lib:
+            c = self.lib.pop()
+            self.topset.discard(c)
+            self.hand.append(c)
+            self.life -= mvlib(c) if card(c)["kind"] != L else 0
+        if self.on("Disciple of Deceit") and (self.drummed == t - 1 or
+                                              self.attack and self.cast_turn["Disciple of Deceit"] <= t - 2):
+            self.disciple()
         if not necro:
             self.draw()
         if self.cmdr.get("dig") and self.cmd is not None and self.cmd < t - 1:
@@ -724,6 +799,7 @@ class Game:
                 self.mana += ex["rock"]
             if c == "Palladium Myr" and self.cast_turn[c] < t:
                 self.mana += 2
+        self.drum(t)
         for _ in range(40):
             if self.won_main(t):
                 return True
@@ -734,6 +810,11 @@ class Game:
         if self.on("Necropotence"):
             self.necro_dig()
         return False
+
+    def drum(self, t):
+        if self.on("Springleaf Drum") and self.on("Disciple of Deceit") and self.drummed != t:
+            self.drummed = t
+            self.mana += 1
 
     def next_need(self, t, miss):
         """The smallest mana total that would let the pilot take its next step, if more than it has."""
@@ -754,8 +835,8 @@ class Game:
         for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
-        if "Chrome Mox" in h and "Blank" in h:
-            h.remove("Blank")                      # imprint a card from the lock or protection
+        if "Chrome Mox" in h and any(card(c)["kind"] == B for c in h):
+            h.remove(next(c for c in h if card(c)["kind"] == B))   # imprint a lock or protection card
             return self.cast("Chrome Mox", t)
         if "Mox Diamond" in h and any(card(c)["kind"] == L for c in h):
             h.remove(next(c for c in h if card(c)["kind"] == L))
@@ -772,6 +853,32 @@ class Game:
                 return self.cast("Sands of Time", t)
             if self.sands_needed_now() and self.tutor_for(["Sands of Time"], t):
                 return True
+        for c in ("Disciple of Deceit", "Springleaf Drum", "Dark Confidant"):
+            if c in h and (c != "Springleaf Drum" or self.held("Disciple of Deceit")) and self.afford(cost(c), is_art(c)):
+                self.cast(c, t)
+                self.drum(t)
+                return True
+        if not any(self.on(x) for x in ALL_COPIERS):
+            spells = sorted((x for x in h if card(x)["kind"] == RE), key=cost)
+            dead = [x for x in self.gy if card(x)["kind"] == C and x in ALL_COPIERS]
+            x = min(dead, key=lambda c: COPY_COST[c]) if dead else None
+            if spells and dead and self.afford_keep(cost(spells[0]), False, self.keep(t, x)):
+                self.pay(cost(spells[0]), False)
+                h.remove(spells[0])
+                self.gy.remove(x)
+                if card(spells[0]).get("life"):
+                    self.life -= cost(x)
+                self.put(x, t)
+                return True
+            if spells and not dead and "Entomb" in h and self.afford(1 + cost(spells[0]), False):
+                x = next((c for c in ("Abstruse Archaic", "Gogo, Master of Mimicry", "Adric, Mathematical Genius")
+                          if c in self.lib and c not in self.topset), None)
+                if x:
+                    self.pay(1, False)
+                    h.remove("Entomb")
+                    self.lib.remove(x)
+                    self.gy.append(x)
+                    return True
         cc, role = self.cmdr["cost"], self.cmdr["role"]
         wants_cmd = role == "self" and name == "sands" or role == "irulan" and name in ("sands", "mom", "kraken", "troi")
         if wants_cmd and self.cmd is None and self.afford_keep(cc, False, self.keep(t, CMD)) and not (
@@ -836,12 +943,13 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     deck = list(VARIANTS[variant])
     blanks = COMMANDERS[commander].get("library", 99) - len(deck)
     assert blanks >= 0, f"{variant}: {len(deck)} cards for a {COMMANDERS[commander].get('library', 99)}-card library"
-    deck += ["Blank"] * blanks
+    deck += [f"Blank (mv {BLANK_MVS[i % len(BLANK_MVS)]})" for i in range(blanks)]
     rng = random.Random(seed)
     sands_by, win_by, whys = Counter(), Counter(), Counter()
     for _ in range(trials):
         g = Game(rng, deck, sands_first, commander)
         g.naive = naive
+        g.attack = "noattack" not in variant
         g.mulligan()
         reason, won = None, None
         for t in range(1, 11):

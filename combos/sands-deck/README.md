@@ -231,6 +231,68 @@ More cards can't fix the first row. A faster deck needs a cheaper win:
   turn 7.
 - **Irulan's lines** are faster (71%), but they skip the lock.
 
+### Slots that do two jobs
+
+The owner's next question: "How can we improve the zellix deck? Be creative". The simulation's
+answer is that speed has become a slot budget. Any card that adds speed is worth about 1 to 1.5
+points of win-by-turn-7 per slot, whether it is a land, a tutor or a clever engine:
+
+| Added to the build | Slots | Win by T6 | T7 | T8 |
+| --- | --- | --- | --- | --- |
+| None: the build | | 29% | 56% | 73% |
+| One, two or three more lands | +1 / +2 / +3 | 30% / 31% / 32% | 57% / 59% / 61% | 75% / 76% / 78% |
+| Disciple of Deceit, attacking each turn | +1 | 30% | 57% | 74% |
+| Disciple of Deceit + Springleaf Drum | +2 | 30% | 57% | 74% |
+| Dark Confidant | +1 | 29% | 57% | 75% |
+| Entomb, Reanimate, Animate Dead | +3 | 29% | 56% | 73% |
+
+So the 23 lock and protection slots cost about 30 points of goldfish speed between them. No single
+card moves the floor. The way to improve the deck is to fill those slots with cards that do both
+jobs. Some already do:
+- Chrome Mox turns a lock card into mana.
+- Mana Drain counters and ramps.
+- Merchant Scroll finds either a counterspell or Whir and Muddle.
+
+These are the ones that would join them.
+
+- **Inspired creatures: Sands fires their untap triggers.**
+  - The trigger fires "no matter how the creature becomes untapped" (ruling), including Sands's
+    toggle in your upkeep.
+  - Springleaf Drum taps one each turn for a mana, and a summoning-sick one too (ruling), so it
+    fires every turn from the turn after it lands, with no attack.
+  - In the loop, each copy untaps it again.
+
+  | Card | What its untap trigger does | In the loop |
+  | --- | --- | --- |
+  | **Disciple of Deceit** {U}{B} | Discard a nonland card, find a card of the same mana value. Every lock card stuck in hand becomes half a tutor: a mana-value-2 card finds Strionic or Demonic Tutor, a 4 finds Sands, Pact of Negation (0) finds Walking Ballista | Tutors every time: find Spectral Adversary and March of Swirling Mist, and cast them with the loop's mana |
+  | **Siren of the Silent Song** {1}{U}{B} | Each opponent discards a card, then mills one: a discard lock every turn with Drum | The table discards its hands |
+  | **Servant of Tymaret** {2}{B} | Each opponent loses 1 life, and you gain it | A third payoff, which wins through a graveyard shuffle or with Zellix removed |
+- **Paradox Haze** {2}{U} gives the enchanted player an extra upkeep step each turn. The ruling
+  confirms that upkeep triggers fire in both, so Sands toggles that player twice.
+  - **On an opponent:** two toggles cancel. Their creatures that attack or tap stay tapped for good,
+    so they can't block either. Lands and mana creatures escape by tapping for mana in response.
+    The cost is that their own upkeep triggers fire twice.
+  - **On you:** an unused copier is never left tapped, and you get two loop windows a turn.
+    Zellix mills six or nine a turn, and inspired creatures fire every turn without Drum.
+- **Opposition** {2}{U}{U}: "Tap an untapped creature you control: Tap target artifact, creature, or
+  land."
+  - Zellix's Hive Mind makes a Horror whenever a mill hits a creature card. The ruling lets each new
+    Horror tap something at once.
+  - In an opponent's upkeep, after Sands's toggle, each of your creatures keeps one of their lands
+    or creatures tapped for the turn.
+  - In the loop, each copy untaps your creatures, so it taps everything they have.
+- **The graveyard as a second hand** (Entomb, Reanimate, Animate Dead, Academy Ruins, Buried Ruin):
+  - Entomb plus Reanimate puts Abstruse Archaic into play for {B}{B} and 4 life.
+  - Scion's bin feeds it.
+  - It brings back a copier that was destroyed.
+
+  No speed in the goldfish; its value is against removal.
+
+The goldfish can't value a lock, so the trade is the owner's. A suggestion: Disciple of Deceit and
+Springleaf Drum, Siren of the Silent Song and Paradox Haze in place of the four one-shot cards in the
+lock (Reality Ripple, Sapphire Charm, Vision Charm, Stifle). That keeps the build's speed, as
+Disciple pays for Drum's slot, and turns four one-time effects into four that repeat every turn.
+
 ### Find it
 
 | Piece | What finds it |
@@ -356,8 +418,9 @@ Gogo, not for Sands, Lithoform or Abstruse.
   - `--why 5` adds the breakdown of what was missing.
   - `--naive` restores the old upkeep model.
   - Other variants: `zellix` (the previous build), `zellix-fast-moxen` and the like (one package
-    removed), `zellix-fast+cantrips` and the like (one added), `irulan+fast`, `badgey14`, `reveka`,
-    `merieke`.
+    removed), `zellix-fast+cantrips` and the like (one added), `zellix-fast+disciple+drum`,
+    `zellix-fast+grave`, `zellix-fast+bob`, `zellix-fast+2lands`, `irulan+fast`, `badgey14`,
+    `reveka`, `merieke`.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.
