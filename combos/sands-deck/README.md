@@ -1,190 +1,223 @@
-# Princess Irulan and the Sands of Time: strategy (2026-12-07)
+# Zellix and the Sands of Time: strategy (2026-12-07)
 
 The owner asked for a stax combo deck in B, UB or WUB, built around this session's finds, with the
-bracket 3 limit lifted. Their verdict on the first concept (a 100-card list): too loose and not
-strong enough. This version is a strategy, not a list. Each card earns its slot by working with the
-others, and consistency is measured, not assumed. Every card text and rules claim below was read
-from the local data, and the numbers come from `scripts/goldfish.py`.
+bracket 3 limit lifted. The first strategy had Princess Irulan as commander. The owner's response:
+"It doesn't have to be irulan. Be creative." So this version starts from the question of which
+commander Sands of Time changes the most. Every card text and rules claim below was read from the
+local data, and the numbers come from `scripts/goldfish.py`.
 
 ## The idea
 
-Two hubs, and everything else feeds one of them.
+**Zellix, Sanity Flayer**, with the Background **Scion of Halaster** as the second commander,
+blue-black.
 
 - **Sands of Time is the lock.** It takes away every untap step. With your board built from {T}
-  permanents, that costs you nothing and turns a set of cards one-sided: phasing becomes exile,
+  permanents that costs you nothing, and it turns a set of cards one-sided: phasing becomes exile,
   Tangle Wire hits only opponents, and Mana Vault and the Monoliths untap every turn.
-- **Princess Irulan is the win.** "{T}: You and target opponent each draw two cards." Every combo
-  line is a way to untap her again, so the commander is always one of the pieces. Sands with a
-  copier is one of those ways, so the lock and the win share their key card.
+- **Zellix is the win.** "{1}, {T}: Target player mills three cards." Each copy of the Sands
+  trigger untaps him, so Sands plus any copier mills every opponent out. The combo is two cards in
+  the 98, and the third is in the command zone. Irulan needed a bank or a finisher as well.
+- **Scion of Halaster** ({1}{B}) adds black, and with it the tutors. While Zellix is on the
+  battlefield, it also replaces your first draw each turn: look at the top two, put one in the
+  graveyard, draw the other.
+
+## Choosing the commander
+
+Sands changes a commander in two ways. It erases a "doesn't untap" drawback, or it fires a
+"becomes tapped" or "becomes untapped" trigger on every toggle. Each candidate below was tested with
+the same lands and mana rocks, the copiers its colours allow, and 11 to 14 tutors, as many as its
+colours offer.
+
+| Commander | Colours | What Sands does to it | Win by turn 7 | Verdict |
+| --- | --- | --- | --- | --- |
+| **Zellix + Scion of Halaster** | UB | Each copy untaps him: mill 3 for {1} | **53%** | Chosen |
+| Princess Irulan Corrino | WUB | A payoff that needs a bank or finisher. She draws two for you and two for an opponent | 42% (59% if you skip Sands) | The previous plan |
+| Badgey, Malicious Glitch | B | Every second copy taps her: each opponent loses 1 | 38% | Mono-black has three copiers, as Gogo is blue |
+| Reveka, Wizard Savant | U | Her "doesn't untap" drawback disappears; each copy is 2 damage | 27% | Blue's tutors cost more |
+| Merieke Ri Berit | WUB | Untapping destroys the creature she stole, then she steals another | 22% | Not a piece of the win, so the 99 must hold Sands, a copier and a payoff |
+| King Macar, the Gold-Cursed | B | Untapping exiles a creature and makes a Gold token | not run | Same shape as Merieke |
+| Kilo, Apogee Mind | URW | Being tapped proliferates | not run | Outside the colours asked for |
+
+"Win by turn 7" is with the pilot that gets Sands down first.
+
+Rejected on the rules:
+- **The Ninth Doctor:** his trigger needs an untap step.
+- **Taniwha:** your lands phase out and never return.
+- **Vision, Synthezoid Avenger and King of the Oathbreakers:** your own phasing would become
+  permanent.
+
+None of these commanders appears with Sands on Commander Spellbook, which lists four Sands combos:
+Strionic Resonator, Lithoform Engine, Awakening and Tawnos. The Zellix line is a variant of
+Strionic + Sands (2751-3737).
 
 ## Rules the strategy rests on
 
 - **Sands of Time:** "Each player skips their untap step. At the beginning of each player's upkeep,
   that player simultaneously untaps each tapped artifact, creature, and land they control and taps
-  each untapped artifact, creature, and land they control."
-- **Lands escape Sands.** Ruling 2009-10-01: a player can tap lands for mana before the toggle, so an
-  attentive player gets every land back. Sands taps out creatures left untapped. It is not land
-  denial by itself.
+  each untapped artifact, creature, and land they control." You control that trigger in every
+  upkeep.
+- **Lands escape Sands.** Ruling 2009-10-01: a player can tap lands for mana before the toggle, so
+  an attentive player gets every land back. Sands taps out creatures and artifacts left untapped. It
+  is not land denial by itself.
 - **Phasing out becomes permanent.** CR 702.26m: "If an effect causes a player to skip their untap
-  step, the phasing event simply doesn't occur that turn." The Sands ruling (2008-08-01) says so too.
-  If Sands leaves the battlefield, everything phased out comes back at its owner's next untap step.
-- **The loop.** In your upkeep, with the Sands trigger on the stack: tap your mana and your {T}
-  pieces, then copy the trigger. The copy untaps them all; repeat. Abstruse Archaic pays {1} a copy;
-  Strionic Resonator, Lithoform Engine and Gogo pay {2}. The last activation must copy a different
-  ability, or the copier ends the upkeep tapped and the loop works only every other turn.
-- **Upkeep mana empties before the draw step**, so the loop needs an instant-speed outlet or a bank.
+  step, the phasing event simply doesn't occur that turn." If Sands leaves the battlefield,
+  everything phased out comes back at its owner's next untap step.
+- **The loop.** In your upkeep, with the Sands trigger on the stack:
+  1. Activate a copier targeting the trigger.
+  2. Activate Zellix targeting an opponent.
+  3. Tap every land and rock for mana.
 
-## Win lines, by what they add
+  The copy untaps all of them; repeat. Each pass costs {1} for Zellix plus {1} (Abstruse Archaic)
+  or {2} (Strionic Resonator, Lithoform Engine, Gogo), so your mana sources must make at least {3}.
+- **Milling wins at the draw.** Each opponent loses when they next draw from an empty library.
+  Zellix's Hive Mind also gives you a 1/1 Horror for every mill that hits a creature card.
+- **Gogo can copy Zellix's ability** as well as the Sands trigger.
+- **Backups if Zellix is gone:** Walking Ballista (with the loop's mana) or Tezzeret's Simulacrum
+  ("{T}: Target opponent loses 1 life") complete the same loop.
+- **Against a graveyard-shuffling card,** finish with Ballista instead of mill.
 
-| Line | Pieces besides Irulan | When | Finish |
-| --- | --- | --- | --- |
-| Sands loop | Sands of Time + a copier + a payoff | your upkeep, everything down since last turn | Walking Ballista or Tezzeret's Simulacrum alone. With Irulan, a bank (Coalition Relic, or a storage land: Dreadship Reef, Calciform Pools, Mage-Ring Network) lets you draw your library in the upkeep and spend the mana in the main phase. Psychosis Crawler or Laboratory Maniac also wins |
-| Mind Over Matter | Mind Over Matter | any time, instant speed | Tap Irulan, discard a card to untap her: +1 card a pass. Discard more to untap lands for mana, then cast Thassa's Oracle |
-| Kraken | Tolarian Kraken + Palladium Myr | any time, the Myr since last turn | Irulan's two draws give two Kraken triggers; pay {1} each to untap Irulan and the Myr, which taps for {C}{C}, so mana breaks even |
+## The lock
 
-The Sands loop is a variant of Strionic + Sands (2751-3737). Spellbook has only four Sands combos, and
-Irulan has none. Irulan + Mind Over Matter is a variant of Loran of the Third Path + Mind Over Matter
-(1668-4067). Irulan + Kraken + Myr is a variant of Arcanis + Kraken + Myr (890-1029-5028). Neither of
-the last two is listed with Irulan.
+Each card here works without Sands and works permanently with it. All are blue or colourless.
 
-**Cut after testing.** Troi + Dire Undercurrents and Doctor Doom + Demonic Consultation are both our
-finds and both work here. Together they raised the turn-7 win rate by 2 points (57% to 59%) for four
-slots. Those slots go to protection and phasing instead.
+| Card | Without Sands | With Sands |
+| --- | --- | --- |
+| **Vodalian Illusionist** {2}{U}: "{U}{U}, {T}: Target creature phases out." | One creature, until its controller's next untap step | One creature exiled every turn, since Sands untaps him in your upkeep. During the loop each copy untaps him again, so the winning upkeep also exiles every creature you can pay {U}{U} for |
+| Spectral Adversary {1}{U}, flash | {1}{U} per artifact, creature or enchantment, until its controller's next untap step | Permanently. Cast with the loop's mana, it takes every artifact, creature and enchantment |
+| March of Swirling Mist {X}{U} | Up to X creatures, until their controllers' next untap steps | Exile; pitch blue cards to cut the cost |
+| Teferi, Master of Time | −3 at instant speed: a creature you don't control phases out | Exile, on any player's turn |
+| Reality Ripple {1}{U} | An artifact, creature or land, for a turn | Exile, lands included |
+| Sapphire Charm / Vision Charm {U} | An opponent's creature / an artifact, for a turn | Exile for one mana |
+| Talon Gates of Madara (land) | {4} from hand at instant speed: a creature phases out | Exile on a land drop |
+| Tangle Wire | Symmetric | You control both triggers in every upkeep. In theirs, Sands untaps and then Wire taps; in yours, Wire taps and then Sands untaps |
+| Stifle {U} | Counters a trigger | Counter an opponent's Sands trigger and they don't untap that turn, lands included |
+
+An opponent's own phasing protection, such as Teferi's Protection, also leaves their board phased
+out for good.
+
+Going blue-black loses the white cards the Irulan plan had: Teferi's Reproach, Equipoise and Divine
+Smite.
 
 ## Consistency
 
 ### Measured
 
 `goldfish.py` plays 20,000 games per version against no opposition. The core it models:
-- about 30 lands, three of them storage lands;
-- 10 mana rocks, Coalition Relic among them;
-- Sands, four copiers and four more payoffs;
-- Mind Over Matter, Tolarian Kraken and Palladium Myr;
+- about 30 lands;
+- 10 mana rocks;
+- Sands, four copiers, and Ballista and Simulacrum as backups;
 - 14 tutors;
-- 33 other slots for the lock, protection and flex.
+- 38 other slots for the lock, protection and flex. That's five more than Irulan's deck, because
+  the commander is the payoff.
 
 Each version is played by a greedy pilot: land, mana that pays for itself, then the closest win
-line (or Sands first, where noted). The other slots are blanks. "Win by turn N" means the line went
-off on turn N or earlier.
+line. The Sands-first pilot casts or tutors for Sands before anything else. "Win by turn N" means
+the line went off on turn N or earlier.
 
 | Version | Sands by T4 | T5 | T6 | T7 | Win by T6 | T7 | T8 | T9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Core, Sands first** | 45% | 61% | 74% | 84% | 18% | 43% | 65% | 80% |
-| Core, fastest line | 8% | 13% | 19% | 25% | 38% | 57% | 72% | 83% |
-| Sands loop only (no Mind Over Matter or Kraken), Sands first | 45% | 61% | 73% | 83% | 15% | 38% | 61% | 76% |
-| Core, no tutors, Sands first | 9% | 12% | 16% | 22% | 3% | 7% | 12% | 19% |
-| Core, no fast mana, Sands first | 38% | 51% | 65% | 77% | 6% | 29% | 54% | 71% |
-| Core + Mystical Tutor, Merchant Scroll and three cantrips, fastest line | | | | | 40% | 61% | 75% | 85% |
+| **Zellix + Scion, Sands first** | 43% | 61% | 73% | 83% | 29% | 53% | 70% | 81% |
+| Zellix + Scion, fastest line | 30% | 50% | 68% | 80% | 29% | 53% | 70% | 81% |
+| Zellix without Scion's look at two | 43% | 60% | 70% | 77% | 28% | 49% | 62% | 70% |
+| Zellix, no tutors | 8% | 11% | 15% | 18% | 4% | 6% | 9% | 12% |
+| Zellix, no fast mana | 35% | 54% | 67% | 78% | 16% | 41% | 62% | 76% |
+| Irulan, Sands first | 43% | 61% | 73% | 84% | 18% | 42% | 64% | 80% |
+| Irulan, fastest line | 8% | 12% | 19% | 24% | 40% | 59% | 74% | 84% |
 
 What the numbers say:
 
-1. **The tutors are the deck.** Without them, Sands is down by turn 5 in 12% of games instead of 61%.
-2. **Fast mana is worth about 10 points** on Sands by turn 5, and 14 on the win by turn 7.
-3. **Irulan's own lines win sooner,** 57% against 43% by turn 7, if you go straight for them. The
-   price is that Sands rarely comes down. Pick one per game: Sands first when the table has threats
-   to phase away, Mind Over Matter when you can just win.
-4. **Cantrips and second-order tutors add only 1–4 points.** They're flex, not core.
-5. The simulation ignores colours, opponents and protection. Mind Over Matter's {U}{U}{U}{U} is the
-   colour risk.
+1. **With Zellix, the lock and the win are the same line.** Getting Sands first costs nothing: 53%
+   by turn 7 either way.
+2. **Irulan wins sooner only by skipping the lock.** Her fastest line reaches 59% by turn 7 with
+   Sands down in 12% of games, and each tap draws an opponent two cards. The simulation doesn't
+   charge her for that.
+3. **The tutors are still the deck.** Without them the turn-7 rate falls from 53% to 6%.
+4. **Fast mana is worth about 12 points** by turn 7; Scion's look at two is worth 4 by turn 7 and 8
+   by turn 8.
+5. **Second lines didn't help.** Power Artifact on a Monolith, or Rings of Brighthearth with Basalt
+   Monolith, each with Ballista, added nothing measurable: the pilot rarely has reason to choose
+   them over Sands.
+6. **Scope:** the simulation ignores colours, opponents and protection.
 
 ### Find it
 
 | Piece | What finds it |
 | --- | --- |
-| Sands of Time (artifact, mana value 4) | Demonic Tutor, Vampiric Tutor, Imperial Seal, Grim Tutor, Enlightened Tutor, Fabricate, Perplex (transmute for mana value 4), Inventors' Fair, and four that put it straight onto the battlefield: Whir of Invention (instant, X = 4), Transmute Artifact (sacrifice a Talisman, {U}{U} plus {2}), Reshape, Tezzeret the Seeker (−4) |
-| Copiers | Strionic (mana value 2): Tribute Mage, Muddle the Mixture's transmute, and all artifact tutors. Lithoform (mana value 4): Perplex and the artifact tutors. Abstruse (mana value 4 creature): Perplex and the universal tutors. Gogo: the universal tutors |
-| Payoffs | Coalition Relic, Tezzeret's Simulacrum and Palladium Myr are mana value 3 artifacts, so Trophy Mage finds them. Psychosis Crawler and Ballista: artifact tutors (Ballista to hand only; on the battlefield it would be 0/0). The storage lands are land drops |
-| Mind Over Matter | Enlightened Tutor and the universal tutors |
+| Sands of Time (artifact, mana value 4) | <ul><li>**Universal:** Demonic Tutor, Vampiric Tutor, Imperial Seal, Grim Tutor.</li><li>**Beseech the Mirror:** bargain a spent Mana Vault or a Talisman and cast Sands free.</li><li>**Mana value 4:** Dimir House Guard (transmute).</li><li>**Artifact tutors:** Fabricate, Inventors' Fair.</li><li>**Straight onto the battlefield:** Whir of Invention (X = 4, instant), Transmute Artifact, Reshape, Tezzeret the Seeker (−4).</li></ul> |
+| Strionic Resonator (mana value 2) | Muddle the Mixture (transmute), Tribute Mage, the artifact tutors, the universal tutors |
+| Lithoform Engine (mana value 4) | Dimir House Guard, Beseech (free), the artifact tutors, the universal tutors |
+| Abstruse Archaic (mana value 4 creature) | Dimir House Guard, Beseech (free), the universal tutors |
+| Gogo (mana value 3 creature) | Perplex (transmute), Beseech (free), the universal tutors |
 
-Almost every engine piece is an artifact or enchantment, so the same 14 tutors serve all three lines.
-Enlightened Tutor finds Sands, Mind Over Matter, two copiers, the Myr and four payoffs.
+**Correction to the previous version:** Perplex is {1}{U}{B}, mana value 3, so it transmutes for
+Gogo, not for Sands, Lithoform or Abstruse. The simulation now models it that way.
 
 ### Cast it
 
 - **Fast mana:** Sol Ring, Mana Vault, Grim Monolith, Basalt Monolith, Ancient Tomb, Mishra's
   Workshop. Workshop's mana pays only for artifacts, which covers most of the engine.
 - **Freed by Sands:** before Sands, Mana Vault and the Monoliths give one burst, which is what lands
-  Sands early. Once Sands is out they untap every turn, and Forsaken City is a free any-colour land.
-- **Rocks:** Arcane Signet, the three Esper Talismans, Mind Stone, Coalition Relic, Palladium Myr.
-  The Talismans double as sacrifice fodder for Transmute Artifact and Reshape.
-- **Lands:** about 30, including the three storage lands, Ancient Tomb, Workshop, Inventors' Fair,
-  Talon Gates and Academy Ruins. That is many colourless lands for {U}{U}{U}{U}; keep the coloured
-  sources at 22 or more.
+  Sands early. Once Sands is out they untap every turn.
+- **Rocks:** Arcane Signet, Coalition Relic, Talismans and Mind Stone. Talismans double as sacrifice
+  fodder for Transmute Artifact, Reshape and Beseech's bargain.
+- **The commanders are cheap:** Zellix costs three and Scion two, so Zellix is usually out the turn
+  before the loop without delaying Sands.
 
 ### Keep it
 
 - **Sands on the stack:**
-  - Fierce Guardianship is free while Irulan is on the battlefield.
-  - Force of Will, Mana Drain.
-  - Or put Sands onto the battlefield with Tezzeret the Seeker's −4: once Tezzeret resolves, only
-    an ability counter such as Stifle stops it. Or use Whir at instant speed, at an opponent's end
-    step.
+  - Fierce Guardianship is free while you control a commander.
+  - Force of Will, Mana Drain, Pact of Negation.
+  - Or put Sands onto the battlefield with Tezzeret the Seeker's −4, or with Whir at an opponent's
+    end step.
 - **Sands on the battlefield:**
-  - Padeem, Consul of Innovation: your artifacts have hexproof, and you draw in your upkeep while you
-    control the highest mana value artifact.
-  - Teferi, Time Raveler: opponents can cast spells only at sorcery speed, so no spell touches Sands
-    or the loop during your turn. Their abilities still can.
-  - Academy Ruins: puts it back on top of your library.
-- **Don't protect with phasing.** Teferi's Protection and Clever Concealment phase Sands out too, and
-  while it's gone each opponent untaps normally and gets their phased-out permanents back.
-- **The loop turn:** Grand Abolisher or Teferi, Time Raveler on the battlefield, or Silence cast in
-  your upkeep before you start. Abstruse is a creature: Abolisher stops activated abilities of
-  artifacts, creatures and enchantments, and Teferi stops instant-speed removal.
-- **Irulan:** Swiftfoot Boots (hexproof and haste). Not Lightning Greaves: its shroud would stop your
-  own Mind Over Matter and Kraken untapping her.
-
-## The lock
-
-Each card here does its job without Sands and does it permanently with Sands.
-
-| Card | Without Sands | With Sands |
-| --- | --- | --- |
-| Teferi's Reproach {2}{W} instant | One opponent's nonland permanents are gone until their next untap step | That opponent's whole nonland board is gone |
-| Spectral Adversary {1}{U} flash | {1}{U} per artifact, creature or enchantment, until its controller's next untap step | Permanently; cast with the loop's upkeep mana, it takes everything they have of those types |
-| Reality Ripple {1}{U} | Tempo on an artifact, creature or land | Exile, lands included |
-| Sapphire Charm / Vision Charm {U} | An opponent's creature / an artifact, until its controller's next untap step | Exile for one mana |
-| Divine Smite {1}{W} | An opponent's creature or planeswalker until their next untap step (a black one is exiled outright) | Exile |
-| Talon Gates of Madara (land) | {4} from hand at instant speed: phase out a creature | Exile on a land drop |
-| Equipoise {2}{W} | Each of your upkeeps, one player's lands, artifacts and creatures beyond your count phase out | A Balance that never undoes, one player each upkeep |
-| Tangle Wire | Symmetric | You control both triggers in every upkeep. In theirs, Sands untaps and then Wire taps; in yours, Wire taps and then Sands untaps |
-| Stifle | Answers a trigger | Counter an opponent's Sands trigger and they don't untap that turn |
-
-An opponent's own phasing protection, such as Teferi's Protection, also leaves their board phased
-out for good.
+  - Padeem, Consul of Innovation: your artifacts have hexproof.
+  - Academy Ruins: puts Sands back on top of your library.
+- **The loop turn:** Conqueror's Flail (equipped, opponents can't cast spells during your turn) or
+  Tidal Barracuda (the same, though it also gives every player flash). These replace the Irulan
+  plan's Grand Abolisher, Silence and Teferi, Time Raveler. Neither stops activated abilities.
+- **Zellix:** Swiftfoot Boots give hexproof. Haunted One is the alternative Background: whenever
+  Zellix becomes tapped, he and your Horrors gain undying until end of turn. He comes back if he
+  dies, but summoning-sick, so it saves the card, not that turn's loop.
+- **Don't protect with phasing.** Teferi's Protection and Clever Concealment phase Sands out too,
+  and while it's gone each opponent untaps normally and gets their phased-out permanents back.
 
 ## Not in the deck, and why
 
-- **Troi + Dire Undercurrents, Doom + Demonic Consultation:** measured at +2 points for four slots.
-- **Starving Revenant + Lich's Mastery, Queza and the draw punishers:** a second axis that shares no
-  tutors or protection with the Sands engine. The mono-black Doom build is the home for them.
-- **Notion Thief:** a good card with Irulan, but it adds nothing to the lock and no line needs it.
+- **Irulan's lines** (Mind Over Matter, Tolarian Kraken + Palladium Myr): they were ways to untap
+  Irulan, and Zellix's line doesn't need them.
+- **Power Artifact and Rings of Brighthearth:** measured at no gain.
+- **Troi + Dire Undercurrents, Doom + Demonic Consultation:** +2 points for four slots in the Irulan
+  test.
+- **Starving Revenant + Lich's Mastery:** a second axis that shares no tutors or protection with the
+  engine. A mono-black Badgey build is its home.
 - **Horizon Stone:** under plain Sands a land untaps once a round, so the Stone keeps mana without
-  adding any. Coalition Relic and the storage lands bank the loop's mana more cheaply.
-- **Disciple of Caelus Nin, The City on the Edge of Forever, Teferi's Realm:** their phasing is
-  symmetric, and Sands or your copier would phase out with everything else.
-- **Echoes of Eternity:** two toggles a turn cancel each other, and {C}{C}{C} is hard to pay.
+  adding any.
+- **Symmetric phasing and Echoes of Eternity:** Disciple of Caelus Nin, The City on the Edge of
+  Forever and Teferi's Realm would phase Sands or your copier out with everything else. Echoes of
+  Eternity's two toggles a turn cancel each other.
 
 ## Piloting
 
-1. Mulligan for fast mana or a tutor. Sands by turn 4–5 is the goal: 45% by turn 4, 61% by turn 5.
-2. Tutor for Sands before casting Irulan. In the simulation that ordering moved Sands by turn 5 from
-   53% to 61%, and the turn-7 win stayed about the same (44% to 43%).
-3. Under Sands, use the phasing cards as removal and keep a counter for anything aimed at Sands.
-4. Then Irulan and the cheapest copier, with Strionic often first because Tribute Mage and Muddle
-   find it. The payoff is often a storage land you were going to play anyway.
-5. If Irulan and Mind Over Matter are both available, just win.
+1. Mulligan for fast mana or a tutor.
+2. Get Sands first, then Zellix, then Scion with spare mana, then the cheapest copier you can
+   find.
+3. Under Sands, use the phasing cards as removal, and keep a counter for anything aimed at Sands.
+4. The turn after Sands, Zellix and a copier are all down, the upkeep loop mills the table. Spend
+   spare passes on Vodalian Illusionist.
 
 ## Not verified
 
-- **Irulan's rulings:** she has none yet. Her ability is an ordinary {T} ability, so nothing here
-  depends on an unusual reading.
+- **Rulings:** Zellix's rulings cover only the Background rules; none touches his ability, which is
+  an ordinary {T} ability.
 - **The simulation's scope:** no opponents, no colours, no protection. Treat the numbers as
   comparisons between versions, not predictions of real games.
 
 ## Files
 
-- `scripts/goldfish.py`: the simulation. `python3 -I goldfish.py --variant irulan --sands-first`
-  prints the headline row.
+- `scripts/goldfish.py`: the simulation.
+  - `python3 -I goldfish.py --variant zellix --sands-first` prints the headline row.
+  - Other variants: `irulan`, `badgey14`, `reveka`, `merieke`, and `zellix-no-tutors` and the like.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.

@@ -1,21 +1,39 @@
-"""Goldfish: how often the Irulan + Sands of Time deck can win by a given turn, with no opponents interacting.
+"""Goldfish: how often a Sands of Time deck can win by a given turn, with no opponents interacting.
 
 usage: python3 -I goldfish.py [--trials N] [--seed S] [--variant NAME] [--sands-first]
-       (variants: see VARIANTS; --sands-first makes the pilot get Sands out before any other line)
+       (variants: see VARIANTS, each with its commander in VARIANT_COMMANDER; --sands-first makes
+       the pilot get Sands out before any other line)
+
+Commanders (COMMANDERS):
+  zellix   Zellix, Sanity Flayer with the Background Scion of Halaster: wins with Sands and a copier
+           alone (each copy untaps him; {1} mills three). Scion ({1}{B}, cast from the command zone
+           after Zellix) looks at two on the first draw each turn while Zellix is on the battlefield.
+  irulan   Princess Irulan Corrino: a payoff that needs a bank or finisher; digs two cards a turn.
+  badgey   Badgey, Malicious Glitch (drains 1 each time a copy taps her) and
+  reveka   Reveka, Wizard Savant (2 damage each time a copy untaps her) win with Sands and a copier.
+  merieke  Merieke Ri Berit plays no part in the win, so the 99 must hold the payoff too.
 
 The deck is modelled as its engine cards plus blanks (removal, stax, protection: cards that take a
 slot but don't build a win). A greedy pilot each turn plays a land, casts mana that pays for itself,
 then works on the win line it is closest to finishing: it casts that line's pieces from hand, or
-casts a tutor for a missing piece. Irulan comes from the command zone.
+casts a tutor for a missing piece. The commander comes from the command zone.
 
-Win lines (all need Irulan on the battlefield since the turn before, unless noted):
+Win lines (the Irulan lines need her on the battlefield since the turn before):
   sands   Sands of Time + a copier + a payoff, all on the battlefield since the turn before; wins in
-          the upkeep. Payoffs: a bank (Coalition Relic, a storage land), Psychosis Crawler or
-          Laboratory Maniac with Irulan; Tezzeret's Simulacrum or Walking Ballista without her.
+          the upkeep. Payoffs: a self-payoff commander; a bank (Coalition Relic, a storage land),
+          Psychosis Crawler or Laboratory Maniac with Irulan; Tezzeret's Simulacrum or Walking
+          Ballista with any commander.
+  power   Power Artifact on Grim or Basalt Monolith (infinite colourless) + Walking Ballista.
+  rings   Rings of Brighthearth + Basalt Monolith (infinite colourless) + Walking Ballista.
   mom     Mind Over Matter: tap Irulan, discard to untap her; draw out, then Thassa's Oracle.
   kraken  Tolarian Kraken + Palladium Myr (the Myr since the turn before) and 2 more mana.
   troi    Troi, Winging It + Dire Undercurrents; Irulan's tap on your turn starts it.
   doom    Doctor Doom, Unrivaled (since the turn before) + Demonic Consultation; no Irulan needed.
+
+Demonic Consultation as a tutor really exiles: if the named card is in the top six, the library is
+gone and the game counts as lost. Spoils of the Vault exiles down to the card and costs that much life
+(from 40). Beseech the Mirror bargains a spent rock (else the lowest) and casts
+a card of mana value 4 or less free; otherwise the card goes to hand.
 
 Simplifications: generic mana (colours ignored); a draw every turn; Irulan digs two cards a turn from
 the second turn after she is cast; the mulligan keeps 2 to 5 lands (the first mulligan is free);
@@ -57,6 +75,19 @@ CARDS = {
     "Dire Undercurrents": dict(kind=E, cost=5),
     "Doctor Doom, Unrivaled": dict(kind=C, cost=4, sick=True),
     "Demonic Consultation": dict(kind=S, cost=1),
+    "Demonic Consultation (as tutor)": dict(kind=T, cost=1, how="consult", find="any"),
+    "Beseech the Mirror": dict(kind=T, cost=4, how="beseech", find="any"),
+    "Spoils of the Vault": dict(kind=T, cost=1, how="spoils", find="any"),
+    "Cruel Tutor": dict(kind=T, cost=3, how="top", find="any"),
+    "Diabolic Tutor": dict(kind=T, cost=4, how="hand", find="any"),
+    "Dimir House Guard": dict(kind=T, cost=3, lib_mv=4, how="hand", find="mv4"),
+    "Shred Memory": dict(kind=T, cost=3, lib_mv=2, how="hand", find="mv2"),
+    "Scheming Symmetry": dict(kind=T, cost=1, how="top", find="any"),
+    "Wishclaw Talisman": dict(kind=T, cost=2, how="hand", find="any"),
+    "Drift of Phantasms": dict(kind=T, cost=3, how="hand", find="mv3"),
+    "Spellseeker": dict(kind=T, cost=3, how="hand", find="seeker"),
+    "Power Artifact": dict(kind=E, cost=2),
+    "Rings of Brighthearth": dict(kind=A, cost=3),
     "Demonic Tutor": dict(kind=T, cost=2, how="hand", find="any"),
     "Grim Tutor": dict(kind=T, cost=3, how="hand", find="any"),
     "Vampiric Tutor": dict(kind=T, cost=1, how="top", find="any"),
@@ -67,8 +98,8 @@ CARDS = {
     "Transmute Artifact": dict(kind=T, cost=2, how="bf", find="artifact", sac=True, pay_diff=True),
     "Reshape": dict(kind=T, cost=2, how="bf", find="artifact", sac=True, plus_mv=True),
     "Tezzeret the Seeker": dict(kind=T, cost=5, how="bf", find="artifact", max_mv=4),
-    "Perplex": dict(kind=T, cost=3, how="hand", find="mv4"),
-    "Muddle the Mixture": dict(kind=T, cost=3, how="hand", find="mv2"),
+    "Perplex": dict(kind=T, cost=3, how="hand", find="mv3"),                   # {1}{U}{B}: mana value 3
+    "Muddle the Mixture": dict(kind=T, cost=3, lib_mv=2, how="hand", find="mv2"),
     "Tribute Mage": dict(kind=T, cost=3, how="hand", find="mv2art"),
     "Trophy Mage": dict(kind=T, cost=3, how="hand", find="mv3art"),
     "Mystical Tutor": dict(kind=T, cost=1, how="top", find="instsorc"),
@@ -82,6 +113,19 @@ COPIERS = ["Strionic Resonator", "Gogo, Master of Mimicry", "Abstruse Archaic", 
 BANK_LANDS = ["Dreadship Reef", "Calciform Pools", "Mage-Ring Network"]
 PAYOFFS = ["Walking Ballista", "Coalition Relic", "Tezzeret's Simulacrum", "Laboratory Maniac", "Psychosis Crawler"]
 
+COMMANDERS = {
+    "irulan": dict(name="Princess Irulan Corrino", cost=4, role="irulan", dig=2),
+    "badgey": dict(name="Badgey, Malicious Glitch", cost=4, role="self"),
+    "reveka": dict(name="Reveka, Wizard Savant", cost=4, role="self"),
+    "merieke": dict(name="Merieke Ri Berit", cost=3, role=None),
+    # Zellix's "{1}, {T}: Target player mills three cards" is the payoff; the Background Scion of
+    # Halaster ({1}{B}, cast from the command zone) adds black and a look at two on the first draw
+    "zellix": dict(name="Zellix, Sanity Flayer + Scion of Halaster", cost=3, role="self", background=2,
+                   select=True, library=98),
+}
+BACKUP_PAYOFFS = ["Walking Ballista", "Tezzeret's Simulacrum"]
+SEEKER_TARGETS = {"Transmute Artifact", "Reshape", "Muddle the Mixture", "Mystical Tutor", "Merchant Scroll"}
+
 LANDS = ["Land"] * 24 + ["Ancient Tomb", "Mishra's Workshop", "Inventors' Fair"] + BANK_LANDS
 FASTMANA = ["Sol Ring", "Mana Vault", "Grim Monolith", "Basalt Monolith"]
 ROCKS = FASTMANA + ["Arcane Signet", "Talisman", "Talisman", "Talisman", "Mind Stone", "Coalition Relic"]
@@ -91,6 +135,19 @@ EXTRA_LINES = ["Troi, Winging It", "Dire Undercurrents", "Doctor Doom, Unrivaled
 TUTORS = ["Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Seal", "Enlightened Tutor",
           "Fabricate", "Whir of Invention", "Transmute Artifact", "Reshape", "Tezzeret the Seeker",
           "Perplex", "Muddle the Mixture", "Tribute Mage", "Trophy Mage"]
+# mono-black: Strionic, Abstruse and Lithoform are colourless; Gogo is blue
+COPIERS_C = ["Strionic Resonator", "Abstruse Archaic", "Lithoform Engine"]
+TUTORS_B = ["Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Seal", "Beseech the Mirror",
+            "Dimir House Guard", "Shred Memory", "Scheming Symmetry", "Wishclaw Talisman",
+            "Demonic Consultation (as tutor)"]
+TUTORS_U = ["Fabricate", "Whir of Invention", "Transmute Artifact", "Reshape", "Tezzeret the Seeker",
+            "Muddle the Mixture", "Tribute Mage", "Drift of Phantasms", "Mystical Tutor", "Merchant Scroll",
+            "Spellseeker"]
+TUTORS_B14 = TUTORS_B + ["Spoils of the Vault", "Cruel Tutor", "Diabolic Tutor"]
+TUTORS_UB = ["Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Seal", "Beseech the Mirror",
+             "Fabricate", "Whir of Invention", "Transmute Artifact", "Reshape", "Tezzeret the Seeker",
+             "Perplex", "Muddle the Mixture", "Tribute Mage", "Dimir House Guard"]
+SELF_CORE = ["Sands of Time"] + BACKUP_PAYOFFS
 
 VARIANTS = {
     "sands": LANDS + ROCKS + SANDS + TUTORS,
@@ -108,7 +165,23 @@ VARIANTS = {
                                                                      "Brainstorm", "Ponder", "Preordain"],
     "full-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                     + [c for c in ROCKS if c not in FASTMANA] + SANDS + IRULAN_LINES + EXTRA_LINES + TUTORS,
+    "badgey": LANDS + ROCKS + SELF_CORE + COPIERS_C + TUTORS_B,
+    "badgey+rings": LANDS + ROCKS + SELF_CORE + COPIERS_C + TUTORS_B + ["Rings of Brighthearth"],
+    "badgey-no-tutors": LANDS + ROCKS + SELF_CORE + COPIERS_C,
+    "reveka": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS_U,
+    "reveka+power": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS_U + ["Power Artifact", "Rings of Brighthearth"],
+    "merieke": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS,
+    "badgey14": LANDS + ROCKS + SELF_CORE + COPIERS_C + TUTORS_B14,
+    "zellix": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS_UB,
+    "zellix+power": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS_UB + ["Power Artifact"],
+    "zellix+rings": LANDS + ROCKS + SELF_CORE + COPIERS + TUTORS_UB + ["Rings of Brighthearth"],
+    "zellix-no-tutors": LANDS + ROCKS + SELF_CORE + COPIERS,
+    "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
+                      + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
+VARIANT_COMMANDER = {v: v.split("+")[0].split("-")[0] for v in VARIANTS
+                     if v.split("+")[0].split("-")[0] in ("badgey", "reveka", "merieke", "zellix")}
+VARIANT_COMMANDER["badgey14"] = "badgey"
 
 
 def card(n):
@@ -135,6 +208,8 @@ def finds(tut, target):
         "mv4": mvlib(target) == 4,
         "mv2": mvlib(target) == 2,
         "mv2art": is_art(target) and mvlib(target) == 2,
+        "mv3": mvlib(target) == 3,
+        "seeker": target in SEEKER_TARGETS,
         "mv3art": is_art(target) and mvlib(target) == 3,
         "instsorc": target in INSTSORC_TUTORS,
         "blueinstant": target in ("Whir of Invention", "Perplex", "Muddle the Mixture"),
@@ -147,14 +222,21 @@ INSTSORC_TUTORS = {"Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Se
 
 
 class Game:
-    def __init__(self, rng, deck, sands_first=False):
+    def __init__(self, rng, deck, sands_first=False, commander="irulan"):
         self.rng, self.lib, self.deckset, self.sands_first = rng, list(deck), set(deck), sands_first
         rng.shuffle(self.lib)
         self.hand, self.lands, self.bf, self.topset = [], [], [], set()
-        self.cast_turn, self.irulan, self.sands_since, self.spent = {}, None, None, set()
+        self.cast_turn, self.cmd, self.sands_since, self.spent = {}, None, None, set()
+        self.cmdr, self.dead, self.bg, self.life = COMMANDERS[commander], False, None, 40
         self.mana = self.wmana = 0
+        role = self.cmdr["role"]
+        sands_slots = ([["Sands of Time"], COPIERS] if role == "self" else
+                       [["Sands of Time"], COPIERS, PAYOFFS + BANK_LANDS] if role == "irulan" else
+                       [["Sands of Time"], COPIERS, BACKUP_PAYOFFS])
         out = {
-            "sands": [["Sands of Time"], COPIERS, PAYOFFS + BANK_LANDS],
+            "sands": sands_slots,
+            "power": [["Power Artifact"], ["Grim Monolith", "Basalt Monolith"], ["Walking Ballista"]],
+            "rings": [["Rings of Brighthearth"], ["Basalt Monolith"], ["Walking Ballista"]],
             "mom": [["Mind Over Matter"]],
             "kraken": [["Tolarian Kraken"], ["Palladium Myr"]],
             "troi": [["Troi, Winging It"], ["Dire Undercurrents"]],
@@ -203,12 +285,24 @@ class Game:
             return False
         if self.on("Tezzeret's Simulacrum", t, since=True) or self.on("Walking Ballista"):
             return True
-        if self.irulan is not None and self.irulan < t:
+        if self.cmd is None or self.cmd >= t:
+            return False
+        if self.cmdr["role"] == "self":
+            return True
+        if self.cmdr["role"] == "irulan":
             return any(self.on(c) for c in ["Coalition Relic", "Psychosis Crawler", "Laboratory Maniac"] + BANK_LANDS)
         return False
 
     def won_main(self, t):
-        irulan = self.irulan is not None and self.irulan < t
+        if self.on("Walking Ballista") or "Walking Ballista" in self.hand:
+            # from a tapped Monolith: Power Artifact needs {2} to start, Rings needs {3} + {2}
+            if self.on("Power Artifact") and (self.on("Grim Monolith") or self.on("Basalt Monolith")) \
+                    and self.mana >= 2:
+                return True
+            if self.on("Rings of Brighthearth") and self.on("Basalt Monolith") and \
+                    self.mana >= (5 if "Basalt Monolith" in self.spent else 2):
+                return True
+        irulan = self.cmdr["role"] == "irulan" and self.cmd is not None and self.cmd < t
         if irulan and self.on("Mind Over Matter"):
             return True
         if irulan and self.on("Tolarian Kraken") and self.on("Palladium Myr", t, since=True) and self.mana >= 2:
@@ -250,7 +344,7 @@ class Game:
 
     def tutor_for(self, wanted, t):
         # second-order targets: a tutor in the library that would find a wanted card
-        lib_tutors = [c for c in set(self.lib) if card(c)["kind"] == T and "find" in card(c)
+        lib_tutors = [c for c in sorted(set(self.lib)) if card(c)["kind"] == T and "find" in card(c)
                       and c not in self.topset and any(finds(c, w) for w in wanted if w in self.lib)]
         for tut in sorted((c for c in self.hand if card(c)["kind"] == T), key=cost):
             ex = card(tut)
@@ -275,6 +369,11 @@ class Game:
                 if ex["how"] == "bf" and (card(target).get("no_bf_tutor") or card(target)["kind"] == L):
                     continue
                 n, sac = cost(tut), None
+                bargain = None
+                if ex["how"] == "beseech" and mvlib(target) <= 4 and card(target)["kind"] != L:
+                    fodder = [c for c in self.bf if card(c).get("rock") and c != "Coalition Relic"]
+                    if fodder:
+                        bargain = min(fodder, key=lambda c: (0 if c in self.spent else card(c)["rock"], -cost(c)))
                 if ex.get("sac"):
                     rocks = [c for c in self.bf if card(c).get("rock") and c != "Coalition Relic"]
                     if not rocks:
@@ -292,8 +391,41 @@ class Game:
                 self.hand.remove(tut)
                 if sac:
                     self.bf.remove(sac)
+                if ex["how"] == "spoils":
+                    # reveal down to the named card, exiling the rest and losing 1 life for each
+                    pos = len(self.lib) - 1 - self.lib.index(target)
+                    self.life -= pos
+                    if self.life <= 0:
+                        self.dead = True
+                        return True
+                    if pos:
+                        gone = self.lib[len(self.lib) - pos:]
+                        del self.lib[len(self.lib) - pos:]
+                        self.topset -= set(gone)
+                    self.lib.remove(target)
+                    self.hand.append(target)
+                    return True
+                if ex["how"] == "consult":
+                    # exile the top six, then reveal down to the named card, exiling the rest
+                    pos = len(self.lib) - 1 - self.lib.index(target)   # cards above the target
+                    if pos < 6:
+                        self.lib, self.dead = [], True                 # named card exiled: library gone
+                        self.topset.clear()
+                        return True
+                    gone = self.lib[len(self.lib) - pos:]
+                    del self.lib[len(self.lib) - pos:]
+                    self.topset -= set(gone)
+                    self.lib.remove(target)
+                    self.hand.append(target)
+                    return True
                 self.lib.remove(target)
-                if ex["how"] == "hand":
+                if ex["how"] == "beseech":
+                    if bargain:
+                        self.bf.remove(bargain)
+                        self.put(target, t)
+                    else:
+                        self.hand.append(target)
+                elif ex["how"] == "hand":
                     self.hand.append(target)
                 elif ex["how"] == "top":
                     self.lib.append(target)
@@ -310,6 +442,17 @@ class Game:
                     self.hand.append(target)
                     return True
         return False
+
+    def worth(self, c):
+        name, slots, miss = self.best_line()
+        if c in self.topset or any(c in s for s in miss):
+            return 4
+        k = card(c)["kind"]
+        if k == T:
+            return 3
+        if k == L:
+            return 2 if len(self.lands) + sum(card(x)["kind"] == L for x in self.hand) < 5 else 0
+        return 1 if card(c).get("rock") else 0
 
     def sands_needed_now(self):
         return not self.held("Sands of Time")
@@ -330,9 +473,17 @@ class Game:
     def turn(self, t):
         if self.won_upkeep(t):
             return True
+        if self.cmdr.get("select") and self.bg is not None and self.bg < t and self.cmd is not None \
+                and self.cmd < t and len(self.lib) >= 2:
+            # Scion of Halaster: look at the top two, bin one, draw the other
+            if self.worth(self.lib[-2]) > self.worth(self.lib[-1]):
+                self.lib[-1], self.lib[-2] = self.lib[-2], self.lib[-1]
+            binned = self.lib.pop(-2)
+            if binned not in self.lib:
+                self.topset.discard(binned)
         self.draw()
-        if self.irulan is not None and self.irulan < t - 1:
-            self.draw(2)
+        if self.cmdr.get("dig") and self.cmd is not None and self.cmd < t - 1:
+            self.draw(self.cmdr["dig"])
         if self.sands_since is not None and self.sands_since < t:
             self.spent.clear()
         lands = [c for c in self.hand if card(c)["kind"] == L]
@@ -341,7 +492,8 @@ class Game:
             def score(c):
                 ex = card(c)
                 s = ex.get("mana", 0) + ex.get("workshop", 0)
-                if ex.get("bank") and name == "sands" and not any(self.on(x) for x in slots[2]):
+                if ex.get("bank") and name == "sands" and len(slots) > 2 and c in slots[2] \
+                        and not any(self.on(x) for x in slots[2]):
                     s += 10
                 if ex.get("fair") and miss:
                     s += 5
@@ -380,22 +532,31 @@ class Game:
                 return self.cast("Sands of Time", t)
             if self.sands_needed_now() and self.tutor_for(["Sands of Time"], t):
                 return True
-        if name != "doom" and self.irulan is None and self.afford(4, False) and not (
+        cc, role = self.cmdr["cost"], self.cmdr["role"]
+        wants_cmd = role == "self" and name == "sands" or role == "irulan" and name in ("sands", "mom", "kraken", "troi")
+        if wants_cmd and self.cmd is None and self.afford(cc, False) and not (
                 name == "sands" and "Sands of Time" in h and self.afford(4, True)):
-            self.pay(4, False)
-            self.irulan = t
+            self.pay(cc, False)
+            self.cmd = t
             return True
         for s in slots:
             if any(self.on(x) for x in s):
                 continue
             for x in sorted((x for x in s if x in h and card(x)["kind"] not in (S, L)), key=cost):
+                if x == "Power Artifact" and not (self.on("Grim Monolith") or self.on("Basalt Monolith")):
+                    continue
                 if self.afford(cost(x), is_art(x)):
                     return self.cast(x, t)
         if miss and self.tutor_for([x for s in miss for x in s], t):
             return True
-        if self.irulan is None and self.afford(4, False):
-            self.pay(4, False)
-            self.irulan = t
+        if self.cmd is None and self.afford(cc, False):
+            self.pay(cc, False)
+            self.cmd = t
+            return True
+        bgc = self.cmdr.get("background")
+        if bgc and self.bg is None and self.cmd is not None and self.afford(bgc, False):
+            self.pay(bgc, False)
+            self.bg = t
             return True
         for c in ("Arcane Signet", "Talisman", "Mind Stone", "Coalition Relic", "Basalt Monolith", "Palladium Myr"):
             if c in h and self.afford(cost(c), True):
@@ -404,22 +565,26 @@ class Game:
 
 
 def run(trials, seed, variant, sands_first=False):
+    commander = VARIANT_COMMANDER.get(variant, "irulan")
     deck = list(VARIANTS[variant])
-    blanks = 99 - len(deck)
+    blanks = COMMANDERS[commander].get("library", 99) - len(deck)
     deck += ["Blank"] * blanks
     rng = random.Random(seed)
     sands_by, win_by = Counter(), Counter()
     for _ in range(trials):
-        g = Game(rng, deck, sands_first)
+        g = Game(rng, deck, sands_first, commander)
         g.mulligan()
         for t in range(1, 11):
+            if g.dead:
+                break
             if g.turn(t):
                 win_by[t] += 1
                 break
         if g.sands_since is not None:
             sands_by[g.sands_since] += 1
     cum = lambda c, u: sum(v for k, v in c.items() if k <= u) / trials
-    print(f"variant {variant}{' (Sands first)' if sands_first else ''}: {trials} games, seed {seed}, {blanks} blank slots")
+    print(f"variant {variant} ({COMMANDERS[commander]['name']}){' (Sands first)' if sands_first else ''}: "
+          f"{trials} games, seed {seed}, {blanks} blank slots")
     print("turn   Sands out by end of turn   won by turn")
     for t in range(3, 11):
         print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}")
