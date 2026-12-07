@@ -87,7 +87,7 @@ def test_a_goldfish_run_plays_audits_and_writes_a_game_directory(database, tmp_p
     assert "This game is a solo test of your deck. The other seat, Goldfish, never does anything" in pilot.systems[0]
     assert pilot.prompts[0].startswith("Round 1, Pilot's turn (table turn 1), main1 step. You have priority.") and "YOUR HAND" in pilot.prompts[0]
     assert any("Round 3, Pilot's turn (table turn 5)" in prompt for prompt in pilot.prompts)
-    assert report["metrics"]["turns"][1]["lands"] == 1 and report["metrics"]["goldfish_life"] == 40
+    assert report["metrics"]["turns"][1]["lands"] == 1 and report["metrics"]["goldfish_life"] == [40]
     first = next(t for t in report["turns"] if t["turn"] == 1 and t.get("audit"))
     assert first["audit"]["verdict"] == "ok" and first["hooks_applied"]
     calls = [c for line in (Path(report["directory"]) / "transcript-seat-0.jsonl").read_text().splitlines() for c in json.loads(line).get("calls", [])]
@@ -140,3 +140,26 @@ def test_a_pilot_trigger_on_goldfishs_turn_gets_its_own_wake_instead_of_a_loop(d
     assert kinds[-1][0] == 3 and budget.calls < 25
     log = (Path(report["directory"]) / "log.md").read_text()
     assert log.count("puts a trigger on the stack") == 2 and "turn 2 upkeep: Pilot puts a trigger" in log and log.count("has resolved") >= 2
+
+
+def test_a_goldfish_with_three_opponents_counts_the_pilots_turns_by_round(database, tmp_path):
+    # A deck that must beat a table, or acts in each opponent's upkeep, is tested against three goldfish.
+    deck = tmp_path / "talrand.txt"
+    deck.write_text(DECK, encoding="utf-8")
+    budget = Budget(max_calls=80)
+    hook = {"kind": "step_trigger", "source": "Island", "step": "upkeep", "whose": "each", "text": "an upkeep trigger"}
+    verdicts = [{"verdict": "ok", "findings": [], "hooks": [hook] if n == 0 else []} for n in range(40)]
+    pilot = ScriptedPilot(budget)
+    report = goldfish(deck, pilot, FakeRunner(verdicts, budget), database, turns=2, seed=11, background_audits=False, opponents=3,
+                      out_root=tmp_path / "games", echo=lambda *_: None)
+    assert report["stopped"] is None
+    assert "The other seats, Goldfish 1, Goldfish 2 and Goldfish 3, never do anything" in pilot.systems[0]
+    assert any("Round 2, Pilot's turn (table turn 5)" in prompt for prompt in pilot.prompts)
+    kinds = {(t["table_turn"], t["kind"]) for t in report["turns"]}
+    assert {(2, "triggers"), (3, "triggers"), (4, "triggers")} <= kinds        # the pilot's trigger in each goldfish's upkeep
+    assert {t["turn"] for t in report["turns"] if t["table_turn"] in (2, 3, 4)} == {1}   # and those wakes belong to round 1
+    m = report["metrics"]
+    assert sorted(m["turns"]) == [1, 2] and m["goldfish_life"] == [40, 40, 40] and len(m["goldfish_library"]) == 3
+    config = json.loads((Path(report["directory"]) / "config.json").read_text())
+    assert config["opponents"] == 3 and config["seats"] == ["Pilot", "Goldfish 1", "Goldfish 2", "Goldfish 3"]
+    assert "Goldfish 3 at 40 life" in (Path(report["directory"]) / "report.md").read_text()

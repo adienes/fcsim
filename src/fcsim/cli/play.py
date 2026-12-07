@@ -32,6 +32,9 @@ def parsers(commands) -> None:
     fish.add_argument("--turns", type=int, default=5,
                       help="Pilot turns to play. Past five or so a real game would have had interaction.")
     fish.add_argument("--seed", type=int, help="Seed for the shuffle (default: drawn at random and recorded)")
+    fish.add_argument("--opponents", type=int, choices=(1, 2, 3), default=1,
+                      help="Goldfish seats (default 1). Three test a deck that must beat a table: one that wins by drawing each "
+                           "opponent out, or acts in each opponent's upkeep")
     shared.model_options(fish, audited=True, cost_default=15.0, effort_default=shared.PILOT_EFFORT)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
@@ -86,7 +89,8 @@ def _goldfish(args: argparse.Namespace) -> int:
     report = goldfish(args.deck, shared.runner_of(args, budget, timeout=1800),
                       shared.runner_of(args, budget, backend=args.audit_backend or args.backend, model=args.audit_model, effort=args.audit_effort), CardDatabase(),
                       turns=args.turns, seed=args.seed, out_root=args.out, rules=shared.rules_reference(),
-                      hook_library=default_data_dir() / "hooks.json", background_audits=not args.no_background_audits)
+                      hook_library=default_data_dir() / "hooks.json", background_audits=not args.no_background_audits,
+                      opponents=args.opponents)
     return _played(report)
 
 

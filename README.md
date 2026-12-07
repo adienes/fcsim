@@ -44,7 +44,7 @@ charge). Nothing keeps the machine awake unless you ask: on a Mac, `--stay-awake
 labelled by where they came from (`cards_error`, `rules_error`, `model_error`, or the command),
 with exit status 2.
 
-Also there: `fcsim goldfish` (one pilot against a seat nobody plays, on the pod's own driver), `fcsim summarize` (the
+Also there: `fcsim goldfish` (one pilot against one to three seats nobody plays, on the pod's own driver; `--opponents 3` for a deck that must beat a table), `fcsim summarize` (the
 story of a game), `fcsim cards search` (card research in Scryfall's syntax, offline), `fcsim deck
 average` and `deck random` (EDHREC's average lists, as opponents), `fcsim rules` (the rules
 reference), and `fcsim pod --games N` (several games of one pod, then one report).

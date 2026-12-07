@@ -1,8 +1,10 @@
-"""An audited solo goldfish: one agent pilots a deck against a seat that never acts.
+"""An audited solo goldfish: one agent pilots a deck against one to three seats that never act.
 
-It answers the cheap questions (how fast and how reliably does the deck do its thing). It is a pod of two seats, the
-second of them passive: the same driver, briefings, hook library, audits and corrections as a multiplayer game, with a
-seat the driver always passes for. What is its own is the question it asks of the pilot and the report it writes.
+It answers the cheap questions (how fast and how reliably does the deck do its thing). It is a pod whose seats after the
+first are passive: the same driver, briefings, hook library, audits and corrections as a multiplayer game, with seats
+the driver always passes for. One goldfish measures a deck that wins by damage; three measure one that must beat a
+table, as a deck that wins by drawing each opponent out or acts in each opponent's upkeep does. What is its own is the
+question it asks of the pilot and the report it writes.
 """
 
 from __future__ import annotations
@@ -22,20 +24,40 @@ from .pod import Pod
 PILOT, GOLDFISH = 0, 1
 
 TOLD = """\
-This game is a solo test of your deck. The other seat, Goldfish, never does anything: it has 40 life, plays no cards, \
-never responds and never blocks, and the table passes for it. Pilot the deck as a strong player would, to show what it \
-can do: make your land drops, develop your mana, cast your spells and your commander when it is sensible, and attack \
-Goldfish when you have attackers. Sequence carefully and do not waste mana."""
+This game is a solo test of your deck. {others} never {does} anything: {each} 40 life and a library of 99 basic lands, \
+plays no cards, never responds and never blocks, and the table passes for {them}. Pilot the deck as a strong player \
+would, to show what it can do: make your land drops, develop your mana, cast your spells and your commander when it is \
+sensible, and attack when you have attackers. {win} Sequence carefully and do not waste mana."""
 CONTEXT = ("A solo test of Pilot's deck that stands in for a four-player Commander game, so multiplayer rules apply: the "
-           "player who goes first draws on their first turn. Goldfish is a stand-in opponent that never acts; the driver "
-           "passes and declares no blocks for it.")
+           "player who goes first draws on their first turn. {others} {is_} stand-in {opponents} that never {acts}; the driver "
+           "passes and declares no blocks for {them}.")
+
+
+def _names(opponents: int) -> list[str]:
+    return ["Goldfish"] if opponents == 1 else [f"Goldfish {n}" for n in range(1, opponents + 1)]
+
+
+def _told(opponents: int) -> tuple[str, str]:
+    """The pilot's briefing and the auditor's context, for one goldfish or several."""
+    fish = _names(opponents)
+    one = opponents == 1
+    others = f"The other seat, {fish[0]}," if one else f"The other seats, {', '.join(fish[:-1])} and {fish[-1]},"
+    told = TOLD.format(others=others, does="does" if one else "do", each="it has" if one else "each has", them="it" if one else "them",
+                       win="" if one else "You win when all of them have lost, as in a real game.")
+    context = CONTEXT.format(others=" and ".join(fish) if not one else fish[0], is_="is a" if one else "are",
+                             opponents="opponent" if one else "opponents", acts="acts" if one else "act", them="it" if one else "them")
+    return told.replace("  ", " "), context
 
 
 def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, database: CardDatabase, *, turns: int = 5,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
-             hook_library: str | Path | None = None, background_audits: bool = True, echo=lambda line: print(line, flush=True)) -> dict:
-    """Play `turns` pilot turns. `runner` plays the pilot and `auditor_runner` audits; give both the
-    same Budget to cap the whole run. Returns the report; everything is also written to a directory."""
+             hook_library: str | Path | None = None, background_audits: bool = True, opponents: int = 1,
+             echo=lambda line: print(line, flush=True)) -> dict:
+    """Play `turns` pilot turns against `opponents` goldfish (one to three). `runner` plays the pilot and
+    `auditor_runner` audits; give both the same Budget to cap the whole run. Returns the report; everything is also
+    written to a directory."""
+    if not 1 <= opponents <= 3:
+        raise ValueError("A goldfish has one to three opponents.")
     decklist = read_decklist(deck_path)
     deck = resolve(decklist, database, online=True)
     issues = validate_deck(deck, database)
@@ -43,25 +65,27 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
         raise ValueError("The deck has unrecognized cards or no commander; run `fcsim deck check` first.")
     seed = seed if seed is not None else secrets.randbelow(2 ** 31)
     directory = GameDirectory(out_root, f"goldfish_{deck.commanders[0].name}", seed)
-    names = ["Pilot", "Goldfish"]
+    names = ["Pilot", *_names(opponents)]
     seats = [{"name": "Pilot", "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]},
-             {"name": "Goldfish", "commanders": [], "library": ["Wastes"] * 60}]
+             *({"name": name, "commanders": [], "library": ["Wastes"] * 99} for name in names[1:])]
     table = Table(seats, seed=seed, first=PILOT, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
-    roles = Roles(seats=[runner, Nobody()], auditor=auditor_runner)
+    roles = Roles(seats=[runner, *(Nobody() for _ in names[1:])], auditor=auditor_runner)
     directory.write("decks/seat-0.txt", decklist.to_mtgo())
     directory.pin_cards({c.name for c in deck.commanders} | {c.name for c, _ in deck.cards}, database)
     directory.pin_rules(rules)
-    directory.write("config.json", {"mode": "goldfish", "deck": str(deck_path), "turns": turns, "seats": names, "table": table.config,
+    directory.write("config.json", {"mode": "goldfish", "deck": str(deck_path), "turns": turns, "opponents": opponents, "seats": names, "table": table.config,
                                     "pilot_model": runner.model, "auditor_model": auditor_runner.model,
                                     "pilot_backend": getattr(runner, "backend", "custom"),
                                     "auditor_backend": getattr(auditor_runner, "backend", "custom"), "roles": roles.record(),
                                     "deck_issues": [i.to_dict() for i in issues]})
     for issue in issues:  # a playtest may use a list that is not tournament-legal, such as 104 cards mid-cut
         echo(f"note: {issue.message} Playing it as it is.")
-    pod = Pod(directory, table, names, [deck, None], roles, database, turns, rules, echo, passive=frozenset({GOLDFISH}), context=CONTEXT, told=TOLD,
+    told, context = _told(opponents)
+    pod = Pod(directory, table, names, [deck, *(None for _ in names[1:])], roles, database, turns, rules, echo,
+              passive=frozenset(range(1, len(names))), context=context, told=told,
                hook_library=hook_library, background_audits=background_audits)
     played = pod.play()
-    report = {"directory": str(directory.path), "seed": seed, "turns": _turns(played), "stopped": played["stopped"],
+    report = {"directory": str(directory.path), "seed": seed, "turns": _turns(played, len(names)), "stopped": played["stopped"],
               "deck_issues": [issue.message for issue in issues], "metrics": metrics(table), "usage": played["usage"],
               "wall_seconds": played["wall_seconds"], "journal": played["journal"]}
     directory.write("report.json", report)
@@ -69,10 +93,15 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
     return report
 
 
-def _turns(played: dict) -> list[dict]:
+def _round(table_turn: int, seats: int) -> int:
+    """The round a table turn falls in, the pilot's own count of its turns: the pilot takes table turns 1, 1 + seats, ..."""
+    return (table_turn - 1) // seats + 1
+
+
+def _turns(played: dict, seats: int) -> list[dict]:
     """The pilot's wakes as the goldfish report tells them: each with the pilot's own count of its turns, and the audit of
     its table turn on the last wake of that turn."""
-    entries = [{"turn": 0 if wake["kind"] == "mulligan" else (wake["turn"] + 1) // 2, "table_turn": wake["turn"], "kind": wake["kind"],
+    entries = [{"turn": 0 if wake["kind"] == "mulligan" else _round(wake["turn"], seats), "table_turn": wake["turn"], "kind": wake["kind"],
                 "summary": wake["summary"], "tool_calls": wake["tool_calls"], "tool_errors": wake["tool_errors"], "forced_to_end": bool(wake["forced"]),
                 "seconds": wake["seconds"], "estimated_cost_usd": wake["estimated_cost_usd"], "events": wake["events"]}
                for wake in played["wakes"] if wake["seat"] == PILOT]
@@ -88,10 +117,11 @@ def _turns(played: dict) -> list[dict]:
 def metrics(table: Table) -> dict:
     """What the log says about the pilot's development, turn by turn."""
     by_turn: dict[int, dict] = {}
+    seats = len(table.game.seats)
     for event in table.events:
-        if event["seat"] != PILOT or event["turn"] % 2 == 0:
+        if event["seat"] != PILOT or event["turn"] < 1 or (event["turn"] - 1) % seats:
             continue
-        row = by_turn.setdefault((event["turn"] + 1) // 2, {"lands": 0, "spells": [], "attacked": False, "warnings": 0})
+        row = by_turn.setdefault(_round(event["turn"], seats), {"lands": 0, "spells": [], "attacked": False, "warnings": 0})
         row["warnings"] += len(event["lints"])
         if event["tool"] == "play_land":
             row["lands"] += 1
@@ -100,17 +130,27 @@ def metrics(table: Table) -> dict:
         elif event["tool"] == "declare_attackers" and event["args"].get("attacks"):
             row["attacked"] = True
     game = table.game
-    pilot, fish = game.seats[PILOT], game.seats[GOLDFISH]
-    return {"turns": by_turn, "goldfish_life": fish.life, "pilot_life": pilot.life, "cards_in_hand": len(pilot.hand),
+    pilot = game.seats[PILOT]
+    return {"turns": by_turn, "goldfish_life": [seat.life for seat in game.seats[GOLDFISH:]],
+            "goldfish_library": [len(seat.library) for seat in game.seats[GOLDFISH:]], "pilot_life": pilot.life, "cards_in_hand": len(pilot.hand),
             "permanents": sum(1 for i in game.battlefield if game.objects[i].controller == PILOT),
             "commander_casts": pilot.commander_casts, "mulligans": pilot.mulligans}
+
+
+def _fish(metrics: dict) -> str:
+    """Where the goldfish stand: one, or several by number."""
+    stands = list(zip(metrics["goldfish_life"], metrics["goldfish_library"]))
+    if len(stands) == 1:
+        return f"Goldfish at {stands[0][0]} life, {stands[0][1]} cards in library"
+    return "; ".join(f"Goldfish {n} at {life} life, {cards} in library" for n, (life, cards) in enumerate(stands, 1))
 
 
 def render(report: dict, deck) -> str:
     m = report["metrics"]
     lines = [f"# Goldfish: {' + '.join(c.name for c in deck.commanders)}", "",
-             f"Seed {report['seed']}. Mulligans: {m['mulligans']}. After the last turn: Goldfish at {m['goldfish_life']} life, "
-             f"{m['permanents']} permanents, {m['cards_in_hand']} cards in hand. Commander casts: {m['commander_casts'] or 'none'}.",
+             f"Seed {report['seed']}. Mulligans: {m['mulligans']}. After the last turn: "
+             f"{_fish(m)}. Pilot: {m['permanents']} permanents, {m['cards_in_hand']} cards in hand. "
+             f"Commander casts: {m['commander_casts'] or 'none'}.",
              *[f"\nPlayed as listed although: {message}" for message in report.get("deck_issues", [])],
              "", "| Turn | Lands | Spells cast | Attacked | Audit | Pilot's summary |", "| --- | --- | --- | --- | --- | --- |"]
     for number in sorted({entry["turn"] for entry in report["turns"] if entry["kind"] != "mulligan"}):
