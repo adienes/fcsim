@@ -5,7 +5,10 @@ usage: python3 -I goldfish.py [--trials N] [--seed S] [--variant NAME] [--sands-
        the pilot get Sands out before any other line; --naive restores the old upkeep model below;
        --why T prints what was missing at the end of turn T in the games not won by turn T + 1)
 
-The headline: python3 -I goldfish.py --variant zellix-fast --sands-first
+The headline: python3 -I goldfish.py --variant zellix-v3+pilot --sands-first (the second version: zellix-fast)
+
+Counts are by round: an extra turn (Savor the Moment, Time Warp, Time Sieve) shares its round, so a win
+in it counts a round early. Without extra turns, rounds are turns.
 
 Commanders (COMMANDERS):
   zellix   Zellix, Sanity Flayer with the Background Scion of Halaster: wins with Sands and a copier
@@ -34,8 +37,9 @@ Win lines (the Irulan lines need her on the battlefield since the turn before):
           - Each pass must pay for itself: lands and rocks make at least the copy's cost plus {1}.
           The pilot holds back the last piece until it can also leave the first copy's cost open.
   scepter Isochron Scepter imprinting Dramatic Reversal, with rocks making {3}, and Zellix or Ballista.
-  power   Power Artifact on Grim or Basalt Monolith (infinite colourless) + Walking Ballista.
-  rings   Rings of Brighthearth + Basalt Monolith (infinite colourless) + Walking Ballista.
+  power   Power Artifact on Grim or Basalt Monolith (infinite colourless) + Walking Ballista, or + Gogo
+          copying Zellix's mill X times (both since the turn began); no Sands, no upkeep wait.
+  rings   Rings of Brighthearth + Basalt Monolith (infinite colourless) + the same payoffs.
   mom     Mind Over Matter: tap Irulan, discard to untap her; draw out, then Thassa's Oracle.
   kraken  Tolarian Kraken + Palladium Myr (the Myr since the turn before) and 2 more mana.
   troi    Troi, Winging It + Dire Undercurrents; Irulan's tap on your turn starts it.
@@ -49,7 +53,24 @@ a card of mana value 4 or less free; otherwise the card goes to hand.
 Mana: Chrome Mox imprints a blank, Mox Diamond discards a land, Mox Amber makes mana once Zellix is
 out. Lotus Petal and the rituals are spent only when the extra mana lets the pilot take its next step.
 Etherium Sculptor makes artifact spells cost {1} less. Necropotence replaces the draw with paying
-life (down to 20) at the end of the turn until the line is in hand.
+life (down to 20) at the end of the turn until the line is in hand. Mox Opal needs three artifacts.
+Springleaf Drum taps Disciple of Deceit, else Zellix or another creature that isn't a copier. Black
+Market Connections makes a Treasure and draws a card each turn. Teferi's Isle phases every other turn
+until Sands freezes it. Scorched Ruins replaces two basics. Urza's Saga taps for {C} for three turns,
+then puts Sol Ring (or Mana Vault, Mox Opal, Thran Turbine, Springleaf Drum) onto the battlefield.
+Gemstone Caverns starts on the battlefield in three games in four. Dark Ritual, Cabal Ritual and Lotus
+Petal in hand count toward the first copy's mana (-oldpilot: they don't).
+
+Extra turns: Savor the Moment only once Sands is out (its extra turn skips the untap step, so before
+Sands it is no turn at all), Time Warp any time; either is cast after the last piece to start the loop
+in the extra turn, or as soon as affordable for a turn of mana. Time Sieve only after the last piece,
+sacrificing four rocks that the loop can spare. Power Artifact (Grim or Basalt Monolith) and Rings of
+Brighthearth (Basalt) win in the main phase with Walking Ballista, or with Gogo copying Zellix's mill.
+
+Pilot options, as variant parts: +pilot (all three of these), +mull (the free first mulligan also
+throws back a hand with no fast mana, tutor or Sands), +ramptutorN (up to turn N, with no fast mana
+held, a tutor finds Sol Ring, Mana Vault or Grim Monolith), +rampfirstN (up to turn N, a two-mana rock
+before tutors and pieces), +chase (once the line is done, tutor for Savor the Moment).
 
 Engines: Disciple of Deceit, once it has attacked (or Springleaf Drum has tapped it), discards a
 card to find a wanted card of the same mana value at the start of each turn; the blanks carry the
@@ -67,6 +88,7 @@ from collections import Counter
 
 A, C, E, L, T, S, B, R = "artifact", "creature", "enchantment", "land", "tutor", "spell", "blank", "ritual"
 RE = "reanimation"
+X = "extra turn"
 CMD = "(commander)"
 CARDS = {
     "Chrome Mox": dict(kind=A, cost=0, rock=1, imprint=True),     # exiles a nonartifact, nonland card
@@ -158,6 +180,20 @@ CARDS = {
     "Entomb": dict(kind=T, cost=1, how="grave", find="any"),
     "Reanimate": dict(kind=RE, cost=1, life=True),
     "Animate Dead": dict(kind=RE, cost=2),
+    # extra turns: the round doesn't advance. Savor skips the extra turn's untap step, which under Sands
+    # costs nothing, as the extra upkeep's Sands trigger untaps everything; before Sands it is no turn at all
+    "Savor the Moment": dict(kind=X, cost=3, savor=True),
+    "Time Warp": dict(kind=X, cost=5),
+    "Time Sieve": dict(kind=A, cost=2, sieve=True),             # {T}, sacrifice five artifacts (itself too)
+    # phasing happens in the untap step, so under Sands the Isle stops phasing: {U}{U} every turn
+    "Teferi's Isle": dict(kind=L, mana=2, isle=True),
+    "Mox Opal": dict(kind=A, cost=0, rock=1, opal=True),        # mana only with three artifacts
+    "Black Market Connections": dict(kind=E, cost=3),           # each first main phase: Treasure and a card, 3 life
+    "Scorched Ruins": dict(kind=L, mana=4, ruins=True),         # enters by sacrificing two untapped lands
+    # a land for three turns; its chapter III puts Sol Ring, Mana Vault or another {0}/{1} artifact onto the battlefield
+    "Urza's Saga": dict(kind=L, mana=1, saga=True),
+    # three games in four (you're not the starting player): on the battlefield before turn one, exiling a card
+    "Gemstone Caverns": dict(kind=L, mana=1, caverns=True),
 }
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
 # Vision Charm, Stifle; Spectral Adversary, Reality Ripple, Mana Drain, Swiftfoot Boots, Conqueror's Flail;
@@ -221,8 +257,16 @@ less_lands = lambda deck, n: [c for i, c in enumerate(deck) if not (c == "Land" 
 SCEPTER = ["Isochron Scepter", "Dramatic Reversal"]
 # the proposed build: 31 lands (the storage lands become ordinary lands), the rocks plus the zero-cost
 # mana, Thran Turbine and two rituals, Sands with four copiers and the two backups, twenty tutors
+# fast mana for the mulligan and the turn-one tutor
+FAST_STARTS = {"Sol Ring", "Mana Vault", "Grim Monolith", "Chrome Mox", "Mox Diamond", "Lotus Petal", "Dark Ritual",
+               "Ancient Tomb", "Mishra's Workshop", "Mox Opal"}
 FAST = (["Land"] * 28 + ["Ancient Tomb", "Mishra's Workshop", "Inventors' Fair"] + ROCKS + MOXEN + ["Thran Turbine"]
         + RITUALS + SELF_CORE + COPIERS + TUTORS_UB + TUTORS_MORE)
+# the open slots: Scorched Ruins and two lands (lands measure as well as anything), Springleaf Drum (with
+# Zellix), Mox Opal, Savor the Moment, Black Market Connections; the B list swaps BMC and a land for cantrips
+OPEN7 = ["Scorched Ruins", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment", "Black Market Connections"]
+OPEN7B = ["Scorched Ruins", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment", "Brainstorm", "Ponder"]
+OPEN_V3 = ["Scorched Ruins", "Urza's Saga", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment"]
 without = lambda deck, cut: [c for c in deck if c not in cut]
 
 VARIANTS = {
@@ -292,6 +336,39 @@ VARIANTS = {
     "zellix-fast+2lands": FAST + ["Land"] * 2,
     "zellix-fast+3lands": FAST + ["Land"] * 3,
     "zellix-fast+creative": FAST + ["Disciple of Deceit", "Springleaf Drum", "Entomb", "Reanimate", "Animate Dead"],
+    "zellix-fast-oldpilot": FAST,
+    "zellix-fast+savor": FAST + ["Savor the Moment"],
+    "zellix-fast+timewarp": FAST + ["Time Warp"],
+    "zellix-fast+sieve": FAST + ["Time Sieve"],
+    "zellix-fast+isle": FAST + ["Teferi's Isle"],
+    "zellix-fast+drum": FAST + ["Springleaf Drum"],
+    "zellix-fast+opal": FAST + ["Mox Opal"],
+    "zellix-fast+bmc": FAST + ["Black Market Connections"],
+    "zellix-fast+ruins": FAST + ["Scorched Ruins"],
+    "zellix-fast+power": FAST + ["Power Artifact"],
+    "zellix-fast+rings": FAST + ["Rings of Brighthearth"],
+    "zellix-fast+power+rings": FAST + ["Power Artifact", "Rings of Brighthearth"],
+    "zellix-fast+savor+chase": FAST + ["Savor the Moment"],
+    **{f"zellix-fast+{k}": FAST for k in ("ramptutor1", "ramptutor2", "ramptutor3", "rampfirst2", "rampfirst3",
+                                            "mull", "mull+ramptutor2", "mull+ramptutor2+rampfirst3")},
+    # the seven open slots filled with the best-measured speed cards
+    "zellix-open7": FAST + OPEN7,
+    "zellix-open7+mull+ramptutor2+rampfirst3": FAST + OPEN7,
+    "zellix-open7lands+mull+ramptutor2+rampfirst3": FAST + ["Land"] * 7,
+    "zellix-open7b+mull+ramptutor2+rampfirst3": FAST + OPEN7B,
+    "zellix-fast+pilot": FAST,
+    **{f"zellix-fast-{i}+pilot": [c for c in FAST if c != cut] + ["Blank"]
+       for i, cut in enumerate(["Coalition Relic", "Basalt Monolith", "Lithoform Engine", "Mind Stone", "Arcane Signet",
+                                "Cabal Ritual", "Mox Amber", "Lim-Dûl's Vault", "Clutch of the Undercity", "Spellseeker",
+                                "Merchant Scroll", "Tezzeret the Seeker", "Reshape", "Gogo, Master of Mimicry",
+                                "Abstruse Archaic", "Dimir House Guard", "Perplex", "Fabricate", "Tribute Mage",
+                                "Beseech the Mirror", "Grim Tutor", "Mystical Tutor"])},
+    "zellix-fast+saga+pilot": less_lands(FAST, 1) + ["Urza's Saga"],
+    "zellix-fast+caverns+pilot": less_lands(FAST, 1) + ["Gemstone Caverns"],
+    "zellix-fast+saga+caverns+pilot": less_lands(FAST, 2) + ["Urza's Saga", "Gemstone Caverns"],
+    # the recommended third version: the open slots filled with OPEN_V3, played by the improved pilot
+    "zellix-v3+pilot": FAST + OPEN_V3,
+    "zellix-v3": FAST + OPEN_V3,
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
@@ -354,14 +431,22 @@ class Game:
         self.gy = []                # your graveyard: Scion's bin, Disciple's discards, Entomb
         self.drummed = None         # the turn Springleaf Drum last tapped Disciple of Deceit
         self.attack = True          # Disciple attacks once it can, so it untaps (and tutors) each turn
+        self.hold_rituals = True    # count Dark Ritual, Cabal Ritual and Lotus Petal in hand toward the first copy
+        self.savor_chase = False    # once the line is done, tutor for Savor the Moment to go off this round
+        self.ramp_tutor = 0         # up to this turn, with no fast mana found, a tutor finds Sol Ring or Mana Vault
+        self.ramp_first = 0         # up to this turn, two-mana rocks come before tutors and pieces
+        self.mull = "lands"         # "speed": the free mulligan also throws back a hand without fast mana, tutor or Sands
+        self.extra = False          # an extra turn follows this one
+        self.drum_turn = None       # the turn Springleaf Drum last tapped a creature other than Disciple
         role = self.cmdr["role"]
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" else
                        [["Sands of Time"], ALL_COPIERS, PAYOFFS + BANK_LANDS] if role == "irulan" else
                        [["Sands of Time"], ALL_COPIERS, BACKUP_PAYOFFS])
         out = {
             "sands": sands_slots,
-            "power": [["Power Artifact"], ["Grim Monolith", "Basalt Monolith"], ["Walking Ballista"]],
-            "rings": [["Rings of Brighthearth"], ["Basalt Monolith"], ["Walking Ballista"]],
+            "power": [["Power Artifact"], ["Grim Monolith", "Basalt Monolith"],
+                      ["Walking Ballista", "Gogo, Master of Mimicry"]],
+            "rings": [["Rings of Brighthearth"], ["Basalt Monolith"], ["Walking Ballista", "Gogo, Master of Mimicry"]],
             "scepter": [["Isochron Scepter"], ["Dramatic Reversal"]],
             "mom": [["Mind Over Matter"]],
             "kraken": [["Tolarian Kraken"], ["Palladium Myr"]],
@@ -379,12 +464,18 @@ class Game:
                 self.hand.append(c)
 
     def mulligan(self):
+        self.mulled = False
         for size in (7, 7, 6, 5):
             self.lib += self.hand
             self.hand = []
             self.rng.shuffle(self.lib)
             self.draw(7)
             lands = sum(card(c)["kind"] == L for c in self.hand)
+            fast = any(c in FAST_STARTS or card(c)["kind"] == T or c == "Sands of Time" for c in self.hand)
+            if self.mull == "speed" and size == 7 and not self.mulled:
+                self.mulled = True
+                if not fast:
+                    continue                       # the free mulligan
             if 2 <= lands <= 5 or size == 5:
                 for _ in range(7 - size):
                     pick = next((c for c in self.hand if card(c)["kind"] == B), None) or max(
@@ -392,6 +483,15 @@ class Game:
                     self.hand.remove(pick)
                     self.lib.insert(0, pick)
                 return
+
+    def pregame(self):
+        """Gemstone Caverns in the opening hand, when you're not the starting player (three games in four)."""
+        if "Gemstone Caverns" in self.hand and self.rng.random() < 0.75:
+            self.hand.remove("Gemstone Caverns")
+            self.lands.append("Gemstone Caverns")
+            self.cast_turn["Gemstone Caverns"] = 0
+            junk = next((c for c in self.hand if card(c)["kind"] == B), None) or min(self.hand, key=self.worth)
+            self.hand.remove(junk)
 
     def on(self, n, t=None, since=False):
         if n not in self.bf and n not in self.lands:
@@ -403,11 +503,37 @@ class Game:
             return True
         return n in self.bf or n in self.lands or n in self.hand or n in self.topset
 
-    def rock_mana(self):
-        return sum(card(c).get("rock", 0) for c in self.bf if not (card(c).get("amber") and self.cmd is None))
+    def rock_live(self, c):
+        """Does rock c make mana now? Mox Amber needs Zellix out, Mox Opal three artifacts."""
+        ex = card(c)
+        if ex.get("amber") and self.cmd is None:
+            return False
+        if ex.get("opal") and sum(is_art(x) for x in self.bf) < 3:
+            return False
+        return True
 
-    def land_mana(self):
-        return sum(card(c).get("mana", 0) for c in self.lands)     # Workshop's mana pays only for artifact spells
+    def rock_mana(self):
+        return sum(card(c).get("rock", 0) for c in self.bf if self.rock_live(c))
+
+    def isle_mana(self, t):
+        """Teferi's Isle enters tapped and phases out in each untap step, so before Sands it makes {U}{U}
+        every second turn from the second turn after it was played. Sands freezes it as it was on the turn
+        Sands was cast: phased in, it makes {U}{U} every turn; phased out, it is gone."""
+        k = self.cast_turn["Teferi's Isle"]
+        s = self.sands_since
+        if s is not None and s <= k:
+            return 2 if t > k else 0
+        if s is not None and t > s:
+            return 2 if (s - k) % 2 == 0 else 0
+        return 2 if t > k and (t - k) % 2 == 0 else 0
+
+    def land_value(self, c, t):
+        if card(c).get("isle"):
+            return self.isle_mana(t)
+        return card(c).get("mana", 0)
+
+    def land_mana(self, t=99):
+        return sum(self.land_value(c, t) for c in self.lands)     # Workshop's mana pays only for artifact spells
 
     def price(self, c):
         return max(0, cost(c) - 1) if is_art(c) and "Etherium Sculptor" in self.bf else cost(c)
@@ -431,10 +557,22 @@ class Game:
     def since(self, c, u):
         return self.on(c) and self.cast_turn[c] < u
 
+    def held_bonus(self, base):
+        """Extra mana for the first copy from cards held in hand, given base mana left untapped: Dark Ritual
+        ({B} for {B}{B}{B}) and Cabal Ritual are instants; Lotus Petal is cast at the end of the turn."""
+        if not self.hold_rituals:
+            return 0
+        bonus = 1 if "Lotus Petal" in self.hand else 0
+        if "Dark Ritual" in self.hand and base + bonus >= 1:
+            bonus += 2
+        elif "Cabal Ritual" in self.hand and base + bonus >= 2:
+            bonus += 1
+        return bonus
+
     def start_mana(self, u):
         # mana sources left untapped at the end of the last turn (Mana Vault's upkeep untap costs {4}),
-        # plus Thran Turbine's {C}{C}
-        return self.mana + (2 if self.since("Thran Turbine", u) else 0)
+        # plus Thran Turbine's {C}{C} and the rituals held for it
+        return self.mana + self.held_bonus(self.mana) + (2 if self.since("Thran Turbine", u) else 0)
 
     def free_start(self, c, u):
         """Scientist Supreme's copy of the Sands trigger untaps a copier Sands left tapped, and the lands."""
@@ -454,8 +592,9 @@ class Game:
     def reserve(self, u, extra=None):
         if self.naive or self.since("Thran Turbine", u):
             return 0
-        return min((0 if c != extra and self.free_start(c, u) else COPY_COST[c] for c in self.ready(u, extra)),
+        need = min((0 if c != extra and self.free_start(c, u) else COPY_COST[c] for c in self.ready(u, extra)),
                    default=2)
+        return next(k for k in range(need + 1) if k + self.held_bonus(k) >= need)
 
     def line_done(self, u, extra=None):
         """Would the Sands line be on the battlefield for upkeep u, counting extra as cast now?"""
@@ -476,7 +615,7 @@ class Game:
             return False
         if not any(self.on(c, t, since=True) and c in self.ready(t) and
                    (self.naive or (self.start_mana(t) >= COPY_COST[c] or self.free_start(c, t)) and
-                    self.land_mana() + self.rock_mana() >= COPY_COST[c] + 1) for c in ALL_COPIERS):
+                    self.land_mana(t) + self.rock_mana() >= COPY_COST[c] + 1) for c in ALL_COPIERS):
             return False
         if self.on("Tezzeret's Simulacrum", t, since=True) or self.on("Walking Ballista"):
             return True
@@ -493,8 +632,12 @@ class Game:
                 self.cmd is not None and self.cmd < t or self.on("Walking Ballista") or "Walking Ballista" in self.hand):
             # Scepter's {2} casts Reversal, which untaps the rocks and Zellix: more mana each pass
             return True
-        if self.on("Walking Ballista") or "Walking Ballista" in self.hand:
-            # from a tapped Monolith: Power Artifact needs {2} to start, Rings needs {3} + {2}
+        gogo = "Gogo, Master of Mimicry"
+        gogo_mill = self.on(gogo, t, since=True) and self.cmd is not None and self.cmd < t and (
+            self.sands_since is None or self.sands_since >= t or self.copier_untapped(gogo, t + 1))
+        if self.on("Walking Ballista") or "Walking Ballista" in self.hand or gogo_mill:
+            # from a tapped Monolith: Power Artifact needs {2} to start, Rings needs {3} + {2}; then Ballista,
+            # or Gogo copying Zellix's mill X times
             if self.on("Power Artifact") and (self.on("Grim Monolith") or self.on("Basalt Monolith")) \
                     and self.mana >= 2:
                 return True
@@ -551,7 +694,7 @@ class Game:
             self.hand.remove("Dramatic Reversal")
             self.imprinted = True
         r = card(c).get("rock")
-        if r and card(c).get("amber") and self.cmd is None:
+        if r and not self.rock_live(c):
             r = 0
         if r:
             if card(c).get("oneshot"):
@@ -691,8 +834,9 @@ class Game:
 
     def best_line(self):
         best = None
-        if self.sands_first and self.sands_since is None and "sands" in self.lines:
-            slots = self.lines["sands"]
+        if self.sands_first and self.sands_since is None and "sands" in self.lines and not any(
+                not self.missing(v) for k, v in self.lines.items() if k != "sands"):
+            slots = self.lines["sands"]           # unless another line is all in hand or on the battlefield
             return "sands", slots, self.missing(slots)
         for name, slots in self.lines.items():
             miss = self.missing(slots)
@@ -775,6 +919,12 @@ class Game:
             def score(c):
                 ex = card(c)
                 s = ex.get("mana", 0) + ex.get("workshop", 0)
+                if ex.get("saga") and t <= 3:
+                    s = 1.5                        # the sooner it's down, the sooner chapter III
+                if ex.get("isle") and self.sands_since is None:
+                    s = -1                         # phases out next turn; wait for Sands if there's another land
+                if ex.get("ruins"):
+                    s = 4 - 2 if sum(x == "Land" for x in self.lands) >= 2 else -99
                 if ex.get("bank") and name == "sands" and len(slots) > 2 and c in slots[2] \
                         and not any(self.on(x) for x in slots[2]):
                     s += 10
@@ -782,14 +932,34 @@ class Game:
                     s += 5
                 return s
             c = max(lands, key=score)
-            self.hand.remove(c)
-            self.lands.append(c)
-            self.cast_turn[c] = t
-        self.mana = sum(card(c).get("mana", 0) for c in self.lands)
+            if score(c) > -99:
+                self.hand.remove(c)
+                if card(c).get("ruins"):
+                    for _ in range(2):
+                        self.lands.remove("Land")
+                self.lands.append(c)
+                self.cast_turn[c] = t
+        self.mana = self.land_mana(t)
         self.wmana = sum(card(c).get("workshop", 0) for c in self.lands)
+        if "Urza's Saga" in self.lands and self.cast_turn["Urza's Saga"] == t - 2:
+            # chapter III after the draw step; the Saga has already tapped for its {C} and is then sacrificed
+            self.lands.remove("Urza's Saga")
+            pick = next((c for c in ("Sol Ring", "Mana Vault", "Mox Opal", "Thran Turbine", "Springleaf Drum",
+                                     "Mox Amber") if c in self.lib and c not in self.topset), None)
+            if pick:
+                self.lib.remove(pick)
+                self.put(pick, t)
+                if self.rock_live(pick) and not card(pick).get("oneshot"):
+                    self.mana -= card(pick).get("rock", 0)   # put() counted it, and so does the rock loop below
+        if self.on("Black Market Connections") and self.cast_turn["Black Market Connections"] < t:
+            self.mana += 1                         # a Treasure for 1 life
+            self.life -= 1
+            if self.life > 15:
+                self.draw()                        # a card for 2 life
+                self.life -= 2
         for c in self.bf:
             ex = card(c)
-            if ex.get("amber") and self.cmd is None:
+            if not self.rock_live(c):
                 continue
             if ex.get("rock"):
                 if ex.get("oneshot"):
@@ -812,9 +982,64 @@ class Game:
         return False
 
     def drum(self, t):
-        if self.on("Springleaf Drum") and self.on("Disciple of Deceit") and self.drummed != t:
-            self.drummed = t
+        """Springleaf Drum taps Disciple of Deceit (so it untaps and tutors next turn), else Zellix or another
+        creature that isn't a copier (a tapped copier would miss the next upkeep). Returns True if it made mana."""
+        if not self.on("Springleaf Drum"):
+            return False
+        if self.on("Disciple of Deceit"):
+            if self.drummed != t:
+                self.drummed = t
+                self.mana += 1
+                return True
+            return False
+        if self.drum_turn != t and (self.cmd is not None or any(
+                self.on(c) for c in ("Walking Ballista", "Tezzeret's Simulacrum", "Dark Confidant", "Palladium Myr"))):
+            self.drum_turn = t
             self.mana += 1
+            return True
+        return False
+
+    def extra_turn(self, t, finishing):
+        """Cast an extra-turn card: to start the loop this round (finishing: the line is done and its first
+        copy's mana must stay held), or under Sands as a whole extra turn of mana, a draw and a land drop."""
+        if self.extra:
+            return False
+        keep = self.reserve(t + 1) if finishing else 0
+        savor = "Savor the Moment"
+        if finishing and self.savor_chase and savor not in self.hand and savor in self.lib and savor not in self.topset:
+            # tutor for Savor to start the loop this round
+            for tut in sorted((c for c in self.hand if card(c)["kind"] == T and card(c).get("how") == "hand"
+                               and "find" in card(c) and finds(c, savor)), key=cost):
+                if self.afford_keep(cost(tut) + cost(savor), False, keep):
+                    self.pay(cost(tut), False)
+                    self.hand.remove(tut)
+                    self.lib.remove(savor)
+                    self.hand.append(savor)
+                    break
+        for c in ("Savor the Moment", "Time Warp"):
+            if c in self.hand and (self.sands_since is not None or c != "Savor the Moment") and \
+                    self.afford_keep(cost(c), False, keep):
+                self.pay(cost(c), False)
+                self.hand.remove(c)
+                self.extra = True
+                return True
+        if finishing and ("Time Sieve" in self.hand and self.afford_keep(2, True, keep) or self.on("Time Sieve")):
+            keepers = {"Sands of Time", "Thran Turbine", "Walking Ballista", "Tezzeret's Simulacrum", "Time Sieve"} | \
+                      set(ALL_COPIERS)
+            fodder = sorted((c for c in self.bf if is_art(c) and c not in keepers),
+                            key=lambda c: (card(c).get("rock", 0) if c not in self.spent else 0, c))[:4]
+            if len(fodder) < 4:
+                return False
+            rest = self.rock_mana() - sum(card(c).get("rock", 0) for c in fodder if self.rock_live(c))
+            if self.land_mana(t + 1) + rest < 3:
+                return False
+            if "Time Sieve" in self.hand:
+                self.cast("Time Sieve", t)
+            for c in fodder + ["Time Sieve"]:
+                self.bf.remove(c)
+            self.extra = True
+            return True
+        return False
 
     def next_need(self, t, miss):
         """The smallest mana total that would let the pilot take its next step, if more than it has."""
@@ -832,9 +1057,13 @@ class Game:
 
     def act(self, t):
         h = self.hand
-        for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber"):
+        if self.drum(t):
+            return True
+        for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber", "Mox Opal"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
+        if "Springleaf Drum" in h and self.cmd is not None and self.afford(1, True):
+            return self.cast("Springleaf Drum", t)
         if "Chrome Mox" in h and any(card(c)["kind"] == B for c in h):
             h.remove(next(c for c in h if card(c)["kind"] == B))   # imprint a lock or protection card
             return self.cast("Chrome Mox", t)
@@ -846,8 +1075,17 @@ class Game:
         if "Etherium Sculptor" in h and self.sands_since is None and self.afford(2, False):
             return self.cast("Etherium Sculptor", t)
         if self.line_done(t + 1):
-            return False                           # hold the mana for the first copy
+            return self.extra_turn(t, True)        # hold the mana for the first copy
         name, slots, miss = self.best_line()
+        if t <= self.ramp_first:
+            for c in ("Arcane Signet", "Talisman", "Mind Stone"):
+                if c in h and self.afford(cost(c), True):
+                    return self.cast(c, t)
+        if t <= self.ramp_tutor and not any(self.held(c) for c in FAST_STARTS):
+            # Sol Ring or Mana Vault now is worth more than Sands found a turn sooner
+            want = [c for c in ("Sol Ring", "Mana Vault", "Grim Monolith") if c in self.lib and c not in self.topset]
+            if want and self.tutor_for(want, t):
+                return True
         if self.sands_first and self.sands_since is None:
             if "Sands of Time" in h and self.can("Sands of Time", t):
                 return self.cast("Sands of Time", t)
@@ -908,8 +1146,10 @@ class Game:
             self.pay(bgc, False)
             self.bg = t
             return True
+        if self.extra_turn(t, False):
+            return True
         for c in ("Arcane Signet", "Talisman", "Mind Stone", "Coalition Relic", "Basalt Monolith", "Palladium Myr",
-                  "Scientist Supreme of A.I.M."):
+                  "Scientist Supreme of A.I.M.", "Springleaf Drum", "Black Market Connections"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
         need = self.next_need(t, miss)
@@ -950,25 +1190,41 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
         g = Game(rng, deck, sands_first, commander)
         g.naive = naive
         g.attack = "noattack" not in variant
+        g.hold_rituals = "oldpilot" not in variant
+        g.savor_chase = "chase" in variant
+        for k in variant.split("+"):
+            if k.startswith("ramptutor"):
+                g.ramp_tutor = int(k[-1])
+            if k.startswith("rampfirst"):
+                g.ramp_first = int(k[-1])
+            if k == "mull":
+                g.mull = "speed"
+            if k == "pilot":
+                g.mull, g.ramp_tutor, g.ramp_first = "speed", 2, 3
         g.mulligan()
-        reason, won = None, None
-        for t in range(1, 11):
-            if g.dead:
+        g.pregame()
+        reason, won, rnd, rounds = None, None, 1, {}
+        for t in range(1, 40):                     # the counts are by round: an extra turn shares its round
+            if g.dead or rnd > 10:
                 break
+            rounds[t] = rnd
+            g.extra = False
             if g.turn(t):
-                win_by[t] += 1
+                win_by[rnd] += 1
                 won = t
                 break
             if t == why_turn:
                 reason = why(g, t)
+            if not g.extra:
+                rnd += 1
         if reason and won != why_turn + 1:
             whys[reason] += 1
         if g.sands_since is not None:
-            sands_by[g.sands_since] += 1
+            sands_by[rounds[g.sands_since]] += 1
     cum = lambda c, u: sum(v for k, v in c.items() if k <= u) / trials
     print(f"variant {variant} ({COMMANDERS[commander]['name']}){' (Sands first)' if sands_first else ''}"
           f"{' (old model)' if naive else ''}: {trials} games, seed {seed}, {blanks} blank slots")
-    print("turn   Sands out by end of turn   won by turn")
+    print("round  Sands out by end of round  won by round")
     for t in range(3, 11):
         print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}")
     if why_turn:

@@ -3,10 +3,13 @@
 The owner asked for a stax combo deck in B, UB or WUB, built around this session's finds, with the
 bracket 3 limit lifted. The first strategy had Princess Irulan as commander. The owner's response:
 "It doesn't have to be irulan. Be creative." That led to Zellix. Their next response: "Cool
-strategy. Can you improve it more? Turn 7 is still kinda slow". This revision answers that:
-- It corrects the simulation, which had been too optimistic.
-- It adds the speed that measured as worth its slots.
-- It says what limits the speed.
+strategy. Can you improve it more? Turn 7 is still kinda slow". The second revision answered that:
+- It corrected the simulation, which had been too optimistic.
+- It added the speed that measured as worth its slots.
+- It said what limits the speed.
+
+Then: "How can we improve the zellix deck? Be creative", and "Keep looking. Be tenacious and
+thorough". The third revision is the result of that search.
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
@@ -26,7 +29,53 @@ blue-black.
   battlefield, it also replaces your first draw each turn: look at the top two, put one in the
   graveyard, draw the other. It is worth 4 points of win-by-turn-7.
 
-## What changed in this revision
+## What changed in the third revision
+
+The sweep covered:
+- every card that copies a trigger;
+- every Background, and every Doctor for Adric;
+- Commander Spellbook's Zellix combos;
+- every mana source in the colours;
+- every extra turn and extra upkeep;
+- every card whose drawback Sands erases.
+
+What it found:
+
+1. **One card can't move this deck much.** A card nobody tutors for is in hand by turn 6 in about
+   15% of games, so even a strong one is worth a point or two. Every card measured came out at 0
+   to 3 points, from a basic land to Savor the Moment. So did taking out any card already in the
+   list.
+2. **What binds is mana, then finding the copier.** Each oracle run removes one constraint in every
+   game:
+
+   | Oracle | Win by round 5 | 6 | 7 |
+   | --- | --- | --- | --- |
+   | The second version | 8% | 29% | 56% |
+   | Sands and Strionic Resonator in the opening hand | 33% | 59% | 76% |
+   | +1 mana every turn from turn 1 | 27% | 61% | 79% |
+   | +2 mana every turn from turn 1 | 52% | 78% | 87% |
+   | The loop in the same turn, with no upkeep wait | 29% | 56% | 73% |
+
+   Only the command zone is there in every game, and it can hold neither: no Background makes mana,
+   and Zellix can't share it with a copier (see "Not in the deck").
+3. **So the gain comes from slot count and piloting.** The seven open slots go to speed, and the
+   pilot plays better:
+
+   | Version | Win by round 5 | 6 | 7 | 8 |
+   | --- | --- | --- | --- | --- |
+   | **Third version, improved pilot** | 14% | **43%** | **70%** | 83% |
+   | Third version, without pilot changes 1 to 3 (see "The pilot") | 11% | 40% | 69% | 83% |
+   | Second version, improved pilot | 9% | 33% | 60% | 75% |
+   | Second version | 8% | 29% | 56% | 73% |
+
+   On a second seed: 13% / 43% / 71% / 83% against 7% / 29% / 57% / 74%. Seven plain lands in the
+   open slots do almost as well (39% and 68%). Which speed card goes in matters less than that
+   one does.
+4. **The counts are now by round.** Savor the Moment's extra turn falls in the same round, so a win
+   in it counts a round early. Without an extra turn, rounds are turns, and every earlier number
+   stands.
+
+## What changed in the second revision
 
 1. **The simulation was too optimistic.** It let the loop start in any upkeep with Sands, Zellix
    and a copier down. Two rules were missing:
@@ -150,14 +199,16 @@ Smite.
 
 | Group | Count | Cards |
 | --- | --- | --- |
-| Lands | 31 | Ancient Tomb, Mishra's Workshop, Inventors' Fair, Talon Gates of Madara, Academy Ruins, and blue-black lands |
-| Mana rocks | 14 | Sol Ring, Mana Vault, Grim Monolith, Basalt Monolith, Chrome Mox, Mox Diamond, Mox Amber, Thran Turbine, Arcane Signet, three Talismans, Mind Stone, Coalition Relic |
+| Lands | 35 | Ancient Tomb, Mishra's Workshop, Inventors' Fair, **Urza's Saga**, **Scorched Ruins**, Talon Gates of Madara, Academy Ruins, and blue-black lands |
+| Mana rocks | 16 | Sol Ring, Mana Vault, Grim Monolith, Basalt Monolith, Chrome Mox, Mox Diamond, Mox Amber, **Mox Opal**, Thran Turbine, **Springleaf Drum**, Arcane Signet, three Talismans, Mind Stone, Coalition Relic |
 | One-shot mana | 3 | Lotus Petal, Dark Ritual, Cabal Ritual |
 | Engine | 7 | Sands of Time; Strionic Resonator, Lithoform Engine, Abstruse Archaic, Gogo, Master of Mimicry; Walking Ballista, Tezzeret's Simulacrum |
+| Extra turn | 1 | **Savor the Moment** |
 | Tutors | 20 | See "Find it" |
 | Lock | 9 | The table above, less Talon Gates |
 | Protection | 7 | See "Keep it" |
-| Open | 7 | |
+
+In bold, the third revision's additions, in what were seven open slots.
 
 ### Measured
 
@@ -169,9 +220,10 @@ N or earlier. Differences of a point are within the noise.
 
 | Version | Sands by T4 | T5 | T6 | T7 | Win by T5 | T6 | T7 | T8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **The build above, Sands first** | 57% | 72% | 80% | 86% | 7% | **29%** | **56%** | 73% |
-| The build, fastest line | 40% | 58% | 72% | 81% | 7% | 28% | 54% | 71% |
-| The build without Scion's look at two | 57% | 70% | 78% | 83% | 7% | 27% | 52% | 68% |
+| **The build above, improved pilot** | 69% | 81% | 87% | 91% | 14% | **43%** | **70%** | 83% |
+| Second version, Sands first | 57% | 72% | 80% | 86% | 7% | 29% | 56% | 73% |
+| Second version, fastest line | 40% | 58% | 72% | 81% | 7% | 28% | 54% | 71% |
+| Second version without Scion's look at two | 57% | 70% | 78% | 83% | 7% | 27% | 52% | 68% |
 | Previous build, corrected | 42% | 57% | 67% | 75% | 4% | 17% | 38% | 56% |
 | Previous build, as reported before | 43% | 61% | 73% | 83% | 8% | 29% | 53% | 70% |
 | Previous build, no tutors | 8% | 10% | 13% | 17% | 1% | 2% | 5% | 8% |
@@ -179,11 +231,11 @@ N or earlier. Differences of a point are within the noise.
 | Irulan, the same packages, fastest line | 8% | 12% | 18% | 22% | 27% | 52% | 71% | 82% |
 | Irulan, the same packages, Sands first | 55% | 70% | 81% | 88% | 5% | 19% | 44% | 66% |
 
-What each change to the build is worth, Sands first:
+What each change to the second version is worth, Sands first:
 
 | Change | Slots | Win by T6 | Win by T7 |
 | --- | --- | --- | --- |
-| None: the build | | 29% | 56% |
+| None: the second version | | 29% | 56% |
 | Without the six added tutors | −6 | 24% | 48% |
 | Without Chrome Mox, Mox Diamond, Mox Amber and Lotus Petal | −4 | 24% | 50% |
 | Without Dark Ritual and Cabal Ritual | −2 | 27% | 54% |
@@ -206,6 +258,43 @@ What the numbers say:
 4. **Scope:** the simulation ignores colours, opponents and protection. Read the numbers as
    comparisons between versions, not as predictions of real games.
 
+### The seven open slots
+
+Each card measured alone, added to the second version (points of win by round 6 and 7):
+
+| Card | Round 6 | Round 7 | Why |
+| --- | --- | --- | --- |
+| Scorched Ruins | +3 | +3 | "Sacrifice two untapped lands" for a land that taps for {C}{C}{C}{C}: a land and two more mana in one slot |
+| Urza's Saga, in place of a basic | +2 | +1 | A land for three turns. Then chapter III puts "an artifact card with mana cost {0} or {1}" onto the battlefield: Sol Ring, Mana Vault, Mox Opal, Thran Turbine or Springleaf Drum |
+| A basic land | +1 | +2 | |
+| Springleaf Drum | +1 | +2 | Taps Zellix for a mana every turn. The ruling allows a summoning-sick creature. Under Sands, a Zellix tapped each turn is untapped by each upkeep's toggle, and the loop's first copy untaps him anyway |
+| Mox Opal | +1 | +1 | With this many rocks, metalcraft is on by turn 2 or 3 |
+| Savor the Moment | +1 | +1 | See below |
+| Black Market Connections | 0 | +1 | A Treasure and a card each turn, for 3 life |
+| Teferi's Isle | 0 | +1 | Under Sands it stops phasing and taps for {U}{U} every turn, but before Sands it phases out every other turn. No better than a basic |
+| Gemstone Caverns, in place of a basic | 0 | 0 | |
+
+**Savor the Moment** ({1}{U}{U}): "Take an extra turn after this one. Skip the untap step of that
+turn." Under Sands you skip every untap step anyway. The extra turn's upkeep has its own Sands
+trigger, which untaps your lands, rocks and Zellix. So once Sands is down, it is a three-mana Time
+Walk.
+- **It also starts the loop a round early.** Cast it after the last piece, with the first copy's
+  mana still open. The loop goes off in the extra turn's upkeep, before any opponent has a turn to
+  answer Sands.
+- **It measures only a point,** because one copy is rarely in hand. A pilot that tutors for it once
+  the line is done gained nothing more, as the mana for both is rarely there.
+
+### The pilot
+
+Four changes cost no slots and are worth 4 points together by round 6 and by round 7:
+1. **Up to turn 3, cast a two-mana rock before a tutor or a piece:** +2. Early mana compounds.
+2. **Take the free first mulligan on any hand without fast mana, a tutor or Sands:** +1.
+3. **On turns 1 and 2, with no fast mana in hand, tutor for Sol Ring or Mana Vault rather than
+   Sands:** +1.
+4. **Count Dark Ritual, Cabal Ritual and Lotus Petal in hand toward the first copy's mana.** {B}
+   held with Dark Ritual makes {B}{B}{B}, so the last piece can go down a turn sooner: +1 by
+   round 5.
+
 ### Why it isn't faster
 
 The line costs about 11 mana, then waits for the next upkeep:
@@ -214,17 +303,20 @@ The line costs about 11 mana, then waits for the next upkeep:
 - Zellix: 3;
 - the first copy: 2, unless Thran Turbine pays it.
 
-In the games the build hasn't won by turn 6, here is what was missing at the end of turn 5 (share of
-all games):
+In the games the third version hasn't won by round 6, here is what was missing at the end of turn 5
+(share of all games):
 
 | Missing | Share |
 | --- | --- |
-| Sands, or the copier, in hand without the mana to cast it | 37% |
-| No copier found | 22% |
+| No copier found | 21% |
+| A copier in hand without the mana to cast it | 16% |
 | Sands not found | 10% |
-| The copier left tapped by Sands | 1% |
+| Sands in hand without the mana to cast it | 8% |
+| The copier left tapped by Sands | 2% |
 
-More cards can't fix the first row. A faster deck needs a cheaper win:
+There are no more copiers to add (see "Not in the deck"), and every tutor is worth about a point.
+In the second version, mana was short in 37% of these games; now it is 24%. A faster deck needs a
+cheaper win:
 - **Isochron Scepter + Dramatic Reversal** is the stock option. Reversal untaps Zellix and the rocks,
   and the line wins the turn it lands. It measured at no gain: by the time the Scepter pieces are
   found, Sands is usually down. A pilot that chases whichever line is closer did worse, 36% by
@@ -358,6 +450,26 @@ Gogo, not for Sands, Lithoform or Abstruse.
 
 ## Not in the deck, and why
 
+- **Found by the third revision's sweep, and ruled out:**
+  - **More copiers:** there are none.
+    - Mirror Room's Fractured Realm and Echoes of Eternity make the Sands trigger trigger twice, and
+      two toggles cancel.
+    - Mister Fantastic is four colours.
+    - Aboleth Spawn, Starfield Vocalist, Naban and Krang copy only some triggers.
+  - **Commander Spellbook's Zellix combos:** Intruder Alarm with Phenax, and five-card Haunted One
+    loops. They are longer than Sands plus a copier, and share none of its pieces.
+  - **A copier in the command zone:**
+    - Adric is a "Doctor's companion", but no Doctor is black, and none is a Sands payoff.
+    - Vhal, Candlekeep Researcher ("{T}: Add an amount of {C} equal to Vhal's toughness") would pay
+      the first copy, but can't share the command zone with Zellix. No other commander that takes
+      a Background is a cheaper payoff than Zellix.
+  - **A Background that makes mana or tutors:** none in blue or black. Scion stays.
+  - **Power Artifact or Rings of Brighthearth:**
+    - With Grim or Basalt Monolith, either makes infinite colourless mana, and Gogo then copies
+      Zellix's mill X times. That wins in the main phase, with no Sands.
+    - It measured at no gain. By the time its pieces are together, the Sands line usually is too.
+  - **Time Warp and Time Sieve:** a point at most.
+  - **Gogo tapping itself for nothing:** Gogo's text says "X can't be 0".
 - **Measured at no gain:**
   - **Adric, Mathematical Genius** ({1}{U}: "{2}{U}, {T}: Copy target activated or triggered
     ability you control"). A fifth copier that the earlier sweep missed. Each copy costs three,
@@ -392,16 +504,21 @@ Gogo, not for Sands, Lithoform or Abstruse.
 
 ## Piloting
 
-1. **Mulligan** for fast mana, a tutor or Sands.
-2. **Get Sands first,** then Zellix, then Scion with spare mana, then the cheapest copier you can
-   find. Cast Thran Turbine whenever it's in hand.
-3. **On the last turn of the setup,** leave {2} untapped for the first copy, or {1} with Abstruse,
-   unless Thran Turbine is out. If you can't, hold the last piece a turn. Casting it anyway costs
-   two turns: the next upkeep fails, the copier is tapped by the toggle, and the upkeep after that
-   fails too.
-4. **Under Sands,** use the phasing cards as removal, and keep a counter for anything aimed at
-   Sands.
-5. **The turn after Sands, Zellix and an untapped copier are all down,** the upkeep loop mills the
+1. **Mulligan** for fast mana, a tutor or Sands: take the free mulligan on any hand without one.
+2. **Turns 1 to 3:** a two-mana rock comes before a tutor. With no fast mana in hand on turn 1 or 2,
+   tutor for Sol Ring or Mana Vault.
+3. **Get Sands first,** then Zellix, then Scion with spare mana, then the cheapest copier you can
+   find. Cast Thran Turbine whenever it's in hand. Springleaf Drum taps Zellix, never a copier.
+4. **On the last turn of the setup,** leave {2} untapped for the first copy, or {1} with Abstruse,
+   unless Thran Turbine is out. {B} with Dark Ritual in hand, or a Lotus Petal cast and held,
+   counts.
+   - If you can't, hold the last piece a turn. Casting it anyway costs two turns: the next upkeep
+     fails, the copier is tapped by the toggle, and the upkeep after that fails too.
+   - With {1}{U}{U} more, cast Savor the Moment after the last piece: the loop goes off in the
+     extra turn.
+5. **Under Sands,** use the phasing cards as removal, and keep a counter for anything aimed at
+   Sands. Savor the Moment is a Time Walk now.
+6. **The turn after Sands, Zellix and an untapped copier are all down,** the upkeep loop mills the
    table. Spend spare passes on Vodalian Illusionist.
 
 ## Not verified
@@ -414,13 +531,17 @@ Gogo, not for Sands, Lithoform or Abstruse.
 ## Files
 
 - `scripts/goldfish.py`: the simulation.
-  - `python3 -I goldfish.py --variant zellix-fast --sands-first` prints the headline row.
+  - `python3 -I goldfish.py --variant zellix-v3+pilot --sands-first` prints the headline row; the
+    second version is `zellix-fast`.
   - `--why 5` adds the breakdown of what was missing.
   - `--naive` restores the old upkeep model.
   - Other variants: `zellix` (the previous build), `zellix-fast-moxen` and the like (one package
     removed), `zellix-fast+cantrips` and the like (one added), `zellix-fast+disciple+drum`,
     `zellix-fast+grave`, `zellix-fast+bob`, `zellix-fast+2lands`, `irulan+fast`, `badgey14`,
     `reveka`, `merieke`.
+  - Third revision: `zellix-fast+savor`, `+ruins`, `+drum`, `+opal`, `+isle`, `+bmc`, `+power`,
+    `+saga+pilot`; `zellix-fast-N+pilot` takes out one card (the list is in the script); `+pilot`,
+    `+mull`, `+ramptutorN`, `+rampfirstN` are the pilot changes, and `-oldpilot` the old pilot.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.
