@@ -219,6 +219,8 @@ CARDS = {
     "Step Through": dict(kind=T, cost=2, lib_mv=5, how="hand", find="wizard"),     # wizardcycling {2}
     "Loyal Inventor": dict(kind=T, cost=3, how="top", find="artifact"),    # no Assassin: on top
     "Trinket Mage": dict(kind=T, cost=3, how="hand", find="mv1art"),       # a Wizard: Sol Ring, Mana Vault, a Mox
+    # held, not cast early: with Demonic Consultation naming a card not in the deck, it wins for {U}{U} + {B}
+    "Thassa's Oracle": dict(kind=S, cost=2, lib_mv=2),
 }
 WIZARDS = {"Gogo, Master of Mimicry", "Spellseeker", "Tribute Mage", "Transit Mage", "Trinket Mage"}
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
@@ -424,6 +426,9 @@ VARIANTS = {
     "vohar-v3lock1+pilot": without(FAST + OPEN_V3, ["Springleaf Drum"]) + ["Blue Sun's Zenith"],
     "vohar-v3lock3+pilot": less_lands(without(FAST + OPEN_V3, ["Springleaf Drum"]), 2) + ["Blue Sun's Zenith"],
     "vohar-v3lock4+pilot": less_lands(without(FAST + OPEN_V3, ["Springleaf Drum", "Mox Opal"]), 2) + ["Blue Sun's Zenith"],
+    # the generic two-card win, for comparison: Consultation becomes a win piece, Thassa's Oracle takes a lock slot
+    "vohar-v3+pilot+thoracle": [("Demonic Consultation" if c == "Demonic Consultation (as tutor)" else c)
+                                for c in FAST + OPEN_V3] + ["Blue Sun's Zenith", "Thassa's Oracle"],
     "vohar-v3+pilot+copylock": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
     "zellix-v3+pilot+copylock": FAST + OPEN_V3,
     "vohar-v3land+pilot": [("Land" if c == "Springleaf Drum" else c) for c in FAST + OPEN_V3] + ["Blue Sun's Zenith"],
@@ -520,6 +525,7 @@ class Game:
             "kraken": [["Tolarian Kraken"], ["Palladium Myr"]],
             "troi": [["Troi, Winging It"], ["Dire Undercurrents"]],
             "doom": [["Doctor Doom, Unrivaled"], ["Demonic Consultation"]],
+            "thoracle": [["Thassa's Oracle"], ["Demonic Consultation"]],
         }
         self.lines = {k: [[x for x in s if x in self.deckset] for s in v] for k, v in out.items()
                       if all(any(x in self.deckset for x in s) for s in v)}
@@ -735,6 +741,8 @@ class Game:
         if irulan and self.on("Troi, Winging It") and self.on("Dire Undercurrents"):
             return True
         if self.on("Doctor Doom, Unrivaled", t, since=True) and "Demonic Consultation" in self.hand and self.mana >= 1:
+            return True
+        if "Thassa's Oracle" in self.hand and "Demonic Consultation" in self.hand and self.mana >= 3:
             return True
         return False
 
@@ -1001,7 +1009,7 @@ class Game:
         if self.loots(t) and self.lib:
             self.draw()
             name, slots, miss = self.best_line()
-            pieces = {x for sl in slots for x in sl} | set(ALL_COPIERS) | {"Sands of Time"}
+            pieces = {x for v in self.lines.values() for sl in v for x in sl} | set(ALL_COPIERS) | {"Sands of Time"}
             junk = min(self.hand, key=lambda c: 4 if c in pieces else self.worth(c))
             self.hand.remove(junk)
             self.gy.append(junk)

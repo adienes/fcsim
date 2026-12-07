@@ -711,6 +711,14 @@ Also read and set aside:
   - **Echo, Perceptive Prodigy:** copies only creature sources.
   - **Vantress Visions:** one copy.
 - **Banned:** Tinker.
+- **Thassa's Oracle with Demonic Consultation** (`vohar-v3+pilot+thoracle`): the generic two-card
+  win, three mana. It is the one big jump left, and it is not this deck.
+  - Chased first, it wins by round 4 in 17–18% of games (against 2–3%) and by round 5 in 36–37%
+    (against 21–23%).
+  - The simple pilot then neglects Sands, and falls behind from round 6. Kept as a side line
+    under the Sands-first pilot, it adds 1 to 2 points.
+  - The deck would become the standard Oracle deck with Sands as a backup. Oracle is a Game
+    Changer, and the deck already runs twelve.
 - **Irulan's lines** (Mind Over Matter, Tolarian Kraken + Palladium Myr): ways to untap Irulan;
   Zellix doesn't need them.
 - **Troi + Dire Undercurrents, Doom + Demonic Consultation:** +2 points for four slots in the Irulan
