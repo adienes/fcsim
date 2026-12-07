@@ -12,7 +12,8 @@ Then: "How can we improve the zellix deck? Be creative", and "Keep looking. Be t
 thorough". The third revision is the result of that search. Then: "Is vohar, vodalian desecrator
 another good option?" It is the faster commander; see "Vohar instead of Zellix and Scion". Then:
 "Also aren't there a bunch of artifact tutors? ... Why do we need blue sun's zenith? BTW another win
-con could be mathemagics". See "Why the Zenith" and "More artifact tutors".
+con could be mathemagics". See "Why the Zenith" and "More artifact tutors". Then: "How else can we
+improve the deck? Make it a stronger lockout?" See "A stronger lock".
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
@@ -131,6 +132,95 @@ What changes in play:
   - Jace, Vryn's Prodigy transforms once your graveyard holds five cards.
   - Evie Frye, Urza, Powerstone Prodigy and Leonardo da Vinci pay mana for each loot.
   - Arni, Humble Scribe costs three.
+
+## A stronger lock
+
+### What the lock has to do
+
+Under Sands an opponent taps their lands and mana rocks for mana in response to the trigger, and
+the toggle untaps them all. So no number of toggles denies mana. Three things do:
+- **Tapping after the toggle:** Tangle Wire, Mana Short, Turnabout.
+- **Stopping the toggle:** countering your own Sands trigger in that opponent's upkeep. Whatever they
+  tapped on their last turn stays tapped for this one: lands, rocks and creatures.
+- **Phasing their permanents out:** that is exile for as long as Sands stays.
+
+Measured with Vohar, the third build and the improved pilot (`--variant vohar-v3+pilot`), 20,000
+games:
+
+- **The lock has about two rounds to hold.** In won games, opponents take 2.3 rounds of turns with
+  Sands out before the win, on average. That is 1 round in 18% of games, 2 in 45%, 3 in 27%, and 4
+  or more in 8%. With Zellix it is 2.7 rounds.
+- **It has about one spare mana a round.** That is mana left at the end of your turn beyond the
+  first copy's. Spending it on the lock doesn't slow the combo: mana spent in an opponent's turn comes back in your
+  upkeep. One mana or more is left in 69% of those rounds, two or more in 46%, and three or more in
+  30%.
+- **It is about three cards deep.** About 18 cards are seen by the winning turn, so one copy of an
+  effect is in hand by then in about 18% of won games, three copies in 45%, and six in 69%. These
+  are upper bounds: they count tutored cards as seen, and the tutors look for the combo.
+- **Slots cost little.** Springleaf Drum has nothing to tap while Vohar loots, so it becomes a lock
+  slot for free. Taking two lands and Mox Opal as well costs 2 to 3 points:
+
+  | Lock and protection slots | Win by round 6 | 7 |
+  | --- | --- | --- |
+  | 16 (the third build) | 58–59% | 82–83% |
+  | 17 (Springleaf Drum out) | 58–59% | 82–83% |
+  | 19 (and two lands) | 57% | 81% |
+  | 20 (and Mox Opal) | 56% | 81% |
+
+So the lock should be cheap, instant-speed and Sands-specific. It has to make each of about three
+cards count, inside two rounds.
+
+### The changes
+
+- **Counter your own Sands trigger, more often.** Stifle does it now.
+  - In the upkeep of an opponent who tapped out, their turn is gone for {U}.
+  - One who held mana back keeps only what they left untapped.
+  - It is the strongest thing a single mana does under Sands. More copies:
+    - **Consign to Memory** ({U}): "Counter target triggered ability or colorless spell." It also
+      stops a removal creature's enters trigger, and a colourless threat.
+    - **Tale's End** ({1}{U}): any activated or triggered ability, or a legendary spell, so a
+      planeswalker's ability too. Trickbind ({1}{U}, split second) is the same card for this deck.
+    - **Defabricate** ({1}{U}): an ability, or an artifact or enchantment spell.
+    - Mystical Tutor, Merchant Scroll and Spellseeker can find any of them once the combo is in
+      hand.
+- **Protect Sands for free or for {U}:**
+  - **Force of Negation:** free on an opponent's turn against any noncreature spell, which is most
+    artifact removal.
+  - **Swan Song** or An Offer You Can't Refuse ({U}).
+  - **Buried Ruin** in place of a basic: it returns Sands from the graveyard to your hand.
+- **Where the slots come from:**
+  - Springleaf Drum, free.
+  - Two lands and Mox Opal, if the owner takes the 2 to 3 points.
+  - **Teferi, Master of Time** (four mana, one phase-out, then +1s), which the window can rarely
+    pay for.
+- **Keep Tidal Barracuda and Conqueror's Flail.** Blue Sun's Zenith is a spell, so with Vohar,
+  stopping opponents from casting spells on your turn protects the win itself.
+- **Tangle Wire is the best lock permanent.**
+  - In each opponent's upkeep, order Sands first and Wire second. The toggle gives them their
+    lands back, then Wire taps four, then three, then two, and they can't escape it.
+  - In the same upkeep, countering Sands's trigger and letting Wire resolve leaves that opponent
+    almost nothing.
+  - The artifact tutors, and Perplex, Drift of Phantasms and Dimir Machinations (mana value 3),
+    can find it once the combo is in hand.
+
+### Measured or read, and set aside
+
+- **Copiers in opponents' upkeeps** (`+copylock`): copying Tangle Wire's or Sands's trigger there
+  would lock one opponent a round. It happens 0.02 times a game: the copier is almost always the
+  last piece, and the win comes the next upkeep.
+- **Paradox Haze on an opponent:** two toggles a turn. Their lands escape both, so it only keeps
+  their attackers tapped.
+- **Mana Short ({2}{U}), Turnabout ({2}{U}{U}):** they tap all of one opponent's lands after the
+  toggle. The window has three spare mana in only 30% of rounds, and countering the trigger does
+  much the same for {U}.
+- **Echoes of Eternity** ({3}{C}{C}{C}): two Sands triggers a turn hold every opponent's creatures,
+  but it costs six.
+- **Smokestack, Braids, Cabal Minion, Mana Vortex:** sacrifice in every upkeep, yours included, in a
+  deck whose limit is mana.
+- **Stun counters:** the blue cards put them on creatures, not lands.
+- **Shimmering Efreet:** phasing stops under Sands, so it never phases in to trigger.
+- **Nimble Obstructionist:** it counters only abilities you don't control, not your own Sands
+  trigger.
 
 ## What changed in the third revision
 
@@ -650,7 +740,8 @@ Also read and set aside:
    - With {1}{U}{U} more, cast Savor the Moment after the last piece: the loop goes off in the
      extra turn.
 5. **Under Sands,** use the phasing cards as removal, and keep a counter for anything aimed at
-   Sands. Savor the Moment is a Time Walk now.
+   Sands. Savor the Moment is a Time Walk now. Counter your own Sands trigger in the upkeep of the
+   opponent who tapped out, and order Tangle Wire after Sands in theirs.
 6. **The turn after Sands, Zellix and an untapped copier are all down,** the upkeep loop mills the
    table. Spend spare passes on Vodalian Illusionist.
 
@@ -677,6 +768,8 @@ Also read and set aside:
     `+mull`, `+ramptutorN`, `+rampfirstN` are the pilot changes, and `-oldpilot` the old pilot.
   - Vohar: `vohar-v3+pilot`, `voharnl-v3+pilot` (no loot before the loop), `vohar-v3nz+pilot` (no
     finisher), `vohar-v3+pilot+transit` and the other tutors (`VOHAR_TUTORS`), `+tutors3`,
+    `vohar-v3lock1+pilot`, `lock3`, `lock4` (speed slots made lock slots), `+copylock`. Every run
+    prints the lock window and the mana left over in it.
     `vohar-v3+pilot+drumcmd`, `vohar-v3land+pilot`, and `zellix-v3+vohar+pilot` (Vohar in the 99).
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.

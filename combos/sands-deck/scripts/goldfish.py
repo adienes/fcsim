@@ -21,6 +21,12 @@ Commanders (COMMANDERS):
            Demonic Consultation only once the Zenith is in hand. +drumcmd: Springleaf Drum taps him instead.
            With no Zenith in the deck (vohar-v3nz), Walking Ballista or Tezzeret's Simulacrum cast beforehand
            is the payoff. +transit, +scour and the rest of VOHAR_TUTORS add one artifact tutor.
+           vohar-v3lockN: N speed slots (Springleaf Drum, two lands, Mox Opal) become lock slots.
+
+The lock window: every run prints, for won games, how many rounds of opponents' turns passed with Sands out
+before the win, and the mana left at the end of those turns beyond the first copy's (the lock's budget).
++copylock: in a round the loop can't go next upkeep, each untapped copier copies a trigger in an
+opponent's upkeep, paid from that mana (it then starts your next upkeep tapped).
   irulan   Princess Irulan Corrino: a payoff that needs a bank or finisher; digs two cards a turn.
   badgey   Badgey, Malicious Glitch (drains 1 each time a copy taps her) and
   reveka   Reveka, Wizard Savant (2 damage each time a copy untaps her) win with Sands and a copier.
@@ -413,6 +419,13 @@ VARIANTS = {
     "vohar-v3+pilot+tutors5": FAST + OPEN_V3 + ["Blue Sun's Zenith", "Transit Mage", "Step Through", "Scour for Scrap",
                                                 "Dimir Infiltrator", "Shred Memory"],
     "zellix-v3+pilot+tutors3": FAST + OPEN_V3 + ["Transit Mage", "Step Through", "Scour for Scrap"],
+    # speed slots turned into lock slots: Springleaf Drum (nothing to tap while Vohar loots), then two lands,
+    # then Mox Opal
+    "vohar-v3lock1+pilot": without(FAST + OPEN_V3, ["Springleaf Drum"]) + ["Blue Sun's Zenith"],
+    "vohar-v3lock3+pilot": less_lands(without(FAST + OPEN_V3, ["Springleaf Drum"]), 2) + ["Blue Sun's Zenith"],
+    "vohar-v3lock4+pilot": less_lands(without(FAST + OPEN_V3, ["Springleaf Drum", "Mox Opal"]), 2) + ["Blue Sun's Zenith"],
+    "vohar-v3+pilot+copylock": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
+    "zellix-v3+pilot+copylock": FAST + OPEN_V3,
     "vohar-v3land+pilot": [("Land" if c == "Springleaf Drum" else c) for c in FAST + OPEN_V3] + ["Blue Sun's Zenith"],
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
@@ -488,6 +501,10 @@ class Game:
         self.extra = False          # an extra turn follows this one
         self.drum_turn = None       # the turn Springleaf Drum last tapped a creature other than Disciple
         self.drum_cmd = False       # Springleaf Drum taps a looting commander instead of letting him loot
+        self.copylock = False       # in a round the loop can't go next upkeep, copiers lock opponents' upkeeps
+        self.cphase = {}            # copier -> its parity start after its last lock
+        self.locks = []             # (round turn, copier) for each opponent upkeep locked
+        self.spare = {}             # turn -> mana left at its end beyond the first copy's, with Sands out
         role = self.cmdr["role"]
         fin = self.cmdr.get("finisher")
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" and (fin is None or fin in self.deckset) else
@@ -612,6 +629,8 @@ class Game:
         if self.naive:
             return True
         start = max(self.cast_turn[c], self.sands_since if self.sands_since is not None else u - 1)
+        if c in self.cphase:              # used in an opponent's upkeep in round L: tapped at upkeep L + 1
+            start = self.cphase[c]
         toggles = max(0, u - 1 - start)
         if self.on("Paradox Haze"):       # two upkeeps a turn: two toggles, so no change
             toggles = 0
@@ -1054,7 +1073,32 @@ class Game:
             return True
         if self.on("Necropotence"):
             self.necro_dig()
+        if self.sands_since is not None and not self.extra:
+            # what the lock could spend without slowing the combo: in opponents' turns (it comes back in
+            # your upkeep) or on your own turn for a lock permanent
+            self.spare[t] = self.mana - (self.reserve(t + 1) if self.line_done(t + 1) else 0)
+        if self.copylock:
+            self.lock_round(t)
         return False
+
+    def lock_round(self, t):
+        """With Sands out and the loop unable to go next upkeep, each copier that is untapped now copies a
+        trigger in an opponent's upkeep (Sands's, which keeps their attackers tapped, or Tangle Wire's,
+        which taps that many more of their permanents), paid from mana left over. It is then tapped at
+        your next upkeep, and the toggle untaps it, so skipping the lock one round makes it ready."""
+        if self.sands_since is None or self.extra or self.line_done(t + 1):
+            return
+        for c in sorted((c for c in ALL_COPIERS if self.on(c)), key=lambda c: COPY_COST[c]):
+            if card(c).get("sick") and self.cast_turn[c] >= t:
+                continue                              # a creature cast this turn can't tap yet
+            fresh = self.cast_turn[c] == t or self.sands_since == t
+            if not fresh and self.copier_untapped(c, t):
+                continue                              # Sands tapped it in this upkeep
+            if self.mana < COPY_COST[c]:
+                continue
+            self.mana -= COPY_COST[c]
+            self.cphase[c] = t - 1
+            self.locks.append((t, c))
 
     def drum(self, t):
         """Springleaf Drum taps Disciple of Deceit (so it untaps and tutors next turn), else Zellix or another
@@ -1264,6 +1308,8 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     deck += [f"Blank (mv {BLANK_MVS[i % len(BLANK_MVS)]})" for i in range(blanks)]
     rng = random.Random(seed)
     sands_by, win_by, whys = Counter(), Counter(), Counter()
+    window, locked_rounds, lock_count, won_games = Counter(), 0, 0, 0
+    spares = []
     for _ in range(trials):
         g = Game(rng, deck, sands_first, commander)
         g.naive = naive
@@ -1271,6 +1317,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
         g.hold_rituals = "oldpilot" not in variant
         g.savor_chase = "chase" in variant
         g.drum_cmd = "drumcmd" in variant
+        g.copylock = "copylock" in variant
         for k in variant.split("+"):
             if k.startswith("ramptutor"):
                 g.ramp_tutor = int(k[-1])
@@ -1300,12 +1347,31 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
             whys[reason] += 1
         if g.sands_since is not None:
             sands_by[rounds[g.sands_since]] += 1
+        if won and g.sands_since is not None:
+            # rounds with Sands out and opponents taking turns before the win: the lock's window
+            w = rounds[won] - rounds[g.sands_since]
+            window[w] += 1
+            won_games += 1
+            locked_rounds += len({rounds[t] for t, c in g.locks})
+            lock_count += len(g.locks)
+            spares += [m for tt, m in g.spare.items() if tt < won]
     cum = lambda c, u: sum(v for k, v in c.items() if k <= u) / trials
     print(f"variant {variant} ({COMMANDERS[commander]['name']}){' (Sands first)' if sands_first else ''}"
           f"{' (old model)' if naive else ''}: {trials} games, seed {seed}, {blanks} blank slots")
     print("round  Sands out by end of round  won by round")
     for t in range(3, 11):
         print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}")
+    if won_games:
+        mean = sum(k * v for k, v in window.items()) / won_games
+        dist = ", ".join(f"{k}: {v / won_games:.0%}" for k, v in sorted(window.items()) if k <= 5)
+        print(f"lock window in won games (rounds of opponents' turns with Sands out): mean {mean:.1f}; {dist}")
+        if spares:
+            n = len(spares)
+            print(f"mana left over in those rounds: mean {sum(spares) / n:.1f}; "
+                  + ", ".join(f"{k}+: {sum(m >= k for m in spares) / n:.0%}" for k in (1, 2, 3, 4)))
+        if lock_count:
+            print(f"copier locks per won game: {lock_count / won_games:.2f}; rounds with a lock: "
+                  f"{locked_rounds / max(1, sum(k * v for k, v in window.items())):.0%} of the window")
     if why_turn:
         print(f"not won by turn {why_turn + 1}: what was missing at the end of turn {why_turn}")
         for k, v in whys.most_common():
