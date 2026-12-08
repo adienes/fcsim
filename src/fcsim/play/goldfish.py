@@ -51,14 +51,20 @@ def _told(opponents: int) -> tuple[str, str]:
 
 def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, database: CardDatabase, *, turns: int = 5,
              seed: int | None = None, out_root: str | Path = "games", rules: RulesReference | None = None,
-             hook_library: str | Path | None = None, background_audits: bool = True, opponents: int = 1,
+             hook_library: str | Path | None = None, background_audits: bool = True, opponents: int = 1, primer: bool = False,
              echo=lambda line: print(line, flush=True)) -> dict:
     """Play `turns` pilot turns against `opponents` goldfish (one to three). `runner` plays the pilot and
-    `auditor_runner` audits; give both the same Budget to cap the whole run. Returns the report; everything is also
-    written to a directory."""
+    `auditor_runner` audits; give both the same Budget to cap the whole run. `deck_path` is a list or a deck project;
+    with `primer` the pilot is given the project's primer, as `pod --primers` gives it. Returns the report; everything
+    is also written to a directory."""
+    from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
     if not 1 <= opponents <= 3:
         raise ValueError("A goldfish has one to three opponents.")
-    decklist = read_decklist(deck_path)
+    list_path, project = deck_argument(deck_path)
+    told_primer = project.primer() if project and primer else ""
+    if primer and not told_primer:
+        raise ValueError(f"No primer to give: {deck_path} is not a deck project with a primer.md.")
+    decklist = read_decklist(list_path)
     deck = resolve(decklist, database, online=True)
     issues = validate_deck(deck, database)
     if deck.unknown or not deck.commanders:
@@ -71,9 +77,11 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
     table = Table(seats, seed=seed, first=PILOT, gated="turn", on_event=directory.journal, card_lookup=table_lookup(database))
     roles = Roles(seats=[runner, *(Nobody() for _ in names[1:])], auditor=auditor_runner)
     directory.write("decks/seat-0.txt", decklist.to_mtgo())
+    if told_primer:
+        directory.write("decks/seat-0.primer.md", told_primer)  # exactly what the pilot was told, frozen with the game
     directory.pin_cards({c.name for c in deck.commanders} | {c.name for c, _ in deck.cards}, database)
     directory.pin_rules(rules)
-    directory.write("config.json", {"mode": "goldfish", "deck": str(deck_path), "turns": turns, "opponents": opponents, "seats": names, "table": table.config,
+    directory.write("config.json", {"mode": "goldfish", "deck": str(deck_path), "turns": turns, "opponents": opponents, "primer": bool(told_primer), "seats": names, "table": table.config,
                                     "pilot_model": runner.model, "auditor_model": auditor_runner.model,
                                     "pilot_backend": getattr(runner, "backend", "custom"),
                                     "auditor_backend": getattr(auditor_runner, "backend", "custom"), "roles": roles.record(),
@@ -82,7 +90,7 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
         echo(f"note: {issue.message} Playing it as it is.")
     told, context = _told(opponents)
     pod = Pod(directory, table, names, [deck, *(None for _ in names[1:])], roles, database, turns, rules, echo,
-              passive=frozenset(range(1, len(names))), context=context, told=told,
+              passive=frozenset(range(1, len(names))), context=context, told=told, primers=[told_primer, *("" for _ in names[1:])],
                hook_library=hook_library, background_audits=background_audits)
     played = pod.play()
     report = {"directory": str(directory.path), "seed": seed, "turns": _turns(played, len(names)), "stopped": played["stopped"],

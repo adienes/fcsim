@@ -111,7 +111,7 @@ def _deck_check(args: argparse.Namespace) -> int:
 def _deck_init(args: argparse.Namespace) -> int:
     project = DeckProject.init(args.path, CardDatabase(), root=args.root, name=args.name)
     print(f"Made {project.path}: current.txt, primer.md (empty until `fcsim deck learn`), lessons.jsonl, CHANGELOG.md.\n"
-          f"Play it with `fcsim pod {project.path} ...`; its pilot is given the primer.")
+          f"Play it with `fcsim pod {project.path} ...`; with `--primers` its pilot is given the primer.")
     return 0
 
 

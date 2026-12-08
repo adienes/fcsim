@@ -4,6 +4,7 @@ import json
 import urllib.request
 from pathlib import Path
 
+import pytest
 
 from fcsim.agents import Budget, FakeRunner, Reply
 from fcsim.mcp import McpConnection
@@ -163,3 +164,23 @@ def test_a_goldfish_with_three_opponents_counts_the_pilots_turns_by_round(databa
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     assert config["opponents"] == 3 and config["seats"] == ["Pilot", "Goldfish 1", "Goldfish 2", "Goldfish 3"]
     assert "Goldfish 3 at 40 life" in (Path(report["directory"]) / "report.md").read_text()
+
+
+def test_a_goldfish_gives_a_deck_projects_primer_only_when_asked(database, tmp_path):
+    project = tmp_path / "talrand"
+    project.mkdir()
+    (project / "deck.toml").write_text('schema = 1\nid = "talrand"\nname = "talrand"\ncommanders = ["Talrand, Sky Summoner"]\n', encoding="utf-8")
+    (project / "current.txt").write_text(DECK, encoding="utf-8")
+    (project / "primer.md").write_text("## Gameplan\nCopy every instant with Talrand's drakes.\n", encoding="utf-8")
+    told, plain = ScriptedPilot(Budget(max_calls=20)), ScriptedPilot(Budget(max_calls=20))
+    report = goldfish(project, told, FakeRunner([{"verdict": "ok", "findings": [], "hooks": []}] * 5, told.budget), database, turns=1, seed=11,
+                      primer=True, out_root=tmp_path / "games", echo=lambda *_: None)
+    assert "Copy every instant with Talrand's drakes." in told.systems[0]
+    assert (Path(report["directory"]) / "decks" / "seat-0.primer.md").is_file()
+    goldfish(project, plain, FakeRunner([{"verdict": "ok", "findings": [], "hooks": []}] * 5, plain.budget), database, turns=1, seed=11,
+             out_root=tmp_path / "games", echo=lambda *_: None)
+    assert "Copy every instant" not in plain.systems[0]
+    loose = tmp_path / "loose.txt"
+    loose.write_text(DECK, encoding="utf-8")
+    with pytest.raises(ValueError, match="not a deck project with a primer"):
+        goldfish(loose, plain, FakeRunner([], plain.budget), database, primer=True, out_root=tmp_path / "games", echo=lambda *_: None)

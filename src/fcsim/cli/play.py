@@ -35,6 +35,9 @@ def parsers(commands) -> None:
     fish.add_argument("--opponents", type=int, choices=(1, 2, 3), default=1,
                       help="Goldfish seats (default 1). Three test a deck that must beat a table: one that wins by drawing each "
                            "opponent out, or acts in each opponent's upkeep")
+    fish.add_argument("--primer", action="store_true",
+                      help="Give the pilot the deck project's primer (its primer.md), as `pod --primers` does. Off by default: "
+                           "measured on ordinary decks, primers bought nothing")
     shared.model_options(fish, audited=True, cost_default=15.0, effort_default=shared.PILOT_EFFORT)
     fish.add_argument("--max-calls", type=int, default=30, help="Hard limit on model calls for this run")
     fish.add_argument("--out", default="games", help="Directory to create the game directory in")
@@ -90,7 +93,7 @@ def _goldfish(args: argparse.Namespace) -> int:
                       shared.runner_of(args, budget, backend=args.audit_backend or args.backend, model=args.audit_model, effort=args.audit_effort), CardDatabase(),
                       turns=args.turns, seed=args.seed, out_root=args.out, rules=shared.rules_reference(),
                       hook_library=default_data_dir() / "hooks.json", background_audits=not args.no_background_audits,
-                      opponents=args.opponents)
+                      opponents=args.opponents, primer=args.primer)
     return _played(report)
 
 
