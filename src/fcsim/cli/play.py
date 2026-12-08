@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from ..agents import seconds_until_reset
 from ..cards import CardDatabase, read_decklist
@@ -71,6 +72,9 @@ def parsers(commands) -> None:
                      help="Give each pilot its deck's primer (decks/NAME/primer.md, what `deck learn` wrote from its earlier games) and tell the "
                           "others its Gameplan. Off by default: a pilot plays on the table's manual, the position as the table counts it and "
                           "its own list, and the others know only its commander")
+    pod.add_argument("--primer", action="append", metavar="DECK", default=[],
+                     help="Give this deck project's pilot its primer, and the others its Gameplan, as --primers does for every deck; "
+                          "repeat for more. For a deck whose plan its cards do not show, beside opponents who play unguided")
     pod.add_argument("--games", type=int, default=1, help="Play this many games of the same pod, with seeds counting up from --seed")
     pod.add_argument("--parallel", type=int, default=2, help="With --games, how many to play at once (default 2)")
     shared.model_options(pod, audited=True, cost_default=40.0, effort_default=shared.PILOT_EFFORT)
@@ -85,6 +89,12 @@ def _played(report: dict) -> int:
     shared.printed(f"{report['directory']}/report.md")
     print(f"Everything is in {report['directory']}")
     return 0 if not report["stopped"] else 1
+
+
+def _project_name(given: str) -> str:
+    """The deck project a --primer names, as a directory or its current.txt: the directory's name."""
+    path = Path(given)
+    return path.parent.name if path.name == "current.txt" else path.name
 
 
 def _goldfish(args: argparse.Namespace) -> int:
@@ -137,7 +147,7 @@ def _pod(args: argparse.Namespace) -> int:
                           allow_illegal=args.allow_illegal, background_audits=not args.no_background_audits,
                           hook_library=default_data_dir() / "hooks.json", shuffle_seats=not args.keep_seating,
                           rewind_to=rewind_to, rewind_because=args.because, generic_guide=shared.guide_file(args.guide),
-                          deck_primers=args.primers)
+                          deck_primers=args.primers or frozenset(_project_name(name) for name in args.primer))
         wait = seconds_until_reset(str(report["stopped"] or "")) if args.wait_for_limit else None
         if wait is None:
             break

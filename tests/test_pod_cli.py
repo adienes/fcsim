@@ -146,6 +146,7 @@ def test_a_command_that_seats_pilots_asks_for_high_effort_and_gives_no_guidance_
     assert made.parse_args(["goldfish", "a.txt"]).effort == "high" and made.parse_args(["pilot-suite", "run"]).effort == "high"
     assert made.parse_args(["pilot-suite", "run"]).guide == "none"
     assert made.parse_args(["pod", "a.txt", "b.txt", "--effort", "medium", "--primers", "--guide", "g.md"]).effort == "medium"
+    assert made.parse_args(["pod", "a", "b", "--primer", "decks/a", "--primer", "b"]).primer == ["decks/a", "b"] and pod.primer == []
     assert made.parse_args(["deck", "learn", "decks/zuko", "games/a"]).effort is None   # a command that seats nobody leaves it to the backend
 
 

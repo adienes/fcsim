@@ -1082,6 +1082,11 @@ def test_a_pod_tells_its_pilots_the_guide_and_the_primers_only_when_asked_and_sa
     assert kept == [] and config["generic_hash"] is None
     assert config["projects"][0]["deck_id"] == "talrand" and config["projects"][0]["guidance_hash"] is None   # the deck is the project's, and its pilot was told nothing
 
+    seats, kept, config = played(deck_primers=frozenset({"talrand"}))     # only the decks named: one whose plan its cards do not show
+    assert kept == ["seat-0.primer.md"] and "Make Drakes, then fly over." in seats[1].told and len(config["projects"][0]["guidance_hash"]) == 16
+    seats, kept, config = played(deck_primers=frozenset({"someone-else"}))
+    assert kept == [] and config["projects"][0]["guidance_hash"] is None
+
 
 def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(combat_game):
     report, seats, _ = combat_game
