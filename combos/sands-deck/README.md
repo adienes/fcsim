@@ -186,6 +186,21 @@ takes an Island's place.
     gain grows by a few tenths of a point.
   - **The primer now states the ability's rules facts**, as it does for Hullbreaker.
 
+- **Pod playtest, three games** (`fcsim pod` with Anhelo, Hearthhull and Gandalf, the primer for Vohar only,
+  seeds 606–608; $64.57 in all): Hearthhull won all three, in rounds 6, 9 and 7. Vohar never started the loop.
+
+  | Seed | Rounds | What stopped Sands | What happened to Vohar |
+  | --- | --- | --- | --- |
+  | 606 | 6 | Countered (An Offer You Can't Refuse), recast with Buried Ruin, then destroyed by Wear in Hearthhull's upkeep. Hearthhull tapped out in response to the Sands trigger, untapped everything, and won that turn | Bounced by Barrin |
+  | 607 | 9 | Countered (An Offer You Can't Refuse); Bojuka Bog later exiled it from the graveyard. Vohar had one or two lands in rounds 3–5 | Killed by Mayhem Devil when two Treasures were sacrificed |
+  | 608 | 7 | First found in round 6 (Grim Tutor), then countered (Mana Drain) | Bounced by Venser, killed by Toxic Deluge and by Flame of Anor |
+
+  - **Every counter on Sands came during Vohar's own turn.** Tidal Barracuda ("Your opponents can't cast spells
+    during your turn") was in hand and castable for three rounds in games 607 and 608, and wasn't cast.
+  - **Vohar was the table's main target in most early rounds** (`fcsim pod` tells the other pilots its Gameplan).
+  - **Sands in an opponent's upkeep helps a deck that spends mana at instant speed.** It taps out in response to
+    the trigger and gets everything back untapped, as Hearthhull did in game 606.
+
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
