@@ -150,6 +150,42 @@ takes an Island's place.
     deck that wins around rounds 6–7. Thassa's Oracle stays out, and the list goes to the pod
     playtest as it is.
 
+- **Vohar's sacrifice (the owner: "Don't forget about vohar's sacrifice ability which lets us eg
+  tutor twice"):** "{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your
+  graveyard this turn", at sorcery speed, the spell then exiled. The simulation had left it out.
+  - **Now modelled:** cast tutors go to the graveyard, and command tax applies (Vohar costs {4}
+    after one sacrifice).
+  - **Which tutors can be recast:** eleven in the list. Perplex, Muddle the Mixture and Clutch of
+    the Undercity search only when transmuted from the hand.
+  - **The pilots:**
+    - `+sac`: sacrifice whenever a piece is missing and no tutor in hand finds it.
+    - `+saclast`: the same, only for the last missing piece.
+    - `+sacplan3`: sacrifice only if playing on to the end of the turn after next wins sooner than
+      not sacrificing, with blank draws (the pilot can't see the library). `+sacplan4` looks a turn
+      further.
+
+  Paired runs, the same 6,000 shuffles with and without the ability:
+
+  | Pilot | Games with a sacrifice | Won sooner / later | Won by round 5 | 6 | 7 | 8 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | None (the list) | 0 | – | 11.5% | 44.3% | 76.1% | 88.6% |
+  | `+sac` | 586 | 176 / 217 | 11.1% | 43.6% | 76.1% | 89.5% |
+  | `+saclast` | 553 | 176 / 205 | 11.1% | 43.6% | 76.2% | 89.5% |
+  | `+sacplan3` | 242 | 159 / 3 | 11.5% | 45.1% | 77.6% | 89.8% |
+  | `+sacplan4` | 332 | 177 / 40 | 11.4% | 44.9% | 77.5% | 90.0% |
+  | `+sacplan3`, every tutor recastable (upper bound) | 317 | 203 / 3 | 11.5% | 45.1% | 77.9% | 90.1% |
+
+  20,000 games, seeds 1 and 2, `+sacplan3` against none: round 6 45% against 44–45%, round 7 78%
+  against 76%, round 8 90% against 89%.
+  - **It's worth 1–2 points from round 6 on, when the pilot chooses its moment.** Sacrificing
+    whenever a piece is missing loses more games than it wins.
+  - **Why so little:** a second tutor costs {2}, the tutor again and {4} to recast Vohar, about 7–8
+    mana. By the end of turn 5, the games not yet won lack mana as often as cards: in about 30%,
+    Sands or a copier is in hand but not cast. In 25–26%, one has not been found.
+  - **Swapping in tutors that can be recast isn't worth slots:** with every tutor recastable, the
+    gain grows by a few tenths of a point.
+  - **The primer now states the ability's rules facts**, as it does for Hullbreaker.
+
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
@@ -920,6 +956,9 @@ Also read and set aside:
     `vohar-v3lock4hull+pilot` are the first cuts. Every run counts Hullbreaker's wins.
   - Three Game Changers back: `vohar-own+pilot+tomb+vampiric` (the list), and the other sets in
     `OWNED_SETS`; `vohar-own+pilot+petition`, `+intent` and `+intent4` swap in the owner's Anhelo tutors.
+  - Vohar's sacrifice: `vohar-list+pilot+sac`, `+saclast`, `+sacplan` (the turn after next counts
+    only a win in it), `+sacplan3`; the same keys on `vohar-v3lock4+pilot` and
+    `vohar-list+pilot+thoracle`. Each run prints how often Vohar was sacrificed.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.

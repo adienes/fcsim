@@ -25,6 +25,13 @@ A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (S
 - So Sol Ring, or Mox Amber with Vohar, together with any other of the four, makes as much mana, and as many casts, as you like. Every cast's trigger must return the other piece, or the loop stops.
 - Walking Ballista spends that mana: cast it with X as large as you like, and each counter you remove deals 1 damage to any target.
 
+## Vohar's sacrifice
+
+- "{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery." You still pay the spell's own cost.
+- A tutor already cast can be cast once more, which finds a second piece: Demonic Tutor, Vampiric Tutor, Grim Tutor, Lim-Dûl's Vault, Scheming Symmetry, Merchant Scroll, Fabricate, Scour for Scrap, Whir of Invention, Reshape (with another artifact to sacrifice) and Beseech the Mirror. Perplex, Muddle the Mixture and Clutch of the Undercity search only when transmuted from your hand; cast from the graveyard they are a counterspell or a bounce spell.
+- Vohar can go to the command zone and costs {2} more each time he is cast from it. Cast again, he can loot from your next turn's upkeep, so the loop can go then. While he is gone, Mox Amber makes no mana, and the loop has no looter unless Walking Ballista is on the battlefield to spend its mana.
+- Savor the Moment cast from the graveyard is another extra turn.
+
 ## Under Sands
 
 - Nobody has an untap step, so a permanent phased out never phases back in while Sands is on the battlefield: Vodalian Illusionist, Spectral Adversary, March of Swirling Mist, Reality Ripple, Sapphire Charm, Vision Charm and Talon Gates of Madara exile for as long as Sands stays.

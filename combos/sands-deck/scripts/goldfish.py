@@ -96,7 +96,7 @@ the second turn after she is cast; the mulligan keeps 2 to 5 lands (the first mu
 Mana Vault and the Monoliths make mana once until Sands is out, then every turn; rituals are not held
 for the upkeep.
 """
-import random, sys
+import copy, random, sys
 from collections import Counter
 
 A, C, E, L, T, S, B, R = "artifact", "creature", "enchantment", "land", "tutor", "spell", "blank", "ritual"
@@ -551,6 +551,11 @@ VARIANTS = {
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
+# Vohar's sacrifice recasting a tutor from the graveyard (+sac: whenever a piece is missing and no tutor in hand
+# finds it; +saclast: only for the line's last missing piece; +sacplan: only if, played out with blank draws to the
+# end of next turn, it wins sooner than not sacrificing; +sacplan3: to the end of the turn after)
+VARIANTS.update({f"{v}+{k}": VARIANTS[v] for v in ("vohar-list+pilot", "vohar-v3lock4+pilot", "vohar-list+pilot+thoracle")
+                 for k in ("sac", "saclast", "sacplan", "sacplan3")})
 VARIANT_COMMANDER = {v: v.split("+")[0].split("-")[0] for v in VARIANTS
                      if v.split("+")[0].split("-")[0] in ("badgey", "reveka", "merieke", "zellix", "vohar", "voharnl")}
 VARIANT_COMMANDER["badgey14"] = "badgey"
@@ -599,6 +604,12 @@ INSTSORC_TUTORS = {"Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Se
                    "Clutch of the Undercity", "Merchant Scroll", "Shred Memory", "Diabolic Tutor", "Cruel Tutor",
                    "Scheming Symmetry", "Spoils of the Vault", "Beseech the Mirror", "Dramatic Reversal",
                    "Scour for Scrap", "Dimir Machinations", "Step Through", "Diabolic Intent", "Dark Petition"}
+# Vohar's "{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn" (sorcery
+# speed; the spell is then exiled) recasts a tutor whose spell is the search. Not these: transmute and wizardcycling
+# search from the hand, and their spell is a counter or a bounce; Consultation and Spoils exile too much to repeat
+NOT_RECAST = {"Perplex", "Muddle the Mixture", "Clutch of the Undercity", "Shred Memory", "Dimir Infiltrator",
+              "Dimir Machinations", "Dimir House Guard", "Drift of Phantasms", "Step Through",
+              "Demonic Consultation (as tutor)", "Spoils of the Vault"}
 
 
 class Game:
@@ -630,6 +641,11 @@ class Game:
         self.bodies = 0             # creatures a creature tutor left on the battlefield (Diabolic Intent's fodder)
         self.spells_gy = 0          # instants and sorceries in the graveyard (Dark Petition's spell mastery): tutors
                                     # and rituals cast, and blanks discarded (most of the lock and protection are instants)
+        self.tax = 0                # command tax: {2} more for each time the commander has left the battlefield
+        self.vsac = False           # Vohar's sacrifice recasts a tutor from the graveyard: True, or "last" (only for
+                                    # the line's last missing piece)
+        self.sacs = 0               # times Vohar was sacrificed this game
+        self.horizon = 2            # with vsac "plan": the turns sac_pays plays out
         role = self.cmdr["role"]
         fin = self.cmdr.get("finisher")
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" and (fin is None or fin in self.deckset) else
@@ -912,8 +928,11 @@ class Game:
             return False
         return self.afford_keep(self.price(x), is_art(x), self.keep(t, x))
 
+    def cmd_cost(self):
+        return self.cmdr["cost"] + self.tax
+
     def cast_cmd(self, t):
-        self.pay(self.cmdr["cost"], False)
+        self.pay(self.cmd_cost(), False)
         self.cmd = t
         if "Mox Amber" in self.bf:
             self.mana += 1
@@ -941,12 +960,66 @@ class Game:
         self.put(c, t)
         return True
 
-    def tutor_for(self, wanted, t):
+    def recastable(self):
+        """Tutors in the graveyard that Vohar's sacrifice could cast again, while he's on the battlefield."""
+        if not self.vsac or not self.cmdr.get("loot") or self.cmd is None:
+            return []
+        return sorted({c for c in self.gy if c in INSTSORC_TUTORS and c not in NOT_RECAST and card(c)["kind"] == T
+                       and "find" in card(c)}, key=cost)
+
+    def blind(self):
+        """A copy of the game to plan on: its draws are blanks (the pilot doesn't know the library's order), except a
+        card a tutor put on top. It doesn't sacrifice Vohar itself."""
+        sim = copy.deepcopy(self)
+        sim.vsac = False
+
+        def draw(n=1):
+            for _ in range(n):
+                if sim.lib and sim.lib[-1] in sim.topset:
+                    c = sim.lib.pop()
+                    sim.topset.discard(c)
+                    sim.hand.append(c)
+                else:
+                    sim.hand.append("Blank (mv 0)")
+        sim.draw = draw
+        return sim
+
+    def win_turn(self, t, horizon):
+        """Play out the rest of turn t and the turns after it, up to turn t + horizon - 1: the turn it wins in, or 99."""
+        for _ in range(40):
+            if self.won_main(t):
+                return t
+            if not self.act(t):
+                break
+        if self.won_main(t):
+            return t
+        for u in range(t + 1, t + horizon):
+            self.extra = False
+            if self.turn(u):
+                return u
+        return 99
+
+    def sac_pays(self, wanted, t):
+        """Would sacrificing Vohar now for a tutor in the graveyard win sooner than not, played out to the plan's
+        horizon (2: by the end of next turn, which counts the loop set for the next upkeep) with no help from draws?"""
+        base, sim = self.blind(), self.blind()
+        sim.vsac = True
+        if not sim.tutor_for(wanted, t, flash=True):
+            return False
+        sim.vsac = False
+        return sim.win_turn(t, self.horizon) < base.win_turn(t, self.horizon)
+
+    def tutor_for(self, wanted, t, flash=False):
+        """Cast a tutor for one of wanted (or for a tutor that finds one). flash: if none in hand can, Vohar's
+        sacrifice may cast one from the graveyard, for {2} more."""
         # second-order targets: a tutor in the library that would find a wanted card
         lib_tutors = [c for c in sorted(set(self.lib)) if card(c)["kind"] == T and "find" in card(c)
                       and card(c)["how"] != "grave"
                       and c not in self.topset and any(finds(c, w) for w in wanted if w in self.lib)]
-        for tut in sorted((c for c in self.hand if card(c)["kind"] == T), key=cost):
+        cands = [(c, False) for c in sorted((c for c in self.hand if card(c)["kind"] == T), key=cost)]
+        if flash:
+            cands += [(c, True) for c in self.recastable()]
+        for tut, from_gy in cands:
             ex = card(tut)
             if ex.get("how") == "grave":
                 continue                          # Entomb is played by act(), with a reanimation spell
@@ -998,14 +1071,25 @@ class Game:
                         continue
                 if ex.get("improvise"):
                     n = max(3, n - sum(1 for c in self.bf if is_art(c) and not card(c).get("rock")))
+                if from_gy:
+                    n += 2                                 # Vohar's {2}
                 onto_bf = ex["how"] == "bf" or bargain
                 if not self.afford_keep(n, False, self.keep(t, target) if onto_bf else 0):
                     continue
                 self.pay(n, False)
-                self.hand.remove(tut)
+                if from_gy:
+                    # sacrifice Vohar (to the command zone: {2} more to cast him again); the tutor is cast from
+                    # the graveyard and then exiled
+                    self.gy.remove(tut)
+                    self.spells_gy -= 1
+                    self.cmd, self.tax, self.sacs = None, self.tax + 2, self.sacs + 1
+                else:
+                    self.hand.remove(tut)
                 if ex.get("mastery") and self.spells_gy >= 2:
                     self.mana += 3
-                self.spells_gy += tut in INSTSORC_TUTORS
+                if not from_gy and tut in INSTSORC_TUTORS:
+                    self.spells_gy += 1
+                    self.gy.append(tut)
                 if ex.get("body"):
                     self.bodies += 1
                 if fodder == "body":
@@ -1337,7 +1421,7 @@ class Game:
             if c in h and not self.ready(t + 1):
                 needs.append(max(0, self.price(c) - (self.wmana if is_art(c) else 0)) + self.keep(t, c))
         if self.cmd is None:
-            needs.append(self.cmdr["cost"] + self.keep(t, CMD))
+            needs.append(self.cmd_cost() + self.keep(t, CMD))
         if miss:
             needs += [cost(c) for c in h if card(c)["kind"] == T and card(c).get("how") in ("hand", "top")]
         return min((n for n in needs if n > self.mana), default=None)
@@ -1346,9 +1430,9 @@ class Game:
         h = self.hand
         if self.drum(t):
             return True
-        if "Jeweled Lotus" in h and self.cmd is None:
+        if "Jeweled Lotus" in h and self.cmd is None and self.mana + 3 >= self.cmd_cost():
             h.remove("Jeweled Lotus")
-            self.mana += self.cmdr["cost"]
+            self.mana += min(3, self.cmd_cost())   # three mana, only for the commander
             self.cast_cmd(t)
             return True
         for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber", "Mox Opal"):
@@ -1410,7 +1494,7 @@ class Game:
                     self.lib.remove(x)
                     self.gy.append(x)
                     return True
-        cc, role = self.cmdr["cost"], self.cmdr["role"]
+        cc, role = self.cmd_cost(), self.cmdr["role"]
         wants_cmd = role == "self" and name == "sands" or role == "irulan" and name in ("sands", "mom", "kraken", "troi")
         if wants_cmd and self.cmd is None and self.afford_keep(cc, False, self.keep(t, CMD)) and not (
                 name == "sands" and "Sands of Time" in h and self.afford(4, True)):
@@ -1427,8 +1511,12 @@ class Game:
                     continue                       # held for the turn it wins (won_main)
                 if self.can(x, t):
                     return self.cast(x, t)
-        if miss and self.tutor_for([x for s in miss for x in s], t):
-            return True
+        if miss:
+            wanted = [x for s in miss for x in s]
+            if self.tutor_for(wanted, t, flash=self.vsac in (True, "last") and (self.vsac != "last" or len(miss) == 1)):
+                return True
+            if self.vsac == "plan" and self.recastable() and self.sac_pays(wanted, t):
+                return self.tutor_for(wanted, t, flash=True)
         if miss and "Necropotence" in h and self.afford(3, False):
             return self.cast("Necropotence", t)
         if "Paradox Haze" in h and self.sands_since is not None and self.afford(3, False):
@@ -1485,7 +1573,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     rng = random.Random(seed)
     sands_by, win_by, whys, hull_by = Counter(), Counter(), Counter(), Counter()
     window, locked_rounds, lock_count, won_games = Counter(), 0, 0, 0
-    spares = []
+    spares, sacked = [], 0
     for _ in range(trials):
         g = Game(rng, deck, sands_first, commander)
         g.naive = naive
@@ -1503,6 +1591,10 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
                 g.mull = "speed"
             if k == "pilot":
                 g.mull, g.ramp_tutor, g.ramp_first = "speed", 2, 3
+            if k in ("sac", "saclast"):
+                g.vsac = True if k == "sac" else "last"
+            if k.startswith("sacplan"):
+                g.vsac, g.horizon = "plan", int(k[7:] or 2)
         g.mulligan()
         g.pregame()
         reason, won, rnd, rounds = None, None, 1, {}
@@ -1520,6 +1612,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
                 reason = why(g, t)
             if not g.extra:
                 rnd += 1
+        sacked += g.sacs > 0
         if reason and won != why_turn + 1:
             whys[reason] += 1
         if g.sands_since is not None:
@@ -1540,6 +1633,8 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     for t in range(3, 11):
         print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}"
               + (f"        {cum(hull_by, t):>6.0%}" if hull else ""))
+    if sacked:
+        print(f"Vohar sacrificed to recast a tutor in {sacked / trials:.0%} of games")
     if won_games:
         mean = sum(k * v for k, v in window.items()) / won_games
         dist = ", ".join(f"{k}: {v / won_games:.0%}" for k, v in sorted(window.items()) if k <= 5)
