@@ -13,11 +13,10 @@
 1 Big Score
 1 Bloodstained Mire
 1 Brainstorm
-1 Call Forth the Tempest
 1 Chameleon, Master of Disguise
 1 City of Brass
 1 Command Tower
-1 Flawless Maneuver
+1 Delay
 1 Exotic Orchard
 1 Fellwar Stone
 1 Flame of Anor
@@ -25,20 +24,19 @@
 1 Frantic Search
 1 Gandalf, Goblins' Bane
 1 Generous Gift
-1 Taunt from the Rampart
 1 Gogo, Master of Mimicry
-1 Veyran, Voice of Duality
+1 Great Train Heist
 1 Hallowed Fountain
 1 Harmonic Prodigy
 1 Improvisation Capstone
-7 Island
+5 Island
 1 Jace, Vryn's Prodigy
 1 Jori En, Ruin Diver
 1 Karn's Temporal Sundering
 1 Kaza, Roil Chaser
 1 Kitsa, Otterball Elite
 1 Kykar, Wind's Fury
-1 Whirlwind of Thought
+1 Land Tax
 1 Mana Confluence
 1 Mana Sculpt
 1 March of Swirling Mist
@@ -51,7 +49,7 @@
 1 Negate
 1 Pact of Negation
 1 Path to Exile
-3 Plains
+5 Plains
 1 Plaza of Heroes
 1 Polluted Delta
 1 Prismatic Vista
@@ -59,15 +57,16 @@
 1 Raise the Palisade
 1 Ral, Monsoon Mage
 1 Raugrin Triome
-1 Recurring Insight
-1 Talrand, Sky Summoner
+1 Redirect Lightning
 1 Relic of Legends
+1 Resculpt
 1 River's Rebuke
 1 Sacred Foundry
 1 Sakashima the Impostor
 1 Savage Beating
 1 Scalding Tarn
 1 Sea Gate Restoration
+1 Snap
 1 Sol Ring
 1 Solve the Equation
 1 Steam Vents
@@ -83,6 +82,7 @@
 1 Venser, Shaper Savant
 1 Vivi Ornitier
 1 Wear/Tear
+1 Will of the Jeskai
 1 Wizard's Staff
 1 Wooded Foothills
 
