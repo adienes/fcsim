@@ -17,7 +17,7 @@ import json
 import re
 from collections.abc import Callable
 
-from . import combat, host, ledger, mana, mutations, offers, ops, payment, rules, scripts, told, triggers, turn
+from . import combat, host, ledger, mana, mutations, offers, ops, payment, rules, scripts, state_based, told, triggers, turn
 from .answers import Answers
 from .host import Host
 from .journal import Journal
@@ -484,6 +484,16 @@ class Table(Answers, Host, Journal):
         """Refuse a live call for something a replayed journal is let by (`model.refuse`)."""
         refuse(self._replaying, code, message)
 
+    def _aim(self, game: Game, targets) -> None:
+        """A player who has lost is out of the game (rule 800.4a) and cannot be targeted, including one the table has not
+        removed yet because the turn is still to be audited: they would have left before anyone got priority (rule 704.3).
+        A goldfish at -1 life was pinged twice more by a Walking Ballista whose counters were then short."""
+        gone = {seat for seat, _ in state_based.lost(game)} | {s.index for s in game.seats if s.status != "alive"}
+        named = sorted({game.seats[t["seat"]].name for t in targets or [] if isinstance(t, dict) and t.get("seat") in gone})
+        if named:
+            self._refuse("player_gone", f"{' and '.join(named)} {'has' if len(named) == 1 else 'have'} lost and {'is' if len(named) == 1 else 'are'} out of the "
+                                        "game (rules 704.3, 800.4a): a player who has lost cannot be targeted. Nothing was done.")
+
     def _do_cast(self, game: Game, seat: int, args: dict):
         """Cast a card: may it be cast from there and now, can what was tapped pay for it, then the payment, and the
         spell on the stack. What the table cannot check (a cost changed, an effect that allows it) the player says in
@@ -543,6 +553,7 @@ class Table(Answers, Host, Journal):
         game.turn.casts[seat] = game.turn.casts.get(seat, 0) + 1
         triggers.saw(game, "cast", name=name, controller=seat, obj=card, token=False, nth=game.turn.casts[seat], **{"from": cast_from},
                      **({"id": None, "copy": True} if as_copy else {}))
+        self._aim(game, args.get("targets"))
         item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="spell", controller=seat,
                          source_name="a face-down spell" if face_down else name, text=str(args.get("text", "")),
                          obj=None if as_copy else card.id, targets=args.get("targets", []), x=args.get("x"),
@@ -653,6 +664,7 @@ class Table(Answers, Host, Journal):
                 lints.append(f"{ops.public_name(source)}'s level ability can be activated only as a sorcery (rule 716.2a), and this is not {self._name(seat)}'s main phase with "
                              "an empty stack.")
         # The card the ability came from, wherever paying its cost has sent it: a delayed trigger made as it resolves is about that card.
+        self._aim(game, args.get("targets"))
         item = StackItem(id=ahead if ahead is not None else game.new_id(), kind="activated", controller=seat, source=source.id,
                          source_name=ops.public_name(source), text=text, targets=args.get("targets", []),
                          x=args.get("x"), payment=made.words, level=level)
@@ -704,6 +716,7 @@ class Table(Answers, Host, Journal):
                 raise TableError("bad_script", f"That is not a script the table can run ({wrong}). Leave `script` out and resolve the trigger by hand.")
         bound = {"self": source.uid if source else None, "it": None, **((waiting or {}).get("about") or {})}
         about = source or next((o for o in game.objects.values() if bound["self"] is not None and o.uid == bound["self"] and o.public), None)
+        self._aim(game, args.get("targets"))
         item = StackItem(id=game.new_id(), kind="triggered", controller=seat, source=source.id if source else None,
                          source_name=ops.public_name(about) if about else NAMELESS, text=text,
                          targets=args.get("targets", []), script=script, bound=bound,

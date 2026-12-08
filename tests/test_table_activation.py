@@ -186,6 +186,17 @@ def test_a_tap_made_as_a_cost_is_a_fact_a_trigger_can_wait_on():
     assert [t["text"] for t in table.view(0)["waiting_triggers"]] == ["Whenever this creature becomes tapped, you gain 1 life. (because Steel Overseer became tapped)"]
 
 
+def test_a_player_who_has_lost_cannot_be_targeted_before_the_table_removes_them():
+    # A goldfish at -1 life was pinged twice more by a Walking Ballista: the player had left before anyone got priority (rule 704.3).
+    table, runner = at([], ["Walking Ballista"])
+    runner.step(0, "act", {"because": "it entered with two", "mutations": [{"op": "counters", "obj": "@Walking Ballista", "kind": "+1/+1", "set": 2}]})
+    runner.step(0, "act", {"because": "an effect", "mutations": [{"op": "life", "seat": 1, "set": 0}]})
+    refused = runner.step(0, "activate", {"source": "@Walking Ballista", "ability": PING, "targets": [{"seat": 1}]}, error="player_gone")
+    assert "Bob has lost and is out of the game" in refused["error"]["message"] and counters(table, "Walking Ballista") == {"+1/+1": 2}
+    runner.step(0, "activate", {"source": "@Walking Ballista", "ability": PING, "targets": [{"seat": 2}], "pass": False})
+    assert counters(table, "Walking Ballista") == {"+1/+1": 1} and replays(table)
+
+
 def test_counters_are_taken_off_the_permanent_and_an_ability_with_too_few_is_refused():
     table, runner = at([], ["Walking Ballista", "Fire Nation Turret"])
     runner.step(0, "act", {"because": "it entered with two", "mutations": [{"op": "counters", "obj": "@Walking Ballista", "kind": "+1/+1", "set": 2}]})
