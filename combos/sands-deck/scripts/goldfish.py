@@ -530,6 +530,14 @@ VARIANTS = {
     **{f"vohar-scr+pilot+{k}": SCREEN_BASE + [v] for k, v in SCREEN.items()},
     "vohar-scr+pilot": SCREEN_BASE,
     **{"+".join(["vohar-own+pilot", *gcs]): owned_gcs(gcs) for gcs in OWNED_SETS},
+    # the speed question: the list with a cheap two-card win in two lock slots, or the generic one for comparison
+    "vohar-list+pilot": owned_gcs(("tomb", "vampiric")),
+    "vohar-list+pilot+scepter": owned_gcs(("tomb", "vampiric")) + SCEPTER,
+    "vohar-list+pilot+thoracle": [("Demonic Consultation" if c == "Demonic Consultation (as tutor)" else c)
+                                  for c in owned_gcs(("tomb", "vampiric"))] + ["Thassa's Oracle"],
+    "vohar-list+pilot+scepter+thoracle": [("Demonic Consultation" if c == "Demonic Consultation (as tutor)" else c)
+                                          for c in owned_gcs(("tomb", "vampiric"))] + ["Thassa's Oracle"] + SCEPTER,
+    "vohar-old+pilot+scepter": LOCK4 + SCEPTER,
     "vohar-own+pilot+petition": owned_gcs((), ("Diabolic Tutor", "Dark Petition")),
     "vohar-own+pilot+intent": owned_gcs((), ("Diabolic Tutor", "Diabolic Intent")),
     "vohar-own+pilot+intent4": owned_gcs((), ("Scour for Scrap", "Diabolic Intent")),
@@ -843,8 +851,10 @@ class Game:
 
     def won_main(self, t):
         mill = not self.cmdr.get("finisher")       # the commander is Zellix, whose mill is the payoff
+        loot = self.cmdr.get("loot") and self.cmd is not None and self.cmd < t   # untapped each pass, Vohar draws the library
         if self.imprinted and self.on("Isochron Scepter") and self.rock_mana() >= 3 and self.mana >= 2 and (
-                mill and self.cmd is not None and self.cmd < t or self.on("Walking Ballista") or "Walking Ballista" in self.hand):
+                mill and self.cmd is not None and self.cmd < t or loot or self.on("Walking Ballista")
+                or "Walking Ballista" in self.hand):
             # Scepter's {2} casts Reversal, which untaps the rocks and Zellix: more mana each pass
             return True
         gogo = "Gogo, Master of Mimicry"

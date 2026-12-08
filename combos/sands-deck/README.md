@@ -128,6 +128,25 @@ takes an Island's place.
   way.
 - **Ancient Tomb's 2 life a tap isn't counted.** Each pass of the loop nets mana without it, so it
   can stay untapped through the loop. The goldfish doesn't model life outside the loop.
+- **Why turn 4 or 5 is rare (the owner: "why is this still SO slow? lots of decks even in b3 can win
+  turn 5"):** the line needs Sands and a copier from the library and about ten mana. It then waits
+  for the next upkeep. Two cheap two-card wins, each added in two lock slots, 20,000 games, seeds 1
+  and 2:
+
+  | Version (`vohar-list+pilot...`) | Win by round 3 | 4 | 5 | 6 | 7 | 8 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | The list | 0% | 1% | 11–12% | 44–45% | 76% | 89% |
+  | + Isochron Scepter, Dramatic Reversal | 0–1% | 4–5% | 17% | 37% | 52% | 60% |
+  | + Thassa's Oracle (Consultation as its partner) | 4% | 14% | 30% | 51–52% | 66% | 72–73% |
+  | The old list (`vohar-v3lock4+pilot`) | 0% | 2% | 20% | 54–55% | 79% | 89% |
+  | The old list + Scepter, Reversal (`vohar-old+pilot+scepter`) | 2% | 9% | 25% | 44% | 56% | 63–64% |
+
+  - **Vohar and Scepter:** Vohar is untapped by each Reversal, so with Scepter he draws the library.
+    The simulator now counts that as a win, as it counts Zellix's mill.
+  - **The later rounds understate the two-line versions.** The simulated pilot chases whichever line
+    is closer and doesn't go back to Sands. That is the same flaw as in "Why it isn't faster".
+  - **The early rounds show the ceiling:** turn 3 or 4 needs a cheap two-card win, not Sands.
+
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
