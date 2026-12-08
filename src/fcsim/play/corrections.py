@@ -131,8 +131,12 @@ class Corrections:
                 self.undo(opened - 1, "the judge did not uphold the finding this correction was made for")
 
     def correct(self, seat: int, since: int) -> None:
-        """A correction is open for this seat: it is woken to make it or to contest it, and a contest is ruled on."""
+        """A correction is open for this seat: it is woken to make it or to contest it, and a contest is ruled on. A seat
+        nobody plays (a goldfish) has nobody to make it: the correction is closed unmade, and the journal says so."""
         table = self.sitting.table
+        if seat in self.sitting.passive:
+            table.act(seat, "finish_step")
+            return
         self.sessions.wake(seat, "correction")
         if table.game.control.kind == "dispute":
             self.adjudicate(since)

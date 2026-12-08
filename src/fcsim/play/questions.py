@@ -377,6 +377,9 @@ class Questions:
         as that seat's correction (`make_fix`), which the journal lays to those findings (`of`: `Corrections.of`). Not accepted, the seat either objects to the finding itself, and its reason
         goes to the judge at once (`Corrections.contest`), or it is woken to correct the table by hand. Returns whether
         they were accepted, and the objection if one was made. A correction left open is one the table refused part of."""
+        if seat in self.sitting.passive:  # nobody plays the seat to accept or object: the fix the auditor wrote is made
+            self.sitting.table.open_correction(seat, " | ".join(text for text, _ in exact), of=of)
+            return self.make_fix(seat, exact), ""
         listed = "\n".join(f"- {text}\n  The fix, as changes to the table: {json.dumps(finding['fix_mutations'], ensure_ascii=False)}" for text, finding in exact)
         question = (f"{self.sitting.when()} The rules auditor found a problem with what you did, and has written down exactly how to put the table right:\n"
                     f"{listed}\nAnswer accept=true and the table makes exactly these changes for you, at once. Answer accept=false only if you "

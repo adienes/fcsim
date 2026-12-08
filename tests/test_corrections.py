@@ -10,16 +10,19 @@ from test_briefing import _place
 from test_hooks import NAMES, pod_by_hand
 from test_plan import Scripted
 
-from fcsim.agents import FakeRunner, Reply, Roles, RunnerError
+from fcsim.agents import FakeRunner, Nobody, Reply, Roles, RunnerError
 from fcsim.audit import SYSTEM_PROMPT, VERDICT_SCHEMA, build, fixes, load_scenarios, play, score
 from fcsim.play.pod import Pod
 from fcsim.table import Table
 
 
-def at_an_audit(database, tmp_path, findings: list[dict], runner: Scripted):
-    """A driver stopped at a checkpoint, the verdict with these findings against the active seat put into effect."""
+def at_an_audit(database, tmp_path, findings: list[dict], runner, *, passive: bool = False):
+    """A driver stopped at a checkpoint, the verdict with these findings against the active seat put into effect. With
+    `passive` that seat is one nobody plays, as a goldfish is."""
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
+    if passive:
+        pod.sitting.passive = frozenset({me})
     island, = _place(table, me, "battlefield", "Island")
     for other in range(3):
         table.view(other)                                    # every seat has its own handles; the auditor writes the public ones
@@ -51,6 +54,17 @@ def test_an_exact_fix_is_one_question_and_the_table_makes_it_as_the_seats_own_co
     assert [e["tool"] for e in made] == ["open_correction", "act", "act", "finish_step"] and all(e["seat"] == me for e in made[1:])
     assert made[1]["args"]["because"] == "the auditor's fix, accepted: Two life was not paid."   # the journal holds explicit calls, with the finding as the reason
     assert pod.sitting.report["triage"][-1]["about"] == "the auditor's fix" and pod.sitting.report["triage"][-1]["respond"] is False
+
+
+def test_a_finding_against_a_seat_nobody_plays_asks_no_model(database, tmp_path):
+    # A goldfish that ended its turn with twelve cards in hand was found against, and the correction went to a role nobody
+    # plays, which stopped the game. The fix the auditor wrote is made for such a seat; one only a player could make is closed.
+    pod, me, island = at_an_audit(database, tmp_path, [LIFE, TAP], Nobody(), passive=True)
+    game, events = pod.sitting.table.game, pod.sitting.table.events
+    assert game.seats[me].life == 38 and game.objects[island.id].tapped and game.control.kind == "audit" and pod.sitting.report["wakes"] == []
+    pod, me, island = at_an_audit(database, tmp_path / "by-hand", [{"summary": "Five cards should have been discarded."}], Nobody(), passive=True)
+    made = [e["tool"] for e in pod.sitting.table.events if e["tool"] in ("open_correction", "act", "finish_step")]
+    assert made == ["open_correction", "finish_step"] and pod.sitting.table.game.control.kind == "audit" and pod.sitting.report["wakes"] == []
 
 
 def test_a_fix_that_is_not_accepted_opens_a_session_to_contest_or_correct_by_hand(database, tmp_path):

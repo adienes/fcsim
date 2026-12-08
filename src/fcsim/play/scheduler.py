@@ -128,6 +128,10 @@ class Scheduler:
                 return "stuck"
             seat, kind = expected[0]
             if seat in self.sitting.passive:
+                over = len(game.seats[seat].hand) - 7
+                if kind == "discard" and over > 0:  # CR 514.1: a goldfish discards to its maximum hand size like anyone
+                    self.sitting.table.act(seat, "act", {"because": "CR 514.1: the cleanup discard to seven cards, made by the driver for a seat nobody plays",
+                                                         "mutations": [{"op": "discard_random", "seat": seat, "count": over}]})
                 if default_action(self.sitting.table, seat) is None:
                     return "stuck"
                 continue

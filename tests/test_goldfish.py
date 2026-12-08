@@ -111,7 +111,8 @@ def test_a_goldfish_run_plays_audits_and_writes_a_game_directory(database, tmp_p
     assert [e["n"] for e in events] == list(range(len(events))) and "Pilot plays Island" in (directory / "log.md").read_text()
     goldfish_turns = {e["turn"] for e in events if e["seat"] == GOLDFISH and e["turn"] > 0}
     assert goldfish_turns and goldfish_turns <= {1, 2, 3, 4, 5}                           # nothing is played once the pilot's last turn is over
-    assert all(e["tool"] in ("keep", "pass_priority", "declare_attackers", "declare_blockers", "finish_step") for e in events if e["seat"] == GOLDFISH)
+    assert all(e["tool"] in ("keep", "pass_priority", "declare_attackers", "declare_blockers", "finish_step")
+               or (e["tool"] == "act" and "CR 514.1" in e["public"][0]) for e in events if e["seat"] == GOLDFISH)   # the driver's cleanup discard
     text = (directory / "report.md").read_text()
     assert "| 1 | 1 | - | - | ok |" in text and text.startswith("# Goldfish: Talrand, Sky Summoner") and "## Rules health" in text and "## Usage" in text
     assert report["journal"] == "replays to the same game"
@@ -164,6 +165,11 @@ def test_a_goldfish_with_three_opponents_counts_the_pilots_turns_by_round(databa
     config = json.loads((Path(report["directory"]) / "config.json").read_text())
     assert config["opponents"] == 3 and config["seats"] == ["Pilot", "Goldfish 1", "Goldfish 2", "Goldfish 3"]
     assert "Goldfish 3 at 40 life" in (Path(report["directory"]) / "report.md").read_text()
+    events = [json.loads(line) for line in (Path(report["directory"]) / "events.jsonl").read_text().splitlines()]
+    discards = [e for e in events if e["seat"] in (1, 2, 3) and e["tool"] == "act" and "CR 514.1" in e["public"][0]]
+    assert discards and all(e["turn"] in (2, 3, 4) for e in discards)               # each goldfish drew its eighth card in round 1
+    state = json.loads((Path(report["directory"]) / "state.json").read_text())
+    assert [len(seat["hand"]) for seat in state["seats"][1:]] == [7, 7, 7]
 
 
 def test_a_goldfish_gives_a_deck_projects_primer_only_when_asked(database, tmp_path):
