@@ -146,6 +146,9 @@ takes an Island's place.
   - **The later rounds understate the two-line versions.** The simulated pilot chases whichever line
     is closer and doesn't go back to Sands. That is the same flaw as in "Why it isn't faster".
   - **The early rounds show the ceiling:** turn 3 or 4 needs a cheap two-card win, not Sands.
+  - **The owner's choice, given these numbers: "Sands".** The deck stays a Sands-first lock-combo
+    deck that wins around rounds 6–7. Thassa's Oracle stays out, and the list goes to the pod
+    playtest as it is.
 
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
