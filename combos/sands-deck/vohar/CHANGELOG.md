@@ -1,3 +1,4 @@
 # vohar
 
 - 2026-12-07: project made from `combos/sands-deck/vohar-sands.txt`.
+- 2026-12-07: list revised from `/private/tmp/claude-501/s/956531501500/scratchpad/vohar-budget.txt`: in (25): An Offer You Can't Refuse, Choked Estuary, Clearwater Pathway // Murkwater Pathway, Darkwater Catacombs, Diabolic Tutor, Dimir Aqueduct, Fetid Pools, Hullbreaker Horror, 4 Island, Lotus Field, Ornithopter, River of Tears, Scheming Symmetry, Scour for Scrap, Shipwreck Marsh, Spell Pierce, Step Through, 2 Swamp, Thran Dynamo, Transit Mage, Wishclaw Talisman; out (25): Ancient Tomb, Bloodstained Mire, Chrome Mox, City of Brass, Demonic Tutor, Fierce Guardianship, Flooded Strand, Force of Will, Grim Monolith, Imperial Seal, Mana Confluence, Mana Vault, Marsh Flats, Mishra's Workshop, Misty Rainforest, Mox Diamond, Mystical Tutor, Polluted Delta, Prismatic Vista, Scalding Tarn, Scorched Ruins, Transmute Artifact, Underground Sea, Vampiric Tutor, Verdant Catacombs.

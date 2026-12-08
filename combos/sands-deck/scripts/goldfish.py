@@ -162,7 +162,7 @@ CARDS = {
     "Scheming Symmetry": dict(kind=T, cost=1, how="top", find="any"),
     "Wishclaw Talisman": dict(kind=T, cost=2, how="hand", find="any"),
     "Drift of Phantasms": dict(kind=T, cost=3, how="hand", find="mv3"),
-    "Spellseeker": dict(kind=T, cost=3, how="hand", find="seeker"),
+    "Spellseeker": dict(kind=T, cost=3, body=True, how="hand", find="seeker"),
     "Power Artifact": dict(kind=E, cost=2),
     "Rings of Brighthearth": dict(kind=A, cost=3),
     "Demonic Tutor": dict(kind=T, cost=2, how="hand", find="any"),
@@ -177,7 +177,7 @@ CARDS = {
     "Tezzeret the Seeker": dict(kind=T, cost=5, how="bf", find="artifact", max_mv=4),
     "Perplex": dict(kind=T, cost=3, how="hand", find="mv3"),                   # {1}{U}{B}: mana value 3
     "Muddle the Mixture": dict(kind=T, cost=3, lib_mv=2, how="hand", find="mv2"),
-    "Tribute Mage": dict(kind=T, cost=3, how="hand", find="mv2art"),
+    "Tribute Mage": dict(kind=T, cost=3, body=True, how="hand", find="mv2art"),
     "Trophy Mage": dict(kind=T, cost=3, how="hand", find="mv3art"),
     "Mystical Tutor": dict(kind=T, cost=1, how="top", find="instsorc"),
     "Merchant Scroll": dict(kind=T, cost=2, how="hand", find="blueinstant"),
@@ -212,15 +212,25 @@ CARDS = {
     # {T}: draw a card, then discard a card (in the 99: a looter from the turn after it's cast)
     "Vohar, Vodalian Desecrator": dict(kind=C, cost=2),
     # artifact tutors not yet in the list (Tinker is banned in Commander)
-    "Transit Mage": dict(kind=T, cost=3, how="hand", find="mv45art"),      # a Wizard: an artifact of mana value 4 or 5
+    "Transit Mage": dict(kind=T, cost=3, body=True, how="hand", find="mv45art"),      # a Wizard: an artifact of mana value 4 or 5
     "Scour for Scrap": dict(kind=T, cost=4, how="hand", find="artifact"),  # instant
     "Dimir Infiltrator": dict(kind=T, cost=3, lib_mv=2, how="hand", find="mv2"),   # transmute {1}{U}{B}
     "Dimir Machinations": dict(kind=T, cost=3, how="hand", find="mv3"),    # transmute {1}{B}{B}
     "Step Through": dict(kind=T, cost=2, lib_mv=5, how="hand", find="wizard"),     # wizardcycling {2}
     "Loyal Inventor": dict(kind=T, cost=3, how="top", find="artifact"),    # no Assassin: on top
-    "Trinket Mage": dict(kind=T, cost=3, how="hand", find="mv1art"),       # a Wizard: Sol Ring, Mana Vault, a Mox
+    "Trinket Mage": dict(kind=T, cost=3, body=True, how="hand", find="mv1art"),       # a Wizard: Sol Ring, Mana Vault, a Mox
     # held, not cast early: with Demonic Consultation naming a card not in the deck, it wins for {U}{U} + {B}
     "Thassa's Oracle": dict(kind=S, cost=2, lib_mv=2),
+    # held, never cast for value: flash, can't be countered; each spell you cast returns a nonland permanent to
+    # its owner's hand, so two cheap permanents whose mana is more than their cost loop (HULL_PIECES)
+    "Hullbreaker Horror": dict(kind=C, cost=7),
+    "Ornithopter": dict(kind=A, cost=0, creature=True),          # a free cast for the Hullbreaker loop
+    "Thran Dynamo": dict(kind=A, cost=4, rock=3),
+    # enters tapped and sacrifices two lands (any): three mana of one colour from the next turn on
+    "Lotus Field": dict(kind=L, mana=3, field=True),
+    # sacrifice a creature as an additional cost: Ornithopter, Tezzeret's Simulacrum or a creature tutor's body
+    "Diabolic Intent": dict(kind=T, cost=2, how="hand", find="any", sac_creature=True),
+    "Jeweled Lotus": dict(kind=A, cost=0, jewel=True),          # three mana, only to cast the commander
 }
 WIZARDS = {"Gogo, Master of Mimicry", "Spellseeker", "Tribute Mage", "Transit Mage", "Trinket Mage"}
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
@@ -228,6 +238,10 @@ WIZARDS = {"Gogo, Master of Mimicry", "Spellseeker", "Tribute Mage", "Transit Ma
 # Vodalian Illusionist, Tangle Wire, Fierce Guardianship; Teferi, Padeem, Tidal Barracuda; Force of Will
 BLANK_MVS = [0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5]
 COPIERS = ["Strionic Resonator", "Gogo, Master of Mimicry", "Abstruse Archaic", "Lithoform Engine"]
+# Hullbreaker Horror's loop: two cheap permanents, cast in turn, each cast returning the other; one must make more
+# mana than it costs (Mox Amber does with Vohar out: {0} for {U} or {B}), the other no less
+HULL_GAIN = ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber")
+HULL_PIECES = HULL_GAIN + ("Basalt Monolith", "Ornithopter")
 BANK_LANDS = ["Dreadship Reef", "Calciform Pools", "Mage-Ring Network"]
 PAYOFFS = ["Walking Ballista", "Coalition Relic", "Tezzeret's Simulacrum", "Laboratory Maniac", "Psychosis Crawler"]
 
@@ -304,6 +318,55 @@ OPEN7 = ["Scorched Ruins", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor
 OPEN7B = ["Scorched Ruins", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment", "Brainstorm", "Ponder"]
 OPEN_V3 = ["Scorched Ruins", "Urza's Saga", "Land", "Land", "Springleaf Drum", "Mox Opal", "Savor the Moment"]
 without = lambda deck, cut: [c for c in deck if c not in cut]
+# the lock4 build as listed (vohar/current.txt), less every Game Changer (Mana Vault, Grim Monolith, Ancient Tomb,
+# Mishra's Workshop, Chrome Mox, Mox Diamond, the four black and blue tutors; Force of Will and Fierce Guardianship
+# are blanks) and the reserved-list Scorched Ruins: BUDGET_CUT leaves their slots blank, BUDGET fills them with
+# cheap artifact tutors, Thran Dynamo and Lotus Field
+LOCK4 = less_lands(without(FAST + OPEN_V3, ["Springleaf Drum", "Mox Opal"]), 2) + ["Blue Sun's Zenith"]
+GCS = ["Mana Vault", "Grim Monolith", "Ancient Tomb", "Mishra's Workshop", "Chrome Mox", "Mox Diamond",
+       "Demonic Tutor", "Vampiric Tutor", "Imperial Seal", "Mystical Tutor"]
+BUDGET_CUT = [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else "Lotus Field" if c == "Scorched Ruins" else c)
+              for c in LOCK4 if c not in GCS or c in ("Ancient Tomb", "Mishra's Workshop")]
+BUDGET = BUDGET_CUT + ["Transit Mage", "Trinket Mage", "Step Through", "Scour for Scrap", "Thran Dynamo"]
+# screening the slots the budget build fills (the four Game Changer tutors and Transmute Artifact, reserved):
+# each candidate alone over a base that leaves them blank
+SCREEN_BASE = [c for c in BUDGET_CUT if c != "Transmute Artifact"] + ["Hullbreaker Horror", "Ornithopter"]
+SCREEN = {"transit": "Transit Mage", "trinket": "Trinket Mage", "step": "Step Through", "scour": "Scour for Scrap",
+          "dynamo": "Thran Dynamo", "cruel": "Cruel Tutor", "scheming": "Scheming Symmetry",
+          "intent": "Diabolic Intent", "wishclaw": "Wishclaw Talisman", "diabolic": "Diabolic Tutor",
+          "jeweled": "Jeweled Lotus", "sculptor": "Etherium Sculptor", "drum": "Springleaf Drum",
+          "transmute": "Transmute Artifact", "relic2": "Talisman"}
+# the budget list as written (vohar/current.txt, second version): the screen's best five in those slots, Thran
+# Dynamo for the four Game Changer rocks, the eleventh slot chosen by FINAL_LAST; protection is blanks as before
+FINAL = SCREEN_BASE + ["Scheming Symmetry", "Wishclaw Talisman", "Transit Mage", "Scour for Scrap", "Diabolic Tutor",
+                       "Thran Dynamo"]
+FINAL_LAST = {"cruel": "Cruel Tutor", "step": "Step Through", "relic2": "Talisman", "blank": None}
+BUDGET_GC = {"vault": "Mana Vault", "tomb": "Ancient Tomb", "chrome": "Chrome Mox", "demonic": "Demonic Tutor",
+             "vampiric": "Vampiric Tutor", "grim": "Grim Monolith"}
+BUDGET_GC_SETS = [("vault",), ("tomb",), ("chrome",), ("demonic",), ("vampiric",), ("vault", "tomb"),
+                  ("vault", "tomb", "chrome"), ("vault", "demonic", "vampiric"), ("vault", "tomb", "demonic")]
+
+
+def with_gcs(deck, gcs):
+    """The budget build with these Game Changers back, each in a blank's slot; Ancient Tomb in a land's."""
+    deck = list(deck)
+    for k in gcs:
+        if BUDGET_GC[k] == "Ancient Tomb":
+            deck.remove("Land")
+        deck.append(BUDGET_GC[k])
+    return deck
+
+
+def final_gcs(gcs):
+    """The budget list with these Game Changers back, each in place of the weakest fill (Step Through, Diabolic Tutor,
+    Scour for Scrap, in that order); Ancient Tomb in a land's slot. The lock and protection slots stay as they are."""
+    deck, weakest = FINAL + ["Step Through"], ["Step Through", "Diabolic Tutor", "Scour for Scrap"]
+    for k in gcs:
+        deck.remove("Land" if BUDGET_GC[k] == "Ancient Tomb" else weakest.pop(0))
+        deck.append(BUDGET_GC[k])
+    return deck
+
+
 VOHAR_TUTORS = {"transit": "Transit Mage", "scour": "Scour for Scrap", "infiltrator": "Dimir Infiltrator",
                 "shred": "Shred Memory", "machinations": "Dimir Machinations", "drift": "Drift of Phantasms",
                 "stepthrough": "Step Through", "inventor": "Loyal Inventor", "trinket": "Trinket Mage"}
@@ -432,6 +495,21 @@ VARIANTS = {
     "vohar-v3+pilot+copylock": FAST + OPEN_V3 + ["Blue Sun's Zenith"],
     "zellix-v3+pilot+copylock": FAST + OPEN_V3,
     "vohar-v3land+pilot": [("Land" if c == "Springleaf Drum" else c) for c in FAST + OPEN_V3] + ["Blue Sun's Zenith"],
+    # the budget build (BUDGET): no Game Changer, no reserved-list card; then with Hullbreaker Horror, and with
+    # some of the Game Changers back (BUDGET_GC: +vault, +tomb, +chrome, +demonic, +vampiric)
+    "vohar-bud0+pilot": BUDGET_CUT,
+    "vohar-bud+pilot": BUDGET,
+    "vohar-budhull+pilot": BUDGET + ["Hullbreaker Horror", "Ornithopter"],
+    "vohar-budhull1+pilot": BUDGET + ["Hullbreaker Horror"],
+    **{f"vohar-scr+pilot+{k}": SCREEN_BASE + [v] for k, v in SCREEN.items()},
+    "vohar-scr+pilot": SCREEN_BASE,
+    **{f"vohar-final+pilot+{k}": FINAL + ([v] if v else []) for k, v in FINAL_LAST.items()},
+    **{f"vohar-final+pilot+{'+'.join(gcs)}": final_gcs(gcs)
+       for gcs in BUDGET_GC_SETS + [("vault", "tomb", "grim"), ("demonic", "vampiric")]},
+    "vohar-v3lock4hull+pilot": less_lands(without(FAST + OPEN_V3, ["Springleaf Drum", "Mox Opal"]), 2)
+                               + ["Blue Sun's Zenith", "Hullbreaker Horror", "Ornithopter"],
+    **{f"vohar-bud{h}+pilot+{'+'.join(gcs)}": with_gcs(BUDGET + (["Hullbreaker Horror", "Ornithopter"] if h else []), gcs)
+       for h in ("", "hull") for gcs in BUDGET_GC_SETS},
     "zellix-no-fast": [("Land" if c in ("Ancient Tomb", "Mishra's Workshop") else c) for c in LANDS]
                       + [c for c in ROCKS if c not in FASTMANA] + SELF_CORE + COPIERS + TUTORS_UB,
 }
@@ -510,6 +588,8 @@ class Game:
         self.cphase = {}            # copier -> its parity start after its last lock
         self.locks = []             # (round turn, copier) for each opponent upkeep locked
         self.spare = {}             # turn -> mana left at its end beyond the first copy's, with Sands out
+        self.how = None             # "hull" for a game Hullbreaker Horror's loop won
+        self.bodies = 0             # creatures a creature tutor left on the battlefield (Diabolic Intent's fodder)
         role = self.cmdr["role"]
         fin = self.cmdr.get("finisher")
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" and (fin is None or fin in self.deckset) else
@@ -526,6 +606,7 @@ class Game:
             "troi": [["Troi, Winging It"], ["Dire Undercurrents"]],
             "doom": [["Doctor Doom, Unrivaled"], ["Demonic Consultation"]],
             "thoracle": [["Thassa's Oracle"], ["Demonic Consultation"]],
+            "hull": [["Hullbreaker Horror"], list(HULL_GAIN), list(HULL_PIECES), ["Walking Ballista"]],
         }
         self.lines = {k: [[x for x in s if x in self.deckset] for s in v] for k, v in out.items()
                       if all(any(x in self.deckset for x in s) for s in v)}
@@ -604,6 +685,8 @@ class Game:
     def land_value(self, c, t):
         if card(c).get("isle"):
             return self.isle_mana(t)
+        if card(c).get("field") and self.cast_turn.get(c) == t:
+            return 0                               # Lotus Field enters tapped
         return card(c).get("mana", 0)
 
     def land_mana(self, t=99):
@@ -625,7 +708,18 @@ class Game:
         return self.on("Vohar, Vodalian Desecrator", t, since=True)
 
     def missing(self, slots):
-        return [s for s in slots if not any(self.held(x) for x in s)]
+        miss = [s for s in slots if not any(self.held(x) for x in s)]
+        if slots is self.lines.get("hull"):
+            held = {x for x in HULL_PIECES if self.held(x)}
+            if len(held) == 1 and slots[2] not in miss:     # one piece can't be both halves of the loop
+                miss.append([x for x in slots[2] if x not in held])
+        return miss
+
+    def hull_ready(self):
+        """Hullbreaker's loop has its two pieces, one gaining mana, on the battlefield or in hand, and Walking Ballista."""
+        pieces = {x for x in HULL_PIECES if self.on(x) or x in self.hand}
+        gain = {x for x in pieces if x != "Mox Amber" or self.cmd is not None} & set(HULL_GAIN)
+        return bool(gain) and len(pieces) >= 2 and (self.on("Walking Ballista") or "Walking Ballista" in self.hand)
 
     def copier_untapped(self, c, u):
         """Is copier c untapped when the Sands trigger goes on the stack in upkeep u?
@@ -744,6 +838,10 @@ class Game:
             return True
         if "Thassa's Oracle" in self.hand and "Demonic Consultation" in self.hand and self.mana >= 3:
             return True
+        if "hull" in self.lines and ("Hullbreaker Horror" in self.hand or self.on("Hullbreaker Horror")) and self.hull_ready() \
+                and self.mana >= (0 if self.on("Hullbreaker Horror") else 7) + 2:
+            self.how = "hull"                      # {5}{U}{U}, then a spell to start the loop
+            return True
         return False
 
     def pay(self, n, artifact):
@@ -850,6 +948,12 @@ class Game:
                         n += max(0, cost(target) - cost(sac))
                 if ex.get("plus_mv"):
                     n += cost(target)
+                fodder = None
+                if ex.get("sac_creature"):
+                    fodder = next((c for c in ("Ornithopter", "Tezzeret's Simulacrum") if c in self.bf),
+                                  "body" if self.bodies else "Ornithopter" if "Ornithopter" in self.hand else None)
+                    if fodder is None:
+                        continue
                 if ex.get("improvise"):
                     n = max(3, n - sum(1 for c in self.bf if is_art(c) and not card(c).get("rock")))
                 onto_bf = ex["how"] == "bf" or bargain
@@ -857,6 +961,14 @@ class Game:
                     continue
                 self.pay(n, False)
                 self.hand.remove(tut)
+                if ex.get("body"):
+                    self.bodies += 1
+                if fodder == "body":
+                    self.bodies -= 1
+                elif fodder in self.bf:
+                    self.bf.remove(fodder)
+                elif fodder:
+                    self.hand.remove(fodder)           # cast for {0}, then sacrificed
                 if sac:
                     self.bf.remove(sac)
                 if ex["how"] == "spoils":
@@ -1027,6 +1139,8 @@ class Game:
                     s = -1                         # phases out next turn; wait for Sands if there's another land
                 if ex.get("ruins"):
                     s = 4 - 2 if sum(x == "Land" for x in self.lands) >= 2 else -99
+                if ex.get("field"):
+                    s = 0.5 if sum(x == "Land" for x in self.lands) >= 2 else -99
                 if ex.get("bank") and name == "sands" and len(slots) > 2 and c in slots[2] \
                         and not any(self.on(x) for x in slots[2]):
                     s += 10
@@ -1036,7 +1150,7 @@ class Game:
             c = max(lands, key=score)
             if score(c) > -99:
                 self.hand.remove(c)
-                if card(c).get("ruins"):
+                if card(c).get("ruins") or card(c).get("field"):
                     for _ in range(2):
                         self.lands.remove("Land")
                 self.lands.append(c)
@@ -1186,6 +1300,11 @@ class Game:
         h = self.hand
         if self.drum(t):
             return True
+        if "Jeweled Lotus" in h and self.cmd is None:
+            h.remove("Jeweled Lotus")
+            self.mana += self.cmdr["cost"]
+            self.cast_cmd(t)
+            return True
         for c in ("Sol Ring", "Mana Vault", "Grim Monolith", "Mox Amber", "Mox Opal"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
@@ -1258,6 +1377,8 @@ class Game:
             for x in sorted((x for x in s if x in h and card(x)["kind"] not in (S, L)), key=cost):
                 if x == "Power Artifact" and not (self.on("Grim Monolith") or self.on("Basalt Monolith")):
                     continue
+                if x == "Hullbreaker Horror":
+                    continue                       # held for the turn it wins (won_main)
                 if self.can(x, t):
                     return self.cast(x, t)
         if miss and self.tutor_for([x for s in miss for x in s], t):
@@ -1276,7 +1397,7 @@ class Game:
             return True
         if self.extra_turn(t, False):
             return True
-        for c in ("Arcane Signet", "Talisman", "Mind Stone", "Coalition Relic", "Basalt Monolith", "Palladium Myr",
+        for c in ("Arcane Signet", "Talisman", "Mind Stone", "Coalition Relic", "Basalt Monolith", "Thran Dynamo", "Palladium Myr",
                   "Scientist Supreme of A.I.M.", "Springleaf Drum", "Black Market Connections"):
             if c in h and self.afford(cost(c), True):
                 return self.cast(c, t)
@@ -1315,7 +1436,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     assert blanks >= 0, f"{variant}: {len(deck)} cards for a {COMMANDERS[commander].get('library', 99)}-card library"
     deck += [f"Blank (mv {BLANK_MVS[i % len(BLANK_MVS)]})" for i in range(blanks)]
     rng = random.Random(seed)
-    sands_by, win_by, whys = Counter(), Counter(), Counter()
+    sands_by, win_by, whys, hull_by = Counter(), Counter(), Counter(), Counter()
     window, locked_rounds, lock_count, won_games = Counter(), 0, 0, 0
     spares = []
     for _ in range(trials):
@@ -1345,6 +1466,7 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
             g.extra = False
             if g.turn(t):
                 win_by[rnd] += 1
+                hull_by[rnd] += g.how == "hull"
                 won = t
                 break
             if t == why_turn:
@@ -1366,9 +1488,11 @@ def run(trials, seed, variant, sands_first=False, naive=False, why_turn=None):
     cum = lambda c, u: sum(v for k, v in c.items() if k <= u) / trials
     print(f"variant {variant} ({COMMANDERS[commander]['name']}){' (Sands first)' if sands_first else ''}"
           f"{' (old model)' if naive else ''}: {trials} games, seed {seed}, {blanks} blank slots")
-    print("round  Sands out by end of round  won by round")
+    hull = any(hull_by.values())
+    print("round  Sands out by end of round  won by round" + ("  (by Hullbreaker)" if hull else ""))
     for t in range(3, 11):
-        print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}")
+        print(f"{t:>4}   {cum(sands_by, t):>12.0%}             {cum(win_by, t):>6.0%}"
+              + (f"        {cum(hull_by, t):>6.0%}" if hull else ""))
     if won_games:
         mean = sum(k * v for k, v in window.items()) / won_games
         dist = ", ".join(f"{k}: {v / won_games:.0%}" for k, v in sorted(window.items()) if k <= 5)

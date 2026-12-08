@@ -1,6 +1,6 @@
 ## Gameplan
 
-A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (Strionic Resonator, Lithoform Engine, Abstruse Archaic or Gogo, Master of Mimicry) is a loop in your upkeep that loots through your library; Blue Sun's Zenith, found by the loop and cast with its mana, makes each opponent draw out their library. The rest of the deck is fast mana, about twenty tutors for those pieces, phasing and tapping effects that Sands turns into a lock, and counterspells to protect the pieces.
+A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (Strionic Resonator, Lithoform Engine, Abstruse Archaic or Gogo, Master of Mimicry) is a loop in your upkeep that loots through your library; Blue Sun's Zenith, found by the loop and cast with its mana, makes each opponent draw out their library. Hullbreaker Horror is a second way to win that doesn't need Sands. The rest of the deck is mana, about twenty tutors for those pieces, phasing and tapping effects that Sands turns into a lock, and counterspells to protect the pieces.
 
 ## How the loop works
 
@@ -13,9 +13,21 @@ A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (S
 - The toggle taps whatever it finds untapped. A copier you leave unused through your upkeep is tapped by it and misses the next one; activating it on some other trigger of yours, such as Thran Turbine's, keeps it in step. When the loop ends, the original trigger resolves last and toggles your permanents once more.
 - Without Blue Sun's Zenith, the loop's spare mana goes into Walking Ballista ({4} a counter, and each counter removed deals 1 damage), and Tezzeret's Simulacrum and Vodalian Illusionist untap with every copy.
 
+## Hullbreaker Horror
+
+- Hullbreaker Horror ({5}{U}{U}) has flash and can't be countered. While it is on the battlefield, each spell you cast triggers it: return a spell you don't control to its owner's hand, or a nonland permanent to its owner's hand. Casting Hullbreaker itself doesn't trigger it. The trigger resolves before the spell that caused it.
+- Two cheap permanents loop through it. Tap the one on the battlefield for mana, then cast the other from your hand; the trigger returns the tapped one to your hand. Cast that one, returning the other, and repeat.
+- What each cast nets:
+  - Sol Ring costs {1} and makes {C}{C}.
+  - Mox Amber costs {0} and makes one mana of a colour among your legendary creatures and planeswalkers: {U} or {B} with Vohar on the battlefield, nothing without.
+  - Basalt Monolith costs {3} and makes {C}{C}{C}.
+  - Ornithopter costs {0} and makes nothing.
+- So Sol Ring, or Mox Amber with Vohar, together with any other of the four, makes as much mana, and as many casts, as you like. Every cast's trigger must return the other piece, or the loop stops.
+- Walking Ballista spends that mana: cast it with X as large as you like, and each counter you remove deals 1 damage to any target.
+
 ## Under Sands
 
 - Nobody has an untap step, so a permanent phased out never phases back in while Sands is on the battlefield: Vodalian Illusionist, Spectral Adversary, March of Swirling Mist, Reality Ripple, Sapphire Charm, Vision Charm and Talon Gates of Madara exile for as long as Sands stays.
 - Opponents get their lands back by tapping them for mana before the toggle resolves. Countering your own Sands trigger in an opponent's upkeep (Stifle, Consign to Memory, Tale's End, Defabricate) leaves whatever they tapped last turn tapped. Tangle Wire's trigger is also yours in every upkeep; in an opponent's upkeep let Sands resolve first and Tangle Wire second.
-- Mana Vault, Grim Monolith and Basalt Monolith untap in your upkeep under Sands like everything else.
+- Basalt Monolith untaps in your upkeep under Sands like everything else.
 - Savor the Moment's extra turn has no untap step to skip, so under Sands it is a whole extra turn.

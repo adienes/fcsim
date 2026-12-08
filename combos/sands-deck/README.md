@@ -13,10 +13,77 @@ thorough". The third revision is the result of that search. Then: "Is vohar, vod
 another good option?" It is the faster commander; see "Vohar instead of Zellix and Scion". Then:
 "Also aren't there a bunch of artifact tutors? ... Why do we need blue sun's zenith? BTW another win
 con could be mathemagics". See "Why the Zenith" and "More artifact tutors". Then: "How else can we
-improve the deck? Make it a stronger lockout?" See "A stronger lock".
+improve the deck? Make it a stronger lockout?" See "A stronger lock". Then: "this vohar list is
+too expensive and too many GCs. do you think you can try to keep it as fast and strong, but cut out
+some of the top tutors? and for example we could add in the hullbreaker horror combo with sol ring
+and such". See "The budget list".
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
+
+## The budget list
+
+`vohar/current.txt` is now the budget list. It costs about $690 and has no Game Changers. The list it
+replaced (commit b8c0e37) cost about $8,900 and had 12. Five of its reserved-list cards made up
+$7,100 of that: Mishra's Workshop, Underground Sea, Mox Diamond, Grim Monolith and Transmute Artifact. Prices
+are from the card data and, for cards it has no price for, the cheapest paper printing on Scryfall.
+
+**Out (25 cards):**
+- **The 12 Game Changers:** Mana Vault, Grim Monolith, Chrome Mox, Mox Diamond, Ancient Tomb,
+  Mishra's Workshop, Demonic Tutor, Vampiric Tutor, Imperial Seal, Mystical Tutor, Force of Will and
+  Fierce Guardianship.
+- **The other reserved-list cards:** Underground Sea, Transmute Artifact and Scorched Ruins.
+- **Ten more lands:** the seven fetches, Prismatic Vista, Mana Confluence and City of Brass. The last
+  two cost a life each time they tap, so on every pass of the loop.
+
+**In:**
+- **Tutors, the best five of a screen:** Scheming Symmetry, Wishclaw Talisman, Transit Mage, Scour for
+  Scrap and Diabolic Tutor. Step Through took the eleventh slot.
+- **Mana and the Hullbreaker line:** Thran Dynamo, Hullbreaker Horror and Ornithopter.
+- **Protection:** An Offer You Can't Refuse and Spell Pierce, in place of the two Forces.
+- **Lands:** Lotus Field, Dimir Aqueduct and six cheap duals, plus four Islands and two Swamps.
+
+The lock and protection suite keeps its 20 slots.
+
+### Measured
+
+`goldfish.py`, 20,000 games a version, seeds 1 and 2:
+
+| Version | Price | Game Changers | Win by round 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The list it replaced (`vohar-v3lock4+pilot`) | ~$8,900 | 12 | 20% | 54–55% | 79% | 89% |
+| The budget list (`vohar-final+pilot+step`) | ~$690 | 0 | 6–7% | 34% | 71% | 87% |
+| + Ancient Tomb (`+tomb`) | +$125 | 1 | 9% | 39–40% | 73–74% | 87–88% |
+| + Mana Vault and Ancient Tomb (`+vault+tomb`) | +$235 | 2 | 11% | 41–42% | 74–75% | 87–88% |
+| + Mana Vault, Ancient Tomb and Demonic Tutor (`+vault+tomb+demonic`) | +$300 | 3 | 12% | 44% | 75% | 88% |
+
+Each Game Changer added back takes the place of the weakest fill: Step Through, then Diabolic Tutor,
+then Scour for Scrap. Ancient Tomb takes a land's place.
+
+- **A round slower at the fast end, within 2 points by round 8.** The cut fast mana is what bought rounds 5
+  and 6.
+- **Each card in the screen alone was worth 0 to 4 points** of win-by-round-6. The screen filled the
+  five freed tutor slots one card at a time, over a base with them blank: 26% by round 6, 60% by
+  round 7.
+  - Scheming Symmetry: +4.
+  - Wishclaw Talisman: +3.
+  - Transit Mage, Scour for Scrap, Diabolic Tutor and Cruel Tutor: +1 to +2.
+  - Thran Dynamo and a third two-mana rock: +1.
+  - Trinket Mage, Diabolic Intent, Jeweled Lotus, Etherium Sculptor and Springleaf Drum: 0.
+  - Cruel Tutor scored the same as Diabolic Tutor at twenty times the price.
+  - Scheming Symmetry and Wishclaw Talisman each hand an opponent a tutor too. A goldfish can't count
+    that cost.
+- **Hullbreaker Horror adds about 1 point to the goldfish.** The deck finds Sands first, and the
+  Hullbreaker line needs four pieces and about nine mana. Its value is elsewhere:
+  - **A win without Sands:** Sol Ring or Mox Amber, with any other of Sol Ring, Mox Amber, Basalt
+    Monolith and Ornithopter, makes infinite mana and casts, and Walking Ballista spends it. This
+    matters once an opponent removes Sands, which a goldfish never does.
+  - **Protection:** it has flash and can't be countered. While it is out, each spell you cast can
+    return an opponent's spell to their hand.
+- **Mox Amber ($82) is the priciest card left.** It makes mana only with Vohar on the battlefield, and
+  it is half of the Hullbreaker loop.
+  - Other cards over $25: Mana Drain, Force of Negation, Urza's Saga, Lotus Petal, Otawara, Tangle
+    Wire, Tezzeret the Seeker and Grim Tutor. They come to about $280.
 
 ## The idea
 
@@ -779,6 +846,10 @@ Also read and set aside:
     `vohar-v3lock1+pilot`, `lock3`, `lock4` (speed slots made lock slots), `+copylock`. Every run
     prints the lock window and the mana left over in it.
     `vohar-v3+pilot+drumcmd`, `vohar-v3land+pilot`, and `zellix-v3+vohar+pilot` (Vohar in the 99).
+  - The budget list: `vohar-final+pilot+step` (the list), `+cruel`, `+relic2` and `+blank` (the
+    eleventh slot). `vohar-final+pilot+vault+tomb` and the like put Game Changers back.
+    `vohar-scr+pilot+KEY` screens one card in the freed slots (`SCREEN`). `vohar-bud*` and
+    `vohar-v3lock4hull+pilot` are the first cuts. Every run counts Hullbreaker's wins.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.
