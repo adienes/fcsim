@@ -16,14 +16,17 @@ con could be mathemagics". See "Why the Zenith" and "More artifact tutors". Then
 improve the deck? Make it a stronger lockout?" See "A stronger lock". Then: "this vohar list is
 too expensive and too many GCs. do you think you can try to keep it as fast and strong, but cut out
 some of the top tutors? and for example we could add in the hullbreaker horror combo with sol ring
-and such". See "The budget list".
+and such". See "The budget list". Then: "you can keep _some_ gcs, just not the $1000 ones. I already
+own the tutors in anhelo.txt if you want to steal those to this deck". See "Three Game Changers
+back".
 
 Every card text and rules claim below was read from the local data. The numbers come from
 `scripts/goldfish.py`.
 
 ## The budget list
 
-`vohar/current.txt` is now the budget list. It costs about $690 and has no Game Changers. The list it
+The budget list costs about $690 and has no Game Changers; `vohar/current.txt` is now that list
+with three Game Changers back (the next section). The list it
 replaced (commit b8c0e37) cost about $8,900 and had 12. Five of its reserved-list cards made up
 $7,100 of that: Mishra's Workshop, Underground Sea, Mox Diamond, Grim Monolith and Transmute Artifact. Prices
 are from the card data and, for cards it has no price for, the cheapest paper printing on Scryfall.
@@ -84,6 +87,49 @@ then Scour for Scrap. Ancient Tomb takes a land's place.
   it is half of the Hullbreaker loop.
   - Other cards over $25: Mana Drain, Force of Negation, Urza's Saga, Lotus Petal, Otawara, Tangle
     Wire, Tezzeret the Seeker and Grim Tutor. They come to about $280.
+
+## Three Game Changers back
+
+`vohar/current.txt`: the budget list less Step Through, Diabolic Tutor and an Island, plus Demonic
+Tutor, Vampiric Tutor and Ancient Tomb. It costs about $935, or about $870 with the Demonic Tutor the
+owner has. It has three Game Changers. The owner's Anhelo list (`examples/anhelo.txt`) has three
+tutors in these colours: Demonic Tutor, Diabolic Intent and Dark Petition. Only Demonic Tutor made a
+difference.
+
+Measured with `goldfish.py`, 20,000 games a version, seeds 1 and 2. Each version starts from the budget
+list with Demonic Tutor in Step Through's place. Each Game Changer then takes the place of the
+weakest fill: Diabolic Tutor, then Scour for Scrap, then Thran Dynamo, then Transit Mage. Ancient Tomb
+takes an Island's place.
+
+| Version (`vohar-own+pilot+...`) | Adds | Game Changers | Win by round 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The list it replaced (`vohar-v3lock4+pilot`) | | 12 | 20% | 54–55% | 79% | 89% |
+| The budget list (`vohar-final+pilot+step`) | | 0 | 6–7% | 34% | 71% | 87% |
+| Demonic Tutor | $0 (owned) | 1 | 7% | 37% | 73% | 88% |
+| + Ancient Tomb | $125 | 2 | 10% | 41–42% | 75–76% | 88–89% |
+| **+ Ancient Tomb, Vampiric Tutor: the list** | $177 | 3 | 11–12% | 44–45% | 76% | 89% |
+| + Ancient Tomb, Mana Vault | $235 | 3 | 12% | 44% | 75–76% | 88% |
+| + Tomb, Vault, Vampiric | $287 | 4 | 13% | 46–47% | 76% | 87–88% |
+| + Tomb, Vault, Vampiric, Imperial Seal | $442 | 5 | 14–15% | 49% | 77% | 88% |
+| + Tomb, Vault, Vampiric, Seal, Chrome Mox | $606 | 6 | 16% | 50% | 76–77% | 87% |
+
+- **One at a time, over Demonic Tutor alone (37% by round 6):**
+  - Ancient Tomb: 41–42%.
+  - Mana Vault, Imperial Seal and Vampiric Tutor: 39–40%.
+  - Chrome Mox: 39%.
+  - Mystical Tutor: 36%. It took a tutor that finds anything, and finds only instants and sorceries.
+- **Diabolic Intent and Dark Petition** measured the same as the Diabolic Tutor or Scour for Scrap
+  they replaced: 37% by round 6 and 72–73% by round 7. Dark Petition's spell mastery is modelled
+  from the instants and sorceries the loot discards and the tutors cast. Diabolic Intent's fodder is
+  Ornithopter, Tezzeret's Simulacrum or a creature tutor's body. The lock creatures are blanks, so
+  the model undercounts its fodder.
+- **Every version is at 87–89% by round 8.** The Game Changers buy rounds 5 and 6 only. By round 6
+  the list gets about half the way back to the old list's 54–55%, and the five-card set most of the
+  way.
+- **Ancient Tomb's 2 life a tap isn't counted.** Each pass of the loop nets mana without it, so it
+  can stay untapped through the loop. The goldfish doesn't model life outside the loop.
+- **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
+  in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
 ## The idea
 
@@ -846,10 +892,12 @@ Also read and set aside:
     `vohar-v3lock1+pilot`, `lock3`, `lock4` (speed slots made lock slots), `+copylock`. Every run
     prints the lock window and the mana left over in it.
     `vohar-v3+pilot+drumcmd`, `vohar-v3land+pilot`, and `zellix-v3+vohar+pilot` (Vohar in the 99).
-  - The budget list: `vohar-final+pilot+step` (the list), `+cruel`, `+relic2` and `+blank` (the
+  - The budget list: `vohar-final+pilot+step`, `+cruel`, `+relic2` and `+blank` (the
     eleventh slot). `vohar-final+pilot+vault+tomb` and the like put Game Changers back.
     `vohar-scr+pilot+KEY` screens one card in the freed slots (`SCREEN`). `vohar-bud*` and
     `vohar-v3lock4hull+pilot` are the first cuts. Every run counts Hullbreaker's wins.
+  - Three Game Changers back: `vohar-own+pilot+tomb+vampiric` (the list), and the other sets in
+    `OWNED_SETS`; `vohar-own+pilot+petition`, `+intent` and `+intent4` swap in the owner's Anhelo tutors.
 - The other files in `scripts/` are the research behind this:
   - `cmdr_*.py`: the commander sweep.
   - `lich_*.py`: the draw-and-drain engine.

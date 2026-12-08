@@ -231,6 +231,8 @@ CARDS = {
     # sacrifice a creature as an additional cost: Ornithopter, Tezzeret's Simulacrum or a creature tutor's body
     "Diabolic Intent": dict(kind=T, cost=2, how="hand", find="any", sac_creature=True),
     "Jeweled Lotus": dict(kind=A, cost=0, jewel=True),          # three mana, only to cast the commander
+    # {3}{B}{B}, and {B}{B}{B} back with two instants or sorceries in the graveyard (spell mastery)
+    "Dark Petition": dict(kind=T, cost=5, how="hand", find="any", mastery=True),
 }
 WIZARDS = {"Gogo, Master of Mimicry", "Spellseeker", "Tribute Mage", "Transit Mage", "Trinket Mage"}
 # the lock and protection suite by mana value: Pact of Negation; March of Swirling Mist, Sapphire Charm,
@@ -364,6 +366,30 @@ def final_gcs(gcs):
     for k in gcs:
         deck.remove("Land" if BUDGET_GC[k] == "Ancient Tomb" else weakest.pop(0))
         deck.append(BUDGET_GC[k])
+    return deck
+
+
+# the owner's Anhelo list (examples/anhelo.txt) has Demonic Tutor, Diabolic Intent and Dark Petition. OWNED: the
+# budget list with Demonic Tutor for Step Through; then each Game Changer under $200 in place of the next weakest
+# fill (OWNED_WEAKEST), Ancient Tomb in a land's
+OWNED = [c for c in FINAL] + ["Demonic Tutor"]
+OWNED_WEAKEST = ["Diabolic Tutor", "Scour for Scrap", "Thran Dynamo", "Transit Mage", "Wishclaw Talisman"]
+OWNED_GC = {"tomb": "Ancient Tomb", "vault": "Mana Vault", "chrome": "Chrome Mox", "seal": "Imperial Seal",
+            "vampiric": "Vampiric Tutor", "mystical": "Mystical Tutor", "grim": "Grim Monolith"}
+OWNED_SETS = [(), ("tomb",), ("vault",), ("chrome",), ("seal",), ("vampiric",), ("mystical",), ("tomb", "vault"),
+              ("tomb", "vampiric"), ("tomb", "vault", "vampiric"), ("tomb", "vault", "chrome"),
+              ("tomb", "vault", "seal"), ("tomb", "vault", "vampiric", "chrome"), ("tomb", "vault", "vampiric", "seal"),
+              ("tomb", "vault", "vampiric", "mystical"), ("tomb", "vault", "vampiric", "chrome", "seal")]
+
+
+def owned_gcs(gcs, swap=None):
+    deck, weakest = list(OWNED), list(OWNED_WEAKEST)
+    if swap:
+        deck[deck.index(swap[0])] = swap[1]
+        weakest = [swap[1] if c == swap[0] else c for c in weakest]
+    for k in gcs:
+        deck.remove("Land" if OWNED_GC[k] == "Ancient Tomb" else weakest.pop(0))
+        deck.append(OWNED_GC[k])
     return deck
 
 
@@ -503,6 +529,10 @@ VARIANTS = {
     "vohar-budhull1+pilot": BUDGET + ["Hullbreaker Horror"],
     **{f"vohar-scr+pilot+{k}": SCREEN_BASE + [v] for k, v in SCREEN.items()},
     "vohar-scr+pilot": SCREEN_BASE,
+    **{"+".join(["vohar-own+pilot", *gcs]): owned_gcs(gcs) for gcs in OWNED_SETS},
+    "vohar-own+pilot+petition": owned_gcs((), ("Diabolic Tutor", "Dark Petition")),
+    "vohar-own+pilot+intent": owned_gcs((), ("Diabolic Tutor", "Diabolic Intent")),
+    "vohar-own+pilot+intent4": owned_gcs((), ("Scour for Scrap", "Diabolic Intent")),
     **{f"vohar-final+pilot+{k}": FINAL + ([v] if v else []) for k, v in FINAL_LAST.items()},
     **{f"vohar-final+pilot+{'+'.join(gcs)}": final_gcs(gcs)
        for gcs in BUDGET_GC_SETS + [("vault", "tomb", "grim"), ("demonic", "vampiric")]},
@@ -560,7 +590,7 @@ INSTSORC_TUTORS = {"Demonic Tutor", "Grim Tutor", "Vampiric Tutor", "Imperial Se
                    "Demonic Consultation", "Demonic Consultation (as tutor)", "Lim-Dûl's Vault",
                    "Clutch of the Undercity", "Merchant Scroll", "Shred Memory", "Diabolic Tutor", "Cruel Tutor",
                    "Scheming Symmetry", "Spoils of the Vault", "Beseech the Mirror", "Dramatic Reversal",
-                   "Scour for Scrap", "Dimir Machinations", "Step Through"}
+                   "Scour for Scrap", "Dimir Machinations", "Step Through", "Diabolic Intent", "Dark Petition"}
 
 
 class Game:
@@ -590,6 +620,8 @@ class Game:
         self.spare = {}             # turn -> mana left at its end beyond the first copy's, with Sands out
         self.how = None             # "hull" for a game Hullbreaker Horror's loop won
         self.bodies = 0             # creatures a creature tutor left on the battlefield (Diabolic Intent's fodder)
+        self.spells_gy = 0          # instants and sorceries in the graveyard (Dark Petition's spell mastery): tutors
+                                    # and rituals cast, and blanks discarded (most of the lock and protection are instants)
         role = self.cmdr["role"]
         fin = self.cmdr.get("finisher")
         sands_slots = ([["Sands of Time"], ALL_COPIERS] if role == "self" and (fin is None or fin in self.deckset) else
@@ -961,6 +993,9 @@ class Game:
                     continue
                 self.pay(n, False)
                 self.hand.remove(tut)
+                if ex.get("mastery") and self.spells_gy >= 2:
+                    self.mana += 3
+                self.spells_gy += tut in INSTSORC_TUTORS
                 if ex.get("body"):
                     self.bodies += 1
                 if fodder == "body":
@@ -1125,6 +1160,7 @@ class Game:
             junk = min(self.hand, key=lambda c: 4 if c in pieces else self.worth(c))
             self.hand.remove(junk)
             self.gy.append(junk)
+            self.spells_gy += card(junk)["kind"] == B or junk in INSTSORC_TUTORS
         if self.sands_since is not None and self.sands_since < t:
             self.spent.clear()
         lands = [c for c in self.hand if card(c)["kind"] == L]
@@ -1406,6 +1442,7 @@ class Game:
             if need is not None and self.mana >= cost(c) and need <= self.mana - cost(c) + card(c)["ritual"]:
                 h.remove(c)
                 self.mana += card(c)["ritual"] - cost(c)
+                self.spells_gy += 1
                 return True
         return False
 
