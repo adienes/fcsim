@@ -201,6 +201,26 @@ takes an Island's place.
   - **Sands in an opponent's upkeep helps a deck that spends mana at instant speed.** It taps out in response to
     the trigger and gets everything back untapped, as Hearthhull did in game 606.
 
+- **The owner chose to try Sands at instant speed** ("yes flash"). Sands that enters in the end step of the
+  opponent just before Vohar starts the loop in Vohar's next upkeep, the same upkeep as Sands cast in his main
+  phase the turn before. It can be answered only on the stack and in the rest of that end step: no player gets
+  priority in an untap step (rule 502.4), and the upkeep trigger is on the stack before anyone gets priority
+  (117.3a). Destroying Sands once that trigger is on the stack doesn't stop it or its copies (113.7a). No
+  opponent has an upkeep under it first.
+
+  | In | What it does | Price | Out |
+  | --- | --- | --- | --- |
+  | Final-Word Phantom {2}{U}, flash | "During each opponent's end step, you may cast spells as though they had flash": Sands, a creature copier or Vohar himself | $1.92 | Reality Ripple |
+  | Shimmer Myr {3}, flash | "You may cast artifact spells as though they had flash." An artifact, so the artifact tutors find it | $0.40 | Sapphire Charm |
+  | Borne Upon a Wind {1}{U}, instant | Spells this turn as though they had flash; draws a card | $1.63 | Vision Charm |
+  | Emergence Zone (land) | {1}, {T}, sacrifice it: the same, for this turn | $3.63 | A Swamp: blue was the short colour in the games |
+
+  With Tidal Barracuda and Whir of Invention (an instant that puts Sands onto the battlefield) already in the
+  list, that makes six ways. The three cut cards are one-shot phasing, which the goldfish counts as blanks, as
+  it does the three new spells, so the goldfish speed is unchanged but for the land; not re-measured. The
+  primer states the timing and the mana, in a section only Vohar's pilot sees. The same three seeds replay
+  against the same three decks.
+
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
