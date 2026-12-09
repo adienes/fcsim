@@ -224,6 +224,7 @@ takes an Island's place.
   | Seed | Rounds | Winner | Sands | Flash cards drawn | Cost |
   | --- | --- | --- | --- | --- | --- |
   | 606 | 8 | Hearthhull | Onto the battlefield in round 4, in Vohar's main phase, by Tezzeret the Seeker's −4. Anhelo bounced Abstruse Archaic, the only copier, that turn; Gandalf countered it with Delay when it was recast in round 5. Hearthhull found Tear Asunder with Scheming Symmetry and exiled Sands in its round-5 turn | None. Whir of Invention was held three rounds for want of {U}{U}{U} | $36.99 |
+| 607 | 7 | **Vohar** | Whir of Invention (X = 4) put it onto the battlefield in the end step of round 7's Hearthhull turn, the turn just before Vohar's; nobody responded. In Vohar's upkeep Gogo copied the trigger again and again, and Tezzeret's Simulacrum, untapped by each copy, drained Gandalf and Hearthhull to 0. Hearthhull had killed Anhelo that turn. Vohar himself had died in round 5 and was not recast; the loop needed neither him nor Blue Sun's Zenith | Shimmer Myr, discarded to Vohar's loot | $21.28 |
 
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
