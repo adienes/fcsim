@@ -1,0 +1,106 @@
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Big Score
+1 Black Market Connections
+1 Blood Crypt
+1 Bloodghast
+1 Bloodstained Mire
+1 Brainstorm
+1 Cabal Ritual
+1 Channeled Force
+1 Choked Estuary
+1 Command Tower
+1 Cormela, Glamour Thief
+1 Counterspell
+1 Crackle with Power
+1 Crumbling Necropolis
+1 Cryptic Pursuit
+1 Cut/Ribbons
+1 Dark Petition
+1 Deadly Dispute
+1 Demand Answers
+1 Demonic Tutor
+1 Diabolic Intent
+1 Dig Through Time
+1 Exotic Orchard
+1 Expressive Iteration
+1 Fire Covenant
+1 Foreboding Ruins
+1 Forsaken Miner
+1 Frantic Search
+1 Ghoulish Procession
+1 Inspired Tinkering
+6 Island
+1 Jadar, Ghoulcaller of Nephalia
+1 Kess, Dissident Mage
+1 Lagomos, Hand of Hatred
+1 Lórien Revealed
+1 Mana Drain
+1 Mana Geyser
+1 Timeline Culler
+1 Mishra's Bauble
+1 Morphic Pool
+4 Mountain
+1 Mystic Remora
+1 Narset's Reversal
+1 Negate
+1 Orcish Bowmasters
+1 Polluted Delta
+1 Ponder
+1 Preordain
+1 Hullbreaker Horror
+1 Reflecting Pool
+1 Riveteers Requisitioner
+1 Scalding Tarn
+1 Seize the Spoils
+1 Shipwreck Marsh
+1 Shivan Reef
+1 Sinister Concierge
+1 Sink into Stupor
+1 Snap
+1 Snapcaster Mage
+1 Sol Ring
+1 Soul Shatter
+1 Spell Pierce
+1 Spell Swindle
+1 Startle
+1 Steam Vents
+1 Sunken Hollow
+4 Swamp
+1 Swan Song
+1 Tainted Pact
+1 Talisman of Creativity
+1 Talisman of Dominance
+1 Talisman of Indulgence
+1 The One Ring
+1 Thrill of Possibility
+1 Thunderclap Drake
+1 Torment of Hailfire
+1 Toxic Deluge
+1 Tragic Slip
+1 Training Center
+1 Treasure Cruise
+1 Unexpected Windfall
+1 Unwind
+1 Waterlogged Teachings
+1 Watery Grave
+1 Xander's Lounge
+
+SIDEBOARD:
+1 Abstract Paintmage
+1 Archmage Emeritus
+1 Double Vision
+1 Goblin Electromancer
+1 Harmonized Trio
+1 Lier, Disciple of the Drowned
+1 Mathemagics
+1 Molten-Core Maestro
+1 Past in Flames
+1 Rapturous Moment
+1 Splatter Technique
+1 Mental Misstep
+1 Twinning Staff
+1 Resonating Lute
+
+1 Anhelo, the Painter

@@ -1,0 +1,79 @@
+1 Agate Instigator
+1 Arcane Signet
+1 Arena of Glory
+1 Ashnod's Altar
+1 Battle Hymn
+1 Blasphemous Act
+1 Brazen Cannonade
+1 Burning Inquiry
+1 Castle Embereth
+1 Cavalcade of Calamity
+1 Chaos Warp
+1 City on Fire
+1 Command Beacon
+1 Connecting the Dots
+1 Containment Construct
+1 Curse of Opulence
+1 Cursed Mirror
+1 Descent into Avernus
+1 Dolmen Gate
+1 Dreadmaw's Ire
+1 Fiery Emancipation
+1 Fire Diamond
+1 Forgotten Cave
+1 Geier Reach Sanitarium
+1 Geth's Grimoire
+1 Gibbering Fiend
+1 Glint-Horn Buccaneer
+1 Goblin Bombardment
+1 Heat Stroke
+1 Hellrider
+1 Idol of Oblivion
+1 Impact Tremors
+1 Inti, Seneschal of the Sun
+1 Irencrag Pyromancer
+1 Lightning Greaves
+1 Liquimetal Torque
+1 Magus of the Wheel
+1 Manabarbs
+1 Mechanized Warfare
+1 Mikokoro, Center of the Sea
+1 Mind Stone
+1 Monument to Endurance
+27 Mountain
+1 Ojer Axonil, Deepest Might
+1 Professional Face-Breaker
+1 Purphoros, God of the Forge
+1 Raid Bombardment
+1 Razorkin Needlehead
+1 Roaming Throne
+1 Roiling Vortex
+1 Ruby Medallion
+1 Scrawling Crawler
+1 Shared Animosity
+1 Shivan Gorge
+1 Skullclamp
+1 Snort
+1 Sol Ring
+1 Solphim, Mayhem Dominus
+1 Spellshock
+1 Spiked Corridor/Torture Pit
+1 Spinerock Knoll
+1 Springleaf Drum
+1 Temple Bell
+1 Tempt with Mayhem
+1 The Rollercrusher Ride
+1 Tibalt's Trickery
+1 Torbran, Thane of Red Fell
+1 Twinflame Tyrant
+1 Vandalblast
+1 Wheel of Misfortune
+1 Winds of Change
+1 Zariel, Archduke of Avernus
+1 Zenith Chronicler
+
+SIDEBOARD:
+1 Master of Barbs
+1 The Beacon of Kahless
+
+1 Zurzoth, Chaos Rider

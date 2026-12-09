@@ -1,0 +1,92 @@
+1 Aclazotz, Deepest Betrayal
+1 Arcane Signet
+1 Archfiend of Despair
+1 Arena of Glory
+1 Artisan of Kozilek
+1 Black Market Connections
+1 Blackcleave Cliffs
+1 Blazemire Verge
+1 Blightsteel Colossus
+1 Blightstep Pathway
+1 Blood Crypt
+1 Bloodsoaked Insight
+1 Bloodstained Mire
+1 Bolt Bend
+1 Boltwave
+1 Burning-Rune Demon
+1 Burnt Offering
+1 Caustic Bronco
+1 Command Tower
+1 Creeping Bloodsucker
+1 Cryptolith Fragment
+1 Dauthi Voidwalker
+1 Demonlord Belzenlok
+1 Descent into Avernus
+1 Dragonhawk, Fate's Tempest
+1 Dragonskull Summit
+1 Dread Cacodemon
+1 Emrakul, the Promised End
+1 Fell the Profane
+1 Foreboding Ruins
+1 Gix's Command
+1 Grab the Prize
+1 Hoarding Broodlord
+1 Imp's Mischief
+1 Jagged Barrens
+1 Kaya's Ghostform
+1 Keen Duelist
+1 Knollspine Dragon
+1 Kozilek, Butcher of Truth
+1 Light Up the Stage
+1 Lightning Greaves
+1 Malakir Rebirth
+1 Mount Doom
+8 Mountain
+1 Oblivion Sower
+1 Phyrexian Fleshgorger
+1 Pilgrim's Eye
+1 Plague Spitter
+1 Protection Racket
+1 Ragavan, Nimble Pilferer
+1 Rakdos Signet
+1 Razaketh, the Foulblooded
+1 Red Dragon
+1 Risky Shortcut
+1 Rot-Curse Rakshasa
+1 Rune-Scarred Demon
+1 Sanctum of Stone Fangs
+1 Scrawling Crawler
+1 Shivan Devastator
+1 Sire of Insanity
+1 Sire of Seven Deaths
+1 Skittering Cicada
+1 Spear Spewer
+1 Storm Caller
+1 Stormfist Crusader
+1 Sulfurous Springs
+1 Summon: Bahamut
+12 Swamp
+1 Swiftfoot Boots
+1 Tainted Peak
+1 Talisman of Indulgence
+1 Temple of Malice
+1 Temporal Extortion
+1 Terror of the Peaks
+1 Ulamog, the Ceaseless Hunger
+1 Ulamog, the Defiler
+1 Ulamog, the Infinite Gyre
+1 Untimely Malfunction
+1 Valgavoth, Harrower of Souls
+1 Vilis, Broker of Blood
+1 Void Winnower
+
+SIDEBOARD:
+1 Cast Away Doubt
+1 Emrakul, the Exigent Doom
+1 Infernal Sovereign
+1 Queen's Diamond
+1 Raucous Theater
+1 Redirect Lightning
+1 Rubble Rouser
+
+1 Rakdos, Lord of Riots
