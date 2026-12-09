@@ -221,6 +221,10 @@ takes an Island's place.
   primer states the timing and the mana, in a section only Vohar's pilot sees. The same three seeds replay
   against the same three decks.
 
+  | Seed | Rounds | Winner | Sands | Flash cards drawn | Cost |
+  | --- | --- | --- | --- | --- | --- |
+  | 606 | 8 | Hearthhull | Onto the battlefield in round 4, in Vohar's main phase, by Tezzeret the Seeker's −4. Anhelo bounced Abstruse Archaic, the only copier, that turn; Gandalf countered it with Delay when it was recast in round 5. Hearthhull found Tear Asunder with Scheming Symmetry and exiled Sands in its round-5 turn | None. Whir of Invention was held three rounds for want of {U}{U}{U} | $36.99 |
+
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
 
