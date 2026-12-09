@@ -9,7 +9,7 @@
 1 Takenuma, Abandoned Mire
 7 Island
 1 Ancient Tomb
-3 Swamp
+2 Swamp
 1 Inventors' Fair
 1 Urza's Saga
 1 Talon Gates of Madara
@@ -63,9 +63,6 @@
 1 Vodalian Illusionist
 1 Spectral Adversary
 1 March of Swirling Mist
-1 Reality Ripple
-1 Sapphire Charm
-1 Vision Charm
 1 Tangle Wire
 1 Stifle
 1 Consign to Memory
@@ -89,5 +86,9 @@
 1 Demonic Tutor
 1 An Offer You Can't Refuse
 1 Spell Pierce
+1 Emergence Zone
+1 Borne Upon a Wind
+1 Final-Word Phantom
+1 Shimmer Myr
 
 1 Vohar, Vodalian Desecrator

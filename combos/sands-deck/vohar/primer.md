@@ -13,6 +13,20 @@ A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (S
 - The toggle taps whatever it finds untapped. A copier you leave unused through your upkeep is tapped by it and misses the next one; activating it on some other trigger of yours, such as Thran Turbine's, keeps it in step. When the loop ends, the original trigger resolves last and toggles your permanents once more.
 - Without Blue Sun's Zenith, the loop's spare mana goes into Walking Ballista ({4} a counter, and each counter removed deals 1 damage), and Tezzeret's Simulacrum and Vodalian Illusionist untap with every copy.
 
+## Sands at instant speed
+
+- What casts Sands of Time as though it had flash:
+  - Final-Word Phantom ({2}{U}, flash): "During each opponent's end step, you may cast spells as though they had flash."
+  - Shimmer Myr ({3}, flash): "You may cast artifact spells as though they had flash."
+  - Borne Upon a Wind ({1}{U}, instant, draws a card) and Emergence Zone ({1}, {T}, sacrifice it): you may cast spells this turn as though they had flash.
+  - Tidal Barracuda: any player may cast spells as though they had flash.
+  - Whir of Invention is an instant that puts Sands straight onto the battlefield, with X = 4.
+- Sands that enters in the end step of the opponent whose turn comes just before yours starts the loop in your next upkeep, the same upkeep as Sands cast in your main phase the turn before. Your untap step is skipped, and the trigger in your upkeep untaps the lands and rocks you tapped to cast it.
+- No opponent has an upkeep with that Sands on the battlefield before your loop, so none of them can tap everything in response to its toggle and get it all back untapped.
+- It can be answered only on the stack and in the rest of that end step. No player gets priority in an untap step, and your upkeep's Sands trigger is on the stack before anyone gets priority in your upkeep. Once that trigger is on the stack, destroying Sands stops neither it nor its copies (rule 113.7a).
+- The mana is the same as for the main-phase line, plus Borne's or Emergence Zone's cost: Sands's {4} at that end step, and {2} still untapped in your upkeep for the first copy, or Thran Turbine's. What you tap during the opponents' turns stays tapped through your skipped untap step until a copy untaps it; mana held up through the round and not spent is still there at that last end step.
+- A creature cast in that end step has been under your control since your turn began, so it can tap in your upkeep: Abstruse Archaic, Gogo, or Vohar himself cast from the command zone.
+
 ## Hullbreaker Horror
 
 - Hullbreaker Horror ({5}{U}{U}) has flash and can't be countered. While it is on the battlefield, each spell you cast triggers it: return a spell you don't control to its owner's hand, or a nonland permanent to its owner's hand. Casting Hullbreaker itself doesn't trigger it. The trigger resolves before the spell that caused it.
@@ -34,7 +48,7 @@ A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (S
 
 ## Under Sands
 
-- Nobody has an untap step, so a permanent phased out never phases back in while Sands is on the battlefield: Vodalian Illusionist, Spectral Adversary, March of Swirling Mist, Reality Ripple, Sapphire Charm, Vision Charm and Talon Gates of Madara exile for as long as Sands stays.
+- Nobody has an untap step, so a permanent phased out never phases back in while Sands is on the battlefield: Vodalian Illusionist, Spectral Adversary, March of Swirling Mist and Talon Gates of Madara exile for as long as Sands stays.
 - Opponents get their lands back by tapping them for mana before the toggle resolves. Countering your own Sands trigger in an opponent's upkeep (Stifle, Consign to Memory, Tale's End, Defabricate) leaves whatever they tapped last turn tapped. Tangle Wire's trigger is also yours in every upkeep; in an opponent's upkeep let Sands resolve first and Tangle Wire second.
 - Basalt Monolith untaps in your upkeep under Sands like everything else.
 - Savor the Moment's extra turn has no untap step to skip, so under Sands it is a whole extra turn.
