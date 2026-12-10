@@ -1,54 +1,58 @@
 ## Gameplan
 
-A blue-black Sands of Time combo deck. Sands of Time plus Vohar plus a copier (Strionic Resonator, Lithoform Engine, Abstruse Archaic or Gogo, Master of Mimicry) is a loop in your upkeep that loots through your library; Blue Sun's Zenith, found by the loop and cast with its mana, makes each opponent draw out their library. Hullbreaker Horror is a second way to win that doesn't need Sands. The rest of the deck is mana, about twenty tutors for those pieces, phasing and tapping effects that Sands turns into a lock, and counterspells to protect the pieces.
+A Bracket 4 blue-black Sands of Time combo-control deck (no Thassa's Oracle). Play a tight B4 midrange/control opening using card-advantage engines (Rhystic Study, Mystic Remora, The One Ring, Orcish Bowmasters, Opposition Agent) and Vohar's looting, then close through one of three interlocking artifact/graveyard win lines:
 
-## How the loop works
+1. **Sands of Time upkeep loop (primary):** Sands of Time + a copier (Strionic Resonator, Lithoform Engine, Abstruse Archaic, or Gogo, Master of Mimicry) + an outlet (Vohar or The One Ring looting/drawing into Blue Sun's Zenith, Walking Ballista, or Urza, Lord High Artificer).
+2. **Vohar Reanimator + Gifts Ungiven → Hullbreaker Horror (secondary):** Loot or Entomb Hullbreaker Horror (or resolve an end-step Gifts Ungiven pile of Hullbreaker Horror + Reanimate + Animate Dead + Necromancy) to cheat Hullbreaker into play on turns 2–5, then loop mana rocks for infinite mana and bounces.
+3. **Forensic Gadgeteer + Basalt Monolith (tertiary):** Forensic Gadgeteer reduces Basalt Monolith's untap cost from {3} to {2}, creating infinite colorless mana immediately to win with Walking Ballista, Urza, or Gogo + Vohar/The One Ring.
 
-- Sands of Time's upkeep trigger is yours in every player's upkeep. It toggles the permanents of the player whose upkeep it is: their tapped artifacts, creatures and lands untap, and their untapped ones tap.
-- In your upkeep, with the Sands trigger on the stack: tap Vohar to loot, tap your lands and rocks for mana, and activate an untapped copier targeting the Sands trigger. The copy resolves first and untaps everything you tapped, Vohar and the copier included. Repeat. Mana stays in your pool until the upkeep step ends, so every pass adds what your mana sources make minus the copy's cost ({2} for Strionic Resonator, Lithoform Engine or Gogo with X = 1; {1} for Abstruse Archaic, which can copy Sands because Sands is colourless).
-- Each loot that discards an instant or sorcery makes each opponent lose 1 life.
-- Vohar's loot keeps a card only if your hand already holds one: with an empty hand, the card drawn is the card discarded, so a loop begun with no card in hand finds nothing.
-- Blue Sun's Zenith is an instant: cast it in the same upkeep with X greater than an opponent's library. A player who draws from an empty library loses the next time state-based actions are checked. The Zenith shuffles itself back into your library, so keep looting to find it again for the next opponent, and stop before your own library runs out.
-- Starting the loop: the copier must be untapped when the Sands trigger goes on the stack, and the first copy must be paid for before anything untaps. Leave its cost open at the end of your turn, or have Thran Turbine, whose {C}{C} in your upkeep can pay for an ability.
-- The toggle taps whatever it finds untapped. A copier you leave unused through your upkeep is tapped by it and misses the next one; activating it on some other trigger of yours, such as Thran Turbine's, keeps it in step. When the loop ends, the original trigger resolves last and toggles your permanents once more.
-- Without Blue Sun's Zenith, the loop's spare mana goes into Walking Ballista ({4} a counter, and each counter removed deals 1 damage), and Tezzeret's Simulacrum and Vodalian Illusionist untap with every copy.
+## How the Sands of Time loop works
 
-## Sands at instant speed
+- Sands of Time's upkeep trigger is yours in every player's upkeep. It toggles the permanents of the player whose upkeep it is: tapped artifacts, creatures, and lands untap; untapped ones tap.
+- In your upkeep, with the Sands trigger on the stack: tap Vohar (or The One Ring) to loot/draw, tap your lands and rocks (and artifacts via Urza) for mana, and activate an untapped copier targeting the Sands trigger. The copy resolves first and untaps everything you tapped, including the copier. Repeat. Mana stays in your pool until the upkeep step ends, so every pass adds what your sources make minus the copy cost ({1} for Abstruse Archaic; {1} for Strionic Resonator or Lithoform Engine with Forensic Gadgeteer; otherwise {2}).
+- Blue Sun's Zenith is an instant: cast it in the same upkeep with X greater than an opponent's library, let it shuffle back, keep looting/drawing to find it again for the next opponent, and stop before your own library runs out.
+- **Starting the loop:** The copier must be untapped when the Sands trigger goes on the stack, and the first copy must be paid before anything untaps. Leave its cost open at the end of your turn, OR have Thran Turbine ({C}{C} in upkeep), OR have **Unstoppable Plan** (untaps all your rocks, copiers, Vohar, and The One Ring at your end step!), OR tap non-mana artifacts via Urza.
+- **Keep copiers in step:** Without Unstoppable Plan, a copier left unused through your upkeep gets tapped by Sands. Unstoppable Plan, Tezzeret, Cruel Captain (0), and Minamo (for Gogo) all untap a tapped copier.
+- **Alternative Sands payoffs:** Walking Ballista ({4} per counter; {3} with Forensic Gadgeteer) or Urza, Lord High Artificer ({5} exiles and casts your library) win even if Vohar or Blue Sun's Zenith is gone. The One Ring draws 1+2+3+... cards per upkeep loop pass with zero life loss until a future upkeep.
 
-- What casts Sands of Time as though it had flash:
-  - Final-Word Phantom ({2}{U}, flash): "During each opponent's end step, you may cast spells as though they had flash."
-  - Shimmer Myr ({3}, flash): "You may cast artifact spells as though they had flash."
-  - Borne Upon a Wind ({1}{U}, instant, draws a card) and Emergence Zone ({1}, {T}, sacrifice it): you may cast spells this turn as though they had flash.
-  - Tidal Barracuda: any player may cast spells as though they had flash.
-  - Whir of Invention is an instant that puts Sands straight onto the battlefield, with X = 4.
-- Sands that enters in the end step of the opponent whose turn comes just before yours starts the loop in your next upkeep, the same upkeep as Sands cast in your main phase the turn before. Your untap step is skipped, and the trigger in your upkeep untaps the lands and rocks you tapped to cast it.
-- No opponent has an upkeep with that Sands on the battlefield before your loop, so none of them can tap everything in response to its toggle and get it all back untapped.
-- It can be answered only on the stack and in the rest of that end step. No player gets priority in an untap step, and your upkeep's Sands trigger is on the stack before anyone gets priority in your upkeep. Once that trigger is on the stack, destroying Sands stops neither it nor its copies (rule 113.7a).
-- The mana is the same as for the main-phase line, plus Borne's or Emergence Zone's cost: Sands's {4} at that end step, and {2} still untapped in your upkeep for the first copy, or Thran Turbine's. What you tap during the opponents' turns stays tapped through your skipped untap step until a copy untaps it; mana held up through the round and not spent is still there at that last end step.
-- A creature cast in that end step has been under your control since your turn began, so it can tap in your upkeep: Abstruse Archaic, Gogo, or Vohar himself cast from the command zone.
+## Sands at instant speed & uncounterability
 
-## Hullbreaker Horror
+- **Instant-speed Sands deployment:**
+  - **Whir of Invention** ({X}{U}{U}{U}, improvise): instant that puts Sands (X=4), The One Ring (X=4), Strionic Resonator (X=2), Mana Vault (X=1), or Tangle Wire (X=3) straight onto the battlefield.
+  - **Liberator, Urza's Battlethopter** ({3}, flash, artifact): lets you cast colorless spells AND artifact spells with flash — including Sands of Time, Abstruse Archaic, Strionic Resonator, Lithoform Engine, The One Ring, Walking Ballista, and Tangle Wire.
+  - **Borne Upon a Wind** ({1}{U}, instant, draws a card) and **Emergence Zone** ({1}, {T}, sac): flash for all spells this turn.
+- **Mistrise Village:** `{U}, {T}: The next spell you cast this turn can't be countered.` Use it to make Sands of Time, Whir of Invention, Gifts Ungiven, or Blue Sun's Zenith uncounterable.
+- Deploying Sands on the end step of the opponent immediately before your turn skips your untap step and starts your upkeep loop immediately with zero opponent upkeeps in between. Once your upkeep Sands trigger is on the stack, destroying Sands does not stop it or its copies (rule 113.7a).
 
-- Hullbreaker Horror ({5}{U}{U}) has flash and can't be countered. While it is on the battlefield, each spell you cast triggers it: return a spell you don't control to its owner's hand, or a nonland permanent to its owner's hand. Casting Hullbreaker itself doesn't trigger it. The trigger resolves before the spell that caused it.
-- Two cheap permanents loop through it. Tap the one on the battlefield for mana, then cast the other from your hand; the trigger returns the tapped one to your hand. Cast that one, returning the other, and repeat.
-- What each cast nets:
-  - Sol Ring costs {1} and makes {C}{C}.
-  - Mox Amber costs {0} and makes one mana of a colour among your legendary creatures and planeswalkers: {U} or {B} with Vohar on the battlefield, nothing without.
-  - Basalt Monolith costs {3} and makes {C}{C}{C}.
-  - Ornithopter costs {0} and makes nothing.
-- So Sol Ring, or Mox Amber with Vohar, together with any other of the four, makes as much mana, and as many casts, as you like. Every cast's trigger must return the other piece, or the loop stops.
-- Walking Ballista spends that mana: cast it with X as large as you like, and each counter you remove deals 1 damage to any target.
+## Vohar Reanimator, Gifts Ungiven & Hullbreaker Horror
 
-## Vohar's sacrifice
+- **Deterministic Gifts Ungiven pile (instant speed on opponent's end step):** Search for `Hullbreaker Horror`, `Reanimate`, `Animate Dead`, and `Necromancy`.
+  - If they bin Hullbreaker, you have a reanimation spell in hand to cheat it in next turn for 1–3 mana.
+  - If they give you Hullbreaker in hand, tap Vohar to discard Hullbreaker and reanimate it anyway.
+- **Other Gifts / Entomb / Reanimate lines:**
+  - `Entomb` ({B}) into `Reanimate` ({B}) / `Animate Dead` ({1}{B}) / flash `Necromancy` ({2}{B}) cheats `Hullbreaker Horror`, `Abstruse Archaic` (saving 3 mana!), `Gogo, Master of Mimicry`, or `Urza` straight onto the battlefield.
+  - Casting `Necromancy` on the previous opponent's end step brings back `Abstruse Archaic` or `Gogo` with no summoning sickness on your upkeep.
+  - You can also reanimate opponents' best dead creatures in B4 pods.
+- **Hullbreaker Horror loops:** Any net-positive rock (`Sol Ring`, `Mana Vault`, `Mox Opal` with metalcraft, `Mox Amber` with Vohar/Gogo/Urza) paired with another mana-positive/neutral rock (`Lotus Petal`, `Basalt Monolith`, or a 2-mana rock paired with `Mana Vault`) makes infinite mana and bounces all opponents' nonland permanents and spells. Win with `Walking Ballista`, `Urza`, or `Blue Sun's Zenith`.
 
-- "{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery." You still pay the spell's own cost.
-- A tutor already cast can be cast once more, which finds a second piece: Demonic Tutor, Vampiric Tutor, Grim Tutor, Lim-Dûl's Vault, Scheming Symmetry, Merchant Scroll, Fabricate, Scour for Scrap, Whir of Invention, Reshape (with another artifact to sacrifice) and Beseech the Mirror. Perplex, Muddle the Mixture and Clutch of the Undercity search only when transmuted from your hand; cast from the graveyard they are a counterspell or a bounce spell.
-- Vohar can go to the command zone and costs {2} more each time he is cast from it. Cast again, he can loot from your next turn's upkeep, so the loop can go then. While he is gone, Mox Amber makes no mana, and the loop has no looter unless Walking Ballista is on the battlefield to spend its mana.
-- Savor the Moment cast from the graveyard is another extra turn.
+## Executing Deterministic Loops in the Simulator
 
-## Under Sands
+- **Basalt Monolith + Forensic Gadgeteer:** Once both are on the battlefield and `Basalt Monolith`'s `{2}: Untap` ability is in your legal options, use `action="loop"` with `steps=[monolith_untap_index]`, `repeat=80`, `float_mana=true` to generate +80 colorless mana in ONE decision, then cast `Walking Ballista` for lethal X (or activate `Urza, Lord High Artificer` repeatedly)!
+- **Sands of Time + Copier (+ Vohar / The One Ring):** In your upkeep with the `Sands of Time` trigger on the stack, use `action="loop"` with `steps=[vohar_loot_index, copier_index]` (or just `[copier_index]` to build mana first), `repeat=40`, `float_mana=true`. The engine floats all painless `{T}` mana, loots/copies through real Forge rules, protects finishers from discard, and wakes you up with 100+ mana and `Blue Sun's Zenith` in hand to deck every opponent!
+- **The One Ring life management:** Watch burden counters vs burn/group-slug tables — bounce `The One Ring` (`Chain of Vapor` / `Otawara`), bargain it to `Beseech the Mirror`, or close the game before burden counters reach lethal.
 
-- Nobody has an untap step, so a permanent phased out never phases back in while Sands is on the battlefield: Vodalian Illusionist, Spectral Adversary, March of Swirling Mist and Talon Gates of Madara exile for as long as Sands stays.
-- Opponents get their lands back by tapping them for mana before the toggle resolves. Countering your own Sands trigger in an opponent's upkeep (Stifle, Consign to Memory, Tale's End, Defabricate) leaves whatever they tapped last turn tapped. Tangle Wire's trigger is also yours in every upkeep; in an opponent's upkeep let Sands resolve first and Tangle Wire second.
-- Basalt Monolith untaps in your upkeep under Sands like everything else.
-- Savor the Moment's extra turn has no untap step to skip, so under Sands it is a whole extra turn.
+## Key Synergies & Lock Tricks
+
+- **Unstoppable Plan ({2}{U}):** Untaps all nonland permanents at your end step. Turns `Mana Vault` and `Basalt Monolith` into permanent +3 mana engines even before Sands lands, doubles `Vohar` loots and `The One Ring` draws every turn cycle, lets you tap out main phase and still hold full rock mana for interaction/first copy, and resets tapped copiers.
+- **Forensic Gadgeteer + Basalt Monolith:** Gadgeteer cuts Basalt Monolith's untap from {3} to {2}, producing infinite `{C}` on the spot, cuts `Strionic Resonator`/`Lithoform Engine` to `{1}`, and floods the board with Clues for `Mox Opal`, `Whir`, `Beseech the Mirror` bargain, and `Urza`.
+- **Tezzeret, Cruel Captain ({3}, loyalty 4):** `-3` fetches `Mana Vault`, `Sol Ring`, `Mox Opal`, `Mox Amber`, `Lotus Petal`, `Thran Turbine`, or `Walking Ballista`; `0` untaps `Mana Vault`, `Basalt Monolith`, `The One Ring`, `Vohar`, or a copier; gains loyalty whenever any artifact or Clue enters.
+- **Top-of-deck tutors + Vohar:** Cast `Vampiric Tutor`, `Mystical Tutor`, or `Lim-Dûl's Vault`, then immediately tap Vohar to draw the tutored card into your hand on the same turn.
+- **Vohar's tap loot costs ZERO mana (`{T}` only — NOT `{U}{B}`!):** Once Vohar has no summoning sickness, tap him every turn cycle for free to loot (discarding excess lands, Hullbreaker Horror/Abstruse Archaic for Reanimate, or instants/sorceries to drain 1).
+- **Vohar's sacrifice (`{2}`, sac, sorcery speed):** Recasts `Demonic Tutor`, `Vampiric Tutor`, `Mystical Tutor`, `Entomb`, `Reanimate`, `Gifts Ungiven`, `Whir of Invention`, `Beseech the Mirror`, `Fabricate`, `Merchant Scroll`, `Savor the Moment`, or `Toxic Deluge` from your graveyard.
+- **Opposition Agent + Wishclaw Talisman:** Hold Opposition Agent (or win the same turn) before giving away Wishclaw, or bounce Wishclaw with `Chain of Vapor` / `Hullbreaker`.
+- **Under Sands:**
+  - `Mana Vault` and `Basalt Monolith` untap for free every upkeep.
+  - `Savor the Moment` is a 3-mana Time Walk that triggers your winning upkeep immediately.
+  - `Tangle Wire`: in opponents' upkeeps order Sands first and Wire second; in yours order Wire first and Sands second.
+  - Counter your own Sands trigger in an opponent's upkeep with `Stifle` or `Consign to Memory` to leave everything they tapped last turn tapped.
+  - `Spectral Adversary` and `Talon Gates of Madara` permanently exile threats while Sands is out (and can save your Sands from exile removal).

@@ -1,94 +1,96 @@
+1 Polluted Delta
+1 Flooded Strand
+1 Misty Rainforest
+1 Scalding Tarn
+1 Marsh Flats
+1 Bloodstained Mire
+1 Verdant Catacombs
 1 Watery Grave
+1 Undercity Sewers
 1 Morphic Pool
-1 Darkslick Shores
-1 Drowned Catacomb
-1 Sunken Hollow
 1 Underground River
+1 Darkslick Shores
+1 Gloomlake Verge
 1 Command Tower
+1 Clearwater Pathway // Murkwater Pathway
 1 Otawara, Soaring City
 1 Takenuma, Abandoned Mire
-7 Island
-1 Ancient Tomb
-2 Swamp
-1 Inventors' Fair
-1 Urza's Saga
+1 Sink into Stupor // Soporific Springs
+1 Fell the Profane // Fell Mire
+1 Mistrise Village
+1 Minamo, School at Water's Edge
 1 Talon Gates of Madara
+1 Ancient Tomb
+1 Urza's Saga
+1 Inventors' Fair
 1 Academy Ruins
-1 Buried Ruin
-1 Lotus Field
-1 Dimir Aqueduct
-1 Choked Estuary
-1 Shipwreck Marsh
-1 Darkwater Catacombs
-1 Clearwater Pathway // Murkwater Pathway
-1 River of Tears
-1 Fetid Pools
+1 Emergence Zone
+6 Island
+1 Swamp
 1 Sol Ring
-1 Basalt Monolith
-1 Arcane Signet
-1 Talisman of Dominance
-1 Dimir Signet
-1 Fellwar Stone
-1 Mind Stone
-1 Coalition Relic
+1 Mana Vault
+1 Chrome Mox
+1 Mox Opal
 1 Mox Amber
 1 Lotus Petal
 1 Thran Turbine
+1 Arcane Signet
+1 Talisman of Dominance
+1 Basalt Monolith
 1 Dark Ritual
 1 Cabal Ritual
+1 Tezzeret, Cruel Captain
 1 Sands of Time
 1 Strionic Resonator
 1 Lithoform Engine
 1 Abstruse Archaic
 1 Gogo, Master of Mimicry
+1 Unstoppable Plan
+1 Forensic Gadgeteer
+1 Urza, Lord High Artificer
+1 Hullbreaker Horror
 1 Walking Ballista
-1 Tezzeret's Simulacrum
 1 Blue Sun's Zenith
 1 Savor the Moment
-1 Grim Tutor
+1 Liberator, Urza's Battlethopter
+1 Borne Upon a Wind
+1 Entomb
+1 Reanimate
+1 Animate Dead
+1 Necromancy
+1 Demonic Tutor
+1 Vampiric Tutor
+1 Mystical Tutor
+1 Gifts Ungiven
+1 Whir of Invention
 1 Beseech the Mirror
 1 Fabricate
-1 Whir of Invention
-1 Reshape
-1 Tezzeret the Seeker
-1 Perplex
 1 Muddle the Mixture
-1 Tribute Mage
-1 Dimir House Guard
-1 Demonic Consultation
-1 Lim-Dûl's Vault
-1 Clutch of the Undercity
-1 Spellseeker
 1 Merchant Scroll
-1 Vodalian Illusionist
-1 Spectral Adversary
-1 March of Swirling Mist
-1 Tangle Wire
-1 Stifle
-1 Consign to Memory
-1 Tale's End
-1 Defabricate
-1 Force of Negation
-1 Mana Drain
-1 Pact of Negation
-1 Swan Song
-1 Conqueror's Flail
-1 Tidal Barracuda
-1 Swiftfoot Boots
-1 Thran Dynamo
-1 Hullbreaker Horror
-1 Ornithopter
-1 Scheming Symmetry
+1 Spellseeker
+1 Lim-Dûl's Vault
 1 Wishclaw Talisman
-1 Transit Mage
-1 Scour for Scrap
-1 Vampiric Tutor
-1 Demonic Tutor
-1 An Offer You Can't Refuse
-1 Spell Pierce
-1 Emergence Zone
-1 Borne Upon a Wind
-1 Final-Word Phantom
-1 Shimmer Myr
+1 Brainstorm
+1 Ponder
+1 Rhystic Study
+1 Mystic Remora
+1 The One Ring
+1 Orcish Bowmasters
+1 Opposition Agent
+1 Force of Will
+1 Fierce Guardianship
+1 Force of Negation
+1 Pact of Negation
+1 Mana Drain
+1 Flusterstorm
+1 Swan Song
+1 Cyclonic Rift
+1 Tangle Wire
+1 Consign to Memory
+1 Stifle
+1 Spectral Adversary
+1 Toxic Deluge
+1 Deadly Rollick
+1 Chain of Vapor
 
 1 Vohar, Vodalian Desecrator
