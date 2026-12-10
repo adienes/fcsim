@@ -1,0 +1,1483 @@
+package fcsim.forge;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import forge.LobbyPlayer;
+import forge.ai.ComputerUtil;
+import forge.ai.ComputerUtilAbility;
+import forge.ai.ComputerUtilCost;
+import forge.ai.ComputerUtilMana;
+import forge.ai.PlayerControllerAi;
+import forge.game.Game;
+import forge.game.GameEntity;
+import forge.game.ability.ApiType;
+import forge.game.card.Card;
+import forge.game.card.CardCollection;
+import forge.game.card.CardCollectionView;
+import forge.game.combat.Combat;
+import forge.game.combat.CombatUtil;
+import forge.game.cost.CostTap;
+import forge.game.phase.PhaseType;
+import forge.game.player.DelayedReveal;
+import forge.game.player.Player;
+import forge.game.player.PlayerActionConfirmMode;
+import forge.game.spellability.AbilitySub;
+import forge.game.spellability.LandAbility;
+import forge.game.spellability.SpellAbility;
+import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.spellability.TargetRestrictions;
+import forge.game.trigger.WrappedAbility;
+import forge.game.zone.ZoneType;
+import forge.util.ITriggerEvent;
+import forge.util.collect.FCollectionView;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Hybrid Forge + LLM PlayerController.
+ *
+ * Extends PlayerControllerAi so Forge's rules engine + heuristic AI handle System-1 mechanics
+ * (mana tapping, mandatory triggers, rollback, simulation copies, exotic card fallbacks), while
+ * delegating high-level System-2 decisions (mulligans, priority actions, combat, modes, targets,
+ * tutors, key confirms) over JSON-RPC to Python fcsim agents.
+ */
+public final class LlmPlayerController extends PlayerControllerAi {
+    private final Game game;
+    private final BridgeProtocol protocol;
+    private final int seatIndex;
+    private final String scope; // "tactical" or "full"
+
+    private int lastLogIndex = 0;
+    private int llmCalls = 0;
+    private int aiFallbacks = 0;
+    private int autoPasses = 0;
+
+    // Anti-loop & smart auto-pass state
+    private String lastStateKey = "";
+    private final Set<String> failedKeysInState = new HashSet<>();
+    private final Set<String> failedCardIdsInPhase = new HashSet<>();
+    private String lastPhaseKey = "";
+    private final Set<String> passedStateKeys = new HashSet<>();
+    private final Set<String> passedTriggerKeys = new HashSet<>();
+    private boolean passUntilMyTurn = false;
+    private int passUntilTurnNumber = -1;
+    private int passUntilOppCastsSnapshot = 0;
+    private int passUntilTopStackId = -1;
+    private String passedStackSignature = null;
+    private int actionsTakenThisTurn = 0;
+    private int actionsTurnNumber = -1;
+    private static final int MAX_ACTIONS_PER_TURN = 40;
+    private static final int MAX_LOOP_ITERATIONS = 100;
+    private static final int MAX_LOOP_ACTIONS = 300;
+    private ActiveLoop activeLoop = null;
+
+    private static final class LoopStep {
+        final int cardId;
+        final String cardName;
+        final boolean isSpell;
+        final String desc;
+        final boolean needsTap;
+        Integer cachedStackId;
+        Integer cachedEntityId;
+
+        LoopStep(int cardId, String cardName, boolean isSpell, String desc, boolean needsTap) {
+            this.cardId = cardId;
+            this.cardName = cardName;
+            this.isSpell = isSpell;
+            this.desc = desc;
+            this.needsTap = needsTap;
+        }
+    }
+
+    private static final class ActiveLoop {
+        final List<LoopStep> steps;
+        final Set<Integer> excludeFromFloat;
+        final boolean floatMana;
+        final int turn;
+        final PhaseType phase;
+        final int baseStackSize;
+        final Set<Integer> baseStackIds;
+        int remainingIterations;
+        int stepIdx = 0;
+        int actionsRun = 0;
+        boolean hasDrawStep = false;
+
+        ActiveLoop(List<LoopStep> steps, Set<Integer> excludeFromFloat, boolean floatMana,
+                   int repeat, int turn, PhaseType phase, int baseStackSize, Set<Integer> baseStackIds) {
+            this.steps = steps;
+            this.excludeFromFloat = excludeFromFloat;
+            this.floatMana = floatMana;
+            this.remainingIterations = repeat;
+            this.turn = turn;
+            this.phase = phase;
+            this.baseStackSize = baseStackSize;
+            this.baseStackIds = baseStackIds;
+            for (LoopStep s : steps) {
+                if (s.desc != null && s.desc.toLowerCase().contains("draw")) {
+                    this.hasDrawStep = true;
+                }
+            }
+        }
+    }
+
+    public LlmPlayerController(Game game, Player player, LobbyPlayer lp, BridgeProtocol protocol, int seatIndex, String scope) {
+        super(game, player, lp);
+        this.game = game;
+        this.protocol = protocol;
+        this.seatIndex = seatIndex;
+        this.scope = scope != null ? scope : "tactical";
+    }
+
+    public int getLlmCalls() { return llmCalls; }
+    public int getAiFallbacks() { return aiFallbacks; }
+    public int getAutoPasses() { return autoPasses; }
+
+    private boolean bypassLlm() {
+        return game == null || game.isSimulationCopy() || game.isGameOver() || protocol == null;
+    }
+
+    private String currentStateKey() {
+        int turn = game.getPhaseHandler().getTurn();
+        String phase = game.getPhaseHandler().getPhase() != null ? game.getPhaseHandler().getPhase().name() : "";
+        int stackSize = game.getStack().size();
+        int topId = stackSize > 0 ? game.getStack().peek().getId() : 0;
+        int handSize = player.getCardsIn(ZoneType.Hand).size();
+        int bfSize = game.getCardsIn(ZoneType.Battlefield).size();
+        int landsPlayed = player.getLandsPlayedThisTurn();
+        int poolMana = player.getManaPool().totalMana();
+        return turn + "|" + phase + "|" + stackSize + "|" + topId + "|" + handSize + "|" + bfSize + "|" + landsPlayed + "|" + poolMana;
+    }
+
+    private String stackSignature() {
+        StringBuilder sb = new StringBuilder();
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            sb.append(si.getId()).append(',');
+        }
+        return sb.toString();
+    }
+
+    private void syncStateKey() {
+        String key = currentStateKey();
+        if (!key.equals(lastStateKey)) {
+            lastStateKey = key;
+            failedKeysInState.clear();
+        }
+        String phaseKey = game.getPhaseHandler().getTurn() + "|"
+                + (game.getPhaseHandler().getPhase() != null ? game.getPhaseHandler().getPhase().name() : "") + "|"
+                + player.getLandsPlayedThisTurn() + "|" + game.getCardsIn(ZoneType.Battlefield).size();
+        if (!phaseKey.equals(lastPhaseKey)) {
+            lastPhaseKey = phaseKey;
+            failedCardIdsInPhase.clear();
+        }
+        int turn = game.getPhaseHandler().getTurn();
+        if (turn != actionsTurnNumber) {
+            actionsTurnNumber = turn;
+            actionsTakenThisTurn = 0;
+            passedStateKeys.clear();
+            passedTriggerKeys.clear();
+            passedStackSignature = null;
+        }
+        if (game.getPhaseHandler().isPlayerTurn(player) && turn != passUntilTurnNumber) {
+            passUntilMyTurn = false;
+        }
+    }
+
+    private JsonObject askLlm(String decisionType, JsonObject extra) {
+        JsonObject req = new JsonObject();
+        req.addProperty("seat", seatIndex);
+        req.addProperty("seat_name", player.getName());
+        req.addProperty("decision", decisionType);
+        JsonObject state = StateSerializer.serialize(game, player, lastLogIndex);
+        req.add("state", state);
+        if (state.has("log_size")) {
+            lastLogIndex = state.get("log_size").getAsInt();
+        }
+        if (extra != null) {
+            for (Map.Entry<String, JsonElement> e : extra.entrySet()) {
+                req.add(e.getKey(), e.getValue());
+            }
+        }
+        llmCalls++;
+        JsonObject resp = protocol.request(req);
+        if (resp == null || (resp.has("fallback_ai") && resp.get("fallback_ai").getAsBoolean())) {
+            aiFallbacks++;
+            return null;
+        }
+        return resp;
+    }
+
+    // ---- Mulligans ------------------------------------------------------------------
+
+    @Override
+    public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn) {
+        if (bypassLlm()) {
+            return super.mulliganKeepHand(firstPlayer, cardsToReturn);
+        }
+        try {
+            JsonObject extra = new JsonObject();
+            extra.addProperty("cards_to_bottom_if_keep", cardsToReturn);
+            extra.addProperty("first_player", firstPlayer != null ? firstPlayer.getName() : "");
+            JsonObject resp = askLlm("mulligan", extra);
+            if (resp != null && resp.has("keep")) {
+                return resp.get("keep").getAsBoolean();
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] mulligan fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.mulliganKeepHand(firstPlayer, cardsToReturn);
+    }
+
+    @Override
+    public CardCollectionView tuckCardsViaMulligan(CardCollectionView hand, int cardsToReturn) {
+        if (bypassLlm() || cardsToReturn <= 0 || hand.size() <= cardsToReturn) {
+            return super.tuckCardsViaMulligan(hand, cardsToReturn);
+        }
+        try {
+            List<Card> handList = new ArrayList<>();
+            JsonArray opts = new JsonArray();
+            int idx = 0;
+            for (Card c : hand) {
+                handList.add(c);
+                JsonObject o = StateSerializer.serializeCardFull(c);
+                o.addProperty("index", idx++);
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("count", cardsToReturn);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("mulligan_bottom", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                CardCollection chosen = new CardCollection();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int i = el.getAsInt();
+                    if (i >= 0 && i < handList.size() && used.add(i) && chosen.size() < cardsToReturn) {
+                        chosen.add(handList.get(i));
+                    }
+                }
+                if (chosen.size() == cardsToReturn) {
+                    return chosen;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] mulligan_bottom fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.tuckCardsViaMulligan(hand, cardsToReturn);
+    }
+
+    // ---- Priority / Playing Spells, Lands, and Abilities ----------------------------
+
+    private List<SpellAbilityStackInstance> getLegalStackTargets(SpellAbility sa) {
+        List<SpellAbilityStackInstance> out = new ArrayList<>();
+        if (sa == null || game.getStack().isEmpty()) {
+            return out;
+        }
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            SpellAbility targetSa = si.getSpellAbility();
+            if (targetSa != null && sa.canTarget(targetSa)) {
+                out.add(si);
+            }
+        }
+        return out;
+    }
+
+    private int floatSafeManaSources(Set<Integer> excludeCardIds) {
+        int before = player.getManaPool().totalMana();
+        List<Card> perms = new ArrayList<>();
+        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+            perms.add(c);
+        }
+        for (Card c : perms) {
+            if (c.isTapped() || (excludeCardIds != null && excludeCardIds.contains(c.getId()))) {
+                continue;
+            }
+            if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) {
+                continue;
+            }
+            List<SpellAbility> manaAbilities = ComputerUtilMana.getAIPlayableMana(c);
+            if (manaAbilities == null || manaAbilities.isEmpty()) {
+                continue;
+            }
+            SpellAbility best = null;
+            int bestScore = -1;
+            for (SpellAbility ma : manaAbilities) {
+                if (ma == null || !ma.isManaAbility()) continue;
+                try {
+                    ma.setActivatingPlayer(player);
+                    if (!ma.canPlay()) continue;
+                    if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
+                        continue;
+                    }
+                    if (ComputerUtilMana.estimateTapDamage(player, ma) > 0) {
+                        continue;
+                    }
+                    String prod = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
+                    int amount = 1;
+                    if (ma.getManaPart() != null && ma.getParam("Amount") != null) {
+                        try {
+                            amount = Integer.parseInt(ma.getParam("Amount"));
+                        } catch (NumberFormatException ignored) {
+                            amount = Math.max(1, prod.split(" ").length);
+                        }
+                    } else if (prod != null && !prod.isEmpty()) {
+                        // e.g. "C C C" -> 3, "U" -> 1
+                        String trimmed = prod.trim();
+                        if (trimmed.contains(" ")) {
+                            amount = trimmed.split("\\s+").length;
+                        }
+                    }
+                    boolean hasColor = prod != null && (prod.contains("U") || prod.contains("B") || prod.contains("W") || prod.contains("R") || prod.contains("G") || prod.contains("Any"));
+                    int score = amount * 10 + (hasColor ? 2 : 0);
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = ma;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            if (best != null) {
+                try {
+                    best.setActivatingPlayer(player);
+                    ComputerUtil.playNoStack(player, best, game, false);
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        return Math.max(0, player.getManaPool().totalMana() - before);
+    }
+
+    private List<SpellAbility> collectPlayableOptions() {
+        return collectPlayableOptions(false);
+    }
+
+    private List<SpellAbility> collectPlayableOptions(boolean ignoreFailedPhase) {
+        List<SpellAbility> results = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+
+        // 1. Playable lands (including MDFC land backs when legal)
+        CardCollection lands = ComputerUtilAbility.getAvailableLandsToPlay(game, player);
+        if (lands != null) {
+            for (Card land : lands) {
+                for (SpellAbility sa : land.getAllPossibleAbilities(player, true)) {
+                    if (sa.isLandAbility()) {
+                        sa.setActivatingPlayer(player);
+                        if (sa.canPlay()) {
+                            String key = saKey(sa);
+                            if (!failedKeysInState.contains(key) && seen.add(key)) {
+                                results.add(sa);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Playable non-mana spells and activated abilities
+        CardCollection available = ComputerUtilAbility.getAvailableCards(game, player);
+        List<SpellAbility> raw = ComputerUtilAbility.getSpellAbilities(available, player);
+        List<SpellAbility> all = ComputerUtilAbility.getOriginalAndAltCostAbilities(raw, player);
+        for (SpellAbility sa : all) {
+            if (sa == null || sa.isManaAbility() || sa.isLandAbility()) {
+                continue;
+            }
+            try {
+                sa.setActivatingPlayer(player);
+                if (!sa.canPlay()) {
+                    continue;
+                }
+                if (!ComputerUtilCost.canPayCost(sa, player, false)) {
+                    continue;
+                }
+                // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
+                if (sa.usesTargeting()) {
+                    TargetRestrictions tgt = sa.getTargetRestrictions();
+                    if (tgt != null && tgt.getMinTargets(sa.getHostCard(), sa) > 0) {
+                        int minT = tgt.getMinTargets(sa.getHostCard(), sa);
+                        boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+                        if (stackTarget) {
+                            List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
+                            if (stackCands.size() < minT) {
+                                continue;
+                            }
+                        } else {
+                            List<GameEntity> cands = tgt.getAllCandidates(sa, false);
+                            if (cands == null || cands.size() < minT) {
+                                continue;
+                            }
+                            // Skip no-op Equip onto the only creature already equipped by this Equipment
+                            Card host = sa.getHostCard();
+                            if (host != null && host.isEquipment() && sa.getApi() == ApiType.Attach
+                                    && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
+                                continue;
+                            }
+                        }
+                    }
+                }
+                String key = saKey(sa);
+                String cardKey = sa.getHostCard() != null ? (sa.getHostCard().getId() + ":" + sa.isSpell()) : key;
+                boolean blocked = !ignoreFailedPhase && (failedKeysInState.contains(key) || failedCardIdsInPhase.contains(cardKey));
+                if (!blocked && seen.add(key)) {
+                    results.add(sa);
+                }
+            } catch (Exception ignored) {
+                // Skip abilities that throw during speculative legality checks
+            }
+        }
+        return results;
+    }
+
+    private static String saKey(SpellAbility sa) {
+        Card host = sa.getHostCard();
+        String hostId = host != null ? String.valueOf(host.getId()) : "none";
+        String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
+        return hostId + "::" + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + desc;
+    }
+
+    private boolean stackThreatensMe() {
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (si.getActivatingPlayer() != null && !si.getActivatingPlayer().equals(player)) {
+                if (si.getTargetChoices() != null) {
+                    for (Player tp : si.getTargetChoices().getTargetPlayers()) {
+                        if (player.equals(tp)) return true;
+                    }
+                    for (Card tc : si.getTargetChoices().getTargetCards()) {
+                        if (player.equals(tc.getController())) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean populateStepTargets(SpellAbility chosen, LoopStep step) {
+        chosen.setActivatingPlayer(player);
+        SpellAbility cur = chosen;
+        boolean isFirst = true;
+        while (cur != null) {
+            if (cur.usesTargeting() && cur.getTargets().isEmpty()) {
+                cur.setActivatingPlayer(player);
+                TargetRestrictions tgt = cur.getTargetRestrictions();
+                boolean stackTarget = tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+                if (isFirst && step != null) {
+                    if (stackTarget && step.cachedStackId != null) {
+                        for (SpellAbilityStackInstance si : getLegalStackTargets(cur)) {
+                            if (si.getId() == step.cachedStackId) {
+                                cur.resetTargets();
+                                cur.getTargets().add(si.getSpellAbility());
+                                break;
+                            }
+                        }
+                    } else if (!stackTarget && step.cachedEntityId != null && tgt != null) {
+                        for (GameEntity ge : tgt.getAllCandidates(cur, false)) {
+                            if (ge.getId() == step.cachedEntityId) {
+                                cur.resetTargets();
+                                cur.getTargets().add(ge);
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (cur.getTargets().isEmpty()) {
+                    if (!chooseTargetsFor(cur)) {
+                        return false;
+                    }
+                    if (isFirst && step != null) {
+                        if (stackTarget && cur.getTargets().getFirstTargetedSpell() != null) {
+                            SpellAbility ts = cur.getTargets().getFirstTargetedSpell();
+                            for (SpellAbilityStackInstance si : game.getStack()) {
+                                if (si.getSpellAbility() == ts) {
+                                    step.cachedStackId = si.getId();
+                                    break;
+                                }
+                            }
+                        } else if (!stackTarget && cur.getTargets().getFirstTargetedCard() != null) {
+                            step.cachedEntityId = cur.getTargets().getFirstTargetedCard().getId();
+                        } else if (!stackTarget && cur.getTargets().getFirstTargetedPlayer() != null) {
+                            step.cachedEntityId = cur.getTargets().getFirstTargetedPlayer().getId();
+                        }
+                    }
+                }
+            }
+            isFirst = false;
+            cur = cur.getSubAbility();
+        }
+        return true;
+    }
+
+    private SpellAbility matchLoopStep(LoopStep step, List<SpellAbility> options) {
+        // Exact match by card ID + description first
+        for (SpellAbility sa : options) {
+            Card host = sa.getHostCard();
+            String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
+            if (host != null && host.getId() == step.cardId && sa.isSpell() == step.isSpell && desc.equals(step.desc)) {
+                return sa;
+            }
+        }
+        // Fallback match by card name + description (e.g. Hullbreaker Horror zone-changing loops)
+        for (SpellAbility sa : options) {
+            Card host = sa.getHostCard();
+            String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
+            if (host != null && host.getName().equals(step.cardName) && sa.isSpell() == step.isSpell && desc.equals(step.desc)) {
+                return sa;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Advance an active deterministic loop through Forge's real rules engine.
+     * Returns:
+     *   - a singleton list with the next SpellAbility to execute,
+     *   - Collections.emptyList() to auto-pass while our own loop items resolve on the stack,
+     *   - null if the loop finished or aborted (caller should fall through to normal LLM prompt).
+     */
+    private List<SpellAbility> stepActiveLoop() {
+        if (activeLoop == null) {
+            return null;
+        }
+        // Safety aborts: phase/turn change, iteration limit, self-deck protection, or opponent interaction!
+        if (activeLoop.remainingIterations <= 0
+                || activeLoop.actionsRun >= MAX_LOOP_ACTIONS
+                || game.getPhaseHandler().getTurn() != activeLoop.turn
+                || game.getPhaseHandler().getPhase() != activeLoop.phase) {
+            activeLoop = null;
+            return null;
+        }
+        if (activeLoop.hasDrawStep && player.getCardsIn(ZoneType.Library).size() <= 3) {
+            activeLoop = null;
+            return null;
+        }
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (!activeLoop.baseStackIds.contains(si.getId()) && !player.equals(si.getActivatingPlayer())) {
+                // An opponent responded to our loop! Abort immediately and wake up LLM!
+                activeLoop = null;
+                return null;
+            }
+        }
+        // Let our own loop step / trigger resolve on the stack before starting the next step
+        if (game.getStack().size() > activeLoop.baseStackSize) {
+            autoPasses++;
+            return Collections.emptyList();
+        }
+        // Top of a loop iteration: float safe painless {T} mana sources
+        if (activeLoop.stepIdx == 0 && activeLoop.floatMana) {
+            floatSafeManaSources(activeLoop.excludeFromFloat);
+        }
+        LoopStep step = activeLoop.steps.get(activeLoop.stepIdx);
+        List<SpellAbility> opts = collectPlayableOptions(true);
+        SpellAbility chosen = matchLoopStep(step, opts);
+        if (chosen == null) {
+            activeLoop = null;
+            return null;
+        }
+        if (!populateStepTargets(chosen, step)) {
+            activeLoop = null;
+            return null;
+        }
+        activeLoop.actionsRun++;
+        activeLoop.stepIdx++;
+        if (activeLoop.stepIdx >= activeLoop.steps.size()) {
+            activeLoop.stepIdx = 0;
+            activeLoop.remainingIterations--;
+        }
+        passedStackSignature = null;
+        passedStateKeys.clear();
+        return Collections.singletonList(chosen);
+    }
+
+    @Override
+    public List<SpellAbility> chooseSpellAbilityToPlay() {
+        if (bypassLlm()) {
+            return super.chooseSpellAbilityToPlay();
+        }
+        syncStateKey();
+
+        // Execute an active deterministic combo loop before normal priority guards
+        if (activeLoop != null) {
+            List<SpellAbility> loopAction = stepActiveLoop();
+            if (loopAction != null) {
+                return loopAction.isEmpty() ? null : loopAction;
+            }
+            // Loop just finished or aborted — refresh state key and wake up LLM cleanly!
+            syncStateKey();
+            passedStateKeys.remove(lastStateKey);
+            passedStackSignature = null;
+        }
+
+        // Guard against runaway activation loops on one turn
+        if (actionsTakenThisTurn >= MAX_ACTIONS_PER_TURN) {
+            autoPasses++;
+            return null;
+        }
+
+        boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        boolean isMyMain = isMyTurn && (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) && game.getStack().isEmpty();
+
+        // Respect pass_until_my_turn latch unless a NEW threat targets me or a NEW spell is cast on a big opponent turn
+        if (!isMyTurn && passUntilMyTurn) {
+            int oppCasts = game.getStack().getSpellsCastThisTurn().size();
+            int topId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
+            boolean newThreat = topId != passUntilTopStackId && stackThreatensMe();
+            boolean newBigSpell = topId != passUntilTopStackId && oppCasts >= Math.max(3, passUntilOppCastsSnapshot + 1);
+            if (!newThreat && !newBigSpell) {
+                autoPasses++;
+                return null;
+            }
+            passUntilMyTurn = false;
+        }
+
+        // Respect stack-pass latch
+        String stackSig = stackSignature();
+        if (!isMyMain && passedStackSignature != null && passedStackSignature.equals(stackSig) && !stackSig.isEmpty()) {
+            autoPasses++;
+            return null;
+        }
+
+        // Collapse repeated passes on identical triggers in the same phase (e.g. 5x Dictate of Erebos triggers)
+        String topTriggerKey = null;
+        if (!game.getStack().isEmpty()) {
+            SpellAbilityStackInstance topSi = game.getStack().peek();
+            if (topSi.isTrigger() && topSi.getSourceCard() != null) {
+                topTriggerKey = game.getPhaseHandler().getTurn() + "|"
+                        + (phase != null ? phase.name() : "") + "|"
+                        + topSi.getSourceCard().getName() + "|"
+                        + StateSerializer.clip(topSi.getStackDescription(), 80);
+                if (passedTriggerKeys.contains(topTriggerKey)) {
+                    autoPasses++;
+                    return null;
+                }
+            }
+        }
+
+        // Already passed in this exact state
+        if (passedStateKeys.contains(lastStateKey)) {
+            autoPasses++;
+            return null;
+        }
+
+        List<SpellAbility> options = collectPlayableOptions();
+        if (options.isEmpty()) {
+            autoPasses++;
+            return null;
+        }
+
+        // In tactical scope, skip empty-stack phases where Commander players almost never act:
+        // - On your own turn: ask in MAIN1, MAIN2, and COMBAT_DECLARE_ATTACKERS (if attackers exist)
+        // - On opponents' turns: ask in END_OF_TURN, or COMBAT_DECLARE_ATTACKERS (if attackers exist)
+        if ("tactical".equals(scope) && game.getStack().isEmpty()) {
+            boolean hasAttackers = game.getPhaseHandler().getCombat() != null
+                    && !game.getPhaseHandler().getCombat().getAttackers().isEmpty();
+            boolean activePhase = isMyTurn
+                    ? (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2
+                       || (phase == PhaseType.COMBAT_DECLARE_ATTACKERS && hasAttackers))
+                    : (phase == PhaseType.END_OF_TURN
+                       || (phase == PhaseType.COMBAT_DECLARE_ATTACKERS && hasAttackers));
+            if (!activePhase) {
+                autoPasses++;
+                return null;
+            }
+        }
+
+        try {
+            for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
+                JsonArray optsArr = new JsonArray();
+                for (int i = 0; i < options.size(); i++) {
+                    optsArr.add(StateSerializer.serializeAbility(i, options.get(i)));
+                }
+                JsonObject extra = new JsonObject();
+                extra.add("options", optsArr);
+                extra.addProperty("is_my_main", isMyMain);
+                extra.addProperty("stack_size", game.getStack().size());
+
+                JsonObject resp = askLlm("choose_action", extra);
+                if (resp == null) {
+                    return super.chooseSpellAbilityToPlay();
+                }
+                String action = resp.has("action") ? resp.get("action").getAsString() : "pass";
+                if ("pass_until_my_turn".equals(action)) {
+                    passUntilMyTurn = true;
+                    passUntilTurnNumber = game.getPhaseHandler().getTurn();
+                    passUntilOppCastsSnapshot = game.getStack().getSpellsCastThisTurn().size();
+                    passUntilTopStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
+                    passedStateKeys.add(lastStateKey);
+                    return null;
+                }
+                if ("pass_stack".equals(action)) {
+                    passedStackSignature = stackSig;
+                    passedStateKeys.add(lastStateKey);
+                    return null;
+                }
+                if ("float_mana".equals(action)) {
+                    int added = floatSafeManaSources(Collections.emptySet());
+                    if (added == 0) {
+                        passedStateKeys.add(lastStateKey);
+                        return null;
+                    }
+                    // Stay in the SAME phase (do NOT return null, which passes priority and empties the pool!)
+                    syncStateKey();
+                    passedStackSignature = null;
+                    failedKeysInState.clear();
+                    options = collectPlayableOptions();
+                    if (options.isEmpty()) {
+                        return null;
+                    }
+                    continue;
+                }
+                if ("loop".equals(action) && resp.has("steps") && resp.get("steps").isJsonArray()) {
+                    int repeat = (resp.has("repeat") && !resp.get("repeat").isJsonNull()) ? resp.get("repeat").getAsInt() : 10;
+                    repeat = Math.max(1, Math.min(MAX_LOOP_ITERATIONS, repeat));
+                    boolean doFloat = !resp.has("float_mana") || resp.get("float_mana").isJsonNull() || resp.get("float_mana").getAsBoolean();
+                    List<LoopStep> steps = new ArrayList<>();
+                    Set<Integer> excludeFloat = new HashSet<>();
+                    for (JsonElement el : resp.getAsJsonArray("steps")) {
+                        int idx = el.getAsInt();
+                        if (idx >= 0 && idx < options.size()) {
+                            SpellAbility sa = options.get(idx);
+                            Card host = sa.getHostCard();
+                            if (host != null) {
+                                String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
+                                boolean needsTap = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
+                                steps.add(new LoopStep(host.getId(), host.getName(), sa.isSpell(), desc, needsTap));
+                                if (needsTap) {
+                                    excludeFloat.add(host.getId());
+                                }
+                            }
+                        }
+                    }
+                    if (!steps.isEmpty()) {
+                        Set<Integer> baseIds = new HashSet<>();
+                        for (SpellAbilityStackInstance si : game.getStack()) {
+                            baseIds.add(si.getId());
+                        }
+                        activeLoop = new ActiveLoop(
+                                steps, excludeFloat, doFloat, repeat,
+                                game.getPhaseHandler().getTurn(),
+                                game.getPhaseHandler().getPhase(),
+                                game.getStack().size(), baseIds
+                        );
+                        List<SpellAbility> first = stepActiveLoop();
+                        if (first != null) {
+                            return first.isEmpty() ? null : first;
+                        }
+                    }
+                    passedStateKeys.add(lastStateKey);
+                    return null;
+                }
+                if ("play".equals(action) && resp.has("index") && !resp.get("index").isJsonNull()) {
+                    int idx = resp.get("index").getAsInt();
+                    if (idx >= 0 && idx < options.size()) {
+                        SpellAbility chosen = options.get(idx);
+                        if (!populateStepTargets(chosen, null)) {
+                            failedKeysInState.add(saKey(chosen));
+                            return null;
+                        }
+                        actionsTakenThisTurn++;
+                        passedStackSignature = null;
+                        failedKeysInState.add(saKey(chosen));
+                        if (chosen.isSpell() && chosen.getHostCard() != null) {
+                            failedCardIdsInPhase.add(chosen.getHostCard().getId() + ":true");
+                        }
+                        return Collections.singletonList(chosen);
+                    }
+                }
+                // Default: pass
+                passedStateKeys.add(lastStateKey);
+                if (topTriggerKey != null) {
+                    passedTriggerKeys.add(topTriggerKey);
+                }
+                return null;
+            }
+            return null;
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSpellAbilityToPlay fallback: " + e);
+            aiFallbacks++;
+            return super.chooseSpellAbilityToPlay();
+        }
+    }
+
+    // ---- Combat: Attackers & Blockers -----------------------------------------------
+
+    @Override
+    public void declareAttackers(Player attackingPlayer, Combat combat) {
+        if (bypassLlm() || !player.equals(attackingPlayer)) {
+            super.declareAttackers(attackingPlayer, combat);
+            return;
+        }
+        FCollectionView<GameEntity> defenders = CombatUtil.getAllPossibleDefenders(attackingPlayer);
+        if (defenders == null || defenders.isEmpty()) {
+            return;
+        }
+        List<Card> legalAttackers = new ArrayList<>();
+        for (Card c : attackingPlayer.getCreaturesInPlay()) {
+            if (CombatUtil.canAttack(c)) {
+                boolean canHitAny = false;
+                for (GameEntity d : defenders) {
+                    if (CombatUtil.canAttack(c, d)) {
+                        canHitAny = true;
+                        break;
+                    }
+                }
+                if (canHitAny) {
+                    legalAttackers.add(c);
+                }
+            }
+        }
+        if (legalAttackers.isEmpty()) {
+            autoPasses++;
+            return;
+        }
+
+        try {
+            Map<Integer, Card> atkById = new LinkedHashMap<>();
+            JsonArray atkArr = new JsonArray();
+            for (Card c : legalAttackers) {
+                atkById.put(c.getId(), c);
+                atkArr.add(StateSerializer.serializePermanent(c));
+            }
+            Map<Integer, GameEntity> defById = new LinkedHashMap<>();
+            JsonArray defArr = new JsonArray();
+            for (GameEntity d : defenders) {
+                defById.put(d.getId(), d);
+                JsonObject dObj = new JsonObject();
+                dObj.addProperty("id", d.getId());
+                dObj.addProperty("name", d.getName());
+                if (d instanceof Player dp) {
+                    dObj.addProperty("kind", "player");
+                    dObj.addProperty("life", dp.getLife());
+                    int untappedBlockers = 0;
+                    for (Card bc : dp.getCreaturesInPlay()) {
+                        if (!bc.isTapped()) untappedBlockers++;
+                    }
+                    dObj.addProperty("untapped_creatures", untappedBlockers);
+                } else if (d instanceof Card pw) {
+                    dObj.addProperty("kind", "planeswalker");
+                    dObj.addProperty("controller", pw.getController().getName());
+                    dObj.addProperty("loyalty", pw.getCurrentLoyalty());
+                }
+                defArr.add(dObj);
+            }
+            JsonObject extra = new JsonObject();
+            extra.add("attackers", atkArr);
+            extra.add("defenders", defArr);
+
+            JsonObject resp = askLlm("declare_attackers", extra);
+            if (resp == null) {
+                super.declareAttackers(attackingPlayer, combat);
+                return;
+            }
+            if (resp.has("attacks") && resp.get("attacks").isJsonArray()) {
+                for (JsonElement el : resp.getAsJsonArray("attacks")) {
+                    if (!el.isJsonObject()) continue;
+                    JsonObject pair = el.getAsJsonObject();
+                    if (!pair.has("attacker_id") || !pair.has("defender_id")) continue;
+                    Card atk = atkById.get(pair.get("attacker_id").getAsInt());
+                    GameEntity def = defById.get(pair.get("defender_id").getAsInt());
+                    if (atk != null && def != null && CombatUtil.canAttack(atk, def)) {
+                        combat.addAttacker(atk, def);
+                    }
+                }
+            }
+            // Validate mandatory attacks (e.g. goaded creatures) — if invalid, fall back to Forge AI
+            if (!CombatUtil.validateAttackers(combat)) {
+                System.err.println("[fcsim-bridge] declare_attackers failed validation, falling back to Forge AI");
+                combat.clearAttackers();
+                super.declareAttackers(attackingPlayer, combat);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] declareAttackers fallback: " + e);
+            aiFallbacks++;
+            super.declareAttackers(attackingPlayer, combat);
+        }
+    }
+
+    @Override
+    public void declareBlockers(Player defender, Combat combat) {
+        if (bypassLlm() || !player.equals(defender)) {
+            super.declareBlockers(defender, combat);
+            return;
+        }
+        // Gather attackers aimed at this player or their planeswalkers
+        List<Card> incoming = new ArrayList<>();
+        for (GameEntity def : combat.getDefendersControlledBy(defender)) {
+            incoming.addAll(combat.getAttackersOf(def));
+        }
+        if (incoming.isEmpty()) {
+            return;
+        }
+        List<Card> eligibleBlockers = new ArrayList<>();
+        for (Card c : defender.getCreaturesInPlay()) {
+            if (CombatUtil.canBlockAtLeastOne(c, incoming)) {
+                eligibleBlockers.add(c);
+            }
+        }
+        if (eligibleBlockers.isEmpty()) {
+            autoPasses++;
+            return;
+        }
+
+        try {
+            Map<Integer, Card> atkById = new HashMap<>();
+            JsonArray incArr = new JsonArray();
+            for (Card a : incoming) {
+                atkById.put(a.getId(), a);
+                JsonObject ao = StateSerializer.serializePermanent(a);
+                GameEntity target = combat.getDefenderByAttacker(a);
+                ao.addProperty("attacking", target != null ? target.getName() : "");
+                incArr.add(ao);
+            }
+            Map<Integer, Card> blkById = new HashMap<>();
+            JsonArray blkArr = new JsonArray();
+            for (Card b : eligibleBlockers) {
+                blkById.put(b.getId(), b);
+                JsonObject bo = StateSerializer.serializePermanent(b);
+                JsonArray canBlk = new JsonArray();
+                for (Card a : incoming) {
+                    if (CombatUtil.canBlock(a, b, combat)) {
+                        canBlk.add(a.getId());
+                    }
+                }
+                bo.add("can_block_ids", canBlk);
+                blkArr.add(bo);
+            }
+            JsonObject extra = new JsonObject();
+            extra.add("incoming_attackers", incArr);
+            extra.add("blockers", blkArr);
+
+            JsonObject resp = askLlm("declare_blockers", extra);
+            if (resp == null) {
+                super.declareBlockers(defender, combat);
+                return;
+            }
+            if (resp.has("blocks") && resp.get("blocks").isJsonArray()) {
+                for (JsonElement el : resp.getAsJsonArray("blocks")) {
+                    if (!el.isJsonObject()) continue;
+                    JsonObject pair = el.getAsJsonObject();
+                    if (!pair.has("blocker_id") || !pair.has("attacker_id")) continue;
+                    Card blk = blkById.get(pair.get("blocker_id").getAsInt());
+                    Card atk = atkById.get(pair.get("attacker_id").getAsInt());
+                    if (blk != null && atk != null && CombatUtil.canBlock(atk, blk, combat)) {
+                        combat.addBlocker(atk, blk);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] declareBlockers fallback: " + e);
+            aiFallbacks++;
+            super.declareBlockers(defender, combat);
+        }
+    }
+
+    // ---- Targeting, Modes, Tutors, and Optional Triggers ----------------------------
+
+    @Override
+    public boolean playSaFromPlayEffect(SpellAbility sa) {
+        if (bypassLlm() || sa == null) {
+            return super.playSaFromPlayEffect(sa);
+        }
+        try {
+            sa.setActivatingPlayer(player);
+            // Note: do NOT call sa.canPlay() here — during PlayEffect resolution nobody has priority,
+            // so Forge already validated legality before calling playSaFromPlayEffect.
+            if (sa.usesTargeting()) {
+                boolean targeted = chooseTargetsFor(sa);
+                if (!targeted) {
+                    System.err.println("[fcsim-bridge] playSaFromPlayEffect: chooseTargetsFor=false for " + sa.getHostCard());
+                    return false;
+                }
+            }
+            boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
+            if (!canPay) {
+                System.err.println("[fcsim-bridge] playSaFromPlayEffect: canPayCost=false for " + sa.getHostCard() + " cost=" + sa.getPayCosts());
+                return false;
+            }
+            boolean ok = ComputerUtil.playStack(sa, player, game);
+            if (!ok) {
+                System.err.println("[fcsim-bridge] playSaFromPlayEffect: playStack=false for " + sa.getHostCard() + " targets=" + sa.getTargets() + " restrictions=" + sa.checkRestrictions(player));
+            }
+            return ok;
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] playSaFromPlayEffect fallback: " + e);
+            aiFallbacks++;
+            return super.playSaFromPlayEffect(sa);
+        }
+    }
+
+    @Override
+    public boolean chooseTargetsFor(SpellAbility sa) {
+        if (bypassLlm() || sa == null || !sa.usesTargeting()) {
+            return super.chooseTargetsFor(sa);
+        }
+        // Divided-as-you-choose effects (e.g. Ral, Leyline Prodigy -2, Forked Bolt) require Forge's
+        // divided damage allocation map alongside targets; delegate to AI to prevent null getDividedValue NPE.
+        if (sa.isDividedAsYouChoose()) {
+            return super.chooseTargetsFor(sa);
+        }
+        try {
+            TargetRestrictions tgt = sa.getTargetRestrictions();
+            if (tgt == null) return super.chooseTargetsFor(sa);
+            int min = tgt.getMinTargets(sa.getHostCard(), sa);
+            int max = tgt.getMaxTargets(sa.getHostCard(), sa);
+            boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+            if (stackTarget) {
+                List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
+                if (stackCands.size() < min) {
+                    return false;
+                }
+                if (stackCands.size() <= 1 && min == stackCands.size()) {
+                    sa.resetTargets();
+                    for (SpellAbilityStackInstance si : stackCands) {
+                        sa.getTargets().add(si.getSpellAbility());
+                    }
+                    return true;
+                }
+                JsonArray candArr = new JsonArray();
+                for (int i = 0; i < stackCands.size(); i++) {
+                    SpellAbilityStackInstance si = stackCands.get(i);
+                    JsonObject o = new JsonObject();
+                    o.addProperty("index", i);
+                    o.addProperty("id", si.getId());
+                    o.addProperty("kind", "stack_ability");
+                    o.addProperty("name", si.getSourceCard() != null ? si.getSourceCard().getName() : "Ability");
+                    o.addProperty("controller", si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() : "");
+                    o.addProperty("description", StateSerializer.clip(si.getStackDescription(), 220));
+                    candArr.add(o);
+                }
+                JsonObject extra = new JsonObject();
+                extra.addProperty("source", sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+                extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
+                extra.addProperty("min", min);
+                extra.addProperty("max", max);
+                extra.add("candidates", candArr);
+
+                JsonObject resp = askLlm("choose_targets", extra);
+                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                    sa.resetTargets();
+                    Set<Integer> used = new HashSet<>();
+                    for (JsonElement el : resp.getAsJsonArray("indices")) {
+                        int idx = el.getAsInt();
+                        if (idx >= 0 && idx < stackCands.size() && used.add(idx) && sa.getTargets().size() < max) {
+                            sa.getTargets().add(stackCands.get(idx).getSpellAbility());
+                        }
+                    }
+                    if (sa.getTargets().size() >= min) {
+                        return true;
+                    }
+                }
+                return super.chooseTargetsFor(sa);
+            }
+            List<GameEntity> cands = tgt.getAllCandidates(sa, false);
+            if (cands == null || cands.size() < min) {
+                return false;
+            }
+            if (cands.size() <= 1 && min == cands.size()) {
+                sa.resetTargets();
+                for (GameEntity ge : cands) sa.getTargets().add(ge);
+                return true;
+            }
+            if (cands.size() > 35) {
+                // In 4-player Commander, "target permanent" spells easily exceed 35 candidates because of basic lands.
+                // Keep all nonland permanents and players (plus nonbasic lands if room) so the LLM still chooses!
+                List<GameEntity> filtered = new ArrayList<>();
+                for (GameEntity ge : cands) {
+                    if (!(ge instanceof Card c) || !c.isLand()) {
+                        filtered.add(ge);
+                    }
+                }
+                if (filtered.size() >= min) {
+                    cands = filtered.size() > 35 ? filtered.subList(0, 35) : filtered;
+                } else {
+                    cands = cands.subList(0, 35);
+                }
+            }
+            JsonArray candArr = new JsonArray();
+            for (int i = 0; i < cands.size(); i++) {
+                candArr.add(serializeEntityOption(i, cands.get(i)));
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
+            extra.addProperty("min", min);
+            extra.addProperty("max", max);
+            extra.add("candidates", candArr);
+
+            JsonObject resp = askLlm("choose_targets", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                sa.resetTargets();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int idx = el.getAsInt();
+                    if (idx >= 0 && idx < cands.size() && used.add(idx) && sa.getTargets().size() < max) {
+                        sa.getTargets().add(cands.get(idx));
+                    }
+                }
+                if (sa.getTargets().size() >= min) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseTargetsFor fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseTargetsFor(sa);
+    }
+
+    @Override
+    public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
+        if (bypassLlm() || possible == null || possible.isEmpty() || (possible.size() <= min && !allowRepeat)) {
+            return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
+        }
+        try {
+            JsonArray modesArr = new JsonArray();
+            for (int i = 0; i < possible.size(); i++) {
+                JsonObject m = new JsonObject();
+                m.addProperty("index", i);
+                m.addProperty("description", StateSerializer.clip(possible.get(i).getDescription(), 240));
+                modesArr.add(m);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("min", min);
+            extra.addProperty("max", num);
+            extra.addProperty("allow_repeat", allowRepeat);
+            extra.add("modes", modesArr);
+
+            JsonObject resp = askLlm("choose_modes", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<AbilitySub> chosen = new ArrayList<>();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int idx = el.getAsInt();
+                    if (idx >= 0 && idx < possible.size() && (allowRepeat || used.add(idx)) && chosen.size() < num) {
+                        chosen.add(possible.get(idx));
+                    }
+                }
+                if (chosen.size() >= min) {
+                    return chosen;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseModeForAbility fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
+                                                   int min, int max, boolean isOptional, Map<String, Object> params) {
+        if (bypassLlm() || sourceList == null || sourceList.isEmpty() || (sourceList.size() <= min && !isOptional)) {
+            return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
+        }
+        try {
+            // Deduplicate by card name when choosing from a large pool (e.g. library tutor / fetchland)
+            List<Card> uniqueList = new ArrayList<>();
+            if (sourceList.size() > 25) {
+                Set<String> seenNames = new HashSet<>();
+                for (Card c : sourceList) {
+                    if (seenNames.add(c.getName())) {
+                        uniqueList.add(c);
+                    }
+                }
+            } else {
+                for (Card c : sourceList) uniqueList.add(c);
+            }
+            if (uniqueList.size() <= 1 && !isOptional && min <= 1) {
+                return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
+            }
+            if (uniqueList.size() > 60) {
+                return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
+            }
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < uniqueList.size(); i++) {
+                JsonObject o = StateSerializer.serializeCardBrief(uniqueList.get(i));
+                o.addProperty("index", i);
+                if (uniqueList.size() <= 15) {
+                    o.addProperty("oracle_text", StateSerializer.clip(uniqueList.get(i).getOracleText(), 220));
+                }
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", title != null ? title : "Choose cards");
+            extra.addProperty("min", isOptional ? 0 : min);
+            extra.addProperty("max", max);
+            extra.add("options", opts);
+
+            JsonObject resp = askLlm("choose_cards", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                CardCollection chosen = new CardCollection();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int idx = el.getAsInt();
+                    if (idx >= 0 && idx < uniqueList.size() && used.add(idx) && chosen.size() < max) {
+                        chosen.add(uniqueList.get(idx));
+                    }
+                }
+                if (chosen.size() >= (isOptional ? 0 : min)) {
+                    return chosen;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsForEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
+    }
+
+    @Override
+    public <T extends GameEntity> T chooseSingleEntityForEffect(FCollectionView<T> optionList, DelayedReveal delayedReveal,
+                                                                SpellAbility sa, String title, boolean isOptional,
+                                                                Player targetedPlayer, Map<String, Object> params) {
+        if (bypassLlm() || optionList == null || optionList.isEmpty() || (optionList.size() == 1 && !isOptional)) {
+            return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+        }
+        if (!"full".equals(scope) && optionList.size() > 25) {
+            return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+        }
+        try {
+            List<T> list = new ArrayList<>();
+            for (T item : optionList) list.add(item);
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < list.size(); i++) {
+                opts.add(serializeEntityOption(i, list.get(i)));
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", title != null ? title : "Choose one");
+            extra.addProperty("optional", isOptional);
+            extra.add("options", opts);
+
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index")) {
+                if (resp.get("index").isJsonNull() && isOptional) {
+                    return null;
+                }
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < list.size()) {
+                    return list.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSingleEntityForEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+    }
+
+    @Override
+    public SpellAbility getAbilityToPlay(Card hostCard, List<SpellAbility> abilities, ITriggerEvent triggerEvent) {
+        if (bypassLlm() || abilities == null || abilities.isEmpty()) {
+            return super.getAbilityToPlay(hostCard, abilities, triggerEvent);
+        }
+        if (abilities.size() == 1) {
+            return abilities.get(0);
+        }
+        // Multiple playable faces/abilities on a chosen PlayEffect card (e.g. split card / adventure): pick first playable spell or ask LLM
+        for (SpellAbility sa : abilities) {
+            if (sa.isSpell()) {
+                return sa;
+            }
+        }
+        return abilities.get(0);
+    }
+
+    private static boolean hasPlayApi(SpellAbility sa) {
+        for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
+            if (cur.getApi() == ApiType.Play) {
+                return true;
+            }
+            if (cur instanceof WrappedAbility wa && wa.getWrappedAbility() != null) {
+                for (SpellAbility inner = wa.getWrappedAbility(); inner != null; inner = inner.getSubAbility()) {
+                    if (inner.getApi() == ApiType.Play) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean confirmAction(SpellAbility sa, PlayerActionConfirmMode mode, String message,
+                                 List<String> options, Card cardToShow, Map<String, Object> params) {
+        if (bypassLlm()) {
+            return super.confirmAction(sa, mode, message, options, cardToShow, params);
+        }
+        // When a PlayEffect (like Gandalf, Party Guest) confirms casting the card the LLM just chose, accept it!
+        if (hasPlayApi(sa)) {
+            return true;
+        }
+        if (!"full".equals(scope)) {
+            return super.confirmAction(sa, mode, message, options, cardToShow, params);
+        }
+        try {
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("message", message != null ? StateSerializer.clip(message, 260) : "");
+            if (cardToShow != null) {
+                extra.addProperty("card", cardToShow.getName());
+            }
+            JsonObject resp = askLlm("confirm", extra);
+            if (resp != null && resp.has("confirm")) {
+                return resp.get("confirm").getAsBoolean();
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] confirmAction fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.confirmAction(sa, mode, message, options, cardToShow, params);
+    }
+
+    @Override
+    public boolean confirmTrigger(WrappedAbility wrapper) {
+        if (bypassLlm() || wrapper == null) {
+            return super.confirmTrigger(wrapper);
+        }
+        // Always accept optional Play triggers (e.g. Gandalf, Party Guest, Suspend, Cascade/Discover)
+        // so the LLM gets to choose (or decline) the spell in chooseSingleEntityForEffect instead of
+        // letting Forge AI silently veto the trigger.
+        if (hasPlayApi(wrapper)) {
+            return true;
+        }
+        if (!"full".equals(scope)) {
+            return super.confirmTrigger(wrapper);
+        }
+        try {
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", wrapper.getHostCard() != null ? wrapper.getHostCard().getName() : "");
+            extra.addProperty("message", StateSerializer.clip(wrapper.getDescription(), 260));
+            JsonObject resp = askLlm("confirm", extra);
+            if (resp != null && resp.has("confirm")) {
+                return resp.get("confirm").getAsBoolean();
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] confirmTrigger fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.confirmTrigger(wrapper);
+    }
+
+    @Override
+    public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
+        List<SpellAbility> ordered = super.orderSimultaneousSa(activePlayerSAs);
+        if (ordered == null || ordered.size() < 2) {
+            return ordered;
+        }
+        // LIFO stack: index 0 is pushed FIRST (bottom = resolves LAST), last index is pushed LAST (top = resolves FIRST).
+        boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
+        List<SpellAbility> copy = new ArrayList<>(ordered);
+        copy.sort((a, b) -> Integer.compare(simultaneousTriggerPriority(a, isMyTurn), simultaneousTriggerPriority(b, isMyTurn)));
+        return copy;
+    }
+
+    private static int simultaneousTriggerPriority(SpellAbility sa, boolean isMyTurn) {
+        String name = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
+        String desc = sa != null && sa.getDescription() != null ? sa.getDescription().toLowerCase() : "";
+        if (isMyTurn) {
+            // Your upkeep: Pact/upkeep payments & Ring life loss go on BOTTOM (resolve LAST),
+            // Sands of Time resolves BEFORE them to untap lands/rocks, and Thran Turbine & Tangle Wire
+            // resolve BEFORE Sands (Turbine gives {C}{C} for first copy; Wire taps before Sands untaps!).
+            if (name.contains("Pact") || desc.contains("you lose the game")) {
+                return 10;
+            }
+            if ("The One Ring".equals(name) || "Mystic Remora".equals(name) || "Mana Vault".equals(name)) {
+                return 20;
+            }
+            if ("Sands of Time".equals(name)) {
+                return 70;
+            }
+            if ("Tangle Wire".equals(name)) {
+                return 80;
+            }
+            if ("Thran Turbine".equals(name)) {
+                return 90;
+            }
+            return 50;
+        } else {
+            // Opponent's upkeep: Sands of Time resolves FIRST (untaps their board), THEN Tangle Wire taps 4!
+            if ("Tangle Wire".equals(name)) {
+                return 20;
+            }
+            if ("Sands of Time".equals(name)) {
+                return 80;
+            }
+            return 50;
+        }
+    }
+
+    @Override
+    public CardCollection chooseCardsToDiscardFrom(Player p, SpellAbility sa, CardCollection validCards,
+                                                   int min, int max, DelayedReveal delayedReveal) {
+        if (activeLoop != null && player.equals(p) && validCards != null && !validCards.isEmpty() && min > 0) {
+            // During a loot loop (e.g. Vohar + Sands of Time), never discard finishers or free protection!
+            List<Card> ranked = new ArrayList<>(validCards);
+            ranked.sort((a, b) -> Integer.compare(loopDiscardScore(b), loopDiscardScore(a)));
+            CardCollection out = new CardCollection();
+            for (int i = 0; i < Math.min(min, ranked.size()); i++) {
+                out.add(ranked.get(i));
+            }
+            return out;
+        }
+        return super.chooseCardsToDiscardFrom(p, sa, validCards, min, max, delayedReveal);
+    }
+
+    private static int loopDiscardScore(Card c) {
+        String name = c.getName();
+        // Highest score = discard first; negative score = protect at all costs
+        if ("Blue Sun's Zenith".equals(name) || "Walking Ballista".equals(name)
+                || "Urza, Lord High Artificer".equals(name) || "Tezzeret's Simulacrum".equals(name)
+                || "Thassa's Oracle".equals(name)) {
+            return -100;
+        }
+        if ("Force of Will".equals(name) || "Fierce Guardianship".equals(name)
+                || "Pact of Negation".equals(name) || "Swan Song".equals(name)
+                || "Flusterstorm".equals(name) || "Force of Negation".equals(name)) {
+            return -50;
+        }
+        if ("Sands of Time".equals(name) || "Abstruse Archaic".equals(name)
+                || "Strionic Resonator".equals(name) || "Lithoform Engine".equals(name)
+                || "Gogo, Master of Mimicry".equals(name)) {
+            return -40;
+        }
+        if (c.isLand()) {
+            return 80;
+        }
+        // Discarding extra instants/sorceries also drains 1 life each via Vohar!
+        if (c.isInstant() || c.isSorcery()) {
+            return 60;
+        }
+        return 40;
+    }
+
+    private static JsonObject serializeEntityOption(int index, GameEntity ge) {
+        JsonObject o = new JsonObject();
+        o.addProperty("index", index);
+        o.addProperty("id", ge.getId());
+        o.addProperty("name", ge.getName());
+        if (ge instanceof Player p) {
+            o.addProperty("kind", "player");
+            o.addProperty("life", p.getLife());
+        } else if (ge instanceof Card c) {
+            o.addProperty("kind", "card");
+            o.addProperty("controller", c.getController() != null ? c.getController().getName() : "");
+            o.addProperty("zone", c.getZone() != null ? c.getZone().getZoneType().name() : "");
+            o.addProperty("types", c.getType().toString());
+            if (c.isCreature()) {
+                o.addProperty("power", c.getNetPower());
+                o.addProperty("toughness", c.getNetToughness());
+            }
+        }
+        return o;
+    }
+}

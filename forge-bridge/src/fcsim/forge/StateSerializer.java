@@ -1,0 +1,313 @@
+package fcsim.forge;
+
+import com.google.common.collect.Multiset;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import forge.card.MagicColor;
+import forge.game.Game;
+import forge.game.GameEntity;
+import forge.game.GameLogEntry;
+import forge.game.card.Card;
+import forge.game.card.CardCollectionView;
+import forge.game.card.CounterType;
+import forge.game.combat.Combat;
+import forge.game.keyword.KeywordInterface;
+import forge.game.phase.PhaseHandler;
+import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
+import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.zone.ZoneType;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Serializes the Forge Game state from a specific seat's perspective (respecting hidden info).
+ */
+public final class StateSerializer {
+    private StateSerializer() {}
+
+    public static JsonObject serialize(Game game, Player viewer, int lastLogIndex) {
+        JsonObject root = new JsonObject();
+        PhaseHandler ph = game.getPhaseHandler();
+        Player active = ph.getPlayerTurn();
+        Player priority = ph.getPriorityPlayer();
+
+        root.addProperty("turn", ph.getTurn());
+        root.addProperty("round", active != null ? active.getTurn() : 0);
+        root.addProperty("phase", ph.getPhase() != null ? ph.getPhase().name() : "NONE");
+        root.addProperty("active_player", active != null ? active.getName() : "");
+        root.addProperty("priority_player", priority != null ? priority.getName() : "");
+        root.addProperty("viewer", viewer.getName());
+        root.addProperty("is_your_turn", active != null && active.equals(viewer));
+
+        // Players in turn order
+        JsonArray playersArr = new JsonArray();
+        for (Player p : game.getRegisteredPlayers()) {
+            playersArr.add(serializePlayer(p, p.equals(viewer)));
+        }
+        root.add("players", playersArr);
+
+        // Viewer's hand with full card text
+        JsonArray handArr = new JsonArray();
+        for (Card c : viewer.getCardsIn(ZoneType.Hand)) {
+            handArr.add(serializeCardFull(c));
+        }
+        root.add("hand", handArr);
+
+        // Current stack (top first)
+        JsonArray stackArr = new JsonArray();
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            JsonObject item = new JsonObject();
+            item.addProperty("id", si.getId());
+            Card src = si.getSourceCard();
+            item.addProperty("source", src != null ? src.getName() : "");
+            Player ctrl = si.getActivatingPlayer();
+            item.addProperty("controller", ctrl != null ? ctrl.getName() : "");
+            item.addProperty("is_spell", si.isSpell());
+            item.addProperty("is_trigger", si.isTrigger());
+            item.addProperty("description", clip(si.getStackDescription(), 260));
+            stackArr.add(item);
+        }
+        root.add("stack", stackArr);
+
+        // Combat state if currently in combat
+        Combat combat = ph.getCombat();
+        if (combat != null && !combat.getAttackers().isEmpty()) {
+            JsonArray atkArr = new JsonArray();
+            for (Map.Entry<Card, GameEntity> entry : combat.getAttackersAndDefenders().entrySet()) {
+                Card atk = entry.getKey();
+                GameEntity def = entry.getValue();
+                JsonObject ao = new JsonObject();
+                ao.addProperty("attacker_id", atk.getId());
+                ao.addProperty("attacker", atk.getName());
+                ao.addProperty("controller", atk.getController().getName());
+                ao.addProperty("power", atk.getNetPower());
+                ao.addProperty("toughness", atk.getNetToughness());
+                ao.addProperty("defender", def != null ? def.getName() : "");
+                JsonArray blkArr = new JsonArray();
+                for (Card blk : combat.getBlockers(atk)) {
+                    blkArr.add(blk.getName() + " (" + blk.getNetPower() + "/" + blk.getNetToughness() + ")");
+                }
+                ao.add("blockers", blkArr);
+                atkArr.add(ao);
+            }
+            root.add("combat", atkArr);
+        }
+
+        // Recent game log entries since lastLogIndex (capped to last 20)
+        List<GameLogEntry> entries = game.getGameLog().getAllEntries();
+        int total = entries.size();
+        int start = Math.max(Math.max(0, lastLogIndex), total - 20);
+        JsonArray logArr = new JsonArray();
+        for (int i = start; i < total; i++) {
+            String msg = entries.get(i).message();
+            if (msg != null && !msg.isEmpty()) {
+                logArr.add(clip(msg, 220));
+            }
+        }
+        root.add("recent_log", logArr);
+        root.addProperty("log_size", total);
+
+        return root;
+    }
+
+    private static JsonObject serializePlayer(Player p, boolean isViewer) {
+        JsonObject po = new JsonObject();
+        po.addProperty("name", p.getName());
+        po.addProperty("life", p.getLife());
+        po.addProperty("alive", !p.hasLost());
+        po.addProperty("hand_count", p.getCardsIn(ZoneType.Hand).size());
+        po.addProperty("library_count", p.getCardsIn(ZoneType.Library).size());
+        po.addProperty("lands_played_this_turn", p.getLandsPlayedThisTurn());
+        po.addProperty("max_land_plays", p.getMaxLandPlays());
+
+        // Counters on player (poison, energy, experience, etc.)
+        JsonObject pcounters = new JsonObject();
+        for (Multiset.Entry<CounterType> e : p.getCounters().entrySet()) {
+            if (e.getCount() > 0) {
+                pcounters.addProperty(e.getElement().getName(), e.getCount());
+            }
+        }
+        if (pcounters.size() > 0) {
+            po.add("counters", pcounters);
+        }
+
+        // Commander damage taken
+        JsonObject cmdDmg = new JsonObject();
+        for (Map.Entry<Card, Integer> e : p.getCommanderDamage()) {
+            if (e.getValue() != null && e.getValue() > 0) {
+                cmdDmg.addProperty(e.getKey().getName(), e.getValue());
+            }
+        }
+        if (cmdDmg.size() > 0) {
+            po.add("commander_damage_taken", cmdDmg);
+        }
+
+        // Command zone
+        JsonArray cmdArr = new JsonArray();
+        for (Card c : p.getCardsIn(ZoneType.Command)) {
+            JsonObject co = serializeCardBrief(c);
+            co.addProperty("times_cast", p.getCommanderCast(c));
+            if (isViewer) {
+                co.addProperty("oracle_text", clip(c.getOracleText(), 320));
+            }
+            cmdArr.add(co);
+        }
+        po.add("command_zone", cmdArr);
+
+        // Battlefield
+        JsonArray bfArr = new JsonArray();
+        int untappedLands = 0;
+        int totalLands = 0;
+        for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isLand()) {
+                totalLands++;
+                if (!c.isTapped()) untappedLands++;
+            }
+            bfArr.add(serializePermanent(c));
+        }
+        po.add("battlefield", bfArr);
+        po.addProperty("lands_total", totalLands);
+        po.addProperty("lands_untapped", untappedLands);
+
+        // Graveyard (names + ids, capped to 25 most recent)
+        CardCollectionView gy = p.getCardsIn(ZoneType.Graveyard);
+        JsonArray gyArr = new JsonArray();
+        int gyStart = Math.max(0, gy.size() - 25);
+        for (int i = gyStart; i < gy.size(); i++) {
+            gyArr.add(gy.get(i).getName());
+        }
+        po.add("graveyard", gyArr);
+        po.addProperty("graveyard_count", gy.size());
+
+        // Visible exile
+        CardCollectionView ex = p.getCardsIn(ZoneType.Exile);
+        JsonArray exArr = new JsonArray();
+        int exStart = Math.max(0, ex.size() - 15);
+        for (int i = exStart; i < ex.size(); i++) {
+            Card c = ex.get(i);
+            if (!c.isFaceDown() || isViewer) {
+                exArr.add(c.getName());
+            }
+        }
+        if (exArr.size() > 0) {
+            po.add("exile", exArr);
+        }
+
+        // Floating mana (ManaPool does not override toString() cleanly)
+        if (!p.getManaPool().isEmpty()) {
+            StringBuilder mp = new StringBuilder();
+            byte[] cols = {MagicColor.WHITE, MagicColor.BLUE, MagicColor.BLACK, MagicColor.RED, MagicColor.GREEN};
+            String[] syms = {"W", "U", "B", "R", "G"};
+            int coloredSum = 0;
+            for (int i = 0; i < cols.length; i++) {
+                int amt = p.getManaPool().getAmountOfColor(cols[i]);
+                if (amt > 0) {
+                    if (mp.length() > 0) mp.append(" ");
+                    mp.append(amt).append(syms[i]);
+                    coloredSum += amt;
+                }
+            }
+            int colorless = p.getManaPool().totalMana() - coloredSum;
+            if (colorless > 0) {
+                if (mp.length() > 0) mp.append(" ");
+                mp.append(colorless).append("C");
+            }
+            if (mp.length() > 0) {
+                mp.append(" (total ").append(p.getManaPool().totalMana()).append(")");
+                po.addProperty("mana_pool", mp.toString());
+            }
+        }
+
+        return po;
+    }
+
+    public static JsonObject serializeCardFull(Card c) {
+        JsonObject o = serializeCardBrief(c);
+        o.addProperty("oracle_text", clip(c.getOracleText(), 400));
+        if (c.isCreature()) {
+            o.addProperty("power", c.getNetPower());
+            o.addProperty("toughness", c.getNetToughness());
+        }
+        return o;
+    }
+
+    public static JsonObject serializeCardBrief(Card c) {
+        JsonObject o = new JsonObject();
+        o.addProperty("id", c.getId());
+        o.addProperty("name", c.getName());
+        o.addProperty("mana_cost", c.getManaCost() != null ? c.getManaCost().toString() : "");
+        o.addProperty("mana_value", c.getCMC());
+        o.addProperty("types", c.getType().toString());
+        if (c.isCommander()) {
+            o.addProperty("is_commander", true);
+        }
+        return o;
+    }
+
+    public static JsonObject serializePermanent(Card c) {
+        JsonObject o = new JsonObject();
+        o.addProperty("id", c.getId());
+        o.addProperty("name", c.getName());
+        o.addProperty("types", c.getType().toString());
+        if (c.isTapped()) o.addProperty("tapped", true);
+        if (c.isCommander()) o.addProperty("is_commander", true);
+        if (c.isCreature()) {
+            o.addProperty("power", c.getNetPower());
+            o.addProperty("toughness", c.getNetToughness());
+            if (c.isSick()) o.addProperty("sick", true);
+            if (c.isEquipped()) {
+                JsonArray eqArr = new JsonArray();
+                for (Card eq : c.getEquippedBy()) {
+                    eqArr.add(eq.getName());
+                }
+                if (eqArr.size() > 0) o.add("equipped_by", eqArr);
+            }
+        }
+        GameEntity attachedTo = c.getEntityAttachedTo();
+        if (attachedTo != null) {
+            o.addProperty("attached_to", attachedTo.getName());
+            o.addProperty("attached_to_id", attachedTo.getId());
+        }
+        JsonArray kwArr = new JsonArray();
+        for (KeywordInterface kw : c.getKeywords()) {
+            String s = kw.getOriginal();
+            if (s != null && !s.isEmpty() && s.length() <= 32) {
+                kwArr.add(s);
+            }
+        }
+        if (kwArr.size() > 0) o.add("keywords", kwArr);
+
+        JsonObject cnts = new JsonObject();
+        for (Multiset.Entry<CounterType> e : c.getCounters().entrySet()) {
+            if (e.getCount() > 0) {
+                cnts.addProperty(e.getElement().getName(), e.getCount());
+            }
+        }
+        if (cnts.size() > 0) o.add("counters", cnts);
+        return o;
+    }
+
+    public static JsonObject serializeAbility(int index, SpellAbility sa) {
+        JsonObject o = new JsonObject();
+        o.addProperty("index", index);
+        Card host = sa.getHostCard();
+        o.addProperty("card", host != null ? host.getName() : "");
+        o.addProperty("card_id", host != null ? host.getId() : -1);
+        o.addProperty("zone", host != null && host.getZone() != null ? host.getZone().getZoneType().name() : "");
+        o.addProperty("mana_cost", host != null && host.getManaCost() != null ? host.getManaCost().toString() : "");
+        o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
+        o.addProperty("description", clip(sa.getDescription(), 260));
+        if (host != null && !sa.isLandAbility()) {
+            o.addProperty("oracle_text", clip(host.getOracleText(), 280));
+        }
+        return o;
+    }
+
+    public static String clip(String s, int max) {
+        if (s == null) return "";
+        s = s.replace("\r", "").trim();
+        return s.length() <= max ? s : s.substring(0, max - 1) + "…";
+    }
+}

@@ -125,10 +125,15 @@ def roles_of(args: argparse.Namespace, seats: int, budget: Budget) -> Roles:
 def budget_of(args: argparse.Namespace) -> Budget:
     if args.max_calls <= 0:
         raise ValueError("--max-calls must be positive.")
-    backends = {args.backend, getattr(args, "audit_backend", None) or args.backend}
-    cost = getattr(args, "max_cost", None if "codex" in backends else args.default_max_cost)
-    if "codex" in backends and cost is not None:
-        raise ValueError("Codex has no USD estimate; choose --max-cost none and bound the run with --max-calls.")
+    backends = {
+        args.backend,
+        getattr(args, "audit_backend", None) or args.backend,
+        getattr(args, "opponent_backend", None) or args.backend,
+    }
+    unpriced = backends & {"codex", "agy"}
+    cost = getattr(args, "max_cost", None if unpriced else args.default_max_cost)
+    if unpriced and cost is not None and backends <= unpriced:
+        raise ValueError(f"{', '.join(sorted(unpriced))} has no USD estimate; choose --max-cost none and bound the run with --max-calls.")
     return Budget(max_calls=args.max_calls, max_cost_usd=cost)
 
 

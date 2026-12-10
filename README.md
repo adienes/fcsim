@@ -34,6 +34,11 @@ uv run fcsim deck apply decks/zuko/current.txt decks/zuko/current.review.md -o z
 uv run fcsim deck revise decks/zuko zuko-v2.txt            # the new list into the project, as one recorded step
 uv run fcsim pilot-suite run --repeat 3 --out pilots.json  # measure a pilot on written positions, in minutes
 uv run fcsim audit suite --out audits.json                 # measure the rules auditor on written scenarios
+uv run fcsim forge setup                                   # verify Java 17+, MTG Forge in data/forge, and compile forge-bridge
+uv run fcsim forge check decks/gandalf inventory/anhelo.txt # verify every card in your lists resolves in Forge's card DB
+uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 20 --workers 4 --llm none   # fast pure-Forge-AI bulk sim
+uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 5 --workers 2 --llm gandalf # Forge rules engine + LLM pilot on your seat
+uv run fcsim forge report games/<forge_batch> --deck gandalf # win rates with 95% CIs, avg win round, and card win% delta when seen
 ```
 
 Every command has `--help`, which says what each option does and its default. The commands that

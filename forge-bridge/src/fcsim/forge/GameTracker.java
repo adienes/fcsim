@@ -1,0 +1,208 @@
+package fcsim.forge;
+
+import com.google.common.eventbus.Subscribe;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import forge.game.Game;
+import forge.game.GameEndReason;
+import forge.game.card.CardView;
+import forge.game.event.GameEventCardChangeZone;
+import forge.game.event.GameEventPlayerLivesChanged;
+import forge.game.event.GameEventSpellAbilityCast;
+import forge.game.event.GameEventTurnBegan;
+import forge.game.player.Player;
+import forge.game.zone.ZoneType;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Listens to Forge EventBus events during a match to record per-seat stats, card telemetry,
+ * and enforce an optional max-rounds cap cleanly.
+ */
+public final class GameTracker {
+    private final Game game;
+    private final int maxRounds;
+    private int currentRound = 0;
+    private int totalTurns = 0;
+    private boolean hitTurnCap = false;
+
+    private final Map<String, SeatStats> bySeat = new LinkedHashMap<>();
+    private final List<JsonObject> timeline = new ArrayList<>();
+
+    public static final class SeatStats {
+        public final String name;
+        public int turns = 0;
+        public int spellsCast = 0;
+        public int commanderCasts = 0;
+        public int landsPlayed = 0;
+        public int damageTaken = 0;
+        public int lifeGained = 0;
+        public int eliminatedRound = 0;
+        public final Set<String> cardsSeen = new LinkedHashSet<>();
+        public final Set<String> cardsPlayed = new LinkedHashSet<>();
+        public final Map<String, Integer> castCounts = new LinkedHashMap<>();
+
+        SeatStats(String name) {
+            this.name = name;
+        }
+    }
+
+    public GameTracker(Game game, int maxRounds) {
+        this.game = game;
+        this.maxRounds = maxRounds;
+        for (Player p : game.getRegisteredPlayers()) {
+            bySeat.put(p.getName(), new SeatStats(p.getName()));
+        }
+    }
+
+    private SeatStats statsOf(String name) {
+        return bySeat.computeIfAbsent(name, SeatStats::new);
+    }
+
+    @Subscribe
+    public void onTurnBegan(GameEventTurnBegan ev) {
+        totalTurns++;
+        String owner = ev.turnOwner() != null ? ev.turnOwner().getName() : "";
+        SeatStats st = statsOf(owner);
+        st.turns++;
+        if (st.turns > currentRound) {
+            currentRound = st.turns;
+        }
+        // Track any newly eliminated players
+        for (Player p : game.getRegisteredPlayers()) {
+            SeatStats ps = statsOf(p.getName());
+            if (p.hasLost() && ps.eliminatedRound == 0) {
+                ps.eliminatedRound = Math.max(1, currentRound);
+            }
+        }
+        if (maxRounds > 0 && st.turns > maxRounds && !game.isGameOver()) {
+            hitTurnCap = true;
+            game.setGameOver(GameEndReason.Draw);
+        }
+    }
+
+    @Subscribe
+    public void onSpellAbilityCast(GameEventSpellAbilityCast ev) {
+        if (ev.sa() == null || ev.sa().getHostCard() == null) return;
+        CardView host = ev.sa().getHostCard();
+        String controller = host.getController() != null ? host.getController().getName() : "";
+        if (controller.isEmpty()) return;
+        SeatStats st = statsOf(controller);
+        String cardName = host.getName();
+        if (ev.sa().isSpell()) {
+            st.spellsCast++;
+            st.cardsPlayed.add(cardName);
+            st.castCounts.merge(cardName, 1, Integer::sum);
+            if (host.isCommander()) {
+                st.commanderCasts++;
+            }
+            if (timeline.size() < 400) {
+                JsonObject row = new JsonObject();
+                row.addProperty("round", currentRound);
+                row.addProperty("turn", totalTurns);
+                row.addProperty("seat", controller);
+                row.addProperty("event", "cast");
+                row.addProperty("card", cardName);
+                timeline.add(row);
+            }
+        }
+    }
+
+    @Subscribe
+    public void onCardChangeZone(GameEventCardChangeZone ev) {
+        if (ev.card() == null || ev.to() == null) return;
+        CardView card = ev.card();
+        if (card.isToken()) return;
+        String owner = card.getOwner() != null ? card.getOwner().getName() : "";
+        if (owner.isEmpty()) return;
+        SeatStats st = statsOf(owner);
+        ZoneType toZone = ev.to().zoneType();
+        ZoneType fromZone = ev.from() != null ? ev.from().zoneType() : null;
+        if (toZone == ZoneType.Hand || (toZone == ZoneType.Exile && fromZone == ZoneType.Library)) {
+            st.cardsSeen.add(card.getName());
+        }
+        if (toZone == ZoneType.Battlefield && (fromZone == ZoneType.Hand || fromZone == ZoneType.Command || fromZone == ZoneType.Exile)) {
+            st.cardsPlayed.add(card.getName());
+            if (card.getCurrentState() != null && card.getCurrentState().isLand()) {
+                st.landsPlayed++;
+            }
+        }
+    }
+
+    @Subscribe
+    public void onLifeChanged(GameEventPlayerLivesChanged ev) {
+        if (ev.player() == null) return;
+        SeatStats st = statsOf(ev.player().getName());
+        int delta = ev.newLives() - ev.oldLives();
+        if (delta < 0) st.damageTaken += -delta;
+        else if (delta > 0) st.lifeGained += delta;
+    }
+
+    public int getCurrentRound() {
+        return currentRound;
+    }
+
+    public int getTotalTurns() {
+        return totalTurns;
+    }
+
+    public boolean isHitTurnCap() {
+        return hitTurnCap;
+    }
+
+    public JsonObject toJson() {
+        // Final elimination check
+        for (Player p : game.getRegisteredPlayers()) {
+            SeatStats ps = statsOf(p.getName());
+            if (p.hasLost() && ps.eliminatedRound == 0) {
+                ps.eliminatedRound = Math.max(1, currentRound);
+            }
+        }
+        JsonObject out = new JsonObject();
+        out.addProperty("rounds", currentRound);
+        out.addProperty("total_turns", totalTurns);
+        out.addProperty("hit_turn_cap", hitTurnCap);
+        JsonArray seats = new JsonArray();
+        for (Player p : game.getRegisteredPlayers()) {
+            SeatStats st = statsOf(p.getName());
+            JsonObject so = new JsonObject();
+            so.addProperty("name", p.getName());
+            so.addProperty("life", p.getLife());
+            so.addProperty("alive", !p.hasLost());
+            so.addProperty("turns", st.turns);
+            so.addProperty("spells_cast", st.spellsCast);
+            so.addProperty("commander_casts", st.commanderCasts);
+            so.addProperty("lands_played", st.landsPlayed);
+            so.addProperty("damage_taken", st.damageTaken);
+            so.addProperty("life_gained", st.lifeGained);
+            so.addProperty("eliminated_round", st.eliminatedRound);
+            so.addProperty("hand_at_end", p.getCardsIn(ZoneType.Hand).size());
+            so.addProperty("permanents_at_end", p.getCardsIn(ZoneType.Battlefield).size());
+
+            JsonArray seen = new JsonArray();
+            for (String c : st.cardsSeen) seen.add(c);
+            so.add("cards_seen", seen);
+
+            JsonArray played = new JsonArray();
+            for (String c : st.cardsPlayed) played.add(c);
+            so.add("cards_played", played);
+
+            JsonArray stuck = new JsonArray();
+            for (forge.game.card.Card c : p.getCardsIn(ZoneType.Hand)) {
+                if (!c.isLand()) stuck.add(c.getName());
+            }
+            so.add("nonlands_in_hand_at_end", stuck);
+            seats.add(so);
+        }
+        out.add("seats", seats);
+        JsonArray tl = new JsonArray();
+        for (JsonObject row : timeline) tl.add(row);
+        out.add("timeline", tl);
+        return out;
+    }
+}
