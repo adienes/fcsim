@@ -225,6 +225,14 @@ takes an Island's place.
   | --- | --- | --- | --- | --- | --- |
   | 606 | 8 | Hearthhull | Onto the battlefield in round 4, in Vohar's main phase, by Tezzeret the Seeker's −4. Anhelo bounced Abstruse Archaic, the only copier, that turn; Gandalf countered it with Delay when it was recast in round 5. Hearthhull found Tear Asunder with Scheming Symmetry and exiled Sands in its round-5 turn | None. Whir of Invention was held three rounds for want of {U}{U}{U} | $36.99 |
 | 607 | 7 | **Vohar** | Whir of Invention (X = 4) put it onto the battlefield in the end step of round 7's Hearthhull turn, the turn just before Vohar's; nobody responded. In Vohar's upkeep Gogo copied the trigger again and again, and Tezzeret's Simulacrum, untapped by each copy, drained Gandalf and Hearthhull to 0. Hearthhull had killed Anhelo that turn. Vohar himself had died in round 5 and was not recast; the loop needed neither him nor Blue Sun's Zenith | Shimmer Myr, discarded to Vohar's loot | $21.28 |
+| 608 | 8 | Anhelo | Never cast. Vohar kept two lands and had four by round 6; Whir of Invention was held from round 4 with no copier on the battlefield. Hullbreaker Horror resolved in round 7, and Anhelo bounced it in response to the first loop trigger. Anhelo's Crackle with Power (X = 6) took all three players; Vohar's Force of Negation on it was countered. Vohar was cast four times. The game stopped once in round 6 when the table stopped answering, and was resumed | None | $34.69 |
+
+  One win in three, against none in three for the list before, on the same seeds; too few games to call it
+  a difference. The win came from the timing, with Whir of Invention, which the list already had. Of the
+  four new cards, one was drawn in three games (Shimmer Myr), and none was cast. The loop won without
+  Vohar on the battlefield: Tezzeret's Simulacrum ("{T}: Target opponent loses 1 life") is a kill of its own
+  with Sands and a copier. Vohar was cast four times in game 608 and had died before the winning upkeep
+  in 607. $92.96 for the three.
 
 - **Not measured: Force of Will and Fierce Guardianship.** They are the strongest free counterspells
   in the colours, and Game Changers. A goldfish can't value protection; the pod playtest can.
