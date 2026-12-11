@@ -5,8 +5,6 @@
 1 Azorius Signet
 1 Baral's Expertise
 1 Baral, Chief of Compliance
-1 Barrin, Tolarian Archmage
-1 Big Score
 1 Blasphemous Act
 1 Bloodstained Mire
 1 Brainstorm
@@ -21,6 +19,7 @@
 1 Frantic Search
 1 Gandalf, Goblins' Bane
 1 Generous Gift
+1 Gifts Ungiven
 1 Hallowed Fountain
 1 Harmonic Prodigy
 1 Irenicus's Vile Duplication
@@ -58,10 +57,10 @@
 1 Ral, Monsoon Mage
 1 Raugrin Triome
 1 Relic of Legends
-1 Resculpt
 1 Sacred Foundry
 1 Sakashima the Impostor
 1 Samut, Tyrant of Naktamun
+1 Savage Beating
 1 Scalding Tarn
 1 Sea Gate Restoration
 1 Sea of Clouds
@@ -71,6 +70,7 @@
 1 Solve the Equation
 1 Spectator Seating
 1 Steam Vents
+1 Surge to Victory
 1 Swan Song
 1 Swords to Plowshares
 1 Talisman of Conviction
