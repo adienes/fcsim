@@ -202,3 +202,34 @@ def test_cli_parses_forge_subcommands():
 
     a3 = p.parse_args(["forge", "report", "games/batch1", "--deck", "gandalf"])
     assert a3.deck == "gandalf"
+
+
+def test_format_choose_number_and_type_entity():
+    base_state = {
+        "round": 5, "turn": 17, "phase": "UPKEEP", "active_player": "Vohar", "viewer": "Vohar",
+        "is_your_turn": True, "players": [], "hand": [], "stack": [], "recent_log": [],
+    }
+    num_prompt = format_decision_prompt({
+        "decision": "choose_number",
+        "source": "Blue Sun's Zenith",
+        "title": "Choose X",
+        "min": 0,
+        "max": 95,
+        "description": "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.",
+        "oracle_text": "Target player draws X cards.",
+        "state": base_state,
+    })
+    assert "Blue Sun's Zenith" in num_prompt
+    assert "integer from 0 to 95" in num_prompt
+
+    type_prompt = format_decision_prompt({
+        "decision": "choose_entity",
+        "source": "Raise the Palisade",
+        "title": "Choose a creature type",
+        "optional": False,
+        "options": [{"index": 0, "kind": "type", "name": "Wizard"}, {"index": 1, "kind": "type", "name": "Spirit"}],
+        "state": base_state,
+    })
+    assert "[0] Wizard" in type_prompt
+    assert "[1] Spirit" in type_prompt
+    assert "None's None" not in type_prompt

@@ -17,6 +17,8 @@ import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
+import forge.game.cost.CostPartMana;
+import forge.game.cost.CostPayLife;
 import forge.game.cost.CostTap;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
@@ -33,10 +35,13 @@ import forge.util.ITriggerEvent;
 import forge.util.collect.FCollectionView;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -172,7 +177,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         String phaseKey = game.getPhaseHandler().getTurn() + "|"
                 + (game.getPhaseHandler().getPhase() != null ? game.getPhaseHandler().getPhase().name() : "") + "|"
-                + player.getLandsPlayedThisTurn() + "|" + game.getCardsIn(ZoneType.Battlefield).size();
+                + player.getLandsPlayedThisTurn() + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
+                + game.getStack().getSpellsCastThisTurn().size() + "|" + player.getCardsIn(ZoneType.Graveyard).size();
         if (!phaseKey.equals(lastPhaseKey)) {
             lastPhaseKey = phaseKey;
             failedCardIdsInPhase.clear();
@@ -778,6 +784,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     int idx = resp.get("index").getAsInt();
                     if (idx >= 0 && idx < options.size()) {
                         SpellAbility chosen = options.get(idx);
+                        chooseXValueIfNeeded(chosen);
                         if (!populateStepTargets(chosen, null)) {
                             failedKeysInState.add(saKey(chosen));
                             return null;
@@ -989,6 +996,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             sa.setActivatingPlayer(player);
             // Note: do NOT call sa.canPlay() here — during PlayEffect resolution nobody has priority,
             // so Forge already validated legality before calling playSaFromPlayEffect.
+            chooseXValueIfNeeded(sa);
             if (sa.usesTargeting()) {
                 boolean targeted = chooseTargetsFor(sa);
                 if (!targeted) {
@@ -1195,7 +1203,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (uniqueList.size() <= 1 && !isOptional && min <= 1) {
                 return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
             }
-            if (uniqueList.size() > 60) {
+            if (uniqueList.size() > 120) {
                 return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
             }
             JsonArray opts = new JsonArray();
@@ -1242,7 +1250,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (bypassLlm() || optionList == null || optionList.isEmpty() || (optionList.size() == 1 && !isOptional)) {
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
-        if (!"full".equals(scope) && optionList.size() > 25) {
+        if (!"full".equals(scope) && optionList.size() > 60) {
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
         try {
@@ -1416,6 +1424,393 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
+
+    private void chooseXValueIfNeeded(SpellAbility sa) {
+        if (bypassLlm() || sa == null || sa.getPayCosts() == null) {
+            return;
+        }
+        if (!sa.getPayCosts().hasXInAnyCostPart() || sa.getXManaCostPaid() != null) {
+            return;
+        }
+        try {
+            sa.setActivatingPlayer(player);
+            Card host = sa.getHostCard();
+            int minX = 0;
+            int maxX = -1;
+            CostPartMana cpm = sa.getPayCosts().getCostMana();
+            if (cpm != null && cpm.getAmountOfX() > 0) {
+                minX = Math.max(0, cpm.getXMin());
+                int leftover = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+                // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
+                if (host != null && host.hasKeyword("Improvise")) {
+                    for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                        if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                            leftover++;
+                        }
+                    }
+                }
+                if (host != null && host.hasKeyword("Convoke")) {
+                    for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                        if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                            leftover++;
+                        }
+                    }
+                }
+                maxX = Math.max(minX, leftover / cpm.getAmountOfX());
+            } else {
+                Integer nonManaMax = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
+                if (nonManaMax != null) {
+                    maxX = nonManaMax;
+                    if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
+                        maxX = Math.min(maxX, Math.max(0, player.getLife() - 1));
+                    }
+                }
+            }
+            if (maxX < minX) {
+                return;
+            }
+            if (maxX == minX || activeLoop != null) {
+                sa.setXManaCostPaid(maxX);
+                return;
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("title", "Choose X");
+            extra.addProperty("min", minX);
+            extra.addProperty("max", maxX);
+            extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
+            if (host != null) {
+                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
+            }
+            JsonObject resp = askLlm("choose_number", extra);
+            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
+                int val = Math.max(minX, Math.min(maxX, resp.get("number").getAsInt()));
+                sa.setXManaCostPaid(val);
+            } else {
+                sa.setXManaCostPaid(maxX);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseXValueIfNeeded fallback: " + e);
+            aiFallbacks++;
+        }
+    }
+
+    @Override
+    public Integer announceRequirements(SpellAbility ability, int min, int max, String announce) {
+        if (bypassLlm() || activeLoop != null || max <= min) {
+            return super.announceRequirements(ability, min, max, announce);
+        }
+        try {
+            Card host = ability != null ? ability.getHostCard() : null;
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("title", "Choose " + (announce != null && !announce.isEmpty() ? announce : "X"));
+            extra.addProperty("min", min);
+            extra.addProperty("max", max);
+            extra.addProperty("description", ability != null ? StateSerializer.clip(ability.getDescription(), 260) : "");
+            if (host != null) {
+                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
+            }
+            JsonObject resp = askLlm("choose_number", extra);
+            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
+                return Math.max(min, Math.min(max, resp.get("number").getAsInt()));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] announceRequirements fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.announceRequirements(ability, min, max, announce);
+    }
+
+    private static boolean isPureBasicLandFetch(List<ZoneType> origin, CardCollection fetchList) {
+        if (origin == null || !origin.contains(ZoneType.Library) || fetchList == null || fetchList.isEmpty()) {
+            return false;
+        }
+        for (Card c : fetchList) {
+            if (!c.isLand()) {
+                return false;
+            }
+            boolean hasBasicType = c.isBasicLand()
+                    || c.getType().hasSubtype("Plains")
+                    || c.getType().hasSubtype("Island")
+                    || c.getType().hasSubtype("Swamp")
+                    || c.getType().hasSubtype("Mountain")
+                    || c.getType().hasSubtype("Forest");
+            if (!hasBasicType) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private List<Card> askLlmChooseCardsFromList(List<Card> sourceList, SpellAbility sa, String title,
+                                                 int min, int max, boolean isOptional, boolean sortAlphabetically) {
+        if (sourceList == null || sourceList.isEmpty()) {
+            return null;
+        }
+        List<Card> uniqueList = new ArrayList<>();
+        if (sourceList.size() > 25 || sortAlphabetically) {
+            Set<String> seenNames = new HashSet<>();
+            for (Card c : sourceList) {
+                if (seenNames.add(c.getName())) {
+                    uniqueList.add(c);
+                }
+            }
+        } else {
+            uniqueList.addAll(sourceList);
+        }
+        if (sortAlphabetically) {
+            uniqueList.sort(Comparator.comparing(Card::getName));
+        }
+        if (uniqueList.size() > 120) {
+            return null;
+        }
+        JsonArray opts = new JsonArray();
+        for (int i = 0; i < uniqueList.size(); i++) {
+            JsonObject o = StateSerializer.serializeCardBrief(uniqueList.get(i));
+            o.addProperty("index", i);
+            if (uniqueList.size() <= 15) {
+                o.addProperty("oracle_text", StateSerializer.clip(uniqueList.get(i).getOracleText(), 220));
+            }
+            opts.add(o);
+        }
+        JsonObject extra = new JsonObject();
+        extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+        extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose cards");
+        extra.addProperty("min", isOptional ? 0 : min);
+        extra.addProperty("max", max);
+        extra.add("options", opts);
+
+        JsonObject resp = askLlm("choose_cards", extra);
+        if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            List<Card> chosen = new ArrayList<>();
+            Set<Integer> used = new HashSet<>();
+            for (JsonElement el : resp.getAsJsonArray("indices")) {
+                int idx = el.getAsInt();
+                if (idx >= 0 && idx < uniqueList.size() && used.add(idx) && chosen.size() < max) {
+                    chosen.add(uniqueList.get(idx));
+                }
+            }
+            if (chosen.size() >= (isOptional ? 0 : min)) {
+                return chosen;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                              CardCollection fetchList, DelayedReveal delayedReveal,
+                                              String selectPrompt, boolean isOptional, Player decider) {
+        if (bypassLlm() || activeLoop != null || fetchList == null || fetchList.isEmpty()
+                || (fetchList.size() == 1 && !isOptional)
+                || isPureBasicLandFetch(origin, fetchList)) {
+            return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+        }
+        if (delayedReveal != null) {
+            reveal(delayedReveal);
+        }
+        try {
+            boolean fromLib = origin != null && origin.contains(ZoneType.Library);
+            String title = (selectPrompt != null && !selectPrompt.isEmpty())
+                    ? selectPrompt
+                    : ("Choose a card to move to " + (destination != null ? destination.name() : "zone"));
+            List<Card> chosen = askLlmChooseCardsFromList(fetchList, sa, title, isOptional ? 0 : 1, 1, isOptional, fromLib);
+            if (chosen != null) {
+                if (chosen.isEmpty() && isOptional) {
+                    return null;
+                }
+                if (!chosen.isEmpty()) {
+                    return chosen.get(0);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSingleCardForZoneChange fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+    }
+
+    @Override
+    public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                               CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
+                                               String selectPrompt, Player decider) {
+        if (bypassLlm() || activeLoop != null || fetchList == null || fetchList.isEmpty()
+                || (fetchList.size() <= min && min > 0)
+                || isPureBasicLandFetch(origin, fetchList)) {
+            return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+        }
+        if (delayedReveal != null) {
+            reveal(delayedReveal);
+        }
+        try {
+            boolean fromLib = origin != null && origin.contains(ZoneType.Library);
+            String title = (selectPrompt != null && !selectPrompt.isEmpty())
+                    ? selectPrompt
+                    : ("Choose " + min + " to " + max + " card(s) to move to " + (destination != null ? destination.name() : "zone"));
+            List<Card> chosen = askLlmChooseCardsFromList(fetchList, sa, title, min, max, min == 0, fromLib);
+            if (chosen != null && chosen.size() >= min) {
+                return chosen;
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsForZoneChange fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+    }
+
+    @Override
+    public <T extends GameEntity> List<T> chooseEntitiesForEffect(FCollectionView<T> optionList, int min, int max,
+                                                                  DelayedReveal delayedReveal, SpellAbility sa, String title,
+                                                                  Player targetedPlayer, Map<String, Object> params) {
+        if (bypassLlm() || activeLoop != null || optionList == null || optionList.isEmpty()
+                || (optionList.size() <= min && min > 0) || optionList.size() > 60) {
+            return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
+        }
+        try {
+            List<T> list = new ArrayList<>();
+            for (T item : optionList) list.add(item);
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < list.size(); i++) {
+                T item = list.get(i);
+                if (item instanceof Card c) {
+                    JsonObject o = StateSerializer.serializeCardBrief(c);
+                    o.addProperty("index", i);
+                    if (list.size() <= 15) {
+                        o.addProperty("oracle_text", StateSerializer.clip(c.getOracleText(), 220));
+                    }
+                    opts.add(o);
+                } else {
+                    opts.add(serializeEntityOption(i, item));
+                }
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", title != null ? title : "Choose entities");
+            extra.addProperty("min", min);
+            extra.addProperty("max", max);
+            extra.add("options", opts);
+
+            JsonObject resp = askLlm("choose_cards", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<T> chosen = new ArrayList<>();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int idx = el.getAsInt();
+                    if (idx >= 0 && idx < list.size() && used.add(idx) && chosen.size() < max) {
+                        chosen.add(list.get(idx));
+                    }
+                }
+                if (chosen.size() >= min) {
+                    return chosen;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseEntitiesForEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
+    }
+
+    @Override
+    public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max,
+                                                          CardCollectionView valid, String message) {
+        if (bypassLlm() || activeLoop != null || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0)) {
+            return super.choosePermanentsToSacrifice(sa, min, max, valid, message);
+        }
+        try {
+            List<Card> list = new ArrayList<>();
+            for (Card c : valid) list.add(c);
+            String title = (message != null && !message.isEmpty())
+                    ? ("Sacrifice " + min + (max > min ? " to " + max : "") + " " + message)
+                    : "Choose permanent(s) to sacrifice";
+            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0, false);
+            if (chosen != null && chosen.size() >= min) {
+                return new CardCollection(chosen);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] choosePermanentsToSacrifice fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.choosePermanentsToSacrifice(sa, min, max, valid, message);
+    }
+
+    @Override
+    public String chooseSomeType(String kindOfType, SpellAbility sa, Collection<String> validTypes, boolean isOptional) {
+        if (bypassLlm() || activeLoop != null || validTypes == null || validTypes.size() <= 1) {
+            return super.chooseSomeType(kindOfType, sa, validTypes, isOptional);
+        }
+        try {
+            List<String> candidates = new ArrayList<>();
+            if (validTypes.size() <= 25) {
+                candidates.addAll(validTypes);
+            } else {
+                // Narrow 250+ creature types to types present on our battlefield, command zone, or hand
+                Set<String> relevant = new LinkedHashSet<>();
+                for (ZoneType z : new ZoneType[]{ZoneType.Battlefield, ZoneType.Command, ZoneType.Hand}) {
+                    for (Card c : player.getCardsIn(z)) {
+                        for (String sub : c.getType().getSubtypes()) {
+                            if (validTypes.contains(sub)) {
+                                relevant.add(sub);
+                            }
+                        }
+                    }
+                }
+                if (relevant.size() <= 1) {
+                    return super.chooseSomeType(kindOfType, sa, validTypes, isOptional);
+                }
+                candidates.addAll(relevant);
+            }
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < candidates.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", candidates.get(i));
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", "Choose a " + (kindOfType != null ? kindOfType : "type"));
+            extra.addProperty("optional", isOptional);
+            extra.add("options", opts);
+
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < candidates.size()) {
+                    return candidates.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSomeType fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseSomeType(kindOfType, sa, validTypes, isOptional);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsToDiscardToMaximumHandSize(int numDiscard) {
+        CardCollection hand = new CardCollection(player.getCardsIn(ZoneType.Hand));
+        if (bypassLlm() || activeLoop != null || numDiscard <= 0 || hand.size() <= numDiscard) {
+            return super.chooseCardsToDiscardToMaximumHandSize(numDiscard);
+        }
+        try {
+            List<Card> chosen = askLlmChooseCardsFromList(
+                    hand, null, "Cleanup: discard " + numDiscard + " card(s) to maximum hand size",
+                    numDiscard, numDiscard, false, false
+            );
+            if (chosen != null && chosen.size() == numDiscard) {
+                return new CardCollection(chosen);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsToDiscardToMaximumHandSize fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseCardsToDiscardToMaximumHandSize(numDiscard);
+    }
+
     @Override
     public CardCollection chooseCardsToDiscardFrom(Player p, SpellAbility sa, CardCollection validCards,
                                                    int min, int max, DelayedReveal delayedReveal) {
@@ -1428,6 +1823,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 out.add(ranked.get(i));
             }
             return out;
+        }
+        if (!bypassLlm() && player.equals(p) && validCards != null && !validCards.isEmpty()
+                && (validCards.size() > min || min < max)) {
+            try {
+                String title = "Choose " + min + (max > min ? " to " + max : "") + " card(s) to discard";
+                List<Card> chosen = askLlmChooseCardsFromList(validCards, sa, title, min, max, min == 0, false);
+                if (chosen != null && chosen.size() >= min) {
+                    return new CardCollection(chosen);
+                }
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] chooseCardsToDiscardFrom fallback: " + e);
+                aiFallbacks++;
+            }
         }
         return super.chooseCardsToDiscardFrom(p, sa, validCards, min, max, delayedReveal);
     }

@@ -135,6 +135,15 @@ _SCHEMAS: dict[str, dict] = {
             "why": {"type": "string"},
         },
     },
+    "choose_number": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["number", "why"],
+        "properties": {
+            "number": {"type": "integer"},
+            "why": {"type": "string"},
+        },
+    },
 }
 
 
@@ -337,8 +346,19 @@ def format_decision_prompt(frame: dict) -> str:
         opt_note = " or null to decline" if frame.get("optional") else ""
         lines.append(f"DECISION: {frame.get('title', 'Choose one')} (source: {frame.get('source')}; pick one index{opt_note}):")
         for o in frame.get("options", []):
-            extra = f" ({o.get('life')} life)" if o.get("kind") == "player" else f" [{o.get('controller')}'s {o.get('zone')}]"
+            if o.get("kind") == "player":
+                extra = f" ({o.get('life')} life)"
+            elif o.get("kind") == "type":
+                extra = ""
+            else:
+                extra = f" [{o.get('controller')}'s {o.get('zone')}]"
             lines.append(f"  [{o['index']}] {o['name']}{extra}")
+    elif decision == "choose_number":
+        text = f"\nCard text: {frame['oracle_text']}" if frame.get("oracle_text") else ""
+        lines.append(
+            f"DECISION: {frame.get('title', 'Choose a number')} (source: {frame.get('source')}; "
+            f"integer from {frame['min']} to {frame['max']}): {frame.get('description', '')}{text}"
+        )
     elif decision == "confirm":
         lines.append(f"DECISION: Confirm optional effect from {frame.get('source')}: {frame.get('message')}\nReturn confirm=true or confirm=false.")
     else:
@@ -441,4 +461,6 @@ def _short_answer(decision: str, data: dict, frame: dict) -> str:
         return f"attack x{len(data.get('attacks') or [])}"
     if decision == "declare_blockers":
         return f"block x{len(data.get('blocks') or [])}"
+    if decision == "choose_number":
+        return f"X={data.get('number')}"
     return json.dumps({k: v for k, v in data.items() if k != "why"})

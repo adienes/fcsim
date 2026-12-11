@@ -296,7 +296,21 @@ public final class StateSerializer {
         o.addProperty("card", host != null ? host.getName() : "");
         o.addProperty("card_id", host != null ? host.getId() : -1);
         o.addProperty("zone", host != null && host.getZone() != null ? host.getZone().getZoneType().name() : "");
-        o.addProperty("mana_cost", host != null && host.getManaCost() != null ? host.getManaCost().toString() : "");
+        if (sa.isSpell()) {
+            String costStr = "";
+            if (sa.getPayCosts() != null) {
+                costStr = sa.getPayCosts().toSimpleString();
+                if (costStr == null || costStr.trim().isEmpty()) {
+                    costStr = "FREE";
+                }
+            } else if (host != null && host.getManaCost() != null) {
+                costStr = host.getManaCost().toString();
+            }
+            o.addProperty("mana_cost", costStr);
+        } else {
+            // Do NOT show the permanent's casting cost on activated abilities (e.g. Vohar's {T} loot is free, not {U}{B}!)
+            o.addProperty("mana_cost", "");
+        }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
         o.addProperty("description", clip(sa.getDescription(), 260));
         if (host != null && !sa.isLandAbility()) {
