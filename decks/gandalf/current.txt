@@ -3,6 +3,7 @@
 1 Arid Mesa
 1 Ashling, Rekindled
 1 Azorius Signet
+1 Balmor, Battlemage Captain
 1 Baral's Expertise
 1 Baral, Chief of Compliance
 1 Blasphemous Act
@@ -10,7 +11,6 @@
 1 Brainstorm
 1 City of Brass
 1 Command Tower
-1 Delay
 1 Exotic Orchard
 1 Expressive Iteration
 1 Fellwar Stone

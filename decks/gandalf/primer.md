@@ -11,7 +11,7 @@ A Jeskai Legendary-Wizards & big-spell free-cast deck built around **Gandalf, Pa
 
 ## Curves & Key Synergies
 
-- **Turns 1–3:** Prioritize hitting `{U}{R}{W}` land drops (`Ponder`, `Preordain`, `Expressive Iteration`, `Lórien Revealed` Islandcycling `{1}` if short on lands/colors), 2-mana rocks (8 rocks total for Turn-3 Gandalf), and cheap Legendary Wizards (`Ashling, Rekindled`, `Jace, Vryn's Prodigy`, `Kitsa`, `Baral`, `Ral`, `The Emperor of Palamecia`, `Samut, Tyrant of Naktamun`, `Vivi Ornitier`, `Vraska, Soul of Stone`, `Venat, Heart of Hydaelyn`, `Gandalf, Goblins' Bane`).
+- **Turns 1–3:** Prioritize hitting `{U}{R}{W}` land drops (`Ponder`, `Preordain`, `Expressive Iteration`, `Lórien Revealed` Islandcycling `{1}` if short on lands/colors), 2-mana rocks (8 rocks total for Turn-3 Gandalf), and cheap Legendary Wizards (`Ashling, Rekindled`, `Balmor, Battlemage Captain`, `Jace, Vryn's Prodigy`, `Kitsa`, `Baral`, `Ral`, `The Emperor of Palamecia`, `Samut, Tyrant of Naktamun`, `Vivi Ornitier`, `Vraska, Soul of Stone`, `Venat, Heart of Hydaelyn`, `Gandalf, Goblins' Bane`).
 - **Multiplying Gandalf's free-cast trigger:**
   - `Irenicus's Vile Duplication` (`{3}{U}`, free at X=4!) creates a flying non-legendary copy of `Gandalf, Party Guest` → two free casts every combat!
   - `Sakashima the Impostor` copying `Gandalf, Party Guest` is ANOTHER Legendary Wizard (boosts X by +2 AND gives a second free cast!).
@@ -28,6 +28,7 @@ Don't just spin wheels for value — actively assemble a **`Surge to Victory`** 
 1. **Infinite Combats + Infinite Gandalf Triggers (`Surge to Victory` + `Savage Beating`):**
    - Put `Savage Beating` (`{3}{R}{R}`, MV 5) in your graveyard (via `Gifts Ungiven`, `Jace`, `Kitsa`, `Ashling`, `Frantic Search`, `Will of the Jeskai`, or casting it earlier), then free-cast **`Surge to Victory`** (`{4}{R}{R}`, MV 6) off Gandalf at Beginning of Combat exiling `Savage Beating`.
    - Every creature you control gets `+5/+0` until end of turn. Whenever **any** creature deals combat damage to a player, `Surge` casts a free copy of `Savage Beating` (still during combat!) — choose the extra-combat mode to untap all your creatures and get another combat phase (which also triggers `Gandalf, Party Guest` again at Beginning of Combat!). Repeat until every opponent is dead.
+   - **`Balmor, Battlemage Captain`** (`{U}{R}` Flying Legendary Wizard) makes `Surge to Victory` nearly impossible to chump-block: casting `Surge` (and every copied spell!) triggers Balmor for `+1/+0` and **trample** across your entire board (doubled by `Veyran`/`Harmonic Prodigy`/`Wizard's Staff`), punching lethal damage through tokens to guarantee `Surge` triggers — and turning `Kykar` Spirits / `Vraska` Sculptures into a backup lethal combat kill even without `Surge`.
    - `Savage Beating` is also a strong standalone free-cast at `X >= 6` (right at Beginning of Combat!) for an extra combat + extra Gandalf trigger, or double strike for lethal.
 2. **1-Card Deterministic Setup with `Gifts Ungiven` (`{3}{U}`, Instant — free at `X = 4`):**
    - Cast `Gifts Ungiven` on an opponent's end step (or free off Gandalf at `X = 4`) naming: **`Surge to Victory`, `Savage Beating`, `Mizzix's Mastery`, `Time Warp`** (or `Will of the Jeskai` if `Time Warp` is already in hand/graveyard).
