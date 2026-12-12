@@ -1272,7 +1272,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public <T extends GameEntity> T chooseSingleEntityForEffect(FCollectionView<T> optionList, DelayedReveal delayedReveal,
                                                                 SpellAbility sa, String title, boolean isOptional,
                                                                 Player targetedPlayer, Map<String, Object> params) {
-        if (bypassLlm() || optionList == null || optionList.isEmpty() || (optionList.size() == 1 && !isOptional)) {
+        if (bypassLlm() || optionList == null || optionList.isEmpty()) {
+            return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+        }
+        if (optionList.size() == 1 && !isOptional) {
+            // Never delegate single-card PlayEffect choices (e.g. Mizzix's Mastery -> Surge to Victory)
+            // to PlayAi.chooseSingleCard, which can silently return null when ChangeZoneAi vetoes own-GY exile!
+            if (hasPlayApi(sa)) {
+                return optionList.iterator().next();
+            }
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
         if (!"full".equals(scope) && optionList.size() > 60) {
