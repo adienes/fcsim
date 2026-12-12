@@ -203,8 +203,9 @@ def format_state(state: dict) -> str:
         if p.get("mana_pool"):
             extra.append(f"pool={p['mana_pool']}")
         extra_str = f" | {'; '.join(extra)}" if extra else ""
+        lib = f" | {p['library_count']} in library" if "library_count" in p else ""
         lines.append(
-            f"- {p['name']}{you} [{status}]: {p['life']} life | {p['hand_count']} in hand | "
+            f"- {p['name']}{you} [{status}]: {p['life']} life | {p['hand_count']} in hand{lib} | "
             f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped{extra_str}"
         )
         if not p.get("alive"):
