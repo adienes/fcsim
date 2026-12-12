@@ -5,6 +5,7 @@ from .runner import Budget, BudgetExceeded, ClaudeCodeRunner, FakeRunner, Reply,
 from .codex import CodexRunner
 from .factory import BACKENDS, make_runner
 from .roles import BOOKKEEPING, Nobody, Role, Roles
+from .stream import PersistentStreamRunner
 
-__all__ = ["AgyRunner", "BACKENDS", "BOOKKEEPING", "Budget", "BudgetExceeded", "ClaudeCodeRunner", "CodexRunner", "FakeRunner", "Nobody", "Reply", "Role", "Roles",
+__all__ = ["AgyRunner", "BACKENDS", "BOOKKEEPING", "Budget", "BudgetExceeded", "ClaudeCodeRunner", "CodexRunner", "FakeRunner", "Nobody", "PersistentStreamRunner", "Reply", "Role", "Roles",
            "Runner", "RunnerError", "cost_summary", "make_runner", "seconds_until_reset"]

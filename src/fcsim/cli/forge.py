@@ -13,6 +13,8 @@ from ..forge import (
     ensure_bridge_compiled,
     find_java_bin,
     forge_dir,
+    forge_jar,
+    forge_workdir,
     play_forge_batch,
     render_against,
     render_report,
@@ -29,13 +31,13 @@ def parsers(commands) -> None:
     )
     sub = forge.add_subparsers(dest="forge_action", required=True)
 
-    setup = sub.add_parser("setup", help="Verify Java 17+, MTG Forge installation, and compile the Java bridge")
-    setup.add_argument("--forge-dir", help="Path to extracted MTG Forge directory (default: data/forge or $FCSIM_FORGE_DIR)")
+    setup = sub.add_parser("setup", help="Verify Java 17+, local MTG Forge fork build, and compile the Java bridge")
+    setup.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout (default: ../forge or $FCSIM_FORGE_DIR)")
     setup.add_argument("--rebuild", action="store_true", help="Force recompile of the Java bridge")
 
     chk = sub.add_parser("check", help="Check that every card in one or more decklists exists in MTG Forge's card database")
     chk.add_argument("decks", nargs="+", help="Decklists or deck projects to check against Forge")
-    chk.add_argument("--forge-dir", help="Path to extracted MTG Forge directory")
+    chk.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
 
     pod = sub.add_parser(
         "pod",
@@ -68,12 +70,23 @@ def parsers(commands) -> None:
     pod.add_argument("--save-logs", action="store_true", default=None, help="Save full Forge text logs for every game")
     pod.add_argument("--no-logs", dest="save_logs", action="store_false", help="Skip saving Forge text logs (faster for huge bulk sims)")
     pod.add_argument("--heap-mb", type=int, default=2048, help="JVM heap size per Forge worker in MB (default 2048)")
-    pod.add_argument("--forge-dir", help="Path to extracted MTG Forge directory")
+    pod.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
     pod.add_argument("--out", default="games", help="Output root directory (default: games)")
     pod.add_argument("--max-calls", type=int, default=1800, help="Hard limit on total LLM calls across the run (default 1800)")
     pod.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for non-seat-0 LLM seats (default: inherit --backend)")
     pod.add_argument("--opponent-model", help="Model for non-seat-0 LLM seats (default: inherit --model if same backend)")
     pod.add_argument("--opponent-effort", help="Effort for non-seat-0 LLM seats (default: inherit --effort)")
+    pod.add_argument(
+        "--stream-json",
+        action="store_true",
+        help="Use persistent `stream-json` sessions per pilot seat (claude/agy) to avoid cold CLI startup and reuse prompt cache",
+    )
+    pod.add_argument(
+        "--session-turns",
+        type=int,
+        default=20,
+        help="Max decisions per persistent stream-json session before recycling (default 20)",
+    )
     pod.add_argument("--json", action="store_true", help="Print full aggregate JSON")
     shared.model_options(pod, audited=False, cost_default=10.0, effort_default="medium")
 
@@ -95,10 +108,14 @@ def _run_forge(args: argparse.Namespace) -> int:
         java = find_java_bin("java")
         javac = find_java_bin("javac")
         root = forge_dir(args.forge_dir)
+        jar = forge_jar(root)
+        workdir = forge_workdir(root)
         build = ensure_bridge_compiled(root, force=args.rebuild)
         print(f"Java:        {java}")
         print(f"Javac:       {javac}")
         print(f"Forge dir:   {root}")
+        print(f"Forge jar:   {jar}")
+        print(f"Forge cwd:   {workdir}")
         print(f"Bridge dir:  {build}")
         with ForgeWorker(root) as worker:
             print(f"Worker boot: OK ({worker.boot_ms} ms)")
@@ -145,6 +162,8 @@ def _run_forge(args: argparse.Namespace) -> int:
                 effort=effort,
                 budget=budget,
                 timeout=max(120, args.timeout),
+                persistent=args.stream_json,
+                max_turns=args.session_turns,
             )
 
         deck_primers: bool | frozenset[str] = args.primers or frozenset(_project_name(p) for p in args.primer)

@@ -233,3 +233,119 @@ def test_format_choose_number_and_type_entity():
     assert "[0] Wizard" in type_prompt
     assert "[1] Spirit" in type_prompt
     assert "None's None" not in type_prompt
+
+
+def test_stream_json_helpers_and_mock_session(tmp_path: Path):
+    import stat
+    from fcsim.agents.stream import PersistentStreamRunner, extract_json_object, validate_against_schema
+    from fcsim.forge.agent import _SCHEMAS
+
+    assert extract_json_object('```json\n{"action": "pass", "why": "hold"}\n```') == {"action": "pass", "why": "hold"}
+    assert extract_json_object('Sure: {"number": 5, "why": "kill board"}') == {"number": 5, "why": "kill board"}
+    assert validate_against_schema({"action": "pass", "why": "ok"}, _SCHEMAS["choose_action"]) is None
+    assert validate_against_schema({"action": "bogus", "why": "ok"}, _SCHEMAS["choose_action"]) is not None
+    assert validate_against_schema({"action": "pass"}, _SCHEMAS["choose_action"]) is not None
+
+    # Fake stream-json CLI supporting both claude and agy envelopes + incremental cumulative cost/tokens
+    fake_claude = tmp_path / "fake-claude"
+    fake_claude.write_text(
+        "#!/usr/bin/env python3\n"
+        "import json, sys\n"
+        "turn = 0\n"
+        "for line in sys.stdin:\n"
+        "    if not line.strip(): continue\n"
+        "    turn += 1\n"
+        "    # Deliberately return fenced JSON on turn 1, bad JSON then repaired JSON on turn 2\n"
+        "    if turn == 2:\n"
+        "        resp = 'not json'\n"
+        "    else:\n"
+        "        resp = json.dumps({'action': 'pass', 'why': f'turn {turn}'})\n"
+        "    out = {'type': 'result', 'subtype': 'success', 'is_error': False, 'result': resp, 'total_cost_usd': 0.01 * turn, 'usage': {'input_tokens': 100, 'output_tokens': 20}}\n"
+        "    print(json.dumps(out), flush=True)\n",
+        encoding="utf-8",
+    )
+    fake_claude.chmod(fake_claude.stat().st_mode | stat.S_IEXEC)
+
+    budget = Budget(max_calls=20, max_cost_usd=5.0)
+    with PersistentStreamRunner("claude", budget=budget, max_turns=2, executable=str(fake_claude)) as r:
+        r1 = r.ask("sys", "p1", schema=_SCHEMAS["choose_action"])
+        assert r1.data == {"action": "pass", "why": "turn 1"}
+        assert r1.cost_usd == pytest.approx(0.01)
+        assert r.sessions_started == 1
+
+        # Turn 2 triggers 1 repair turn -> total turns_in_session becomes 3 >= max_turns(2)
+        r2 = r.ask("sys", "p2", schema=_SCHEMAS["choose_action"])
+        assert r2.data == {"action": "pass", "why": "turn 3"}
+        assert r2.cost_usd == pytest.approx(0.02)
+        assert r.sessions_started == 1
+
+        # Next call recycles into a fresh process!
+        r3 = r.ask("sys", "p3", schema=_SCHEMAS["choose_action"])
+        assert r3.data == {"action": "pass", "why": "turn 1"}
+        assert r.sessions_started == 2
+
+    # Fake agy stream-json CLI (init handshake + event='result' + cumulative tokens)
+    fake_agy = tmp_path / "fake-agy"
+    fake_agy.write_text(
+        "#!/usr/bin/env python3\n"
+        "import json, sys\n"
+        "print(json.dumps({'event': 'init', 'conversation_id': 'c1'}), flush=True)\n"
+        "turn = 0\n"
+        "for line in sys.stdin:\n"
+        "    if not line.strip(): continue\n"
+        "    turn += 1\n"
+        "    out = {'event': 'result', 'result': {'status': 'SUCCESS', 'response': json.dumps({'keep': True, 'why': f'agy {turn}'}), 'usage': {'input_tokens': 500 * turn, 'output_tokens': 25 * turn, 'cache_read_tokens': 400 * (turn - 1)}}}\n"
+        "    print(json.dumps(out), flush=True)\n",
+        encoding="utf-8",
+    )
+    fake_agy.chmod(fake_agy.stat().st_mode | stat.S_IEXEC)
+
+    with PersistentStreamRunner("agy", budget=Budget(max_calls=20, max_cost_usd=None), max_turns=5, executable=str(fake_agy)) as a:
+        a1 = a.ask("sys", "mull1", schema=_SCHEMAS["mulligan"])
+        a2 = a.ask("sys", "mull2", schema=_SCHEMAS["mulligan"])
+        assert a1.data == {"keep": True, "why": "agy 1"}
+        assert a2.data == {"keep": True, "why": "agy 2"}
+        assert a2.tokens["input_tokens"] == 500  # incremental delta, not cumulative 1000!
+        assert a2.tokens["cache_read_tokens"] == 400
+        assert a.sessions_started == 1
+
+    # CLI parses --stream-json and --session-turns
+    p = parser()
+    parsed = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--stream-json", "--session-turns", "15"])
+    assert parsed.stream_json is True and parsed.session_turns == 15
+
+
+def test_forge_dir_strict_fork_no_fallbacks(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from fcsim.forge.runtime import ForgeError, forge_dir, forge_jar, forge_workdir
+
+    monkeypatch.delenv("FCSIM_FORGE_DIR", raising=False)
+
+    # Nonexistent path fails loudly (never falls back to data/forge/)
+    with pytest.raises(ForgeError, match="not found"):
+        forge_dir(tmp_path / "missing")
+
+    # Release-style flat directory without forge-gui/res fails loudly
+    flat = tmp_path / "flat-release"
+    flat.mkdir()
+    (flat / "forge-gui-desktop-2.0.17-jar-with-dependencies.jar").write_bytes(b"")
+    with pytest.raises(ForgeError, match="forge-gui/res"):
+        forge_dir(flat)
+
+    # Source checkout without built shaded jar fails loudly with mvn build hint
+    unbuilt = tmp_path / "unbuilt-fork"
+    (unbuilt / "forge-gui" / "res").mkdir(parents=True)
+    with pytest.raises(ForgeError, match="mvn package"):
+        forge_dir(unbuilt)
+
+    # Built fork checkout resolves cleanly
+    built = tmp_path / "built-fork"
+    (built / "forge-gui" / "res").mkdir(parents=True)
+    target = built / "forge-gui-desktop" / "target"
+    target.mkdir(parents=True)
+    jar = target / "forge-gui-desktop-2.0.17-SNAPSHOT-jar-with-dependencies.jar"
+    jar.write_bytes(b"")
+    monkeypatch.setenv("FCSIM_FORGE_DIR", str(built))
+    root = forge_dir()
+    assert root == built.resolve()
+    assert forge_workdir(root) == (built / "forge-gui").resolve()
+    assert forge_jar(root) == jar.resolve()

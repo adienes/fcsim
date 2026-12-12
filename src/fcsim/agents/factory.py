@@ -3,11 +3,21 @@
 from .agy import AgyRunner
 from .codex import CodexRunner
 from .runner import DEFAULT_MODEL, ClaudeCodeRunner, Runner, RunnerError
+from .stream import PersistentStreamRunner
 
 BACKENDS = ("claude", "codex", "agy")
 
 
-def make_runner(backend: str = "claude", *, model: str | None = None, **options) -> Runner:
+def make_runner(
+    backend: str = "claude",
+    *,
+    model: str | None = None,
+    persistent: bool = False,
+    max_turns: int = 20,
+    **options,
+) -> Runner:
+    if persistent and backend in ("claude", "agy"):
+        return PersistentStreamRunner(backend, model=model, max_turns=max_turns, **options)
     if backend == "claude":
         return ClaudeCodeRunner(model=model or DEFAULT_MODEL, **options)
     if backend == "codex":

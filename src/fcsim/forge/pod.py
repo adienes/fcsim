@@ -258,6 +258,10 @@ def play_forge_batch(
             )
         finally:
             worker_pool.put(worker)
+            for agent in agents.values():
+                close = getattr(agent.runner, "close", None)
+                if callable(close):
+                    close()
 
         # Save log separately to keep result.json compact and fast to aggregate
         log_lines = res.pop("log", None)

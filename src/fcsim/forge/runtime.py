@@ -10,8 +10,6 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
-from ..cards.database import default_data_dir
-
 JAVA_SEARCH_PATHS = (
     "/opt/homebrew/opt/openjdk@21/bin",
     "/opt/homebrew/opt/openjdk/bin",
@@ -45,27 +43,52 @@ def find_java_bin(tool: str = "java") -> str:
     )
 
 
+def default_forge_dir() -> Path:
+    """Default local MTG Forge fork checkout (`../forge` sibling of this repo)."""
+    return Path(__file__).resolve().parents[4] / "forge"
+
+
 def forge_dir(override: str | Path | None = None) -> Path:
-    """Locate the extracted MTG Forge directory containing forge-gui-desktop-*.jar and res/."""
-    candidates = []
+    """Locate the local MTG Forge fork checkout (strict: no silent fallbacks)."""
     if override:
-        candidates.append(Path(override).expanduser())
-    if env := os.environ.get("FCSIM_FORGE_DIR"):
-        candidates.append(Path(env).expanduser())
-    candidates.append(default_data_dir() / "forge")
-    for path in candidates:
-        if path.is_dir() and any(path.glob("forge-gui-desktop-*-jar-with-dependencies.jar")):
-            return path.resolve()
-    raise ForgeError(
-        f"MTG Forge not found in {candidates[0]}. Download a Forge desktop release/snapshot into data/forge/ "
-        "or set FCSIM_FORGE_DIR."
-    )
+        path = Path(override).expanduser()
+    elif env := os.environ.get("FCSIM_FORGE_DIR"):
+        path = Path(env).expanduser()
+    else:
+        path = default_forge_dir()
+
+    if not path.is_dir():
+        raise ForgeError(
+            f"MTG Forge fork checkout not found at {path}. "
+            "Clone your Forge fork there, set FCSIM_FORGE_DIR, or pass --forge-dir."
+        )
+    root = path.resolve()
+    # Validate both workdir (forge-gui/res) and built shaded desktop jar eagerly.
+    forge_workdir(root)
+    forge_jar(root)
+    return root
+
+
+def forge_workdir(root: Path) -> Path:
+    """Return Forge's runtime working directory (`<fork>/forge-gui`, which contains `res/`)."""
+    workdir = root / "forge-gui"
+    if not (workdir / "res").is_dir():
+        raise ForgeError(
+            f"Forge resources directory not found at {workdir / 'res'}. "
+            f"Expected a MTG Forge source checkout at {root}."
+        )
+    return workdir
 
 
 def forge_jar(root: Path) -> Path:
-    jars = sorted(root.glob("forge-gui-desktop-*-jar-with-dependencies.jar"))
+    """Return the Maven-built shaded Forge desktop jar inside `<fork>/forge-gui-desktop/target/`."""
+    target = root / "forge-gui-desktop" / "target"
+    jars = sorted(target.glob("forge-gui-desktop-*-jar-with-dependencies.jar")) if target.is_dir() else []
     if not jars:
-        raise ForgeError(f"No forge-gui-desktop-*-jar-with-dependencies.jar found in {root}.")
+        raise ForgeError(
+            f"Built Forge desktop jar not found in {target}. Build your fork first:\n"
+            f"  cd {root} && mvn package -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip=true"
+        )
     return jars[-1]
 
 
@@ -89,11 +112,11 @@ def ensure_bridge_compiled(forge_root: Path | None = None, *, force: bool = Fals
     if not sources:
         raise ForgeError(f"No Java sources found in {src_dir}.")
 
-    newest_src = max(p.stat().st_mtime for p in sources)
+    newest_input = max(*(p.stat().st_mtime for p in sources), jar.stat().st_mtime)
     classes = list((build_dir / "fcsim" / "forge").glob("*.class")) if (build_dir / "fcsim" / "forge").is_dir() else []
     oldest_cls = min((p.stat().st_mtime for p in classes), default=0.0)
 
-    if force or not classes or newest_src > oldest_cls:
+    if force or not classes or newest_input > oldest_cls:
         build_dir.mkdir(parents=True, exist_ok=True)
         javac = find_java_bin("javac")
         cmd = [javac, "-cp", str(jar), "-d", str(build_dir), *(str(s) for s in sources)]
@@ -112,6 +135,7 @@ class ForgeWorker:
 
     def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048):
         self.forge_root = forge_dir(forge_root)
+        self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
         self.build_dir = ensure_bridge_compiled(self.forge_root)
         self.heap_mb = heap_mb
@@ -137,7 +161,7 @@ class ForgeWorker:
         self._stderr_lines = []
         self.proc = subprocess.Popen(
             cmd,
-            cwd=str(self.forge_root),
+            cwd=str(self.workdir),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
