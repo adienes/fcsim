@@ -1,25 +1,40 @@
 package fcsim.forge;
 
+import com.google.common.collect.ListMultimap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
+import forge.ai.AiCostDecision;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
 import forge.ai.ComputerUtilMana;
 import forge.ai.PlayerControllerAi;
+import forge.card.ColorSet;
+import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntity;
+import forge.game.GameObject;
 import forge.game.ability.ApiType;
+import forge.game.ability.effects.CharmEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
+import forge.game.card.CardLists;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
+import forge.game.cost.Cost;
+import forge.game.cost.CostDecisionMakerBase;
+import forge.game.cost.CostDiscard;
+import forge.game.cost.CostExile;
+import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
 import forge.game.cost.CostPayLife;
+import forge.game.cost.CostPayment;
+import forge.game.cost.CostSacrifice;
 import forge.game.cost.CostTap;
+import forge.game.cost.PaymentDecision;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
@@ -28,6 +43,7 @@ import forge.game.spellability.AbilitySub;
 import forge.game.spellability.LandAbility;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.spellability.TargetChoices;
 import forge.game.spellability.TargetRestrictions;
 import forge.game.trigger.WrappedAbility;
 import forge.game.zone.ZoneType;
@@ -45,6 +61,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Hybrid Forge + LLM PlayerController.
@@ -996,13 +1013,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
             sa.setActivatingPlayer(player);
             // Note: do NOT call sa.canPlay() here — during PlayEffect resolution nobody has priority,
             // so Forge already validated legality before calling playSaFromPlayEffect.
-            chooseXValueIfNeeded(sa);
-            if (sa.usesTargeting()) {
-                boolean targeted = chooseTargetsFor(sa);
-                if (!targeted) {
-                    System.err.println("[fcsim-bridge] playSaFromPlayEffect: chooseTargetsFor=false for " + sa.getHostCard());
-                    return false;
+            // Modal (Charm) spells (e.g. Savage Beating, Will of the Jeskai, Flame of Anor) MUST choose modes
+            // before ComputerUtil.playStack(), otherwise they resolve with zero chosen modes as a no-op!
+            for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
+                cur.setActivatingPlayer(player);
+                if (cur.getApi() == ApiType.Charm) {
+                    if (!CharmEffect.makeChoices(cur)) {
+                        System.err.println("[fcsim-bridge] playSaFromPlayEffect: CharmEffect.makeChoices=false for " + sa.getHostCard());
+                        return false;
+                    }
                 }
+            }
+            chooseXValueIfNeeded(sa);
+            if (!populateStepTargets(sa, null)) {
+                System.err.println("[fcsim-bridge] playSaFromPlayEffect: populateStepTargets=false for " + sa.getHostCard());
+                return false;
             }
             boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
             if (!canPay) {
@@ -1316,23 +1341,42 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return false;
     }
 
+    private static boolean isStrategicConfirm(SpellAbility sa, String message) {
+        String src = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName().toLowerCase() : "";
+        String msg = message != null ? message.toLowerCase() : "";
+        if (src.contains("lim-d") || src.contains("ponder") || src.contains("ashling")
+                || src.contains("raff") || src.contains("baral") || src.contains("sakashima")
+                || src.contains("necropotence") || src.contains("ad nauseam") || src.contains("bolas's citadel")
+                || src.contains("sylvan library") || src.contains("chrome mox")) {
+            return true;
+        }
+        return msg.contains("pay ") || msg.contains("discard") || msg.contains("sacrifice")
+                || msg.contains("exile") || msg.contains("shuffle") || msg.contains("transform")
+                || msg.contains("tap ") || msg.contains("copy ") || msg.contains("life");
+    }
+
     @Override
     public boolean confirmAction(SpellAbility sa, PlayerActionConfirmMode mode, String message,
                                  List<String> options, Card cardToShow, Map<String, Object> params) {
-        if (bypassLlm()) {
+        if (bypassLlm() || activeLoop != null) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         // When a PlayEffect (like Gandalf, Party Guest) confirms casting the card the LLM just chose, accept it!
         if (hasPlayApi(sa)) {
             return true;
         }
-        if (!"full".equals(scope)) {
+        if (!"full".equals(scope) && !isStrategicConfirm(sa, message)) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         try {
             JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("message", message != null ? StateSerializer.clip(message, 260) : "");
+            String srcName = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
+            String msg = message != null ? StateSerializer.clip(message, 260) : "";
+            if (msg.isEmpty() && sa != null && sa.getHostCard() != null) {
+                msg = StateSerializer.clip(sa.getHostCard().getOracleText(), 260);
+            }
+            extra.addProperty("source", srcName);
+            extra.addProperty("message", msg);
             if (cardToShow != null) {
                 extra.addProperty("card", cardToShow.getName());
             }
@@ -1349,7 +1393,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean confirmTrigger(WrappedAbility wrapper) {
-        if (bypassLlm() || wrapper == null) {
+        if (bypassLlm() || wrapper == null || activeLoop != null) {
             return super.confirmTrigger(wrapper);
         }
         // Always accept optional Play triggers (e.g. Gandalf, Party Guest, Suspend, Cascade/Discover)
@@ -1358,13 +1402,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (hasPlayApi(wrapper)) {
             return true;
         }
-        if (!"full".equals(scope)) {
+        if (!"full".equals(scope) && !isStrategicConfirm(wrapper, wrapper.getDescription())) {
             return super.confirmTrigger(wrapper);
         }
         try {
             JsonObject extra = new JsonObject();
-            extra.addProperty("source", wrapper.getHostCard() != null ? wrapper.getHostCard().getName() : "");
-            extra.addProperty("message", StateSerializer.clip(wrapper.getDescription(), 260));
+            String srcName = wrapper.getHostCard() != null ? wrapper.getHostCard().getName() : "";
+            String msg = StateSerializer.clip(wrapper.getDescription(), 260);
+            if (msg.isEmpty() && wrapper.getHostCard() != null) {
+                msg = StateSerializer.clip(wrapper.getHostCard().getOracleText(), 260);
+            }
+            extra.addProperty("source", srcName);
+            extra.addProperty("message", msg);
             JsonObject resp = askLlm("confirm", extra);
             if (resp != null && resp.has("confirm")) {
                 return resp.get("confirm").getAsBoolean();
@@ -1866,6 +1915,625 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return 60;
         }
         return 40;
+    }
+
+    // ---- Additional PlayerControllerAi Overrides (Numbers, Payments, Costs, Retargets, Piles, Votes, Colors) ----
+
+    @Override
+    public int chooseNumber(SpellAbility sa, String title, int min, int max) {
+        return chooseNumber(sa, title, min, max, null);
+    }
+
+    @Override
+    public int chooseNumber(SpellAbility sa, String title, int min, int max, Map<String, Object> params) {
+        if (bypassLlm() || activeLoop != null || max <= min) {
+            return super.chooseNumber(sa, title, min, max, params);
+        }
+        try {
+            Card host = sa != null ? sa.getHostCard() : null;
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose a number");
+            extra.addProperty("min", min);
+            extra.addProperty("max", max);
+            extra.addProperty("description", sa != null ? StateSerializer.clip(sa.getDescription(), 260) : "");
+            if (host != null) {
+                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
+            }
+            JsonObject resp = askLlm("choose_number", extra);
+            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
+                return Math.max(min, Math.min(max, resp.get("number").getAsInt()));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseNumber fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseNumber(sa, title, min, max, params);
+    }
+
+    @Override
+    public int chooseNumber(SpellAbility sa, String title, List<Integer> values, Player targetedPlayer) {
+        if (bypassLlm() || activeLoop != null || values == null || values.size() <= 1) {
+            return super.chooseNumber(sa, title, values, targetedPlayer);
+        }
+        try {
+            Card host = sa != null ? sa.getHostCard() : null;
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < values.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", String.valueOf(values.get(i)));
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose a number");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < values.size()) {
+                    return values.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseNumber(list) fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseNumber(sa, title, values, targetedPlayer);
+    }
+
+    @Override
+    public boolean payCostToPreventEffect(Cost cost, SpellAbility sa, boolean alreadyPaid, FCollectionView<Player> allPayers) {
+        if (bypassLlm() || activeLoop != null || cost == null || alreadyPaid) {
+            return super.payCostToPreventEffect(cost, sa, alreadyPaid, allPayers);
+        }
+        try {
+            if (!ComputerUtilCost.canPayCost(cost, sa, player, true)) {
+                return false;
+            }
+            Card host = sa != null ? sa.getHostCard() : null;
+            String costDesc = cost.toSimpleString();
+            String saDesc = sa != null ? StateSerializer.clip(sa.getDescription(), 200) : "";
+            if (saDesc.isEmpty() && host != null) {
+                saDesc = StateSerializer.clip(host.getOracleText(), 200);
+            }
+            String msg = "Pay " + (costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString())
+                    + " to prevent effect" + (!saDesc.isEmpty() ? (": " + saDesc) : "");
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("message", msg);
+            JsonObject resp = askLlm("confirm", extra);
+            if (resp != null && resp.has("confirm")) {
+                if (!resp.get("confirm").getAsBoolean()) {
+                    return false;
+                }
+                CostPayment pay = new CostPayment(cost, sa);
+                return pay.payCost(getCostDecisionMaker(player, sa, true, msg));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] payCostToPreventEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.payCostToPreventEffect(cost, sa, alreadyPaid, allPayers);
+    }
+
+    @Override
+    public boolean confirmPayment(CostPart costPart, String prompt, SpellAbility sa) {
+        if (bypassLlm() || activeLoop != null || costPart == null) {
+            return super.confirmPayment(costPart, prompt, sa);
+        }
+        try {
+            if (!costPart.canPay(sa, player, false)) {
+                return false;
+            }
+            Card host = sa != null ? sa.getHostCard() : null;
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", host != null ? host.getName() : "");
+            extra.addProperty("message", prompt != null && !prompt.isEmpty()
+                    ? StateSerializer.clip(prompt, 260)
+                    : ("Pay optional cost: " + StateSerializer.clip(costPart.toString(), 200)));
+            JsonObject resp = askLlm("confirm", extra);
+            if (resp != null && resp.has("confirm")) {
+                return resp.get("confirm").getAsBoolean();
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] confirmPayment fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.confirmPayment(costPart, prompt, sa);
+    }
+
+    @Override
+    public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
+        if (bypassLlm() || activeLoop != null || effect || !player.equals(p)) {
+            return super.getCostDecisionMaker(p, sa, effect, prompt);
+        }
+        return new LlmCostDecision(p, sa, effect);
+    }
+
+    private final class LlmCostDecision extends AiCostDecision {
+        LlmCostDecision(Player p, SpellAbility sa, boolean effect) {
+            super(p, sa, effect);
+        }
+
+        @Override
+        public PaymentDecision visit(CostExile part) {
+            try {
+                if (!part.payCostFromSource() && part.getFrom() != null
+                        && part.getFrom().size() == 1 && part.getFrom().contains(ZoneType.Hand)) {
+                    int amt = part.getAbilityAmount(ability);
+                    if (amt > 0) {
+                        List<Card> valid = CardLists.getValidCardsAsList(
+                                player.getCardsIn(ZoneType.Hand), part.getType(), player, ability.getHostCard(), ability
+                        );
+                        valid.remove(ability.getHostCard());
+                        if (valid.size() > amt) {
+                            List<Card> chosen = askLlmChooseCardsFromList(
+                                    valid, ability, "Exile " + amt + " card(s) from hand to pay cost", amt, amt, false, false
+                            );
+                            if (chosen != null && chosen.size() == amt) {
+                                return PaymentDecision.card(chosen);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] LlmCostDecision(CostExile) fallback: " + e);
+                aiFallbacks++;
+            }
+            return super.visit(part);
+        }
+
+        @Override
+        public PaymentDecision visit(CostSacrifice part) {
+            try {
+                if (!part.payCostFromSource()) {
+                    int amt = part.getAbilityAmount(ability);
+                    if (amt > 0) {
+                        List<Card> valid = CardLists.getValidCardsAsList(
+                                player.getCardsIn(ZoneType.Battlefield), part.getType(), player, ability.getHostCard(), ability
+                        );
+                        if (valid.size() > amt) {
+                            List<Card> chosen = askLlmChooseCardsFromList(
+                                    valid, ability, "Sacrifice " + amt + " permanent(s) to pay cost", amt, amt, false, false
+                            );
+                            if (chosen != null && chosen.size() == amt) {
+                                return PaymentDecision.card(chosen);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] LlmCostDecision(CostSacrifice) fallback: " + e);
+                aiFallbacks++;
+            }
+            return super.visit(part);
+        }
+
+        @Override
+        public PaymentDecision visit(CostDiscard part) {
+            try {
+                if (!part.payCostFromSource() && !"Random".equalsIgnoreCase(part.getType())) {
+                    int amt = part.getAbilityAmount(ability);
+                    if (amt > 0) {
+                        List<Card> valid = CardLists.getValidCardsAsList(
+                                player.getCardsIn(ZoneType.Hand), part.getType(), player, ability.getHostCard(), ability
+                        );
+                        valid.remove(ability.getHostCard());
+                        if (valid.size() > amt) {
+                            List<Card> chosen = askLlmChooseCardsFromList(
+                                    valid, ability, "Discard " + amt + " card(s) to pay cost", amt, amt, false, false
+                            );
+                            if (chosen != null && chosen.size() == amt) {
+                                return PaymentDecision.card(chosen);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] LlmCostDecision(CostDiscard) fallback: " + e);
+                aiFallbacks++;
+            }
+            return super.visit(part);
+        }
+    }
+
+    @Override
+    public CardCollectionView choosePermanentsToDestroy(SpellAbility sa, int min, int max,
+                                                        CardCollectionView valid, String message) {
+        if (bypassLlm() || activeLoop != null || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0)) {
+            return super.choosePermanentsToDestroy(sa, min, max, valid, message);
+        }
+        try {
+            List<Card> list = new ArrayList<>();
+            for (Card c : valid) list.add(c);
+            String title = (message != null && !message.isEmpty())
+                    ? ("Destroy " + min + (max > min ? " to " + max : "") + " " + message)
+                    : "Choose permanent(s) to destroy";
+            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0, false);
+            if (chosen != null && chosen.size() >= min) {
+                return new CardCollection(chosen);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] choosePermanentsToDestroy fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.choosePermanentsToDestroy(sa, min, max, valid, message);
+    }
+
+    @Override
+    public SpellAbility chooseSingleSpellForEffect(List<SpellAbility> spells, SpellAbility sa, String title,
+                                                   Map<String, Object> params) {
+        if (bypassLlm() || activeLoop != null || spells == null || spells.size() <= 1) {
+            return super.chooseSingleSpellForEffect(spells, sa, title, params);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < spells.size(); i++) {
+                SpellAbility sp = spells.get(i);
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                String hostName = sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability";
+                o.addProperty("name", hostName + " — " + StateSerializer.clip(sp.getDescription(), 180));
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose spell or ability");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < spells.size()) {
+                    return spells.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSingleSpellForEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseSingleSpellForEffect(spells, sa, title, params);
+    }
+
+    @Override
+    public List<SpellAbility> chooseSpellAbilitiesForEffect(List<SpellAbility> spells, SpellAbility sa, String title,
+                                                            int num, Map<String, Object> params) {
+        if (bypassLlm() || activeLoop != null || spells == null || spells.size() <= num) {
+            return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
+        }
+        try {
+            JsonArray modesArr = new JsonArray();
+            for (int i = 0; i < spells.size(); i++) {
+                SpellAbility sp = spells.get(i);
+                JsonObject m = new JsonObject();
+                m.addProperty("index", i);
+                String hostName = sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability";
+                m.addProperty("description", hostName + " — " + StateSerializer.clip(sp.getDescription(), 200));
+                modesArr.add(m);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("min", Math.min(num, spells.size()));
+            extra.addProperty("max", Math.min(num, spells.size()));
+            extra.addProperty("allow_repeat", false);
+            extra.add("modes", modesArr);
+            JsonObject resp = askLlm("choose_modes", extra);
+            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<SpellAbility> chosen = new ArrayList<>();
+                Set<Integer> used = new HashSet<>();
+                for (JsonElement el : resp.getAsJsonArray("indices")) {
+                    int idx = el.getAsInt();
+                    if (idx >= 0 && idx < spells.size() && used.add(idx) && chosen.size() < num) {
+                        chosen.add(spells.get(idx));
+                    }
+                }
+                if (chosen.size() == Math.min(num, spells.size())) {
+                    return chosen;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSpellAbilitiesForEffect fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
+    }
+
+    @Override
+    public TargetChoices chooseNewTargetsFor(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
+        if (bypassLlm() || activeLoop != null || ability == null || !ability.usesTargeting()
+                || ability.isDividedAsYouChoose()) {
+            return super.chooseNewTargetsFor(ability, filter, optional);
+        }
+        try {
+            TargetRestrictions tgt = ability.getTargetRestrictions();
+            if (tgt == null) return super.chooseNewTargetsFor(ability, filter, optional);
+            int min = tgt.getMinTargets(ability.getHostCard(), ability);
+            int max = tgt.getMaxTargets(ability.getHostCard(), ability);
+            boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+            if (stackTarget) {
+                List<SpellAbilityStackInstance> stackCands = new ArrayList<>();
+                for (SpellAbilityStackInstance si : getLegalStackTargets(ability)) {
+                    if (filter == null || filter.test(si.getSpellAbility())) {
+                        stackCands.add(si);
+                    }
+                }
+                if (stackCands.size() < min || stackCands.size() <= 1) {
+                    return super.chooseNewTargetsFor(ability, filter, optional);
+                }
+                JsonArray candArr = new JsonArray();
+                for (int i = 0; i < stackCands.size(); i++) {
+                    SpellAbilityStackInstance si = stackCands.get(i);
+                    JsonObject o = new JsonObject();
+                    o.addProperty("index", i);
+                    o.addProperty("id", si.getId());
+                    o.addProperty("kind", "stack_ability");
+                    o.addProperty("name", si.getSourceCard() != null ? si.getSourceCard().getName() : "Ability");
+                    o.addProperty("controller", si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() : "");
+                    o.addProperty("description", StateSerializer.clip(si.getStackDescription(), 220));
+                    candArr.add(o);
+                }
+                JsonObject extra = new JsonObject();
+                extra.addProperty("source", ability.getHostCard() != null ? ability.getHostCard().getName() : "");
+                extra.addProperty("description", "Choose new targets for: " + StateSerializer.clip(ability.getDescription(), 220));
+                extra.addProperty("min", min);
+                extra.addProperty("max", max);
+                extra.add("candidates", candArr);
+                JsonObject resp = askLlm("choose_targets", extra);
+                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                    TargetChoices tc = new TargetChoices();
+                    Set<Integer> used = new HashSet<>();
+                    for (JsonElement el : resp.getAsJsonArray("indices")) {
+                        int idx = el.getAsInt();
+                        if (idx >= 0 && idx < stackCands.size() && used.add(idx) && tc.size() < max) {
+                            tc.add(stackCands.get(idx).getSpellAbility());
+                        }
+                    }
+                    if (tc.size() >= min) {
+                        return tc;
+                    }
+                }
+            } else {
+                List<GameEntity> allCands = tgt.getAllCandidates(ability, false);
+                List<GameEntity> cands = new ArrayList<>();
+                if (allCands != null) {
+                    for (GameEntity ge : allCands) {
+                        if (filter == null || filter.test(ge)) {
+                            cands.add(ge);
+                        }
+                    }
+                }
+                if (cands.size() < min || cands.size() <= 1) {
+                    return super.chooseNewTargetsFor(ability, filter, optional);
+                }
+                if (cands.size() > 35) {
+                    List<GameEntity> nonlands = new ArrayList<>();
+                    for (GameEntity ge : cands) {
+                        if (!(ge instanceof Card c) || !c.isLand()) nonlands.add(ge);
+                    }
+                    cands = nonlands.size() >= min ? nonlands.subList(0, Math.min(35, nonlands.size())) : cands.subList(0, 35);
+                }
+                JsonArray candArr = new JsonArray();
+                for (int i = 0; i < cands.size(); i++) {
+                    candArr.add(serializeEntityOption(i, cands.get(i)));
+                }
+                JsonObject extra = new JsonObject();
+                extra.addProperty("source", ability.getHostCard() != null ? ability.getHostCard().getName() : "");
+                extra.addProperty("description", "Choose new targets for: " + StateSerializer.clip(ability.getDescription(), 220));
+                extra.addProperty("min", min);
+                extra.addProperty("max", max);
+                extra.add("candidates", candArr);
+                JsonObject resp = askLlm("choose_targets", extra);
+                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                    TargetChoices tc = new TargetChoices();
+                    Set<Integer> used = new HashSet<>();
+                    for (JsonElement el : resp.getAsJsonArray("indices")) {
+                        int idx = el.getAsInt();
+                        if (idx >= 0 && idx < cands.size() && used.add(idx) && tc.size() < max) {
+                            tc.add(cands.get(idx));
+                        }
+                    }
+                    if (tc.size() >= min) {
+                        return tc;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseNewTargetsFor fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseNewTargetsFor(ability, filter, optional);
+    }
+
+    @Override
+    public boolean chooseCardsPile(SpellAbility sa, CardCollectionView pile1, CardCollectionView pile2, String faceUp) {
+        if (bypassLlm() || activeLoop != null) {
+            return super.chooseCardsPile(sa, pile1, pile2, faceUp);
+        }
+        try {
+            StringBuilder p1 = new StringBuilder();
+            for (Card c : pile1) {
+                if (p1.length() > 0) p1.append(", ");
+                p1.append(c.getName());
+            }
+            StringBuilder p2 = new StringBuilder();
+            for (Card c : pile2) {
+                if (p2.length() > 0) p2.append(", ");
+                p2.append(c.getName());
+            }
+            JsonArray opts = new JsonArray();
+            JsonObject o0 = new JsonObject();
+            o0.addProperty("index", 0);
+            o0.addProperty("kind", "type");
+            o0.addProperty("name", "Pile 1: [" + (p1.length() > 0 ? p1.toString() : "empty") + "]");
+            opts.add(o0);
+            JsonObject o1 = new JsonObject();
+            o1.addProperty("index", 1);
+            o1.addProperty("kind", "type");
+            o1.addProperty("name", "Pile 2: [" + (p2.length() > 0 ? p2.toString() : "empty") + "]");
+            opts.add(o1);
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", "Choose a pile");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                return resp.get("index").getAsInt() == 0;
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsPile fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseCardsPile(sa, pile1, pile2, faceUp);
+    }
+
+    @Override
+    public Object vote(SpellAbility sa, String prompt, List<Object> options, ListMultimap<Object, Player> votes,
+                       Player forPlayer, boolean optional) {
+        if (bypassLlm() || activeLoop != null || options == null || options.size() <= 1) {
+            return super.vote(sa, prompt, options, votes, forPlayer, optional);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < options.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", String.valueOf(options.get(i)));
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", prompt != null && !prompt.isEmpty() ? StateSerializer.clip(prompt, 200) : "Vote");
+            extra.addProperty("optional", optional);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index")) {
+                if (resp.get("index").isJsonNull() && optional) return null;
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < options.size()) {
+                    return options.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] vote fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.vote(sa, prompt, options, votes, forPlayer, optional);
+    }
+
+    @Override
+    public byte chooseColor(String message, SpellAbility sa, ColorSet colors) {
+        if (bypassLlm() || activeLoop != null || colors == null) {
+            return super.chooseColor(message, sa, colors);
+        }
+        List<MagicColor.Color> list = new ArrayList<>();
+        for (MagicColor.Color c : colors) list.add(c);
+        if (list.size() <= 1) {
+            return super.chooseColor(message, sa, colors);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < list.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", list.get(i).getName());
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < list.size()) {
+                    return list.get(idx).getColorMask();
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseColor fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseColor(message, sa, colors);
+    }
+
+    @Override
+    public byte chooseColorAllowColorless(String message, Card card, ColorSet colors) {
+        if (bypassLlm() || activeLoop != null || colors == null) {
+            return super.chooseColorAllowColorless(message, card, colors);
+        }
+        List<MagicColor.Color> list = new ArrayList<>();
+        for (MagicColor.Color c : colors) list.add(c);
+        if (list.size() <= 1) {
+            return super.chooseColorAllowColorless(message, card, colors);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < list.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", list.get(i).getName());
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", card != null ? card.getName() : "");
+            extra.addProperty("title", message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < list.size()) {
+                    return list.get(idx).getColorMask();
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseColorAllowColorless fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseColorAllowColorless(message, card, colors);
+    }
+
+    @Override
+    public String chooseProtectionType(SpellAbility sa, List<String> choices) {
+        if (bypassLlm() || activeLoop != null || choices == null || choices.size() <= 1) {
+            return super.chooseProtectionType(sa, choices);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (int i = 0; i < choices.size(); i++) {
+                JsonObject o = new JsonObject();
+                o.addProperty("index", i);
+                o.addProperty("kind", "type");
+                o.addProperty("name", choices.get(i));
+                opts.add(o);
+            }
+            JsonObject extra = new JsonObject();
+            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
+            extra.addProperty("title", "Choose protection from");
+            extra.addProperty("optional", false);
+            extra.add("options", opts);
+            JsonObject resp = askLlm("choose_entity", extra);
+            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
+                int idx = resp.get("index").getAsInt();
+                if (idx >= 0 && idx < choices.size()) {
+                    return choices.get(idx);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseProtectionType fallback: " + e);
+            aiFallbacks++;
+        }
+        return super.chooseProtectionType(sa, choices);
     }
 
     private static JsonObject serializeEntityOption(int index, GameEntity ge) {
