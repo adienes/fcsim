@@ -1376,6 +1376,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return abilities.get(0);
     }
 
+    /** Whether some spell of the card has the targets it needs right now (a spell without targets always does). */
+    private boolean hasCastableSpell(Card card) {
+        for (SpellAbility sp : card.getSpells()) {
+            sp.setActivatingPlayer(player);
+            if (!sp.usesTargeting()) return true;
+            TargetRestrictions tgt = sp.getTargetRestrictions();
+            if (tgt == null) return true;
+            int min = tgt.getMinTargets(card, sp);
+            if (min == 0) return true;
+            int found = onlyStackTargets(tgt) ? getLegalStackTargets(sp).size() : tgt.getAllCandidates(sp, false).size();
+            if (found >= min) return true;
+        }
+        return false;
+    }
+
     private static boolean hasPlayApi(SpellAbility sa) {
         for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
             if (cur.getApi() == ApiType.Play) {
@@ -1412,11 +1427,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (bypassLlm() || activeLoop != null) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
-        // When a PlayEffect (like Gandalf, Party Guest) confirms casting the card the LLM just chose, accept it!
-        if (hasPlayApi(sa)) {
-            return true;
+        // A "you may cast" effect (Gandalf, Party Guest; Gale; Surge to Victory's copies) asks this only when one card fits,
+        // and then nobody has chosen it: chooseSingleEntityForEffect handed over the lone card without asking. So ask the
+        // pilot, unless the card has no legal target and could not be cast anyway. Until 2026-12-13 this said yes for the
+        // pilot, so a lone fitting card was cast even when the pilot meant to keep it.
+        boolean playPrompt = hasPlayApi(sa);
+        if (playPrompt && cardToShow != null && !hasCastableSpell(cardToShow)) {
+            return false;
         }
-        if (!"full".equals(scope) && !isStrategicConfirm(sa, message)) {
+        if (!playPrompt && !"full".equals(scope) && !isStrategicConfirm(sa, message)) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         try {
