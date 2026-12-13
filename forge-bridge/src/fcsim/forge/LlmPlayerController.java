@@ -321,6 +321,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     // ---- Priority / Playing Spells, Lands, and Abilities ----------------------------
 
+    /**
+     * Whether a target can only be a spell or ability on the stack: counterspells, Redirect. "Target spell or permanent"
+     * (Venser, Shaper Savant; Sink into Stupor; Jeskai Revelation) can also be a permanent, so it takes the general path,
+     * whose candidates include the cards on the stack. Until 2026-12-13 those three were offered only while an
+     * opponent's spell was on the stack, and Gandalf's free Sink into Stupor was dropped without a word.
+     */
+    private static boolean onlyStackTargets(TargetRestrictions tgt) {
+        return tgt != null && tgt.getZone() != null && !tgt.getZone().isEmpty()
+                && tgt.getZone().stream().allMatch(z -> z == ZoneType.Stack);
+    }
+
     private List<SpellAbilityStackInstance> getLegalStackTargets(SpellAbility sa) {
         List<SpellAbilityStackInstance> out = new ArrayList<>();
         if (sa == null || game.getStack().isEmpty()) {
@@ -447,7 +458,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     TargetRestrictions tgt = sa.getTargetRestrictions();
                     if (tgt != null && tgt.getMinTargets(sa.getHostCard(), sa) > 0) {
                         int minT = tgt.getMinTargets(sa.getHostCard(), sa);
-                        boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+                        boolean stackTarget = onlyStackTargets(tgt);
                         if (stackTarget) {
                             List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
                             if (stackCands.size() < minT) {
@@ -511,7 +522,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (cur.usesTargeting() && cur.getTargets().isEmpty()) {
                 cur.setActivatingPlayer(player);
                 TargetRestrictions tgt = cur.getTargetRestrictions();
-                boolean stackTarget = tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+                boolean stackTarget = onlyStackTargets(tgt);
                 if (isFirst && step != null) {
                     if (stackTarget && step.cachedStackId != null) {
                         for (SpellAbilityStackInstance si : getLegalStackTargets(cur)) {
@@ -1040,19 +1051,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 cur.setActivatingPlayer(player);
                 if (cur.getApi() == ApiType.Charm) {
                     if (!CharmEffect.makeChoices(cur)) {
-                        System.err.println("[fcsim-bridge] playSaFromPlayEffect: CharmEffect.makeChoices=false for " + sa.getHostCard());
+                        fallback("bridge: a cast from an effect was dropped, no modes chosen: " + sa.getHostCard().getName());
                         return false;
                     }
                 }
             }
             chooseXValueIfNeeded(sa);
             if (!populateStepTargets(sa, null)) {
-                System.err.println("[fcsim-bridge] playSaFromPlayEffect: populateStepTargets=false for " + sa.getHostCard());
+                fallback("bridge: a cast from an effect was dropped, no legal targets chosen: " + sa.getHostCard().getName());
                 return false;
             }
             boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
             if (!canPay) {
-                System.err.println("[fcsim-bridge] playSaFromPlayEffect: canPayCost=false for " + sa.getHostCard() + " cost=" + sa.getPayCosts());
+                fallback("bridge: a cast from an effect was dropped, its cost unpayable: " + sa.getHostCard().getName() + " " + sa.getPayCosts());
                 return false;
             }
             boolean ok = ComputerUtil.playStack(sa, player, game);
@@ -1082,7 +1093,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (tgt == null) return super.chooseTargetsFor(sa);
             int min = tgt.getMinTargets(sa.getHostCard(), sa);
             int max = tgt.getMaxTargets(sa.getHostCard(), sa);
-            boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+            boolean stackTarget = onlyStackTargets(tgt);
             if (stackTarget) {
                 List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
                 if (stackCands.size() < min) {
@@ -2283,7 +2294,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (tgt == null) return super.chooseNewTargetsFor(ability, filter, optional);
             int min = tgt.getMinTargets(ability.getHostCard(), ability);
             int max = tgt.getMaxTargets(ability.getHostCard(), ability);
-            boolean stackTarget = tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack);
+            boolean stackTarget = onlyStackTargets(tgt);
             if (stackTarget) {
                 List<SpellAbilityStackInstance> stackCands = new ArrayList<>();
                 for (SpellAbilityStackInstance si : getLegalStackTargets(ability)) {
