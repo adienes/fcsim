@@ -43,7 +43,7 @@
 1 Mystic Sanctuary
 1 Narset's Reversal
 1 Otawara, Soaring City
-3 Plains
+2 Plains
 1 Plaza of Heroes
 1 Polluted Delta
 1 Ponder
@@ -67,7 +67,7 @@
 1 Spectator Seating
 1 Steam Vents
 1 Surge to Victory
-1 Swan Song
+1 Ancestral Vision
 1 Swords to Plowshares
 1 Talisman of Creativity
 1 Talisman of Progress
@@ -88,5 +88,6 @@
 1 River's Rebuke
 1 Gale, Waterdeep Prodigy
 1 Brainstorm
+1 Mystic Confluence
 
 1 Gandalf, Party Guest

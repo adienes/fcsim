@@ -7,9 +7,9 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
-| 2 | Gandalf | Brainstorm, Ponder, Preordain, Swords to Plowshares, Swan Song, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
+| 2 | Gandalf | Ancestral Vision (no mana cost: free at any X, it draws three), Brainstorm, Ponder, Preordain, Swords to Plowshares, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
 | 4 | +1 | Gifts Ungiven, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Frantic Search, Flame of Anor, Sink into Stupor |
-| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Surge to Victory, Savage Beating, River's Rebuke, Raise the Palisade, Baral's Expertise, Lórien Revealed |
+| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Surge to Victory, Savage Beating, River's Rebuke, Raise the Palisade, Baral's Expertise, Lórien Revealed, Mystic Confluence |
 | 8 | +3 | Alrund's Epiphany, Jeskai Revelation, Sea Gate Restoration |
 | 10 | +4 | Apex of Power, Blasphemous Act |
 
