@@ -49,8 +49,11 @@ def load_games(paths: list[str | Path]) -> list[dict]:
 
 
 def aggregate_forge(paths: list[str | Path]) -> dict:
-    """Aggregate win rates, turn lengths, deck metrics, card impact, and LLM/runtime telemetry."""
-    games = load_games(paths)
+    """Aggregate win rates, turn lengths, deck metrics, card impact, and LLM/runtime telemetry. A game a subscription limit
+    stopped part way (`stopped`) is counted apart and in nothing else: it was neither won nor drawn."""
+    loaded = load_games(paths)
+    games = [g for g in loaded if not g.get("stopped")]
+    stopped = len(loaded) - len(games)
     total_games = len(games)
     draws = 0
     errors = 0
@@ -62,6 +65,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
     total_auto_passes = 0
     total_cost_usd = 0.0
     win_conditions: Counter[str] = Counter()
+    fallback_reasons: Counter[str] = Counter()
 
     decks: dict[str, dict] = {}
     cards: dict[str, dict[str, dict]] = {}
@@ -84,6 +88,8 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
 
         llm_meta = g.get("llm") or {}
         total_cost_usd += float(llm_meta.get("estimated_cost_usd") or 0.0)
+        for seat_llm in (llm_meta.get("by_seat") or {}).values():
+            fallback_reasons.update(seat_llm.get("fallback_reasons") or {})
 
         for seat in stats.get("seats") or []:
             name = seat["name"]
@@ -119,6 +125,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
                 d["elim_rounds"].append(elim)
             llm_c = int(seat.get("llm_calls") or 0)
             ai_fb = int(seat.get("ai_fallbacks") or 0)
+            fallback_reasons.update(seat.get("fallback_reasons") or {})  # the bridge's own: an answer it could not carry out
             auto_p = int(seat.get("auto_passes") or 0)
             d["llm_calls"] += llm_c
             d["ai_fallbacks"] += ai_fb
@@ -167,6 +174,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         "decided": total_games - draws,
         "draws": draws,
         "errors": errors,
+        "stopped": stopped,
         "avg_rounds": round(sum(rounds_list) / len(rounds_list), 2) if rounds_list else 0.0,
         "avg_win_round": round(sum(win_rounds) / len(win_rounds), 2) if win_rounds else None,
         "win_conditions": dict(win_conditions),
@@ -174,6 +182,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         "avg_seconds_per_game": round((elapsed_ms_total / 1000.0) / total_games, 2) if total_games else 0.0,
         "llm_calls": total_llm_calls,
         "ai_fallbacks": total_llm_fallbacks,
+        "fallback_reasons": dict(fallback_reasons.most_common()),
         "auto_passes": total_auto_passes,
         "estimated_cost_usd": round(total_cost_usd, 4),
         "decks": deck_summary,
@@ -184,10 +193,12 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
 def render_report(summary: dict, *, deck: str | None = None) -> str:
     """Render an aggregated Forge sim summary for terminal display."""
     n = summary["games"]
+    stopped = summary.get("stopped") or 0
     if n == 0:
-        return "No Forge game results found."
+        return "No Forge game results found." + (f" ({stopped} stopped by a subscription limit.)" if stopped else "")
     lines = [
-        f"FORGE SIM REPORT  {n} game(s) ({summary['decided']} decided, {summary['draws']} draw/cap, {summary['errors']} error(s))",
+        f"FORGE SIM REPORT  {n} game(s) ({summary['decided']} decided, {summary['draws']} draw/cap, {summary['errors']} error(s))"
+        + (f"; {stopped} more stopped by a subscription limit, left out" if stopped else ""),
         f"  Avg rounds: {summary['avg_rounds']:.1f} (decided wins: {summary['avg_win_round'] or '-'}) | "
         f"Engine time: {summary['elapsed_seconds']:.1f}s ({summary['avg_seconds_per_game']:.2f}s/game)",
     ]
@@ -197,6 +208,10 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
             f"{summary['auto_passes']} auto-passes, {summary['ai_fallbacks']} AI fallbacks, "
             f"${summary['estimated_cost_usd']:.2f} est. (${summary['estimated_cost_usd'] / n:.2f}/game)"
         )
+    reasons = summary.get("fallback_reasons") or {}
+    if reasons:
+        lines.append("  Fallbacks to Forge AI, by reason (the 5 most common):")
+        lines.extend(f"    {count:>5}  {reason[:150]}" for reason, count in list(reasons.items())[:5])
     lines.append("")
     lines.append("DECKS                    mode       games  wins    win%     95% CI      spells  cmd  lands  winR  elimR")
     for name, d in sorted(summary["decks"].items(), key=lambda kv: (-kv[1]["win_rate"], -kv[1]["wins"], kv[0])):

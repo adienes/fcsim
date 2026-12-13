@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from ..agents import Budget, Runner
+from ..agents import Budget, LimitReached, Runner
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
@@ -124,6 +124,7 @@ def play_forge_batch(
     forge_root: str | Path | None = None,
     heap_mb: int = 2048,
     out_root: str | Path = "games",
+    wait_for_limit: bool = False,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -131,6 +132,10 @@ def play_forge_batch(
     Spawns `min(workers, games)` persistent Forge JVM workers so card-database boot time (~3-4s)
     is amortized across the whole batch. Saves per-game JSON results, LLM decision logs, and a
     batch summary report under `out_root`.
+
+    A subscription limit reached by a pilot stops the batch: the game it came in is recorded as stopped and left out of
+    the win rates, and the games not yet begun are not played. With `wait_for_limit`, the pilot waits for the limit to
+    reset and the game goes on.
     """
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
@@ -184,6 +189,7 @@ def play_forge_batch(
     n_workers = max(1, min(workers, games))
     worker_pool: queue.Queue[ForgeWorker] = queue.Queue()
     print_lock = threading.Lock()
+    halted: list[str] = []  # why the batch stopped early, once a pilot has reached a subscription limit
     t_batch = time.monotonic()
 
     def safe_echo(msg: str) -> None:
@@ -204,8 +210,10 @@ def play_forge_batch(
             workers_created.append(w)
             worker_pool.put(w)
 
-    def run_one(job: tuple[int, int, list[int]]) -> dict:
+    def run_one(job: tuple[int, int, list[int]]) -> dict | None:
         game_num, g_seed, order = job
+        if halted:
+            return None
         game_id = f"game-{game_num:03d}"
         game_dir = batch_dir / "games" / game_id
         game_dir.mkdir(parents=True, exist_ok=True)
@@ -235,6 +243,8 @@ def play_forge_batch(
                     system_prompt=sys_prompt,
                     decisions_log=decisions_path,
                     echo=safe_echo if games == 1 else None,
+                    notify=safe_echo,
+                    wait_for_limit=wait_for_limit,
                 )
 
         def handle_decision(frame: dict) -> dict:
@@ -256,6 +266,11 @@ def play_forge_batch(
                 ai_simulation=ai_simulation,
                 on_decision=handle_decision if agents else None,
             )
+        except LimitReached as exc:
+            hours, minutes = divmod(exc.seconds // 60, 60)
+            halted.append(f"game {game_num}: subscription limit reached, resets in about {hours}h{minutes:02d}m: {str(exc)[:300].rstrip('.')}")
+            res = {"kind": "game_result", "game_id": game_id, "seed": g_seed, "stopped": f"subscription limit: {str(exc)[:500]}",
+                   "resets_in_seconds": exc.seconds}
         finally:
             worker_pool.put(worker)
             for agent in agents.values():
@@ -280,12 +295,16 @@ def play_forge_batch(
                         "seconds": round(a.seconds, 2),
                         "estimated_cost_usd": round(a.cost_usd, 4),
                         "fallbacks": a.fallbacks,
+                        "fallback_reasons": dict(a.fallback_reasons.most_common()),
                     }
                     for a in agents.values()
                 },
             }
 
         (game_dir / "result.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        if res.get("stopped"):
+            safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> STOPPED: {res['stopped'][:200]}")
+            return res
 
         winner = res.get("winner") or "DRAW"
         rounds = (res.get("stats") or {}).get("rounds", 0)
@@ -300,20 +319,27 @@ def play_forge_batch(
     try:
         if n_workers == 1:
             for job in jobs:
-                results.append(run_one(job))
+                if (res := run_one(job)) is not None:
+                    results.append(res)
         else:
             with ThreadPoolExecutor(max_workers=n_workers) as pool:
                 futs = [pool.submit(run_one, job) for job in jobs]
                 for f in as_completed(futs):
-                    results.append(f.result())
+                    if (res := f.result()) is not None:
+                        results.append(res)
     finally:
         for w in workers_created:
             w.close()
+    if halted:
+        safe_echo(f"Stopped early, {games - len(results)} game(s) not played: " + "; ".join(halted)
+                  + ". Run again after the reset, or with --wait-for-limit to wait for it.")
 
     wall_seconds = round(time.monotonic() - t_batch, 2)
     summary = aggregate_forge([batch_dir])
     summary["directory"] = str(batch_dir)
     summary["wall_seconds"] = wall_seconds
+    if halted:
+        summary["halted"] = halted
     if budget is not None:
         summary["budget"] = budget.to_dict()
 

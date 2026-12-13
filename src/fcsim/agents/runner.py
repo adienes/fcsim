@@ -17,18 +17,23 @@ from ..mcp.connection import McpConnection
 
 
 def seconds_until_reset(message: str, now: datetime.datetime | None = None) -> int | None:
-    """How long until the subscription's session limit resets, from what Claude Code says when it is reached ("You've hit your
-    session limit · resets 3:30pm (America/New_York)"), or None if the message is about something else. The time is read as
-    this machine's local time, with two minutes to spare."""
+    """How long until the subscription's limit resets, from what the CLI says when it is reached, or None if the message is
+    about something else. Claude Code gives a clock time ("You've hit your session limit · resets 3:30pm (America/New_York)"),
+    read as this machine's local time; Antigravity a span ("Individual quota reached. Please upgrade your subscription to
+    increase your limits. Resets in 61h8m10s."). Two minutes to spare either way."""
     found = re.search(r"session limit.*?resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)", message, re.I | re.S)
-    if not found:
-        return None
-    now = now or datetime.datetime.now()
-    hour = int(found[1]) % 12 + (12 if found[3].lower() == "pm" else 0)
-    reset = now.replace(hour=hour, minute=int(found[2] or 0), second=0, microsecond=0)
-    if reset <= now:
-        reset += datetime.timedelta(days=1)
-    return int((reset - now).total_seconds()) + 120
+    if found:
+        now = now or datetime.datetime.now()
+        hour = int(found[1]) % 12 + (12 if found[3].lower() == "pm" else 0)
+        reset = now.replace(hour=hour, minute=int(found[2] or 0), second=0, microsecond=0)
+        if reset <= now:
+            reset += datetime.timedelta(days=1)
+        return int((reset - now).total_seconds()) + 120
+    span = re.search(r"resets in\s+(?:(\d+)h)?\s*(?:(\d+)m)?\s*(?:(\d+)s)?", message, re.I)
+    if span and any(span.groups()) and "quota" in message.lower():
+        hours, minutes, seconds = (int(part or 0) for part in span.groups())
+        return hours * 3600 + minutes * 60 + seconds + 120
+    return None
 
 
 # Every call is a fresh process, and a bare call spent a median 1.3 s outside the API starting up and shutting down, with
@@ -38,16 +43,17 @@ _QUIET = {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER"
 DEFAULT_MODEL = "claude-opus-5-5"
 AUDIT_EFFORT = "medium"  # never left to the CLI's default, which drifted: see `cli.shared.model_options`
 
-_TRANSIENT = re.compile(r"\b(500|502|503|504|529)\b|overloaded|server-side issue|internal server error|try again in a moment"
-                        r"|did not answer within", re.I)  # a hung call too: a sixth game stopped on an audit that never came back
+_TRANSIENT = re.compile(r"\b(429|500|502|503|504|529)\b|overloaded|server-side issue|internal server error|try again in a moment"
+                        r"|resource.?exhausted|rate.?limit|did not answer within", re.I)  # a hung call too: a sixth game stopped on an audit that never came back
 _PAUSES = (30, 90, 180)  # seconds before each of three more attempts at a call that failed on the server's side
 
 
 def transient(message: str) -> bool:
-    """Whether Claude Code's error is the API's own passing trouble (a 500, a 529 Overloaded), worth trying again, as against
-    the session limit, a bad request or a model that would not answer in form. Two games in one evening stopped on such
-    errors, one of them at round 8 of a game that had gone well; a player at a table would have waited a minute."""
-    return bool(_TRANSIENT.search(message)) and "session limit" not in message.lower()
+    """Whether the error is the API's own passing trouble (a 500, a 529 Overloaded, a 429 for too many requests a minute),
+    worth trying again, as against a subscription limit (`seconds_until_reset`), a bad request or a model that would not
+    answer in form. Two games in one evening stopped on such errors, one of them at round 8 of a game that had gone well; a
+    player at a table would have waited a minute. Antigravity's quota comes as a 429 too, with the hours until it resets."""
+    return bool(_TRANSIENT.search(message)) and "session limit" not in message.lower() and seconds_until_reset(message) is None
 
 
 class RunnerError(RuntimeError):
@@ -56,6 +62,15 @@ class RunnerError(RuntimeError):
 
 class BudgetExceeded(RunnerError):
     """A hard limit was reached. Nothing further is sent."""
+
+
+class LimitReached(RunnerError):
+    """The subscription's limit was reached (Claude Code's session limit, Antigravity's quota): no call will be answered
+    until it resets, `seconds` from when this was raised."""
+
+    def __init__(self, message: str, seconds: int):
+        super().__init__(message)
+        self.seconds = seconds
 
 
 @dataclass

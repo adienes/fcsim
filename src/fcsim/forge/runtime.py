@@ -10,6 +10,8 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
+from ..agents import LimitReached
+
 JAVA_SEARCH_PATHS = (
     "/opt/homebrew/opt/openjdk@21/bin",
     "/opt/homebrew/opt/openjdk/bin",
@@ -248,8 +250,13 @@ class ForgeWorker:
                 else:
                     try:
                         reply = on_decision(frame)
+                    except LimitReached:
+                        # Forge cannot stop a game half played, and a `quit` now would be read as the answer it waits
+                        # for: the JVM goes, and the game with it. The next game boots a fresh one.
+                        self.kill()
+                        raise
                     except Exception as exc:  # noqa: BLE001 - fall back to Forge AI so the game completes
-                        reply = {"fallback_ai": True, "error": str(exc)}
+                        reply = {"fallback_ai": True, "reason": f"bridge error: {type(exc).__name__}: {exc}"[:300]}
                 self._send(reply)
             elif kind == "game_result":
                 return frame
@@ -257,6 +264,16 @@ class ForgeWorker:
                 raise ForgeError(f"Forge worker error ({frame.get('code')}): {frame.get('message')}")
             else:
                 raise ForgeError(f"Unknown frame from Forge worker: {frame!r}")
+
+    def kill(self) -> None:
+        """Stop the JVM at once, in the middle of a game if need be."""
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+                self.proc.wait(timeout=10)
+            except Exception:  # noqa: BLE001
+                pass
+            self.proc = None
 
     def close(self) -> None:
         if self.proc is not None:

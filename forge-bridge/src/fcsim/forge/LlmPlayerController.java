@@ -80,6 +80,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private int lastLogIndex = 0;
     private int llmCalls = 0;
     private int aiFallbacks = 0;
+    // Why the bridge fell back on its own: an answer it could not carry out. A fallback the pilot asks for is written down,
+    // with its reason, on the Python side. These were once only printed to stderr, which nobody kept.
+    private final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
     private int autoPasses = 0;
 
     // Anti-loop & smart auto-pass state
@@ -160,6 +163,20 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     public int getLlmCalls() { return llmCalls; }
     public int getAiFallbacks() { return aiFallbacks; }
+    public Map<String, Integer> getFallbackReasons() { return fallbackReasons; }
+
+    /** Forge's AI answers this one; `why` is null when the pilot asked for it. */
+    private void fallback(String why) {
+        aiFallbacks++;
+        if (why == null) {
+            return;
+        }
+        String key = why.length() > 160 ? why.substring(0, 160) : why;
+        if (fallbackReasons.size() >= 50 && !fallbackReasons.containsKey(key)) {
+            key = "other";
+        }
+        fallbackReasons.merge(key, 1, Integer::sum);
+    }
     public int getAutoPasses() { return autoPasses; }
 
     private boolean bypassLlm() {
@@ -230,8 +247,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         llmCalls++;
         JsonObject resp = protocol.request(req);
-        if (resp == null || (resp.has("fallback_ai") && resp.get("fallback_ai").getAsBoolean())) {
-            aiFallbacks++;
+        if (resp == null) {
+            fallback("bridge: no reply from the pilot");
+            return null;
+        }
+        if (resp.has("fallback_ai") && resp.get("fallback_ai").getAsBoolean()) {
+            fallback(null);
             return null;
         }
         return resp;
@@ -254,7 +275,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] mulligan fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: mulligan: " + e);
         }
         return super.mulliganKeepHand(firstPlayer, cardsToReturn);
     }
@@ -293,7 +314,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] mulligan_bottom fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: mulligan_bottom: " + e);
         }
         return super.tuckCardsViaMulligan(hand, cardsToReturn);
     }
@@ -825,7 +846,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSpellAbilityToPlay fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSpellAbilityToPlay: " + e);
             return super.chooseSpellAbilityToPlay();
         }
     }
@@ -920,7 +941,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareAttackers fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: declareAttackers: " + e);
             super.declareAttackers(attackingPlayer, combat);
         }
     }
@@ -997,7 +1018,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareBlockers fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: declareBlockers: " + e);
             super.declareBlockers(defender, combat);
         }
     }
@@ -1041,7 +1062,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return ok;
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] playSaFromPlayEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: playSaFromPlayEffect: " + e);
             return super.playSaFromPlayEffect(sa);
         }
     }
@@ -1160,7 +1181,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseTargetsFor fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseTargetsFor: " + e);
         }
         return super.chooseTargetsFor(sa);
     }
@@ -1201,7 +1222,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseModeForAbility fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseModeForAbility: " + e);
         }
         return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
     }
@@ -1263,7 +1284,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsForEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseCardsForEffect: " + e);
         }
         return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
     }
@@ -1311,7 +1332,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleEntityForEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSingleEntityForEffect: " + e);
         }
         return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
     }
@@ -1394,7 +1415,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmAction fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: confirmAction: " + e);
         }
         return super.confirmAction(sa, mode, message, options, cardToShow, params);
     }
@@ -1428,7 +1449,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmTrigger fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: confirmTrigger: " + e);
         }
         return super.confirmTrigger(wrapper);
     }
@@ -1549,7 +1570,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseXValueIfNeeded fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseXValueIfNeeded: " + e);
         }
     }
 
@@ -1575,7 +1596,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] announceRequirements fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: announceRequirements: " + e);
         }
         return super.announceRequirements(ability, min, max, announce);
     }
@@ -1684,7 +1705,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleCardForZoneChange fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSingleCardForZoneChange: " + e);
         }
         return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
     }
@@ -1712,7 +1733,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsForZoneChange fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseCardsForZoneChange: " + e);
         }
         return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
     }
@@ -1765,7 +1786,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseEntitiesForEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseEntitiesForEffect: " + e);
         }
         return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
     }
@@ -1788,7 +1809,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] choosePermanentsToSacrifice fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: choosePermanentsToSacrifice: " + e);
         }
         return super.choosePermanentsToSacrifice(sa, min, max, valid, message);
     }
@@ -1842,7 +1863,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSomeType fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSomeType: " + e);
         }
         return super.chooseSomeType(kindOfType, sa, validTypes, isOptional);
     }
@@ -1863,7 +1884,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsToDiscardToMaximumHandSize fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseCardsToDiscardToMaximumHandSize: " + e);
         }
         return super.chooseCardsToDiscardToMaximumHandSize(numDiscard);
     }
@@ -1891,7 +1912,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             } catch (Exception e) {
                 System.err.println("[fcsim-bridge] chooseCardsToDiscardFrom fallback: " + e);
-                aiFallbacks++;
+                fallback("bridge: chooseCardsToDiscardFrom: " + e);
             }
         }
         return super.chooseCardsToDiscardFrom(p, sa, validCards, min, max, delayedReveal);
@@ -1954,7 +1975,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNumber fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseNumber: " + e);
         }
         return super.chooseNumber(sa, title, min, max, params);
     }
@@ -1988,7 +2009,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNumber(list) fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseNumber(list): " + e);
         }
         return super.chooseNumber(sa, title, values, targetedPlayer);
     }
@@ -2023,7 +2044,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] payCostToPreventEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: payCostToPreventEffect: " + e);
         }
         return super.payCostToPreventEffect(cost, sa, alreadyPaid, allPayers);
     }
@@ -2049,7 +2070,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmPayment fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: confirmPayment: " + e);
         }
         return super.confirmPayment(costPart, prompt, sa);
     }
@@ -2090,7 +2111,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             } catch (Exception e) {
                 System.err.println("[fcsim-bridge] LlmCostDecision(CostExile) fallback: " + e);
-                aiFallbacks++;
+                fallback("bridge: LlmCostDecision(CostExile): " + e);
             }
             return super.visit(part);
         }
@@ -2116,7 +2137,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             } catch (Exception e) {
                 System.err.println("[fcsim-bridge] LlmCostDecision(CostSacrifice) fallback: " + e);
-                aiFallbacks++;
+                fallback("bridge: LlmCostDecision(CostSacrifice): " + e);
             }
             return super.visit(part);
         }
@@ -2143,7 +2164,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             } catch (Exception e) {
                 System.err.println("[fcsim-bridge] LlmCostDecision(CostDiscard) fallback: " + e);
-                aiFallbacks++;
+                fallback("bridge: LlmCostDecision(CostDiscard): " + e);
             }
             return super.visit(part);
         }
@@ -2167,7 +2188,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] choosePermanentsToDestroy fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: choosePermanentsToDestroy: " + e);
         }
         return super.choosePermanentsToDestroy(sa, min, max, valid, message);
     }
@@ -2203,7 +2224,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleSpellForEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSingleSpellForEffect: " + e);
         }
         return super.chooseSingleSpellForEffect(spells, sa, title, params);
     }
@@ -2246,7 +2267,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSpellAbilitiesForEffect fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseSpellAbilitiesForEffect: " + e);
         }
         return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
     }
@@ -2352,7 +2373,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNewTargetsFor fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseNewTargetsFor: " + e);
         }
         return super.chooseNewTargetsFor(ability, filter, optional);
     }
@@ -2395,7 +2416,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsPile fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseCardsPile: " + e);
         }
         return super.chooseCardsPile(sa, pile1, pile2, faceUp);
     }
@@ -2430,7 +2451,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] vote fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: vote: " + e);
         }
         return super.vote(sa, prompt, options, votes, forPlayer, optional);
     }
@@ -2468,7 +2489,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseColor fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseColor: " + e);
         }
         return super.chooseColor(message, sa, colors);
     }
@@ -2506,7 +2527,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseColorAllowColorless fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseColorAllowColorless: " + e);
         }
         return super.chooseColorAllowColorless(message, card, colors);
     }
@@ -2539,7 +2560,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseProtectionType fallback: " + e);
-            aiFallbacks++;
+            fallback("bridge: chooseProtectionType: " + e);
         }
         return super.chooseProtectionType(sa, choices);
     }

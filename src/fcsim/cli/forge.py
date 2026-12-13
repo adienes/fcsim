@@ -87,6 +87,12 @@ def parsers(commands) -> None:
         default=20,
         help="Max decisions per persistent stream-json session before recycling (default 20)",
     )
+    pod.add_argument(
+        "--wait-for-limit",
+        action="store_true",
+        help="If a pilot's subscription limit is reached (Claude Code's session limit, Antigravity's quota), wait for it to "
+        "reset and go on; by default the game it came in is recorded as stopped and the rest of the batch is not played",
+    )
     pod.add_argument("--json", action="store_true", help="Print full aggregate JSON")
     shared.model_options(pod, audited=False, cost_default=10.0, effort_default="medium")
 
@@ -187,6 +193,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             forge_root=args.forge_dir,
             heap_mb=args.heap_mb,
             out_root=args.out,
+            wait_for_limit=args.wait_for_limit,
         )
         print()
         shared.show(args, summary, render_report)

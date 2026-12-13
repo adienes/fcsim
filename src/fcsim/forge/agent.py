@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..agents import BudgetExceeded, Runner, RunnerError
+from ..agents import BudgetExceeded, LimitReached, Runner, RunnerError, seconds_until_reset
 
 _SCHEMAS: dict[str, dict] = {
     "mulligan": {
@@ -378,45 +379,66 @@ class SeatAgent:
     system_prompt: str
     decisions_log: Path | None = None
     echo: Callable[[str], None] | None = None
+    # Said whatever `echo` is: a limit waited for, or the run's budget gone. A batch of games echoes nothing per decision.
+    notify: Callable[[str], None] | None = None
+    # On a subscription limit, wait for it to reset and ask again (Forge waits on the reply as long as it takes); without
+    # this the limit stops the game. Before, every decision went to Forge's AI: in a 20-game batch on 2026-12-12,
+    # Antigravity's quota ran out in game 11, and games 11 to 20 were played more and more by Forge, the last of them wholly.
+    wait_for_limit: bool = False
+    sleep: Callable[[float], None] = time.sleep
     calls: int = 0
     seconds: float = 0.0
     cost_usd: float = 0.0
     fallbacks: int = 0
+    fallback_reasons: Counter[str] = field(default_factory=Counter)
     budget_exhausted: bool = False
     history: list[dict] = field(default_factory=list)
 
     def decide(self, frame: dict) -> dict:
+        """The seat's answer to one of Forge's questions; or `{"fallback_ai": True}` with the reason, for Forge's AI to answer
+        it, which is counted and written to the decisions log. A subscription limit is not a fallback: `LimitReached`."""
+        try:
+            return self._decide(frame)
+        except LimitReached:
+            raise
+        except Exception as exc:  # noqa: BLE001 - a fault of ours on the way to the model: Forge's AI answers, and why is kept
+            return self._fallback(frame, f"bridge error: {type(exc).__name__}: {exc}")
+
+    def _decide(self, frame: dict) -> dict:
         if self.budget_exhausted:
-            self.fallbacks += 1
-            return {"fallback_ai": True}
+            return self._fallback(frame, "budget: the run's limit was reached earlier in the game")
         decision = frame.get("decision", "")
         schema = _SCHEMAS.get(decision)
         if schema is None:
-            self.fallbacks += 1
-            return {"fallback_ai": True}
+            return self._fallback(frame, f"no schema for the decision {decision!r}")
 
         prompt = format_decision_prompt(frame)
-        t0 = time.monotonic()
-        try:
-            reply = self.runner.ask(self.system_prompt, prompt, schema=schema)
-        except BudgetExceeded:
-            self.budget_exhausted = True
-            self.fallbacks += 1
-            if self.echo:
-                self.echo(f"  [{self.name}] LLM budget reached; finishing game with Forge AI fallback.")
-            return {"fallback_ai": True}
-        except RunnerError as exc:
-            self.fallbacks += 1
-            if self.echo:
-                self.echo(f"  [{self.name}] LLM error on {decision} ({str(exc)[:100]}); falling back to Forge AI.")
-            return {"fallback_ai": True}
+        while True:
+            t0 = time.monotonic()
+            try:
+                reply = self.runner.ask(self.system_prompt, prompt, schema=schema)
+                break
+            except BudgetExceeded as exc:
+                self.budget_exhausted = True
+                self._say(f"  [{self.name}] LLM budget reached; finishing game with Forge AI fallback.")
+                return self._fallback(frame, f"budget: {exc}")
+            except RunnerError as exc:
+                wait = seconds_until_reset(str(exc))
+                if wait is None:
+                    return self._fallback(frame, f"model error: {exc}")
+                if not self.wait_for_limit:
+                    raise LimitReached(str(exc), wait) from exc
+                self._say(f"  [{self.name}] subscription limit reached; waiting {wait // 60} minutes for it to reset, then asking again.")
+                self.sleep(wait)
 
         dt = round(time.monotonic() - t0, 2)
         self.calls += 1
         self.seconds += reply.seconds or dt
         if reply.cost_usd is not None:
             self.cost_usd += reply.cost_usd
-        data = reply.data if isinstance(reply.data, dict) else {"fallback_ai": True}
+        if not isinstance(reply.data, dict):
+            return self._fallback(frame, f"answer not a JSON object: {reply.text[:200]}")
+        data = reply.data
 
         st = frame.get("state") or {}
         record = {
@@ -439,6 +461,34 @@ class SeatAgent:
             summary = _short_answer(decision, data, frame)
             self.echo(f"  R{st.get('round', 0)} T{st.get('turn', 0)} {st.get('phase', '')} [{self.name}] {decision} -> {summary} ({dt:.1f}s) {why}")
         return data
+
+    def _fallback(self, frame: dict, reason: str) -> dict:
+        """Forge's AI answers this one. Counted by reason, and written to the decisions log beside the seat's own answers:
+        the reasons were once only echoed to a console, and a quota run out was found in the backend's own log."""
+        reason = reason[:500]
+        self.fallbacks += 1
+        self.fallback_reasons[reason[:160]] += 1
+        st = frame.get("state") or {}
+        record = {
+            "seat": self.seat_index,
+            "seat_name": self.name,
+            "round": st.get("round", 0),
+            "turn": st.get("turn", 0),
+            "phase": st.get("phase", ""),
+            "decision": frame.get("decision", ""),
+            "fallback": reason,
+        }
+        if self.decisions_log is not None:
+            with self.decisions_log.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        if self.echo:
+            self.echo(f"  R{record['round']} T{record['turn']} {record['phase']} [{self.name}] {record['decision']} -> Forge AI ({reason[:120]})")
+        return {"fallback_ai": True, "reason": reason[:300]}
+
+    def _say(self, line: str) -> None:
+        out = self.notify or self.echo
+        if out:
+            out(line)
 
 
 def _short_answer(decision: str, data: dict, frame: dict) -> str:

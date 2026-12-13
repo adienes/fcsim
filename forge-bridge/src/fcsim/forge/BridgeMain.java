@@ -289,6 +289,9 @@ public final class BridgeMain {
                 LlmPlayerController c = lp.getLastController();
                 so.addProperty("llm_calls", c.getLlmCalls());
                 so.addProperty("ai_fallbacks", c.getAiFallbacks());
+                JsonObject reasons = new JsonObject();
+                c.getFallbackReasons().forEach(reasons::addProperty);
+                so.add("fallback_reasons", reasons);
                 so.addProperty("auto_passes", c.getAutoPasses());
             }
         }

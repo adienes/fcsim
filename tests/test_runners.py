@@ -216,6 +216,15 @@ def test_the_session_limits_own_message_says_how_long_to_wait():
     assert seconds_until_reset("limit · resets 12am", datetime.datetime(2026, 9, 21, 23, 0)) is None             # not the session limit's message
     assert seconds_until_reset("You've hit your session limit · resets 12am", datetime.datetime(2026, 9, 21, 23, 0)) == 3600 + 120
     assert seconds_until_reset("model error: The model did not answer within 600 seconds.") is None
+    # Antigravity's quota, which says how long rather than when; and its per-minute 429s, which are only worth a pause
+    quota = "agy failed (ERROR): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 61h8m10s."
+    assert seconds_until_reset(quota) == 61 * 3600 + 8 * 60 + 10 + 120
+    assert seconds_until_reset("RESOURCE_EXHAUSTED (code 429): Individual quota reached. Resets in 45m.") == 45 * 60 + 120
+    per_minute = "RESOURCE_EXHAUSTED (code 429): Quota exceeded for quota metric 'Non-Inference Requests' per minute"
+    assert seconds_until_reset(per_minute) is None
+
+    from fcsim.agents.runner import transient
+    assert transient(per_minute) and not transient(quota + ": RESOURCE_EXHAUSTED (code 429)")
 
 
 def test_an_error_on_the_apis_own_side_is_tried_again_and_the_rest_are_not(monkeypatch):

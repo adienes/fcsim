@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, BudgetExceeded, Reply
+from fcsim.agents import Budget, BudgetExceeded, LimitReached, Reply, RunnerError
 from fcsim.cli import parser
 from fcsim.forge.agent import SeatAgent, build_system_prompt, format_decision_prompt
 from fcsim.forge.pod import resolve_llm_seats
@@ -85,13 +85,49 @@ def test_seat_agent_decisions_and_budget_fallback(tmp_path: Path):
     })
     assert r2["action"] == "play" and r2["index"] == 0
 
-    # Budget exceeded falls back cleanly to Forge AI and stays in fallback mode
+    # Budget exceeded falls back cleanly to Forge AI and stays in fallback mode, and says why in the decisions log
     r3 = agent.decide({"decision": "declare_attackers", "state": sample_state, "attackers": [], "defenders": []})
-    assert r3 == {"fallback_ai": True}
+    assert r3["fallback_ai"] is True and r3["reason"] == "budget: limit hit"
     assert agent.budget_exhausted is True
     assert agent.calls == 2
     assert agent.fallbacks == 1
-    assert len(log_path.read_text(encoding="utf-8").splitlines()) == 2
+    logged = [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+    assert len(logged) == 3 and logged[2]["fallback"] == "budget: limit hit" and logged[2]["decision"] == "declare_attackers"
+    assert dict(agent.fallback_reasons) == {"budget: limit hit": 1}
+
+
+_QUOTA = ("agy failed (ERROR): Individual quota reached. Please upgrade your subscription to increase your limits. "
+          "Resets in 1h2m3s.: RESOURCE_EXHAUSTED (code 429)")
+_MULLIGAN = {"decision": "mulligan", "state": {"round": 0, "turn": 0, "phase": "NONE", "players": [], "hand": [], "stack": []},
+             "cards_to_bottom_if_keep": 0, "first_player": "Gandalf"}
+
+
+def test_a_subscription_limit_stops_the_game_instead_of_handing_it_to_forge(tmp_path: Path):
+    # 2026-12-12: Antigravity's quota ran out in game 11 of 20, and every decision after it went to Forge's AI unremarked.
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=ScriptedRunner([RunnerError(_QUOTA)]), system_prompt="",
+                      decisions_log=tmp_path / "decisions.jsonl")
+    with pytest.raises(LimitReached) as raised:
+        agent.decide(_MULLIGAN)
+    assert raised.value.seconds == 3723 + 120
+    assert agent.fallbacks == 0 and not (tmp_path / "decisions.jsonl").exists()
+
+
+def test_with_wait_for_limit_the_seat_waits_for_the_reset_and_asks_again():
+    slept: list[float] = []
+    runner = ScriptedRunner([RunnerError(_QUOTA), {"keep": True, "why": "Lands and a Signet."}])
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="", wait_for_limit=True, sleep=slept.append)
+    assert agent.decide(_MULLIGAN)["keep"] is True
+    assert slept == [3723 + 120] and len(runner.prompts) == 2 and agent.fallbacks == 0 and agent.calls == 1
+
+
+def test_every_fallback_keeps_its_reason(tmp_path: Path):
+    runner = ScriptedRunner([RunnerError("agy did not return JSON (exit 1): boom")])
+    log_path = tmp_path / "decisions.jsonl"
+    agent = SeatAgent(seat_index=2, name="Gandalf", runner=runner, system_prompt="", decisions_log=log_path)
+    assert agent.decide(_MULLIGAN)["reason"].startswith("model error: agy did not return JSON")
+    assert agent.decide({"decision": "no_such_decision", "state": {}})["reason"] == "no schema for the decision 'no_such_decision'"
+    assert agent.fallbacks == 2 and len(agent.fallback_reasons) == 2
+    assert [json.loads(line)["seat"] for line in log_path.read_text(encoding="utf-8").splitlines()] == [2, 2]
 
 
 def test_format_decision_prompt_includes_options():
@@ -190,6 +226,23 @@ def test_aggregate_and_render_report(tmp_path: Path):
     assert "FORGE SIM REPORT" in rendered
     assert "Sol Ring" in rendered
     assert "FORGE A/B COMPARISON" in render_against(summary, summary)
+
+
+def test_a_game_a_limit_stopped_is_left_out_and_fallback_reasons_are_summed(tmp_path: Path):
+    batch = tmp_path / "batch"
+    seat = {"name": "Gandalf", "mode": "llm", "turns": 8, "llm_calls": 20, "ai_fallbacks": 3,
+            "fallback_reasons": {"bridge: declareBlockers: java.lang.IllegalStateException": 1}}
+    played = {"kind": "game_result", "winner": "Gandalf", "is_draw": False, "stats": {"rounds": 8, "seats": [seat]},
+              "llm": {"by_seat": {"Gandalf": {"fallback_reasons": {"model error: agy did not return JSON": 2}}}}}
+    stopped = {"kind": "game_result", "game_id": "game-002", "stopped": "subscription limit: " + _QUOTA, "resets_in_seconds": 3843}
+    for name, result in (("game-001", played), ("game-002", stopped)):
+        (batch / "games" / name).mkdir(parents=True)
+        (batch / "games" / name / "result.json").write_text(json.dumps(result), encoding="utf-8")
+    summary = aggregate_forge([batch])
+    assert (summary["games"], summary["stopped"], summary["draws"], summary["decks"]["Gandalf"]["games"]) == (1, 1, 0, 1)
+    assert summary["fallback_reasons"] == {"model error: agy did not return JSON": 2, "bridge: declareBlockers: java.lang.IllegalStateException": 1}
+    rendered = render_report(summary)
+    assert "1 more stopped by a subscription limit, left out" in rendered and "model error: agy did not return JSON" in rendered
 
 
 def test_cli_parses_forge_subcommands():
