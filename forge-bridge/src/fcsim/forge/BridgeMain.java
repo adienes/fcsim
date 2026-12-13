@@ -94,7 +94,23 @@ public final class BridgeMain {
         protocol.send(err);
     }
 
+    /**
+     * The card a list names, in a printing that carries that name. Forge's one printing of a card per name is sometimes a
+     * crossover printing under another name, and the game shows that name to the pilot and in the log: for 221 games
+     * Gandalf's Venser, Shaper Savant was "Master Xande", Mizzix's Mastery "Dawn Warriors' Legacy" and Narset's Reversal
+     * "Black Panther's Redirection", while the pilot's list and primer named the cards. A list that names the crossover
+     * printing itself keeps it.
+     */
     private static PaperCard lookupCard(String rawName) {
+        PaperCard pc = lookupAnyPrinting(rawName);
+        if (pc == null || !pc.hasFlavorName() || pc.getDisplayName().equalsIgnoreCase(rawName.trim())) return pc;
+        for (PaperCard other : FModel.getMagicDb().getCommonCards().getAllCards(pc.getRules())) {
+            if (!other.hasFlavorName()) return other;
+        }
+        return pc;
+    }
+
+    private static PaperCard lookupAnyPrinting(String rawName) {
         if (rawName == null || rawName.isBlank()) return null;
         CardDb db = FModel.getMagicDb().getCommonCards();
         String name = rawName.trim();
@@ -133,13 +149,18 @@ public final class BridgeMain {
 
     private static void handleCheckCards(JsonObject cmd) {
         JsonArray missing = new JsonArray();
+        JsonObject renamed = new JsonObject();  // cards whose printing shows another name: the pilot and the log see that one
         int found = 0;
         int total = 0;
         for (JsonElement el : cmd.getAsJsonArray("names")) {
             total++;
             String name = el.getAsString();
-            if (lookupCard(name) != null) {
+            PaperCard pc = lookupCard(name);
+            if (pc != null) {
                 found++;
+                if (pc.hasFlavorName()) {
+                    renamed.addProperty(name, pc.getDisplayName());
+                }
             } else {
                 missing.add(name);
             }
@@ -149,6 +170,7 @@ public final class BridgeMain {
         res.addProperty("total", total);
         res.addProperty("found", found);
         res.add("missing", missing);
+        res.add("renamed", renamed);
         protocol.send(res);
     }
 

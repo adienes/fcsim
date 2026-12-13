@@ -142,6 +142,9 @@ def _run_forge(args: argparse.Namespace) -> int:
                     all_ok = False
                     for m in missing:
                         print(f"  - {m}")
+                for asked, shown in (res.get("renamed") or {}).items():
+                    all_ok = False
+                    print(f"  ~ {asked} loads as a printing named {shown!r}, the name its pilot will see")
             return 0 if all_ok else 1
 
     if action == "pod":
