@@ -42,7 +42,7 @@
 2 Mountain
 1 Mystic Sanctuary
 1 Narset's Reversal
-1 Pact of Negation
+1 Otawara, Soaring City
 3 Plains
 1 Plaza of Heroes
 1 Polluted Delta

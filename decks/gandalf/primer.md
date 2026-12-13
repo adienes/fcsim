@@ -7,7 +7,7 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
-| 2 | Gandalf | Brainstorm, Ponder, Preordain, Swords to Plowshares, Swan Song, Pact of Negation, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
+| 2 | Gandalf | Brainstorm, Ponder, Preordain, Swords to Plowshares, Swan Song, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
 | 4 | +1 | Gifts Ungiven, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Frantic Search, Flame of Anor, Sink into Stupor |
 | 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Surge to Victory, Savage Beating, River's Rebuke, Raise the Palisade, Baral's Expertise, Lórien Revealed |
 | 8 | +3 | Alrund's Epiphany, Jeskai Revelation, Sea Gate Restoration |
@@ -33,4 +33,5 @@ The cheap legendary Wizards: Balmor, Baral, Jace, Kaza, Kitsa, Raff, Ral, Samut 
 
 - **Samut, Tyrant of Naktamun** gives your instants and sorceries split second.
 - **River's Rebuke** bounces every nonland permanent one player controls; **Raise the Palisade** naming Wizard bounces every creature but yours; **Cyclonic Rift** overloaded for 7 at an opponent's end step clears every opponent's board.
+- **Otawara, Soaring City** is a land; its channel ability ({3}{U}, discard it) bounces an artifact, creature, enchantment or planeswalker and costs {1} less for each legendary creature you control.
 - **Linvala, Shield of Sea Gate** sacrifices to give your creatures hexproof or indestructible for a turn.
