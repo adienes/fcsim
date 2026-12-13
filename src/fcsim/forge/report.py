@@ -66,6 +66,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
     total_cost_usd = 0.0
     win_conditions: Counter[str] = Counter()
     fallback_reasons: Counter[str] = Counter()
+    dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
 
     decks: dict[str, dict] = {}
     cards: dict[str, dict[str, dict]] = {}
@@ -126,6 +127,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             llm_c = int(seat.get("llm_calls") or 0)
             ai_fb = int(seat.get("ai_fallbacks") or 0)
             fallback_reasons.update(seat.get("fallback_reasons") or {})  # the bridge's own: an answer it could not carry out
+            dropped_casts.update({f"{name}: {why}": n for why, n in (seat.get("dropped_casts") or {}).items()})
             auto_p = int(seat.get("auto_passes") or 0)
             d["llm_calls"] += llm_c
             d["ai_fallbacks"] += ai_fb
@@ -188,6 +190,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         "llm_calls": total_llm_calls,
         "ai_fallbacks": total_llm_fallbacks,
         "fallback_reasons": dict(fallback_reasons.most_common()),
+        "dropped_casts": dict(dropped_casts.most_common()),
         "auto_passes": total_auto_passes,
         "estimated_cost_usd": round(total_cost_usd, 4),
         "decks": deck_summary,
@@ -217,6 +220,10 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
     if reasons:
         lines.append("  Fallbacks to Forge AI, by reason (the 5 most common):")
         lines.extend(f"    {count:>5}  {reason[:150]}" for reason, count in list(reasons.items())[:5])
+    dropped = summary.get("dropped_casts") or {}
+    if dropped:
+        lines.append(f"  Casts from effects the bridge did not make ({sum(dropped.values())}; the 5 most common):")
+        lines.extend(f"    {count:>5}  {why[:150]}" for why, count in list(dropped.items())[:5])
     lines.append("")
     lines.append("DECKS                    mode       games  wins    win%     95% CI      spells  cmd  lands  winR  elimR")
     for name, d in sorted(summary["decks"].items(), key=lambda kv: (-kv[1]["win_rate"], -kv[1]["wins"], kv[0])):

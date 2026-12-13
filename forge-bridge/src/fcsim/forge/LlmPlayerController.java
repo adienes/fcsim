@@ -83,6 +83,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     // Why the bridge fell back on its own: an answer it could not carry out. A fallback the pilot asks for is written down,
     // with its reason, on the Python side. These were once only printed to stderr, which nobody kept.
     private final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
+    /** Casts from an effect that the bridge did not make, by reason: the pilot chose a spell it could not cast, often one it would have had to pay for. */
+    private final Map<String, Integer> droppedCasts = new LinkedHashMap<>();
     private int autoPasses = 0;
 
     // Anti-loop & smart auto-pass state
@@ -164,6 +166,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public int getLlmCalls() { return llmCalls; }
     public int getAiFallbacks() { return aiFallbacks; }
     public Map<String, Integer> getFallbackReasons() { return fallbackReasons; }
+    public Map<String, Integer> getDroppedCasts() { return droppedCasts; }
+
+    private void dropped(String why) {
+        String key = why.length() > 160 ? why.substring(0, 160) : why;
+        if (droppedCasts.size() >= 50 && !droppedCasts.containsKey(key)) {
+            key = "other";
+        }
+        droppedCasts.merge(key, 1, Integer::sum);
+    }
 
     /** Forge's AI answers this one; `why` is null when the pilot asked for it. */
     private void fallback(String why) {
@@ -1051,19 +1062,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 cur.setActivatingPlayer(player);
                 if (cur.getApi() == ApiType.Charm) {
                     if (!CharmEffect.makeChoices(cur)) {
-                        fallback("bridge: a cast from an effect was dropped, no modes chosen: " + sa.getHostCard().getName());
+                        dropped("no modes chosen: " + sa.getHostCard().getName());
                         return false;
                     }
                 }
             }
             chooseXValueIfNeeded(sa);
             if (!populateStepTargets(sa, null)) {
-                fallback("bridge: a cast from an effect was dropped, no legal targets chosen: " + sa.getHostCard().getName());
+                dropped("no legal targets: " + sa.getHostCard().getName());
                 return false;
             }
             boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
             if (!canPay) {
-                fallback("bridge: a cast from an effect was dropped, its cost unpayable: " + sa.getHostCard().getName() + " " + sa.getPayCosts());
+                dropped("cost unpayable: " + sa.getHostCard().getName());
                 return false;
             }
             boolean ok = ComputerUtil.playStack(sa, player, game);

@@ -253,6 +253,20 @@ def test_the_card_table_says_how_many_turns_a_card_began_in_hand(tmp_path: Path)
     assert rows["Sol"].split()[-1] == "0.5"
 
 
+def test_dropped_casts_are_counted_apart_from_fallbacks(tmp_path: Path):
+    """A cast the bridge did not make (Gale's paid cast with no mana) is no fallback: no AI played anything."""
+    d = tmp_path / "batch" / "games" / "game-001"
+    d.mkdir(parents=True)
+    seat = {"name": "Gandalf", "mode": "llm", "turns": 5, "cards_seen": [], "cards_played": [], "nonlands_in_hand_at_end": [],
+            "ai_fallbacks": 0, "fallback_reasons": {}, "dropped_casts": {"cost unpayable: Frantic Search": 3}}
+    (d / "result.json").write_text(json.dumps(
+        {"kind": "game_result", "winner": "Gandalf", "stats": {"rounds": 5, "seats": [seat]}}), encoding="utf-8")
+    summary = aggregate_forge([tmp_path / "batch"])
+    assert summary["dropped_casts"] == {"Gandalf: cost unpayable: Frantic Search": 3}
+    assert summary["fallback_reasons"] == {} and summary["ai_fallbacks"] == 0
+    assert "Casts from effects the bridge did not make (3" in render_report(summary)
+
+
 def test_a_game_a_limit_stopped_is_left_out_and_fallback_reasons_are_summed(tmp_path: Path):
     batch = tmp_path / "batch"
     seat = {"name": "Gandalf", "mode": "llm", "turns": 8, "llm_calls": 20, "ai_fallbacks": 3,

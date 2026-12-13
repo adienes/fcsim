@@ -314,6 +314,9 @@ public final class BridgeMain {
                 JsonObject reasons = new JsonObject();
                 c.getFallbackReasons().forEach(reasons::addProperty);
                 so.add("fallback_reasons", reasons);
+                JsonObject dropped = new JsonObject();
+                c.getDroppedCasts().forEach(dropped::addProperty);
+                so.add("dropped_casts", dropped);
                 so.addProperty("auto_passes", c.getAutoPasses());
             }
         }
