@@ -137,12 +137,17 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             seen_set = set(seat.get("cards_seen") or [])
             played_set = set(seat.get("cards_played") or [])
             stuck_set = set(seat.get("nonlands_in_hand_at_end") or [])
+            turns_log = seat.get("turns_log") or []  # games from 2026-12-13 on: the hand at the start of each of the seat's turns
+            held = Counter(c for row in turns_log for c in set(row.get("hand") or []))
             deck_cards = cards.setdefault(name, {})
             for cname in seen_set | played_set:
                 c = deck_cards.setdefault(cname, {"seen": 0, "played": 0, "won_when_seen": 0, "won_when_played": 0, "stuck_at_end": 0})
                 if cname in seen_set:
                     c["seen"] += 1
                     c["won_when_seen"] += int(won)
+                    if turns_log:
+                        c["seen_logged"] = c.get("seen_logged", 0) + 1
+                        c["turns_held"] = c.get("turns_held", 0) + held[cname]
                 if cname in played_set:
                     c["played"] += 1
                     c["won_when_played"] += int(won)
@@ -232,7 +237,7 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
             base_wr = summary["decks"][target]["win_rate"]
             lines.append("")
             lines.append(f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by win% delta when seen, min 2 seen):")
-            lines.append("  card                                      seen  played  play%  win%|seen   delta  stuck")
+            lines.append("  card                                      seen  played  play%  win%|seen   delta  stuck   held")
             rows = []
             for cname, c in summary["cards"][target].items():
                 if c["seen"] < 2:
@@ -240,11 +245,13 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
                 play_pct = c["played"] / c["seen"] if c["seen"] else 0.0
                 wr_seen = c["won_when_seen"] / c["seen"] if c["seen"] else 0.0
                 delta = wr_seen - base_wr
-                rows.append((delta, c["seen"], cname, c["played"], play_pct, wr_seen, c["stuck_at_end"]))
+                # turns it began in hand, per game it was seen in (games that logged hands only)
+                held = f"{c['turns_held'] / c['seen_logged']:5.1f}" if c.get("seen_logged") else "    -"
+                rows.append((delta, c["seen"], cname, c["played"], play_pct, wr_seen, c["stuck_at_end"], held))
             rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
-            for delta, seen, cname, played, play_pct, wr_seen, stuck in rows[:45]:
+            for delta, seen, cname, played, play_pct, wr_seen, stuck, held in rows:
                 lines.append(
-                    f"  {cname[:40]:<40} {seen:>5}  {played:>6}  {play_pct * 100:4.0f}%   {wr_seen * 100:5.1f}%  {delta * 100:+5.1f}%  {stuck:>5}"
+                    f"  {cname[:40]:<40} {seen:>5}  {played:>6}  {play_pct * 100:4.0f}%   {wr_seen * 100:5.1f}%  {delta * 100:+5.1f}%  {stuck:>5}  {held}"
                 )
     return "\n".join(lines)
 

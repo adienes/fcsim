@@ -5,11 +5,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import forge.game.Game;
 import forge.game.GameEndReason;
+import forge.game.card.Card;
 import forge.game.card.CardView;
 import forge.game.event.GameEventCardChangeZone;
 import forge.game.event.GameEventPlayerLivesChanged;
 import forge.game.event.GameEventSpellAbilityCast;
 import forge.game.event.GameEventTurnBegan;
+import forge.game.event.GameEventTurnPhase;
+import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
 
@@ -46,6 +49,8 @@ public final class GameTracker {
         public final Set<String> cardsSeen = new LinkedHashSet<>();
         public final Set<String> cardsPlayed = new LinkedHashSet<>();
         public final Map<String, Integer> castCounts = new LinkedHashMap<>();
+        /** One row per turn of this seat: its hand as the turn began, and its hand and board at its first beginning of combat. */
+        public final List<JsonObject> turnsLog = new ArrayList<>();
 
         SeatStats(String name) {
             this.name = name;
@@ -73,6 +78,14 @@ public final class GameTracker {
         if (st.turns > currentRound) {
             currentRound = st.turns;
         }
+        Player active = playerNamed(owner);
+        if (active != null && st.turnsLog.size() < MAX_TURN_ROWS) {
+            JsonObject row = new JsonObject();
+            row.addProperty("turn", st.turns);
+            row.addProperty("round", currentRound);
+            row.add("hand", names(active.getCardsIn(ZoneType.Hand), false));
+            st.turnsLog.add(row);
+        }
         // Track any newly eliminated players
         for (Player p : game.getRegisteredPlayers()) {
             SeatStats ps = statsOf(p.getName());
@@ -84,6 +97,45 @@ public final class GameTracker {
             hitTurnCap = true;
             game.setGameOver(GameEndReason.Draw);
         }
+    }
+
+    /** At the turn's first beginning of combat: what was in hand when combat triggers went on the stack, and what was on the board. */
+    @Subscribe
+    public void onTurnPhase(GameEventTurnPhase ev) {
+        if (ev.phase() != PhaseType.COMBAT_BEGIN || ev.playerTurn() == null) return;
+        SeatStats st = statsOf(ev.playerTurn().getName());
+        if (st.turnsLog.isEmpty()) return;
+        JsonObject row = st.turnsLog.get(st.turnsLog.size() - 1);
+        if (row.has("combat_hand")) return;
+        Player active = playerNamed(ev.playerTurn().getName());
+        if (active == null) return;
+        row.add("combat_hand", names(active.getCardsIn(ZoneType.Hand), false));
+        int lands = 0;
+        List<Card> nonlands = new ArrayList<>();
+        for (Card c : active.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isLand()) lands++;
+            else nonlands.add(c);
+        }
+        row.addProperty("combat_lands", lands);
+        row.add("combat_board", names(nonlands, true));
+    }
+
+    private static final int MAX_TURN_ROWS = 60;
+
+    private Player playerNamed(String name) {
+        for (Player p : game.getRegisteredPlayers()) {
+            if (p.getName().equals(name)) return p;
+        }
+        return null;
+    }
+
+    /** Card names; tokens marked so a copy of a legendary card is not read as the card. */
+    private static JsonArray names(Iterable<Card> cards, boolean markTokens) {
+        JsonArray out = new JsonArray();
+        for (Card c : cards) {
+            out.add(markTokens && c.isToken() ? c.getName() + " (token)" : c.getName());
+        }
+        return out;
     }
 
     @Subscribe
@@ -197,6 +249,9 @@ public final class GameTracker {
                 if (!c.isLand()) stuck.add(c.getName());
             }
             so.add("nonlands_in_hand_at_end", stuck);
+            JsonArray turnsLog = new JsonArray();
+            for (JsonObject row : st.turnsLog) turnsLog.add(row);
+            so.add("turns_log", turnsLog);
             seats.add(so);
         }
         out.add("seats", seats);

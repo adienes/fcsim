@@ -228,6 +228,31 @@ def test_aggregate_and_render_report(tmp_path: Path):
     assert "FORGE A/B COMPARISON" in render_against(summary, summary)
 
 
+def test_the_card_table_says_how_many_turns_a_card_began_in_hand(tmp_path: Path):
+    """Games that logged hands give each card its turns in hand per game seen; games before that are left out of it."""
+    def game(n: int, turns_log: list[dict] | None) -> None:
+        d = tmp_path / "batch" / "games" / f"game-00{n}"
+        d.mkdir(parents=True)
+        seat = {"name": "Gandalf", "mode": "llm", "turns": 3, "cards_seen": ["Apex of Power", "Sol Ring"],
+                "cards_played": ["Sol Ring"], "nonlands_in_hand_at_end": ["Apex of Power"]}
+        if turns_log is not None:
+            seat["turns_log"] = turns_log
+        (d / "result.json").write_text(json.dumps(
+            {"kind": "game_result", "winner": "Rakdos", "stats": {"rounds": 3, "seats": [seat]}}), encoding="utf-8")
+
+    game(1, [{"turn": 1, "hand": ["Apex of Power", "Sol Ring"]}, {"turn": 2, "hand": ["Apex of Power"]},
+             {"turn": 3, "hand": ["Apex of Power"]}])
+    game(2, [{"turn": 1, "hand": ["Apex of Power"]}, {"turn": 2, "hand": ["Apex of Power", "Island"]}, {"turn": 3, "hand": []}])
+    game(3, None)  # from before hands were logged: seen, but no turns to count
+
+    summary = aggregate_forge([tmp_path / "batch"])
+    apex = summary["cards"]["Gandalf"]["Apex of Power"]
+    assert (apex["seen"], apex["seen_logged"], apex["turns_held"]) == (3, 2, 5)
+    rows = {line.split()[0]: line for line in render_report(summary, deck="gandalf").splitlines() if line.startswith("  ")}
+    assert rows["Apex"].split()[-1] == "2.5"
+    assert rows["Sol"].split()[-1] == "0.5"
+
+
 def test_a_game_a_limit_stopped_is_left_out_and_fallback_reasons_are_summed(tmp_path: Path):
     batch = tmp_path / "batch"
     seat = {"name": "Gandalf", "mode": "llm", "turns": 8, "llm_calls": 20, "ai_fallbacks": 3,
