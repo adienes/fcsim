@@ -678,6 +678,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     stats.skip("a play with a part that needs several targets");
                     return out;
                 }
+                if (h.isDividedAsYouChoose()) {
+                    stats.skip("a play that divides its effect among its targets");
+                    return out;
+                }
             }
             Map<SpellAbility, GameObject> rest = new LinkedHashMap<>();
             for (SpellAbility h : holders.subList(1, holders.size())) {
@@ -742,7 +746,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     if (!a.usesTargeting()) {
                         continue;
                     }
-                    if (a.getMinTargets() > 1) {
+                    if (a.getMinTargets() > 1 || a.isDividedAsYouChoose()) {
                         ok = false;
                         break;
                     }
@@ -1305,11 +1309,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         meSim.runWithController(() -> g.getStack().resolveStack(), fc);
         if (fc.mismatch) {
-            stats.failure(what + "the candidate was not among the copy's options");
+            stats.failure(what + "the candidate was not among the copy's options (" + top.getName() + ")");
             return false;
         }
         if (!fc.consumed) {
-            stats.failure(what + "the copy did not ask");
+            stats.failure(what + "the copy did not ask (" + top.getName() + ")");
             return false;
         }
         return true;
