@@ -277,7 +277,8 @@ final class BridgeProbe {
      * effect has the combat damage trigger); "monarch" makes seat 0 the monarch (an effect with an end-step trigger);
      * "sacrifice" activates the first non-mana ability of that permanent (a card name, or a token script such as
      * "c_a_clue_draw") and sacrifices it, leaving the ability on the stack; "combat" moves to seat 0's beginning of combat
-     * and puts the triggers that start there on the stack. The result: the stack and the command zone's triggers, in the
+     * and puts the triggers that start there on the stack; "resolve_first" resolves the top of the stack once (Gandalf's
+     * trigger casts the free spell). The result: the stack and the command zone's triggers, in the
      * original and in the copy, and with "resolve", what resolving the copy's stack with the copy's AIs did (each spell
      * cast, and the hand after).
      */
@@ -360,6 +361,11 @@ final class BridgeProbe {
             game.getStack().addAllTriggeredAbilitiesToStack();
         }
 
+        if (cmd.has("resolve_first") && cmd.get("resolve_first").getAsBoolean()) {
+            game.getStack().resolveStack();
+            game.getStack().addAllTriggeredAbilitiesToStack();
+        }
+
         JsonObject result = new JsonObject();
         result.add("orig_stack", describeStack(game));
         result.add("orig_effects", describeEffects(game));
@@ -414,6 +420,9 @@ final class BridgeProbe {
             o.addProperty("in_zone", sa.getHostCard().getZone() != null ? sa.getHostCard().getZone().getZoneType().name() : "none");
             o.addProperty("same_game", sa.getHostCard().getGame() == game);
             o.addProperty("controller", sa.getActivatingPlayer().getName());
+            if (sa.isSpell()) {
+                o.addProperty("cast_sa", sa.getHostCard().getCastSA() == sa);
+            }
             out.add(o);
         }
         return out;

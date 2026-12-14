@@ -60,6 +60,7 @@ import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerType;
 import forge.game.trigger.WrappedAbility;
 import forge.game.zone.PlayerZoneBattlefield;
+import forge.game.zone.Zone;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
 
@@ -327,7 +328,7 @@ public class GameCopier {
                 SpellAbility origSa = origEntry.getSpellAbility();
                 SpellAbility newSa;
                 try {
-                    newSa = origSa.isSpell() ? copySpellEntry(origSa, map) : copyAbilityEntry(origSa, newGame);
+                    newSa = origSa.isSpell() ? copySpellEntry(origSa, map, newGame) : copyAbilityEntry(origSa, newGame);
                 } catch (final RuntimeException e) {
                     // something the copy does not have (a target that left the game): leave this entry out rather than
                     // lose the whole copy
@@ -336,6 +337,14 @@ public class GameCopier {
                 }
                 if (newSa == null) {
                     stackEntriesDropped++;
+                    if (origSa.isSpell()) {
+                        // its card would sit in the stack zone with nothing on the stack to resolve it, and with no
+                        // cast ability, which Game.onPlayerLost reads (a NullPointerException in rollouts)
+                        final Card orphan = cardMap.get(origSa.getHostCard());
+                        if (orphan != null && orphan.isInZone(ZoneType.Stack)) {
+                            newGame.getStackZone().remove(orphan);
+                        }
+                    }
                     continue;
                 }
                 newGame.getStack().add(newSa, new SpellAbilityStackInstance(newSa, origEntry.getId()));
@@ -353,25 +362,35 @@ public class GameCopier {
      * stays a copy (it ceases to exist when it resolves). Before, only the first ability's targets were kept: a modal
      * spell resolved with no mode and an X spell with X=0.
      */
-    private SpellAbility copySpellEntry(SpellAbility origSa, IEntityMap map) {
+    private SpellAbility copySpellEntry(SpellAbility origSa, IEntityMap map, Game newGame) {
         final Card origHost = origSa.getHostCard();
         final Card newCard = map.map(origHost);
-        SpellAbility newSa = findSAInCard(origSa, newCard);
-        if (newSa == null) {
-            lastStackDropReason = "spell not found on its card: " + origSa;
-            return null;
-        }
         if (origHost.isCopiedSpell()) {
             newCard.setGamePieceType(origHost.getGamePieceType());
         }
         final Player activator = map.map(origSa.getActivatingPlayer());
-        newSa.setActivatingPlayer(activator);
-        newSa = withChoices(origSa, newSa, activator);
-        if (newSa == null) {
-            return null;
+        SpellAbility newSa = findSAInCard(origSa, newCard);
+        if (newSa != null) {
+            newSa.setActivatingPlayer(activator);
+            newSa = withChoices(origSa, newSa, activator);
+            if (newSa == null) {
+                return null;
+            }
+            newSa.setCopied(origSa.isCopied());
+            SpellAbilityChoiceCopier.copyTargets(origSa, newSa, this::findOnStack);
+        } else {
+            // cast in a way the card's own abilities do not describe (without paying its mana cost, evoked, its modes
+            // in the description): the spell itself, copied onto the card
+            newSa = deepCopy(origSa, newCard, activator);
+            wireTo(origSa, newSa, newGame);
         }
-        newSa.setCopied(origSa.isCopied());
-        SpellAbilityChoiceCopier.copyTargets(origSa, newSa, this::findOnStack);
+        // as casting it sets them: what resolving it, or its controller leaving the game, reads from the card
+        newCard.setCastSA(newSa);
+        final Zone from = origHost.getCastFrom();
+        final Player fromOwner = from == null || from.getPlayer() == null ? null : playerMap.get(from.getPlayer());
+        if (fromOwner != null) {
+            newCard.setCastFrom(fromOwner.getZone(from.getZoneType()));
+        }
         return newSa;
     }
 

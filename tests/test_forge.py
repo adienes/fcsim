@@ -740,6 +740,15 @@ def test_bridge_a_game_copy_keeps_a_trigger_on_the_stack_and_it_resolves_in_the_
     assert r["orig_stack"] == [trigger] and r["copy_stack"] == [trigger] and r["dropped"] == 0
     assert r["copy_cast"] == ["Preordain"] and "Preordain" not in r["copy_hand_after"]
     assert r["orig_stack_after"] == 1
+    # The spell it cast, on the stack without paying its mana cost: not one of its card's own abilities, so it was
+    # dropped (and its card left in the stack zone with no cast ability, which a player leaving the game reads).
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "battlefield": ["Gandalf, Party Guest"], "hand": ["Preordain"],
+                                   "library": ["Island"] * 5, "combat": True, "resolve_first": True, "resolve": True})
+    r = res["result"]
+    spell = {"source": "Preordain", "kind": "spell", "in_zone": "Stack", "same_game": True, "controller": "Seat0",
+             "cast_sa": True}
+    assert r["orig_stack"] == [spell] and r["copy_stack"] == [spell] and r["dropped"] == 0
+    assert len(r["copy_hand_after"]) == 1 and r["orig_stack_after"] == 1  # Preordain resolved in the copy: drew one
 
 
 def test_bridge_a_game_copy_keeps_an_ability_whose_source_was_sacrificed(forge_worker):
