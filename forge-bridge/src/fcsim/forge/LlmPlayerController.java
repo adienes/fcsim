@@ -338,6 +338,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * whose candidates include the cards on the stack. Until 2026-12-13 those three were offered only while an
      * opponent's spell was on the stack, and Gandalf's free Sink into Stupor was dropped without a word.
      */
+    /** Said with every "you may cast" offer: Forge lists only cards that meet the effect's conditions right now. */
+    private static final String PLAY_NOTE = "Forge has already checked the conditions: every card offered here meets them now "
+            + "(its mana value is within the effect's limit, and it has a legal target), so casting it is legal.";
+
     private static boolean onlyStackTargets(TargetRestrictions tgt) {
         return tgt != null && tgt.getZone() != null && !tgt.getZone().isEmpty()
                 && tgt.getZone().stream().allMatch(z -> z == ZoneType.Stack);
@@ -1341,6 +1345,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
             extra.addProperty("title", title != null ? title : "Choose one");
             extra.addProperty("optional", isOptional);
             extra.add("options", opts);
+            if (hasPlayApi(sa)) {
+                extra.addProperty("note", PLAY_NOTE);
+            }
 
             JsonObject resp = askLlm("choose_entity", extra);
             if (resp != null && resp.has("index")) {
@@ -1449,6 +1456,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
             extra.addProperty("message", msg);
             if (cardToShow != null) {
                 extra.addProperty("card", cardToShow.getName());
+            }
+            if (playPrompt && cardToShow != null) {
+                extra.addProperty("note", PLAY_NOTE);
             }
             JsonObject resp = askLlm("confirm", extra);
             if (resp != null && resp.has("confirm")) {

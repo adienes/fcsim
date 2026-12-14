@@ -347,6 +347,8 @@ def format_decision_prompt(frame: dict) -> str:
     elif decision == "choose_entity":
         opt_note = " or null to decline" if frame.get("optional") else ""
         lines.append(f"DECISION: {frame.get('title', 'Choose one')} (source: {frame.get('source')}; pick one index{opt_note}):")
+        if frame.get("note"):
+            lines.append(frame["note"])
         for o in frame.get("options", []):
             if o.get("kind") == "player":
                 extra = f" ({o.get('life')} life)"
@@ -362,7 +364,8 @@ def format_decision_prompt(frame: dict) -> str:
             f"integer from {frame['min']} to {frame['max']}): {frame.get('description', '')}{text}"
         )
     elif decision == "confirm":
-        lines.append(f"DECISION: Confirm optional effect from {frame.get('source')}: {frame.get('message')}\nReturn confirm=true or confirm=false.")
+        note = f"\n{frame['note']}" if frame.get("note") else ""
+        lines.append(f"DECISION: Confirm optional effect from {frame.get('source')}: {frame.get('message')}{note}\nReturn confirm=true or confirm=false.")
     else:
         lines.append(f"DECISION: {decision}")
 

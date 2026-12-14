@@ -441,3 +441,14 @@ def test_forge_dir_strict_fork_no_fallbacks(tmp_path: Path, monkeypatch: pytest.
     assert root == built.resolve()
     assert forge_workdir(root) == (built / "forge-gui").resolve()
     assert forge_jar(root) == jar.resolve()
+
+
+def test_a_free_cast_offer_says_forge_has_checked_it_is_legal():
+    note = "Forge has already checked the conditions: every card offered here meets them now."
+    confirm = format_decision_prompt({"decision": "confirm", "source": "Gandalf, Party Guest",
+                                      "message": "Do you want to play Jeskai Revelation?", "note": note, "state": {}})
+    entity = format_decision_prompt({"decision": "choose_entity", "source": "Gandalf, Party Guest", "title": "Select a card to play",
+                                     "optional": True, "note": note, "state": {},
+                                     "options": [{"index": 0, "name": "Time Warp", "controller": "Gandalf", "zone": "Hand"}]})
+    assert note in confirm and note in entity
+    assert note not in format_decision_prompt({"decision": "confirm", "source": "X", "message": "Pay {2}?", "state": {}})
