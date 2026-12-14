@@ -1,6 +1,6 @@
 1 Alrund's Epiphany
 1 Arcane Signet
-1 Archmage Emeritus
+1 The Emperor of Palamecia
 1 Arid Mesa
 1 Azorius Signet
 1 Balmor, Battlemage Captain
@@ -60,7 +60,7 @@
 1 Samut, Tyrant of Naktamun
 1 Savage Beating
 1 Scalding Tarn
-1 Sea Gate Restoration
+1 Delay
 1 Sea of Clouds
 1 Sink into Stupor
 1 Sol Ring
