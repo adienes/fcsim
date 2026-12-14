@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import forge.ai.LobbyPlayerAi;
+import forge.ai.simulation.GameCopier;
 import forge.deck.Deck;
 import forge.game.Game;
 import forge.game.GameRules;
@@ -24,6 +25,7 @@ import forge.item.PaperCard;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Asks one of the bridge's questions in a game set up by hand, so tests can see the frames the bridge builds without
@@ -44,6 +46,9 @@ final class BridgeProbe {
         }
         if ("search_play".equals(kind)) {
             return searchPlay(cmd);
+        }
+        if ("copy_after_elimination".equals(kind)) {
+            return copyAfterElimination(cmd);
         }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
@@ -168,6 +173,96 @@ final class BridgeProbe {
         JsonObject result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
         result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
         result.add("stats", ctrl.stats.toJson());
+        res.add("result", result);
+        return res;
+    }
+
+    /**
+     * A copy of the game, as the search pilot makes for each rollout, after a player has left a three-player game, in
+     * the states that broke Forge's GameCopier: the departed player's commander ("departed_commander") had dealt seat 0
+     * commander damage; seat 0 had activated an ability of a permanent the departed player owned ("stolen", under seat
+     * 0's control), which left the game with its owner while the ability stays on the stack; the monarch had passed
+     * from seat 0 to seat 1 (seat 0 keeps a stale effect card); and, with "combat", seat 0's combat had listed the
+     * departed player as attackable. The result: whether the copy was made (or its error), the copy's players in
+     * registration order with whether each is in the game, seat 0's commander damage, the stack and the monarch.
+     */
+    private static JsonObject copyAfterElimination(JsonObject cmd) {
+        List<RegisteredPlayer> players = new ArrayList<>();
+        for (String n : new String[]{"Seat0", "Seat1", "Departed"}) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(n, null)));
+        }
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player other = game.getPlayers().get(1);
+        Player gone = game.getPlayers().get(2);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        place(game, me, cmd, "library", ZoneType.Library);
+        place(game, other, cmd, "library", ZoneType.Library);
+
+        Card commander = place(game, gone, cmd, "departed_commander", ZoneType.Battlefield).get(0);
+        gone.addCommander(commander);
+        int damage = cmd.has("commander_damage") ? cmd.get("commander_damage").getAsInt() : 7;
+        if (damage > 0) {
+            me.addCommanderDamage(commander, damage);
+        }
+
+        JsonObject result = new JsonObject();
+        if (cmd.has("stolen")) {
+            Card stolen = Card.fromPaperCard(BridgeMain.lookupCard(cmd.get("stolen").getAsString()), gone);
+            stolen.setGameTimestamp(game.getNextTimestamp());
+            stolen.setController(me, game.getNextTimestamp());
+            me.getZone(ZoneType.Battlefield).add(stolen);
+            for (SpellAbility sa : stolen.getSpellAbilities()) {
+                if (sa.isActivatedAbility() && !sa.isManaAbility()) {
+                    sa.setActivatingPlayer(me);
+                    game.getStack().add(sa);
+                    break;
+                }
+            }
+        }
+        if (cmd.has("monarch") && cmd.get("monarch").getAsBoolean()) {
+            game.getAction().becomeMonarch(me, null);
+            game.getAction().becomeMonarch(other, null);
+        }
+        if (cmd.has("combat") && cmd.get("combat").getAsBoolean()) {
+            game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, me);
+            game.getPhaseHandler().setCombat(new Combat(me));
+        }
+        game.getAction().checkStaticAbilities();
+
+        gone.concede();
+        game.onPlayerLost(gone);
+        result.addProperty("orig_in_game", game.getPlayers().size());
+        result.addProperty("orig_stack", game.getStack().size());
+
+        try {
+            Game copy = new GameCopier(game).withStack(true).makeCopy();  // as GameSimulator copies for a rollout
+            result.addProperty("copied", true);
+            JsonArray reg = new JsonArray();
+            for (Player p : copy.getRegisteredPlayers()) {
+                JsonObject o = new JsonObject();
+                o.addProperty("name", p.getName());
+                o.addProperty("in_game", p.isInGame());
+                o.addProperty("cards", p.getZone(ZoneType.Library).size() + p.getZone(ZoneType.Battlefield).size());
+                reg.add(o);
+            }
+            result.add("players", reg);
+            result.addProperty("in_game", copy.getPlayers().size());
+            int copied = 0;
+            for (Map.Entry<Card, Integer> e : copy.getPlayer(me.getId()).getCommanderDamage()) {
+                copied += e.getValue();
+            }
+            result.addProperty("my_commander_damage", copied);
+            result.addProperty("stack", copy.getStack().size());
+            result.addProperty("monarch", copy.getMonarch() != null ? copy.getMonarch().getName() : "");
+        } catch (RuntimeException e) {
+            result.addProperty("copied", false);
+            result.addProperty("error", e.toString());
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
         res.add("result", result);
         return res;
     }

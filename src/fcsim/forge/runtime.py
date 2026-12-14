@@ -103,25 +103,47 @@ def bridge_root() -> Path:
     return path
 
 
+def _patch_classes(build_dir: Path, patches_dir: Path) -> tuple[list[Path], list[Path]]:
+    """The compiled overlay classes in `build_dir` (everything outside `fcsim/`), split into those a source in
+    `patches_dir` accounts for and stale ones whose source is gone (`Foo$1.class` belongs to `Foo.java`)."""
+    current, stale = [], []
+    for cls in build_dir.rglob("*.class") if build_dir.is_dir() else []:
+        rel = cls.relative_to(build_dir)
+        if rel.parts[0] == "fcsim":
+            continue
+        source = patches_dir / rel.parent / (rel.name.split("$")[0].removesuffix(".class") + ".java")
+        (current if source.is_file() else stale).append(cls)
+    return current, stale
+
+
 def ensure_bridge_compiled(forge_root: Path | None = None, *, force: bool = False) -> Path:
-    """Compile `forge-bridge/src/fcsim/forge/*.java` into `forge-bridge/build` if stale or missing."""
+    """Compile `forge-bridge/src/fcsim/forge/*.java`, and the Forge classes patched in `forge-bridge/forge-patches/`,
+    into `forge-bridge/build` if stale or missing. The build directory comes before the Forge jar on the classpath, so
+    a patched class replaces the jar's (see the header of each file in forge-patches for what it changes)."""
     root = forge_dir(forge_root)
     jar = forge_jar(root)
     broot = bridge_root()
     src_dir = broot / "src" / "fcsim" / "forge"
+    patches_dir = broot / "forge-patches"
     build_dir = broot / "build"
     sources = sorted(src_dir.glob("*.java"))
     if not sources:
         raise ForgeError(f"No Java sources found in {src_dir}.")
+    patches = sorted(patches_dir.rglob("*.java")) if patches_dir.is_dir() else []
 
-    newest_input = max(*(p.stat().st_mtime for p in sources), jar.stat().st_mtime)
+    newest_input = max(*(p.stat().st_mtime for p in [*sources, *patches]), jar.stat().st_mtime)
     classes = list((build_dir / "fcsim" / "forge").glob("*.class")) if (build_dir / "fcsim" / "forge").is_dir() else []
-    oldest_cls = min((p.stat().st_mtime for p in classes), default=0.0)
+    patch_classes, stale_patch_classes = _patch_classes(build_dir, patches_dir)
+    compiled_patches = {c.relative_to(build_dir).parent / (c.name.split("$")[0].removesuffix(".class") + ".java") for c in patch_classes}
+    missing_patch = any(p.relative_to(patches_dir) not in compiled_patches for p in patches)
+    oldest_cls = min((p.stat().st_mtime for p in [*classes, *patch_classes]), default=0.0)
 
-    if force or not classes or newest_input > oldest_cls:
+    if force or not classes or missing_patch or stale_patch_classes or newest_input > oldest_cls:
         build_dir.mkdir(parents=True, exist_ok=True)
+        for cls in stale_patch_classes:  # a patch that was removed must stop replacing the jar's class
+            cls.unlink()
         javac = find_java_bin("javac")
-        cmd = [javac, "-cp", str(jar), "-d", str(build_dir), *(str(s) for s in sources)]
+        cmd = [javac, "-nowarn", "-cp", str(jar), "-d", str(build_dir), *(str(s) for s in [*sources, *patches])]
         done = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if done.returncode != 0:
             raise ForgeError(f"Failed to compile Forge bridge:\n{done.stderr or done.stdout}")
@@ -218,7 +240,7 @@ class ForgeWorker:
         seed: int,
         seats: list[dict],
         max_rounds: int = 15,
-        timeout_seconds: int = 300,
+        timeout_seconds: int = 1800,
         include_log: bool = True,
         ai_simulation: bool = False,
         search: dict | None = None,

@@ -33,6 +33,11 @@ public final class GameTracker {
     private int currentRound = 0;
     private int totalTurns = 0;
     private boolean hitTurnCap = false;
+    /** Wall-clock deadline (System.currentTimeMillis()), 0 for none: the game ends as a draw at the next event after it. */
+    private long deadlineMs = 0;
+    /** Milliseconds that do not count against the deadline (time spent waiting for a pilot's answers). */
+    private java.util.function.LongSupplier excludedMs = () -> 0;
+    private boolean timedOut = false;
 
     private final Map<String, SeatStats> bySeat = new LinkedHashMap<>();
     private final List<JsonObject> timeline = new ArrayList<>();
@@ -69,8 +74,32 @@ public final class GameTracker {
         return bySeat.computeIfAbsent(name, SeatStats::new);
     }
 
+    /**
+     * The game's time limit (the pod's --timeout): Forge's own time, so the time in `excludedMs` (an LLM pilot
+     * answering) is added to the deadline. Forge keeps GameRules.simTimeout but nothing in it reads it, so the bridge
+     * enforces the limit here: at the next turn, step, or spell after the deadline the game ends as a draw, its win
+     * condition "Timeout". A game stuck inside one decision (no events) is not stopped by this.
+     */
+    public void setDeadline(long deadlineMs, java.util.function.LongSupplier excludedMs) {
+        this.deadlineMs = deadlineMs;
+        this.excludedMs = excludedMs;
+    }
+
+    private void checkDeadline() {
+        if (deadlineMs > 0 && !timedOut && !game.isGameOver()
+                && System.currentTimeMillis() > deadlineMs + excludedMs.getAsLong()) {
+            timedOut = true;
+            game.setGameOver(GameEndReason.Draw);
+        }
+    }
+
+    public boolean isTimedOut() {
+        return timedOut;
+    }
+
     @Subscribe
     public void onTurnBegan(GameEventTurnBegan ev) {
+        checkDeadline();
         totalTurns++;
         String owner = ev.turnOwner() != null ? ev.turnOwner().getName() : "";
         SeatStats st = statsOf(owner);
@@ -102,6 +131,7 @@ public final class GameTracker {
     /** At the turn's first beginning of combat: what was in hand when combat triggers went on the stack, and what was on the board. */
     @Subscribe
     public void onTurnPhase(GameEventTurnPhase ev) {
+        checkDeadline();
         if (ev.phase() != PhaseType.COMBAT_BEGIN || ev.playerTurn() == null) return;
         SeatStats st = statsOf(ev.playerTurn().getName());
         if (st.turnsLog.isEmpty()) return;
@@ -140,6 +170,7 @@ public final class GameTracker {
 
     @Subscribe
     public void onSpellAbilityCast(GameEventSpellAbilityCast ev) {
+        checkDeadline();
         if (ev.sa() == null || ev.sa().getHostCard() == null) return;
         CardView host = ev.sa().getHostCard();
         String controller = host.getController() != null ? host.getController().getName() : "";
@@ -219,6 +250,7 @@ public final class GameTracker {
         out.addProperty("rounds", currentRound);
         out.addProperty("total_turns", totalTurns);
         out.addProperty("hit_turn_cap", hitTurnCap);
+        out.addProperty("timed_out", timedOut);
         JsonArray seats = new JsonArray();
         for (Player p : game.getRegisteredPlayers()) {
             SeatStats st = statsOf(p.getName());

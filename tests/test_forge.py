@@ -706,3 +706,47 @@ def test_bridge_a_search_decision_is_the_same_for_the_same_seed(forge_worker):
     # Burn to the face wins this turn, and the heuristic finishes it after any first play: every line is a sure win for
     # the seat, and a tie keeps the heuristic's own choice (index 0).
     assert decision["values"] == [1.0] * len(decision["labels"]) and decision["chosen"] == 0
+
+
+def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
+    # The states that broke Forge's GameCopier once a player had left a multiplayer game (a third of the search pilot's
+    # rollouts failed on pods 1-4): commander damage from the departed player's commander, an ability on the stack whose
+    # source left the game with its owner, a crown passed on (the old monarch keeps a stale effect card), a combat that
+    # listed the departed player as attackable. Fixed in forge-bridge/forge-patches (GameCopier).
+    base = {"probe": "copy_after_elimination", "library": ["Island"] * 3, "departed_commander": ["Gandalf, Party Guest"],
+            "commander_damage": 0}
+    for extra in ({}, {"commander_damage": 7}, {"stolen": "Mind Stone"}, {"monarch": True}, {"combat": True},
+                  {"commander_damage": 7, "stolen": "Mind Stone", "monarch": True, "combat": True}):
+        _, res = _probe(forge_worker, {**base, **extra})
+        r = res["result"]
+        assert r["copied"], (extra, r.get("error"))
+        # the departed player is in the copy, but out of the game, as in the original
+        assert r["orig_in_game"] == r["in_game"] == 2
+        assert [(p["name"], p["in_game"]) for p in r["players"]] == [("Seat0", True), ("Seat1", True), ("Departed", False)]
+        if extra.get("monarch"):
+            assert r["monarch"] == "Seat1"
+
+
+def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
+    # Forge keeps GameRules.simTimeout but never reads it: a search game ran 1347 s under --timeout 900. The bridge ends
+    # the game at the first turn, step or spell after the deadline. Two seats with Islands only would deck out at turn 60.
+    seats = [{"name": n, "mode": "ai", "scope": "tactical", "commanders": [n], "main": [{"name": "Island", "qty": 99}]}
+             for n in ("Talrand, Sky Summoner", "Baral, Chief of Compliance")]
+    res = forge_worker.run_game(game_id="timeout", seed=3, seats=seats, max_rounds=60, timeout_seconds=1, include_log=False)
+    assert res["win_condition"] == "Timeout" and res["is_draw"] and "winner" not in res
+    assert res["stats"]["timed_out"] and not res["stats"]["hit_turn_cap"]
+    assert res["elapsed_ms"] < 20_000
+
+
+def test_the_bridge_build_compiles_the_forge_patches_and_drops_stale_ones(tmp_path: Path):
+    from fcsim.forge.runtime import _patch_classes
+
+    build, patches = tmp_path / "build", tmp_path / "forge-patches"
+    (patches / "forge" / "ai").mkdir(parents=True)
+    (patches / "forge" / "ai" / "Kept.java").write_text("")
+    for rel in ("fcsim/forge/Bridge.class", "forge/ai/Kept.class", "forge/ai/Kept$1.class", "forge/ai/Gone.class"):
+        (build / rel).parent.mkdir(parents=True, exist_ok=True)
+        (build / rel).write_text("")
+    current, stale = _patch_classes(build, patches)
+    assert sorted(c.name for c in current) == ["Kept$1.class", "Kept.class"]
+    assert [c.name for c in stale] == ["Gone.class"]

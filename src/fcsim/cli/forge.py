@@ -75,7 +75,14 @@ def parsers(commands) -> None:
     )
     pod.add_argument("--ai-sim", action="store_true", help="Enable Forge's hybrid lookahead simulation on AI seats (stronger AI, slightly slower)")
     pod.add_argument("--max-rounds", "--cycles", dest="max_rounds", type=int, default=15, help="Round cap before declaring a draw (default 15)")
-    pod.add_argument("--timeout", type=int, default=300, help="Per-game Forge simulation timeout in seconds (default 300)")
+    pod.add_argument(
+        "--timeout",
+        type=int,
+        default=1800,
+        help="Per-game limit on Forge's own time, in seconds (default 1800; 0 for none): the game ends as a draw, win "
+        "condition 'Timeout', at the next turn, step or spell after it. Time waiting for an LLM pilot's answers does not "
+        "count; a search pilot's does (it runs inside Forge)",
+    )
     pod.add_argument("--seed", type=int, help="Base RNG seed (game i uses seed + i)")
     pod.add_argument("--keep-seating", action="store_true", help="Keep seat order as passed instead of shuffling per game")
     pod.add_argument("--allow-illegal", action="store_true", help="Allow lists with Commander legality errors")

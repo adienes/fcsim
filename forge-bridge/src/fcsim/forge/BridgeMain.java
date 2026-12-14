@@ -215,7 +215,7 @@ public final class BridgeMain {
         String gameId = cmd.has("game_id") ? cmd.get("game_id").getAsString() : "game";
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : System.nanoTime();
         int maxRounds = cmd.has("max_rounds") ? cmd.get("max_rounds").getAsInt() : 15;
-        int timeoutSec = cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 300;
+        int timeoutSec = cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 1800;
         boolean includeLog = !cmd.has("include_log") || cmd.get("include_log").getAsBoolean();
         boolean useSimAi = cmd.has("ai_simulation") && cmd.get("ai_simulation").getAsBoolean();
 
@@ -268,6 +268,10 @@ public final class BridgeMain {
         Match match = new Match(rules, players, gameId);
         Game game = match.createGame();
         GameTracker tracker = new GameTracker(game, maxRounds);
+        if (timeoutSec > 0) {
+            long waitedAtStart = protocol.waitedMillis();
+            tracker.setDeadline(t0 + timeoutSec * 1000L, () -> protocol.waitedMillis() - waitedAtStart);
+        }
         game.subscribeToEvents(tracker);
 
         String error = null;
@@ -296,6 +300,10 @@ public final class BridgeMain {
             isDraw = true;
             winner = null;
             winCondition = "RoundCap";
+        } else if (tracker.isTimedOut()) {
+            isDraw = true;
+            winner = null;
+            winCondition = "Timeout";
         } else if (outcome != null) {
             isDraw = outcome.isDraw();
             if (!isDraw && outcome.getWinningLobbyPlayer() != null) {

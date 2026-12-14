@@ -115,7 +115,7 @@ def play_forge_batch(
     runner_factory: Callable[[int, str], Runner] | None = None,
     budget: Budget | None = None,
     max_rounds: int = 15,
-    timeout_seconds: int = 300,
+    timeout_seconds: int = 1800,
     shuffle_seats: bool = True,
     deck_primers: bool | frozenset[str] = False,
     allow_illegal: bool = False,

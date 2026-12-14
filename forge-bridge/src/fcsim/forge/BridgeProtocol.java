@@ -23,6 +23,8 @@ public final class BridgeProtocol {
     private final PrintStream out;
     private final BufferedReader in;
     private final AtomicInteger nextId = new AtomicInteger(1);
+    /** Time spent waiting for Python's answers to decision requests: a pilot thinking, not Forge playing. */
+    private volatile long waitedNanos = 0;
 
     public BridgeProtocol(PrintStream protocolOut, BufferedReader protocolIn) {
         this.out = protocolOut;
@@ -63,6 +65,7 @@ public final class BridgeProtocol {
         int reqId = nextId.getAndIncrement();
         payload.addProperty("kind", "decision");
         payload.addProperty("id", reqId);
+        long t0 = System.nanoTime();
         send(payload);
         try {
             JsonObject resp = readLine();
@@ -73,6 +76,13 @@ public final class BridgeProtocol {
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] protocol read error: " + e);
             return null;
+        } finally {
+            waitedNanos += System.nanoTime() - t0;
         }
+    }
+
+    /** Milliseconds spent so far waiting for answers to decision requests (see {@link #request}). */
+    public long waitedMillis() {
+        return waitedNanos / 1_000_000;
     }
 }
