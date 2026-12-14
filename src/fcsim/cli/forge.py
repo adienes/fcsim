@@ -55,11 +55,18 @@ def parsers(commands) -> None:
     )
     pod.add_argument(
         "--pilot",
-        choices=["llm", "random"],
+        choices=["llm", "random", "search"],
         default="llm",
         help="Who answers the seats --llm names: 'llm' (a model, default) or 'random' (a seeded random choice among the "
-        "legal options Forge lists: no model calls; a baseline and a fuzzer for the bridge)",
+        "legal options Forge lists: no model calls; a baseline and a fuzzer for the bridge). 'search' plays EVERY seat "
+        "with the same search program and budget (--llm is ignored): no model calls",
     )
+    pod.add_argument("--search-candidates", type=int, default=8, metavar="C",
+                     help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
+    pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
+                     help="--pilot search: rollouts per candidate, on the same seeds for every candidate (default 4)")
+    pod.add_argument("--search-temperature", type=float, default=400.0, metavar="T",
+                     help="--pilot search: softmax temperature turning evaluator scores into win probabilities (default 400)")
     pod.add_argument(
         "--scope",
         choices=["tactical", "full"],
@@ -205,6 +212,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             out_root=args.out,
             wait_for_limit=args.wait_for_limit,
             pilot=args.pilot,
+            search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
+                    "temperature": args.search_temperature} if args.pilot == "search" else None,
         )
         print()
         shared.show(args, summary, render_report)

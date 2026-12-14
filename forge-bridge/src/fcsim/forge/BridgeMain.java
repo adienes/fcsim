@@ -224,7 +224,10 @@ public final class BridgeMain {
         JsonArray seatsJson = cmd.getAsJsonArray("seats");
         List<RegisteredPlayer> players = new ArrayList<>();
         List<LlmLobbyPlayer> llmLobbies = new ArrayList<>();
+        List<SearchLobbyPlayer> searchLobbies = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
+        // One search program and budget for every seat that has "mode": "search" (the CLI gives it to all of them)
+        SearchConfig searchCfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
 
         for (int i = 0; i < seatsJson.size(); i++) {
             JsonObject s = seatsJson.get(i).getAsJsonObject();
@@ -241,10 +244,17 @@ public final class BridgeMain {
             if ("llm".equalsIgnoreCase(mode)) {
                 LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, scope);
                 llmLobbies.add(llmLp);
+                searchLobbies.add(null);
                 lp = llmLp;
+            } else if ("search".equalsIgnoreCase(mode)) {
+                SearchLobbyPlayer searchLp = new SearchLobbyPlayer(name, i, searchCfg);
+                llmLobbies.add(null);
+                searchLobbies.add(searchLp);
+                lp = searchLp;
             } else {
                 LobbyPlayerAi aiLp = new LobbyPlayerAi(name, aiOpts);
                 llmLobbies.add(null);
+                searchLobbies.add(null);
                 lp = aiLp;
             }
             rp.setPlayer(lp);
@@ -320,6 +330,13 @@ public final class BridgeMain {
                 so.add("dropped_casts", dropped);
                 so.addProperty("auto_passes", c.getAutoPasses());
             }
+            SearchLobbyPlayer sl = searchLobbies.get(i);
+            if (sl != null && sl.getController() != null) {
+                so.add("search", sl.getController().stats.toJson());
+            }
+        }
+        if (!searchLobbies.stream().allMatch(java.util.Objects::isNull)) {
+            res.add("search_config", searchCfg.toJson());
         }
         res.add("stats", stats);
 

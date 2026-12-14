@@ -221,9 +221,11 @@ class ForgeWorker:
         timeout_seconds: int = 300,
         include_log: bool = True,
         ai_simulation: bool = False,
+        search: dict | None = None,
         on_decision: Callable[[dict], dict] | None = None,
     ) -> dict:
-        """Run one Commander game to completion inside this JVM worker."""
+        """Run one Commander game to completion inside this JVM worker. `search` is the budget of the seats whose mode is
+        "search" (candidates, rollouts, temperature), the same for all of them."""
         self.start()
         self._send(
             {
@@ -235,6 +237,7 @@ class ForgeWorker:
                 "include_log": include_log,
                 "ai_simulation": ai_simulation,
                 "seats": seats,
+                **({"search": search} if search is not None else {}),
             }
         )
         return self._converse("game_result", game_id, on_decision)

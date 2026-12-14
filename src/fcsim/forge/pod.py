@@ -126,6 +126,7 @@ def play_forge_batch(
     out_root: str | Path = "games",
     wait_for_limit: bool = False,
     pilot: str = "llm",
+    search: dict | None = None,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -139,15 +140,18 @@ def play_forge_batch(
     reset and the game goes on.
 
     `pilot` says who answers the seats `llm_seats` names: "llm" (a model, through `runner_factory`) or "random" (a seeded
-    random choice among the legal options, no model calls).
+    random choice among the legal options, no model calls). "search" plays every seat, whatever `llm_seats` says, with
+    the same search program and budget (`search`: candidates, rollouts, temperature), inside Forge: no seat is played
+    differently from another.
     """
-    if pilot not in ("llm", "random"):
-        raise ValueError(f"Unknown pilot {pilot!r}: 'llm' or 'random'.")
+    if pilot not in ("llm", "random", "search"):
+        raise ValueError(f"Unknown pilot {pilot!r}: 'llm', 'random' or 'search'.")
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     specs = _load_seat_specs(deck_paths, database, deck_primers=deck_primers, allow_illegal=allow_illegal)
     names = [s["name"] for s in specs]
-    llm_original_indices = resolve_llm_seats(llm_seats, names)
+    llm_original_indices = set() if pilot == "search" else resolve_llm_seats(llm_seats, names)
+    seat_mode = (lambda is_llm: "search") if pilot == "search" else (lambda is_llm: "llm" if is_llm else "ai")
     if llm_original_indices and pilot == "llm" and runner_factory is None:
         raise ValueError("LLM seats requested but no runner_factory was provided.")
 
@@ -169,6 +173,7 @@ def play_forge_batch(
         "max_rounds": max_rounds,
         "scope": scope,
         "pilot": pilot,
+        **({"search": search or {}} if pilot == "search" else {}),
         "ai_simulation": ai_simulation,
         "shuffle_seats": shuffle_seats,
         "seats": [
@@ -176,7 +181,7 @@ def play_forge_batch(
                 "name": s["name"],
                 "path": s["path"],
                 "commanders": s["commanders"],
-                "mode": "llm" if s["original_index"] in llm_original_indices else "ai",
+                "mode": seat_mode(s["original_index"] in llm_original_indices),
                 "has_primer": bool(s["primer"]),
             }
             for s in specs
@@ -205,7 +210,7 @@ def play_forge_batch(
 
     safe_echo(
         f"Starting {n_workers} Forge worker(s) for {games} game(s): "
-        + ", ".join(f"{s['name']}({'LLM' if s['original_index'] in llm_original_indices else 'AI'})" for s in specs)
+        + ", ".join(f"{s['name']}({seat_mode(s['original_index'] in llm_original_indices).upper()})" for s in specs)
     )
 
     # Boot workers in parallel so JVM startup overlaps
@@ -234,7 +239,7 @@ def play_forge_batch(
             seat_payloads.append(
                 {
                     "name": s["name"],
-                    "mode": "llm" if is_llm else "ai",
+                    "mode": seat_mode(is_llm),
                     "scope": scope,
                     "commanders": s["commanders"],
                     "main": s["main"],
@@ -280,6 +285,7 @@ def play_forge_batch(
                 timeout_seconds=timeout_seconds,
                 include_log=include_log,
                 ai_simulation=ai_simulation,
+                search=(search or {}) if pilot == "search" else None,
                 on_decision=handle_decision if agents else None,
             )
         except LimitReached as exc:
@@ -328,6 +334,11 @@ def play_forge_batch(
         llm_note = ""
         if "llm" in res:
             llm_note = f" | LLM {res['llm']['calls']} calls (${res['llm']['estimated_cost_usd']:.2f})"
+        searched = [st["search"] for st in (res.get("stats") or {}).get("seats", []) if st.get("search")]
+        if searched:
+            llm_note += (f" | search {sum(x['priority_searched'] + x['attack_searched'] for x in searched)} decisions, "
+                         f"{sum(x['rollouts'] for x in searched)} rollouts, {sum(x['rollout_failures'] for x in searched)} failed, "
+                         f"{sum(x['fallbacks'] for x in searched)} fallbacks")
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 

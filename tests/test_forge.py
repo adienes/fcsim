@@ -649,3 +649,60 @@ def test_bridge_attackers_choose_one_option_each(forge_worker):
     assert [g["label"] for g in frame["groups"]] == ["Grizzly Bears 2/2", "Serra Angel 4/4 [Flying, Vigilance]"]
     assert [o["label"] for o in frame["options"] if o["group"] == 0] == ["Don't attack", "Attack Opponent, 20 life, 0 untapped creature(s)"]
     assert res["result"] == ["Serra Angel -> Opponent"]
+
+
+def test_the_search_pilot_plays_every_seat_with_one_budget(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """--pilot search gives every seat the same search program, whatever --llm names: no seat is played differently."""
+    import fcsim.forge.pod as pod
+
+    args = parser().parse_args(["forge", "pod", "a", "b", "--pilot", "search", "--llm", "0", "--search-candidates", "6",
+                                "--search-rollouts", "3"])
+    assert (args.pilot, args.search_candidates, args.search_rollouts) == ("search", 6, 3)
+
+    specs = [{"name": n, "path": n, "commanders": [n], "main": [], "original_index": i, "primer": "", "decklist_text": ""}
+             for i, n in enumerate(["Gandalf", "Frodo", "Zhulodok"])]
+    monkeypatch.setattr(pod, "_load_seat_specs", lambda *a, **k: specs)
+    sent: list[dict] = []
+
+    class FakeWorker:
+        def run_game(self, **kw):
+            sent.append(kw)
+            seats = [{"name": s["name"], "mode": s["mode"]} for s in kw["seats"]]
+            return {"kind": "game_result", "game_id": kw["game_id"], "seed": kw["seed"], "winner": "Frodo",
+                    "is_draw": False, "elapsed_ms": 10, "stats": {"rounds": 4, "seats": seats}}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pod, "_boot_worker", lambda *a, **k: FakeWorker())
+    pod.play_forge_batch(["a", "b", "c"], None, games=1, seed=5, llm_seats="0", pilot="search",
+                         search={"candidates": 6, "rollouts": 3}, out_root=tmp_path, echo=lambda line: None)
+    (call,) = sent
+    assert [s["mode"] for s in call["seats"]] == ["search", "search", "search"]
+    assert call["search"] == {"candidates": 6, "rollouts": 3} and call["on_decision"] is None
+
+
+def test_bridge_search_probabilities_sum_to_one_over_the_living(forge_worker):
+    _, res = _probe(forge_worker, {"probe": "search_eval", "scores": [100, 500, 300, 0], "alive": [True, True, False, True],
+                                   "temperature": 400})
+    p = res["result"]
+    assert abs(sum(p) - 1) < 1e-9 and p[2] == 0 and p[1] > p[0] > p[3] > 0
+    _, res = _probe(forge_worker, {"probe": "search_eval", "scores": [0, 0, 0, 0], "alive": [True, True, True, True],
+                                   "winner": 2})
+    assert res["result"] == [0, 0, 1, 0]
+
+
+def test_bridge_a_search_decision_is_the_same_for_the_same_seed(forge_worker):
+    cmd = {"probe": "search_play", "seed": 11, "search": {"candidates": 4, "rollouts": 2},
+           "battlefield": ["Mountain", "Mountain", "Mountain"], "hand": ["Lightning Bolt", "Goblin Guide", "Shock"],
+           "their_life": 3, "their_battlefield": ["Grizzly Bears"], "library": ["Mountain"] * 5,
+           "their_library": ["Forest"] * 5}
+    _, first = _probe(forge_worker, cmd)
+    _, second = _probe(forge_worker, cmd)
+    for key in ("labels", "values", "chosen", "play"):
+        assert first["result"][key] == second["result"][key]
+    decision = first["result"]
+    assert len(decision["labels"]) >= 2 and decision["labels"][0] != "pass"
+    # Burn to the face wins this turn, and the heuristic finishes it after any first play: every line is a sure win for
+    # the seat, and a tie keeps the heuristic's own choice (index 0).
+    assert decision["values"] == [1.0] * len(decision["labels"]) and decision["chosen"] == 0

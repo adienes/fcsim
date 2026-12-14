@@ -38,6 +38,13 @@ final class BridgeProbe {
     private BridgeProbe() {}
 
     static JsonObject run(JsonObject cmd, BridgeProtocol protocol) {
+        String kind = cmd.get("probe").getAsString();
+        if ("search_eval".equals(kind)) {
+            return searchEval(cmd);
+        }
+        if ("search_play".equals(kind)) {
+            return searchPlay(cmd);
+        }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
@@ -98,6 +105,70 @@ final class BridgeProbe {
             }
             default -> throw new IllegalArgumentException("unknown probe " + probe);
         }
+        return res;
+    }
+
+    /** SearchEval.probabilities on the numbers given ("scores", "alive", "winner", "temperature"). */
+    private static JsonObject searchEval(JsonObject cmd) {
+        JsonArray sj = cmd.getAsJsonArray("scores");
+        JsonArray aj = cmd.getAsJsonArray("alive");
+        double[] scores = new double[sj.size()];
+        boolean[] alive = new boolean[sj.size()];
+        for (int i = 0; i < scores.length; i++) {
+            scores[i] = sj.get(i).getAsDouble();
+            alive[i] = aj.get(i).getAsBoolean();
+        }
+        double[] p = SearchEval.probabilities(scores, alive, cmd.has("winner") ? cmd.get("winner").getAsInt() : -1,
+                cmd.has("temperature") ? cmd.get("temperature").getAsDouble() : 400);
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        JsonArray out = new JsonArray();
+        for (double v : p) {
+            out.add(v);
+        }
+        res.add("result", out);
+        return res;
+    }
+
+    /**
+     * One priority decision of the search pilot in a game set up by hand: seat 0 searches, with the cards named in
+     * "battlefield" and "hand", at "my_life"; seat 1 (Forge's AI) has "their_battlefield", "their_hand", "their_life".
+     * The result is the decision: each candidate's label and mean value, and the one taken.
+     */
+    private static JsonObject searchPlay(JsonObject cmd) {
+        long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
+        SearchConfig cfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
+        forge.util.MyRandom.setRandom(new java.util.Random(seed));
+        SearchLobbyPlayer pilot = new SearchLobbyPlayer("Searcher", 0, cfg);
+        List<RegisteredPlayer> players = new ArrayList<>();
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player them = game.getPlayers().get(1);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
+        if (cmd.has("their_life")) them.setLife(cmd.get("their_life").getAsInt(), null);
+        place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, me, cmd, "library", ZoneType.Library);
+        place(game, them, cmd, "their_battlefield", ZoneType.Battlefield);
+        place(game, them, cmd, "their_hand", ZoneType.Hand);
+        place(game, them, cmd, "their_library", ZoneType.Library);
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            c.setSickness(false);
+        }
+        game.getAction().checkStaticAbilities();
+        SearchPlayerController ctrl = pilot.getController();
+        List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        JsonObject result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
+        result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+        result.add("stats", ctrl.stats.toJson());
+        res.add("result", result);
         return res;
     }
 

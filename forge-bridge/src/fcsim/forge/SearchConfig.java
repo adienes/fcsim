@@ -1,0 +1,63 @@
+package fcsim.forge;
+
+import com.google.gson.JsonObject;
+
+/**
+ * The budget and the evaluator of the search pilot, the same for every seat of a game. The budget is counted in rollouts,
+ * not in time, so a game plays the same way however busy the machine is; the wall-clock caps only guard against a
+ * runaway rollout and are counted whenever they fire.
+ */
+final class SearchConfig {
+    /** C: candidates compared at one decision (the heuristic's own choice first). */
+    int maxCandidates = 8;
+    /** R: rollouts per candidate. Every candidate is played on the same R seeds (common random numbers). */
+    int rolloutsPerCandidate = 4;
+    /** Softmax temperature, in evaluator points, turning each player's score into a probability of winning. */
+    double temperature = 400;
+    /** Evaluator points per extra turn a player has coming when a rollout ends. */
+    double extraTurnValue = 300;
+    /** Plays the heuristic AI makes per main phase in a rollout. */
+    int maxPlaysPerMain = 8;
+    /** Searched decisions per seat per turn; past it the heuristic decides alone (counted). */
+    int maxSearchesPerTurn = 40;
+    /** Safety cap on one decision; past it the heuristic choice stands and a fallback is counted. */
+    long decisionCapMs = 120_000;
+    /** Safety cap on one rollout, checked between steps; past it the rollout is a failure (counted). */
+    long rolloutCapMs = 20_000;
+    /** Forge's own per-decision AI timeout inside a rollout copy. */
+    int copyAiTimeoutSeconds = 5;
+    /** The game seed, from which every rollout seed is derived. */
+    long seed;
+
+    static SearchConfig fromJson(JsonObject o, long seed) {
+        SearchConfig c = new SearchConfig();
+        c.seed = seed;
+        if (o == null) {
+            return c;
+        }
+        if (o.has("candidates")) c.maxCandidates = Math.max(1, o.get("candidates").getAsInt());
+        if (o.has("rollouts")) c.rolloutsPerCandidate = Math.max(1, o.get("rollouts").getAsInt());
+        if (o.has("temperature")) c.temperature = o.get("temperature").getAsDouble();
+        if (o.has("extra_turn_value")) c.extraTurnValue = o.get("extra_turn_value").getAsDouble();
+        if (o.has("max_plays_per_main")) c.maxPlaysPerMain = o.get("max_plays_per_main").getAsInt();
+        if (o.has("max_searches_per_turn")) c.maxSearchesPerTurn = o.get("max_searches_per_turn").getAsInt();
+        if (o.has("decision_cap_ms")) c.decisionCapMs = o.get("decision_cap_ms").getAsLong();
+        if (o.has("rollout_cap_ms")) c.rolloutCapMs = o.get("rollout_cap_ms").getAsLong();
+        if (o.has("copy_ai_timeout_seconds")) c.copyAiTimeoutSeconds = o.get("copy_ai_timeout_seconds").getAsInt();
+        return c;
+    }
+
+    JsonObject toJson() {
+        JsonObject o = new JsonObject();
+        o.addProperty("candidates", maxCandidates);
+        o.addProperty("rollouts", rolloutsPerCandidate);
+        o.addProperty("temperature", temperature);
+        o.addProperty("extra_turn_value", extraTurnValue);
+        o.addProperty("max_plays_per_main", maxPlaysPerMain);
+        o.addProperty("max_searches_per_turn", maxSearchesPerTurn);
+        o.addProperty("decision_cap_ms", decisionCapMs);
+        o.addProperty("rollout_cap_ms", rolloutCapMs);
+        o.addProperty("copy_ai_timeout_seconds", copyAiTimeoutSeconds);
+        return o;
+    }
+}
