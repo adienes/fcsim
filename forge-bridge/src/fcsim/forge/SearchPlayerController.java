@@ -621,7 +621,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
             found = "host not in the copy";
         }
         String kind = sa.isLandAbility() ? "land" : sa.isSpell() ? "spell" : "ability";
-        return name + " [" + kind + " from " + zone + (host != null && host.isFaceDown() ? ", face down" : "") + "]: " + found;
+        // what grants a play from another zone, as the description names it ("... by Flameshape"), without the card id
+        String desc = sa.getDescription() == null ? "" : sa.getDescription();
+        int by = desc.lastIndexOf(" by ");
+        String grant = by < 0 ? "" : ", granted" + desc.substring(by).replaceAll(" \\(\\d+\\)", "");
+        return name + " [" + kind + " from " + zone + (host != null && host.isFaceDown() ? ", face down" : "") + grant + "]: "
+                + found;
     }
 
     /** An error in a rollout, with where Forge threw it, so a recurring one can be found. */

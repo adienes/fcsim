@@ -321,23 +321,13 @@ final class BridgeProbe {
     }
 
     /**
-     * A copy of the game, as the search pilot makes for a rollout, with abilities on the stack and effects in the command
-     * zone. Seat 0 (Forge's AI, as in every copy) has "battlefield", "hand", "library" and "graveyard". Then, in order:
-     * "surge" casts Surge to Victory from the hand at the first instant or sorcery in the graveyard and resolves it (its
-     * effect has the combat damage trigger); "monarch" makes seat 0 the monarch (an effect with an end-step trigger);
-     * "activate" puts that permanent (a card name, or a token script such as "c_a_clue_draw") onto the battlefield and
-     * activates its first non-mana ability as Forge's AI does, paying the cost (a Clue is sacrificed), leaving the ability
-     * on the stack; "combat" moves to seat 0's beginning of combat and puts the triggers that start there on the stack;
-     * "resolve_first" resolves the top of the stack once (Gandalf's trigger casts the free spell). The result: the stack,
-     * and the command zone's triggers and chosen numbers, in the original and in the copy, and with "resolve", what
-     * resolving the copy's stack with the copy's AIs did (each spell cast, and the hand after).
-     */
-    /**
-     * Cards in exile that their owner may play, in the game and in a rollout's copy. Seat 0 has "battlefield", "hand" and
-     * "library"; it casts the adventure half of the hand card named "adventure" as Forge's AI would, paying for it, and
-     * the spell resolves (an adventure card goes to exile on its adventure; Flameshape also exiles two cards face down
-     * that the owner may play while it controls a Wizard). The result: for each of seat 0's exiled cards, in the game and
-     * in the copy, its name, whether it is face down or on an adventure, its play permissions, and the plays it offers.
+     * Cards in exile that seat 0 may play, in the game and in a rollout's copy. Seat 0 has "battlefield", "hand" and
+     * "library", seat 1 "opponent_library" (else "library" too); seat 0 casts the hand card named "cast" as Forge's AI
+     * would, paying for it, its adventure half if it has one, and the stack resolves (an adventure card goes to exile on
+     * its adventure; Flameshape also exiles two cards face down that the owner may play while it controls a Wizard; an
+     * Elf entering under Maralen, Fae Ascendant exiles the top two of the opponent's library). The result: for each card
+     * in exile, in the game and in the copy, its name, whether it is face down or on an adventure, what exiled it, its
+     * play permissions, and the plays seat 0 has from it; and how many of those plays were made, each in its own copy.
      */
     private static JsonObject copyExilePlay(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
@@ -355,26 +345,32 @@ final class BridgeProbe {
         place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         place(game, me, cmd, "library", ZoneType.Library);
-        place(game, other, cmd, "library", ZoneType.Library);
+        place(game, other, cmd, cmd.has("opponent_library") ? "opponent_library" : "library", ZoneType.Library);
         for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
             c.setSickness(false);
         }
         game.getAction().checkStaticAbilities();
-        String name = cmd.get("adventure").getAsString();
+        String name = cmd.get("cast").getAsString();
         Card card = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("no " + name + " in hand"));
         SpellAbility adventure = null;
         for (SpellAbility sa : card.getAllPossibleAbilities(me, true)) {
-            if (sa.isAdventure()) {
+            if (sa.isSpell() && (adventure == null || sa.isAdventure())) {
                 adventure = sa;
             }
         }
         if (adventure == null) {
-            throw new IllegalArgumentException(name + " has no adventure to cast");
+            throw new IllegalArgumentException(name + " has no spell to cast");
         }
         adventure.setActivatingPlayer(me);
         boolean cast = forge.ai.ComputerUtil.handlePlayingSpellAbility(me, adventure, null);
-        while (!game.getStack().isEmpty()) {
+        // the spell, then what it triggered (Maralen's when the Elf enters), until nothing is left
+        for (int guard = 0; guard < 20; guard++) {
+            game.getAction().checkStateEffects(true);
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            if (game.getStack().isEmpty()) {
+                break;
+            }
             game.getStack().resolveStack();
         }
         game.getAction().checkStateEffects(true);
@@ -386,7 +382,7 @@ final class BridgeProbe {
             forge.ai.simulation.GameSimulator sim = forge.ai.simulation.GameSimulator.forRollout(game, me, false);
             result.add("copy", describeExile(sim.getSimulatedAiPlayer()));
             int played = 0;
-            for (Card c : me.getCardsIn(ZoneType.Exile)) {
+            for (Card c : game.getCardsIn(ZoneType.Exile)) {
                 for (SpellAbility sa : c.getAllPossibleAbilities(me, true)) {
                     if (sa.isLandAbility() || sa.isSpell()) {
                         forge.ai.simulation.GameSimulator s2 = forge.ai.simulation.GameSimulator.forRollout(game, me, false);
@@ -414,7 +410,7 @@ final class BridgeProbe {
 
     private static JsonArray describeExile(Player p) {
         JsonArray out = new JsonArray();
-        for (Card c : p.getCardsIn(ZoneType.Exile)) {
+        for (Card c : p.getGame().getCardsIn(ZoneType.Exile)) {
             JsonObject o = new JsonObject();
             o.addProperty("name", c.getName());
             o.addProperty("face_down", c.isFaceDown());
@@ -433,6 +429,18 @@ final class BridgeProbe {
         return out;
     }
 
+    /**
+     * A copy of the game, as the search pilot makes for a rollout, with abilities on the stack and effects in the command
+     * zone. Seat 0 (Forge's AI, as in every copy) has "battlefield", "hand", "library" and "graveyard". Then, in order:
+     * "surge" casts Surge to Victory from the hand at the first instant or sorcery in the graveyard and resolves it (its
+     * effect has the combat damage trigger); "monarch" makes seat 0 the monarch (an effect with an end-step trigger);
+     * "activate" puts that permanent (a card name, or a token script such as "c_a_clue_draw") onto the battlefield and
+     * activates its first non-mana ability as Forge's AI does, paying the cost (a Clue is sacrificed), leaving the ability
+     * on the stack; "combat" moves to seat 0's beginning of combat and puts the triggers that start there on the stack;
+     * "resolve_first" resolves the top of the stack once (Gandalf's trigger casts the free spell). The result: the stack,
+     * and the command zone's triggers and chosen numbers, in the original and in the copy, and with "resolve", what
+     * resolving the copy's stack with the copy's AIs did (each spell cast, and the hand after).
+     */
     private static JsonObject copyStack(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
         forge.util.MyRandom.setRandom(new java.util.Random(seed));

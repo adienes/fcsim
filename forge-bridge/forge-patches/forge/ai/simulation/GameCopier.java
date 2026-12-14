@@ -34,7 +34,9 @@
  *     adventure card in exile was no longer on its adventure in a copy, and the cards Flameshape exiles face down could
  *     not be played there: GameSimulator finds a play by its description, which names the effect's source, "by
  *     Flameshape (6)" in the game and "by Gandalf, Goblins' Bane (6)" in the copy. Every such play failed in every
- *     rollout, so the search never chose one.
+ *     rollout, so the search never chose one. A card keeps the list of cards it exiled (Maralen, Fae Ascendant casts
+ *     "from among cards exiled with" it), and a source no longer in the game (a copy of Apex of Power cast by Mizzix's
+ *     Mastery) gets a stand-in made in the copy: the effect named nothing there, and its cards could not be cast.
  */
 package forge.ai.simulation;
 
@@ -749,7 +751,7 @@ public class GameCopier {
             if (card.getEffectSource() != null) {
                 // this matters for correct MayPlay matching
                 // fcsim: as the effect saw its source (note 7)
-                otherCard.setEffectSource(mapAsSeen(card.getEffectSource()));
+                otherCard.setEffectSource(mapAsSeen(card.getEffectSource(), newGame));
             }
         }
         // fcsim: which card exiled each exiled card, and who (note 7): an adventure card on its adventure, and the cards
@@ -760,13 +762,24 @@ public class GameCopier {
                 continue;
             }
             if (card.getExiledWith() != null) {
-                Card with = mapAsSeen(card.getExiledWith());
+                Card with = mapAsSeen(card.getExiledWith(), newGame);
                 if (with != null) {
                     otherCard.setExiledWith(with);
                 }
             }
             if (card.getExiledBy() != null && playerMap.containsKey(card.getExiledBy())) {
                 otherCard.setExiledBy(playerMap.get(card.getExiledBy()));
+            }
+        }
+        // and the other side of it: the cards each card has exiled ("cards exiled with Maralen")
+        for (Map.Entry<Card, Card> entry : cardMap.entrySet()) {
+            if (entry.getKey().hasExiledCard()) {
+                for (Card exiled : entry.getKey().getExiledCards()) {
+                    Card c = cardMap.get(exiled);
+                    if (c != null) {
+                        entry.getValue().addExiledCard(c);
+                    }
+                }
             }
         }
 
@@ -1052,12 +1065,14 @@ public class GameCopier {
      * are the card as it was then: an adventure exiled from the stack was its adventure half, a different face from the
      * card in exile now. The copy gets a last-known copy of the mapped card in that face, so the effect names the same
      * source (a play it grants is found in the copy by its description, which ends "by Flameshape (6)") and an adventure
-     * card in exile is still on its adventure. Null if the card is not in the copy.
+     * card in exile is still on its adventure. A card that is no longer in the game (a copy of a spell that resolved, a
+     * token gone) gets a stand-in made in the copy, in no zone, as it was: "until end of turn, you may cast the cards
+     * exiled this way" from a copy of Apex of Power names it. Null if not even that can be made.
      */
-    private Card mapAsSeen(Card orig) {
+    private Card mapAsSeen(Card orig, Game newGame) {
         Card mapped = cardMap.get(orig);
         if (mapped == null) {
-            return null;
+            return standIns.computeIfAbsent(orig.getId(), id -> standIn(orig, newGame));
         }
         CardStateName face = orig.getCurrentStateName();
         if (face != mapped.getCurrentStateName() && mapped.hasState(face)) {
@@ -1066,6 +1081,26 @@ public class GameCopier {
             return seen;
         }
         return mapped;
+    }
+
+    /** fcsim: the stand-ins mapAsSeen made in this copy, by card id, so every reference to one card gets the same one. */
+    private final Map<Integer, Card> standIns = new HashMap<>();
+
+    private Card standIn(Card orig, Game newGame) {
+        try {
+            Player owner = playerMap.get(orig.getOwner());
+            if (owner == null) {
+                return null;
+            }
+            Card c = createCardCopy(newGame, owner, orig, null);
+            if (c.hasState(orig.getCurrentStateName()) && c.getCurrentStateName() != orig.getCurrentStateName()) {
+                c.setState(orig.getCurrentStateName(), true);
+            }
+            c.setGameTimestamp(orig.getGameTimestamp());
+            return c;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private class CopiedGameObjectMap implements IEntityMap {

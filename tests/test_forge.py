@@ -854,7 +854,7 @@ def test_bridge_a_game_copy_keeps_what_exiled_a_card_so_its_owner_can_still_play
     # adventure. In a rollout's copy the exiled cards had no "exiled with" and the effect named the creature face, so
     # Gandalf was no longer on an adventure and every one of these plays (found by its description, "... by Flameshape")
     # failed: 4.9% of Gandalf's rollouts.
-    _, res = _probe(forge_worker, {"probe": "copy_exile_play", "adventure": "Gandalf, Goblins' Bane",
+    _, res = _probe(forge_worker, {"probe": "copy_exile_play", "cast": "Gandalf, Goblins' Bane",
                                    "battlefield": ["Mountain"] * 5 + ["Island"] * 3 + ["Talrand, Sky Summoner"],
                                    "hand": ["Gandalf, Goblins' Bane"],
                                    "library": ["Lightning Bolt", "Mountain", "Opt", "Island"]})
@@ -865,6 +865,17 @@ def test_bridge_a_game_copy_keeps_what_exiled_a_card_so_its_owner_can_still_play
     assert gandalf["on_adventure"] and gandalf["exiled_with"] == "Flameshape"
     assert sum(c["face_down"] for c in r["copy"]) == 2
     assert r["plays_made_in_copies"] == 3  # the land, Lightning Bolt and Gandalf, each in its own copy
+    # Maralen, Fae Ascendant casts "from among cards exiled with" it, which asks Maralen for its list of exiled cards: the
+    # copy's Maralen had none. An Elf enters, the top two of the opponent's library go to exile; with two Elves, either
+    # can be cast free.
+    _, res = _probe(forge_worker, {"probe": "copy_exile_play", "cast": "Llanowar Elves",
+                                   "battlefield": ["Maralen, Fae Ascendant", "Forest", "Forest"], "hand": ["Llanowar Elves"],
+                                   "library": ["Forest"] * 3, "opponent_library": ["Grizzly Bears", "Shock", "Island", "Island"]})
+    r = res["result"]
+    assert r["cast"] and "error" not in r, r.get("error")
+    assert sorted(c["name"] for c in r["game"]) == ["Grizzly Bears", "Shock"]
+    assert all(c["exiled_with"] == "Maralen, Fae Ascendant" and c["plays"] for c in r["game"])
+    assert r["copy"] == r["game"] and r["plays_made_in_copies"] == 2
 
 
 def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
