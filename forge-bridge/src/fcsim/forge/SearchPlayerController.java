@@ -3,6 +3,7 @@ package fcsim.forge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
+import forge.ai.AiCostDecision;
 import forge.ai.AiPlayDecision;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
@@ -11,10 +12,14 @@ import forge.ai.simulation.GameSimulator;
 import forge.ai.simulation.HiddenInfoShuffler;
 import forge.game.Game;
 import forge.game.GameEntity;
+import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
+import forge.game.cost.Cost;
+import forge.game.cost.CostPart;
+import forge.game.cost.CostPartMana;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -210,6 +215,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 approved.add(Candidate.play(sa, false));
                 continue;
             }
+            if (costDeclined(sa)) {
+                stats.skip("its cost is one Forge's AI declines to pay");
+                continue;
+            }
             AiPlayDecision d;
             try {
                 d = getAi().canPlaySa(sa);
@@ -218,6 +227,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             if (d == AiPlayDecision.WillPlay) {
                 approved.add(Candidate.play(sa, true));
+            } else if (sa.getApi() == ApiType.Charm) {
+                // its modes are chosen by Forge's AI, in the copy as in the game, and it found none to choose
+                stats.skip("a modal play Forge's AI does not approve (it chooses the modes)");
             } else if (!needsTargets(sa) && !sa.costHasManaX()) {
                 unaimed.add(Candidate.play(sa, false));
             }
@@ -283,6 +295,29 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
         }
         return forge.ai.simulation.FlatMonteCarloPicker.dedupePlays(results);
+    }
+
+    /**
+     * A play whose cost this program would not pay: Forge's AI declines a part of it (counters it values, a creature it
+     * will not sacrifice). Its rollouts fail in every copy, as choosing it would in the game, so it is no candidate.
+     * Mana is left out: canPayCost has checked it.
+     */
+    private boolean costDeclined(SpellAbility sa) {
+        Cost cost = sa.getPayCosts();
+        if (cost == null) {
+            return false;
+        }
+        AiCostDecision decider = new AiCostDecision(player, sa, false);
+        try {
+            for (CostPart part : cost.getCostParts()) {
+                if (!(part instanceof CostPartMana) && part.accept(decider) == null) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException e) {
+            return false; // undecidable here: let the rollout find out
+        }
+        return false;
     }
 
     private static boolean needsTargets(SpellAbility sa) {
@@ -456,6 +491,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             MyRandom.setRandom(new Random(seed));
             GameSimulator sim = GameSimulator.forRollout(game, player, !game.getStack().isEmpty());
             stats.copyNanos.add(System.nanoTime() - t0);
+            stats.stack(game, sim.getGameCopier());
             Game g = sim.getSimulatedGameState();
             Player meSim = sim.getSimulatedAiPlayer();
             g.AI_TIMEOUT = Math.min(g.AI_TIMEOUT, cfg.copyAiTimeoutSeconds);
@@ -486,7 +522,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             } else if (cand.isPass()) {
                 phaseEnds = stackWasEmpty;
             } else if (!sim.applySpellAbility(cand.sa, false)) {
-                stats.failure("the play could not be made in the copy");
+                stats.failure("the play could not be made in the copy: " + cand.sa.getHostCard().getName());
                 return null;
             }
             resolveAll(g, deadline);
@@ -700,8 +736,13 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int fallbacks;
         final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
         int failures;
+        final Map<String, Integer> skipped = new LinkedHashMap<>();
         final Map<String, Integer> failureReasons = new LinkedHashMap<>();
         final Map<String, Integer> deviationKinds = new LinkedHashMap<>();
+        long stackEntries;
+        long stackAbilities;
+        long stackCopied;
+        final Map<String, Integer> stackDropReasons = new LinkedHashMap<>();
         final List<Long> copyNanos = new ArrayList<>();
         final List<Long> rolloutNanos = new ArrayList<>();
         final List<Long> decisionNanos = new ArrayList<>();
@@ -710,6 +751,31 @@ public final class SearchPlayerController extends PlayerControllerAi {
         void fallback(String why) {
             fallbacks++;
             fallbackReasons.merge(why, 1, Integer::sum);
+        }
+
+        /** A legal play left out of the candidates because its rollouts could not make it (see priorityCandidates). */
+        void skip(String why) {
+            skipped.merge(why, 1, Integer::sum);
+        }
+
+        /** What a rollout's copy kept of the stack: entries, how many of them abilities, how many copied. */
+        void stack(Game game, forge.ai.simulation.GameCopier copier) {
+            if (game.getStack().isEmpty()) {
+                return;
+            }
+            for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
+                stackEntries++;
+                if (!si.isSpell()) {
+                    stackAbilities++;
+                }
+            }
+            stackCopied += copier.getStackEntriesCopied();
+            if (copier.getStackEntriesDropped() > 0) {
+                String why = String.valueOf(copier.getLastStackDropReason()).replaceAll("\\(\\d+\\)", "(N)");
+                why = why.length() > 120 ? why.substring(0, 120) : why;
+                String key = stackDropReasons.size() < 15 || stackDropReasons.containsKey(why) ? why : "other";
+                stackDropReasons.merge(key, copier.getStackEntriesDropped(), Integer::sum);
+            }
         }
 
         void failure(String why) {
@@ -767,9 +833,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("candidates", candidates);
             o.addProperty("rollouts", rollouts);
             o.addProperty("rollout_failures", failures);
+            JsonObject sk = new JsonObject();
+            skipped.forEach(sk::addProperty);
+            o.add("candidates_skipped", sk);
             JsonObject fr = new JsonObject();
             failureReasons.forEach(fr::addProperty);
             o.add("rollout_failure_reasons", fr);
+            o.addProperty("stack_entries", stackEntries);
+            o.addProperty("stack_abilities", stackAbilities);
+            o.addProperty("stack_entries_copied", stackCopied);
+            JsonObject sd = new JsonObject();
+            stackDropReasons.forEach(sd::addProperty);
+            o.add("stack_drop_reasons", sd);
             o.addProperty("fallbacks", fallbacks);
             JsonObject fb = new JsonObject();
             fallbackReasons.forEach(fb::addProperty);
