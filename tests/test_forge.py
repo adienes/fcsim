@@ -788,6 +788,67 @@ def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
             assert r["monarch"] == "Seat1"
 
 
+def test_bridge_a_game_copy_keeps_a_trigger_on_the_stack_and_it_resolves_in_the_copy(forge_worker):
+    # The search pilot's copies kept only spells: a rollout from Gandalf's beginning of combat played on without the
+    # free cast. The trigger is rebuilt from Gandalf's own in the copy, and resolving it there casts from the copy's hand;
+    # the original's stack is untouched.
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "battlefield": ["Gandalf, Party Guest"],
+                                   "hand": ["Preordain"], "library": ["Island"] * 5, "combat": True, "resolve": True})
+    r = res["result"]
+    assert r["copied"], r.get("error")
+    trigger = {"source": "Gandalf, Party Guest", "kind": "trigger", "in_zone": "Battlefield", "same_game": True,
+               "controller": "Seat0"}
+    assert r["orig_stack"] == [trigger] and r["copy_stack"] == [trigger] and r["dropped"] == 0
+    assert r["copy_cast"] == ["Preordain"] and "Preordain" not in r["copy_hand_after"]
+    assert r["orig_stack_after"] == 1
+    # The spell it cast, on the stack without paying its mana cost: not one of its card's own abilities, so it was
+    # dropped (and its card left in the stack zone with no cast ability, which a player leaving the game reads).
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "battlefield": ["Gandalf, Party Guest"], "hand": ["Preordain"],
+                                   "library": ["Island"] * 5, "combat": True, "resolve_first": True, "resolve": True})
+    r = res["result"]
+    spell = {"source": "Preordain", "kind": "spell", "in_zone": "Stack", "same_game": True, "controller": "Seat0",
+             "cast_sa": True}
+    assert r["orig_stack"] == [spell] and r["copy_stack"] == [spell] and r["dropped"] == 0
+    assert len(r["copy_hand_after"]) == 1 and r["orig_stack_after"] == 1  # Preordain resolved in the copy: drew one
+
+
+def test_bridge_a_game_copy_keeps_an_ability_whose_source_was_sacrificed(forge_worker):
+    # A Clue sacrificed to pay for its own ability has ceased to exist when the ability is on the stack: the copy's
+    # ability has a last-known copy of the token as its source, and resolves (draws) in the copy.
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "activate": "c_a_clue_draw", "battlefield": ["Wastes"] * 2,
+                                   "library": ["Island"] * 5, "resolve": True})
+    r = res["result"]
+    assert r["copied"], r.get("error")
+    (orig,) = r["orig_stack"]
+    (copy,) = r["copy_stack"]
+    assert orig["kind"] == copy["kind"] == "ability" and orig["source"] == copy["source"] == "Clue Token"
+    assert copy["same_game"] and copy["in_zone"] == "none" and r["dropped"] == 0
+    assert r["copy_hand_after"] == ["Island"] and r["orig_stack_after"] == 1
+
+
+def test_bridge_a_game_copy_keeps_an_effects_trigger_and_the_spells_cast_this_turn(forge_worker):
+    # Surge to Victory leaves an effect whose trigger copies the exiled card on combat damage, and the monarch's effect
+    # draws at the end step and passes the crown on combat damage: effects were copied without their triggers. And a
+    # copy started the turn with no spells cast ("the first spell each turn" again).
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "hand": ["Surge to Victory"], "graveyard": ["Lightning Bolt"],
+                                   "battlefield": ["Grizzly Bears"], "library": ["Island"] * 3, "surge": True})
+    r = res["result"]
+    assert r["copied"], r.get("error")
+    (effect,) = [e for e in r["orig_effects"] if e["name"].startswith("Surge to Victory")]
+    assert effect["triggers"] == ["DamageDone"] and effect in r["copy_effects"]
+    assert r["orig_spells_cast_this_turn"] == r["copy_spells_cast_this_turn"] == 1
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "monarch": True, "library": ["Island"] * 3})
+    r = res["result"]
+    assert r["copy_effects"] == r["orig_effects"] == [{"name": "The Monarch", "triggers": ["Phase", "DamageDone"]}]
+    # Kaza, Roil Chaser's next instant or sorcery costs {X} less, X its effect's chosen number: 2 Wizards. The copy had
+    # no number, a reduction of 0, and the spell the seat could cast could not be paid for in any rollout.
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "activate": "Kaza, Roil Chaser",
+                                   "battlefield": ["Talrand, Sky Summoner"], "resolve_first": True})
+    r = res["result"]
+    (kaza,) = [e for e in r["orig_effects"] if e["name"].startswith("Kaza")]
+    assert kaza["chosen_number"] == 2 and kaza in r["copy_effects"]
+
+
 def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
     # Forge keeps GameRules.simTimeout but never reads it: a search game ran 1347 s under --timeout 900. The bridge ends
     # the game at the first turn, step or spell after the deadline. Two seats with Islands only would deck out at turn 60.

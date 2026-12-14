@@ -17,6 +17,18 @@
  *     left, and a stale monarch effect card, threw "Couldn't map" and lost the whole copy.
  *  3. copyStack looks up the source card of a stack entry only for the spells it copies. It looked it up for every
  *     entry, so an ability of a card that is gone (a sacrificed Clue or Food token) threw before being dropped.
+ *
+ * Changes for the search pilot's rollouts, which copy the game at every decision (also marked "fcsim:"):
+ *  4. copyStack copies triggered and activated abilities too, not only spells (note 3's entries were dropped): the
+ *     ability rebuilt on its source in the copy, or on a copy of what was last known of a source that has ceased to
+ *     exist, with its controller, the choices made when it was put on the stack (X, modes, targets, sub-abilities'
+ *     included), its triggering objects, costs paid, optional decider, and a delayed trigger's remembered objects.
+ *     Spells keep their modes and X too, and a copy of a spell stays a copy. No trigger runs while the stack is put
+ *     back. Before, a rollout taken with Gandalf's beginning-of-combat trigger on the stack played on without it.
+ *  5. The spells cast this turn are copied (an upstream TODO): every copy started the turn with none cast.
+ *  6. Effect cards (and emblems) keep their triggers, replacement effects, SVars and choices: Surge to Victory's damage
+ *     trigger and the monarch's end-step draw were lost in every copy, and Kaza, Roil Chaser's cost reduction was 0.
+ *     The chosen number of any card is copied (it was not).
  */
 package forge.ai.simulation;
 
@@ -29,6 +41,9 @@ import forge.card.CardRules;
 import forge.card.CardType;
 import forge.card.CardStateName;
 import forge.game.*;
+import forge.game.ability.AbilityFactory;
+import forge.game.ability.AbilityKey;
+import forge.game.ability.effects.CharmEffect;
 import forge.game.ability.effects.DetachedCardEffect;
 import forge.game.card.*;
 import forge.game.card.token.TokenInfo;
@@ -38,11 +53,15 @@ import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
+import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.staticability.StaticAbility;
+import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerType;
+import forge.game.trigger.WrappedAbility;
 import forge.game.zone.PlayerZoneBattlefield;
+import forge.game.zone.Zone;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
 
@@ -266,13 +285,31 @@ public class GameCopier {
         if (copyStack)
             copyStack(origGame, newGame, gameObjectMap);
 
-        // TODO update thisTurnCast
+        // fcsim: the spells cast this turn, which "the first instant each turn", storm and the like count
+        copyCastThisTurn(newGame);
 
         if (advanceToPhase != null) {
             newGame.getPhaseHandler().devAdvanceToPhase(advanceToPhase, () -> GameSimulator.resolveStack(newGame, aiPlayer.getWeakestOpponent()));
         }
 
         return newGame;
+    }
+
+    /** fcsim: what the stack copy did with the last copy's entries, for a caller's statistics. */
+    private int stackEntriesCopied;
+    private int stackEntriesDropped;
+    private String lastStackDropReason;
+
+    public int getStackEntriesCopied() {
+        return stackEntriesCopied;
+    }
+
+    public int getStackEntriesDropped() {
+        return stackEntriesDropped;
+    }
+
+    public String getLastStackDropReason() {
+        return lastStackDropReason;
     }
 
     private void copyStack(Game origGame, Game newGame, IEntityMap map) {
@@ -283,33 +320,335 @@ public class GameCopier {
             entries.add(origEntry);
         }
         Collections.reverse(entries);
-        for (SpellAbilityStackInstance origEntry : entries) {
-            SpellAbility origSa = origEntry.getSpellAbility();
-            // fcsim: only spells are copied; an ability's source may be gone (a sacrificed token), so it is not looked up
-            if (!origSa.isSpell()) {
-                continue;
-            }
-            Card origHostCard = origSa.getHostCard();
-            Card newCard = map.map(origHostCard);
-            SpellAbility newSa = findSAInCard(origSa, newCard);
-            if (newSa != null) {
-                newSa.setActivatingPlayer(map.map(origSa.getActivatingPlayer()));
-                if (origSa.usesTargeting()) {
-                    try {
-                        for (GameObject o : origSa.getTargets()) {
-                            newSa.getTargets().add(map.map(o));
-                        }
-                    } catch (final RuntimeException e) {
-                        // a target that is not in the copy (it left the game meanwhile): leave this entry out rather
-                        // than lose the whole copy
-                        newSa.resetTargets();
-                        continue;
-                    }
+        // fcsim: putting an entry back on the stack is not casting or activating it again, so no cast, copy or
+        // becomes-target triggers run (a spell on the stack made Talrand a second Drake and fired ward again in every
+        // copy). The entry keeps its stack id, which also keeps MagicStack from treating it as a fresh activation.
+        newGame.getTriggerHandler().setSuppressAllTriggers(true);
+        try {
+            for (SpellAbilityStackInstance origEntry : entries) {
+                SpellAbility origSa = origEntry.getSpellAbility();
+                SpellAbility newSa;
+                try {
+                    newSa = origSa.isSpell() ? copySpellEntry(origSa, map, newGame) : copyAbilityEntry(origSa, newGame);
+                } catch (final RuntimeException e) {
+                    // something the copy does not have (a target that left the game): leave this entry out rather than
+                    // lose the whole copy
+                    lastStackDropReason = e.toString();
+                    newSa = null;
                 }
-                newGame.getStack().add(newSa);
+                if (newSa == null) {
+                    stackEntriesDropped++;
+                    if (origSa.isSpell()) {
+                        // its card would sit in the stack zone with nothing on the stack to resolve it, and with no
+                        // cast ability, which Game.onPlayerLost reads (a NullPointerException in rollouts)
+                        final Card orphan = cardMap.get(origSa.getHostCard());
+                        if (orphan != null && orphan.isInZone(ZoneType.Stack)) {
+                            newGame.getStackZone().remove(orphan);
+                        }
+                    }
+                    continue;
+                }
+                newGame.getStack().add(newSa, new SpellAbilityStackInstance(newSa, origEntry.getId()));
                 stackMap.put(origSa, newSa);
+                stackEntriesCopied++;
             }
-        } 
+        } finally {
+            newGame.getTriggerHandler().setSuppressAllTriggers(false);
+        }
+    }
+
+    /**
+     * fcsim: a spell on the stack as it was cast: its card's own ability with the choices made when it was cast (X,
+     * optional costs, modes, which are chained as when cast) and its targets, sub-abilities' included. A copy of a spell
+     * stays a copy (it ceases to exist when it resolves). Before, only the first ability's targets were kept: a modal
+     * spell resolved with no mode and an X spell with X=0.
+     */
+    private SpellAbility copySpellEntry(SpellAbility origSa, IEntityMap map, Game newGame) {
+        final Card origHost = origSa.getHostCard();
+        final Card newCard = map.map(origHost);
+        if (origHost.isCopiedSpell()) {
+            newCard.setGamePieceType(origHost.getGamePieceType());
+        }
+        final Player activator = map.map(origSa.getActivatingPlayer());
+        SpellAbility newSa = findSAInCard(origSa, newCard);
+        if (newSa != null) {
+            newSa.setActivatingPlayer(activator);
+            newSa = withChoices(origSa, newSa, activator);
+            if (newSa == null) {
+                return null;
+            }
+            newSa.setCopied(origSa.isCopied());
+            SpellAbilityChoiceCopier.copyTargets(origSa, newSa, this::findOnStack);
+        } else {
+            // cast in a way the card's own abilities do not describe (without paying its mana cost, evoked, its modes
+            // in the description): the spell itself, copied onto the card
+            newSa = deepCopy(origSa, newCard, activator);
+            wireTo(origSa, newSa, newGame);
+        }
+        // as casting it sets them: what resolving it, or its controller leaving the game, reads from the card
+        newCard.setCastSA(newSa);
+        final Zone from = origHost.getCastFrom();
+        final Player fromOwner = from == null || from.getPlayer() == null ? null : playerMap.get(from.getPlayer());
+        if (fromOwner != null) {
+            newCard.setCastFrom(fromOwner.getZone(from.getZoneType()));
+        }
+        return newSa;
+    }
+
+    /**
+     * fcsim: a triggered or activated ability on the stack. Its source is the card in the copy (by identity, then by id:
+     * a card that changed zones is a new object with the same id), or, when the source has ceased to exist (a sacrificed
+     * token), a copy rebuilt from what was last known of it, as the original game's ability still holds it. A triggered
+     * ability is made as TriggerHandler makes one, from the source's own trigger, with the triggering objects, the
+     * optional decider, the modes, X and targets of the original; an activated one as MagicStack copies an activation.
+     * When the source in the copy has no such trigger or ability (a delayed trigger, an ability granted by an effect that
+     * has ended), the original ability is copied onto it, as CardFactory.getCopiedTriggeredAbility copies a trigger.
+     */
+    private SpellAbility copyAbilityEntry(SpellAbility origSa, Game newGame) {
+        final Card newHost = hostInCopy(origSa.getHostCard(), newGame);
+        final Player activator = playerMap.get(origSa.getActivatingPlayer());
+        if (newHost == null || activator == null) {
+            lastStackDropReason = "no source or controller for " + origSa;
+            return null;
+        }
+        if (origSa instanceof WrappedAbility wrapped) {
+            return copyTriggered(wrapped, newHost, activator, newGame);
+        }
+        if (origSa.isWrapper() || origSa.isTrigger()) {
+            lastStackDropReason = "unknown kind of triggered ability: " + origSa;
+            return null;
+        }
+        final SpellAbility own = findSAInCard(origSa, newHost);
+        SpellAbility newSa;
+        if (own != null) {
+            newSa = own.copy(newHost, activator, false, true);
+            newSa.setOriginalAbility(own);
+            newSa = withChoices(origSa, newSa, activator);
+            if (newSa == null) {
+                return null;
+            }
+        } else {
+            newSa = deepCopy(origSa, newHost, activator);
+        }
+        wireTo(origSa, newSa, newGame);
+        return newSa;
+    }
+
+    private SpellAbility copyTriggered(WrappedAbility wrapped, Card newHost, Player activator, Game newGame) {
+        final Trigger origTrig = wrapped.getTrigger();
+        final SpellAbility origInner = wrapped.getWrappedAbility();
+        Trigger trig = null;
+        for (final Trigger t : newHost.getTriggers()) {
+            if (t.getMode() == origTrig.getMode() && t.getMapParams().equals(origTrig.getMapParams())) {
+                trig = t;
+                break;
+            }
+        }
+        SpellAbility inner = null;
+        if (trig != null) {
+            SpellAbility base = trig.getOverridingAbility();
+            if (base == null && trig.hasParam("Execute") && newHost.getCurrentState().hasSVar(trig.getParam("Execute"))) {
+                base = AbilityFactory.getAbility(newHost, trig.getParam("Execute"));
+                trig.setOverridingAbility(base);
+            }
+            if (base != null) {
+                inner = base.copy(newHost, activator, false, true);
+                inner = withChoices(origInner, inner, activator);
+                if (inner == null) {
+                    return null;
+                }
+            }
+        }
+        if (inner == null) {
+            if (trig == null) {
+                trig = origTrig.copy(newHost, true);
+                if (!remapTriggerRemembered(origTrig, trig, newGame)) {
+                    lastStackDropReason = "remembered objects of " + origTrig + " not in the copy";
+                    return null;
+                }
+            }
+            inner = deepCopy(origInner, newHost, activator);
+        }
+        inner.setTrigger(trig);
+        inner.setOptionalTrigger(origInner.isOptionalTrigger());
+        wireTo(origInner, inner, newGame);
+        final Player decider = wrapped.getDecider() == null ? null : playerMap.get(wrapped.getDecider());
+        final WrappedAbility copy = new WrappedAbility(trig, inner, decider);
+        copy.setStackDescription(wrapped.getStackDescription());
+        return copy;
+    }
+
+    /** The original ability itself, copied onto the new source; what it holds of the original game is rewired by wireTo. */
+    private static SpellAbility deepCopy(SpellAbility origSa, Card newHost, Player activator) {
+        final SpellAbility copy = origSa.copy(newHost, activator, false, true);
+        // the mana that paid for it belongs to the original game, and putting it on the stack applies that mana's
+        // effects again (to the original's mana abilities)
+        copy.getPayingMana().clear();
+        return copy;
+    }
+
+    /** The choices made when the ability was cast or activated, or null if a chosen mode is not on the copy. */
+    private SpellAbility withChoices(SpellAbility origSa, SpellAbility newSa, Player activator) {
+        final SpellAbility chosen = SpellAbilityChoiceCopier.copyCastChoices(origSa, newSa, activator);
+        if (chosen == null) {
+            lastStackDropReason = "a chosen mode of " + origSa + " is not on the copy";
+            return null;
+        }
+        if (chosen.getChosenList() != null && chosen.getSubAbility() == null) {
+            // as CharmEffect does when the modes are chosen
+            CharmEffect.chainAbilities(chosen, new ArrayList<>(chosen.getChosenList()));
+        }
+        return chosen;
+    }
+
+    /** Points what an ability holds of the original game at the copy: targets, triggering objects, costs paid, last state. */
+    private void wireTo(SpellAbility origSa, SpellAbility newSa, Game newGame) {
+        SpellAbilityChoiceCopier.copyTargets(origSa, newSa, this::findOnStack);
+        final Map<AbilityKey, Object> objects = AbilityKey.newMap();
+        for (final Map.Entry<AbilityKey, Object> e : origSa.getTriggeringObjects().entrySet()) {
+            final Object mapped = mapHeld(e.getValue(), newGame);
+            if (mapped != null) {
+                objects.put(e.getKey(), mapped);
+            }
+        }
+        newSa.setTriggeringObjects(objects);
+        final TreeBasedTable<String, Boolean, CardCollection> paid = TreeBasedTable.create();
+        for (final Table.Cell<String, Boolean, CardCollection> cell : origSa.getPaidHash().cellSet()) {
+            paid.put(cell.getRowKey(), cell.getColumnKey(), (CardCollection) mapHeld(cell.getValue(), newGame));
+        }
+        newSa.setPaidHash(paid);
+        if (origSa.getLastStateBattlefield() != null) {
+            newSa.setLastStateBattlefield((CardCollection) mapHeld(origSa.getLastStateBattlefield(), newGame));
+        }
+        if (origSa.getLastStateGraveyard() != null) {
+            newSa.setLastStateGraveyard((CardCollection) mapHeld(origSa.getLastStateGraveyard(), newGame));
+        }
+        newSa.setStackDescription(origSa.getStackDescription());
+    }
+
+    /**
+     * What an ability holds (a triggering object, a cost paid, a remembered object) as the copy has it: cards and
+     * players mapped, spells and abilities on the stack mapped to their copies, collections element by element, and
+     * plain values (numbers, names, enums) as they are. Null for anything else, which the caller leaves out.
+     */
+    private Object mapHeld(Object o, Game newGame) {
+        if (o == null) {
+            return null;
+        }
+        if (o instanceof Card c) {
+            return hostInCopy(c, newGame);
+        }
+        if (o instanceof Player p) {
+            return playerMap.get(p);
+        }
+        if (o instanceof SpellAbility sa) {
+            return stackMap.get(sa);
+        }
+        if (o instanceof CardCollectionView cards) {
+            final CardCollection out = new CardCollection();
+            for (final Card c : cards) {
+                final Card m = hostInCopy(c, newGame);
+                if (m != null) {
+                    out.add(m);
+                }
+            }
+            return out;
+        }
+        if (o instanceof Iterable<?> items) {
+            final List<Object> out = new ArrayList<>();
+            for (final Object item : items) {
+                final Object m = mapHeld(item, newGame);
+                if (m != null) {
+                    out.add(m);
+                }
+            }
+            return out;
+        }
+        if (o instanceof Number || o instanceof String || o instanceof Boolean || o instanceof Enum<?>) {
+            return o;
+        }
+        return null;
+    }
+
+    /** A card as the copy has it: the same object's copy, the card with its id, or a copy rebuilt from what was last known of it. */
+    private Card hostInCopy(Card c, Game newGame) {
+        final Card same = cardMap.get(c);
+        if (same != null) {
+            return same;
+        }
+        final Card byId = newGame.findById(c.getId());
+        if (byId != null) {
+            return byId;
+        }
+        final Player owner = playerMap.get(c.getOwner());
+        if (owner == null) {
+            return null;
+        }
+        // ceased to exist (a token) or never in a zone (a last-known copy): rebuilt, in no zone, as copyLeftThisTurn does
+        final Card lki = CardCopyService.getLKICopy(createCardCopy(newGame, owner, c, null));
+        final Player controller = c.getController() == null ? null : playerMap.get(c.getController());
+        if (controller != null && !controller.equals(lki.getController())) {
+            lki.setController(controller, lki.getGameTimestamp());
+        }
+        return lki;
+    }
+
+    /** A target as the copy has it, a spell or ability on the stack included; throws for one the copy does not have. */
+    private GameObject findOnStack(GameObject o) {
+        if (o instanceof SpellAbility) {
+            final SpellAbility m = stackMap.get(o);
+            if (m == null) {
+                throw new RuntimeException("Couldn't map target " + o);
+            }
+            return m;
+        }
+        return find(o);
+    }
+
+    /**
+     * A delayed or reflexive trigger copied onto a new source shares its list of remembered objects with the original
+     * (Trigger.copy is a shallow clone): give the copy its own list, mapped, so resolving it in the copy cannot reach
+     * the original game. False if an object cannot be mapped.
+     */
+    private boolean remapTriggerRemembered(Trigger origTrig, Trigger copy, Game newGame) {
+        final List<Object> mapped = new ArrayList<>();
+        for (final Object o : origTrig.getTriggerRemembered()) {
+            final Object m = mapHeld(o, newGame);
+            if (m == null) {
+                return false;
+            }
+            mapped.add(m);
+        }
+        try {
+            final java.lang.reflect.Field f = Trigger.class.getDeclaredField("triggerRemembered");
+            f.setAccessible(true);
+            f.set(copy, mapped);
+            return true;
+        } catch (final ReflectiveOperationException | RuntimeException e) {
+            return origTrig.getTriggerRemembered().isEmpty();
+        }
+    }
+
+    /**
+     * fcsim: the spells cast this turn (MagicStack's thisTurnCast), from which Player.getSpellsCastThisTurn counts.
+     * Before, a copy had none (an upstream TODO), so in every rollout the next instant was "the first this turn" again
+     * (Alania, Divergent Storm copied it again) and storm counted from zero. Each is the original's history entry on its
+     * card in the copy; history is a refinement, so an entry that cannot be rebuilt is left out.
+     */
+    private void copyCastThisTurn(Game newGame) {
+        final List<SpellAbility> cast = newGame.getStack().getSpellsCastThisTurn();
+        cast.clear();
+        for (final SpellAbility o : origGame.getStack().getSpellsCastThisTurn()) {
+            try {
+                final Card host = hostInCopy(o.getHostCard(), newGame);
+                final Player p = playerMap.get(o.getActivatingPlayer());
+                if (host != null && p != null) {
+                    cast.add(o.copy(host, p, true));
+                }
+            } catch (final RuntimeException e) {
+                // left out
+            }
+        }
     }
 
     private RegisteredPlayer clonePlayer(RegisteredPlayer p) {
@@ -512,6 +851,19 @@ public class GameCopier {
                 System.err.println(sa.toString());
             }
         }
+        // fcsim: an effect's triggers and replacement effects too, and the SVars they run. Effects (and emblems) come
+        // this way, and their triggers were lost: in every copy Surge to Victory's "whenever a creature you control deals
+        // combat damage to a player this turn, copy the exiled card" and the monarch's end-step draw never happened.
+        newCard.setSVars(c.getSVars());
+        for (Trigger t : c.getCurrentState().getTriggers()) {
+            final Trigger copy = t.copy(newCard, true);
+            if (remapTriggerRemembered(t, copy, newGame)) {
+                newCard.addTrigger(copy);
+            }
+        }
+        for (ReplacementEffect re : c.getCurrentState().getReplacementEffects()) {
+            newCard.addReplacementEffect(re.copy(newCard, true, false));
+        }
 
         return newCard;
     }
@@ -603,26 +955,19 @@ public class GameCopier {
             if (!counters.isEmpty()) {
                 newCard.setCounters(HashMultiset.create(counters));
             }
-            if (c.hasChosenPlayer()) {
-                newCard.setChosenPlayer(playerMap.get(c.getChosenPlayer()));
-            }
-            if (c.hasChosenType()) {
-                newCard.setChosenType(c.getChosenType());
-            }
-            if (c.hasChosenType2()) {
-                newCard.setChosenType2(c.getChosenType2());
-            }
-            if (c.hasChosenColor()) {
-                newCard.setChosenColors(Lists.newArrayList(c.getChosenColors()));
-            }
-            if (c.hasNamedCard()) {
-                newCard.setNamedCards(Lists.newArrayList(c.getNamedCards()));
-            }
+            copyChoices(c, newCard);
 
             newCard.setSprocket(c.getSprocket());
 
             newCard.setSVars(c.getSVars());
             newCard.copyChangedSVarsFrom(c);
+        }
+
+        if (zone == ZoneType.Command) {
+            // fcsim: an effect's choices too. Kaza, Roil Chaser's "the next instant or sorcery spell costs {X} less"
+            // keeps X as the effect's chosen number: a copy reduced by 0, and the spell the seat could cast could not
+            // be paid for in any rollout.
+            copyChoices(c, newCard);
         }
 
         if (zone == ZoneType.Exile && c.isFaceDown()) {
@@ -642,6 +987,29 @@ public class GameCopier {
             newGame.getStackZone().add(newCard);
         } else {
             zoneOwner.getZone(zone).add(newCard);
+        }
+    }
+
+    /** The choices made for a card (a player, a creature type, a color, a name, a number), as the copy has them. */
+    private void copyChoices(Card c, Card newCard) {
+        if (c.hasChosenPlayer()) {
+            newCard.setChosenPlayer(playerMap.get(c.getChosenPlayer()));
+        }
+        if (c.hasChosenType()) {
+            newCard.setChosenType(c.getChosenType());
+        }
+        if (c.hasChosenType2()) {
+            newCard.setChosenType2(c.getChosenType2());
+        }
+        if (c.hasChosenColor()) {
+            newCard.setChosenColors(Lists.newArrayList(c.getChosenColors()));
+        }
+        if (c.hasNamedCard()) {
+            newCard.setNamedCards(Lists.newArrayList(c.getNamedCards()));
+        }
+        // fcsim: and the chosen number, which was not copied at all
+        if (c.hasChosenNumber()) {
+            newCard.setChosenNumber(c.getChosenNumber());
         }
     }
 

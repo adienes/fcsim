@@ -53,6 +53,9 @@ final class BridgeProbe {
         if ("position".equals(kind)) {
             return position(cmd);
         }
+        if ("copy_stack".equals(kind)) {
+            return copyStack(cmd);
+        }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
@@ -312,6 +315,182 @@ final class BridgeProbe {
         res.addProperty("kind", "probe_result");
         res.add("result", result);
         return res;
+    }
+
+    /**
+     * A copy of the game, as the search pilot makes for a rollout, with abilities on the stack and effects in the command
+     * zone. Seat 0 (Forge's AI, as in every copy) has "battlefield", "hand", "library" and "graveyard". Then, in order:
+     * "surge" casts Surge to Victory from the hand at the first instant or sorcery in the graveyard and resolves it (its
+     * effect has the combat damage trigger); "monarch" makes seat 0 the monarch (an effect with an end-step trigger);
+     * "activate" puts that permanent (a card name, or a token script such as "c_a_clue_draw") onto the battlefield and
+     * activates its first non-mana ability as Forge's AI does, paying the cost (a Clue is sacrificed), leaving the ability
+     * on the stack; "combat" moves to seat 0's beginning of combat and puts the triggers that start there on the stack;
+     * "resolve_first" resolves the top of the stack once (Gandalf's trigger casts the free spell). The result: the stack,
+     * and the command zone's triggers and chosen numbers, in the original and in the copy, and with "resolve", what
+     * resolving the copy's stack with the copy's AIs did (each spell cast, and the hand after).
+     */
+    private static JsonObject copyStack(JsonObject cmd) {
+        long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
+        forge.util.MyRandom.setRandom(new java.util.Random(seed));
+        List<RegisteredPlayer> players = new ArrayList<>();
+        for (String n : new String[]{"Seat0", "Seat1"}) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(n, null)));
+        }
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player other = game.getPlayers().get(1);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, me, cmd, "library", ZoneType.Library);
+        place(game, me, cmd, "graveyard", ZoneType.Graveyard);
+        place(game, other, cmd, "library", ZoneType.Library);
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            c.setSickness(false);
+        }
+        game.getAction().checkStaticAbilities();
+
+        if (cmd.has("surge") && cmd.get("surge").getAsBoolean()) {
+            Card surge = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals("Surge to Victory")).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("no Surge to Victory in hand"));
+            Card target = me.getCardsIn(ZoneType.Graveyard).stream().filter(c -> c.isInstant() || c.isSorcery()).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("no instant or sorcery in the graveyard"));
+            SpellAbility sa = surge.getFirstSpellAbility();
+            sa.setActivatingPlayer(me);
+            sa.getTargets().add(target);
+            Card onStack = game.getAction().moveToStack(surge, sa);
+            sa.setHostCard(onStack);
+            game.getStack().add(sa);
+            game.getStack().resolveStack();
+            game.getAction().checkStateEffects(true);
+        }
+        if (cmd.has("monarch") && cmd.get("monarch").getAsBoolean()) {
+            game.getAction().becomeMonarch(me, null);
+        }
+        if (cmd.has("activate")) {
+            String what = cmd.get("activate").getAsString();
+            Card source;
+            PaperCard pc = BridgeMain.lookupCard(what);
+            if (pc != null) {
+                source = Card.fromPaperCard(pc, me);
+            } else {
+                forge.item.PaperToken token = forge.StaticData.instance().getAllTokens().getToken(what);
+                if (token == null) {
+                    throw new IllegalArgumentException("unknown card or token " + what);
+                }
+                source = forge.game.card.CardFactory.getCard(token, me, game);
+                source.setGamePieceType(forge.card.GamePieceType.TOKEN);
+            }
+            source.setGameTimestamp(game.getNextTimestamp());
+            me.getZone(ZoneType.Battlefield).add(source);
+            game.getAction().checkStaticAbilities();
+            boolean activated = false;
+            for (SpellAbility sa : source.getSpellAbilities()) {
+                if (sa.isActivatedAbility() && !sa.isManaAbility()) {
+                    // activated as Forge's AI does, paying the cost: the source is sacrificed, the mana from the lands
+                    sa.setActivatingPlayer(me);
+                    activated = forge.ai.ComputerUtil.handlePlayingSpellAbility(me, sa, null);
+                    break;
+                }
+            }
+            if (!activated) {
+                throw new IllegalArgumentException("could not activate " + what);
+            }
+            game.getAction().checkStateEffects(true);
+        }
+        if (cmd.has("combat") && cmd.get("combat").getAsBoolean()) {
+            game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, me);
+            game.getTriggerHandler().resetActiveTriggers();
+            game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Phase,
+                    forge.game.ability.AbilityKey.mapFromPlayer(me), false);
+            game.getStack().addAllTriggeredAbilitiesToStack();
+        }
+
+        if (cmd.has("resolve_first") && cmd.get("resolve_first").getAsBoolean()) {
+            game.getStack().resolveStack();
+            game.getStack().addAllTriggeredAbilitiesToStack();
+        }
+
+        JsonObject result = new JsonObject();
+        result.add("orig_stack", describeStack(game));
+        result.add("orig_effects", describeEffects(game));
+        try {
+            GameCopier copier = new GameCopier(game).withStack(true);  // as GameSimulator.forRollout copies
+            Game copy = copier.makeCopy();
+            result.addProperty("copied", true);
+            result.add("copy_stack", describeStack(copy));
+            result.add("copy_effects", describeEffects(copy));
+            result.addProperty("dropped", copier.getStackEntriesDropped());
+            result.addProperty("drop_reason", String.valueOf(copier.getLastStackDropReason()));
+            result.addProperty("orig_spells_cast_this_turn", me.getSpellsCastThisTurn());
+            result.addProperty("copy_spells_cast_this_turn", copy.getPlayer(me.getId()).getSpellsCastThisTurn());
+            if (cmd.has("resolve") && cmd.get("resolve").getAsBoolean()) {
+                Player meCopy = copy.getPlayer(me.getId());
+                JsonArray cast = new JsonArray();
+                int guard = 0;
+                while (!copy.getStack().isEmpty() && guard++ < 20) {
+                    int before = copy.getStack().size();
+                    copy.getStack().resolveStack();
+                    copy.getStack().addAllTriggeredAbilitiesToStack();
+                    if (copy.getStack().size() >= before) {
+                        // the top resolved and put something on the stack: a spell cast while it resolved
+                        cast.add(copy.getStack().peekAbility().getHostCard().getName());
+                    }
+                }
+                result.add("copy_cast", cast);
+                JsonArray hand = new JsonArray();
+                for (Card c : meCopy.getCardsIn(ZoneType.Hand)) {
+                    hand.add(c.getName());
+                }
+                result.add("copy_hand_after", hand);
+                result.addProperty("orig_stack_after", game.getStack().size());
+            }
+        } catch (RuntimeException e) {
+            result.addProperty("copied", false);
+            result.addProperty("error", e.toString());
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", result);
+        return res;
+    }
+
+    private static JsonArray describeStack(Game game) {
+        JsonArray out = new JsonArray();
+        for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
+            SpellAbility sa = si.getSpellAbility();
+            JsonObject o = new JsonObject();
+            o.addProperty("source", sa.getHostCard().getName());
+            o.addProperty("kind", sa.isSpell() ? "spell" : sa.isTrigger() ? "trigger" : "ability");
+            o.addProperty("in_zone", sa.getHostCard().getZone() != null ? sa.getHostCard().getZone().getZoneType().name() : "none");
+            o.addProperty("same_game", sa.getHostCard().getGame() == game);
+            o.addProperty("controller", sa.getActivatingPlayer().getName());
+            if (sa.isSpell()) {
+                o.addProperty("cast_sa", sa.getHostCard().getCastSA() == sa);
+            }
+            out.add(o);
+        }
+        return out;
+    }
+
+    private static JsonArray describeEffects(Game game) {
+        JsonArray out = new JsonArray();
+        for (Card c : game.getCardsIn(ZoneType.Command)) {
+            JsonObject o = new JsonObject();
+            o.addProperty("name", c.getName());
+            JsonArray modes = new JsonArray();
+            for (Trigger t : c.getTriggers()) {
+                modes.add(t.getMode().name());
+            }
+            o.add("triggers", modes);
+            if (c.hasChosenNumber()) {
+                o.addProperty("chosen_number", c.getChosenNumber());
+            }
+            out.add(o);
+        }
+        return out;
     }
 
     private static List<Card> place(Game game, Player p, JsonObject cmd, String key, ZoneType zone) {
