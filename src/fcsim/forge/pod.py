@@ -127,6 +127,7 @@ def play_forge_batch(
     wait_for_limit: bool = False,
     pilot: str = "llm",
     search: dict | None = None,
+    positions: bool = False,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -286,6 +287,7 @@ def play_forge_batch(
                 include_log=include_log,
                 ai_simulation=ai_simulation,
                 search=(search or {}) if pilot == "search" else None,
+                positions=positions,
                 on_decision=handle_decision if agents else None,
             )
         except LimitReached as exc:
@@ -302,6 +304,9 @@ def play_forge_batch(
 
         # Save log separately to keep result.json compact and fast to aggregate
         log_lines = res.pop("log", None)
+        position_table = res.pop("positions", None)
+        if position_table:
+            (game_dir / "positions.json").write_text(json.dumps(position_table), encoding="utf-8")
         if log_lines:
             (game_dir / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 
