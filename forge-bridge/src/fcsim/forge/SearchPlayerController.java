@@ -569,8 +569,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 stats.failure("the play could not be made in the copy: " + whyNotPlayable(cand.sa, sim, meSim));
                 return null;
             }
+            Player turnOwner = g.getPhaseHandler().getPlayerTurn();
             resolveAll(g, deadline);
             playToEndOfTurn(g, phaseEnds, deadline);
+            playOwedExtraTurns(g, turnOwner, deadline);
             playOnToTurnsOf(g, meSim, cfg.horizon, deadline);
             long te = System.nanoTime();
             double[] p = SearchEval.evaluate(g, cfg);
@@ -683,6 +685,28 @@ public final class SearchPlayerController extends PlayerControllerAi {
             if (t != PhaseType.CLEANUP) {
                 playOut(g, active, deadline);
             }
+        }
+    }
+
+    /**
+     * A turn is not over while its player is owed extra turns: they are played out (up to {@code cfg.extraTurns}) before
+     * the rollout is judged, so an extra turn is valued by what is done with it, as the turn it extends is. The same rule
+     * for every seat; it costs nothing when no extra turn is owed.
+     */
+    private void playOwedExtraTurns(Game g, Player owner, long deadline) {
+        if (owner == null) {
+            return;
+        }
+        PhaseHandler ph = g.getPhaseHandler();
+        Runnable resolver = () -> resolveAll(g, deadline);
+        for (int i = 0; i < cfg.extraTurns && !g.isGameOver() && owner.isInGame()
+                && ph.getExtraTurnForPlayer(owner) > 0; i++) {
+            checkDeadline(deadline);
+            if (!ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, resolver) || g.isGameOver() || ph.getPlayerTurn() != owner) {
+                return;
+            }
+            stats.extraTurnsPlayed++;
+            playToEndOfTurn(g, false, deadline);
         }
     }
 
@@ -851,6 +875,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         long candidates;
         long rollouts;
+        long extraTurnsPlayed;
         int fallbacks;
         final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
         int failures;
@@ -963,6 +988,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("unsearched", unsearched);
             o.addProperty("over_turn_cap", cappedTurns);
             o.addProperty("repeated_state", repeated);
+            o.addProperty("extra_turns_played", extraTurnsPlayed);
             o.addProperty("deviations_from_heuristic", deviations);
             o.addProperty("within_margin", withinMargin);
             if (!pairedSe.isEmpty()) {

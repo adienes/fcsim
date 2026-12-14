@@ -901,3 +901,12 @@ def test_the_bridge_build_compiles_the_forge_patches_and_drops_stale_ones(tmp_pa
     current, stale = _patch_classes(build, patches)
     assert sorted(c.name for c in current) == ["Kept$1.class", "Kept.class"]
     assert [c.name for c in stale] == ["Gone.class"]
+
+
+def test_bridge_a_game_copy_keeps_the_extra_turns_a_player_is_owed(forge_worker):
+    # Forge keeps pending extra turns in a private stack the copier never read: a rollout begun after Time Warp resolved
+    # took no extra turn, and the copy's players showed none coming.
+    _, res = _probe(forge_worker, {"probe": "copy_extra_turns", "extra_turns": 2})
+    r = res["result"]
+    assert r["original"] == {"Seat0": 2, "Seat1": 0, "next": "Seat0"}
+    assert r["copy"] == r["original"]

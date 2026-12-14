@@ -37,6 +37,10 @@
  *     rollout, so the search never chose one. A card keeps the list of cards it exiled (Maralen, Fae Ascendant casts
  *     "from among cards exiled with" it), and a source no longer in the game (a copy of Apex of Power cast by Mizzix's
  *     Mastery) gets a stand-in made in the copy: the effect named nothing there, and its cards could not be cast.
+ *  8. Pending extra turns are copied. PhaseHandler keeps them in a private stack with no accessor, read here by
+ *     reflection; the copy had none, so a rollout begun after Time Warp resolved never took the turn and the copy's
+ *     players showed no extra turn coming. Each turn keeps its player; delayed triggers tied to an extra turn and its
+ *     skip-untap ability are not copied (none of the decks tested here has one).
  */
 package forge.ai.simulation;
 
@@ -212,6 +216,7 @@ public class GameCopier {
         PhaseHandler origPhaseHandler = origGame.getPhaseHandler();
         Player newPlayerTurn = playerMap.get(origPhaseHandler.getPlayerTurn());
         newGame.getPhaseHandler().devModeSet(origPhaseHandler.getPhase(), newPlayerTurn, origPhaseHandler.getTurn());
+        copyExtraTurns(origPhaseHandler, newGame);  // fcsim: note 8
         newGame.getTriggerHandler().suppressMode(TriggerType.ChangesZone);
         for (Player p : newGame.getPlayers()) {
             ((PlayerZoneBattlefield) p.getZone(ZoneType.Battlefield)).setTriggers(false);
@@ -1213,5 +1218,29 @@ public class GameCopier {
             return result;
         // TODO: Have only one GameObject map?
         return playerMap.inverse().get(o);
+    }
+
+    /** fcsim (note 8): the original's pending extra turns, bottom of the stack first, for the copy's players. */
+    @SuppressWarnings("unchecked")
+    private void copyExtraTurns(PhaseHandler from, Game newGame) {
+        try {
+            java.lang.reflect.Field f = PhaseHandler.class.getDeclaredField("extraTurns");
+            f.setAccessible(true);
+            java.util.Stack<forge.game.phase.ExtraTurn> src = (java.util.Stack<forge.game.phase.ExtraTurn>) f.get(from);
+            java.util.Stack<forge.game.phase.ExtraTurn> dst =
+                    (java.util.Stack<forge.game.phase.ExtraTurn>) f.get(newGame.getPhaseHandler());
+            dst.clear();
+            for (forge.game.phase.ExtraTurn et : src) {
+                Player p = playerMap.get(et.getPlayer());
+                if (p != null) {
+                    dst.push(new forge.game.phase.ExtraTurn(p));
+                }
+            }
+            for (Player p : newGame.getPlayers()) {
+                p.setExtraTurnCount(newGame.getPhaseHandler().getExtraTurnForPlayer(p));
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("fcsim: cannot read PhaseHandler.extraTurns", e);
+        }
     }
 }

@@ -56,6 +56,9 @@ final class BridgeProbe {
         if ("copy_stack".equals(kind)) {
             return copyStack(cmd);
         }
+        if ("copy_extra_turns".equals(kind)) {
+            return copyExtraTurns(cmd);
+        }
         if ("copy_exile_play".equals(kind)) {
             return copyExilePlay(cmd);
         }
@@ -603,6 +606,37 @@ final class BridgeProbe {
             out.add(o);
         }
         return out;
+    }
+
+    /** A copy of a two-player game in which seat 0 is owed "extra_turns" extra turns: each player's count, and who is next. */
+    private static JsonObject copyExtraTurns(JsonObject cmd) {
+        List<RegisteredPlayer> players = new ArrayList<>();
+        for (String n : new String[]{"Seat0", "Seat1"}) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(n, null)));
+        }
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        int n = cmd.has("extra_turns") ? cmd.get("extra_turns").getAsInt() : 1;
+        for (int i = 0; i < n; i++) {
+            game.getPhaseHandler().addExtraTurn(me);
+        }
+        Game copy = new GameCopier(game).makeCopy();
+        JsonObject result = new JsonObject();
+        for (Game g : new Game[]{game, copy}) {
+            JsonObject o = new JsonObject();
+            for (Player p : g.getPlayers()) {
+                o.addProperty(p.getName(), g.getPhaseHandler().getExtraTurnForPlayer(p));
+            }
+            o.addProperty("next", g.getPhaseHandler().getNextTurn().getName());
+            result.add(g == game ? "original" : "copy", o);
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", result);
+        return res;
     }
 
     private static List<Card> place(Game game, Player p, JsonObject cmd, String key, ZoneType zone) {

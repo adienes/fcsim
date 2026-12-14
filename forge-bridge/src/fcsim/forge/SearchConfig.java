@@ -36,6 +36,8 @@ final class SearchConfig {
      * taken, a creature that attacks), at the cost of time and of more of the heuristic's own play in the result.
      */
     int horizon = 0;
+    /** Extra turns the active player is owed are played out before a rollout is judged, up to this many. */
+    int extraTurns = 3;
     /** Evaluator points per extra turn a player has coming when a rollout ends (Forge's evaluator only). */
     double extraTurnValue = 300;
     /** Plays the heuristic AI makes per main phase in a rollout. */
@@ -62,6 +64,7 @@ final class SearchConfig {
         if (o.has("temperature")) c.temperature = o.get("temperature").getAsDouble();
         if (o.has("margin")) c.margin = o.get("margin").getAsDouble();
         if (o.has("horizon")) c.horizon = Math.max(0, o.get("horizon").getAsInt());
+        if (o.has("extra_turns")) c.extraTurns = Math.max(0, o.get("extra_turns").getAsInt());
         if (o.has("eval_weights") && !"forge".equals(o.has("evaluator") ? o.get("evaluator").getAsString() : "learned")) {
             c.learned = LearnedEval.fromJson(o.getAsJsonObject("eval_weights"));
         }
@@ -85,6 +88,7 @@ final class SearchConfig {
         o.addProperty("horizon", horizon);
         o.addProperty("extra_turn_value", extraTurnValue);
         o.addProperty("max_plays_per_main", maxPlaysPerMain);
+        o.addProperty("extra_turns", extraTurns);
         o.addProperty("max_searches_per_turn", maxSearchesPerTurn);
         o.addProperty("decision_cap_ms", decisionCapMs);
         o.addProperty("rollout_cap_ms", rolloutCapMs);

@@ -67,6 +67,8 @@ def parsers(commands) -> None:
     pod.add_argument("--search-margin", type=float, default=0.0, metavar="M",
                      help="--pilot search: the gain in the seat's probability of winning over the heuristic's own choice, "
                      "paired seed by seed, that another candidate must exceed to replace it (default 0)")
+    pod.add_argument("--search-extra-turns", type=int, default=3, metavar="N",
+                     help="--pilot search: extra turns the active player is owed are played out before a rollout is judged, up to N (default 3)")
     pod.add_argument("--search-horizon", type=int, default=0, metavar="H",
                      help="--pilot search: a rollout plays to the end of this turn (0, default), or on through every seat's "
                      "turns to the end of the searching seat's next turn (1), and so on")
@@ -239,7 +241,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             search_seats=args.search_seats if args.pilot == "search" else None,
             search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
                     "temperature": args.search_temperature, "evaluator": args.search_eval,
-                    "margin": args.search_margin, "horizon": args.search_horizon} if args.pilot == "search" else None,
+                    "margin": args.search_margin, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns} if args.pilot == "search" else None,
             positions=args.positions,
         )
         print()
