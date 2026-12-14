@@ -26,8 +26,9 @@
  *     Spells keep their modes and X too, and a copy of a spell stays a copy. No trigger runs while the stack is put
  *     back. Before, a rollout taken with Gandalf's beginning-of-combat trigger on the stack played on without it.
  *  5. The spells cast this turn are copied (an upstream TODO): every copy started the turn with none cast.
- *  6. Effect cards (and emblems) keep their triggers, replacement effects and SVars: Surge to Victory's damage
- *     trigger and the monarch's end-step draw were lost in every copy.
+ *  6. Effect cards (and emblems) keep their triggers, replacement effects, SVars and choices: Surge to Victory's damage
+ *     trigger and the monarch's end-step draw were lost in every copy, and Kaza, Roil Chaser's cost reduction was 0.
+ *     The chosen number of any card is copied (it was not).
  */
 package forge.ai.simulation;
 
@@ -954,26 +955,19 @@ public class GameCopier {
             if (!counters.isEmpty()) {
                 newCard.setCounters(HashMultiset.create(counters));
             }
-            if (c.hasChosenPlayer()) {
-                newCard.setChosenPlayer(playerMap.get(c.getChosenPlayer()));
-            }
-            if (c.hasChosenType()) {
-                newCard.setChosenType(c.getChosenType());
-            }
-            if (c.hasChosenType2()) {
-                newCard.setChosenType2(c.getChosenType2());
-            }
-            if (c.hasChosenColor()) {
-                newCard.setChosenColors(Lists.newArrayList(c.getChosenColors()));
-            }
-            if (c.hasNamedCard()) {
-                newCard.setNamedCards(Lists.newArrayList(c.getNamedCards()));
-            }
+            copyChoices(c, newCard);
 
             newCard.setSprocket(c.getSprocket());
 
             newCard.setSVars(c.getSVars());
             newCard.copyChangedSVarsFrom(c);
+        }
+
+        if (zone == ZoneType.Command) {
+            // fcsim: an effect's choices too. Kaza, Roil Chaser's "the next instant or sorcery spell costs {X} less"
+            // keeps X as the effect's chosen number: a copy reduced by 0, and the spell the seat could cast could not
+            // be paid for in any rollout.
+            copyChoices(c, newCard);
         }
 
         if (zone == ZoneType.Exile && c.isFaceDown()) {
@@ -993,6 +987,29 @@ public class GameCopier {
             newGame.getStackZone().add(newCard);
         } else {
             zoneOwner.getZone(zone).add(newCard);
+        }
+    }
+
+    /** The choices made for a card (a player, a creature type, a color, a name, a number), as the copy has them. */
+    private void copyChoices(Card c, Card newCard) {
+        if (c.hasChosenPlayer()) {
+            newCard.setChosenPlayer(playerMap.get(c.getChosenPlayer()));
+        }
+        if (c.hasChosenType()) {
+            newCard.setChosenType(c.getChosenType());
+        }
+        if (c.hasChosenType2()) {
+            newCard.setChosenType2(c.getChosenType2());
+        }
+        if (c.hasChosenColor()) {
+            newCard.setChosenColors(Lists.newArrayList(c.getChosenColors()));
+        }
+        if (c.hasNamedCard()) {
+            newCard.setNamedCards(Lists.newArrayList(c.getNamedCards()));
+        }
+        // fcsim: and the chosen number, which was not copied at all
+        if (c.hasChosenNumber()) {
+            newCard.setChosenNumber(c.getChosenNumber());
         }
     }
 

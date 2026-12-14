@@ -754,7 +754,7 @@ def test_bridge_a_game_copy_keeps_a_trigger_on_the_stack_and_it_resolves_in_the_
 def test_bridge_a_game_copy_keeps_an_ability_whose_source_was_sacrificed(forge_worker):
     # A Clue sacrificed to pay for its own ability has ceased to exist when the ability is on the stack: the copy's
     # ability has a last-known copy of the token as its source, and resolves (draws) in the copy.
-    _, res = _probe(forge_worker, {"probe": "copy_stack", "sacrifice": "c_a_clue_draw", "battlefield": ["Wastes"] * 2,
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "activate": "c_a_clue_draw", "battlefield": ["Wastes"] * 2,
                                    "library": ["Island"] * 5, "resolve": True})
     r = res["result"]
     assert r["copied"], r.get("error")
@@ -779,6 +779,13 @@ def test_bridge_a_game_copy_keeps_an_effects_trigger_and_the_spells_cast_this_tu
     _, res = _probe(forge_worker, {"probe": "copy_stack", "monarch": True, "library": ["Island"] * 3})
     r = res["result"]
     assert r["copy_effects"] == r["orig_effects"] == [{"name": "The Monarch", "triggers": ["Phase", "DamageDone"]}]
+    # Kaza, Roil Chaser's next instant or sorcery costs {X} less, X its effect's chosen number: 2 Wizards. The copy had
+    # no number, a reduction of 0, and the spell the seat could cast could not be paid for in any rollout.
+    _, res = _probe(forge_worker, {"probe": "copy_stack", "activate": "Kaza, Roil Chaser",
+                                   "battlefield": ["Talrand, Sky Summoner"], "resolve_first": True})
+    r = res["result"]
+    (kaza,) = [e for e in r["orig_effects"] if e["name"].startswith("Kaza")]
+    assert kaza["chosen_number"] == 2 and kaza in r["copy_effects"]
 
 
 def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):

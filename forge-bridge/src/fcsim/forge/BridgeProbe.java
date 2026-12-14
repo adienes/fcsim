@@ -275,12 +275,12 @@ final class BridgeProbe {
      * zone. Seat 0 (Forge's AI, as in every copy) has "battlefield", "hand", "library" and "graveyard". Then, in order:
      * "surge" casts Surge to Victory from the hand at the first instant or sorcery in the graveyard and resolves it (its
      * effect has the combat damage trigger); "monarch" makes seat 0 the monarch (an effect with an end-step trigger);
-     * "sacrifice" activates the first non-mana ability of that permanent (a card name, or a token script such as
-     * "c_a_clue_draw") and sacrifices it, leaving the ability on the stack; "combat" moves to seat 0's beginning of combat
-     * and puts the triggers that start there on the stack; "resolve_first" resolves the top of the stack once (Gandalf's
-     * trigger casts the free spell). The result: the stack and the command zone's triggers, in the
-     * original and in the copy, and with "resolve", what resolving the copy's stack with the copy's AIs did (each spell
-     * cast, and the hand after).
+     * "activate" puts that permanent (a card name, or a token script such as "c_a_clue_draw") onto the battlefield and
+     * activates its first non-mana ability as Forge's AI does, paying the cost (a Clue is sacrificed), leaving the ability
+     * on the stack; "combat" moves to seat 0's beginning of combat and puts the triggers that start there on the stack;
+     * "resolve_first" resolves the top of the stack once (Gandalf's trigger casts the free spell). The result: the stack,
+     * and the command zone's triggers and chosen numbers, in the original and in the copy, and with "resolve", what
+     * resolving the copy's stack with the copy's AIs did (each spell cast, and the hand after).
      */
     private static JsonObject copyStack(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
@@ -322,8 +322,8 @@ final class BridgeProbe {
         if (cmd.has("monarch") && cmd.get("monarch").getAsBoolean()) {
             game.getAction().becomeMonarch(me, null);
         }
-        if (cmd.has("sacrifice")) {
-            String what = cmd.get("sacrifice").getAsString();
+        if (cmd.has("activate")) {
+            String what = cmd.get("activate").getAsString();
             Card source;
             PaperCard pc = BridgeMain.lookupCard(what);
             if (pc != null) {
@@ -438,6 +438,9 @@ final class BridgeProbe {
                 modes.add(t.getMode().name());
             }
             o.add("triggers", modes);
+            if (c.hasChosenNumber()) {
+                o.addProperty("chosen_number", c.getChosenNumber());
+            }
             out.add(o);
         }
         return out;
