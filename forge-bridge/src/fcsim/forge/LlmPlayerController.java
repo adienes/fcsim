@@ -1473,6 +1473,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     CardCollection blockers = combat.getBlockers(a);
                     if (!blockers.isEmpty() && !CombatUtil.canAttackerBeBlockedWithAmount(a, blockers.size(), combat)) {
                         System.err.println("[fcsim-bridge] declare_blockers: too few blockers for " + a + ", dropped " + blockers);
+                        dropped("block on " + a.getName() + ": too few blockers");
                         for (Card blk : blockers) {
                             combat.removeBlockAssignment(a, blk);
                         }
