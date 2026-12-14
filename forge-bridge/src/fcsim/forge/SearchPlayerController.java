@@ -513,17 +513,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     /** An error in a rollout, with where Forge threw it, so a recurring one can be found. */
     private static String describe(Throwable e) {
-        String where = "";
+        // the first six frames in Forge or the bridge: where it was thrown and what called it
+        StringBuilder where = new StringBuilder();
+        int frames = 0;
         for (StackTraceElement f : e.getStackTrace()) {
-            if (f.getClassName().startsWith("forge.")) {
-                where = " at " + f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName()
-                        + ":" + f.getLineNumber();
-                break;
+            if (frames < 6 && (f.getClassName().startsWith("forge.") || f.getClassName().startsWith("fcsim."))) {
+                where.append(frames++ == 0 ? " at " : " < ")
+                        .append(f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1)).append('.')
+                        .append(f.getMethodName()).append(':').append(f.getLineNumber());
             }
         }
-        String msg = e.getMessage() == null ? "" : ": " + e.getMessage().replaceAll("\\s+", " ");
-        if (msg.length() > 90) {
-            msg = msg.substring(0, 90);
+        // the message without the identity hash, so one fault on one card counts as one reason
+        String msg = e.getMessage() == null ? "" : ": " + e.getMessage().replaceAll("\\s+", " ").replaceAll("/\\d+$", "");
+        if (msg.length() > 70) {
+            msg = msg.substring(0, 70);
         }
         return "error: " + e.getClass().getSimpleName() + where + msg;
     }

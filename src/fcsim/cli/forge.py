@@ -65,8 +65,8 @@ def parsers(commands) -> None:
                      help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
     pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
                      help="--pilot search: rollouts per candidate, on the same seeds for every candidate (default 4)")
-    pod.add_argument("--search-temperature", type=float, default=400.0, metavar="T",
-                     help="--pilot search: softmax temperature turning evaluator scores into win probabilities (default 400)")
+    pod.add_argument("--search-temperature", type=float, default=2000.0, metavar="T",
+                     help="--pilot search: softmax temperature turning evaluator scores into win probabilities (default 2000)")
     pod.add_argument(
         "--scope",
         choices=["tactical", "full"],

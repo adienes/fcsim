@@ -12,8 +12,14 @@ final class SearchConfig {
     int maxCandidates = 8;
     /** R: rollouts per candidate. Every candidate is played on the same R seeds (common random numbers). */
     int rolloutsPerCandidate = 4;
-    /** Softmax temperature, in evaluator points, turning each player's score into a probability of winning. */
-    double temperature = 400;
+    /**
+     * Softmax temperature, in evaluator points, turning each player's score into a probability of winning. Fitted on
+     * the end-of-turn scores of five all-search games (155 turns): no temperature predicted the winner better than a
+     * uniform guess, and at 400 the softmax saturated (the median spread between seats is about 1500 points), so a
+     * seat far behind saw 0 for every line. At 2000 the value is close to linear in the seat's lead over the table,
+     * which still ranks the lines.
+     */
+    double temperature = 2000;
     /** Evaluator points per extra turn a player has coming when a rollout ends. */
     double extraTurnValue = 300;
     /** Plays the heuristic AI makes per main phase in a rollout. */
