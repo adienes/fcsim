@@ -77,6 +77,23 @@ def _matches_type(value: Any, expected: str | list[str]) -> bool:
     return False
 
 
+def _bounds_error(key: str, val: Any, spec: dict) -> str | None:
+    """JSON Schema's numeric and array bounds: minimum/maximum, minItems/maxItems, uniqueItems."""
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        if "minimum" in spec and val < spec["minimum"]:
+            return f"key {key!r} must be at least {spec['minimum']}, got {val}"
+        if "maximum" in spec and val > spec["maximum"]:
+            return f"key {key!r} must be at most {spec['maximum']}, got {val}"
+    if isinstance(val, list):
+        if "minItems" in spec and len(val) < spec["minItems"]:
+            return f"key {key!r} needs at least {spec['minItems']} items, got {len(val)}"
+        if "maxItems" in spec and len(val) > spec["maxItems"]:
+            return f"key {key!r} takes at most {spec['maxItems']} items, got {len(val)}"
+        if spec.get("uniqueItems") and len({json.dumps(v, sort_keys=True) for v in val}) < len(val):
+            return f"key {key!r} has repeated items"
+    return None
+
+
 def validate_against_schema(data: Any, schema: dict | None) -> str | None:
     """Lightweight JSON-schema validator for Forge decision frames. Returns error message or None."""
     if schema is None:
@@ -99,11 +116,15 @@ def validate_against_schema(data: Any, schema: dict | None) -> str | None:
             return f"key {key!r} has wrong type (got {type(val).__name__}, expected {spec['type']})"
         if "enum" in spec and val not in spec["enum"]:
             return f"key {key!r} must be one of {spec['enum']}, got {val!r}"
+        if err := _bounds_error(key, val, spec):
+            return err
         if isinstance(val, list) and isinstance(spec.get("items"), dict):
             item_spec = spec["items"]
             for i, item in enumerate(val):
                 if "type" in item_spec and not _matches_type(item, item_spec["type"]):
                     return f"key {key!r}[{i}] has wrong type"
+                if err := _bounds_error(f"{key}[{i}]", item, item_spec):
+                    return err
                 if item_spec.get("type") == "object" and isinstance(item, dict):
                     err = validate_against_schema(item, item_spec)
                     if err:

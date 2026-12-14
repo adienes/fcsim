@@ -17,7 +17,7 @@ from ..agents import Budget, LimitReached, Runner
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
-from .agent import SeatAgent, build_system_prompt
+from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
 from .report import aggregate_forge, render_report
 from .runtime import ForgeWorker
 
@@ -125,6 +125,7 @@ def play_forge_batch(
     heap_mb: int = 2048,
     out_root: str | Path = "games",
     wait_for_limit: bool = False,
+    pilot: str = "llm",
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -136,13 +137,18 @@ def play_forge_batch(
     A subscription limit reached by a pilot stops the batch: the game it came in is recorded as stopped and left out of
     the win rates, and the games not yet begun are not played. With `wait_for_limit`, the pilot waits for the limit to
     reset and the game goes on.
+
+    `pilot` says who answers the seats `llm_seats` names: "llm" (a model, through `runner_factory`) or "random" (a seeded
+    random choice among the legal options, no model calls).
     """
+    if pilot not in ("llm", "random"):
+        raise ValueError(f"Unknown pilot {pilot!r}: 'llm' or 'random'.")
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     specs = _load_seat_specs(deck_paths, database, deck_primers=deck_primers, allow_illegal=allow_illegal)
     names = [s["name"] for s in specs]
     llm_original_indices = resolve_llm_seats(llm_seats, names)
-    if llm_original_indices and runner_factory is None:
+    if llm_original_indices and pilot == "llm" and runner_factory is None:
         raise ValueError("LLM seats requested but no runner_factory was provided.")
 
     base_seed = seed if seed is not None else secrets.randbelow(2**31)
@@ -162,6 +168,7 @@ def play_forge_batch(
         "base_seed": base_seed,
         "max_rounds": max_rounds,
         "scope": scope,
+        "pilot": pilot,
         "ai_simulation": ai_simulation,
         "shuffle_seats": shuffle_seats,
         "seats": [
@@ -220,7 +227,7 @@ def play_forge_batch(
         decisions_path = game_dir / "decisions.jsonl"
 
         seat_payloads = []
-        agents: dict[int, SeatAgent] = {}
+        agents: dict[int, Pilot] = {}
         for seat_pos, orig_idx in enumerate(order):
             s = specs[orig_idx]
             is_llm = orig_idx in llm_original_indices
@@ -233,7 +240,16 @@ def play_forge_batch(
                     "main": s["main"],
                 }
             )
-            if is_llm:
+            if is_llm and pilot == "random":
+                agents[seat_pos] = RandomPilot(
+                    seat_index=seat_pos,
+                    name=s["name"],
+                    seed=f"pilot-{g_seed}-{seat_pos}",
+                    decisions_log=decisions_path,
+                    echo=safe_echo if games == 1 else None,
+                    notify=safe_echo,
+                )
+            elif is_llm:
                 assert runner_factory is not None
                 sys_prompt = build_system_prompt(s["name"], s["commanders"], s["decklist_text"], s["primer"])
                 agents[seat_pos] = SeatAgent(
@@ -274,7 +290,7 @@ def play_forge_batch(
         finally:
             worker_pool.put(worker)
             for agent in agents.values():
-                close = getattr(agent.runner, "close", None)
+                close = getattr(getattr(agent, "runner", None), "close", None)
                 if callable(close):
                     close()
 

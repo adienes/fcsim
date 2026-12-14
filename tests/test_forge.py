@@ -9,7 +9,15 @@ import pytest
 
 from fcsim.agents import Budget, BudgetExceeded, LimitReached, Reply, RunnerError
 from fcsim.cli import parser
-from fcsim.forge.agent import SeatAgent, build_system_prompt, format_decision_prompt
+from fcsim.forge.agent import (
+    DECISIONS,
+    RandomPilot,
+    SeatAgent,
+    answer_schema,
+    build_system_prompt,
+    check_answer,
+    format_decision_prompt,
+)
 from fcsim.forge.pod import resolve_llm_seats
 from fcsim.forge.report import aggregate_forge, render_against, render_report, wilson_ci
 
@@ -45,10 +53,47 @@ def test_resolve_llm_seats():
         resolve_llm_seats("nonexistent", names)
 
 
+_STATE = {
+    "round": 1,
+    "turn": 1,
+    "phase": "MAIN1",
+    "active_player": "Gandalf",
+    "viewer": "Gandalf",
+    "is_your_turn": True,
+    "players": [
+        {"name": "Gandalf", "life": 40, "alive": True, "hand_count": 7, "lands_untapped": 0, "lands_total": 0, "battlefield": [], "command_zone": []},
+        {"name": "Rakdos", "life": 40, "alive": True, "hand_count": 7, "lands_untapped": 0, "lands_total": 0, "battlefield": [], "command_zone": []},
+    ],
+    "hand": [{"id": 1, "name": "Island", "mana_cost": "", "types": "Basic Land — Island", "oracle_text": ""}],
+    "stack": [],
+    "recent_log": [],
+}
+
+
+def _frame(decision: str, labels: list[str], lo: int = 1, hi: int = 1, **extra) -> dict:
+    return {"decision": decision, "source": extra.pop("source", ""), "title": extra.pop("title", decision), "state": _STATE,
+            "options": [{"index": i, "label": label} for i, label in enumerate(labels)], "min": lo, "max": hi, **extra}
+
+
+_MULLIGAN = _frame("mulligan", ["Keep this hand", "Mulligan: shuffle this hand into your library and draw a new one"])
+_ATTACK = {
+    "decision": "declare_attackers", "source": "", "title": "Declare attackers", "state": _STATE, "min": 2, "max": 2,
+    "groups": [{"group": 0, "label": "Grizzly Bears 2/2", "id": 7}, {"group": 1, "label": "Serra Angel 4/4 [Flying]", "id": 8}],
+    "options": [
+        {"index": 0, "label": "Don't attack", "group": 0},
+        {"index": 1, "label": "Attack Rakdos, 40 life, 0 untapped creature(s)", "group": 0, "defender_id": 2},
+        {"index": 2, "label": "Don't attack", "group": 1},
+        {"index": 3, "label": "Attack Rakdos, 40 life, 0 untapped creature(s)", "group": 1, "defender_id": 2},
+    ],
+}
+_X = {"decision": "choose_number", "source": "Blue Sun's Zenith", "title": "Choose X", "state": _STATE,
+      "description": "Target player draws X cards.", "number_min": 0, "number_max": 95}
+
+
 def test_seat_agent_decisions_and_budget_fallback(tmp_path: Path):
     runner = ScriptedRunner([
-        {"keep": True, "why": "Three lands and Sol Ring."},
-        {"action": "play", "index": 0, "why": "Play Island for turn."},
+        {"choices": [0], "why": "Three lands and Sol Ring."},
+        {"choices": [0], "why": "Play Island for turn."},
         BudgetExceeded("limit hit"),
     ])
     log_path = tmp_path / "decisions.jsonl"
@@ -59,34 +104,11 @@ def test_seat_agent_decisions_and_budget_fallback(tmp_path: Path):
         system_prompt=build_system_prompt("Gandalf", ["Gandalf, Party Guest"]),
         decisions_log=log_path,
     )
-    sample_state = {
-        "round": 1,
-        "turn": 1,
-        "phase": "MAIN1",
-        "active_player": "Gandalf",
-        "viewer": "Gandalf",
-        "is_your_turn": True,
-        "players": [
-            {"name": "Gandalf", "life": 40, "alive": True, "hand_count": 7, "lands_untapped": 0, "lands_total": 0, "battlefield": [], "command_zone": []},
-            {"name": "Rakdos", "life": 40, "alive": True, "hand_count": 7, "lands_untapped": 0, "lands_total": 0, "battlefield": [], "command_zone": []},
-        ],
-        "hand": [{"id": 1, "name": "Island", "mana_cost": "", "types": "Basic Land — Island", "oracle_text": ""}],
-        "stack": [],
-        "recent_log": [],
-    }
-    r1 = agent.decide({"decision": "mulligan", "state": sample_state, "cards_to_bottom_if_keep": 0, "first_player": "Gandalf"})
-    assert r1["keep"] is True
-
-    r2 = agent.decide({
-        "decision": "choose_action",
-        "state": sample_state,
-        "is_my_main": True,
-        "options": [{"index": 0, "kind": "play_land", "card": "Island", "mana_cost": "no cost", "zone": "Hand", "description": "Play Island"}],
-    })
-    assert r2["action"] == "play" and r2["index"] == 0
+    assert agent.decide(_MULLIGAN)["choices"] == [0]
+    assert agent.decide(_frame("choose_action", ["Play Island", "Pass priority (go on to the next step)"]))["choices"] == [0]
 
     # Budget exceeded falls back cleanly to Forge AI and stays in fallback mode, and says why in the decisions log
-    r3 = agent.decide({"decision": "declare_attackers", "state": sample_state, "attackers": [], "defenders": []})
+    r3 = agent.decide(_ATTACK)
     assert r3["fallback_ai"] is True and r3["reason"] == "budget: limit hit"
     assert agent.budget_exhausted is True
     assert agent.calls == 2
@@ -96,10 +118,37 @@ def test_seat_agent_decisions_and_budget_fallback(tmp_path: Path):
     assert dict(agent.fallback_reasons) == {"budget: limit hit": 1}
 
 
+def test_the_decisions_log_keeps_indices_labels_and_why(tmp_path: Path):
+    log_path = tmp_path / "decisions.jsonl"
+    agent = SeatAgent(seat_index=1, name="Gandalf", runner=ScriptedRunner([
+        {"choices": [1, 2], "why": "Both attack."},
+        {"number": 7, "why": "Draw seven."},
+    ]), system_prompt="", decisions_log=log_path)
+    agent.decide(_ATTACK)
+    agent.decide(_X)
+    attack, number = (json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines())
+    assert attack["decision"] == "declare_attackers" and attack["choices"] == [1, 2] and attack["why"] == "Both attack."
+    assert attack["labels"] == ["Attack Rakdos, 40 life, 0 untapped creature(s)", "Don't attack"]
+    assert number["number"] == 7 and number["labels"] == ["7"] and number["source"] == "Blue Sun's Zenith"
+
+
+def test_a_broken_answer_is_asked_again_once_then_handed_to_forge(tmp_path: Path):
+    runner = ScriptedRunner([
+        {"choices": [5], "why": "No such option."},
+        {"choices": [1], "why": "Mulligan."},
+        {"choices": [0, 1], "why": "Two for one."},
+        {"choices": [], "why": "None."},
+    ])
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="", decisions_log=tmp_path / "d.jsonl")
+    assert agent.decide(_MULLIGAN)["choices"] == [1]
+    assert "broke a rule: choice 5 is not one of the 2 options" in runner.prompts[1]
+    fell = agent.decide(_MULLIGAN)
+    assert fell["fallback_ai"] is True and fell["reason"].startswith("answer broke the frame's rules twice")
+    assert agent.calls == 4 and agent.fallbacks == 1
+
+
 _QUOTA = ("agy failed (ERROR): Individual quota reached. Please upgrade your subscription to increase your limits. "
           "Resets in 1h2m3s.: RESOURCE_EXHAUSTED (code 429)")
-_MULLIGAN = {"decision": "mulligan", "state": {"round": 0, "turn": 0, "phase": "NONE", "players": [], "hand": [], "stack": []},
-             "cards_to_bottom_if_keep": 0, "first_player": "Gandalf"}
 
 
 def test_a_subscription_limit_stops_the_game_instead_of_handing_it_to_forge(tmp_path: Path):
@@ -114,9 +163,9 @@ def test_a_subscription_limit_stops_the_game_instead_of_handing_it_to_forge(tmp_
 
 def test_with_wait_for_limit_the_seat_waits_for_the_reset_and_asks_again():
     slept: list[float] = []
-    runner = ScriptedRunner([RunnerError(_QUOTA), {"keep": True, "why": "Lands and a Signet."}])
+    runner = ScriptedRunner([RunnerError(_QUOTA), {"choices": [0], "why": "Lands and a Signet."}])
     agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="", wait_for_limit=True, sleep=slept.append)
-    assert agent.decide(_MULLIGAN)["keep"] is True
+    assert agent.decide(_MULLIGAN)["choices"] == [0]
     assert slept == [3723 + 120] and len(runner.prompts) == 2 and agent.fallbacks == 0 and agent.calls == 1
 
 
@@ -125,7 +174,7 @@ def test_every_fallback_keeps_its_reason(tmp_path: Path):
     log_path = tmp_path / "decisions.jsonl"
     agent = SeatAgent(seat_index=2, name="Gandalf", runner=runner, system_prompt="", decisions_log=log_path)
     assert agent.decide(_MULLIGAN)["reason"].startswith("model error: agy did not return JSON")
-    assert agent.decide({"decision": "no_such_decision", "state": {}})["reason"] == "no schema for the decision 'no_such_decision'"
+    assert agent.decide({"decision": "no_such_decision", "state": {}})["reason"] == "no such decision 'no_such_decision'"
     assert agent.fallbacks == 2 and len(agent.fallback_reasons) == 2
     assert [json.loads(line)["seat"] for line in log_path.read_text(encoding="utf-8").splitlines()] == [2, 2]
 
@@ -134,9 +183,10 @@ def test_format_decision_prompt_includes_options():
     frame = {
         "decision": "choose_modes",
         "source": "Akroma's Will",
+        "title": "Choose modes",
         "min": 1,
         "max": 2,
-        "modes": [{"index": 0, "description": "Flying, vigilance, double strike"}, {"index": 1, "description": "Lifelink, indestructible, protection"}],
+        "options": [{"index": 0, "label": "Flying, vigilance, double strike"}, {"index": 1, "label": "Lifelink, indestructible, protection"}],
         "state": {
             "round": 6, "turn": 22, "phase": "COMBAT_BEGIN", "active_player": "Gandalf", "viewer": "Gandalf",
             "is_your_turn": True,
@@ -152,9 +202,10 @@ def test_format_decision_prompt_includes_options():
         },
     }
     prompt = format_decision_prompt(frame)
-    assert "Akroma's Will" in prompt
+    assert "DECISION: Choose modes (source: Akroma's Will)" in prompt
     assert "[0] Flying, vigilance, double strike" in prompt
     assert "[1] Lifelink, indestructible, protection" in prompt
+    assert "ANSWER: `choices`, 1 to 2 option indices (each at most once)." in prompt
     assert "equipped: Wizard's Staff" in prompt
     assert "attached to Gogo, Master of Mimicry" in prompt
 
@@ -292,36 +343,30 @@ def test_cli_parses_forge_subcommands():
     a2 = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--games", "10", "--workers", "4", "--llm", "0"])
     assert a2.games == 10 and a2.workers == 4 and a2.llm == "0"
 
+    assert a2.pilot == "llm" and p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--pilot", "random"]).pilot == "random"
+
     a3 = p.parse_args(["forge", "report", "games/batch1", "--deck", "gandalf"])
     assert a3.deck == "gandalf"
 
 
 def test_format_choose_number_and_type_entity():
-    base_state = {
-        "round": 5, "turn": 17, "phase": "UPKEEP", "active_player": "Vohar", "viewer": "Vohar",
-        "is_your_turn": True, "players": [], "hand": [], "stack": [], "recent_log": [],
-    }
-    num_prompt = format_decision_prompt({
-        "decision": "choose_number",
-        "source": "Blue Sun's Zenith",
-        "title": "Choose X",
-        "min": 0,
-        "max": 95,
-        "description": "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.",
-        "oracle_text": "Target player draws X cards.",
-        "state": base_state,
-    })
-    assert "Blue Sun's Zenith" in num_prompt
-    assert "integer from 0 to 95" in num_prompt
+    # A range too wide to list is asked as a bounded number; a short one comes as options like any other choice.
+    num_prompt = format_decision_prompt(_X)
+    assert "DECISION: Choose X (source: Blue Sun's Zenith)" in num_prompt
+    assert "ANSWER: `number`, an integer from 0 to 95." in num_prompt
+    assert answer_schema(_X)["properties"]["number"] == {"type": "integer", "minimum": 0, "maximum": 95}
+    assert check_answer(_X, {"number": 96, "why": ""}) == "96 is outside 0 to 95"
+    assert check_answer(_X, {"number": 95, "why": ""}) is None
 
-    type_prompt = format_decision_prompt({
-        "decision": "choose_entity",
-        "source": "Raise the Palisade",
-        "title": "Choose a creature type",
-        "optional": False,
-        "options": [{"index": 0, "kind": "type", "name": "Wizard"}, {"index": 1, "kind": "type", "name": "Spirit"}],
-        "state": base_state,
-    })
+    listed = {**_frame("choose_number", ["0", "1", "2", "3"], title="Choose X"), "source": "Pull from Tomorrow"}
+    for o in listed["options"]:
+        o["value"] = o["index"]
+    listed_prompt = format_decision_prompt(listed)
+    assert "  [3] 3\n" in listed_prompt and "value" not in listed_prompt
+    assert "ANSWER: `choices`, exactly one option index." in listed_prompt
+
+    type_prompt = format_decision_prompt(_frame("choose_entity", ["Wizard", "Spirit"], title="Choose a creature type",
+                                                source="Raise the Palisade"))
     assert "[0] Wizard" in type_prompt
     assert "[1] Spirit" in type_prompt
     assert "None's None" not in type_prompt
@@ -330,13 +375,13 @@ def test_format_choose_number_and_type_entity():
 def test_stream_json_helpers_and_mock_session(tmp_path: Path):
     import stat
     from fcsim.agents.stream import PersistentStreamRunner, extract_json_object, validate_against_schema
-    from fcsim.forge.agent import _SCHEMAS
 
     assert extract_json_object('```json\n{"action": "pass", "why": "hold"}\n```') == {"action": "pass", "why": "hold"}
     assert extract_json_object('Sure: {"number": 5, "why": "kill board"}') == {"number": 5, "why": "kill board"}
-    assert validate_against_schema({"action": "pass", "why": "ok"}, _SCHEMAS["choose_action"]) is None
-    assert validate_against_schema({"action": "bogus", "why": "ok"}, _SCHEMAS["choose_action"]) is not None
-    assert validate_against_schema({"action": "pass"}, _SCHEMAS["choose_action"]) is not None
+    action = answer_schema(_frame("choose_action", ["Cast Ponder {U}", "Pass priority"]))
+    assert validate_against_schema({"choices": [1], "why": "ok"}, action) is None
+    assert validate_against_schema({"choices": [2], "why": "ok"}, action) is not None
+    assert validate_against_schema({"choices": [1]}, action) is not None
 
     # Fake stream-json CLI supporting both claude and agy envelopes + incremental cumulative cost/tokens
     fake_claude = tmp_path / "fake-claude"
@@ -351,7 +396,7 @@ def test_stream_json_helpers_and_mock_session(tmp_path: Path):
         "    if turn == 2:\n"
         "        resp = 'not json'\n"
         "    else:\n"
-        "        resp = json.dumps({'action': 'pass', 'why': f'turn {turn}'})\n"
+        "        resp = json.dumps({'choices': [1], 'why': f'turn {turn}'})\n"
         "    out = {'type': 'result', 'subtype': 'success', 'is_error': False, 'result': resp, 'total_cost_usd': 0.01 * turn, 'usage': {'input_tokens': 100, 'output_tokens': 20}}\n"
         "    print(json.dumps(out), flush=True)\n",
         encoding="utf-8",
@@ -360,20 +405,20 @@ def test_stream_json_helpers_and_mock_session(tmp_path: Path):
 
     budget = Budget(max_calls=20, max_cost_usd=5.0)
     with PersistentStreamRunner("claude", budget=budget, max_turns=2, executable=str(fake_claude)) as r:
-        r1 = r.ask("sys", "p1", schema=_SCHEMAS["choose_action"])
-        assert r1.data == {"action": "pass", "why": "turn 1"}
+        r1 = r.ask("sys", "p1", schema=action)
+        assert r1.data == {"choices": [1], "why": "turn 1"}
         assert r1.cost_usd == pytest.approx(0.01)
         assert r.sessions_started == 1
 
         # Turn 2 triggers 1 repair turn -> total turns_in_session becomes 3 >= max_turns(2)
-        r2 = r.ask("sys", "p2", schema=_SCHEMAS["choose_action"])
-        assert r2.data == {"action": "pass", "why": "turn 3"}
+        r2 = r.ask("sys", "p2", schema=action)
+        assert r2.data == {"choices": [1], "why": "turn 3"}
         assert r2.cost_usd == pytest.approx(0.02)
         assert r.sessions_started == 1
 
         # Next call recycles into a fresh process!
-        r3 = r.ask("sys", "p3", schema=_SCHEMAS["choose_action"])
-        assert r3.data == {"action": "pass", "why": "turn 1"}
+        r3 = r.ask("sys", "p3", schema=action)
+        assert r3.data == {"choices": [1], "why": "turn 1"}
         assert r.sessions_started == 2
 
     # Fake agy stream-json CLI (init handshake + event='result' + cumulative tokens)
@@ -386,17 +431,17 @@ def test_stream_json_helpers_and_mock_session(tmp_path: Path):
         "for line in sys.stdin:\n"
         "    if not line.strip(): continue\n"
         "    turn += 1\n"
-        "    out = {'event': 'result', 'result': {'status': 'SUCCESS', 'response': json.dumps({'keep': True, 'why': f'agy {turn}'}), 'usage': {'input_tokens': 500 * turn, 'output_tokens': 25 * turn, 'cache_read_tokens': 400 * (turn - 1)}}}\n"
+        "    out = {'event': 'result', 'result': {'status': 'SUCCESS', 'response': json.dumps({'choices': [0], 'why': f'agy {turn}'}), 'usage': {'input_tokens': 500 * turn, 'output_tokens': 25 * turn, 'cache_read_tokens': 400 * (turn - 1)}}}\n"
         "    print(json.dumps(out), flush=True)\n",
         encoding="utf-8",
     )
     fake_agy.chmod(fake_agy.stat().st_mode | stat.S_IEXEC)
 
     with PersistentStreamRunner("agy", budget=Budget(max_calls=20, max_cost_usd=None), max_turns=5, executable=str(fake_agy)) as a:
-        a1 = a.ask("sys", "mull1", schema=_SCHEMAS["mulligan"])
-        a2 = a.ask("sys", "mull2", schema=_SCHEMAS["mulligan"])
-        assert a1.data == {"keep": True, "why": "agy 1"}
-        assert a2.data == {"keep": True, "why": "agy 2"}
+        a1 = a.ask("sys", "mull1", schema=answer_schema(_MULLIGAN))
+        a2 = a.ask("sys", "mull2", schema=answer_schema(_MULLIGAN))
+        assert a1.data == {"choices": [0], "why": "agy 1"}
+        assert a2.data == {"choices": [0], "why": "agy 2"}
         assert a2.tokens["input_tokens"] == 500  # incremental delta, not cumulative 1000!
         assert a2.tokens["cache_read_tokens"] == 400
         assert a.sessions_started == 1
@@ -443,12 +488,162 @@ def test_forge_dir_strict_fork_no_fallbacks(tmp_path: Path, monkeypatch: pytest.
     assert forge_jar(root) == jar.resolve()
 
 
-def test_a_free_cast_offer_says_forge_has_checked_it_is_legal():
-    note = "Forge has already checked the conditions: every card offered here meets them now."
-    confirm = format_decision_prompt({"decision": "confirm", "source": "Gandalf, Party Guest",
-                                      "message": "Do you want to play Jeskai Revelation?", "note": note, "state": {}})
-    entity = format_decision_prompt({"decision": "choose_entity", "source": "Gandalf, Party Guest", "title": "Select a card to play",
-                                     "optional": True, "note": note, "state": {},
-                                     "options": [{"index": 0, "name": "Time Warp", "controller": "Gandalf", "zone": "Hand"}]})
-    assert note in confirm and note in entity
-    assert note not in format_decision_prompt({"decision": "confirm", "source": "X", "message": "Pay {2}?", "state": {}})
+def test_a_free_cast_offer_shows_the_limit_forge_computed():
+    """2026-12-13: at X=10 a pilot said X was 2 and declined a free Jeskai Revelation three times. The limit is a fact on the
+    option now, computed by Forge, not something to work out from the card's text."""
+    confirm = {
+        "decision": "confirm", "source": "Gandalf, Party Guest", "title": "Cast the card this effect offers, or decline",
+        "state": _STATE, "min": 1, "max": 1,
+        "options": [
+            {"index": 0, "label": "Cast Time Warp without paying its mana cost", "id": 4, "mana_value": 5,
+             "max_mana_value": 6, "free": True, "legal_now": True, "text": "Target player takes an extra turn after this one."},
+            {"index": 1, "label": "Decline: cast nothing", "decline": True},
+        ],
+    }
+    prompt = format_decision_prompt(confirm)
+    assert ("[0] Cast Time Warp without paying its mana cost (mana value 5; max mana value 6; free yes; legal now yes)"
+            " — Target player takes an extra turn after this one.") in prompt
+    assert "[1] Decline: cast nothing\n" in prompt
+    assert "Forge has already checked" not in prompt
+
+
+def _every_kind() -> list[dict]:
+    frames = [
+        _MULLIGAN,
+        _frame("mulligan_bottom", ["Island — Basic Land", "Sol Ring {1} — Artifact", "Ponder {U} — Sorcery"], 2, 2),
+        _frame("choose_action", ["Cast Ponder {U}", "Pass priority", "Pass until the stack has resolved", "Repeat a sequence"]),
+        {**_frame("choose_loop", ["Activate Basalt Monolith: {3}: Untap", "Cast Ponder {U}"], 1, 10), "ordered": True, "repeats": True},
+        _ATTACK,
+        {**_ATTACK, "decision": "declare_blockers", "title": "Declare blockers",
+         "options": [{**o, "label": o["label"].replace("Attack", "Block")} for o in _ATTACK["options"]]},
+        _frame("choose_targets", ["Rakdos (you), 40 life", "Sol Ring (Rakdos's, Battlefield)"], 1, 1),
+        {**_frame("choose_modes", ["Draw a card", "Scry 2", "Counter target spell"], 1, 2), "repeats": False},
+        _frame("choose_cards", ["Ponder {U} — Sorcery", "Time Warp {3}{U}{U} — Sorcery"], 0, 1),
+        _frame("choose_entity", ["White", "Blue", "Choose none"]),
+        _frame("confirm", ["Yes", "No"], description="Shuffle your library?"),
+        _X,
+    ]
+    assert {f["decision"] for f in frames} == set(DECISIONS)
+    return frames
+
+
+@pytest.mark.parametrize("frame", _every_kind(), ids=lambda f: f["decision"])
+def test_every_decision_kind_renders_options_and_takes_indices(frame: dict):
+    prompt = format_decision_prompt(frame)
+    assert f"DECISION: {frame['title']}" in prompt and "ANSWER: `" in prompt
+    for o in frame.get("options") or []:
+        assert f"[{o['index']}] {o['label']}" in prompt
+    schema = answer_schema(frame)
+    assert schema["required"] == (["number", "why"] if "number_min" in frame else ["choices", "why"])
+
+    # A seeded random pilot always answers within the frame's rules, and its answer passes the same schema.
+    from fcsim.agents.stream import validate_against_schema
+    pilot = RandomPilot(seat_index=0, name="Gandalf", seed=7)
+    for _ in range(50):
+        answer = pilot.answer(frame)
+        assert check_answer(frame, answer) is None
+        assert validate_against_schema(answer, schema) is None
+    if "number_min" not in frame:
+        n = len(frame["options"])
+        assert check_answer(frame, {"choices": [n], "why": ""}) == f"choice {n} is not one of the {n} options"
+        assert check_answer(frame, {"choices": "0", "why": ""}) is not None
+
+
+def test_combat_takes_exactly_one_choice_per_creature():
+    assert check_answer(_ATTACK, {"choices": [1, 3], "why": ""}) is None
+    assert check_answer(_ATTACK, {"choices": [0, 1], "why": ""}) == "group 0 (Grizzly Bears 2/2) needs exactly one choice, got 2"
+    assert check_answer(_ATTACK, {"choices": [1], "why": ""}).startswith("group 1")
+    prompt = format_decision_prompt(_ATTACK)
+    assert "Serra Angel 4/4 [Flying]:\n  [2] Don't attack\n  [3] Attack Rakdos" in prompt
+    assert "ANSWER: `choices`, exactly one option index from each group." in prompt
+
+
+def test_the_random_pilot_is_seeded_and_calls_no_model(tmp_path: Path):
+    def play(seed: int) -> list:
+        pilot = RandomPilot(seat_index=0, name="Gandalf", seed=seed, decisions_log=tmp_path / f"{seed}.jsonl")
+        return [pilot.decide(f) for f in _every_kind()]
+
+    assert play(3) == play(3) != play(4)
+    logged = [json.loads(line) for line in (tmp_path / "3.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(logged) == 2 * len(_every_kind()) and all(r["why"] == "random" and r["cost_usd"] == 0.0 for r in logged)
+
+
+def test_the_answer_schema_bounds_are_validated():
+    from fcsim.agents.stream import validate_against_schema
+    frame = _frame("choose_cards", ["a", "b", "c"], 1, 2)
+    schema = answer_schema(frame)
+    assert validate_against_schema({"choices": [0, 2], "why": ""}, schema) is None
+    assert "at most 2" in validate_against_schema({"choices": [0, 1, 2], "why": ""}, schema)
+    assert "at least 1" in validate_against_schema({"choices": [], "why": ""}, schema)
+    assert "at most 2" in validate_against_schema({"choices": [3], "why": ""}, schema)
+    assert "repeated" in validate_against_schema({"choices": [1, 1], "why": ""}, schema)
+    assert validate_against_schema({"choices": [1, 1], "why": ""}, answer_schema({**frame, "repeats": True})) is None
+
+
+def _forge_worker():
+    from fcsim.forge.runtime import ForgeError, ForgeWorker, find_java_bin, forge_dir
+    try:
+        forge_dir()
+        find_java_bin("javac")
+    except ForgeError as exc:
+        pytest.skip(f"no Forge checkout to probe: {exc}")
+    return ForgeWorker()
+
+
+@pytest.fixture(scope="module")
+def forge_worker():
+    worker = _forge_worker()
+    with worker:
+        yield worker
+
+
+def _probe(worker, cmd: dict, pick=lambda frame: {"choices": [0], "why": "probe"}) -> tuple[list[dict], dict]:
+    frames: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        frames.append(frame)
+        return pick(frame)
+
+    return frames, worker.probe(cmd, answer)
+
+
+def test_bridge_a_lone_free_cast_is_two_options_with_the_limit_forge_computed(forge_worker):
+    # Three legendary Wizards: Gandalf's X is twice that, 6, as Forge counts it from the card's own script.
+    frames, res = _probe(forge_worker, {"probe": "play_offer", "offer": ["Time Warp"],
+                                        "battlefield": ["Gandalf, Party Guest", "Alania, Divergent Storm", "Talrand, Sky Summoner"]},
+                         pick=lambda f: {"choices": [1], "why": "keep it"})
+    (frame,) = frames
+    assert frame["decision"] == "confirm" and frame["source"] == "Gandalf, Party Guest" and (frame["min"], frame["max"]) == (1, 1)
+    cast, decline = frame["options"]
+    assert cast["label"] == "Cast Time Warp without paying its mana cost"
+    assert (cast["mana_value"], cast["max_mana_value"], cast["free"], cast["legal_now"]) == (5, 6, True, True)
+    assert decline == {"index": 1, "label": "Decline: cast nothing", "decline": True}
+    assert res["result"] == ""  # declined: nothing cast
+
+    frames, res = _probe(forge_worker, {"probe": "play_offer", "battlefield": ["Gandalf, Party Guest"],
+                                        "offer": ["Brainstorm", "Opt"]}, pick=lambda f: {"choices": [1], "why": "Opt"})
+    (frame,) = frames
+    assert frame["decision"] == "choose_entity"
+    assert [o["label"] for o in frame["options"]] == ["Cast Brainstorm without paying its mana cost",
+                                                      "Cast Opt without paying its mana cost", "Decline: cast nothing"]
+    assert {o.get("max_mana_value") for o in frame["options"][:2]} == {2}
+    assert res["result"] == "Opt"
+
+
+def test_bridge_a_short_number_range_is_options_and_a_wide_one_is_a_bounded_number(forge_worker):
+    frames, res = _probe(forge_worker, {"probe": "number", "min": 2, "max": 6}, pick=lambda f: {"choices": [3], "why": ""})
+    assert [o["label"] for o in frames[0]["options"]] == ["2", "3", "4", "5", "6"] and res["result"] == 5
+    frames, res = _probe(forge_worker, {"probe": "number", "min": 0, "max": 95}, pick=lambda f: {"number": 40, "why": ""})
+    assert (frames[0]["number_min"], frames[0]["number_max"], "options" in frames[0]) == (0, 95, False) and res["result"] == 40
+
+
+def test_bridge_attackers_choose_one_option_each(forge_worker):
+    def attack_with_the_angel(frame: dict) -> dict:
+        return {"choices": [next(o["index"] for o in frame["options"] if o["group"] == g["group"]
+                                 and (o["label"] != "Don't attack") == ("Serra" in g["label"])) for g in frame["groups"]], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "attack", "battlefield": ["Grizzly Bears", "Serra Angel"]}, attack_with_the_angel)
+    (frame,) = frames
+    assert [g["label"] for g in frame["groups"]] == ["Grizzly Bears 2/2", "Serra Angel 4/4 [Flying, Vigilance]"]
+    assert [o["label"] for o in frame["options"] if o["group"] == 0] == ["Don't attack", "Attack Opponent, 20 life, 0 untapped creature(s)"]
+    assert res["result"] == ["Serra Angel -> Opponent"]

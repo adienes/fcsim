@@ -70,6 +70,7 @@ public final class BridgeMain {
                     }
                     case "check_cards" -> handleCheckCards(cmd);
                     case "run_game" -> handleRunGame(cmd);
+                    case "probe" -> protocol.send(BridgeProbe.run(cmd, protocol));
                     case "quit" -> {
                         JsonObject bye = new JsonObject();
                         bye.addProperty("kind", "bye");
@@ -101,7 +102,7 @@ public final class BridgeMain {
      * "Black Panther's Redirection", while the pilot's list and primer named the cards. A list that names the crossover
      * printing itself keeps it.
      */
-    private static PaperCard lookupCard(String rawName) {
+    static PaperCard lookupCard(String rawName) {
         PaperCard pc = lookupAnyPrinting(rawName);
         if (pc == null || !pc.hasFlavorName() || pc.getDisplayName().equalsIgnoreCase(rawName.trim())) return pc;
         for (PaperCard other : FModel.getMagicDb().getCommonCards().getAllCards(pc.getRules())) {

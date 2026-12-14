@@ -14,7 +14,6 @@ import forge.game.combat.Combat;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseHandler;
 import forge.game.player.Player;
-import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.zone.ZoneType;
 
@@ -286,36 +285,6 @@ public final class StateSerializer {
             }
         }
         if (cnts.size() > 0) o.add("counters", cnts);
-        return o;
-    }
-
-    public static JsonObject serializeAbility(int index, SpellAbility sa) {
-        JsonObject o = new JsonObject();
-        o.addProperty("index", index);
-        Card host = sa.getHostCard();
-        o.addProperty("card", host != null ? host.getName() : "");
-        o.addProperty("card_id", host != null ? host.getId() : -1);
-        o.addProperty("zone", host != null && host.getZone() != null ? host.getZone().getZoneType().name() : "");
-        if (sa.isSpell()) {
-            String costStr = "";
-            if (sa.getPayCosts() != null) {
-                costStr = sa.getPayCosts().toSimpleString();
-                if (costStr == null || costStr.trim().isEmpty()) {
-                    costStr = "FREE";
-                }
-            } else if (host != null && host.getManaCost() != null) {
-                costStr = host.getManaCost().toString();
-            }
-            o.addProperty("mana_cost", costStr);
-        } else {
-            // Do NOT show the permanent's casting cost on activated abilities (e.g. Vohar's {T} loot is free, not {U}{B}!)
-            o.addProperty("mana_cost", "");
-        }
-        o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
-        o.addProperty("description", clip(sa.getDescription(), 260));
-        if (host != null && !sa.isLandAbility()) {
-            o.addProperty("oracle_text", clip(host.getOracleText(), 280));
-        }
         return o;
     }
 

@@ -1,12 +1,20 @@
-"""LLM player agent for MTG Forge decisions.
+"""Pilots for MTG Forge decisions.
 
-Translates Forge's structured decision frames into compact, high-signal prompts and strict JSON
-schemas, calling any fcsim Runner (Claude Code, Codex, or scripted) with zero MCP/tool overhead.
+Every decision Forge sends is a list of legal options the engine enumerated, and every answer is the indices of the options
+chosen: `{"choices": [...], "why": ...}`. A frame is `{decision, source, title, description?, options: [{index, label,
+...facts}], min, max}` beside the state. Two shapes extend it: a combat frame lists `groups` (one per creature) and its
+options name their group, and the answer takes one option from each; a number from a range too wide to list (more than
+`MAX_LISTED_NUMBERS` values, in the bridge) has `number_min`/`number_max` and no options, and the answer is `{"number": n}`.
+`repeats` lets an index come more than once and `ordered` says the order of the choices is the order they are carried out.
+
+A pilot is anything with `decide(frame) -> answer`: `SeatAgent` asks a model, `RandomPilot` picks at random (no model calls;
+it doubles as a fuzzer for the bridge).
 """
 
 from __future__ import annotations
 
 import json
+import random
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -15,137 +23,80 @@ from pathlib import Path
 
 from ..agents import BudgetExceeded, LimitReached, Runner, RunnerError, seconds_until_reset
 
-_SCHEMAS: dict[str, dict] = {
-    "mulligan": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["keep", "why"],
-        "properties": {
-            "keep": {"type": "boolean"},
-            "why": {"type": "string", "description": "One short sentence."},
-        },
-    },
-    "mulligan_bottom": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["indices", "why"],
-        "properties": {
-            "indices": {"type": "array", "items": {"type": "integer"}},
-            "why": {"type": "string"},
-        },
-    },
-    "choose_action": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["action", "why"],
-        "properties": {
-            "action": {"type": "string", "enum": ["play", "pass", "pass_stack", "pass_until_my_turn", "float_mana", "loop"]},
-            "index": {"type": ["integer", "null"], "description": "Option index when action is 'play'."},
-            "steps": {
-                "type": ["array", "null"],
-                "items": {"type": "integer"},
-                "description": "Ordered option indices to repeat each iteration when action is 'loop'.",
-            },
-            "repeat": {"type": ["integer", "null"], "description": "Iterations (1-100) when action is 'loop'."},
-            "float_mana": {"type": ["boolean", "null"], "description": "When action is 'loop', float safe painless {T} mana sources before each iteration (default true)."},
-            "why": {"type": "string", "description": "One short sentence."},
-        },
-    },
-    "declare_attackers": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["attacks", "why"],
-        "properties": {
-            "attacks": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["attacker_id", "defender_id"],
-                    "properties": {
-                        "attacker_id": {"type": "integer"},
-                        "defender_id": {"type": "integer"},
-                    },
-                },
-            },
-            "why": {"type": "string"},
-        },
-    },
-    "declare_blockers": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["blocks", "why"],
-        "properties": {
-            "blocks": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["blocker_id", "attacker_id"],
-                    "properties": {
-                        "blocker_id": {"type": "integer"},
-                        "attacker_id": {"type": "integer"},
-                    },
-                },
-            },
-            "why": {"type": "string"},
-        },
-    },
-    "choose_targets": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["indices", "why"],
-        "properties": {
-            "indices": {"type": "array", "items": {"type": "integer"}},
-            "why": {"type": "string"},
-        },
-    },
-    "choose_modes": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["indices", "why"],
-        "properties": {
-            "indices": {"type": "array", "items": {"type": "integer"}},
-            "why": {"type": "string"},
-        },
-    },
-    "choose_cards": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["indices", "why"],
-        "properties": {
-            "indices": {"type": "array", "items": {"type": "integer"}},
-            "why": {"type": "string"},
-        },
-    },
-    "choose_entity": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["index", "why"],
-        "properties": {
-            "index": {"type": ["integer", "null"]},
-            "why": {"type": "string"},
-        },
-    },
-    "confirm": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["confirm", "why"],
-        "properties": {
-            "confirm": {"type": "boolean"},
-            "why": {"type": "string"},
-        },
-    },
-    "choose_number": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["number", "why"],
-        "properties": {
-            "number": {"type": "integer"},
-            "why": {"type": "string"},
-        },
-    },
-}
+DECISIONS = (
+    "mulligan", "mulligan_bottom", "choose_action", "choose_loop", "declare_attackers", "declare_blockers",
+    "choose_targets", "choose_modes", "choose_cards", "choose_entity", "confirm", "choose_number",
+)
+
+_WHY = {"type": "string", "description": "One short sentence."}
+
+
+def is_number_frame(frame: dict) -> bool:
+    return "number_min" in frame
+
+
+def choice_bounds(frame: dict) -> tuple[int, int]:
+    """How many choices the answer takes: one per group in combat, else the frame's min and max."""
+    if frame.get("groups"):
+        n = len(frame["groups"])
+        return n, n
+    return int(frame.get("min", 1)), int(frame.get("max", 1))
+
+
+def answer_schema(frame: dict) -> dict:
+    """The JSON schema of an answer to this frame: indices into its options, as many as it allows; or a bounded number."""
+    if is_number_frame(frame):
+        number = {"type": "integer", "minimum": frame["number_min"], "maximum": frame["number_max"]}
+        return {"type": "object", "additionalProperties": False, "required": ["number", "why"],
+                "properties": {"number": number, "why": _WHY}}
+    lo, hi = choice_bounds(frame)
+    n = len(frame.get("options") or [])
+    choices: dict = {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": max(0, n - 1)},
+                     "minItems": lo, "maxItems": hi}
+    if not frame.get("repeats"):
+        choices["uniqueItems"] = True
+    return {"type": "object", "additionalProperties": False, "required": ["choices", "why"],
+            "properties": {"choices": choices, "why": _WHY}}
+
+
+def check_answer(frame: dict, data: object) -> str | None:
+    """Why an answer breaks the frame's rules, or None. The bridge checks the same rules again before acting on it."""
+    if not isinstance(data, dict):
+        return "the answer is not a JSON object"
+    if is_number_frame(frame):
+        number = data.get("number")
+        if not isinstance(number, int) or isinstance(number, bool):
+            return "the answer has no integer `number`"
+        if not frame["number_min"] <= number <= frame["number_max"]:
+            return f"{number} is outside {frame['number_min']} to {frame['number_max']}"
+        return None
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not all(isinstance(c, int) and not isinstance(c, bool) for c in choices):
+        return "the answer has no list of option indices in `choices`"
+    options = frame.get("options") or []
+    for c in choices:
+        if not 0 <= c < len(options):
+            return f"choice {c} is not one of the {len(options)} options"
+    if not frame.get("repeats") and len(set(choices)) < len(choices):
+        return "an option was chosen twice"
+    if frame.get("groups"):
+        per_group = Counter(options[c].get("group") for c in choices)
+        for g in range(len(frame["groups"])):
+            if per_group[g] != 1:
+                return f"group {g} ({frame['groups'][g].get('label', '')}) needs exactly one choice, got {per_group[g]}"
+        return None
+    lo, hi = choice_bounds(frame)
+    if not lo <= len(choices) <= hi:
+        return f"{len(choices)} choices where {lo} to {hi} are allowed"
+    return None
+
+
+def chosen_labels(frame: dict, data: dict) -> list[str]:
+    """The labels of the options an answer chose (or the number it gave)."""
+    if is_number_frame(frame):
+        return [str(data.get("number"))]
+    options = frame.get("options") or []
+    return [options[c]["label"] for c in data.get("choices") or [] if isinstance(c, int) and 0 <= c < len(options)]
 
 
 def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: str = "", primer: str = "") -> str:
@@ -156,7 +107,8 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
         "automatically. Your sole job is to make strong strategic Magic decisions from the legal options provided.",
         "Play to win: prioritize curving out, hitting land drops, deploying your engine, protecting key "
         "permanents, assessing multiplayer threats, holding interaction for game-winning plays, and closing lethal.",
-        "Always return valid JSON matching the requested schema. Keep `why` to one concise sentence.",
+        "Each decision lists its legal options by index. Answer with the indices of the options you choose, as JSON "
+        "matching the requested schema. Keep `why` to one concise sentence.",
     ]
     if primer.strip():
         parts.append("\nDECK PRIMER:\n" + primer.strip()[:3500])
@@ -267,134 +219,85 @@ def format_state(state: dict) -> str:
     return "\n".join(lines)
 
 
-def format_decision_prompt(frame: dict) -> str:
-    """Build the user prompt for a specific Forge decision frame."""
-    decision = frame["decision"]
-    header = format_state(frame["state"])
-    lines = [header, ""]
+# Option keys the renderer does not print as facts: the label says it, or it is for code (ids, groups, kinds).
+_NOT_FACTS = frozenset({"index", "label", "text", "group", "id", "card_id", "defender_id", "attacker_id", "action", "kind",
+                        "decline", "value"})
 
-    if decision == "mulligan":
-        bottom = frame.get("cards_to_bottom_if_keep", 0)
-        free_note = "Your first mulligan in Commander is free (draw 7, bottom 0)." if bottom == 0 else f"If you keep, you must put {bottom} card(s) on the bottom of your library."
-        lines.append(
-            f"DECISION: Opening hand mulligan. First player: {frame.get('first_player')}. {free_note}\n"
-            "Should you keep this hand (keep=true) or mulligan (keep=false)?"
-        )
-    elif decision == "mulligan_bottom":
-        lines.append(f"DECISION: Choose exactly {frame['count']} card index/indices from your hand to put on the bottom of your library:")
-        for o in frame.get("options", []):
-            lines.append(f"  [{o['index']}] {o['name']} {o.get('mana_cost', '')} [{o.get('types', '')}]")
-    elif decision == "choose_action":
-        if frame.get("is_my_main"):
-            lines.append("DECISION: Your main phase (stack empty). Choose one legal action (`action='play'` with `index`), or `action='pass'` to move to the next phase.")
-        elif frame["state"].get("is_your_turn"):
-            lines.append("DECISION: Priority on your turn. Choose `action='play'` with `index`, `action='pass'`, or `action='pass_stack'` to let the current stack resolve.")
-        else:
-            lines.append(
-                "DECISION: Priority on an opponent's turn. Choose `action='play'` with `index` to respond, "
-                "`action='pass'` to pass once, `action='pass_stack'` to let the current stack resolve, or "
-                "`action='pass_until_my_turn'` if you have no interaction you want to cast until your next turn (the engine still wakes you if targeted or on a big spell turn)."
-            )
-        lines.append(
-            "COMBO SHORTCUT: Use `action='float_mana'` to tap safe painless {T} mana sources into your pool. "
-            "To run a deterministic combo loop (e.g. Basalt Monolith+Forensic Gadgeteer, Sands of Time+copier+Vohar) "
-            "through real Forge rules without spending dozens of turns, use `action='loop'` with `steps=[indices]`, "
-            "`repeat=N` (1-100), and `float_mana=true` (auto-aborts immediately if an opponent responds)."
-        )
-        lines.append("LEGAL ACTIONS:")
-        for o in frame.get("options", []):
-            zone_tag = f" [from {o['zone']}]" if o.get("zone") and o["zone"] != "Hand" else ""
-            cost_tag = f" {o['mana_cost']}" if o.get("mana_cost") and o["mana_cost"] != "no cost" else ""
-            lines.append(f"  [{o['index']}] ({o['kind']}) {o['card']}{cost_tag}{zone_tag} — {o.get('description', '')}")
-    elif decision == "declare_attackers":
-        lines.append("DECISION: Declare attackers. Return `attacks` as a list of `{attacker_id, defender_id}` pairs (or `[]` to attack with nothing).")
-        lines.append("LEGAL ATTACKERS:")
-        for a in frame.get("attackers", []):
-            lines.append(f"  id={a['id']}: {_fmt_perm(a)}")
-        lines.append("DEFENDERS:")
-        for d in frame.get("defenders", []):
-            if d.get("kind") == "player":
-                lines.append(f"  id={d['id']}: {d['name']} ({d['life']} life, {d.get('untapped_creatures', 0)} untapped creatures)")
-            else:
-                lines.append(f"  id={d['id']}: Planeswalker {d['name']} (controller: {d.get('controller')}, loyalty: {d.get('loyalty')})")
-    elif decision == "declare_blockers":
-        lines.append("DECISION: Declare blockers. Return `blocks` as a list of `{blocker_id, attacker_id}` pairs (or `[]` for no blocks).")
-        lines.append("INCOMING ATTACKERS:")
-        for a in frame.get("incoming_attackers", []):
-            lines.append(f"  id={a['id']}: {_fmt_perm(a)} attacking {a.get('attacking')}")
-        lines.append("ELIGIBLE BLOCKERS:")
-        for b in frame.get("blockers", []):
-            lines.append(f"  id={b['id']}: {_fmt_perm(b)} (can block attacker ids: {b.get('can_block_ids')})")
-    elif decision == "choose_targets":
-        lines.append(f"DECISION: Choose {frame['min']} to {frame['max']} target index/indices for {frame.get('source')} ({frame.get('description')}):")
-        for c in frame.get("candidates", []):
-            if c.get("kind") == "player":
-                extra = f" ({c.get('life')} life)"
-            elif c.get("kind") == "stack_ability":
-                extra = f" [stack: {c.get('controller')}'s {c.get('description')}]"
-            else:
-                extra = f" [{c.get('controller')}'s {c.get('zone')}, {c.get('types')}]"
-            lines.append(f"  [{c['index']}] {c['name']}{extra}")
-    elif decision == "choose_modes":
-        lines.append(f"DECISION: Choose {frame['min']} to {frame['max']} mode index/indices for {frame.get('source')}:")
-        for m in frame.get("modes", []):
-            lines.append(f"  [{m['index']}] {m['description']}")
-    elif decision == "choose_cards":
-        lines.append(f"DECISION: {frame.get('title', 'Choose cards')} (source: {frame.get('source')}; pick {frame['min']} to {frame['max']} index/indices):")
-        for o in frame.get("options", []):
-            text = f" — {o['oracle_text']}" if o.get("oracle_text") else ""
-            lines.append(f"  [{o['index']}] {o['name']} {o.get('mana_cost', '')} [{o.get('types', '')}]{text}")
-    elif decision == "choose_entity":
-        opt_note = " or null to decline" if frame.get("optional") else ""
-        lines.append(f"DECISION: {frame.get('title', 'Choose one')} (source: {frame.get('source')}; pick one index{opt_note}):")
-        if frame.get("note"):
-            lines.append(frame["note"])
-        for o in frame.get("options", []):
-            if o.get("kind") == "player":
-                extra = f" ({o.get('life')} life)"
-            elif o.get("kind") == "type":
-                extra = ""
-            else:
-                extra = f" [{o.get('controller')}'s {o.get('zone')}]"
-            lines.append(f"  [{o['index']}] {o['name']}{extra}")
-    elif decision == "choose_number":
-        text = f"\nCard text: {frame['oracle_text']}" if frame.get("oracle_text") else ""
-        lines.append(
-            f"DECISION: {frame.get('title', 'Choose a number')} (source: {frame.get('source')}; "
-            f"integer from {frame['min']} to {frame['max']}): {frame.get('description', '')}{text}"
-        )
-    elif decision == "confirm":
-        note = f"\n{frame['note']}" if frame.get("note") else ""
-        lines.append(f"DECISION: Confirm optional effect from {frame.get('source')}: {frame.get('message')}{note}\nReturn confirm=true or confirm=false.")
+
+def _fmt_fact(key: str, value: object) -> str:
+    shown = "yes" if value is True else "no" if value is False else value
+    return f"{key.replace('_', ' ')} {shown}"
+
+
+def _fmt_option(o: dict) -> str:
+    line = f"  [{o['index']}] {o['label']}"
+    facts = [_fmt_fact(k, v) for k, v in o.items() if k not in _NOT_FACTS and v is not None and v != ""]
+    if facts:
+        line += f" ({'; '.join(facts)})"
+    if o.get("text"):
+        line += f" — {o['text']}"
+    return line
+
+
+def _answer_rule(frame: dict) -> str:
+    if is_number_frame(frame):
+        return f"ANSWER: `number`, an integer from {frame['number_min']} to {frame['number_max']}."
+    if frame.get("groups"):
+        return "ANSWER: `choices`, exactly one option index from each group."
+    lo, hi = choice_bounds(frame)
+    if lo == hi:
+        how = "exactly one option index" if lo == 1 else f"exactly {lo} option indices"
     else:
-        lines.append(f"DECISION: {decision}")
+        how = f"{lo} to {hi} option indices"
+    notes = []
+    if frame.get("repeats"):
+        notes.append("an index may appear more than once")
+    elif hi > 1:
+        notes.append("each at most once")
+    if frame.get("ordered"):
+        notes.append("in the order they are carried out")
+    return f"ANSWER: `choices`, {how}" + (f" ({'; '.join(notes)})" if notes else "") + "."
 
+
+def format_decision_prompt(frame: dict) -> str:
+    """The user prompt for one decision: the state, then the engine's options by index and how many to choose."""
+    lines = [format_state(frame.get("state") or {}), ""]
+    source = f" (source: {frame['source']})" if frame.get("source") else ""
+    lines.append(f"DECISION: {frame.get('title') or frame.get('decision', '')}{source}")
+    if frame.get("description"):
+        lines.append(frame["description"])
+    options = frame.get("options") or []
+    if frame.get("groups"):
+        by_group: dict[int, list[dict]] = {}
+        for o in options:
+            by_group.setdefault(o.get("group", -1), []).append(o)
+        lines.append("OPTIONS:")
+        for g in frame["groups"]:
+            lines.append(f"{g.get('label', '')}:")
+            lines.extend(_fmt_option(o) for o in by_group.get(g["group"], []))
+    elif options:
+        lines.append("OPTIONS:")
+        lines.extend(_fmt_option(o) for o in options)
+    lines.append(_answer_rule(frame))
     return "\n".join(lines)
 
 
-@dataclass
-class SeatAgent:
-    """One LLM-controlled seat inside a Forge game."""
+@dataclass(kw_only=True)
+class Pilot:
+    """Answers one seat's decisions and keeps the record: every answer, with the labels of what it chose, and every
+    decision handed to Forge's AI instead, with why."""
 
     seat_index: int
     name: str
-    runner: Runner
-    system_prompt: str
     decisions_log: Path | None = None
     echo: Callable[[str], None] | None = None
     # Said whatever `echo` is: a limit waited for, or the run's budget gone. A batch of games echoes nothing per decision.
     notify: Callable[[str], None] | None = None
-    # On a subscription limit, wait for it to reset and ask again (Forge waits on the reply as long as it takes); without
-    # this the limit stops the game. Before, every decision went to Forge's AI: in a 20-game batch on 2026-12-12,
-    # Antigravity's quota ran out in game 11, and games 11 to 20 were played more and more by Forge, the last of them wholly.
-    wait_for_limit: bool = False
-    sleep: Callable[[float], None] = time.sleep
     calls: int = 0
     seconds: float = 0.0
     cost_usd: float = 0.0
     fallbacks: int = 0
     fallback_reasons: Counter[str] = field(default_factory=Counter)
-    budget_exhausted: bool = False
     history: list[dict] = field(default_factory=list)
 
     def decide(self, frame: dict) -> dict:
@@ -404,45 +307,13 @@ class SeatAgent:
             return self._decide(frame)
         except LimitReached:
             raise
-        except Exception as exc:  # noqa: BLE001 - a fault of ours on the way to the model: Forge's AI answers, and why is kept
+        except Exception as exc:  # noqa: BLE001 - a fault of ours on the way to an answer: Forge's AI answers, and why is kept
             return self._fallback(frame, f"bridge error: {type(exc).__name__}: {exc}")
 
     def _decide(self, frame: dict) -> dict:
-        if self.budget_exhausted:
-            return self._fallback(frame, "budget: the run's limit was reached earlier in the game")
-        decision = frame.get("decision", "")
-        schema = _SCHEMAS.get(decision)
-        if schema is None:
-            return self._fallback(frame, f"no schema for the decision {decision!r}")
+        raise NotImplementedError
 
-        prompt = format_decision_prompt(frame)
-        while True:
-            t0 = time.monotonic()
-            try:
-                reply = self.runner.ask(self.system_prompt, prompt, schema=schema)
-                break
-            except BudgetExceeded as exc:
-                self.budget_exhausted = True
-                self._say(f"  [{self.name}] LLM budget reached; finishing game with Forge AI fallback.")
-                return self._fallback(frame, f"budget: {exc}")
-            except RunnerError as exc:
-                wait = seconds_until_reset(str(exc))
-                if wait is None:
-                    return self._fallback(frame, f"model error: {exc}")
-                if not self.wait_for_limit:
-                    raise LimitReached(str(exc), wait) from exc
-                self._say(f"  [{self.name}] subscription limit reached; waiting {wait // 60} minutes for it to reset, then asking again.")
-                self.sleep(wait)
-
-        dt = round(time.monotonic() - t0, 2)
-        self.calls += 1
-        self.seconds += reply.seconds or dt
-        if reply.cost_usd is not None:
-            self.cost_usd += reply.cost_usd
-        if not isinstance(reply.data, dict):
-            return self._fallback(frame, f"answer not a JSON object: {reply.text[:200]}")
-        data = reply.data
-
+    def _record(self, frame: dict, data: dict, seconds: float, cost_usd: float | None) -> dict:
         st = frame.get("state") or {}
         record = {
             "seat": self.seat_index,
@@ -450,19 +321,24 @@ class SeatAgent:
             "round": st.get("round", 0),
             "turn": st.get("turn", 0),
             "phase": st.get("phase", ""),
-            "decision": decision,
-            "answer": data,
-            "seconds": round(reply.seconds or dt, 2),
-            "cost_usd": reply.estimated_cost_usd,
+            "decision": frame.get("decision", ""),
+            "source": frame.get("source", ""),
+            "title": frame.get("title", ""),
+            **({"number": data.get("number")} if is_number_frame(frame) else {"choices": data.get("choices")}),
+            "labels": chosen_labels(frame, data),
+            "why": str(data.get("why", "")),
+            "seconds": round(seconds, 2),
+            "cost_usd": cost_usd,
         }
+        self.seconds += seconds
         self.history.append(record)
         if self.decisions_log is not None:
             with self.decisions_log.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(record, ensure_ascii=False) + "\n")
         if self.echo:
-            why = str(data.get("why", ""))[:90]
-            summary = _short_answer(decision, data, frame)
-            self.echo(f"  R{st.get('round', 0)} T{st.get('turn', 0)} {st.get('phase', '')} [{self.name}] {decision} -> {summary} ({dt:.1f}s) {why}")
+            shown = "; ".join(record["labels"])[:120]
+            self.echo(f"  R{record['round']} T{record['turn']} {record['phase']} [{self.name}] {record['decision']} -> "
+                      f"{shown} ({seconds:.1f}s) {record['why'][:90]}")
         return data
 
     def _fallback(self, frame: dict, reason: str) -> dict:
@@ -494,27 +370,101 @@ class SeatAgent:
             out(line)
 
 
-def _short_answer(decision: str, data: dict, frame: dict) -> str:
-    if decision == "choose_action":
-        act = data.get("action", "pass")
-        if act == "play" and isinstance(data.get("index"), int):
-            opts = frame.get("options") or []
-            idx = data["index"]
-            if 0 <= idx < len(opts):
-                return f"play [{idx}] {opts[idx]['card']}"
-        if act == "loop":
-            steps = data.get("steps") or []
-            rep = data.get("repeat", "?")
-            opts = frame.get("options") or []
-            names = [opts[i]["card"] for i in steps if isinstance(i, int) and 0 <= i < len(opts)]
-            return f"loop x{rep} [{' -> '.join(names) or steps}]"
-        return str(act)
-    if decision == "mulligan":
-        return "KEEP" if data.get("keep") else "MULLIGAN"
-    if decision == "declare_attackers":
-        return f"attack x{len(data.get('attacks') or [])}"
-    if decision == "declare_blockers":
-        return f"block x{len(data.get('blocks') or [])}"
-    if decision == "choose_number":
-        return f"X={data.get('number')}"
-    return json.dumps({k: v for k, v in data.items() if k != "why"})
+@dataclass(kw_only=True)
+class SeatAgent(Pilot):
+    """One LLM-piloted seat: asks its runner, checks the answer against the frame, and asks once more if it broke a rule."""
+
+    runner: Runner
+    system_prompt: str
+    # On a subscription limit, wait for it to reset and ask again (Forge waits on the reply as long as it takes); without
+    # this the limit stops the game. Before, every decision went to Forge's AI: in a 20-game batch on 2026-12-12,
+    # Antigravity's quota ran out in game 11, and games 11 to 20 were played more and more by Forge, the last of them wholly.
+    wait_for_limit: bool = False
+    sleep: Callable[[float], None] = time.sleep
+    budget_exhausted: bool = False
+
+    def _decide(self, frame: dict) -> dict:
+        if self.budget_exhausted:
+            return self._fallback(frame, "budget: the run's limit was reached earlier in the game")
+        decision = frame.get("decision", "")
+        if decision not in DECISIONS:
+            return self._fallback(frame, f"no such decision {decision!r}")
+        if not is_number_frame(frame) and not frame.get("options"):
+            return self._fallback(frame, f"no options in the {decision!r} frame")
+
+        schema = answer_schema(frame)
+        prompt = format_decision_prompt(frame)
+        spent = 0.0
+        cost = 0.0
+        err = None
+        for _ in range(2):
+            t0 = time.monotonic()
+            reply = self._ask(prompt, schema)
+            if isinstance(reply, str):
+                return self._fallback(frame, reply)
+            spent += reply.seconds or round(time.monotonic() - t0, 2)
+            self.calls += 1
+            if reply.cost_usd is not None:
+                self.cost_usd += reply.cost_usd
+            cost += reply.estimated_cost_usd or 0.0
+            err = check_answer(frame, reply.data)
+            if err is None:
+                return self._record(frame, reply.data, spent, round(cost, 6))
+            prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
+        return self._fallback(frame, f"answer broke the frame's rules twice: {err}")
+
+    def _ask(self, prompt: str, schema: dict):
+        """The runner's reply, waiting out a subscription limit if told to; or, when there is no reply to be had, why."""
+        while True:
+            try:
+                return self.runner.ask(self.system_prompt, prompt, schema=schema)
+            except BudgetExceeded as exc:
+                self.budget_exhausted = True
+                self._say(f"  [{self.name}] LLM budget reached; finishing game with Forge AI fallback.")
+                return f"budget: {exc}"
+            except RunnerError as exc:
+                wait = seconds_until_reset(str(exc))
+                if wait is None:
+                    return f"model error: {exc}"
+                if not self.wait_for_limit:
+                    raise LimitReached(str(exc), wait) from exc
+                self._say(f"  [{self.name}] subscription limit reached; waiting {wait // 60} minutes for it to reset, then asking again.")
+                self.sleep(wait)
+
+
+@dataclass(kw_only=True)
+class RandomPilot(Pilot):
+    """Chooses uniformly at random among the legal options, seeded: no model calls. A baseline, and a fuzzer for the bridge:
+    every option it can reach is one the bridge must be able to carry out."""
+
+    seed: int | str = 0
+    rng: random.Random = field(init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        self.rng = random.Random(self.seed)
+
+    def answer(self, frame: dict) -> dict:
+        if is_number_frame(frame):
+            return {"number": self.rng.randint(frame["number_min"], frame["number_max"]), "why": "random"}
+        options = frame.get("options") or []
+        if frame.get("groups"):
+            by_group: dict[int, list[int]] = {}
+            for o in options:
+                by_group.setdefault(o["group"], []).append(o["index"])
+            return {"choices": [self.rng.choice(by_group[g["group"]]) for g in frame["groups"]], "why": "random"}
+        lo, hi = choice_bounds(frame)
+        k = self.rng.randint(lo, hi)
+        if frame.get("repeats"):
+            choices = [self.rng.randrange(len(options)) for _ in range(k)]
+        else:
+            choices = self.rng.sample(range(len(options)), min(k, len(options)))
+        return {"choices": choices, "why": "random"}
+
+    def _decide(self, frame: dict) -> dict:
+        if not is_number_frame(frame) and not frame.get("options"):
+            return self._fallback(frame, f"no options in the {frame.get('decision', '')!r} frame")
+        data = self.answer(frame)
+        if err := check_answer(frame, data):
+            return self._fallback(frame, f"random answer broke the frame's rules: {err}")
+        self.calls += 1
+        return self._record(frame, data, 0.0, 0.0)

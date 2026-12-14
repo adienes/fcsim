@@ -1,6 +1,6 @@
 """MTG Forge + LLM hybrid Commander playtesting engine and bulk simulator."""
 
-from .agent import SeatAgent, build_system_prompt, format_decision_prompt, format_state
+from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, format_decision_prompt, format_state
 from .pod import play_forge_batch, resolve_llm_seats
 from .report import aggregate_forge, load_games, render_against, render_report
 from .runtime import (
@@ -17,6 +17,8 @@ from .runtime import (
 __all__ = [
     "ForgeError",
     "ForgeWorker",
+    "Pilot",
+    "RandomPilot",
     "SeatAgent",
     "aggregate_forge",
     "build_system_prompt",

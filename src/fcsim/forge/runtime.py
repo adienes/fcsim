@@ -237,12 +237,23 @@ class ForgeWorker:
                 "seats": seats,
             }
         )
+        return self._converse("game_result", game_id, on_decision)
+
+    def probe(self, cmd: dict, on_decision: Callable[[dict], dict]) -> dict:
+        """Ask one of the bridge's questions in a game set up by hand (see BridgeProbe.java): the frames the pilot sees go
+        to `on_decision`, and the bridge's result comes back."""
+        self.start()
+        self._send({"cmd": "probe", **cmd})
+        return self._converse("probe_result", f"probe {cmd.get('probe')}", on_decision)
+
+    def _converse(self, until: str, what: str, on_decision: Callable[[dict], dict] | None) -> dict:
+        """Answer the bridge's decisions until the frame of kind `until` arrives."""
         while True:
             frame = self._read_frame()
             if frame is None:
                 tail = "\n".join(self._stderr_lines[-30:])
                 self.close()
-                raise ForgeError(f"Forge worker exited unexpectedly during {game_id}.\n{tail}")
+                raise ForgeError(f"Forge worker exited unexpectedly during {what}.\n{tail}")
             kind = frame.get("kind")
             if kind == "decision":
                 if on_decision is None:
@@ -258,7 +269,7 @@ class ForgeWorker:
                     except Exception as exc:  # noqa: BLE001 - fall back to Forge AI so the game completes
                         reply = {"fallback_ai": True, "reason": f"bridge error: {type(exc).__name__}: {exc}"[:300]}
                 self._send(reply)
-            elif kind == "game_result":
+            elif kind == until:
                 return frame
             elif kind == "error":
                 raise ForgeError(f"Forge worker error ({frame.get('code')}): {frame.get('message')}")

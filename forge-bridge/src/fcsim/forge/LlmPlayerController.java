@@ -16,12 +16,15 @@ import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameObject;
+import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.ability.effects.CharmEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
+import forge.game.combat.AttackConstraints;
+import forge.game.combat.AttackRequirement;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
@@ -35,6 +38,7 @@ import forge.game.cost.CostPayment;
 import forge.game.cost.CostSacrifice;
 import forge.game.cost.CostTap;
 import forge.game.cost.PaymentDecision;
+import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
@@ -62,6 +66,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Hybrid Forge + LLM PlayerController.
@@ -269,6 +275,348 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return resp;
     }
 
+    // ---- The protocol: every decision is a list of options the engine enumerated -----------------
+    //
+    // A frame is {decision, source, title, description?, options: [{index, label, ...facts}], min, max} beside the state,
+    // and every answer is {"choices": [option indices], "why"}. Labels are built from engine data; Forge's own message, when
+    // there is one, is only the description. Two shapes extend it:
+    //   - combat: "groups" lists the creatures, each option names its "group", and the answer takes one option per group;
+    //   - a number from a range wider than MAX_LISTED_NUMBERS values: no options, "number_min"/"number_max", and the answer
+    //     is {"number": n}. X for Blue Sun's Zenith runs to 95: a hundred lines of "X = n" say nothing the range does not.
+    // "repeats" lets an index be chosen more than once (modes that may repeat, the steps of a loop); "ordered" says the
+    // order of the choices is the order they are carried out.
+
+    static final int MAX_LISTED_NUMBERS = 30;
+    private static final int MAX_LOOP_STEPS = 10;
+
+    private static JsonObject option(JsonArray options, String label) {
+        JsonObject o = new JsonObject();
+        o.addProperty("index", options.size());
+        o.addProperty("label", label);
+        options.add(o);
+        return o;
+    }
+
+    private static JsonObject frame(String source, String title, String description, JsonArray options, int min, int max) {
+        JsonObject f = new JsonObject();
+        f.addProperty("source", source != null ? source : "");
+        f.addProperty("title", title);
+        if (description != null && !description.isEmpty()) {
+            f.addProperty("description", description);
+        }
+        f.add("options", options);
+        f.addProperty("max", Math.max(0, max));
+        f.addProperty("min", Math.max(0, Math.min(min, max)));
+        return f;
+    }
+
+    /** Clamp a frame's bounds to what its options allow, unless an index may repeat. */
+    private static JsonObject bounded(JsonObject f) {
+        int n = f.getAsJsonArray("options").size();
+        boolean repeats = f.has("repeats") && f.get("repeats").getAsBoolean();
+        int max = f.get("max").getAsInt();
+        if (!repeats) {
+            max = Math.min(max, n);
+        }
+        f.addProperty("max", max);
+        f.addProperty("min", Math.min(f.get("min").getAsInt(), max));
+        return f;
+    }
+
+    private static String sourceName(SpellAbility sa) {
+        return sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
+    }
+
+    /** The pilot's choices, checked against the frame's own rules; null when there are none to carry out (counted). */
+    private List<Integer> choose(String kind, JsonObject f) {
+        bounded(f);
+        JsonObject resp = askLlm(kind, f);
+        if (resp == null) {
+            return null;
+        }
+        String bad = checkChoices(f, resp);
+        if (bad != null) {
+            fallback("bridge: " + kind + ": " + bad);
+            return null;
+        }
+        List<Integer> out = new ArrayList<>();
+        for (JsonElement el : resp.getAsJsonArray("choices")) {
+            out.add(el.getAsInt());
+        }
+        return out;
+    }
+
+    /** Why the answer breaks the frame's rules, or null when it keeps them. */
+    static String checkChoices(JsonObject f, JsonObject resp) {
+        if (!resp.has("choices") || !resp.get("choices").isJsonArray()) {
+            return "the answer has no list of choices";
+        }
+        JsonArray opts = f.getAsJsonArray("options");
+        int n = opts.size();
+        boolean repeats = f.has("repeats") && f.get("repeats").getAsBoolean();
+        Set<Integer> seen = new HashSet<>();
+        Map<Integer, Integer> perGroup = new HashMap<>();
+        int count = 0;
+        for (JsonElement el : resp.getAsJsonArray("choices")) {
+            if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isNumber()) {
+                return "a choice is not an option index";
+            }
+            int i = el.getAsInt();
+            if (i < 0 || i >= n) {
+                return "choice " + i + " is not one of the " + n + " options";
+            }
+            if (!seen.add(i) && !repeats) {
+                return "choice " + i + " was given twice";
+            }
+            JsonObject o = opts.get(i).getAsJsonObject();
+            if (o.has("group")) {
+                perGroup.merge(o.get("group").getAsInt(), 1, Integer::sum);
+            }
+            count++;
+        }
+        if (f.has("groups")) {
+            int groups = f.getAsJsonArray("groups").size();
+            for (int g = 0; g < groups; g++) {
+                if (perGroup.getOrDefault(g, 0) != 1) {
+                    return "group " + g + " needs exactly one choice, got " + perGroup.getOrDefault(g, 0);
+                }
+            }
+            return null;
+        }
+        int min = f.get("min").getAsInt();
+        int max = f.get("max").getAsInt();
+        if (count < min || count > max) {
+            return count + " choices where the frame allows " + min + " to " + max;
+        }
+        return null;
+    }
+
+    /** A number from min to max: listed as options when there are few, else asked as a bounded number. Null: no answer. */
+    private Integer chooseNumberIn(String source, String title, String description, int min, int max) {
+        if (max - min + 1 <= MAX_LISTED_NUMBERS) {
+            JsonArray opts = new JsonArray();
+            for (int v = min; v <= max; v++) {
+                option(opts, String.valueOf(v)).addProperty("value", v);
+            }
+            List<Integer> picked = choose("choose_number", frame(source, title, description, opts, 1, 1));
+            return picked == null ? null : min + picked.get(0);
+        }
+        JsonObject f = new JsonObject();
+        f.addProperty("source", source != null ? source : "");
+        f.addProperty("title", title);
+        if (description != null && !description.isEmpty()) {
+            f.addProperty("description", description);
+        }
+        f.addProperty("number_min", min);
+        f.addProperty("number_max", max);
+        JsonObject resp = askLlm("choose_number", f);
+        if (resp == null) {
+            return null;
+        }
+        if (!resp.has("number") || !resp.get("number").isJsonPrimitive() || !resp.get("number").getAsJsonPrimitive().isNumber()) {
+            fallback("bridge: choose_number: the answer has no number");
+            return null;
+        }
+        int v = resp.get("number").getAsInt();
+        if (v < min || v > max) {
+            fallback("bridge: choose_number: " + v + " is outside " + min + " to " + max);
+            return null;
+        }
+        return v;
+    }
+
+    /** Two options, the first carrying out the effect: confirms become a choice between them. Null: no answer. */
+    private Boolean chooseYesNo(String source, String title, String description, String yes, String no) {
+        JsonArray opts = new JsonArray();
+        option(opts, yes);
+        option(opts, no);
+        List<Integer> picked = choose("confirm", frame(source, title, description, opts, 1, 1));
+        return picked == null ? null : picked.get(0) == 0;
+    }
+
+    /** One of a list of named things (types, colors, piles, votes, numbers); "Choose none" last when optional. -1 is none. */
+    private Integer chooseLabel(String source, String title, List<String> labels, boolean optional) {
+        JsonArray opts = new JsonArray();
+        for (String label : labels) {
+            option(opts, label);
+        }
+        if (optional) {
+            option(opts, "Choose none").addProperty("decline", true);
+        }
+        List<Integer> picked = choose("choose_entity", frame(source, title, null, opts, 1, 1));
+        if (picked == null) {
+            return null;
+        }
+        return picked.get(0) < labels.size() ? picked.get(0) : -1;
+    }
+
+    // ---- Labels and facts, from engine data ------------------------------------------------------
+
+    private String playerLabel(Player p) {
+        return p.getName() + (p.equals(player) ? " (you)" : "") + ", " + p.getLife() + " life";
+    }
+
+    private static String ptText(Card c) {
+        return c.isCreature() ? " " + c.getNetPower() + "/" + c.getNetToughness() : "";
+    }
+
+    private static String keywordsText(Card c) {
+        List<String> kws = new ArrayList<>();
+        for (KeywordInterface kw : c.getKeywords()) {
+            String s = kw.getOriginal();
+            if (s != null && !s.isEmpty() && s.length() <= 32 && kws.size() < 5) {
+                kws.add(s);
+            }
+        }
+        return kws.isEmpty() ? "" : " [" + String.join(", ", kws) + "]";
+    }
+
+    /** A creature in combat: name, power/toughness and keywords. */
+    private static String creatureLabel(Card c) {
+        return c.getName() + ptText(c) + keywordsText(c);
+    }
+
+    private String entityLabel(GameEntity ge) {
+        if (ge instanceof Player p) {
+            return playerLabel(p);
+        }
+        if (ge instanceof Card c) {
+            String ctrl = c.getController() != null ? (c.getController().equals(player) ? "yours" : c.getController().getName() + "'s") : "";
+            String zone = c.getZone() != null ? c.getZone().getZoneType().name() : "";
+            return c.getName() + ptText(c) + " (" + ctrl + ", " + zone + ")";
+        }
+        return ge.getName();
+    }
+
+    private void entityOption(JsonArray opts, GameEntity ge) {
+        JsonObject o = option(opts, entityLabel(ge));
+        o.addProperty("id", ge.getId());
+        if (ge instanceof Card c) {
+            o.addProperty("types", c.getType().toString());
+        }
+    }
+
+    private void stackOption(JsonArray opts, SpellAbilityStackInstance si) {
+        String ctrl = si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() + "'s " : "";
+        String src = si.getSourceCard() != null ? si.getSourceCard().getName() : "ability";
+        JsonObject o = option(opts, ctrl + src + " on the stack");
+        o.addProperty("id", si.getId());
+        o.addProperty("text", StateSerializer.clip(si.getStackDescription(), 220));
+    }
+
+    /** A card to choose: name, mana cost and types; its text when the list is short enough to read. */
+    private static void cardOption(JsonArray opts, Card c, boolean withText) {
+        String cost = c.getManaCost() != null && !c.getManaCost().isNoCost() ? " " + c.getManaCost() : "";
+        JsonObject o = option(opts, c.getName() + cost + " — " + c.getType());
+        o.addProperty("id", c.getId());
+        o.addProperty("mana_value", c.getCMC());
+        if (withText) {
+            o.addProperty("text", StateSerializer.clip(c.getOracleText(), 220));
+        }
+    }
+
+    /** A play to make with priority: what it is, what it costs, where the card is. */
+    private static void playOption(JsonArray opts, SpellAbility sa) {
+        Card host = sa.getHostCard();
+        String name = host != null ? host.getName() : "ability";
+        ZoneType zone = host != null && host.getZone() != null ? host.getZone().getZoneType() : null;
+        String from = zone != null && zone != ZoneType.Hand && zone != ZoneType.Battlefield ? " from " + zone.name().toLowerCase() : "";
+        String desc = StateSerializer.clip(sa.getDescription(), 260);
+        JsonObject o;
+        if (sa.isLandAbility()) {
+            o = option(opts, "Play " + name + from);
+        } else if (sa.isSpell()) {
+            String cost = sa.getPayCosts() != null ? sa.getPayCosts().toSimpleString() : "";
+            o = option(opts, "Cast " + name + " " + (cost == null || cost.isBlank() ? "(no cost)" : cost) + from);
+            o.addProperty("text", desc);
+        } else {
+            o = option(opts, "Activate " + name + from + ": " + desc);
+        }
+        o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
+        o.addProperty("card_id", host != null ? host.getId() : -1);
+    }
+
+    /** The "you may cast/play" effect among sa and its sub-abilities (or the ability a trigger wraps). */
+    private static SpellAbility playEffect(SpellAbility sa) {
+        for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
+            if (cur.getApi() == ApiType.Play) {
+                return cur;
+            }
+            if (cur instanceof WrappedAbility wa && wa.getWrappedAbility() != null) {
+                SpellAbility inner = playEffect(wa.getWrappedAbility());
+                if (inner != null) {
+                    return inner;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static final Pattern CMC_LIMIT = Pattern.compile("cmc(LE|LT|EQ)([A-Za-z0-9]+)");
+
+    /**
+     * The highest mana value a "you may cast" effect allows, as Forge computes it now: a cmc bound in each of its ValidSA or
+     * Valid entries ("Spell.Instant+cmcLEX", X from the host's SVars), and a total limit Forge passes as CMCLimit. Null
+     * when some entry has no bound.
+     */
+    private static Integer manaValueLimit(SpellAbility play, Map<String, Object> params) {
+        Integer limit = params != null && params.get("CMCLimit") instanceof Integer total ? total : null;
+        if (play == null) {
+            return limit;
+        }
+        for (String key : new String[]{"ValidSA", "Valid"}) {
+            if (!play.hasParam(key)) {
+                continue;
+            }
+            Integer widest = null;
+            boolean unbounded = false;
+            for (String entry : play.getParam(key).split(",")) {
+                Matcher m = CMC_LIMIT.matcher(entry);
+                if (!m.find()) {
+                    unbounded = true;
+                    break;
+                }
+                int v = AbilityUtils.calculateAmount(play.getHostCard(), m.group(2), play);
+                if ("LT".equals(m.group(1))) {
+                    v -= 1;
+                }
+                widest = widest == null ? v : Math.max(widest, v);
+            }
+            if (!unbounded && widest != null) {
+                limit = limit == null ? widest : Math.min(limit, widest);
+            }
+        }
+        return limit;
+    }
+
+    /** A card a "you may cast/play" effect offers, with what casting it costs and the effect's limit as Forge computes it. */
+    private void playOffer(JsonArray opts, Card c, SpellAbility play, Map<String, Object> params) {
+        boolean free = play != null && play.hasParam("WithoutManaCost");
+        String verb = c.isLand() ? "Play " : "Cast ";
+        String how;
+        if (c.isLand()) {
+            how = "";
+        } else if (free) {
+            how = " without paying its mana cost";
+        } else if (play != null && play.hasParam("PlayCost") && !"ManaCost".equals(play.getParam("PlayCost"))) {
+            how = ", paying " + play.getParam("PlayCost");
+        } else {
+            how = ", paying its mana cost " + (c.getManaCost() != null ? c.getManaCost().toString() : "");
+        }
+        JsonObject o = option(opts, verb + c.getName() + how);
+        o.addProperty("id", c.getId());
+        o.addProperty("mana_value", c.getCMC());
+        Integer limit = manaValueLimit(play, params);
+        if (limit != null) {
+            o.addProperty("max_mana_value", limit);
+        }
+        o.addProperty("free", free);
+        // Forge offers only cards that meet the effect's conditions (type, zone, mana value); the bridge has checked the
+        // card has the targets it needs. A paid cast may still find no mana.
+        o.addProperty("legal_now", true);
+        o.addProperty("text", StateSerializer.clip(c.getOracleText(), 280));
+    }
+
     // ---- Mulligans ------------------------------------------------------------------
 
     @Override
@@ -277,12 +625,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.mulliganKeepHand(firstPlayer, cardsToReturn);
         }
         try {
-            JsonObject extra = new JsonObject();
-            extra.addProperty("cards_to_bottom_if_keep", cardsToReturn);
-            extra.addProperty("first_player", firstPlayer != null ? firstPlayer.getName() : "");
-            JsonObject resp = askLlm("mulligan", extra);
-            if (resp != null && resp.has("keep")) {
-                return resp.get("keep").getAsBoolean();
+            JsonArray opts = new JsonArray();
+            option(opts, cardsToReturn > 0
+                    ? "Keep this hand, then put " + cardsToReturn + " of its cards on the bottom of your library"
+                    : "Keep this hand").addProperty("cards_to_bottom", cardsToReturn);
+            option(opts, "Mulligan: shuffle this hand into your library and draw a new one");
+            String first = firstPlayer != null ? "First player: " + firstPlayer.getName() + "." : "";
+            List<Integer> picked = choose("mulligan", frame("", "Keep or mulligan your opening hand", first, opts, 1, 1));
+            if (picked != null) {
+                return picked.get(0) == 0;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] mulligan fallback: " + e);
@@ -299,29 +650,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
         try {
             List<Card> handList = new ArrayList<>();
             JsonArray opts = new JsonArray();
-            int idx = 0;
             for (Card c : hand) {
                 handList.add(c);
-                JsonObject o = StateSerializer.serializeCardFull(c);
-                o.addProperty("index", idx++);
-                opts.add(o);
+                cardOption(opts, c, false);
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("count", cardsToReturn);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("mulligan_bottom", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            String title = "Put " + cardsToReturn + " card(s) from your hand on the bottom of your library";
+            List<Integer> picked = choose("mulligan_bottom", frame("", title, null, opts, cardsToReturn, cardsToReturn));
+            if (picked != null) {
                 CardCollection chosen = new CardCollection();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int i = el.getAsInt();
-                    if (i >= 0 && i < handList.size() && used.add(i) && chosen.size() < cardsToReturn) {
-                        chosen.add(handList.get(i));
-                    }
+                for (int i : picked) {
+                    chosen.add(handList.get(i));
                 }
-                if (chosen.size() == cardsToReturn) {
-                    return chosen;
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] mulligan_bottom fallback: " + e);
@@ -338,10 +678,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * whose candidates include the cards on the stack. Until 2026-12-13 those three were offered only while an
      * opponent's spell was on the stack, and Gandalf's free Sink into Stupor was dropped without a word.
      */
-    /** Said with every "you may cast" offer: Forge lists only cards that meet the effect's conditions right now. */
-    private static final String PLAY_NOTE = "Forge has already checked the conditions: every card offered here meets them now "
-            + "(its mana value is within the effect's limit, and it has a legal target), so casting it is legal.";
-
     private static boolean onlyStackTargets(TargetRestrictions tgt) {
         return tgt != null && tgt.getZone() != null && !tgt.getZone().isEmpty()
                 && tgt.getZone().stream().allMatch(z -> z == ZoneType.Stack);
@@ -361,6 +697,67 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return out;
     }
 
+    /** The mana ability of an untapped permanent that floats safely: only a {T} cost, no damage to you; the biggest one. */
+    private SpellAbility floatableManaAbility(Card c, Set<Integer> excludeCardIds) {
+        if (c.isTapped() || (excludeCardIds != null && excludeCardIds.contains(c.getId()))) {
+            return null;
+        }
+        if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) {
+            return null;
+        }
+        List<SpellAbility> manaAbilities = ComputerUtilMana.getAIPlayableMana(c);
+        if (manaAbilities == null || manaAbilities.isEmpty()) {
+            return null;
+        }
+        SpellAbility best = null;
+        int bestScore = -1;
+        for (SpellAbility ma : manaAbilities) {
+            if (ma == null || !ma.isManaAbility()) continue;
+            try {
+                ma.setActivatingPlayer(player);
+                if (!ma.canPlay()) continue;
+                if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
+                    continue;
+                }
+                if (ComputerUtilMana.estimateTapDamage(player, ma) > 0) {
+                    continue;
+                }
+                String prod = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
+                int amount = 1;
+                if (ma.getManaPart() != null && ma.getParam("Amount") != null) {
+                    try {
+                        amount = Integer.parseInt(ma.getParam("Amount"));
+                    } catch (NumberFormatException ignored) {
+                        amount = Math.max(1, prod.split(" ").length);
+                    }
+                } else if (prod != null && !prod.isEmpty()) {
+                    // e.g. "C C C" -> 3, "U" -> 1
+                    String trimmed = prod.trim();
+                    if (trimmed.contains(" ")) {
+                        amount = trimmed.split("\\s+").length;
+                    }
+                }
+                boolean hasColor = prod != null && (prod.contains("U") || prod.contains("B") || prod.contains("W") || prod.contains("R") || prod.contains("G") || prod.contains("Any"));
+                int score = amount * 10 + (hasColor ? 2 : 0);
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = ma;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return best;
+    }
+
+    private boolean hasFloatableMana() {
+        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+            if (floatableManaAbility(c, null) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private int floatSafeManaSources(Set<Integer> excludeCardIds) {
         int before = player.getManaPool().totalMana();
         List<Card> perms = new ArrayList<>();
@@ -368,53 +765,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             perms.add(c);
         }
         for (Card c : perms) {
-            if (c.isTapped() || (excludeCardIds != null && excludeCardIds.contains(c.getId()))) {
-                continue;
-            }
-            if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) {
-                continue;
-            }
-            List<SpellAbility> manaAbilities = ComputerUtilMana.getAIPlayableMana(c);
-            if (manaAbilities == null || manaAbilities.isEmpty()) {
-                continue;
-            }
-            SpellAbility best = null;
-            int bestScore = -1;
-            for (SpellAbility ma : manaAbilities) {
-                if (ma == null || !ma.isManaAbility()) continue;
-                try {
-                    ma.setActivatingPlayer(player);
-                    if (!ma.canPlay()) continue;
-                    if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
-                        continue;
-                    }
-                    if (ComputerUtilMana.estimateTapDamage(player, ma) > 0) {
-                        continue;
-                    }
-                    String prod = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
-                    int amount = 1;
-                    if (ma.getManaPart() != null && ma.getParam("Amount") != null) {
-                        try {
-                            amount = Integer.parseInt(ma.getParam("Amount"));
-                        } catch (NumberFormatException ignored) {
-                            amount = Math.max(1, prod.split(" ").length);
-                        }
-                    } else if (prod != null && !prod.isEmpty()) {
-                        // e.g. "C C C" -> 3, "U" -> 1
-                        String trimmed = prod.trim();
-                        if (trimmed.contains(" ")) {
-                            amount = trimmed.split("\\s+").length;
-                        }
-                    }
-                    boolean hasColor = prod != null && (prod.contains("U") || prod.contains("B") || prod.contains("W") || prod.contains("R") || prod.contains("G") || prod.contains("Any"));
-                    int score = amount * 10 + (hasColor ? 2 : 0);
-                    if (score > bestScore) {
-                        bestScore = score;
-                        best = ma;
-                    }
-                } catch (Exception ignored) {
-                }
-            }
+            SpellAbility best = floatableManaAbility(c, excludeCardIds);
             if (best != null) {
                 try {
                     best.setActivatingPlayer(player);
@@ -761,20 +1112,55 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         try {
             for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
-                JsonArray optsArr = new JsonArray();
-                for (int i = 0; i < options.size(); i++) {
-                    optsArr.add(StateSerializer.serializeAbility(i, options.get(i)));
+                JsonArray opts = new JsonArray();
+                for (SpellAbility sa : options) {
+                    playOption(opts, sa);
                 }
-                JsonObject extra = new JsonObject();
-                extra.add("options", optsArr);
-                extra.addProperty("is_my_main", isMyMain);
-                extra.addProperty("stack_size", game.getStack().size());
+                int nPlays = options.size();
+                List<String> actions = new ArrayList<>();
+                actionOption(opts, actions, "pass", isMyMain ? "Pass priority (go on to the next step)" : "Pass priority");
+                if (!stackSig.isEmpty()) {
+                    actionOption(opts, actions, "pass_stack", "Pass until the stack has resolved");
+                }
+                if (!isMyTurn) {
+                    actionOption(opts, actions, "pass_until_my_turn", "Pass until your next turn (you are asked again if a new "
+                            + "spell or ability targets you or your permanents, or a third spell is cast this turn)");
+                }
+                if (floatAttempts == 0 && hasFloatableMana()) {
+                    actionOption(opts, actions, "float_mana", "Tap your untapped mana sources whose only cost is {T} and that "
+                            + "deal you no damage, keep the mana in your pool, and choose again");
+                }
+                actionOption(opts, actions, "loop", "Repeat a sequence of the plays above (you choose the steps, then the "
+                        + "number of times; it stops if an opponent responds)");
+                String active = game.getPhaseHandler().getPlayerTurn() != null ? game.getPhaseHandler().getPlayerTurn().getName() : "";
+                String title = isMyMain ? "Your main phase, the stack is empty: choose a play or pass"
+                        : isMyTurn ? "You have priority on your turn: choose a play or pass"
+                        : "You have priority on " + active + "'s turn: choose a play or pass";
+                JsonObject f = frame("", title, null, opts, 1, 1);
+                f.addProperty("is_my_main", isMyMain);
+                f.addProperty("stack_size", game.getStack().size());
 
-                JsonObject resp = askLlm("choose_action", extra);
-                if (resp == null) {
+                List<Integer> picked = choose("choose_action", f);
+                if (picked == null) {
                     return super.chooseSpellAbilityToPlay();
                 }
-                String action = resp.has("action") ? resp.get("action").getAsString() : "pass";
+                int k = picked.get(0);
+                if (k < nPlays) {
+                    SpellAbility chosen = options.get(k);
+                    chooseXValueIfNeeded(chosen);
+                    if (!populateStepTargets(chosen, null)) {
+                        failedKeysInState.add(saKey(chosen));
+                        return null;
+                    }
+                    actionsTakenThisTurn++;
+                    passedStackSignature = null;
+                    failedKeysInState.add(saKey(chosen));
+                    if (chosen.isSpell() && chosen.getHostCard() != null) {
+                        failedCardIdsInPhase.add(chosen.getHostCard().getId() + ":true");
+                    }
+                    return Collections.singletonList(chosen);
+                }
+                String action = actions.get(k - nPlays);
                 if ("pass_until_my_turn".equals(action)) {
                     passUntilMyTurn = true;
                     passUntilTurnNumber = game.getPhaseHandler().getTurn();
@@ -804,65 +1190,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                     continue;
                 }
-                if ("loop".equals(action) && resp.has("steps") && resp.get("steps").isJsonArray()) {
-                    int repeat = (resp.has("repeat") && !resp.get("repeat").isJsonNull()) ? resp.get("repeat").getAsInt() : 10;
-                    repeat = Math.max(1, Math.min(MAX_LOOP_ITERATIONS, repeat));
-                    boolean doFloat = !resp.has("float_mana") || resp.get("float_mana").isJsonNull() || resp.get("float_mana").getAsBoolean();
-                    List<LoopStep> steps = new ArrayList<>();
-                    Set<Integer> excludeFloat = new HashSet<>();
-                    for (JsonElement el : resp.getAsJsonArray("steps")) {
-                        int idx = el.getAsInt();
-                        if (idx >= 0 && idx < options.size()) {
-                            SpellAbility sa = options.get(idx);
-                            Card host = sa.getHostCard();
-                            if (host != null) {
-                                String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-                                boolean needsTap = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
-                                steps.add(new LoopStep(host.getId(), host.getName(), sa.isSpell(), desc, needsTap));
-                                if (needsTap) {
-                                    excludeFloat.add(host.getId());
-                                }
-                            }
-                        }
-                    }
-                    if (!steps.isEmpty()) {
-                        Set<Integer> baseIds = new HashSet<>();
-                        for (SpellAbilityStackInstance si : game.getStack()) {
-                            baseIds.add(si.getId());
-                        }
-                        activeLoop = new ActiveLoop(
-                                steps, excludeFloat, doFloat, repeat,
-                                game.getPhaseHandler().getTurn(),
-                                game.getPhaseHandler().getPhase(),
-                                game.getStack().size(), baseIds
-                        );
-                        List<SpellAbility> first = stepActiveLoop();
-                        if (first != null) {
-                            return first.isEmpty() ? null : first;
-                        }
+                if ("loop".equals(action)) {
+                    List<SpellAbility> first = startLoop(options);
+                    if (first != null) {
+                        return first.isEmpty() ? null : first;
                     }
                     passedStateKeys.add(lastStateKey);
                     return null;
                 }
-                if ("play".equals(action) && resp.has("index") && !resp.get("index").isJsonNull()) {
-                    int idx = resp.get("index").getAsInt();
-                    if (idx >= 0 && idx < options.size()) {
-                        SpellAbility chosen = options.get(idx);
-                        chooseXValueIfNeeded(chosen);
-                        if (!populateStepTargets(chosen, null)) {
-                            failedKeysInState.add(saKey(chosen));
-                            return null;
-                        }
-                        actionsTakenThisTurn++;
-                        passedStackSignature = null;
-                        failedKeysInState.add(saKey(chosen));
-                        if (chosen.isSpell() && chosen.getHostCard() != null) {
-                            failedCardIdsInPhase.add(chosen.getHostCard().getId() + ":true");
-                        }
-                        return Collections.singletonList(chosen);
-                    }
-                }
-                // Default: pass
+                // pass
                 passedStateKeys.add(lastStateKey);
                 if (topTriggerKey != null) {
                     passedTriggerKeys.add(topTriggerKey);
@@ -875,6 +1211,57 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseSpellAbilityToPlay: " + e);
             return super.chooseSpellAbilityToPlay();
         }
+    }
+
+    private static void actionOption(JsonArray opts, List<String> actions, String action, String label) {
+        option(opts, label).addProperty("action", action);
+        actions.add(action);
+    }
+
+    /**
+     * A loop is two more questions: the steps, in order, from the plays on offer (a play may come more than once), then
+     * how many times. Safe {T} mana is floated before each pass through the steps. Null when no loop was started.
+     */
+    private List<SpellAbility> startLoop(List<SpellAbility> options) {
+        JsonArray opts = new JsonArray();
+        for (SpellAbility sa : options) {
+            playOption(opts, sa);
+        }
+        JsonObject f = frame("", "The steps of one pass through the loop, in order", null, opts, 1, MAX_LOOP_STEPS);
+        f.addProperty("ordered", true);
+        f.addProperty("repeats", true);
+        List<Integer> picked = choose("choose_loop", f);
+        if (picked == null) {
+            return null;
+        }
+        Integer repeat = chooseNumberIn("", "How many times to run the loop", null, 1, MAX_LOOP_ITERATIONS);
+        if (repeat == null) {
+            return null;
+        }
+        List<LoopStep> steps = new ArrayList<>();
+        Set<Integer> excludeFloat = new HashSet<>();
+        for (int idx : picked) {
+            SpellAbility sa = options.get(idx);
+            Card host = sa.getHostCard();
+            if (host != null) {
+                String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
+                boolean needsTap = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
+                steps.add(new LoopStep(host.getId(), host.getName(), sa.isSpell(), desc, needsTap));
+                if (needsTap) {
+                    excludeFloat.add(host.getId());
+                }
+            }
+        }
+        if (steps.isEmpty()) {
+            return null;
+        }
+        Set<Integer> baseIds = new HashSet<>();
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            baseIds.add(si.getId());
+        }
+        activeLoop = new ActiveLoop(steps, excludeFloat, true, repeat, game.getPhaseHandler().getTurn(),
+                game.getPhaseHandler().getPhase(), game.getStack().size(), baseIds);
+        return stepActiveLoop();
     }
 
     // ---- Combat: Attackers & Blockers -----------------------------------------------
@@ -910,59 +1297,72 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
 
         try {
-            Map<Integer, Card> atkById = new LinkedHashMap<>();
-            JsonArray atkArr = new JsonArray();
+            // One group per creature: not attacking, or each defender it may attack. A creature that must attack (goad,
+            // "attacks each combat if able") is offered only the choices that break the fewest of its own requirements; a
+            // defender behind an attack cost stays on offer, since a requirement never obliges paying one.
+            AttackConstraints constraints = combat.getAttackConstraints();
+            JsonArray groups = new JsonArray();
+            JsonArray opts = new JsonArray();
+            List<Card> optAttacker = new ArrayList<>();
+            List<GameEntity> optDefender = new ArrayList<>();
             for (Card c : legalAttackers) {
-                atkById.put(c.getId(), c);
-                atkArr.add(StateSerializer.serializePermanent(c));
-            }
-            Map<Integer, GameEntity> defById = new LinkedHashMap<>();
-            JsonArray defArr = new JsonArray();
-            for (GameEntity d : defenders) {
-                defById.put(d.getId(), d);
-                JsonObject dObj = new JsonObject();
-                dObj.addProperty("id", d.getId());
-                dObj.addProperty("name", d.getName());
-                if (d instanceof Player dp) {
-                    dObj.addProperty("kind", "player");
-                    dObj.addProperty("life", dp.getLife());
-                    int untappedBlockers = 0;
-                    for (Card bc : dp.getCreaturesInPlay()) {
-                        if (!bc.isTapped()) untappedBlockers++;
+                int g = groups.size();
+                JsonObject grp = new JsonObject();
+                grp.addProperty("group", g);
+                grp.addProperty("label", creatureLabel(c));
+                grp.addProperty("id", c.getId());
+                groups.add(grp);
+                List<GameEntity> choices = new ArrayList<>();
+                choices.add(null);
+                for (GameEntity d : defenders) {
+                    if (CombatUtil.canAttack(c, d)) {
+                        choices.add(d);
                     }
-                    dObj.addProperty("untapped_creatures", untappedBlockers);
-                } else if (d instanceof Card pw) {
-                    dObj.addProperty("kind", "planeswalker");
-                    dObj.addProperty("controller", pw.getController().getName());
-                    dObj.addProperty("loyalty", pw.getCurrentLoyalty());
                 }
-                defArr.add(dObj);
+                AttackRequirement req = constraints.getRequirements().get(c);
+                int fewest = Integer.MAX_VALUE;
+                if (req != null && req.hasRequirement()) {
+                    for (GameEntity d : choices) {
+                        if (d == null || CombatUtil.getAttackCost(game, c, d) == null) {
+                            fewest = Math.min(fewest, req.countOwnViolations(d));
+                        }
+                    }
+                }
+                for (GameEntity d : choices) {
+                    Cost cost = d != null ? CombatUtil.getAttackCost(game, c, d) : null;
+                    if (fewest != Integer.MAX_VALUE && cost == null && req.countOwnViolations(d) > fewest) {
+                        continue;
+                    }
+                    JsonObject o = option(opts, d == null ? "Don't attack" : "Attack " + defenderLabel(d));
+                    o.addProperty("group", g);
+                    if (d != null) {
+                        o.addProperty("defender_id", d.getId());
+                    }
+                    if (cost != null) {
+                        o.addProperty("attack_cost", cost.toSimpleString());
+                    }
+                    optAttacker.add(c);
+                    optDefender.add(d);
+                }
             }
-            JsonObject extra = new JsonObject();
-            extra.add("attackers", atkArr);
-            extra.add("defenders", defArr);
+            JsonObject f = frame("", "Declare attackers: one choice for each creature that can attack", null, opts,
+                    groups.size(), groups.size());
+            f.add("groups", groups);
 
-            JsonObject resp = askLlm("declare_attackers", extra);
-            if (resp == null) {
+            List<Integer> picked = choose("declare_attackers", f);
+            if (picked == null) {
                 super.declareAttackers(attackingPlayer, combat);
                 return;
             }
-            if (resp.has("attacks") && resp.get("attacks").isJsonArray()) {
-                for (JsonElement el : resp.getAsJsonArray("attacks")) {
-                    if (!el.isJsonObject()) continue;
-                    JsonObject pair = el.getAsJsonObject();
-                    if (!pair.has("attacker_id") || !pair.has("defender_id")) continue;
-                    Card atk = atkById.get(pair.get("attacker_id").getAsInt());
-                    GameEntity def = defById.get(pair.get("defender_id").getAsInt());
-                    if (atk != null && def != null && CombatUtil.canAttack(atk, def)) {
-                        combat.addAttacker(atk, def);
-                    }
+            for (int i : picked) {
+                if (optDefender.get(i) != null) {
+                    combat.addAttacker(optAttacker.get(i), optDefender.get(i));
                 }
             }
-            // Validate mandatory attacks (e.g. goaded creatures) — if invalid, fall back to Forge AI
+            // Rules across creatures ("can't attack alone", "no more than two creatures can attack you") are checked here.
             if (!CombatUtil.validateAttackers(combat)) {
-                System.err.println("[fcsim-bridge] declare_attackers failed validation, falling back to Forge AI");
                 combat.clearAttackers();
+                fallback("bridge: declare_attackers: the attack broke a rule Forge checks across creatures");
                 super.declareAttackers(attackingPlayer, combat);
             }
         } catch (Exception e) {
@@ -970,6 +1370,22 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: declareAttackers: " + e);
             super.declareAttackers(attackingPlayer, combat);
         }
+    }
+
+    private String defenderLabel(GameEntity d) {
+        if (d instanceof Player p) {
+            int untapped = 0;
+            for (Card bc : p.getCreaturesInPlay()) {
+                if (!bc.isTapped()) untapped++;
+            }
+            return playerLabel(p) + ", " + untapped + " untapped creature(s)";
+        }
+        if (d instanceof Card c) {
+            String kind = c.isPlaneswalker() ? "planeswalker, " + c.getCurrentLoyalty() + " loyalty"
+                    : c.isBattle() ? "battle, " + c.getCurrentDefense() + " defense" : c.getType().toString();
+            return c.getName() + " (" + c.getController().getName() + "'s " + kind + ")";
+        }
+        return d.getName();
     }
 
     @Override
@@ -998,49 +1414,73 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
 
         try {
-            Map<Integer, Card> atkById = new HashMap<>();
-            JsonArray incArr = new JsonArray();
-            for (Card a : incoming) {
-                atkById.put(a.getId(), a);
-                JsonObject ao = StateSerializer.serializePermanent(a);
-                GameEntity target = combat.getDefenderByAttacker(a);
-                ao.addProperty("attacking", target != null ? target.getName() : "");
-                incArr.add(ao);
-            }
-            Map<Integer, Card> blkById = new HashMap<>();
-            JsonArray blkArr = new JsonArray();
+            // One group per creature that can block: not blocking, or each attacker it can block.
+            JsonArray groups = new JsonArray();
+            JsonArray opts = new JsonArray();
+            List<Card> optBlocker = new ArrayList<>();
+            List<Card> optAttacker = new ArrayList<>();
             for (Card b : eligibleBlockers) {
-                blkById.put(b.getId(), b);
-                JsonObject bo = StateSerializer.serializePermanent(b);
-                JsonArray canBlk = new JsonArray();
+                int g = groups.size();
+                JsonObject grp = new JsonObject();
+                grp.addProperty("group", g);
+                grp.addProperty("label", creatureLabel(b));
+                grp.addProperty("id", b.getId());
+                groups.add(grp);
+                option(opts, "Don't block").addProperty("group", g);
+                optBlocker.add(b);
+                optAttacker.add(null);
                 for (Card a : incoming) {
-                    if (CombatUtil.canBlock(a, b, combat)) {
-                        canBlk.add(a.getId());
+                    if (!CombatUtil.canBlock(a, b, combat)) {
+                        continue;
                     }
+                    GameEntity target = combat.getDefenderByAttacker(a);
+                    String at = target == null ? "" : target.equals(defender) ? " (attacking you)" : " (attacking " + target.getName() + ")";
+                    JsonObject o = option(opts, "Block " + a.getController().getName() + "'s " + creatureLabel(a) + at);
+                    o.addProperty("group", g);
+                    o.addProperty("attacker_id", a.getId());
+                    int need = CombatUtil.getMinNumBlockersForAttacker(a, defender);
+                    if (need > 1) {
+                        o.addProperty("blockers_needed", need);
+                    }
+                    optBlocker.add(b);
+                    optAttacker.add(a);
                 }
-                bo.add("can_block_ids", canBlk);
-                blkArr.add(bo);
             }
-            JsonObject extra = new JsonObject();
-            extra.add("incoming_attackers", incArr);
-            extra.add("blockers", blkArr);
+            JsonObject f = frame("", "Declare blockers: one choice for each creature that can block", null, opts,
+                    groups.size(), groups.size());
+            f.add("groups", groups);
 
-            JsonObject resp = askLlm("declare_blockers", extra);
-            if (resp == null) {
+            List<Integer> picked = choose("declare_blockers", f);
+            if (picked == null) {
                 super.declareBlockers(defender, combat);
                 return;
             }
-            if (resp.has("blocks") && resp.get("blocks").isJsonArray()) {
-                for (JsonElement el : resp.getAsJsonArray("blocks")) {
-                    if (!el.isJsonObject()) continue;
-                    JsonObject pair = el.getAsJsonObject();
-                    if (!pair.has("blocker_id") || !pair.has("attacker_id")) continue;
-                    Card blk = blkById.get(pair.get("blocker_id").getAsInt());
-                    Card atk = atkById.get(pair.get("attacker_id").getAsInt());
-                    if (blk != null && atk != null && CombatUtil.canBlock(atk, blk, combat)) {
-                        combat.addBlocker(atk, blk);
+            for (int i : picked) {
+                if (optAttacker.get(i) != null) {
+                    combat.addBlocker(optAttacker.get(i), optBlocker.get(i));
+                }
+            }
+            // A block one creature cannot make alone (menace, "can't be blocked except by three or more") is dropped: it
+            // is the one rule across creatures that a creature-by-creature choice cannot see.
+            String err = CombatUtil.validateBlocks(combat, defender);
+            if (err != null) {
+                for (Card a : incoming) {
+                    CardCollection blockers = combat.getBlockers(a);
+                    if (!blockers.isEmpty() && !CombatUtil.canAttackerBeBlockedWithAmount(a, blockers.size(), combat)) {
+                        System.err.println("[fcsim-bridge] declare_blockers: too few blockers for " + a + ", dropped " + blockers);
+                        for (Card blk : blockers) {
+                            combat.removeBlockAssignment(a, blk);
+                        }
                     }
                 }
+                err = CombatUtil.validateBlocks(combat, defender);
+            }
+            if (err != null) {
+                for (Card b : eligibleBlockers) {
+                    combat.undoBlockingAssignment(b);
+                }
+                fallback("bridge: declare_blockers: " + err);
+                super.declareBlockers(defender, combat);
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareBlockers fallback: " + e);
@@ -1121,38 +1561,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                     return true;
                 }
-                JsonArray candArr = new JsonArray();
-                for (int i = 0; i < stackCands.size(); i++) {
-                    SpellAbilityStackInstance si = stackCands.get(i);
-                    JsonObject o = new JsonObject();
-                    o.addProperty("index", i);
-                    o.addProperty("id", si.getId());
-                    o.addProperty("kind", "stack_ability");
-                    o.addProperty("name", si.getSourceCard() != null ? si.getSourceCard().getName() : "Ability");
-                    o.addProperty("controller", si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() : "");
-                    o.addProperty("description", StateSerializer.clip(si.getStackDescription(), 220));
-                    candArr.add(o);
+                JsonArray opts = new JsonArray();
+                for (SpellAbilityStackInstance si : stackCands) {
+                    stackOption(opts, si);
                 }
-                JsonObject extra = new JsonObject();
-                extra.addProperty("source", sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-                extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
-                extra.addProperty("min", min);
-                extra.addProperty("max", max);
-                extra.add("candidates", candArr);
-
-                JsonObject resp = askLlm("choose_targets", extra);
-                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<Integer> picked = choose("choose_targets", targetFrame(sa, null, opts, min, max));
+                if (picked != null) {
                     sa.resetTargets();
-                    Set<Integer> used = new HashSet<>();
-                    for (JsonElement el : resp.getAsJsonArray("indices")) {
-                        int idx = el.getAsInt();
-                        if (idx >= 0 && idx < stackCands.size() && used.add(idx) && sa.getTargets().size() < max) {
-                            sa.getTargets().add(stackCands.get(idx).getSpellAbility());
-                        }
+                    for (int idx : picked) {
+                        sa.getTargets().add(stackCands.get(idx).getSpellAbility());
                     }
-                    if (sa.getTargets().size() >= min) {
-                        return true;
-                    }
+                    return true;
                 }
                 return super.chooseTargetsFor(sa);
             }
@@ -1180,30 +1599,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     cands = cands.subList(0, 35);
                 }
             }
-            JsonArray candArr = new JsonArray();
-            for (int i = 0; i < cands.size(); i++) {
-                candArr.add(serializeEntityOption(i, cands.get(i)));
+            JsonArray opts = new JsonArray();
+            for (GameEntity ge : cands) {
+                entityOption(opts, ge);
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
-            extra.addProperty("min", min);
-            extra.addProperty("max", max);
-            extra.add("candidates", candArr);
-
-            JsonObject resp = askLlm("choose_targets", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            List<Integer> picked = choose("choose_targets", targetFrame(sa, null, opts, min, max));
+            if (picked != null) {
                 sa.resetTargets();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int idx = el.getAsInt();
-                    if (idx >= 0 && idx < cands.size() && used.add(idx) && sa.getTargets().size() < max) {
-                        sa.getTargets().add(cands.get(idx));
-                    }
+                for (int idx : picked) {
+                    sa.getTargets().add(cands.get(idx));
                 }
-                if (sa.getTargets().size() >= min) {
-                    return true;
-                }
+                return true;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseTargetsFor fallback: " + e);
@@ -1212,39 +1618,30 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.chooseTargetsFor(sa);
     }
 
+    private static JsonObject targetFrame(SpellAbility sa, String prefix, JsonArray opts, int min, int max) {
+        String desc = StateSerializer.clip(sa.getDescription(), 260);
+        return frame(sourceName(sa), prefix != null ? prefix : "Choose targets", desc, opts, min, max);
+    }
+
     @Override
     public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
         if (bypassLlm() || possible == null || possible.isEmpty() || (possible.size() <= min && !allowRepeat)) {
             return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
         }
         try {
-            JsonArray modesArr = new JsonArray();
-            for (int i = 0; i < possible.size(); i++) {
-                JsonObject m = new JsonObject();
-                m.addProperty("index", i);
-                m.addProperty("description", StateSerializer.clip(possible.get(i).getDescription(), 240));
-                modesArr.add(m);
+            JsonArray opts = new JsonArray();
+            for (AbilitySub mode : possible) {
+                option(opts, StateSerializer.clip(mode.getDescription(), 240));
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("min", min);
-            extra.addProperty("max", num);
-            extra.addProperty("allow_repeat", allowRepeat);
-            extra.add("modes", modesArr);
-
-            JsonObject resp = askLlm("choose_modes", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            JsonObject f = frame(sourceName(sa), "Choose modes", null, opts, min, num);
+            f.addProperty("repeats", allowRepeat);
+            List<Integer> picked = choose("choose_modes", f);
+            if (picked != null) {
                 List<AbilitySub> chosen = new ArrayList<>();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int idx = el.getAsInt();
-                    if (idx >= 0 && idx < possible.size() && (allowRepeat || used.add(idx)) && chosen.size() < num) {
-                        chosen.add(possible.get(idx));
-                    }
+                for (int idx : picked) {
+                    chosen.add(possible.get(idx));
                 }
-                if (chosen.size() >= min) {
-                    return chosen;
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseModeForAbility fallback: " + e);
@@ -1279,34 +1676,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
             }
             JsonArray opts = new JsonArray();
-            for (int i = 0; i < uniqueList.size(); i++) {
-                JsonObject o = StateSerializer.serializeCardBrief(uniqueList.get(i));
-                o.addProperty("index", i);
-                if (uniqueList.size() <= 15) {
-                    o.addProperty("oracle_text", StateSerializer.clip(uniqueList.get(i).getOracleText(), 220));
-                }
-                opts.add(o);
+            for (Card c : uniqueList) {
+                cardOption(opts, c, uniqueList.size() <= 15);
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", title != null ? title : "Choose cards");
-            extra.addProperty("min", isOptional ? 0 : min);
-            extra.addProperty("max", max);
-            extra.add("options", opts);
-
-            JsonObject resp = askLlm("choose_cards", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            String t = title != null && !title.isEmpty() ? title : "Choose cards";
+            List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, isOptional ? 0 : min, max));
+            if (picked != null) {
                 CardCollection chosen = new CardCollection();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int idx = el.getAsInt();
-                    if (idx >= 0 && idx < uniqueList.size() && used.add(idx) && chosen.size() < max) {
-                        chosen.add(uniqueList.get(idx));
-                    }
+                for (int idx : picked) {
+                    chosen.add(uniqueList.get(idx));
                 }
-                if (chosen.size() >= (isOptional ? 0 : min)) {
-                    return chosen;
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsForEffect fallback: " + e);
@@ -1334,30 +1714,39 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
         try {
+            SpellAbility play = playEffect(sa);
             List<T> list = new ArrayList<>();
-            for (T item : optionList) list.add(item);
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < list.size(); i++) {
-                opts.add(serializeEntityOption(i, list.get(i)));
+            for (T item : optionList) {
+                // A "you may cast" effect offers only cards it can cast now: one without a legal target is left out.
+                if (play == null || !(item instanceof Card c) || hasCastableSpell(c)) {
+                    list.add(item);
+                }
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", title != null ? title : "Choose one");
-            extra.addProperty("optional", isOptional);
-            extra.add("options", opts);
-            if (hasPlayApi(sa)) {
-                extra.addProperty("note", PLAY_NOTE);
-            }
-
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index")) {
-                if (resp.get("index").isJsonNull() && isOptional) {
+            if (list.isEmpty()) {
+                if (isOptional) {
                     return null;
                 }
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < list.size()) {
-                    return list.get(idx);
+                for (T item : optionList) list.add(item);
+            }
+            if (list.size() == 1 && !isOptional && play != null) {
+                return list.get(0);
+            }
+            JsonArray opts = new JsonArray();
+            for (T item : list) {
+                if (play != null && item instanceof Card c) {
+                    playOffer(opts, c, play, params);
+                } else {
+                    entityOption(opts, item);
                 }
+            }
+            if (isOptional) {
+                option(opts, play != null ? "Decline: cast nothing" : "Choose none").addProperty("decline", true);
+            }
+            String t = title != null && !title.isEmpty() ? title : "Choose one";
+            List<Integer> picked = choose("choose_entity", frame(sourceName(sa), t, null, opts, 1, 1));
+            if (picked != null) {
+                int idx = picked.get(0);
+                return idx < list.size() ? list.get(idx) : null;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleEntityForEffect fallback: " + e);
@@ -1399,19 +1788,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     private static boolean hasPlayApi(SpellAbility sa) {
-        for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
-            if (cur.getApi() == ApiType.Play) {
-                return true;
-            }
-            if (cur instanceof WrappedAbility wa && wa.getWrappedAbility() != null) {
-                for (SpellAbility inner = wa.getWrappedAbility(); inner != null; inner = inner.getSubAbility()) {
-                    if (inner.getApi() == ApiType.Play) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        return playEffect(sa) != null;
     }
 
     private static boolean isStrategicConfirm(SpellAbility sa, String message) {
@@ -1446,23 +1823,25 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         try {
-            JsonObject extra = new JsonObject();
-            String srcName = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
             String msg = message != null ? StateSerializer.clip(message, 260) : "";
             if (msg.isEmpty() && sa != null && sa.getHostCard() != null) {
                 msg = StateSerializer.clip(sa.getHostCard().getOracleText(), 260);
             }
-            extra.addProperty("source", srcName);
-            extra.addProperty("message", msg);
-            if (cardToShow != null) {
-                extra.addProperty("card", cardToShow.getName());
-            }
             if (playPrompt && cardToShow != null) {
-                extra.addProperty("note", PLAY_NOTE);
-            }
-            JsonObject resp = askLlm("confirm", extra);
-            if (resp != null && resp.has("confirm")) {
-                return resp.get("confirm").getAsBoolean();
+                JsonArray opts = new JsonArray();
+                playOffer(opts, cardToShow, playEffect(sa), params);
+                option(opts, "Decline: cast nothing").addProperty("decline", true);
+                List<Integer> picked = choose("confirm", frame(sourceName(sa), "Cast the card this effect offers, or decline", null, opts, 1, 1));
+                if (picked != null) {
+                    return picked.get(0) == 0;
+                }
+            } else {
+                boolean forgeLabels = options != null && options.size() == 2;
+                Boolean yes = chooseYesNo(sourceName(sa), "Yes or no", msg,
+                        forgeLabels ? options.get(0) : "Yes", forgeLabels ? options.get(1) : "No");
+                if (yes != null) {
+                    return yes;
+                }
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmAction fallback: " + e);
@@ -1486,17 +1865,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.confirmTrigger(wrapper);
         }
         try {
-            JsonObject extra = new JsonObject();
-            String srcName = wrapper.getHostCard() != null ? wrapper.getHostCard().getName() : "";
             String msg = StateSerializer.clip(wrapper.getDescription(), 260);
             if (msg.isEmpty() && wrapper.getHostCard() != null) {
                 msg = StateSerializer.clip(wrapper.getHostCard().getOracleText(), 260);
             }
-            extra.addProperty("source", srcName);
-            extra.addProperty("message", msg);
-            JsonObject resp = askLlm("confirm", extra);
-            if (resp != null && resp.has("confirm")) {
-                return resp.get("confirm").getAsBoolean();
+            Boolean yes = chooseYesNo(sourceName(wrapper), "Use this optional triggered ability", msg,
+                    "Yes: put it on the stack", "No: skip it");
+            if (yes != null) {
+                return yes;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmTrigger fallback: " + e);
@@ -1555,6 +1931,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
 
+    /** What a spell or ability does, in Forge's words: its description, or its card's text. */
+    private static String spellText(SpellAbility sa) {
+        if (sa == null) {
+            return "";
+        }
+        String d = StateSerializer.clip(sa.getDescription(), 260);
+        return d.isEmpty() && sa.getHostCard() != null ? StateSerializer.clip(sa.getHostCard().getOracleText(), 280) : d;
+    }
+
     private void chooseXValueIfNeeded(SpellAbility sa) {
         if (bypassLlm() || sa == null || sa.getPayCosts() == null) {
             return;
@@ -1603,22 +1988,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 sa.setXManaCostPaid(maxX);
                 return;
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("title", "Choose X");
-            extra.addProperty("min", minX);
-            extra.addProperty("max", maxX);
-            extra.addProperty("description", StateSerializer.clip(sa.getDescription(), 260));
-            if (host != null) {
-                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
-            }
-            JsonObject resp = askLlm("choose_number", extra);
-            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
-                int val = Math.max(minX, Math.min(maxX, resp.get("number").getAsInt()));
-                sa.setXManaCostPaid(val);
-            } else {
-                sa.setXManaCostPaid(maxX);
-            }
+            Integer val = chooseNumberIn(host != null ? host.getName() : "", "Choose X", spellText(sa), minX, maxX);
+            sa.setXManaCostPaid(val != null ? val : maxX);
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseXValueIfNeeded fallback: " + e);
             fallback("bridge: chooseXValueIfNeeded: " + e);
@@ -1631,19 +2002,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.announceRequirements(ability, min, max, announce);
         }
         try {
-            Card host = ability != null ? ability.getHostCard() : null;
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("title", "Choose " + (announce != null && !announce.isEmpty() ? announce : "X"));
-            extra.addProperty("min", min);
-            extra.addProperty("max", max);
-            extra.addProperty("description", ability != null ? StateSerializer.clip(ability.getDescription(), 260) : "");
-            if (host != null) {
-                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
-            }
-            JsonObject resp = askLlm("choose_number", extra);
-            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
-                return Math.max(min, Math.min(max, resp.get("number").getAsInt()));
+            String what = announce != null && !announce.isEmpty() ? announce : "X";
+            Integer val = chooseNumberIn(sourceName(ability), "Choose " + what, spellText(ability), min, max);
+            if (val != null) {
+                return val;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] announceRequirements fallback: " + e);
@@ -1696,36 +2058,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         }
         JsonArray opts = new JsonArray();
-        for (int i = 0; i < uniqueList.size(); i++) {
-            JsonObject o = StateSerializer.serializeCardBrief(uniqueList.get(i));
-            o.addProperty("index", i);
-            if (uniqueList.size() <= 15) {
-                o.addProperty("oracle_text", StateSerializer.clip(uniqueList.get(i).getOracleText(), 220));
-            }
-            opts.add(o);
+        for (Card c : uniqueList) {
+            cardOption(opts, c, uniqueList.size() <= 15);
         }
-        JsonObject extra = new JsonObject();
-        extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-        extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose cards");
-        extra.addProperty("min", isOptional ? 0 : min);
-        extra.addProperty("max", max);
-        extra.add("options", opts);
-
-        JsonObject resp = askLlm("choose_cards", extra);
-        if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
-            List<Card> chosen = new ArrayList<>();
-            Set<Integer> used = new HashSet<>();
-            for (JsonElement el : resp.getAsJsonArray("indices")) {
-                int idx = el.getAsInt();
-                if (idx >= 0 && idx < uniqueList.size() && used.add(idx) && chosen.size() < max) {
-                    chosen.add(uniqueList.get(idx));
-                }
-            }
-            if (chosen.size() >= (isOptional ? 0 : min)) {
-                return chosen;
-            }
+        String t = title != null && !title.isEmpty() ? title : "Choose cards";
+        List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, isOptional ? 0 : min, max));
+        if (picked == null) {
+            return null;
         }
-        return null;
+        List<Card> chosen = new ArrayList<>();
+        for (int idx : picked) {
+            chosen.add(uniqueList.get(idx));
+        }
+        return chosen;
     }
 
     @Override
@@ -1801,39 +2146,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
             List<T> list = new ArrayList<>();
             for (T item : optionList) list.add(item);
             JsonArray opts = new JsonArray();
-            for (int i = 0; i < list.size(); i++) {
-                T item = list.get(i);
+            for (T item : list) {
                 if (item instanceof Card c) {
-                    JsonObject o = StateSerializer.serializeCardBrief(c);
-                    o.addProperty("index", i);
-                    if (list.size() <= 15) {
-                        o.addProperty("oracle_text", StateSerializer.clip(c.getOracleText(), 220));
-                    }
-                    opts.add(o);
+                    cardOption(opts, c, list.size() <= 15);
                 } else {
-                    opts.add(serializeEntityOption(i, item));
+                    entityOption(opts, item);
                 }
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", title != null ? title : "Choose entities");
-            extra.addProperty("min", min);
-            extra.addProperty("max", max);
-            extra.add("options", opts);
-
-            JsonObject resp = askLlm("choose_cards", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            String t = title != null && !title.isEmpty() ? title : "Choose";
+            List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, min, max));
+            if (picked != null) {
                 List<T> chosen = new ArrayList<>();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int idx = el.getAsInt();
-                    if (idx >= 0 && idx < list.size() && used.add(idx) && chosen.size() < max) {
-                        chosen.add(list.get(idx));
-                    }
+                for (int idx : picked) {
+                    chosen.add(list.get(idx));
                 }
-                if (chosen.size() >= min) {
-                    return chosen;
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseEntitiesForEffect fallback: " + e);
@@ -1891,26 +2218,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
                 candidates.addAll(relevant);
             }
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < candidates.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", candidates.get(i));
-                opts.add(o);
-            }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", "Choose a " + (kindOfType != null ? kindOfType : "type"));
-            extra.addProperty("optional", isOptional);
-            extra.add("options", opts);
-
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < candidates.size()) {
-                    return candidates.get(idx);
-                }
+            Integer idx = chooseLabel(sourceName(sa), "Choose a " + (kindOfType != null ? kindOfType : "type"), candidates, isOptional);
+            if (idx != null) {
+                return idx >= 0 ? candidates.get(idx) : null;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSomeType fallback: " + e);
@@ -2010,19 +2320,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseNumber(sa, title, min, max, params);
         }
         try {
-            Card host = sa != null ? sa.getHostCard() : null;
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose a number");
-            extra.addProperty("min", min);
-            extra.addProperty("max", max);
-            extra.addProperty("description", sa != null ? StateSerializer.clip(sa.getDescription(), 260) : "");
-            if (host != null) {
-                extra.addProperty("oracle_text", StateSerializer.clip(host.getOracleText(), 280));
-            }
-            JsonObject resp = askLlm("choose_number", extra);
-            if (resp != null && resp.has("number") && !resp.get("number").isJsonNull()) {
-                return Math.max(min, Math.min(max, resp.get("number").getAsInt()));
+            String t = title != null && !title.isEmpty() ? title : "Choose a number";
+            Integer val = chooseNumberIn(sourceName(sa), t, spellText(sa), min, max);
+            if (val != null) {
+                return val;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNumber fallback: " + e);
@@ -2037,26 +2338,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseNumber(sa, title, values, targetedPlayer);
         }
         try {
-            Card host = sa != null ? sa.getHostCard() : null;
             JsonArray opts = new JsonArray();
-            for (int i = 0; i < values.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", String.valueOf(values.get(i)));
-                opts.add(o);
+            for (int v : values) {
+                option(opts, String.valueOf(v)).addProperty("value", v);
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose a number");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < values.size()) {
-                    return values.get(idx);
-                }
+            String t = title != null && !title.isEmpty() ? title : "Choose a number";
+            List<Integer> picked = choose("choose_number", frame(sourceName(sa), t, spellText(sa), opts, 1, 1));
+            if (picked != null) {
+                return values.get(picked.get(0));
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNumber(list) fallback: " + e);
@@ -2082,16 +2371,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             String msg = "Pay " + (costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString())
                     + " to prevent effect" + (!saDesc.isEmpty() ? (": " + saDesc) : "");
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("message", msg);
-            JsonObject resp = askLlm("confirm", extra);
-            if (resp != null && resp.has("confirm")) {
-                if (!resp.get("confirm").getAsBoolean()) {
+            String what = costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString();
+            Boolean pay = chooseYesNo(host != null ? host.getName() : "", "Pay to prevent an effect", saDesc, "Pay " + what, "Don't pay");
+            if (pay != null) {
+                if (!pay) {
                     return false;
                 }
-                CostPayment pay = new CostPayment(cost, sa);
-                return pay.payCost(getCostDecisionMaker(player, sa, true, msg));
+                CostPayment payment = new CostPayment(cost, sa);
+                return payment.payCost(getCostDecisionMaker(player, sa, true, msg));
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] payCostToPreventEffect fallback: " + e);
@@ -2110,14 +2397,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return false;
             }
             Card host = sa != null ? sa.getHostCard() : null;
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", host != null ? host.getName() : "");
-            extra.addProperty("message", prompt != null && !prompt.isEmpty()
-                    ? StateSerializer.clip(prompt, 260)
-                    : ("Pay optional cost: " + StateSerializer.clip(costPart.toString(), 200)));
-            JsonObject resp = askLlm("confirm", extra);
-            if (resp != null && resp.has("confirm")) {
-                return resp.get("confirm").getAsBoolean();
+            String what = StateSerializer.clip(costPart.toString(), 200);
+            Boolean pay = chooseYesNo(sourceName(sa), "Pay an optional cost", prompt != null ? StateSerializer.clip(prompt, 260) : "",
+                    "Pay " + what, "Don't pay");
+            if (pay != null) {
+                return pay;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] confirmPayment fallback: " + e);
@@ -2251,27 +2535,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseSingleSpellForEffect(spells, sa, title, params);
         }
         try {
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < spells.size(); i++) {
-                SpellAbility sp = spells.get(i);
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                String hostName = sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability";
-                o.addProperty("name", hostName + " — " + StateSerializer.clip(sp.getDescription(), 180));
-                opts.add(o);
+            List<String> labels = new ArrayList<>();
+            for (SpellAbility sp : spells) {
+                labels.add((sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability") + ": " + StateSerializer.clip(sp.getDescription(), 180));
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", title != null && !title.isEmpty() ? title : "Choose spell or ability");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < spells.size()) {
-                    return spells.get(idx);
-                }
+            String t = title != null && !title.isEmpty() ? title : "Choose a spell or ability";
+            Integer idx = chooseLabel(sourceName(sa), t, labels, false);
+            if (idx != null && idx >= 0) {
+                return spells.get(idx);
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleSpellForEffect fallback: " + e);
@@ -2287,34 +2558,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
         }
         try {
-            JsonArray modesArr = new JsonArray();
-            for (int i = 0; i < spells.size(); i++) {
-                SpellAbility sp = spells.get(i);
-                JsonObject m = new JsonObject();
-                m.addProperty("index", i);
-                String hostName = sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability";
-                m.addProperty("description", hostName + " — " + StateSerializer.clip(sp.getDescription(), 200));
-                modesArr.add(m);
+            JsonArray opts = new JsonArray();
+            for (SpellAbility sp : spells) {
+                option(opts, (sp.getHostCard() != null ? sp.getHostCard().getName() : "Ability") + ": " + StateSerializer.clip(sp.getDescription(), 200));
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("min", Math.min(num, spells.size()));
-            extra.addProperty("max", Math.min(num, spells.size()));
-            extra.addProperty("allow_repeat", false);
-            extra.add("modes", modesArr);
-            JsonObject resp = askLlm("choose_modes", extra);
-            if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+            int n = Math.min(num, spells.size());
+            String t = title != null && !title.isEmpty() ? title : "Choose spells or abilities";
+            List<Integer> picked = choose("choose_modes", frame(sourceName(sa), t, null, opts, n, n));
+            if (picked != null) {
                 List<SpellAbility> chosen = new ArrayList<>();
-                Set<Integer> used = new HashSet<>();
-                for (JsonElement el : resp.getAsJsonArray("indices")) {
-                    int idx = el.getAsInt();
-                    if (idx >= 0 && idx < spells.size() && used.add(idx) && chosen.size() < num) {
-                        chosen.add(spells.get(idx));
-                    }
+                for (int idx : picked) {
+                    chosen.add(spells.get(idx));
                 }
-                if (chosen.size() == Math.min(num, spells.size())) {
-                    return chosen;
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSpellAbilitiesForEffect fallback: " + e);
@@ -2345,37 +2601,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (stackCands.size() < min || stackCands.size() <= 1) {
                     return super.chooseNewTargetsFor(ability, filter, optional);
                 }
-                JsonArray candArr = new JsonArray();
-                for (int i = 0; i < stackCands.size(); i++) {
-                    SpellAbilityStackInstance si = stackCands.get(i);
-                    JsonObject o = new JsonObject();
-                    o.addProperty("index", i);
-                    o.addProperty("id", si.getId());
-                    o.addProperty("kind", "stack_ability");
-                    o.addProperty("name", si.getSourceCard() != null ? si.getSourceCard().getName() : "Ability");
-                    o.addProperty("controller", si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() : "");
-                    o.addProperty("description", StateSerializer.clip(si.getStackDescription(), 220));
-                    candArr.add(o);
+                JsonArray opts = new JsonArray();
+                for (SpellAbilityStackInstance si : stackCands) {
+                    stackOption(opts, si);
                 }
-                JsonObject extra = new JsonObject();
-                extra.addProperty("source", ability.getHostCard() != null ? ability.getHostCard().getName() : "");
-                extra.addProperty("description", "Choose new targets for: " + StateSerializer.clip(ability.getDescription(), 220));
-                extra.addProperty("min", min);
-                extra.addProperty("max", max);
-                extra.add("candidates", candArr);
-                JsonObject resp = askLlm("choose_targets", extra);
-                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<Integer> picked = choose("choose_targets", targetFrame(ability, "Choose new targets", opts, min, max));
+                if (picked != null) {
                     TargetChoices tc = new TargetChoices();
-                    Set<Integer> used = new HashSet<>();
-                    for (JsonElement el : resp.getAsJsonArray("indices")) {
-                        int idx = el.getAsInt();
-                        if (idx >= 0 && idx < stackCands.size() && used.add(idx) && tc.size() < max) {
-                            tc.add(stackCands.get(idx).getSpellAbility());
-                        }
+                    for (int idx : picked) {
+                        tc.add(stackCands.get(idx).getSpellAbility());
                     }
-                    if (tc.size() >= min) {
-                        return tc;
-                    }
+                    return tc;
                 }
             } else {
                 List<GameEntity> allCands = tgt.getAllCandidates(ability, false);
@@ -2397,29 +2633,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                     cands = nonlands.size() >= min ? nonlands.subList(0, Math.min(35, nonlands.size())) : cands.subList(0, 35);
                 }
-                JsonArray candArr = new JsonArray();
-                for (int i = 0; i < cands.size(); i++) {
-                    candArr.add(serializeEntityOption(i, cands.get(i)));
+                JsonArray opts = new JsonArray();
+                for (GameEntity ge : cands) {
+                    entityOption(opts, ge);
                 }
-                JsonObject extra = new JsonObject();
-                extra.addProperty("source", ability.getHostCard() != null ? ability.getHostCard().getName() : "");
-                extra.addProperty("description", "Choose new targets for: " + StateSerializer.clip(ability.getDescription(), 220));
-                extra.addProperty("min", min);
-                extra.addProperty("max", max);
-                extra.add("candidates", candArr);
-                JsonObject resp = askLlm("choose_targets", extra);
-                if (resp != null && resp.has("indices") && resp.get("indices").isJsonArray()) {
+                List<Integer> picked = choose("choose_targets", targetFrame(ability, "Choose new targets", opts, min, max));
+                if (picked != null) {
                     TargetChoices tc = new TargetChoices();
-                    Set<Integer> used = new HashSet<>();
-                    for (JsonElement el : resp.getAsJsonArray("indices")) {
-                        int idx = el.getAsInt();
-                        if (idx >= 0 && idx < cands.size() && used.add(idx) && tc.size() < max) {
-                            tc.add(cands.get(idx));
-                        }
+                    for (int idx : picked) {
+                        tc.add(cands.get(idx));
                     }
-                    if (tc.size() >= min) {
-                        return tc;
-                    }
+                    return tc;
                 }
             }
         } catch (Exception e) {
@@ -2445,25 +2669,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (p2.length() > 0) p2.append(", ");
                 p2.append(c.getName());
             }
-            JsonArray opts = new JsonArray();
-            JsonObject o0 = new JsonObject();
-            o0.addProperty("index", 0);
-            o0.addProperty("kind", "type");
-            o0.addProperty("name", "Pile 1: [" + (p1.length() > 0 ? p1.toString() : "empty") + "]");
-            opts.add(o0);
-            JsonObject o1 = new JsonObject();
-            o1.addProperty("index", 1);
-            o1.addProperty("kind", "type");
-            o1.addProperty("name", "Pile 2: [" + (p2.length() > 0 ? p2.toString() : "empty") + "]");
-            opts.add(o1);
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", "Choose a pile");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                return resp.get("index").getAsInt() == 0;
+            List<String> labels = List.of("Pile 1: " + (p1.length() > 0 ? p1.toString() : "empty"),
+                    "Pile 2: " + (p2.length() > 0 ? p2.toString() : "empty"));
+            Integer idx = chooseLabel(sourceName(sa), "Choose a pile", labels, false);
+            if (idx != null && idx >= 0) {
+                return idx == 0;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsPile fallback: " + e);
@@ -2479,26 +2689,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.vote(sa, prompt, options, votes, forPlayer, optional);
         }
         try {
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < options.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", String.valueOf(options.get(i)));
-                opts.add(o);
+            List<String> labels = new ArrayList<>();
+            for (Object o : options) {
+                labels.add(String.valueOf(o));
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", prompt != null && !prompt.isEmpty() ? StateSerializer.clip(prompt, 200) : "Vote");
-            extra.addProperty("optional", optional);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index")) {
-                if (resp.get("index").isJsonNull() && optional) return null;
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < options.size()) {
-                    return options.get(idx);
-                }
+            String t = prompt != null && !prompt.isEmpty() ? StateSerializer.clip(prompt, 200) : "Vote";
+            Integer idx = chooseLabel(sourceName(sa), t, labels, optional);
+            if (idx != null) {
+                return idx >= 0 ? options.get(idx) : null;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] vote fallback: " + e);
@@ -2518,25 +2716,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseColor(message, sa, colors);
         }
         try {
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < list.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", list.get(i).getName());
-                opts.add(o);
+            List<String> labels = new ArrayList<>();
+            for (MagicColor.Color c : list) {
+                labels.add(c.getName());
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < list.size()) {
-                    return list.get(idx).getColorMask();
-                }
+            String t = message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color";
+            Integer idx = chooseLabel(sourceName(sa), t, labels, false);
+            if (idx != null && idx >= 0) {
+                return list.get(idx).getColorMask();
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseColor fallback: " + e);
@@ -2556,25 +2743,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseColorAllowColorless(message, card, colors);
         }
         try {
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < list.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", list.get(i).getName());
-                opts.add(o);
+            List<String> labels = new ArrayList<>();
+            for (MagicColor.Color c : list) {
+                labels.add(c.getName());
             }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", card != null ? card.getName() : "");
-            extra.addProperty("title", message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < list.size()) {
-                    return list.get(idx).getColorMask();
-                }
+            String t = message != null && !message.isEmpty() ? StateSerializer.clip(message, 200) : "Choose a color";
+            Integer idx = chooseLabel(card != null ? card.getName() : "", t, labels, false);
+            if (idx != null && idx >= 0) {
+                return list.get(idx).getColorMask();
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseColorAllowColorless fallback: " + e);
@@ -2589,51 +2765,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseProtectionType(sa, choices);
         }
         try {
-            JsonArray opts = new JsonArray();
-            for (int i = 0; i < choices.size(); i++) {
-                JsonObject o = new JsonObject();
-                o.addProperty("index", i);
-                o.addProperty("kind", "type");
-                o.addProperty("name", choices.get(i));
-                opts.add(o);
-            }
-            JsonObject extra = new JsonObject();
-            extra.addProperty("source", sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "");
-            extra.addProperty("title", "Choose protection from");
-            extra.addProperty("optional", false);
-            extra.add("options", opts);
-            JsonObject resp = askLlm("choose_entity", extra);
-            if (resp != null && resp.has("index") && !resp.get("index").isJsonNull()) {
-                int idx = resp.get("index").getAsInt();
-                if (idx >= 0 && idx < choices.size()) {
-                    return choices.get(idx);
-                }
+            Integer idx = chooseLabel(sourceName(sa), "Choose protection from", choices, false);
+            if (idx != null && idx >= 0) {
+                return choices.get(idx);
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseProtectionType fallback: " + e);
             fallback("bridge: chooseProtectionType: " + e);
         }
         return super.chooseProtectionType(sa, choices);
-    }
-
-    private static JsonObject serializeEntityOption(int index, GameEntity ge) {
-        JsonObject o = new JsonObject();
-        o.addProperty("index", index);
-        o.addProperty("id", ge.getId());
-        o.addProperty("name", ge.getName());
-        if (ge instanceof Player p) {
-            o.addProperty("kind", "player");
-            o.addProperty("life", p.getLife());
-        } else if (ge instanceof Card c) {
-            o.addProperty("kind", "card");
-            o.addProperty("controller", c.getController() != null ? c.getController().getName() : "");
-            o.addProperty("zone", c.getZone() != null ? c.getZone().getZoneType().name() : "");
-            o.addProperty("types", c.getType().toString());
-            if (c.isCreature()) {
-                o.addProperty("power", c.getNetPower());
-                o.addProperty("toughness", c.getNetToughness());
-            }
-        }
-        return o;
     }
 }

@@ -54,6 +54,13 @@ def parsers(commands) -> None:
         help="Which seats use an LLM pilot: 'none' (pure Forge AI bulk sim), '0' (first deck only, default), '0,1', 'all', or a deck name substring like 'gandalf'",
     )
     pod.add_argument(
+        "--pilot",
+        choices=["llm", "random"],
+        default="llm",
+        help="Who answers the seats --llm names: 'llm' (a model, default) or 'random' (a seeded random choice among the "
+        "legal options Forge lists: no model calls; a baseline and a fuzzer for the bridge)",
+    )
+    pod.add_argument(
         "--scope",
         choices=["tactical", "full"],
         default="tactical",
@@ -197,6 +204,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             heap_mb=args.heap_mb,
             out_root=args.out,
             wait_for_limit=args.wait_for_limit,
+            pilot=args.pilot,
         )
         print()
         shared.show(args, summary, render_report)
