@@ -56,6 +56,9 @@ final class BridgeProbe {
         if ("copy_stack".equals(kind)) {
             return copyStack(cmd);
         }
+        if ("copy_exile_play".equals(kind)) {
+            return copyExilePlay(cmd);
+        }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
@@ -329,6 +332,107 @@ final class BridgeProbe {
      * and the command zone's triggers and chosen numbers, in the original and in the copy, and with "resolve", what
      * resolving the copy's stack with the copy's AIs did (each spell cast, and the hand after).
      */
+    /**
+     * Cards in exile that their owner may play, in the game and in a rollout's copy. Seat 0 has "battlefield", "hand" and
+     * "library"; it casts the adventure half of the hand card named "adventure" as Forge's AI would, paying for it, and
+     * the spell resolves (an adventure card goes to exile on its adventure; Flameshape also exiles two cards face down
+     * that the owner may play while it controls a Wizard). The result: for each of seat 0's exiled cards, in the game and
+     * in the copy, its name, whether it is face down or on an adventure, its play permissions, and the plays it offers.
+     */
+    private static JsonObject copyExilePlay(JsonObject cmd) {
+        long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
+        forge.util.MyRandom.setRandom(new java.util.Random(seed));
+        List<RegisteredPlayer> players = new ArrayList<>();
+        for (String n : new String[]{"Seat0", "Seat1"}) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(n, null)));
+        }
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player other = game.getPlayers().get(1);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, me, cmd, "library", ZoneType.Library);
+        place(game, other, cmd, "library", ZoneType.Library);
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            c.setSickness(false);
+        }
+        game.getAction().checkStaticAbilities();
+        String name = cmd.get("adventure").getAsString();
+        Card card = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals(name)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("no " + name + " in hand"));
+        SpellAbility adventure = null;
+        for (SpellAbility sa : card.getAllPossibleAbilities(me, true)) {
+            if (sa.isAdventure()) {
+                adventure = sa;
+            }
+        }
+        if (adventure == null) {
+            throw new IllegalArgumentException(name + " has no adventure to cast");
+        }
+        adventure.setActivatingPlayer(me);
+        boolean cast = forge.ai.ComputerUtil.handlePlayingSpellAbility(me, adventure, null);
+        while (!game.getStack().isEmpty()) {
+            game.getStack().resolveStack();
+        }
+        game.getAction().checkStateEffects(true);
+        game.getAction().checkStaticAbilities();
+        JsonObject result = new JsonObject();
+        result.addProperty("cast", cast);
+        result.add("game", describeExile(me));
+        try {
+            forge.ai.simulation.GameSimulator sim = forge.ai.simulation.GameSimulator.forRollout(game, me, false);
+            result.add("copy", describeExile(sim.getSimulatedAiPlayer()));
+            int played = 0;
+            for (Card c : me.getCardsIn(ZoneType.Exile)) {
+                for (SpellAbility sa : c.getAllPossibleAbilities(me, true)) {
+                    if (sa.isLandAbility() || sa.isSpell()) {
+                        forge.ai.simulation.GameSimulator s2 = forge.ai.simulation.GameSimulator.forRollout(game, me, false);
+                        sa.setActivatingPlayer(me);
+                        if (sa.usesTargeting() && !sa.isTargetNumberValid()) {
+                            sa.getTargets().add(other); // as the AI would have chosen before offering the play
+                        }
+                        boolean ok = s2.applySpellAbility(sa, true);
+                        if (ok) {
+                            played++;
+                        }
+                        result.addProperty("play: " + sa.getDescription(), ok);
+                    }
+                }
+            }
+            result.addProperty("plays_made_in_copies", played);
+        } catch (RuntimeException e) {
+            result.addProperty("error", e.toString());
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", result);
+        return res;
+    }
+
+    private static JsonArray describeExile(Player p) {
+        JsonArray out = new JsonArray();
+        for (Card c : p.getCardsIn(ZoneType.Exile)) {
+            JsonObject o = new JsonObject();
+            o.addProperty("name", c.getName());
+            o.addProperty("face_down", c.isFaceDown());
+            o.addProperty("on_adventure", c.isOnAdventure());
+            o.addProperty("exiled_with", c.getExiledWith() == null ? "" : c.getExiledWith().getName());
+            o.addProperty("may_play", c.getMayPlay().size());
+            JsonArray plays = new JsonArray();
+            for (SpellAbility sa : c.getAllPossibleAbilities(p, true)) {
+                if (sa.isLandAbility() || sa.isSpell()) {
+                    plays.add(sa.getDescription());
+                }
+            }
+            o.add("plays", plays);
+            out.add(o);
+        }
+        return out;
+    }
+
     private static JsonObject copyStack(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
         forge.util.MyRandom.setRandom(new java.util.Random(seed));

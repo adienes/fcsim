@@ -29,6 +29,12 @@
  *  6. Effect cards (and emblems) keep their triggers, replacement effects, SVars and choices: Surge to Victory's damage
  *     trigger and the monarch's end-step draw were lost in every copy, and Kaza, Roil Chaser's cost reduction was 0.
  *     The chosen number of any card is copied (it was not).
+ *  7. Cards in exile keep what exiled them ("exiled with", an upstream TODO, and "exiled by"), and an effect keeps its
+ *     source as the effect saw it: the mapped card, or a last-known copy of it in the face the original showed. An
+ *     adventure card in exile was no longer on its adventure in a copy, and the cards Flameshape exiles face down could
+ *     not be played there: GameSimulator finds a play by its description, which names the effect's source, "by
+ *     Flameshape (6)" in the game and "by Gandalf, Goblins' Bane (6)" in the copy. Every such play failed in every
+ *     rollout, so the search never chose one.
  */
 package forge.ai.simulation;
 
@@ -742,7 +748,25 @@ public class GameCopier {
             Card otherCard = cardMap.get(card);
             if (card.getEffectSource() != null) {
                 // this matters for correct MayPlay matching
-                otherCard.setEffectSource(cardMap.get(card.getEffectSource()));
+                // fcsim: as the effect saw its source (note 7)
+                otherCard.setEffectSource(mapAsSeen(card.getEffectSource()));
+            }
+        }
+        // fcsim: which card exiled each exiled card, and who (note 7): an adventure card on its adventure, and the cards
+        // "exiled with" a card that lets its owner play them.
+        for (Card card : origGame.getCardsIn(ZoneType.Exile)) {
+            Card otherCard = cardMap.get(card);
+            if (otherCard == null) {
+                continue;
+            }
+            if (card.getExiledWith() != null) {
+                Card with = mapAsSeen(card.getExiledWith());
+                if (with != null) {
+                    otherCard.setExiledWith(with);
+                }
+            }
+            if (card.getExiledBy() != null && playerMap.containsKey(card.getExiledBy())) {
+                otherCard.setExiledBy(playerMap.get(card.getExiledBy()));
             }
         }
 
@@ -1021,6 +1045,27 @@ public class GameCopier {
             }
         }
         return null;
+    }
+
+    /**
+     * fcsim: the copy of a card as another object saw it (note 7). An effect's source and an exiled card's "exiled with"
+     * are the card as it was then: an adventure exiled from the stack was its adventure half, a different face from the
+     * card in exile now. The copy gets a last-known copy of the mapped card in that face, so the effect names the same
+     * source (a play it grants is found in the copy by its description, which ends "by Flameshape (6)") and an adventure
+     * card in exile is still on its adventure. Null if the card is not in the copy.
+     */
+    private Card mapAsSeen(Card orig) {
+        Card mapped = cardMap.get(orig);
+        if (mapped == null) {
+            return null;
+        }
+        CardStateName face = orig.getCurrentStateName();
+        if (face != mapped.getCurrentStateName() && mapped.hasState(face)) {
+            Card seen = CardCopyService.getLKICopy(mapped);
+            seen.setState(face, true); // and its view: the description names the card as its view prints it
+            return seen;
+        }
+        return mapped;
     }
 
     private class CopiedGameObjectMap implements IEntityMap {

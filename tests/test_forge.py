@@ -849,6 +849,24 @@ def test_bridge_a_game_copy_keeps_an_effects_trigger_and_the_spells_cast_this_tu
     assert kaza["chosen_number"] == 2 and kaza in r["copy_effects"]
 
 
+def test_bridge_a_game_copy_keeps_what_exiled_a_card_so_its_owner_can_still_play_it(forge_worker):
+    # Flameshape exiles the top two cards face down, playable while its caster controls a Wizard, and Gandalf goes on an
+    # adventure. In a rollout's copy the exiled cards had no "exiled with" and the effect named the creature face, so
+    # Gandalf was no longer on an adventure and every one of these plays (found by its description, "... by Flameshape")
+    # failed: 4.9% of Gandalf's rollouts.
+    _, res = _probe(forge_worker, {"probe": "copy_exile_play", "adventure": "Gandalf, Goblins' Bane",
+                                   "battlefield": ["Mountain"] * 5 + ["Island"] * 3 + ["Talrand, Sky Summoner"],
+                                   "hand": ["Gandalf, Goblins' Bane"],
+                                   "library": ["Lightning Bolt", "Mountain", "Opt", "Island"]})
+    r = res["result"]
+    assert r["cast"] and "error" not in r, r.get("error")
+    assert len(r["game"]) == 3 and r["copy"] == r["game"]
+    gandalf = next(c for c in r["copy"] if c["name"] == "Gandalf, Goblins' Bane")
+    assert gandalf["on_adventure"] and gandalf["exiled_with"] == "Flameshape"
+    assert sum(c["face_down"] for c in r["copy"]) == 2
+    assert r["plays_made_in_copies"] == 3  # the land, Lightning Bolt and Gandalf, each in its own copy
+
+
 def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
     # Forge keeps GameRules.simTimeout but never reads it: a search game ran 1347 s under --timeout 900. The bridge ends
     # the game at the first turn, step or spell after the deadline. Two seats with Islands only would deck out at turn 60.
