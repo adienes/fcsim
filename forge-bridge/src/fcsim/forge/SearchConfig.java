@@ -20,7 +20,12 @@ final class SearchConfig {
      * which still ranks the lines.
      */
     double temperature = 2000;
-    /** Evaluator points per extra turn a player has coming when a rollout ends. */
+    /**
+     * How a rollout's end is judged: the learned evaluator ({@link LearnedEval}, weights fitted on recorded games) when
+     * weights were given, else Forge's GameStateEvaluator and a softmax at {@link #temperature}.
+     */
+    LearnedEval learned;
+    /** Evaluator points per extra turn a player has coming when a rollout ends (Forge's evaluator only). */
     double extraTurnValue = 300;
     /** Plays the heuristic AI makes per main phase in a rollout. */
     int maxPlaysPerMain = 8;
@@ -44,6 +49,9 @@ final class SearchConfig {
         if (o.has("candidates")) c.maxCandidates = Math.max(1, o.get("candidates").getAsInt());
         if (o.has("rollouts")) c.rolloutsPerCandidate = Math.max(1, o.get("rollouts").getAsInt());
         if (o.has("temperature")) c.temperature = o.get("temperature").getAsDouble();
+        if (o.has("eval_weights") && !"forge".equals(o.has("evaluator") ? o.get("evaluator").getAsString() : "learned")) {
+            c.learned = LearnedEval.fromJson(o.getAsJsonObject("eval_weights"));
+        }
         if (o.has("extra_turn_value")) c.extraTurnValue = o.get("extra_turn_value").getAsDouble();
         if (o.has("max_plays_per_main")) c.maxPlaysPerMain = o.get("max_plays_per_main").getAsInt();
         if (o.has("max_searches_per_turn")) c.maxSearchesPerTurn = o.get("max_searches_per_turn").getAsInt();
@@ -57,6 +65,8 @@ final class SearchConfig {
         JsonObject o = new JsonObject();
         o.addProperty("candidates", maxCandidates);
         o.addProperty("rollouts", rolloutsPerCandidate);
+        o.addProperty("evaluator", learned != null ? "learned" : "forge");
+        if (learned != null) o.addProperty("eval_features", learned.features.length);
         o.addProperty("temperature", temperature);
         o.addProperty("extra_turn_value", extraTurnValue);
         o.addProperty("max_plays_per_main", maxPlaysPerMain);

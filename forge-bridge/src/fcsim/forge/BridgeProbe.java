@@ -45,6 +45,9 @@ final class BridgeProbe {
         if ("search_play".equals(kind)) {
             return searchPlay(cmd);
         }
+        if ("position".equals(kind)) {
+            return position(cmd);
+        }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
@@ -168,6 +171,50 @@ final class BridgeProbe {
         JsonObject result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
         result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
         result.add("stats", ctrl.stats.toJson());
+        res.add("result", result);
+        return res;
+    }
+
+    /**
+     * Every player's {@link PositionFeatures} in a game set up by hand (seat 0: "battlefield", "hand", "my_life"; seat 1:
+     * "their_battlefield", "their_hand", "their_life"; seat 0's turn), and, given "eval_weights", the learned evaluator's
+     * probabilities.
+     */
+    private static JsonObject position(JsonObject cmd) {
+        List<RegisteredPlayer> players = new ArrayList<>();
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Me", null)));
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Them", null)));
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player them = game.getPlayers().get(1);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, me);
+        if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
+        if (cmd.has("their_life")) them.setLife(cmd.get("their_life").getAsInt(), null);
+        place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, them, cmd, "their_battlefield", ZoneType.Battlefield);
+        place(game, them, cmd, "their_hand", ZoneType.Hand);
+        game.getAction().checkStaticAbilities();
+        JsonObject result = new JsonObject();
+        JsonArray names = new JsonArray();
+        for (String s : PositionFeatures.NAMES) names.add(s);
+        result.add("features", names);
+        JsonArray table = new JsonArray();
+        for (double[] row : PositionFeatures.table(game, me)) {
+            JsonArray r = new JsonArray();
+            for (double v : row) r.add(v);
+            table.add(r);
+        }
+        result.add("table", table);
+        if (cmd.has("eval_weights")) {
+            JsonArray p = new JsonArray();
+            for (double v : SearchEval.learned(game, LearnedEval.fromJson(cmd.getAsJsonObject("eval_weights")))) p.add(v);
+            result.add("probabilities", p);
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
         res.add("result", result);
         return res;
     }

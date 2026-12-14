@@ -8,10 +8,11 @@ import java.util.List;
 
 /**
  * The search pilot's evaluation: a probability of winning for every player (max-n), not one score for the seat that
- * decides. Each living player is scored from its own side by Forge's {@link GameStateEvaluator} (its board, hand, life
- * and mana against its opponents'), plus a fixed value per extra turn it has coming, and the scores become probabilities
- * by a softmax. A finished game gives everything to its winner. A seat then picks what is best for itself, which is
- * what makes the seats turn on whoever is ahead, as players at a real table do.
+ * decides. By default the probabilities come from the learned evaluator ({@link LearnedEval}): each living player's
+ * {@link PositionFeatures} weighed by weights fitted on who won recorded games, and a softmax over the living. The older
+ * path scores each living player from its own side with Forge's {@link GameStateEvaluator}, plus a fixed value per extra
+ * turn it has coming, and a softmax at a temperature. A finished game gives everything to its winner. A seat then picks
+ * what is best for itself, which is what makes the seats turn on whoever is ahead, as players at a real table do.
  */
 final class SearchEval {
     private SearchEval() {}
@@ -105,11 +106,26 @@ final class SearchEval {
             }
             return probabilities(new double[n], alive, winner, cfg.temperature);
         }
+        if (cfg.learned != null) {
+            return learned(game, cfg.learned);
+        }
         double[] s = scores(game, cfg.extraTurnValue);
         for (int i = 0; i < n; i++) {
             alive[i] = !Double.isNaN(s[i]);
         }
         return probabilities(s, alive, -1, cfg.temperature);
+    }
+
+    /** The learned evaluator's probabilities for a game still going, in registration order. */
+    static double[] learned(Game game, LearnedEval model) {
+        double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn());
+        double[] u = new double[f.length];
+        boolean[] alive = new boolean[f.length];
+        for (int i = 0; i < f.length; i++) {
+            alive[i] = f[i] != null;
+            u[i] = alive[i] ? model.utility(f[i]) : 0;
+        }
+        return probabilities(u, alive, -1, 1.0);
     }
 
     /** The index of this player among the game's registered players (copies keep player ids). */
