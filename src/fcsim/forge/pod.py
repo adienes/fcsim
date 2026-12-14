@@ -19,7 +19,7 @@ from ..play.gamedir import slug
 from ..workshop.project import deck_argument
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
 from .report import aggregate_forge, render_report
-from .runtime import ForgeWorker
+from .runtime import ForgeError, ForgeWorker, bridge_root
 
 
 def _deck_names(decks: list) -> list[str]:
@@ -103,6 +103,24 @@ def _load_seat_specs(
     return specs
 
 
+EVAL_WEIGHTS = "eval/position-weights.json"
+
+
+def search_payload(search: dict | None) -> dict:
+    """The search budget as the bridge takes it. With the learned evaluator (the default, `"evaluator": "learned"`), the
+    fitted weights (forge-bridge/eval/position-weights.json, from scripts/fit_search_eval.py) go with it, the same for
+    every seat; `"evaluator": "forge"` keeps Forge's GameStateEvaluator and the softmax temperature."""
+    payload = dict(search or {})
+    if payload.get("evaluator", "learned") == "learned":
+        path = bridge_root() / EVAL_WEIGHTS
+        if not path.exists():
+            raise ForgeError(f"No evaluator weights at {path}: fit them with scripts/fit_search_eval.py, or pass --search-eval forge.")
+        weights = json.loads(path.read_text(encoding="utf-8"))
+        payload["evaluator"] = "learned"
+        payload["eval_weights"] = {k: weights[k] for k in ("features", "mean", "scale", "weights")}
+    return payload
+
+
 def play_forge_batch(
     deck_paths: list[str | Path],
     database: CardDatabase,
@@ -127,6 +145,7 @@ def play_forge_batch(
     wait_for_limit: bool = False,
     pilot: str = "llm",
     search: dict | None = None,
+    positions: bool = False,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -285,7 +304,8 @@ def play_forge_batch(
                 timeout_seconds=timeout_seconds,
                 include_log=include_log,
                 ai_simulation=ai_simulation,
-                search=(search or {}) if pilot == "search" else None,
+                search=search_payload(search) if pilot == "search" else None,
+                positions=positions,
                 on_decision=handle_decision if agents else None,
             )
         except LimitReached as exc:
@@ -302,6 +322,9 @@ def play_forge_batch(
 
         # Save log separately to keep result.json compact and fast to aggregate
         log_lines = res.pop("log", None)
+        position_table = res.pop("positions", None)
+        if position_table:
+            (game_dir / "positions.json").write_text(json.dumps(position_table), encoding="utf-8")
         if log_lines:
             (game_dir / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 

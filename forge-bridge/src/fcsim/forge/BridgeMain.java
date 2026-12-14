@@ -218,6 +218,7 @@ public final class BridgeMain {
         int timeoutSec = cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 1800;
         boolean includeLog = !cmd.has("include_log") || cmd.get("include_log").getAsBoolean();
         boolean useSimAi = cmd.has("ai_simulation") && cmd.get("ai_simulation").getAsBoolean();
+        boolean recordPositions = cmd.has("positions") && cmd.get("positions").getAsBoolean();
 
         MyRandom.setRandom(new Random(seed));
 
@@ -273,6 +274,11 @@ public final class BridgeMain {
             tracker.setDeadline(t0 + timeoutSec * 1000L, () -> protocol.waitedMillis() - waitedAtStart);
         }
         game.subscribeToEvents(tracker);
+        // Every player's position features at the end of each turn, for fitting the search pilot's evaluator
+        PositionRecorder positions = recordPositions ? new PositionRecorder(game) : null;
+        if (positions != null) {
+            game.subscribeToEvents(positions);
+        }
 
         String error = null;
         try {
@@ -347,6 +353,10 @@ public final class BridgeMain {
             res.add("search_config", searchCfg.toJson());
         }
         res.add("stats", stats);
+        if (positions != null) {
+            positions.finish();
+            res.add("positions", positions.toJson());
+        }
 
         if (includeLog) {
             JsonArray logArr = new JsonArray();

@@ -1,0 +1,287 @@
+{
+ "model": "conditional logit: P(i wins) = softmax over the living of sum_k weights[k] * (x_i[k] - mean[k]) / scale[k]",
+ "features": [
+  "life",
+  "life_log",
+  "poison",
+  "cmdr_damage_max",
+  "hand",
+  "library",
+  "graveyard",
+  "lands",
+  "mana_sources",
+  "mana",
+  "creatures",
+  "power",
+  "evasive_power",
+  "toughness",
+  "creature_value",
+  "noncreature_value",
+  "planeswalkers",
+  "loyalty",
+  "artifacts",
+  "enchantments",
+  "commander_out",
+  "commander_casts",
+  "extra_turns",
+  "is_active",
+  "turns_to_next",
+  "life_share",
+  "hand_share",
+  "lands_share",
+  "mana_share",
+  "creatures_share",
+  "power_share",
+  "evasive_power_share",
+  "creature_value_share",
+  "noncreature_value_share",
+  "loyalty_share",
+  "threat_to_me",
+  "my_lethality",
+  "power_over_table_life"
+ ],
+ "mean": [
+  34.547687,
+  3.493996,
+  0.046769,
+  0.915079,
+  4.687844,
+  84.125411,
+  3.150076,
+  4.350307,
+  0.731781,
+  5.075003,
+  2.015341,
+  6.421883,
+  2.459248,
+  7.14047,
+  439.989366,
+  122.137244,
+  0.015482,
+  0.062675,
+  0.873722,
+  0.340389,
+  0.284155,
+  0.484266,
+  0.000877,
+  0.265155,
+  2.424141,
+  0.265964,
+  0.265962,
+  0.26596,
+  0.265961,
+  0.26596,
+  0.265961,
+  0.265961,
+  0.265961,
+  0.265961,
+  0.265958,
+  0.443272,
+  0.392582,
+  0.118818
+ ],
+ "scale": [
+  12.577161,
+  0.461655,
+  0.466183,
+  2.47386,
+  2.158846,
+  8.596895,
+  5.202874,
+  2.774783,
+  3.095367,
+  4.451392,
+  3.404336,
+  35.984665,
+  28.55724,
+  35.995476,
+  1609.77104,
+  277.510667,
+  0.148174,
+  0.78238,
+  4.284469,
+  0.687462,
+  0.457204,
+  0.516456,
+  0.032209,
+  0.441416,
+  1.102048,
+  0.100752,
+  0.126825,
+  0.118549,
+  0.12603,
+  0.238006,
+  0.252515,
+  0.286478,
+  0.240979,
+  0.272854,
+  0.107254,
+  0.875469,
+  0.906423,
+  0.42936
+ ],
+ "weights": [
+  0.187378,
+  0.138532,
+  -0.114585,
+  -0.005226,
+  0.03403,
+  -0.003103,
+  -0.150028,
+  0.082877,
+  -0.063277,
+  0.011448,
+  0.096825,
+  -0.016593,
+  0.00219,
+  -0.028602,
+  0.015523,
+  0.064091,
+  0.009162,
+  0.025352,
+  0.003469,
+  0.086025,
+  0.062745,
+  -0.131668,
+  -0.010389,
+  -0.038831,
+  -0.059234,
+  0.11556,
+  0.094321,
+  0.04829,
+  -0.002012,
+  -0.079268,
+  0.103088,
+  0.132933,
+  0.066541,
+  0.024952,
+  0.023593,
+  -0.085919,
+  0.179261,
+  0.031161
+ ],
+ "fit": {
+  "games": 883,
+  "train_games": 708,
+  "test_games": 175,
+  "positions_train": 26386,
+  "positions_test": 6502,
+  "decks": 86,
+  "skipped": {
+   "draw": 101,
+   "no positions": 0,
+   "winner not seated": 0
+  },
+  "l2": 0.1,
+  "test": {
+   "learned": {
+    "all": {
+     "positions": 6502,
+     "log_loss": 1.137,
+     "top1": 0.4857
+    },
+    "rounds 1-4": {
+     "positions": 2798,
+     "log_loss": 1.3497,
+     "top1": 0.3531
+    },
+    "rounds 5-8": {
+     "positions": 2564,
+     "log_loss": 1.1044,
+     "top1": 0.5172
+    },
+    "rounds 9-12": {
+     "positions": 1027,
+     "log_loss": 0.7372,
+     "top1": 0.7225
+    },
+    "rounds 13-+": {
+     "positions": 113,
+     "log_loss": 0.2401,
+     "top1": 0.9027
+    }
+   },
+   "forge_gse_softmax": {
+    "all": {
+     "positions": 6502,
+     "log_loss": 1.2796,
+     "top1": 0.389
+    },
+    "rounds 1-4": {
+     "positions": 2798,
+     "log_loss": 1.3791,
+     "top1": 0.2995
+    },
+    "rounds 5-8": {
+     "positions": 2564,
+     "log_loss": 1.3043,
+     "top1": 0.3896
+    },
+    "rounds 9-12": {
+     "positions": 1027,
+     "log_loss": 1.0368,
+     "top1": 0.591
+    },
+    "rounds 13-+": {
+     "positions": 113,
+     "log_loss": 0.4591,
+     "top1": 0.7522
+    }
+   },
+   "forge_gse_fitted_T5144": {
+    "all": {
+     "positions": 6502,
+     "log_loss": 1.258,
+     "top1": 0.389
+    },
+    "rounds 1-4": {
+     "positions": 2798,
+     "log_loss": 1.3783,
+     "top1": 0.2995
+    },
+    "rounds 5-8": {
+     "positions": 2564,
+     "log_loss": 1.2792,
+     "top1": 0.3896
+    },
+    "rounds 9-12": {
+     "positions": 1027,
+     "log_loss": 0.9542,
+     "top1": 0.591
+    },
+    "rounds 13-+": {
+     "positions": 113,
+     "log_loss": 0.5623,
+     "top1": 0.7522
+    }
+   },
+   "uniform": {
+    "all": {
+     "positions": 6502,
+     "log_loss": 1.3059,
+     "top1": 0.2767
+    },
+    "rounds 1-4": {
+     "positions": 2798,
+     "log_loss": 1.3863,
+     "top1": 0.25
+    },
+    "rounds 5-8": {
+     "positions": 2564,
+     "log_loss": 1.3352,
+     "top1": 0.2661
+    },
+    "rounds 9-12": {
+     "positions": 1027,
+     "log_loss": 1.0665,
+     "top1": 0.3574
+    },
+    "rounds 13-+": {
+     "positions": 113,
+     "log_loss": 0.8247,
+     "top1": 0.4484
+    }
+   }
+  }
+ }
+}

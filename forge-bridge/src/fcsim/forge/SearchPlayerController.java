@@ -491,7 +491,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             resolveAll(g, deadline);
             playToEndOfTurn(g, phaseEnds, deadline);
+            long te = System.nanoTime();
             double[] p = SearchEval.evaluate(g, cfg);
+            stats.evalNanos.add(System.nanoTime() - te);
             stats.rolloutNanos.add(System.nanoTime() - t0);
             return p;
         } catch (RolloutTooSlow e) {
@@ -704,6 +706,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         final Map<String, Integer> deviationKinds = new LinkedHashMap<>();
         final List<Long> copyNanos = new ArrayList<>();
         final List<Long> rolloutNanos = new ArrayList<>();
+        final List<Long> evalNanos = new ArrayList<>();
         final List<Long> decisionNanos = new ArrayList<>();
         final JsonArray scoreSamples = new JsonArray();
 
@@ -734,6 +737,21 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 return "everything at one opponent";
             }
             return sp > 0 ? label.substring(0, sp) : label;
+        }
+
+        /** Like {@link #timing}, in microseconds: an evaluation is far quicker than a rollout. */
+        private static JsonObject timingMicros(List<Long> nanos) {
+            JsonObject o = new JsonObject();
+            o.addProperty("n", nanos.size());
+            if (nanos.isEmpty()) {
+                return o;
+            }
+            long[] a = nanos.stream().mapToLong(Long::longValue).toArray();
+            Arrays.sort(a);
+            o.addProperty("median_us", Math.round(a[a.length / 2] / 1e3));
+            o.addProperty("p90_us", Math.round(a[Math.min(a.length - 1, (int) Math.floor(a.length * 0.9))] / 1e3));
+            o.addProperty("max_us", Math.round(a[a.length - 1] / 1e3));
+            return o;
         }
 
         private static JsonObject timing(List<Long> nanos) {
@@ -779,6 +797,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.add("deviation_kinds", dk);
             o.add("copy", timing(copyNanos));
             o.add("rollout", timing(rolloutNanos));
+            o.add("evaluation", timingMicros(evalNanos));
             o.add("decision", timing(decisionNanos));
             o.add("score_samples", scoreSamples);
             return o;

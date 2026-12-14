@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -679,7 +680,67 @@ def test_the_search_pilot_plays_every_seat_with_one_budget(tmp_path: Path, monke
                          search={"candidates": 6, "rollouts": 3}, out_root=tmp_path, echo=lambda line: None)
     (call,) = sent
     assert [s["mode"] for s in call["seats"]] == ["search", "search", "search"]
-    assert call["search"] == {"candidates": 6, "rollouts": 3} and call["on_decision"] is None
+    assert (call["search"]["candidates"], call["search"]["rollouts"], call["on_decision"]) == (6, 3, None)
+    # the learned evaluator's weights go with the budget, the same for every seat
+    assert call["search"]["evaluator"] == "learned" and set(call["search"]["eval_weights"]) == {"features", "mean", "scale", "weights"}
+
+
+def test_search_payload_carries_the_learned_weights_unless_forge_is_asked_for():
+    from fcsim.forge.pod import search_payload
+
+    learned = search_payload({"candidates": 6})
+    w = learned["eval_weights"]
+    assert learned["evaluator"] == "learned" and len(w["features"]) == len(w["mean"]) == len(w["scale"]) == len(w["weights"]) > 0
+    assert "eval_weights" not in search_payload({"candidates": 6, "evaluator": "forge"})
+
+
+def test_a_game_recorded_with_positions_saves_them(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    import fcsim.forge.pod as pod
+
+    specs = [{"name": n, "path": n, "commanders": [n], "main": [], "original_index": i, "primer": "", "decklist_text": ""}
+             for i, n in enumerate(["Gandalf", "Frodo"])]
+    monkeypatch.setattr(pod, "_load_seat_specs", lambda *a, **k: specs)
+    table = {"features": ["life"], "seats": ["Gandalf", "Frodo"], "rows": [{"turn": 1, "round": 1, "active": 0, "f": [[40], [40]]}]}
+    sent: list[dict] = []
+
+    class FakeWorker:
+        def run_game(self, **kw):
+            sent.append(kw)
+            return {"kind": "game_result", "game_id": kw["game_id"], "seed": kw["seed"], "winner": "Frodo", "is_draw": False,
+                    "elapsed_ms": 10, "stats": {"rounds": 1, "seats": [{"name": "Gandalf", "mode": "ai"}, {"name": "Frodo", "mode": "ai"}]},
+                    "positions": table}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pod, "_boot_worker", lambda *a, **k: FakeWorker())
+    summary = pod.play_forge_batch(["a", "b"], None, games=1, seed=5, llm_seats="none", positions=True, out_root=tmp_path,
+                                   echo=lambda line: None)
+    assert sent[0]["positions"] is True
+    (saved,) = list(Path(summary["directory"]).rglob("positions.json"))
+    assert json.loads(saved.read_text()) == table
+    assert "positions" not in json.loads((saved.parent / "result.json").read_text())
+
+
+def test_bridge_position_features_of_a_hand_built_board(forge_worker):
+    _, res = _probe(forge_worker, {"probe": "position", "my_life": 30, "hand": ["Shock"],
+                                   "battlefield": ["Mountain", "Mountain", "Mountain", "Grizzly Bears", "Serra Angel"],
+                                   "their_life": 10, "their_battlefield": ["Forest"]})
+    names = res["result"]["features"]
+    me, them = (dict(zip(names, row)) for row in res["result"]["table"])
+    assert (me["life"], me["hand"], me["lands"], me["mana"], me["creatures"]) == (30, 1, 3, 3, 2)
+    assert (me["power"], me["evasive_power"], me["toughness"]) == (6, 4, 6)  # Serra Angel flies
+    assert (them["life"], them["lands"], them["creatures"], them["power"]) == (10, 1, 0, 0)
+    assert me["life_share"] == pytest.approx(0.75) and them["life_share"] == pytest.approx(0.25)
+    assert (me["is_active"], me["turns_to_next"], them["is_active"], them["turns_to_next"]) == (1, 2, 0, 1)
+    assert me["my_lethality"] == pytest.approx(0.6) and them["threat_to_me"] == pytest.approx(0.6)
+
+
+def test_bridge_learned_evaluator_probabilities_sum_to_one_over_the_living(forge_worker):
+    weights = {"features": ["life"], "mean": [20], "scale": [10], "weights": [1.0]}
+    _, res = _probe(forge_worker, {"probe": "position", "my_life": 30, "their_life": 10, "eval_weights": weights})
+    p = res["result"]["probabilities"]
+    assert sum(p) == pytest.approx(1) and p[0] == pytest.approx(math.exp(1) / (math.exp(1) + math.exp(-1)))
 
 
 def test_bridge_search_probabilities_sum_to_one_over_the_living(forge_worker):
