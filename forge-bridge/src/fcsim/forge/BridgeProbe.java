@@ -179,11 +179,73 @@ final class BridgeProbe {
         }
         game.getAction().checkStaticAbilities();
         SearchPlayerController ctrl = pilot.getController();
-        List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+        String decision = cmd.has("decision") ? cmd.get("decision").getAsString() : "priority";
         JsonObject res = new JsonObject();
         res.addProperty("kind", "probe_result");
-        JsonObject result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
-        result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+        JsonObject result;
+        switch (decision) {
+            case "priority" -> {
+                List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
+                result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+                if (chosen != null && !chosen.isEmpty()) {
+                    result.addProperty("play_text", String.valueOf(chosen.get(0).getStackDescription()));
+                    JsonArray targets = new JsonArray();
+                    for (SpellAbility a = chosen.get(0); a != null; a = a.getSubAbility()) {
+                        if (a.usesTargeting()) {
+                            for (forge.game.GameObject t : a.getTargets()) {
+                                targets.add(SearchPlayerController.nameOf(t));
+                            }
+                        }
+                    }
+                    result.add("play_targets", targets);
+                }
+            }
+            case "combat_trigger" -> {
+                // the beginning-of-combat triggers of seat 0's permanents go on the stack, and the top one resolves
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, me);
+                game.getPhaseHandler().setCombat(new Combat(me)); // as the beginning of combat makes it
+                game.getTriggerHandler().resetActiveTriggers();
+                game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Phase,
+                        forge.game.ability.AbilityKey.mapFromPlayer(me), false);
+                game.getStack().addAllTriggeredAbilitiesToStack();
+                game.getStack().resolveStack();
+                result = new JsonObject();
+                JsonArray stack = new JsonArray();
+                for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
+                    stack.add(si.getSourceCard().getName());
+                }
+                result.add("stack", stack);
+            }
+            case "block" -> {
+                // seat 1 attacks seat 0 with "attackers" (placed on its battlefield), and seat 0 declares its blockers
+                List<Card> attackers = place(game, them, cmd, "attackers", ZoneType.Battlefield);
+                game.getAction().checkStaticAbilities();
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, them);
+                Combat combat = new Combat(them);
+                for (Card a : attackers) {
+                    a.setSickness(false);
+                    combat.addAttacker(a, me);
+                }
+                game.getPhaseHandler().setCombat(combat);
+                try {
+                    java.lang.reflect.Method m = forge.game.phase.PhaseHandler.class
+                            .getDeclaredMethod("declareBlockersTurnBasedAction");
+                    m.setAccessible(true);
+                    m.invoke(game.getPhaseHandler());
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+                result = new JsonObject();
+                JsonArray blocks = new JsonArray();
+                for (Card b : combat.getAllBlockers()) {
+                    blocks.add(b.getName() + " -> " + combat.getAttackersBlockedBy(b).get(0).getName());
+                }
+                result.add("blocks", blocks);
+            }
+            default -> throw new IllegalArgumentException("unknown search decision " + decision);
+        }
+        result.add("decisions", ctrl.recentDecisions.deepCopy());
         result.add("stats", ctrl.stats.toJson());
         res.add("result", result);
         return res;

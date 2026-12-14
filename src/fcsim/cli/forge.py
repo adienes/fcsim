@@ -76,6 +76,12 @@ def parsers(commands) -> None:
                      help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
     pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
                      help="--pilot search: rollouts per candidate, on the same seeds for every candidate (default 4)")
+    pod.add_argument("--search-decisions", default="all", metavar="KINDS",
+                     help="--pilot search: which decisions besides priority plays and attacks are searched, comma-separated: "
+                     "'choices' (a play's modes and targets), 'offers' (\"you may cast\"), 'triggers' (optional \"you may\"), "
+                     "'blocks'; 'all' (default) or 'none'")
+    pod.add_argument("--search-targets", type=int, default=2, metavar="K",
+                     help="--pilot search: targets tried for a targeted play, best first by a cheap pre-score (default 2)")
     pod.add_argument("--search-temperature", type=float, default=2000.0, metavar="T",
                      help="--pilot search, --search-eval forge: softmax temperature turning Forge's evaluator scores into win "
                      "probabilities (default 2000)")
@@ -241,7 +247,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             search_seats=args.search_seats if args.pilot == "search" else None,
             search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
                     "temperature": args.search_temperature, "evaluator": args.search_eval,
-                    "margin": args.search_margin, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns} if args.pilot == "search" else None,
+                    "margin": args.search_margin, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns,
+                    "decisions": args.search_decisions, "targets": args.search_targets} if args.pilot == "search" else None,
             positions=args.positions,
         )
         print()

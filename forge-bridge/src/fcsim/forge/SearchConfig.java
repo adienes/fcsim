@@ -40,6 +40,16 @@ final class SearchConfig {
     int extraTurns = 3;
     /** Evaluator points per extra turn a player has coming when a rollout ends (Forge's evaluator only). */
     double extraTurnValue = 300;
+    /** Which decisions besides priority plays and attacks are searched: the modes and targets of a play ... */
+    boolean searchChoices = true;
+    /** ... a "you may cast" offer (a Play effect) ... */
+    boolean searchOffers = true;
+    /** ... the "you may" of an optional trigger ... */
+    boolean searchTriggers = true;
+    /** ... and blocks. */
+    boolean searchBlocks = true;
+    /** Targets tried for a targeted play's first targeting part, best first by a cheap pre-score. */
+    int targetsPerPlay = 2;
     /** Plays the heuristic AI makes per main phase in a rollout. */
     int maxPlaysPerMain = 8;
     /** Searched decisions per seat per turn; past it the heuristic decides alone (counted). */
@@ -69,6 +79,18 @@ final class SearchConfig {
             c.learned = LearnedEval.fromJson(o.getAsJsonObject("eval_weights"));
         }
         if (o.has("extra_turn_value")) c.extraTurnValue = o.get("extra_turn_value").getAsDouble();
+        if (o.has("decisions")) {
+            java.util.Set<String> d = new java.util.HashSet<>();
+            for (String s : o.get("decisions").getAsString().split(",")) {
+                d.add(s.trim());
+            }
+            boolean all = d.contains("all");
+            c.searchChoices = all || d.contains("choices");
+            c.searchOffers = all || d.contains("offers");
+            c.searchTriggers = all || d.contains("triggers");
+            c.searchBlocks = all || d.contains("blocks");
+        }
+        if (o.has("targets")) c.targetsPerPlay = Math.max(1, o.get("targets").getAsInt());
         if (o.has("max_plays_per_main")) c.maxPlaysPerMain = o.get("max_plays_per_main").getAsInt();
         if (o.has("max_searches_per_turn")) c.maxSearchesPerTurn = o.get("max_searches_per_turn").getAsInt();
         if (o.has("decision_cap_ms")) c.decisionCapMs = o.get("decision_cap_ms").getAsLong();
@@ -89,6 +111,13 @@ final class SearchConfig {
         o.addProperty("extra_turn_value", extraTurnValue);
         o.addProperty("max_plays_per_main", maxPlaysPerMain);
         o.addProperty("extra_turns", extraTurns);
+        java.util.List<String> d = new java.util.ArrayList<>();
+        if (searchChoices) d.add("choices");
+        if (searchOffers) d.add("offers");
+        if (searchTriggers) d.add("triggers");
+        if (searchBlocks) d.add("blocks");
+        o.addProperty("decisions", d.isEmpty() ? "none" : String.join(",", d));
+        o.addProperty("targets", targetsPerPlay);
         o.addProperty("max_searches_per_turn", maxSearchesPerTurn);
         o.addProperty("decision_cap_ms", decisionCapMs);
         o.addProperty("rollout_cap_ms", rolloutCapMs);
