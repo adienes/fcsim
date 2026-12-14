@@ -145,6 +145,7 @@ def play_forge_batch(
     wait_for_limit: bool = False,
     pilot: str = "llm",
     search: dict | None = None,
+    search_seats: str | None = None,
     positions: bool = False,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
@@ -161,7 +162,8 @@ def play_forge_batch(
     `pilot` says who answers the seats `llm_seats` names: "llm" (a model, through `runner_factory`) or "random" (a seeded
     random choice among the legal options, no model calls). "search" plays every seat, whatever `llm_seats` says, with
     the same search program and budget (`search`: candidates, rollouts, temperature), inside Forge: no seat is played
-    differently from another.
+    differently from another. `search_seats` (as `llm_seats`: '0', '0,1', a deck name) makes only those seats search and
+    leaves the rest to Forge's heuristic AI: an asymmetric game, for measuring the pilot's strength, never a deck's.
     """
     if pilot not in ("llm", "random", "search"):
         raise ValueError(f"Unknown pilot {pilot!r}: 'llm', 'random' or 'search'.")
@@ -169,8 +171,17 @@ def play_forge_batch(
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     specs = _load_seat_specs(deck_paths, database, deck_primers=deck_primers, allow_illegal=allow_illegal)
     names = [s["name"] for s in specs]
-    llm_original_indices = set() if pilot == "search" else resolve_llm_seats(llm_seats, names)
-    seat_mode = (lambda is_llm: "search") if pilot == "search" else (lambda is_llm: "llm" if is_llm else "ai")
+    if pilot == "search":
+        search_indices = set(range(len(names))) if search_seats is None else resolve_llm_seats(search_seats, names)
+        llm_original_indices: set[int] = set()
+
+        def seat_mode(is_llm: bool, orig: int) -> str:
+            return "search" if orig in search_indices else "ai"
+    else:
+        llm_original_indices = resolve_llm_seats(llm_seats, names)
+
+        def seat_mode(is_llm: bool, orig: int) -> str:
+            return "llm" if is_llm else "ai"
     if llm_original_indices and pilot == "llm" and runner_factory is None:
         raise ValueError("LLM seats requested but no runner_factory was provided.")
 
@@ -200,7 +211,7 @@ def play_forge_batch(
                 "name": s["name"],
                 "path": s["path"],
                 "commanders": s["commanders"],
-                "mode": seat_mode(s["original_index"] in llm_original_indices),
+                "mode": seat_mode(s["original_index"] in llm_original_indices, s["original_index"]),
                 "has_primer": bool(s["primer"]),
             }
             for s in specs
@@ -229,7 +240,7 @@ def play_forge_batch(
 
     safe_echo(
         f"Starting {n_workers} Forge worker(s) for {games} game(s): "
-        + ", ".join(f"{s['name']}({seat_mode(s['original_index'] in llm_original_indices).upper()})" for s in specs)
+        + ", ".join(f"{s['name']}({seat_mode(s['original_index'] in llm_original_indices, s['original_index']).upper()})" for s in specs)
     )
 
     # Boot workers in parallel so JVM startup overlaps
@@ -258,7 +269,7 @@ def play_forge_batch(
             seat_payloads.append(
                 {
                     "name": s["name"],
-                    "mode": seat_mode(is_llm),
+                    "mode": seat_mode(is_llm, orig_idx),
                     "scope": scope,
                     "commanders": s["commanders"],
                     "main": s["main"],

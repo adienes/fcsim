@@ -25,6 +25,17 @@ final class SearchConfig {
      * weights were given, else Forge's GameStateEvaluator and a softmax at {@link #temperature}.
      */
     LearnedEval learned;
+    /**
+     * The gain in this seat's probability of winning, over the heuristic's own choice and paired seed by seed, that a
+     * candidate must exceed to replace it. Without one, rollout noise alone moves the choice whenever there is any.
+     */
+    double margin = 0;
+    /**
+     * How far a rollout plays before it is judged: to the end of this turn (0), or on through every seat's turns to the
+     * end of the deciding seat's next turn (1), and so on. Longer sees what a play does on later turns (an extra turn
+     * taken, a creature that attacks), at the cost of time and of more of the heuristic's own play in the result.
+     */
+    int horizon = 0;
     /** Evaluator points per extra turn a player has coming when a rollout ends (Forge's evaluator only). */
     double extraTurnValue = 300;
     /** Plays the heuristic AI makes per main phase in a rollout. */
@@ -49,6 +60,8 @@ final class SearchConfig {
         if (o.has("candidates")) c.maxCandidates = Math.max(1, o.get("candidates").getAsInt());
         if (o.has("rollouts")) c.rolloutsPerCandidate = Math.max(1, o.get("rollouts").getAsInt());
         if (o.has("temperature")) c.temperature = o.get("temperature").getAsDouble();
+        if (o.has("margin")) c.margin = o.get("margin").getAsDouble();
+        if (o.has("horizon")) c.horizon = Math.max(0, o.get("horizon").getAsInt());
         if (o.has("eval_weights") && !"forge".equals(o.has("evaluator") ? o.get("evaluator").getAsString() : "learned")) {
             c.learned = LearnedEval.fromJson(o.getAsJsonObject("eval_weights"));
         }
@@ -68,6 +81,8 @@ final class SearchConfig {
         o.addProperty("evaluator", learned != null ? "learned" : "forge");
         if (learned != null) o.addProperty("eval_features", learned.features.length);
         o.addProperty("temperature", temperature);
+        o.addProperty("margin", margin);
+        o.addProperty("horizon", horizon);
         o.addProperty("extra_turn_value", extraTurnValue);
         o.addProperty("max_plays_per_main", maxPlaysPerMain);
         o.addProperty("max_searches_per_turn", maxSearchesPerTurn);

@@ -61,6 +61,15 @@ def parsers(commands) -> None:
         "legal options Forge lists: no model calls; a baseline and a fuzzer for the bridge). 'search' plays EVERY seat "
         "with the same search program and budget (--llm is ignored): no model calls",
     )
+    pod.add_argument("--search-seats", default=None, metavar="SEATS",
+                     help="--pilot search: only these seats search ('0', '0,1', a deck name substring), the rest play Forge's "
+                     "heuristic AI. An asymmetric game, for measuring the pilot's strength, never a deck's (default: every seat)")
+    pod.add_argument("--search-margin", type=float, default=0.0, metavar="M",
+                     help="--pilot search: the gain in the seat's probability of winning over the heuristic's own choice, "
+                     "paired seed by seed, that another candidate must exceed to replace it (default 0)")
+    pod.add_argument("--search-horizon", type=int, default=0, metavar="H",
+                     help="--pilot search: a rollout plays to the end of this turn (0, default), or on through every seat's "
+                     "turns to the end of the searching seat's next turn (1), and so on")
     pod.add_argument("--search-candidates", type=int, default=8, metavar="C",
                      help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
     pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
@@ -227,8 +236,10 @@ def _run_forge(args: argparse.Namespace) -> int:
             out_root=args.out,
             wait_for_limit=args.wait_for_limit,
             pilot=args.pilot,
+            search_seats=args.search_seats if args.pilot == "search" else None,
             search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
-                    "temperature": args.search_temperature, "evaluator": args.search_eval} if args.pilot == "search" else None,
+                    "temperature": args.search_temperature, "evaluator": args.search_eval,
+                    "margin": args.search_margin, "horizon": args.search_horizon} if args.pilot == "search" else None,
             positions=args.positions,
         )
         print()

@@ -424,12 +424,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
         long start = System.nanoTime();
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
+        int rolls = cfg.rolloutsPerCandidate;
         double[] sum = new double[n];
         int[] ok = new int[n];
+        double[][] val = new double[n][rolls];
         int me = SearchEval.indexOf(game, player);
         int decision = decisionCounter++;
         boolean stackWasEmpty = game.getStack().isEmpty();
-        for (int r = 0; r < cfg.rolloutsPerCandidate; r++) {
+        for (int r = 0; r < rolls; r++) {
             long seed = mix(cfg.seed, seatIndex, decision, r);
             for (int i = 0; i < n; i++) {
                 if (System.nanoTime() - start > capNanos) {
@@ -438,19 +440,38 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     return 0;
                 }
                 double[] p = rollout(cands.get(i), seed, attack, stackWasEmpty);
+                val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
                 if (p != null && me >= 0) {
                     sum[i] += p[me];
                     ok[i]++;
                 }
             }
         }
-        int need = Math.max(1, cfg.rolloutsPerCandidate / 2);
+        int need = Math.max(1, rolls / 2);
         int best = -1;
         double bestValue = Double.NEGATIVE_INFINITY;
         for (int i = 0; i < n; i++) {
             if (ok[i] >= need && sum[i] / ok[i] > bestValue) {
                 bestValue = sum[i] / ok[i];
                 best = i;
+            }
+        }
+        // Against the heuristic's own choice, seed by seed (common random numbers): the search overrides it only for a
+        // gain larger than the margin. The paired standard errors are kept, to set the margin from the noise.
+        if (best > 0 && ok[0] >= need) {
+            double[] gain = pairedGain(val[best], val[0]);
+            for (int i = 1; i < n; i++) {
+                double[] g = pairedGain(val[i], val[0]);
+                if (!Double.isNaN(g[1])) {
+                    stats.pairedSe.add(g[1]);
+                }
+            }
+            if (!Double.isNaN(gain[0])) {
+                stats.bestGain.add(gain[0]);
+            }
+            if (!(gain[0] > cfg.margin)) {
+                stats.withinMargin++;
+                best = 0;
             }
         }
         stats.decisionNanos.add(System.nanoTime() - start);
@@ -480,6 +501,29 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.note(cands.get(0).label, cands.get(best).label);
         }
         return best;
+    }
+
+    /**
+     * The mean of a - b over the seeds both were simulated on, and its standard error (NaN with fewer than two pairs).
+     */
+    static double[] pairedGain(double[] a, double[] b) {
+        int k = 0;
+        double s = 0;
+        double ss = 0;
+        for (int r = 0; r < a.length; r++) {
+            if (!Double.isNaN(a[r]) && !Double.isNaN(b[r])) {
+                double d = a[r] - b[r];
+                s += d;
+                ss += d * d;
+                k++;
+            }
+        }
+        if (k == 0) {
+            return new double[]{Double.NaN, Double.NaN};
+        }
+        double mean = s / k;
+        double se = k < 2 ? Double.NaN : Math.sqrt(Math.max(0, (ss - k * mean * mean) / (k - 1)) / k);
+        return new double[]{mean, se};
     }
 
     /** One sample of one candidate: the probability vector at the end of this turn, or null if it could not be played. */
@@ -522,11 +566,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
             } else if (cand.isPass()) {
                 phaseEnds = stackWasEmpty;
             } else if (!sim.applySpellAbility(cand.sa, false)) {
-                stats.failure("the play could not be made in the copy: " + cand.sa.getHostCard().getName());
+                stats.failure("the play could not be made in the copy: " + whyNotPlayable(cand.sa, sim, meSim));
                 return null;
             }
             resolveAll(g, deadline);
             playToEndOfTurn(g, phaseEnds, deadline);
+            playOnToTurnsOf(g, meSim, cfg.horizon, deadline);
             long te = System.nanoTime();
             double[] p = SearchEval.evaluate(g, cfg);
             stats.evalNanos.add(System.nanoTime() - te);
@@ -547,6 +592,36 @@ public final class SearchPlayerController extends PlayerControllerAi {
         } finally {
             MyRandom.setRandom(saved);
         }
+    }
+
+    /**
+     * Why a play of the game could not be made in a copy: the card's zone and face, and whether the copy's card has the
+     * ability at all (found by its description, as GameSimulator looks it up) or has it but could not play or pay for it.
+     */
+    private static String whyNotPlayable(SpellAbility sa, GameSimulator sim, Player meSim) {
+        Card host = sa.getHostCard();
+        String name = host == null ? "?" : host.getName().isEmpty() ? "(face down)" : host.getName();
+        String zone = host == null || host.getZone() == null ? "?" : host.getZone().getZoneType().name();
+        String found;
+        try {
+            Card simHost = sim.getGameCopier().find(host);
+            String desc = sa.getDescription();
+            boolean filtered = false;
+            boolean any = false;
+            for (SpellAbility s : simHost.getAllPossibleAbilities(meSim, true)) {
+                filtered |= desc.equals(s.getDescription()) || desc.startsWith(s.getDescription());
+            }
+            for (SpellAbility s : simHost.getAllPossibleAbilities(meSim, false)) {
+                any |= desc.equals(s.getDescription()) || desc.startsWith(s.getDescription());
+            }
+            String simZone = simHost.getZone() == null ? "?" : simHost.getZone().getZoneType().name();
+            found = filtered ? "found, not played or paid" : any ? "found but not playable in the copy (" + simZone
+                    + (simHost.isFaceDown() ? ", face down" : "") + ")" : "not found in the copy (" + simZone + ")";
+        } catch (RuntimeException e) {
+            found = "host not in the copy";
+        }
+        String kind = sa.isLandAbility() ? "land" : sa.isSpell() ? "spell" : "ability";
+        return name + " [" + kind + " from " + zone + (host != null && host.isFaceDown() ? ", face down" : "") + "]: " + found;
     }
 
     /** An error in a rollout, with where Forge threw it, so a recurring one can be found. */
@@ -602,6 +677,26 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             if (t != PhaseType.CLEANUP) {
                 playOut(g, active, deadline);
+            }
+        }
+    }
+
+    /**
+     * Past the end of this turn, the heuristic plays every seat's whole turn (upkeep, draw, main phases, combat, end) until
+     * {@code turns} more turns of {@code me} have ended, or the game has. An extra turn of its own is one of them.
+     */
+    private void playOnToTurnsOf(Game g, Player me, int turns, long deadline) {
+        PhaseHandler ph = g.getPhaseHandler();
+        Runnable resolver = () -> resolveAll(g, deadline);
+        for (int done = 0, guard = 0; done < turns && !g.isGameOver() && me.isInGame() && guard < 12; guard++) {
+            checkDeadline(deadline);
+            if (!ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, resolver) || g.isGameOver()) {
+                return;
+            }
+            Player active = ph.getPlayerTurn();
+            playToEndOfTurn(g, false, deadline);
+            if (active == me) {
+                done++;
             }
         }
     }
@@ -733,6 +828,22 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int cappedTurns;
         int repeated;
         int deviations;
+        /** Decisions where the best candidate beat the heuristic's choice by no more than the margin, so it stood. */
+        int withinMargin;
+        /** The paired standard error of each candidate's gain over the heuristic's choice (for setting the margin). */
+        final List<Double> pairedSe = new ArrayList<>();
+        /** At each decision where another candidate scored best, its paired gain over the heuristic's choice. */
+        final List<Double> bestGain = new ArrayList<>();
+
+        private static JsonObject quantiles(List<Double> values) {
+            double[] a = values.stream().mapToDouble(Double::doubleValue).sorted().toArray();
+            JsonObject q = new JsonObject();
+            q.addProperty("n", a.length);
+            for (double f : new double[]{0.1, 0.25, 0.5, 0.75, 0.9}) {
+                q.addProperty("p" + Math.round(f * 100), Math.round(a[Math.min(a.length - 1, (int) (a.length * f))] * 1e5) / 1e5);
+            }
+            return q;
+        }
         long candidates;
         long rollouts;
         int fallbacks;
@@ -848,6 +959,13 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("over_turn_cap", cappedTurns);
             o.addProperty("repeated_state", repeated);
             o.addProperty("deviations_from_heuristic", deviations);
+            o.addProperty("within_margin", withinMargin);
+            if (!pairedSe.isEmpty()) {
+                o.add("paired_se", quantiles(pairedSe));
+            }
+            if (!bestGain.isEmpty()) {
+                o.add("best_gain", quantiles(bestGain));
+            }
             o.addProperty("candidates", candidates);
             o.addProperty("rollouts", rollouts);
             o.addProperty("rollout_failures", failures);
