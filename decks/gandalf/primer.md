@@ -7,9 +7,9 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
-| 2 | Gandalf | Ancestral Vision (no mana cost: free at any X, it draws three), Brainstorm, Ponder, Preordain, Swords to Plowshares, Get Lost, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
-| 4 | +1 | Gifts Ungiven, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Frantic Search, Flame of Anor, Sink into Stupor |
-| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Surge to Victory, Savage Beating, River's Rebuke, Raise the Palisade, Baral's Expertise, Lórien Revealed, Mystic Confluence |
+| 2 | Gandalf | Ancestral Vision (no mana cost: free at any X, it draws three), Brainstorm, Ponder, Preordain, Swords to Plowshares, Path to Exile, Get Lost, Cyclonic Rift, Expressive Iteration, Narset's Reversal |
+| 4 | +1 | Gifts Ungiven, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Frantic Search, Flame of Anor, Generous Gift |
+| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Surge to Victory, Savage Beating, River's Rebuke, Urza's Ruinous Blast, Baral's Expertise, Lórien Revealed |
 | 8 | +3 | Alrund's Epiphany, Jeskai Revelation |
 | 10 | +4 | Apex of Power |
 
@@ -32,7 +32,9 @@ The cheap legendary Wizards: Balmor, Baral, The Emperor of Palamecia (it taps fo
 ## Board and protection
 
 - **Samut, Tyrant of Naktamun** gives your instants and sorceries split second.
+- **Swan Song** ({U}) counters an enchantment, instant or sorcery (a wipe, an extra turn, a burn enchantment); its controller gets a 2/2 flying Bird.
 - **Delay** ({1}{U}) counters any spell, creatures included. The spell is exiled with three time counters: its owner may cast it free at their third upkeep from then (a creature with haste), so Delay buys time rather than answering for good.
-- **River's Rebuke** bounces every nonland permanent one player controls; **Raise the Palisade** naming Wizard bounces every creature but yours; **Cyclonic Rift** overloaded for 7 at an opponent's end step clears every opponent's board.
+- **Urza's Ruinous Blast** (free at X=6) exiles every nonland permanent that isn't legendary: your legendary Wizards stay, your mana rocks, tokens and Harmonic Prodigy go, and opponents' commanders stay (answer those with Swords, Path, Get Lost or Generous Gift).
+- **River's Rebuke** bounces every nonland permanent one player controls; **Cyclonic Rift** overloaded for 7 at an opponent's end step clears every opponent's board.
 - **Otawara, Soaring City** is a land; its channel ability ({3}{U}, discard it) bounces an artifact, creature, enchantment or planeswalker and costs {1} less for each legendary creature you control.
 - **Linvala, Shield of Sea Gate** sacrifices to give your creatures hexproof or indestructible for a turn.

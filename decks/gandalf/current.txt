@@ -24,7 +24,7 @@
 1 Harmonic Prodigy
 1 Irenicus's Vile Duplication
 7 Island
-1 Izzet Signet
+1 Swan Song
 1 Jace, Vryn's Prodigy
 1 Jeskai Revelation
 1 Jori En, Ruin Diver
@@ -50,7 +50,7 @@
 1 Preordain
 1 Prismatic Vista
 1 Raff, Weatherlight Stalwart
-1 Raise the Palisade
+1 Urza's Ruinous Blast
 1 Ral, Monsoon Mage
 1 Raugrin Triome
 1 Relic of Legends
@@ -62,7 +62,7 @@
 1 Scalding Tarn
 1 Delay
 1 Sea of Clouds
-1 Sink into Stupor
+1 Path to Exile
 1 Sol Ring
 1 Spectator Seating
 1 Steam Vents
@@ -88,6 +88,6 @@
 1 River's Rebuke
 1 Gale, Waterdeep Prodigy
 1 Brainstorm
-1 Mystic Confluence
+1 Generous Gift
 
 1 Gandalf, Party Guest
