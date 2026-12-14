@@ -1,4 +1,4 @@
-1 Alrund's Epiphany
+1 Part the Waterveil
 1 Arcane Signet
 1 The Emperor of Palamecia
 1 Arid Mesa
@@ -26,7 +26,7 @@
 7 Island
 1 Swan Song
 1 Jace, Vryn's Prodigy
-1 Jeskai Revelation
+1 Akroma's Will
 1 Jori En, Ruin Diver
 1 Karn's Temporal Sundering
 1 Kaza, Roil Chaser
