@@ -130,6 +130,8 @@ def test_the_decisions_log_keeps_indices_labels_and_why(tmp_path: Path):
     assert attack["decision"] == "declare_attackers" and attack["choices"] == [1, 2] and attack["why"] == "Both attack."
     assert attack["labels"] == ["Attack Rakdos, 40 life, 0 untapped creature(s)", "Don't attack"]
     assert number["number"] == 7 and number["labels"] == ["7"] and number["source"] == "Blue Sun's Zenith"
+    # What was offered is kept, facts and all, so a declined option can be read back.
+    assert attack["options"] == _ATTACK["options"] and attack["groups"] == _ATTACK["groups"] and number["range"] == [0, 95]
 
 
 def test_a_broken_answer_is_asked_again_once_then_handed_to_forge(tmp_path: Path):

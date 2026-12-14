@@ -329,6 +329,11 @@ class Pilot:
             "why": str(data.get("why", "")),
             "seconds": round(seconds, 2),
             "cost_usd": cost_usd,
+            # What was on offer, so a declined option can be read back with its facts (a free cast's mana value limit);
+            # card text is left out, the state has it.
+            **({"range": [frame["number_min"], frame["number_max"]]} if is_number_frame(frame) else
+               {"options": [{k: v for k, v in o.items() if k != "text"} for o in frame.get("options") or []]}),
+            **({"groups": frame["groups"]} if frame.get("groups") else {}),
         }
         self.seconds += seconds
         self.history.append(record)

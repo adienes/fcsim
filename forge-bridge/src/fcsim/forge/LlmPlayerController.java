@@ -434,6 +434,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return picked == null ? null : picked.get(0) == 0;
     }
 
+    /** Forge's cost text says what to do ("Pay 7 life", "Sacrifice a creature") unless it is only mana ("{2}"). */
+    private static String payLabel(String cost) {
+        return cost.startsWith("{") || (!cost.isEmpty() && Character.isDigit(cost.charAt(0))) ? "Pay " + cost : cost;
+    }
+
     /** One of a list of named things (types, colors, piles, votes, numbers); "Choose none" last when optional. -1 is none. */
     private Integer chooseLabel(String source, String title, List<String> labels, boolean optional) {
         JsonArray opts = new JsonArray();
@@ -2372,7 +2377,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String msg = "Pay " + (costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString())
                     + " to prevent effect" + (!saDesc.isEmpty() ? (": " + saDesc) : "");
             String what = costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString();
-            Boolean pay = chooseYesNo(host != null ? host.getName() : "", "Pay to prevent an effect", saDesc, "Pay " + what, "Don't pay");
+            Boolean pay = chooseYesNo(host != null ? host.getName() : "", "Pay to prevent an effect", saDesc, payLabel(what), "Don't pay");
             if (pay != null) {
                 if (!pay) {
                     return false;
@@ -2399,7 +2404,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             Card host = sa != null ? sa.getHostCard() : null;
             String what = StateSerializer.clip(costPart.toString(), 200);
             Boolean pay = chooseYesNo(sourceName(sa), "Pay an optional cost", prompt != null ? StateSerializer.clip(prompt, 260) : "",
-                    "Pay " + what, "Don't pay");
+                    payLabel(what), "Don't pay");
             if (pay != null) {
                 return pay;
             }
