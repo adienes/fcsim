@@ -1329,7 +1329,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             resolveAll(g, deadline);
             playToEndOfTurn(g, phaseEnds, deadline);
             playOwedExtraTurns(g, turnOwner, deadline);
-            playOnToTurnsOf(g, meSim, cfg.horizon, deadline);
+            playRounds(g, meSim, cfg.horizon, deadline);
             long te = System.nanoTime();
             double[] p = SearchEval.evaluate(g, cfg);
             stats.evalNanos.add(System.nanoTime() - te);
@@ -1596,22 +1596,26 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * Past the end of this turn, the heuristic plays every seat's whole turn (upkeep, draw, main phases, combat, end) until
-     * {@code turns} more turns of {@code me} have ended, or the game has. An extra turn of its own is one of them.
+     * Past the end of this turn (and the extra turns owed), the heuristic plays every seat's whole turn (upkeep, draw,
+     * main phases, combat, end), the same for every seat, until the deciding seat's {@code rounds}-th next turn is the
+     * one to come; the rollout is judged at the cleanup of the turn before it. With 1, every opponent whose turn comes
+     * before {@code me}'s next one has played it: an attack is judged with what it left open to (the crack-back),
+     * whatever the opponents' decks do with their turns.
      */
-    private void playOnToTurnsOf(Game g, Player me, int turns, long deadline) {
+    private void playRounds(Game g, Player me, int rounds, long deadline) {
         PhaseHandler ph = g.getPhaseHandler();
         Runnable resolver = () -> resolveAll(g, deadline);
-        for (int done = 0, guard = 0; done < turns && !g.isGameOver() && me.isInGame() && guard < 12; guard++) {
+        int reached = 0;
+        for (int guard = 0; rounds > 0 && !g.isGameOver() && me.isInGame() && guard < 4 * 8 * rounds; guard++) {
+            if (ph.getNextTurn() == me && ++reached >= rounds) {
+                return;
+            }
             checkDeadline(deadline);
             if (!ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, resolver) || g.isGameOver()) {
                 return;
             }
-            Player active = ph.getPlayerTurn();
+            stats.horizonTurns++;
             playToEndOfTurn(g, false, deadline);
-            if (active == me) {
-                done++;
-            }
         }
     }
 
@@ -1790,6 +1794,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
         long candidates;
         long rollouts;
         long extraTurnsPlayed;
+        /** Whole turns played past a rollout's own turn, to its horizon. */
+        long horizonTurns;
         int fallbacks;
         final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
         int failures;
@@ -1903,6 +1909,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("over_turn_cap", cappedTurns);
             o.addProperty("repeated_state", repeated);
             o.addProperty("extra_turns_played", extraTurnsPlayed);
+            o.addProperty("horizon_turns", horizonTurns);
             o.addProperty("deviations_from_heuristic", deviations);
             o.addProperty("within_margin", withinMargin);
             o.addProperty("extended", extended);

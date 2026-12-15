@@ -877,7 +877,8 @@ def test_bridge_the_search_compares_blocks_with_none(forge_worker):
 
 
 # Decision probes: hand-built positions where one choice is clearly right, searched with no margin, so the choice is the
-# evaluator's. They test the evaluator the search uses (FCSIM_PROBE_EVAL: gbm by default, linear or forge to compare).
+# evaluator's. They test the evaluator the search uses (FCSIM_PROBE_EVAL: gbm by default, linear or forge to compare;
+# FCSIM_PROBE_HORIZON sets the rollouts' horizon in rounds for every probe, which otherwise use their own, 0 by default).
 # Each probe gives its decision's search, the label of the right candidate and the labels it must beat. A four-seat
 # table at 40 life; each opponent has a 4/4 flier, a 3/3 and five lands, so attacks are not free.
 _TABLE = dict(opponents=3, my_life=40, their_life=40,
@@ -909,6 +910,21 @@ _DECISION_PROBES = {
                            their_battlefield=["Llanowar Elves", "Forest", "Forest"],
                            battlefield=["Grizzly Bears"] * 3 + ["Forest"] * 2, library=["Forest"] * 8),
                       ("everything at Opponent", "the heuristic's attack"), ["no attack"]),
+    # me on 7 life with three Wind Drakes, each opponent with a Hill Giant: everything at any one of them is 6 in the air
+    # at no loss this turn, but it taps the Drakes, and the three Giants that follow (9) are lethal; held back, the Drakes
+    # block. Holding back must beat every all-in attack. Only a rollout that plays the opponents' turns (a horizon of a
+    # round) can see it.
+    "all-in into a crack-back": (dict(_TABLE, decision="attack", my_life=7, horizon=1,
+                                      their_battlefield=["Hill Giant", "Forest", "Forest", "Forest"],
+                                      battlefield=["Wind Drake"] * 3 + ["Island"] * 2, library=["Island"] * 8),
+                                 ("no attack", "the heuristic's attack"),
+                                 ["everything at Opponent", "everything at Opponent 2", "everything at Opponent 3"]),
+    # the same, but the opponents have no creatures: nothing can crack back, and attacking with everything must still
+    # beat holding back, over the same horizon
+    "all-in, no crack-back possible": (dict(_TABLE, decision="attack", my_life=7, horizon=1,
+                                            their_battlefield=["Forest", "Forest", "Forest"],
+                                            battlefield=["Wind Drake"] * 3 + ["Island"] * 2, library=["Island"] * 8),
+                                       ("everything at Opponent", "the heuristic's attack"), ["no attack"]),
 }
 
 
@@ -917,7 +933,9 @@ def _decision_probe(worker, name: str, evaluator: str) -> tuple[bool, dict]:
 
     setup, rights, wrong = _DECISION_PROBES[name]
     search = search_payload({"candidates": 6, "rollouts": 4, "margin": 0.0, "evaluator": evaluator,
-                             "weights": os.environ.get("FCSIM_PROBE_WEIGHTS")})
+                             "weights": os.environ.get("FCSIM_PROBE_WEIGHTS"),
+                             "horizon": int(os.environ.get("FCSIM_PROBE_HORIZON", setup.get("horizon", 0)))})
+    setup = {k: v for k, v in setup.items() if k != "horizon"}
     _, res = _probe(worker, dict(_SEARCH, search=search, their_library=["Forest"] * 8, **setup))
     r = res["result"]
     if os.environ.get("FCSIM_PROBE_VERBOSE"):
