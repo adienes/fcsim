@@ -769,6 +769,76 @@ def test_bridge_a_search_decision_is_the_same_for_the_same_seed(forge_worker):
     assert decision["values"] == [1.0] * len(decision["labels"]) and decision["chosen"] == 0
 
 
+_SEARCH = {"probe": "search_play", "seed": 11, "search": {"candidates": 6, "rollouts": 2},
+           "library": ["Island"] * 6, "their_library": ["Forest"] * 6}
+
+
+def test_bridge_the_search_compares_each_card_a_free_cast_offers_and_declining(forge_worker):
+    # Gandalf's combat trigger: "you may" (yes or no), then the offer of Lightning Bolt or Opt from the hand. A copy
+    # resolves the trigger again with the candidate's answer forced: Bolt finishes the opponent at 3 life.
+    _, res = _probe(forge_worker, dict(_SEARCH, decision="combat_trigger", battlefield=["Gandalf, Party Guest", "Island"],
+                                       hand=["Lightning Bolt", "Opt"], their_life=3, their_battlefield=["Grizzly Bears"]))
+    r = res["result"]
+    trigger, offer = r["decisions"]
+    assert trigger["kind"] == "trigger" and trigger["labels"] == ["trigger: yes", "trigger: no"]
+    assert offer["kind"] == "offer" and sorted(offer["labels"]) == sorted(
+        ["cast Opt from the offer", "cast Lightning Bolt from the offer", "decline the offer"])
+    assert None not in trigger["values"] + offer["values"]
+    assert offer["labels"][offer["chosen"]] == "cast Lightning Bolt from the offer" and max(offer["values"]) == 1.0
+    assert r["stack"] == ["Lightning Bolt"]
+    assert r["stats"]["rollout_failures"] == 0
+
+    # One card: Forge asks yes or no, and the search compares casting it with declining
+    _, res = _probe(forge_worker, dict(_SEARCH, decision="combat_trigger", battlefield=["Gandalf, Party Guest"], hand=["Opt"]))
+    offer = res["result"]["decisions"][-1]
+    assert offer["labels"] == ["cast Opt from the offer", "decline the offer"] and None not in offer["values"]
+
+    # Forge's AI declines all of these, and would not cast River's Rebuke even once picked (an optional free cast it
+    # does not rate). Picked by the search, a card is cast, in the copy and in the game; one that cannot be cast (Narset's
+    # Reversal, with no spell to target) is no candidate at all, never one worth as much as declining.
+    _, res = _probe(forge_worker, dict(_SEARCH, decision="combat_trigger",
+                                       battlefield=["Gandalf, Party Guest", "Alania, Divergent Storm", "Talrand, Sky Summoner"],
+                                       hand=["River's Rebuke", "Will of the Jeskai", "Narset's Reversal", "Mystic Confluence"],
+                                       their_battlefield=["Grizzly Bears", "Llanowar Elves"]))
+    r = res["result"]
+    offer = dict(zip(r["decisions"][-1]["labels"], r["decisions"][-1]["values"]))
+    decline = offer.pop("decline the offer")
+    assert offer.pop("cast Narset's Reversal from the offer") is None
+    assert all(v is not None and v != decline for v in offer.values())
+    assert r["stack"] == ["River's Rebuke"] and offer["cast River's Rebuke from the offer"] == max(offer.values())
+
+
+def test_bridge_the_search_tries_a_plays_other_modes_and_targets(forge_worker):
+    # A modal spell: the heuristic's modes, and the other mode it may choose, played in the copy as chosen here
+    _, res = _probe(forge_worker, dict(_SEARCH, battlefield=["Island", "Mountain", "Island"], hand=["Izzet Charm"],
+                                       their_battlefield=["Grizzly Bears"]))
+    r = res["result"]
+    assert "cast Izzet Charm: Draw two cards, then discard two cards." in r["labels"]
+    assert None not in r["values"] and r["stats"]["rollout_failures"] == 0
+
+    # A pump spell the heuristic does not cast in its main phase: one candidate per target, the opponents' creature and
+    # its own, each played in the copy at that target; the play made is aimed as the chosen candidate was
+    _, res = _probe(forge_worker, dict(_SEARCH, battlefield=["Forest", "Grizzly Bears"], hand=["Giant Growth"],
+                                       their_battlefield=["Llanowar Elves"]))
+    r = res["result"]
+    assert {"cast Giant Growth at Llanowar Elves (Opponent)", "cast Giant Growth at Grizzly Bears (Searcher)"} <= set(r["labels"])
+    assert None not in r["values"] and r["stats"]["rollout_failures"] == 0
+    chosen = r["labels"][r["chosen"]]
+    if chosen.startswith("cast Giant Growth at "):
+        assert r["play_targets"] == [chosen.removeprefix("cast Giant Growth at ")]
+
+
+def test_bridge_the_search_compares_blocks_with_none(forge_worker):
+    # Seven damage at a seat on 5 life: the heuristic chump-blocks, no blocks is a sure loss, and the blocks stand
+    _, res = _probe(forge_worker, dict(_SEARCH, decision="block", my_life=5, battlefield=["Llanowar Elves", "Elvish Mystic"],
+                                       attackers=["Grizzly Bears", "Grizzly Bears", "Hill Giant"]))
+    r = res["result"]
+    (block,) = r["decisions"]
+    assert block["kind"] == "block" and block["labels"][:2] == ["the heuristic's blocks", "no blocks"]
+    assert block["values"][1] == 0.0 and block["values"][0] > 0 and block["chosen"] == 0
+    assert len(r["blocks"]) == 2 and r["stats"]["rollout_failures"] == 0
+
+
 def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
     # The states that broke Forge's GameCopier once a player had left a multiplayer game (a third of the search pilot's
     # rollouts failed on pods 1-4): commander damage from the departed player's commander, an ability on the stack whose

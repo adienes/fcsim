@@ -12,6 +12,7 @@ import forge.ai.simulation.GameSimulator;
 import forge.ai.simulation.HiddenInfoShuffler;
 import forge.game.Game;
 import forge.game.GameEntity;
+import forge.game.GameObject;
 import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
@@ -23,6 +24,7 @@ import forge.game.cost.CostPartMana;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.spellability.AbilitySub;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.TargetRestrictions;
 import forge.game.zone.ZoneType;
@@ -68,6 +70,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private int scoreSampleTurn = -1;
     /** The last searched decision: each candidate's label and mean value for this seat, and the one taken (for probes). */
     JsonObject lastDecision;
+    /** The first decisions searched, each as {@link #lastDecision} (for probes). */
+    final JsonArray recentDecisions = new JsonArray();
 
     SearchPlayerController(Game game, Player p, LobbyPlayer lp, SearchConfig cfg, int seatIndex) {
         super(game, p, lp);
@@ -94,18 +98,26 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.unsearched++;
             return heuristic;
         }
+        stats.kind(Kind.PRIORITY).seen++;
         SpellAbility h = heuristic == null || heuristic.isEmpty() ? null : heuristic.get(0);
         List<Candidate> cands = priorityCandidates(h);
         if (cands.size() < 2) {
             stats.single++;
+            restoreStates();
             return heuristic;
         }
         if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
             stats.cappedTurns++;
+            restoreStates();
             return heuristic;
         }
         searchesThisTurn++;
-        int best = search(cands, false);
+        int best;
+        try {
+            best = search(cands, Kind.PRIORITY);
+        } finally {
+            restoreStates(); // every play as it stood: the heuristic's own as the heuristic chose it
+        }
         if (best <= 0) {
             return heuristic;
         }
@@ -113,7 +125,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
         if (c.isPass()) {
             return null;
         }
-        if (c.approved) {
+        if (c.aims != null || c.modes != null) {
+            choose(c); // the modes and targets it was searched with
+        } else if (c.approved) {
             try {
                 getAi().canPlaySa(c.sa); // the targets and choices it approved the play with, for the play itself
             } catch (RuntimeException ignored) {
@@ -132,13 +146,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
         if (inCopy() || !player.equals(attacker)) {
             return;
         }
+        stats.kind(Kind.ATTACK).seen++;
         Map<Card, GameEntity> heuristic = planOf(combat);
         List<Candidate> cands = attackCandidates(attacker, heuristic);
         if (cands.size() < 2) {
             stats.single++;
             return;
         }
-        int best = search(cands, true);
+        int best = search(cands, Kind.ATTACK);
         if (best <= 0) {
             return;
         }
@@ -157,13 +172,334 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
+    /**
+     * A "you may cast" offer with several cards (a Play effect: Gandalf, Party Guest's combat trigger, a free-cast or
+     * cascade-like effect): each card, and declining, are candidates; a rollout resolves the effect again in the copy
+     * with that answer forced ({@link ForcedChoices}).
+     */
+    @Override
+    public <T extends GameEntity> T chooseSingleEntityForEffect(forge.util.collect.FCollectionView<T> optionList,
+            forge.game.player.DelayedReveal delayedReveal, SpellAbility sa, String title, boolean isOptional,
+            Player targetedPlayer, Map<String, Object> params) {
+        T h = super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+        if (inCopy() || !ForcedChoices.isOffer(sa) || (!isOptional && optionList.size() < 2)) {
+            return h; // a lone card that must be taken, or is asked about next (confirmAction)
+        }
+        stats.kind(Kind.OFFER).seen++;
+        if (!cfg.searchOffers || !offerResolving(sa)) {
+            return h;
+        }
+        List<Candidate> cands = new ArrayList<>();
+        cands.add(Candidate.offer(h instanceof Card c ? c : null));
+        if (h != null && isOptional) {
+            cands.add(Candidate.offer(null));
+        }
+        for (T o : optionList) {
+            if (o instanceof Card c && c != h && cands.size() < cfg.maxCandidates) {
+                cands.add(Candidate.offer(c));
+            }
+        }
+        if (cands.size() < 2) {
+            stats.single++;
+            return h;
+        }
+        int best = search(cands, Kind.OFFER);
+        if (!lastSearchDecided) {
+            return h;
+        }
+        Card chosen = cands.get(Math.max(0, best)).offer;
+        offerToCast = chosen; // cast as it was in the rollouts (see playSaFromPlayEffect)
+        for (T o : optionList) {
+            if (o == chosen) {
+                return o;
+            }
+        }
+        return null;
+    }
+
+    /** The card the search decided to cast from an offer: its cast goes through, as it did in the rollouts. */
+    private Card offerToCast;
+
+    @Override
+    public boolean playSaFromPlayEffect(SpellAbility tgtSA) {
+        Card host = tgtSA.getHostCard();
+        if (!inCopy() && offerToCast != null && host != null && host.getId() == offerToCast.getId()) {
+            offerToCast = null;
+            return ForcedChoices.castChosen(this, player, game, tgtSA);
+        }
+        offerToCast = null;
+        return super.playSaFromPlayEffect(tgtSA);
+    }
+
+    /** A "you may cast" offer of one card: casting it and declining are the candidates, as above. */
+    @Override
+    public boolean confirmAction(SpellAbility sa, forge.game.player.PlayerActionConfirmMode mode, String message,
+            List<String> options, Card cardToShow, Map<String, Object> params) {
+        boolean h = super.confirmAction(sa, mode, message, options, cardToShow, params);
+        if (inCopy() || !ForcedChoices.isOffer(sa) || cardToShow == null) {
+            return h;
+        }
+        stats.kind(Kind.OFFER).seen++;
+        if (!cfg.searchOffers || !offerResolving(sa)) {
+            return h;
+        }
+        List<Candidate> cands = List.of(Candidate.offer(h ? cardToShow : null), Candidate.offer(h ? null : cardToShow));
+        boolean cast = search(cands, Kind.OFFER) > 0 ? !h : h;
+        if (lastSearchDecided && cast) {
+            offerToCast = cardToShow;
+        }
+        return cast;
+    }
+
+    /**
+     * An optional trigger ("you may ..."), asked as it resolves: yes and no are the candidates. Searched within the same
+     * per-turn budget as priority decisions, since a turn can bring many of them.
+     */
+    @Override
+    public boolean confirmTrigger(forge.game.trigger.WrappedAbility wrapper) {
+        boolean h = super.confirmTrigger(wrapper);
+        if (inCopy() || wrapper.isMandatory()) {
+            return h;
+        }
+        stats.kind(Kind.TRIGGER).seen++;
+        if (!cfg.searchTriggers) {
+            return h;
+        }
+        if (game.getStack().isEmpty() || game.getStack().peekAbility() != wrapper) {
+            stats.skip("an optional trigger not on top of the stack");
+            return h;
+        }
+        newTurn();
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            return h;
+        }
+        searchesThisTurn++;
+        List<Candidate> cands = List.of(Candidate.trigger(h), Candidate.trigger(!h));
+        return search(cands, Kind.TRIGGER) > 0 ? !h : h;
+    }
+
+    /** Whether the offer comes from the ability resolving on top of the stack, which a copy can resolve again. */
+    private boolean offerResolving(SpellAbility sa) {
+        if (game.getStack().isEmpty()) {
+            stats.skip("an offer not from the stack (it cannot be resolved again in a copy)");
+            return false;
+        }
+        SpellAbility top = game.getStack().peekAbility();
+        for (SpellAbility a = top; a != null; a = a.getSubAbility()) {
+            if (a == sa) {
+                return true;
+            }
+        }
+        if (top instanceof forge.game.trigger.WrappedAbility w) {
+            for (SpellAbility a = w.getWrappedAbility(); a != null; a = a.getSubAbility()) {
+                if (a == sa) {
+                    return true;
+                }
+            }
+        }
+        stats.skip("an offer not from the top of the stack");
+        return false;
+    }
+
+    /**
+     * Blocks: the heuristic's, none, and, when the attack on this seat is lethal, the fewest chump blocks that leave it
+     * alive. A rollout sets the blocks in the copy, lets the defenders after this one declare theirs, and plays on through
+     * combat damage to the end of the turn.
+     */
+    @Override
+    public void declareBlockers(Player defender, Combat combat) {
+        super.declareBlockers(defender, combat);
+        if (inCopy() || !player.equals(defender) || combat == null) {
+            return;
+        }
+        stats.kind(Kind.BLOCK).seen++;
+        if (!cfg.searchBlocks) {
+            return;
+        }
+        Map<Card, Card> heuristic = blocksOf(combat, defender);
+        List<Candidate> cands = blockCandidates(defender, combat, heuristic);
+        if (cands.size() < 2) {
+            stats.single++;
+            return;
+        }
+        int best = search(cands, Kind.BLOCK);
+        if (best <= 0) {
+            return;
+        }
+        setBlocks(combat, defender, cands.get(best).blocks);
+        if (forge.game.combat.CombatUtil.validateBlocks(combat, defender) != null) {
+            setBlocks(combat, defender, heuristic);
+            stats.fallback("blocks broke a rule across creatures");
+        }
+    }
+
+    private static Map<Card, Card> blocksOf(Combat combat, Player defender) {
+        Map<Card, Card> out = new LinkedHashMap<>();
+        for (Card b : combat.getAllBlockers()) {
+            if (b.getController().equals(defender)) {
+                CardCollection blocked = combat.getAttackersBlockedBy(b);
+                if (!blocked.isEmpty()) {
+                    out.put(b, blocked.get(0));
+                }
+            }
+        }
+        return out;
+    }
+
+    private static void setBlocks(Combat combat, Player defender, Map<Card, Card> blocks) {
+        for (Card b : new ArrayList<>(combat.getAllBlockers())) {
+            if (b.getController().equals(defender)) {
+                combat.undoBlockingAssignment(b);
+            }
+        }
+        for (Map.Entry<Card, Card> e : blocks.entrySet()) {
+            combat.addBlocker(e.getValue(), e.getKey());
+        }
+    }
+
+    private List<Candidate> blockCandidates(Player defender, Combat combat, Map<Card, Card> heuristic) {
+        List<Candidate> out = new ArrayList<>();
+        out.add(Candidate.block(heuristic, "the heuristic's blocks"));
+        if (!heuristic.isEmpty()) {
+            out.add(Candidate.block(new LinkedHashMap<>(), "no blocks"));
+        }
+        // the attackers coming at this seat (not its planeswalkers or battles), largest first
+        List<Card> incoming = new ArrayList<>(combat.getAttackersOf(defender));
+        incoming.sort((a, b) -> Integer.compare(b.getNetCombatDamage(), a.getNetCombatDamage()));
+        int unblocked = 0;
+        for (Card a : incoming) {
+            if (!heuristic.containsValue(a)) {
+                unblocked += Math.max(0, a.getNetCombatDamage());
+            }
+        }
+        if (unblocked >= defender.getLife() && defender.canLoseLife()) {
+            Map<Card, Card> chumps = new LinkedHashMap<>(heuristic);
+            List<Card> spare = new ArrayList<>();
+            for (Card c : defender.getCreaturesInPlay()) {
+                if (!chumps.containsKey(c) && forge.game.combat.CombatUtil.canBlock(c, combat)) {
+                    spare.add(c);
+                }
+            }
+            spare.sort((x, y) -> Integer.compare(
+                    forge.ai.ComputerUtilCard.evaluateCreature(x), forge.ai.ComputerUtilCard.evaluateCreature(y)));
+            int left = unblocked;
+            for (Card a : incoming) {
+                if (left < defender.getLife() || chumps.containsValue(a)) {
+                    continue;
+                }
+                for (Card b : spare) {
+                    if (!chumps.containsKey(b) && forge.game.combat.CombatUtil.canBlock(a, b, combat)) {
+                        chumps.put(b, a);
+                        left -= Math.max(0, a.getNetCombatDamage());
+                        break;
+                    }
+                }
+            }
+            if (!chumps.equals(heuristic)) {
+                out.add(Candidate.block(chumps, "chump blocks to survive"));
+            }
+        }
+        return out;
+    }
+
+    /** Sets a play's modes and targets as a candidate chose them (on the game's own ability: a copy maps them). */
+    private static void choose(Candidate c) {
+        if (c.aims != null) {
+            for (Map.Entry<SpellAbility, GameObject> e : c.aims.entrySet()) {
+                e.getKey().resetTargets();
+                e.getKey().getTargets().add(e.getValue());
+            }
+        }
+        if (c.modes != null) {
+            c.sa.setSubAbility(null);
+            c.sa.setChosenList(new ArrayList<>(c.modes));
+            forge.game.ability.effects.CharmEffect.chainAbilities(c.sa, new ArrayList<>(c.modes));
+        }
+    }
+
+    /**
+     * A play's modes and targets as they stood before the search tried others on it: put back before each candidate's
+     * rollouts and after the search, so the heuristic's own play is played and judged as the heuristic chose it.
+     */
+    static final class SaState {
+        private final SpellAbility sa;
+        private final AbilitySub sub;
+        private final List<AbilitySub> chosen;
+        private final List<SpellAbility> holders = new ArrayList<>();
+        private final List<forge.game.spellability.TargetChoices> targets = new ArrayList<>();
+
+        SaState(SpellAbility sa) {
+            this.sa = sa;
+            this.sub = sa.getSubAbility();
+            this.chosen = sa.getChosenList() == null ? null : new ArrayList<>(sa.getChosenList());
+            for (SpellAbility a = sa; a != null; a = a.getSubAbility()) {
+                keep(a);
+            }
+            if (sa.getApi() == ApiType.Charm) {
+                for (AbilitySub m : sa.getAdditionalAbilityList("Choices")) {
+                    for (SpellAbility a = m; a != null; a = a.getSubAbility()) {
+                        keep(a);
+                    }
+                }
+            }
+        }
+
+        private void keep(SpellAbility a) {
+            if (a.usesTargeting() && a.getTargets() != null) {
+                holders.add(a);
+                targets.add(a.getTargets().clone());
+            }
+        }
+
+        void restore() {
+            if (sa.getApi() == ApiType.Charm) {
+                sa.setSubAbility(sub);
+                sa.setChosenList(chosen == null ? null : new ArrayList<>(chosen));
+            }
+            for (int i = 0; i < holders.size(); i++) {
+                holders.get(i).setTargets(targets.get(i).clone());
+            }
+        }
+    }
+
+    /** The plays of the current priority decision as they stood, by ability. */
+    private final Map<SpellAbility, SaState> saStates = new java.util.IdentityHashMap<>();
+
+    private void keepState(SpellAbility sa) {
+        saStates.computeIfAbsent(sa, SaState::new);
+    }
+
+    private void restoreStates() {
+        for (SaState s : saStates.values()) {
+            try {
+                s.restore();
+            } catch (RuntimeException ignored) {
+                // left as the search left it
+            }
+        }
+    }
+
     // ---- Candidates ----------------------------------------------------------------------------------------------
+
+    /** The kinds of decision searched. */
+    enum Kind { PRIORITY, ATTACK, OFFER, TRIGGER, BLOCK }
 
     static final class Candidate {
         final SpellAbility sa;            // a play; null for pass (priority) or for an attack
         final Map<Card, GameEntity> attack; // an attack plan; null for priority candidates
         final boolean approved;           // the heuristic approved the play (and set its targets)
         final String label;
+        /** A play's targets chosen here, by the ability that targets (null: the heuristic's, or none needed). */
+        Map<SpellAbility, GameObject> aims;
+        /** A modal play's modes chosen here (null: the heuristic's, or not modal). */
+        List<AbilitySub> modes;
+        /** OFFER: the card to cast from the offer, null to decline. */
+        Card offer;
+        /** TRIGGER: the answer to "you may". */
+        boolean answer;
+        /** BLOCK: each of this seat's blockers and the attacker it blocks. */
+        Map<Card, Card> blocks;
 
         private Candidate(SpellAbility sa, Map<Card, GameEntity> attack, boolean approved, String label) {
             this.sa = sa;
@@ -183,28 +519,92 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return new Candidate(sa, null, approved, what);
         }
 
+        /**
+         * A play with its modes and targets chosen here: the same play with other modes or at other targets is another
+         * candidate.
+         */
+        static Candidate chosen(SpellAbility sa, List<AbilitySub> modes, Map<SpellAbility, GameObject> aims) {
+            StringBuilder label = new StringBuilder(play(sa, false).label);
+            if (modes != null) {
+                List<String> m = new ArrayList<>();
+                for (AbilitySub s : modes) {
+                    String d = s.getParamOrDefault("SpellDescription", s.getDescription());
+                    m.add(d.length() > 40 ? d.substring(0, 40) : d);
+                }
+                label.append(": ").append(String.join(" + ", m));
+            }
+            if (aims != null && !aims.isEmpty()) {
+                List<String> t = new ArrayList<>();
+                for (GameObject o : aims.values()) {
+                    t.add(nameOf(o));
+                }
+                label.append(" at ").append(String.join(", ", t));
+            }
+            Candidate out = new Candidate(sa, null, false, label.toString());
+            out.modes = modes;
+            out.aims = aims;
+            return out;
+        }
+
         static Candidate attack(Map<Card, GameEntity> plan, String label) {
             return new Candidate(null, plan, false, label);
         }
 
-        boolean isPass() {
-            return sa == null && attack == null;
+        static Candidate offer(Card card) {
+            Candidate c = new Candidate(null, null, false, card == null ? "decline the offer" : "cast " + card.getName() + " from the offer");
+            c.offer = card;
+            return c;
         }
+
+        static Candidate trigger(boolean answer) {
+            Candidate c = new Candidate(null, null, false, answer ? "trigger: yes" : "trigger: no");
+            c.answer = answer;
+            return c;
+        }
+
+        static Candidate block(Map<Card, Card> blocks, String label) {
+            Candidate c = new Candidate(null, null, false, label);
+            c.blocks = blocks;
+            return c;
+        }
+
+        boolean isPass() {
+            return sa == null && attack == null && blocks == null && offer == null && !label.startsWith("decline")
+                    && !label.startsWith("trigger");
+        }
+    }
+
+    static String nameOf(GameObject e) {
+        if (e instanceof Card c) {
+            return c.getName() + " (" + c.getController().getName() + ")";
+        }
+        if (e instanceof SpellAbility s) {
+            return (s.getHostCard() != null ? s.getHostCard().getName() : "?") + " on the stack";
+        }
+        return e instanceof GameEntity g ? g.getName() : "?";
     }
 
     /** The heuristic's choice first, then passing, then the plays it approves of, then the ones it doesn't that need no targets. */
     private List<Candidate> priorityCandidates(SpellAbility heuristic) {
+        saStates.clear();
+        leader = null;
         List<Candidate> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
+        List<SpellAbility> approvedPlays = new ArrayList<>();
         if (heuristic == null) {
             out.add(Candidate.pass());
         } else {
+            keepState(heuristic);
             out.add(Candidate.play(heuristic, true));
             seen.add(saKey(heuristic));
             out.add(Candidate.pass());
+            approvedPlays.add(heuristic);
         }
         List<Candidate> approved = new ArrayList<>();
-        List<Candidate> unaimed = new ArrayList<>();
+        // a play the heuristic did not approve, with no choices to make, and each targeted or modal one's first choice
+        List<Candidate> first = new ArrayList<>();
+        // the other choices: further targets and modes, and other ones for the plays the heuristic approved
+        List<Candidate> more = new ArrayList<>();
         for (SpellAbility sa : legalPlays()) {
             String key = saKey(sa);
             if (seen.contains(key) || failedInState.contains(key)) {
@@ -226,24 +626,295 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 continue;
             }
             if (d == AiPlayDecision.WillPlay) {
+                keepState(sa);
                 approved.add(Candidate.play(sa, true));
-            } else if (sa.getApi() == ApiType.Charm) {
-                // its modes are chosen by Forge's AI, in the copy as in the game, and it found none to choose
-                stats.skip("a modal play Forge's AI does not approve (it chooses the modes)");
-            } else if (!needsTargets(sa) && !sa.costHasManaX()) {
-                unaimed.add(Candidate.play(sa, false));
+                approvedPlays.add(sa);
+            } else if (sa.costHasManaX()) {
+                stats.skip("a play with X in its cost Forge's AI does not approve (it chooses X)");
+            } else if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
+                if (!cfg.searchChoices) {
+                    stats.skip("a targeted or modal play Forge's AI does not approve");
+                    continue;
+                }
+                keepState(sa);
+                List<Candidate> ex = choices(sa, false);
+                if (!ex.isEmpty()) {
+                    first.add(ex.get(0));
+                    more.addAll(ex.subList(1, ex.size()));
+                }
+            } else {
+                first.add(Candidate.play(sa, false));
             }
         }
-        for (List<Candidate> group : List.of(approved, unaimed)) {
+        if (cfg.searchChoices) {
+            for (SpellAbility sa : approvedPlays) {
+                if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
+                    more.addAll(choices(sa, true));
+                }
+            }
+        }
+        for (List<Candidate> group : List.of(approved, first, more)) {
             for (Candidate c : group) {
+                boolean choice = c.aims != null || c.modes != null;
                 if (out.size() >= cfg.maxCandidates) {
-                    return out;
+                    if (choice) {
+                        stats.choicesOverCap++;
+                    }
+                    continue;
                 }
                 out.add(c);
+                if (choice) {
+                    stats.choiceCandidates++;
+                }
             }
         }
         return out;
     }
+
+    /**
+     * The modes and targets a play could be made with, as candidates: for a modal play every set of modes it may choose
+     * (each mode's targets the top one by {@link #topTargets}); for a targeted one its first targeting part at each of the
+     * top {@code cfg.targetsPerPlay} targets, any other part at its top one. For a play the heuristic approved, only
+     * choices other than its own. Empty when the play cannot be expanded (counted).
+     */
+    private List<Candidate> choices(SpellAbility sa, boolean approved) {
+        List<Candidate> out = new ArrayList<>();
+        try {
+            if (sa.getApi() == ApiType.Charm) {
+                return modeChoices(sa, approved);
+            }
+            List<SpellAbility> holders = new ArrayList<>();
+            for (SpellAbility a = sa; a != null; a = a.getSubAbility()) {
+                if (a.usesTargeting()) {
+                    holders.add(a);
+                }
+            }
+            if (holders.isEmpty()) {
+                return out;
+            }
+            for (SpellAbility h : holders) {
+                if (h.getMinTargets() > 1) {
+                    stats.skip("a play with a part that needs several targets");
+                    return out;
+                }
+                if (h.isDividedAsYouChoose()) {
+                    stats.skip("a play that divides its effect among its targets");
+                    return out;
+                }
+            }
+            Map<SpellAbility, GameObject> rest = new LinkedHashMap<>();
+            for (SpellAbility h : holders.subList(1, holders.size())) {
+                List<GameObject> t = topTargets(h, 1);
+                if (!t.isEmpty()) {
+                    rest.put(h, t.get(0));
+                } else if (h.getMinTargets() > 0) {
+                    stats.skip("a targeted play with a part that has no target");
+                    return out;
+                }
+            }
+            SpellAbility head = holders.get(0);
+            GameObject own = approved && head.getTargets() != null && !head.getTargets().isEmpty()
+                    ? head.getTargets().get(0) : null;
+            int k = Math.max(1, cfg.targetsPerPlay);
+            for (GameObject t : topTargets(head, k + 1)) {
+                if (out.size() >= k) {
+                    break;
+                }
+                if (t == own) {
+                    continue;
+                }
+                Map<SpellAbility, GameObject> aims = new LinkedHashMap<>();
+                aims.put(head, t);
+                aims.putAll(rest);
+                out.add(Candidate.chosen(sa, null, aims));
+            }
+            if (out.isEmpty() && !approved) {
+                stats.skip("a targeted play with no target");
+            }
+        } catch (RuntimeException e) {
+            stats.skip("a targeted or modal play whose choices could not be listed");
+        }
+        return out;
+    }
+
+    private List<Candidate> modeChoices(SpellAbility sa, boolean approved) {
+        List<Candidate> out = new ArrayList<>();
+        if (sa.hasParam("CanRepeatModes") || sa.isEntwine() || sa.hasParam("Random") || sa.hasParam("Chooser")) {
+            stats.skip("a modal play whose modes are not chosen once each by its controller");
+            return out;
+        }
+        Card host = sa.getHostCard();
+        int num = forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParamOrDefault("CharmNum", "1"), sa);
+        List<AbilitySub> modes = forge.game.ability.effects.CharmEffect.makePossibleOptions(sa);
+        num = Math.min(num, modes.size());
+        int min = sa.hasParam("MinCharmNum")
+                ? forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParam("MinCharmNum"), sa) : num;
+        if (num < 1 || min > modes.size()) {
+            return out;
+        }
+        Set<String> own = approved && sa.getChosenList() != null ? modeKey(sa.getChosenList()) : null;
+        for (List<AbilitySub> combo : combinations(modes, num, cfg.maxCandidates)) {
+            if (own != null && own.equals(modeKey(combo))) {
+                continue;
+            }
+            Map<SpellAbility, GameObject> aims = new LinkedHashMap<>();
+            boolean ok = true;
+            for (AbilitySub m : combo) {
+                m.setActivatingPlayer(player);
+                for (SpellAbility a = m; a != null && ok; a = a.getSubAbility()) {
+                    if (!a.usesTargeting()) {
+                        continue;
+                    }
+                    if (a.getMinTargets() > 1 || a.isDividedAsYouChoose()) {
+                        ok = false;
+                        break;
+                    }
+                    List<GameObject> t = topTargets(a, 1);
+                    if (!t.isEmpty()) {
+                        aims.put(a, t.get(0));
+                    } else if (a.getMinTargets() > 0) {
+                        ok = false;
+                    }
+                }
+            }
+            if (ok) {
+                out.add(Candidate.chosen(sa, combo, aims));
+            } else {
+                stats.skip("a mode with a part that needs several targets, or none there");
+            }
+        }
+        return out;
+    }
+
+    private static Set<String> modeKey(List<AbilitySub> modes) {
+        Set<String> out = new HashSet<>();
+        for (AbilitySub m : modes) {
+            out.add(m.getParamOrDefault("SpellDescription", m.getDescription()));
+        }
+        return out;
+    }
+
+    /** The sets of {@code k} of the items, in order, at most {@code limit} of them. */
+    static <T> List<List<T>> combinations(List<T> items, int k, int limit) {
+        List<List<T>> out = new ArrayList<>();
+        int n = items.size();
+        if (k < 1 || k > n) {
+            return out;
+        }
+        int[] idx = new int[k];
+        for (int i = 0; i < k; i++) {
+            idx[i] = i;
+        }
+        while (out.size() < limit) {
+            List<T> c = new ArrayList<>();
+            for (int i : idx) {
+                c.add(items.get(i));
+            }
+            out.add(c);
+            int i = k - 1;
+            while (i >= 0 && idx[i] == n - k + i) {
+                i--;
+            }
+            if (i < 0) {
+                break;
+            }
+            idx[i]++;
+            for (int j = i + 1; j < k; j++) {
+                idx[j] = idx[j - 1] + 1;
+            }
+        }
+        return out;
+    }
+
+    /** The opponent the evaluator has ahead, for this decision (a cheap pre-score of player targets). */
+    private Player leader;
+
+    /**
+     * A cheap pre-score of one targeting part's legal targets, best first: the opponents' most valuable card (Forge's
+     * card evaluation; a spell on the stack by its mana value), this seat's own, the opponent the evaluator has ahead,
+     * this seat itself, then the next of each. Whether the effect helps or harms is left to the rollouts.
+     */
+    private List<GameObject> topTargets(SpellAbility a, int k) {
+        List<GameObject> theirs = new ArrayList<>();
+        List<GameObject> mine = new ArrayList<>();
+        List<GameObject> opps = new ArrayList<>();
+        GameObject self = null;
+        try {
+            for (GameEntity e : a.getTargetRestrictions().getAllCandidates(a, false)) {
+                if (e instanceof Player p) {
+                    if (p.equals(player)) {
+                        self = p;
+                    } else {
+                        opps.add(p);
+                    }
+                } else if (e instanceof Card c) {
+                    (player.isOpponentOf(c.getController()) ? theirs : mine).add(c);
+                }
+            }
+            for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
+                SpellAbility s = si.getSpellAbility();
+                if (s != null && a.canTarget(s)) {
+                    (player.isOpponentOf(s.getActivatingPlayer()) ? theirs : mine).add(s);
+                }
+            }
+        } catch (RuntimeException e) {
+            return List.of();
+        }
+        java.util.Comparator<GameObject> byValue = (x, y) -> Integer.compare(targetValue(y), targetValue(x));
+        theirs.sort(byValue);
+        mine.sort(byValue);
+        Player lead = leader();
+        opps.sort((x, y) -> Boolean.compare(!x.equals(lead), !y.equals(lead)));
+        List<GameObject> out = new ArrayList<>();
+        int rounds = Math.max(Math.max(theirs.size(), mine.size()), Math.max(opps.size(), 1));
+        for (int i = 0; i < rounds && out.size() < k; i++) {
+            if (i < theirs.size()) {
+                out.add(theirs.get(i));
+            }
+            if (i < mine.size()) {
+                out.add(mine.get(i));
+            }
+            if (i < opps.size()) {
+                out.add(opps.get(i));
+            }
+            if (i == 0 && self != null) {
+                out.add(self);
+            }
+        }
+        return out.size() > k ? new ArrayList<>(out.subList(0, k)) : out;
+    }
+
+    private Player leader() {
+        if (leader != null) {
+            return leader;
+        }
+        try {
+            double[] s = SearchEval.scores(game, 0);
+            double best = Double.NEGATIVE_INFINITY;
+            for (Player p : game.getPlayers()) {
+                int i = SearchEval.indexOf(game, p);
+                if (p.isOpponentOf(player) && i >= 0 && i < s.length && s[i] > best) {
+                    best = s[i];
+                    leader = p;
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // no leader: the opponents keep their order
+        }
+        return leader;
+    }
+
+    private int targetValue(GameObject o) {
+        if (o instanceof Card c) {
+            return c.isInPlay() ? TARGET_EVAL.evalCard(game, player, c) : 50 + 30 * c.getCMC();
+        }
+        if (o instanceof SpellAbility s && s.getHostCard() != null) {
+            return 50 + 30 * s.getHostCard().getCMC();
+        }
+        return 0;
+    }
+
+    private static final forge.ai.simulation.GameStateEvaluator TARGET_EVAL = new forge.ai.simulation.GameStateEvaluator();
 
     /** Every land, spell and non-mana ability this seat could play now, with the targets it needs available. */
     private List<SpellAbility> legalPlays() {
@@ -420,7 +1091,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
     // ---- The search ----------------------------------------------------------------------------------------------
 
     /** @return the index of the candidate to take (0, the heuristic's, also when the search could not decide) */
-    private int search(List<Candidate> cands, boolean attack) {
+    /** Whether the last search came to a decision (it did not fall back to the heuristic for want of rollouts or time). */
+    private boolean lastSearchDecided;
+
+    private int search(List<Candidate> cands, Kind kind) {
+        lastSearchDecided = false;
         long start = System.nanoTime();
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
@@ -439,7 +1114,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     stats.decisionNanos.add(System.nanoTime() - start);
                     return 0;
                 }
-                double[] p = rollout(cands.get(i), seed, attack, stackWasEmpty);
+                double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty);
                 val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
                 if (p != null && me >= 0) {
                     sum[i] += p[me];
@@ -485,21 +1160,31 @@ public final class SearchPlayerController extends PlayerControllerAi {
         lastDecision.add("labels", labels);
         lastDecision.add("values", values);
         lastDecision.addProperty("chosen", best < 0 ? 0 : best);
-        trace(attack, cands, best, System.nanoTime() - start, lastDecision);
+        lastDecision.addProperty("kind", kind.name().toLowerCase());
+        if (recentDecisions.size() < 32) {
+            recentDecisions.add(lastDecision);
+        }
+        trace(kind, cands, best, System.nanoTime() - start, lastDecision);
         if (best < 0) {
             stats.fallback("no candidate could be simulated");
             return 0;
         }
-        if (attack) {
+        if (kind == Kind.ATTACK) {
             stats.attackSearched++;
-        } else {
+        } else if (kind == Kind.PRIORITY) {
             stats.prioritySearched++;
         }
+        Stats.KindStats ks = stats.kind(kind);
+        ks.searched++;
+        ks.candidates += n;
+        ks.nanos.add(System.nanoTime() - start);
         stats.candidates += n;
         if (best != 0) {
             stats.deviations++;
+            ks.deviations++;
             stats.note(cands.get(0).label, cands.get(best).label);
         }
+        lastSearchDecided = true;
         return best;
     }
 
@@ -527,7 +1212,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /** One sample of one candidate: the probability vector at the end of this turn, or null if it could not be played. */
-    private double[] rollout(Candidate cand, long seed, boolean attack, boolean stackWasEmpty) {
+    private double[] rollout(Candidate cand, long seed, Kind kind, boolean stackWasEmpty) {
         stats.rollouts++;
         Random saved = MyRandom.getRandom();
         long t0 = System.nanoTime();
@@ -542,7 +1227,15 @@ public final class SearchPlayerController extends PlayerControllerAi {
             HiddenInfoShuffler.shuffle(g, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
             long deadline = t0 + cfg.rolloutCapMs * 1_000_000L;
             boolean phaseEnds = false;
-            if (attack) {
+            if (kind == Kind.OFFER || kind == Kind.TRIGGER) {
+                if (!resolveForced(cand, kind, sim, g, meSim)) {
+                    return null;
+                }
+            } else if (kind == Kind.BLOCK) {
+                if (!declareBlocks(cand, sim, g, meSim)) {
+                    return null;
+                }
+            } else if (kind == Kind.ATTACK) {
                 PhaseHandler ph = g.getPhaseHandler();
                 Combat simCombat = ph.getCombat();
                 if (simCombat == null || !ph.is(PhaseType.COMBAT_DECLARE_ATTACKERS)
@@ -565,9 +1258,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 ph.devDeclareAttackers();
             } else if (cand.isPass()) {
                 phaseEnds = stackWasEmpty;
-            } else if (!sim.applySpellAbility(cand.sa, false)) {
-                stats.failure("the play could not be made in the copy: " + whyNotPlayable(cand.sa, sim, meSim));
-                return null;
+            } else {
+                // this candidate's modes and targets on the game's own ability, which the copy's play takes over
+                SaState st = saStates.get(cand.sa);
+                if (st != null) {
+                    st.restore();
+                }
+                choose(cand);
+                if (!sim.applySpellAbility(cand.sa, false)) {
+                    stats.failure("the play could not be made in the copy: " + whyNotPlayable(cand.sa, sim, meSim)
+                            + (cand.aims != null || cand.modes != null ? " (with modes or targets chosen here)" : ""));
+                    return null;
+                }
             }
             Player turnOwner = g.getPhaseHandler().getPlayerTurn();
             resolveAll(g, deadline);
@@ -594,6 +1296,135 @@ public final class SearchPlayerController extends PlayerControllerAi {
         } finally {
             MyRandom.setRandom(saved);
         }
+    }
+
+    /**
+     * OFFER and TRIGGER: the decision is asked while an ability resolves, which a copy cannot take up halfway. The copy
+     * resolves the ability on top of its stack (the same one, copied) again, with this candidate's answer forced. What the
+     * ability did before asking is done again: the same thing for Gandalf's "you may cast from your hand", another card
+     * for an effect that reveals from a library the copy has shuffled (counted as a mismatch, the rollout dropped).
+     */
+    private boolean resolveForced(Candidate cand, Kind kind, GameSimulator sim, Game g, Player meSim) {
+        String what = kind == Kind.OFFER ? "offer: " : "trigger: ";
+        if (g.getStack().isEmpty() || game.getStack().isEmpty()) {
+            stats.failure(what + "the copy has no stack");
+            return false;
+        }
+        Card top = g.getStack().peekAbility().getHostCard();
+        Card realTop = game.getStack().peekAbility().getHostCard();
+        if (top == null || realTop == null || top.getId() != realTop.getId()) {
+            stats.failure(what + "another ability is on top of the copy's stack");
+            return false;
+        }
+        ForcedChoices fc;
+        if (kind == Kind.OFFER) {
+            Card offer = null;
+            if (cand.offer != null) {
+                try {
+                    offer = sim.getGameCopier().find(cand.offer);
+                } catch (RuntimeException e) {
+                    stats.failure(what + "the offered card is not in the copy");
+                    return false;
+                }
+            }
+            fc = ForcedChoices.offer(g, meSim, offer);
+        } else {
+            fc = ForcedChoices.trigger(g, meSim, cand.answer);
+        }
+        meSim.runWithController(() -> g.getStack().resolveStack(), fc);
+        if (fc.mismatch) {
+            stats.failure(what + "the candidate was not among the copy's options (" + top.getName() + ")");
+            return false;
+        }
+        if (fc.castFailed) {
+            stats.failure(what + "the card cannot be cast (" + top.getName() + ")");
+            return false;
+        }
+        if (!fc.consumed) {
+            stats.failure(what + "the copy did not ask (" + top.getName() + ")");
+            return false;
+        }
+        return true;
+    }
+
+    private static final java.lang.reflect.Method DECLARE_BLOCKERS = declareBlockersMethod();
+
+    private static java.lang.reflect.Method declareBlockersMethod() {
+        try {
+            java.lang.reflect.Method m = PhaseHandler.class.getDeclaredMethod("declareBlockersTurnBasedAction");
+            m.setAccessible(true);
+            return m;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * BLOCK: the copy was taken while the blockers are being declared, one defender after another. It declares them again
+     * from the start (Forge's turn-based action, triggers and all): the defenders before this seat with the blocks they
+     * declared, this seat with the candidate's, the ones after it as Forge's AI would.
+     */
+    private boolean declareBlocks(Candidate cand, GameSimulator sim, Game g, Player meSim) {
+        PhaseHandler ph = g.getPhaseHandler();
+        Combat c = ph.getCombat();
+        if (c == null || !ph.is(PhaseType.COMBAT_DECLARE_BLOCKERS) || DECLARE_BLOCKERS == null) {
+            stats.failure("block: no combat in the copy");
+            return false;
+        }
+        Map<Player, Map<Card, Card>> fixed = new LinkedHashMap<>();
+        Player active = ph.getPlayerTurn();
+        Player p = active;
+        for (int guard = 0; guard < 16; guard++) {
+            p = g.getNextPlayerAfter(p);
+            if (p == null || p.equals(active) || p.equals(meSim)) {
+                break;
+            }
+            fixed.put(p, blocksOf(c, p));
+        }
+        Map<Card, Card> mine = new LinkedHashMap<>();
+        try {
+            for (Map.Entry<Card, Card> e : cand.blocks.entrySet()) {
+                mine.put(sim.getGameCopier().find(e.getKey()), sim.getGameCopier().find(e.getValue()));
+            }
+        } catch (RuntimeException e) {
+            stats.failure("block: a creature is not in the copy");
+            return false;
+        }
+        fixed.put(meSim, mine);
+        for (Card b : new ArrayList<>(c.getAllBlockers())) {
+            c.undoBlockingAssignment(b);
+        }
+        List<ForcedChoices> forced = new ArrayList<>();
+        Runnable declare = () -> {
+            try {
+                DECLARE_BLOCKERS.invoke(ph);
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                if (e.getCause() instanceof RuntimeException re) {
+                    throw re;
+                }
+                throw new IllegalStateException(e.getCause());
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException(e);
+            }
+        };
+        for (Map.Entry<Player, Map<Card, Card>> e : fixed.entrySet()) {
+            Runnable inner = declare;
+            Player who = e.getKey();
+            ForcedChoices fc = ForcedChoices.blocks(g, who, e.getValue());
+            forced.add(fc);
+            declare = () -> who.runWithController(inner, fc);
+        }
+        declare.run();
+        ForcedChoices own = forced.get(forced.size() - 1);
+        if (own.mismatch) {
+            stats.failure("block: a block of the candidate is not legal in the copy");
+            return false;
+        }
+        if (!own.consumed && !mine.isEmpty()) {
+            stats.failure("block: the copy did not ask this seat to block");
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -765,7 +1596,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     /** With FCSIM_SEARCH_TRACE set to a file, one JSON line per searched decision is appended to it. */
     private static final String TRACE = System.getenv("FCSIM_SEARCH_TRACE");
 
-    private void trace(boolean attack, List<Candidate> cands, int best, long nanos, JsonObject decision) {
+    private void trace(Kind kind, List<Candidate> cands, int best, long nanos, JsonObject decision) {
         if (TRACE == null || TRACE.isEmpty()) {
             return;
         }
@@ -773,7 +1604,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         o.addProperty("seat", player.getName());
         o.addProperty("turn", game.getPhaseHandler().getTurn());
         o.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
-        o.addProperty("kind", attack ? "attack" : "priority");
+        o.addProperty("kind", kind.name().toLowerCase());
         o.addProperty("ms", nanos / 1_000_000);
         try (java.io.FileWriter w = new java.io.FileWriter(TRACE, true)) {
             w.write(o.toString() + "\n");
@@ -795,12 +1626,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     // ---- Bookkeeping -----------------------------------------------------------------------------------------------
 
-    private void syncState() {
+    /** The per-turn search budget starts again on a new turn. */
+    private void newTurn() {
         int turn = game.getPhaseHandler().getTurn();
         if (turn != turnOfSearchCount) {
             turnOfSearchCount = turn;
             searchesThisTurn = 0;
         }
+    }
+
+    private void syncState() {
+        newTurn();
+        int turn = game.getPhaseHandler().getTurn();
         String key = turn + "|" + game.getPhaseHandler().getPhase() + "|" + game.getStack().size() + "|"
                 + player.getCardsIn(ZoneType.Hand).size() + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
                 + player.getLandsPlayedThisTurn() + "|" + player.getManaPool().totalMana() + "|"
@@ -873,6 +1710,24 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             return q;
         }
+        /** Per kind of decision: how many came up, how many were searched, what they cost and how often they changed it. */
+        static final class KindStats {
+            int seen;
+            int searched;
+            int deviations;
+            long candidates;
+            final List<Long> nanos = new ArrayList<>();
+        }
+
+        final Map<Kind, KindStats> byKind = new java.util.EnumMap<>(Kind.class);
+
+        KindStats kind(Kind k) {
+            return byKind.computeIfAbsent(k, x -> new KindStats());
+        }
+
+        /** Candidates that are a play with modes or targets chosen here, and those left out over the cap. */
+        int choiceCandidates;
+        int choicesOverCap;
         long candidates;
         long rollouts;
         long extraTurnsPlayed;
@@ -997,6 +1852,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
             if (!bestGain.isEmpty()) {
                 o.add("best_gain", quantiles(bestGain));
             }
+            JsonObject bk = new JsonObject();
+            for (Map.Entry<Kind, KindStats> e : byKind.entrySet()) {
+                KindStats k = e.getValue();
+                JsonObject ko = new JsonObject();
+                ko.addProperty("seen", k.seen);
+                ko.addProperty("searched", k.searched);
+                ko.addProperty("deviations", k.deviations);
+                ko.addProperty("candidates", k.candidates);
+                ko.add("decision", timing(k.nanos));
+                bk.add(e.getKey().name().toLowerCase(), ko);
+            }
+            o.add("by_kind", bk);
+            o.addProperty("choice_candidates", choiceCandidates);
+            o.addProperty("choices_over_cap", choicesOverCap);
             o.addProperty("candidates", candidates);
             o.addProperty("rollouts", rollouts);
             o.addProperty("rollout_failures", failures);
