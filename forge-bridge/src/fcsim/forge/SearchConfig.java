@@ -44,9 +44,10 @@ final class SearchConfig {
     /** Unresolved challengers played on each extra seed, the most promising first. */
     int contenders = 2;
     /**
-     * How far a rollout plays before it is judged: to the end of this turn (0), or on through every seat's turns to the
-     * end of the deciding seat's next turn (1), and so on. Longer sees what a play does on later turns (an extra turn
-     * taken, a creature that attacks), at the cost of time and of more of the heuristic's own play in the result.
+     * How far a rollout plays before it is judged, in rounds: to the end of this turn (0), or on through every seat's
+     * whole turns until the deciding seat's next turn is the one to come (1: the full round, so what the opponents do
+     * on their turns, the crack-back included, is seen), and so on, judged at the cleanup of the last turn played.
+     * Longer sees more of what a play does, at the cost of time and of more of the heuristic's own play in the result.
      */
     int horizon = 0;
     /** Extra turns the active player is owed are played out before a rollout is judged, up to this many. */

@@ -79,8 +79,9 @@ def parsers(commands) -> None:
     pod.add_argument("--search-extra-turns", type=int, default=3, metavar="N",
                      help="--pilot search: extra turns the active player is owed are played out before a rollout is judged, up to N (default 3)")
     pod.add_argument("--search-horizon", type=int, default=0, metavar="H",
-                     help="--pilot search: a rollout plays to the end of this turn (0, default), or on through every seat's "
-                     "turns to the end of the searching seat's next turn (1), and so on")
+                     help="--pilot search: how far a rollout plays before it is judged, in rounds: to the end of this "
+                     "turn (0, default), or on through every seat's whole turns until the searching seat's next turn is the "
+                     "one to come (1, the full round: the opponents' turns, the crack-back included), and so on")
     pod.add_argument("--search-candidates", type=int, default=8, metavar="C",
                      help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
     pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
