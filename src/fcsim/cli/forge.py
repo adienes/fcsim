@@ -64,16 +64,16 @@ def parsers(commands) -> None:
     pod.add_argument("--search-seats", default=None, metavar="SEATS",
                      help="--pilot search: only these seats search ('0', '0,1', a deck name substring), the rest play Forge's "
                      "heuristic AI. An asymmetric game, for measuring the pilot's strength, never a deck's (default: every seat)")
-    pod.add_argument("--search-margin", type=float, default=0.0, metavar="M",
+    pod.add_argument("--search-margin", type=float, default=0.001, metavar="M",
                      help="--pilot search: the floor: the gain in the seat's probability of winning over the heuristic's "
                      "own choice, paired seed by seed, that another candidate's lower confidence bound (at --search-z) must "
-                     "exceed to replace it; with --search-z 0, a fixed margin on the mean gain (default 0)")
-    pod.add_argument("--search-z", type=float, default=0.0, metavar="Z",
+                     "exceed to replace it; with --search-z 0, a fixed margin on the mean gain (default 0.001)")
+    pod.add_argument("--search-z", type=float, default=1.0, metavar="Z",
                      help="--pilot search: confidence of an override, as a normal quantile: a candidate replaces the "
-                     "heuristic's choice when its paired gain minus t*SE is above --search-margin (default 0: the mean)")
-    pod.add_argument("--search-max-rollouts", type=int, default=0, metavar="N",
+                     "heuristic's choice when its paired gain minus t*SE is above --search-margin (default 1; 0 compares the mean)")
+    pod.add_argument("--search-max-rollouts", type=int, default=6, metavar="N",
                      help="--pilot search: seeds one decision may use in all; past the first --search-rollouts, only the "
-                     "heuristic's choice and the challengers still unresolved at --search-z get more (default: none more)")
+                     "heuristic's choice and the challengers still unresolved at --search-z get more (default 6)")
     pod.add_argument("--search-contenders", type=int, default=2, metavar="K",
                      help="--pilot search: unresolved challengers played on each extra seed, the most promising first (default 2)")
     pod.add_argument("--search-extra-turns", type=int, default=3, metavar="N",
