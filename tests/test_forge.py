@@ -843,7 +843,7 @@ def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
     # The states that broke Forge's GameCopier once a player had left a multiplayer game (a third of the search pilot's
     # rollouts failed on pods 1-4): commander damage from the departed player's commander, an ability on the stack whose
     # source left the game with its owner, a crown passed on (the old monarch keeps a stale effect card), a combat that
-    # listed the departed player as attackable. Fixed in forge-bridge/forge-patches (GameCopier).
+    # listed the departed player as attackable. Fixed in GameCopier on the Forge fork's fcsim branch.
     base = {"probe": "copy_after_elimination", "library": ["Island"] * 3, "departed_commander": ["Gandalf, Party Guest"],
             "commander_damage": 0}
     for extra in ({}, {"commander_damage": 7}, {"stolen": "Mind Stone"}, {"monarch": True}, {"combat": True},
@@ -959,18 +959,15 @@ def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
     assert res["elapsed_ms"] < 20_000
 
 
-def test_the_bridge_build_compiles_the_forge_patches_and_drops_stale_ones(tmp_path: Path):
-    from fcsim.forge.runtime import _patch_classes
+def test_the_bridge_build_keeps_only_its_own_classes(tmp_path: Path):
+    # Classes of another package in the build directory would replace the Forge jar's; fixes to Forge go in the fork.
+    from fcsim.forge.runtime import _foreign_build_entries
 
-    build, patches = tmp_path / "build", tmp_path / "forge-patches"
-    (patches / "forge" / "ai").mkdir(parents=True)
-    (patches / "forge" / "ai" / "Kept.java").write_text("")
-    for rel in ("fcsim/forge/Bridge.class", "forge/ai/Kept.class", "forge/ai/Kept$1.class", "forge/ai/Gone.class"):
+    build = tmp_path / "build"
+    for rel in ("fcsim/forge/Bridge.class", "forge/ai/simulation/GameCopier.class"):
         (build / rel).parent.mkdir(parents=True, exist_ok=True)
         (build / rel).write_text("")
-    current, stale = _patch_classes(build, patches)
-    assert sorted(c.name for c in current) == ["Kept$1.class", "Kept.class"]
-    assert [c.name for c in stale] == ["Gone.class"]
+    assert [p.name for p in _foreign_build_entries(build)] == ["forge"]
 
 
 def test_bridge_a_game_copy_keeps_the_extra_turns_a_player_is_owed(forge_worker):
