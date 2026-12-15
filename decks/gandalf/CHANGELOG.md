@@ -37,3 +37,9 @@
   - Haiku cast spells and took free casts like Opus, but rarely assembled the combos. In the pods only Opus won, Opus cast Surge to Victory 6 times to Haiku's 0, Savage Beating 18 to 3, and Narset's Reversal 7 to 1.
   - With every seat on Forge's AI, the first symmetric measure (games/forgeai-v17.3-40pods; $0, 78 s a game): Gandalf won 7, opponents 26, 7 draws at the round cap. 7 of 33 decisive games against an even share of 8.25. Forge's AI cast a spell off the trigger at 27% of combats (Opus 42%), and Gandalf was on the battlefield by round 5 (median; Opus round 4).
   - Next: a search pilot that plays every seat alike (fcsim-forge branch search-pilot).
+- 2026-12-14: v17.3 against v18 in symmetric games: every seat on the search pilot, with the same program, budget (6 candidates × 2 rollouts, margin 0.01) and learned evaluator. 200 fresh random pods (seeds 2000-2199; fcsim-forge games/sym-v17.3-200pods and sym-v18-200pods, forge-llm f8bef2e; $0).
+  - v17.3 won 33 of 194 finished games: 33 of 171 with a winner, 19%. 23 draws at the round cap; 6 games hung and were killed.
+  - v18 won 33 of 199: 33 of 182 with a winner, 18%. 17 draws; 1 hung.
+  - Paired on the 194 pods both finished: v17.3 33 wins, v18 31. Difference -0.010 ± 0.037 a game, so no measurable difference at this size.
+  - v18 cast a spell off the trigger more often (32% of combats against 28%) and took more extra turns (195 against 151), as its even mana values intend.
+  - In every-seat-alike play, Gandalf wins below an even share (25% of decisive games). This pilot still plays below Opus: Opus cast off the trigger at 42% of combats.
