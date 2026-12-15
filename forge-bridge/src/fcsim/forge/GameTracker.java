@@ -33,7 +33,7 @@ public final class GameTracker {
     private int currentRound = 0;
     private int totalTurns = 0;
     private boolean hitTurnCap = false;
-    /** Wall-clock deadline (System.currentTimeMillis()), 0 for none: the game ends as a draw at the next event after it. */
+    /** Deadline on {@link #clockMs()}, 0 for none: the game ends as a draw at the next event after it. */
     private long deadlineMs = 0;
     /** Milliseconds that do not count against the deadline (time spent waiting for a pilot's answers). */
     private java.util.function.LongSupplier excludedMs = () -> 0;
@@ -85,9 +85,18 @@ public final class GameTracker {
         this.excludedMs = excludedMs;
     }
 
+    /**
+     * The game's clock, in milliseconds from an arbitrary origin. It stops while the machine sleeps (System.nanoTime is
+     * mach_absolute_time on macOS), unlike the wall clock: on the wall clock, a batch left running overnight ended
+     * every game the machine slept through as a timed-out draw.
+     */
+    public static long clockMs() {
+        return System.nanoTime() / 1_000_000;
+    }
+
     private void checkDeadline() {
         if (deadlineMs > 0 && !timedOut && !game.isGameOver()
-                && System.currentTimeMillis() > deadlineMs + excludedMs.getAsLong()) {
+                && clockMs() > deadlineMs + excludedMs.getAsLong()) {
             timedOut = true;
             game.setGameOver(GameEndReason.Draw);
         }
