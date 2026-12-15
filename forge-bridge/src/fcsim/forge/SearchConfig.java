@@ -26,10 +26,23 @@ final class SearchConfig {
      */
     LearnedEval learned;
     /**
-     * The gain in this seat's probability of winning, over the heuristic's own choice and paired seed by seed, that a
-     * candidate must exceed to replace it. Without one, rollout noise alone moves the choice whenever there is any.
+     * The floor: the gain in this seat's probability of winning, over the heuristic's own choice and paired seed by seed,
+     * that a candidate's lower confidence bound (at {@link #z}) must exceed to replace it. With z = 0 the bound is the mean,
+     * and the floor is a fixed margin.
      */
     double margin = 0;
+    /**
+     * The confidence of the override, as a normal quantile: a candidate replaces the heuristic's choice when its mean
+     * gain minus t * SE is above the floor (Student's t at this level, SearchRace). 0 compares the mean with the floor.
+     */
+    double z = 0;
+    /**
+     * Seeds a decision may use in all: past the first {@link #rolloutsPerCandidate}, only the heuristic's choice and the
+     * challengers still unresolved are played on more seeds, until each is resolved. At most R (the default), none.
+     */
+    int maxRollouts = 0;
+    /** Unresolved challengers played on each extra seed, the most promising first. */
+    int contenders = 2;
     /**
      * How far a rollout plays before it is judged: to the end of this turn (0), or on through every seat's turns to the
      * end of the deciding seat's next turn (1), and so on. Longer sees what a play does on later turns (an extra turn
@@ -73,6 +86,9 @@ final class SearchConfig {
         if (o.has("rollouts")) c.rolloutsPerCandidate = Math.max(1, o.get("rollouts").getAsInt());
         if (o.has("temperature")) c.temperature = o.get("temperature").getAsDouble();
         if (o.has("margin")) c.margin = o.get("margin").getAsDouble();
+        if (o.has("z")) c.z = Math.max(0, o.get("z").getAsDouble());
+        if (o.has("max_rollouts")) c.maxRollouts = Math.max(0, o.get("max_rollouts").getAsInt());
+        if (o.has("contenders")) c.contenders = Math.max(1, o.get("contenders").getAsInt());
         if (o.has("horizon")) c.horizon = Math.max(0, o.get("horizon").getAsInt());
         if (o.has("extra_turns")) c.extraTurns = Math.max(0, o.get("extra_turns").getAsInt());
         if (o.has("eval_weights") && !"forge".equals(o.has("evaluator") ? o.get("evaluator").getAsString() : "learned")) {
@@ -107,6 +123,9 @@ final class SearchConfig {
         if (learned != null) o.addProperty("eval_features", learned.features.length);
         o.addProperty("temperature", temperature);
         o.addProperty("margin", margin);
+        o.addProperty("z", z);
+        o.addProperty("max_rollouts", Math.max(rolloutsPerCandidate, maxRollouts));
+        o.addProperty("contenders", contenders);
         o.addProperty("horizon", horizon);
         o.addProperty("extra_turn_value", extraTurnValue);
         o.addProperty("max_plays_per_main", maxPlaysPerMain);

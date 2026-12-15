@@ -1100,15 +1100,39 @@ public final class SearchPlayerController extends PlayerControllerAi {
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
         int rolls = cfg.rolloutsPerCandidate;
-        double[] sum = new double[n];
-        int[] ok = new int[n];
-        double[][] val = new double[n][rolls];
+        int maxSeeds = Math.max(rolls, cfg.maxRollouts);
+        double[][] val = new double[n][maxSeeds];
+        for (double[] row : val) {
+            Arrays.fill(row, Double.NaN);
+        }
+        int[] played = new int[n];
         int me = SearchEval.indexOf(game, player);
         int decision = decisionCounter++;
         boolean stackWasEmpty = game.getStack().isEmpty();
-        for (int r = 0; r < rolls; r++) {
+        // Every candidate on the first R seeds; then, while a challenger is unresolved against the heuristic's choice
+        // (SearchRace), the next seed for the heuristic's choice and the leading unresolved challengers.
+        List<Integer> everyone = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            everyone.add(i);
+        }
+        int need = Math.max(1, rolls / 2);
+        for (int r = 0; r < maxSeeds; r++) {
+            List<Integer> who = everyone;
+            if (r >= rolls) {
+                List<Integer> next = SearchRace.contenders(SearchRace.gains(val, cfg.z, need), cfg.margin, cfg.contenders);
+                if (next.isEmpty()) {
+                    break;
+                }
+                who = new ArrayList<>();
+                who.add(0);
+                who.addAll(next);
+                if (r == rolls) {
+                    stats.extended++;
+                }
+                stats.extraRollouts += who.size();
+            }
             long seed = mix(cfg.seed, seatIndex, decision, r);
-            for (int i = 0; i < n; i++) {
+            for (int i : who) {
                 if (System.nanoTime() - start > capNanos) {
                     stats.fallback("decision over its wall-clock cap");
                     stats.decisionNanos.add(System.nanoTime() - start);
@@ -1116,37 +1140,53 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 }
                 double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty);
                 val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
-                if (p != null && me >= 0) {
-                    sum[i] += p[me];
+                played[i]++;
+            }
+        }
+        double[] sum = new double[n];
+        int[] ok = new int[n];
+        for (int i = 0; i < n; i++) {
+            for (double v : val[i]) {
+                if (!Double.isNaN(v)) {
+                    sum[i] += v;
                     ok[i]++;
                 }
             }
         }
-        int need = Math.max(1, rolls / 2);
-        int best = -1;
-        double bestValue = Double.NEGATIVE_INFINITY;
-        for (int i = 0; i < n; i++) {
-            if (ok[i] >= need && sum[i] / ok[i] > bestValue) {
-                bestValue = sum[i] / ok[i];
-                best = i;
-            }
-        }
-        // Against the heuristic's own choice, seed by seed (common random numbers): the search overrides it only for a
-        // gain larger than the margin. The paired standard errors are kept, to set the margin from the noise.
-        if (best > 0 && ok[0] >= need) {
-            double[] gain = pairedGain(val[best], val[0]);
-            for (int i = 1; i < n; i++) {
-                double[] g = pairedGain(val[i], val[0]);
-                if (!Double.isNaN(g[1])) {
-                    stats.pairedSe.add(g[1]);
+        int best;
+        List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, need);
+        if (ok[0] >= need) {
+            // Against the heuristic's own choice, seed by seed: a challenger replaces it only when its gain's lower bound
+            // is above the floor (cfg.margin). The paired standard errors are kept, to see the noise.
+            int pick = SearchRace.choice(gains, cfg.margin);
+            SearchRace.Gain lead = null;
+            for (SearchRace.Gain g : gains) {
+                if (!Double.isNaN(g.se())) {
+                    stats.pairedSe.add(g.se());
+                }
+                if (lead == null || g.mean() > lead.mean()) {
+                    lead = g;
                 }
             }
-            if (!Double.isNaN(gain[0])) {
-                stats.bestGain.add(gain[0]);
+            if (lead != null && lead.mean() > 0) {
+                stats.bestGain.add(lead.mean());
+                if (pick < 0) {
+                    stats.withinMargin++;
+                }
             }
-            if (!(gain[0] > cfg.margin)) {
-                stats.withinMargin++;
-                best = 0;
+            if (!SearchRace.contenders(gains, cfg.margin, cfg.contenders).isEmpty()) {
+                stats.unresolved++;
+            }
+            best = pick < 0 ? 0 : pick;
+        } else {
+            // The heuristic's own choice could not be simulated: the best of the others by mean value.
+            best = -1;
+            double bestValue = Double.NEGATIVE_INFINITY;
+            for (int i = 0; i < n; i++) {
+                if (ok[i] >= need && sum[i] / ok[i] > bestValue) {
+                    bestValue = sum[i] / ok[i];
+                    best = i;
+                }
             }
         }
         stats.decisionNanos.add(System.nanoTime() - start);
@@ -1159,6 +1199,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         lastDecision.add("labels", labels);
         lastDecision.add("values", values);
+        JsonArray seeds = new JsonArray();
+        for (int i = 0; i < n; i++) {
+            seeds.add(played[i]);
+        }
+        lastDecision.add("rollouts", seeds);
+        JsonArray gainArr = new JsonArray();
+        for (SearchRace.Gain g : gains) {
+            JsonArray a = new JsonArray();
+            a.add(g.index());
+            a.add(Math.round(g.mean() * 1e6) / 1e6);
+            a.add(Double.isNaN(g.se()) ? null : Math.round(g.se() * 1e6) / 1e6);
+            gainArr.add(a);
+        }
+        lastDecision.add("gains", gainArr);
         lastDecision.addProperty("chosen", best < 0 ? 0 : best);
         lastDecision.addProperty("kind", kind.name().toLowerCase());
         if (recentDecisions.size() < 32) {
@@ -1694,8 +1748,13 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int cappedTurns;
         int repeated;
         int deviations;
-        /** Decisions where the best candidate beat the heuristic's choice by no more than the margin, so it stood. */
+        /** Decisions where the best candidate's mean gain over the heuristic's choice was positive but not shown (it stood). */
         int withinMargin;
+        /** Decisions that got rollouts past the first R seeds, and those rollouts. */
+        int extended;
+        int extraRollouts;
+        /** Decisions whose rollout budget ran out with a challenger still unresolved (the heuristic's choice stood). */
+        int unresolved;
         /** The paired standard error of each candidate's gain over the heuristic's choice (for setting the margin). */
         final List<Double> pairedSe = new ArrayList<>();
         /** At each decision where another candidate scored best, its paired gain over the heuristic's choice. */
@@ -1846,6 +1905,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("extra_turns_played", extraTurnsPlayed);
             o.addProperty("deviations_from_heuristic", deviations);
             o.addProperty("within_margin", withinMargin);
+            o.addProperty("extended", extended);
+            o.addProperty("extra_rollouts", extraRollouts);
+            o.addProperty("unresolved", unresolved);
             if (!pairedSe.isEmpty()) {
                 o.add("paired_se", quantiles(pairedSe));
             }
