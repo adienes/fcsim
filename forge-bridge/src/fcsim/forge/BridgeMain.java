@@ -211,7 +211,7 @@ public final class BridgeMain {
     }
 
     private static void handleRunGame(JsonObject cmd) {
-        long t0 = System.currentTimeMillis();
+        long t0 = GameTracker.clockMs();
         String gameId = cmd.has("game_id") ? cmd.get("game_id").getAsString() : "game";
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : System.nanoTime();
         int maxRounds = cmd.has("max_rounds") ? cmd.get("max_rounds").getAsInt() : 15;
@@ -287,7 +287,7 @@ public final class BridgeMain {
             t.printStackTrace(System.err);
             error = t.getClass().getSimpleName() + ": " + t.getMessage();
         }
-        long elapsedMs = System.currentTimeMillis() - t0;
+        long elapsedMs = GameTracker.clockMs() - t0;
 
         JsonObject res = new JsonObject();
         res.addProperty("kind", "game_result");
