@@ -150,7 +150,9 @@ final class BridgeProbe {
     /**
      * One priority decision of the search pilot in a game set up by hand: seat 0 searches, with the cards named in
      * "battlefield" and "hand", at "my_life"; seat 1 (Forge's AI) has "their_battlefield", "their_hand", "their_life".
-     * The result is the decision: each candidate's label and mean value, and the one taken.
+     * The decision ("decision"): a priority play in seat 0's main phase ("phase", default MAIN1), its beginning-of-combat
+     * triggers, its attack, or its blocks. The result is the decision: each candidate's label and mean value, and the one
+     * taken.
      */
     private static JsonObject searchPlay(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
@@ -159,7 +161,11 @@ final class BridgeProbe {
         SearchLobbyPlayer pilot = new SearchLobbyPlayer("Searcher", 0, cfg);
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
-        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
+        // "opponents" (default 1) seats of Forge's AI, each with the "their_*" cards; "their_lives" gives each its life
+        int opponents = cmd.has("opponents") ? Math.max(1, cmd.get("opponents").getAsInt()) : 1;
+        for (int i = 0; i < opponents; i++) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(i == 0 ? "Opponent" : "Opponent " + (i + 1), null)));
+        }
         GameRules rules = new GameRules(GameType.Constructed);
         Game game = new Game(players, rules, new Match(rules, players, "probe"));
         Player me = game.getPlayers().get(0);
@@ -167,17 +173,24 @@ final class BridgeProbe {
         game.setAge(GameStage.Play);
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
         if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
-        if (cmd.has("their_life")) them.setLife(cmd.get("their_life").getAsInt(), null);
         place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         place(game, me, cmd, "library", ZoneType.Library);
-        place(game, them, cmd, "their_battlefield", ZoneType.Battlefield);
-        place(game, them, cmd, "their_hand", ZoneType.Hand);
-        place(game, them, cmd, "their_library", ZoneType.Library);
+        for (int i = 0; i < opponents; i++) {
+            Player o = game.getPlayers().get(1 + i);
+            if (cmd.has("their_lives")) o.setLife(cmd.getAsJsonArray("their_lives").get(i).getAsInt(), null);
+            else if (cmd.has("their_life")) o.setLife(cmd.get("their_life").getAsInt(), null);
+            place(game, o, cmd, "their_battlefield", ZoneType.Battlefield);
+            place(game, o, cmd, "their_hand", ZoneType.Hand);
+            place(game, o, cmd, "their_library", ZoneType.Library);
+        }
         for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
             c.setSickness(false);
         }
         game.getAction().checkStaticAbilities();
+        if (cmd.has("phase")) {
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), me);
+        }
         SearchPlayerController ctrl = pilot.getController();
         String decision = cmd.has("decision") ? cmd.get("decision").getAsString() : "priority";
         JsonObject res = new JsonObject();
@@ -216,6 +229,19 @@ final class BridgeProbe {
                     stack.add(si.getSourceCard().getName());
                 }
                 result.add("stack", stack);
+            }
+            case "attack" -> {
+                // seat 0 declares its attackers
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, me);
+                Combat combat = new Combat(me);
+                game.getPhaseHandler().setCombat(combat);
+                ctrl.declareAttackers(me, combat);
+                result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
+                JsonArray attackers = new JsonArray();
+                for (Card a : combat.getAttackers()) {
+                    attackers.add(a.getName() + " -> " + SearchPlayerController.nameOf(combat.getDefenderByAttacker(a)));
+                }
+                result.add("attackers", attackers);
             }
             case "block" -> {
                 // seat 1 attacks seat 0 with "attackers" (placed on its battlefield), and seat 0 declares its blockers

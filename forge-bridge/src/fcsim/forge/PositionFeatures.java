@@ -38,16 +38,23 @@ final class PositionFeatures {
     };
     /** Features comparing the player with its opponents. */
     static final String[] VERSUS = {"threat_to_me", "my_lethality", "power_over_table_life"};
+    /**
+     * Sums of the raw counts: "cards", the cards in hand and the permanents counted one by one (lands, creatures,
+     * artifacts, enchantments, planeswalkers), so a card cast from the hand onto the battlefield leaves it unchanged.
+     */
+    static final String[] DERIVED = {"cards"};
+    private static final String[] CARD_PARTS = {"hand", "lands", "creatures", "artifacts", "enchantments", "planeswalkers"};
 
     /** Every feature name, in the order {@link #table} fills them. */
     static final String[] NAMES = names();
 
     private static String[] names() {
-        String[] out = new String[RAW.length + SHARED.length + VERSUS.length];
+        String[] out = new String[RAW.length + SHARED.length + VERSUS.length + DERIVED.length];
         int k = 0;
         for (String s : RAW) out[k++] = s;
         for (String s : SHARED) out[k++] = s + "_share";
         for (String s : VERSUS) out[k++] = s;
+        for (String s : DERIVED) out[k++] = s;
         return out;
     }
 
@@ -64,6 +71,12 @@ final class PositionFeatures {
         int[] out = new int[SHARED.length];
         for (int i = 0; i < SHARED.length; i++) out[i] = rawIndex(SHARED[i]);
         return out;
+    }
+
+    private static final int[] CARD_PARTS_AT = new int[CARD_PARTS.length];
+
+    static {
+        for (int i = 0; i < CARD_PARTS.length; i++) CARD_PARTS_AT[i] = rawIndex(CARD_PARTS[i]);
     }
 
     private static final int LIFE = rawIndex("life");
@@ -133,7 +146,10 @@ final class PositionFeatures {
             }
             f[k++] = Math.min(5, maxOppPower / Math.max(1, r[LIFE]));
             f[k++] = weakestOppLife == Double.MAX_VALUE ? 0 : Math.min(5, r[POWER] / Math.max(1, weakestOppLife));
-            f[k] = Math.min(5, r[POWER] / Math.max(1, tableLife - Math.max(r[LIFE], 0)));
+            f[k++] = Math.min(5, r[POWER] / Math.max(1, tableLife - Math.max(r[LIFE], 0)));
+            double cards = 0;
+            for (int at : CARD_PARTS_AT) cards += r[at];
+            f[k] = cards;
             out[i] = f;
         }
         return out;
