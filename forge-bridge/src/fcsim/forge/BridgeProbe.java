@@ -39,6 +39,49 @@ import java.util.Map;
 final class BridgeProbe {
     private BridgeProbe() {}
 
+    /**
+     * The search's override and allocation rule (SearchRace) on given rollout values: {"values": [[candidate 0's value on
+     * each seed, null where not played], ...], "z", "floor", "need", "contenders"} -> each challenger's paired gain and
+     * bounds, the candidate taken, and the challengers that would get the next seed.
+     */
+    private static JsonObject searchRace(JsonObject cmd) {
+        com.google.gson.JsonArray rows = cmd.getAsJsonArray("values");
+        double[][] val = new double[rows.size()][];
+        for (int i = 0; i < rows.size(); i++) {
+            com.google.gson.JsonArray row = rows.get(i).getAsJsonArray();
+            val[i] = new double[row.size()];
+            for (int r = 0; r < row.size(); r++) {
+                val[i][r] = row.get(r).isJsonNull() ? Double.NaN : row.get(r).getAsDouble();
+            }
+        }
+        double z = cmd.get("z").getAsDouble();
+        double floor = cmd.get("floor").getAsDouble();
+        int need = cmd.has("need") ? cmd.get("need").getAsInt() : 1;
+        int max = cmd.has("contenders") ? cmd.get("contenders").getAsInt() : 2;
+        List<SearchRace.Gain> gains = SearchRace.gains(val, z, need);
+        JsonObject out = new JsonObject();
+        com.google.gson.JsonArray ga = new com.google.gson.JsonArray();
+        for (SearchRace.Gain g : gains) {
+            JsonObject o = new JsonObject();
+            o.addProperty("index", g.index());
+            o.addProperty("mean", g.mean());
+            o.addProperty("pairs", g.pairs());
+            if (Double.isFinite(g.lower())) o.addProperty("lower", g.lower());
+            if (Double.isFinite(g.upper())) o.addProperty("upper", g.upper());
+            ga.add(o);
+        }
+        out.add("gains", ga);
+        int pick = SearchRace.choice(gains, floor);
+        out.addProperty("choice", pick < 0 ? 0 : pick);
+        com.google.gson.JsonArray next = new com.google.gson.JsonArray();
+        for (int i : SearchRace.contenders(gains, floor, max)) next.add(i);
+        out.add("contenders", next);
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", out);
+        return res;
+    }
+
     static JsonObject run(JsonObject cmd, BridgeProtocol protocol) {
         String kind = cmd.get("probe").getAsString();
         if ("search_eval".equals(kind)) {
@@ -46,6 +89,9 @@ final class BridgeProbe {
         }
         if ("search_play".equals(kind)) {
             return searchPlay(cmd);
+        }
+        if ("search_race".equals(kind)) {
+            return searchRace(cmd);
         }
         if ("copy_after_elimination".equals(kind)) {
             return copyAfterElimination(cmd);

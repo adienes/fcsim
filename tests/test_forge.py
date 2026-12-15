@@ -773,6 +773,39 @@ def test_bridge_a_search_decision_is_the_same_for_the_same_seed(forge_worker):
     assert decision["values"] == [1.0] * len(decision["labels"]) and decision["chosen"] == 0
 
 
+def _race(worker, values, z=1.0, floor=0.001, contenders=2):
+    _, res = _probe(worker, {"probe": "search_race", "values": values, "z": z, "floor": floor, "need": 1,
+                             "contenders": contenders})
+    return res["result"]
+
+
+def test_bridge_the_search_takes_a_small_gain_that_is_the_same_on_every_seed(forge_worker):
+    # A rollout to the end of the turn often comes out the same on every seed: a land drop worth 0.003 on both seeds is
+    # exact, not noise, so it replaces the heuristic's pass. The old fixed margin (0.01 on the mean) turned it down.
+    values = [[0.300, 0.310], [0.303, 0.313]]
+    r = _race(forge_worker, values)
+    assert (r["choice"], r["contenders"]) == (1, [])
+    assert abs(r["gains"][0]["lower"] - r["gains"][0]["upper"]) < 1e-9
+    assert _race(forge_worker, values, z=0.0, floor=0.01)["choice"] == 0
+
+
+def test_bridge_the_search_plays_more_seeds_where_a_gain_is_noise(forge_worker):
+    # +0.03 on one seed and -0.03 on the other: unresolved, so the challenger gets the next seed, and the heuristic's
+    # choice stands meanwhile. A line no better on any seed is resolved at once.
+    r = _race(forge_worker, [[0.30, 0.35], [0.33, 0.32], [0.30, 0.35]])
+    assert (r["choice"], r["contenders"]) == (0, [1])
+    # More seeds, all for the challenger: now it is shown better.
+    r = _race(forge_worker, [[0.30, 0.35, 0.20, 0.40, 0.10, 0.25], [0.33, 0.32, 0.24, 0.43, 0.15, 0.29]])
+    assert (r["choice"], r["contenders"]) == (1, [])
+
+
+def test_bridge_the_search_races_a_noisy_challenger_against_one_already_shown_better(forge_worker):
+    # Candidate 1 is exactly 0.02 better; candidate 2 averages 0.01 better but could be 0.05: it gets the next seed, and
+    # candidate 1 is taken meanwhile. A challenger that cannot beat candidate 1 is left alone.
+    r = _race(forge_worker, [[0.30, 0.40], [0.32, 0.42], [0.35, 0.37], [0.301, 0.402]])
+    assert r["choice"] == 1 and r["contenders"] == [2]
+
+
 _SEARCH = {"probe": "search_play", "seed": 11, "search": {"candidates": 6, "rollouts": 2},
            "library": ["Island"] * 6, "their_library": ["Forest"] * 6}
 
