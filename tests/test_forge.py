@@ -793,6 +793,20 @@ def test_bridge_the_search_compares_each_card_a_free_cast_offers_and_declining(f
     offer = res["result"]["decisions"][-1]
     assert offer["labels"] == ["cast Opt from the offer", "decline the offer"] and None not in offer["values"]
 
+    # Forge's AI declines all of these, and would not cast River's Rebuke even once picked (an optional free cast it
+    # does not rate). Picked by the search, a card is cast, in the copy and in the game; one that cannot be cast (Narset's
+    # Reversal, with no spell to target) is no candidate at all, never one worth as much as declining.
+    _, res = _probe(forge_worker, dict(_SEARCH, decision="combat_trigger",
+                                       battlefield=["Gandalf, Party Guest", "Alania, Divergent Storm", "Talrand, Sky Summoner"],
+                                       hand=["River's Rebuke", "Will of the Jeskai", "Narset's Reversal", "Mystic Confluence"],
+                                       their_battlefield=["Grizzly Bears", "Llanowar Elves"]))
+    r = res["result"]
+    offer = dict(zip(r["decisions"][-1]["labels"], r["decisions"][-1]["values"]))
+    decline = offer.pop("decline the offer")
+    assert offer.pop("cast Narset's Reversal from the offer") is None
+    assert all(v is not None and v != decline for v in offer.values())
+    assert r["stack"] == ["River's Rebuke"] and offer["cast River's Rebuke from the offer"] == max(offer.values())
+
 
 def test_bridge_the_search_tries_a_plays_other_modes_and_targets(forge_worker):
     # A modal spell: the heuristic's modes, and the other mode it may choose, played in the copy as chosen here

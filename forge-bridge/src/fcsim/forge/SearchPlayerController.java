@@ -204,16 +204,31 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return h;
         }
         int best = search(cands, Kind.OFFER);
-        if (best <= 0) {
+        if (!lastSearchDecided) {
             return h;
         }
-        Card chosen = cands.get(best).offer;
+        Card chosen = cands.get(Math.max(0, best)).offer;
+        offerToCast = chosen; // cast as it was in the rollouts (see playSaFromPlayEffect)
         for (T o : optionList) {
             if (o == chosen) {
                 return o;
             }
         }
         return null;
+    }
+
+    /** The card the search decided to cast from an offer: its cast goes through, as it did in the rollouts. */
+    private Card offerToCast;
+
+    @Override
+    public boolean playSaFromPlayEffect(SpellAbility tgtSA) {
+        Card host = tgtSA.getHostCard();
+        if (!inCopy() && offerToCast != null && host != null && host.getId() == offerToCast.getId()) {
+            offerToCast = null;
+            return ForcedChoices.castChosen(this, player, game, tgtSA);
+        }
+        offerToCast = null;
+        return super.playSaFromPlayEffect(tgtSA);
     }
 
     /** A "you may cast" offer of one card: casting it and declining are the candidates, as above. */
@@ -229,7 +244,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return h;
         }
         List<Candidate> cands = List.of(Candidate.offer(h ? cardToShow : null), Candidate.offer(h ? null : cardToShow));
-        return search(cands, Kind.OFFER) > 0 ? !h : h;
+        boolean cast = search(cands, Kind.OFFER) > 0 ? !h : h;
+        if (lastSearchDecided && cast) {
+            offerToCast = cardToShow;
+        }
+        return cast;
     }
 
     /**
@@ -1072,7 +1091,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
     // ---- The search ----------------------------------------------------------------------------------------------
 
     /** @return the index of the candidate to take (0, the heuristic's, also when the search could not decide) */
+    /** Whether the last search came to a decision (it did not fall back to the heuristic for want of rollouts or time). */
+    private boolean lastSearchDecided;
+
     private int search(List<Candidate> cands, Kind kind) {
+        lastSearchDecided = false;
         long start = System.nanoTime();
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
@@ -1161,6 +1184,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             ks.deviations++;
             stats.note(cands.get(0).label, cands.get(best).label);
         }
+        lastSearchDecided = true;
         return best;
     }
 
@@ -1310,6 +1334,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
         meSim.runWithController(() -> g.getStack().resolveStack(), fc);
         if (fc.mismatch) {
             stats.failure(what + "the candidate was not among the copy's options (" + top.getName() + ")");
+            return false;
+        }
+        if (fc.castFailed) {
+            stats.failure(what + "the card cannot be cast (" + top.getName() + ")");
             return false;
         }
         if (!fc.consumed) {
