@@ -103,21 +103,28 @@ def _load_seat_specs(
     return specs
 
 
-EVAL_WEIGHTS = "eval/position-weights.json"
+EVAL_WEIGHTS = {"gbm": "eval/position-gbm.json", "linear": "eval/position-weights.json"}
 
 
 def search_payload(search: dict | None) -> dict:
-    """The search budget as the bridge takes it. With the learned evaluator (the default, `"evaluator": "learned"`), the
-    fitted weights (forge-bridge/eval/position-weights.json, from scripts/fit_search_eval.py) go with it, the same for
-    every seat; `"evaluator": "forge"` keeps Forge's GameStateEvaluator and the softmax temperature."""
+    """The search budget as the bridge takes it. With a learned evaluator, its fitted model goes with it, the same for
+    every seat: `"evaluator": "gbm"` (the default; monotone gradient-boosted trees, forge-bridge/eval/position-gbm.json,
+    from scripts/fit_search_eval_gbm.py) or `"linear"` (forge-bridge/eval/position-weights.json, from
+    scripts/fit_search_eval.py); `"weights"` names another file of either kind. `"evaluator": "forge"` keeps Forge's
+    GameStateEvaluator and the softmax temperature."""
     payload = dict(search or {})
-    if payload.get("evaluator", "learned") == "learned":
-        path = bridge_root() / EVAL_WEIGHTS
+    kind = payload.get("evaluator") or "gbm"
+    weights_file = payload.pop("weights", None)
+    if kind != "forge":
+        if kind not in EVAL_WEIGHTS:
+            raise ForgeError(f"Unknown search evaluator {kind!r}: gbm, linear or forge.")
+        path = Path(weights_file) if weights_file else bridge_root() / EVAL_WEIGHTS[kind]
         if not path.exists():
-            raise ForgeError(f"No evaluator weights at {path}: fit them with scripts/fit_search_eval.py, or pass --search-eval forge.")
+            raise ForgeError(f"No evaluator model at {path}: fit one with scripts/fit_search_eval_gbm.py "
+                             "(or fit_search_eval.py), or pass --search-eval forge.")
         weights = json.loads(path.read_text(encoding="utf-8"))
-        payload["evaluator"] = "learned"
-        payload["eval_weights"] = {k: weights[k] for k in ("features", "mean", "scale", "weights")}
+        payload["evaluator"] = kind
+        payload["eval_weights"] = {k: v for k, v in weights.items() if k != "fit"}
     return payload
 
 

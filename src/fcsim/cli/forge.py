@@ -85,10 +85,13 @@ def parsers(commands) -> None:
     pod.add_argument("--search-temperature", type=float, default=2000.0, metavar="T",
                      help="--pilot search, --search-eval forge: softmax temperature turning Forge's evaluator scores into win "
                      "probabilities (default 2000)")
-    pod.add_argument("--search-eval", choices=["learned", "forge"], default="learned",
-                     help="--pilot search: how a rollout's end is judged: 'learned' (win probabilities from weights fitted on "
-                     "recorded games, forge-bridge/eval/position-weights.json; default) or 'forge' (Forge's GameStateEvaluator "
-                     "and a softmax at --search-temperature)")
+    pod.add_argument("--search-eval", choices=["gbm", "linear", "forge"], default="gbm",
+                     help="--pilot search: how a rollout's end is judged: 'gbm' (win probabilities from monotone "
+                     "gradient-boosted trees fitted on recorded games, forge-bridge/eval/position-gbm.json; default), "
+                     "'linear' (a linear model, forge-bridge/eval/position-weights.json) or 'forge' (Forge's "
+                     "GameStateEvaluator and a softmax at --search-temperature)")
+    pod.add_argument("--search-weights", metavar="FILE",
+                     help="--pilot search: the evaluator model to use instead of the default file of --search-eval's kind")
     pod.add_argument("--positions", action="store_true",
                      help="Save every player's position features at the end of each turn (games/.../positions.json), the "
                      "data the search evaluator is fitted on")
@@ -246,7 +249,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             pilot=args.pilot,
             search_seats=args.search_seats if args.pilot == "search" else None,
             search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
-                    "temperature": args.search_temperature, "evaluator": args.search_eval,
+                    "temperature": args.search_temperature, "evaluator": args.search_eval, "weights": args.search_weights,
                     "margin": args.search_margin, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns,
                     "decisions": args.search_decisions, "targets": args.search_targets} if args.pilot == "search" else None,
             positions=args.positions,

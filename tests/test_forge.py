@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 import pytest
@@ -682,15 +683,18 @@ def test_the_search_pilot_plays_every_seat_with_one_budget(tmp_path: Path, monke
     assert [s["mode"] for s in call["seats"]] == ["search", "search", "search"]
     assert (call["search"]["candidates"], call["search"]["rollouts"], call["on_decision"]) == (6, 3, None)
     # the learned evaluator's weights go with the budget, the same for every seat
-    assert call["search"]["evaluator"] == "learned" and set(call["search"]["eval_weights"]) == {"features", "mean", "scale", "weights"}
+    assert call["search"]["evaluator"] == "gbm" and {"kind", "features", "trees"} <= set(call["search"]["eval_weights"])
 
 
-def test_search_payload_carries_the_learned_weights_unless_forge_is_asked_for():
+def test_search_payload_carries_the_learned_model_unless_forge_is_asked_for():
     from fcsim.forge.pod import search_payload
 
-    learned = search_payload({"candidates": 6})
-    w = learned["eval_weights"]
-    assert learned["evaluator"] == "learned" and len(w["features"]) == len(w["mean"]) == len(w["scale"]) == len(w["weights"]) > 0
+    gbm = search_payload({"candidates": 6})
+    assert gbm["evaluator"] == "gbm" and gbm["eval_weights"]["kind"] == "gbm" and gbm["eval_weights"]["trees"]
+    assert "fit" not in gbm["eval_weights"]
+    linear = search_payload({"candidates": 6, "evaluator": "linear"})
+    w = linear["eval_weights"]
+    assert len(w["features"]) == len(w["mean"]) == len(w["scale"]) == len(w["weights"]) > 0
     assert "eval_weights" not in search_payload({"candidates": 6, "evaluator": "forge"})
 
 
@@ -837,6 +841,70 @@ def test_bridge_the_search_compares_blocks_with_none(forge_worker):
     assert block["kind"] == "block" and block["labels"][:2] == ["the heuristic's blocks", "no blocks"]
     assert block["values"][1] == 0.0 and block["values"][0] > 0 and block["chosen"] == 0
     assert len(r["blocks"]) == 2 and r["stats"]["rollout_failures"] == 0
+
+
+# Decision probes: hand-built positions where one choice is clearly right, searched with no margin, so the choice is the
+# evaluator's. They test the evaluator the search uses (FCSIM_PROBE_EVAL: gbm by default, linear or forge to compare).
+# Each probe gives its decision's search, the label of the right candidate and the labels it must beat. A four-seat
+# table at 40 life; each opponent has a 4/4 flier, a 3/3 and five lands, so attacks are not free.
+_TABLE = dict(opponents=3, my_life=40, their_life=40,
+              their_battlefield=["Serra Angel", "Hill Giant", "Forest", "Forest", "Forest", "Plains", "Plains"])
+_WIZARDS = ["Gandalf, Party Guest", "Alania, Divergent Storm", "Talrand, Sky Summoner"]  # X = 6
+_DECISION_PROBES = {
+    # Gandalf's trigger at X = 6: Time Warp from the hand, free (three lands: no paying for it later in the turn); the
+    # extra turn is a draw, a land and a main phase
+    "free Time Warp at X=6": (dict(_TABLE, decision="combat_trigger", hand=["Time Warp"], library=["Island"] * 8,
+                                   battlefield=_WIZARDS + ["Island", "Island", "Mountain"]),
+                              "cast Time Warp from the offer", ["decline the offer"]),
+    # Gandalf's trigger at X = 6: draw three for free
+    "free Concentrate at X=6": (dict(_TABLE, decision="combat_trigger", hand=["Concentrate"], library=["Island"] * 8,
+                                     battlefield=_WIZARDS + ["Island", "Island", "Mountain"]),
+                                "cast Concentrate from the offer", ["decline the offer"]),
+    # the second main phase, two lands in hand and a five-drop: passing ends the turn without the land drop
+    "land drop": (dict(_TABLE, phase="MAIN2", hand=["Island", "Island", "Air Elemental"], library=["Island"] * 8,
+                       battlefield=["Island", "Island", "Island"]),
+                  "play Island", ["pass"]),
+    # the second main phase, a creature in hand and nothing else to spend the mana on
+    "deploy a creature": (dict(_TABLE, phase="MAIN2", hand=["Centaur Courser"], library=["Forest"] * 8,
+                               battlefield=["Forest", "Forest", "Forest"]),
+                          "cast Centaur Courser", ["pass"]),
+    # three Bears at the opponent on 4 life, whose one blocker is an Elf: any two get through and the seat is out, at no
+    # risk (the other two have an Elf each). Knocking a player out must beat holding back. (When attacking it with
+    # everything is the heuristic's own attack, it has that label.) Whether it beats four damage to a healthy opponent is
+    # left open: by max-n, the player on 4 life had almost no chance to win, and the evaluators differ on it.
+    "lethal attack": (dict(_TABLE, decision="attack", their_lives=[4, 40, 40],
+                           their_battlefield=["Llanowar Elves", "Forest", "Forest"],
+                           battlefield=["Grizzly Bears"] * 3 + ["Forest"] * 2, library=["Forest"] * 8),
+                      ("everything at Opponent", "the heuristic's attack"), ["no attack"]),
+}
+
+
+def _decision_probe(worker, name: str, evaluator: str) -> tuple[bool, dict]:
+    from fcsim.forge.pod import search_payload
+
+    setup, rights, wrong = _DECISION_PROBES[name]
+    search = search_payload({"candidates": 6, "rollouts": 4, "margin": 0.0, "evaluator": evaluator,
+                             "weights": os.environ.get("FCSIM_PROBE_WEIGHTS")})
+    _, res = _probe(worker, dict(_SEARCH, search=search, their_library=["Forest"] * 8, **setup))
+    r = res["result"]
+    if os.environ.get("FCSIM_PROBE_VERBOSE"):
+        print(json.dumps({k: v for k, v in r.items() if k != "decisions"})[:3000])
+    decisions = [d for d in r["decisions"] if any(lb in d["labels"] for lb in wrong)]
+    assert decisions, r["decisions"]
+    decision = decisions[-1]
+    values = dict(zip(decision["labels"], decision["values"]))
+    right = next((lb for lb in ([rights] if isinstance(rights, str) else rights) if lb in values), None)
+    ok = right is not None and all(values[right] is not None and (values.get(w) is None or values[right] > values[w])
+                                 for w in wrong)
+    return ok, {"values": values, "chosen": decision["labels"][decision["chosen"]]}
+
+
+@pytest.mark.parametrize("name", list(_DECISION_PROBES))
+def test_bridge_the_evaluator_makes_the_clear_choice(forge_worker, name):
+    evaluator = os.environ.get("FCSIM_PROBE_EVAL", "gbm")
+    ok, detail = _decision_probe(forge_worker, name, evaluator)
+    print(f"probe {evaluator} | {name} | {'right' if ok else 'WRONG'} | {detail}")
+    assert ok, detail
 
 
 def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
