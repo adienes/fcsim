@@ -1096,3 +1096,14 @@ def test_bridge_a_game_copy_keeps_the_extra_turns_a_player_is_owed(forge_worker)
     r = res["result"]
     assert r["original"] == {"Seat0": 2, "Seat1": 0, "next": "Seat0"}
     assert r["copy"] == r["original"]
+
+
+def test_bridge_a_game_copy_keeps_a_token_copy_whose_keyword_names_an_ability_script(forge_worker):
+    # Roaming Throne's "As it enters, choose a creature type" is the keyword ETBReplacement:Other:ChooseCT, naming the
+    # card's ChooseCT script. The copier made a token's keywords before its scripts existed: every copy of a game with
+    # a token copy of Roaming Throne failed (1,512 failed rollouts in one game).
+    _, res = _probe(forge_worker, {"probe": "copy_token", "card": "Roaming Throne", "chosen_type": "Wizard"})
+    r = res["result"]
+    assert "error" not in r, r.get("error")
+    assert r["original"]["token"] and "Wizard" in r["original"]["types"]
+    assert r["copy"] == r["original"]

@@ -108,6 +108,9 @@ final class BridgeProbe {
         if ("copy_exile_play".equals(kind)) {
             return copyExilePlay(cmd);
         }
+        if ("copy_token".equals(kind)) {
+            return copyToken(cmd);
+        }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
@@ -771,6 +774,60 @@ final class BridgeProbe {
         res.addProperty("kind", "probe_result");
         res.add("result", result);
         return res;
+    }
+
+    /**
+     * A copy of a two-player game in which seat 0 controls a token copy of the card "card" (the card's own states, as
+     * Forge's copy effects make one), with "chosen_type" chosen as it entered: the token's name, types, keywords and
+     * chosen type, in the original and in the copy, or the copier's error.
+     */
+    private static JsonObject copyToken(JsonObject cmd) {
+        List<RegisteredPlayer> players = new ArrayList<>();
+        for (String n : new String[]{"Seat0", "Seat1"}) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(n, null)));
+        }
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        PaperCard pc = BridgeMain.lookupCard(cmd.get("card").getAsString());
+        Card token = forge.game.card.CardFactory.getCard(pc, me, game.nextCardId(), game);
+        token.setGamePieceType(forge.card.GamePieceType.TOKEN);
+        if (cmd.has("chosen_type")) {
+            token.setChosenType(cmd.get("chosen_type").getAsString());
+        }
+        token.setGameTimestamp(game.getNextTimestamp());
+        me.getZone(ZoneType.Battlefield).add(token);
+        game.getAction().checkStaticAbilities();
+        JsonObject result = new JsonObject();
+        result.add("original", describeToken(game));
+        try {
+            Game copy = new GameCopier(game).makeCopy();
+            copy.getAction().checkStaticAbilities();
+            result.add("copy", describeToken(copy));
+        } catch (RuntimeException e) {
+            result.addProperty("error", e.toString());
+        }
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", result);
+        return res;
+    }
+
+    private static JsonObject describeToken(Game g) {
+        Card c = g.getPlayers().get(0).getCardsIn(ZoneType.Battlefield).getFirst();
+        JsonObject o = new JsonObject();
+        o.addProperty("name", c.getName());
+        o.addProperty("token", c.isToken());
+        o.addProperty("types", c.getType().toString());
+        JsonArray kws = new JsonArray();
+        for (forge.game.keyword.KeywordInterface k : c.getKeywords()) {
+            kws.add(k.getOriginal());
+        }
+        o.add("keywords", kws);
+        o.addProperty("chosen_type", c.getChosenType());
+        return o;
     }
 
     private static List<Card> place(Game game, Player p, JsonObject cmd, String key, ZoneType zone) {
