@@ -263,6 +263,25 @@ final class BridgeProbe {
                     result.add("play_targets", targets);
                 }
             }
+            case "mulligan" -> {
+                // before the first turn, seat 0 (going first) keeps its "hand" or takes a mulligan
+                game.setAge(GameStage.Mulligan);
+                boolean keep = ctrl.mulliganKeepHand(me, 0);
+                result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
+                result.addProperty("keep", keep);
+            }
+            case "bottom" -> {
+                // after a mulligan, seat 0 puts "bottom" cards of its "hand" on the bottom of its library
+                game.setAge(GameStage.Mulligan);
+                forge.game.card.CardCollectionView out = ctrl.tuckCardsViaMulligan(me.getCardsIn(ZoneType.Hand),
+                        cmd.get("bottom").getAsInt());
+                result = ctrl.lastDecision != null ? ctrl.lastDecision.deepCopy() : new JsonObject();
+                JsonArray names = new JsonArray();
+                for (Card c : out) {
+                    names.add(c.getName());
+                }
+                result.add("bottomed", names);
+            }
             case "combat_trigger" -> {
                 // the beginning-of-combat triggers of seat 0's permanents go on the stack, and the top one resolves
                 game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, me);

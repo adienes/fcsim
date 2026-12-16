@@ -60,8 +60,19 @@ final class SearchConfig {
     boolean searchOffers = true;
     /** ... the "you may" of an optional trigger ... */
     boolean searchTriggers = true;
-    /** ... and blocks. */
+    /** ... blocks ... */
     boolean searchBlocks = true;
+    /** ... and mulligans: keeping a hand or not, and which cards go to the bottom. */
+    boolean searchMulligans = true;
+    /**
+     * How far a mulligan rollout plays before it is judged: through the deciding seat's this-many-th turn (every seat's
+     * whole turns, from the first player's first), long enough for a hand to show what it does.
+     */
+    int mulliganTurns = 3;
+    /** Seeds every mulligan candidate is played on first (a hand's worth is noisier than a play's). */
+    int mulliganRollouts = 4;
+    /** Seeds a mulligan decision may use in all, past the first, for the candidates still unresolved. */
+    int mulliganMaxRollouts = 12;
     /** Targets tried for a targeted play's first targeting part, best first by a cheap pre-score. */
     int targetsPerPlay = 2;
     /** Plays the heuristic AI makes per main phase in a rollout. */
@@ -106,7 +117,11 @@ final class SearchConfig {
             c.searchOffers = all || d.contains("offers");
             c.searchTriggers = all || d.contains("triggers");
             c.searchBlocks = all || d.contains("blocks");
+            c.searchMulligans = all || d.contains("mulligans");
         }
+        if (o.has("mulligan_turns")) c.mulliganTurns = Math.max(1, o.get("mulligan_turns").getAsInt());
+        if (o.has("mulligan_rollouts")) c.mulliganRollouts = Math.max(2, o.get("mulligan_rollouts").getAsInt());
+        if (o.has("mulligan_max_rollouts")) c.mulliganMaxRollouts = Math.max(0, o.get("mulligan_max_rollouts").getAsInt());
         if (o.has("targets")) c.targetsPerPlay = Math.max(1, o.get("targets").getAsInt());
         if (o.has("max_plays_per_main")) c.maxPlaysPerMain = o.get("max_plays_per_main").getAsInt();
         if (o.has("max_searches_per_turn")) c.maxSearchesPerTurn = o.get("max_searches_per_turn").getAsInt();
@@ -136,8 +151,12 @@ final class SearchConfig {
         if (searchOffers) d.add("offers");
         if (searchTriggers) d.add("triggers");
         if (searchBlocks) d.add("blocks");
+        if (searchMulligans) d.add("mulligans");
         o.addProperty("decisions", d.isEmpty() ? "none" : String.join(",", d));
         o.addProperty("targets", targetsPerPlay);
+        o.addProperty("mulligan_turns", mulliganTurns);
+        o.addProperty("mulligan_rollouts", mulliganRollouts);
+        o.addProperty("mulligan_max_rollouts", Math.max(mulliganRollouts, mulliganMaxRollouts));
         o.addProperty("max_searches_per_turn", maxSearchesPerTurn);
         o.addProperty("decision_cap_ms", decisionCapMs);
         o.addProperty("rollout_cap_ms", rolloutCapMs);
