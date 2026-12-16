@@ -824,6 +824,11 @@ def test_bridge_the_search_compares_each_card_a_free_cast_offers_and_declining(f
     assert offer["labels"][offer["chosen"]] == "cast Lightning Bolt from the offer" and max(offer["values"]) == 1.0
     assert r["stack"] == ["Lightning Bolt"]
     assert r["stats"]["rollout_failures"] == 0
+    # In the copies of "trigger: yes", Forge's AI makes the offer's pick itself, and the card it picks is cast: "yes" is
+    # worth what casting one of the cards is worth, not what declining is (Forge's AI casts a card it picked, on the fork)
+    yes = trigger["values"][trigger["labels"].index("trigger: yes")]
+    offered = dict(zip(offer["labels"], offer["values"]))
+    assert yes != offered.pop("decline the offer") and yes in offered.values()
 
     # One card: Forge asks yes or no, and the search compares casting it with declining
     _, res = _probe(forge_worker, dict(_SEARCH, decision="combat_trigger", battlefield=["Gandalf, Party Guest"], hand=["Opt"]))
@@ -838,11 +843,64 @@ def test_bridge_the_search_compares_each_card_a_free_cast_offers_and_declining(f
                                        hand=["River's Rebuke", "Will of the Jeskai", "Narset's Reversal", "Mystic Confluence"],
                                        their_battlefield=["Grizzly Bears", "Llanowar Elves"]))
     r = res["result"]
-    offer = dict(zip(r["decisions"][-1]["labels"], r["decisions"][-1]["values"]))
+    d = r["decisions"][-1]
+    offer = dict(zip(d["labels"], d["values"]))
     decline = offer.pop("decline the offer")
     assert offer.pop("cast Narset's Reversal from the offer") is None
     assert all(v is not None and v != decline for v in offer.values())
     assert r["stack"] == ["River's Rebuke"] and offer["cast River's Rebuke from the offer"] == max(offer.values())
+    # A failure no other seed would change (the card cannot be cast) is played once, not on every seed
+    played = dict(zip(d["labels"], d["rollouts"]))
+    assert played.pop("cast Narset's Reversal from the offer") == 1 and set(played.values()) == {2}
+    assert r["stats"]["rollout_failures"] == 1 and r["stats"]["pruned_candidates"] == 1
+
+
+_GREEN = ["Forest"] * 16 + ["Llanowar Elves", "Grizzly Bears", "Centaur Courser", "Craw Wurm", "Giant Growth",
+                            "Elvish Mystic", "Trained Armodon", "Grizzly Bears"] * 3
+_HANDS = dict(_SEARCH, library=_GREEN, their_library=_GREEN,
+              their_hand=["Forest", "Forest", "Forest", "Grizzly Bears", "Centaur Courser", "Llanowar Elves", "Craw Wurm"])
+
+
+def _mulligan(worker, hand, **kw):
+    _, res = _probe(worker, dict(_HANDS, decision="mulligan", hand=hand, **kw))
+    r = res["result"]
+    return r, dict(zip(r["labels"], r["values"]))
+
+
+def test_bridge_the_search_mulligans_a_hand_without_spells_or_without_lands(forge_worker):
+    # Keeping and taking a mulligan are each played out through three of the seat's turns, the same seeds for both,
+    # and judged by the evaluator: no rule about lands. A hand of only lands, and one with none, lose to a new hand
+    for hand in (["Grizzly Bears", "Centaur Courser", "Craw Wurm", "Trained Armodon", "Giant Growth", "Craw Wurm",
+                  "Centaur Courser"], ["Forest"] * 7):
+        r, v = _mulligan(forge_worker, hand)
+        assert r["keep"] is False and v["mulligan"] > v["keep the hand"]
+        assert r["stats"]["rollout_failures"] == 0 and r["stats"]["mulligan_turns_played"] > 0
+
+
+def test_bridge_the_search_keeps_a_hand_with_lands_and_plays(forge_worker):
+    r, v = _mulligan(forge_worker, ["Forest", "Forest", "Forest", "Llanowar Elves", "Grizzly Bears", "Centaur Courser",
+                                    "Giant Growth"])
+    assert r["keep"] is True and v["keep the hand"] > v["mulligan"]
+
+
+def test_bridge_the_search_bottoms_spells_from_a_hand_short_of_lands(forge_worker):
+    # After a mulligan, two cards go to the bottom: the heuristic's two and every set one swap away from them, each
+    # played out as the hand kept. Two lands in seven cards: both stay
+    hand = ["Forest", "Forest", "Craw Wurm", "Craw Wurm", "Trained Armodon", "Centaur Courser", "Grizzly Bears"]
+    _, res = _probe(forge_worker, dict(_HANDS, decision="bottom", bottom=2, hand=hand))
+    r = res["result"]
+    assert len(r["bottomed"]) == 2 and "Forest" not in r["bottomed"]
+    v = dict(zip(r["labels"], r["values"]))
+    chosen = r["labels"][r["chosen"]]
+    assert any("Forest" in k for k in v) and all(v[k] < v[chosen] for k in v if "Forest" in k)
+
+
+def test_bridge_a_search_over_its_time_cap_decides_on_the_seeds_played(forge_worker):
+    # The cap leaves the seeds played so far: decided on them (the heuristic's choice where they show nothing better),
+    # not handed back to the heuristic as a fallback
+    r, v = _mulligan(forge_worker, ["Forest"] * 7, search=dict(_HANDS["search"], decision_cap_ms=1, mulligan_rollouts=2))
+    assert r["stats"]["capped_decisions"] == 1 and r["stats"]["fallbacks"] == 0
+    assert r["labels"][0] == "mulligan" and r["rollouts"] == [1, 0] and r["keep"] is False
 
 
 def test_bridge_the_search_tries_a_plays_other_modes_and_targets(forge_worker):

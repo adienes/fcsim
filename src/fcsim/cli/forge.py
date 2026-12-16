@@ -89,7 +89,10 @@ def parsers(commands) -> None:
     pod.add_argument("--search-decisions", default="all", metavar="KINDS",
                      help="--pilot search: which decisions besides priority plays and attacks are searched, comma-separated: "
                      "'choices' (a play's modes and targets), 'offers' (\"you may cast\"), 'triggers' (optional \"you may\"), "
-                     "'blocks'; 'all' (default) or 'none'")
+                     "'blocks', 'mulligans' (keep or not, and what goes to the bottom); 'all' (default) or 'none'")
+    pod.add_argument("--search-mulligan-turns", type=int, default=3, metavar="N",
+                     help="--pilot search: a mulligan rollout plays every seat's turns through the searching seat's N-th "
+                     "turn before it is judged (default 3)")
     pod.add_argument("--search-targets", type=int, default=2, metavar="K",
                      help="--pilot search: targets tried for a targeted play, best first by a cheap pre-score (default 2)")
     pod.add_argument("--search-temperature", type=float, default=2000.0, metavar="T",
@@ -262,7 +265,8 @@ def _run_forge(args: argparse.Namespace) -> int:
                     "temperature": args.search_temperature, "evaluator": args.search_eval, "weights": args.search_weights,
                     "margin": args.search_margin, "z": args.search_z, "max_rollouts": args.search_max_rollouts,
                     "contenders": args.search_contenders, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns,
-                    "decisions": args.search_decisions, "targets": args.search_targets} if args.pilot == "search" else None,
+                    "decisions": args.search_decisions, "targets": args.search_targets,
+                    "mulligan_turns": args.search_mulligan_turns} if args.pilot == "search" else None,
             positions=args.positions,
         )
         print()

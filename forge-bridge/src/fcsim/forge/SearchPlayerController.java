@@ -182,8 +182,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
             forge.game.player.DelayedReveal delayedReveal, SpellAbility sa, String title, boolean isOptional,
             Player targetedPlayer, Map<String, Object> params) {
         T h = super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
-        if (inCopy() || !ForcedChoices.isOffer(sa) || (!isOptional && optionList.size() < 2)) {
-            return h; // a lone card that must be taken, or is asked about next (confirmAction)
+        if (inCopy() || !ForcedChoices.isOffer(sa)) {
+            return h;
+        }
+        if (!isOptional && optionList.size() < 2) {
+            // a lone card: Forge asks "cast it?" next (confirmAction), where it is searched. The heuristic's answer is its
+            // pick here (PlayAi picks only a card it would cast; its confirmAction always says yes)
+            loneOfferPicked = h != null;
+            return cfg.searchOffers && optionList.size() == 1 ? optionList.get(0) : h;
         }
         stats.kind(Kind.OFFER).seen++;
         if (!cfg.searchOffers || !offerResolving(sa)) {
@@ -208,7 +214,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return h;
         }
         Card chosen = cands.get(Math.max(0, best)).offer;
-        offerToCast = chosen; // cast as it was in the rollouts (see playSaFromPlayEffect)
+        setPlayEffectPick(chosen); // Forge's AI casts the card picked, as the rollouts did (PlayerControllerAi)
         for (T o : optionList) {
             if (o == chosen) {
                 return o;
@@ -217,37 +223,172 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return null;
     }
 
-    /** The card the search decided to cast from an offer: its cast goes through, as it did in the rollouts. */
-    private Card offerToCast;
+    /** A lone card offered: whether the heuristic took it (see chooseSingleEntityForEffect), its answer to "cast it?". */
+    private boolean loneOfferPicked;
 
+    // ---- Mulligans ---------------------------------------------------------------------------------------------------
+
+    /** The player who goes first, as Forge said when it asked about the mulligans (tuckCardsViaMulligan is not told). */
+    private Player mulliganFirst;
+
+    /**
+     * Keep the hand or take a mulligan: both are played out in copies of the game (see {@link #startWithHand}) through
+     * this seat's first turns, and judged by the evaluator, seed by seed as any other decision. Forge's own rule (a land
+     * count, a curve) is only the candidate the search must beat.
+     */
     @Override
-    public boolean playSaFromPlayEffect(SpellAbility tgtSA) {
-        Card host = tgtSA.getHostCard();
-        if (!inCopy() && offerToCast != null && host != null && host.getId() == offerToCast.getId()) {
-            offerToCast = null;
-            return ForcedChoices.castChosen(this, player, game, tgtSA);
+    public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn) {
+        mulliganFirst = firstPlayer;
+        boolean h = super.mulliganKeepHand(firstPlayer, cardsToReturn);
+        if (inCopy() || !cfg.searchMulligans || cardsToReturn > 0) {
+            return h; // cardsToReturn > 0: a rule that bottoms after keeping, which the rollouts do not model
         }
-        offerToCast = null;
-        return super.playSaFromPlayEffect(tgtSA);
+        stats.kind(Kind.MULLIGAN).seen++;
+        List<Candidate> cands = List.of(Candidate.mulligan(h), Candidate.mulligan(!h));
+        int best = search(cands, Kind.MULLIGAN);
+        if (!lastSearchDecided) {
+            return h;
+        }
+        return cands.get(best).keep;
+    }
+
+    /**
+     * The cards a mulligan puts on the bottom: the heuristic's choice, and each set one swap away from it (one of its cards
+     * kept and a kept card put on the bottom instead), one per set of names, all played out as kept hands.
+     */
+    @Override
+    public forge.game.card.CardCollectionView tuckCardsViaMulligan(forge.game.card.CardCollectionView hand, int cardsToReturn) {
+        forge.game.card.CardCollectionView h = super.tuckCardsViaMulligan(hand, cardsToReturn);
+        if (inCopy() || !cfg.searchMulligans || cardsToReturn <= 0 || cardsToReturn >= hand.size()) {
+            return h;
+        }
+        stats.kind(Kind.BOTTOM).seen++;
+        List<Candidate> cands = bottomCandidates(hand, h);
+        if (cands.size() < 2) {
+            stats.single++;
+            return h;
+        }
+        int best = search(cands, Kind.BOTTOM);
+        if (!lastSearchDecided || best <= 0) {
+            return h;
+        }
+        return new CardCollection(cands.get(best).bottom);
+    }
+
+    private List<Candidate> bottomCandidates(forge.game.card.CardCollectionView hand, forge.game.card.CardCollectionView heuristic) {
+        List<Candidate> out = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        List<Card> h = new ArrayList<>(heuristic);
+        out.add(Candidate.bottom(h));
+        seen.add(namesKey(h));
+        for (Card in : hand) {
+            if (h.contains(in)) {
+                continue;
+            }
+            for (Card back : h) {
+                List<Card> set = new ArrayList<>(h);
+                set.set(set.indexOf(back), in);
+                if (seen.add(namesKey(set))) {
+                    out.add(Candidate.bottom(set));
+                }
+            }
+        }
+        return out;
+    }
+
+    private static String namesKey(List<Card> cards) {
+        List<String> names = new ArrayList<>();
+        for (Card c : cards) {
+            names.add(c.getName());
+        }
+        java.util.Collections.sort(names);
+        return String.join("|", names);
+    }
+
+    /**
+     * MULLIGAN and BOTTOM: a copy made during the mulligans starts the game with this candidate's hand. Keeping leaves
+     * the hand as it is; a mulligan shuffles it back and draws a new one (seeded, so every candidate sees the same
+     * library on a seed), the heuristic putting on the bottom what the rule asks; BOTTOM puts the candidate's cards on the
+     * bottom. Then the first player's first turn begins, at its first main phase. Other seats keep the hands the copy
+     * dealt them (the cards this seat cannot see, re-dealt).
+     */
+    private boolean startWithHand(Candidate cand, GameSimulator sim, Game g, Player meSim) {
+        forge.ai.simulation.GameCopier copier = sim.getGameCopier();
+        if (cand.bottom != null) {
+            for (Card c : cand.bottom) {
+                Card sc = copier.find(c);
+                if (sc == null || !sc.isInZone(ZoneType.Hand)) {
+                    stats.failure("bottom: the card is not in the copy's hand");
+                    return false;
+                }
+                g.getAction().moveToLibrary(sc, -1, null);
+            }
+        } else if (Boolean.FALSE.equals(cand.keep)) {
+            for (Card c : new ArrayList<>(meSim.getCardsIn(ZoneType.Hand))) {
+                g.getAction().moveToLibrary(c, null);
+            }
+            meSim.shuffle(null);
+            meSim.drawCards(meSim.getMaxHandSize());
+            int tuck = player.getStats().getMulliganCount() + 1 - (freeFirstMulligan() ? 1 : 0);
+            if (tuck > 0 && meSim.getController() instanceof PlayerControllerAi pc) {
+                forge.game.card.CardCollectionView drawn = meSim.getCardsIn(ZoneType.Hand);
+                for (Card c : pc.tuckCardsViaMulligan(drawn, Math.min(tuck, drawn.size()))) {
+                    g.getAction().moveToLibrary(c, -1, null);
+                }
+            }
+        }
+        Player first = mulliganFirst != null ? (Player) copier.find(mulliganFirst) : meSim;
+        g.setAge(forge.game.GameStage.Play);
+        g.getPhaseHandler().devModeSet(PhaseType.MAIN1, first, 1);
+        return true;
+    }
+
+    /** Forge's multiplayer rule: a game of more than two (or Brawl, or Rogue Commander) has a free first mulligan. */
+    private boolean freeFirstMulligan() {
+        return game.getPlayers().size() > 2 || game.getRules().hasAppliedVariant(forge.game.GameType.Brawl)
+                || game.getRules().getGameType() == forge.game.GameType.RogueCommander;
+    }
+
+    /**
+     * Every seat's whole turns by the heuristic, from the current main phase, until {@code me}'s {@code n}-th turn has
+     * reached its cleanup (where the evaluator's training positions are recorded).
+     */
+    private void playThroughTurnsOf(Game g, Player me, int n, long deadline) {
+        PhaseHandler ph = g.getPhaseHandler();
+        Runnable resolver = () -> resolveAll(g, deadline);
+        int mine = 0;
+        for (int guard = 0; guard < 8 * n + 8 && !g.isGameOver() && me.isInGame(); guard++) {
+            checkDeadline(deadline);
+            boolean myTurn = ph.getPlayerTurn() == me;
+            playToEndOfTurn(g, false, deadline);
+            stats.mulliganTurns++;
+            if (myTurn && ++mine >= n) {
+                return;
+            }
+            if (g.isGameOver() || !ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, resolver)) {
+                return;
+            }
+        }
     }
 
     /** A "you may cast" offer of one card: casting it and declining are the candidates, as above. */
     @Override
     public boolean confirmAction(SpellAbility sa, forge.game.player.PlayerActionConfirmMode mode, String message,
             List<String> options, Card cardToShow, Map<String, Object> params) {
-        boolean h = super.confirmAction(sa, mode, message, options, cardToShow, params);
         if (inCopy() || !ForcedChoices.isOffer(sa) || cardToShow == null) {
-            return h;
+            return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
+        boolean h = loneOfferPicked;
+        boolean cast = h;
         stats.kind(Kind.OFFER).seen++;
-        if (!cfg.searchOffers || !offerResolving(sa)) {
-            return h;
+        if (cfg.searchOffers && offerResolving(sa)) {
+            List<Candidate> cands = List.of(Candidate.offer(h ? cardToShow : null), Candidate.offer(h ? null : cardToShow));
+            int best = search(cands, Kind.OFFER);
+            if (lastSearchDecided) {
+                cast = best > 0 ? !h : h;
+            }
         }
-        List<Candidate> cands = List.of(Candidate.offer(h ? cardToShow : null), Candidate.offer(h ? null : cardToShow));
-        boolean cast = search(cands, Kind.OFFER) > 0 ? !h : h;
-        if (lastSearchDecided && cast) {
-            offerToCast = cardToShow;
-        }
+        setPlayEffectPick(cast ? cardToShow : null); // a card it says yes to is cast (PlayerControllerAi)
         return cast;
     }
 
@@ -483,7 +624,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     // ---- Candidates ----------------------------------------------------------------------------------------------
 
     /** The kinds of decision searched. */
-    enum Kind { PRIORITY, ATTACK, OFFER, TRIGGER, BLOCK }
+    enum Kind { PRIORITY, ATTACK, OFFER, TRIGGER, BLOCK, MULLIGAN, BOTTOM }
 
     static final class Candidate {
         final SpellAbility sa;            // a play; null for pass (priority) or for an attack
@@ -500,6 +641,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
         boolean answer;
         /** BLOCK: each of this seat's blockers and the attacker it blocks. */
         Map<Card, Card> blocks;
+        /** MULLIGAN: keep the hand (true) or take a mulligan (false). */
+        Boolean keep;
+        /** BOTTOM: the cards of the hand put on the bottom of the library. */
+        List<Card> bottom;
 
         private Candidate(SpellAbility sa, Map<Card, GameEntity> attack, boolean approved, String label) {
             this.sa = sa;
@@ -568,9 +713,25 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return c;
         }
 
+        static Candidate mulligan(boolean keep) {
+            Candidate c = new Candidate(null, null, false, keep ? "keep the hand" : "mulligan");
+            c.keep = keep;
+            return c;
+        }
+
+        static Candidate bottom(List<Card> cards) {
+            List<String> names = new ArrayList<>();
+            for (Card x : cards) {
+                names.add(x.getName());
+            }
+            Candidate c = new Candidate(null, null, false, "bottom " + String.join(", ", names));
+            c.bottom = cards;
+            return c;
+        }
+
         boolean isPass() {
-            return sa == null && attack == null && blocks == null && offer == null && !label.startsWith("decline")
-                    && !label.startsWith("trigger");
+            return sa == null && attack == null && blocks == null && offer == null && keep == null && bottom == null
+                    && !label.startsWith("decline") && !label.startsWith("trigger");
         }
     }
 
@@ -1095,12 +1256,17 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private boolean lastSearchDecided;
 
     private int search(List<Candidate> cands, Kind kind) {
+        boolean hand = kind == Kind.MULLIGAN || kind == Kind.BOTTOM;
+        return search(cands, kind, hand ? cfg.mulliganRollouts : cfg.rolloutsPerCandidate,
+                hand ? cfg.mulliganMaxRollouts : cfg.maxRollouts);
+    }
+
+    private int search(List<Candidate> cands, Kind kind, int rolls, int maxRolls) {
         lastSearchDecided = false;
         long start = System.nanoTime();
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
-        int rolls = cfg.rolloutsPerCandidate;
-        int maxSeeds = Math.max(rolls, cfg.maxRollouts);
+        int maxSeeds = Math.max(rolls, maxRolls);
         double[][] val = new double[n][maxSeeds];
         for (double[] row : val) {
             Arrays.fill(row, Double.NaN);
@@ -1116,11 +1282,17 @@ public final class SearchPlayerController extends PlayerControllerAi {
             everyone.add(i);
         }
         int need = Math.max(1, rolls / 2);
+        // A candidate whose rollout failed for a reason that does not depend on the seed (a copy or engine error, a play
+        // the copy cannot make) fails on every seed: it is not played again.
+        boolean[] pruned = new boolean[n];
+        boolean capped = false;
+        seeds:
         for (int r = 0; r < maxSeeds; r++) {
             List<Integer> who = everyone;
             if (r >= rolls) {
-                List<Integer> next = SearchRace.contenders(SearchRace.gains(val, cfg.z, need), cfg.margin, cfg.contenders);
-                if (next.isEmpty()) {
+                List<Integer> next = new ArrayList<>(SearchRace.contenders(SearchRace.gains(val, cfg.z, need), cfg.margin, cfg.contenders));
+                next.removeIf(i -> pruned[i]);
+                if (next.isEmpty() || pruned[0]) {
                     break;
                 }
                 who = new ArrayList<>();
@@ -1133,14 +1305,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             long seed = mix(cfg.seed, seatIndex, decision, r);
             for (int i : who) {
+                if (pruned[i]) {
+                    continue;
+                }
                 if (System.nanoTime() - start > capNanos) {
-                    stats.fallback("decision over its wall-clock cap");
-                    stats.decisionNanos.add(System.nanoTime() - start);
-                    return 0;
+                    capped = true; // no more rollouts: the decision is made on the seeds played so far
+                    break seeds;
                 }
                 double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty);
                 val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
                 played[i]++;
+                if (p == null && lastFailureStructural) {
+                    pruned[i] = true;
+                    stats.pruned++;
+                }
             }
         }
         double[] sum = new double[n];
@@ -1151,6 +1329,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     sum[i] += v;
                     ok[i]++;
                 }
+            }
+        }
+        if (capped) {
+            stats.cappedDecisions++;
+            if (ok[0] < need) {
+                stats.fallback("decision over its wall-clock cap");
+                stats.decisionNanos.add(System.nanoTime() - start);
+                return 0;
             }
         }
         int best;
@@ -1266,8 +1452,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /** One sample of one candidate: the probability vector at the end of this turn, or null if it could not be played. */
+    /**
+     * Whether the last rollout that failed did so for a reason no other seed would change (a copy or engine error, a play
+     * the copy cannot make), rather than one that depends on the seed (a card revealed from a shuffled library, a rollout
+     * over its time cap).
+     */
+    private boolean lastFailureStructural;
+
     private double[] rollout(Candidate cand, long seed, Kind kind, boolean stackWasEmpty) {
         stats.rollouts++;
+        lastFailureStructural = true;
         Random saved = MyRandom.getRandom();
         long t0 = System.nanoTime();
         try {
@@ -1281,6 +1475,17 @@ public final class SearchPlayerController extends PlayerControllerAi {
             HiddenInfoShuffler.shuffle(g, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
             long deadline = t0 + cfg.rolloutCapMs * 1_000_000L;
             boolean phaseEnds = false;
+            if (kind == Kind.MULLIGAN || kind == Kind.BOTTOM) {
+                if (!startWithHand(cand, sim, g, meSim)) {
+                    return null;
+                }
+                playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline);
+                long te = System.nanoTime();
+                double[] p = SearchEval.evaluate(g, cfg);
+                stats.evalNanos.add(System.nanoTime() - te);
+                stats.rolloutNanos.add(System.nanoTime() - t0);
+                return p;
+            }
             if (kind == Kind.OFFER || kind == Kind.TRIGGER) {
                 if (!resolveForced(cand, kind, sim, g, meSim)) {
                     return null;
@@ -1336,9 +1541,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.rolloutNanos.add(System.nanoTime() - t0);
             return p;
         } catch (RolloutTooSlow e) {
+            lastFailureStructural = false;
             stats.failure("over its wall-clock cap");
             return null;
         } catch (AITimeoutTracker.Expired e) {
+            lastFailureStructural = false;
             stats.failure("Forge's AI timed out");
             return null;
         } catch (RuntimeException e) {
@@ -1387,6 +1594,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         meSim.runWithController(() -> g.getStack().resolveStack(), fc);
         if (fc.mismatch) {
+            lastFailureStructural = false; // another seed reveals other cards
             stats.failure(what + "the candidate was not among the copy's options (" + top.getName() + ")");
             return false;
         }
@@ -1395,6 +1603,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return false;
         }
         if (!fc.consumed) {
+            lastFailureStructural = false; // another seed may offer what this one did not
             stats.failure(what + "the copy did not ask (" + top.getName() + ")");
             return false;
         }
@@ -1661,7 +1870,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         JsonObject o = decision.deepCopy();
         o.addProperty("seat", player.getName());
         o.addProperty("turn", game.getPhaseHandler().getTurn());
-        o.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
+        o.addProperty("phase", kind == Kind.MULLIGAN || kind == Kind.BOTTOM ? "MULLIGAN" : String.valueOf(game.getPhaseHandler().getPhase()));
         o.addProperty("kind", kind.name().toLowerCase());
         o.addProperty("ms", nanos / 1_000_000);
         try (java.io.FileWriter w = new java.io.FileWriter(TRACE, true)) {
@@ -1759,6 +1968,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int extraRollouts;
         /** Decisions whose rollout budget ran out with a challenger still unresolved (the heuristic's choice stood). */
         int unresolved;
+        /** Candidates not played again after a rollout failed for a reason no seed would change. */
+        int pruned;
+        /** Decisions over their wall-clock cap, decided on the seeds played by then. */
+        int cappedDecisions;
+        /** Turns played in mulligan rollouts. */
+        int mulliganTurns;
         /** The paired standard error of each candidate's gain over the heuristic's choice (for setting the margin). */
         final List<Double> pairedSe = new ArrayList<>();
         /** At each decision where another candidate scored best, its paired gain over the heuristic's choice. */
@@ -1915,6 +2130,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("extended", extended);
             o.addProperty("extra_rollouts", extraRollouts);
             o.addProperty("unresolved", unresolved);
+            o.addProperty("pruned_candidates", pruned);
+            o.addProperty("capped_decisions", cappedDecisions);
+            o.addProperty("mulligan_turns_played", mulliganTurns);
             if (!pairedSe.isEmpty()) {
                 o.add("paired_se", quantiles(pairedSe));
             }
