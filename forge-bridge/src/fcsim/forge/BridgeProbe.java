@@ -111,7 +111,11 @@ final class BridgeProbe {
         if ("copy_token".equals(kind)) {
             return copyToken(cmd);
         }
-        LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full");
+        // "llm_facts": a search budget, as run_game's "search": the pilot's options carry the search's facts
+        SearchConfig facts = cmd.has("llm_facts")
+                ? SearchConfig.fromJson(cmd.getAsJsonObject("llm_facts"), cmd.has("seed") ? cmd.get("seed").getAsLong() : 1)
+                : null;
+        LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full", facts);
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
         players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
@@ -152,6 +156,13 @@ final class BridgeProbe {
                     Card c = ctrl.chooseSingleEntityForEffect(new CardCollection(offer), null, play, "Select a card to play",
                             true, null, null);
                     res.addProperty("result", c != null ? c.getName() : "");
+                }
+            }
+            case "priority" -> {
+                List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                res.addProperty("result", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+                if (ctrl.getAdvisor() != null) {
+                    res.add("facts", ctrl.getAdvisor().stats.toJson());
                 }
             }
             case "number" -> res.addProperty("result", ctrl.chooseNumber(null, "Choose a number",

@@ -634,6 +634,55 @@ def test_bridge_a_lone_free_cast_is_two_options_with_the_limit_forge_computed(fo
     assert res["result"] == "Opt"
 
 
+def _pass(frame: dict) -> dict:
+    return {"choices": [next(o["index"] for o in frame["options"] if o.get("action") == "pass")], "why": "probe"}
+
+
+_FACTS_POD = {"probe": "priority", "seed": 5, "battlefield": ["Mountain", "Forest"],
+              "hand": ["Grizzly Bears", "Lightning Bolt", "Forest"]}
+
+
+def test_bridge_llm_facts_put_the_searchs_win_chance_on_the_options_it_can_play_out(forge_worker):
+    frames, res = _probe(forge_worker, {**_FACTS_POD, "llm_facts": {"candidates": 6, "rollouts": 2}}, pick=_pass)
+    (frame,) = frames
+    options = frame["options"]
+    assert [o["index"] for o in options] == list(range(len(options)))  # the facts leave the indices as they were
+    by_label = {o["label"]: o for o in options}
+    bears = next(o for o in options if "Grizzly Bears" in o["label"])
+    passing = next(o for o in options if o.get("action") == "pass")
+    for o in (bears, passing):
+        sim = o["sim"]
+        assert 0 <= sim["win"] <= 1 and sim["samples"] >= 2
+        assert o["simulated_win_chance"].startswith(f"{100 * sim['win']:.0f}%")
+    simulated = [o for o in options if "sim" in o]
+    assert sum(o["sim"].get("best", False) for o in simulated) == 1
+    for o in simulated:
+        assert o["sim"].get("best") or ("behind" in o["sim"] and "points below the highest" in o["simulated_win_chance"])
+    # what the search cannot play out carries nothing: a loop of plays, passing until the stack has resolved
+    assert all("sim" not in o for o in options if o.get("action") in ("loop", "pass_stack", "pass_until_my_turn", "float_mana"))
+    assert res["result"] == "pass" and res["facts"]["fact_decisions"] == 1 and len(by_label) == len(options)
+
+
+def test_bridge_llm_options_carry_no_facts_unless_asked(forge_worker):
+    frames, res = _probe(forge_worker, _FACTS_POD, pick=_pass)
+    (frame,) = frames
+    assert not any("sim" in o or "simulated_win_chance" in o for o in frame["options"])
+    assert res["result"] == "pass" and "facts" not in res
+
+
+def test_the_facts_are_explained_once_and_shown_on_their_option():
+    with_facts = build_system_prompt("Gandalf", ["Gandalf, Party Guest"], facts=True)
+    assert "simulated win chance" in with_facts and "basic computer AI" in with_facts and "end of the current turn" in with_facts
+    assert "simulated win chance" not in build_system_prompt("Gandalf", ["Gandalf, Party Guest"])
+    frame = {"decision": "choose_action", "title": "Choose", "min": 1, "max": 1, "options": [
+        {"index": 0, "label": "Cast Opt", "simulated_win_chance": "31% over 2 samples, the highest",
+         "sim": {"win": 0.31, "samples": 2, "best": True}},
+        {"index": 1, "label": "Pass priority", "action": "pass"}]}
+    prompt = format_decision_prompt(frame)
+    assert "[0] Cast Opt (simulated win chance 31% over 2 samples, the highest)" in prompt
+    assert "'win'" not in prompt and "[1] Pass priority\n" in prompt + "\n"
+
+
 def test_bridge_a_short_number_range_is_options_and_a_wide_one_is_a_bounded_number(forge_worker):
     frames, res = _probe(forge_worker, {"probe": "number", "min": 2, "max": 6}, pick=lambda f: {"choices": [3], "why": ""})
     assert [o["label"] for o in frames[0]["options"]] == ["2", "3", "4", "5", "6"] and res["result"] == 5

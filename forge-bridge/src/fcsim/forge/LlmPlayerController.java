@@ -169,6 +169,45 @@ public final class LlmPlayerController extends PlayerControllerAi {
         this.scope = scope != null ? scope : "tactical";
     }
 
+    /**
+     * With {@code --llm-facts sim}: the search, run on this seat's behalf to put a simulated chance to win on the options
+     * of the decisions it knows how to play out (priority plays and passing, "you may cast" offers, optional triggers,
+     * keeping a hand). It never answers a decision; the pilot does.
+     */
+    private SearchPlayerController advisor;
+
+    void setAdvisor(SearchPlayerController advisor) { this.advisor = advisor; }
+    SearchPlayerController getAdvisor() { return advisor; }
+
+    /** The advisor's facts on a frame's options, by option index; null without an advisor or when it fails. */
+    private JsonObject[] facts(java.util.function.Supplier<JsonObject[]> f) {
+        if (advisor == null) {
+            return null;
+        }
+        try {
+            return f.get();
+        } catch (RuntimeException e) {
+            System.err.println("[fcsim-bridge] facts: " + e);
+            advisor.stats.skip("facts: " + e.getClass().getSimpleName());
+            return null;
+        }
+    }
+
+    /** Puts the facts on the options they are for: one line for the pilot, and the numbers for the record. */
+    private static void addFacts(JsonArray opts, JsonObject[] facts) {
+        if (facts == null) {
+            return;
+        }
+        for (int i = 0; i < facts.length && i < opts.size(); i++) {
+            if (facts[i] != null) {
+                JsonObject o = opts.get(i).getAsJsonObject();
+                JsonObject sim = facts[i].deepCopy();
+                o.addProperty("simulated_win_chance", sim.remove("shown").getAsString());
+                o.add("sim", sim);
+            }
+        }
+    }
+
     public int getLlmCalls() { return llmCalls; }
     public int getAiFallbacks() { return aiFallbacks; }
     public Map<String, Integer> getFallbackReasons() { return fallbackReasons; }
@@ -427,9 +466,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     /** Two options, the first carrying out the effect: confirms become a choice between them. Null: no answer. */
     private Boolean chooseYesNo(String source, String title, String description, String yes, String no) {
+        return chooseYesNo(source, title, description, yes, no, null);
+    }
+
+    /** As above, with the advisor's facts on yes (index 0) and no (index 1). */
+    private Boolean chooseYesNo(String source, String title, String description, String yes, String no, JsonObject[] facts) {
         JsonArray opts = new JsonArray();
         option(opts, yes);
         option(opts, no);
+        addFacts(opts, facts);
         List<Integer> picked = choose("confirm", frame(source, title, description, opts, 1, 1));
         return picked == null ? null : picked.get(0) == 0;
     }
@@ -635,6 +680,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     ? "Keep this hand, then put " + cardsToReturn + " of its cards on the bottom of your library"
                     : "Keep this hand").addProperty("cards_to_bottom", cardsToReturn);
             option(opts, "Mulligan: shuffle this hand into your library and draw a new one");
+            addFacts(opts, facts(() -> advisor.mulliganFacts(firstPlayer, cardsToReturn)));
             String first = firstPlayer != null ? "First player: " + firstPlayer.getName() + "." : "";
             List<Integer> picked = choose("mulligan", frame("", "Keep or mulligan your opening hand", first, opts, 1, 1));
             if (picked != null) {
@@ -1117,6 +1163,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         try {
             for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
+                // The plays by their option index, and passing after them (index options.size()), as the advisor sees
+                // them; again after floating mana, which changes the plays
+                List<SpellAbility> plays = options;
+                JsonObject[] simFacts = facts(() -> advisor.playFacts(plays));
                 JsonArray opts = new JsonArray();
                 for (SpellAbility sa : options) {
                     playOption(opts, sa);
@@ -1137,6 +1187,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
                 actionOption(opts, actions, "loop", "Repeat a sequence of the plays above (you choose the steps, then the "
                         + "number of times; it stops if an opponent responds)");
+                addFacts(opts, simFacts);
                 String active = game.getPhaseHandler().getPlayerTurn() != null ? game.getPhaseHandler().getPlayerTurn().getName() : "";
                 String title = isMyMain ? "Your main phase, the stack is empty: choose a play or pass"
                         : isMyTurn ? "You have priority on your turn: choose a play or pass"
@@ -1748,6 +1799,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (isOptional) {
                 option(opts, play != null ? "Decline: cast nothing" : "Choose none").addProperty("decline", true);
             }
+            if (play != null && list.stream().allMatch(item -> item instanceof Card)) {
+                List<Card> cards = new ArrayList<>();
+                list.forEach(item -> cards.add((Card) item));
+                addFacts(opts, facts(() -> advisor.offerFacts(cards, isOptional, sa)));
+            }
             String t = title != null && !title.isEmpty() ? title : "Choose one";
             List<Integer> picked = choose("choose_entity", frame(sourceName(sa), t, null, opts, 1, 1));
             if (picked != null) {
@@ -1837,6 +1893,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 JsonArray opts = new JsonArray();
                 playOffer(opts, cardToShow, playEffect(sa), params);
                 option(opts, "Decline: cast nothing").addProperty("decline", true);
+                addFacts(opts, facts(() -> advisor.offerFacts(List.of(cardToShow), true, sa)));
                 List<Integer> picked = choose("confirm", frame(sourceName(sa), "Cast the card this effect offers, or decline", null, opts, 1, 1));
                 if (picked != null) {
                     return picked.get(0) == 0;
@@ -1876,7 +1933,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 msg = StateSerializer.clip(wrapper.getHostCard().getOracleText(), 260);
             }
             Boolean yes = chooseYesNo(sourceName(wrapper), "Use this optional triggered ability", msg,
-                    "Yes: put it on the stack", "No: skip it");
+                    "Yes: put it on the stack", "No: skip it", facts(() -> advisor.triggerFacts(wrapper)));
             if (yes != null) {
                 return yes;
             }

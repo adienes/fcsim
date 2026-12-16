@@ -154,6 +154,7 @@ def play_forge_batch(
     search: dict | None = None,
     search_seats: str | None = None,
     positions: bool = False,
+    llm_facts: str = "none",
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -174,6 +175,10 @@ def play_forge_batch(
     """
     if pilot not in ("llm", "random", "search"):
         raise ValueError(f"Unknown pilot {pilot!r}: 'llm', 'random' or 'search'.")
+    if llm_facts not in ("none", "sim"):
+        raise ValueError(f"Unknown llm_facts {llm_facts!r}: 'none' or 'sim'.")
+    # `llm_facts` "sim": every LLM seat's options carry the search's simulated chance to win, with the `search` budget
+    facts = llm_facts == "sim" and pilot == "llm"
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     specs = _load_seat_specs(deck_paths, database, deck_primers=deck_primers, allow_illegal=allow_illegal)
@@ -210,7 +215,8 @@ def play_forge_batch(
         "max_rounds": max_rounds,
         "scope": scope,
         "pilot": pilot,
-        **({"search": search or {}} if pilot == "search" else {}),
+        **({"llm_facts": llm_facts} if facts else {}),
+        **({"search": search or {}} if pilot == "search" or facts else {}),
         "ai_simulation": ai_simulation,
         "shuffle_seats": shuffle_seats,
         "seats": [
@@ -293,7 +299,7 @@ def play_forge_batch(
                 )
             elif is_llm:
                 assert runner_factory is not None
-                sys_prompt = build_system_prompt(s["name"], s["commanders"], s["decklist_text"], s["primer"])
+                sys_prompt = build_system_prompt(s["name"], s["commanders"], s["decklist_text"], s["primer"], facts=facts)
                 agents[seat_pos] = SeatAgent(
                     seat_index=seat_pos,
                     name=s["name"],
@@ -322,8 +328,9 @@ def play_forge_batch(
                 timeout_seconds=timeout_seconds,
                 include_log=include_log,
                 ai_simulation=ai_simulation,
-                search=search_payload(search) if pilot == "search" else None,
+                search=search_payload(search) if pilot == "search" or facts else None,
                 positions=positions,
+                llm_facts=facts,
                 on_decision=handle_decision if agents else None,
             )
         except LimitReached as exc:

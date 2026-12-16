@@ -621,6 +621,241 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
+    // ---- Facts for an LLM seat ------------------------------------------------------------------------------------
+    //
+    // An LLM seat (LlmPlayerController) keeps one of these, installed as no player's controller, and asks it to simulate
+    // the options of a decision before the decision goes to its pilot. The pilot chooses; this only reports what the
+    // rollouts found, with the same machinery, budget and evaluator as a searching seat.
+
+    /** This seat's value on each seed of the last search, by candidate (NaN: not played on that seed). */
+    private double[][] lastVal;
+
+    /**
+     * Each candidate's facts from the last search: its mean simulated chance to win and the seeds it was played on, and,
+     * but for the highest, how far below the highest it came on the seeds both were played on, with that gap's standard
+     * error. Null for a candidate no seed could simulate.
+     */
+    private JsonObject[] factsOfLastSearch(int n) {
+        JsonObject[] out = new JsonObject[n];
+        if (lastVal == null || lastVal.length != n) {
+            return out;
+        }
+        double[] mean = new double[n];
+        int[] ok = new int[n];
+        int best = -1;
+        for (int i = 0; i < n; i++) {
+            double sum = 0;
+            for (double v : lastVal[i]) {
+                if (!Double.isNaN(v)) {
+                    sum += v;
+                    ok[i]++;
+                }
+            }
+            mean[i] = ok[i] > 0 ? sum / ok[i] : Double.NaN;
+            if (ok[i] > 0 && (best < 0 || mean[i] > mean[best])) {
+                best = i;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (ok[i] == 0) {
+                continue;
+            }
+            JsonObject f = new JsonObject();
+            f.addProperty("win", Math.round(mean[i] * 1e4) / 1e4);
+            f.addProperty("samples", ok[i]);
+            StringBuilder shown = new StringBuilder(pct(mean[i])).append(" over ").append(ok[i])
+                    .append(ok[i] == 1 ? " sample" : " samples");
+            if (i == best) {
+                f.addProperty("best", true);
+                shown.append(", the highest");
+            } else {
+                double[] g = pairedGain(lastVal[best], lastVal[i]);
+                if (!Double.isNaN(g[0])) {
+                    f.addProperty("behind", Math.round(g[0] * 1e4) / 1e4);
+                    shown.append(", ").append(points(g[0]));
+                    if (!Double.isNaN(g[1])) {
+                        f.addProperty("behind_se", Math.round(g[1] * 1e4) / 1e4);
+                        shown.append(" ± ").append(points(g[1]));
+                    }
+                    shown.append(" points below the highest");
+                }
+            }
+            f.addProperty("shown", shown.toString());
+            out[i] = f;
+        }
+        return out;
+    }
+
+    private static String pct(double p) {
+        return String.format(java.util.Locale.ROOT, "%.0f%%", 100 * p);
+    }
+
+    private static String points(double p) {
+        return String.format(java.util.Locale.ROOT, "%.1f", 100 * p);
+    }
+
+    /** The facts of candidates standing for options (candidate i for option optionOf[i]), by option index. */
+    private JsonObject[] factsFor(List<Candidate> cands, List<Integer> optionOf, int options, Kind kind) {
+        JsonObject[] out = new JsonObject[options];
+        if (cands.size() < 2) {
+            return out;
+        }
+        long start = System.nanoTime();
+        lastVal = null;
+        search(cands, kind);
+        JsonObject[] f = factsOfLastSearch(cands.size());
+        for (int i = 0; i < cands.size(); i++) {
+            out[optionOf.get(i)] = f[i];
+        }
+        stats.factDecisions++;
+        stats.factNanos += System.nanoTime() - start;
+        return out;
+    }
+
+    /**
+     * Facts for a priority decision: each play, by its index in {@code plays}, and passing, at index {@code plays.size()}.
+     * A play is simulated as a searching seat simulates it: with the modes and targets Forge's AI chooses where the AI
+     * approves the play, else with the first of the search's own choices of them; then every seat plays on by the
+     * heuristic to the end of the turn. A play the AI does not approve with X in its cost, one whose cost the AI will not
+     * pay, and those past the candidate cap (the AI's approved plays first) get none. The plays are left as given.
+     */
+    JsonObject[] playFacts(List<SpellAbility> plays) {
+        JsonObject[] out = new JsonObject[plays.size() + 1];
+        newTurn();
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            return out;
+        }
+        saStates.clear();
+        leader = null;
+        Map<SpellAbility, SaState> asGiven = new java.util.IdentityHashMap<>();
+        for (SpellAbility sa : plays) {
+            asGiven.computeIfAbsent(sa, SaState::new);
+        }
+        try {
+            List<Candidate> approved = new ArrayList<>();
+            List<Integer> approvedAt = new ArrayList<>();
+            List<Candidate> others = new ArrayList<>();
+            List<Integer> othersAt = new ArrayList<>();
+            for (int k = 0; k < plays.size(); k++) {
+                SpellAbility sa = plays.get(k);
+                if (sa.isLandAbility()) {
+                    approved.add(Candidate.play(sa, false));
+                    approvedAt.add(k);
+                    continue;
+                }
+                if (costDeclined(sa)) {
+                    stats.skip("facts: a cost Forge's AI declines to pay");
+                    continue;
+                }
+                AiPlayDecision d;
+                try {
+                    d = getAi().canPlaySa(sa);
+                } catch (RuntimeException e) {
+                    continue;
+                }
+                if (d == AiPlayDecision.WillPlay) {
+                    keepState(sa);
+                    approved.add(Candidate.play(sa, true));
+                    approvedAt.add(k);
+                } else if (sa.costHasManaX()) {
+                    stats.skip("facts: a play with X in its cost Forge's AI does not approve");
+                } else if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
+                    keepState(sa);
+                    List<Candidate> ex = choices(sa, false);
+                    if (!ex.isEmpty()) {
+                        others.add(ex.get(0));
+                        othersAt.add(k);
+                    }
+                } else {
+                    others.add(Candidate.play(sa, false));
+                    othersAt.add(k);
+                }
+            }
+            List<Candidate> cands = new ArrayList<>();
+            List<Integer> optionOf = new ArrayList<>();
+            cands.add(Candidate.pass());
+            optionOf.add(plays.size());
+            for (int g = 0; g < 2; g++) {
+                List<Candidate> group = g == 0 ? approved : others;
+                List<Integer> at = g == 0 ? approvedAt : othersAt;
+                for (int i = 0; i < group.size() && cands.size() < cfg.maxCandidates; i++) {
+                    cands.add(group.get(i));
+                    optionOf.add(at.get(i));
+                }
+            }
+            if (cands.size() < 2) {
+                return out;
+            }
+            searchesThisTurn++;
+            stats.kind(Kind.PRIORITY).seen++;
+            return factsFor(cands, optionOf, out.length, Kind.PRIORITY);
+        } finally {
+            for (SaState st : asGiven.values()) {
+                try {
+                    st.restore();
+                } catch (RuntimeException ignored) {
+                    // left as the search left it
+                }
+            }
+            saStates.clear();
+        }
+    }
+
+    /**
+     * Facts for a "you may cast" offer resolving on top of the stack: each offered card, by its index in {@code cards},
+     * cast as the offer resolves again in a copy; and declining, at index {@code cards.size()}, when it may be declined.
+     */
+    JsonObject[] offerFacts(List<Card> cards, boolean declinable, SpellAbility sa) {
+        JsonObject[] out = new JsonObject[cards.size() + (declinable ? 1 : 0)];
+        stats.kind(Kind.OFFER).seen++;
+        if (!offerResolving(sa)) {
+            return out;
+        }
+        List<Candidate> cands = new ArrayList<>();
+        List<Integer> optionOf = new ArrayList<>();
+        if (declinable) {
+            cands.add(Candidate.offer(null));
+            optionOf.add(cards.size());
+        }
+        for (int k = 0; k < cards.size() && cands.size() < cfg.maxCandidates; k++) {
+            cands.add(Candidate.offer(cards.get(k)));
+            optionOf.add(k);
+        }
+        return factsFor(cands, optionOf, out.length, Kind.OFFER);
+    }
+
+    /** Facts for an optional trigger resolving on top of the stack: yes at index 0, no at index 1. */
+    JsonObject[] triggerFacts(forge.game.trigger.WrappedAbility wrapper) {
+        JsonObject[] out = new JsonObject[2];
+        stats.kind(Kind.TRIGGER).seen++;
+        if (game.getStack().isEmpty() || game.getStack().peekAbility() != wrapper) {
+            stats.skip("facts: an optional trigger not on top of the stack");
+            return out;
+        }
+        newTurn();
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            return out;
+        }
+        searchesThisTurn++;
+        return factsFor(List.of(Candidate.trigger(false), Candidate.trigger(true)), List.of(1, 0), 2, Kind.TRIGGER);
+    }
+
+    /**
+     * Facts for keeping the opening hand (index 0) or taking a mulligan (index 1), each played through this seat's first
+     * turns as a searching seat plays them. None when keeping means putting cards on the bottom, which is not simulated.
+     */
+    JsonObject[] mulliganFacts(Player firstPlayer, int cardsToReturn) {
+        JsonObject[] out = new JsonObject[2];
+        mulliganFirst = firstPlayer;
+        stats.kind(Kind.MULLIGAN).seen++;
+        if (cardsToReturn > 0) {
+            return out;
+        }
+        return factsFor(List.of(Candidate.mulligan(true), Candidate.mulligan(false)), List.of(0, 1), 2, Kind.MULLIGAN);
+    }
+
     // ---- Candidates ----------------------------------------------------------------------------------------------
 
     /** The kinds of decision searched. */
@@ -1321,6 +1556,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 }
             }
         }
+        lastVal = val;
         double[] sum = new double[n];
         int[] ok = new int[n];
         for (int i = 0; i < n; i++) {
@@ -1974,6 +2210,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int cappedDecisions;
         /** Turns played in mulligan rollouts. */
         int mulliganTurns;
+        /** Decisions of an LLM seat given facts, and the time their rollouts took. */
+        int factDecisions;
+        long factNanos;
         /** The paired standard error of each candidate's gain over the heuristic's choice (for setting the margin). */
         final List<Double> pairedSe = new ArrayList<>();
         /** At each decision where another candidate scored best, its paired gain over the heuristic's choice. */
@@ -2117,6 +2356,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
         JsonObject toJson() {
             JsonObject o = new JsonObject();
+            if (factDecisions > 0) {
+                o.addProperty("fact_decisions", factDecisions);
+                o.addProperty("fact_seconds", Math.round(factNanos / 1e7) / 100.0);
+            }
             o.addProperty("priority_searched", prioritySearched);
             o.addProperty("attack_searched", attackSearched);
             o.addProperty("single_candidate", single);

@@ -243,7 +243,9 @@ public final class BridgeMain {
 
             LobbyPlayer lp;
             if ("llm".equalsIgnoreCase(mode)) {
-                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, scope);
+                // "llm_facts": "sim": the search, with the same budget, simulates the options this seat is asked about
+                boolean facts = cmd.has("llm_facts") && "sim".equals(cmd.get("llm_facts").getAsString());
+                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, scope, facts ? searchCfg : null);
                 llmLobbies.add(llmLp);
                 searchLobbies.add(null);
                 lp = llmLp;
@@ -343,6 +345,9 @@ public final class BridgeMain {
                 c.getDroppedCasts().forEach(dropped::addProperty);
                 so.add("dropped_casts", dropped);
                 so.addProperty("auto_passes", c.getAutoPasses());
+                if (c.getAdvisor() != null) {
+                    so.add("facts", c.getAdvisor().stats.toJson());
+                }
             }
             SearchLobbyPlayer sl = searchLobbies.get(i);
             if (sl != null && sl.getController() != null) {

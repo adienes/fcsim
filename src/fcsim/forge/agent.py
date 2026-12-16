@@ -99,8 +99,18 @@ def chosen_labels(frame: dict, data: dict) -> list[str]:
     return [options[c]["label"] for c in data.get("choices") or [] if isinstance(c, int) and 0 <= c < len(options)]
 
 
-def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: str = "", primer: str = "") -> str:
-    """System prompt for a Forge-backed Commander pilot."""
+SIM_FACTS_NOTE = (
+    "Some options carry a \"simulated win chance\": an estimate of your chance to win the game if you take that option, "
+    "from a few simulated continuations of the game. In each, the cards you cannot see are dealt at random, a basic "
+    "computer AI plays every seat, yours included, to the end of the current turn (for a mulligan, through your first "
+    "few turns), and a statistical model judges the position reached. It is noisy: each option is played on few samples, "
+    "and the gap to the highest option is given with its standard error (±). An option without one was not simulated."
+)
+
+
+def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: str = "", primer: str = "",
+                        *, facts: bool = False) -> str:
+    """System prompt for a Forge-backed Commander pilot; with `facts`, what the simulated facts on options are."""
     parts = [
         f"You are piloting the Commander deck '{seat_name}' (commander: {', '.join(commanders)}) in a real 4-player Magic: The Gathering Commander game enforced by the MTG Forge rules engine.",
         "The engine handles all rules, mana tapping, triggers, stack resolution, and state-based actions "
@@ -110,6 +120,8 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
         "Each decision lists its legal options by index. Answer with the indices of the options you choose, as JSON "
         "matching the requested schema. Keep `why` to one concise sentence.",
     ]
+    if facts:
+        parts.append(SIM_FACTS_NOTE)
     if primer.strip():
         parts.append("\nDECK PRIMER:\n" + primer.strip()[:3500])
     if decklist_text.strip():
@@ -221,7 +233,7 @@ def format_state(state: dict) -> str:
 
 # Option keys the renderer does not print as facts: the label says it, or it is for code (ids, groups, kinds).
 _NOT_FACTS = frozenset({"index", "label", "text", "group", "id", "card_id", "defender_id", "attacker_id", "action", "kind",
-                        "decline", "value"})
+                        "decline", "value", "sim"})
 
 
 def _fmt_fact(key: str, value: object) -> str:

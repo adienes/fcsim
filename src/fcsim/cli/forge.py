@@ -105,6 +105,11 @@ def parsers(commands) -> None:
                      "GameStateEvaluator and a softmax at --search-temperature)")
     pod.add_argument("--search-weights", metavar="FILE",
                      help="--pilot search: the evaluator model to use instead of the default file of --search-eval's kind")
+    pod.add_argument("--llm-facts", choices=["none", "sim"], default="none",
+                     help="'sim': before an LLM seat answers a priority play or pass, a \"you may cast\" offer, an optional "
+                     "trigger or a mulligan, the search plays each option out in copies of the game (with the --search-* "
+                     "budget and evaluator) and puts its simulated chance to win on the option; the LLM still chooses. "
+                     "The same for every LLM seat (default none: unmeasured)")
     pod.add_argument("--positions", action="store_true",
                      help="Save every player's position features at the end of each turn (games/.../positions.json), the "
                      "data the search evaluator is fitted on")
@@ -266,7 +271,8 @@ def _run_forge(args: argparse.Namespace) -> int:
                     "margin": args.search_margin, "z": args.search_z, "max_rollouts": args.search_max_rollouts,
                     "contenders": args.search_contenders, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns,
                     "decisions": args.search_decisions, "targets": args.search_targets,
-                    "mulligan_turns": args.search_mulligan_turns} if args.pilot == "search" else None,
+                    "mulligan_turns": args.search_mulligan_turns} if args.pilot == "search" or args.llm_facts == "sim" else None,
+            llm_facts=args.llm_facts,
             positions=args.positions,
         )
         print()
