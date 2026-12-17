@@ -34,7 +34,11 @@ import java.util.Map;
  *   - "play_offer": the "you may cast" effect of a trigger on the first battlefield card offers the cards named in "offer"
  *     (one card: the yes-or-no question Forge asks then; more: the choice among them);
  *   - "number": a number from "min" to "max";
- *   - "attack": the battlefield's creatures declare attackers.
+ *   - "attack": the battlefield's creatures declare attackers;
+ *   - "play": the pilot takes priority "steps" times (default 1) in "phase" (default MAIN1) and its plays are made as a
+ *     game makes them, paid for with the mana on the battlefield, triggers and all, the stack resolving after each;
+ *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand". Result: what was
+ *     played, the sources of what resolved in order, and each player's zones.
  */
 final class BridgeProbe {
     private BridgeProbe() {}
@@ -115,7 +119,7 @@ final class BridgeProbe {
         SearchConfig facts = cmd.has("llm_facts")
                 ? SearchConfig.fromJson(cmd.getAsJsonObject("llm_facts"), cmd.has("seed") ? cmd.get("seed").getAsLong() : 1)
                 : null;
-        LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, "full", facts);
+        LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0, facts);
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
         players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
@@ -125,10 +129,23 @@ final class BridgeProbe {
         game.setAge(GameStage.Play);
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
 
+        Player them = game.getPlayers().get(1);
         List<Card> battlefield = place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         List<Card> offer = place(game, me, cmd, "offer", ZoneType.Hand);
-        place(game, game.getPlayers().get(1), cmd, "their_library", ZoneType.Library);
+        List<Card> library = place(game, me, cmd, "library", ZoneType.Library);
+        Collections.reverse(library); // listed top first; each card placed goes on top
+        for (Card c : library) {
+            me.getZone(ZoneType.Library).remove(c);
+            me.getZone(ZoneType.Library).add(c, 0);
+        }
+        place(game, me, cmd, "graveyard", ZoneType.Graveyard);
+        place(game, them, cmd, "their_library", ZoneType.Library);
+        place(game, them, cmd, "their_battlefield", ZoneType.Battlefield);
+        place(game, them, cmd, "their_hand", ZoneType.Hand);
+        if (cmd.has("phase")) {
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), me);
+        }
         game.getAction().checkStaticAbilities();
         LlmPlayerController ctrl = pilot.getLastController();
 
@@ -203,6 +220,41 @@ final class BridgeProbe {
                 res.add("hand", hand);
                 res.add("graveyard", grave);
                 res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
+                res.addProperty("stack_left", game.getStack().size());
+            }
+            case "play" -> {
+                for (Card c : battlefield) {
+                    c.setSickness(false);
+                }
+                int steps = cmd.has("steps") ? cmd.get("steps").getAsInt() : 1;
+                JsonArray played = new JsonArray();
+                JsonArray resolved = new JsonArray();
+                for (int s = 0; s < steps; s++) {
+                    List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                    if (chosen == null || chosen.isEmpty()) {
+                        played.add("pass");
+                        break;
+                    }
+                    for (SpellAbility sa : chosen) {
+                        played.add(sa.getHostCard().getName());
+                        ctrl.playChosenSpellAbility(sa);
+                    }
+                    int guard = 0;
+                    do {
+                        game.getTriggerHandler().runWaitingTriggers();
+                        game.getStack().addAllTriggeredAbilitiesToStack();
+                        if (game.getStack().isEmpty()) {
+                            break;
+                        }
+                        resolved.add(game.getStack().peek().getSourceCard().getName());
+                        game.getStack().resolveStack();
+                        game.getAction().checkStateEffects(true);
+                    } while (guard++ < 30);
+                }
+                res.add("played", played);
+                res.add("resolved", resolved);
+                res.add("zones", zones(me));
+                res.add("their_zones", zones(them));
                 res.addProperty("stack_left", game.getStack().size());
             }
             case "number" -> res.addProperty("result", ctrl.chooseNumber(null, "Choose a number",
@@ -897,6 +949,20 @@ final class BridgeProbe {
         }
         o.add("keywords", kws);
         o.addProperty("chosen_type", c.getChosenType());
+        return o;
+    }
+
+    /** A player's zones by name (the library top first), a tapped card marked, and life. */
+    private static JsonObject zones(Player p) {
+        JsonObject o = new JsonObject();
+        for (ZoneType z : List.of(ZoneType.Battlefield, ZoneType.Hand, ZoneType.Library, ZoneType.Graveyard, ZoneType.Exile)) {
+            JsonArray names = new JsonArray();
+            for (Card c : p.getCardsIn(z)) {
+                names.add(c.getName() + (z == ZoneType.Battlefield && c.isTapped() ? " (tapped)" : ""));
+            }
+            o.add(z.name().toLowerCase(), names);
+        }
+        o.addProperty("life", p.getLife());
         return o;
     }
 

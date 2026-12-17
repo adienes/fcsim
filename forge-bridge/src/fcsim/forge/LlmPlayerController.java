@@ -12,8 +12,12 @@ import forge.ai.ComputerUtilCost;
 import forge.ai.ComputerUtilMana;
 import forge.ai.PlayerControllerAi;
 import forge.card.ColorSet;
+import forge.card.ICardFace;
 import forge.card.MagicColor;
+import forge.card.mana.ManaCost;
+import forge.card.mana.ManaCostShard;
 import forge.game.Game;
+import forge.game.GameActionUtil;
 import forge.game.GameEntity;
 import forge.game.GameObject;
 import forge.game.ability.AbilityUtils;
@@ -23,6 +27,8 @@ import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
+import forge.game.card.CardPredicates;
+import forge.game.card.CounterType;
 import forge.game.combat.AttackConstraints;
 import forge.game.combat.AttackRequirement;
 import forge.game.combat.Combat;
@@ -33,18 +39,27 @@ import forge.game.cost.CostDiscard;
 import forge.game.cost.CostExile;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
+import forge.game.cost.CostPartWithList;
 import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPayment;
+import forge.game.cost.CostPutCardToLib;
+import forge.game.cost.CostReturn;
+import forge.game.cost.CostReveal;
 import forge.game.cost.CostSacrifice;
 import forge.game.cost.CostTap;
+import forge.game.cost.CostTapType;
+import forge.game.cost.CostUntapType;
 import forge.game.cost.PaymentDecision;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
+import forge.game.player.PlayerCollection;
+import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
-import forge.game.spellability.LandAbility;
+import forge.game.spellability.OptionalCost;
+import forge.game.spellability.OptionalCostValue;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetChoices;
@@ -53,6 +68,7 @@ import forge.game.trigger.WrappedAbility;
 import forge.game.zone.ZoneType;
 import forge.util.ITriggerEvent;
 import forge.util.collect.FCollectionView;
+import org.apache.commons.lang3.tuple.ImmutablePair;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -65,6 +81,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -81,7 +98,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private final Game game;
     private final BridgeProtocol protocol;
     private final int seatIndex;
-    private final String scope; // "tactical" or "full"
 
     private int lastLogIndex = 0;
     private int llmCalls = 0;
@@ -161,12 +177,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
-    public LlmPlayerController(Game game, Player player, LobbyPlayer lp, BridgeProtocol protocol, int seatIndex, String scope) {
+    public LlmPlayerController(Game game, Player player, LobbyPlayer lp, BridgeProtocol protocol, int seatIndex) {
         super(game, player, lp);
         this.game = game;
         this.protocol = protocol;
         this.seatIndex = seatIndex;
-        this.scope = scope != null ? scope : "tactical";
     }
 
     /**
@@ -234,6 +249,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
         fallbackReasons.merge(key, 1, Integer::sum);
     }
     public int getAutoPasses() { return autoPasses; }
+
+    /**
+     * While a loop the pilot started runs, Forge's AI makes the choices inside it, so that a loop of a hundred steps is
+     * not a hundred questions: the pilot chose the loop. Each such choice is counted with what it was.
+     */
+    private boolean inLoop(String what) {
+        if (activeLoop == null) {
+            return false;
+        }
+        fallback("loop: Forge's AI chooses " + what + " inside the pilot's loop");
+        return true;
+    }
 
     private boolean bypassLlm() {
         return game == null || game.isSimulationCopy() || game.isGameOver() || protocol == null;
@@ -322,8 +349,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     //   - combat: "groups" lists the creatures, each option names its "group", and the answer takes one option per group;
     //   - a number from a range wider than MAX_LISTED_NUMBERS values: no options, "number_min"/"number_max", and the answer
     //     is {"number": n}. X for Blue Sun's Zenith runs to 95: a hundred lines of "X = n" say nothing the range does not.
-    // "repeats" lets an index be chosen more than once (modes that may repeat, the steps of a loop); "ordered" says the
-    // order of the choices is the order they are carried out.
+    // "repeats" lets an index be chosen more than once (modes that may repeat, the steps of a loop), at most its "copies"
+    // times when an option has them (interchangeable cards); "ordered" says the order of the choices is the order they
+    // are carried out.
 
     static final int MAX_LISTED_NUMBERS = 30;
     private static final int MAX_LOOP_STEPS = 10;
@@ -356,6 +384,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
         int max = f.get("max").getAsInt();
         if (!repeats) {
             max = Math.min(max, n);
+        }
+        int copies = 0;
+        boolean counted = false;
+        for (JsonElement o : f.getAsJsonArray("options")) {
+            JsonObject opt = o.getAsJsonObject();
+            counted |= opt.has("copies");
+            copies += opt.has("copies") ? opt.get("copies").getAsInt() : 1;
+        }
+        if (counted) {
+            max = Math.min(max, copies);
         }
         f.addProperty("max", max);
         f.addProperty("min", Math.min(f.get("min").getAsInt(), max));
@@ -395,6 +433,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         boolean repeats = f.has("repeats") && f.get("repeats").getAsBoolean();
         Set<Integer> seen = new HashSet<>();
         Map<Integer, Integer> perGroup = new HashMap<>();
+        Map<Integer, Integer> perIndex = new HashMap<>();
         int count = 0;
         for (JsonElement el : resp.getAsJsonArray("choices")) {
             if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isNumber()) {
@@ -408,6 +447,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return "choice " + i + " was given twice";
             }
             JsonObject o = opts.get(i).getAsJsonObject();
+            int times = perIndex.merge(i, 1, Integer::sum);
+            if (o.has("copies") && times > o.get("copies").getAsInt()) {
+                return "choice " + i + " was given " + times + " times, and it has " + o.get("copies").getAsInt() + " copies";
+            }
             if (o.has("group")) {
                 perGroup.merge(o.get("group").getAsInt(), 1, Integer::sum);
             }
@@ -566,6 +609,94 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    // ---- Interchangeable cards: one option with "copies" --------------------------------------------------------
+    //
+    // Cards that nothing tells apart are one option the pilot may choose up to its number of copies: a library search
+    // shows each name once, and an opponent's twelve untapped Islands are one target option, not twelve. Nothing is left
+    // out: until 2026-12-16 lists over 35 targets were cut, and a search of more than 25 cards kept one card of each name,
+    // so a frame could ask for more cards than it offered.
+
+    /** What makes a card one of a kind among others to choose from; cards with the same key are interchangeable. */
+    private static String sameKey(Card c) {
+        ZoneType zone = c.getZone() != null ? c.getZone().getZoneType() : null;
+        String owner = c.getOwner() != null ? String.valueOf(c.getOwner().getId()) : "";
+        if (zone == ZoneType.Library || zone == ZoneType.Hand || zone == ZoneType.Graveyard
+                || (zone == ZoneType.Exile && !c.isFaceDown())) {
+            return c.getName() + "|" + owner + "|" + zone;
+        }
+        if (zone == ZoneType.Battlefield && !c.isFaceDown() && !c.hasCounters() && !c.isAttachedToEntity()
+                && !c.hasCardAttachments() && c.getDamage() == 0) {
+            String ctrl = c.getController() != null ? String.valueOf(c.getController().getId()) : "";
+            return c.getName() + "|" + ctrl + "|" + c.isTapped() + "|" + c.isToken() + "|" + c.isSick() + "|"
+                    + c.getNetPower() + "/" + c.getNetToughness() + "|" + c.getType();
+        }
+        return "#" + c.getId();
+    }
+
+    /** The objects in groups of interchangeable cards, in the order first met; anything else is a group of its own. */
+    private static <T> List<List<T>> groupSame(Collection<T> items) {
+        Map<String, List<T>> groups = new LinkedHashMap<>();
+        int n = 0;
+        for (T item : items) {
+            String key = item instanceof Card c ? sameKey(c) : "@" + n;
+            groups.computeIfAbsent(key, k -> new ArrayList<>()).add(item);
+            n++;
+        }
+        return new ArrayList<>(groups.values());
+    }
+
+    /** Marks the options of groups with more than one object with their copies, and lets the frame repeat them. */
+    private static JsonObject withCopies(JsonObject f, List<? extends List<?>> groups) {
+        boolean any = groups.stream().anyMatch(g -> g.size() > 1);
+        if (!any) {
+            return f;
+        }
+        JsonArray opts = f.getAsJsonArray("options");
+        for (int i = 0; i < groups.size() && i < opts.size(); i++) {
+            JsonObject o = opts.get(i).getAsJsonObject();
+            int n = groups.get(i).size();
+            o.addProperty("copies", n);
+            if (n > 1) {
+                o.addProperty("label", o.get("label").getAsString() + " (" + n + " copies)");
+            }
+        }
+        f.addProperty("repeats", true);
+        return f;
+    }
+
+    /** The objects the pilot's choices name, each choice of a group taking its next copy. */
+    private static <T> List<T> expand(List<Integer> picked, List<List<T>> groups) {
+        int[] used = new int[groups.size()];
+        List<T> out = new ArrayList<>();
+        for (int i : picked) {
+            out.add(groups.get(i).get(used[i]++));
+        }
+        return out;
+    }
+
+    /**
+     * The pilot's choice of min to max of the cards, grouped (a card's text shown when there are few); in the order
+     * chosen. Null when there is no answer (counted).
+     */
+    private List<Card> pickCards(String source, String title, String description, Collection<Card> cards, int min, int max,
+                                 boolean ordered) {
+        List<List<Card>> groups = groupSame(cards);
+        max = Math.min(max, cards.size());
+        if (min >= max && (cards.size() <= min || groups.size() == 1) && !ordered) {
+            return new ArrayList<>(cards).subList(0, Math.min(min, cards.size())); // all of them, or copies alike
+        }
+        JsonArray opts = new JsonArray();
+        for (List<Card> g : groups) {
+            cardOption(opts, g.get(0), groups.size() <= 15);
+        }
+        JsonObject f = frame(source, title, description, opts, min, max);
+        if (ordered) {
+            f.addProperty("ordered", true);
+        }
+        List<Integer> picked = choose("choose_cards", withCopies(f, groups));
+        return picked == null ? null : expand(picked, groups);
+    }
+
     /** A play to make with priority: what it is, what it costs, where the card is. */
     private static void playOption(JsonArray opts, SpellAbility sa) {
         Card host = sa.getHostCard();
@@ -578,7 +709,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
             o = option(opts, "Play " + name + from);
         } else if (sa.isSpell()) {
             String cost = sa.getPayCosts() != null ? sa.getPayCosts().toSimpleString() : "";
-            o = option(opts, "Cast " + name + " " + (cost == null || cost.isBlank() ? "(no cost)" : cost) + from);
+            List<String> paid = new ArrayList<>();
+            for (OptionalCost oc : sa.getOptionalCosts()) {
+                paid.add(oc.getName().isEmpty() ? oc.name() : oc.getName());
+            }
+            String with = paid.isEmpty() ? "" : " with " + String.join(" and ", paid);
+            o = option(opts, "Cast " + name + with + " " + (cost == null || cost.isBlank() ? "(no cost)" : cost) + from);
             o.addProperty("text", desc);
         } else {
             o = option(opts, "Activate " + name + from + ": " + desc);
@@ -858,7 +994,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // 2. Playable non-mana spells and activated abilities
         CardCollection available = ComputerUtilAbility.getAvailableCards(game, player);
         List<SpellAbility> raw = ComputerUtilAbility.getSpellAbilities(available, player);
-        List<SpellAbility> all = ComputerUtilAbility.getOriginalAndAltCostAbilities(raw, player);
+        List<SpellAbility> all = new ArrayList<>();
+        for (SpellAbility base : raw) {
+            base.setActivatingPlayer(player);
+            for (SpellAbility form : GameActionUtil.getAdditionalCostSpell(base)) {
+                List<SpellAbility> ways = new ArrayList<>();
+                ways.add(form);
+                ways.addAll(GameActionUtil.getAlternativeCosts(form, player, false));
+                for (SpellAbility way : ways) {
+                    way.setActivatingPlayer(player);
+                    all.addAll(castVariants(way));
+                }
+            }
+        }
         for (SpellAbility sa : all) {
             if (sa == null || sa.isManaAbility() || sa.isLandAbility()) {
                 continue;
@@ -913,7 +1061,79 @@ public final class LlmPlayerController extends PlayerControllerAi {
         Card host = sa.getHostCard();
         String hostId = host != null ? String.valueOf(host.getId()) : "none";
         String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-        return hostId + "::" + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + desc;
+        StringBuilder costs = new StringBuilder();
+        for (OptionalCost oc : sa.getOptionalCosts()) {
+            costs.append('+').append(oc.name());
+        }
+        if (sa.getAlternativeCost() != null) {
+            costs.append("+alt:").append(sa.getAlternativeCost().name());
+        }
+        return hostId + "::" + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + desc + costs;
+    }
+
+    /**
+     * A play and the same play with each choice of its optional costs (kicker, entwine, buyback, jump-start...), each its
+     * own option: whether to pay them is the pilot's choice, made with the plays in view. Until 2026-12-16 Forge's AI
+     * chose them for every play listed (Savage Beating was offered entwined or not as the AI liked).
+     */
+    private static List<SpellAbility> castVariants(SpellAbility sa) {
+        List<SpellAbility> out = new ArrayList<>();
+        out.add(sa);
+        List<OptionalCostValue> costs = GameActionUtil.getOptionalCostValues(sa);
+        int k = Math.min(costs.size(), 3); // more than three optional costs on one spell: the rest are not offered
+        for (int mask = 1; mask < (1 << k); mask++) {
+            List<OptionalCostValue> pick = new ArrayList<>();
+            for (int i = 0; i < k; i++) {
+                if ((mask & (1 << i)) != 0) {
+                    pick.add(costs.get(i));
+                }
+            }
+            SpellAbility v = GameActionUtil.addOptionalCosts(sa, pick);
+            v.setActivatingPlayer(sa.getActivatingPlayer());
+            out.add(v);
+        }
+        return out;
+    }
+
+    /**
+     * A spell cast by an effect, with the optional costs the pilot pays: it is asked when there are any. Until
+     * 2026-12-16 a spell cast this way never paid them.
+     */
+    private SpellAbility withOptionalCosts(SpellAbility sa) {
+        List<OptionalCostValue> costs = GameActionUtil.getOptionalCostValues(sa);
+        if (costs.isEmpty() || inLoop("optional costs")) {
+            return sa;
+        }
+        JsonArray opts = new JsonArray();
+        for (OptionalCostValue v : costs) {
+            option(opts, "Pay " + v.toString());
+        }
+        List<Integer> picked = choose("choose_modes", frame(sourceName(sa), "Choose the optional costs to pay, if any",
+                spellText(sa), opts, 0, costs.size()));
+        if (picked == null || picked.isEmpty()) {
+            return sa;
+        }
+        List<OptionalCostValue> pick = new ArrayList<>();
+        for (int i : picked) {
+            pick.add(costs.get(i));
+        }
+        SpellAbility v = GameActionUtil.addOptionalCosts(sa, pick);
+        v.setActivatingPlayer(player);
+        return v;
+    }
+
+    /**
+     * How many times to pay a cost a keyword may repeat (multikicker, replicate, escalate...), asked as the spell is cast.
+     */
+    @Override
+    public int chooseNumberForKeywordCost(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
+        if (bypassLlm() || max <= 0 || inLoop("how often to pay a keyword's cost")) {
+            return super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
+        }
+        String what = keyword != null ? keyword.getOriginal().split(":")[0] : "the cost";
+        Integer n = chooseNumberIn(sourceName(sa), "How many times to pay " + what + " (" + cost.toSimpleString() + " each)",
+                prompt != null ? StateSerializer.clip(prompt, 260) : spellText(sa), 0, max);
+        return n != null ? n : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
     }
 
     private boolean stackThreatensMe() {
@@ -1139,27 +1359,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         }
 
+        // A priority window is skipped only when there is nothing the seat could play in it. Until 2026-12-16 the pilot
+        // was asked only in its main phases, at declare attackers and in an opponent's end step, so it could not cast
+        // Savage Beating after blocks or flash in Venser on an opponent's main phase.
         List<SpellAbility> options = collectPlayableOptions();
         if (options.isEmpty()) {
             autoPasses++;
             return null;
-        }
-
-        // In tactical scope, skip empty-stack phases where Commander players almost never act:
-        // - On your own turn: ask in MAIN1, MAIN2, and COMBAT_DECLARE_ATTACKERS (if attackers exist)
-        // - On opponents' turns: ask in END_OF_TURN, or COMBAT_DECLARE_ATTACKERS (if attackers exist)
-        if ("tactical".equals(scope) && game.getStack().isEmpty()) {
-            boolean hasAttackers = game.getPhaseHandler().getCombat() != null
-                    && !game.getPhaseHandler().getCombat().getAttackers().isEmpty();
-            boolean activePhase = isMyTurn
-                    ? (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2
-                       || (phase == PhaseType.COMBAT_DECLARE_ATTACKERS && hasAttackers))
-                    : (phase == PhaseType.END_OF_TURN
-                       || (phase == PhaseType.COMBAT_DECLARE_ATTACKERS && hasAttackers));
-            if (!activePhase) {
-                autoPasses++;
-                return null;
-            }
         }
 
         try {
@@ -1204,11 +1410,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 int k = picked.get(0);
                 if (k < nPlays) {
                     SpellAbility chosen = options.get(k);
-                    chooseXValueIfNeeded(chosen);
-                    if (!populateStepTargets(chosen, null)) {
-                        failedKeysInState.add(saKey(chosen));
-                        return null;
+                    // What Forge's AI left on the play while it looked at it (targets, X) is not the pilot's choice. The
+                    // targets are chosen as it is cast (playChosenSpellAbility), after its modes.
+                    for (SpellAbility cur = chosen; cur != null; cur = cur.getSubAbility()) {
+                        if (cur.usesTargeting()) {
+                            cur.resetTargets();
+                        }
                     }
+                    chosen.setXManaCostPaid(null);
+                    announceIfNeeded(chosen);
                     actionsTakenThisTurn++;
                     passedStackSignature = null;
                     failedKeysInState.add(saKey(chosen));
@@ -1273,6 +1483,144 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private static void actionOption(JsonArray opts, List<String> actions, String action, String label) {
         option(opts, label).addProperty("action", action);
         actions.add(action);
+    }
+
+    /**
+     * Casts or activates the play the pilot chose, in the rules' order: Forge chooses the modes as it casts (the pilot
+     * answers), then the pilot chooses each part's targets, then the costs are paid (CR 601.2b-h). Until 2026-12-16 the
+     * targets were chosen before the cast, and the modes of a modal spell, made afresh as it was cast, had none: Flame of
+     * Anor and Mystic Confluence failed to target after the pilot had chosen their modes and paid for them.
+     */
+    @Override
+    public boolean playChosenSpellAbility(SpellAbility sa) {
+        if (bypassLlm() || sa == null || sa.isLandAbility()) {
+            return super.playChosenSpellAbility(sa);
+        }
+        casting = sa.getHostCard();
+        try {
+            playWithRollback(sa, this::aimChain);
+        } finally {
+            casting = null;
+        }
+        return true;
+    }
+
+    /**
+     * The card being cast by the pilot's play, while it is cast: a choice made while paying for it (delve) is asked only
+     * then, and not when Forge works out whether a play could be paid for.
+     */
+    private Card casting;
+
+    /** Delve: which cards of the graveyard pay for generic mana, and how many (the rest is paid with mana). */
+    @Override
+    public CardCollectionView chooseCardsToDelve(int genericAmount, CardCollection grave) {
+        CardCollectionView ai = super.chooseCardsToDelve(genericAmount, grave);
+        if (bypassLlm() || casting == null || grave == null || grave.isEmpty() || genericAmount <= 0
+                || inLoop("the cards to delve")) {
+            return ai;
+        }
+        int most = Math.min(grave.size(), genericAmount);
+        try {
+            List<Card> chosen = pickCards(casting.getName(), "Delve: exile up to " + most + " card(s) from your graveyard, each "
+                    + "paying {1}", "The generic mana you do not delve is paid with mana; Forge's AI would exile " + ai.size() + ".",
+                    grave, 0, most, false);
+            if (chosen != null) {
+                return new CardCollection(chosen);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsToDelve fallback: " + e);
+            fallback("bridge: chooseCardsToDelve: " + e);
+        }
+        return ai;
+    }
+
+    /** Whether some part of the ability (or of the ability a trigger wraps) has targets. */
+    private static boolean chainTargets(SpellAbility sa) {
+        for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
+            if (cur.usesTargeting()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static SpellAbility unwrap(SpellAbility sa) {
+        return sa instanceof WrappedAbility wa && wa.getWrappedAbility() != null ? wa.getWrappedAbility() : sa;
+    }
+
+    /**
+     * The targets of each part of an ability that has none yet: the root, each mode (a part of its own once chosen) and
+     * each sub-ability. A part that another player aims ("TargetingPlayer") is that player's to aim. False when a part
+     * cannot have the targets it needs.
+     */
+    private boolean aimChain(SpellAbility root) {
+        for (SpellAbility cur = unwrap(root); cur != null; cur = cur.getSubAbility()) {
+            if (!cur.usesTargeting() || !cur.getTargets().isEmpty()) {
+                continue;
+            }
+            cur.setActivatingPlayer(player);
+            if (cur.hasParam("TargetingPlayer")) {
+                PlayerCollection choosers = AbilityUtils.getDefinedPlayers(cur.getHostCard(), cur.getParam("TargetingPlayer"), cur);
+                Player chooser = choosers.size() == 1 ? choosers.get(0)
+                        : chooseSingleEntityForEffect(choosers, null, cur, "Choose the player who chooses the targets", false, null, null);
+                if (chooser == null) {
+                    return false;
+                }
+                cur.setTargetingPlayer(chooser);
+                if (!chooser.getController().chooseTargetsFor(cur)) {
+                    return false;
+                }
+            } else if (!chooseTargetsFor(cur)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * A triggered ability of this seat, as it goes on the stack (or resolves, a static trigger): the pilot chooses its
+     * modes and the targets of each part. Until 2026-12-16 Forge's AI aimed them all (Venser's bounce, Waterdeep
+     * Prodigy's card, the targets of doubled triggers), a modal trigger lost the targets of the modes the pilot chose,
+     * and the AI could veto an optional static trigger before the pilot was asked about it. An ability with nothing to
+     * aim is readied by Forge, which does no more than that when the ability must go on the stack.
+     */
+    @Override
+    protected boolean prepareSingleSa(Card host, SpellAbility sa, boolean isMandatory) {
+        if (bypassLlm()) {
+            return super.prepareSingleSa(host, sa, isMandatory);
+        }
+        if (sa.getApi() != ApiType.Charm && !chainTargets(sa)) {
+            return super.prepareSingleSa(host, sa, true);
+        }
+        if (inLoop("the modes and targets of a trigger")) {
+            return super.prepareSingleSa(host, sa, isMandatory);
+        }
+        try {
+            if (sa.getApi() == ApiType.Charm && !CharmEffect.makeChoices(sa)) {
+                return false;
+            }
+            return aimChain(sa);
+        } catch (RuntimeException e) {
+            System.err.println("[fcsim-bridge] prepareSingleSa fallback: " + e);
+            fallback("bridge: prepareSingleSa: " + e);
+            return super.prepareSingleSa(host, sa, isMandatory);
+        }
+    }
+
+    /** An ability resolved without the stack (a replacement effect's, an opening hand's): the pilot aims it. */
+    @Override
+    public void playSpellAbilityNoStack(SpellAbility effectSA, boolean canSetupTargets) {
+        if (bypassLlm() || !canSetupTargets || !chainTargets(effectSA) || inLoop("the targets of an ability without the stack")) {
+            super.playSpellAbilityNoStack(effectSA, canSetupTargets);
+            return;
+        }
+        for (SpellAbility cur = unwrap(effectSA); cur != null; cur = cur.getSubAbility()) {
+            if (cur.usesTargeting()) {
+                cur.resetTargets(); // the ability is the card's own, and may keep the targets of its last use
+            }
+        }
+        aimChain(effectSA);
+        ComputerUtil.playNoStack(player, effectSA, game, true);
     }
 
     /**
@@ -1558,10 +1906,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
             sa.setActivatingPlayer(player);
             // Note: do NOT call sa.canPlay() here — during PlayEffect resolution nobody has priority,
             // so Forge already validated legality before calling playSaFromPlayEffect.
+            sa = withOptionalCosts(sa);
+            for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
+                cur.setActivatingPlayer(player);
+                if (cur.usesTargeting()) {
+                    cur.resetTargets(); // the card's own spell may keep the targets Forge's AI gave it while looking at it
+                }
+            }
             // Modal (Charm) spells (e.g. Savage Beating, Will of the Jeskai, Flame of Anor) MUST choose modes
             // before ComputerUtil.playStack(), otherwise they resolve with zero chosen modes as a no-op!
             for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
-                cur.setActivatingPlayer(player);
                 if (cur.getApi() == ApiType.Charm) {
                     if (!CharmEffect.makeChoices(cur)) {
                         dropped("no modes chosen: " + sa.getHostCard().getName());
@@ -1569,8 +1923,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                 }
             }
-            chooseXValueIfNeeded(sa);
-            if (!populateStepTargets(sa, null)) {
+            announceIfNeeded(sa);
+            if (!aimChain(sa)) {
                 dropped("no legal targets: " + sa.getHostCard().getName());
                 return false;
             }
@@ -1579,7 +1933,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 dropped("cost unpayable: " + sa.getHostCard().getName());
                 return false;
             }
-            boolean ok = ComputerUtil.playStack(sa, player, game);
+            boolean ok;
+            casting = sa.getHostCard();
+            try {
+                ok = ComputerUtil.playStack(sa, player, game);
+            } finally {
+                casting = null;
+            }
             if (!ok) {
                 System.err.println("[fcsim-bridge] playSaFromPlayEffect: playStack=false for " + sa.getHostCard() + " targets=" + sa.getTargets() + " restrictions=" + sa.checkRestrictions(player));
             }
@@ -1591,89 +1951,140 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    /**
+     * The legal targets of a part of an ability, passing the filter: the spells and abilities on the stack for a part that
+     * can target only those (counterspells), else the players and cards Forge lists (which include spells on the stack
+     * for "target spell or permanent").
+     */
+    private List<GameObject> targetCandidates(SpellAbility sa, Predicate<GameObject> filter) {
+        TargetRestrictions tgt = sa.getTargetRestrictions();
+        List<GameObject> out = new ArrayList<>();
+        if (tgt == null) {
+            return out;
+        }
+        if (onlyStackTargets(tgt)) {
+            for (SpellAbilityStackInstance si : getLegalStackTargets(sa)) {
+                if (filter == null || filter.test(si.getSpellAbility())) {
+                    out.add(si.getSpellAbility());
+                }
+            }
+        } else {
+            for (GameEntity ge : tgt.getAllCandidates(sa, false)) {
+                if (filter == null || filter.test(ge)) {
+                    out.add(ge);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** A target as an option: a spell or ability on the stack, a player, or a card where it is. */
+    private void targetOption(JsonArray opts, GameObject o) {
+        if (o instanceof SpellAbility tsa) {
+            for (SpellAbilityStackInstance si : game.getStack()) {
+                if (si.getSpellAbility() == tsa) {
+                    stackOption(opts, si);
+                    return;
+                }
+            }
+            option(opts, tsa.getHostCard() != null ? tsa.getHostCard().getName() : "ability").addProperty("text",
+                    StateSerializer.clip(tsa.getStackDescription(), 220));
+        } else if (o instanceof GameEntity ge) {
+            entityOption(opts, ge);
+        }
+    }
+
+    /**
+     * The pilot's targets, min to max of the candidates (interchangeable cards grouped), those in `current` marked; in
+     * the order chosen. Null when there is no answer (counted).
+     */
+    private List<GameObject> pickTargets(SpellAbility sa, String title, List<GameObject> cands, int min, int max,
+                                         Collection<GameObject> current) {
+        List<List<GameObject>> groups = groupSame(cands);
+        JsonArray opts = new JsonArray();
+        for (List<GameObject> g : groups) {
+            targetOption(opts, g.get(0));
+            if (current != null && g.stream().anyMatch(current::contains)) {
+                opts.get(opts.size() - 1).getAsJsonObject().addProperty("current_target", true);
+            }
+        }
+        List<Integer> picked = choose("choose_targets", withCopies(targetFrame(sa, title, opts, min, max), groups));
+        return picked == null ? null : expand(picked, groups);
+    }
+
+    /**
+     * The targets of one part of an ability. The pilot chooses them unless the legal ones are no more than the part
+     * needs; and for an amount divided among them (Ral's -2, Fiery Confluence's damage), how much each one gets.
+     * Until 2026-12-16 divided amounts were left to Forge's AI, targets and all.
+     */
     @Override
     public boolean chooseTargetsFor(SpellAbility sa) {
-        if (bypassLlm() || sa == null || !sa.usesTargeting()) {
-            return super.chooseTargetsFor(sa);
-        }
-        // Divided-as-you-choose effects (e.g. Ral, Leyline Prodigy -2, Forked Bolt) require Forge's
-        // divided damage allocation map alongside targets; delegate to AI to prevent null getDividedValue NPE.
-        if (sa.isDividedAsYouChoose()) {
+        if (bypassLlm() || sa == null || !sa.usesTargeting() || sa.getTargetRestrictions() == null) {
             return super.chooseTargetsFor(sa);
         }
         try {
             TargetRestrictions tgt = sa.getTargetRestrictions();
-            if (tgt == null) return super.chooseTargetsFor(sa);
             int min = tgt.getMinTargets(sa.getHostCard(), sa);
             int max = tgt.getMaxTargets(sa.getHostCard(), sa);
-            boolean stackTarget = onlyStackTargets(tgt);
-            if (stackTarget) {
-                List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
-                if (stackCands.size() < min) {
-                    return false;
-                }
-                if (stackCands.size() <= 1 && min == stackCands.size()) {
-                    sa.resetTargets();
-                    for (SpellAbilityStackInstance si : stackCands) {
-                        sa.getTargets().add(si.getSpellAbility());
-                    }
-                    return true;
-                }
-                JsonArray opts = new JsonArray();
-                for (SpellAbilityStackInstance si : stackCands) {
-                    stackOption(opts, si);
-                }
-                List<Integer> picked = choose("choose_targets", targetFrame(sa, null, opts, min, max));
-                if (picked != null) {
-                    sa.resetTargets();
-                    for (int idx : picked) {
-                        sa.getTargets().add(stackCands.get(idx).getSpellAbility());
-                    }
-                    return true;
-                }
-                return super.chooseTargetsFor(sa);
+            sa.clearTargets(); // and, for a divided amount, works it out
+            if (sa.isDividedAsYouChoose() && sa.getDividedValue() != null) {
+                max = Math.min(max, Math.max(1, sa.getDividedValue())); // at least one to each target
             }
-            List<GameEntity> cands = tgt.getAllCandidates(sa, false);
-            if (cands == null || cands.size() < min) {
+            List<GameObject> cands = targetCandidates(sa, null);
+            if (cands.size() < min) {
                 return false;
             }
-            if (cands.size() <= 1 && min == cands.size()) {
-                sa.resetTargets();
-                for (GameEntity ge : cands) sa.getTargets().add(ge);
-                return true;
+            List<GameObject> picked = cands.size() <= min ? cands : pickTargets(sa, null, cands, min, max, null);
+            if (picked == null) {
+                return super.chooseTargetsFor(sa);
             }
-            if (cands.size() > 35) {
-                // In 4-player Commander, "target permanent" spells easily exceed 35 candidates because of basic lands.
-                // Keep all nonland permanents and players (plus nonbasic lands if room) so the LLM still chooses!
-                List<GameEntity> filtered = new ArrayList<>();
-                for (GameEntity ge : cands) {
-                    if (!(ge instanceof Card c) || !c.isLand()) {
-                        filtered.add(ge);
-                    }
+            for (GameObject o : picked) {
+                // each was legal alone; a rule across targets (different controllers, names) is checked as they are added
+                if (!sa.canTarget(o)) {
+                    sa.clearTargets();
+                    fallback("bridge: choose_targets: a target broke a rule across the targets of " + sourceName(sa));
+                    return super.chooseTargetsFor(sa);
                 }
-                if (filtered.size() >= min) {
-                    cands = filtered.size() > 35 ? filtered.subList(0, 35) : filtered;
-                } else {
-                    cands = cands.subList(0, 35);
-                }
+                sa.getTargets().add(o);
             }
-            JsonArray opts = new JsonArray();
-            for (GameEntity ge : cands) {
-                entityOption(opts, ge);
+            if (sa.isDividedAsYouChoose() && !picked.isEmpty() && !divideAmong(sa, picked, sa.getDividedValue())) {
+                sa.clearTargets();
+                return super.chooseTargetsFor(sa);
             }
-            List<Integer> picked = choose("choose_targets", targetFrame(sa, null, opts, min, max));
-            if (picked != null) {
-                sa.resetTargets();
-                for (int idx : picked) {
-                    sa.getTargets().add(cands.get(idx));
-                }
-                return true;
-            }
+            return true;
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseTargetsFor fallback: " + e);
             fallback("bridge: chooseTargetsFor: " + e);
         }
         return super.chooseTargetsFor(sa);
+    }
+
+    /**
+     * An amount divided among the chosen targets, at least one each (CR 601.2d): the pilot says what each target but the
+     * last gets, and the last gets the rest. False when there is no answer (counted).
+     */
+    private boolean divideAmong(SpellAbility sa, List<GameObject> targets, Integer total) {
+        if (total == null) {
+            return false;
+        }
+        int left = total;
+        for (int i = 0; i < targets.size(); i++) {
+            GameObject t = targets.get(i);
+            int after = targets.size() - 1 - i;
+            int amount = left - after;
+            if (after > 0 && amount > 1) {
+                String what = t instanceof GameEntity ge ? entityLabel(ge) : String.valueOf(t);
+                Integer v = chooseNumberIn(sourceName(sa), "Divide " + total + ": how much goes to " + what
+                        + " (" + left + " left for it and the " + after + " target(s) after it)", spellText(sa), 1, amount);
+                if (v == null) {
+                    return false;
+                }
+                amount = v;
+            }
+            sa.addDividedAllocation(t, amount);
+            left -= amount;
+        }
+        return true;
     }
 
     private static JsonObject targetFrame(SpellAbility sa, String prefix, JsonArray opts, int min, int max) {
@@ -1711,40 +2122,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
                                                    int min, int max, boolean isOptional, Map<String, Object> params) {
-        if (bypassLlm() || sourceList == null || sourceList.isEmpty() || (sourceList.size() <= min && !isOptional)) {
+        if (bypassLlm() || sourceList == null || sourceList.isEmpty() || (sourceList.size() <= min && !isOptional)
+                || inLoop("cards for an effect")) {
             return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
         }
         try {
-            // Deduplicate by card name when choosing from a large pool (e.g. library tutor / fetchland)
-            List<Card> uniqueList = new ArrayList<>();
-            if (sourceList.size() > 25) {
-                Set<String> seenNames = new HashSet<>();
-                for (Card c : sourceList) {
-                    if (seenNames.add(c.getName())) {
-                        uniqueList.add(c);
-                    }
-                }
-            } else {
-                for (Card c : sourceList) uniqueList.add(c);
-            }
-            if (uniqueList.size() <= 1 && !isOptional && min <= 1) {
-                return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
-            }
-            if (uniqueList.size() > 120) {
-                return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
-            }
-            JsonArray opts = new JsonArray();
-            for (Card c : uniqueList) {
-                cardOption(opts, c, uniqueList.size() <= 15);
-            }
             String t = title != null && !title.isEmpty() ? title : "Choose cards";
-            List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, isOptional ? 0 : min, max));
-            if (picked != null) {
-                CardCollection chosen = new CardCollection();
-                for (int idx : picked) {
-                    chosen.add(uniqueList.get(idx));
-                }
-                return chosen;
+            List<Card> chosen = pickCards(sourceName(sa), t, spellText(sa), sourceList, isOptional ? 0 : min, max, false);
+            if (chosen != null) {
+                return new CardCollection(chosen);
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseCardsForEffect fallback: " + e);
@@ -1768,9 +2154,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
-        if (!"full".equals(scope) && optionList.size() > 60) {
-            return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
-        }
         try {
             SpellAbility play = playEffect(sa);
             List<T> list = new ArrayList<>();
@@ -1788,6 +2171,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             if (list.size() == 1 && !isOptional && play != null) {
                 return list.get(0);
+            }
+            if (play == null) {
+                // one of interchangeable cards is any of them: one option each kind (a search of 40 lands, 9 of them Islands)
+                List<T> kinds = new ArrayList<>();
+                groupSame(list).forEach(g -> kinds.add(g.get(0)));
+                if (kinds.size() == 1 && !isOptional) {
+                    return kinds.get(0);
+                }
+                list = kinds;
             }
             JsonArray opts = new JsonArray();
             for (T item : list) {
@@ -1826,13 +2218,263 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (abilities.size() == 1) {
             return abilities.get(0);
         }
-        // Multiple playable faces/abilities on a chosen PlayEffect card (e.g. split card / adventure): pick first playable spell or ask LLM
-        for (SpellAbility sa : abilities) {
-            if (sa.isSpell()) {
-                return sa;
-            }
+        // Which face or way to cast a card an effect lets it play (a split card's halves, an adventure, a land or a
+        // spell): until 2026-12-16 the first spell was taken.
+        if (inLoop("which way to play a card")) {
+            return super.getAbilityToPlay(hostCard, abilities, triggerEvent);
         }
-        return abilities.get(0);
+        try {
+            JsonArray opts = new JsonArray();
+            for (SpellAbility sa : abilities) {
+                playOption(opts, sa);
+            }
+            List<Integer> picked = choose("choose_entity", frame(hostCard != null ? hostCard.getName() : "",
+                    "Choose how to play this card", null, opts, 1, 1));
+            if (picked != null) {
+                return abilities.get(picked.get(0));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] getAbilityToPlay fallback: " + e);
+            fallback("bridge: getAbilityToPlay: " + e);
+        }
+        return super.getAbilityToPlay(hostCard, abilities, triggerEvent);
+    }
+
+    /**
+     * How an attacker's combat damage is divided among its blockers (and, with trample, the player or planeswalker it
+     * attacks): the pilot says what each but the last gets, the last gets the rest. Until 2026-12-16 Forge's AI did.
+     */
+    @Override
+    public Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining,
+                                                 int damageDealt, GameEntity defender, boolean overrideOrder) {
+        boolean trample = defender != null && attacker.hasKeyword(forge.game.keyword.Keyword.TRAMPLE);
+        int recipients = (blockers != null ? blockers.size() : 0) + (trample ? 1 : 0);
+        if (bypassLlm() || recipients < 2 || damageDealt <= 0 || inLoop("combat damage assignment")) {
+            return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+        }
+        try {
+            boolean deathtouch = attacker.hasKeyword(forge.game.keyword.Keyword.DEATHTOUCH);
+            Map<Card, Integer> out = new LinkedHashMap<>();
+            int left = damageDealt;
+            int lethalAll = 0;
+            List<Card> list = new ArrayList<>(blockers);
+            for (int i = 0; i < list.size(); i++) {
+                Card b = list.get(i);
+                int lethal = deathtouch ? 1 : Math.max(0, b.getLethalDamage());
+                lethalAll += lethal;
+                boolean last = i == list.size() - 1 && !trample;
+                int amount = left;
+                if (!last && left > 0) {
+                    Integer v = chooseNumberIn(attacker.getName(), "Combat damage: " + damageDealt + " to divide. How much to "
+                            + entityLabel(b) + " (lethal is " + lethal + ")?", left + " left for it and the rest", 0, left);
+                    if (v == null) {
+                        return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+                    }
+                    amount = v;
+                }
+                out.put(b, amount);
+                left -= amount;
+            }
+            if (trample) {
+                // CR 702.19c: the player may get damage only once each blocker has been assigned lethal damage
+                if (left > 0 && out.values().stream().mapToInt(Integer::intValue).sum() < lethalAll) {
+                    fallback("bridge: combat damage: trample past blockers without lethal to each");
+                    return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+                }
+                out.put(null, left);
+            }
+            return out;
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] assignCombatDamage fallback: " + e);
+            fallback("bridge: assignCombatDamage: " + e);
+        }
+        return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+    }
+
+    /** What to do with cards in the opening hand that may act before the game (Leyline, Chancellor, Gemstone Caverns). */
+    @Override
+    public List<SpellAbility> chooseSaToActivateFromOpeningHand(List<SpellAbility> usable) {
+        if (bypassLlm() || usable == null || usable.isEmpty()) {
+            return super.chooseSaToActivateFromOpeningHand(usable);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (SpellAbility sa : usable) {
+                option(opts, sourceName(sa) + ": " + StateSerializer.clip(sa.getDescription(), 220));
+            }
+            List<Integer> picked = choose("choose_cards", frame("", "Before the game: choose which of these to use",
+                    null, opts, 0, usable.size()));
+            if (picked != null) {
+                List<SpellAbility> out = new ArrayList<>();
+                for (int i : picked) {
+                    out.add(usable.get(i));
+                }
+                return out;
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSaToActivateFromOpeningHand fallback: " + e);
+            fallback("bridge: chooseSaToActivateFromOpeningHand: " + e);
+        }
+        return super.chooseSaToActivateFromOpeningHand(usable);
+    }
+
+    /** Whether to apply an optional replacement ("you may"), asked as it would apply. */
+    @Override
+    public boolean confirmReplacementEffect(ReplacementEffect replacementEffect, SpellAbility effectSA, GameEntity affected, String question) {
+        if (bypassLlm() || inLoop("an optional replacement")) {
+            return super.confirmReplacementEffect(replacementEffect, effectSA, affected, question);
+        }
+        Card host = replacementEffect != null ? replacementEffect.getHostCard() : null;
+        Boolean yes = chooseYesNo(host != null ? host.getName() : "", "Apply this replacement effect?",
+                StateSerializer.clip(question != null && !question.isEmpty() ? question
+                        : replacementEffect != null ? replacementEffect.getDescription() : "", 260), "Yes", "No");
+        return yes != null ? yes : super.confirmReplacementEffect(replacementEffect, effectSA, affected, question);
+    }
+
+    /** Which of several replacement effects applies first, when this seat chooses (CR 616.1). */
+    @Override
+    public ReplacementEffect chooseSingleReplacementEffect(List<ReplacementEffect> possibleReplacers) {
+        if (bypassLlm() || possibleReplacers == null || possibleReplacers.size() < 2 || inLoop("which replacement applies first")) {
+            return super.chooseSingleReplacementEffect(possibleReplacers);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (ReplacementEffect re : possibleReplacers) {
+                Card host = re.getHostCard();
+                option(opts, (host != null ? host.getName() + ": " : "") + StateSerializer.clip(re.getDescription(), 220));
+            }
+            List<Integer> picked = choose("choose_entity", frame("", "Choose the replacement effect to apply first",
+                    null, opts, 1, 1));
+            if (picked != null) {
+                return possibleReplacers.get(picked.get(0));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseSingleReplacementEffect fallback: " + e);
+            fallback("bridge: chooseSingleReplacementEffect: " + e);
+        }
+        return super.chooseSingleReplacementEffect(possibleReplacers);
+    }
+
+    /**
+     * A card name to choose (Pithing Needle, Demonic Consultation, Meddling Mage): the pilot picks among the names that
+     * fit of the cards it has seen, its own and those in public zones; "another name" leaves it to Forge's AI (counted).
+     */
+    @Override
+    public String chooseCardName(SpellAbility sa, Predicate<ICardFace> cpp, String valid, String message) {
+        if (bypassLlm() || inLoop("a card name")) {
+            return super.chooseCardName(sa, cpp, valid, message);
+        }
+        try {
+            Map<String, ICardFace> seen = new TreeMap<>();
+            for (Card c : game.getCardsInGame()) {
+                ZoneType z = c.getZone() != null ? c.getZone().getZoneType() : null;
+                boolean known = player.equals(c.getOwner()) || (z != null && !z.isHidden() && !(z == ZoneType.Exile && c.isFaceDown()));
+                if (!known || c.isToken() || c.getRules() == null) {
+                    continue;
+                }
+                for (ICardFace face : c.getRules().getAllFaces()) {
+                    if (face != null && (cpp == null || cpp.test(face))) {
+                        seen.putIfAbsent(face.getName(), face);
+                    }
+                }
+            }
+            if (!seen.isEmpty()) {
+                List<String> names = new ArrayList<>(seen.keySet());
+                JsonArray opts = new JsonArray();
+                for (String n : names) {
+                    option(opts, n);
+                }
+                option(opts, "Another name (Forge's AI names one)").addProperty("other", true);
+                List<Integer> picked = choose("choose_entity", frame(sourceName(sa), message != null && !message.isEmpty()
+                        ? StateSerializer.clip(message, 200) : "Name a card", spellText(sa), opts, 1, 1));
+                if (picked != null && picked.get(0) < names.size()) {
+                    return names.get(picked.get(0));
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardName fallback: " + e);
+            fallback("bridge: chooseCardName: " + e);
+            return super.chooseCardName(sa, cpp, valid, message);
+        }
+        fallback("name: Forge's AI names a card no card in view has");
+        return super.chooseCardName(sa, cpp, valid, message);
+    }
+
+    @Override
+    public String chooseCardName(SpellAbility sa, List<ICardFace> faces, String message) {
+        if (bypassLlm() || faces == null || faces.size() < 2 || inLoop("a card name")) {
+            return super.chooseCardName(sa, faces, message);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (ICardFace face : faces) {
+                option(opts, face.getName()).addProperty("text", StateSerializer.clip(face.getOracleText(), 200));
+            }
+            List<Integer> picked = choose("choose_entity", frame(sourceName(sa), message != null && !message.isEmpty()
+                    ? StateSerializer.clip(message, 200) : "Name a card", spellText(sa), opts, 1, 1));
+            if (picked != null) {
+                return faces.get(picked.get(0)).getName();
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardName fallback: " + e);
+            fallback("bridge: chooseCardName: " + e);
+        }
+        return super.chooseCardName(sa, faces, message);
+    }
+
+    /** A two-way choice an effect gives (odd or even, heads or tails, tap or untap...). */
+    @Override
+    public boolean chooseBinary(SpellAbility sa, String question, BinaryChoiceType kindOfChoice, Boolean defaultVal) {
+        if (bypassLlm() || kindOfChoice == null || inLoop("a two-way choice")) {
+            return super.chooseBinary(sa, question, kindOfChoice, defaultVal);
+        }
+        String[] labels = switch (kindOfChoice) {
+            case HeadsOrTails -> new String[]{"Heads", "Tails"};
+            case TapOrUntap -> new String[]{"Tap", "Untap"};
+            case OddsOrEvens -> new String[]{"Odd", "Even"};
+            case UntapOrLeaveTapped -> new String[]{"Untap", "Leave tapped"};
+            case PlayOrDraw -> new String[]{"Play", "Draw"};
+            case LeftOrRight -> new String[]{"Left", "Right"};
+            case AddOrRemove -> new String[]{"Add", "Remove"};
+            case IncreaseOrDecrease -> new String[]{"Increase", "Decrease"};
+        };
+        Boolean first = chooseYesNo(sourceName(sa), question != null ? StateSerializer.clip(question, 200) : "Choose one",
+                spellText(sa), labels[0], labels[1]);
+        return first != null ? first : super.chooseBinary(sa, question, kindOfChoice, defaultVal);
+    }
+
+    /** Which kind of counter, when an effect lets this seat choose. */
+    @Override
+    public CounterType chooseCounterType(List<CounterType> options, SpellAbility sa, String prompt, Map<String, Object> params) {
+        if (bypassLlm() || options == null || options.size() < 2 || inLoop("a kind of counter")) {
+            return super.chooseCounterType(options, sa, prompt, params);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (CounterType ct : options) {
+                option(opts, ct.getName());
+            }
+            List<Integer> picked = choose("choose_entity", frame(sourceName(sa), prompt != null && !prompt.isEmpty()
+                    ? StateSerializer.clip(prompt, 200) : "Choose a kind of counter", spellText(sa), opts, 1, 1));
+            if (picked != null) {
+                return options.get(picked.get(0));
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCounterType fallback: " + e);
+            fallback("bridge: chooseCounterType: " + e);
+        }
+        return super.chooseCounterType(options, sa, prompt, params);
+    }
+
+    /** Whether to use an optional static ability ("you may have ... enter as a copy"), asked as it would apply. */
+    @Override
+    public boolean confirmStaticApplication(Card hostCard, PlayerActionConfirmMode mode, String message, String logic) {
+        if (bypassLlm() || inLoop("an optional static ability")) {
+            return super.confirmStaticApplication(hostCard, mode, message, logic);
+        }
+        Boolean yes = chooseYesNo(hostCard != null ? hostCard.getName() : "", "Yes or no",
+                StateSerializer.clip(message != null ? message : "", 260), "Yes", "No");
+        return yes != null ? yes : super.confirmStaticApplication(hostCard, mode, message, logic);
     }
 
     /** Whether some spell of the card has the targets it needs right now (a spell without targets always does). */
@@ -1854,35 +2496,27 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return playEffect(sa) != null;
     }
 
-    private static boolean isStrategicConfirm(SpellAbility sa, String message) {
-        String src = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName().toLowerCase() : "";
-        String msg = message != null ? message.toLowerCase() : "";
-        if (src.contains("lim-d") || src.contains("ponder") || src.contains("ashling")
-                || src.contains("raff") || src.contains("baral") || src.contains("sakashima")
-                || src.contains("necropotence") || src.contains("ad nauseam") || src.contains("bolas's citadel")
-                || src.contains("sylvan library") || src.contains("chrome mox")) {
-            return true;
-        }
-        return msg.contains("pay ") || msg.contains("discard") || msg.contains("sacrifice")
-                || msg.contains("exile") || msg.contains("shuffle") || msg.contains("transform")
-                || msg.contains("tap ") || msg.contains("copy ") || msg.contains("life");
-    }
-
     @Override
     public boolean confirmAction(SpellAbility sa, PlayerActionConfirmMode mode, String message,
                                  List<String> options, Card cardToShow, Map<String, Object> params) {
-        if (bypassLlm() || activeLoop != null) {
+        if (bypassLlm()) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
+        }
+        if (mode == PlayerActionConfirmMode.ChangeZoneGeneral && declinedMove) {
+            declinedMove = false;
+            return true; // the pilot chose no card: it stops searching
         }
         // A "you may cast" effect (Gandalf, Party Guest; Gale; Surge to Victory's copies) asks this only when one card fits,
         // and then nobody has chosen it: chooseSingleEntityForEffect handed over the lone card without asking. So ask the
         // pilot, unless the card has no legal target and could not be cast anyway. Until 2026-12-13 this said yes for the
-        // pilot, so a lone fitting card was cast even when the pilot meant to keep it.
+        // pilot, so a lone fitting card was cast even when the pilot meant to keep it. Every other confirm is the pilot's
+        // too: until 2026-12-16 only those whose text had words like "pay" or "sacrifice", or whose card was on a list,
+        // were put to it.
         boolean playPrompt = hasPlayApi(sa);
         if (playPrompt && cardToShow != null && !hasCastableSpell(cardToShow)) {
             return false;
         }
-        if (!playPrompt && !"full".equals(scope) && !isStrategicConfirm(sa, message)) {
+        if (inLoop("a yes-or-no question")) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         try {
@@ -1916,16 +2550,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean confirmTrigger(WrappedAbility wrapper) {
-        if (bypassLlm() || wrapper == null || activeLoop != null) {
+        if (bypassLlm() || wrapper == null) {
             return super.confirmTrigger(wrapper);
         }
         // Always accept optional Play triggers (e.g. Gandalf, Party Guest, Suspend, Cascade/Discover)
         // so the LLM gets to choose (or decline) the spell in chooseSingleEntityForEffect instead of
         // letting Forge AI silently veto the trigger.
-        if (hasPlayApi(wrapper)) {
+        if (wrapper.isMandatory() || hasPlayApi(wrapper)) {
             return true;
         }
-        if (!"full".equals(scope) && !isStrategicConfirm(wrapper, wrapper.getDescription())) {
+        if (inLoop("whether to use an optional trigger")) {
             return super.confirmTrigger(wrapper);
         }
         try {
@@ -1945,52 +2579,46 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.confirmTrigger(wrapper);
     }
 
+    /**
+     * The order this seat's simultaneous triggers and copies go on the stack: the pilot gives the order they resolve in,
+     * the first to resolve first; identical ones are one option with copies. Until 2026-12-16 a list of card names (Sands
+     * of Time, Tangle Wire, Pacts) ordered them.
+     */
     @Override
     public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
-        List<SpellAbility> ordered = super.orderSimultaneousSa(activePlayerSAs);
-        if (ordered == null || ordered.size() < 2) {
-            return ordered;
+        if (bypassLlm() || activePlayerSAs == null || activePlayerSAs.size() < 2) {
+            return super.orderSimultaneousSa(activePlayerSAs);
         }
-        // LIFO stack: index 0 is pushed FIRST (bottom = resolves LAST), last index is pushed LAST (top = resolves FIRST).
-        boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
-        List<SpellAbility> copy = new ArrayList<>(ordered);
-        copy.sort((a, b) -> Integer.compare(simultaneousTriggerPriority(a, isMyTurn), simultaneousTriggerPriority(b, isMyTurn)));
-        return copy;
-    }
-
-    private static int simultaneousTriggerPriority(SpellAbility sa, boolean isMyTurn) {
-        String name = sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
-        String desc = sa != null && sa.getDescription() != null ? sa.getDescription().toLowerCase() : "";
-        if (isMyTurn) {
-            // Your upkeep: Pact/upkeep payments & Ring life loss go on BOTTOM (resolve LAST),
-            // Sands of Time resolves BEFORE them to untap lands/rocks, and Thran Turbine & Tangle Wire
-            // resolve BEFORE Sands (Turbine gives {C}{C} for first copy; Wire taps before Sands untaps!).
-            if (name.contains("Pact") || desc.contains("you lose the game")) {
-                return 10;
-            }
-            if ("The One Ring".equals(name) || "Mystic Remora".equals(name) || "Mana Vault".equals(name)) {
-                return 20;
-            }
-            if ("Sands of Time".equals(name)) {
-                return 70;
-            }
-            if ("Tangle Wire".equals(name)) {
-                return 80;
-            }
-            if ("Thran Turbine".equals(name)) {
-                return 90;
-            }
-            return 50;
-        } else {
-            // Opponent's upkeep: Sands of Time resolves FIRST (untaps their board), THEN Tangle Wire taps 4!
-            if ("Tangle Wire".equals(name)) {
-                return 20;
-            }
-            if ("Sands of Time".equals(name)) {
-                return 80;
-            }
-            return 50;
+        Map<String, List<SpellAbility>> byText = new LinkedHashMap<>();
+        for (SpellAbility sa : activePlayerSAs) {
+            String text = sourceName(sa) + "|" + sa.isCopied() + "|" + sa.getStackDescription();
+            byText.computeIfAbsent(text, k -> new ArrayList<>()).add(sa);
         }
+        if (byText.size() < 2 || inLoop("the order of simultaneous triggers")) {
+            return super.orderSimultaneousSa(activePlayerSAs);
+        }
+        try {
+            List<List<SpellAbility>> groups = new ArrayList<>(byText.values());
+            JsonArray opts = new JsonArray();
+            for (List<SpellAbility> g : groups) {
+                SpellAbility sa = g.get(0);
+                JsonObject o = option(opts, sourceName(sa) + (sa.isCopied() ? " (a copy)" : sa.isTrigger() ? " (trigger)" : ""));
+                o.addProperty("text", StateSerializer.clip(sa.getStackDescription(), 220));
+            }
+            int n = activePlayerSAs.size();
+            JsonObject f = frame("", "Order your simultaneous triggers: list all of them, the first to resolve first", null, opts, n, n);
+            f.addProperty("ordered", true);
+            List<Integer> picked = choose("choose_cards", withCopies(f, groups));
+            if (picked != null) {
+                List<SpellAbility> resolveOrder = expand(picked, groups);
+                Collections.reverse(resolveOrder); // the last to resolve goes on the stack first
+                return resolveOrder;
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] orderSimultaneousSa fallback: " + e);
+            fallback("bridge: orderSimultaneousSa: " + e);
+        }
+        return super.orderSimultaneousSa(activePlayerSAs);
     }
 
     // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
@@ -2002,6 +2630,39 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         String d = StateSerializer.clip(sa.getDescription(), 260);
         return d.isEmpty() && sa.getHostCard() != null ? StateSerializer.clip(sa.getHostCard().getOracleText(), 280) : d;
+    }
+
+    /**
+     * What a play announces as it is cast (CR 601.2b): the variables its script names ("Announce"), then X. Forge's AI
+     * leaves its own numbers on a play while it looks at it, and the pilot's play carried them for every variable but X.
+     */
+    private void announceIfNeeded(SpellAbility sa) {
+        if (bypassLlm() || sa == null || sa.isCopied()) {
+            return;
+        }
+        String announce = sa.getParam("Announce");
+        if (announce != null) {
+            try {
+                for (String aVar : announce.split(",")) {
+                    String var = aVar.trim();
+                    if (var.isEmpty() || "X".equalsIgnoreCase(var)) {
+                        continue; // X: as for any X, from the mana there is
+                    }
+                    org.apache.commons.lang3.Range<Integer> range = AbilityUtils.getAnnouncementBounds(sa, var);
+                    int min = range.getMinimum();
+                    int max = range.getMaximum() == Integer.MAX_VALUE ? min + 20 : range.getMaximum();
+                    Integer v = max <= min ? Integer.valueOf(min) : chooseNumberIn(sourceName(sa), "Choose " + var, spellText(sa), min, max);
+                    if (v != null) {
+                        sa.setSVar(var, v.toString());
+                        sa.getHostCard().setSVar(var, v.toString());
+                    }
+                }
+            } catch (RuntimeException e) {
+                System.err.println("[fcsim-bridge] announce fallback: " + e);
+                fallback("bridge: announce: " + e);
+            }
+        }
+        chooseXValueIfNeeded(sa);
     }
 
     private void chooseXValueIfNeeded(SpellAbility sa) {
@@ -2048,7 +2709,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (maxX < minX) {
                 return;
             }
-            if (maxX == minX || activeLoop != null) {
+            if (maxX == minX || inLoop("X")) {
                 sa.setXManaCostPaid(maxX);
                 return;
             }
@@ -2062,7 +2723,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public Integer announceRequirements(SpellAbility ability, int min, int max, String announce) {
-        if (bypassLlm() || activeLoop != null || max <= min) {
+        if (bypassLlm() || max <= min || inLoop("announceRequirements")) {
             return super.announceRequirements(ability, min, max, announce);
         }
         try {
@@ -2078,153 +2739,233 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.announceRequirements(ability, min, max, announce);
     }
 
-    private static boolean isPureBasicLandFetch(List<ZoneType> origin, CardCollection fetchList) {
-        if (origin == null || !origin.contains(ZoneType.Library) || fetchList == null || fetchList.isEmpty()) {
-            return false;
-        }
-        for (Card c : fetchList) {
-            if (!c.isLand()) {
-                return false;
-            }
-            boolean hasBasicType = c.isBasicLand()
-                    || c.getType().hasSubtype("Plains")
-                    || c.getType().hasSubtype("Island")
-                    || c.getType().hasSubtype("Swamp")
-                    || c.getType().hasSubtype("Mountain")
-                    || c.getType().hasSubtype("Forest");
-            if (!hasBasicType) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private List<Card> askLlmChooseCardsFromList(List<Card> sourceList, SpellAbility sa, String title,
-                                                 int min, int max, boolean isOptional, boolean sortAlphabetically) {
-        if (sourceList == null || sourceList.isEmpty()) {
-            return null;
-        }
-        List<Card> uniqueList = new ArrayList<>();
-        if (sourceList.size() > 25 || sortAlphabetically) {
-            Set<String> seenNames = new HashSet<>();
-            for (Card c : sourceList) {
-                if (seenNames.add(c.getName())) {
-                    uniqueList.add(c);
-                }
-            }
-        } else {
-            uniqueList.addAll(sourceList);
-        }
-        if (sortAlphabetically) {
-            uniqueList.sort(Comparator.comparing(Card::getName));
-        }
-        if (uniqueList.size() > 120) {
-            return null;
-        }
-        JsonArray opts = new JsonArray();
-        for (Card c : uniqueList) {
-            cardOption(opts, c, uniqueList.size() <= 15);
-        }
+    private List<Card> askLlmChooseCardsFromList(Collection<Card> sourceList, SpellAbility sa, String title,
+                                                 int min, int max, boolean isOptional) {
         String t = title != null && !title.isEmpty() ? title : "Choose cards";
-        List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, isOptional ? 0 : min, max));
-        if (picked == null) {
-            return null;
-        }
-        List<Card> chosen = new ArrayList<>();
-        for (int idx : picked) {
-            chosen.add(uniqueList.get(idx));
-        }
-        return chosen;
+        return pickCards(sourceName(sa), t, spellText(sa), sourceList, isOptional ? 0 : min, max, false);
     }
 
+    /**
+     * A card to move, from a search or another zone. Every search is the pilot's: until 2026-12-16 a search whose cards
+     * all had a basic land type went to Forge's AI, and shocks and triomes have them, so fetchlands, Land Tax and
+     * landcycling fetched what the AI chose.
+     */
     @Override
     public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
                                               CardCollection fetchList, DelayedReveal delayedReveal,
                                               String selectPrompt, boolean isOptional, Player decider) {
-        if (bypassLlm() || activeLoop != null || fetchList == null || fetchList.isEmpty()
-                || (fetchList.size() == 1 && !isOptional)
-                || isPureBasicLandFetch(origin, fetchList)) {
-            return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+        List<Card> one = pickCardToMove(destination, sa, fetchList, delayedReveal, selectPrompt, isOptional);
+        Card picked = one == null
+                ? super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider)
+                : one.isEmpty() ? null : one.get(0);
+        declinedMove = one != null && one.isEmpty();
+        if (destination == ZoneType.Library && picked != null) {
+            noteLibraryPicks(sa, List.of(picked));
+        }
+        return picked;
+    }
+
+    /** The pilot just chose no card to move: Forge's "stop searching?" that follows is answered yes. */
+    private boolean declinedMove;
+
+    /** The card the pilot moves, in a list: empty for none, null for no answer. */
+    private List<Card> pickCardToMove(ZoneType destination, SpellAbility sa, CardCollection fetchList, DelayedReveal delayedReveal,
+                                String selectPrompt, boolean isOptional) {
+        if (bypassLlm() || fetchList == null || fetchList.isEmpty() || (fetchList.size() == 1 && !isOptional)
+                || inLoop("a card to move")) {
+            return null;
         }
         if (delayedReveal != null) {
             reveal(delayedReveal);
         }
         try {
-            boolean fromLib = origin != null && origin.contains(ZoneType.Library);
             String title = (selectPrompt != null && !selectPrompt.isEmpty())
                     ? selectPrompt
                     : ("Choose a card to move to " + (destination != null ? destination.name() : "zone"));
-            List<Card> chosen = askLlmChooseCardsFromList(fetchList, sa, title, isOptional ? 0 : 1, 1, isOptional, fromLib);
+            String description = destination == ZoneType.Library
+                    ? "If you put more than one card into your library this way, they go in the order you choose them: the first one ends on top."
+                    : spellText(sa);
+            List<Card> chosen = pickCards(sourceName(sa), title, description, fetchList, isOptional ? 0 : 1, 1, false);
             if (chosen != null) {
-                if (chosen.isEmpty() && isOptional) {
-                    return null;
-                }
-                if (!chosen.isEmpty()) {
-                    return chosen.get(0);
-                }
+                return chosen;
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSingleCardForZoneChange fallback: " + e);
             fallback("bridge: chooseSingleCardForZoneChange: " + e);
         }
-        return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+        return null;
     }
 
     @Override
     public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
                                                CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
                                                String selectPrompt, Player decider) {
-        if (bypassLlm() || activeLoop != null || fetchList == null || fetchList.isEmpty()
-                || (fetchList.size() <= min && min > 0)
-                || isPureBasicLandFetch(origin, fetchList)) {
-            return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+        List<Card> chosen = null;
+        if (!bypassLlm() && fetchList != null && !fetchList.isEmpty() && !(fetchList.size() <= min && min > 0)
+                && !inLoop("cards to move")) {
+            if (delayedReveal != null) {
+                reveal(delayedReveal);
+            }
+            try {
+                String title = (selectPrompt != null && !selectPrompt.isEmpty())
+                        ? selectPrompt
+                        : ("Choose " + min + " to " + max + " card(s) to move to " + (destination != null ? destination.name() : "zone"));
+                boolean toLibrary = destination == ZoneType.Library;
+                chosen = pickCards(sourceName(sa), title, toLibrary ? "In order: the first you list ends on top." : spellText(sa),
+                        fetchList, min, max, toLibrary);
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] chooseCardsForZoneChange fallback: " + e);
+                fallback("bridge: chooseCardsForZoneChange: " + e);
+            }
+        }
+        if (chosen == null || chosen.size() < min) {
+            chosen = super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+        }
+        if (destination == ZoneType.Library && chosen != null) {
+            noteLibraryPicks(sa, chosen);
+        }
+        return chosen;
+    }
+
+    // Cards chosen to go into a library are chosen in the order they go there (Brainstorm's two, one at a time, as
+    // Forge asks its AI), so the order is not asked again when Forge then asks for it.
+    private SpellAbility libraryPicksFor;
+    private final List<Card> libraryPicks = new ArrayList<>();
+
+    private void noteLibraryPicks(SpellAbility sa, List<Card> picked) {
+        if (sa != libraryPicksFor) {
+            libraryPicksFor = sa;
+            libraryPicks.clear();
+        }
+        libraryPicks.addAll(picked);
+    }
+
+    /**
+     * The order of cards put on top of a library, top first: as the pilot chose them, or asked now. Until 2026-12-16
+     * Forge's AI ordered them (Ponder's three, Brainstorm's two). Cards put on the bottom, or into a graveyard, go in
+     * Forge's order: nothing the pilot plays draws from there.
+     */
+    @Override
+    public CardCollectionView orderMoveToZoneList(CardCollectionView cards, ZoneType destinationZone, SpellAbility source) {
+        List<Card> noted = new ArrayList<>(libraryPicks);
+        libraryPicks.clear();
+        libraryPicksFor = null;
+        if (bypassLlm() || cards == null || cards.size() < 2 || destinationZone != ZoneType.Library
+                || !orderedMoveToTopOfLibrary(destinationZone, source) || groupSame(cards).size() == 1) {
+            return super.orderMoveToZoneList(cards, destinationZone, source);
+        }
+        List<Card> top = noted.size() == cards.size() && new HashSet<>(noted).equals(new HashSet<>(cards)) ? noted : null;
+        if (top == null) {
+            if (inLoop("the order of cards on top of a library")) {
+                return super.orderMoveToZoneList(cards, destinationZone, source);
+            }
+            try {
+                top = pickCards(sourceName(source), "Put these cards on top of the library in the order you choose: list all "
+                        + "of them, the top card first", null, cards, cards.size(), cards.size(), true);
+            } catch (Exception e) {
+                System.err.println("[fcsim-bridge] orderMoveToZoneList fallback: " + e);
+                fallback("bridge: orderMoveToZoneList: " + e);
+            }
+            if (top == null) {
+                return super.orderMoveToZoneList(cards, destinationZone, source);
+            }
+        }
+        List<Card> moves = new ArrayList<>(top);
+        Collections.reverse(moves); // moved onto the top one at a time: the last one moved ends on top
+        return new CardCollection(moves);
+    }
+
+    /**
+     * Scry: the pilot keeps on top the cards it lists, top first, and the rest go to the bottom. Until 2026-12-16 Forge's
+     * AI scried and surveilled for the pilot.
+     */
+    @Override
+    public ImmutablePair<CardCollection, CardCollection> arrangeForScry(CardCollection topN) {
+        ImmutablePair<CardCollection, CardCollection> split = keepOnTop(topN, "Scry", "on the bottom of your library");
+        return split != null ? split : super.arrangeForScry(topN);
+    }
+
+    @Override
+    public ImmutablePair<CardCollection, CardCollection> arrangeForSurveil(CardCollection topN) {
+        ImmutablePair<CardCollection, CardCollection> split = keepOnTop(topN, "Surveil", "into your graveyard");
+        return split != null ? split : super.arrangeForSurveil(topN);
+    }
+
+    /** The cards of the top of the library the pilot keeps there, in order from the top, and the rest; null: no answer. */
+    private ImmutablePair<CardCollection, CardCollection> keepOnTop(CardCollection topN, String verb, String elsewhere) {
+        if (bypassLlm() || topN == null || topN.isEmpty() || inLoop(verb.toLowerCase())) {
+            return null;
+        }
+        try {
+            List<Card> keep;
+            if (topN.size() == 1) {
+                Card c = topN.get(0);
+                Boolean top = chooseYesNo("", verb + " 1: " + c.getName(), StateSerializer.clip(c.getOracleText(), 260),
+                        "Keep " + c.getName() + " on top of your library", "Put " + c.getName() + " " + elsewhere);
+                if (top == null) {
+                    return null;
+                }
+                keep = top ? List.of(c) : List.of();
+            } else {
+                keep = pickCards("", verb + " " + topN.size() + ": choose the cards to keep on top of your library, in order "
+                        + "from the top; the rest go " + elsewhere, null, topN, 0, topN.size(), true);
+                if (keep == null) {
+                    return null;
+                }
+            }
+            CardCollection rest = new CardCollection(topN);
+            rest.removeAll(keep);
+            return ImmutablePair.of(new CardCollection(keep), rest);
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] " + verb + " fallback: " + e);
+            fallback("bridge: " + verb + ": " + e);
+            return null;
+        }
+    }
+
+    /** Clash: the revealed card stays on top, or goes to the bottom. */
+    @Override
+    public boolean willPutCardOnTop(Card c) {
+        if (bypassLlm() || c == null || inLoop("a clash")) {
+            return super.willPutCardOnTop(c);
+        }
+        Boolean top = chooseYesNo("", "Clash: " + c.getName(), StateSerializer.clip(c.getOracleText(), 260),
+                "Keep " + c.getName() + " on top of your library", "Put " + c.getName() + " on the bottom of your library");
+        return top != null ? top : super.willPutCardOnTop(c);
+    }
+
+    /** Players or cards an effect has this seat choose, as many as it allows; interchangeable cards are grouped. */
+    @Override
+    public <T extends GameEntity> List<T> chooseEntitiesForEffect(FCollectionView<T> optionList, int min, int max,
+                                                                  DelayedReveal delayedReveal, SpellAbility sa, String title,
+                                                                  Player targetedPlayer, Map<String, Object> params) {
+        if (bypassLlm() || optionList == null || optionList.isEmpty()
+                || (optionList.size() <= min && min > 0) || inLoop("players or cards for an effect")) {
+            return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
         }
         if (delayedReveal != null) {
             reveal(delayedReveal);
         }
         try {
-            boolean fromLib = origin != null && origin.contains(ZoneType.Library);
-            String title = (selectPrompt != null && !selectPrompt.isEmpty())
-                    ? selectPrompt
-                    : ("Choose " + min + " to " + max + " card(s) to move to " + (destination != null ? destination.name() : "zone"));
-            List<Card> chosen = askLlmChooseCardsFromList(fetchList, sa, title, min, max, min == 0, fromLib);
-            if (chosen != null && chosen.size() >= min) {
-                return chosen;
+            List<T> list = new ArrayList<>(optionList);
+            List<List<T>> groups = groupSame(list);
+            if (groups.size() == 1 && min >= Math.min(max, list.size())) {
+                return new ArrayList<>(list.subList(0, Math.min(min, list.size()))); // copies alike
             }
-        } catch (Exception e) {
-            System.err.println("[fcsim-bridge] chooseCardsForZoneChange fallback: " + e);
-            fallback("bridge: chooseCardsForZoneChange: " + e);
-        }
-        return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
-    }
-
-    @Override
-    public <T extends GameEntity> List<T> chooseEntitiesForEffect(FCollectionView<T> optionList, int min, int max,
-                                                                  DelayedReveal delayedReveal, SpellAbility sa, String title,
-                                                                  Player targetedPlayer, Map<String, Object> params) {
-        if (bypassLlm() || activeLoop != null || optionList == null || optionList.isEmpty()
-                || (optionList.size() <= min && min > 0) || optionList.size() > 60) {
-            return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
-        }
-        try {
-            List<T> list = new ArrayList<>();
-            for (T item : optionList) list.add(item);
             JsonArray opts = new JsonArray();
-            for (T item : list) {
+            for (List<T> g : groups) {
+                T item = g.get(0);
                 if (item instanceof Card c) {
-                    cardOption(opts, c, list.size() <= 15);
+                    cardOption(opts, c, groups.size() <= 15);
                 } else {
                     entityOption(opts, item);
                 }
             }
             String t = title != null && !title.isEmpty() ? title : "Choose";
-            List<Integer> picked = choose("choose_cards", frame(sourceName(sa), t, null, opts, min, max));
+            List<Integer> picked = choose("choose_cards", withCopies(frame(sourceName(sa), t, spellText(sa), opts, min,
+                    Math.min(max, list.size())), groups));
             if (picked != null) {
-                List<T> chosen = new ArrayList<>();
-                for (int idx : picked) {
-                    chosen.add(list.get(idx));
-                }
-                return chosen;
+                return expand(picked, groups);
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseEntitiesForEffect fallback: " + e);
@@ -2236,7 +2977,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max,
                                                           CardCollectionView valid, String message) {
-        if (bypassLlm() || activeLoop != null || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0)) {
+        if (bypassLlm() || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0) || inLoop("choosePermanentsToSacrifice")) {
             return super.choosePermanentsToSacrifice(sa, min, max, valid, message);
         }
         try {
@@ -2245,7 +2986,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String title = (message != null && !message.isEmpty())
                     ? ("Sacrifice " + min + (max > min ? " to " + max : "") + " " + message)
                     : "Choose permanent(s) to sacrifice";
-            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0, false);
+            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0);
             if (chosen != null && chosen.size() >= min) {
                 return new CardCollection(chosen);
             }
@@ -2258,7 +2999,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public String chooseSomeType(String kindOfType, SpellAbility sa, Collection<String> validTypes, boolean isOptional) {
-        if (bypassLlm() || activeLoop != null || validTypes == null || validTypes.size() <= 1) {
+        if (bypassLlm() || validTypes == null || validTypes.size() <= 1 || inLoop("chooseSomeType")) {
             return super.chooseSomeType(kindOfType, sa, validTypes, isOptional);
         }
         try {
@@ -2296,13 +3037,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView chooseCardsToDiscardToMaximumHandSize(int numDiscard) {
         CardCollection hand = new CardCollection(player.getCardsIn(ZoneType.Hand));
-        if (bypassLlm() || activeLoop != null || numDiscard <= 0 || hand.size() <= numDiscard) {
+        if (bypassLlm() || numDiscard <= 0 || hand.size() <= numDiscard || inLoop("chooseCardsToDiscardToMaximumHandSize")) {
             return super.chooseCardsToDiscardToMaximumHandSize(numDiscard);
         }
         try {
             List<Card> chosen = askLlmChooseCardsFromList(
                     hand, null, "Cleanup: discard " + numDiscard + " card(s) to maximum hand size",
-                    numDiscard, numDiscard, false, false
+                    numDiscard, numDiscard, false
             );
             if (chosen != null && chosen.size() == numDiscard) {
                 return new CardCollection(chosen);
@@ -2327,11 +3068,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             return out;
         }
-        if (!bypassLlm() && player.equals(p) && validCards != null && !validCards.isEmpty()
+        // the pilot's own discards, and an opponent's that it chooses (Thoughtseize, Duress): until 2026-12-16 Forge's AI
+        // chose from an opponent's hand
+        if (!bypassLlm() && validCards != null && !validCards.isEmpty()
                 && (validCards.size() > min || min < max)) {
             try {
-                String title = "Choose " + min + (max > min ? " to " + max : "") + " card(s) to discard";
-                List<Card> chosen = askLlmChooseCardsFromList(validCards, sa, title, min, max, min == 0, false);
+                String whose = player.equals(p) ? "" : " from " + p.getName() + "'s hand";
+                String title = "Choose " + min + (max > min ? " to " + max : "") + " card(s) to discard" + whose;
+                List<Card> chosen = askLlmChooseCardsFromList(validCards, sa, title, min, max, min == 0);
                 if (chosen != null && chosen.size() >= min) {
                     return new CardCollection(chosen);
                 }
@@ -2380,7 +3124,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public int chooseNumber(SpellAbility sa, String title, int min, int max, Map<String, Object> params) {
-        if (bypassLlm() || activeLoop != null || max <= min) {
+        if (bypassLlm() || max <= min || inLoop("chooseNumber")) {
             return super.chooseNumber(sa, title, min, max, params);
         }
         try {
@@ -2398,7 +3142,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public int chooseNumber(SpellAbility sa, String title, List<Integer> values, Player targetedPlayer) {
-        if (bypassLlm() || activeLoop != null || values == null || values.size() <= 1) {
+        if (bypassLlm() || values == null || values.size() <= 1 || inLoop("chooseNumber")) {
             return super.chooseNumber(sa, title, values, targetedPlayer);
         }
         try {
@@ -2420,7 +3164,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean payCostToPreventEffect(Cost cost, SpellAbility sa, boolean alreadyPaid, FCollectionView<Player> allPayers) {
-        if (bypassLlm() || activeLoop != null || cost == null || alreadyPaid) {
+        if (bypassLlm() || cost == null || alreadyPaid || inLoop("payCostToPreventEffect")) {
             return super.payCostToPreventEffect(cost, sa, alreadyPaid, allPayers);
         }
         try {
@@ -2453,7 +3197,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean confirmPayment(CostPart costPart, String prompt, SpellAbility sa) {
-        if (bypassLlm() || activeLoop != null || costPart == null) {
+        if (bypassLlm() || costPart == null || inLoop("confirmPayment")) {
             return super.confirmPayment(costPart, prompt, sa);
         }
         try {
@@ -2474,9 +3218,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.confirmPayment(costPart, prompt, sa);
     }
 
+    /**
+     * The cards this seat pays a cost with (discard, sacrifice, exile, tap or untap creatures, return, put into the
+     * library, reveal) are the pilot's, for its own plays and for costs an effect asks it to pay. Mana stays with
+     * Forge's AI. Until 2026-12-16 only discard, sacrifice and exile from hand were asked, and only for its own plays.
+     */
     @Override
     public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
-        if (bypassLlm() || activeLoop != null || effect || !player.equals(p)) {
+        if (bypassLlm() || !player.equals(p)) {
             return super.getCostDecisionMaker(p, sa, effect, prompt);
         }
         return new LlmCostDecision(p, sa, effect);
@@ -2487,92 +3236,104 @@ public final class LlmPlayerController extends PlayerControllerAi {
             super(p, sa, effect);
         }
 
-        @Override
-        public PaymentDecision visit(CostExile part) {
-            try {
-                if (!part.payCostFromSource() && part.getFrom() != null
-                        && part.getFrom().size() == 1 && part.getFrom().contains(ZoneType.Hand)) {
-                    int amt = part.getAbilityAmount(ability);
-                    if (amt > 0) {
-                        List<Card> valid = CardLists.getValidCardsAsList(
-                                player.getCardsIn(ZoneType.Hand), part.getType(), player, ability.getHostCard(), ability
-                        );
-                        valid.remove(ability.getHostCard());
-                        if (valid.size() > amt) {
-                            List<Card> chosen = askLlmChooseCardsFromList(
-                                    valid, ability, "Exile " + amt + " card(s) from hand to pay cost", amt, amt, false, false
-                            );
-                            if (chosen != null && chosen.size() == amt) {
-                                return PaymentDecision.card(chosen);
-                            }
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                System.err.println("[fcsim-bridge] LlmCostDecision(CostExile) fallback: " + e);
-                fallback("bridge: LlmCostDecision(CostExile): " + e);
-            }
-            return super.visit(part);
+        /** The cards of the given zones that fit the cost's type: the player's own, or everyone's. */
+        private CardCollectionView pool(CostPartWithList part, Iterable<ZoneType> zones, boolean anyones) {
+            CardCollectionView cards = anyones ? game.getCardsIn(zones) : player.getCardsIn(zones);
+            return CardLists.getValidCards(cards, part.getType().split(";"), player, source, ability);
         }
 
-        @Override
-        public PaymentDecision visit(CostSacrifice part) {
+        /**
+         * Forge's AI works out how many cards the cost takes and whether it can be paid; the pilot then chooses which,
+         * from the cards that fit. A cost with a rule across its cards (total power, shared names or types) stays with
+         * the AI, counted.
+         */
+        private PaymentDecision pilotPays(CostPartWithList part, PaymentDecision ai, CardCollectionView pool, String verb) {
+            if (ai == null || ai.cards.isEmpty() || part.payCostFromSource() || inLoop("the cards a cost is paid with")) {
+                return ai;
+            }
+            String type = part.getType();
+            int n = ai.cards.size();
+            List<Card> cards = new ArrayList<>(pool);
+            if (cards.size() <= n || groupSame(cards).size() == 1) {
+                return ai; // all of them, or any alike
+            }
+            String lower = type.toLowerCase();
+            if (lower.contains("+with") || lower.contains("shares") || lower.contains("different") || lower.equals("random")
+                    || !cards.containsAll(ai.cards)) {
+                fallback("cost: Forge's AI chooses the cards " + verb + " for " + part + " (" + type + ")");
+                return ai;
+            }
             try {
-                if (!part.payCostFromSource()) {
-                    int amt = part.getAbilityAmount(ability);
-                    if (amt > 0) {
-                        List<Card> valid = CardLists.getValidCardsAsList(
-                                player.getCardsIn(ZoneType.Battlefield), part.getType(), player, ability.getHostCard(), ability
-                        );
-                        if (valid.size() > amt) {
-                            List<Card> chosen = askLlmChooseCardsFromList(
-                                    valid, ability, "Sacrifice " + amt + " permanent(s) to pay cost", amt, amt, false, false
-                            );
-                            if (chosen != null && chosen.size() == amt) {
-                                return PaymentDecision.card(chosen);
-                            }
-                        }
-                    }
+                List<Card> chosen = pickCards(sourceName(ability), verb + " " + n + " to pay: " + part, spellText(ability),
+                        cards, n, n, false);
+                if (chosen != null && chosen.size() == n) {
+                    return PaymentDecision.card(chosen);
                 }
             } catch (Exception e) {
-                System.err.println("[fcsim-bridge] LlmCostDecision(CostSacrifice) fallback: " + e);
-                fallback("bridge: LlmCostDecision(CostSacrifice): " + e);
+                System.err.println("[fcsim-bridge] cost fallback: " + e);
+                fallback("bridge: cost " + part.getClass().getSimpleName() + ": " + e);
             }
-            return super.visit(part);
+            return ai;
         }
 
         @Override
         public PaymentDecision visit(CostDiscard part) {
-            try {
-                if (!part.payCostFromSource() && !"Random".equalsIgnoreCase(part.getType())) {
-                    int amt = part.getAbilityAmount(ability);
-                    if (amt > 0) {
-                        List<Card> valid = CardLists.getValidCardsAsList(
-                                player.getCardsIn(ZoneType.Hand), part.getType(), player, ability.getHostCard(), ability
-                        );
-                        valid.remove(ability.getHostCard());
-                        if (valid.size() > amt) {
-                            List<Card> chosen = askLlmChooseCardsFromList(
-                                    valid, ability, "Discard " + amt + " card(s) to pay cost", amt, amt, false, false
-                            );
-                            if (chosen != null && chosen.size() == amt) {
-                                return PaymentDecision.card(chosen);
-                            }
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                System.err.println("[fcsim-bridge] LlmCostDecision(CostDiscard) fallback: " + e);
-                fallback("bridge: LlmCostDecision(CostDiscard): " + e);
+            if ("Hand".equals(part.getType()) || "LastDrawn".equals(part.getType())) {
+                return super.visit(part);
             }
-            return super.visit(part);
+            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Hand), false), "Discard");
+        }
+
+        @Override
+        public PaymentDecision visit(CostExile part) {
+            if ("All".equals(part.getType()) || part.getType().contains("FromTop")) {
+                return super.visit(part);
+            }
+            CardCollectionView pool = CardLists.filter(pool(part, part.getFrom(), true), CardPredicates.canExiledBy(ability, isEffect()));
+            return pilotPays(part, super.visit(part), pool, "Exile");
+        }
+
+        @Override
+        public PaymentDecision visit(CostSacrifice part) {
+            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), false), "Sacrifice");
+        }
+
+        @Override
+        public PaymentDecision visit(CostTapType part) {
+            CardCollectionView pool = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false),
+                    ability.isCrew() ? CardPredicates.CAN_CREW : CardPredicates.CAN_TAP);
+            return pilotPays(part, super.visit(part), pool, "Tap");
+        }
+
+        @Override
+        public PaymentDecision visit(CostUntapType part) {
+            CardCollectionView pool = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true), Card::isTapped);
+            return pilotPays(part, super.visit(part), pool, "Untap");
+        }
+
+        @Override
+        public PaymentDecision visit(CostReturn part) {
+            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), false), "Return");
+        }
+
+        @Override
+        public PaymentDecision visit(CostPutCardToLib part) {
+            return pilotPays(part, super.visit(part), pool(part, List.of(part.getFrom()), part.isSameZone()), "Put into the library");
+        }
+
+        @Override
+        public PaymentDecision visit(CostReveal part) {
+            if ("Hand".equals(part.getType()) || part.getType().contains("SameColor")) {
+                return super.visit(part);
+            }
+            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Reveal");
         }
     }
 
     @Override
     public CardCollectionView choosePermanentsToDestroy(SpellAbility sa, int min, int max,
                                                         CardCollectionView valid, String message) {
-        if (bypassLlm() || activeLoop != null || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0)) {
+        if (bypassLlm() || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0) || inLoop("choosePermanentsToDestroy")) {
             return super.choosePermanentsToDestroy(sa, min, max, valid, message);
         }
         try {
@@ -2581,7 +3342,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String title = (message != null && !message.isEmpty())
                     ? ("Destroy " + min + (max > min ? " to " + max : "") + " " + message)
                     : "Choose permanent(s) to destroy";
-            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0, false);
+            List<Card> chosen = askLlmChooseCardsFromList(list, sa, title, min, max, min == 0);
             if (chosen != null && chosen.size() >= min) {
                 return new CardCollection(chosen);
             }
@@ -2595,7 +3356,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public SpellAbility chooseSingleSpellForEffect(List<SpellAbility> spells, SpellAbility sa, String title,
                                                    Map<String, Object> params) {
-        if (bypassLlm() || activeLoop != null || spells == null || spells.size() <= 1) {
+        if (bypassLlm() || spells == null || spells.size() <= 1 || inLoop("chooseSingleSpellForEffect")) {
             return super.chooseSingleSpellForEffect(spells, sa, title, params);
         }
         try {
@@ -2618,7 +3379,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public List<SpellAbility> chooseSpellAbilitiesForEffect(List<SpellAbility> spells, SpellAbility sa, String title,
                                                             int num, Map<String, Object> params) {
-        if (bypassLlm() || activeLoop != null || spells == null || spells.size() <= num) {
+        if (bypassLlm() || spells == null || spells.size() <= num || inLoop("chooseSpellAbilitiesForEffect")) {
             return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
         }
         try {
@@ -2643,158 +3404,90 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.chooseSpellAbilitiesForEffect(spells, sa, title, num, params);
     }
 
+    /**
+     * New targets for one part of a spell or ability, as many as it had (Deflecting Swat, Misdirection, a copy that may
+     * choose new targets): the pilot chooses, its current targets marked; an amount divided among them stays divided as
+     * it was, in the order the targets are chosen. The targets are set on the part, as Forge expects (it reads them
+     * there); until 2026-12-16 they were only returned, so a redirect the pilot chose did not happen.
+     */
     @Override
     public TargetChoices chooseNewTargetsFor(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
-        if (bypassLlm() || activeLoop != null || ability == null || !ability.usesTargeting()
-                || ability.isDividedAsYouChoose()) {
+        SpellAbility sa = unwrap(ability);
+        if (bypassLlm() || sa == null || !sa.usesTargeting() || sa.getTargetRestrictions() == null
+                || inLoop("new targets")) {
             return super.chooseNewTargetsFor(ability, filter, optional);
         }
+        TargetChoices old = sa.getTargets();
+        int n = old.size();
+        if (n == 0) {
+            return null;
+        }
+        List<Integer> divided = sa.isDividedAsYouChoose() ? new ArrayList<>(old.getDividedValues()) : null;
         try {
-            TargetRestrictions tgt = ability.getTargetRestrictions();
-            if (tgt == null) return super.chooseNewTargetsFor(ability, filter, optional);
-            int min = tgt.getMinTargets(ability.getHostCard(), ability);
-            int max = tgt.getMaxTargets(ability.getHostCard(), ability);
-            boolean stackTarget = onlyStackTargets(tgt);
-            if (stackTarget) {
-                List<SpellAbilityStackInstance> stackCands = new ArrayList<>();
-                for (SpellAbilityStackInstance si : getLegalStackTargets(ability)) {
-                    if (filter == null || filter.test(si.getSpellAbility())) {
-                        stackCands.add(si);
+            sa.resetTargets();
+            List<GameObject> cands = targetCandidates(sa, filter);
+            List<GameObject> current = new ArrayList<>(old);
+            if (cands.size() < n || (cands.size() == n && cands.containsAll(current))) {
+                sa.setTargets(old);
+                return null; // no other choice
+            }
+            String title = (optional ? "Choose the targets (you may keep the current ones)" : "Choose new targets")
+                    + (divided != null ? "; the amounts stay " + divided + ", in the order you choose them" : "");
+            List<GameObject> picked = pickTargets(sa, title, cands, n, n, current);
+            if (picked != null && picked.size() == n) {
+                TargetChoices tc = new TargetChoices();
+                for (int i = 0; i < n; i++) {
+                    GameObject o = picked.get(i);
+                    if (!sa.canTarget(o)) {
+                        sa.setTargets(old);
+                        fallback("bridge: new targets: a target broke a rule across the targets of " + sourceName(sa));
+                        return super.chooseNewTargetsFor(ability, filter, optional);
+                    }
+                    sa.getTargets().add(o);
+                }
+                if (divided != null && divided.size() == n) {
+                    for (int i = 0; i < n; i++) {
+                        sa.addDividedAllocation(picked.get(i), divided.get(i));
                     }
                 }
-                if (stackCands.size() < min || stackCands.size() <= 1) {
-                    return super.chooseNewTargetsFor(ability, filter, optional);
-                }
-                JsonArray opts = new JsonArray();
-                for (SpellAbilityStackInstance si : stackCands) {
-                    stackOption(opts, si);
-                }
-                List<Integer> picked = choose("choose_targets", targetFrame(ability, "Choose new targets", opts, min, max));
-                if (picked != null) {
-                    TargetChoices tc = new TargetChoices();
-                    for (int idx : picked) {
-                        tc.add(stackCands.get(idx).getSpellAbility());
-                    }
-                    return tc;
-                }
-            } else {
-                List<GameEntity> allCands = tgt.getAllCandidates(ability, false);
-                List<GameEntity> cands = new ArrayList<>();
-                if (allCands != null) {
-                    for (GameEntity ge : allCands) {
-                        if (filter == null || filter.test(ge)) {
-                            cands.add(ge);
-                        }
-                    }
-                }
-                if (cands.size() < min || cands.size() <= 1) {
-                    return super.chooseNewTargetsFor(ability, filter, optional);
-                }
-                if (cands.size() > 35) {
-                    List<GameEntity> nonlands = new ArrayList<>();
-                    for (GameEntity ge : cands) {
-                        if (!(ge instanceof Card c) || !c.isLand()) nonlands.add(ge);
-                    }
-                    cands = nonlands.size() >= min ? nonlands.subList(0, Math.min(35, nonlands.size())) : cands.subList(0, 35);
-                }
-                JsonArray opts = new JsonArray();
-                for (GameEntity ge : cands) {
-                    entityOption(opts, ge);
-                }
-                List<Integer> picked = choose("choose_targets", targetFrame(ability, "Choose new targets", opts, min, max));
-                if (picked != null) {
-                    TargetChoices tc = new TargetChoices();
-                    for (int idx : picked) {
-                        tc.add(cands.get(idx));
-                    }
-                    return tc;
-                }
+                return sa.getTargets();
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseNewTargetsFor fallback: " + e);
             fallback("bridge: chooseNewTargetsFor: " + e);
         }
+        sa.setTargets(old);
         return super.chooseNewTargetsFor(ability, filter, optional);
     }
 
     /**
      * A copy of a spell that "may choose new targets" (the copies of Narset's Reversal, Alania, Twincast): the pilot
-     * chooses among the legal targets, the copy's current ones marked. Until 2026-12-16 Forge's AI chose them, so a pilot
-     * could never aim a copy at another of its own spells, as Alania's copy of Narset's Reversal aimed at the original
-     * Reversal, the loop that returns Reversal and an extra-turn spell to hand each turn. A copy whose targets are in more
-     * than its first ability, or chosen by another player, stays with the AI.
+     * chooses the targets of each part of it, a mode of a modal spell and a sub-ability as well, the current ones marked.
+     * Until 2026-12-16 Forge's AI chose them, so a pilot could never aim a copy at another of its own spells, as Alania's
+     * copy of Narset's Reversal aimed at the original Reversal, the loop that returns Reversal and an extra-turn spell to
+     * hand each turn; and later, only the first part of a copy was the pilot's. A copy whose targets another player
+     * chooses stays with the AI.
      */
     @Override
     protected void chooseNewTargetsForCopy(SpellAbility copy) {
-        if (bypassLlm() || activeLoop != null || copy == null || !copy.usesTargeting() || copy.isDividedAsYouChoose()
-                || copy.hasParam("TargetingPlayer")) {
+        boolean targetingPlayer = false;
+        for (SpellAbility s = copy; s != null; s = s.getSubAbility()) {
+            targetingPlayer |= s.hasParam("TargetingPlayer");
+        }
+        if (bypassLlm() || copy == null || targetingPlayer || !chainTargets(copy) || inLoop("a copy's targets")) {
             super.chooseNewTargetsForCopy(copy);
             return;
         }
-        for (SpellAbility s = copy.getSubAbility(); s != null; s = s.getSubAbility()) {
+        for (SpellAbility s = copy; s != null; s = s.getSubAbility()) {
             if (s.usesTargeting()) {
-                super.chooseNewTargetsForCopy(copy);
-                return;
+                chooseNewTargetsFor(s, null, true);
             }
         }
-        try {
-            TargetRestrictions tgt = copy.getTargetRestrictions();
-            if (tgt != null) {
-                int min = tgt.getMinTargets(copy.getHostCard(), copy);
-                int max = tgt.getMaxTargets(copy.getHostCard(), copy);
-                TargetChoices current = copy.getTargets();
-                List<GameObject> cands = new ArrayList<>();
-                JsonArray opts = new JsonArray();
-                if (onlyStackTargets(tgt)) {
-                    for (SpellAbilityStackInstance si : getLegalStackTargets(copy)) {
-                        cands.add(si.getSpellAbility());
-                        stackOption(opts, si);
-                    }
-                } else {
-                    List<GameEntity> all = tgt.getAllCandidates(copy, false);
-                    List<GameEntity> list = all != null ? new ArrayList<>(all) : new ArrayList<>();
-                    if (list.size() > 35) {
-                        List<GameEntity> nonlands = new ArrayList<>();
-                        for (GameEntity ge : list) {
-                            if (!(ge instanceof Card c) || !c.isLand() || (current != null && current.contains(ge))) {
-                                nonlands.add(ge);
-                            }
-                        }
-                        list = nonlands.size() >= min ? nonlands.subList(0, Math.min(35, nonlands.size())) : list.subList(0, 35);
-                    }
-                    for (GameEntity ge : list) {
-                        cands.add(ge);
-                        entityOption(opts, ge);
-                    }
-                }
-                for (int i = 0; i < cands.size(); i++) {
-                    if (current != null && current.contains(cands.get(i))) {
-                        opts.get(i).getAsJsonObject().addProperty("current_target", true);
-                    }
-                }
-                if (cands.size() >= Math.max(2, min)) {
-                    List<Integer> picked = choose("choose_targets",
-                            targetFrame(copy, "Choose the copy's targets (it may keep its current ones)", opts, min, max));
-                    if (picked != null) {
-                        TargetChoices tc = new TargetChoices();
-                        for (int idx : picked) {
-                            tc.add(cands.get(idx));
-                        }
-                        copy.setTargets(tc);
-                        return;
-                    }
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("[fcsim-bridge] chooseNewTargetsForCopy fallback: " + e);
-            fallback("bridge: chooseNewTargetsForCopy: " + e);
-        }
-        super.chooseNewTargetsForCopy(copy);
     }
 
     @Override
     public boolean chooseCardsPile(SpellAbility sa, CardCollectionView pile1, CardCollectionView pile2, String faceUp) {
-        if (bypassLlm() || activeLoop != null) {
+        if (bypassLlm() || inLoop("chooseCardsPile")) {
             return super.chooseCardsPile(sa, pile1, pile2, faceUp);
         }
         try {
@@ -2824,7 +3517,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public Object vote(SpellAbility sa, String prompt, List<Object> options, ListMultimap<Object, Player> votes,
                        Player forPlayer, boolean optional) {
-        if (bypassLlm() || activeLoop != null || options == null || options.size() <= 1) {
+        if (bypassLlm() || options == null || options.size() <= 1 || inLoop("vote")) {
             return super.vote(sa, prompt, options, votes, forPlayer, optional);
         }
         try {
@@ -2846,7 +3539,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public byte chooseColor(String message, SpellAbility sa, ColorSet colors) {
-        if (bypassLlm() || activeLoop != null || colors == null) {
+        if (bypassLlm() || colors == null || inLoop("chooseColor")) {
             return super.chooseColor(message, sa, colors);
         }
         List<MagicColor.Color> list = new ArrayList<>();
@@ -2873,7 +3566,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public byte chooseColorAllowColorless(String message, Card card, ColorSet colors) {
-        if (bypassLlm() || activeLoop != null || colors == null) {
+        if (bypassLlm() || colors == null || inLoop("chooseColorAllowColorless")) {
             return super.chooseColorAllowColorless(message, card, colors);
         }
         List<MagicColor.Color> list = new ArrayList<>();
@@ -2900,7 +3593,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public String chooseProtectionType(SpellAbility sa, List<String> choices) {
-        if (bypassLlm() || activeLoop != null || choices == null || choices.size() <= 1) {
+        if (bypassLlm() || choices == null || choices.size() <= 1 || inLoop("chooseProtectionType")) {
             return super.chooseProtectionType(sa, choices);
         }
         try {

@@ -5,7 +5,8 @@ chosen: `{"choices": [...], "why": ...}`. A frame is `{decision, source, title, 
 ...facts}], min, max}` beside the state. Two shapes extend it: a combat frame lists `groups` (one per creature) and its
 options name their group, and the answer takes one option from each; a number from a range too wide to list (more than
 `MAX_LISTED_NUMBERS` values, in the bridge) has `number_min`/`number_max` and no options, and the answer is `{"number": n}`.
-`repeats` lets an index come more than once and `ordered` says the order of the choices is the order they are carried out.
+`repeats` lets an index come more than once (at most its `copies` times, when an option stands for that many interchangeable
+cards) and `ordered` says the order of the choices is the order they are carried out.
 
 A pilot is anything with `decide(frame) -> answer`: `SeatAgent` asks a model, `RandomPilot` picks at random (no model calls;
 it doubles as a fuzzer for the bridge).
@@ -79,6 +80,10 @@ def check_answer(frame: dict, data: object) -> str | None:
             return f"choice {c} is not one of the {len(options)} options"
     if not frame.get("repeats") and len(set(choices)) < len(choices):
         return "an option was chosen twice"
+    for c, times in Counter(choices).items():
+        copies = options[c].get("copies")
+        if copies is not None and times > copies:
+            return f"option {c} was chosen {times} times and has {copies} copies"
     if frame.get("groups"):
         per_group = Counter(options[c].get("group") for c in choices)
         for g in range(len(frame["groups"])):
@@ -234,7 +239,7 @@ def format_state(state: dict) -> str:
 
 # Option keys the renderer does not print as facts: the label says it, or it is for code (ids, groups, kinds).
 _NOT_FACTS = frozenset({"index", "label", "text", "group", "id", "card_id", "defender_id", "attacker_id", "action", "kind",
-                        "decline", "value", "sim"})
+                        "decline", "value", "sim", "copies"})
 
 
 def _fmt_fact(key: str, value: object) -> str:
@@ -263,7 +268,9 @@ def _answer_rule(frame: dict) -> str:
     else:
         how = f"{lo} to {hi} option indices"
     notes = []
-    if frame.get("repeats"):
+    if frame.get("repeats") and any("copies" in o for o in frame.get("options") or []):
+        notes.append("an option marked (n copies) may appear up to n times, each a different copy; any other at most once")
+    elif frame.get("repeats"):
         notes.append("an index may appear more than once")
     elif hi > 1:
         notes.append("each at most once")
@@ -472,7 +479,10 @@ class RandomPilot(Pilot):
             return {"choices": [self.rng.choice(by_group[g["group"]]) for g in frame["groups"]], "why": "random"}
         lo, hi = choice_bounds(frame)
         k = self.rng.randint(lo, hi)
-        if frame.get("repeats"):
+        if frame.get("repeats") and any("copies" in o for o in options):
+            pool = [o["index"] for o in options for _ in range(o.get("copies", 1))]
+            choices = self.rng.sample(pool, min(k, len(pool)))
+        elif frame.get("repeats"):
             choices = [self.rng.randrange(len(options)) for _ in range(k)]
         else:
             choices = self.rng.sample(range(len(options)), min(k, len(options)))

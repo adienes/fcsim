@@ -136,7 +136,6 @@ def play_forge_batch(
     workers: int = 1,
     seed: int | None = None,
     llm_seats: str = "none",
-    scope: str = "tactical",
     runner_factory: Callable[[int, str], Runner] | None = None,
     budget: Budget | None = None,
     max_rounds: int = 15,
@@ -213,7 +212,6 @@ def play_forge_batch(
         "workers": min(workers, games),
         "base_seed": base_seed,
         "max_rounds": max_rounds,
-        "scope": scope,
         "pilot": pilot,
         **({"llm_facts": llm_facts} if facts else {}),
         **({"search": search or {}} if pilot == "search" or facts else {}),
@@ -283,7 +281,6 @@ def play_forge_batch(
                 {
                     "name": s["name"],
                     "mode": seat_mode(is_llm, orig_idx),
-                    "scope": scope,
                     "commanders": s["commanders"],
                     "main": s["main"],
                 }

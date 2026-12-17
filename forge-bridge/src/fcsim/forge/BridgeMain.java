@@ -234,7 +234,6 @@ public final class BridgeMain {
             JsonObject s = seatsJson.get(i).getAsJsonObject();
             String name = s.get("name").getAsString();
             String mode = s.has("mode") ? s.get("mode").getAsString() : "ai";
-            String scope = s.has("scope") ? s.get("scope").getAsString() : "tactical";
             seatModes.add(mode);
 
             Deck deck = buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
@@ -245,7 +244,7 @@ public final class BridgeMain {
             if ("llm".equalsIgnoreCase(mode)) {
                 // "llm_facts": "sim": the search, with the same budget, simulates the options this seat is asked about
                 boolean facts = cmd.has("llm_facts") && "sim".equals(cmd.get("llm_facts").getAsString());
-                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, scope, facts ? searchCfg : null);
+                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, facts ? searchCfg : null);
                 llmLobbies.add(llmLp);
                 searchLobbies.add(null);
                 lp = llmLp;

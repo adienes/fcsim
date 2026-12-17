@@ -113,12 +113,6 @@ def parsers(commands) -> None:
     pod.add_argument("--positions", action="store_true",
                      help="Save every player's position features at the end of each turn (games/.../positions.json), the "
                      "data the search evaluator is fitted on")
-    pod.add_argument(
-        "--scope",
-        choices=["tactical", "full"],
-        default="tactical",
-        help="LLM decision granularity: 'tactical' (mulligan, plays, responses, combat, modes, targets, tutors; default) or 'full' (also optional confirms/triggers)",
-    )
     pod.add_argument("--ai-sim", action="store_true", help="Enable Forge's hybrid lookahead simulation on AI seats (stronger AI, slightly slower)")
     pod.add_argument("--max-rounds", "--cycles", dest="max_rounds", type=int, default=15, help="Round cap before declaring a draw (default 15)")
     pod.add_argument(
@@ -250,7 +244,6 @@ def _run_forge(args: argparse.Namespace) -> int:
             workers=args.workers,
             seed=args.seed,
             llm_seats=args.llm,
-            scope=args.scope,
             runner_factory=runner_factory,
             budget=budget,
             max_rounds=args.max_rounds,

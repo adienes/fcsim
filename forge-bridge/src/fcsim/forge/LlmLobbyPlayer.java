@@ -19,21 +19,18 @@ import java.util.Set;
 public final class LlmLobbyPlayer extends LobbyPlayerAi {
     private final BridgeProtocol protocol;
     private final int seatIndex;
-    private final String scope;
     private final SearchConfig facts;
     private Game realGame;
     private LlmPlayerController lastController;
 
-    public LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex, String scope) {
-        this(name, options, protocol, seatIndex, scope, null);
+    public LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex) {
+        this(name, options, protocol, seatIndex, null);
     }
 
-    public LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex, String scope,
-            SearchConfig facts) {
+    public LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex, SearchConfig facts) {
         super(name, options);
         this.protocol = protocol;
         this.seatIndex = seatIndex;
-        this.scope = scope;
         this.facts = facts;
     }
 
@@ -45,7 +42,7 @@ public final class LlmLobbyPlayer extends LobbyPlayerAi {
             return p;
         }
         realGame = game;
-        LlmPlayerController ctrl = new LlmPlayerController(game, p, this, protocol, seatIndex, scope);
+        LlmPlayerController ctrl = new LlmPlayerController(game, p, this, protocol, seatIndex);
         if (facts != null) {
             ctrl.setAdvisor(new SearchPlayerController(game, p, this, facts, seatIndex));
         }

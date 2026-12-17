@@ -640,7 +640,7 @@ def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(
     # Until 2026-12-16 Forge's AI aimed every copy, and the loop never ran in 711 games.
     def pick(frame: dict) -> dict:
         labels = [o["label"] for o in frame["options"]]
-        if frame["title"].startswith("Choose the copy's targets"):
+        if frame["title"].startswith("Choose the targets (you may keep"):
             want = "Narset's Reversal" if not seen_copy_frames else "Temporal Manipulation"
             seen_copy_frames.append([(o["label"], o.get("current_target", False)) for o in frame["options"]])
             return {"choices": [next(i for i, lab in enumerate(labels) if want in lab)], "why": "probe"}
@@ -657,6 +657,142 @@ def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(
     assert [lab for lab, cur in first.items() if cur] == [next(lab for lab in first if "Temporal Manipulation" in lab)]
     assert sorted(res["hand"]) == ["Narset's Reversal", "Temporal Manipulation"], res
     assert res["extra_turns"] >= 1 and res["stack_left"] == 0, res
+
+
+def _script(*steps):
+    """A pilot that answers in turn: a string picks the first option whose label has it, a list gives the indices."""
+    queue = list(steps)
+
+    def pick(frame: dict) -> dict:
+        want = queue.pop(0) if queue else None
+        if isinstance(want, list):
+            return {"choices": want, "why": "probe"}
+        options = frame.get("options") or []
+        for o in options:
+            if isinstance(want, str) and want in o["label"]:
+                return {"choices": [o["index"]], "why": "probe"}
+        raise AssertionError(f"no option with {want!r} in {[o['label'] for o in options]}")
+
+    return pick
+
+
+def _play(worker, cmd: dict, *steps) -> tuple[list[dict], dict]:
+    return _probe(worker, {"probe": "play", **cmd}, pick=_script(*steps))
+
+
+def test_bridge_a_hand_cast_modal_spell_keeps_the_target_the_pilot_chose_for_its_mode(forge_worker):
+    """2026-12-16: a modal spell cast from hand had its modes rebuilt after its targets were chosen, so Flame of Anor's
+    5 damage went where Forge's AI aimed it. The pilot chooses the mode, then that mode's target."""
+    frames, res = _play(forge_worker, {"battlefield": ["Island", "Mountain", "Island"], "hand": ["Flame of Anor"],
+                                       "their_battlefield": ["Grizzly Bears", "Serra Angel"]},
+                        "Cast Flame of Anor", "5 damage", "Serra Angel")
+    assert [f["decision"] for f in frames] == ["choose_action", "choose_modes", "choose_targets"]
+    assert [o["label"] for o in frames[2]["options"]] == ["Grizzly Bears 2/2 (Opponent's, Battlefield)",
+                                                          "Serra Angel 4/4 (Opponent's, Battlefield)"]
+    assert res["their_zones"]["graveyard"] == ["Serra Angel"] and res["their_zones"]["battlefield"] == ["Grizzly Bears"]
+
+
+def test_bridge_a_repeated_mode_gets_a_target_for_each_time_it_is_chosen(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Mountain"] * 4, "hand": ["Fiery Confluence"],
+                                       "their_battlefield": ["Sol Ring", "Mana Vault", "Grizzly Bears"]},
+                        "Cast Fiery Confluence", [2, 2, 1], "Mana Vault", "Sol Ring")
+    assert [f["decision"] for f in frames] == ["choose_action", "choose_modes", "choose_targets", "choose_targets"]
+    assert sorted(res["their_zones"]["graveyard"]) == ["Mana Vault", "Sol Ring"] and res["their_zones"]["life"] == 18
+
+
+def test_bridge_the_pilot_aims_its_own_enter_trigger_and_alike_permanents_are_one_option(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Island"] * 4, "hand": ["Venser, Shaper Savant"],
+                                       "their_battlefield": ["Grizzly Bears", "Serra Angel", "Plains", "Plains"]},
+                        "Cast Venser", "Serra Angel")
+    target = frames[-1]
+    assert target["decision"] == "choose_targets" and target["source"] == "Venser, Shaper Savant"
+    by_label = {o["label"]: o for o in target["options"]}
+    assert by_label["Plains (Opponent's, Battlefield) (2 copies)"]["copies"] == 2 and target["repeats"]
+    assert res["their_zones"]["hand"] == ["Serra Angel"]
+
+
+def test_bridge_the_pilot_divides_an_amount_among_its_targets(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Mountain"] * 3, "hand": ["Arc Lightning"],
+                                       "their_battlefield": ["Grizzly Bears", "Serra Angel"]},
+                        "Cast Arc Lightning", [1, 2], "1")
+    divide = frames[-1]
+    assert divide["decision"] == "choose_number" and divide["title"].startswith("Divide 3: how much goes to Opponent")
+    assert res["their_zones"]["life"] == 19 and res["their_zones"]["graveyard"] == ["Grizzly Bears"]
+
+
+def test_bridge_a_fetchland_fetches_the_land_the_pilot_chose(forge_worker):
+    """2026-12-16: a search whose cards all had a basic land type went to Forge's AI, shocks included."""
+    frames, res = _play(forge_worker, {"battlefield": ["Polluted Delta"],
+                                       "library": ["Island", "Swamp", "Island", "Watery Grave", "Island", "Sol Ring"]},
+                        "Activate Polluted Delta", "Watery Grave", "Pay 2 life")
+    search = frames[1]
+    assert search["decision"] == "choose_cards"
+    assert [(o["label"], o["copies"]) for o in search["options"]] == [
+        ("Island — Basic Land - Island (3 copies)", 3), ("Swamp — Basic Land - Swamp", 1),
+        ("Watery Grave — Land - Island Swamp", 1)]
+    assert res["zones"]["battlefield"] == ["Watery Grave"] and res["zones"]["life"] == 17
+
+
+@pytest.mark.parametrize("entwine", [True, False])
+def test_bridge_an_optional_cost_is_the_pilots_to_pay(forge_worker, entwine: bool):
+    cmd = {"phase": "COMBAT_DECLARE_BLOCKERS", "battlefield": ["Mountain"] * 7 + ["Grizzly Bears"], "hand": ["Savage Beating"]}
+    steps = ["with Entwine"] if entwine else ["Cast Savage Beating {3}{R}{R}", "double strike"]
+    frames, res = _play(forge_worker, cmd, *steps)
+    labels = [o["label"] for o in frames[0]["options"]]
+    assert "Cast Savage Beating {3}{R}{R}" in labels and "Cast Savage Beating with Entwine {4}{R}{R}{R}" in labels
+    assert [f["decision"] for f in frames] == (["choose_action"] if entwine else ["choose_action", "choose_modes"])
+    assert sum("(tapped)" in c for c in res["zones"]["battlefield"]) == (7 if entwine else 5)
+    assert res["zones"]["graveyard"] == ["Savage Beating"]
+
+
+def test_bridge_the_pilot_scries(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Island"], "hand": ["Opt"], "library": ["Sol Ring", "Mana Crypt", "Island"]},
+                        "Cast Opt", "on the bottom")
+    assert frames[1]["title"] == "Scry 1: Sol Ring"
+    assert res["zones"]["hand"] == ["Mana Crypt"] and res["zones"]["library"] == ["Island", "Sol Ring"]
+
+
+def test_bridge_the_pilot_orders_the_top_of_its_library(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Island"], "hand": ["Ponder"],
+                                       "library": ["Sol Ring", "Mana Crypt", "Island", "Swamp"]},
+                        "Cast Ponder", [2, 0, 1], "No")
+    assert frames[1]["decision"] == "choose_cards" and frames[1]["ordered"] and (frames[1]["min"], frames[1]["max"]) == (3, 3)
+    assert res["zones"]["hand"] == ["Island"] and res["zones"]["library"] == ["Sol Ring", "Mana Crypt", "Swamp"]
+
+    # Brainstorm's two go back one at a time, the first chosen ending on top
+    frames, res = _play(forge_worker, {"battlefield": ["Island"], "hand": ["Brainstorm", "Forest"],
+                                       "library": ["Sol Ring", "Mana Crypt", "Island", "Swamp"]},
+                        "Cast Brainstorm", "Forest", "Island")
+    assert [f["decision"] for f in frames] == ["choose_action", "choose_cards", "choose_cards"]
+    assert res["zones"]["library"][:2] == ["Forest", "Island"]
+
+
+def test_bridge_the_pilot_chooses_the_card_an_opponent_discards(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Swamp"], "hand": ["Thoughtseize"],
+                                       "their_hand": ["Island", "Counterspell", "Sol Ring", "Island"]},
+                        "Cast Thoughtseize", "Opponent", "Sol Ring")
+    assert frames[-1]["title"] == "Choose 1 card(s) to discard from Opponent's hand"
+    assert res["their_zones"]["graveyard"] == ["Sol Ring"]
+
+
+@pytest.mark.parametrize("order", [[0, 1], [1, 0]])
+def test_bridge_the_pilot_orders_its_simultaneous_triggers(forge_worker, order: list[int]):
+    """2026-12-16: a list of card names (Sands of Time, Tangle Wire, Pacts) ordered them."""
+    frames, res = _play(forge_worker, {"battlefield": ["Forest", "Forest", "Soul Warden", "Impact Tremors"],
+                                       "hand": ["Grizzly Bears"]}, "Cast Grizzly Bears", order)
+    triggers = [o["label"].removesuffix(" (trigger)") for o in frames[1]["options"]]
+    assert frames[1]["ordered"] and sorted(triggers) == ["Impact Tremors", "Soul Warden"]
+    assert res["resolved"] == ["Grizzly Bears", *(triggers[i] for i in order)]
+
+
+def test_an_option_with_copies_takes_at_most_that_many_choices():
+    frame = {"decision": "choose_cards", "min": 1, "max": 3, "repeats": True,
+             "options": [{"index": 0, "label": "Island (2 copies)", "copies": 2}, {"index": 1, "label": "Swamp", "copies": 1}]}
+    assert check_answer(frame, {"choices": [0, 0, 1]}) is None
+    assert check_answer(frame, {"choices": [1, 1]}) == "option 1 was chosen 2 times and has 1 copies"
+    assert "may appear up to n times" in format_decision_prompt({**frame, "state": _STATE})
+    picks = [RandomPilot(seat_index=0, name="r", seed=s).answer(frame)["choices"] for s in range(30)]
+    assert all(check_answer(frame, {"choices": p}) is None for p in picks)
 
 
 def _pass(frame: dict) -> dict:
@@ -1202,7 +1338,7 @@ def test_bridge_a_game_copy_keeps_what_exiled_a_card_so_its_owner_can_still_play
 def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
     # Forge keeps GameRules.simTimeout but never reads it: a search game ran 1347 s under --timeout 900. The bridge ends
     # the game at the first turn, step or spell after the deadline. Two seats with Islands only would deck out at turn 60.
-    seats = [{"name": n, "mode": "ai", "scope": "tactical", "commanders": [n], "main": [{"name": "Island", "qty": 99}]}
+    seats = [{"name": n, "mode": "ai", "commanders": [n], "main": [{"name": "Island", "qty": 99}]}
              for n in ("Talrand, Sky Summoner", "Baral, Chief of Compliance")]
     res = forge_worker.run_game(game_id="timeout", seed=3, seats=seats, max_rounds=60, timeout_seconds=1, include_log=False)
     assert res["win_condition"] == "Timeout" and res["is_draw"] and "winner" not in res
