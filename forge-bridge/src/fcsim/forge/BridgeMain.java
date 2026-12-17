@@ -178,14 +178,18 @@ public final class BridgeMain {
 
     private static Set<String> deckCardNames(JsonArray commanders, JsonArray mainCards) {
         Set<String> names = new HashSet<>();
-        for (JsonElement el : commanders) {
-            names.add(el.getAsString());
-        }
-        for (JsonElement el : mainCards) {
-            if (el.isJsonObject()) {
-                names.add(el.getAsJsonObject().get("name").getAsString());
-            } else {
+        if (commanders != null) {
+            for (JsonElement el : commanders) {
                 names.add(el.getAsString());
+            }
+        }
+        if (mainCards != null) {
+            for (JsonElement el : mainCards) {
+                if (el.isJsonObject()) {
+                    names.add(el.getAsJsonObject().get("name").getAsString());
+                } else {
+                    names.add(el.getAsString());
+                }
             }
         }
         return names;

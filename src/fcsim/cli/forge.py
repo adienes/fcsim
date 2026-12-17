@@ -181,8 +181,9 @@ def parsers(commands) -> None:
     cb.add_argument("deck", help="Decklist file or deck project directory")
     cb.add_argument("--out", metavar="FILE", help="Destination brain.json path (default: <deck_project>/brain.json or stdout)")
     cb.add_argument("--refine", metavar="GAMES_DIR", help="Refine an existing brain.json using recent Forge game telemetry")
+    cb.add_argument("--from", dest="from_brain", metavar="FILE", help="Existing brain.json to refine with --refine")
     cb.add_argument("--backend", choices=BACKENDS, default="claude", help="Model backend (default: claude)")
-    cb.add_argument("--model", default="claude-opus-5-5", help="Model to compile with (default: claude-opus-5-5)")
+    cb.add_argument("--model", default=None, help="Model to compile with (default: claude-opus-5-5 for claude, else backend default)")
     cb.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"], help="Reasoning effort (default: high)")
     cb.add_argument("--max-cost", type=float, default=2.0, metavar="USD", help="Max estimated compile cost in USD (default: 2.0)")
     cb.add_argument("--offline", action="store_true", help="Do not query Scryfall online; use local card cache only")
@@ -315,20 +316,22 @@ def _run_forge(args: argparse.Namespace) -> int:
         import json
         from ..agents import Budget
 
+        chosen_model = args.model or ("claude-opus-5-5" if args.backend == "claude" else None)
         runner = make_runner(
             args.backend,
-            model=args.model,
+            model=chosen_model,
             effort=args.effort,
-            budget=Budget(max_calls=3, max_cost_usd=args.max_cost),
+            budget=Budget(max_calls=2, max_cost_usd=args.max_cost),
         )
         brain, saved, reply = compile_brain(
             args.deck,
             CardDatabase(),
             runner=runner,
-            model=args.model,
+            model=chosen_model or "claude-opus-5-5",
             effort=args.effort,
             out_path=args.out,
             refine_from=args.refine,
+            from_brain=args.from_brain,
             online=not args.offline,
             max_cost_usd=args.max_cost,
         )

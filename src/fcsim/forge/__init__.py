@@ -4,8 +4,10 @@ from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, format_de
 from .brain import (
     BRAIN_JSON_SCHEMA,
     BRAIN_SCHEMA_VERSION,
+    brain_sha256,
     compile_brain,
     deck_card_catalog,
+    deck_digest,
     load_brain,
     parse_brain_overrides,
     resolve_seat_brains,

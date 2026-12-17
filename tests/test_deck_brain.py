@@ -17,6 +17,7 @@ from fcsim.forge.brain import (
     deck_card_catalog,
     load_brain,
     parse_brain_overrides,
+    resolve_seat_brains,
     summarize_telemetry,
     validate_brain,
 )
@@ -110,17 +111,20 @@ def _mini_brain() -> dict:
 # ---- Python Unit Tests (no Forge JVM required) ---------------------------------------------------
 
 
-def test_validate_brain_accepts_valid_and_canonicalizes_accents():
+def test_validate_brain_accepts_valid_and_canonicalizes_accents_and_curly_quotes():
     deck = _mini_deck()
-    cleaned = validate_brain(_mini_brain(), deck=deck)
+    raw = _mini_brain()
+    raw["priority_whitelist"] = ["Mizzix\u2019s Mastery", "Gifts Ungiven"]
+    cleaned = validate_brain(raw, deck=deck)
     assert cleaned["mulligan"]["required_colors"] == ["U"]
     assert cleaned["mulligan"]["early_plays"] == ["Lórien Revealed"]
+    assert cleaned["priority_whitelist"] == ["Mizzix's Mastery", "Gifts Ungiven"]
     assert cleaned["tutors"][0]["gifts_pile"] == [
         "Surge to Victory", "Savage Beating", "Mizzix's Mastery", "Time Warp",
     ]
 
 
-def test_validate_brain_rejects_unknown_cards_and_bad_schema():
+def test_validate_brain_rejects_unknown_cards_unknown_keys_and_bad_types():
     deck = _mini_deck()
 
     bad_card = _mini_brain()
@@ -142,6 +146,46 @@ def test_validate_brain_rejects_unknown_cards_and_bad_schema():
     bad_ver["schema_version"] = 99
     with pytest.raises(ValueError, match="schema_version"):
         validate_brain(bad_ver, deck=deck)
+
+    # Strict M13 checks: unknown key, bool-as-int, NaN, out-of-range target_bonus, hand base != 0
+    bad_key = _mini_brain()
+    bad_key["timing_guards"]["hold_for_opponents_turn"] = ["Cyclonic Rift"]
+    with pytest.raises(ValueError, match="unknown key"):
+        validate_brain(bad_key, deck=deck)
+
+    bad_bool = _mini_brain()
+    bad_bool["mulligan"]["min_lands"] = True
+    with pytest.raises(ValueError, match="integer"):
+        validate_brain(bad_bool, deck=deck)
+
+    bad_nan = _mini_brain()
+    bad_nan["mulligan"]["keep_score"] = float("nan")
+    with pytest.raises(ValueError, match="finite"):
+        validate_brain(bad_nan, deck=deck)
+
+    bad_tb = _mini_brain()
+    bad_tb["synergy_weights"][0]["target_bonus"] = 10_000
+    with pytest.raises(ValueError, match="<= 500"):
+        validate_brain(bad_tb, deck=deck)
+
+    bad_hand_base = _mini_brain()
+    bad_hand_base["synergy_weights"].append({"card": "Gifts Ungiven", "zone": "hand", "base": 0.2})
+    with pytest.raises(ValueError, match="zone='hand'"):
+        validate_brain(bad_hand_base, deck=deck)
+
+
+def test_resolve_seat_brains_rejects_non_search_seat_override(tmp_path: Path):
+    brain_file = tmp_path / "b.json"
+    brain_file.write_text(json.dumps(_mini_brain()), encoding="utf-8")
+    deck = _mini_deck()
+    with pytest.raises(ValueError, match="not a --pilot search seat"):
+        resolve_seat_brains(
+            [deck, deck],
+            [None, None],
+            ["Gandalf", "Other"],
+            brain_overrides=[f"0={brain_file}"],
+            allowed_indices={1},
+        )
 
 
 def test_deck_card_catalog_summarizes_basics_and_lists_nonbasics():
@@ -208,6 +252,8 @@ def test_summarize_telemetry_includes_brain_stats_and_cards(tmp_path: Path):
     assert "tutor_rules_fired=6" in summary
     assert "timing_guards_fired=9" in summary
     assert "Apex of Power" in summary
+    with pytest.raises(ValueError, match="not found"):
+        summarize_telemetry(tmp_path / "batch", deck_name="NonexistentCommander")
 
 
 def test_compile_brain_self_repairs_invalid_card_on_retry(tmp_path: Path, monkeypatch):
@@ -232,7 +278,13 @@ def test_compile_brain_self_repairs_invalid_card_on_retry(tmp_path: Path, monkey
     assert len(runner.asked) == 2
     assert "Hallucinated Mox" in runner.asked[1]["prompt"]
     assert compiled["mulligan"]["early_plays"] == ["Lórien Revealed"]
+    assert "deck_digest" in compiled and len(compiled["deck_digest"]) == 16
     assert load_brain(out_path, deck=deck)["deck_name"] == "Gandalf, Party Guest"
+
+    # --refine without any prior brain raises instead of silently compiling fresh
+    with pytest.raises(ValueError, match="existing brain.json"):
+        compile_brain(proj, CardDatabase(), runner=FakeRunner([good]), out_path=tmp_path / "missing.json",
+                      refine_from=tmp_path, online=False)
 
 
 # ---- BridgeProbe & Live ForgeWorker Tests --------------------------------------------------------
@@ -329,10 +381,11 @@ def test_bridge_deck_brain_gifts_ungiven_fetches_exact_combo_pile(forge_worker):
         "hand": ["Gifts Ungiven"], "library": library, "their_library": ["Forest"] * 8,
     })
     # Gifts Ungiven reveals 4 distinct cards; opponent puts 2 in graveyard and 2 in hand.
+    # Rule is latched across all 4 picks of the same SA so tutor_rules_fired counts 1 resolution.
     fetched = (set(r["hand"]) | set(r["graveyard"])) - {"Gifts Ungiven"}
     assert fetched == {"Surge to Victory", "Savage Beating", "Mizzix's Mastery", "Time Warp"}
     assert len(r["hand"]) == 2
-    assert r["brain"]["tutor_rules_fired"] == 4
+    assert r["brain"]["tutor_rules_fired"] == 1
 
     # Verify the real Opus-compiled gandalf.example.json also fetches the exact 4-card combo pile!
     example_brain_path = Path(__file__).resolve().parents[1] / "forge-bridge" / "brains" / "gandalf.example.json"
@@ -344,7 +397,141 @@ def test_bridge_deck_brain_gifts_ungiven_fetches_exact_combo_pile(forge_worker):
         })
         fetched2 = (set(r2["hand"]) | set(r2["graveyard"])) - {"Gifts Ungiven"}
         assert fetched2 == {"Surge to Victory", "Savage Beating", "Mizzix's Mastery", "Time Warp"}
-        assert r2["brain"]["tutor_rules_fired"] == 4
+        assert r2["brain"]["tutor_rules_fired"] == 1
+
+
+def test_bridge_deck_brain_dfc_and_adventure_names_match_in_game(forge_worker):
+    # C1 regression: Scryfall full DFC name "Ral, Monsoon Mage // Ral, Leyline Prodigy" must match
+    # Forge's runtime card name "Ral, Monsoon Mage" across mulligan, whitelist, and synergy weights.
+    brain = {
+        "schema_version": 1,
+        "deck_name": "DFC Test",
+        "mulligan": {
+            "min_lands": 2,
+            "max_lands": 5,
+            "min_colors": 1,
+            "keep_score": 2.0,
+            "early_plays": ["Ral, Monsoon Mage // Ral, Leyline Prodigy", "Jace, Vryn's Prodigy // Jace, Telepath Unbound"],
+        },
+        "priority_whitelist": ["Ral, Monsoon Mage // Ral, Leyline Prodigy"],
+        "tutors": [
+            {
+                "name": "fetch_dfc",
+                "source": "Gifts Ungiven",
+                "gifts_pile": [
+                    "Ral, Monsoon Mage // Ral, Leyline Prodigy",
+                    "Jace, Vryn's Prodigy // Jace, Telepath Unbound",
+                    "Surge to Victory",
+                    "Time Warp",
+                ],
+                "targets": ["Time Warp"],
+            }
+        ],
+    }
+    # 2 lands (0 pts) + 2 DFC early plays (+2.0) = 2.0 >= 2.0 -> keep (would mull without DFC alias match!)
+    r_mull = _probe(forge_worker, {
+        **_SEARCH, "decision": "mulligan", "brain": brain, "library": ["Island"] * 10,
+        "hand": ["Island", "Mountain", "Ral, Monsoon Mage", "Jace, Vryn's Prodigy", "Time Warp", "Apex of Power", "Surge to Victory"],
+    })
+    assert r_mull["keep"] is True, r_mull
+
+    # Tutor fetches both DFCs by their full "Front // Back" names
+    r_tut = _probe(forge_worker, {
+        **_SEARCH, "decision": "tutor", "cast": "Gifts Ungiven", "brain": brain,
+        "hand": ["Gifts Ungiven"],
+        "library": ["Island", "Mountain", "Plains", "Ponder", "Sol Ring",
+                    "Ral, Monsoon Mage", "Jace, Vryn's Prodigy", "Surge to Victory", "Time Warp"],
+        "their_library": ["Forest"] * 8,
+    })
+    fetched = (set(r_tut["hand"]) | set(r_tut["graveyard"])) - {"Gifts Ungiven"}
+    assert fetched == {"Ral, Monsoon Mage", "Jace, Vryn's Prodigy", "Surge to Victory", "Time Warp"}
+
+
+def test_bridge_deck_brain_held_heuristic_falls_back_to_other_legal_play_under_cap(forge_worker):
+    # H1 regression: when the heuristic chooses a held play (Cyclonic Rift) and max_searches_per_turn=0,
+    # the seat must fall back to its non-held approved play (Island / Sol Ring), NOT pass the whole main phase.
+    brain = {
+        "schema_version": 1,
+        "deck_name": "Fallback Test",
+        "timing_guards": {
+            "hold_for_opponent_turn": [{"card": "Cyclonic Rift", "allow_if_lethal": True, "allow_if_stack_threat": True}],
+        },
+    }
+    r = _probe(forge_worker, {
+        "probe": "search_play",
+        "search": {"candidates": 4, "rollouts": 2, "evaluator": "forge", "max_searches_per_turn": 0},
+        "decision": "priority",
+        "phase": "MAIN2",
+        "brain": brain,
+        "battlefield": ["Island"] * 7,
+        "hand": ["Cyclonic Rift", "Island", "Sol Ring"],
+        "library": ["Island"] * 8,
+        "their_battlefield": ["Grizzly Bears", "Grizzly Bears"],
+        "their_life": 40,
+        "their_library": ["Forest"] * 8,
+    })
+    assert r["play"] in {"Island", "Sol Ring"}, r
+    assert r["brain"]["timing_guards_fired"] == 1
+
+
+def test_bridge_deck_brain_sweeper_restraint_handles_artifacts_and_one_sided_bounces(forge_worker):
+    # H5 regression: Urza's Ruinous Blast counts our nonlegendary artifacts (Sol Ring, Arcane Signet, etc.),
+    # while one-sided River's Rebuke (affects="target_player") is NOT restrained just because we have creatures.
+    brain = {
+        "schema_version": 1,
+        "deck_name": "Sweeper Test",
+        "timing_guards": {
+            "sweeper_restraint": [
+                {"card": "Urza's Ruinous Blast", "affects": "all_nonland_nonlegendary", "min_opp_nonlands": 3, "max_own_advantage": 0},
+                {"card": "River's Rebuke", "affects": "target_player", "min_opp_nonlands": 2},
+            ],
+        },
+    }
+    # We have 4 nonlegendary rocks + legendary commander (4 affected); opponent has 3 nonlegendary creatures (3 affected)
+    # 4 - 3 = 1 > max_own_advantage(0) -> restrain Urza's Ruinous Blast!
+    r_blast = _probe(forge_worker, {
+        **_SEARCH, "decision": "priority", "phase": "MAIN1", "brain": brain,
+        "battlefield": ["Plains"] * 5 + ["Gandalf, Party Guest", "Sol Ring", "Arcane Signet", "Azorius Signet", "Talisman of Progress"],
+        "hand": ["Urza's Ruinous Blast"], "library": ["Plains"] * 8,
+        "their_battlefield": ["Grizzly Bears"] * 3, "my_life": 40, "their_life": 40, "their_library": ["Forest"] * 8,
+    })
+    assert r_blast["play"] == "pass"
+    assert r_blast["brain"]["sweeper_guards_fired"] == 1
+
+    # One-sided River's Rebuke: we have 4 creatures, opponent has 3 nonlands (>= 2) -> NOT restrained!
+    r_rebuke = _probe(forge_worker, {
+        **_SEARCH, "decision": "priority", "phase": "MAIN1", "brain": brain,
+        "battlefield": ["Island"] * 6 + ["Grizzly Bears"] * 4,
+        "hand": ["River's Rebuke"], "library": ["Island"] * 8,
+        "their_battlefield": ["Grizzly Bears"] * 3, "my_life": 40, "their_life": 40, "their_library": ["Forest"] * 8,
+    })
+    assert r_rebuke["brain"]["sweeper_guards_fired"] == 0
+
+
+def test_bridge_deck_brain_target_bonus_respects_harmful_polarity(forge_worker):
+    # H6 regression: high target_bonus on our own Gandalf must NOT make harmful removal (Swords to Plowshares)
+    # prefer our own Gandalf over our low-value creature or opponent's creature!
+    brain = {
+        "schema_version": 1,
+        "deck_name": "Polarity Test",
+        "synergy_weights": [
+            {"card": "Gandalf, Party Guest", "zone": "battlefield", "base": 0.25, "target_bonus": 450},
+        ],
+    }
+    r = _probe(forge_worker, {
+        "probe": "search_play",
+        "search": {"candidates": 6, "rollouts": 2, "targets": 1, "evaluator": "forge", "margin": 0.0},
+        "decision": "priority",
+        "phase": "MAIN1",
+        "brain": brain,
+        "battlefield": ["Plains", "Gandalf, Party Guest", "Llanowar Elves"],
+        "hand": ["Swords to Plowshares"],
+        "library": ["Plains"] * 8,
+        "their_battlefield": ["Hill Giant"],
+        "their_library": ["Forest"] * 8,
+    })
+    assert r["play"] != "Swords to Plowshares" or "Gandalf" not in str(r.get("play_targets", []))
+    assert not any("Swords to Plowshares at Gandalf" in lb for lb in r.get("labels", []))
 
 
 def test_bridge_deck_brain_timing_guards_hold_cyclonic_rift_and_sweepers(forge_worker):
@@ -427,32 +614,35 @@ def test_bridge_deck_brain_priority_whitelist_and_synergy_weights(forge_worker):
 
 
 def test_bridge_deck_brain_combo_loop_basalt_gadgeteer_generates_mana(forge_worker):
-    brain = {
-        "schema_version": 1,
-        "deck_name": "Artifact Combo",
-        "combo_loops": [
-            {
-                "name": "basalt_gadgeteer_mana",
-                "requires_in_play": ["Basalt Monolith", "Forensic Gadgeteer"],
-                "steps": [
-                    {"card": "Basalt Monolith", "ability_contains": "add {c}{c}{c}", "is_spell": False},
-                    {"card": "Basalt Monolith", "ability_contains": "untap", "is_spell": False},
-                ],
-                "repeat": 8,
-                "float_mana": False,
-                "only_my_main": True,
-                "stop_at_pool_mana": 20,
-            }
-        ],
-    }
-    r = _probe(forge_worker, {
-        **_SEARCH, "decision": "loop", "phase": "MAIN1", "brain": brain,
-        "battlefield": ["Basalt Monolith", "Forensic Gadgeteer"],
-        "library": ["Island"] * 8, "their_library": ["Forest"] * 8,
-    })
-    assert r["brain"]["combo_loops_started"] == 1
-    assert r["brain"]["combo_loop_actions"] >= 16
-    assert r["pool_mana"] >= 8
+    # Test both float_mana=False and float_mana=True (H7: floatSafeManaSources must NOT tap Basalt Monolith!)
+    for float_mana in (False, True):
+        brain = {
+            "schema_version": 1,
+            "deck_name": "Artifact Combo",
+            "combo_loops": [
+                {
+                    "name": "basalt_gadgeteer_mana",
+                    "requires_in_play": ["Basalt Monolith", "Forensic Gadgeteer"],
+                    "steps": [
+                        {"card": "Basalt Monolith", "ability_contains": "add {c}{c}{c}", "is_spell": False},
+                        {"card": "Basalt Monolith", "ability_contains": "untap", "is_spell": False},
+                    ],
+                    "repeat": 8,
+                    "float_mana": float_mana,
+                    "only_my_main": True,
+                    "stop_at_pool_mana": 20,
+                }
+            ],
+        }
+        r = _probe(forge_worker, {
+            **_SEARCH, "decision": "loop", "phase": "MAIN1", "brain": brain,
+            "battlefield": ["Basalt Monolith", "Forensic Gadgeteer", "Island"],
+            "library": ["Island"] * 8, "their_library": ["Forest"] * 8,
+        })
+        assert r["brain"]["combo_loops_started"] == 1
+        assert r["brain"]["combo_loop_actions"] >= 16
+        assert r["pool_mana"] >= 8
+        assert any(d.get("kind") == "loop" for d in r.get("decisions", []))
 
 
 def test_bridge_deck_brain_java_rejects_card_not_in_deck(forge_worker):
@@ -468,52 +658,38 @@ def test_bridge_deck_brain_java_rejects_card_not_in_deck(forge_worker):
 
 
 def test_bridge_live_4p_commander_game_with_deck_brain(forge_worker):
-    example_brain_path = Path(__file__).resolve().parents[1] / "forge-bridge" / "brains" / "gandalf.example.json"
-    gandalf_list = Path("/Users/andy/Documents/code/fcsim/decks/gandalf/current.txt")
-    if example_brain_path.is_file() and gandalf_list.is_file():
-        from fcsim.cards import read_decklist
-
-        dl = read_decklist(gandalf_list)
-        gandalf_seat = {
-            "name": "Gandalf",
-            "mode": "search",
-            "scope": "tactical",
-            "commanders": [e.name for e in dl.commanders],
-            "main": [{"name": e.name, "qty": e.count} for e in dl.main],
-            "brain": json.loads(example_brain_path.read_text(encoding="utf-8")),
-        }
-    else:
-        gandalf_seat = {
-            "name": "Gandalf",
-            "mode": "search",
-            "scope": "tactical",
-            "commanders": ["Gandalf, Party Guest"],
-            "main": [
-                {"name": "Island", "qty": 30},
-                {"name": "Mountain", "qty": 25},
-                {"name": "Plains", "qty": 25},
-                {"name": "Sol Ring", "qty": 1},
-                {"name": "Gifts Ungiven", "qty": 1},
-                {"name": "Surge to Victory", "qty": 1},
-                {"name": "Savage Beating", "qty": 1},
-                {"name": "Mizzix's Mastery", "qty": 1},
-                {"name": "Time Warp", "qty": 1},
-                {"name": "Cyclonic Rift", "qty": 1},
-                {"name": "Urza's Ruinous Blast", "qty": 1},
-                {"name": "Lórien Revealed", "qty": 1},
-                {"name": "Ponder", "qty": 1},
-                {"name": "Preordain", "qty": 1},
-                {"name": "Brainstorm", "qty": 1},
-                {"name": "Arcane Signet", "qty": 1},
-                {"name": "Balmor, Battlemage Captain", "qty": 1},
-                {"name": "Harmonic Prodigy", "qty": 1},
-                {"name": "Swan Song", "qty": 1},
-                {"name": "Delay", "qty": 1},
-                {"name": "Narset's Reversal", "qty": 1},
-                {"name": "Akroma's Will", "qty": 1},
-            ],
-            "brain": _mini_brain(),
-        }
+    # Self-contained 4-player Commander game using a deterministic Gandalf deck + DeckBrain (no personal paths)
+    gandalf_seat = {
+        "name": "Gandalf",
+        "mode": "search",
+        "scope": "tactical",
+        "commanders": ["Gandalf, Party Guest"],
+        "main": [
+            {"name": "Island", "qty": 30},
+            {"name": "Mountain", "qty": 25},
+            {"name": "Plains", "qty": 25},
+            {"name": "Sol Ring", "qty": 1},
+            {"name": "Gifts Ungiven", "qty": 1},
+            {"name": "Surge to Victory", "qty": 1},
+            {"name": "Savage Beating", "qty": 1},
+            {"name": "Mizzix's Mastery", "qty": 1},
+            {"name": "Time Warp", "qty": 1},
+            {"name": "Cyclonic Rift", "qty": 1},
+            {"name": "Urza's Ruinous Blast", "qty": 1},
+            {"name": "Lórien Revealed", "qty": 1},
+            {"name": "Ponder", "qty": 1},
+            {"name": "Preordain", "qty": 1},
+            {"name": "Brainstorm", "qty": 1},
+            {"name": "Arcane Signet", "qty": 1},
+            {"name": "Balmor, Battlemage Captain", "qty": 1},
+            {"name": "Harmonic Prodigy", "qty": 1},
+            {"name": "Swan Song", "qty": 1},
+            {"name": "Delay", "qty": 1},
+            {"name": "Narset's Reversal", "qty": 1},
+            {"name": "Akroma's Will", "qty": 1},
+        ],
+        "brain": _mini_brain(),
+    }
 
     def simple_opp(name: str, cmd: str, land: str, creature: str) -> dict:
         return {
@@ -546,5 +722,12 @@ def test_bridge_live_4p_commander_game_with_deck_brain(forge_worker):
     brain_stats = g_stats["brain"]
     assert brain_stats["mulligan_decisions"] >= 1
     assert g_stats["search"]["mulligan_turns_played"] == 0
-    for key in ("mulligan_decisions", "tutor_rules_fired", "timing_guards_fired", "synergy_evals"):
-        assert key in brain_stats and brain_stats[key] >= 0
+    assert {"mulligan_decisions", "tutor_rules_fired", "timing_guards_fired", "synergy_evals"} <= set(brain_stats)
+
+
+def test_gandalf_example_brain_passes_strict_validation():
+    example_brain_path = Path(__file__).resolve().parents[1] / "forge-bridge" / "brains" / "gandalf.example.json"
+    loaded = load_brain(example_brain_path, strict_cards=False)
+    assert loaded["schema_version"] == BRAIN_SCHEMA_VERSION
+    assert loaded["mulligan"]["keep_score"] >= 1.0
+    assert loaded["tutors"][0]["gifts_pile"] == ["Surge to Victory", "Savage Beating", "Mizzix's Mastery", "Time Warp"]

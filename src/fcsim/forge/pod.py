@@ -18,7 +18,7 @@ from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
-from .brain import resolve_seat_brains
+from .brain import brain_sha256, resolve_seat_brains
 from .report import aggregate_forge, render_report
 from .runtime import ForgeError, ForgeWorker, bridge_root
 
@@ -67,6 +67,7 @@ def _load_seat_specs(
     allow_illegal: bool = False,
     auto_brains: bool = False,
     seat_brains: list[str] | dict[int, str | Path | dict] | None = None,
+    allowed_brain_indices: Callable[[list[str]], set[int]] | None = None,
 ) -> list[dict]:
     given = [deck_argument(p) for p in deck_paths]
     paths = [p for p, _ in given]
@@ -85,12 +86,14 @@ def _load_seat_specs(
             raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " (or pass --allow-illegal)")
 
     names = _deck_names(resolved)
+    allowed = allowed_brain_indices(names) if allowed_brain_indices is not None else None
     loaded_brains = resolve_seat_brains(
         resolved,
         projects,
         names,
         auto_brains=auto_brains,
         brain_overrides=seat_brains,
+        allowed_indices=allowed,
     )
     specs = []
     for idx, (path, proj, deck, name) in enumerate(zip(paths, projects, resolved, names, strict=True)):
@@ -194,6 +197,11 @@ def play_forge_batch(
     facts = llm_facts == "sim" and pilot == "llm"
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
+    def _allowed_brains(seat_names: list[str]) -> set[int]:
+        if pilot != "search":
+            return set()
+        return set(range(len(seat_names))) if search_seats is None else resolve_llm_seats(search_seats, seat_names)
+
     specs = _load_seat_specs(
         deck_paths,
         database,
@@ -201,6 +209,7 @@ def play_forge_batch(
         allow_illegal=allow_illegal,
         auto_brains=brains,
         seat_brains=seat_brains,
+        allowed_brain_indices=_allowed_brains,
     )
     names = [s["name"] for s in specs]
     if pilot == "search":
@@ -247,6 +256,7 @@ def play_forge_batch(
                 "mode": seat_mode(s["original_index"] in llm_original_indices, s["original_index"]),
                 "has_primer": bool(s["primer"]),
                 "has_brain": bool(s.get("brain")),
+                **({"brain_sha256": brain_sha256(s["brain"])} if s.get("brain") else {}),
             }
             for s in specs
         ],

@@ -3,23 +3,26 @@ package fcsim.forge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
+import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
+import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.zone.ZoneType;
+import forge.item.IPaperCard;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -27,7 +30,7 @@ import java.util.Set;
 
 /**
  * Compiled Deck Brain: a strictly validated, card-checked strategic ruleset synthesized offline for a deck
- * and executed inside {@link SearchPlayerController} at zero runtime token cost and sub-millisecond latency.
+ * and executed inside {@link SearchPlayerController} at zero runtime token cost.
  * <p>
  * Six composable primitives (no arbitrary code execution):
  * <ol>
@@ -41,7 +44,12 @@ import java.util.Set;
  */
 final class DeckBrain {
     static final int SCHEMA_VERSION = 1;
-    static final double MAX_SYNERGY_UTILITY = 1.5;
+    static final double MAX_SYNERGY_UTILITY = 0.5;
+
+    private static final Set<String> TOP_LEVEL_KEYS = Set.of(
+            "schema_version", "deck_name", "commanders", "notes", "deck_digest",
+            "mulligan", "tutors", "synergy_weights", "timing_guards", "priority_whitelist", "combo_loops"
+    );
 
     final String deckName;
     final MulliganRule mulligan;
@@ -63,43 +71,65 @@ final class DeckBrain {
         this.comboLoops = comboLoops;
     }
 
-    // ---- Card Name Normalization -----------------------------------------------------------------
+    // ---- Card Name Normalization & DFC/MDFC/Adventure Alias Matching -----------------------------
 
     static String norm(String raw) {
         if (raw == null) return "";
         String s = raw.trim();
-        boolean ascii = true;
+        boolean needsFix = false;
         for (int i = 0; i < s.length(); i++) {
-            if (s.charAt(i) >= 128) {
-                ascii = false;
+            char ch = s.charAt(i);
+            if (ch >= 128) {
+                needsFix = true;
                 break;
             }
         }
-        if (!ascii) {
+        if (needsFix) {
+            s = s.replace('\u2019', '\'').replace('\u2018', '\'');
             s = Normalizer.normalize(s, Normalizer.Form.NFKD).replaceAll("\\p{M}", "");
         }
         return s.toLowerCase(Locale.ROOT);
     }
 
-    static String frontFace(String name) {
-        if (name == null) return "";
-        int split = name.indexOf(" // ");
-        return split > 0 ? name.substring(0, split).trim() : name.trim();
+    /** Full normalized name plus every individual face name around {@code " // "} (handles DFC, MDFC, split, adventure). */
+    static Set<String> aliases(String raw) {
+        if (raw == null || raw.isBlank()) return Collections.emptySet();
+        Set<String> out = new HashSet<>();
+        out.add(norm(raw));
+        if (raw.contains(" // ")) {
+            for (String part : raw.split(" // ")) {
+                String p = norm(part);
+                if (!p.isEmpty()) out.add(p);
+            }
+        }
+        return Collections.unmodifiableSet(out);
     }
 
-    static boolean matchesCard(Card c, String targetNorm) {
-        if (c == null || targetNorm == null || targetNorm.isEmpty()) return false;
-        String cn = norm(c.getName());
-        if (cn.equals(targetNorm)) return true;
-        String cf = norm(frontFace(c.getName()));
-        return cf.equals(targetNorm);
+    static boolean matchesCard(Card c, Set<String> cardAliases) {
+        if (c == null || cardAliases == null || cardAliases.isEmpty()) return false;
+        if (cardAliases.contains(norm(c.getName()))) return true;
+        IPaperCard pc = c.getPaperCard();
+        if (pc != null) {
+            if (cardAliases.contains(norm(pc.getName()))) return true;
+            if (pc.getDisplayName() != null && cardAliases.contains(norm(pc.getDisplayName()))) return true;
+        }
+        return false;
     }
 
-    static boolean matchesName(String rawName, String targetNorm) {
-        if (rawName == null || targetNorm == null || targetNorm.isEmpty()) return false;
-        String n = norm(rawName);
-        if (n.equals(targetNorm)) return true;
-        return norm(frontFace(rawName)).equals(targetNorm);
+    static boolean matchesAnyKey(Card c, Set<String> aliasSet) {
+        return matchesCard(c, aliasSet);
+    }
+
+    static <T> T lookupByCard(Card c, Map<String, T> byAlias) {
+        if (c == null || byAlias.isEmpty()) return null;
+        T found = byAlias.get(norm(c.getName()));
+        if (found != null) return found;
+        IPaperCard pc = c.getPaperCard();
+        if (pc != null) {
+            found = byAlias.get(norm(pc.getName()));
+            if (found != null) return found;
+        }
+        return null;
     }
 
     // ---- Strict JSON Loading & Validation --------------------------------------------------------
@@ -115,8 +145,9 @@ final class DeckBrain {
         if (json == null) {
             throw new IllegalArgumentException("DeckBrain JSON cannot be null");
         }
+        checkAllowedKeys(json, TOP_LEVEL_KEYS, "root");
         if (json.has("schema_version") && !json.get("schema_version").isJsonNull()) {
-            int ver = json.get("schema_version").getAsInt();
+            int ver = requireInt(json.get("schema_version"), "schema_version");
             if (ver != SCHEMA_VERSION) {
                 throw new IllegalArgumentException("Unsupported DeckBrain schema_version: " + ver);
             }
@@ -125,13 +156,11 @@ final class DeckBrain {
         if (deckCards != null) {
             allowed = new HashSet<>();
             for (String card : deckCards) {
-                allowed.add(norm(card));
-                allowed.add(norm(frontFace(card)));
+                allowed.addAll(aliases(card));
             }
         }
 
-        String deckName = json.has("deck_name") && !json.get("deck_name").isJsonNull()
-                ? json.get("deck_name").getAsString() : "";
+        String deckName = optStr(json, "deck_name", "");
 
         MulliganRule mulligan = json.has("mulligan") && json.get("mulligan").isJsonObject()
                 ? MulliganRule.fromJson(json.getAsJsonObject("mulligan"), allowed) : null;
@@ -157,7 +186,7 @@ final class DeckBrain {
         Set<String> whitelist = new HashSet<>();
         if (json.has("priority_whitelist") && json.get("priority_whitelist").isJsonArray()) {
             for (JsonElement el : json.getAsJsonArray("priority_whitelist")) {
-                whitelist.add(requireCard(el.getAsString(), allowed, "priority_whitelist"));
+                whitelist.addAll(requireCardAliases(el.getAsString(), allowed, "priority_whitelist"));
             }
         }
 
@@ -173,39 +202,79 @@ final class DeckBrain {
                 Collections.unmodifiableSet(whitelist), Collections.unmodifiableList(loops));
     }
 
-    private static String requireCard(String raw, Set<String> allowed, String where) {
+    private static void checkAllowedKeys(JsonObject obj, Set<String> valid, String where) {
+        for (String key : obj.keySet()) {
+            if (!valid.contains(key)) {
+                throw new IllegalArgumentException("DeckBrain " + where + " has unknown key: " + key);
+            }
+        }
+    }
+
+    private static Set<String> requireCardAliases(String raw, Set<String> allowed, String where) {
         if (raw == null || raw.isBlank()) {
             throw new IllegalArgumentException("DeckBrain " + where + " has empty card name");
         }
-        String n = norm(raw);
-        String f = norm(frontFace(raw));
-        if (allowed != null && !allowed.contains(n) && !allowed.contains(f)) {
-            throw new IllegalArgumentException("DeckBrain " + where + " references card not in deck: " + raw);
+        Set<String> al = aliases(raw);
+        if (allowed != null) {
+            boolean found = false;
+            for (String a : al) {
+                if (allowed.contains(a)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                throw new IllegalArgumentException("DeckBrain " + where + " references card not in deck: " + raw);
+            }
         }
-        return n;
+        return al;
     }
 
-    private static List<String> cardList(JsonObject obj, String field, Set<String> allowed, String where) {
-        List<String> out = new ArrayList<>();
+    private static List<Set<String>> cardAliasList(JsonObject obj, String field, Set<String> allowed, String where) {
+        List<Set<String>> out = new ArrayList<>();
         if (obj.has(field) && obj.get(field).isJsonArray()) {
             for (JsonElement el : obj.getAsJsonArray(field)) {
-                out.add(requireCard(el.getAsString(), allowed, where + "." + field));
+                out.add(requireCardAliases(el.getAsString(), allowed, where + "." + field));
             }
         }
         return Collections.unmodifiableList(out);
     }
 
-    private static Set<String> cardSet(JsonObject obj, String field, Set<String> allowed, String where) {
-        return Collections.unmodifiableSet(new HashSet<>(cardList(obj, field, allowed, where)));
+    private static Set<String> flatCardAliasSet(JsonObject obj, String field, Set<String> allowed, String where) {
+        Set<String> out = new HashSet<>();
+        for (Set<String> al : cardAliasList(obj, field, allowed, where)) {
+            out.addAll(al);
+        }
+        return Collections.unmodifiableSet(out);
+    }
+
+    private static int requireInt(JsonElement el, String where) {
+        if (el == null || !el.isJsonPrimitive()) {
+            throw new IllegalArgumentException("DeckBrain " + where + " must be an integer");
+        }
+        JsonPrimitive p = el.getAsJsonPrimitive();
+        if (!p.isNumber()) {
+            throw new IllegalArgumentException("DeckBrain " + where + " must be an integer");
+        }
+        double d = p.getAsDouble();
+        if (!Double.isFinite(d) || d != Math.rint(d) || d < Integer.MIN_VALUE || d > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("DeckBrain " + where + " must be an integral 32-bit number, got " + p);
+        }
+        return (int) d;
     }
 
     private static int optInt(JsonObject o, String key, int def) {
-        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsInt() : def;
+        if (!o.has(key) || o.get(key).isJsonNull()) return def;
+        return requireInt(o.get(key), key);
     }
 
     private static double optDouble(JsonObject o, String key, double def) {
         if (!o.has(key) || o.get(key).isJsonNull()) return def;
-        double v = o.get(key).getAsDouble();
+        JsonElement el = o.get(key);
+        if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isNumber()) {
+            throw new IllegalArgumentException("DeckBrain field " + key + " must be a number");
+        }
+        double v = el.getAsDouble();
         if (!Double.isFinite(v)) {
             throw new IllegalArgumentException("DeckBrain field " + key + " must be finite");
         }
@@ -213,11 +282,21 @@ final class DeckBrain {
     }
 
     private static boolean optBool(JsonObject o, String key, boolean def) {
-        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsBoolean() : def;
+        if (!o.has(key) || o.get(key).isJsonNull()) return def;
+        JsonElement el = o.get(key);
+        if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isBoolean()) {
+            throw new IllegalArgumentException("DeckBrain field " + key + " must be a boolean");
+        }
+        return el.getAsBoolean();
     }
 
     private static String optStr(JsonObject o, String key, String def) {
-        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : def;
+        if (!o.has(key) || o.get(key).isJsonNull()) return def;
+        JsonElement el = o.get(key);
+        if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isString()) {
+            throw new IllegalArgumentException("DeckBrain field " + key + " must be a string");
+        }
+        return el.getAsString();
     }
 
     // ---- Shared Condition Language ---------------------------------------------------------------
@@ -256,15 +335,17 @@ final class DeckBrain {
     }
 
     static final class Condition {
+        private static final Set<String> KEYS = Set.of("op", "card", "type", "value");
+
         final ConditionOp op;
-        final String cardNorm;
+        final Set<String> cardAliases;
         final String typeSpec;
         final int intVal;
         final boolean boolVal;
 
-        Condition(ConditionOp op, String cardNorm, String typeSpec, int intVal, boolean boolVal) {
+        Condition(ConditionOp op, Set<String> cardAliases, String typeSpec, int intVal, boolean boolVal) {
             this.op = op;
-            this.cardNorm = cardNorm;
+            this.cardAliases = cardAliases;
             this.typeSpec = typeSpec;
             this.intVal = intVal;
             this.boolVal = boolVal;
@@ -282,15 +363,16 @@ final class DeckBrain {
         }
 
         static Condition fromJson(JsonObject o, Set<String> allowed, String where) {
+            checkAllowedKeys(o, KEYS, where);
             ConditionOp op = ConditionOp.parse(optStr(o, "op", ""));
-            String cardNorm = null;
+            Set<String> cardAliases = null;
             String typeSpec = null;
             int intVal = 0;
             boolean boolVal = true;
             switch (op) {
                 case IN_HAND, NOT_IN_HAND, IN_PLAY, NOT_IN_PLAY, IN_GRAVEYARD, NOT_IN_GRAVEYARD,
                         IN_LIBRARY, NOT_IN_LIBRARY, IN_EXILE, NOT_IN_EXILE ->
-                        cardNorm = requireCard(optStr(o, "card", ""), allowed, where);
+                        cardAliases = requireCardAliases(optStr(o, "card", ""), allowed, where);
                 case COMMANDER_OUT, IS_MY_TURN, STACK_EMPTY, OPP_STACK_THREAT ->
                         boolVal = optBool(o, "value", true);
                 case TYPE_IN_PLAY_GE, TYPE_IN_PLAY_LT, IN_GRAVEYARD_TYPE_GE -> {
@@ -304,28 +386,28 @@ final class DeckBrain {
                     if (!o.has("value") || o.get("value").isJsonNull()) {
                         throw new IllegalArgumentException("DeckBrain " + where + " (" + op + ") requires numeric 'value'");
                     }
-                    intVal = o.get("value").getAsInt();
+                    intVal = requireInt(o.get("value"), where + ".value");
                 }
             }
-            return new Condition(op, cardNorm, typeSpec, intVal, boolVal);
+            return new Condition(op, cardAliases, typeSpec, intVal, boolVal);
         }
 
         boolean matches(Game game, Player me) {
             return switch (op) {
-                case IN_HAND -> hasCardInZone(me, ZoneType.Hand, cardNorm);
-                case NOT_IN_HAND -> !hasCardInZone(me, ZoneType.Hand, cardNorm);
-                case IN_PLAY -> hasCardInZone(me, ZoneType.Battlefield, cardNorm);
-                case NOT_IN_PLAY -> !hasCardInZone(me, ZoneType.Battlefield, cardNorm);
-                case IN_GRAVEYARD -> hasCardInZone(me, ZoneType.Graveyard, cardNorm);
-                case NOT_IN_GRAVEYARD -> !hasCardInZone(me, ZoneType.Graveyard, cardNorm);
-                case IN_LIBRARY -> hasCardInZone(me, ZoneType.Library, cardNorm);
-                case NOT_IN_LIBRARY -> !hasCardInZone(me, ZoneType.Library, cardNorm);
-                case IN_EXILE -> hasCardInZone(me, ZoneType.Exile, cardNorm);
-                case NOT_IN_EXILE -> !hasCardInZone(me, ZoneType.Exile, cardNorm);
+                case IN_HAND -> hasCardInZone(me, ZoneType.Hand, cardAliases);
+                case NOT_IN_HAND -> !hasCardInZone(me, ZoneType.Hand, cardAliases);
+                case IN_PLAY -> hasCardInZone(me, ZoneType.Battlefield, cardAliases);
+                case NOT_IN_PLAY -> !hasCardInZone(me, ZoneType.Battlefield, cardAliases);
+                case IN_GRAVEYARD -> hasCardInZone(me, ZoneType.Graveyard, cardAliases);
+                case NOT_IN_GRAVEYARD -> !hasCardInZone(me, ZoneType.Graveyard, cardAliases);
+                case IN_LIBRARY -> hasCardInZone(me, ZoneType.Library, cardAliases);
+                case NOT_IN_LIBRARY -> !hasCardInZone(me, ZoneType.Library, cardAliases);
+                case IN_EXILE -> hasCardInZone(me, ZoneType.Exile, cardAliases);
+                case NOT_IN_EXILE -> !hasCardInZone(me, ZoneType.Exile, cardAliases);
                 case COMMANDER_OUT -> isCommanderOut(me) == boolVal;
                 case IS_MY_TURN -> game.getPhaseHandler().isPlayerTurn(me) == boolVal;
                 case STACK_EMPTY -> game.getStack().isEmpty() == boolVal;
-                case OPP_STACK_THREAT -> hasOpponentStackEntry(game, me) == boolVal;
+                case OPP_STACK_THREAT -> hasOpponentStackThreat(game, me) == boolVal;
                 case LANDS_LT -> countLands(me) < intVal;
                 case LANDS_GE -> countLands(me) >= intVal;
                 case MANA_GE -> countTotalMana(me) >= intVal;
@@ -338,16 +420,16 @@ final class DeckBrain {
                 case TURN_LT -> game.getPhaseHandler().getTurn() < intVal;
                 case ROUND_GE -> currentRound(game) >= intVal;
                 case ROUND_LT -> currentRound(game) < intVal;
-                case OPP_CREATURES_GE -> countOppCreatures(game, me, false) >= intVal;
-                case OPP_CREATURES_LT -> countOppCreatures(game, me, false) < intVal;
-                case MAX_OPP_CREATURES_GE -> maxOppCreatures(game, me, false) >= intVal;
+                case OPP_CREATURES_GE -> countOppCreatures(me, false) >= intVal;
+                case OPP_CREATURES_LT -> countOppCreatures(me, false) < intVal;
+                case MAX_OPP_CREATURES_GE -> maxOppCreatures(me, false) >= intVal;
                 case MY_CREATURES_GE -> me.getCreaturesInPlay().size() >= intVal;
                 case MY_CREATURES_LT -> me.getCreaturesInPlay().size() < intVal;
                 case TYPE_IN_PLAY_GE -> countMatchingTypesInZone(me, ZoneType.Battlefield, typeSpec, false) >= intVal;
                 case TYPE_IN_PLAY_LT -> countMatchingTypesInZone(me, ZoneType.Battlefield, typeSpec, false) < intVal;
                 case IN_GRAVEYARD_TYPE_GE -> countMatchingTypesInZone(me, ZoneType.Graveyard, typeSpec, true) >= intVal;
-                case MIN_OPP_LIFE_LE -> minOppLife(game, me) <= intVal;
-                case MIN_OPP_LIFE_GE -> minOppLife(game, me) >= intVal;
+                case MIN_OPP_LIFE_LE -> minOppLife(me) <= intVal;
+                case MIN_OPP_LIFE_GE -> minOppLife(me) >= intVal;
                 case MY_LIFE_LE -> me.getLife() <= intVal;
                 case MY_LIFE_GE -> me.getLife() >= intVal;
                 case HAND_SIZE_LE -> me.getCardsIn(ZoneType.Hand).size() <= intVal;
@@ -365,10 +447,10 @@ final class DeckBrain {
 
     // ---- Game-State Helpers ----------------------------------------------------------------------
 
-    static boolean hasCardInZone(Player me, ZoneType zone, String cardNorm) {
+    static boolean hasCardInZone(Player me, ZoneType zone, Set<String> cardAliases) {
         for (Card c : me.getCardsIn(zone)) {
             if (zone == ZoneType.Battlefield && c.isPhasedOut()) continue;
-            if (matchesCard(c, cardNorm)) return true;
+            if (matchesCard(c, cardAliases)) return true;
         }
         return false;
     }
@@ -382,10 +464,25 @@ final class DeckBrain {
         return false;
     }
 
-    static boolean hasOpponentStackEntry(Game game, Player me) {
+    /**
+     * Whether an opponent has a real threat on the stack: any opponent spell, OR an opponent ability targeting
+     * us or a permanent we control (avoids false positives on incidental triggers like Rhystic Study).
+     */
+    static boolean hasOpponentStackThreat(Game game, Player me) {
         for (SpellAbilityStackInstance si : game.getStack()) {
-            if (si.getActivatingPlayer() != null && !me.equals(si.getActivatingPlayer())) {
+            if (si.getActivatingPlayer() == null || me.equals(si.getActivatingPlayer())) {
+                continue;
+            }
+            if (si.isSpell()) {
                 return true;
+            }
+            if (si.getTargetChoices() != null) {
+                for (Player tp : si.getTargetChoices().getTargetPlayers()) {
+                    if (me.equals(tp)) return true;
+                }
+                for (Card tc : si.getTargetChoices().getTargetCards()) {
+                    if (me.equals(tc.getController())) return true;
+                }
             }
         }
         return false;
@@ -393,7 +490,7 @@ final class DeckBrain {
 
     static boolean hasOwnStackEntry(Game game, Player me) {
         for (SpellAbilityStackInstance si : game.getStack()) {
-            if (me.equals(si.getActivatingPlayer())) {
+            if (me.equals(si.getActivatingPlayer()) && si.isSpell()) {
                 return true;
             }
         }
@@ -437,7 +534,7 @@ final class DeckBrain {
         return 1 + (turn - 1) / seats;
     }
 
-    static int countOppCreatures(Game game, Player me, boolean nonlegendaryOnly) {
+    static int countOppCreatures(Player me, boolean nonlegendaryOnly) {
         int total = 0;
         for (Player opp : me.getOpponents()) {
             if (!opp.isInGame()) continue;
@@ -450,7 +547,7 @@ final class DeckBrain {
         return total;
     }
 
-    static int maxOppCreatures(Game game, Player me, boolean nonlegendaryOnly) {
+    static int maxOppCreatures(Player me, boolean nonlegendaryOnly) {
         int max = 0;
         for (Player opp : me.getOpponents()) {
             if (!opp.isInGame()) continue;
@@ -465,7 +562,7 @@ final class DeckBrain {
         return max;
     }
 
-    static int countOppNonlands(Game game, Player me, boolean nonlegendaryOnly) {
+    static int countOppNonlands(Player me, boolean nonlegendaryOnly) {
         int total = 0;
         for (Player opp : me.getOpponents()) {
             if (!opp.isInGame()) continue;
@@ -478,7 +575,7 @@ final class DeckBrain {
         return total;
     }
 
-    static int minOppLife(Game game, Player me) {
+    static int minOppLife(Player me) {
         int min = Integer.MAX_VALUE;
         for (Player opp : me.getOpponents()) {
             if (opp.isInGame()) {
@@ -488,11 +585,6 @@ final class DeckBrain {
         return min == Integer.MAX_VALUE ? 40 : min;
     }
 
-    /**
-     * Count cards in {@code zone} matching {@code typeSpec}.
-     * When {@code anyCommaAlternative} is true, comma-separated tokens are ORed (e.g. {@code "Instant,Sorcery"});
-     * within each clause, whitespace-separated tokens are ANDed (e.g. {@code "Legendary Wizard"}).
-     */
     static int countMatchingTypesInZone(Player me, ZoneType zone, String typeSpec, boolean anyCommaAlternative) {
         String[] clauses = anyCommaAlternative ? typeSpec.split(",") : new String[]{typeSpec};
         int count = 0;
@@ -529,16 +621,73 @@ final class DeckBrain {
         return c.getType().hasStringType(tok);
     }
 
+    /**
+     * Conservative lethal check: in combat, checks declared attackers' power against their defending player;
+     * outside combat, checks whether our attackable creatures can deal lethal through each opponent's untapped blockers.
+     */
     static boolean hasLethalAttack(Game game, Player me) {
-        int minLife = minOppLife(game, me);
-        if (minLife <= 0) return true;
-        int totalPower = 0;
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        Combat combat = game.getPhaseHandler().getCombat();
+        if (phase != null && phase.name().startsWith("COMBAT_") && combat != null && !combat.getAttackers().isEmpty()) {
+            Map<Player, Integer> dmgByPlayer = new HashMap<>();
+            for (Card a : combat.getAttackers()) {
+                if (!me.equals(a.getController())) continue;
+                if (combat.getDefenderByAttacker(a) instanceof Player def && def.isInGame()) {
+                    boolean blocked = !combat.getBlockers(a).isEmpty();
+                    if (!blocked || a.hasKeyword(Keyword.TRAMPLE)) {
+                        int power = Math.max(0, a.getNetPower());
+                        if (blocked) {
+                            int blkT = 0;
+                            for (Card b : combat.getBlockers(a)) blkT += Math.max(0, b.getNetToughness());
+                            power = Math.max(0, power - blkT);
+                        }
+                        dmgByPlayer.merge(def, power, Integer::sum);
+                    }
+                }
+            }
+            for (Map.Entry<Player, Integer> e : dmgByPlayer.entrySet()) {
+                if (e.getValue() >= e.getKey().getLife()) return true;
+            }
+            return false;
+        }
+        List<Card> attackers = new ArrayList<>();
         for (Card c : me.getCreaturesInPlay()) {
-            if (!c.isPhasedOut() && !c.isTapped() && CombatUtil.canAttack(c)) {
-                totalPower += Math.max(0, c.getNetPower());
+            if (!c.isPhasedOut() && !c.isTapped() && CombatUtil.canAttack(c) && c.getNetPower() > 0) {
+                attackers.add(c);
             }
         }
-        return totalPower >= minLife;
+        if (attackers.isEmpty()) return false;
+        for (Player opp : me.getOpponents()) {
+            if (!opp.isInGame()) continue;
+            int flyBlockers = 0;
+            int groundBlockers = 0;
+            for (Card b : opp.getCreaturesInPlay()) {
+                if (b.isPhasedOut() || b.isTapped()) continue;
+                if (b.hasKeyword(Keyword.FLYING) || b.hasKeyword(Keyword.REACH)) {
+                    flyBlockers++;
+                } else {
+                    groundBlockers++;
+                }
+            }
+            List<Integer> fliers = new ArrayList<>();
+            List<Integer> ground = new ArrayList<>();
+            for (Card a : attackers) {
+                if (a.hasKeyword(Keyword.FLYING)) fliers.add(a.getNetPower());
+                else ground.add(a.getNetPower());
+            }
+            fliers.sort(Collections.reverseOrder());
+            ground.sort(Collections.reverseOrder());
+            int flyBlocked = Math.min(flyBlockers, fliers.size());
+            int spareFly = flyBlockers - flyBlocked;
+            int groundBlocked = Math.min(groundBlockers + spareFly, ground.size());
+            int unblockedDmg = 0;
+            for (int i = flyBlocked; i < fliers.size(); i++) unblockedDmg += fliers.get(i);
+            for (int i = groundBlocked; i < ground.size(); i++) unblockedDmg += ground.get(i);
+            if (unblockedDmg >= opp.getLife()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // ---- Primitive 1: Mulligan Rubric ------------------------------------------------------------
@@ -556,6 +705,11 @@ final class DeckBrain {
     }
 
     static final class MulliganRule {
+        private static final Set<String> KEYS = Set.of(
+                "min_lands", "max_lands", "min_colors", "required_colors", "keep_score", "keep_at_cards",
+                "ramp_cards", "early_plays", "engine_cards", "avoid_in_opener", "bottom_priority", "keep_priority"
+        );
+
         final int minLands;
         final int maxLands;
         final int minColors;
@@ -566,13 +720,13 @@ final class DeckBrain {
         final Set<String> earlyPlays;
         final Set<String> engineCards;
         final Set<String> avoidInOpener;
-        final List<String> bottomPriority;
-        final List<String> keepPriority;
+        final List<Set<String>> bottomPriority;
+        final List<Set<String>> keepPriority;
 
         MulliganRule(int minLands, int maxLands, int minColors, Set<String> requiredColors,
                      double keepScore, int keepAtCards, Set<String> rampCards, Set<String> earlyPlays,
                      Set<String> engineCards, Set<String> avoidInOpener,
-                     List<String> bottomPriority, List<String> keepPriority) {
+                     List<Set<String>> bottomPriority, List<Set<String>> keepPriority) {
             this.minLands = minLands;
             this.maxLands = maxLands;
             this.minColors = minColors;
@@ -588,9 +742,10 @@ final class DeckBrain {
         }
 
         static MulliganRule fromJson(JsonObject o, Set<String> allowed) {
+            checkAllowedKeys(o, KEYS, "mulligan");
             int minLands = Math.max(0, optInt(o, "min_lands", 2));
             int maxLands = Math.max(minLands, optInt(o, "max_lands", 5));
-            int minColors = Math.max(0, optInt(o, "min_colors", 1));
+            int minColors = Math.max(0, Math.min(5, optInt(o, "min_colors", 1)));
             Set<String> reqColors = new HashSet<>();
             if (o.has("required_colors") && o.get("required_colors").isJsonArray()) {
                 for (JsonElement el : o.getAsJsonArray("required_colors")) {
@@ -603,12 +758,12 @@ final class DeckBrain {
             }
             double keepScore = optDouble(o, "keep_score", 1.5);
             int keepAtCards = Math.max(4, Math.min(7, optInt(o, "keep_at_cards", 5)));
-            Set<String> ramp = cardSet(o, "ramp_cards", allowed, "mulligan");
-            Set<String> early = cardSet(o, "early_plays", allowed, "mulligan");
-            Set<String> engine = cardSet(o, "engine_cards", allowed, "mulligan");
-            Set<String> avoid = cardSet(o, "avoid_in_opener", allowed, "mulligan");
-            List<String> bottom = cardList(o, "bottom_priority", allowed, "mulligan");
-            List<String> keep = cardList(o, "keep_priority", allowed, "mulligan");
+            Set<String> ramp = flatCardAliasSet(o, "ramp_cards", allowed, "mulligan");
+            Set<String> early = flatCardAliasSet(o, "early_plays", allowed, "mulligan");
+            Set<String> engine = flatCardAliasSet(o, "engine_cards", allowed, "mulligan");
+            Set<String> avoid = flatCardAliasSet(o, "avoid_in_opener", allowed, "mulligan");
+            List<Set<String>> bottom = cardAliasList(o, "bottom_priority", allowed, "mulligan");
+            List<Set<String>> keep = cardAliasList(o, "keep_priority", allowed, "mulligan");
             return new MulliganRule(minLands, maxLands, minColors, Collections.unmodifiableSet(reqColors),
                     keepScore, keepAtCards, ramp, early, engine, avoid, bottom, keep);
         }
@@ -616,10 +771,12 @@ final class DeckBrain {
         MulliganDecision evaluate(Player me, int cardsToReturn) {
             CardCollectionView hand = me.getCardsIn(ZoneType.Hand);
             int handSize = hand.size();
-            int effectiveSize = handSize - Math.max(0, cardsToReturn);
+            int tuck = Math.max(0, cardsToReturn);
+            int effectiveSize = handSize - tuck;
             int lands = 0;
             Set<String> colors = new HashSet<>();
             boolean hasAnyColor = false;
+            int flexLands = 0;
             int rampHits = 0;
             int earlyHits = 0;
             int engineHits = 0;
@@ -629,18 +786,22 @@ final class DeckBrain {
             for (Card c : hand) {
                 if (c.isLand()) {
                     lands++;
-                    if (collectLandColors(c, colors)) {
-                        hasAnyColor = true;
-                    }
+                    int kind = collectSourceColors(c, colors);
+                    if (kind == 2) hasAnyColor = true;
+                    else if (kind == 1) flexLands++;
                     continue;
                 }
-                String cn = norm(c.getName());
-                String cf = norm(frontFace(c.getName()));
-                boolean isRamp = rampCards.contains(cn) || rampCards.contains(cf);
-                boolean isEarly = earlyPlays.contains(cn) || earlyPlays.contains(cf);
-                boolean isEngine = engineCards.contains(cn) || engineCards.contains(cf);
-                boolean isAvoid = avoidInOpener.contains(cn) || avoidInOpener.contains(cf);
-                if (isRamp) rampHits++;
+                boolean isRamp = matchesAnyKey(c, rampCards);
+                boolean isEarly = matchesAnyKey(c, earlyPlays);
+                boolean isEngine = matchesAnyKey(c, engineCards);
+                boolean isAvoid = matchesAnyKey(c, avoidInOpener);
+                if (isRamp) {
+                    rampHits++;
+                    // Cheap color-fixing mana rocks (Signets, Talismans) contribute to color coverage
+                    if (c.getCMC() <= 2 && collectSourceColors(c, colors) == 2) {
+                        hasAnyColor = true;
+                    }
+                }
                 if (isEarly) earlyHits++;
                 if (isEngine) engineHits++;
                 if (isAvoid) avoidHits++;
@@ -649,46 +810,56 @@ final class DeckBrain {
                 }
             }
 
+            // Account for lands we can bottom on mulligans (e.g., 6 lands at mull-to-5 -> keep 4 lands)
+            int landFloor = Math.max(minLands, Math.min(3, lands));
+            int projectedLands = lands - Math.min(tuck, Math.max(0, lands - landFloor));
+
             if (effectiveSize <= 4) {
-                return new MulliganDecision(true, 10.0, "auto-keep at " + effectiveSize + " cards");
+                return new MulliganDecision(true, Double.NaN, "auto-keep at " + effectiveSize + " cards");
             }
-            if (effectiveSize <= keepAtCards && lands >= 1 && lands <= maxLands) {
-                return new MulliganDecision(true, 5.0, "auto-keep playable " + effectiveSize + "-card hand (" + lands + " lands)");
+            if (effectiveSize <= keepAtCards && projectedLands >= 1 && projectedLands <= maxLands) {
+                return new MulliganDecision(true, Double.NaN, "auto-keep playable " + effectiveSize + "-card hand (" + projectedLands + " lands)");
             }
             if (lands < minLands) {
-                return new MulliganDecision(false, -2.0, "too few lands (" + lands + " < " + minLands + ")");
+                return new MulliganDecision(false, Double.NaN, "too few lands (" + lands + " < " + minLands + ")");
             }
-            if (lands > maxLands) {
-                return new MulliganDecision(false, -2.0, "too many lands (" + lands + " > " + maxLands + ")");
+            if (projectedLands > maxLands) {
+                return new MulliganDecision(false, Double.NaN, "too many lands (" + projectedLands + " > " + maxLands + ")");
             }
 
-            int distinctColors = hasAnyColor ? Math.max(colors.size(), Math.max(minColors, requiredColors.size())) : colors.size();
+            int missingRequired = 0;
             if (!hasAnyColor) {
                 for (String req : requiredColors) {
-                    if (!colors.contains(req)) {
-                        return new MulliganDecision(false, -1.5, "missing required color " + req);
-                    }
+                    if (!colors.contains(req)) missingRequired++;
                 }
+                missingRequired = Math.max(0, missingRequired - flexLands);
             }
-            if (distinctColors < minColors) {
-                return new MulliganDecision(false, -1.0, "too few colors (" + distinctColors + " < " + minColors + ")");
+            if (missingRequired > 0) {
+                return new MulliganDecision(false, Double.NaN, "missing required color(s)");
             }
 
+            int distinctColors = hasAnyColor
+                    ? Math.max(colors.size(), Math.max(minColors, requiredColors.size()))
+                    : Math.min(5, colors.size() + flexLands);
+
             double score = 0.0;
-            if (lands >= 3 && lands <= 4) {
+            if (projectedLands >= 3 && projectedLands <= 4) {
                 score += 1.0;
+            }
+            if (distinctColors < minColors) {
+                score -= 1.5; // soft penalty instead of hard veto so Sol Ring + cantrips on 3 Islands can still keep
             }
             score += 1.5 * rampHits;
             score += 1.0 * earlyHits;
             score += 1.0 * engineHits;
             score += 0.5 * cheapOther;
-            int excessAvoid = Math.max(0, avoidHits - Math.max(0, cardsToReturn));
+            int excessAvoid = Math.max(0, avoidHits - tuck);
             score -= 0.75 * excessAvoid;
 
-            double threshold = keepScore - 0.5 * Math.max(0, cardsToReturn);
+            double threshold = keepScore - 0.5 * tuck;
             boolean keep = score >= threshold;
-            String why = String.format(Locale.ROOT, "score=%.2f %s %.2f (lands=%d, ramp=%d, early=%d, engine=%d)",
-                    score, keep ? ">=" : "<", threshold, lands, rampHits, earlyHits, engineHits);
+            String why = String.format(Locale.ROOT, "score=%.2f %s %.2f (lands=%d, colors=%d, ramp=%d, early=%d, engine=%d)",
+                    score, keep ? ">=" : "<", threshold, projectedLands, distinctColors, rampHits, earlyHits, engineHits);
             return new MulliganDecision(keep, score, why);
         }
 
@@ -709,7 +880,7 @@ final class DeckBrain {
                 Card worst = null;
                 int worstScore = Integer.MIN_VALUE;
                 for (Card c : remaining) {
-                    int s = bottomScore(c, curLands, landFloor);
+                    int s = bottomScore(c, remaining, curLands, landFloor);
                     if (s > worstScore) {
                         worstScore = s;
                         worst = c;
@@ -723,53 +894,73 @@ final class DeckBrain {
             return bottomed;
         }
 
-        private int bottomScore(Card c, int currentLands, int landFloor) {
-            String cn = norm(c.getName());
-            String cf = norm(frontFace(c.getName()));
+        private boolean removingDropsRequiredColor(Card candidate, List<Card> remaining) {
+            if (requiredColors.isEmpty()) return false;
+            Set<String> colsWithout = new HashSet<>();
+            boolean anyWithout = false;
+            for (Card other : remaining) {
+                if (other == candidate || !other.isLand()) continue;
+                if (collectSourceColors(other, colsWithout) == 2) anyWithout = true;
+            }
+            if (anyWithout) return false;
+            Set<String> colsWith = new HashSet<>(colsWithout);
+            boolean anyWith = collectSourceColors(candidate, colsWith) == 2;
+            for (String req : requiredColors) {
+                if (!colsWithout.contains(req) && (anyWith || colsWith.contains(req))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private int bottomScore(Card c, List<Card> remaining, int currentLands, int landFloor) {
             if (c.isLand()) {
-                if (currentLands <= landFloor) {
+                if (currentLands <= landFloor || removingDropsRequiredColor(c, remaining)) {
                     return -1000;
                 }
                 if (currentLands > Math.max(3, maxLands - 1)) {
                     Set<String> cols = new HashSet<>();
-                    boolean any = collectLandColors(c, cols);
-                    // Bottom excess basics/monocolor before rainbow/dual lands
+                    boolean any = collectSourceColors(c, cols) == 2;
                     return any ? 120 : (cols.size() <= 1 ? 260 : 180);
                 }
                 return -250;
             }
-            int bp = indexIn(bottomPriority, cn, cf);
+            int bp = indexIn(bottomPriority, c);
             if (bp >= 0) {
                 return 500 - Math.min(bp, 200);
             }
-            int kp = indexIn(keepPriority, cn, cf);
+            int kp = indexIn(keepPriority, c);
             if (kp >= 0) {
                 return -400 + Math.min(kp, 100);
             }
             int score = c.getCMC() * 15;
-            if (avoidInOpener.contains(cn) || avoidInOpener.contains(cf)) score += 300;
-            if (rampCards.contains(cn) || rampCards.contains(cf)) score -= 300;
-            if (earlyPlays.contains(cn) || earlyPlays.contains(cf)) score -= 200;
-            if (engineCards.contains(cn) || engineCards.contains(cf)) score -= 150;
+            if (matchesAnyKey(c, avoidInOpener)) score += 300;
+            if (matchesAnyKey(c, rampCards)) score -= 300;
+            if (matchesAnyKey(c, earlyPlays)) score -= 200;
+            if (matchesAnyKey(c, engineCards)) score -= 150;
             return score;
         }
 
-        private static int indexIn(List<String> list, String cn, String cf) {
+        private static int indexIn(List<Set<String>> list, Card c) {
             for (int i = 0; i < list.size(); i++) {
-                String x = list.get(i);
-                if (x.equals(cn) || x.equals(cf)) return i;
+                if (matchesCard(c, list.get(i))) return i;
             }
             return -1;
         }
 
-        private static boolean collectLandColors(Card land, Set<String> out) {
+        /**
+         * Collect mana colors producible by a land or cheap mana rock.
+         * Returns: 2 if true any-color source, 1 if basic-land fetch (flex +1 color), 0 otherwise.
+         */
+        private static int collectSourceColors(Card card, Set<String> out) {
             boolean any = false;
-            if (land.getType().hasSubtype("Plains")) out.add("W");
-            if (land.getType().hasSubtype("Island")) out.add("U");
-            if (land.getType().hasSubtype("Swamp")) out.add("B");
-            if (land.getType().hasSubtype("Mountain")) out.add("R");
-            if (land.getType().hasSubtype("Forest")) out.add("G");
-            for (SpellAbility ma : land.getManaAbilities()) {
+            boolean basicFetch = false;
+            if (card.getType().hasSubtype("Plains")) out.add("W");
+            if (card.getType().hasSubtype("Island")) out.add("U");
+            if (card.getType().hasSubtype("Swamp")) out.add("B");
+            if (card.getType().hasSubtype("Mountain")) out.add("R");
+            if (card.getType().hasSubtype("Forest")) out.add("G");
+            for (SpellAbility ma : card.getManaAbilities()) {
                 if (ma.getManaPart() == null) continue;
                 String prod = ma.getManaPart().getOrigProduced();
                 if (prod == null) continue;
@@ -782,13 +973,16 @@ final class DeckBrain {
                 if (prod.contains("R")) out.add("R");
                 if (prod.contains("G")) out.add("G");
             }
-            String text = land.getOracleText();
+            String text = card.getOracleText();
             if (text != null && !text.isEmpty()) {
                 String lower = text.toLowerCase(Locale.ROOT);
-                if (lower.contains("any color") || lower.contains("commander's color identity") || lower.contains("basic land")) {
+                if (lower.contains("add one mana of any color") || lower.contains("commander's color identity")) {
                     any = true;
                 }
                 if (lower.contains("search your library for")) {
+                    if (lower.contains("basic land")) {
+                        basicFetch = true;
+                    }
                     if (text.contains("Plains")) out.add("W");
                     if (text.contains("Island")) out.add("U");
                     if (text.contains("Swamp")) out.add("B");
@@ -796,99 +990,105 @@ final class DeckBrain {
                     if (text.contains("Forest")) out.add("G");
                 }
             }
-            return any;
+            return any ? 2 : (basicFetch ? 1 : 0);
         }
     }
 
     // ---- Primitive 2: Tutor Decision Trees & Gifts Piles -----------------------------------------
 
     static final class TutorRule {
+        private static final Set<String> KEYS = Set.of("name", "source", "when", "gifts_pile", "targets");
+
         final String name;
         final boolean wildcardSource;
-        final String sourceNorm;
+        final Set<String> sourceAliases;
         final List<Condition> when;
-        final List<String> giftsPile;
-        final List<String> targets;
+        final List<Set<String>> giftsPile;
+        final List<Set<String>> targets;
 
-        TutorRule(String name, boolean wildcardSource, String sourceNorm, List<Condition> when,
-                  List<String> giftsPile, List<String> targets) {
+        TutorRule(String name, boolean wildcardSource, Set<String> sourceAliases, List<Condition> when,
+                  List<Set<String>> giftsPile, List<Set<String>> targets) {
             this.name = name;
             this.wildcardSource = wildcardSource;
-            this.sourceNorm = sourceNorm;
+            this.sourceAliases = sourceAliases;
             this.when = when;
             this.giftsPile = giftsPile;
             this.targets = targets;
         }
 
         static TutorRule fromJson(JsonObject o, Set<String> allowed) {
+            checkAllowedKeys(o, KEYS, "tutors");
             String name = optStr(o, "name", "");
             String src = optStr(o, "source", "*").trim();
             boolean wildcard = src.isEmpty() || "*".equals(src);
-            String srcNorm = wildcard ? "*" : requireCard(src, allowed, "tutors.source");
+            Set<String> srcAliases = wildcard ? Collections.emptySet() : requireCardAliases(src, allowed, "tutors.source");
             List<Condition> when = Condition.listFromJson(o, "when", allowed, "tutors");
-            List<String> giftsPile = cardList(o, "gifts_pile", allowed, "tutors");
+            List<Set<String>> giftsPile = cardAliasList(o, "gifts_pile", allowed, "tutors");
             if (giftsPile.size() > 4) {
                 throw new IllegalArgumentException("DeckBrain tutors.gifts_pile may contain at most 4 cards");
             }
-            List<String> targets = cardList(o, "targets", allowed, "tutors");
+            List<Set<String>> targets = cardAliasList(o, "targets", allowed, "tutors");
             if (giftsPile.isEmpty() && targets.isEmpty()) {
                 throw new IllegalArgumentException("DeckBrain tutor rule '" + name + "' has no targets or gifts_pile");
             }
-            return new TutorRule(name, wildcard, srcNorm, when, giftsPile, targets);
+            return new TutorRule(name, wildcard, srcAliases, when, giftsPile, targets);
         }
 
-        boolean matchesSource(SpellAbility sa) {
-            if (wildcardSource) return true;
+        boolean matchesSource(SpellAbility sa, boolean allowWildcard) {
+            if (wildcardSource) return allowWildcard;
             if (sa == null || sa.getHostCard() == null) return false;
-            return matchesCard(sa.getHostCard(), sourceNorm);
+            return matchesCard(sa.getHostCard(), sourceAliases);
+        }
+
+        Card pickFirstFrom(List<Card> fetchList) {
+            Card found = firstMatch(giftsPile, fetchList);
+            if (found != null) return found;
+            return firstMatch(targets, fetchList);
         }
     }
 
-    /** Pick a single card from {@code fetchList} using the first matching tutor rule, or {@code null} if none matches. */
-    Card chooseSingleTutor(Game game, Player me, SpellAbility sa, List<Card> fetchList) {
+    /** Find the first tutor rule matching {@code sa} and game state that has a legal target in {@code fetchList}. */
+    TutorRule matchTutorRule(Game game, Player me, SpellAbility sa, List<Card> fetchList, boolean allowWildcard) {
         if (tutors.isEmpty() || fetchList == null || fetchList.isEmpty()) return null;
         for (TutorRule rule : tutors) {
-            if (!rule.matchesSource(sa)) continue;
+            if (!rule.matchesSource(sa, allowWildcard)) continue;
             if (!allMatch(rule.when, game, me)) continue;
-            Card found = firstMatch(rule.giftsPile, fetchList);
-            if (found != null) return found;
-            found = firstMatch(rule.targets, fetchList);
-            if (found != null) return found;
+            if (rule.pickFirstFrom(fetchList) != null) {
+                return rule;
+            }
         }
         return null;
     }
 
-    /** Pick {@code min..max} cards from {@code fetchList} using the first matching tutor rule, or {@code null} if none matches. */
+    /** Pick a single card from {@code fetchList} using the first matching tutor rule, or {@code null} if none matches. */
+    Card chooseSingleTutor(Game game, Player me, SpellAbility sa, List<Card> fetchList) {
+        TutorRule rule = matchTutorRule(game, me, sa, fetchList, true);
+        return rule != null ? rule.pickFirstFrom(fetchList) : null;
+    }
+
+    /**
+     * Pick {@code min..max} cards from {@code fetchList} using the first matching tutor rule, or {@code null} if
+     * no rule supplies at least {@code min} valid picks (never back-fills arbitrary library cards).
+     */
     List<Card> chooseMultiTutor(Game game, Player me, SpellAbility sa, List<Card> fetchList,
-                                int min, int max, boolean differentNames) {
+                                int min, int max, boolean differentNames, boolean allowWildcard) {
         if (tutors.isEmpty() || fetchList == null || fetchList.isEmpty() || max <= 0) return null;
         for (TutorRule rule : tutors) {
-            if (!rule.matchesSource(sa)) continue;
+            if (!rule.matchesSource(sa, allowWildcard)) continue;
             if (!allMatch(rule.when, game, me)) continue;
             List<Card> picked = new ArrayList<>();
             Set<String> seenNames = new HashSet<>();
             collectMatches(rule.giftsPile, fetchList, picked, seenNames, max, differentNames);
             collectMatches(rule.targets, fetchList, picked, seenNames, max, differentNames);
-            if (picked.isEmpty()) continue;
-            if (picked.size() < min) {
-                for (Card c : fetchList) {
-                    if (picked.size() >= min) break;
-                    if (picked.contains(c)) continue;
-                    String cn = norm(c.getName());
-                    if (differentNames && seenNames.contains(cn)) continue;
-                    picked.add(c);
-                    seenNames.add(cn);
-                }
-            }
-            if (picked.size() >= min) {
+            if (!picked.isEmpty() && picked.size() >= min) {
                 return picked;
             }
         }
         return null;
     }
 
-    private static Card firstMatch(List<String> priority, List<Card> fetchList) {
-        for (String want : priority) {
+    private static Card firstMatch(List<Set<String>> priority, List<Card> fetchList) {
+        for (Set<String> want : priority) {
             for (Card c : fetchList) {
                 if (matchesCard(c, want)) return c;
             }
@@ -896,9 +1096,9 @@ final class DeckBrain {
         return null;
     }
 
-    private static void collectMatches(List<String> priority, List<Card> fetchList, List<Card> out,
+    private static void collectMatches(List<Set<String>> priority, List<Card> fetchList, List<Card> out,
                                        Set<String> seenNames, int max, boolean differentNames) {
-        for (String want : priority) {
+        for (Set<String> want : priority) {
             if (out.size() >= max) return;
             for (Card c : fetchList) {
                 if (out.size() >= max) return;
@@ -915,15 +1115,31 @@ final class DeckBrain {
 
     // ---- Primitive 3: Synergy Weights ------------------------------------------------------------
 
+    enum SynergyZone {
+        BATTLEFIELD, HAND, GRAVEYARD, ANY;
+
+        static SynergyZone parse(String raw) {
+            return switch (raw.trim().toLowerCase(Locale.ROOT)) {
+                case "battlefield" -> BATTLEFIELD;
+                case "hand" -> HAND;
+                case "graveyard" -> GRAVEYARD;
+                case "any" -> ANY;
+                default -> throw new IllegalArgumentException("Invalid synergy_weights zone: " + raw);
+            };
+        }
+    }
+
     static final class SynergyWeight {
-        final String cardNorm;
-        final String zone; // "battlefield", "hand", "graveyard", "any"
+        private static final Set<String> KEYS = Set.of("card", "zone", "base", "target_bonus", "when");
+
+        final Set<String> cardAliases;
+        final SynergyZone zone;
         final double base;
         final int targetBonus;
         final List<Condition> when;
 
-        SynergyWeight(String cardNorm, String zone, double base, int targetBonus, List<Condition> when) {
-            this.cardNorm = cardNorm;
+        SynergyWeight(Set<String> cardAliases, SynergyZone zone, double base, int targetBonus, List<Condition> when) {
+            this.cardAliases = cardAliases;
             this.zone = zone;
             this.base = base;
             this.targetBonus = targetBonus;
@@ -931,49 +1147,47 @@ final class DeckBrain {
         }
 
         static SynergyWeight fromJson(JsonObject o, Set<String> allowed) {
-            String cardNorm = requireCard(optStr(o, "card", ""), allowed, "synergy_weights.card");
-            String zone = optStr(o, "zone", "battlefield").trim().toLowerCase(Locale.ROOT);
-            if (!Set.of("battlefield", "hand", "graveyard", "any").contains(zone)) {
-                throw new IllegalArgumentException("Invalid synergy_weights zone: " + zone);
-            }
+            checkAllowedKeys(o, KEYS, "synergy_weights");
+            Set<String> cardAliases = requireCardAliases(optStr(o, "card", ""), allowed, "synergy_weights.card");
+            SynergyZone zone = SynergyZone.parse(optStr(o, "zone", "battlefield"));
             double base = Math.max(-1.0, Math.min(1.0, optDouble(o, "base", 0.0)));
             int targetBonus = o.has("target_bonus") && !o.get("target_bonus").isJsonNull()
-                    ? o.get("target_bonus").getAsInt()
+                    ? Math.max(-500, Math.min(500, requireInt(o.get("target_bonus"), "synergy_weights.target_bonus")))
                     : (int) Math.round(base * 600.0);
             List<Condition> when = Condition.listFromJson(o, "when", allowed, "synergy_weights");
-            return new SynergyWeight(cardNorm, zone, base, targetBonus, when);
+            return new SynergyWeight(cardAliases, zone, base, targetBonus, when);
         }
 
-        boolean cardPresent(Player me) {
+        boolean cardPresentForEval(Player me) {
+            // Hand weights are never applied to rollout utility (avoids rewarding hoarding spells over casting them).
             return switch (zone) {
-                case "battlefield" -> hasCardInZone(me, ZoneType.Battlefield, cardNorm);
-                case "hand" -> hasCardInZone(me, ZoneType.Hand, cardNorm);
-                case "graveyard" -> hasCardInZone(me, ZoneType.Graveyard, cardNorm);
-                default -> hasCardInZone(me, ZoneType.Battlefield, cardNorm)
-                        || hasCardInZone(me, ZoneType.Hand, cardNorm)
-                        || hasCardInZone(me, ZoneType.Graveyard, cardNorm);
+                case BATTLEFIELD -> hasCardInZone(me, ZoneType.Battlefield, cardAliases);
+                case GRAVEYARD -> hasCardInZone(me, ZoneType.Graveyard, cardAliases);
+                case ANY -> hasCardInZone(me, ZoneType.Battlefield, cardAliases)
+                        || hasCardInZone(me, ZoneType.Graveyard, cardAliases);
+                case HAND -> false;
             };
         }
 
         boolean zoneMatchesCard(Card c) {
-            if ("any".equals(zone) || c.getZone() == null) return true;
+            if (zone == SynergyZone.ANY || c.getZone() == null) return true;
             ZoneType z = c.getZone().getZoneType();
             return switch (zone) {
-                case "battlefield" -> z == ZoneType.Battlefield;
-                case "hand" -> z == ZoneType.Hand;
-                case "graveyard" -> z == ZoneType.Graveyard;
-                default -> true;
+                case BATTLEFIELD -> z == ZoneType.Battlefield;
+                case HAND -> z == ZoneType.Hand;
+                case GRAVEYARD -> z == ZoneType.Graveyard;
+                case ANY -> true;
             };
         }
     }
 
-    /** Additive log-odds synergy bonus for {@code me} in {@link SearchEval}, clamped to {@code [-1.5, 1.5]}. */
+    /** Additive log-odds synergy bonus for {@code me} in {@link SearchEval}, clamped to {@code [-0.5, 0.5]}. */
     double evaluateSynergyUtility(Game game, Player me) {
         if (synergyWeights.isEmpty() || me == null || !me.isInGame()) return 0.0;
         double sum = 0.0;
         for (SynergyWeight w : synergyWeights) {
-            if (w.base == 0.0) continue;
-            if (w.cardPresent(me) && allMatch(w.when, game, me)) {
+            if (w.base == 0.0 || w.zone == SynergyZone.HAND) continue;
+            if (w.cardPresentForEval(me) && allMatch(w.when, game, me)) {
                 sum += w.base;
             }
         }
@@ -986,7 +1200,7 @@ final class DeckBrain {
         int bonus = 0;
         for (SynergyWeight w : synergyWeights) {
             if (w.targetBonus == 0) continue;
-            if (matchesCard(c, w.cardNorm) && w.zoneMatchesCard(c) && allMatch(w.when, game, me)) {
+            if (matchesCard(c, w.cardAliases) && w.zoneMatchesCard(c) && allMatch(w.when, game, me)) {
                 bonus += w.targetBonus;
             }
         }
@@ -996,7 +1210,12 @@ final class DeckBrain {
     // ---- Primitive 4: Timing Guards --------------------------------------------------------------
 
     static final class HoldRule {
-        final String cardNorm;
+        private static final Set<String> KEYS = Set.of(
+                "card", "allow_if_lethal", "allow_if_stack_threat", "allow_on_own_stack",
+                "allow_in_combat", "allow_if_opp_creatures_ge", "allow_if_life_le"
+        );
+
+        final Set<String> cardAliases;
         final boolean allowIfLethal;
         final boolean allowIfStackThreat;
         final boolean allowOnOwnStack;
@@ -1004,9 +1223,9 @@ final class DeckBrain {
         final int allowIfOppCreaturesGe;
         final int allowIfLifeLe;
 
-        HoldRule(String cardNorm, boolean allowIfLethal, boolean allowIfStackThreat, boolean allowOnOwnStack,
+        HoldRule(Set<String> cardAliases, boolean allowIfLethal, boolean allowIfStackThreat, boolean allowOnOwnStack,
                  boolean allowInCombat, int allowIfOppCreaturesGe, int allowIfLifeLe) {
-            this.cardNorm = cardNorm;
+            this.cardAliases = cardAliases;
             this.allowIfLethal = allowIfLethal;
             this.allowIfStackThreat = allowIfStackThreat;
             this.allowOnOwnStack = allowOnOwnStack;
@@ -1016,9 +1235,10 @@ final class DeckBrain {
         }
 
         static HoldRule fromJson(JsonObject o, Set<String> allowed) {
-            String card = requireCard(optStr(o, "card", ""), allowed, "timing_guards.hold_for_opponent_turn");
+            checkAllowedKeys(o, KEYS, "timing_guards.hold_for_opponent_turn");
+            Set<String> cardAliases = requireCardAliases(optStr(o, "card", ""), allowed, "timing_guards.hold_for_opponent_turn");
             return new HoldRule(
-                    card,
+                    cardAliases,
                     optBool(o, "allow_if_lethal", true),
                     optBool(o, "allow_if_stack_threat", true),
                     optBool(o, "allow_on_own_stack", false),
@@ -1033,7 +1253,7 @@ final class DeckBrain {
                 return false; // opponent's turn: cast freely
             }
             if (!game.getStack().isEmpty()) {
-                if (allowIfStackThreat && hasOpponentStackEntry(game, me)) return false;
+                if (allowIfStackThreat && hasOpponentStackThreat(game, me)) return false;
                 if (allowOnOwnStack && hasOwnStackEntry(game, me)) return false;
                 return true;
             }
@@ -1047,67 +1267,131 @@ final class DeckBrain {
             if (allowIfLifeLe > 0 && me.getLife() <= allowIfLifeLe) {
                 return false;
             }
-            if (allowIfOppCreaturesGe < Integer.MAX_VALUE && countOppCreatures(game, me, false) >= allowIfOppCreaturesGe) {
+            if (allowIfOppCreaturesGe < Integer.MAX_VALUE && countOppCreatures(me, false) >= allowIfOppCreaturesGe) {
                 return false;
             }
             return true;
         }
     }
 
+    enum SweeperAffects {
+        ALL_CREATURES, ALL_NONLAND, ALL_NONLAND_NONLEGENDARY, TARGET_PLAYER;
+
+        static SweeperAffects parse(String raw) {
+            return switch (raw.trim().toLowerCase(Locale.ROOT)) {
+                case "all_creatures" -> ALL_CREATURES;
+                case "all_nonland" -> ALL_NONLAND;
+                case "all_nonland_nonlegendary" -> ALL_NONLAND_NONLEGENDARY;
+                case "target_player" -> TARGET_PLAYER;
+                default -> throw new IllegalArgumentException("Invalid sweeper_restraint affects: " + raw);
+            };
+        }
+    }
+
     static final class SweeperRule {
-        final String cardNorm;
-        final int minOppCreatures;
-        final int minOppNonlands;
+        private static final Set<String> KEYS = Set.of(
+                "card", "affects", "min_opp_creatures", "min_opp_nonlands",
+                "max_own_advantage", "nonlegendary_only", "ignore_if_life_le"
+        );
+
+        final Set<String> cardAliases;
+        final SweeperAffects affects;
+        final int minOppCreatures;  // -1 if unset
+        final int minOppNonlands;   // -1 if unset
         final int maxOwnAdvantage;
-        final boolean nonlegendaryOnly;
         final int ignoreIfLifeLe;
 
-        SweeperRule(String cardNorm, int minOppCreatures, int minOppNonlands, int maxOwnAdvantage,
-                    boolean nonlegendaryOnly, int ignoreIfLifeLe) {
-            this.cardNorm = cardNorm;
+        SweeperRule(Set<String> cardAliases, SweeperAffects affects, int minOppCreatures, int minOppNonlands,
+                    int maxOwnAdvantage, int ignoreIfLifeLe) {
+            this.cardAliases = cardAliases;
+            this.affects = affects;
             this.minOppCreatures = minOppCreatures;
             this.minOppNonlands = minOppNonlands;
             this.maxOwnAdvantage = maxOwnAdvantage;
-            this.nonlegendaryOnly = nonlegendaryOnly;
             this.ignoreIfLifeLe = ignoreIfLifeLe;
         }
 
         static SweeperRule fromJson(JsonObject o, Set<String> allowed) {
-            String card = requireCard(optStr(o, "card", ""), allowed, "timing_guards.sweeper_restraint");
+            checkAllowedKeys(o, KEYS, "timing_guards.sweeper_restraint");
+            Set<String> cardAliases = requireCardAliases(optStr(o, "card", ""), allowed, "timing_guards.sweeper_restraint");
+            boolean nonleg = optBool(o, "nonlegendary_only", false);
+            SweeperAffects affects = o.has("affects") && !o.get("affects").isJsonNull()
+                    ? SweeperAffects.parse(optStr(o, "affects", "all_creatures"))
+                    : (nonleg ? SweeperAffects.ALL_NONLAND_NONLEGENDARY : SweeperAffects.ALL_CREATURES);
+            int minCreatures = o.has("min_opp_creatures") && !o.get("min_opp_creatures").isJsonNull()
+                    ? Math.max(0, requireInt(o.get("min_opp_creatures"), "min_opp_creatures")) : -1;
+            int minNonlands = o.has("min_opp_nonlands") && !o.get("min_opp_nonlands").isJsonNull()
+                    ? Math.max(0, requireInt(o.get("min_opp_nonlands"), "min_opp_nonlands")) : -1;
+            if (minCreatures < 0 && minNonlands < 0) {
+                minCreatures = 2; // default only when neither threshold was specified
+            }
             return new SweeperRule(
-                    card,
-                    Math.max(0, optInt(o, "min_opp_creatures", 2)),
-                    Math.max(0, optInt(o, "min_opp_nonlands", 0)),
+                    cardAliases,
+                    affects,
+                    minCreatures,
+                    minNonlands,
                     optInt(o, "max_own_advantage", 1),
-                    optBool(o, "nonlegendary_only", false),
-                    optInt(o, "ignore_if_life_le", 15)
+                    Math.max(0, optInt(o, "ignore_if_life_le", 15))
             );
         }
 
-        boolean shouldRestrain(Game game, Player me) {
+        private boolean cardAffected(Card c) {
+            if (c.isPhasedOut() || c.isLand()) return false;
+            return switch (affects) {
+                case ALL_CREATURES -> c.isCreature();
+                case ALL_NONLAND, TARGET_PLAYER -> true;
+                case ALL_NONLAND_NONLEGENDARY -> !c.getType().isLegendary();
+            };
+        }
+
+        private int countAffected(Player p) {
+            int n = 0;
+            for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
+                if (cardAffected(c)) n++;
+            }
+            return n;
+        }
+
+        boolean shouldRestrain(Player me) {
             if (me.getLife() <= ignoreIfLifeLe) {
                 return false;
             }
-            int oppCreatures = countOppCreatures(game, me, nonlegendaryOnly);
-            int maxOpp = maxOppCreatures(game, me, nonlegendaryOnly);
-            int oppNonlands = minOppNonlands > 0 ? countOppNonlands(game, me, nonlegendaryOnly) : 0;
-            boolean enoughTargets = oppCreatures >= minOppCreatures
-                    || (minOppNonlands > 0 && oppNonlands >= minOppNonlands);
-            if (!enoughTargets) {
+            boolean nonleg = affects == SweeperAffects.ALL_NONLAND_NONLEGENDARY;
+            int totalOppCreatures = countOppCreatures(me, nonleg);
+            int totalOppNonlands = countOppNonlands(me, nonleg);
+            int maxOppNonlands = 0;
+            int maxOppAffected = 0;
+            for (Player opp : me.getOpponents()) {
+                if (!opp.isInGame()) continue;
+                int aff = countAffected(opp);
+                if (aff > maxOppAffected) maxOppAffected = aff;
+                int nl = 0;
+                for (Card c : opp.getCardsIn(ZoneType.Battlefield)) {
+                    if (!c.isPhasedOut() && !c.isLand() && (!nonleg || !c.getType().isLegendary())) nl++;
+                }
+                if (nl > maxOppNonlands) maxOppNonlands = nl;
+            }
+
+            if (minOppCreatures >= 0 && totalOppCreatures < minOppCreatures) {
                 return true;
             }
-            int myAffected = 0;
-            for (Card c : me.getCreaturesInPlay()) {
-                if (c.isPhasedOut()) continue;
-                if (nonlegendaryOnly && c.getType().isLegendary()) continue;
-                myAffected++;
+            if (minOppNonlands >= 0) {
+                int compareNonlands = affects == SweeperAffects.TARGET_PLAYER ? maxOppNonlands : totalOppNonlands;
+                if (compareNonlands < minOppNonlands) {
+                    return true;
+                }
             }
-            return (myAffected - maxOpp) > maxOwnAdvantage;
+            if (affects == SweeperAffects.TARGET_PLAYER) {
+                return false; // one-sided sweeper never damages our own board
+            }
+            int myAffected = countAffected(me);
+            return (myAffected - maxOppAffected) > maxOwnAdvantage;
         }
     }
 
     static final class TimingGuards {
         static final TimingGuards EMPTY = new TimingGuards(Collections.emptyMap(), Collections.emptyMap());
+        private static final Set<String> KEYS = Set.of("hold_for_opponent_turn", "sweeper_restraint");
 
         final Map<String, HoldRule> holdRules;
         final Map<String, SweeperRule> sweeperRules;
@@ -1118,30 +1402,18 @@ final class DeckBrain {
         }
 
         static TimingGuards fromJson(JsonObject o, Set<String> allowed) {
+            checkAllowedKeys(o, KEYS, "timing_guards");
             Map<String, HoldRule> hold = new HashMap<>();
             if (o.has("hold_for_opponent_turn") && o.get("hold_for_opponent_turn").isJsonArray()) {
                 for (JsonElement el : o.getAsJsonArray("hold_for_opponent_turn")) {
                     HoldRule r;
                     if (el.isJsonPrimitive()) {
-                        String c = requireCard(el.getAsString(), allowed, "timing_guards.hold_for_opponent_turn");
-                        r = new HoldRule(c, true, true, false, false, Integer.MAX_VALUE, 0);
+                        Set<String> al = requireCardAliases(el.getAsString(), allowed, "timing_guards.hold_for_opponent_turn");
+                        r = new HoldRule(al, true, true, false, false, Integer.MAX_VALUE, 0);
                     } else {
                         r = HoldRule.fromJson(el.getAsJsonObject(), allowed);
                     }
-                    hold.put(r.cardNorm, r);
-                }
-            }
-            // Alias hold_until_threat into the same map for convenience
-            if (o.has("hold_until_threat") && o.get("hold_until_threat").isJsonArray()) {
-                for (JsonElement el : o.getAsJsonArray("hold_until_threat")) {
-                    HoldRule r;
-                    if (el.isJsonPrimitive()) {
-                        String c = requireCard(el.getAsString(), allowed, "timing_guards.hold_until_threat");
-                        r = new HoldRule(c, true, true, false, false, Integer.MAX_VALUE, 0);
-                    } else {
-                        r = HoldRule.fromJson(el.getAsJsonObject(), allowed);
-                    }
-                    hold.putIfAbsent(r.cardNorm, r);
+                    for (String a : r.cardAliases) hold.put(a, r);
                 }
             }
             Map<String, SweeperRule> sweep = new HashMap<>();
@@ -1149,12 +1421,12 @@ final class DeckBrain {
                 for (JsonElement el : o.getAsJsonArray("sweeper_restraint")) {
                     SweeperRule r;
                     if (el.isJsonPrimitive()) {
-                        String c = requireCard(el.getAsString(), allowed, "timing_guards.sweeper_restraint");
-                        r = new SweeperRule(c, 2, 0, 1, false, 15);
+                        Set<String> al = requireCardAliases(el.getAsString(), allowed, "timing_guards.sweeper_restraint");
+                        r = new SweeperRule(al, SweeperAffects.ALL_CREATURES, 2, -1, 1, 15);
                     } else {
                         r = SweeperRule.fromJson(el.getAsJsonObject(), allowed);
                     }
-                    sweep.put(r.cardNorm, r);
+                    for (String a : r.cardAliases) sweep.put(a, r);
                 }
             }
             return new TimingGuards(Collections.unmodifiableMap(hold), Collections.unmodifiableMap(sweep));
@@ -1171,21 +1443,15 @@ final class DeckBrain {
             return false;
         }
         Card host = sa.getHostCard();
-        String cn = norm(host.getName());
-        String cf = norm(frontFace(host.getName()));
-        HoldRule hr = timingGuards.holdRules.get(cn);
-        if (hr == null) hr = timingGuards.holdRules.get(cf);
+        int turn = game.getPhaseHandler().getTurn();
+        HoldRule hr = lookupByCard(host, timingGuards.holdRules);
         if (hr != null && hr.shouldHold(game, me)) {
-            if (stats != null) stats.timingGuardsFired++;
+            if (stats != null) stats.recordTimingGuard(turn, host.getId());
             return true;
         }
-        SweeperRule sr = timingGuards.sweeperRules.get(cn);
-        if (sr == null) sr = timingGuards.sweeperRules.get(cf);
-        if (sr != null && sr.shouldRestrain(game, me)) {
-            if (stats != null) {
-                stats.timingGuardsFired++;
-                stats.sweeperGuardsFired++;
-            }
+        SweeperRule sr = lookupByCard(host, timingGuards.sweeperRules);
+        if (sr != null && sr.shouldRestrain(me)) {
+            if (stats != null) stats.recordSweeperGuard(turn, host.getId());
             return true;
         }
         return false;
@@ -1197,28 +1463,29 @@ final class DeckBrain {
         if (priorityWhitelist.isEmpty() || sa == null || sa.getHostCard() == null || sa.isLandAbility()) {
             return false;
         }
-        Card host = sa.getHostCard();
-        return priorityWhitelist.contains(norm(host.getName()))
-                || priorityWhitelist.contains(norm(frontFace(host.getName())));
+        return matchesCard(sa.getHostCard(), priorityWhitelist);
     }
 
     // ---- Primitive 6: Combo Loops ----------------------------------------------------------------
 
     static final class ComboStepSpec {
-        final String cardNorm;
-        final String abilityContains; // lowercase substring match, empty = any non-land ability
+        private static final Set<String> KEYS = Set.of("card", "ability_contains", "is_spell", "target_opponent");
+
+        final Set<String> cardAliases;
+        final String abilityContains;
         final boolean isSpell;
         final boolean targetOpponent;
 
-        ComboStepSpec(String cardNorm, String abilityContains, boolean isSpell, boolean targetOpponent) {
-            this.cardNorm = cardNorm;
+        ComboStepSpec(Set<String> cardAliases, String abilityContains, boolean isSpell, boolean targetOpponent) {
+            this.cardAliases = cardAliases;
             this.abilityContains = abilityContains;
             this.isSpell = isSpell;
             this.targetOpponent = targetOpponent;
         }
 
         static ComboStepSpec fromJson(JsonObject o, Set<String> allowed) {
-            String card = requireCard(optStr(o, "card", ""), allowed, "combo_loops.steps.card");
+            checkAllowedKeys(o, KEYS, "combo_loops.steps");
+            Set<String> card = requireCardAliases(optStr(o, "card", ""), allowed, "combo_loops.steps.card");
             String contains = optStr(o, "ability_contains", "").trim().toLowerCase(Locale.ROOT);
             boolean isSpell = optBool(o, "is_spell", false);
             boolean targetOpp = optBool(o, "target_opponent", false);
@@ -1228,7 +1495,7 @@ final class DeckBrain {
         boolean matches(SpellAbility sa) {
             if (sa == null || sa.getHostCard() == null) return false;
             if (sa.isSpell() != isSpell) return false;
-            if (!matchesCard(sa.getHostCard(), cardNorm)) return false;
+            if (!matchesCard(sa.getHostCard(), cardAliases)) return false;
             if (!abilityContains.isEmpty()) {
                 String desc = sa.getDescription() != null ? sa.getDescription().toLowerCase(Locale.ROOT) : "";
                 return desc.contains(abilityContains);
@@ -1238,9 +1505,15 @@ final class DeckBrain {
     }
 
     static final class ComboLoopRule {
+        private static final Set<String> KEYS = Set.of(
+                "name", "requires_in_play", "requires_in_hand", "when", "steps",
+                "repeat", "float_mana", "only_my_main", "stop_at_pool_mana",
+                "max_triggers_per_turn", "max_triggers_per_game"
+        );
+
         final String name;
-        final List<String> requiresInPlay;
-        final List<String> requiresInHand;
+        final List<Set<String>> requiresInPlay;
+        final List<Set<String>> requiresInHand;
         final List<Condition> when;
         final List<ComboStepSpec> steps;
         final int repeat;
@@ -1250,7 +1523,7 @@ final class DeckBrain {
         final int maxTriggersPerTurn;
         final int maxTriggersPerGame;
 
-        ComboLoopRule(String name, List<String> requiresInPlay, List<String> requiresInHand,
+        ComboLoopRule(String name, List<Set<String>> requiresInPlay, List<Set<String>> requiresInHand,
                       List<Condition> when, List<ComboStepSpec> steps, int repeat, boolean floatMana,
                       boolean onlyMyMain, int stopAtPoolMana, int maxTriggersPerTurn, int maxTriggersPerGame) {
             this.name = name;
@@ -1267,9 +1540,10 @@ final class DeckBrain {
         }
 
         static ComboLoopRule fromJson(JsonObject o, Set<String> allowed) {
+            checkAllowedKeys(o, KEYS, "combo_loops");
             String name = optStr(o, "name", "loop");
-            List<String> reqPlay = cardList(o, "requires_in_play", allowed, "combo_loops");
-            List<String> reqHand = cardList(o, "requires_in_hand", allowed, "combo_loops");
+            List<Set<String>> reqPlay = cardAliasList(o, "requires_in_play", allowed, "combo_loops");
+            List<Set<String>> reqHand = cardAliasList(o, "requires_in_hand", allowed, "combo_loops");
             List<Condition> when = Condition.listFromJson(o, "when", allowed, "combo_loops");
             List<ComboStepSpec> steps = new ArrayList<>();
             if (o.has("steps") && o.get("steps").isJsonArray()) {
@@ -1305,17 +1579,17 @@ final class DeckBrain {
             if (stopAtPoolMana > 0 && me.getManaPool().totalMana() >= stopAtPoolMana) {
                 return false;
             }
-            for (String req : requiresInPlay) {
+            for (Set<String> req : requiresInPlay) {
                 if (!hasCardInZone(me, ZoneType.Battlefield, req)) return false;
             }
-            for (String req : requiresInHand) {
+            for (Set<String> req : requiresInHand) {
                 if (!hasCardInZone(me, ZoneType.Hand, req)) return false;
             }
             return allMatch(when, game, me);
         }
     }
 
-    // ---- Telemetry -------------------------------------------------------------------------------
+    // ---- Telemetry (deduplicated per turn + card for guard/whitelist counters) -------------------
 
     static final class BrainStats {
         int mulliganDecisions;
@@ -1329,6 +1603,33 @@ final class DeckBrain {
         int synergyEvals;
         int comboLoopsStarted;
         int comboLoopActions;
+
+        private final Set<Long> countedGuards = new HashSet<>();
+        private final Set<Long> countedSweepers = new HashSet<>();
+        private final Set<Long> countedWhitelist = new HashSet<>();
+
+        private static long eventKey(int turn, int cardId) {
+            return (((long) turn) << 32) ^ (cardId & 0xFFFFFFFFL);
+        }
+
+        void recordTimingGuard(int turn, int cardId) {
+            if (countedGuards.add(eventKey(turn, cardId))) {
+                timingGuardsFired++;
+            }
+        }
+
+        void recordSweeperGuard(int turn, int cardId) {
+            recordTimingGuard(turn, cardId);
+            if (countedSweepers.add(eventKey(turn, cardId))) {
+                sweeperGuardsFired++;
+            }
+        }
+
+        void recordWhitelist(int turn, int cardId) {
+            if (countedWhitelist.add(eventKey(turn, cardId))) {
+                whitelistPromotions++;
+            }
+        }
 
         JsonObject toJson() {
             JsonObject o = new JsonObject();

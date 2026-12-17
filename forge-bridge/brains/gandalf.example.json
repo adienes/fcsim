@@ -7,7 +7,7 @@
   "mulligan": {
     "min_lands": 2,
     "max_lands": 5,
-    "keep_score": 0.55,
+    "keep_score": 1.5,
     "keep_at_cards": 5,
     "min_colors": 2,
     "required_colors": [
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "Gifts generic fallback",
+      "name": "Generic library tutor fallback",
       "source": "*",
       "targets": [
         "Surge to Victory",
@@ -181,7 +181,7 @@
     },
     {
       "card": "Surge to Victory",
-      "base": 0.2,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 250,
       "when": [
@@ -205,7 +205,7 @@
     },
     {
       "card": "Mizzix's Mastery",
-      "base": 0.15,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 150,
       "when": [
@@ -217,7 +217,7 @@
     },
     {
       "card": "Gifts Ungiven",
-      "base": 0.2,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 200
     },
@@ -313,7 +313,7 @@
     },
     {
       "card": "Apex of Power",
-      "base": 0.15,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 120,
       "when": [
@@ -326,7 +326,7 @@
     },
     {
       "card": "Time Warp",
-      "base": 0.12,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 120,
       "when": [
@@ -339,7 +339,7 @@
     },
     {
       "card": "Temporal Manipulation",
-      "base": 0.12,
+      "base": 0.0,
       "zone": "hand",
       "target_bonus": 120,
       "when": [
@@ -411,6 +411,7 @@
     "sweeper_restraint": [
       {
         "card": "Urza's Ruinous Blast",
+        "affects": "all_nonland_nonlegendary",
         "nonlegendary_only": true,
         "min_opp_nonlands": 5,
         "max_own_advantage": 0,
@@ -418,6 +419,7 @@
       },
       {
         "card": "River's Rebuke",
+        "affects": "target_player",
         "min_opp_nonlands": 4,
         "ignore_if_life_le": 10
       }

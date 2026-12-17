@@ -59,7 +59,7 @@ public final class SearchLobbyPlayer extends LobbyPlayerAi {
         return controller;
     }
 
-    /** Lightweight rollout controller that applies only O(1) DeckBrain tutor rules inside simulation copies. */
+    /** Lightweight rollout controller that applies only DeckBrain tutor rules inside simulation copies. */
     private static final class BrainRolloutController extends PlayerControllerAi {
         private final Game game;
         private final DeckBrain brain;
@@ -89,7 +89,7 @@ public final class SearchLobbyPlayer extends LobbyPlayerAi {
                                                    String selectPrompt, Player decider) {
             if (SearchPlayerController.isOwnLibrarySearch(player, origin, sa, fetchList, decider)) {
                 boolean diffNames = sa != null && sa.hasParam("DifferentNames");
-                List<Card> picks = brain.chooseMultiTutor(game, player, sa, fetchList, min, max, diffNames);
+                List<Card> picks = brain.chooseMultiTutor(game, player, sa, fetchList, min, max, diffNames, true);
                 if (picks != null && picks.size() >= min) {
                     return picks;
                 }
@@ -100,10 +100,10 @@ public final class SearchLobbyPlayer extends LobbyPlayerAi {
         @Override
         public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
                                                        int min, int max, boolean isOptional, Map<String, Object> params) {
-            if (SearchPlayerController.isOwnLibraryEffect(player, sa, sourceList)) {
+            if (SearchPlayerController.isPositiveOwnLibraryDig(player, sa, sourceList)) {
                 boolean diffNames = sa != null && sa.hasParam("DifferentNames");
                 List<Card> picks = brain.chooseMultiTutor(game, player, sa, new ArrayList<>(sourceList),
-                        isOptional ? 0 : min, max, diffNames);
+                        isOptional ? 0 : min, max, diffNames, false);
                 if (picks != null && picks.size() >= (isOptional ? 0 : min)) {
                     return new CardCollection(picks);
                 }
