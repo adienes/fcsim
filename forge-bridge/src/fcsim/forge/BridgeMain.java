@@ -70,6 +70,7 @@ public final class BridgeMain {
                     }
                     case "check_cards" -> handleCheckCards(cmd);
                     case "run_game" -> handleRunGame(cmd);
+                    case "run_counterfactual" -> protocol.send(CounterfactualRunner.run(cmd, protocol));
                     case "probe" -> protocol.send(BridgeProbe.run(cmd, protocol));
                     case "quit" -> {
                         JsonObject bye = new JsonObject();
@@ -175,7 +176,7 @@ public final class BridgeMain {
         protocol.send(res);
     }
 
-    private static Deck buildDeck(String deckName, JsonArray commanders, JsonArray mainCards) {
+    static Deck buildDeck(String deckName, JsonArray commanders, JsonArray mainCards, List<PaperCard> slotOrderOut) {
         Deck deck = new Deck(deckName);
         CardPool cmdPool = deck.getOrCreate(DeckSection.Commander);
         CardPool mainPool = deck.getMain();
@@ -198,6 +199,11 @@ public final class BridgeMain {
                     throw new IllegalArgumentException("Card not found in Forge DB: " + name);
                 }
                 mainPool.add(pc, qty);
+                if (slotOrderOut != null) {
+                    for (int k = 0; k < qty; k++) {
+                        slotOrderOut.add(pc);
+                    }
+                }
             } else {
                 String name = el.getAsString();
                 PaperCard pc = lookupCard(name);
@@ -205,9 +211,16 @@ public final class BridgeMain {
                     throw new IllegalArgumentException("Card not found in Forge DB: " + name);
                 }
                 mainPool.add(pc, 1);
+                if (slotOrderOut != null) {
+                    slotOrderOut.add(pc);
+                }
             }
         }
         return deck;
+    }
+
+    private static Deck buildDeck(String deckName, JsonArray commanders, JsonArray mainCards) {
+        return buildDeck(deckName, commanders, mainCards, null);
     }
 
     private static void handleRunGame(JsonObject cmd) {
@@ -220,10 +233,11 @@ public final class BridgeMain {
         boolean useSimAi = cmd.has("ai_simulation") && cmd.get("ai_simulation").getAsBoolean();
         boolean recordPositions = cmd.has("positions") && cmd.get("positions").getAsBoolean();
 
-        MyRandom.setRandom(new Random(seed));
+        MyRandom.setRandom(new CloneableRandom(seed));
 
         JsonArray seatsJson = cmd.getAsJsonArray("seats");
         List<RegisteredPlayer> players = new ArrayList<>();
+        List<List<PaperCard>> seatSlotCards = new ArrayList<>();
         List<LlmLobbyPlayer> llmLobbies = new ArrayList<>();
         List<SearchLobbyPlayer> searchLobbies = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
@@ -237,8 +251,11 @@ public final class BridgeMain {
             String scope = s.has("scope") ? s.get("scope").getAsString() : "tactical";
             seatModes.add(mode);
 
-            Deck deck = buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
+            List<PaperCard> slots = new ArrayList<>();
+            Deck deck = buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main"), slots);
+            seatSlotCards.add(slots);
             RegisteredPlayer rp = RegisteredPlayer.forCommander(deck);
+            rp.setRandomFoil(false);
             Set<AIOption> aiOpts = useSimAi ? EnumSet.of(AIOption.USE_HYBRID_SIMULATION) : Collections.emptySet();
 
             LobbyPlayer lp;
@@ -270,6 +287,8 @@ public final class BridgeMain {
 
         Match match = new Match(rules, players, gameId);
         Game game = match.createGame();
+        CrnShuffler crnShuffler = new CrnShuffler(game, seed, seatSlotCards);
+        game.subscribeToEvents(crnShuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
         if (timeoutSec > 0) {
             long waitedAtStart = protocol.waitedMillis();

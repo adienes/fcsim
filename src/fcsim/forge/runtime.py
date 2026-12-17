@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import selectors
 import shutil
 import subprocess
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -22,6 +24,10 @@ JAVA_SEARCH_PATHS = (
 
 class ForgeError(RuntimeError):
     """A Forge installation, bridge compilation, or worker protocol error."""
+
+
+class ForgeTimeoutError(ForgeError):
+    """Raised when the Forge JVM fails to emit a frame before the wall-clock watchdog deadline."""
 
 
 def find_java_bin(tool: str = "java") -> str:
@@ -151,7 +157,8 @@ class ForgeWorker:
         self.jar = forge_jar(self.forge_root)
         self.build_dir = ensure_bridge_compiled(self.forge_root)
         self.heap_mb = heap_mb
-        self.proc: subprocess.Popen[str] | None = None
+        self.proc: subprocess.Popen[bytes] | None = None
+        self._read_buf = bytearray()
         self._stderr_lines: list[str] = []
         self._stderr_thread: threading.Thread | None = None
         self.boot_ms: int = 0
@@ -171,19 +178,18 @@ class ForgeWorker:
             "fcsim.forge.BridgeMain",
         ]
         self._stderr_lines = []
+        self._read_buf = bytearray()
         self.proc = subprocess.Popen(
             cmd,
             cwd=str(self.workdir),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            bufsize=1,
+            bufsize=0,
         )
         self._stderr_thread = threading.Thread(target=self._drain_stderr, daemon=True)
         self._stderr_thread.start()
-        ready = self._read_frame()
+        ready = self._read_frame(deadline=time.monotonic() + 60.0)
         if ready is None or ready.get("kind") != "ready":
             err = "\n".join(self._stderr_lines[-30:])
             self.close()
@@ -192,31 +198,59 @@ class ForgeWorker:
 
     def _drain_stderr(self) -> None:
         assert self.proc is not None and self.proc.stderr is not None
-        for line in self.proc.stderr:
-            self._stderr_lines.append(line.rstrip())
+        for raw_line in self.proc.stderr:
+            line = raw_line.decode("utf-8", errors="replace").rstrip()
+            self._stderr_lines.append(line)
             if len(self._stderr_lines) > 200:
                 self._stderr_lines = self._stderr_lines[-100:]
 
     def _send(self, obj: dict) -> None:
         assert self.proc is not None and self.proc.stdin is not None
-        self.proc.stdin.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        payload = (json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8")
+        self.proc.stdin.write(payload)
         self.proc.stdin.flush()
 
-    def _read_frame(self) -> dict | None:
+    def _read_frame(self, *, deadline: float | None = None) -> dict | None:
+        """Read one newline-delimited JSON frame from stdout with optional monotonic watchdog deadline.
+
+        Uses raw ``os.read`` + ``selectors.DefaultSelector`` so Python's buffered I/O never hides
+        already-read bytes from ``select``, and a wedged Forge JVM is interrupted promptly.
+        """
         assert self.proc is not None and self.proc.stdout is not None
+        fd = self.proc.stdout.fileno()
         while True:
-            line = self.proc.stdout.readline()
-            if not line:
-                return None
-            line = line.strip()
-            if not line:
-                continue
-            return json.loads(line)
+            nl = self._read_buf.find(b"\n")
+            if nl != -1:
+                raw_line = bytes(self._read_buf[:nl])
+                del self._read_buf[: nl + 1]
+                line = raw_line.decode("utf-8", errors="replace").strip()
+                if not line:
+                    continue
+                return json.loads(line)
+
+            timeout: float | None = None
+            if deadline is not None:
+                timeout = deadline - time.monotonic()
+                if timeout <= 0.0:
+                    raise ForgeTimeoutError("Forge worker watchdog timeout while waiting for frame.")
+
+            with selectors.DefaultSelector() as sel:
+                sel.register(fd, selectors.EVENT_READ)
+                events = sel.select(timeout=timeout)
+            if not events:
+                raise ForgeTimeoutError("Forge worker watchdog timeout while waiting for frame.")
+
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                tail = self._read_buf.decode("utf-8", errors="replace").strip()
+                self._read_buf.clear()
+                return json.loads(tail) if tail else None
+            self._read_buf.extend(chunk)
 
     def check_cards(self, names: list[str]) -> dict:
         self.start()
         self._send({"cmd": "check_cards", "names": names})
-        resp = self._read_frame()
+        resp = self._read_frame(deadline=time.monotonic() + 60.0)
         if resp is None or resp.get("kind") != "check_cards_result":
             raise ForgeError(f"Unexpected check_cards response: {resp!r}")
         return resp
@@ -229,6 +263,7 @@ class ForgeWorker:
         seats: list[dict],
         max_rounds: int = 15,
         timeout_seconds: int = 1800,
+        watchdog_seconds: float | None = None,
         include_log: bool = True,
         ai_simulation: bool = False,
         search: dict | None = None,
@@ -236,11 +271,19 @@ class ForgeWorker:
         llm_facts: bool = False,
         on_decision: Callable[[dict], dict] | None = None,
     ) -> dict:
-        """Run one Commander game to completion inside this JVM worker. `search` is the budget of the seats whose mode is
-        "search" (candidates, rollouts, temperature), the same for all of them. `positions` has the result carry every
-        player's position features at the end of each turn (for fitting the search evaluator). `llm_facts` has the search,
-        with that budget, put a simulated chance to win on the options of every LLM seat's decisions it can play out."""
+        """Run one Commander game to completion inside this JVM worker.
+
+        ``watchdog_seconds`` enforces a real wall-clock timeout via ``selectors`` (excluding time
+        spent inside ``on_decision``): if the JVM wedges mid-decision, it is killed and respawned
+        cleanly, returning a ``WatchdogTimeout`` draw result.
+        """
         self.start()
+        t0 = time.monotonic()
+        effective_watchdog = (
+            watchdog_seconds
+            if watchdog_seconds is not None
+            else (float(timeout_seconds) + 60.0 if timeout_seconds > 0 else None)
+        )
         self._send(
             {
                 "cmd": "run_game",
@@ -256,25 +299,124 @@ class ForgeWorker:
                 **({"llm_facts": "sim"} if llm_facts else {}),
             }
         )
-        return self._converse("game_result", game_id, on_decision)
+        try:
+            return self._converse("game_result", game_id, on_decision, watchdog_seconds=effective_watchdog)
+        except ForgeTimeoutError as exc:
+            elapsed_ms = int((time.monotonic() - t0) * 1000)
+            self.kill()
+            # Respawn a clean JVM so this worker can safely run subsequent games in the pool
+            try:
+                self.start()
+            except Exception:  # noqa: BLE001
+                pass
+            return {
+                "kind": "game_result",
+                "game_id": game_id,
+                "seed": seed,
+                "elapsed_ms": elapsed_ms,
+                "is_draw": True,
+                "win_condition": "WatchdogTimeout",
+                "watchdog_killed": True,
+                "error": f"Watchdog timeout after {effective_watchdog:.1f}s: {exc}" if effective_watchdog else str(exc),
+                "stats": {
+                    "rounds": 0,
+                    "total_turns": 0,
+                    "hit_turn_cap": False,
+                    "timed_out": True,
+                    "finish_order": [[s["name"] for s in seats]],
+                    "seats": [
+                        {
+                            "name": s["name"],
+                            "mode": s.get("mode", "ai"),
+                            "alive": True,
+                            "turns": 0,
+                            "spells_cast": 0,
+                            "commander_casts": 0,
+                            "lands_played": 0,
+                            "eliminated_round": 0,
+                        }
+                        for s in seats
+                    ],
+                },
+            }
 
-    def probe(self, cmd: dict, on_decision: Callable[[dict], dict]) -> dict:
+    def run_counterfactual(
+        self,
+        *,
+        game_id: str,
+        seed: int,
+        seats: list[dict],
+        swaps: list[dict],
+        target_seat: int = 0,
+        max_rounds: int = 15,
+        timeout_seconds: int = 600,
+        branch_timeout_seconds: int = 300,
+        watchdog_seconds: float | None = None,
+        ai_simulation: bool = False,
+        search: dict | None = None,
+    ) -> dict:
+        """Run a multi-slot amortized Branch-at-Draw counterfactual game + triggered suffixes in this JVM."""
+        self.start()
+        effective_watchdog = (
+            watchdog_seconds
+            if watchdog_seconds is not None
+            else (
+                float(timeout_seconds + max(1, len(swaps)) * branch_timeout_seconds + 60)
+                if timeout_seconds > 0
+                else None
+            )
+        )
+        self._send(
+            {
+                "cmd": "run_counterfactual",
+                "game_id": game_id,
+                "seed": seed,
+                "target_seat": target_seat,
+                "max_rounds": max_rounds,
+                "timeout_seconds": timeout_seconds,
+                "branch_timeout_seconds": branch_timeout_seconds,
+                "ai_simulation": ai_simulation,
+                "seats": seats,
+                "swaps": swaps,
+                **({"search": search} if search is not None else {}),
+            }
+        )
+        try:
+            return self._converse("counterfactual_result", game_id, None, watchdog_seconds=effective_watchdog)
+        except ForgeTimeoutError:
+            self.kill()
+            raise
+
+    def probe(self, cmd: dict, on_decision: Callable[[dict], dict], *, watchdog_seconds: float | None = 180.0) -> dict:
         """Ask one of the bridge's questions in a game set up by hand (see BridgeProbe.java): the frames the pilot sees go
         to `on_decision`, and the bridge's result comes back."""
         self.start()
         self._send({"cmd": "probe", **cmd})
-        return self._converse("probe_result", f"probe {cmd.get('probe')}", on_decision)
+        return self._converse("probe_result", f"probe {cmd.get('probe')}", on_decision, watchdog_seconds=watchdog_seconds)
 
-    def _converse(self, until: str, what: str, on_decision: Callable[[dict], dict] | None) -> dict:
+    def _converse(
+        self,
+        until: str,
+        what: str,
+        on_decision: Callable[[dict], dict] | None,
+        *,
+        watchdog_seconds: float | None = None,
+    ) -> dict:
         """Answer the bridge's decisions until the frame of kind `until` arrives."""
+        deadline = (
+            time.monotonic() + watchdog_seconds
+            if (watchdog_seconds is not None and watchdog_seconds > 0)
+            else None
+        )
         while True:
-            frame = self._read_frame()
+            frame = self._read_frame(deadline=deadline)
             if frame is None:
                 tail = "\n".join(self._stderr_lines[-30:])
                 self.close()
                 raise ForgeError(f"Forge worker exited unexpectedly during {what}.\n{tail}")
             kind = frame.get("kind")
             if kind == "decision":
+                t_dec = time.monotonic()
                 if on_decision is None:
                     reply = {"fallback_ai": True}
                 else:
@@ -287,6 +429,9 @@ class ForgeWorker:
                         raise
                     except Exception as exc:  # noqa: BLE001 - fall back to Forge AI so the game completes
                         reply = {"fallback_ai": True, "reason": f"bridge error: {type(exc).__name__}: {exc}"[:300]}
+                if deadline is not None:
+                    # Exclude external pilot decision time from Forge's JVM watchdog budget
+                    deadline += time.monotonic() - t_dec
                 self._send(reply)
             elif kind == until:
                 return frame
@@ -304,6 +449,7 @@ class ForgeWorker:
             except Exception:  # noqa: BLE001
                 pass
             self.proc = None
+            self._read_buf.clear()
 
     def close(self) -> None:
         if self.proc is not None:
@@ -317,6 +463,7 @@ class ForgeWorker:
                 except Exception:  # noqa: BLE001
                     pass
             self.proc = None
+            self._read_buf.clear()
 
     def __enter__(self) -> ForgeWorker:
         self.start()

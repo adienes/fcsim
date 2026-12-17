@@ -15,9 +15,12 @@ from ..forge import (
     forge_dir,
     forge_jar,
     forge_workdir,
+    parse_swap_spec,
     play_forge_batch,
     render_against,
+    render_counterfactual_report,
     render_report,
+    run_counterfactual_batch,
 )
 from ..workshop.project import deck_argument
 from . import play as play_cli
@@ -131,6 +134,9 @@ def parsers(commands) -> None:
     )
     pod.add_argument("--seed", type=int, help="Base RNG seed (game i uses seed + i)")
     pod.add_argument("--keep-seating", action="store_true", help="Keep seat order as passed instead of shuffling per game")
+    pod.add_argument("--latin-square", action="store_true", help="Run games in balanced 4-seat Latin-Square rotation blocks (each deck plays every seat 0..3 once per pod seed)")
+    pod.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard per-game wall-clock watchdog timeout in seconds (kills and respawns a wedged Forge JVM)")
+    pod.add_argument("--compact-jsonl", action="store_true", help="Stream results into sharded results-NNN.jsonl files instead of creating per-game directories")
     pod.add_argument("--allow-illegal", action="store_true", help="Allow lists with Commander legality errors")
     pod.add_argument("--primers", action="store_true", help="Include each deck project's primer.md in its LLM system prompt")
     pod.add_argument("--primer", action="append", metavar="DECK", default=[], help="Include primer.md for a specific deck project")
@@ -164,10 +170,41 @@ def parsers(commands) -> None:
     shared.model_options(pod, audited=False, cost_default=10.0, effort_default="medium")
 
     rep = sub.add_parser("report", help="Aggregate and compare Forge sim batches or game directories")
-    rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, or result.json files")
-    rep.add_argument("--deck", help="Show card-by-card win-rate impact and play rate for this deck")
+    rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, result.json, or .jsonl files")
+    rep.add_argument("--deck", help="Show unconfounded draw-turn stratified card attribution and play rate for this deck")
     rep.add_argument("--against", nargs="+", metavar="PATH", help="Second set of Forge games/batches for A/B comparison")
     rep.add_argument("--json", action="store_true", help="Print full JSON")
+
+    cf = sub.add_parser(
+        "counterfact",
+        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing",
+    )
+    cf.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (first deck is the target deck by default)")
+    cf.add_argument("--random-opponents", type=int, default=0, metavar="N", help="Add N random EDHREC opponents")
+    cf.add_argument("--swap", action="append", required=True, metavar="OUT->IN", help="Candidate 1-card swap 'Out Card -> In Card' (repeatable)")
+    cf.add_argument("--target", type=int, default=0, help="0-based index of the deck being tuned (default 0)")
+    cf.add_argument("--games", type=int, default=20, help="Number of base games to run (default 20)")
+    cf.add_argument("--workers", type=int, default=1, help="Parallel persistent Forge JVM workers (default 1)")
+    cf.add_argument("--pilot", choices=["ai", "search"], default="ai", help="Pilot for base and branch games: 'ai' (default) or 'search'")
+    cf.add_argument("--search-candidates", type=int, default=8, metavar="C")
+    cf.add_argument("--search-rollouts", type=int, default=4, metavar="R")
+    cf.add_argument("--search-eval", choices=["gbm", "linear", "forge"], default="gbm")
+    cf.add_argument("--search-weights", metavar="FILE")
+    cf.add_argument("--ai-sim", action="store_true", help="Enable Forge hybrid lookahead simulation on AI seats")
+    cf.add_argument("--max-rounds", type=int, default=15, help="Round cap before declaring a draw (default 15)")
+    cf.add_argument("--timeout", type=int, default=600, help="Base game timeout in seconds (default 600)")
+    cf.add_argument("--branch-timeout", type=int, default=300, help="Per-branch timeout in seconds (default 300)")
+    cf.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog timeout in seconds")
+    cf.add_argument("--seed", type=int, help="Base RNG seed")
+    cf.add_argument("--keep-seating", action="store_true", help="Keep seat order fixed instead of shuffling")
+    cf.add_argument("--latin-square", action="store_true", help="Run games in balanced Latin-Square seat rotation blocks")
+    cf.add_argument("--allow-illegal", action="store_true", help="Allow lists with Commander legality errors")
+    cf.add_argument("--alpha", type=float, default=0.05, help="mSPRT always-valid significance level (default 0.05)")
+    cf.add_argument("--tau", type=float, default=0.15, help="mSPRT mixing prior scale (default 0.15)")
+    cf.add_argument("--heap-mb", type=int, default=2048, help="JVM heap size per Forge worker in MB (default 2048)")
+    cf.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
+    cf.add_argument("--out", default="games", help="Output root directory (default: games)")
+    cf.add_argument("--json", action="store_true", help="Print full JSON")
 
 
 def _project_name(given: str) -> str:
@@ -255,11 +292,14 @@ def _run_forge(args: argparse.Namespace) -> int:
             budget=budget,
             max_rounds=args.max_rounds,
             timeout_seconds=args.timeout,
+            watchdog_seconds=args.watchdog,
             shuffle_seats=not args.keep_seating,
+            latin_square=args.latin_square,
             deck_primers=deck_primers,
             allow_illegal=args.allow_illegal,
             ai_simulation=args.ai_sim,
             save_logs=args.save_logs,
+            compact_jsonl=args.compact_jsonl,
             forge_root=args.forge_dir,
             heap_mb=args.heap_mb,
             out_root=args.out,
@@ -288,6 +328,49 @@ def _run_forge(args: argparse.Namespace) -> int:
         else:
             summary = aggregate_forge(args.paths)
             shared.show(args, summary, lambda s: render_report(s, deck=args.deck))
+        return 0
+
+    if action == "counterfact":
+        decks = list(args.decks)
+        if args.random_opponents:
+            decks += play_cli._random_opponents(args)
+        if not 2 <= len(decks) <= 4:
+            raise ValueError("A Forge pod needs 2 to 4 decks.")
+        swaps = [parse_swap_spec(raw) for raw in args.swap]
+        summary = run_counterfactual_batch(
+            decks,
+            swaps,
+            CardDatabase(),
+            games=args.games,
+            workers=args.workers,
+            seed=args.seed,
+            target_index=args.target,
+            pilot=args.pilot,
+            search={
+                "candidates": args.search_candidates,
+                "rollouts": args.search_rollouts,
+                "evaluator": args.search_eval,
+                "weights": args.search_weights,
+            }
+            if args.pilot == "search"
+            else None,
+            max_rounds=args.max_rounds,
+            timeout_seconds=args.timeout,
+            branch_timeout_seconds=args.branch_timeout,
+            watchdog_seconds=args.watchdog,
+            latin_square=args.latin_square,
+            shuffle_seats=not args.keep_seating,
+            allow_illegal=args.allow_illegal,
+            ai_simulation=args.ai_sim,
+            forge_root=args.forge_dir,
+            heap_mb=args.heap_mb,
+            out_root=args.out,
+            alpha=args.alpha,
+            tau=args.tau,
+        )
+        print()
+        shared.show(args, summary, render_counterfactual_report)
+        print(f"\nSaved to {summary['directory']}")
         return 0
 
     raise ValueError(f"Unknown forge action: {action}")

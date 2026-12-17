@@ -17,6 +17,8 @@ ap.add_argument("--seats", default="0,1,2,3", help="--pilot search-seat: the dec
 ap.add_argument("--extra", default="", help="more fcsim forge pod arguments, space-separated (e.g. --search-margin 0.02)")
 ap.add_argument("--java-opts", default="", help="more JVM options (e.g. -Dflatmc.trace=true)")
 ap.add_argument("--game-timeout", type=int, default=2400, help="seconds of wall time before a game is killed as hung")
+ap.add_argument("--watchdog", type=float, default=None, help="hard per-game Forge JVM watchdog timeout in seconds")
+ap.add_argument("--compact-jsonl", action="store_true", help="emit sharded results-NNN.jsonl instead of per-game dirs and skip Forge text logs")
 a = ap.parse_args()
 REPO = a.repo
 OUT = Path(REPO) / "games" / a.out
@@ -43,8 +45,11 @@ def run_one(pod):
         who = ["--llm", "0", "--pilot", "random"]
     else:
         who = ["--llm", "none"]
+    storage_flags = ["--compact-jsonl", "--no-logs"] if a.compact_jsonl else ["--save-logs"]
+    watchdog_flags = ["--watchdog", str(a.watchdog)] if a.watchdog is not None else []
     cmd = ["uv", "--directory", REPO, "run", "fcsim", "forge", "pod", DECK, *pod["paths"], "--games", "1", "--workers", "1", *who,
-           "--max-rounds", "15", "--timeout", "1800", "--seed", str(pod["seed"]), "--allow-illegal", "--save-logs", "--out", str(OUT if seat is None else OUT / f"seat{seat}"), *a.extra.split()]
+           "--max-rounds", "15", "--timeout", "1800", "--seed", str(pod["seed"]), "--allow-illegal", *storage_flags, *watchdog_flags,
+           "--out", str(OUT if seat is None else OUT / f"seat{seat}"), *a.extra.split()]
     t0 = time.monotonic()
     with log.open("w") as fh:
         fh.write(f"{a.deck} pod {pod['pod_idx']} (seed {pod['seed']}) {a.model if a.pilot == 'llm' else a.pilot}: Gandalf vs {', '.join(pod['opponents'])}\n"); fh.flush()
