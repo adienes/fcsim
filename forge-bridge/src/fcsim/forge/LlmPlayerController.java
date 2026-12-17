@@ -85,6 +85,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     private int lastLogIndex = 0;
     private int llmCalls = 0;
+    private int llmAnswers = 0;
     private int aiFallbacks = 0;
     // Why the bridge fell back on its own: an answer it could not carry out. A fallback the pilot asks for is written down,
     // with its reason, on the Python side. These were once only printed to stderr, which nobody kept.
@@ -209,6 +210,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     public int getLlmCalls() { return llmCalls; }
+    int getLlmAnswers() { return llmAnswers; }
     public int getAiFallbacks() { return aiFallbacks; }
     public Map<String, Integer> getFallbackReasons() { return fallbackReasons; }
     public Map<String, Integer> getDroppedCasts() { return droppedCasts; }
@@ -382,6 +384,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         for (JsonElement el : resp.getAsJsonArray("choices")) {
             out.add(el.getAsInt());
         }
+        llmAnswers++;
         return out;
     }
 
@@ -461,6 +464,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: choose_number: " + v + " is outside " + min + " to " + max);
             return null;
         }
+        llmAnswers++;
         return v;
     }
 
@@ -1129,12 +1133,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public List<SpellAbility> chooseSpellAbilityToPlay() {
-        return chooseSpellAbilityToPlayWithFacts(null);
+        return chooseSpellAbilityToPlayWithFacts(null, true);
     }
 
-    List<SpellAbility> chooseSpellAbilityToPlayWithFacts(SearchPlayerController.SearchOutcome precomputed) {
+    List<SpellAbility> chooseSpellAbilityToPlayWithFacts(SearchPlayerController.SearchOutcome precomputed, boolean fallbackToAi) {
         if (bypassLlm()) {
-            return super.chooseSpellAbilityToPlay();
+            return fallbackToAi ? super.chooseSpellAbilityToPlay() : null;
         }
         syncStateKey();
 
@@ -1264,7 +1268,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
                 List<Integer> picked = choose("choose_action", f);
                 if (picked == null) {
-                    return super.chooseSpellAbilityToPlay();
+                    return fallbackToAi ? super.chooseSpellAbilityToPlay() : null;
                 }
                 int k = picked.get(0);
                 if (k < nPlays) {
@@ -1331,7 +1335,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseSpellAbilityToPlay fallback: " + e);
             fallback("bridge: chooseSpellAbilityToPlay: " + e);
-            return super.chooseSpellAbilityToPlay();
+            return fallbackToAi ? super.chooseSpellAbilityToPlay() : null;
         }
     }
 
@@ -1390,12 +1394,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public void declareAttackers(Player attackingPlayer, Combat combat) {
-        declareAttackersWithFacts(attackingPlayer, combat, null);
+        declareAttackersWithFacts(attackingPlayer, combat, null, true);
     }
 
-    void declareAttackersWithFacts(Player attackingPlayer, Combat combat, SearchPlayerController.SearchOutcome precomputed) {
+    void declareAttackersWithFacts(Player attackingPlayer, Combat combat, SearchPlayerController.SearchOutcome precomputed, boolean fallbackToAi) {
         if (bypassLlm() || !player.equals(attackingPlayer)) {
-            super.declareAttackers(attackingPlayer, combat);
+            if (fallbackToAi) {
+                super.declareAttackers(attackingPlayer, combat);
+            }
             return;
         }
         FCollectionView<GameEntity> defenders = CombatUtil.getAllPossibleDefenders(attackingPlayer);
@@ -1495,7 +1501,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
             List<Integer> picked = choose("declare_attackers", f);
             if (picked == null) {
-                super.declareAttackers(attackingPlayer, combat);
+                if (fallbackToAi) {
+                    super.declareAttackers(attackingPlayer, combat);
+                }
                 return;
             }
             for (int i : picked) {
@@ -1507,12 +1515,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (!CombatUtil.validateAttackers(combat)) {
                 combat.clearAttackers();
                 fallback("bridge: declare_attackers: the attack broke a rule Forge checks across creatures");
-                super.declareAttackers(attackingPlayer, combat);
+                if (fallbackToAi) {
+                    super.declareAttackers(attackingPlayer, combat);
+                }
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareAttackers fallback: " + e);
             fallback("bridge: declareAttackers: " + e);
-            super.declareAttackers(attackingPlayer, combat);
+            if (fallbackToAi) {
+                super.declareAttackers(attackingPlayer, combat);
+            }
         }
     }
 
@@ -1534,12 +1546,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public void declareBlockers(Player defender, Combat combat) {
-        declareBlockersWithFacts(defender, combat, null);
+        declareBlockersWithFacts(defender, combat, null, true);
     }
 
-    void declareBlockersWithFacts(Player defender, Combat combat, SearchPlayerController.SearchOutcome precomputed) {
+    void declareBlockersWithFacts(Player defender, Combat combat, SearchPlayerController.SearchOutcome precomputed, boolean fallbackToAi) {
         if (bypassLlm() || !player.equals(defender)) {
-            super.declareBlockers(defender, combat);
+            if (fallbackToAi) {
+                super.declareBlockers(defender, combat);
+            }
             return;
         }
         // Gather attackers aimed at this player or their planeswalkers
@@ -1618,7 +1632,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
             List<Integer> picked = choose("declare_blockers", f);
             if (picked == null) {
-                super.declareBlockers(defender, combat);
+                if (fallbackToAi) {
+                    super.declareBlockers(defender, combat);
+                }
                 return;
             }
             for (int i : picked) {
@@ -1647,12 +1663,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     combat.undoBlockingAssignment(b);
                 }
                 fallback("bridge: declare_blockers: " + err);
-                super.declareBlockers(defender, combat);
+                if (fallbackToAi) {
+                    super.declareBlockers(defender, combat);
+                }
             }
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareBlockers fallback: " + e);
             fallback("bridge: declareBlockers: " + e);
-            super.declareBlockers(defender, combat);
+            if (fallbackToAi) {
+                super.declareBlockers(defender, combat);
+            }
         }
     }
 
@@ -1866,13 +1886,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public <T extends GameEntity> T chooseSingleEntityForEffect(FCollectionView<T> optionList, DelayedReveal delayedReveal,
                                                                 SpellAbility sa, String title, boolean isOptional,
                                                                 Player targetedPlayer, Map<String, Object> params) {
-        return chooseSingleEntityForEffectWithFacts(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params, null);
+        return chooseSingleEntityForEffectWithFacts(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params, null, true);
     }
 
     <T extends GameEntity> T chooseSingleEntityForEffectWithFacts(FCollectionView<T> optionList, DelayedReveal delayedReveal,
                                                                   SpellAbility sa, String title, boolean isOptional,
                                                                   Player targetedPlayer, Map<String, Object> params,
-                                                                  SearchPlayerController.SearchOutcome precomputed) {
+                                                                  SearchPlayerController.SearchOutcome precomputed,
+                                                                  boolean fallbackToAi) {
         if (bypassLlm() || optionList == null || optionList.isEmpty()) {
             return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
         }
@@ -1934,7 +1955,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
             System.err.println("[fcsim-bridge] chooseSingleEntityForEffect fallback: " + e);
             fallback("bridge: chooseSingleEntityForEffect: " + e);
         }
-        return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+        return fallbackToAi
+                ? super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params)
+                : null;
     }
 
     @Override
@@ -1990,12 +2013,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public boolean confirmAction(SpellAbility sa, PlayerActionConfirmMode mode, String message,
                                  List<String> options, Card cardToShow, Map<String, Object> params) {
-        return confirmActionWithFacts(sa, mode, message, options, cardToShow, params, null);
+        return confirmActionWithFacts(sa, mode, message, options, cardToShow, params, null, true);
     }
 
     boolean confirmActionWithFacts(SpellAbility sa, PlayerActionConfirmMode mode, String message,
                                    List<String> options, Card cardToShow, Map<String, Object> params,
-                                   SearchPlayerController.SearchOutcome precomputed) {
+                                   SearchPlayerController.SearchOutcome precomputed, boolean fallbackToAi) {
         if (bypassLlm() || activeLoop != null) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
@@ -2039,15 +2062,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
             System.err.println("[fcsim-bridge] confirmAction fallback: " + e);
             fallback("bridge: confirmAction: " + e);
         }
-        return super.confirmAction(sa, mode, message, options, cardToShow, params);
+        return fallbackToAi && super.confirmAction(sa, mode, message, options, cardToShow, params);
     }
 
     @Override
     public boolean confirmTrigger(WrappedAbility wrapper) {
-        return confirmTriggerWithFacts(wrapper, null);
+        return confirmTriggerWithFacts(wrapper, null, true);
     }
 
-    boolean confirmTriggerWithFacts(WrappedAbility wrapper, SearchPlayerController.SearchOutcome precomputed) {
+    boolean confirmTriggerWithFacts(WrappedAbility wrapper, SearchPlayerController.SearchOutcome precomputed, boolean fallbackToAi) {
         if (bypassLlm() || wrapper == null || activeLoop != null) {
             return super.confirmTrigger(wrapper);
         }
@@ -2077,7 +2100,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             System.err.println("[fcsim-bridge] confirmTrigger fallback: " + e);
             fallback("bridge: confirmTrigger: " + e);
         }
-        return super.confirmTrigger(wrapper);
+        return fallbackToAi && super.confirmTrigger(wrapper);
     }
 
     @Override
@@ -2213,7 +2236,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.announceRequirements(ability, min, max, announce);
     }
 
-    static boolean isPureBasicLandFetch(List<ZoneType> origin, CardCollection fetchList) {
+    private static boolean isPureBasicLandFetch(List<ZoneType> origin, CardCollection fetchList) {
         if (origin == null || !origin.contains(ZoneType.Library) || fetchList == null || fetchList.isEmpty()) {
             return false;
         }

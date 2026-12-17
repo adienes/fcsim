@@ -98,6 +98,12 @@ _DECISION_SCHEMA = {
 # ---------------------------------------------------------------------------
 
 def test_anthropic_api_cache_control_schema_cost_and_keepalive():
+    answers = [
+        {"choices": [0], "why": "Best line."},
+        {"choices": [1, 4], "why": "Two targets."},
+        {"number": 12, "why": "X=12."},
+    ]
+
     def handle(idx: int, req: dict):
         if idx == 0:
             usage = {"input_tokens": 100, "output_tokens": 20, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 0}
@@ -106,9 +112,75 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
         return 200, {}, {
             "id": f"msg_{idx}",
             "type": "message",
-            "model": "claude-haiku-4-5-20251001",
-            "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": {"choices": [idx], "why": "Best line."}}],
+            "model": "claude-haiku-5-5",
+            "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": answers[idx]}],
             "usage": usage,
+        }
+
+    schema_two = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["choices", "why"],
+        "properties": {
+            "choices": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 6}, "minItems": 2, "maxItems": 2, "uniqueItems": True},
+            "why": {"type": "string"},
+        },
+    }
+    schema_num = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["number", "why"],
+        "properties": {
+            "number": {"type": "integer", "minimum": 0, "maximum": 95},
+            "why": {"type": "string"},
+        },
+    }
+
+    budget = Budget(max_calls=10, max_cost_usd=5.0)
+    with _MockServer(handle) as srv:
+        with AnthropicApiRunner(
+            model="claude-haiku-5-5",
+            api_key="sk-ant-test",
+            base_url=srv.url,
+            budget=budget,
+            retry_delays=(0.0,),
+        ) as runner:
+            r1 = runner.ask("System primer + decklist", "Turn 1 prompt", schema=_DECISION_SCHEMA)
+            r2 = runner.ask("System primer + decklist", "Turn 2 prompt", schema=schema_two)
+            r3 = runner.ask("System primer + decklist", "Turn 3 prompt", schema=schema_num)
+            assert runner.connections_opened == 1  # HTTP/1.1 keep-alive reused one socket
+
+    assert r1.data == answers[0] and r2.data == answers[1] and r3.data == answers[2]
+    assert len(srv.requests) == 3
+
+    # Verify cache_control, stateless single-turn messages, and INVARIANT tool schema across varying frame schemas!
+    req0, req1, req2 = srv.requests
+    assert req0["path"] == "/v1/messages"
+    assert req0["headers"]["x-api-key"] == "sk-ant-test"
+    assert req0["headers"]["anthropic-version"] == "2023-06-01"
+    assert req0["body"]["system"] == [{"type": "text", "text": "System primer + decklist", "cache_control": {"type": "ephemeral"}}]
+    assert req0["body"]["messages"] == [{"role": "user", "content": "Turn 1 prompt"}]
+    assert req0["body"]["tool_choice"] == {"type": "tool", "name": "answer"}
+    assert req0["body"]["tools"] == req1["body"]["tools"] == req2["body"]["tools"]  # prompt cache never busted!
+    assert len(req1["body"]["messages"]) == 1  # stateless: no history growth
+
+    # Exact Haiku 5.5 pricing ($1/M in, $1.25/M cache write, $0.10/M cache read, $5/M out)
+    expected_c1 = (100 * 1.0 + 2000 * 1.25 + 20 * 5.0) / 1_000_000.0
+    expected_c2 = (120 * 1.0 + 2000 * 0.10 + 15 * 5.0) / 1_000_000.0
+    assert r1.cost_usd == pytest.approx(expected_c1)
+    assert r2.cost_usd == pytest.approx(expected_c2)
+    assert budget.calls == 3
+    assert budget.tokens["cache_creation_input_tokens"] == 2000
+    assert budget.tokens["cache_read_input_tokens"] == 4000
+
+
+def test_api_records_billed_cost_on_schema_failure_and_never_retries_timeout():
+    def handle(idx: int, req: dict):
+        return 200, {}, {
+            "type": "message",
+            "model": "claude-haiku-4-5",
+            "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": {"choices": [99], "why": "out of bounds"}}],
+            "usage": {"input_tokens": 500, "output_tokens": 40},
         }
 
     budget = Budget(max_calls=10, max_cost_usd=5.0)
@@ -118,35 +190,27 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
             api_key="sk-ant-test",
             base_url=srv.url,
             budget=budget,
-            retry_delays=(0.0,),
+            retry_delays=(0.0, 0.0),
         ) as runner:
-            r1 = runner.ask("System primer + decklist", "Turn 1 prompt", schema=_DECISION_SCHEMA)
-            r2 = runner.ask("System primer + decklist", "Turn 2 prompt", schema=_DECISION_SCHEMA)
-            assert runner.connections_opened == 1  # HTTP/1.1 keep-alive reused one socket
+            with pytest.raises(RunnerError, match="did not match schema"):
+                runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+            # Even though validation failed, the billed 200 response's tokens and USD cost MUST be recorded!
+            expected_cost = (500 * 1.0 + 40 * 5.0) / 1_000_000.0
+            assert budget.cost_usd == pytest.approx(expected_cost)
+            assert budget.tokens["input_tokens"] == 500 and budget.tokens["output_tokens"] == 40
 
-    assert r1.data == {"choices": [0], "why": "Best line."}
-    assert r2.data == {"choices": [1], "why": "Best line."}
-    assert len(srv.requests) == 2
+            # Timeout must fail fast without retrying a billed POST!
+            calls_attempted = 0
 
-    # Verify cache_control, stateless single-turn messages, and tool_use schema enforcement
-    req0 = srv.requests[0]
-    assert req0["path"] == "/v1/messages"
-    assert req0["headers"]["x-api-key"] == "sk-ant-test"
-    assert req0["headers"]["anthropic-version"] == "2023-06-01"
-    assert req0["body"]["system"] == [{"type": "text", "text": "System primer + decklist", "cache_control": {"type": "ephemeral"}}]
-    assert req0["body"]["messages"] == [{"role": "user", "content": "Turn 1 prompt"}]
-    assert req0["body"]["tool_choice"] == {"type": "tool", "name": "answer"}
-    assert req0["body"]["tools"][0]["input_schema"] == _DECISION_SCHEMA
-    assert len(srv.requests[1]["body"]["messages"]) == 1  # stateless: no history growth
+            def raise_timeout(*args, **kwargs):
+                nonlocal calls_attempted
+                calls_attempted += 1
+                raise TimeoutError("read timed out")
 
-    # Exact Haiku 4.5 pricing ($1/M in, $1.25/M cache write, $0.10/M cache read, $5/M out)
-    expected_c1 = (100 * 1.0 + 2000 * 1.25 + 20 * 5.0) / 1_000_000.0
-    expected_c2 = (120 * 1.0 + 2000 * 0.10 + 15 * 5.0) / 1_000_000.0
-    assert r1.cost_usd == pytest.approx(expected_c1)
-    assert r2.cost_usd == pytest.approx(expected_c2)
-    assert budget.calls == 2
-    assert budget.tokens["cache_creation_input_tokens"] == 2000
-    assert budget.tokens["cache_read_input_tokens"] == 2000
+            runner._client.post_json = raise_timeout
+            with pytest.raises(RunnerError, match="timed out"):
+                runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+            assert calls_attempted == 1
 
 
 def test_anthropic_api_retries_429_529_and_fails_fast_on_400():
@@ -235,21 +299,40 @@ def test_gemini_api_schema_cost_implicit_and_explicit_cache():
             assert "additionalProperties" not in gen_cfg["responseSchema"]
             assert "uniqueItems" not in gen_cfg["responseSchema"]["properties"]["choices"]
             assert gen_cfg["thinkingConfig"] == {"thinkingBudget": 256}
+            assert gen_cfg["maxOutputTokens"] == 1024 + 256  # thinkingBudget does not starve JSON output
 
-        # Explicit prefix caching creates cachedContents once and reuses it
+        # Gemini 2.5 Pro clamps effort="none" to minimum thinkingBudget=128
+        with GeminiApiRunner(
+            model="gemini-2.5-pro",
+            effort="none",
+            api_key="gem-key",
+            base_url=srv.url,
+            retry_delays=(0.0,),
+        ) as pro_runner:
+            pro_runner.ask("Sys", "Q", schema=_DECISION_SCHEMA)
+            pro_cfg = srv.requests[-1]["body"]["generationConfig"]
+            assert pro_cfg["thinkingConfig"] == {"thinkingBudget": 128}
+            assert pro_cfg["maxOutputTokens"] == 1024 + 128
+
+        # Explicit prefix caching creates cachedContents once, reuses before TTL, and refreshes after TTL expiry
+        now = [1000.0]
         with GeminiApiRunner(
             model="gemini-2.5-flash-lite",
             api_key="gem-key",
             base_url=srv.url,
             explicit_cache=True,
+            cache_ttl_seconds=120,
             retry_delays=(0.0,),
+            clock=lambda: now[0],
         ) as runner:
             runner.ask("Large system prompt", "Q1", schema=_DECISION_SCHEMA)
             runner.ask("Large system prompt", "Q2", schema=_DECISION_SCHEMA)
+            now[0] += 130.0  # past TTL: must refresh cachedContents
+            runner.ask("Large system prompt", "Q3", schema=_DECISION_SCHEMA)
             assert runner.connections_opened == 1
 
     cache_calls = [r for r in srv.requests if r["path"] == "/v1beta/cachedContents"]
-    assert len(cache_calls) == 1
+    assert len(cache_calls) == 2
     gen_calls = [r for r in srv.requests if ":generateContent" in r["path"]]
     assert gen_calls[-1]["body"]["cachedContent"] == "cachedContents/sys-abc123"
     assert "systemInstruction" not in gen_calls[-1]["body"]
@@ -577,6 +660,83 @@ def test_bridge_hybrid_escalates_close_priority_with_precomputed_facts(forge_wor
     # Search ran once (1 priority_searched), not twice!
     assert r["search"]["priority_searched"] == 1
     assert r["play"] == "pass"
+
+
+def test_bridge_hybrid_llm_fallback_keeps_search_decision_and_logs_no_disagreement(forge_worker):
+    # Force escalation on a clear lethal attack, then return fallback_ai=True from the pilot.
+    # Hybrid MUST keep System 1's already-computed search decision (not Forge AI) and record 0 disagreements!
+    frames, res = _probe(
+        forge_worker,
+        {
+            "probe": "hybrid_probe",
+            "decision": "attack",
+            "seed": 11,
+            "battlefield": ["Serra Angel"],
+            "their_life": 4,
+            "library": ["Plains"] * 5,
+            "their_library": ["Forest"] * 5,
+            "search": {"candidates": 6, "rollouts": 2},
+            "hybrid": {"escalate_margin": 1.0},
+        },
+        pick=lambda f: {"fallback_ai": True, "reason": "simulated api error"},
+    )
+    r = res["result"]
+    assert len(frames) == 1
+    assert r["attackers"] == ["Serra Angel -> Opponent"]
+    assert r["hybrid"]["disagreements"] == 0 and r["disagreements"] == []
+    assert r["hybrid"]["escalated"] == 0
+    assert r["hybrid"]["local_reasons"].get("attack_search_after_llm_fallback") == 1
+
+
+def test_bridge_hybrid_logs_attack_and_block_disagreements(forge_worker):
+    # 1. Attack disagreement: Search attacks for lethal; LLM chooses "Don't attack"
+    frames, res = _probe(
+        forge_worker,
+        {
+            "probe": "hybrid_probe",
+            "decision": "attack",
+            "seed": 11,
+            "battlefield": ["Serra Angel"],
+            "their_life": 4,
+            "library": ["Plains"] * 5,
+            "their_library": ["Forest"] * 5,
+            "search": {"candidates": 6, "rollouts": 2},
+            "hybrid": {"escalate_margin": 1.0},
+        },
+        pick=lambda f: {"choices": [0], "why": "hold back"},
+    )
+    r = res["result"]
+    assert len(frames) == 1 and r["attackers"] == []
+    assert r["hybrid"]["disagreements"] == 1 and len(r["disagreements"]) == 1
+    assert r["disagreements"][0]["decision"] == "declare_attackers"
+    assert r["disagreements"][0]["llm_choice"] == "no attack"
+
+    # 2. Block disagreement: Search blocks to survive lethal; LLM chooses "Don't block" for all creatures
+    frames, res = _probe(
+        forge_worker,
+        {
+            "probe": "hybrid_probe",
+            "decision": "block",
+            "seed": 11,
+            "my_life": 5,
+            "battlefield": ["Llanowar Elves", "Elvish Mystic"],
+            "attackers": ["Grizzly Bears", "Grizzly Bears", "Hill Giant"],
+            "library": ["Forest"] * 5,
+            "their_library": ["Forest"] * 5,
+            "search": {"candidates": 6, "rollouts": 2},
+            "hybrid": {"escalate_margin": 1.0},
+        },
+        pick=lambda f: {
+            "choices": [next(o["index"] for o in f["options"] if o["group"] == g["group"] and o["label"] == "Don't block")
+                        for g in f["groups"]],
+            "why": "no blocks",
+        },
+    )
+    r = res["result"]
+    assert len(frames) == 1 and r["blocks"] == []
+    assert r["hybrid"]["disagreements"] == 1 and len(r["disagreements"]) == 1
+    assert r["disagreements"][0]["decision"] == "declare_blockers"
+    assert r["disagreements"][0]["llm_choice"] == "no blocks"
 
 
 def test_bridge_hybrid_full_4p_commander_game_call_reduction_and_disagreements_jsonl(tmp_path: Path):

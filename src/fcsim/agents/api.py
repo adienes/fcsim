@@ -2,9 +2,11 @@
 
 Supports:
   - `anthropic-api`: Anthropic Messages API (`ANTHROPIC_API_KEY`) with `cache_control: {"type": "ephemeral"}`
-    on the system prompt, schema-enforced tool-use output, exact token + cache + USD accounting.
+    on the system prompt, constant tool schema (preserving prompt cache across varying option counts),
+    client-side per-frame schema validation, and exact token + cache + USD accounting.
   - `gemini-api`: Google Gemini `generateContent` API (`GEMINI_API_KEY`) with `responseMimeType` +
-    `responseSchema`, implicit (or optional explicit `cachedContents`) prefix caching, and USD accounting.
+    `responseSchema`, implicit (or optional TTL-managed explicit `cachedContents`) prefix caching,
+    thinking-budget-safe `maxOutputTokens`, and USD accounting.
   - `openai-compat`: OpenAI-compatible `/v1/chat/completions` (`FCSIM_API_BASE` + optional `FCSIM_API_KEY`),
     working out-of-the-box with local `llama-server` / MLX / vLLM at $0 as well as hosted endpoints.
 
@@ -17,10 +19,12 @@ import http.client
 import json
 import os
 import random
+import re
 import ssl
 import threading
 import time
 import urllib.parse
+import warnings
 from typing import Any
 
 from ..mcp.connection import McpConnection
@@ -35,10 +39,15 @@ DEFAULT_OPENAI_COMPAT_MODEL = "local"
 _RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504, 529})
 _DEFAULT_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
 
+# Protects shared Budget instances accessed concurrently across Forge worker threads.
+_BUDGET_LOCK = threading.Lock()
+
 # Prices in USD per 1M tokens: (input_per_m, output_per_m).
 # Matched by longest prefix against the lowercased model name.
 _ANTHROPIC_PRICES: dict[str, tuple[float, float]] = {
     "claude-opus-5": (5.0, 25.0),
+    "claude-sonnet-5": (3.0, 15.0),
+    "claude-haiku-5": (1.0, 5.0),
     "claude-opus-4-6": (5.0, 25.0),
     "claude-opus-4-5": (5.0, 25.0),
     "claude-opus-4": (15.0, 75.0),
@@ -77,6 +86,41 @@ _GEMINI_EFFORT_BUDGETS: dict[str, int] = {
     "xhigh": 8192,
     "max": 8192,
 }
+
+# Invariant Anthropic tool definition for Forge decision frames. Because Anthropic's prompt cache prefix is
+# ordered (tools -> system -> messages), keeping `tools` byte-for-byte identical across frames with varying
+# option counts prevents invalidating the cached system prompt on every decision. Exact per-frame bounds are
+# already stated in the user prompt and validated strictly client-side.
+_STATIC_DECISION_TOOL: dict[str, Any] = {
+    "name": "answer",
+    "description": (
+        "Submit the structured decision answer. Use `choices` (array of integer option indices) for option frames, "
+        "or `number` (integer) for bounded-number frames, plus a concise `why`."
+    ),
+    "input_schema": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["why"],
+        "properties": {
+            "choices": {"type": "array", "items": {"type": "integer"}},
+            "number": {"type": "integer"},
+            "why": {"type": "string", "description": "One short sentence."},
+        },
+    },
+}
+
+_REASONING_OPENAI_RE = re.compile(r"^(o[134](?:\b|-)|gpt-5(?:\b|-))", re.I)
+_VERSION_SEGMENT_RE = re.compile(r"/v\d+(?:alpha|beta)?(?:/|$)", re.I)
+
+
+def _is_forge_decision_schema(schema: dict) -> bool:
+    props = schema.get("properties")
+    req = set(schema.get("required") or ())
+    if not isinstance(props, dict):
+        return False
+    return (req == {"choices", "why"} and set(props) == {"choices", "why"}) or (
+        req == {"number", "why"} and set(props) == {"number", "why"}
+    )
 
 
 def _match_prefix(model: str, table: dict[str, Any]) -> Any | None:
@@ -224,8 +268,9 @@ class _KeepAliveClient:
         else:
             full_path = f"/{clean}"
         with self._lock:
-            # Reconnect transparently once if the server closed an idle keep-alive socket.
+            # Reconnect transparently once ONLY on stale idle keep-alive socket errors, never on read timeouts.
             for attempt in range(2):
+                was_reused = self._conn is not None
                 conn = self._connect_locked()
                 try:
                     conn.request("POST", full_path, body=body, headers=req_headers)
@@ -245,10 +290,10 @@ class _KeepAliveClient:
                     ConnectionResetError,
                 ) as exc:
                     self._close_locked()
-                    if attempt == 0:
+                    if attempt == 0 and was_reused:
                         continue
                     raise exc
-                except (OSError, http.client.HTTPException):
+                except (TimeoutError, OSError, http.client.HTTPException):
                     self._close_locked()
                     raise
         raise AssertionError("unreachable")  # pragma: no cover
@@ -266,9 +311,10 @@ def _parse_retry_after(headers: dict[str, str]) -> float | None:
 
 
 class _BaseApiRunner:
-    """Shared lifecycle, retry/backoff, and schema validation for stateless HTTP API runners."""
+    """Shared lifecycle, retry/backoff, and thread-safe budget accounting for stateless HTTP API runners."""
 
     backend: str = ""
+    _expect_priced: bool = False
 
     def __init__(
         self,
@@ -290,7 +336,7 @@ class _BaseApiRunner:
         self._retry_delays = tuple(retry_delays)
         self._sleep = sleep
         self._client = _KeepAliveClient(base_url, timeout=timeout)
-        self._budget_lock = threading.Lock()
+        self._warned_unpriced = False
 
     @property
     def connections_opened(self) -> int:
@@ -305,6 +351,17 @@ class _BaseApiRunner:
     def __exit__(self, *args) -> None:
         self.close()
 
+    def _record_usage(self, reply: Reply) -> None:
+        if self._expect_priced and reply.cost_usd is None and self.budget.max_cost_usd is not None and not self._warned_unpriced:
+            self._warned_unpriced = True
+            warnings.warn(
+                f"{self.backend} model {reply.model!r} is not in the price table; --max-cost cannot bound unpriced calls.",
+                RuntimeWarning,
+                stacklevel=3,
+            )
+        with _BUDGET_LOCK:
+            self.budget.record(reply)
+
     def _post_with_retries(
         self,
         path: str,
@@ -315,14 +372,19 @@ class _BaseApiRunner:
         for attempt in range(len(self._retry_delays) + 1):
             try:
                 status, resp_headers, raw = self._client.post_json(path, payload, headers)
-            except (TimeoutError, OSError, http.client.HTTPException) as exc:
+            except TimeoutError as exc:
+                # Never retry a read timeout on a non-idempotent generation POST (would risk double-billing).
+                raise RunnerError(f"{self.backend} timed out after {self.timeout}s: {exc}") from exc
+            except (ConnectionError, http.client.RemoteDisconnected, http.client.BadStatusLine) as exc:
                 last_err = exc
                 if attempt >= len(self._retry_delays):
-                    raise RunnerError(f"{self.backend} HTTP transport error: {exc}") from exc
+                    raise RunnerError(f"{self.backend} HTTP connection error: {exc}") from exc
                 delay = self._retry_delays[attempt]
                 if delay > 0:
                     self._sleep(delay * (0.8 + 0.4 * random.random()))
                 continue
+            except (OSError, http.client.HTTPException) as exc:
+                raise RunnerError(f"{self.backend} HTTP transport error: {exc}") from exc
 
             if status in _RETRYABLE_STATUSES and attempt < len(self._retry_delays):
                 retry_after = _parse_retry_after(resp_headers)
@@ -343,28 +405,34 @@ class _BaseApiRunner:
     ) -> Reply:
         if tools is not None:
             raise RunnerError(f"{self.backend} runner does not support live MCP tool sessions; use it with `fcsim forge` or tool-less calls.")
-        with self._budget_lock:
+        with _BUDGET_LOCK:
             self.budget.begin()
         started = time.monotonic()
+        recorded = False
         try:
-            reply = self._ask_http(system, prompt, schema=schema)
+            reply, validation_err = self._ask_http(system, prompt, schema=schema)
+            reply.seconds = time.monotonic() - started
+            # Record billed tokens & cost even if the returned JSON failed schema validation.
+            self._record_usage(reply)
+            recorded = True
+            if validation_err is not None:
+                raise RunnerError(validation_err)
+            return reply
         except Exception:
-            with self._budget_lock:
-                self.budget.seconds += time.monotonic() - started
+            if not recorded:
+                with _BUDGET_LOCK:
+                    self.budget.seconds += time.monotonic() - started
             raise
-        reply.seconds = time.monotonic() - started
-        with self._budget_lock:
-            self.budget.record(reply)
-        return reply
 
-    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
+    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         raise NotImplementedError
 
 
 class AnthropicApiRunner(_BaseApiRunner):
-    """Direct Anthropic Messages API runner with ephemeral system-prompt caching and tool-use JSON schemas."""
+    """Direct Anthropic Messages API runner with ephemeral system-prompt caching and cache-stable tool schemas."""
 
     backend = "anthropic-api"
+    _expect_priced = True
 
     def __init__(
         self,
@@ -395,7 +463,7 @@ class AnthropicApiRunner(_BaseApiRunner):
             sleep=sleep,
         )
 
-    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
+    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         payload: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
@@ -409,14 +477,18 @@ class AnthropicApiRunner(_BaseApiRunner):
                     "cache_control": {"type": "ephemeral"},
                 }
             ]
+        use_static_tool = schema is not None and _is_forge_decision_schema(schema)
         if schema is not None:
-            payload["tools"] = [
-                {
-                    "name": "answer",
-                    "description": "Submit the decision JSON strictly matching the required schema.",
-                    "input_schema": schema,
-                }
-            ]
+            if use_static_tool:
+                payload["tools"] = [_STATIC_DECISION_TOOL]
+            else:
+                payload["tools"] = [
+                    {
+                        "name": "answer",
+                        "description": "Submit the decision JSON strictly matching the required schema.",
+                        "input_schema": schema,
+                    }
+                ]
             payload["tool_choice"] = {"type": "tool", "name": "answer"}
 
         headers = {
@@ -434,28 +506,6 @@ class AnthropicApiRunner(_BaseApiRunner):
             msg = err.get("message") if isinstance(err, dict) else str(err)
             raise RunnerError(f"anthropic-api error (HTTP {status}): {str(msg)[:400]}")
 
-        content = body.get("content") or []
-        data: dict | None = None
-        text_parts: list[str] = []
-        for block in content:
-            if not isinstance(block, dict):
-                continue
-            btype = block.get("type")
-            if btype == "tool_use" and block.get("name") == "answer" and isinstance(block.get("input"), dict):
-                data = block["input"]
-            elif btype == "text" and isinstance(block.get("text"), str):
-                text_parts.append(block["text"])
-        text = "\n".join(text_parts).strip()
-        if data is not None and not text:
-            text = json.dumps(data, ensure_ascii=False)
-        elif schema is not None and data is None:
-            data = extract_json_object(text)
-
-        if schema is not None:
-            err = validate_against_schema(data, schema)
-            if err is not None:
-                raise RunnerError(f"anthropic-api did not match schema ({err}): {text[:300]}")
-
         usage = body.get("usage") or {}
         in_tok = int(usage.get("input_tokens") or 0)
         out_tok = int(usage.get("output_tokens") or 0)
@@ -467,20 +517,51 @@ class AnthropicApiRunner(_BaseApiRunner):
             "cache_read_input_tokens": cache_read,
             "cache_creation_input_tokens": cache_create,
         }
+        model_used = str(body.get("model") or self.model)
         cost = anthropic_cost_usd(
-            body.get("model") or self.model,
+            model_used,
             input_tokens=in_tok,
             output_tokens=out_tok,
             cache_read_tokens=cache_read,
             cache_creation_tokens=cache_create,
         )
-        return Reply(data=data, text=text, cost_usd=cost, model=str(body.get("model") or self.model), tokens=tokens)
+
+        content = body.get("content") or []
+        data: dict | None = None
+        text_parts: list[str] = []
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            btype = block.get("type")
+            if btype == "tool_use" and block.get("name") == "answer" and isinstance(block.get("input"), dict):
+                data = dict(block["input"])
+            elif btype == "text" and isinstance(block.get("text"), str):
+                text_parts.append(block["text"])
+        text = "\n".join(text_parts).strip()
+        if data is not None:
+            if use_static_tool and schema is not None:
+                # Strip unset optional companion key (e.g. `number: None` on a choices frame) before strict validation.
+                allowed = set((schema.get("properties") or {}).keys())
+                data = {k: v for k, v in data.items() if k in allowed or v is not None}
+            if not text:
+                text = json.dumps(data, ensure_ascii=False)
+        elif schema is not None:
+            data = extract_json_object(text)
+
+        validation_err: str | None = None
+        if schema is not None:
+            err = validate_against_schema(data, schema)
+            if err is not None:
+                validation_err = f"anthropic-api did not match schema ({err}): {text[:300]}"
+
+        return Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens), validation_err
 
 
 class GeminiApiRunner(_BaseApiRunner):
     """Direct Google Gemini `generateContent` runner with JSON schema enforcement and prefix caching."""
 
     backend = "gemini-api"
+    _expect_priced = True
 
     def __init__(
         self,
@@ -497,6 +578,7 @@ class GeminiApiRunner(_BaseApiRunner):
         cached_content: str | None = None,
         retry_delays: tuple[float, ...] = _DEFAULT_RETRY_DELAYS,
         sleep=time.sleep,
+        clock=time.monotonic,
     ):
         resolved_key = api_key if api_key is not None else (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "")
         if not resolved_key:
@@ -506,7 +588,10 @@ class GeminiApiRunner(_BaseApiRunner):
         self._cache_ttl_seconds = max(60, int(cache_ttl_seconds))
         self._cached_content = cached_content
         self._cached_system: str | None = None
+        self._cached_expires_at: float | None = None
+        self._caller_supplied_cache = cached_content is not None
         self._cache_lock = threading.Lock()
+        self._clock = clock
         resolved_base = base_url or os.environ.get("FCSIM_GEMINI_BASE") or "https://generativelanguage.googleapis.com"
         super().__init__(
             base_url=resolved_base,
@@ -519,14 +604,33 @@ class GeminiApiRunner(_BaseApiRunner):
             sleep=sleep,
         )
 
-    def _maybe_ensure_explicit_cache(self, system: str, headers: dict[str, str]) -> str | None:
-        if self._cached_content and (self._cached_system is None or self._cached_system == system):
-            return self._cached_content
-        if not self._explicit_cache or not system.strip():
+    def _thinking_budget(self) -> int | None:
+        if self.effort is None or self.effort not in _GEMINI_EFFORT_BUDGETS:
             return None
+        budget = _GEMINI_EFFORT_BUDGETS[self.effort]
+        low = self.model.lower()
+        # Gemini 2.5 Pro does not support thinkingBudget == 0 (minimum is 128).
+        if "2.5-pro" in low and budget == 0:
+            return 128
+        return budget
+
+    def _maybe_ensure_explicit_cache(self, system: str, headers: dict[str, str]) -> str | None:
+        now = self._clock()
         with self._cache_lock:
-            if self._cached_content and self._cached_system == system:
-                return self._cached_content
+            if self._cached_content:
+                expired = self._cached_expires_at is not None and now >= self._cached_expires_at
+                system_matches = self._cached_system == system or (self._caller_supplied_cache and self._cached_system is None)
+                if not expired and system_matches:
+                    if self._caller_supplied_cache and self._cached_system is None:
+                        self._cached_system = system
+                    return self._cached_content
+                if expired:
+                    self._cached_content = None
+                    self._cached_system = None
+                    self._cached_expires_at = None
+
+            if not self._explicit_cache or not system.strip():
+                return None
             cache_payload = {
                 "model": f"models/{self.model}",
                 "systemInstruction": {"parts": [{"text": system}]},
@@ -540,19 +644,31 @@ class GeminiApiRunner(_BaseApiRunner):
                     if isinstance(name, str) and name:
                         self._cached_content = name
                         self._cached_system = system
+                        # Refresh 60s ahead of server TTL expiry (or half-TTL for short test TTLs).
+                        margin = min(60.0, self._cache_ttl_seconds / 2.0)
+                        self._cached_expires_at = now + max(1.0, self._cache_ttl_seconds - margin)
                         return name
             except (OSError, http.client.HTTPException, ValueError):
                 pass
             return None
 
-    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
+    def _invalidate_cache(self) -> None:
+        with self._cache_lock:
+            self._cached_content = None
+            self._cached_system = None
+            self._cached_expires_at = None
+            self._caller_supplied_cache = False
+
+    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         headers = {"x-goog-api-key": self._api_key}
-        gen_cfg: dict[str, Any] = {"maxOutputTokens": self.max_tokens}
+        think_budget = self._thinking_budget()
+        # On Gemini 2.5, maxOutputTokens includes thinking tokens; add thinkingBudget so JSON output is never truncated.
+        gen_cfg: dict[str, Any] = {"maxOutputTokens": self.max_tokens + (think_budget or 0)}
         if schema is not None:
             gen_cfg["responseMimeType"] = "application/json"
             gen_cfg["responseSchema"] = _to_gemini_schema(schema)
-        if self.effort is not None and self.effort in _GEMINI_EFFORT_BUDGETS:
-            gen_cfg["thinkingConfig"] = {"thinkingBudget": _GEMINI_EFFORT_BUDGETS[self.effort]}
+        if think_budget is not None:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": think_budget}
 
         payload: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -565,7 +681,17 @@ class GeminiApiRunner(_BaseApiRunner):
             payload["systemInstruction"] = {"parts": [{"text": system}]}
 
         model_path = urllib.parse.quote(self.model, safe="")
-        status, _, raw = self._post_with_retries(f"/v1beta/models/{model_path}:generateContent", payload, headers)
+        endpoint = f"/v1beta/models/{model_path}:generateContent"
+        status, _, raw = self._post_with_retries(endpoint, payload, headers)
+
+        # If an explicit cache expired server-side, invalidate and retry once with inline systemInstruction.
+        if cache_name and status in (400, 404):
+            self._invalidate_cache()
+            payload.pop("cachedContent", None)
+            if system.strip():
+                payload["systemInstruction"] = {"parts": [{"text": system}]}
+            status, _, raw = self._post_with_retries(endpoint, payload, headers)
+
         try:
             body = json.loads(raw.decode("utf-8", errors="replace"))
         except ValueError as exc:
@@ -575,19 +701,6 @@ class GeminiApiRunner(_BaseApiRunner):
             err = body.get("error") or body
             msg = err.get("message") if isinstance(err, dict) else str(err)
             raise RunnerError(f"gemini-api error (HTTP {status}): {str(msg)[:400]}")
-
-        candidates = body.get("candidates") or []
-        parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
-        text = "\n".join(
-            str(p.get("text") or "")
-            for p in parts
-            if isinstance(p, dict) and not p.get("thought") and isinstance(p.get("text"), str)
-        ).strip()
-        data = extract_json_object(text) if schema is not None else None
-        if schema is not None:
-            err = validate_against_schema(data, schema)
-            if err is not None:
-                raise RunnerError(f"gemini-api did not match schema ({err}): {text[:300]}")
 
         usage = body.get("usageMetadata") or {}
         prompt_tok = int(usage.get("promptTokenCount") or 0)
@@ -602,14 +715,30 @@ class GeminiApiRunner(_BaseApiRunner):
         }
         if think_tok:
             tokens["thinking_tokens"] = think_tok
+        model_used = str(body.get("modelVersion") or self.model)
         cost = gemini_cost_usd(
-            body.get("modelVersion") or self.model,
+            model_used,
             uncached_input_tokens=uncached_in,
             cache_read_tokens=cache_read,
             output_tokens=out_tok,
             thinking_tokens=think_tok,
         )
-        return Reply(data=data, text=text, cost_usd=cost, model=str(body.get("modelVersion") or self.model), tokens=tokens)
+
+        candidates = body.get("candidates") or []
+        parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+        text = "\n".join(
+            str(p.get("text") or "")
+            for p in parts
+            if isinstance(p, dict) and not p.get("thought") and isinstance(p.get("text"), str)
+        ).strip()
+        data = extract_json_object(text) if schema is not None else None
+        validation_err: str | None = None
+        if schema is not None:
+            err = validate_against_schema(data, schema)
+            if err is not None:
+                validation_err = f"gemini-api did not match schema ({err}): {text[:300]}"
+
+        return Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens), validation_err
 
 
 class OpenAiCompatRunner(_BaseApiRunner):
@@ -637,11 +766,11 @@ class OpenAiCompatRunner(_BaseApiRunner):
         self._supports_json_schema = True
         parsed = urllib.parse.urlsplit(resolved_base)
         self._is_local = _is_local_host(parsed.hostname)
-        # Normalize base URL vs endpoint path so both http://host:8080 and http://host:8080/v1 work cleanly.
+        # Normalize base URL vs endpoint path (handles /v1, /v1beta/openai, /chat/completions, or bare host).
         path = parsed.path.rstrip("/")
         if path.endswith("/chat/completions"):
             self._endpoint = ""
-        elif path.endswith("/v1") or "/v1/" in path:
+        elif _VERSION_SEGMENT_RE.search(path) or path.endswith("/openai"):
             self._endpoint = "/chat/completions"
         else:
             self._endpoint = "/v1/chat/completions"
@@ -661,12 +790,17 @@ class OpenAiCompatRunner(_BaseApiRunner):
         if system.strip():
             messages.append({"role": "system", "content": system})
         user_text = prompt
+        base_model = self.model.rsplit("/", 1)[-1]
+        is_reasoning = bool(_REASONING_OPENAI_RE.match(base_model))
         payload: dict[str, Any] = {
             "model": self.model,
-            "max_tokens": self.max_tokens,
-            "temperature": 0.0,
             "messages": messages,
         }
+        if is_reasoning:
+            payload["max_completion_tokens"] = self.max_tokens
+        else:
+            payload["max_tokens"] = self.max_tokens
+            payload["temperature"] = 0.0
         if schema is not None:
             if use_json_schema:
                 payload["response_format"] = {
@@ -683,7 +817,7 @@ class OpenAiCompatRunner(_BaseApiRunner):
         messages.append({"role": "user", "content": user_text})
         return payload
 
-    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
+    def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         headers: dict[str, str] = {}
         if self._api_key:
             headers["Authorization"] = f"Bearer {self._api_key}"
@@ -692,10 +826,10 @@ class OpenAiCompatRunner(_BaseApiRunner):
         payload = self._build_payload(system, prompt, schema=schema, use_json_schema=use_schema)
         status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
 
-        # Graceful downgrade for older servers that don't support `response_format.type = "json_schema"`.
+        # Graceful downgrade specifically when a server rejects `response_format.type = "json_schema"`.
         if status == 400 and use_schema:
             low_raw = raw.decode("utf-8", errors="replace").lower()
-            if "json_schema" in low_raw or "response_format" in low_raw:
+            if "json_schema" in low_raw:
                 self._supports_json_schema = False
                 payload = self._build_payload(system, prompt, schema=schema, use_json_schema=False)
                 status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
@@ -710,15 +844,6 @@ class OpenAiCompatRunner(_BaseApiRunner):
             msg = err.get("message") if isinstance(err, dict) else str(err)
             raise RunnerError(f"openai-compat error (HTTP {status}): {str(msg)[:400]}")
 
-        choices = body.get("choices") or []
-        msg_obj = (choices[0].get("message") or {}) if choices else {}
-        text = str(msg_obj.get("content") or "").strip()
-        data = extract_json_object(text) if schema is not None else None
-        if schema is not None:
-            err = validate_against_schema(data, schema)
-            if err is not None:
-                raise RunnerError(f"openai-compat did not match schema ({err}): {text[:300]}")
-
         usage = body.get("usage") or {}
         prompt_tok = int(usage.get("prompt_tokens") or 0)
         out_tok = int(usage.get("completion_tokens") or 0)
@@ -730,14 +855,26 @@ class OpenAiCompatRunner(_BaseApiRunner):
             "output_tokens": out_tok,
             "cache_read_input_tokens": cache_read,
         }
+        model_used = str(body.get("model") or self.model)
         cost: float | None
         if self._is_local:
             cost = 0.0
         else:
-            rates = _match_prefix(body.get("model") or self.model, _OPENAI_PRICES)
+            rates = _match_prefix(model_used, _OPENAI_PRICES)
             if rates is not None:
                 in_rate, read_rate, out_rate = rates
                 cost = (uncached_in * in_rate + cache_read * read_rate + out_tok * out_rate) / 1_000_000.0
             else:
                 cost = None
-        return Reply(data=data, text=text, cost_usd=cost, model=str(body.get("model") or self.model), tokens=tokens)
+
+        choices = body.get("choices") or []
+        msg_obj = (choices[0].get("message") or {}) if choices else {}
+        text = str(msg_obj.get("content") or "").strip()
+        data = extract_json_object(text) if schema is not None else None
+        validation_err: str | None = None
+        if schema is not None:
+            err = validate_against_schema(data, schema)
+            if err is not None:
+                validation_err = f"openai-compat did not match schema ({err}): {text[:300]}"
+
+        return Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens), validation_err

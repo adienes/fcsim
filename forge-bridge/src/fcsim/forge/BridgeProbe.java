@@ -186,11 +186,10 @@ final class BridgeProbe {
                     SpellAbility sa = card.getFirstSpellAbility();
                     sa.setActivatingPlayer(me);
                     if (sa.usesTargeting()) {
-                        if (prev != null) {
-                            sa.getTargets().add(prev);
-                        } else {
-                            sa.getTargets().add(opp);
+                        if (prev == null) {
+                            throw new IllegalArgumentException(name + " targets, and no spell was cast before it");
                         }
+                        sa.getTargets().add(prev);
                     }
                     Card onStack = game.getAction().moveToStack(card, sa);
                     sa.setHostCard(onStack);
@@ -945,8 +944,17 @@ final class BridgeProbe {
         SearchConfig searchCfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
         HybridConfig hybridCfg = HybridConfig.fromJson(cmd.has("hybrid") ? cmd.getAsJsonObject("hybrid") : null);
         String scope = cmd.has("scope") ? cmd.get("scope").getAsString() : "tactical";
+        java.util.Random savedRandom = forge.util.MyRandom.getRandom();
         forge.util.MyRandom.setRandom(new java.util.Random(seed));
+        try {
+            return runHybridProbe(cmd, protocol, searchCfg, hybridCfg, scope);
+        } finally {
+            forge.util.MyRandom.setRandom(savedRandom);
+        }
+    }
 
+    private static JsonObject runHybridProbe(JsonObject cmd, BridgeProtocol protocol, SearchConfig searchCfg,
+            HybridConfig hybridCfg, String scope) {
         HybridLobbyPlayer pilot = new HybridLobbyPlayer("Hybrid", Collections.emptySet(), protocol, 0, scope, searchCfg, hybridCfg);
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));

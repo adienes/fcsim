@@ -222,7 +222,7 @@ def play_forge_batch(
         "max_rounds": max_rounds,
         "scope": scope,
         "pilot": pilot,
-        **({"llm_facts": "sim"} if facts else {}),
+        **({"llm_facts": llm_facts} if llm_facts == "sim" and pilot == "llm" else {}),
         **({"search": search or {}} if pilot in ("search", "hybrid") or facts else {}),
         **({"hybrid": hybrid or {}} if pilot == "hybrid" else {}),
         "ai_simulation": ai_simulation,

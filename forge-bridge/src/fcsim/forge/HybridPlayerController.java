@@ -10,7 +10,6 @@ import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.combat.Combat;
-import forge.game.combat.CombatUtil;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
@@ -35,8 +34,8 @@ import java.util.Set;
  * <p>Routine priority passes, attacks, blocks, and triggers are answered locally by System 1 at zero LLM cost.
  * High-leverage or ambiguous decisions (mulligans, multi-card tutors / zone choices, PlayEffect free-cast offers,
  * X-spell numbers, spell-copy target choices, and unresolved / close / high-swing search races) escalate to System 2
- * with already-computed {@code llm_facts} attached (zero wasted rollouts). Every {@code LLM != Search} disagreement is
- * recorded for downstream DeckBrain refinement and policy distillation.
+ * with already-computed {@code llm_facts} attached (zero wasted rollouts). If System 2 fails to answer or falls back,
+ * System 1's already-computed search decision is used instead of Forge AI and no bogus disagreement is recorded.
  */
 public final class HybridPlayerController extends PlayerControllerAi {
     private final Game game;
@@ -47,8 +46,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
     final HybridStats stats = new HybridStats();
 
     /** Tracks a lone-card offer's heuristic preference across Forge's two-step PlayEffect callback. */
+    private Card loneOfferCard;
     private boolean loneOfferHeuristicPicked;
-    /** Tracks the last spell chosen by System 2 so its immediate mode/target callbacks also route to System 2. */
+    /** Tracks the last spell chosen by System 2 so its cast-time mode/target callbacks also route to System 2. */
     private SpellAbility activeLlmSpell;
     /** Tracks a card chosen by System 2 from a PlayEffect offer so playSaFromPlayEffect runs via LlmPlayerController. */
     private Card activeLlmOfferCard;
@@ -85,12 +85,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.mulliganKeepHand(firstPlayer, cardsToReturn);
         }
         if (hybridCfg.escalateMulligans) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             boolean keep = llm.mulliganKeepHand(firstPlayer, cardsToReturn);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("mulligan");
             } else {
-                stats.recordLocal("mulligan");
+                stats.recordLocal("mulligan_fallback");
             }
             return keep;
         }
@@ -104,12 +104,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.tuckCardsViaMulligan(hand, cardsToReturn);
         }
         if (hybridCfg.escalateMulligans) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             CardCollectionView res = llm.tuckCardsViaMulligan(hand, cardsToReturn);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("mulligan_bottom");
             } else {
-                stats.recordLocal("mulligan_bottom");
+                stats.recordLocal("mulligan_bottom_fallback");
             }
             return res;
         }
@@ -126,9 +126,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.chooseSpellAbilityToPlay();
         }
         if (llm.hasActiveLoop()) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             List<SpellAbility> res = llm.chooseSpellAbilityToPlay();
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("combo_loop");
             }
             return res;
@@ -138,7 +138,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
             stats.autoPasses++;
             return null;
         }
-        // In tactical scope, handle quiet empty-stack phases locally without escalating.
+        // In tactical scope, skip empty-stack quiet phases without escalating.
         if (llm.isTacticalQuietPhase()) {
             stats.autoPasses++;
             return null;
@@ -156,25 +156,34 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return search.applyPriorityEval(eval);
         }
 
-        int before = llm.getLlmCalls();
-        List<SpellAbility> llmRes = llm.chooseSpellAbilityToPlayWithFacts(eval.outcome);
-        if (llm.getLlmCalls() > before) {
+        int answeredBefore = llm.getLlmAnswers();
+        List<SpellAbility> llmRes = llm.chooseSpellAbilityToPlayWithFacts(eval.outcome, false);
+        if (llm.getLlmAnswers() > answeredBefore) {
             stats.recordEscalated("priority:" + reason);
             if (llmRes != null && !llmRes.isEmpty()) {
                 activeLlmSpell = llmRes.get(0);
             }
             recordPriorityComparison(eval.outcome, llmRes, "priority:" + reason);
-        } else {
-            stats.recordLocal("priority_autopass");
+            return llmRes;
         }
-        return llmRes;
+        // LLM did not answer (fallback_ai, error, or empty options): keep System 1's already-computed search decision.
+        stats.recordLocal("priority_search_after_llm_fallback");
+        return search.applyPriorityEval(eval);
+    }
+
+    private static String priorityActionKey(SpellAbility sa) {
+        if (sa == null) {
+            return "PASS";
+        }
+        String cost = sa.getPayCosts() != null ? sa.getPayCosts().toSimpleString() : "";
+        return SearchPlayerController.saKey(sa) + "::" + cost;
     }
 
     private void recordPriorityComparison(SearchPlayerController.SearchOutcome outcome, List<SpellAbility> llmRes, String reason) {
         SearchPlayerController.Candidate sCand = outcome.chosen();
-        String sKey = sCand.isPass() ? "PASS" : (sCand.sa != null ? SearchPlayerController.saKey(sCand.sa) : sCand.label);
+        String sKey = sCand.isPass() ? "PASS" : (sCand.sa != null ? priorityActionKey(sCand.sa) : sCand.label);
         SpellAbility lSa = (llmRes == null || llmRes.isEmpty()) ? null : llmRes.get(0);
-        String lKey = lSa == null ? "PASS" : SearchPlayerController.saKey(lSa);
+        String lKey = priorityActionKey(lSa);
         if (sKey.equals(lKey)) {
             stats.agreements++;
             return;
@@ -183,7 +192,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
         double lWin = Double.NaN;
         for (int i = 0; i < outcome.candidates.size(); i++) {
             SearchPlayerController.Candidate c = outcome.candidates.get(i);
-            String cKey = c.isPass() ? "PASS" : (c.sa != null ? SearchPlayerController.saKey(c.sa) : c.label);
+            String cKey = c.isPass() ? "PASS" : (c.sa != null ? priorityActionKey(c.sa) : c.label);
             if (cKey.equals(lKey) && !Double.isNaN(outcome.means[i])) {
                 if (Double.isNaN(lWin) || outcome.means[i] > lWin) {
                     lWin = outcome.means[i];
@@ -214,9 +223,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
             search.applyAttackEval(eval, combat);
             return;
         }
-        int before = llm.getLlmCalls();
-        llm.declareAttackersWithFacts(attackingPlayer, combat, eval.outcome);
-        if (llm.getLlmCalls() > before) {
+        int answeredBefore = llm.getLlmAnswers();
+        llm.declareAttackersWithFacts(attackingPlayer, combat, eval.outcome, false);
+        if (llm.getLlmAnswers() > answeredBefore) {
             stats.recordEscalated("attack:" + reason);
             Map<Card, GameEntity> llmPlan = SearchPlayerController.planOf(combat);
             Map<Card, GameEntity> searchPlan = eval.outcome.chosen().attack;
@@ -237,7 +246,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
                         eval.outcome.chosenMean(), lWin, eval.outcome);
             }
         } else {
-            stats.recordLocal("attack_autopass");
+            // LLM did not answer or broke a cross-creature rule: keep System 1's already-computed attack plan.
+            stats.recordLocal("attack_search_after_llm_fallback");
+            search.applyAttackEval(eval, combat);
         }
     }
 
@@ -260,9 +271,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
             search.applyBlockEval(eval, defender, combat);
             return;
         }
-        int before = llm.getLlmCalls();
-        llm.declareBlockersWithFacts(defender, combat, eval.outcome);
-        if (llm.getLlmCalls() > before) {
+        int answeredBefore = llm.getLlmAnswers();
+        llm.declareBlockersWithFacts(defender, combat, eval.outcome, false);
+        if (llm.getLlmAnswers() > answeredBefore) {
             stats.recordEscalated("block:" + reason);
             Map<Card, Card> llmBlocks = SearchPlayerController.blocksOf(combat, defender);
             Map<Card, Card> searchBlocks = eval.outcome.chosen().blocks;
@@ -283,7 +294,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
                         eval.outcome.chosenMean(), lWin, eval.outcome);
             }
         } else {
-            stats.recordLocal("block_autopass");
+            // LLM did not answer or failed validation: keep System 1's already-computed block plan.
+            stats.recordLocal("block_search_after_llm_fallback");
+            search.applyBlockEval(eval, defender, combat);
         }
     }
 
@@ -297,9 +310,11 @@ public final class HybridPlayerController extends PlayerControllerAi {
         }
         if (LlmPlayerController.hasPlayApi(sa)) {
             if (!isOptional && optionList.size() == 1) {
+                T sole = optionList.iterator().next();
                 T h = super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
+                loneOfferCard = sole instanceof Card c ? c : null;
                 loneOfferHeuristicPicked = h != null;
-                return optionList.iterator().next();
+                return sole;
             }
             List<Card> cards = new ArrayList<>();
             boolean allCards = true;
@@ -316,17 +331,17 @@ public final class HybridPlayerController extends PlayerControllerAi {
                     ? search.evaluateOffer(cards, isOptional, sa, hCard) : null;
             String reason = hybridCfg.escalateOffers ? "play_offer" : hybridCfg.escalationReason(outcome);
             if (reason != null) {
-                int before = llm.getLlmCalls();
+                int answeredBefore = llm.getLlmAnswers();
                 T picked = llm.chooseSingleEntityForEffectWithFacts(optionList, delayedReveal, sa, title, isOptional,
-                        targetedPlayer, params, outcome);
-                if (picked instanceof Card c) {
-                    activeLlmOfferCard = c;
-                    setPlayEffectPick(c);
-                } else {
-                    activeLlmOfferCard = null;
-                    setPlayEffectPick(null);
-                }
-                if (llm.getLlmCalls() > before) {
+                        targetedPlayer, params, outcome, false);
+                if (llm.getLlmAnswers() > answeredBefore) {
+                    if (picked instanceof Card c) {
+                        activeLlmOfferCard = c;
+                        setPlayEffectPick(c);
+                    } else {
+                        activeLlmOfferCard = null;
+                        setPlayEffectPick(null);
+                    }
                     stats.recordEscalated(reason);
                     if (outcome != null && outcome.decided) {
                         Card sCard = outcome.chosen().offer;
@@ -341,12 +356,13 @@ public final class HybridPlayerController extends PlayerControllerAi {
                                     outcome.chosenMean(), lWin, outcome);
                         }
                     }
-                } else {
-                    stats.recordLocal("play_offer_single");
+                    return picked;
                 }
-                return picked;
+                // LLM did not answer (fallback_ai, error, or 0/1 castable cards): fall back to System 1's choice.
+                stats.recordLocal("play_offer_search_fallback");
+            } else {
+                stats.recordLocal("play_offer");
             }
-            stats.recordLocal("play_offer");
             Card chosen = (outcome != null && outcome.decided) ? outcome.chosen().offer : hCard;
             activeLlmOfferCard = null;
             setPlayEffectPick(chosen);
@@ -357,7 +373,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
             }
             return null;
         }
-        stats.recordLocal("choose_entity");
+        stats.aiDefaults++;
         return super.chooseSingleEntityForEffect(optionList, delayedReveal, sa, title, isOptional, targetedPlayer, params);
     }
 
@@ -368,16 +384,19 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
         if (LlmPlayerController.hasPlayApi(sa) && cardToShow != null) {
-            Card hCard = loneOfferHeuristicPicked ? cardToShow : null;
+            boolean hPicked = (loneOfferCard == cardToShow) && loneOfferHeuristicPicked;
+            loneOfferCard = null;
+            loneOfferHeuristicPicked = false;
+            Card hCard = hPicked ? cardToShow : null;
             SearchPlayerController.SearchOutcome outcome = search.getConfig().searchOffers
                     ? search.evaluateOffer(List.of(cardToShow), true, sa, hCard) : null;
             String reason = hybridCfg.escalateOffers ? "play_offer" : hybridCfg.escalationReason(outcome);
             if (reason != null) {
-                int before = llm.getLlmCalls();
-                boolean cast = llm.confirmActionWithFacts(sa, mode, message, options, cardToShow, params, outcome);
-                activeLlmOfferCard = cast ? cardToShow : null;
-                setPlayEffectPick(cast ? cardToShow : null);
-                if (llm.getLlmCalls() > before) {
+                int answeredBefore = llm.getLlmAnswers();
+                boolean cast = llm.confirmActionWithFacts(sa, mode, message, options, cardToShow, params, outcome, false);
+                if (llm.getLlmAnswers() > answeredBefore) {
+                    activeLlmOfferCard = cast ? cardToShow : null;
+                    setPlayEffectPick(cast ? cardToShow : null);
                     stats.recordEscalated(reason);
                     if (outcome != null && outcome.decided) {
                         boolean sCast = outcome.chosen().offer != null;
@@ -391,18 +410,18 @@ public final class HybridPlayerController extends PlayerControllerAi {
                                     outcome.chosenMean(), lWin, outcome);
                         }
                     }
-                } else {
-                    stats.recordLocal("play_offer_unplayable");
+                    return cast;
                 }
-                return cast;
+                stats.recordLocal("play_offer_search_fallback");
+            } else {
+                stats.recordLocal("play_offer");
             }
-            stats.recordLocal("play_offer");
-            boolean cast = (outcome != null && outcome.decided) ? (outcome.chosen().offer != null) : loneOfferHeuristicPicked;
+            boolean cast = (outcome != null && outcome.decided) ? (outcome.chosen().offer != null) : hPicked;
             activeLlmOfferCard = null;
             setPlayEffectPick(cast ? cardToShow : null);
             return cast;
         }
-        stats.recordLocal("confirm");
+        stats.aiDefaults++;
         return super.confirmAction(sa, mode, message, options, cardToShow, params);
     }
 
@@ -420,7 +439,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
         }
         SearchPlayerController.SearchOutcome outcome = search.evaluateTrigger(wrapper, h);
         if (outcome == null) {
-            stats.recordLocal("trigger_unsearched");
+            stats.aiDefaults++;
             return h;
         }
         String reason = hybridCfg.escalationReason(outcome);
@@ -428,9 +447,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
             stats.recordLocal("trigger_confident");
             return outcome.decided ? outcome.chosen().answer : h;
         }
-        int before = llm.getLlmCalls();
-        boolean llmAns = llm.confirmTriggerWithFacts(wrapper, outcome);
-        if (llm.getLlmCalls() > before) {
+        int answeredBefore = llm.getLlmAnswers();
+        boolean llmAns = llm.confirmTriggerWithFacts(wrapper, outcome, false);
+        if (llm.getLlmAnswers() > answeredBefore) {
             stats.recordEscalated("trigger:" + reason);
             if (outcome.decided) {
                 boolean sAns = outcome.chosen().answer;
@@ -450,10 +469,11 @@ public final class HybridPlayerController extends PlayerControllerAi {
                             outcome.chosenMean(), lWin, outcome);
                 }
             }
-        } else {
-            stats.recordLocal("trigger_autopass");
+            return llmAns;
         }
-        return llmAns;
+        // LLM did not answer: keep System 1's already-computed trigger decision.
+        stats.recordLocal("trigger_search_after_llm_fallback");
+        return outcome.decided ? outcome.chosen().answer : h;
     }
 
     @Override
@@ -478,23 +498,44 @@ public final class HybridPlayerController extends PlayerControllerAi {
         return names.size();
     }
 
+    private static boolean isBasicLandFetch(List<ZoneType> origin, CardCollection fetchList) {
+        if (origin == null || !origin.contains(ZoneType.Library) || fetchList == null || fetchList.isEmpty()) {
+            return false;
+        }
+        for (Card c : fetchList) {
+            if (!c.isLand()) {
+                return false;
+            }
+            boolean hasBasicType = c.isBasicLand()
+                    || c.getType().hasSubtype("Plains")
+                    || c.getType().hasSubtype("Island")
+                    || c.getType().hasSubtype("Swamp")
+                    || c.getType().hasSubtype("Mountain")
+                    || c.getType().hasSubtype("Forest");
+            if (!hasBasicType) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @Override
     public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
             CardCollection fetchList, DelayedReveal delayedReveal, String selectPrompt, boolean isOptional, Player decider) {
         if (inCopy() || fetchList == null || fetchList.isEmpty() || (fetchList.size() == 1 && !isOptional)
-                || LlmPlayerController.isPureBasicLandFetch(origin, fetchList)) {
-            stats.autoPasses++;
+                || isBasicLandFetch(origin, fetchList)) {
+            stats.aiDefaults++;
             return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
         }
         int distinct = distinctCardNames(fetchList);
         if (hybridCfg.escalateChooseCards && distinct >= hybridCfg.chooseCardsMinOptions) {
             boolean fromLib = origin != null && origin.contains(ZoneType.Library);
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             Card chosen = llm.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated(fromLib ? "tutor" : "choose_cards");
             } else {
-                stats.recordLocal("zone_change");
+                stats.recordLocal("zone_change_fallback");
             }
             return chosen;
         }
@@ -506,19 +547,19 @@ public final class HybridPlayerController extends PlayerControllerAi {
     public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
             CardCollection fetchList, int min, int max, DelayedReveal delayedReveal, String selectPrompt, Player decider) {
         if (inCopy() || fetchList == null || fetchList.isEmpty() || (fetchList.size() <= min && min > 0)
-                || LlmPlayerController.isPureBasicLandFetch(origin, fetchList)) {
-            stats.autoPasses++;
+                || isBasicLandFetch(origin, fetchList)) {
+            stats.aiDefaults++;
             return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
         }
         int distinct = distinctCardNames(fetchList);
         if (hybridCfg.escalateChooseCards && distinct >= hybridCfg.chooseCardsMinOptions) {
             boolean fromLib = origin != null && origin.contains(ZoneType.Library);
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             List<Card> chosen = llm.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated(fromLib ? "tutor" : "choose_cards");
             } else {
-                stats.recordLocal("zone_change");
+                stats.recordLocal("zone_change_fallback");
             }
             return chosen;
         }
@@ -534,12 +575,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
         }
         int distinct = distinctCardNames(sourceList);
         if (hybridCfg.escalateChooseCards && distinct >= hybridCfg.chooseCardsMinOptions) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             CardCollectionView chosen = llm.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("choose_cards");
             } else {
-                stats.recordLocal("choose_cards");
+                stats.recordLocal("choose_cards_fallback");
             }
             return chosen;
         }
@@ -560,12 +601,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.chooseNumber(sa, title, min, max, params);
         }
         if (hybridCfg.escalateChooseNumber) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             int val = llm.chooseNumber(sa, title, min, max, params);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("choose_number");
             } else {
-                stats.recordLocal("choose_number");
+                stats.recordLocal("choose_number_fallback");
             }
             return val;
         }
@@ -579,12 +620,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.chooseNumber(sa, title, values, targetedPlayer);
         }
         if (hybridCfg.escalateChooseNumber) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             int val = llm.chooseNumber(sa, title, values, targetedPlayer);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("choose_number");
             } else {
-                stats.recordLocal("choose_number");
+                stats.recordLocal("choose_number_fallback");
             }
             return val;
         }
@@ -598,12 +639,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return super.announceRequirements(ability, min, max, announce);
         }
         if (hybridCfg.escalateChooseNumber) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             Integer val = llm.announceRequirements(ability, min, max, announce);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("choose_number");
             } else {
-                stats.recordLocal("choose_number");
+                stats.recordLocal("choose_number_fallback");
             }
             return val;
         }
@@ -620,12 +661,12 @@ public final class HybridPlayerController extends PlayerControllerAi {
             return;
         }
         if (hybridCfg.escalateCopyTargets) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             llm.chooseNewTargetsForCopy(copy);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("copy_targets");
             } else {
-                stats.recordLocal("copy_targets_single");
+                stats.aiDefaults++;
             }
             return;
         }
@@ -637,23 +678,28 @@ public final class HybridPlayerController extends PlayerControllerAi {
         if (activeLlmSpell == null || sa == null) {
             return false;
         }
-        if (sa == activeLlmSpell) {
-            return true;
-        }
         for (SpellAbility cur = activeLlmSpell; cur != null; cur = cur.getSubAbility()) {
             if (cur == sa) {
                 return true;
             }
         }
-        return activeLlmSpell.getHostCard() != null && activeLlmSpell.getHostCard() == sa.getHostCard();
+        return false;
+    }
+
+    @Override
+    public boolean playChosenSpellAbility(SpellAbility sa) {
+        if (!inCopy() && isForActiveLlmSpell(sa)) {
+            return llm.playChosenSpellAbility(sa);
+        }
+        return super.playChosenSpellAbility(sa);
     }
 
     @Override
     public boolean chooseTargetsFor(SpellAbility sa) {
         if (!inCopy() && isForActiveLlmSpell(sa)) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             boolean ok = llm.chooseTargetsFor(sa);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("llm_spell_targets");
             }
             return ok;
@@ -664,9 +710,9 @@ public final class HybridPlayerController extends PlayerControllerAi {
     @Override
     public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
         if (!inCopy() && isForActiveLlmSpell(sa)) {
-            int before = llm.getLlmCalls();
+            int answeredBefore = llm.getLlmAnswers();
             List<AbilitySub> modes = llm.chooseModeForAbility(sa, possible, min, num, allowRepeat);
-            if (llm.getLlmCalls() > before) {
+            if (llm.getLlmAnswers() > answeredBefore) {
                 stats.recordEscalated("llm_spell_modes");
             }
             return modes;
@@ -690,13 +736,23 @@ public final class HybridPlayerController extends PlayerControllerAi {
         return Double.NaN;
     }
 
+    private static String entityTypedId(GameEntity e) {
+        if (e instanceof Player) {
+            return "P:" + e.getId();
+        }
+        if (e instanceof Card) {
+            return "C:" + e.getId();
+        }
+        return "E:" + e.getId();
+    }
+
     private static String attackPlanKey(Map<Card, GameEntity> plan) {
         if (plan == null || plan.isEmpty()) {
             return "";
         }
         List<String> ids = new ArrayList<>();
         for (Map.Entry<Card, GameEntity> e : plan.entrySet()) {
-            ids.add(e.getKey().getId() + ">" + e.getValue().getId());
+            ids.add("C:" + e.getKey().getId() + ">" + entityTypedId(e.getValue()));
         }
         Collections.sort(ids);
         return String.join(",", ids);
@@ -720,7 +776,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
         }
         List<String> ids = new ArrayList<>();
         for (Map.Entry<Card, Card> e : plan.entrySet()) {
-            ids.add(e.getKey().getId() + ">" + e.getValue().getId());
+            ids.add("C:" + e.getKey().getId() + ">C:" + e.getValue().getId());
         }
         Collections.sort(ids);
         return String.join(",", ids);
@@ -781,6 +837,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
         int handledLocally;
         int escalated;
         int autoPasses;
+        int aiDefaults;
         int agreements;
         int disagreements;
         final Map<String, Integer> escalationReasons = new LinkedHashMap<>();
@@ -802,6 +859,7 @@ public final class HybridPlayerController extends PlayerControllerAi {
             o.addProperty("handled_locally", handledLocally);
             o.addProperty("escalated", escalated);
             o.addProperty("auto_passes", autoPasses);
+            o.addProperty("ai_defaults", aiDefaults);
             JsonObject er = new JsonObject();
             escalationReasons.forEach(er::addProperty);
             o.add("escalation_reasons", er);

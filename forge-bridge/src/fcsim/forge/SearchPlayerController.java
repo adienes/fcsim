@@ -1021,7 +1021,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 optFacts[i] = f;
             }
         }
-        String summary = buildCombatPlanSummary("Simulated attack plans", outcome, planFacts);
+        String summary = buildCombatPlanSummary("Simulated attack plans", outcome, planFacts, multi);
         return new CombatFacts(optFacts, planFacts, multi ? summary : null, outcome);
     }
 
@@ -1108,11 +1108,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 optFacts[i] = f;
             }
         }
-        String summary = buildCombatPlanSummary("Simulated block plans", outcome, planFacts);
+        String summary = buildCombatPlanSummary("Simulated block plans", outcome, planFacts, multi);
         return new CombatFacts(optFacts, planFacts, multi ? summary : null, outcome);
     }
 
-    private static String buildCombatPlanSummary(String heading, SearchOutcome outcome, JsonArray planFacts) {
+    private static String buildCombatPlanSummary(String heading, SearchOutcome outcome, JsonArray planFacts, boolean multi) {
         List<Integer> order = new ArrayList<>();
         for (int k = 0; k < outcome.candidates.size(); k++) {
             if (outcome.facts[k] != null && !Double.isNaN(outcome.means[k])) {
@@ -1138,6 +1138,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 sb.append("; ");
             }
             sb.append(label).append(" (").append(shown).append(")");
+        }
+        if (multi) {
+            sb.append(". Per-option win chances below reflect the best simulated plan containing that choice.");
         }
         return sb.toString();
     }
@@ -2267,7 +2270,13 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 }
             }
         }
-        double topGap = (first >= 0 && second >= 0) ? (means[first] - means[second]) : Double.NaN;
+        double topGap = Double.NaN;
+        if (first >= 0 && second >= 0) {
+            // Prefer paired difference on shared seeds when available (handles unequal rollout counts after racing).
+            double[] paired = (lastVal != null && first < lastVal.length && second < lastVal.length)
+                    ? pairedGain(lastVal[first], lastVal[second]) : new double[]{Double.NaN, Double.NaN};
+            topGap = !Double.isNaN(paired[0]) ? Math.abs(paired[0]) : (means[first] - means[second]);
+        }
         boolean topTwoLands = kind == Kind.PRIORITY && first >= 0 && second >= 0
                 && cands.get(first).sa != null && cands.get(first).sa.isLandAbility()
                 && cands.get(second).sa != null && cands.get(second).sa.isLandAbility();
