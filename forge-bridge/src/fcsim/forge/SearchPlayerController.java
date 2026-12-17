@@ -675,7 +675,10 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     shown.append(", ").append(points(g[0]));
                     if (!Double.isNaN(g[1])) {
                         f.addProperty("behind_se", Math.round(g[1] * 1e4) / 1e4);
-                        shown.append(" ± ").append(points(g[1]));
+                        // Two seeds that happen to agree give an SE of zero: the pilot sees an SE only from three on
+                        if (pairedSeeds(lastVal[best], lastVal[i]) >= 3) {
+                            shown.append(" ± ").append(points(g[1]));
+                        }
                     }
                     shown.append(" points below the highest");
                 }
@@ -684,6 +687,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
             out[i] = f;
         }
         return out;
+    }
+
+    private static int pairedSeeds(double[] a, double[] b) {
+        int k = 0;
+        for (int r = 0; r < a.length; r++) {
+            if (!Double.isNaN(a[r]) && !Double.isNaN(b[r])) {
+                k++;
+            }
+        }
+        return k;
     }
 
     private static String pct(double p) {

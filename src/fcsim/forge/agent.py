@@ -104,7 +104,8 @@ SIM_FACTS_NOTE = (
     "from a few simulated continuations of the game. In each, the cards you cannot see are dealt at random, a basic "
     "computer AI plays every seat, yours included, to the end of the current turn (for a mulligan, through your first "
     "few turns), and a statistical model judges the position reached. It is noisy: each option is played on few samples, "
-    "and the gap to the highest option is given with its standard error (±). An option without one was not simulated."
+    "and the gap to the highest option is given with its standard error (±) when there were three samples or more to "
+    "estimate one. An option without a simulated win chance was not simulated."
 )
 
 
