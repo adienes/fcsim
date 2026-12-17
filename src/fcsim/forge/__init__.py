@@ -1,6 +1,19 @@
 """MTG Forge + LLM hybrid Commander playtesting engine and bulk simulator."""
 
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, format_decision_prompt, format_state
+from .brain import (
+    BRAIN_JSON_SCHEMA,
+    BRAIN_SCHEMA_VERSION,
+    brain_sha256,
+    compile_brain,
+    deck_card_catalog,
+    deck_digest,
+    load_brain,
+    parse_brain_overrides,
+    resolve_seat_brains,
+    summarize_telemetry,
+    validate_brain,
+)
 from .counterfact import (
     load_counterfactuals,
     parse_swap_spec,
@@ -37,6 +50,8 @@ from .stats import (
 )
 
 __all__ = [
+    "BRAIN_JSON_SCHEMA",
+    "BRAIN_SCHEMA_VERSION",
     "ForgeError",
     "ForgeTimeoutError",
     "ForgeWorker",
@@ -47,7 +62,11 @@ __all__ = [
     "align_deck_slots",
     "analyze_plackett_burman",
     "borda_scores",
+    "brain_sha256",
     "build_system_prompt",
+    "compile_brain",
+    "deck_card_catalog",
+    "deck_digest",
     "default_forge_dir",
     "ebh_reject",
     "ensure_bridge_compiled",
@@ -61,9 +80,11 @@ __all__ = [
     "format_decision_prompt",
     "format_state",
     "latin_square_schedule",
+    "load_brain",
     "load_counterfactuals",
     "load_games",
     "msprt_paired",
+    "parse_brain_overrides",
     "parse_swap_spec",
     "plackett_burman_design",
     "play_forge_batch",
@@ -71,8 +92,11 @@ __all__ = [
     "render_counterfactual_report",
     "render_report",
     "resolve_llm_seats",
+    "resolve_seat_brains",
     "run_counterfactual_batch",
     "sprt_trinomial",
     "stratified_card_attribution",
     "summarize_counterfactuals",
+    "summarize_telemetry",
+    "validate_brain",
 ]

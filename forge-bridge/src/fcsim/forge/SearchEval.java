@@ -75,6 +75,14 @@ final class SearchEval {
 
     /** The probability vector of a game as it stands, in registration order. */
     static double[] evaluate(Game game, SearchConfig cfg) {
+        return evaluate(game, cfg, -1, null);
+    }
+
+    /**
+     * The probability vector of a game as it stands, in registration order, with an optional additive
+     * {@link DeckBrain} synergy utility bonus for {@code brainSeat} (never distorting {@link PositionFeatures}).
+     */
+    static double[] evaluate(Game game, SearchConfig cfg, int brainSeat, DeckBrain brain) {
         List<Player> players = game.getRegisteredPlayers();
         int n = players.size();
         boolean[] alive = new boolean[n];
@@ -106,29 +114,48 @@ final class SearchEval {
             }
             return probabilities(new double[n], alive, winner, cfg.temperature);
         }
+        double bonus = (brain != null && !brain.synergyWeights.isEmpty()
+                && brainSeat >= 0 && brainSeat < n && players.get(brainSeat).isInGame())
+                ? brain.evaluateSynergyUtility(game, players.get(brainSeat))
+                : 0.0;
         if (cfg.learned != null) {
-            return learned(game, cfg.learned);
+            return learned(game, cfg.learned, brainSeat, bonus);
         }
         double[] s = scores(game, cfg.extraTurnValue);
         for (int i = 0; i < n; i++) {
             alive[i] = !Double.isNaN(s[i]);
+        }
+        if (bonus != 0.0 && brainSeat >= 0 && brainSeat < n && alive[brainSeat]) {
+            double t = cfg.temperature > 0 ? cfg.temperature : 1.0;
+            s[brainSeat] += bonus * t;
         }
         return probabilities(s, alive, -1, cfg.temperature);
     }
 
     /** The learned evaluator's probabilities for a game still going, in registration order. */
     static double[] learned(Game game, LearnedEval model) {
-        return learned(game, model, null);
+        return learned(game, model, null, -1, 0.0);
     }
 
     /** Learned probabilities from {@code viewer}'s visible information (never peeking at hidden opponent hands). */
     static double[] learned(Game game, LearnedEval model, Player viewer) {
+        return learned(game, model, viewer, -1, 0.0);
+    }
+
+    static double[] learned(Game game, LearnedEval model, int bonusSeat, double bonus) {
+        return learned(game, model, null, bonusSeat, bonus);
+    }
+
+    static double[] learned(Game game, LearnedEval model, Player viewer, int bonusSeat, double bonus) {
         double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn(), viewer);
         double[] u = new double[f.length];
         boolean[] alive = new boolean[f.length];
         for (int i = 0; i < f.length; i++) {
             alive[i] = f[i] != null;
             u[i] = alive[i] ? model.utility(f[i]) : 0;
+        }
+        if (bonus != 0.0 && bonusSeat >= 0 && bonusSeat < u.length && alive[bonusSeat]) {
+            u[bonusSeat] += bonus;
         }
         return probabilities(u, alive, -1, 1.0);
     }

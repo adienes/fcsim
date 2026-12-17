@@ -10,6 +10,7 @@ from ..cards import CardDatabase, read_decklist
 from ..forge import (
     ForgeWorker,
     aggregate_forge,
+    compile_brain,
     ensure_bridge_compiled,
     find_java_bin,
     forge_dir,
@@ -137,6 +138,10 @@ def parsers(commands) -> None:
     pod.add_argument("--allow-illegal", action="store_true", help="Allow lists with Commander legality errors")
     pod.add_argument("--primers", action="store_true", help="Include each deck project's primer.md in its LLM system prompt")
     pod.add_argument("--primer", action="append", metavar="DECK", default=[], help="Include primer.md for a specific deck project")
+    pod.add_argument("--brains", action="store_true",
+                     help="Auto-load each deck project's compiled brain.json (if present) into --pilot search seats")
+    pod.add_argument("--brain", action="append", metavar="SEAT=PATH", default=[],
+                     help="Attach a compiled brain.json to a seat (e.g. '0=brain.json' or 'gandalf=path/to/brain.json'); repeatable")
     pod.add_argument("--save-logs", action="store_true", default=None, help="Save full Forge text logs for every game")
     pod.add_argument("--no-logs", dest="save_logs", action="store_false", help="Skip saving Forge text logs (faster for huge bulk sims)")
     pod.add_argument("--heap-mb", type=int, default=2048, help="JVM heap size per Forge worker in MB (default 2048)")
@@ -203,6 +208,21 @@ def parsers(commands) -> None:
     cf.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
     cf.add_argument("--out", default="games", help="Output root directory (default: games)")
     cf.add_argument("--json", action="store_true", help="Print full JSON")
+
+    cb = sub.add_parser(
+        "compile-brain",
+        help="Compile a deck's strategic plan once with an LLM into a card-validated brain.json for zero-token SearchPilot play",
+    )
+    cb.add_argument("deck", help="Decklist file or deck project directory")
+    cb.add_argument("--out", metavar="FILE", help="Destination brain.json path (default: <deck_project>/brain.json or stdout)")
+    cb.add_argument("--refine", metavar="GAMES_DIR", help="Refine an existing brain.json using recent Forge game telemetry")
+    cb.add_argument("--from", dest="from_brain", metavar="FILE", help="Existing brain.json to refine with --refine")
+    cb.add_argument("--backend", choices=BACKENDS, default="claude", help="Model backend (default: claude)")
+    cb.add_argument("--model", default=None, help="Model to compile with (default: claude-opus-5-5 for claude, else backend default)")
+    cb.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"], help="Reasoning effort (default: high)")
+    cb.add_argument("--max-cost", type=float, default=2.0, metavar="USD", help="Max estimated compile cost in USD (default: 2.0)")
+    cb.add_argument("--offline", action="store_true", help="Do not query Scryfall online; use local card cache only")
+    cb.add_argument("--json", action="store_true", help="Print compiled brain.json to stdout")
 
 
 def _project_name(given: str) -> str:
@@ -305,6 +325,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             wait_for_limit=args.wait_for_limit,
             pilot=args.pilot,
             search_seats=args.search_seats if args.pilot == "search" else None,
+            brains=args.brains,
+            seat_brains=args.brain or None,
             search={"candidates": args.search_candidates, "rollouts": args.search_rollouts,
                     "temperature": args.search_temperature, "evaluator": args.search_eval, "weights": args.search_weights,
                     "margin": args.search_margin, "z": args.search_z, "max_rollouts": args.search_max_rollouts,
@@ -379,6 +401,47 @@ def _run_forge(args: argparse.Namespace) -> int:
         print()
         shared.show(args, summary, render_counterfactual_report)
         print(f"\nSaved to {summary['directory']}")
+        return 0
+
+    if action == "compile-brain":
+        import json
+        from ..agents import Budget
+
+        chosen_model = args.model or ("claude-opus-5-5" if args.backend == "claude" else None)
+        runner = make_runner(
+            args.backend,
+            model=chosen_model,
+            effort=args.effort,
+            budget=Budget(max_calls=2, max_cost_usd=args.max_cost),
+        )
+        brain, saved, reply = compile_brain(
+            args.deck,
+            CardDatabase(),
+            runner=runner,
+            model=chosen_model or "claude-opus-5-5",
+            effort=args.effort,
+            out_path=args.out,
+            refine_from=args.refine,
+            from_brain=args.from_brain,
+            online=not args.offline,
+            max_cost_usd=args.max_cost,
+        )
+        if args.json or saved is None:
+            print(json.dumps(brain, indent=2, ensure_ascii=False))
+        else:
+            tutors = len(brain.get("tutors") or [])
+            synergy = len(brain.get("synergy_weights") or [])
+            guards = len((brain.get("timing_guards") or {}).get("hold_for_opponent_turn") or [])
+            sweepers = len((brain.get("timing_guards") or {}).get("sweeper_restraint") or [])
+            wl = len(brain.get("priority_whitelist") or [])
+            loops = len(brain.get("combo_loops") or [])
+            cost = f"${reply.cost_usd:.3f}" if reply.cost_usd is not None else "n/a"
+            print(
+                f"Compiled brain for {brain.get('deck_name', args.deck)} -> {saved}\n"
+                f"  tutors={tutors}, synergy_weights={synergy}, hold_guards={guards}, "
+                f"sweeper_guards={sweepers}, whitelist={wl}, combo_loops={loops}\n"
+                f"  model={reply.model} ({reply.seconds:.1f}s, {cost})"
+            )
         return 0
 
     raise ValueError(f"Unknown forge action: {action}")

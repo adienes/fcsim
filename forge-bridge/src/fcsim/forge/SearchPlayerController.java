@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
 import forge.ai.AiCostDecision;
 import forge.ai.AiPlayDecision;
+import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
 import forge.ai.ComputerUtilMana;
@@ -18,11 +19,13 @@ import forge.game.GameObject;
 import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.card.CardCollectionView;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
+import forge.game.cost.CostTap;
 import forge.game.event.GameEventCardChangeZone;
 import forge.game.event.GameEventFlipCoin;
 import forge.game.event.GameEventRandomLog;
@@ -34,6 +37,7 @@ import forge.game.event.GameEventSurveil;
 import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
+import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerView;
 import forge.game.spellability.AbilitySub;
@@ -47,6 +51,7 @@ import forge.util.MyRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -75,7 +80,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private final SearchConfig cfg;
     private final int seatIndex;
     private boolean emitScoreSamples = false;
+    final DeckBrain brain;
+    final DeckBrain.BrainStats brainStats = new DeckBrain.BrainStats();
     final Stats stats = new Stats();
+
+    private static final int MAX_LOOP_ACTIONS = 300;
+    private ActiveBrainLoop activeLoop;
+    private final Map<String, Integer> loopTriggersThisTurn = new HashMap<>();
+    private final Map<String, Integer> loopTriggersThisGame = new HashMap<>();
+    private int loopCountTurn = -1;
+    /** Latched tutor rule for a multi-pick resolution (e.g. Gifts Ungiven calling chooseSingleCard 4x). */
+    private SpellAbility latchedTutorSa;
+    private DeckBrain.TutorRule latchedTutorRule;
 
     private int decisionCounter;
     private int searchesThisTurn;
@@ -96,11 +112,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
     final JsonArray recentDecisions = new JsonArray();
 
     SearchPlayerController(Game game, Player p, LobbyPlayer lp, SearchConfig cfg, int seatIndex) {
+        this(game, p, lp, cfg, seatIndex, null);
+    }
+
+    SearchPlayerController(Game game, Player p, LobbyPlayer lp, SearchConfig cfg, int seatIndex, DeckBrain brain) {
         super(game, p, lp);
         this.game = game;
         this.cfg = cfg;
         this.seatIndex = seatIndex;
         this.emitScoreSamples = (seatIndex == 0);
+        this.brain = brain;
     }
 
     void setEmitScoreSamples(boolean emit) {
@@ -120,6 +141,22 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         syncState();
         sampleScores();
+        // Execute active or newly matched deterministic combo loop from DeckBrain
+        if (activeLoop != null) {
+            List<SpellAbility> loopAction = stepActiveLoop();
+            if (loopAction != null) {
+                clearPassLatches();
+                return loopAction.isEmpty() ? null : loopAction;
+            }
+            syncState();
+        } else if (brain != null && !brain.comboLoops.isEmpty()) {
+            List<SpellAbility> started = tryStartComboLoop();
+            if (started != null) {
+                clearPassLatches();
+                return started.isEmpty() ? null : started;
+            }
+        }
+
         PhaseType phase = game.getPhaseHandler().getPhase();
         boolean stackEmpty = game.getStack().isEmpty();
         boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
@@ -127,12 +164,34 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
         List<SpellAbility> heuristic = super.chooseSpellAbilityToPlay();
         if (heuristic != null && heuristic.size() > 1) {
-            stats.unsearched++;
-            clearPassLatches();
-            return heuristic;
+            if (brain != null && !brain.timingGuards.isEmpty()) {
+                List<SpellAbility> filtered = new ArrayList<>();
+                for (SpellAbility sa : heuristic) {
+                    if (!brain.shouldHoldPlay(game, player, sa, brainStats)) {
+                        filtered.add(sa);
+                    }
+                }
+                if (filtered.size() > 1) {
+                    stats.unsearched++;
+                    clearPassLatches();
+                    return filtered;
+                }
+                heuristic = filtered.isEmpty() ? null : filtered;
+            } else {
+                stats.unsearched++;
+                clearPassLatches();
+                return heuristic;
+            }
         }
         SpellAbility h = heuristic == null || heuristic.isEmpty() ? null : heuristic.get(0);
-        if (cfg.tacticalGating && h == null) {
+        boolean heuristicHeld = false;
+        String heldHeuristicKey = null;
+        if (brain != null && h != null && brain.shouldHoldPlay(game, player, h, brainStats)) {
+            heldHeuristicKey = saKey(h);
+            h = null;
+            heuristicHeld = true;
+        }
+        if (!heuristicHeld && cfg.tacticalGating && h == null) {
             if (passedStateKeys.contains(lastStateKey)) {
                 stats.gatedPasses++;
                 return null;
@@ -159,10 +218,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
         }
         stats.kind(Kind.PRIORITY).seen++;
-        List<Candidate> cands = priorityCandidates(h);
+        List<Candidate> cands = priorityCandidates(h, heldHeuristicKey, heuristicHeld);
         if (cands.size() < 2) {
             stats.single++;
             restoreStates();
+            if (heuristicHeld) {
+                JsonObject d = new JsonObject();
+                d.addProperty("kind", "priority");
+                d.addProperty("source", "brain_timing_guard");
+                d.addProperty("held", true);
+                lastDecision = d;
+                return executeCandidate(cands.get(0), topTriggerKey);
+            }
             if (h == null) {
                 recordPassLatch(topTriggerKey);
             } else {
@@ -173,6 +240,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
         if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
             stats.cappedTurns++;
             restoreStates();
+            if (heuristicHeld) {
+                return executeCandidate(cands.get(0), topTriggerKey);
+            }
             if (h == null) {
                 recordPassLatch(topTriggerKey);
             } else {
@@ -188,6 +258,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             restoreStates(); // every play as it stood: the heuristic's own as the heuristic chose it
         }
         if (best <= 0) {
+            if (heuristicHeld) {
+                return executeCandidate(cands.get(0), topTriggerKey);
+            }
             if (h == null) {
                 recordPassLatch(topTriggerKey);
             } else {
@@ -195,8 +268,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             return heuristic;
         }
-        Candidate c = cands.get(best);
-        if (c.isPass()) {
+        return executeCandidate(cands.get(best), topTriggerKey);
+    }
+
+    private List<SpellAbility> executeCandidate(Candidate c, String topTriggerKey) {
+        if (c == null || c.isPass()) {
             recordPassLatch(topTriggerKey);
             return null;
         }
@@ -419,6 +495,28 @@ public final class SearchPlayerController extends PlayerControllerAi {
     @Override
     public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn) {
         mulliganFirst = firstPlayer;
+        if (!inCopy() && brain != null && brain.mulligan != null) {
+            DeckBrain.MulliganDecision d = brain.mulligan.evaluate(player, cardsToReturn);
+            brainStats.mulliganDecisions++;
+            if (d.keep) {
+                brainStats.mulliganKeeps++;
+            } else {
+                brainStats.mulliganMulls++;
+            }
+            JsonObject rec = new JsonObject();
+            rec.addProperty("kind", "mulligan");
+            rec.addProperty("source", "brain");
+            rec.addProperty("keep", d.keep);
+            if (Double.isFinite(d.score)) {
+                rec.addProperty("score", Math.round(d.score * 100.0) / 100.0);
+            }
+            rec.addProperty("reason", d.reason);
+            lastDecision = rec;
+            if (recentDecisions.size() < 32) {
+                recentDecisions.add(rec);
+            }
+            return d.keep;
+        }
         boolean h = super.mulliganKeepHand(firstPlayer, cardsToReturn);
         if (inCopy() || !cfg.searchMulligans || cardsToReturn > 0) {
             return h; // cardsToReturn > 0: a rule that bottoms after keeping, which the rollouts do not model
@@ -433,11 +531,28 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * The cards a mulligan puts on the bottom: the heuristic's choice, and each set one swap away from it (one of its cards
-     * kept and a kept card put on the bottom instead), one per set of names, all played out as kept hands.
+     * The cards a mulligan puts on the bottom: when a {@link DeckBrain} mulligan rubric is present, uses its
+     * deterministic bottoming priority; otherwise searches sets one swap away from the heuristic's choice.
      */
     @Override
     public forge.game.card.CardCollectionView tuckCardsViaMulligan(forge.game.card.CardCollectionView hand, int cardsToReturn) {
+        if (!inCopy() && brain != null && brain.mulligan != null && cardsToReturn > 0 && cardsToReturn < hand.size()) {
+            CardCollection chosen = brain.mulligan.chooseBottoms(hand, cardsToReturn);
+            brainStats.mulliganBottoms++;
+            JsonObject rec = new JsonObject();
+            rec.addProperty("kind", "bottom");
+            rec.addProperty("source", "brain");
+            JsonArray names = new JsonArray();
+            for (Card c : chosen) {
+                names.add(c.getName());
+            }
+            rec.add("bottomed", names);
+            lastDecision = rec;
+            if (recentDecisions.size() < 32) {
+                recentDecisions.add(rec);
+            }
+            return chosen;
+        }
         forge.game.card.CardCollectionView h = super.tuckCardsViaMulligan(hand, cardsToReturn);
         if (inCopy() || !cfg.searchMulligans || cardsToReturn <= 0 || cardsToReturn >= hand.size()) {
             return h;
@@ -453,6 +568,115 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return h;
         }
         return new CardCollection(cands.get(best).bottom);
+    }
+
+    // ---- Tutors (DeckBrain) ------------------------------------------------------------------------------------------
+
+    static boolean isOwnLibrarySearch(Player me, List<ZoneType> origin, SpellAbility sa,
+                                        CardCollection fetchList, Player decider) {
+        if (origin == null || !origin.contains(ZoneType.Library) || fetchList == null || fetchList.isEmpty()) {
+            return false;
+        }
+        if (decider != null && !me.equals(decider)) {
+            return false;
+        }
+        if (sa != null && sa.getActivatingPlayer() != null && !me.equals(sa.getActivatingPlayer())) {
+            return false;
+        }
+        // Reject opponent-library searches (Bribery, Praetor's Grasp): every card must be owned by us
+        for (Card c : fetchList) {
+            if (!me.equals(c.getOwner())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Restrict {@code chooseCardsForEffect} brain interception strictly to positive {@code Dig} effects that move
+     * chosen cards into our Hand or Battlefield (never negative "choose to discard/exile/graveyard/bottom" effects).
+     */
+    static boolean isPositiveOwnLibraryDig(Player me, SpellAbility sa, CardCollectionView sourceList) {
+        if (sa == null || sa.getApi() != ApiType.Dig || sourceList == null || sourceList.isEmpty()) {
+            return false;
+        }
+        if (sa.getActivatingPlayer() != null && !me.equals(sa.getActivatingPlayer())) {
+            return false;
+        }
+        String dest = sa.getParamOrDefault("DestinationZone", "Hand");
+        if (!"Hand".equalsIgnoreCase(dest) && !"Battlefield".equalsIgnoreCase(dest)) {
+            return false;
+        }
+        boolean anyFromLib = false;
+        for (Card c : sourceList) {
+            if (!me.equals(c.getOwner())) {
+                return false;
+            }
+            if (c.isInZone(ZoneType.Library)) {
+                anyFromLib = true;
+            }
+        }
+        return anyFromLib;
+    }
+
+    @Override
+    public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                              CardCollection fetchList, DelayedReveal delayedReveal,
+                                              String selectPrompt, boolean isOptional, Player decider) {
+        if (!inCopy() && brain != null && !brain.tutors.isEmpty()
+                && isOwnLibrarySearch(player, origin, sa, fetchList, decider)) {
+            // Latch the matched tutor rule across repeated single-pick calls of the same resolving SA (e.g. Gifts Ungiven)
+            if (sa != null && sa == latchedTutorSa && latchedTutorRule != null) {
+                Card pick = latchedTutorRule.pickFirstFrom(fetchList);
+                if (pick != null) {
+                    return pick;
+                }
+            }
+            DeckBrain.TutorRule matched = brain.matchTutorRule(game, player, sa, fetchList, true);
+            if (matched != null) {
+                Card pick = matched.pickFirstFrom(fetchList);
+                if (pick != null) {
+                    latchedTutorSa = sa;
+                    latchedTutorRule = matched;
+                    brainStats.tutorRulesFired++;
+                    return pick;
+                }
+            }
+        }
+        return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+    }
+
+    @Override
+    public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                               CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
+                                               String selectPrompt, Player decider) {
+        if (!inCopy() && brain != null && !brain.tutors.isEmpty()
+                && isOwnLibrarySearch(player, origin, sa, fetchList, decider)) {
+            boolean diffNames = sa != null && sa.hasParam("DifferentNames");
+            List<Card> picks = brain.chooseMultiTutor(game, player, sa, fetchList, min, max, diffNames, true);
+            if (picks != null && picks.size() >= min) {
+                brainStats.tutorRulesFired++;
+                return picks;
+            }
+        }
+        return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
+                                                   int min, int max, boolean isOptional, Map<String, Object> params) {
+        if (!inCopy() && brain != null && !brain.tutors.isEmpty()
+                && isPositiveOwnLibraryDig(player, sa, sourceList)) {
+            boolean diffNames = sa != null && sa.hasParam("DifferentNames");
+            int reqMin = isOptional ? 0 : min;
+            // Disallow wildcard rules on Dig effects so only explicit source-matched rules fire
+            List<Card> picks = brain.chooseMultiTutor(game, player, sa, new ArrayList<>(sourceList), reqMin, max, diffNames, false);
+            if (picks != null && picks.size() >= reqMin) {
+                brainStats.tutorRulesFired++;
+                return new CardCollection(picks);
+            }
+        }
+        return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
     }
 
     private List<Candidate> bottomCandidates(forge.game.card.CardCollectionView hand, forge.game.card.CardCollectionView heuristic) {
@@ -1309,12 +1533,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return e instanceof GameEntity g ? g.getName() : "?";
     }
 
-    /** The heuristic's choice first, then passing, then the plays it approves of, then the ones it doesn't that need no targets. */
-    private List<Candidate> priorityCandidates(SpellAbility heuristic) {
+    /** The heuristic's choice first, then passing, then capped whitelisted + approved plays, then others. */
+    private List<Candidate> priorityCandidates(SpellAbility heuristic, String heldHeuristicKey, boolean heuristicHeld) {
         saStates.clear();
         leader = null;
+        int turn = game.getPhaseHandler().getTurn();
         List<Candidate> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
+        if (heldHeuristicKey != null) {
+            seen.add(heldHeuristicKey);
+        }
         List<SpellAbility> approvedPlays = new ArrayList<>();
         if (heuristic == null) {
             out.add(Candidate.pass());
@@ -1325,6 +1553,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             out.add(Candidate.pass());
             approvedPlays.add(heuristic);
         }
+        List<Candidate> whitelisted = new ArrayList<>();
         List<Candidate> approved = new ArrayList<>();
         // a play the heuristic did not approve, with no choices to make, and each targeted or modal one's first choice
         List<Candidate> first = new ArrayList<>();
@@ -1336,6 +1565,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 continue;
             }
             seen.add(key);
+            if (brain != null && brain.shouldHoldPlay(game, player, sa, brainStats)) {
+                continue;
+            }
             if (sa.isLandAbility()) {
                 approved.add(Candidate.play(sa, false));
                 continue;
@@ -1344,6 +1576,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 stats.skip("its cost is one Forge's AI declines to pay");
                 continue;
             }
+            boolean isWl = brain != null && brain.isPriorityWhitelisted(sa);
+            int hostId = sa.getHostCard() != null ? sa.getHostCard().getId() : -1;
             AiPlayDecision d;
             try {
                 d = getAi().canPlaySa(sa);
@@ -1352,7 +1586,13 @@ public final class SearchPlayerController extends PlayerControllerAi {
             }
             if (d == AiPlayDecision.WillPlay) {
                 keepState(sa);
-                approved.add(Candidate.play(sa, true));
+                Candidate cand = Candidate.play(sa, true);
+                if (isWl) {
+                    whitelisted.add(cand);
+                    brainStats.recordWhitelist(turn, hostId);
+                } else {
+                    approved.add(cand);
+                }
                 approvedPlays.add(sa);
             } else if (sa.costHasManaX()) {
                 if (!cfg.searchXSpells) {
@@ -1368,18 +1608,29 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     }
                 }
             } else if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
-                if (!cfg.searchChoices) {
+                if (!cfg.searchChoices && !isWl) {
                     stats.skip("a targeted or modal play Forge's AI does not approve");
                     continue;
                 }
                 keepState(sa);
                 List<Candidate> ex = choices(sa, false);
                 if (!ex.isEmpty()) {
-                    first.add(ex.get(0));
+                    if (isWl) {
+                        whitelisted.add(ex.get(0));
+                        brainStats.recordWhitelist(turn, hostId);
+                    } else {
+                        first.add(ex.get(0));
+                    }
                     more.addAll(ex.subList(1, ex.size()));
                 }
             } else {
-                first.add(Candidate.play(sa, false));
+                Candidate cand = Candidate.play(sa, false);
+                if (isWl) {
+                    whitelisted.add(cand);
+                    brainStats.recordWhitelist(turn, hostId);
+                } else {
+                    first.add(cand);
+                }
             }
         }
         if (cfg.searchChoices) {
@@ -1389,7 +1640,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 }
             }
         }
-        for (List<Candidate> group : List.of(approved, first, more)) {
+        // If the heuristic's top play was held by a timing guard, promote the first non-held AI-approved play (e.g. a
+        // land drop or ramp spell) ahead of pass so hitting the turn search cap never skips the whole main phase.
+        if (heuristicHeld && !approved.isEmpty()) {
+            out.add(0, approved.remove(0));
+        }
+        // Reserve at most half of remaining slots for whitelisted plays before adding approved plays so a large
+        // whitelist cannot crowd out basic lands/ramp/AI-approved lines.
+        int remainingSlots = Math.max(0, cfg.maxCandidates - out.size());
+        int wlQuota = Math.max(1, (remainingSlots + 1) / 2);
+        List<Candidate> wlHead = whitelisted.size() > wlQuota ? whitelisted.subList(0, wlQuota) : whitelisted;
+        List<Candidate> wlTail = whitelisted.size() > wlQuota ? whitelisted.subList(wlQuota, whitelisted.size()) : Collections.emptyList();
+        for (List<Candidate> group : List.of(wlHead, approved, wlTail, first, more)) {
             for (Candidate c : group) {
                 boolean choice = c.aims != null || c.modes != null;
                 if (out.size() >= cfg.maxCandidates) {
@@ -1475,16 +1737,28 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     private List<Candidate> modeChoices(SpellAbility sa, boolean approved) {
         List<Candidate> out = new ArrayList<>();
-        if (sa.hasParam("CanRepeatModes") || sa.isEntwine() || sa.hasParam("Random") || sa.hasParam("Chooser")) {
+        if (sa.hasParam("CanRepeatModes") || sa.hasParam("Random") || sa.hasParam("Chooser")) {
             stats.skip("a modal play whose modes are not chosen once each by its controller");
             return out;
         }
         Card host = sa.getHostCard();
-        int num = forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParamOrDefault("CharmNum", "1"), sa);
         List<AbilitySub> modes = forge.game.ability.effects.CharmEffect.makePossibleOptions(sa);
-        num = Math.min(num, modes.size());
-        int min = sa.hasParam("MinCharmNum")
-                ? forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParam("MinCharmNum"), sa) : num;
+        int num;
+        int min;
+        if (sa.isEntwine()) {
+            // An entwined spell must legally choose every mode; if any mode is unavailable, drop the candidate.
+            int totalModes = sa.getAdditionalAbilityList("Choices").size();
+            if (totalModes < 1 || modes.size() < totalModes) {
+                return out;
+            }
+            num = modes.size();
+            min = modes.size();
+        } else {
+            num = forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParamOrDefault("CharmNum", "1"), sa);
+            num = Math.min(num, modes.size());
+            min = sa.hasParam("MinCharmNum")
+                    ? forge.game.ability.AbilityUtils.calculateAmount(host, sa.getParam("MinCharmNum"), sa) : num;
+        }
         if (num < 1 || min > modes.size()) {
             return out;
         }
@@ -1596,7 +1870,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         } catch (RuntimeException e) {
             return List.of();
         }
-        java.util.Comparator<GameObject> byValue = (x, y) -> Integer.compare(targetValue(y), targetValue(x));
+        java.util.Comparator<GameObject> byValue = (x, y) -> Integer.compare(targetValue(a, y), targetValue(a, x));
         theirs.sort(byValue);
         mine.sort(byValue);
         Player lead = leader();
@@ -1749,12 +2023,58 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return best;
     }
 
-    private int targetValue(GameObject o) {
+    /**
+     * Sign of {@link DeckBrain#targetValueBonus} on our own cards for targeting ability {@code a}:
+     * +1 for beneficial/graveyard/copy effects, -1 for destructive/harmful effects so high-value synergy pieces
+     * are not prioritized as targets of our own removal or counterspells.
+     */
+    private static int targetBonusSign(SpellAbility a, GameObject target) {
+        if (a == null) return 0;
+        ApiType api = a.getApi();
+        if (a.isCurse() || api == ApiType.Destroy || api == ApiType.DealDamage || api == ApiType.Counter
+                || api == ApiType.Debuff || api == ApiType.LoseLife || api == ApiType.Sacrifice) {
+            return -1;
+        }
+        if (api == ApiType.ChangeZone) {
+            if (target instanceof Card c && c.isInPlay()) {
+                String dest = a.getParamOrDefault("Destination", "");
+                // Bouncing/exiling our own battlefield permanent is generally harmful unless flicker/reanimate
+                if ("Exile".equalsIgnoreCase(dest) || "Graveyard".equalsIgnoreCase(dest) || "Library".equalsIgnoreCase(dest)) {
+                    return -1;
+                }
+                return 0;
+            }
+            // Targeting our own graveyard/exile/library (e.g. Mizzix's Mastery, Surge to Victory, reanimation) is beneficial
+            return 1;
+        }
+        if (api == ApiType.Pump || api == ApiType.CopySpellAbility || api == ApiType.CopyPermanent
+                || api == ApiType.Play || api == ApiType.Attach || api == ApiType.PutCounter
+                || api == ApiType.Untap || api == ApiType.Protection || api == ApiType.Regenerate) {
+            return 1;
+        }
+        return 0;
+    }
+
+    private int targetValue(SpellAbility a, GameObject o) {
         if (o instanceof Card c) {
-            return c.isInPlay() ? TARGET_EVAL.evalCard(game, player, c) : 50 + 30 * c.getCMC();
+            int base = c.isInPlay() ? TARGET_EVAL.evalCard(game, player, c) : 50 + 30 * c.getCMC();
+            if (brain != null && (player.equals(c.getController()) || (!c.isInPlay() && player.equals(c.getOwner())))) {
+                int sign = targetBonusSign(a, c);
+                if (sign != 0) {
+                    base += sign * brain.targetValueBonus(game, player, c);
+                }
+            }
+            return base;
         }
         if (o instanceof SpellAbility s && s.getHostCard() != null) {
-            return 50 + 30 * s.getHostCard().getCMC();
+            int base = 50 + 30 * s.getHostCard().getCMC();
+            if (brain != null && player.equals(s.getActivatingPlayer())) {
+                int sign = targetBonusSign(a, s);
+                if (sign != 0) {
+                    base += sign * brain.targetValueBonus(game, player, s.getHostCard());
+                }
+            }
+            return base;
         }
         return 0;
     }
@@ -2433,8 +2753,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     private double[] evaluateRollout(Game g, Player meSim, long t0) {
         long te = System.nanoTime();
-        double[] p = SearchEval.evaluate(g, cfg);
         int meIdx = SearchEval.indexOf(g, meSim);
+        double[] p;
+        if (brain != null && !brain.synergyWeights.isEmpty()) {
+            brainStats.synergyEvals++;
+            p = SearchEval.evaluate(g, cfg, meIdx, brain);
+        } else {
+            p = SearchEval.evaluate(g, cfg);
+        }
         if (meIdx >= 0 && meIdx < p.length && cfg.survivalTieBreaker > 0) {
             p[meIdx] = SearchEval.withSurvivalTieBreaker(g, meSim, p[meIdx], cfg.survivalTieBreaker);
         }
@@ -2855,6 +3181,285 @@ public final class SearchPlayerController extends PlayerControllerAi {
         h ^= (rollout + 1L) * 0xFF51AFD7ED558CCDL;
         h ^= h >>> 33;
         return h;
+    }
+
+    // ---- DeckBrain Combo Loops (ported from LlmPlayerController ActiveLoop) ----------------------------------------
+
+    private static final class ActiveBrainLoop {
+        final DeckBrain.ComboLoopRule rule;
+        final Set<Integer> excludeFromFloat;
+        final int turn;
+        final PhaseType phase;
+        final int baseStackSize;
+        final Set<Integer> baseStackIds;
+        int remainingIterations;
+        int stepIdx;
+        int actionsRun;
+        final boolean hasDrawStep;
+
+        ActiveBrainLoop(DeckBrain.ComboLoopRule rule, Set<Integer> excludeFromFloat, int turn,
+                        PhaseType phase, int baseStackSize, Set<Integer> baseStackIds) {
+            this.rule = rule;
+            this.excludeFromFloat = excludeFromFloat;
+            this.turn = turn;
+            this.phase = phase;
+            this.baseStackSize = baseStackSize;
+            this.baseStackIds = baseStackIds;
+            this.remainingIterations = rule.repeat;
+            boolean draws = false;
+            for (DeckBrain.ComboStepSpec s : rule.steps) {
+                if (s.abilityContains.contains("draw")) {
+                    draws = true;
+                }
+            }
+            this.hasDrawStep = draws;
+        }
+    }
+
+    private List<SpellAbility> tryStartComboLoop() {
+        int turn = game.getPhaseHandler().getTurn();
+        if (turn != loopCountTurn) {
+            loopCountTurn = turn;
+            loopTriggersThisTurn.clear();
+        }
+        for (DeckBrain.ComboLoopRule rule : brain.comboLoops) {
+            int perTurn = loopTriggersThisTurn.getOrDefault(rule.name, 0);
+            int perGame = loopTriggersThisGame.getOrDefault(rule.name, 0);
+            if (!rule.canStart(game, player, perTurn, perGame)) {
+                continue;
+            }
+            // Verify first step can match something right now (non-mana play or mana ability)
+            DeckBrain.ComboStepSpec first = rule.steps.get(0);
+            List<SpellAbility> plays = legalPlays();
+            SpellAbility firstSa = matchComboStep(first, plays);
+            if (firstSa == null && !first.isSpell) {
+                firstSa = findManaAbilityForStep(first);
+            }
+            if (firstSa == null) {
+                continue;
+            }
+            // Exclude every battlefield permanent referenced by any non-spell loop step (including mana abilities
+            // like Basalt Monolith) so floatSafeManaSources never taps the loop's own pieces.
+            Set<Integer> excludeFloat = new HashSet<>();
+            for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                for (DeckBrain.ComboStepSpec st : rule.steps) {
+                    if (!st.isSpell && DeckBrain.matchesCard(c, st.cardAliases)) {
+                        excludeFloat.add(c.getId());
+                    }
+                }
+            }
+            Set<Integer> baseIds = new HashSet<>();
+            for (SpellAbilityStackInstance si : game.getStack()) {
+                baseIds.add(si.getId());
+            }
+            activeLoop = new ActiveBrainLoop(rule, excludeFloat, turn, game.getPhaseHandler().getPhase(),
+                    game.getStack().size(), baseIds);
+            loopTriggersThisTurn.merge(rule.name, 1, Integer::sum);
+            loopTriggersThisGame.merge(rule.name, 1, Integer::sum);
+            brainStats.comboLoopsStarted++;
+            return stepActiveLoop();
+        }
+        return null;
+    }
+
+    /**
+     * Advance an active deterministic DeckBrain combo loop.
+     * Returns singleton list with next stack ability, empty list to auto-pass while loop stack resolves,
+     * or null when finished/aborted.
+     */
+    private List<SpellAbility> stepActiveLoop() {
+        if (activeLoop == null) {
+            return null;
+        }
+        if (activeLoop.remainingIterations <= 0
+                || activeLoop.actionsRun >= MAX_LOOP_ACTIONS
+                || game.getPhaseHandler().getTurn() != activeLoop.turn
+                || game.getPhaseHandler().getPhase() != activeLoop.phase) {
+            activeLoop = null;
+            return null;
+        }
+        if (activeLoop.hasDrawStep && player.getCardsIn(ZoneType.Library).size() <= 3) {
+            activeLoop = null;
+            return null;
+        }
+        if (activeLoop.rule.stopAtPoolMana > 0 && activeLoop.stepIdx == 0
+                && player.getManaPool().totalMana() >= activeLoop.rule.stopAtPoolMana) {
+            activeLoop = null;
+            return null;
+        }
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (!activeLoop.baseStackIds.contains(si.getId()) && !player.equals(si.getActivatingPlayer())) {
+                // Opponent responded to our loop: abort immediately so normal search can react
+                activeLoop = null;
+                return null;
+            }
+        }
+        if (game.getStack().size() > activeLoop.baseStackSize) {
+            return Collections.emptyList();
+        }
+
+        int inlineGuard = 0;
+        while (activeLoop != null && inlineGuard++ < activeLoop.rule.steps.size() * 2 + 2) {
+            if (activeLoop.remainingIterations <= 0 || activeLoop.actionsRun >= MAX_LOOP_ACTIONS) {
+                activeLoop = null;
+                return null;
+            }
+            if (activeLoop.stepIdx == 0 && activeLoop.rule.floatMana) {
+                floatSafeManaSources(activeLoop.excludeFromFloat);
+            }
+            DeckBrain.ComboStepSpec step = activeLoop.rule.steps.get(activeLoop.stepIdx);
+            List<SpellAbility> plays = legalPlays();
+            SpellAbility chosen = matchComboStep(step, plays);
+            if (chosen == null && !step.isSpell) {
+                SpellAbility mana = findManaAbilityForStep(step);
+                if (mana != null) {
+                    try {
+                        mana.setActivatingPlayer(player);
+                        ComputerUtil.playNoStack(player, mana, game, false);
+                        activeLoop.actionsRun++;
+                        brainStats.comboLoopActions++;
+                        advanceLoopCursor();
+                        continue;
+                    } catch (RuntimeException e) {
+                        activeLoop = null;
+                        return null;
+                    }
+                }
+            }
+            if (chosen == null || !populateLoopTargets(chosen, step)) {
+                activeLoop = null;
+                return null;
+            }
+            activeLoop.actionsRun++;
+            brainStats.comboLoopActions++;
+            JsonObject rec = new JsonObject();
+            rec.addProperty("kind", "loop");
+            rec.addProperty("rule", activeLoop.rule.name);
+            rec.addProperty("step", activeLoop.stepIdx);
+            rec.addProperty("remaining", activeLoop.remainingIterations);
+            rec.addProperty("card", chosen.getHostCard() != null ? chosen.getHostCard().getName() : "");
+            lastDecision = rec;
+            if (recentDecisions.size() < 32) {
+                recentDecisions.add(rec);
+            }
+            advanceLoopCursor();
+            return Collections.singletonList(chosen);
+        }
+        activeLoop = null;
+        return null;
+    }
+
+    private void advanceLoopCursor() {
+        activeLoop.stepIdx++;
+        if (activeLoop.stepIdx >= activeLoop.rule.steps.size()) {
+            activeLoop.stepIdx = 0;
+            activeLoop.remainingIterations--;
+        }
+    }
+
+    private SpellAbility matchComboStep(DeckBrain.ComboStepSpec step, List<SpellAbility> plays) {
+        for (SpellAbility sa : plays) {
+            if (step.matches(sa)) {
+                return sa;
+            }
+        }
+        return null;
+    }
+
+    private SpellAbility findManaAbilityForStep(DeckBrain.ComboStepSpec step) {
+        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isPhasedOut() || !DeckBrain.matchesCard(c, step.cardAliases)) continue;
+            if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) continue;
+            for (SpellAbility ma : c.getManaAbilities()) {
+                if (ma == null) continue;
+                try {
+                    ma.setActivatingPlayer(player);
+                    if (!ma.canPlay()) continue;
+                    if (step.matches(ma)) {
+                        return ma;
+                    }
+                } catch (RuntimeException ignored) {
+                }
+            }
+        }
+        return null;
+    }
+
+    private boolean populateLoopTargets(SpellAbility chosen, DeckBrain.ComboStepSpec step) {
+        chosen.setActivatingPlayer(player);
+        for (SpellAbility cur = chosen; cur != null; cur = cur.getSubAbility()) {
+            if (!cur.usesTargeting()) continue;
+            cur.setActivatingPlayer(player);
+            if (!cur.getTargets().isEmpty()) continue;
+            TargetRestrictions tgt = cur.getTargetRestrictions();
+            if (tgt == null) continue;
+            int min = tgt.getMinTargets(cur.getHostCard(), cur);
+            if (min <= 0) continue;
+            if (step.targetOpponent) {
+                Player bestOpp = null;
+                for (GameEntity ge : tgt.getAllCandidates(cur, false)) {
+                    if (ge instanceof Player p && player.isOpponentOf(p) && p.isInGame()) {
+                        if (bestOpp == null || p.getLife() > bestOpp.getLife()) {
+                            bestOpp = p;
+                        }
+                    }
+                }
+                if (bestOpp != null) {
+                    cur.resetTargets();
+                    cur.getTargets().add(bestOpp);
+                    continue;
+                }
+            }
+            List<GameObject> best = topTargets(cur, 1);
+            if (!best.isEmpty()) {
+                cur.resetTargets();
+                cur.getTargets().add(best.get(0));
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void floatSafeManaSources(Set<Integer> excludeCardIds) {
+        List<Card> perms = new ArrayList<>(player.getCardsIn(ZoneType.Battlefield));
+        for (Card c : perms) {
+            if (c.isTapped() || (excludeCardIds != null && excludeCardIds.contains(c.getId()))) continue;
+            if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) continue;
+            List<SpellAbility> manaAbilities = ComputerUtilMana.getAIPlayableMana(c);
+            if (manaAbilities == null || manaAbilities.isEmpty()) continue;
+            SpellAbility best = null;
+            int bestScore = -1;
+            for (SpellAbility ma : manaAbilities) {
+                if (ma == null || !ma.isManaAbility()) continue;
+                try {
+                    ma.setActivatingPlayer(player);
+                    if (!ma.canPlay()) continue;
+                    if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) continue;
+                    if (ComputerUtilMana.estimateTapDamage(player, ma) > 0) continue;
+                    String prod = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
+                    int amt = prod != null && prod.contains(" ") ? prod.trim().split("\\s+").length : 1;
+                    if (ma.getParam("Amount") != null) {
+                        try {
+                            amt = Integer.parseInt(ma.getParam("Amount"));
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
+                    if (amt > bestScore) {
+                        bestScore = amt;
+                        best = ma;
+                    }
+                } catch (RuntimeException ignored) {
+                }
+            }
+            if (best != null) {
+                try {
+                    best.setActivatingPlayer(player);
+                    ComputerUtil.playNoStack(player, best, game, false);
+                } catch (RuntimeException ignored) {
+                }
+            }
+        }
     }
 
     // ---- Bookkeeping -----------------------------------------------------------------------------------------------

@@ -338,8 +338,10 @@ final class BridgeProbe {
                 && (!cmd.has("search") || !cmd.getAsJsonObject("search").has("decisions"))) {
             cfg.searchMulligans = true;
         }
+        DeckBrain brain = cmd.has("brain") && cmd.get("brain").isJsonObject()
+                ? DeckBrain.fromJson(cmd.getAsJsonObject("brain"), null) : null;
         forge.util.MyRandom.setRandom(new java.util.Random(seed));
-        SearchLobbyPlayer pilot = new SearchLobbyPlayer("Searcher", 0, cfg);
+        SearchLobbyPlayer pilot = new SearchLobbyPlayer("Searcher", 0, cfg, brain);
         List<RegisteredPlayer> players = new ArrayList<>();
         players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
         // "opponents" (default 1) seats of Forge's AI, each with the "their_*" cards; "their_lives" gives each its life
@@ -352,10 +354,18 @@ final class BridgeProbe {
         Player me = game.getPlayers().get(0);
         Player them = game.getPlayers().get(1);
         game.setAge(GameStage.Play);
-        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        Player active = cmd.has("their_turn") && cmd.get("their_turn").getAsBoolean() ? them : me;
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, active);
         if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
-        place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        List<Card> bf = place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        if (cmd.has("commanders")) {
+            boolean out = cmd.has("commander_out") && cmd.get("commander_out").getAsBoolean();
+            for (Card c : place(game, me, cmd, "commanders", out ? ZoneType.Battlefield : ZoneType.Command)) {
+                me.addCommander(c);
+            }
+        }
         place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, me, cmd, "graveyard", ZoneType.Graveyard);
         place(game, me, cmd, "library", ZoneType.Library);
         boolean theirTapped = cmd.has("their_tapped") && cmd.get("their_tapped").getAsBoolean();
         for (int i = 0; i < opponents; i++) {
@@ -381,8 +391,7 @@ final class BridgeProbe {
         }
         game.getAction().checkStaticAbilities();
         if (cmd.has("phase")) {
-            Player turnPlayer = cmd.has("their_turn") && cmd.get("their_turn").getAsBoolean() ? them : me;
-            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), turnPlayer);
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), active);
         }
         if (cmd.has("incoming_attackers")) {
             List<Card> incoming = place(game, them, cmd, "incoming_attackers", ZoneType.Battlefield);
@@ -393,6 +402,20 @@ final class BridgeProbe {
             }
             game.getPhaseHandler().setCombat(combat);
             game.getAction().checkStaticAbilities();
+        }
+        if (cmd.has("stack_spell")) {
+            String spName = cmd.get("stack_spell").getAsString();
+            Card spCard = Card.fromPaperCard(BridgeMain.lookupCard(spName), them);
+            spCard.setGameTimestamp(game.getNextTimestamp());
+            them.getZone(ZoneType.Hand).add(spCard);
+            SpellAbility spSa = spCard.getFirstSpellAbility();
+            spSa.setActivatingPlayer(them);
+            if (spSa.usesTargeting() && spSa.canTarget(me)) {
+                spSa.getTargets().add(me);
+            }
+            Card onStack = game.getAction().moveToStack(spCard, spSa);
+            spSa.setHostCard(onStack);
+            game.getStack().add(spSa);
         }
         SearchPlayerController ctrl = pilot.getController();
         JsonObject res = new JsonObject();
@@ -555,10 +578,74 @@ final class BridgeProbe {
                 }
                 result.add("blocks", blocks);
             }
+            case "tutor" -> {
+                // Cast a tutor from seat 0's hand (default "Gifts Ungiven"), resolve it, and inspect resulting zones
+                String spellName = cmd.has("cast") ? cmd.get("cast").getAsString() : "Gifts Ungiven";
+                Card card = me.getCardsIn(ZoneType.Hand).stream()
+                        .filter(c -> c.getName().equals(spellName)).findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException("no " + spellName + " in hand"));
+                SpellAbility sa = card.getFirstSpellAbility();
+                sa.setActivatingPlayer(me);
+                for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
+                    cur.setActivatingPlayer(me);
+                    if (cur.usesTargeting() && cur.getTargets().isEmpty() && cur.canTarget(them)) {
+                        cur.getTargets().add(them);
+                    }
+                }
+                Card onStack = game.getAction().moveToStack(card, sa);
+                sa.setHostCard(onStack);
+                game.getStack().add(sa);
+                int guard = 0;
+                while (!game.getStack().isEmpty() && guard++ < 20) {
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                }
+                result = new JsonObject();
+                JsonArray hand = new JsonArray();
+                me.getCardsIn(ZoneType.Hand).forEach(c -> hand.add(c.getName()));
+                JsonArray grave = new JsonArray();
+                me.getCardsIn(ZoneType.Graveyard).forEach(c -> grave.add(c.getName()));
+                JsonArray lib = new JsonArray();
+                me.getCardsIn(ZoneType.Library).forEach(c -> lib.add(c.getName()));
+                result.add("hand", hand);
+                result.add("graveyard", grave);
+                result.add("library", lib);
+            }
+            case "loop" -> {
+                int maxSteps = cmd.has("max_steps") ? cmd.get("max_steps").getAsInt() : 40;
+                JsonArray actions = new JsonArray();
+                for (int step = 0; step < maxSteps; step++) {
+                    List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                    if (chosen == null || chosen.isEmpty()) {
+                        if (!game.getStack().isEmpty()) {
+                            game.getStack().resolveStack();
+                            game.getAction().checkStateEffects(true);
+                            game.getStack().addAllTriggeredAbilitiesToStack();
+                            continue;
+                        }
+                        break;
+                    }
+                    SpellAbility sa = chosen.get(0);
+                    actions.add(sa.getHostCard().getName() + ": " + sa.getDescription());
+                    ctrl.playChosenSpellAbility(sa);
+                    while (!game.getStack().isEmpty()) {
+                        game.getStack().resolveStack();
+                        game.getAction().checkStateEffects(true);
+                        game.getStack().addAllTriggeredAbilitiesToStack();
+                    }
+                }
+                result = new JsonObject();
+                result.add("actions", actions);
+                result.addProperty("pool_mana", me.getManaPool().totalMana());
+            }
             default -> throw new IllegalArgumentException("unknown search decision " + decision);
         }
         result.add("decisions", ctrl.recentDecisions.deepCopy());
         result.add("stats", ctrl.stats.toJson());
+        if (ctrl.brain != null) {
+            result.add("brain", ctrl.brainStats.toJson());
+        }
         res.add("result", result);
         return res;
     }

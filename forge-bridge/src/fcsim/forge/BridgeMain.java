@@ -27,6 +27,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -176,6 +177,25 @@ public final class BridgeMain {
         protocol.send(res);
     }
 
+    private static Set<String> deckCardNames(JsonArray commanders, JsonArray mainCards) {
+        Set<String> names = new HashSet<>();
+        if (commanders != null) {
+            for (JsonElement el : commanders) {
+                names.add(el.getAsString());
+            }
+        }
+        if (mainCards != null) {
+            for (JsonElement el : mainCards) {
+                if (el.isJsonObject()) {
+                    names.add(el.getAsJsonObject().get("name").getAsString());
+                } else {
+                    names.add(el.getAsString());
+                }
+            }
+        }
+        return names;
+    }
+
     static Deck buildDeck(String deckName, JsonArray commanders, JsonArray mainCards, List<PaperCard> slotOrderOut) {
         Deck deck = new Deck(deckName);
         CardPool cmdPool = deck.getOrCreate(DeckSection.Commander);
@@ -266,7 +286,12 @@ public final class BridgeMain {
                 searchLobbies.add(null);
                 lp = llmLp;
             } else if ("search".equalsIgnoreCase(mode)) {
-                SearchLobbyPlayer searchLp = new SearchLobbyPlayer(name, i, searchCfg);
+                DeckBrain brain = null;
+                if (s.has("brain") && s.get("brain").isJsonObject()) {
+                    Set<String> cardNames = deckCardNames(s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
+                    brain = DeckBrain.fromJson(s.getAsJsonObject("brain"), cardNames);
+                }
+                SearchLobbyPlayer searchLp = new SearchLobbyPlayer(name, i, searchCfg, brain);
                 llmLobbies.add(null);
                 searchLobbies.add(searchLp);
                 lp = searchLp;
@@ -379,6 +404,9 @@ public final class BridgeMain {
             SearchLobbyPlayer sl = searchLobbies.get(i);
             if (sl != null && sl.getController() != null) {
                 so.add("search", sl.getController().stats.toJson());
+                if (sl.getController().brain != null) {
+                    so.add("brain", sl.getController().brainStats.toJson());
+                }
             }
         }
         if (!searchLobbies.stream().allMatch(java.util.Objects::isNull)) {

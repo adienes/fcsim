@@ -9,6 +9,8 @@ import forge.game.GameObject;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.card.Card;
+import forge.game.card.CardCollection;
+import forge.game.card.CardCollectionView;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.player.DelayedReveal;
@@ -54,6 +56,8 @@ final class ForcedChoices extends PlayerControllerAi {
     private final GameObject copyTarget;
     /** Whether free WithoutManaCost PlayEffect offers (when not forced) should greedily cast the highest-MV legal spell. */
     private final boolean greedyOffers;
+    /** Optional DeckBrain for fast (<0.1ms) tutor picks inside rollouts, matching BrainRolloutController. */
+    private final DeckBrain brain;
     private boolean pending;
     /** OFFER: the candidate's card was picked, and its cast is still to come (Forge's AI casts a card picked). */
     private boolean castPending;
@@ -72,6 +76,8 @@ final class ForcedChoices extends PlayerControllerAi {
         this.blocks = blocks;
         this.copyTarget = copyTarget;
         this.greedyOffers = greedyOffers;
+        this.brain = (p.getLobbyPlayer() instanceof SearchLobbyPlayer slp
+                && slp.brain() != null && !slp.brain().tutors.isEmpty()) ? slp.brain() : null;
         this.pending = pending;
     }
 
@@ -414,5 +420,46 @@ final class ForcedChoices extends PlayerControllerAi {
                 mismatch = true;
             }
         }
+    }
+
+    @Override
+    public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                              CardCollection fetchList, DelayedReveal delayedReveal,
+                                              String selectPrompt, boolean isOptional, Player decider) {
+        if (brain != null && SearchPlayerController.isOwnLibrarySearch(player, origin, sa, fetchList, decider)) {
+            Card pick = brain.chooseSingleTutor(getGame(), player, sa, fetchList);
+            if (pick != null) {
+                return pick;
+            }
+        }
+        return super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider);
+    }
+
+    @Override
+    public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                               CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
+                                               String selectPrompt, Player decider) {
+        if (brain != null && SearchPlayerController.isOwnLibrarySearch(player, origin, sa, fetchList, decider)) {
+            boolean diffNames = sa != null && sa.hasParam("DifferentNames");
+            List<Card> picks = brain.chooseMultiTutor(getGame(), player, sa, fetchList, min, max, diffNames, true);
+            if (picks != null && picks.size() >= min) {
+                return picks;
+            }
+        }
+        return super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
+                                                   int min, int max, boolean isOptional, Map<String, Object> params) {
+        if (brain != null && SearchPlayerController.isPositiveOwnLibraryDig(player, sa, sourceList)) {
+            boolean diffNames = sa != null && sa.hasParam("DifferentNames");
+            List<Card> picks = brain.chooseMultiTutor(getGame(), player, sa, new ArrayList<>(sourceList),
+                    min, max, diffNames, true);
+            if (picks != null && picks.size() >= min) {
+                return new CardCollection(picks);
+            }
+        }
+        return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
     }
 }

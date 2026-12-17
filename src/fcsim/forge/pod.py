@@ -18,6 +18,7 @@ from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
+from .brain import brain_sha256, resolve_seat_brains
 from .report import aggregate_forge, render_report
 from .runtime import ForgeError, ForgeWorker, bridge_root
 from .stats import latin_square_schedule
@@ -65,6 +66,9 @@ def _load_seat_specs(
     *,
     deck_primers: bool | frozenset[str] = False,
     allow_illegal: bool = False,
+    auto_brains: bool = False,
+    seat_brains: list[str] | dict[int, str | Path | dict] | None = None,
+    allowed_brain_indices: Callable[[list[str]], set[int]] | None = None,
 ) -> list[dict]:
     given = [deck_argument(p) for p in deck_paths]
     paths = [p for p, _ in given]
@@ -83,6 +87,15 @@ def _load_seat_specs(
             raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " (or pass --allow-illegal)")
 
     names = _deck_names(resolved)
+    allowed = allowed_brain_indices(names) if allowed_brain_indices is not None else None
+    loaded_brains = resolve_seat_brains(
+        resolved,
+        projects,
+        names,
+        auto_brains=auto_brains,
+        brain_overrides=seat_brains,
+        allowed_indices=allowed,
+    )
     specs = []
     for idx, (path, proj, deck, name) in enumerate(zip(paths, projects, resolved, names, strict=True)):
         use_primer = proj is not None and (
@@ -99,6 +112,7 @@ def _load_seat_specs(
                 "main": [{"name": c.name, "qty": count} for c, count in deck.cards],
                 "decklist_text": dl.to_mtgo(),
                 "primer": primer_text,
+                "brain": loaded_brains.get(idx),
             }
         )
     return specs
@@ -157,6 +171,8 @@ def play_forge_batch(
     pilot: str = "llm",
     search: dict | None = None,
     search_seats: str | None = None,
+    brains: bool = False,
+    seat_brains: list[str] | dict[int, str | Path | dict] | None = None,
     positions: bool = False,
     llm_facts: str = "none",
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
@@ -185,7 +201,20 @@ def play_forge_batch(
     facts = llm_facts == "sim" and pilot == "llm"
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
-    specs = _load_seat_specs(deck_paths, database, deck_primers=deck_primers, allow_illegal=allow_illegal)
+    def _allowed_brains(seat_names: list[str]) -> set[int]:
+        if pilot != "search":
+            return set()
+        return set(range(len(seat_names))) if search_seats is None else resolve_llm_seats(search_seats, seat_names)
+
+    specs = _load_seat_specs(
+        deck_paths,
+        database,
+        deck_primers=deck_primers,
+        allow_illegal=allow_illegal,
+        auto_brains=brains,
+        seat_brains=seat_brains,
+        allowed_brain_indices=_allowed_brains,
+    )
     names = [s["name"] for s in specs]
     if pilot == "search":
         search_indices = set(range(len(names))) if search_seats is None else resolve_llm_seats(search_seats, names)
@@ -234,6 +263,8 @@ def play_forge_batch(
                 "commanders": s["commanders"],
                 "mode": seat_mode(s["original_index"] in llm_original_indices, s["original_index"]),
                 "has_primer": bool(s["primer"]),
+                "has_brain": bool(s.get("brain")),
+                **({"brain_sha256": brain_sha256(s["brain"])} if s.get("brain") else {}),
             }
             for s in specs
         ],
@@ -300,6 +331,7 @@ def play_forge_batch(
                     "mode": seat_mode(is_llm, orig_idx),
                     "commanders": s["commanders"],
                     "main": s["main"],
+                    **({"brain": s["brain"]} if s.get("brain") else {}),
                 }
             )
             if is_llm and pilot == "random":
@@ -421,6 +453,11 @@ def play_forge_batch(
             llm_note += (f" | search {sum(x['priority_searched'] + x['attack_searched'] for x in searched)} decisions, "
                          f"{sum(x['rollouts'] for x in searched)} rollouts, {sum(x['rollout_failures'] for x in searched)} failed, "
                          f"{sum(x['fallbacks'] for x in searched)} fallbacks")
+        brained = [st["brain"] for st in (res.get("stats") or {}).get("seats", []) if st.get("brain")]
+        if brained:
+            llm_note += (f" | brain mull={sum(x.get('mulligan_decisions', 0) for x in brained)}, "
+                         f"tutors={sum(x.get('tutor_rules_fired', 0) for x in brained)}, "
+                         f"guards={sum(x.get('timing_guards_fired', 0) for x in brained)}")
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 
