@@ -15,12 +15,14 @@ from ..forge import (
     forge_dir,
     forge_jar,
     forge_workdir,
+    load_counterfactuals,
     parse_swap_spec,
     play_forge_batch,
     render_against,
     render_counterfactual_report,
     render_report,
     run_counterfactual_batch,
+    summarize_counterfactuals,
 )
 from ..workshop.project import deck_argument
 from . import play as play_cli
@@ -177,11 +179,12 @@ def parsers(commands) -> None:
 
     cf = sub.add_parser(
         "counterfact",
-        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing",
+        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing (AI/Search seats; does not support LLM seats)",
     )
     cf.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (first deck is the target deck by default)")
+    cf.add_argument("--summarize", nargs="+", metavar="PATH", help="Summarize existing counterfactuals.jsonl file(s) or batch directories instead of running new games")
     cf.add_argument("--random-opponents", type=int, default=0, metavar="N", help="Add N random EDHREC opponents")
-    cf.add_argument("--swap", action="append", required=True, metavar="OUT->IN", help="Candidate 1-card swap 'Out Card -> In Card' (repeatable)")
+    cf.add_argument("--swap", action="append", default=[], metavar="OUT->IN", help="Candidate 1-card swap 'Out Card -> In Card' (repeatable)")
     cf.add_argument("--target", type=int, default=0, help="0-based index of the deck being tuned (default 0)")
     cf.add_argument("--games", type=int, default=20, help="Number of base games to run (default 20)")
     cf.add_argument("--workers", type=int, default=1, help="Parallel persistent Forge JVM workers (default 1)")
@@ -252,6 +255,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             return 0 if all_ok else 1
 
     if action == "pod":
+        if args.latin_square and args.keep_seating:
+            raise ValueError("Cannot combine --latin-square and --keep-seating.")
         decks = list(args.decks)
         if args.random_opponents:
             decks += play_cli._random_opponents(args)
@@ -331,6 +336,15 @@ def _run_forge(args: argparse.Namespace) -> int:
         return 0
 
     if action == "counterfact":
+        if args.summarize:
+            recs = load_counterfactuals(args.summarize)
+            summary = summarize_counterfactuals(recs, alpha=args.alpha, tau=args.tau)
+            shared.show(args, summary, render_counterfactual_report)
+            return 0
+        if args.latin_square and args.keep_seating:
+            raise ValueError("Cannot combine --latin-square and --keep-seating.")
+        if not args.swap:
+            raise ValueError("Provide at least one --swap 'Out Card -> In Card' (or --summarize DIR).")
         decks = list(args.decks)
         if args.random_opponents:
             decks += play_cli._random_opponents(args)

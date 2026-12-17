@@ -275,14 +275,9 @@ def play_forge_batch(
         + ", ".join(f"{s['name']}({seat_mode(s['original_index'] in llm_original_indices, s['original_index']).upper()})" for s in specs)
     )
 
-    # Boot workers in parallel so JVM startup overlaps
+    # Boot workers in parallel inside try/finally so partial boot failure never leaks JVMs
     workers_created: list[ForgeWorker] = []
-    with ThreadPoolExecutor(max_workers=n_workers) as boot_exec:
-        futs = [boot_exec.submit(_boot_worker, forge_root, heap_mb) for _ in range(n_workers)]
-        for f in as_completed(futs):
-            w = f.result()
-            workers_created.append(w)
-            worker_pool.put(w)
+    results: list[dict] = []
 
     def run_one(job: tuple[int, int, list[int]]) -> dict | None:
         game_num, g_seed, order = job
@@ -432,8 +427,13 @@ def play_forge_batch(
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 
-    results: list[dict] = []
     try:
+        with ThreadPoolExecutor(max_workers=n_workers) as boot_exec:
+            futs = [boot_exec.submit(_boot_worker, forge_root, heap_mb) for _ in range(n_workers)]
+            for f in as_completed(futs):
+                w = f.result()
+                workers_created.append(w)
+                worker_pool.put(w)
         if n_workers == 1:
             for job in jobs:
                 if (res := run_one(job)) is not None:

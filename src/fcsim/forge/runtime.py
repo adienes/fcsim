@@ -151,13 +151,15 @@ class ForgeWorker:
     in sequence with zero JVM startup overhead per game.
     """
 
-    def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048):
+    def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048, boot_timeout_seconds: float = 180.0):
         self.forge_root = forge_dir(forge_root)
         self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
         self.build_dir = ensure_bridge_compiled(self.forge_root)
         self.heap_mb = heap_mb
+        self.boot_timeout_seconds = boot_timeout_seconds
         self.proc: subprocess.Popen[bytes] | None = None
+        self._selector: selectors.BaseSelector | None = None
         self._read_buf = bytearray()
         self._stderr_lines: list[str] = []
         self._stderr_thread: threading.Thread | None = None
@@ -177,9 +179,10 @@ class ForgeWorker:
             cp,
             "fcsim.forge.BridgeMain",
         ]
-        self._stderr_lines = []
+        stderr_lines: list[str] = []
+        self._stderr_lines = stderr_lines
         self._read_buf = bytearray()
-        self.proc = subprocess.Popen(
+        proc = subprocess.Popen(
             cmd,
             cwd=str(self.workdir),
             stdin=subprocess.PIPE,
@@ -187,34 +190,53 @@ class ForgeWorker:
             stderr=subprocess.PIPE,
             bufsize=0,
         )
-        self._stderr_thread = threading.Thread(target=self._drain_stderr, daemon=True)
+        self.proc = proc
+        self._selector = selectors.DefaultSelector()
+        assert proc.stdout is not None
+        self._selector.register(proc.stdout.fileno(), selectors.EVENT_READ)
+        self._stderr_thread = threading.Thread(
+            target=self._drain_stderr, args=(proc, stderr_lines), daemon=True
+        )
         self._stderr_thread.start()
-        ready = self._read_frame(deadline=time.monotonic() + 60.0)
-        if ready is None or ready.get("kind") != "ready":
-            err = "\n".join(self._stderr_lines[-30:])
-            self.close()
-            raise ForgeError(f"Forge worker failed to boot (got {ready!r}).\n{err}")
-        self.boot_ms = int(ready.get("boot_ms") or 0)
+        try:
+            ready = self._read_frame(deadline=time.monotonic() + self.boot_timeout_seconds)
+            if ready is None or ready.get("kind") != "ready":
+                err = "\n".join(stderr_lines[-30:])
+                self.kill()
+                raise ForgeError(f"Forge worker failed to boot (got {ready!r}).\n{err}")
+            self.boot_ms = int(ready.get("boot_ms") or 0)
+        except BaseException:
+            self.kill()
+            raise
 
-    def _drain_stderr(self) -> None:
-        assert self.proc is not None and self.proc.stderr is not None
-        for raw_line in self.proc.stderr:
-            line = raw_line.decode("utf-8", errors="replace").rstrip()
-            self._stderr_lines.append(line)
-            if len(self._stderr_lines) > 200:
-                self._stderr_lines = self._stderr_lines[-100:]
+    @staticmethod
+    def _drain_stderr(proc: subprocess.Popen[bytes], lines_out: list[str]) -> None:
+        if proc.stderr is None:
+            return
+        try:
+            for raw_line in proc.stderr:
+                line = raw_line.decode("utf-8", errors="replace").rstrip()
+                lines_out.append(line)
+                if len(lines_out) > 200:
+                    del lines_out[:-100]
+        except Exception:  # noqa: BLE001
+            pass
 
     def _send(self, obj: dict) -> None:
         assert self.proc is not None and self.proc.stdin is not None
         payload = (json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8")
-        self.proc.stdin.write(payload)
-        self.proc.stdin.flush()
+        try:
+            self.proc.stdin.write(payload)
+            self.proc.stdin.flush()
+        except (BrokenPipeError, OSError) as exc:
+            raise ForgeError(f"Failed writing to Forge worker stdin: {exc}") from exc
 
     def _read_frame(self, *, deadline: float | None = None) -> dict | None:
         """Read one newline-delimited JSON frame from stdout with optional monotonic watchdog deadline.
 
-        Uses raw ``os.read`` + ``selectors.DefaultSelector`` so Python's buffered I/O never hides
-        already-read bytes from ``select``, and a wedged Forge JVM is interrupted promptly.
+        Uses raw ``os.read`` + a persistent ``selectors.DefaultSelector`` so Python's buffered I/O
+        never hides already-read bytes from ``select``, and a wedged Forge JVM is interrupted promptly
+        (macOS/POSIX pipes; Windows pipes are not selectable).
         """
         assert self.proc is not None and self.proc.stdout is not None
         fd = self.proc.stdout.fileno()
@@ -226,7 +248,10 @@ class ForgeWorker:
                 line = raw_line.decode("utf-8", errors="replace").strip()
                 if not line:
                     continue
-                return json.loads(line)
+                try:
+                    return json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ForgeError(f"Malformed JSON frame from Forge worker: {line[:200]!r}") from exc
 
             timeout: float | None = None
             if deadline is not None:
@@ -234,9 +259,13 @@ class ForgeWorker:
                 if timeout <= 0.0:
                     raise ForgeTimeoutError("Forge worker watchdog timeout while waiting for frame.")
 
-            with selectors.DefaultSelector() as sel:
-                sel.register(fd, selectors.EVENT_READ)
+            sel = self._selector
+            if sel is not None:
                 events = sel.select(timeout=timeout)
+            else:
+                with selectors.DefaultSelector() as tmp_sel:
+                    tmp_sel.register(fd, selectors.EVENT_READ)
+                    events = tmp_sel.select(timeout=timeout)
             if not events:
                 raise ForgeTimeoutError("Forge worker watchdog timeout while waiting for frame.")
 
@@ -244,7 +273,12 @@ class ForgeWorker:
             if not chunk:
                 tail = self._read_buf.decode("utf-8", errors="replace").strip()
                 self._read_buf.clear()
-                return json.loads(tail) if tail else None
+                if not tail:
+                    return None
+                try:
+                    return json.loads(tail)
+                except json.JSONDecodeError as exc:
+                    raise ForgeError(f"Truncated JSON frame from Forge worker on EOF: {tail[:200]!r}") from exc
             self._read_buf.extend(chunk)
 
     def check_cards(self, names: list[str]) -> dict:
@@ -440,14 +474,30 @@ class ForgeWorker:
             else:
                 raise ForgeError(f"Unknown frame from Forge worker: {frame!r}")
 
+    def _close_pipes_and_selector(self) -> None:
+        if self._selector is not None:
+            try:
+                self._selector.close()
+            except Exception:  # noqa: BLE001
+                pass
+            self._selector = None
+        if self.proc is not None:
+            for pipe in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
+                if pipe is not None:
+                    try:
+                        pipe.close()
+                    except Exception:  # noqa: BLE001
+                        pass
+
     def kill(self) -> None:
-        """Stop the JVM at once, in the middle of a game if need be."""
+        """Stop the JVM at once, in the middle of a game if need be, closing all pipes and selector fds."""
         if self.proc is not None:
             try:
                 self.proc.kill()
                 self.proc.wait(timeout=10)
             except Exception:  # noqa: BLE001
                 pass
+            self._close_pipes_and_selector()
             self.proc = None
             self._read_buf.clear()
 
@@ -460,8 +510,10 @@ class ForgeWorker:
             except Exception:  # noqa: BLE001
                 try:
                     self.proc.kill()
+                    self.proc.wait(timeout=5)
                 except Exception:  # noqa: BLE001
                     pass
+            self._close_pipes_and_selector()
             self.proc = None
             self._read_buf.clear()
 

@@ -2,6 +2,7 @@
 
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, format_decision_prompt, format_state
 from .counterfact import (
+    load_counterfactuals,
     parse_swap_spec,
     render_counterfactual_report,
     run_counterfactual_batch,
@@ -24,6 +25,7 @@ from .stats import (
     align_deck_slots,
     analyze_plackett_burman,
     borda_scores,
+    ebh_reject,
     extract_finish_order,
     finish_ranks,
     fit_plackett_luce,
@@ -47,6 +49,7 @@ __all__ = [
     "borda_scores",
     "build_system_prompt",
     "default_forge_dir",
+    "ebh_reject",
     "ensure_bridge_compiled",
     "extract_finish_order",
     "find_java_bin",
@@ -58,6 +61,7 @@ __all__ = [
     "format_decision_prompt",
     "format_state",
     "latin_square_schedule",
+    "load_counterfactuals",
     "load_games",
     "msprt_paired",
     "parse_swap_spec",

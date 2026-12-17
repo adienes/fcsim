@@ -3,7 +3,8 @@ package fcsim.forge;
 import java.util.Random;
 
 /**
- * Deterministic, fast xoshiro256** PRNG extending {@link Random} with exact {@link #copy()} state cloning.
+ * Deterministic, thread-safe xoshiro256** PRNG extending {@link Random} with exact {@link #copy()}
+ * and {@link #restoreFrom(CloneableRandom)} state snapshotting (including cached Gaussian state).
  * Used for per-seat CRN streams and exact RNG state cloning at Branch-at-Draw counterfactual forks.
  */
 final class CloneableRandom extends Random {
@@ -13,18 +14,22 @@ final class CloneableRandom extends Random {
     private long s1;
     private long s2;
     private long s3;
+    private boolean haveGaussian = false;
+    private double nextGaussianVal = 0.0;
 
     CloneableRandom(long seed) {
         super(0L);
         initFromSeed(seed);
     }
 
-    private CloneableRandom(long s0, long s1, long s2, long s3) {
+    private CloneableRandom(long s0, long s1, long s2, long s3, boolean haveGaussian, double nextGaussianVal) {
         super(0L);
         this.s0 = s0;
         this.s1 = s1;
         this.s2 = s2;
         this.s3 = s3;
+        this.haveGaussian = haveGaussian;
+        this.nextGaussianVal = nextGaussianVal;
     }
 
     private void initFromSeed(long seed) {
@@ -36,20 +41,31 @@ final class CloneableRandom extends Random {
         if ((s0 | s1 | s2 | s3) == 0L) {
             s0 = 0x9E3779B97F4A7C15L;
         }
+        haveGaussian = false;
+        nextGaussianVal = 0.0;
     }
 
     @Override
     public synchronized void setSeed(long seed) {
-        // Note: super(0L) invokes setSeed before subclass constructor completes; initFromSeed handles it cleanly.
         initFromSeed(seed);
     }
 
-    /** Exact state snapshot: the clone produces the identical future sequence of random numbers. */
-    CloneableRandom copy() {
-        return new CloneableRandom(s0, s1, s2, s3);
+    /** Exact atomic state snapshot: the clone produces the identical future sequence including nextGaussian(). */
+    synchronized CloneableRandom copy() {
+        return new CloneableRandom(s0, s1, s2, s3, haveGaussian, nextGaussianVal);
     }
 
-    private long nextWord() {
+    /** Atomically restore this RNG's internal state from a prior snapshot (used to keep fork capture RNG-neutral). */
+    synchronized void restoreFrom(CloneableRandom snapshot) {
+        this.s0 = snapshot.s0;
+        this.s1 = snapshot.s1;
+        this.s2 = snapshot.s2;
+        this.s3 = snapshot.s3;
+        this.haveGaussian = snapshot.haveGaussian;
+        this.nextGaussianVal = snapshot.nextGaussianVal;
+    }
+
+    private synchronized long nextWord() {
         final long result = Long.rotateLeft(s1 * 5L, 7) * 9L;
         final long t = s1 << 17;
         s2 ^= s0;
@@ -69,6 +85,24 @@ final class CloneableRandom extends Random {
     @Override
     public long nextLong() {
         return nextWord();
+    }
+
+    @Override
+    public synchronized double nextGaussian() {
+        if (haveGaussian) {
+            haveGaussian = false;
+            return nextGaussianVal;
+        }
+        double v1, v2, s;
+        do {
+            v1 = 2.0 * nextDouble() - 1.0;
+            v2 = 2.0 * nextDouble() - 1.0;
+            s = v1 * v1 + v2 * v2;
+        } while (s >= 1.0 || s == 0.0);
+        double multiplier = StrictMath.sqrt(-2.0 * StrictMath.log(s) / s);
+        nextGaussianVal = v2 * multiplier;
+        haveGaussian = true;
+        return v1 * multiplier;
     }
 
     static long mix64(long z) {

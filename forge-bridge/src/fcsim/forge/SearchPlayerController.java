@@ -58,6 +58,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private final Game game;
     private final SearchConfig cfg;
     private final int seatIndex;
+    private boolean emitScoreSamples = false;
     final Stats stats = new Stats();
 
     private int decisionCounter;
@@ -78,6 +79,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
         this.game = game;
         this.cfg = cfg;
         this.seatIndex = seatIndex;
+        this.emitScoreSamples = (seatIndex == 0);
+    }
+
+    void setEmitScoreSamples(boolean emit) {
+        this.emitScoreSamples = emit;
     }
 
     private boolean inCopy() {
@@ -2171,9 +2177,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /** Once a turn, after combat: every player's evaluator score, for calibrating the softmax temperature.
-     * Only seat 0 samples, and only when using Forge's heuristic evaluator (avoids 4x duplicate bloat in result.json). */
+     * Only the elected searching seat samples, and only when using Forge's heuristic evaluator (avoids 4x duplicate bloat). */
     private void sampleScores() {
-        if (seatIndex != 0 || cfg.learned != null) {
+        if (!emitScoreSamples || cfg.learned != null) {
             return;
         }
         PhaseHandler ph = game.getPhaseHandler();

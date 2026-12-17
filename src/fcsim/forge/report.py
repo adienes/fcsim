@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -29,11 +30,18 @@ def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
 
 def _load_jsonl_file(path: Path) -> list[dict]:
     records: list[dict] = []
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for idx, raw_line in enumerate(lines):
         line = raw_line.strip()
         if not line:
             continue
-        data = json.loads(line)
+        try:
+            data = json.loads(line)
+        except json.JSONDecodeError:
+            if idx == len(lines) - 1:
+                print(f"Warning: skipping truncated trailing JSONL line in {path}", file=sys.stderr)
+                continue
+            raise
         if isinstance(data, dict):
             records.append(data)
     return records
@@ -70,8 +78,8 @@ def load_games(paths: list[str | Path]) -> list[dict]:
             seen_paths.add(res_file.resolve())
             found.append(json.loads(res_file.read_text(encoding="utf-8")))
             continue
-        # Compact JSONL shards in batch directory (results.jsonl or results-*.jsonl)
-        for jfile in sorted(p.glob("results*.jsonl")):
+        # Compact JSONL shards in batch directory (including nested timestamped subdirs from run_batch.py)
+        for jfile in sorted(p.rglob("results*.jsonl")):
             rp = jfile.resolve()
             if rp not in seen_paths:
                 seen_paths.add(rp)
@@ -134,7 +142,9 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         for seat_llm in (llm_meta.get("by_seat") or {}).values():
             fallback_reasons.update(seat_llm.get("fallback_reasons") or {})
 
-        for seat in stats.get("seats") or []:
+        seat_list = stats.get("seats") or []
+        default_rank = (len(seat_list) + 1) / 2.0 if seat_list else 2.5
+        for seat in seat_list:
             name = seat["name"]
             won = (not is_draw) and (winner == name)
             d = decks.setdefault(
@@ -159,7 +169,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             d["games"] += 1
             d["wins"] += int(won)
             d["borda_sum"] += borda_map.get(name, 0.5)
-            d["rank_sum"] += rank_map.get(name, 2.5)
+            d["rank_sum"] += rank_map.get(name, default_rank)
             d["modes"][seat.get("mode", "ai")] += 1
             d["turns"] += int(seat.get("turns") or 0)
             d["spells"] += int(seat.get("spells_cast") or 0)
@@ -182,10 +192,10 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             total_llm_fallbacks += ai_fb
             total_auto_passes += auto_p
 
-    # Fit Plackett-Luce model across all games' full finish orders (2.56x Fisher info over win/loss alone)
+    # Fit L2-penalized Plackett-Luce model across all games' full finish orders (pattern-compressed Newton-Raphson)
     pl_ratings = fit_plackett_luce(all_finish_orders)
 
-    # Unconfounded draw-turn stratified card attribution per deck
+    # Card attribution per deck (initial-position ITT + draw-turn stratified with cluster-robust SE)
     cards: dict[str, dict[str, dict]] = {
         name: stratified_card_attribution(games, name) for name in decks
     }
@@ -287,10 +297,10 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
             base_wr = summary["decks"][target]["win_rate"]
             lines.append("")
             lines.append(
-                f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by draw-turn stratified WR delta, min 2 seen):"
+                f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by pos/stratified WR delta, min 2 seen):"
             )
             lines.append(
-                "  card                                      seen  play%   stratΔ    openWR  win%|seen  stuck   dead   held"
+                "  card                                      seen  play%   stratΔ    ±SE    posΔ    openWR  win%|seen  stuck   dead   held"
             )
             rows = []
             for cname, c in summary["cards"][target].items():
@@ -299,18 +309,22 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
                 play_pct = c["played"] / c["seen"] if c["seen"] else 0.0
                 wr_seen = c["won_when_seen"] / c["seen"] if c["seen"] else 0.0
                 strat_d = c.get("stratified_wr_delta")
-                sort_key = strat_d if strat_d is not None else (wr_seen - base_wr)
+                strat_se = c.get("stratified_wr_se")
+                pos_d = c.get("pos_itt_wr_delta")
+                sort_key = pos_d if pos_d is not None else (strat_d if strat_d is not None else (wr_seen - base_wr))
                 strat_s = f"{strat_d * 100:+6.1f}%" if strat_d is not None else "      -"
+                se_s = f"{strat_se * 100:4.1f}%" if strat_se is not None else "    -"
+                pos_s = f"{pos_d * 100:+6.1f}%" if pos_d is not None else "      -"
                 open_wr = c.get("opening_hand_wr")
                 open_s = f"{open_wr * 100:5.1f}%" if open_wr is not None else "     -"
                 # turns it began in hand, per game it was seen in (games that logged hands only)
                 held = f"{c['turns_held'] / c['seen_logged']:5.1f}" if c.get("seen_logged") else "    -"
                 dead = f"{c['avg_dead_turns']:5.1f}" if c.get("avg_dead_turns") is not None else "    -"
-                rows.append((sort_key, c["seen"], cname, play_pct, strat_s, open_s, wr_seen, c["stuck_at_end"], dead, held))
+                rows.append((sort_key, c["seen"], cname, play_pct, strat_s, se_s, pos_s, open_s, wr_seen, c["stuck_at_end"], dead, held))
             rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
-            for _sk, seen, cname, play_pct, strat_s, open_s, wr_seen, stuck, dead, held in rows:
+            for _sk, seen, cname, play_pct, strat_s, se_s, pos_s, open_s, wr_seen, stuck, dead, held in rows:
                 lines.append(
-                    f"  {cname[:40]:<40} {seen:>5}  {play_pct * 100:4.0f}%  {strat_s}   {open_s}    {wr_seen * 100:5.1f}%  {stuck:>5}  {dead}  {held}"
+                    f"  {cname[:40]:<40} {seen:>5}  {play_pct * 100:4.0f}%  {strat_s}  {se_s}  {pos_s}   {open_s}    {wr_seen * 100:5.1f}%  {stuck:>5}  {dead}  {held}"
                 )
     return "\n".join(lines)
 

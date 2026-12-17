@@ -22,16 +22,18 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardFactory;
 import forge.game.card.CardView;
 import forge.game.event.GameEventCardChangeZone;
+import forge.game.event.GameEventGameStarted;
 import forge.game.event.GameEventMulligan;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventScry;
 import forge.game.event.GameEventSpellAbilityCast;
 import forge.game.event.GameEventSurveil;
 import forge.game.phase.PhaseHandler;
+import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.SpellAbility;
-import forge.game.spellability.SpellAbilityView;
+import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.zone.PlayerZone;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
@@ -47,24 +49,26 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Multi-Slot Amortized Branch-at-Draw ("Ghost-Card Counterfactuals") runner via {@link GameCopier}.
  *
- * <p>Plays a single base Commander game while monitoring {@code K} candidate 1-card swaps
- * {@code (out -> in)} in {@code target_seat}'s deck:
+ * <p>Key statistical and engine invariants:
  * <ul>
- *   <li>If watched card {@code A} is touched during opening hand or mulligans (before {@code GameStage.Play}),
- *       marks it as an {@code opening_hand}/{@code mulligan_hand} touch and replays the branch from turn 0
- *       with the identical seed and CRN slot-preserving shuffle ({@code B} in {@code A}'s exact slot).</li>
- *   <li>If watched card {@code A} is first touched during {@code GameStage.Play} (drawn, milled, exiled from
- *       library, scried/surveilled, or about to be seen by a library tutor/dig/draw spell on the stack), forks
- *       the exact {@link Game} state via {@link GameCopier} and clones the {@link CloneableRandom} RNG state at
- *       the next clean priority boundary (before any decision sees {@code A}), replaces {@code A} with {@code B}
- *       in the exact same zone/slot/card-ID of the copy, and plays ONLY the remaining suffix after the base game
- *       completes.</li>
- *   <li>If a watched card is never touched in the base game, no branch is needed (base and variant games are
- *       identical under CRN; {@code touched = false}, zero extra cost).</li>
+ *   <li><b>Exact slot card-ID watching:</b> Each swap watches the exact {@code Card.getId()} assigned to
+ *       its input slot {@code slotIndex} by {@link CrnShuffler}, so multi-copy cards (e.g. swapping 1 basic
+ *       Mountain out of 30) trigger ONLY when that specific slot's card is touched.</li>
+ *   <li><b>Matched control double-fork:</b> At every priority boundary where one or more {@code GAME_COPIER}
+ *       variant forks are captured, a single shared control copy ({@code A -> A}, no replacement) is built
+ *       through the exact same controller, search seed, and cloned RNG path, eliminating fork-artifact bias
+ *       from {@code Y(variant) - Y(control)} and directly measuring {@code control_diverged_from_base}.</li>
+ *   <li><b>Whitelist-only {@code GAME_COPIER} policy:</b> Mid-game copies are used only for clean non-combat
+ *       turn draws or pre-resolution simple draw/scry/surveil/dig spells where no stack entry references the
+ *       watched card; all other touches (opening/mulligan hands, multi-origin tutors, opponent library searches,
+ *       combat draws, reveal/mill triggers) run cleanly as exact {@code FROM_START} CRN replays.</li>
+ *   <li><b>RNG-neutral capture:</b> Capturing copies snapshots and restores the live {@link CloneableRandom}
+ *       so the base game's RNG stream is bit-for-bit identical to a plain {@code run_game}.</li>
  * </ul>
  */
 final class CounterfactualRunner {
@@ -79,6 +83,7 @@ final class CounterfactualRunner {
         final PaperCard inPaper;
         final int slotIndex;
         final String invalidError;
+        int watchedCardId = -1;
 
         SwapSpec(int index, String id, String outName, String inName,
                  PaperCard outPaper, PaperCard inPaper, int slotIndex, String invalidError) {
@@ -115,24 +120,47 @@ final class CounterfactualRunner {
         }
     }
 
+    /** Shared matched control fork (A -> A) captured at a single priority boundary for all GAME_COPIER variants there. */
+    private static final class ControlFork {
+        final int forkPointId;
+        final long forkSearchSeed;
+        Game copy;
+        GameTracker tracker;
+        CloneableRandom rng;
+        JsonObject outcome; // cached once run
+
+        ControlFork(int forkPointId, long forkSearchSeed, Game copy, GameTracker tracker, CloneableRandom rng) {
+            this.forkPointId = forkPointId;
+            this.forkSearchSeed = forkSearchSeed;
+            this.copy = copy;
+            this.tracker = tracker;
+            this.rng = rng;
+        }
+    }
+
     private static final class SavedBranch {
         final SwapSpec swap;
         final ForkMode mode;
         final String touchReason;
         final int touchRound;
         final int touchTurn;
-        final Game copy;
-        final GameTracker tracker;
-        final CloneableRandom rng;
+        final long forkSearchSeed;
+        final ControlFork control;
+        Game copy;
+        GameTracker tracker;
+        CloneableRandom rng;
         final String copyError;
 
         SavedBranch(SwapSpec swap, ForkMode mode, String touchReason, int touchRound, int touchTurn,
-                    Game copy, GameTracker tracker, CloneableRandom rng, String copyError) {
+                    long forkSearchSeed, ControlFork control, Game copy, GameTracker tracker,
+                    CloneableRandom rng, String copyError) {
             this.swap = swap;
             this.mode = mode;
             this.touchReason = touchReason;
             this.touchRound = touchRound;
             this.touchTurn = touchTurn;
+            this.forkSearchSeed = forkSearchSeed;
+            this.control = control;
             this.copy = copy;
             this.tracker = tracker;
             this.rng = rng;
@@ -159,7 +187,6 @@ final class CounterfactualRunner {
         SearchConfig baseSearchCfg = SearchConfig.fromJson(
                 cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
 
-        // Parse seat specs and slot orders once
         List<String> seatNames = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
         List<List<PaperCard>> seatSlotCards = new ArrayList<>();
@@ -181,7 +208,7 @@ final class CounterfactualRunner {
         String targetName = seatNames.get(targetSeat);
         List<PaperCard> targetSlots = seatSlotCards.get(targetSeat);
 
-        // Validate all swaps cleanly (an invalid swap logs an error in its branch entry without crashing the base game)
+        // Validate all swaps cleanly (an invalid swap records an error without crashing the base game or siblings)
         JsonArray swapsJson = cmd.has("swaps") ? cmd.getAsJsonArray("swaps") : new JsonArray();
         List<SwapSpec> allSwaps = new ArrayList<>();
         List<SwapSpec> validSwaps = new ArrayList<>();
@@ -218,10 +245,10 @@ final class CounterfactualRunner {
             }
         }
 
-        // Run base game with WatchListener monitoring all valid swaps simultaneously
+        // Run base game with WatchListener monitoring all valid swaps simultaneously by exact slot Card ID
         MyRandom.setRandom(new CloneableRandom(seed));
         List<RegisteredPlayer> basePlayers = buildRegisteredPlayers(
-                seatsJson, seatNames, seatModes, seatCommanders, seatSlotCards, useSimAi, baseSearchCfg);
+                seatNames, seatModes, seatCommanders, seatSlotCards, useSimAi, baseSearchCfg);
         GameRules rules = new GameRules(GameType.Commander);
         rules.setGamesPerMatch(1);
         rules.setSimTimeout(timeoutSec);
@@ -231,13 +258,16 @@ final class CounterfactualRunner {
         CrnShuffler crnShuffler = new CrnShuffler(baseGame, seed, seatSlotCards);
         baseGame.subscribeToEvents(crnShuffler);
         GameTracker baseTracker = new GameTracker(baseGame, maxRounds);
+        baseTracker.setCrnShuffler(crnShuffler);
+        AtomicLong excludedCaptureMs = new AtomicLong(0L);
         if (timeoutSec > 0) {
-            baseTracker.setDeadline(t0 + timeoutSec * 1000L, () -> 0L);
+            baseTracker.setDeadline(t0 + timeoutSec * 1000L, excludedCaptureMs::get);
         }
         baseGame.subscribeToEvents(baseTracker);
 
         WatchListener watcher = new WatchListener(
-                baseGame, targetName, validSwaps, crnShuffler, baseTracker, maxRounds);
+                baseGame, targetSeat, targetName, validSwaps, crnShuffler, baseTracker,
+                maxRounds, seed, excludedCaptureMs);
         baseGame.subscribeToEvents(watcher);
 
         String baseError = null;
@@ -249,13 +279,10 @@ final class CounterfactualRunner {
         }
         long baseElapsedMs = GameTracker.clockMs() - t0;
 
-        // If any pending forks were queued right as the game ended (before another priority event),
-        // record them as from-start fallback so we don't drop a touched swap.
         watcher.flushUnprocessedAsFromStart();
-
         JsonObject baseSummary = summarizeOutcome(baseGame, baseTracker, targetName, baseError, baseElapsedMs);
 
-        // Now execute every triggered branch sequentially (base game is already finished!)
+        // Execute every triggered branch sequentially, sharing each ControlFork across swaps at that fork point
         Map<Integer, SavedBranch> branchByIndex = watcher.getBranchesBySwapIndex();
         JsonArray branchesArr = new JsonArray();
         for (SwapSpec spec : allSwaps) {
@@ -287,11 +314,47 @@ final class CounterfactualRunner {
             long bt0 = GameTracker.clockMs();
             JsonObject branchOutcome;
             if (br.mode == ForkMode.GAME_COPIER && br.copy != null) {
-                branchOutcome = runCopiedBranch(
-                        br, cmd, seed, seatModes, useSimAi, branchTimeoutSec, targetName, bt0);
+                // Run the shared matched control fork (A -> A) once per distinct fork point
+                ControlFork ctrl = br.control;
+                if (ctrl != null && ctrl.outcome == null) {
+                    long ct0 = GameTracker.clockMs();
+                    ctrl.outcome = runCopiedGame(
+                            ctrl.copy, ctrl.tracker, ctrl.rng, cmd, ctrl.forkSearchSeed,
+                            seatModes, useSimAi, branchTimeoutSec, targetName, ct0);
+                    // Release memory immediately
+                    ctrl.copy = null;
+                    ctrl.tracker = null;
+                    ctrl.rng = null;
+                }
+                branchOutcome = runCopiedGame(
+                        br.copy, br.tracker, br.rng, cmd, br.forkSearchSeed,
+                        seatModes, useSimAi, branchTimeoutSec, targetName, bt0);
+                // Release memory immediately
+                br.copy = null;
+                br.tracker = null;
+                br.rng = null;
+
+                if (ctrl != null && ctrl.outcome != null) {
+                    JsonObject co = ctrl.outcome;
+                    if (co.has("winner")) {
+                        bo.addProperty("control_winner", co.get("winner").getAsString());
+                    }
+                    bo.addProperty("control_is_draw", co.get("is_draw").getAsBoolean());
+                    bo.addProperty("control_win_condition", co.get("win_condition").getAsString());
+                    bo.addProperty("control_rounds", co.get("rounds").getAsInt());
+                    bo.addProperty("control_target_won", co.get("target_won").getAsBoolean());
+                    bo.addProperty("control_target_finish_rank", co.get("target_finish_rank").getAsDouble());
+                    bo.addProperty("control_target_borda", co.get("target_borda").getAsDouble());
+                    bo.add("control_finish_order", co.get("finish_order").deepCopy());
+                    if (co.has("error")) {
+                        bo.addProperty("control_error", co.get("error").getAsString());
+                    }
+                    boolean diverged = !outcomesEqual(co, baseSummary);
+                    bo.addProperty("control_diverged_from_base", diverged);
+                }
             } else {
                 branchOutcome = runFromStartBranch(
-                        spec, seatsJson, seatNames, seatModes, seatCommanders, seatSlotCards,
+                        spec, seatNames, seatModes, seatCommanders, seatSlotCards,
                         targetSeat, targetName, seed, maxRounds, branchTimeoutSec, useSimAi, cmd, bt0);
             }
             for (Map.Entry<String, JsonElement> e : branchOutcome.entrySet()) {
@@ -313,8 +376,16 @@ final class CounterfactualRunner {
         return res;
     }
 
+    private static boolean outcomesEqual(JsonObject a, JsonObject b) {
+        String wa = a.has("winner") ? a.get("winner").getAsString() : "";
+        String wb = b.has("winner") ? b.get("winner").getAsString() : "";
+        return wa.equals(wb)
+                && a.get("is_draw").getAsBoolean() == b.get("is_draw").getAsBoolean()
+                && a.get("rounds").getAsInt() == b.get("rounds").getAsInt()
+                && a.get("finish_order").equals(b.get("finish_order"));
+    }
+
     private static List<RegisteredPlayer> buildRegisteredPlayers(
-            JsonArray seatsJson,
             List<String> seatNames,
             List<String> seatModes,
             List<JsonArray> seatCommanders,
@@ -359,7 +430,6 @@ final class CounterfactualRunner {
 
     private static JsonObject runFromStartBranch(
             SwapSpec spec,
-            JsonArray seatsJson,
             List<String> seatNames,
             List<String> seatModes,
             List<JsonArray> seatCommanders,
@@ -384,7 +454,7 @@ final class CounterfactualRunner {
         SearchConfig searchCfg = SearchConfig.fromJson(
                 cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
         List<RegisteredPlayer> players = buildRegisteredPlayers(
-                seatsJson, seatNames, seatModes, seatCommanders, modifiedSlots, useSimAi, searchCfg);
+                seatNames, seatModes, seatCommanders, modifiedSlots, useSimAi, searchCfg);
         GameRules rules = new GameRules(GameType.Commander);
         rules.setGamesPerMatch(1);
         rules.setSimTimeout(branchTimeoutSec);
@@ -394,6 +464,7 @@ final class CounterfactualRunner {
         CrnShuffler shuffler = new CrnShuffler(game, seed, modifiedSlots);
         game.subscribeToEvents(shuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
+        tracker.setCrnShuffler(shuffler);
         if (branchTimeoutSec > 0) {
             tracker.setDeadline(bt0 + branchTimeoutSec * 1000L, () -> 0L);
         }
@@ -410,25 +481,24 @@ final class CounterfactualRunner {
         return summarizeOutcome(game, tracker, targetName, err, elapsed);
     }
 
-    private static JsonObject runCopiedBranch(
-            SavedBranch br,
+    private static JsonObject runCopiedGame(
+            Game copy,
+            GameTracker tracker,
+            CloneableRandom rng,
             JsonObject cmd,
-            long seed,
+            long forkSearchSeed,
             List<String> seatModes,
             boolean useSimAi,
             int branchTimeoutSec,
             String targetName,
             long bt0) {
-        Game copy = br.copy;
-        GameTracker tracker = br.tracker;
         String err = null;
         try {
             // Clear simulationCopy so SearchPlayerController searches normally in the branch suffix
             setSimulationCopy(copy, false);
             Set<AIOption> aiOpts = useSimAi ? EnumSet.of(AIOption.USE_HYBRID_SIMULATION) : Collections.emptySet();
             SearchConfig searchCfg = SearchConfig.fromJson(
-                    cmd.has("search") ? cmd.getAsJsonObject("search") : null,
-                    CloneableRandom.deriveSeed(seed, 0x517CC1B727220A95L ^ (br.swap.index + 1L)));
+                    cmd.has("search") ? cmd.getAsJsonObject("search") : null, forkSearchSeed);
 
             List<Player> players = copy.getRegisteredPlayers();
             for (int i = 0; i < players.size() && i < seatModes.size(); i++) {
@@ -451,7 +521,7 @@ final class CounterfactualRunner {
                 tracker.setDeadline(bt0 + branchTimeoutSec * 1000L, () -> 0L);
             }
             copy.subscribeToEvents(tracker);
-            MyRandom.setRandom(br.rng);
+            MyRandom.setRandom(rng);
             copy.getPhaseHandler().mainGameLoop();
         } catch (Throwable t) {
             t.printStackTrace(System.err);
@@ -525,37 +595,38 @@ final class CounterfactualRunner {
         return out;
     }
 
-    /** Monitors watched cards in the base game and takes GameCopier forks at clean priority boundaries. */
+    /** Monitors watched slot card IDs in the base game and captures RNG-neutral forks + matched controls. */
     private static final class WatchListener {
         private final Game game;
+        private final int targetSeat;
         private final String targetName;
         private final CrnShuffler crnShuffler;
         private final GameTracker baseTracker;
         private final int maxRounds;
+        private final long baseSeed;
+        private final AtomicLong excludedCaptureMs;
 
-        /** Card name (lowercase) -> swaps watching that card. */
-        private final Map<String, List<SwapSpec>> watchedByName = new HashMap<>();
         private final List<SwapSpec> allWatched;
+        /** Exact Forge Card ID -> swaps watching that specific deck slot. */
+        private final Map<Integer, List<SwapSpec>> watchedByCardId = new HashMap<>();
         private final Set<Integer> triggeredIndices = new HashSet<>();
         private final List<PendingFork> pendingForks = new ArrayList<>();
         private final Map<Integer, SavedBranch> savedBranches = new LinkedHashMap<>();
         private int targetMulligans = 0;
+        private int forkPointSeq = 0;
 
-        WatchListener(Game game, String targetName, List<SwapSpec> swaps,
-                      CrnShuffler crnShuffler, GameTracker baseTracker, int maxRounds) {
+        WatchListener(Game game, int targetSeat, String targetName, List<SwapSpec> swaps,
+                      CrnShuffler crnShuffler, GameTracker baseTracker, int maxRounds,
+                      long baseSeed, AtomicLong excludedCaptureMs) {
             this.game = game;
+            this.targetSeat = targetSeat;
             this.targetName = targetName;
             this.crnShuffler = crnShuffler;
             this.baseTracker = baseTracker;
             this.maxRounds = maxRounds;
+            this.baseSeed = baseSeed;
+            this.excludedCaptureMs = excludedCaptureMs;
             this.allWatched = swaps;
-            for (SwapSpec s : swaps) {
-                watchedByName.computeIfAbsent(s.outPaper.getName().toLowerCase(), k -> new ArrayList<>()).add(s);
-                String disp = s.outPaper.getDisplayName().toLowerCase();
-                if (!disp.equals(s.outPaper.getName().toLowerCase())) {
-                    watchedByName.computeIfAbsent(disp, k -> new ArrayList<>()).add(s);
-                }
-            }
         }
 
         Map<Integer, SavedBranch> getBranchesBySwapIndex() {
@@ -571,6 +642,25 @@ final class CounterfactualRunner {
             return null;
         }
 
+        /** Bind each swap to its exact post-CrnShuffler slot Card ID right before opening hands are drawn. */
+        private void ensureCardIdsBound() {
+            if (!watchedByCardId.isEmpty() || allWatched.isEmpty()) {
+                return;
+            }
+            for (SwapSpec sw : allWatched) {
+                int cid = crnShuffler.getSlotCardId(targetSeat, sw.slotIndex);
+                sw.watchedCardId = cid;
+                if (cid >= 0) {
+                    watchedByCardId.computeIfAbsent(cid, k -> new ArrayList<>()).add(sw);
+                }
+            }
+        }
+
+        @Subscribe
+        public void onGameStarted(GameEventGameStarted ev) {
+            ensureCardIdsBound();
+        }
+
         @Subscribe
         public void onMulligan(GameEventMulligan ev) {
             if (ev.player() != null && targetName.equals(ev.player().getName())) {
@@ -580,32 +670,33 @@ final class CounterfactualRunner {
 
         @Subscribe
         public void onCardChangeZone(GameEventCardChangeZone ev) {
+            ensureCardIdsBound();
             if (ev.card() == null || ev.to() == null) return;
             CardView cv = ev.card();
             if (cv.isToken() || cv.getOwner() == null || !targetName.equals(cv.getOwner().getName())) {
                 return;
             }
-            List<SwapSpec> matching = watchedByName.get(cv.getName().toLowerCase());
+            List<SwapSpec> matching = watchedByCardId.get(cv.getId());
             if (matching == null) return;
 
             ZoneType toZone = ev.to().zoneType();
             ZoneType fromZone = ev.from() != null ? ev.from().zoneType() : null;
 
-            // Pre-Play opening hand or mulligan hand touch -> replay cleanly from turn 0 with CRN slot swap
+            // Pre-Play opening hand or mulligan hand touch -> exact FROM_START CRN replay
             if (game.getAge() != GameStage.Play) {
                 if (toZone == ZoneType.Hand) {
                     String reason = targetMulligans > 0 ? "mulligan_hand" : "opening_hand";
                     for (SwapSpec sw : matching) {
                         if (triggeredIndices.add(sw.index)) {
                             savedBranches.put(sw.index, new SavedBranch(
-                                    sw, ForkMode.FROM_START, reason, 0, 0, null, null, null, null));
+                                    sw, ForkMode.FROM_START, reason, 0, 0, baseSeed, null, null, null, null, null));
                         }
                     }
                 }
                 return;
             }
 
-            // Mid-game: card left targetPlayer's library
+            // Mid-game: watched slot card left targetPlayer's library
             if (fromZone == ZoneType.Library) {
                 String reason = switch (toZone) {
                     case Hand -> "draw";
@@ -617,9 +708,26 @@ final class CounterfactualRunner {
                 };
                 int round = Math.max(1, baseTracker.getCurrentRound());
                 int turn = Math.max(1, baseTracker.getTotalTurns());
+
+                // Whitelist-only GAME_COPIER policy (C3 + H3):
+                // Only a clean non-combat turn-based draw to Hand with empty stack may use post-move GAME_COPIER.
+                // Mill, exile, combat draws, reveal/resolve draws, or draws while spells/triggers are on stack
+                // route cleanly to FROM_START so A's identity can never contaminate triggers or decisions.
+                PhaseHandler ph = game.getPhaseHandler();
+                boolean cleanTurnDraw = (toZone == ZoneType.Hand)
+                        && ph.getPhase() == PhaseType.DRAW
+                        && !ph.inCombat()
+                        && ph.getPlayerTurn() != null
+                        && targetName.equals(ph.getPlayerTurn().getName())
+                        && game.getStack().isEmpty();
+
                 for (SwapSpec sw : matching) {
-                    if (triggeredIndices.add(sw.index)) {
-                        pendingForks.add(new PendingFork(sw, reason, toZone, round, turn));
+                    if (!triggeredIndices.add(sw.index)) continue;
+                    if (cleanTurnDraw) {
+                        pendingForks.add(new PendingFork(sw, reason, ZoneType.Hand, round, turn));
+                    } else {
+                        savedBranches.put(sw.index, new SavedBranch(
+                                sw, ForkMode.FROM_START, reason, round, turn, baseSeed, null, null, null, null, null));
                     }
                 }
             }
@@ -630,21 +738,17 @@ final class CounterfactualRunner {
             if (game.getAge() != GameStage.Play || ev.sa() == null) return;
             Player target = targetPlayer();
             if (target == null || target.hasLost()) return;
-            SpellAbilityView sav = ev.sa();
-            if (sav.getHostCard() == null || sav.getHostCard().getController() == null) return;
-            if (!targetName.equals(sav.getHostCard().getController().getName())) return;
+            if (game.getStack().isEmpty()) return;
 
-            // Inspect the real SpellAbility on the top of stack (if present) for library tutors / scry / surveil / dig
-            SpellAbility realSa = null;
-            if (!game.getStack().isEmpty()) {
-                realSa = game.getStack().peekAbility();
-            }
+            SpellAbility realSa = game.getStack().peekAbility();
             if (realSa == null) return;
 
-            checkLibraryInspectingSa(realSa, target);
+            boolean isTargetController = realSa.getActivatingPlayer() != null
+                    && targetName.equals(realSa.getActivatingPlayer().getName());
+            checkLibraryInspectingSa(realSa, target, isTargetController);
         }
 
-        private void checkLibraryInspectingSa(SpellAbility rootSa, Player target) {
+        private void checkLibraryInspectingSa(SpellAbility rootSa, Player target, boolean isTargetController) {
             CardCollectionView lib = target.getCardsIn(ZoneType.Library);
             if (lib.isEmpty()) return;
 
@@ -652,76 +756,133 @@ final class CounterfactualRunner {
             boolean isLandOnlyTutor = false;
             int topInspectDepth = 0;
             String topReason = null;
+            boolean hasComplexSubAbility = false;
 
             for (SpellAbility sa = rootSa; sa != null; sa = sa.getSubAbility()) {
                 ApiType api = sa.getApi();
                 if (api == null) continue;
-                if ((api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll)
-                        && "Library".equalsIgnoreCase(sa.getParam("Origin"))) {
-                    String changeType = sa.getParamOrDefault("ChangeType", "");
-                    if (changeType.toLowerCase().contains("land")
-                            && !changeType.toLowerCase().contains("nonland")
-                            && !changeType.contains(",")) {
+                String origin = sa.getParamOrDefault("Origin", "");
+                boolean originHasLibrary = false;
+                if (!origin.isEmpty()) {
+                    for (String part : origin.split(",")) {
+                        if ("Library".equalsIgnoreCase(part.trim())) {
+                            originHasLibrary = true;
+                            break;
+                        }
+                    }
+                }
+
+                if ((api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll) && originHasLibrary) {
+                    // Check if EVERY comma-separated ChangeType clause is strictly a land type (fixes fetchlands!)
+                    if (isStrictLandOnlyChangeType(sa.getParamOrDefault("ChangeType", ""))) {
                         isLandOnlyTutor = true;
                     } else {
                         isTutor = true;
                     }
-                } else if (api == ApiType.Scry) {
+                } else if (isTargetController && api == ApiType.Scry) {
                     topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("ScryNum"), 4));
                     topReason = "scry";
-                } else if (api == ApiType.Surveil) {
+                } else if (isTargetController && api == ApiType.Surveil) {
                     topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("Amount"), 4));
                     topReason = "surveil";
-                } else if (api == ApiType.Dig) {
+                } else if (isTargetController && api == ApiType.Dig) {
                     topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("DigNum"), 7));
                     topReason = "dig";
-                } else if (api == ApiType.Draw) {
-                    // For multi-draw spells like Brainstorm/Ponder that also make choices while resolving,
-                    // forking before resolution swaps A -> B cleanly in the library!
+                } else if (isTargetController && api == ApiType.Draw) {
                     int nDraw = parseDepth(sa.getParam("NumCards"), 1);
                     if (nDraw >= 2 || rootSa.getSubAbility() != null) {
                         topInspectDepth = Math.max(topInspectDepth, nDraw);
                         topReason = "draw";
                     }
+                } else if (sa != rootSa) {
+                    hasComplexSubAbility = true;
                 }
+            }
+
+            // If an opponent casts a library-search spell (e.g., Praetor's Grasp, Bribery, Acquire),
+            // check whether it can search the target player's library; if so, route conservatively to FROM_START.
+            if (!isTargetController && (isTutor || isLandOnlyTutor)) {
+                String defined = rootSa.getParamOrDefault("Defined", "").toLowerCase();
+                if (!defined.isEmpty() && defined.equals("you")) {
+                    // Opponent searching their own library only -> does not touch targetPlayer's library
+                    return;
+                }
+                int round = Math.max(1, baseTracker.getCurrentRound());
+                int turn = Math.max(1, baseTracker.getTotalTurns());
+                Set<Integer> libIds = new HashSet<>();
+                for (Card c : lib) libIds.add(c.getId());
+                for (SwapSpec sw : allWatched) {
+                    if (triggeredIndices.contains(sw.index) || !libIds.contains(sw.watchedCardId)) continue;
+                    if (!isTutor && isLandOnlyTutor && !isLandRelevant(sw)) continue;
+                    if (triggeredIndices.add(sw.index)) {
+                        savedBranches.put(sw.index, new SavedBranch(
+                                sw, ForkMode.FROM_START, "opponent_library_search", round, turn,
+                                baseSeed, null, null, null, null, null));
+                    }
+                }
+                return;
             }
 
             int round = Math.max(1, baseTracker.getCurrentRound());
             int turn = Math.max(1, baseTracker.getTotalTurns());
+            boolean inCombat = game.getPhaseHandler().inCombat();
 
             if (isTutor || isLandOnlyTutor) {
-                Set<String> inLib = new HashSet<>();
-                for (Card c : lib) inLib.add(c.getName().toLowerCase());
+                Set<Integer> libIds = new HashSet<>();
+                for (Card c : lib) libIds.add(c.getId());
                 for (SwapSpec sw : allWatched) {
-                    if (triggeredIndices.contains(sw.index)) continue;
-                    String key = sw.outPaper.getName().toLowerCase();
-                    if (!inLib.contains(key)) continue;
-                    if (!isTutor && isLandOnlyTutor) {
-                        boolean landRelevant = sw.outPaper.getRules().getType().isLand()
-                                || sw.inPaper.getRules().getType().isLand();
-                        if (!landRelevant) continue;
-                    }
+                    if (triggeredIndices.contains(sw.index) || !libIds.contains(sw.watchedCardId)) continue;
+                    if (!isTutor && isLandOnlyTutor && !isLandRelevant(sw)) continue;
                     if (triggeredIndices.add(sw.index)) {
-                        pendingForks.add(new PendingFork(sw, "tutor", ZoneType.Library, round, turn));
+                        // Tutors route cleanly to FROM_START so multi-origin/complex tutors never suffer copy drift
+                        savedBranches.put(sw.index, new SavedBranch(
+                                sw, ForkMode.FROM_START, "tutor", round, turn,
+                                baseSeed, null, null, null, null, null));
                     }
                 }
             }
 
             if (topInspectDepth > 0 && topReason != null) {
                 int limit = Math.min(topInspectDepth, lib.size());
-                Set<String> topNames = new HashSet<>();
+                Set<Integer> topIds = new HashSet<>();
                 for (int i = 0; i < limit; i++) {
-                    topNames.add(lib.get(i).getName().toLowerCase());
+                    topIds.add(lib.get(i).getId());
                 }
+                boolean allowCopy = !inCombat && !hasComplexSubAbility;
                 for (SwapSpec sw : allWatched) {
-                    if (triggeredIndices.contains(sw.index)) continue;
-                    if (topNames.contains(sw.outPaper.getName().toLowerCase())) {
-                        if (triggeredIndices.add(sw.index)) {
+                    if (triggeredIndices.contains(sw.index) || !topIds.contains(sw.watchedCardId)) continue;
+                    if (triggeredIndices.add(sw.index)) {
+                        if (allowCopy) {
                             pendingForks.add(new PendingFork(sw, topReason, ZoneType.Library, round, turn));
+                        } else {
+                            savedBranches.put(sw.index, new SavedBranch(
+                                    sw, ForkMode.FROM_START, topReason, round, turn,
+                                    baseSeed, null, null, null, null, null));
                         }
                     }
                 }
             }
+        }
+
+        private static boolean isLandRelevant(SwapSpec sw) {
+            return sw.outPaper.getRules().getType().isLand()
+                    || sw.inPaper.getRules().getType().isLand();
+        }
+
+        /** True iff ChangeType is non-empty and EVERY comma-separated alternative is strictly a land type (e.g. fetchlands). */
+        static boolean isStrictLandOnlyChangeType(String changeType) {
+            if (changeType == null || changeType.isBlank()) return false;
+            String[] clauses = changeType.split(",");
+            boolean sawAny = false;
+            for (String raw : clauses) {
+                String c = raw.trim().toLowerCase();
+                if (c.isEmpty()) continue;
+                sawAny = true;
+                if (c.contains("nonland") || !c.contains("land")) {
+                    return false;
+                }
+            }
+            return sawAny;
         }
 
         @Subscribe
@@ -738,27 +899,26 @@ final class CounterfactualRunner {
             checkPostLibraryLook(ev.toLibrary(), 0, "surveil");
         }
 
-        /** Post-facto scry/surveil safety net (e.g. triggered scry): if A was just looked at, use FROM_START so B gets its own scry choice. */
         private void checkPostLibraryLook(int topCount, int bottomCount, String reason) {
             Player target = targetPlayer();
             if (target == null) return;
             CardCollectionView lib = target.getCardsIn(ZoneType.Library);
             if (lib.isEmpty()) return;
-            Set<String> touchedNames = new HashSet<>();
+            Set<Integer> touchedIds = new HashSet<>();
             for (int i = 0; i < Math.min(topCount, lib.size()); i++) {
-                touchedNames.add(lib.get(i).getName().toLowerCase());
+                touchedIds.add(lib.get(i).getId());
             }
             for (int i = Math.max(0, lib.size() - bottomCount); i < lib.size(); i++) {
-                touchedNames.add(lib.get(i).getName().toLowerCase());
+                touchedIds.add(lib.get(i).getId());
             }
             int round = Math.max(1, baseTracker.getCurrentRound());
             int turn = Math.max(1, baseTracker.getTotalTurns());
             for (SwapSpec sw : allWatched) {
-                if (!triggeredIndices.contains(sw.index)
-                        && touchedNames.contains(sw.outPaper.getName().toLowerCase())) {
+                if (!triggeredIndices.contains(sw.index) && touchedIds.contains(sw.watchedCardId)) {
                     if (triggeredIndices.add(sw.index)) {
                         savedBranches.put(sw.index, new SavedBranch(
-                                sw, ForkMode.FROM_START, reason, round, turn, null, null, null, null));
+                                sw, ForkMode.FROM_START, reason, round, turn,
+                                baseSeed, null, null, null, null, null));
                     }
                 }
             }
@@ -769,23 +929,100 @@ final class CounterfactualRunner {
             if (pendingForks.isEmpty() || game.isGameOver()) {
                 return;
             }
+            long captureStart = GameTracker.clockMs();
             List<PendingFork> batch = new ArrayList<>(pendingForks);
             pendingForks.clear();
             Player target = targetPlayer();
             if (target == null) {
                 return;
             }
-            for (PendingFork pf : batch) {
-                savedBranches.put(pf.swap.index, captureFork(pf, target));
+
+            // Snapshot the live RNG before ANY copy operation so fork capture is 100% RNG-neutral for the base game!
+            CloneableRandom liveRng = crnShuffler.getPlayRng();
+            if (liveRng == null) {
+                for (PendingFork pf : batch) {
+                    savedBranches.put(pf.swap.index, fallbackFromStart(pf, "cloneable RNG unavailable"));
+                }
+                return;
+            }
+            CloneableRandom savedRng = liveRng.copy();
+            int fpId = ++forkPointSeq;
+            long forkSearchSeed = CloneableRandom.deriveSeed(baseSeed, 0x517CC1B727220A95L ^ fpId);
+
+            try {
+                // Verify combat did not start and check stack references per swap
+                boolean inCombat = game.getPhaseHandler().inCombat();
+                List<PendingFork> copyEligible = new ArrayList<>();
+                for (PendingFork pf : batch) {
+                    if (inCombat) {
+                        savedBranches.put(pf.swap.index, fallbackFromStart(pf, "in combat at capture"));
+                    } else if (stackReferencesCardId(game, pf.swap.watchedCardId)) {
+                        savedBranches.put(pf.swap.index, fallbackFromStart(pf, "stack entry references watched card"));
+                    } else {
+                        copyEligible.add(pf);
+                    }
+                }
+                if (copyEligible.isEmpty()) {
+                    return;
+                }
+
+                // Materialize ONE shared matched control fork (A -> A) at this priority boundary
+                ControlFork control = null;
+                try {
+                    GameCopier ctrlCopier = new GameCopier(game).withStack(true);
+                    Game ctrlCopy = ctrlCopier.makeCopy();
+                    syncPhaseHandler(game, ctrlCopy, ctrlCopier);
+                    ctrlCopy.getAction().checkStateEffects(true);
+                    ctrlCopy.getTriggerHandler().resetActiveTriggers();
+                    GameTracker ctrlTracker = GameTracker.forkedFrom(ctrlCopy, maxRounds, baseTracker);
+                    ctrlCopier.release();
+                    control = new ControlFork(fpId, forkSearchSeed, ctrlCopy, ctrlTracker, savedRng.copy());
+                } catch (Throwable t) {
+                    t.printStackTrace(System.err);
+                    String err = "control copy failed: " + t.getClass().getSimpleName() + ": " + t.getMessage();
+                    for (PendingFork pf : copyEligible) {
+                        savedBranches.put(pf.swap.index, fallbackFromStart(pf, err));
+                    }
+                    return;
+                }
+
+                for (PendingFork pf : copyEligible) {
+                    savedBranches.put(pf.swap.index, captureVariantFork(pf, target, forkSearchSeed, control, savedRng));
+                }
+            } finally {
+                // Restore base game's RNG to exact pre-capture state so base game is untouched!
+                liveRng.restoreFrom(savedRng);
+                excludedCaptureMs.addAndGet(Math.max(0L, GameTracker.clockMs() - captureStart));
             }
         }
 
-        private SavedBranch captureFork(PendingFork pf, Player target) {
-            // If card already entered Battlefield or Stack (e.g. Cascade / Polymorph), fall back cleanly to FROM_START
+        private static boolean stackReferencesCardId(Game game, int cardId) {
+            if (cardId < 0) return false;
+            for (SpellAbilityStackInstance si : game.getStack()) {
+                SpellAbility sa = si.getSpellAbility();
+                if (sa == null) continue;
+                if (sa.getHostCard() != null && sa.getHostCard().getId() == cardId) {
+                    return true;
+                }
+                if (sa.getTargets() != null) {
+                    for (Card tc : sa.getTargets().getTargetCards()) {
+                        if (tc.getId() == cardId) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private SavedBranch fallbackFromStart(PendingFork pf, String reason) {
+            return new SavedBranch(
+                    pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
+                    baseSeed, null, null, null, null, reason);
+        }
+
+        private SavedBranch captureVariantFork(
+                PendingFork pf, Player target, long forkSearchSeed, ControlFork control, CloneableRandom savedRng) {
             if (pf.expectedZone == ZoneType.Battlefield || pf.expectedZone == ZoneType.Stack) {
-                return new SavedBranch(
-                        pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
-                        null, null, null, "card entered " + pf.expectedZone + " before priority boundary");
+                return fallbackFromStart(pf, "card entered " + pf.expectedZone + " before priority boundary");
             }
             try {
                 GameCopier copier = new GameCopier(game).withStack(true);
@@ -793,49 +1030,40 @@ final class CounterfactualRunner {
                 syncPhaseHandler(game, copy, copier);
                 Player copiedTarget = copier.find(target);
 
-                boolean swapped = replaceCardInCopy(copy, copiedTarget, pf.swap, pf.expectedZone);
+                boolean swapped = replaceCardByIdInCopy(copy, copiedTarget, pf.swap, pf.expectedZone);
                 if (!swapped) {
                     copier.release();
-                    return new SavedBranch(
-                            pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
-                            null, null, null, "watched card not found in replaceable zone " + pf.expectedZone);
+                    return fallbackFromStart(pf, "watched card id not found in replaceable zone " + pf.expectedZone);
                 }
 
-                // Refresh triggers and state-based effects after card replacement
                 copy.getAction().checkStateEffects(true);
                 copy.getTriggerHandler().resetActiveTriggers();
 
-                CloneableRandom branchRng = crnShuffler.getPlayRng() != null
-                        ? crnShuffler.getPlayRng().copy()
-                        : new CloneableRandom(System.nanoTime());
                 GameTracker branchTracker = GameTracker.forkedFrom(copy, maxRounds, baseTracker);
                 copier.release();
 
                 return new SavedBranch(
                         pf.swap, ForkMode.GAME_COPIER, pf.reason, pf.touchRound, pf.touchTurn,
-                        copy, branchTracker, branchRng, null);
+                        forkSearchSeed, control, copy, branchTracker, savedRng.copy(), null);
             } catch (Throwable t) {
                 t.printStackTrace(System.err);
-                return new SavedBranch(
-                        pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
-                        null, null, null, t.getClass().getSimpleName() + ": " + t.getMessage());
+                return fallbackFromStart(pf, t.getClass().getSimpleName() + ": " + t.getMessage());
             }
         }
 
-        private static boolean replaceCardInCopy(Game copy, Player owner, SwapSpec swap, ZoneType preferredZone) {
+        private static boolean replaceCardByIdInCopy(Game copy, Player owner, SwapSpec swap, ZoneType preferredZone) {
             ZoneType[] searchOrder = new ZoneType[]{
                     preferredZone, ZoneType.Hand, ZoneType.Library, ZoneType.Graveyard, ZoneType.Exile
             };
             Set<ZoneType> visited = new HashSet<>();
-            String targetOutName = swap.outPaper.getName();
+            int targetId = swap.watchedCardId;
             for (ZoneType zt : searchOrder) {
                 if (zt == null || !visited.add(zt)) continue;
                 PlayerZone zone = owner.getZone(zt);
                 List<Card> cards = new ArrayList<>(zone.getCards());
                 for (int i = 0; i < cards.size(); i++) {
                     Card c = cards.get(i);
-                    if (!c.isToken() && (c.getName().equalsIgnoreCase(targetOutName)
-                            || (c.getPaperCard() != null && c.getPaperCard().getName().equalsIgnoreCase(targetOutName)))) {
+                    if (!c.isToken() && c.getId() == targetId) {
                         Card replacement = CardFactory.getCard(swap.inPaper, owner, c.getId(), copy);
                         replacement.setCollectible(true);
                         replacement.setGameTimestamp(c.getGameTimestamp());
@@ -856,9 +1084,7 @@ final class CounterfactualRunner {
 
         void flushUnprocessedAsFromStart() {
             for (PendingFork pf : pendingForks) {
-                savedBranches.putIfAbsent(pf.swap.index, new SavedBranch(
-                        pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
-                        null, null, null, "game ended before next priority boundary"));
+                savedBranches.putIfAbsent(pf.swap.index, fallbackFromStart(pf, "game ended before next priority boundary"));
             }
             pendingForks.clear();
         }
@@ -880,8 +1106,7 @@ final class CounterfactualRunner {
         try {
             Player origPri = src.getPriorityPlayer();
             if (origPri != null) {
-                Player mappedPri = copier.find(origPri);
-                setField(dst, "pPlayerPriority", mappedPri);
+                setField(dst, "pPlayerPriority", copier.find(origPri));
             }
             Player origFirstPri = (Player) getField(src, "pFirstPriority");
             if (origFirstPri != null) {
@@ -891,7 +1116,6 @@ final class CounterfactualRunner {
             if (origPrevTurn != null) {
                 setField(dst, "playerPreviousTurn", copier.find(origPrevTurn));
             }
-            // At GameEventPlayerPriority, mainLoopStep is giving priority to pPlayerPriority
             setField(dst, "givePriorityToPlayer", Boolean.TRUE);
             setField(dst, "skipDamageSteps", getField(src, "skipDamageSteps"));
             setField(dst, "bRepeatCleanup", getField(src, "bRepeatCleanup"));

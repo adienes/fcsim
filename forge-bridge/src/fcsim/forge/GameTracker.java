@@ -37,6 +37,7 @@ import java.util.TreeMap;
 public final class GameTracker {
     private final Game game;
     private final int maxRounds;
+    private CrnShuffler crnShuffler;
     private int currentRound = 0;
     private int totalTurns = 0;
     private int elimBatchSeq = 0;
@@ -81,6 +82,10 @@ public final class GameTracker {
         for (Player p : game.getRegisteredPlayers()) {
             bySeat.put(p.getName(), new SeatStats(p.getName()));
         }
+    }
+
+    void setCrnShuffler(CrnShuffler shuffler) {
+        this.crnShuffler = shuffler;
     }
 
     /**
@@ -323,7 +328,8 @@ public final class GameTracker {
         if (game.getAge() == GameStage.Play) {
             if (toZone == ZoneType.Hand || (toZone == ZoneType.Exile && fromZone == ZoneType.Library)) {
                 st.cardsSeen.add(card.getName());
-                st.cardFirstSeenRound.putIfAbsent(card.getName(), Math.max(1, currentRound));
+                // Record seat's own turn count (max(1, st.turns)) so AliveAt aligns with taking turn t
+                st.cardFirstSeenRound.putIfAbsent(card.getName(), Math.max(1, st.turns));
             }
         }
         if (toZone == ZoneType.Battlefield && (fromZone == ZoneType.Hand || fromZone == ZoneType.Command || fromZone == ZoneType.Exile)) {
@@ -332,7 +338,6 @@ public final class GameTracker {
                 st.landsPlayed++;
             }
         }
-        recordEliminations();
     }
 
     @Subscribe
@@ -342,7 +347,6 @@ public final class GameTracker {
         int delta = ev.newLives() - ev.oldLives();
         if (delta < 0) st.damageTaken += -delta;
         else if (delta > 0) st.lifeGained += delta;
-        recordEliminations();
     }
 
     public int getCurrentRound() {
@@ -457,6 +461,17 @@ public final class GameTracker {
                 firstSeen.addProperty(e.getKey(), e.getValue());
             }
             so.add("card_first_seen_round", firstSeen);
+
+            if (crnShuffler != null) {
+                Map<String, Integer> initPos = crnShuffler.getInitialPositions(p.getName());
+                if (!initPos.isEmpty()) {
+                    JsonObject posObj = new JsonObject();
+                    for (Map.Entry<String, Integer> e : initPos.entrySet()) {
+                        posObj.addProperty(e.getKey(), e.getValue());
+                    }
+                    so.add("card_initial_pos", posObj);
+                }
+            }
 
             JsonArray played = new JsonArray();
             for (String c : st.cardsPlayed) played.add(c);

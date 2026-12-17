@@ -290,6 +290,15 @@ public final class BridgeMain {
         CrnShuffler crnShuffler = new CrnShuffler(game, seed, seatSlotCards);
         game.subscribeToEvents(crnShuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
+        tracker.setCrnShuffler(crnShuffler);
+        // Elect only the lowest-index search seat to emit score_samples (prevents 4x bloat while supporting search-seat)
+        boolean electedScoreSampler = false;
+        for (SearchLobbyPlayer sl : searchLobbies) {
+            if (sl != null && sl.getController() != null) {
+                sl.getController().setEmitScoreSamples(!electedScoreSampler);
+                electedScoreSampler = true;
+            }
+        }
         if (timeoutSec > 0) {
             long waitedAtStart = protocol.waitedMillis();
             tracker.setDeadline(t0 + timeoutSec * 1000L, () -> protocol.waitedMillis() - waitedAtStart);
