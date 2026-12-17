@@ -130,7 +130,7 @@ def budget_of(args: argparse.Namespace) -> Budget:
         getattr(args, "audit_backend", None) or args.backend,
         getattr(args, "opponent_backend", None) or args.backend,
     }
-    unpriced = backends & {"codex", "agy"}
+    unpriced = backends & {"codex", "agy", "openai-compat"}
     cost = getattr(args, "max_cost", None if unpriced else args.default_max_cost)
     if unpriced and cost is not None and backends <= unpriced:
         raise ValueError(f"{', '.join(sorted(unpriced))} has no USD estimate; choose --max-cost none and bound the run with --max-calls.")

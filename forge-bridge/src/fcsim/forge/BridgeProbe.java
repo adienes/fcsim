@@ -115,6 +115,9 @@ final class BridgeProbe {
         if ("copy_token".equals(kind)) {
             return copyToken(cmd);
         }
+        if ("hybrid_probe".equals(kind)) {
+            return hybridProbe(cmd, protocol);
+        }
         // "llm_facts": a search budget, as run_game's "search": the pilot's options carry the search's facts
         SearchConfig facts = cmd.has("llm_facts")
                 ? SearchConfig.fromJson(cmd.getAsJsonObject("llm_facts"), cmd.has("seed") ? cmd.get("seed").getAsLong() : 1)
@@ -130,6 +133,8 @@ final class BridgeProbe {
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
 
         Player them = game.getPlayers().get(1);
+        if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
+        if (cmd.has("their_life")) them.setLife(cmd.get("their_life").getAsInt(), null);
         List<Card> battlefield = place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         List<Card> offer = place(game, me, cmd, "offer", ZoneType.Hand);
@@ -289,12 +294,39 @@ final class BridgeProbe {
                 }
                 Combat combat = new Combat(me);
                 game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, me);
+                game.getPhaseHandler().setCombat(combat);
                 ctrl.declareAttackers(me, combat);
                 JsonArray attacks = new JsonArray();
                 for (Card a : combat.getAttackers()) {
                     attacks.add(a.getName() + " -> " + combat.getDefenderByAttacker(a).getName());
                 }
                 res.add("result", attacks);
+                if (ctrl.getAdvisor() != null) {
+                    res.add("facts", ctrl.getAdvisor().stats.toJson());
+                }
+            }
+            case "block" -> {
+                List<Card> attackers = place(game, them, cmd, "attackers", ZoneType.Battlefield);
+                for (Card c : battlefield) {
+                    c.setSickness(false);
+                }
+                game.getAction().checkStaticAbilities();
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, them);
+                Combat combat = new Combat(them);
+                for (Card a : attackers) {
+                    a.setSickness(false);
+                    combat.addAttacker(a, me);
+                }
+                game.getPhaseHandler().setCombat(combat);
+                ctrl.declareBlockers(me, combat);
+                JsonArray blocks = new JsonArray();
+                for (Card b : combat.getAllBlockers()) {
+                    blocks.add(b.getName() + " -> " + combat.getAttackersBlockedBy(b).get(0).getName());
+                }
+                res.add("result", blocks);
+                if (ctrl.getAdvisor() != null) {
+                    res.add("facts", ctrl.getAdvisor().stats.toJson());
+                }
             }
             default -> throw new IllegalArgumentException("unknown probe " + probe);
         }
@@ -1168,6 +1200,159 @@ final class BridgeProbe {
         }
         o.addProperty("life", p.getLife());
         return o;
+    }
+
+    /**
+     * Probe a {@link HybridPlayerController} in a hand-built game: seat 0 is hybrid, seat 1 is Forge AI.
+     * Supports "decision": "priority", "attack", "block", "combat_trigger", "tutor", "number", "cast_and_resolve".
+     */
+    private static JsonObject hybridProbe(JsonObject cmd, BridgeProtocol protocol) {
+        long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
+        SearchConfig searchCfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
+        HybridConfig hybridCfg = HybridConfig.fromJson(cmd.has("hybrid") ? cmd.getAsJsonObject("hybrid") : null);
+        java.util.Random savedRandom = forge.util.MyRandom.getRandom();
+        forge.util.MyRandom.setRandom(new java.util.Random(seed));
+        try {
+            return runHybridProbe(cmd, protocol, searchCfg, hybridCfg);
+        } finally {
+            forge.util.MyRandom.setRandom(savedRandom);
+        }
+    }
+
+    private static JsonObject runHybridProbe(JsonObject cmd, BridgeProtocol protocol, SearchConfig searchCfg,
+            HybridConfig hybridCfg) {
+        HybridLobbyPlayer pilot = new HybridLobbyPlayer("Hybrid", Collections.emptySet(), protocol, 0, searchCfg, hybridCfg);
+        List<RegisteredPlayer> players = new ArrayList<>();
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
+        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
+        GameRules rules = new GameRules(GameType.Constructed);
+        Game game = new Game(players, rules, new Match(rules, players, "probe"));
+        Player me = game.getPlayers().get(0);
+        Player opp = game.getPlayers().get(1);
+        game.setAge(GameStage.Play);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
+        if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
+        if (cmd.has("their_life")) opp.setLife(cmd.get("their_life").getAsInt(), null);
+        List<Card> battlefield = place(game, me, cmd, "battlefield", ZoneType.Battlefield);
+        place(game, me, cmd, "hand", ZoneType.Hand);
+        place(game, me, cmd, "library", ZoneType.Library);
+        place(game, opp, cmd, "their_battlefield", ZoneType.Battlefield);
+        place(game, opp, cmd, "their_hand", ZoneType.Hand);
+        place(game, opp, cmd, "their_library", ZoneType.Library);
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            c.setSickness(false);
+        }
+        game.getAction().checkStaticAbilities();
+        if (cmd.has("phase")) {
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), me);
+        }
+
+        HybridPlayerController ctrl = pilot.getController();
+        String decision = cmd.has("decision") ? cmd.get("decision").getAsString() : "priority";
+        JsonObject result = new JsonObject();
+        switch (decision) {
+            case "priority" -> {
+                List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+            }
+            case "attack" -> {
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, me);
+                Combat combat = new Combat(me);
+                game.getPhaseHandler().setCombat(combat);
+                ctrl.declareAttackers(me, combat);
+                JsonArray attackers = new JsonArray();
+                for (Card a : combat.getAttackers()) {
+                    attackers.add(a.getName() + " -> " + combat.getDefenderByAttacker(a).getName());
+                }
+                result.add("attackers", attackers);
+            }
+            case "block" -> {
+                List<Card> attackers = place(game, opp, cmd, "attackers", ZoneType.Battlefield);
+                game.getAction().checkStaticAbilities();
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, opp);
+                Combat combat = new Combat(opp);
+                for (Card a : attackers) {
+                    a.setSickness(false);
+                    combat.addAttacker(a, me);
+                }
+                game.getPhaseHandler().setCombat(combat);
+                ctrl.declareBlockers(me, combat);
+                JsonArray blocks = new JsonArray();
+                for (Card b : combat.getAllBlockers()) {
+                    blocks.add(b.getName() + " -> " + combat.getAttackersBlockedBy(b).get(0).getName());
+                }
+                result.add("blocks", blocks);
+            }
+            case "combat_trigger" -> {
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, me);
+                game.getPhaseHandler().setCombat(new Combat(me));
+                game.getTriggerHandler().resetActiveTriggers();
+                game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Phase,
+                        forge.game.ability.AbilityKey.mapFromPlayer(me), false);
+                game.getStack().addAllTriggeredAbilitiesToStack();
+                game.getStack().resolveStack();
+                JsonArray stack = new JsonArray();
+                for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
+                    stack.add(si.getSourceCard().getName());
+                }
+                result.add("stack", stack);
+            }
+            case "tutor" -> {
+                Card tutorCard = Card.fromPaperCard(BridgeMain.lookupCard("Demonic Tutor"), me);
+                SpellAbility tutorSa = tutorCard.getFirstSpellAbility();
+                tutorSa.setActivatingPlayer(me);
+                CardCollection lib = new CardCollection(me.getCardsIn(ZoneType.Library));
+                Card picked = ctrl.chooseSingleCardForZoneChange(ZoneType.Hand, List.of(ZoneType.Library), tutorSa,
+                        lib, null, "Search your library for a card", false, me);
+                result.addProperty("picked", picked != null ? picked.getName() : "");
+            }
+            case "number" -> {
+                int v = ctrl.chooseNumber(null, "Choose X", cmd.get("min").getAsInt(), cmd.get("max").getAsInt());
+                result.addProperty("value", v);
+            }
+            case "cast_and_resolve" -> {
+                SpellAbility prev = null;
+                for (JsonElement e : cmd.getAsJsonArray("cast")) {
+                    String name = e.getAsString();
+                    Card card = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals(name)).findFirst()
+                            .orElseThrow(() -> new IllegalArgumentException("no " + name + " in hand"));
+                    SpellAbility sa = card.getFirstSpellAbility();
+                    sa.setActivatingPlayer(me);
+                    if (sa.usesTargeting()) {
+                        if (prev != null) {
+                            sa.getTargets().add(prev);
+                        } else {
+                            sa.getTargets().add(opp);
+                        }
+                    }
+                    Card onStack = game.getAction().moveToStack(card, sa);
+                    sa.setHostCard(onStack);
+                    game.getStack().add(sa);
+                    game.getTriggerHandler().runWaitingTriggers();
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                    prev = sa;
+                }
+                int guard = 0;
+                while (!game.getStack().isEmpty() && guard++ < 30) {
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                }
+                JsonArray hand = new JsonArray();
+                me.getCardsIn(ZoneType.Hand).forEach(c -> hand.add(c.getName()));
+                result.add("hand", hand);
+                result.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
+            }
+            default -> throw new IllegalArgumentException("unknown hybrid decision " + decision);
+        }
+        result.add("hybrid", ctrl.stats.toJson());
+        result.add("disagreements", ctrl.stats.disagreementLog.deepCopy());
+        result.addProperty("llm_calls", ctrl.getLlmController().getLlmCalls());
+        result.add("search", ctrl.getSearchController().stats.toJson());
+        JsonObject res = new JsonObject();
+        res.addProperty("kind", "probe_result");
+        res.add("result", result);
+        return res;
     }
 
     private static List<Card> place(Game game, Player p, JsonObject cmd, String key, ZoneType zone) {

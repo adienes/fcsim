@@ -173,6 +173,7 @@ def play_forge_batch(
     search_seats: str | None = None,
     brains: bool = False,
     seat_brains: list[str] | dict[int, str | Path | dict] | None = None,
+    hybrid: dict | None = None,
     positions: bool = False,
     llm_facts: str = "none",
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
@@ -193,12 +194,13 @@ def play_forge_batch(
     differently from another. `search_seats` (as `llm_seats`: '0', '0,1', a deck name) makes only those seats search and
     leaves the rest to Forge's heuristic AI: an asymmetric game, for measuring the pilot's strength, never a deck's.
     """
-    if pilot not in ("llm", "random", "search"):
-        raise ValueError(f"Unknown pilot {pilot!r}: 'llm', 'random' or 'search'.")
+    if pilot not in ("llm", "random", "search", "hybrid"):
+        raise ValueError(f"Unknown pilot {pilot!r}: 'llm', 'random', 'search' or 'hybrid'.")
     if llm_facts not in ("none", "sim"):
         raise ValueError(f"Unknown llm_facts {llm_facts!r}: 'none' or 'sim'.")
-    # `llm_facts` "sim": every LLM seat's options carry the search's simulated chance to win, with the `search` budget
-    facts = llm_facts == "sim" and pilot == "llm"
+    # `llm_facts` "sim": every LLM seat's options carry the search's simulated chance to win, with the `search` budget.
+    # Hybrid seats always attach precomputed search facts to escalated frames.
+    facts = (llm_facts == "sim" and pilot == "llm") or pilot == "hybrid"
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     def _allowed_brains(seat_names: list[str]) -> set[int]:
@@ -222,13 +224,18 @@ def play_forge_batch(
 
         def seat_mode(is_llm: bool, orig: int) -> str:
             return "search" if orig in search_indices else "ai"
+    elif pilot == "hybrid":
+        llm_original_indices = resolve_llm_seats(llm_seats, names)
+
+        def seat_mode(is_llm: bool, orig: int) -> str:
+            return "hybrid" if is_llm else "ai"
     else:
         llm_original_indices = resolve_llm_seats(llm_seats, names)
 
         def seat_mode(is_llm: bool, orig: int) -> str:
             return "llm" if is_llm else "ai"
-    if llm_original_indices and pilot == "llm" and runner_factory is None:
-        raise ValueError("LLM seats requested but no runner_factory was provided.")
+    if llm_original_indices and pilot in ("llm", "hybrid") and runner_factory is None:
+        raise ValueError(f"{pilot.upper()} seats requested but no runner_factory was provided.")
 
     base_seed = seed if seed is not None else secrets.randbelow(2**31)
     include_log = (bool(llm_original_indices) or (games <= 5 and not compact_jsonl)) if save_logs is None else save_logs
@@ -250,8 +257,9 @@ def play_forge_batch(
         "base_seed": base_seed,
         "max_rounds": max_rounds,
         "pilot": pilot,
-        **({"llm_facts": llm_facts} if facts else {}),
-        **({"search": search or {}} if pilot == "search" or facts else {}),
+        **({"llm_facts": llm_facts} if llm_facts == "sim" and pilot == "llm" else {}),
+        **({"search": search or {}} if pilot in ("search", "hybrid") or facts else {}),
+        **({"hybrid": hybrid or {}} if pilot == "hybrid" else {}),
         "ai_simulation": ai_simulation,
         "shuffle_seats": shuffle_seats,
         "latin_square": latin_square,
@@ -375,9 +383,10 @@ def play_forge_batch(
                 watchdog_seconds=watchdog_seconds,
                 include_log=include_log,
                 ai_simulation=ai_simulation,
-                search=search_payload(search) if pilot == "search" or facts else None,
+                search=search_payload(search) if pilot in ("search", "hybrid") or facts else None,
+                hybrid=hybrid if pilot == "hybrid" else None,
                 positions=positions,
-                llm_facts=facts,
+                llm_facts=llm_facts == "sim" and pilot == "llm",
                 on_decision=handle_decision if agents else None,
             )
         except LimitReached as exc:
@@ -392,9 +401,10 @@ def play_forge_batch(
                 if callable(close):
                     close()
 
-        # Save log separately to keep result.json compact and fast to aggregate
+        # Save log, positions, and hybrid disagreements separately to keep result.json compact
         log_lines = res.pop("log", None)
         position_table = res.pop("positions", None)
+        disagreements = res.pop("disagreements", None)
         if compact_jsonl:
             if position_table:
                 pos_dir = batch_dir / "positions"
@@ -404,11 +414,39 @@ def play_forge_batch(
                 log_dir = batch_dir / "logs"
                 log_dir.mkdir(parents=True, exist_ok=True)
                 (log_dir / f"{game_id}.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+            if disagreements is not None:
+                dis_dir = batch_dir / "disagreements"
+                dis_dir.mkdir(parents=True, exist_ok=True)
+                lines = [json.dumps(d, ensure_ascii=False) for d in disagreements]
+                (dis_dir / f"{game_id}.jsonl").write_text(("\n".join(lines) + "\n") if lines else "", encoding="utf-8")
         else:
             if position_table:
                 (game_dir / "positions.json").write_text(json.dumps(position_table), encoding="utf-8")
             if log_lines:
                 (game_dir / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+            if disagreements is not None:
+                lines = [json.dumps(d, ensure_ascii=False) for d in disagreements]
+                (game_dir / "disagreements.jsonl").write_text(("\n".join(lines) + "\n") if lines else "", encoding="utf-8")
+
+        hybrid_seats = [st["hybrid"] for st in (res.get("stats") or {}).get("seats", []) if st.get("hybrid")]
+        if hybrid_seats:
+            handled = sum(int(h.get("handled_locally") or 0) for h in hybrid_seats)
+            escalated = sum(int(h.get("escalated") or 0) for h in hybrid_seats)
+            agreements = sum(int(h.get("agreements") or 0) for h in hybrid_seats)
+            disagree_n = sum(int(h.get("disagreements") or 0) for h in hybrid_seats)
+            esc_reasons: dict[str, int] = {}
+            for h in hybrid_seats:
+                for rk, rv in (h.get("escalation_reasons") or {}).items():
+                    esc_reasons[rk] = esc_reasons.get(rk, 0) + int(rv)
+            total_dec = handled + escalated
+            res["hybrid"] = {
+                "handled_locally": handled,
+                "escalated": escalated,
+                "escalation_reasons": esc_reasons,
+                "agreements": agreements,
+                "disagreements": disagree_n,
+                "local_rate": round(handled / total_dec, 4) if total_dec else 1.0,
+            }
 
         if agents:
             res["llm"] = {
@@ -448,6 +486,11 @@ def play_forge_batch(
         llm_note = ""
         if "llm" in res:
             llm_note = f" | LLM {res['llm']['calls']} calls (${res['llm']['estimated_cost_usd']:.2f})"
+        if "hybrid" in res:
+            h = res["hybrid"]
+            tot = h["handled_locally"] + h["escalated"]
+            pct = (100.0 * h["escalated"] / tot) if tot else 0.0
+            llm_note += f" | hybrid {h['escalated']}/{tot} escalated ({pct:.0f}%), {h['disagreements']} disagreements"
         searched = [st["search"] for st in (res.get("stats") or {}).get("seats", []) if st.get("search")]
         if searched:
             llm_note += (f" | search {sum(x['priority_searched'] + x['attack_searched'] for x in searched)} decisions, "

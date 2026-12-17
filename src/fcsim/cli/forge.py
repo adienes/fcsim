@@ -61,12 +61,29 @@ def parsers(commands) -> None:
     )
     pod.add_argument(
         "--pilot",
-        choices=["llm", "random", "search"],
+        choices=["llm", "random", "search", "hybrid"],
         default="llm",
-        help="Who answers the seats --llm names: 'llm' (a model, default) or 'random' (a seeded random choice among the "
+        help="Who answers the seats --llm names: 'llm' (a model, default), 'hybrid' (dual-process System 1 Search + "
+        "selective System 2 LLM escalation with precomputed sim facts), or 'random' (a seeded random choice among the "
         "legal options Forge lists: no model calls; a baseline and a fuzzer for the bridge). 'search' plays EVERY seat "
         "with the same search program and budget (--llm is ignored): no model calls",
     )
+    pod.add_argument("--hybrid-margin", type=float, default=0.005, metavar="M",
+                     help="--pilot hybrid: escalate searched decisions when top-2 candidate win probabilities are within M (default 0.005)")
+    pod.add_argument("--hybrid-swing", type=float, default=0.06, metavar="S",
+                     help="--pilot hybrid: escalate searched decisions when best challenger beats heuristic by at least S (default 0.06)")
+    pod.add_argument("--hybrid-no-mulligans", dest="hybrid_mulligans", action="store_false", default=True,
+                     help="--pilot hybrid: handle mulligans locally instead of escalating to LLM")
+    pod.add_argument("--hybrid-no-offers", dest="hybrid_offers", action="store_false", default=True,
+                     help="--pilot hybrid: handle PlayEffect free-cast offers locally unless search is close/unresolved")
+    pod.add_argument("--hybrid-no-tutors", dest="hybrid_choose_cards", action="store_false", default=True,
+                     help="--pilot hybrid: handle library tutors and zone choose_cards locally instead of escalating")
+    pod.add_argument("--hybrid-choose-cards-min", type=int, default=3, metavar="N",
+                     help="--pilot hybrid: minimum distinct options for choose_cards / tutor escalation (default 3)")
+    pod.add_argument("--hybrid-no-numbers", dest="hybrid_choose_number", action="store_false", default=True,
+                     help="--pilot hybrid: handle choose_number / X-spell values locally instead of escalating")
+    pod.add_argument("--hybrid-no-copy-targets", dest="hybrid_copy_targets", action="store_false", default=True,
+                     help="--pilot hybrid: handle spell-copy target choices locally instead of escalating")
     pod.add_argument("--search-seats", default=None, metavar="SEATS",
                      help="--pilot search: only these seats search ('0', '0,1', a deck name substring), the rest play Forge's "
                      "heuristic AI. An asymmetric game, for measuring the pilot's strength, never a deck's (default: every seat)")
@@ -113,9 +130,9 @@ def parsers(commands) -> None:
     pod.add_argument("--search-weights", metavar="FILE",
                      help="--pilot search: the evaluator model to use instead of the default file of --search-eval's kind")
     pod.add_argument("--llm-facts", choices=["none", "sim"], default="none",
-                     help="'sim': before an LLM seat answers a priority play or pass, a \"you may cast\" offer, an optional "
-                     "trigger or a mulligan, the search plays each option out in copies of the game (with the --search-* "
-                     "budget and evaluator) and puts its simulated chance to win on the option; the LLM still chooses. "
+                     help="'sim': before an LLM seat answers a priority play or pass, attack, block, a \"you may cast\" offer, "
+                     "an optional trigger or a mulligan, the search plays each option out in copies of the game (with the "
+                     "--search-* budget and evaluator) and puts its simulated chance to win on the option; the LLM still chooses. "
                      "The same for every LLM seat (default none: unmeasured)")
     pod.add_argument("--positions", action="store_true",
                      help="Save every player's position features at the end of each turn (games/.../positions.json), the "
@@ -332,7 +349,12 @@ def _run_forge(args: argparse.Namespace) -> int:
                     "margin": args.search_margin, "z": args.search_z, "max_rollouts": args.search_max_rollouts,
                     "contenders": args.search_contenders, "horizon": args.search_horizon, "extra_turns": args.search_extra_turns,
                     "decisions": args.search_decisions, "targets": args.search_targets,
-                    "mulligan_turns": args.search_mulligan_turns} if args.pilot == "search" or args.llm_facts == "sim" else None,
+                    "mulligan_turns": args.search_mulligan_turns} if args.pilot in ("search", "hybrid") or args.llm_facts == "sim" else None,
+            hybrid={"escalate_margin": args.hybrid_margin, "high_leverage_swing": args.hybrid_swing,
+                    "escalate_mulligans": args.hybrid_mulligans, "escalate_offers": args.hybrid_offers,
+                    "escalate_choose_cards": args.hybrid_choose_cards, "choose_cards_min_options": args.hybrid_choose_cards_min,
+                    "escalate_choose_number": args.hybrid_choose_number,
+                    "escalate_copy_targets": args.hybrid_copy_targets} if args.pilot == "hybrid" else None,
             llm_facts=args.llm_facts,
             positions=args.positions,
         )

@@ -301,15 +301,20 @@ class ForgeWorker:
         include_log: bool = True,
         ai_simulation: bool = False,
         search: dict | None = None,
+        hybrid: dict | None = None,
         positions: bool = False,
         llm_facts: bool = False,
         on_decision: Callable[[dict], dict] | None = None,
     ) -> dict:
         """Run one Commander game to completion inside this JVM worker.
 
-        ``watchdog_seconds`` enforces a real wall-clock timeout via ``selectors`` (excluding time
-        spent inside ``on_decision``): if the JVM wedges mid-decision, it is killed and respawned
-        cleanly, returning a ``WatchdogTimeout`` draw result.
+        ``search`` is the budget of seats whose mode is "search" or "hybrid" (candidates, rollouts,
+        temperature). ``hybrid`` configures selective System 1 -> System 2 escalation for "hybrid"
+        seats. ``positions`` records every player's position features at the end of each turn.
+        ``llm_facts`` attaches simulated win chances to LLM seat options. ``watchdog_seconds``
+        enforces a real wall-clock timeout via ``selectors`` (excluding time spent inside
+        ``on_decision``): if the JVM wedges mid-decision, it is killed and respawned cleanly,
+        returning a ``WatchdogTimeout`` draw result.
         """
         self.start()
         t0 = time.monotonic()
@@ -329,6 +334,7 @@ class ForgeWorker:
                 "ai_simulation": ai_simulation,
                 "seats": seats,
                 **({"search": search} if search is not None else {}),
+                **({"hybrid": hybrid} if hybrid is not None else {}),
                 **({"positions": True} if positions else {}),
                 **({"llm_facts": "sim"} if llm_facts else {}),
             }

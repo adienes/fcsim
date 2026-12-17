@@ -108,6 +108,11 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
     total_llm_fallbacks = 0
     total_auto_passes = 0
     total_cost_usd = 0.0
+    hybrid_handled = 0
+    hybrid_escalated = 0
+    hybrid_agreements = 0
+    hybrid_disagreements = 0
+    hybrid_reasons: Counter[str] = Counter()
     win_conditions: Counter[str] = Counter()
     fallback_reasons: Counter[str] = Counter()
     dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
@@ -191,6 +196,13 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             total_llm_calls += llm_c
             total_llm_fallbacks += ai_fb
             total_auto_passes += auto_p
+            hyb = seat.get("hybrid")
+            if isinstance(hyb, dict):
+                hybrid_handled += int(hyb.get("handled_locally") or 0)
+                hybrid_escalated += int(hyb.get("escalated") or 0)
+                hybrid_agreements += int(hyb.get("agreements") or 0)
+                hybrid_disagreements += int(hyb.get("disagreements") or 0)
+                hybrid_reasons.update(hyb.get("escalation_reasons") or {})
 
     # Fit L2-penalized Plackett-Luce model across all games' full finish orders (pattern-compressed Newton-Raphson)
     pl_ratings = fit_plackett_luce(all_finish_orders)
@@ -244,6 +256,14 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         "dropped_casts": dict(dropped_casts.most_common()),
         "auto_passes": total_auto_passes,
         "estimated_cost_usd": round(total_cost_usd, 4),
+        **({"hybrid": {
+            "handled_locally": hybrid_handled,
+            "escalated": hybrid_escalated,
+            "local_rate": round(hybrid_handled / (hybrid_handled + hybrid_escalated), 4),
+            "agreements": hybrid_agreements,
+            "disagreements": hybrid_disagreements,
+            "escalation_reasons": dict(hybrid_reasons.most_common()),
+        }} if (hybrid_handled + hybrid_escalated) > 0 else {}),
         "decks": deck_summary,
         "cards": cards,
     }
@@ -266,6 +286,13 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
             f"  LLM telemetry: {summary['llm_calls']} call(s) ({summary['llm_calls'] / n:.1f}/game), "
             f"{summary['auto_passes']} auto-passes, {summary['ai_fallbacks']} AI fallbacks, "
             f"${summary['estimated_cost_usd']:.2f} est. (${summary['estimated_cost_usd'] / n:.2f}/game)"
+        )
+    hyb = summary.get("hybrid")
+    if hyb:
+        tot = hyb["handled_locally"] + hyb["escalated"]
+        lines.append(
+            f"  Hybrid telemetry: {hyb['handled_locally']}/{tot} local ({hyb['local_rate'] * 100:.1f}%), "
+            f"{hyb['escalated']} escalated, {hyb['agreements']} agreements, {hyb['disagreements']} disagreements"
         )
     reasons = summary.get("fallback_reasons") or {}
     if reasons:

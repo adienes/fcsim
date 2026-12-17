@@ -128,6 +128,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
         this.emitScoreSamples = emit;
     }
 
+    SearchConfig getConfig() {
+        return cfg;
+    }
+
+    boolean isOfferResolving(SpellAbility sa) {
+        return offerResolving(sa);
+    }
+
     private boolean inCopy() {
         return game == null || game.isSimulationCopy() || game.isGameOver();
     }
@@ -879,7 +887,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
-    private static Map<Card, Card> blocksOf(Combat combat, Player defender) {
+    static Map<Card, Card> blocksOf(Combat combat, Player defender) {
         Map<Card, Card> out = new LinkedHashMap<>();
         for (Card b : combat.getAllBlockers()) {
             if (b.getController().equals(defender)) {
@@ -892,7 +900,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return out;
     }
 
-    private static void setBlocks(Combat combat, Player defender, Map<Card, Card> blocks) {
+    static void setBlocks(Combat combat, Player defender, Map<Card, Card> blocks) {
         for (Card b : new ArrayList<>(combat.getAllBlockers())) {
             if (b.getController().equals(defender)) {
                 combat.undoBlockingAssignment(b);
@@ -1382,6 +1390,594 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return out;
         }
         return factsFor(List.of(Candidate.mulligan(true), Candidate.mulligan(false)), List.of(0, 1), 2, Kind.MULLIGAN);
+    }
+
+    /** Complete result of one search call: candidate means, race status, top gap, gain over heuristic, and facts. */
+    static final class SearchOutcome {
+        final Kind kind;
+        final List<Candidate> candidates;
+        final int chosenIndex;
+        final boolean decided;
+        final boolean unresolved;
+        final double topGap;
+        final double bestGain;
+        final double[] means;
+        final JsonObject[] facts;
+        final boolean trivialTie;
+
+        SearchOutcome(Kind kind, List<Candidate> candidates, int chosenIndex, boolean decided, boolean unresolved,
+                double topGap, double bestGain, double[] means, JsonObject[] facts, boolean trivialTie) {
+            this.kind = kind;
+            this.candidates = candidates;
+            this.chosenIndex = chosenIndex;
+            this.decided = decided;
+            this.unresolved = unresolved;
+            this.topGap = topGap;
+            this.bestGain = bestGain;
+            this.means = means;
+            this.facts = facts;
+            this.trivialTie = trivialTie;
+        }
+
+        Candidate chosen() {
+            return candidates.get(Math.max(0, Math.min(chosenIndex, candidates.size() - 1)));
+        }
+
+        double chosenMean() {
+            int idx = Math.max(0, Math.min(chosenIndex, means.length - 1));
+            return means[idx];
+        }
+    }
+
+    /** Simulated combat facts projected onto a grouped declare_attackers or declare_blockers frame. */
+    static final class CombatFacts {
+        final JsonObject[] optionFacts;
+        final JsonArray planFacts;
+        final String summary;
+        final SearchOutcome outcome;
+
+        CombatFacts(JsonObject[] optionFacts, JsonArray planFacts, String summary, SearchOutcome outcome) {
+            this.optionFacts = optionFacts;
+            this.planFacts = planFacts;
+            this.summary = summary;
+            this.outcome = outcome;
+        }
+    }
+
+    /**
+     * Facts for declaring attackers: simulates attack plans with {@link Kind#ATTACK} and projects them onto the grouped
+     * {@code declare_attackers} options. For a single attacker, each legal option is simulated directly; for multiple
+     * attackers, whole-combat plans ({@link #attackCandidates}) are simulated and max-marginally projected onto each
+     * creature's options alongside a whole-plan summary.
+     */
+    CombatFacts attackFacts(Player attacker, Combat combat, List<Card> optAttacker, List<GameEntity> optDefender) {
+        if (optAttacker.isEmpty()) {
+            return new CombatFacts(new JsonObject[0], new JsonArray(), null, null);
+        }
+        long start = System.nanoTime();
+        Map<Card, GameEntity> heuristic;
+        try {
+            super.declareAttackers(attacker, combat);
+            heuristic = planOf(combat);
+        } finally {
+            combat.clearAttackers();
+        }
+        Set<Card> distinctAttackers = new java.util.LinkedHashSet<>(optAttacker);
+        List<Candidate> cands;
+        if (distinctAttackers.size() == 1) {
+            cands = singleAttackerCandidates(optAttacker, optDefender, heuristic);
+        } else {
+            cands = attackCandidates(attacker, heuristic);
+        }
+        if (cands.size() < 2) {
+            return new CombatFacts(new JsonObject[optAttacker.size()], new JsonArray(), null, null);
+        }
+        stats.kind(Kind.ATTACK).seen++;
+        lastVal = null;
+        search(cands, Kind.ATTACK);
+        stats.factDecisions++;
+        stats.factNanos += System.nanoTime() - start;
+        return projectAttackFacts(lastOutcome, optAttacker, optDefender);
+    }
+
+    private List<Candidate> singleAttackerCandidates(List<Card> optAttacker, List<GameEntity> optDefender,
+            Map<Card, GameEntity> heuristic) {
+        List<Candidate> out = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        Card sole = optAttacker.get(0);
+        GameEntity hDef = heuristic.get(sole);
+        addPlan(out, seen, heuristic, hDef == null ? "no attack" : "attack " + hDef.getName());
+        for (int i = 0; i < optAttacker.size() && out.size() < cfg.maxCandidates; i++) {
+            GameEntity d = optDefender.get(i);
+            Map<Card, GameEntity> plan = new LinkedHashMap<>();
+            if (d != null) {
+                plan.put(sole, d);
+            }
+            addPlan(out, seen, plan, d == null ? "no attack" : "attack " + d.getName());
+        }
+        return out;
+    }
+
+    /** Project an already-computed {@link Kind#ATTACK} {@link SearchOutcome} onto declare_attackers options (zero extra rollouts). */
+    static CombatFacts projectAttackFacts(SearchOutcome outcome, List<Card> optAttacker, List<GameEntity> optDefender) {
+        JsonObject[] optFacts = new JsonObject[optAttacker.size()];
+        JsonArray planFacts = new JsonArray();
+        if (outcome == null || outcome.facts == null) {
+            return new CombatFacts(optFacts, planFacts, null, outcome);
+        }
+        Set<Card> distinct = new java.util.LinkedHashSet<>(optAttacker);
+        boolean multi = distinct.size() > 1;
+        for (int i = 0; i < optAttacker.size(); i++) {
+            Card c = optAttacker.get(i);
+            GameEntity d = optDefender.get(i);
+            int bestK = -1;
+            double bestMean = Double.NEGATIVE_INFINITY;
+            for (int k = 0; k < outcome.candidates.size(); k++) {
+                if (outcome.facts[k] == null || Double.isNaN(outcome.means[k])) {
+                    continue;
+                }
+                Map<Card, GameEntity> plan = outcome.candidates.get(k).attack;
+                if (plan == null) {
+                    continue;
+                }
+                if (java.util.Objects.equals(plan.get(c), d) && outcome.means[k] > bestMean) {
+                    bestMean = outcome.means[k];
+                    bestK = k;
+                }
+            }
+            if (bestK >= 0) {
+                JsonObject f = outcome.facts[bestK].deepCopy();
+                if (multi) {
+                    String planLabel = outcome.candidates.get(bestK).label;
+                    f.addProperty("plan", planLabel);
+                    f.addProperty("shown", f.get("shown").getAsString() + "; via " + planLabel);
+                }
+                optFacts[i] = f;
+            }
+        }
+        String summary = buildCombatPlanSummary("Simulated attack plans", outcome, planFacts, multi);
+        return new CombatFacts(optFacts, planFacts, multi ? summary : null, outcome);
+    }
+
+    /**
+     * Facts for declaring blockers: simulates block plans with {@link Kind#BLOCK} and projects them onto the grouped
+     * {@code declare_blockers} options. For a single blocker, individual attacker blocks are included up to the candidate cap.
+     */
+    CombatFacts blockFacts(Player defender, Combat combat, List<Card> optBlocker, List<Card> optAttacker) {
+        if (optBlocker.isEmpty() || combat == null) {
+            return new CombatFacts(new JsonObject[0], new JsonArray(), null, null);
+        }
+        long start = System.nanoTime();
+        Map<Card, Card> heuristic;
+        try {
+            super.declareBlockers(defender, combat);
+            heuristic = blocksOf(combat, defender);
+        } finally {
+            setBlocks(combat, defender, Collections.emptyMap());
+        }
+        List<Candidate> cands = blockCandidates(defender, combat, heuristic);
+        Set<Card> distinctBlockers = new java.util.LinkedHashSet<>(optBlocker);
+        if (distinctBlockers.size() == 1) {
+            Card sole = optBlocker.get(0);
+            Set<String> seen = new HashSet<>();
+            for (Candidate c : cands) {
+                seen.add(blockKey(c.blocks));
+            }
+            for (int i = 0; i < optBlocker.size() && cands.size() < cfg.maxCandidates; i++) {
+                Card a = optAttacker.get(i);
+                Map<Card, Card> plan = new LinkedHashMap<>();
+                if (a != null) {
+                    plan.put(sole, a);
+                }
+                if (seen.add(blockKey(plan))) {
+                    cands.add(Candidate.block(plan, a == null ? "no blocks" : "block " + a.getName()));
+                }
+            }
+        }
+        if (cands.size() < 2) {
+            return new CombatFacts(new JsonObject[optBlocker.size()], new JsonArray(), null, null);
+        }
+        stats.kind(Kind.BLOCK).seen++;
+        lastVal = null;
+        search(cands, Kind.BLOCK);
+        stats.factDecisions++;
+        stats.factNanos += System.nanoTime() - start;
+        return projectBlockFacts(lastOutcome, optBlocker, optAttacker);
+    }
+
+    /** Project an already-computed {@link Kind#BLOCK} {@link SearchOutcome} onto declare_blockers options (zero extra rollouts). */
+    static CombatFacts projectBlockFacts(SearchOutcome outcome, List<Card> optBlocker, List<Card> optAttacker) {
+        JsonObject[] optFacts = new JsonObject[optBlocker.size()];
+        JsonArray planFacts = new JsonArray();
+        if (outcome == null || outcome.facts == null) {
+            return new CombatFacts(optFacts, planFacts, null, outcome);
+        }
+        Set<Card> distinct = new java.util.LinkedHashSet<>(optBlocker);
+        boolean multi = distinct.size() > 1;
+        for (int i = 0; i < optBlocker.size(); i++) {
+            Card b = optBlocker.get(i);
+            Card a = optAttacker.get(i);
+            int bestK = -1;
+            double bestMean = Double.NEGATIVE_INFINITY;
+            for (int k = 0; k < outcome.candidates.size(); k++) {
+                if (outcome.facts[k] == null || Double.isNaN(outcome.means[k])) {
+                    continue;
+                }
+                Map<Card, Card> plan = outcome.candidates.get(k).blocks;
+                if (plan == null) {
+                    continue;
+                }
+                if (java.util.Objects.equals(plan.get(b), a) && outcome.means[k] > bestMean) {
+                    bestMean = outcome.means[k];
+                    bestK = k;
+                }
+            }
+            if (bestK >= 0) {
+                JsonObject f = outcome.facts[bestK].deepCopy();
+                if (multi) {
+                    String planLabel = outcome.candidates.get(bestK).label;
+                    f.addProperty("plan", planLabel);
+                    f.addProperty("shown", f.get("shown").getAsString() + "; via " + planLabel);
+                }
+                optFacts[i] = f;
+            }
+        }
+        String summary = buildCombatPlanSummary("Simulated block plans", outcome, planFacts, multi);
+        return new CombatFacts(optFacts, planFacts, multi ? summary : null, outcome);
+    }
+
+    private static String buildCombatPlanSummary(String heading, SearchOutcome outcome, JsonArray planFacts, boolean multi) {
+        List<Integer> order = new ArrayList<>();
+        for (int k = 0; k < outcome.candidates.size(); k++) {
+            if (outcome.facts[k] != null && !Double.isNaN(outcome.means[k])) {
+                order.add(k);
+            }
+        }
+        if (order.isEmpty()) {
+            return null;
+        }
+        order.sort((a, b) -> Double.compare(outcome.means[b], outcome.means[a]));
+        StringBuilder sb = new StringBuilder(heading).append(": ");
+        for (int idx = 0; idx < order.size(); idx++) {
+            int k = order.get(idx);
+            String label = outcome.candidates.get(k).label;
+            JsonObject sim = outcome.facts[k].deepCopy();
+            String shown = sim.remove("shown").getAsString();
+            JsonObject entry = new JsonObject();
+            entry.addProperty("label", label);
+            entry.addProperty("simulated_win_chance", shown);
+            entry.add("sim", sim);
+            planFacts.add(entry);
+            if (idx > 0) {
+                sb.append("; ");
+            }
+            sb.append(label).append(" (").append(shown).append(")");
+        }
+        if (multi) {
+            sb.append(". Per-option win chances below reflect the best simulated plan containing that choice.");
+        }
+        return sb.toString();
+    }
+
+    private static String blockKey(Map<Card, Card> plan) {
+        List<String> ids = new ArrayList<>();
+        for (Map.Entry<Card, Card> e : plan.entrySet()) {
+            ids.add(e.getKey().getId() + ">" + e.getValue().getId());
+        }
+        java.util.Collections.sort(ids);
+        return String.join(",", ids);
+    }
+
+    /** Project an already-computed {@link Kind#PRIORITY} {@link SearchOutcome} onto {@code LlmPlayerController}'s plays + pass. */
+    static JsonObject[] projectPriorityFacts(SearchOutcome outcome, List<SpellAbility> plays) {
+        JsonObject[] out = new JsonObject[plays.size() + 1];
+        if (outcome == null || outcome.facts == null) {
+            return out;
+        }
+        Map<String, Integer> keyToOption = new java.util.HashMap<>();
+        for (int k = 0; k < plays.size(); k++) {
+            keyToOption.putIfAbsent(saKey(plays.get(k)), k);
+        }
+        double[] bestMean = new double[out.length];
+        Arrays.fill(bestMean, Double.NEGATIVE_INFINITY);
+        for (int i = 0; i < outcome.candidates.size(); i++) {
+            if (outcome.facts[i] == null || Double.isNaN(outcome.means[i])) {
+                continue;
+            }
+            Candidate c = outcome.candidates.get(i);
+            int optIdx = c.isPass() ? plays.size() : (c.sa != null ? keyToOption.getOrDefault(saKey(c.sa), -1) : -1);
+            if (optIdx >= 0 && outcome.means[i] > bestMean[optIdx]) {
+                bestMean[optIdx] = outcome.means[i];
+                out[optIdx] = outcome.facts[i].deepCopy();
+            }
+        }
+        return out;
+    }
+
+    /** Project an already-computed {@link Kind#OFFER} {@link SearchOutcome} onto offered cards + optional decline. */
+    static JsonObject[] projectOfferFacts(SearchOutcome outcome, List<Card> cards, boolean declinable) {
+        JsonObject[] out = new JsonObject[cards.size() + (declinable ? 1 : 0)];
+        if (outcome == null || outcome.facts == null) {
+            return out;
+        }
+        for (int i = 0; i < outcome.candidates.size(); i++) {
+            if (outcome.facts[i] == null) {
+                continue;
+            }
+            Card offer = outcome.candidates.get(i).offer;
+            if (offer == null) {
+                if (declinable) {
+                    out[cards.size()] = outcome.facts[i].deepCopy();
+                }
+            } else {
+                for (int k = 0; k < cards.size(); k++) {
+                    if (cards.get(k) == offer) {
+                        out[k] = outcome.facts[i].deepCopy();
+                        break;
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Project an already-computed {@link Kind#TRIGGER} {@link SearchOutcome} onto yes (0) and no (1). */
+    static JsonObject[] projectTriggerFacts(SearchOutcome outcome) {
+        JsonObject[] out = new JsonObject[2];
+        if (outcome == null || outcome.facts == null) {
+            return out;
+        }
+        for (int i = 0; i < outcome.candidates.size(); i++) {
+            if (outcome.facts[i] != null) {
+                out[outcome.candidates.get(i).answer ? 0 : 1] = outcome.facts[i].deepCopy();
+            }
+        }
+        return out;
+    }
+
+    // ---- Reusable evaluation entry points for HybridPlayerController ---------------------------------------------
+
+    static final class PriorityEval {
+        final boolean searched;
+        final List<SpellAbility> heuristic;
+        final List<Candidate> candidates;
+        final int best;
+        final SearchOutcome outcome;
+
+        PriorityEval(boolean searched, List<SpellAbility> heuristic, List<Candidate> candidates, int best, SearchOutcome outcome) {
+            this.searched = searched;
+            this.heuristic = heuristic;
+            this.candidates = candidates;
+            this.best = best;
+            this.outcome = outcome;
+        }
+    }
+
+    PriorityEval evaluatePriority() {
+        syncState();
+        sampleScores();
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        String topTriggerKey = topTriggerKey(phase);
+        List<SpellAbility> heuristic = super.chooseSpellAbilityToPlay();
+        if (heuristic != null && heuristic.size() > 1) {
+            stats.unsearched++;
+            clearPassLatches();
+            return new PriorityEval(false, heuristic, List.of(), 0, null);
+        }
+        SpellAbility h = heuristic == null || heuristic.isEmpty() ? null : heuristic.get(0);
+        if (cfg.tacticalGating && h == null) {
+            if (passedStateKeys.contains(lastStateKey)
+                    || (topTriggerKey != null && passedTriggerKeys.contains(topTriggerKey))
+                    || hasNoQuickPlays()) {
+                stats.gatedPasses++;
+                passedStateKeys.add(lastStateKey);
+                return new PriorityEval(false, null, List.of(), 0, null);
+            }
+        }
+        stats.kind(Kind.PRIORITY).seen++;
+        List<Candidate> cands = priorityCandidates(h, null, false);
+        if (cands.size() < 2) {
+            stats.single++;
+            restoreStates();
+            if (h == null) {
+                recordPassLatch(topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
+            return new PriorityEval(false, heuristic, cands, 0, null);
+        }
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            restoreStates();
+            if (h == null) {
+                recordPassLatch(topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
+            return new PriorityEval(false, heuristic, cands, 0, null);
+        }
+        searchesThisTurn++;
+        int best;
+        try {
+            best = search(cands, Kind.PRIORITY);
+        } finally {
+            restoreStates();
+        }
+        return new PriorityEval(true, heuristic, cands, best, lastOutcome);
+    }
+
+    List<SpellAbility> applyPriorityEval(PriorityEval eval) {
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        String topTriggerKey = topTriggerKey(phase);
+        if (!eval.searched || eval.best <= 0) {
+            if (eval.heuristic == null || eval.heuristic.isEmpty()) {
+                recordPassLatch(topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
+            return eval.heuristic;
+        }
+        Candidate c = eval.candidates.get(eval.best);
+        if (c.isPass()) {
+            recordPassLatch(topTriggerKey);
+            return null;
+        }
+        if (c.aims != null || c.modes != null || c.xPaid != null) {
+            choose(c);
+        } else if (c.approved) {
+            try {
+                getAi().canPlaySa(c.sa);
+            } catch (RuntimeException ignored) {
+                // played as it stands
+            }
+        }
+        clearPassLatches();
+        lastChosenKey = saKey(c.sa);
+        List<SpellAbility> out = new ArrayList<>();
+        out.add(c.sa);
+        return out;
+    }
+
+    static final class AttackEval {
+        final boolean searched;
+        final Map<Card, GameEntity> heuristic;
+        final List<Candidate> candidates;
+        final int best;
+        final SearchOutcome outcome;
+
+        AttackEval(boolean searched, Map<Card, GameEntity> heuristic, List<Candidate> candidates, int best, SearchOutcome outcome) {
+            this.searched = searched;
+            this.heuristic = heuristic;
+            this.candidates = candidates;
+            this.best = best;
+            this.outcome = outcome;
+        }
+    }
+
+    AttackEval evaluateAttack(Player attacker, Combat combat) {
+        Map<Card, GameEntity> heuristic;
+        try {
+            super.declareAttackers(attacker, combat);
+            heuristic = planOf(combat);
+        } finally {
+            combat.clearAttackers();
+        }
+        stats.kind(Kind.ATTACK).seen++;
+        List<Candidate> cands = attackCandidates(attacker, heuristic);
+        if (cands.size() < 2) {
+            stats.single++;
+            return new AttackEval(false, heuristic, cands, 0, null);
+        }
+        int best = search(cands, Kind.ATTACK);
+        return new AttackEval(true, heuristic, cands, best, lastOutcome);
+    }
+
+    void applyAttackEval(AttackEval eval, Combat combat) {
+        Map<Card, GameEntity> chosen = (eval.searched && eval.best > 0)
+                ? eval.candidates.get(eval.best).attack : eval.heuristic;
+        combat.clearAttackers();
+        for (Map.Entry<Card, GameEntity> e : chosen.entrySet()) {
+            if (CombatUtil.canAttack(e.getKey(), e.getValue())) {
+                combat.addAttacker(e.getKey(), e.getValue());
+            }
+        }
+        if (!CombatUtil.validateAttackers(combat)) {
+            combat.clearAttackers();
+            for (Map.Entry<Card, GameEntity> e : eval.heuristic.entrySet()) {
+                combat.addAttacker(e.getKey(), e.getValue());
+            }
+            stats.fallback("attack broke a rule across creatures");
+        }
+    }
+
+    static final class BlockEval {
+        final boolean searched;
+        final Map<Card, Card> heuristic;
+        final List<Candidate> candidates;
+        final int best;
+        final SearchOutcome outcome;
+
+        BlockEval(boolean searched, Map<Card, Card> heuristic, List<Candidate> candidates, int best, SearchOutcome outcome) {
+            this.searched = searched;
+            this.heuristic = heuristic;
+            this.candidates = candidates;
+            this.best = best;
+            this.outcome = outcome;
+        }
+    }
+
+    BlockEval evaluateBlocks(Player defender, Combat combat) {
+        Map<Card, Card> heuristic;
+        try {
+            super.declareBlockers(defender, combat);
+            heuristic = blocksOf(combat, defender);
+        } finally {
+            setBlocks(combat, defender, Collections.emptyMap());
+        }
+        stats.kind(Kind.BLOCK).seen++;
+        if (!cfg.searchBlocks) {
+            return new BlockEval(false, heuristic, List.of(), 0, null);
+        }
+        List<Candidate> cands = blockCandidates(defender, combat, heuristic);
+        if (cands.size() < 2) {
+            stats.single++;
+            return new BlockEval(false, heuristic, cands, 0, null);
+        }
+        int best = search(cands, Kind.BLOCK);
+        return new BlockEval(true, heuristic, cands, best, lastOutcome);
+    }
+
+    void applyBlockEval(BlockEval eval, Player defender, Combat combat) {
+        Map<Card, Card> chosen = (eval.searched && eval.best > 0)
+                ? eval.candidates.get(eval.best).blocks : eval.heuristic;
+        setBlocks(combat, defender, chosen);
+        if (forge.game.combat.CombatUtil.validateBlocks(combat, defender) != null) {
+            setBlocks(combat, defender, eval.heuristic);
+            stats.fallback("blocks broke a rule across creatures");
+        }
+    }
+
+    SearchOutcome evaluateOffer(List<Card> cards, boolean declinable, SpellAbility sa, Card heuristicPick) {
+        stats.kind(Kind.OFFER).seen++;
+        if (!cfg.searchOffers || !offerResolving(sa)) {
+            return null;
+        }
+        List<Candidate> cands = new ArrayList<>();
+        cands.add(Candidate.offer(heuristicPick));
+        if (heuristicPick != null && declinable) {
+            cands.add(Candidate.offer(null));
+        }
+        for (Card c : cards) {
+            if (c != heuristicPick && cands.size() < cfg.maxCandidates) {
+                cands.add(Candidate.offer(c));
+            }
+        }
+        if (cands.size() < 2) {
+            stats.single++;
+            return null;
+        }
+        search(cands, Kind.OFFER);
+        return lastOutcome;
+    }
+
+    SearchOutcome evaluateTrigger(forge.game.trigger.WrappedAbility wrapper, boolean heuristicAnswer) {
+        stats.kind(Kind.TRIGGER).seen++;
+        if (!cfg.searchTriggers) {
+            return null;
+        }
+        if (game.getStack().isEmpty() || game.getStack().peekAbility() != wrapper) {
+            stats.skip("an optional trigger not on top of the stack");
+            return null;
+        }
+        newTurn();
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            return null;
+        }
+        searchesThisTurn++;
+        List<Candidate> cands = List.of(Candidate.trigger(heuristicAnswer), Candidate.trigger(!heuristicAnswer));
+        search(cands, Kind.TRIGGER);
+        return lastOutcome;
     }
 
     // ---- Candidates ----------------------------------------------------------------------------------------------
@@ -2223,7 +2819,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
-    private static Map<Card, GameEntity> planOf(Combat combat) {
+    static Map<Card, GameEntity> planOf(Combat combat) {
         Map<Card, GameEntity> plan = new LinkedHashMap<>();
         for (Card c : combat.getAttackers()) {
             GameEntity d = combat.getDefenderByAttacker(c);
@@ -2239,6 +2835,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
     /** @return the index of the candidate to take (0, the heuristic's, also when the search could not decide) */
     /** Whether the last search came to a decision (it did not fall back to the heuristic for want of rollouts or time). */
     private boolean lastSearchDecided;
+    /** Full structured outcome of the last {@link #search} call (used by HybridPlayerController and combat facts). */
+    SearchOutcome lastOutcome;
 
     private int search(List<Candidate> cands, Kind kind) {
         boolean hand = kind == Kind.MULLIGAN || kind == Kind.BOTTOM;
@@ -2248,6 +2846,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     private int search(List<Candidate> cands, Kind kind, int rolls, int maxRolls) {
         lastSearchDecided = false;
+        lastOutcome = null;
         long start = System.nanoTime();
         long capNanos = cfg.decisionCapMs * 1_000_000L;
         int n = cands.size();
@@ -2346,6 +2945,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             if (ok[0] < 1) {
                 stats.fallback("decision over its wall-clock cap");
                 stats.decisionNanos.add(System.nanoTime() - start);
+                lastOutcome = buildOutcome(kind, cands, 0, false, true, 0.0, sum, ok);
                 return 0;
             }
         }
@@ -2354,6 +2954,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int effectiveNeed = capped ? Math.min(need, ok[0]) : need;
         int overrideNeed = capped ? Math.max(Math.min(2, rolls), effectiveNeed) : effectiveNeed;
         int best;
+        boolean raceUnresolved = false;
+        double leadGain = 0.0;
         List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, overrideNeed);
         if (ok[0] >= effectiveNeed) {
             // Against the heuristic's own choice, seed by seed: a challenger replaces it only when its gain's lower bound
@@ -2369,12 +2971,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 }
             }
             if (lead != null && lead.mean() > 0) {
+                leadGain = lead.mean();
                 stats.bestGain.add(lead.mean());
                 if (pick < 0) {
                     stats.withinMargin++;
                 }
             }
             if (!SearchRace.contenders(gains, cfg.margin, cfg.contenders).isEmpty()) {
+                raceUnresolved = true;
                 stats.unresolved++;
             }
             best = pick < 0 ? 0 : pick;
@@ -2421,6 +3025,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         trace(kind, cands, best, System.nanoTime() - start, lastDecision);
         if (best < 0) {
             stats.fallback("no candidate could be simulated");
+            lastOutcome = buildOutcome(kind, cands, 0, false, true, leadGain, sum, ok);
             return 0;
         }
         if (kind == Kind.ATTACK) {
@@ -2439,7 +3044,45 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.note(cands.get(0).label, cands.get(best).label);
         }
         lastSearchDecided = true;
+        lastOutcome = buildOutcome(kind, cands, best, true, raceUnresolved, leadGain, sum, ok);
         return best;
+    }
+
+    private SearchOutcome buildOutcome(Kind kind, List<Candidate> cands, int chosen, boolean decided,
+            boolean unresolved, double bestGain, double[] sum, int[] ok) {
+        int n = cands.size();
+        double[] means = new double[n];
+        int first = -1;
+        int second = -1;
+        for (int i = 0; i < n; i++) {
+            means[i] = ok[i] > 0 ? sum[i] / ok[i] : Double.NaN;
+            if (ok[i] > 0) {
+                if (first < 0 || means[i] > means[first]) {
+                    second = first;
+                    first = i;
+                } else if (second < 0 || means[i] > means[second]) {
+                    second = i;
+                }
+            }
+        }
+        double topGap = Double.NaN;
+        if (first >= 0 && second >= 0) {
+            // Prefer paired difference on shared seeds when available (handles unequal rollout counts after racing).
+            double[] paired = (lastVal != null && first < lastVal.length && second < lastVal.length)
+                    ? pairedGain(lastVal[first], lastVal[second]) : new double[]{Double.NaN, Double.NaN};
+            topGap = !Double.isNaN(paired[0]) ? Math.abs(paired[0]) : (means[first] - means[second]);
+        }
+        boolean topTwoLands = kind == Kind.PRIORITY && first >= 0 && second >= 0
+                && cands.get(first).sa != null && cands.get(first).sa.isLandAbility()
+                && cands.get(second).sa != null && cands.get(second).sa.isLandAbility();
+        // On an empty stack, an exact 0.0 tie with zero gain and no unresolved contenders (e.g. MAIN1 -> MAIN2
+        // deferral, commuting play order like activating Kaza before casting, or a zero-impact ability) is not ambiguity.
+        boolean zeroGapTie = kind == Kind.PRIORITY && !unresolved && bestGain == 0.0
+                && !Double.isNaN(topGap) && topGap < 1e-6
+                && game.getStack().isEmpty();
+        boolean trivialTie = topTwoLands || zeroGapTie;
+        JsonObject[] facts = factsOfLastSearch(n);
+        return new SearchOutcome(kind, cands, chosen, decided, unresolved, topGap, bestGain, means, facts, trivialTie);
     }
 
     /**
@@ -3585,7 +4228,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
-    private static String saKey(SpellAbility sa) {
+    static String saKey(SpellAbility sa) {
         Card host = sa.getHostCard();
         return (host != null ? host.getId() : -1) + "::" + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT")
                 + "::" + sa.getDescription();
