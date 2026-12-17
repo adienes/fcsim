@@ -118,7 +118,12 @@ final class SearchEval {
 
     /** The learned evaluator's probabilities for a game still going, in registration order. */
     static double[] learned(Game game, LearnedEval model) {
-        double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn());
+        return learned(game, model, null);
+    }
+
+    /** Learned probabilities from {@code viewer}'s visible information (never peeking at hidden opponent hands). */
+    static double[] learned(Game game, LearnedEval model, Player viewer) {
+        double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn(), viewer);
         double[] u = new double[f.length];
         boolean[] alive = new boolean[f.length];
         for (int i = 0; i < f.length; i++) {
@@ -126,6 +131,28 @@ final class SearchEval {
             u[i] = alive[i] ? model.utility(f[i]) : 0;
         }
         return probabilities(u, alive, -1, 1.0);
+    }
+
+    /**
+     * Anti-kingmaking survivability nudge for a single seat's rollout utility: when the game is still going and
+     * {@code winProb} is near zero ({@code < 0.10}), adds a small smooth bonus for staying alive with higher life and
+     * board presence ({@code U = P(win) + eps * weight(P(win)) * aliveAndBoard}), strictly monotone in {@code winProb}
+     * for a fixed board. Finished games, eliminated seats, and competitive positions ({@code winProb >= 0.10}) return
+     * {@code winProb} unchanged.
+     */
+    static double withSurvivalTieBreaker(Game game, Player me, double winProb, double eps) {
+        if (eps <= 0 || game.isGameOver() || me == null || !me.isInGame() || winProb >= 0.10) {
+            return winProb;
+        }
+        double lifeScore = Math.min(1.0, Math.max(0.0, me.getLife()) / 40.0);
+        int permanents = me.getCardsIn(forge.game.zone.ZoneType.Battlefield).size();
+        int hand = me.getCardsIn(forge.game.zone.ZoneType.Hand).size();
+        double boardScore = Math.min(1.0, (permanents + hand) / 20.0);
+        double aliveAndBoard = 0.5 * lifeScore + 0.5 * boardScore;
+        double weight = Math.max(0.0, 1.0 - winProb / 0.10);
+        // Clamp eps so dU/d(winProb) = 1 - (eps/0.10)*aliveAndBoard stays strictly positive.
+        double safeEps = Math.min(eps, 0.05);
+        return Math.min(0.999999, winProb + safeEps * weight * aliveAndBoard);
     }
 
     /** The index of this player among the game's registered players (copies keep player ids). */

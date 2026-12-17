@@ -43,18 +43,24 @@ final class PositionFeatures {
      * artifacts, enchantments, planeswalkers), so a card cast from the hand onto the battlefield leaves it unchanged.
      */
     static final String[] DERIVED = {"cards"};
+    /** Next-turn tempo features: mana and attacking power ready next turn, castable cards in hand, and turn immediacy. */
+    static final String[] TEMPO = {"mana_next", "attack_power_next", "castable_next", "turns_soon"};
+    /** Held interaction features: open mana right now and instant-speed cards held in hand. */
+    static final String[] INTERACTION = {"untapped_mana", "instants_in_hand"};
     private static final String[] CARD_PARTS = {"hand", "lands", "creatures", "artifacts", "enchantments", "planeswalkers"};
 
     /** Every feature name, in the order {@link #table} fills them. */
     static final String[] NAMES = names();
 
     private static String[] names() {
-        String[] out = new String[RAW.length + SHARED.length + VERSUS.length + DERIVED.length];
+        String[] out = new String[RAW.length + SHARED.length + VERSUS.length + DERIVED.length + TEMPO.length + INTERACTION.length];
         int k = 0;
         for (String s : RAW) out[k++] = s;
         for (String s : SHARED) out[k++] = s + "_share";
         for (String s : VERSUS) out[k++] = s;
         for (String s : DERIVED) out[k++] = s;
+        for (String s : TEMPO) out[k++] = s;
+        for (String s : INTERACTION) out[k++] = s;
         return out;
     }
 
@@ -80,7 +86,10 @@ final class PositionFeatures {
     }
 
     private static final int LIFE = rawIndex("life");
+    private static final int MANA = rawIndex("mana");
     private static final int POWER = rawIndex("power");
+    private static final int EXTRA_TURNS = rawIndex("extra_turns");
+    private static final int TURNS_TO_NEXT = rawIndex("turns_to_next");
 
     private static final Keyword[] EVASION = {
             Keyword.FLYING, Keyword.MENACE, Keyword.TRAMPLE, Keyword.FEAR, Keyword.INTIMIDATE, Keyword.SHADOW,
@@ -93,6 +102,16 @@ final class PositionFeatures {
      * @param active the player whose turn it is (null if none)
      */
     static double[][] table(Game game, Player active) {
+        return table(game, active, null);
+    }
+
+    /**
+     * Features of every registered player, in registration order; null for a player who has left the game.
+     * When {@code viewer} is non-null (scoring a real game, e.g. for {@code leader()}), hand-content features
+     * ({@code mana_next}, {@code castable_next}, {@code instants_in_hand}) only inspect cards visible to {@code viewer}
+     * so hidden opponent hands are never peeked at.
+     */
+    static double[][] table(Game game, Player active, Player viewer) {
         List<Player> players = game.getRegisteredPlayers();
         int n = players.size();
         double[][] raw = new double[n][];
@@ -149,10 +168,62 @@ final class PositionFeatures {
             f[k++] = Math.min(5, r[POWER] / Math.max(1, tableLife - Math.max(r[LIFE], 0)));
             double cards = 0;
             for (int at : CARD_PARTS_AT) cards += r[at];
-            f[k] = cards;
+            f[k++] = cards;
+            fillTempoAndInteraction(players.get(i), r, f, k, viewer);
             out[i] = f;
         }
         return out;
+    }
+
+    /** Fills TEMPO (mana_next, attack_power_next, castable_next, turns_soon) and INTERACTION (untapped_mana, instants_in_hand). */
+    private static void fillTempoAndInteraction(Player p, double[] r, double[] f, int offset, Player viewer) {
+        int attackPowerNext = 0;
+        int untappedMana = p.getManaPool().totalMana();
+        for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isPhasedOut()) continue;
+            if (c.isCreature() && !c.hasKeyword(Keyword.DEFENDER)) {
+                attackPowerNext += Math.max(0, c.getNetPower());
+            }
+            if (!c.isTapped() && !c.getManaAbilities().isEmpty()
+                    && (!c.isCreature() || !c.isSick() || c.hasKeyword(Keyword.HASTE))) {
+                untappedMana++;
+            }
+        }
+        forge.game.player.PlayerView viewerView = viewer != null ? viewer.getView() : null;
+        boolean hasLandInHand = false;
+        int instantsInHand = 0;
+        for (Card c : p.getCardsIn(ZoneType.Hand)) {
+            if (viewerView != null && !c.getView().canBeShownTo(viewerView)) {
+                continue;
+            }
+            if (c.isLand()) {
+                hasLandInHand = true;
+            }
+            if (c.isInstant() || c.hasKeyword(Keyword.FLASH)) {
+                instantsInHand++;
+            }
+        }
+        double manaNext = r[MANA] + (hasLandInHand ? 1.0 : 0.0);
+        int castableNext = 0;
+        for (Card c : p.getCardsIn(ZoneType.Hand)) {
+            if (viewerView != null && !c.getView().canBeShownTo(viewerView)) {
+                continue;
+            }
+            if (!c.isLand() && c.getCMC() <= manaNext) {
+                castableNext++;
+            }
+        }
+        double extraTurns = r[EXTRA_TURNS];
+        double turnsToNext = Math.max(1.0, r[TURNS_TO_NEXT]);
+        double turnsSoon = (extraTurns > 0 ? 1.0 + extraTurns : 0.0) + 1.0 / turnsToNext;
+
+        int k = offset;
+        f[k++] = manaNext;
+        f[k++] = attackPowerNext;
+        f[k++] = castableNext;
+        f[k++] = turnsSoon;
+        f[k++] = untappedMana;
+        f[k] = instantsInHand;
     }
 
     private static double[] rawOf(Game game, GameStateEvaluator eval, Player p, Player active) {

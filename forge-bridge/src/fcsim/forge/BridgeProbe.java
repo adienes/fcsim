@@ -332,7 +332,12 @@ final class BridgeProbe {
      */
     private static JsonObject searchPlay(JsonObject cmd) {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
+        String decision = cmd.has("decision") ? cmd.get("decision").getAsString() : "priority";
         SearchConfig cfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
+        if (("mulligan".equals(decision) || "bottom".equals(decision))
+                && (!cmd.has("search") || !cmd.getAsJsonObject("search").has("decisions"))) {
+            cfg.searchMulligans = true;
+        }
         forge.util.MyRandom.setRandom(new java.util.Random(seed));
         SearchLobbyPlayer pilot = new SearchLobbyPlayer("Searcher", 0, cfg);
         List<RegisteredPlayer> players = new ArrayList<>();
@@ -352,11 +357,22 @@ final class BridgeProbe {
         place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         place(game, me, cmd, "library", ZoneType.Library);
+        boolean theirTapped = cmd.has("their_tapped") && cmd.get("their_tapped").getAsBoolean();
         for (int i = 0; i < opponents; i++) {
             Player o = game.getPlayers().get(1 + i);
             if (cmd.has("their_lives")) o.setLife(cmd.getAsJsonArray("their_lives").get(i).getAsInt(), null);
             else if (cmd.has("their_life")) o.setLife(cmd.get("their_life").getAsInt(), null);
-            place(game, o, cmd, "their_battlefield", ZoneType.Battlefield);
+            List<Card> oppBf;
+            if (cmd.has("their_battlefields")) {
+                oppBf = placeArray(game, o, cmd.getAsJsonArray("their_battlefields").get(i).getAsJsonArray(), ZoneType.Battlefield);
+            } else {
+                oppBf = place(game, o, cmd, "their_battlefield", ZoneType.Battlefield);
+            }
+            if (theirTapped) {
+                for (Card c : oppBf) {
+                    c.setTapped(true);
+                }
+            }
             place(game, o, cmd, "their_hand", ZoneType.Hand);
             place(game, o, cmd, "their_library", ZoneType.Library);
         }
@@ -365,10 +381,20 @@ final class BridgeProbe {
         }
         game.getAction().checkStaticAbilities();
         if (cmd.has("phase")) {
-            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), me);
+            Player turnPlayer = cmd.has("their_turn") && cmd.get("their_turn").getAsBoolean() ? them : me;
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), turnPlayer);
+        }
+        if (cmd.has("incoming_attackers")) {
+            List<Card> incoming = place(game, them, cmd, "incoming_attackers", ZoneType.Battlefield);
+            Combat combat = new Combat(them);
+            for (Card a : incoming) {
+                a.setSickness(false);
+                combat.addAttacker(a, me);
+            }
+            game.getPhaseHandler().setCombat(combat);
+            game.getAction().checkStaticAbilities();
         }
         SearchPlayerController ctrl = pilot.getController();
-        String decision = cmd.has("decision") ? cmd.get("decision").getAsString() : "priority";
         JsonObject res = new JsonObject();
         res.addProperty("kind", "probe_result");
         JsonObject result;
@@ -379,6 +405,9 @@ final class BridgeProbe {
                 result.addProperty("play", chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
                 if (chosen != null && !chosen.isEmpty()) {
                     result.addProperty("play_text", String.valueOf(chosen.get(0).getStackDescription()));
+                    if (chosen.get(0).getXManaCostPaid() != null) {
+                        result.addProperty("play_x", chosen.get(0).getXManaCostPaid());
+                    }
                     JsonArray targets = new JsonArray();
                     for (SpellAbility a = chosen.get(0); a != null; a = a.getSubAbility()) {
                         if (a.usesTargeting()) {
@@ -389,6 +418,68 @@ final class BridgeProbe {
                     }
                     result.add("play_targets", targets);
                 }
+            }
+            case "repeat_priority" -> {
+                int times = cmd.has("times") ? cmd.get("times").getAsInt() : 2;
+                JsonArray plays = new JsonArray();
+                for (int i = 0; i < times; i++) {
+                    List<SpellAbility> chosen = ctrl.chooseSpellAbilityToPlay();
+                    plays.add(chosen == null || chosen.isEmpty() ? "pass" : chosen.get(0).getHostCard().getName());
+                }
+                result = new JsonObject();
+                result.add("plays", plays);
+            }
+            case "cast_and_resolve" -> {
+                SpellAbility prev = null;
+                for (JsonElement e : cmd.getAsJsonArray("cast")) {
+                    String name = e.getAsString();
+                    Card card = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals(name)).findFirst()
+                            .orElseThrow(() -> new IllegalArgumentException("no " + name + " in hand"));
+                    SpellAbility sa = card.getFirstSpellAbility();
+                    sa.setActivatingPlayer(me);
+                    if (sa.usesTargeting()) {
+                        if (prev == null) {
+                            throw new IllegalArgumentException(name + " targets, and no spell was cast before it");
+                        }
+                        sa.getTargets().add(prev);
+                    }
+                    Card onStack = game.getAction().moveToStack(card, sa);
+                    sa.setHostCard(onStack);
+                    game.getStack().add(sa);
+                    game.getTriggerHandler().runWaitingTriggers();
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                    prev = sa;
+                }
+                int guard = 0;
+                while (!game.getStack().isEmpty() && guard++ < 30) {
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                }
+                result = new JsonObject();
+                JsonArray hand = new JsonArray();
+                me.getCardsIn(ZoneType.Hand).forEach(c -> hand.add(c.getName()));
+                JsonArray grave = new JsonArray();
+                me.getCardsIn(ZoneType.Graveyard).forEach(c -> grave.add(c.getName()));
+                result.add("hand", hand);
+                result.add("graveyard", grave);
+                result.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
+                result.addProperty("stack_left", game.getStack().size());
+            }
+            case "leader" -> {
+                Player lead = ctrl.leader(game.getPlayers());
+                result = new JsonObject();
+                result.addProperty("leader", lead != null ? lead.getName() : "");
+            }
+            case "config" -> {
+                result = new JsonObject();
+                result.add("config", cfg.toJson());
+            }
+            case "survival_tie_breaker" -> {
+                double winProb = cmd.get("win_prob").getAsDouble();
+                double eps = cmd.has("eps") ? cmd.get("eps").getAsDouble() : cfg.survivalTieBreaker;
+                result = new JsonObject();
+                result.addProperty("utility", SearchEval.withSurvivalTieBreaker(game, me, winProb, eps));
             }
             case "mulligan" -> {
                 // before the first turn, seat 0 (going first) keeps its "hand" or takes a mulligan
@@ -993,11 +1084,15 @@ final class BridgeProbe {
     }
 
     private static List<Card> place(Game game, Player p, JsonObject cmd, String key, ZoneType zone) {
-        List<Card> out = new ArrayList<>();
         if (!cmd.has(key)) {
-            return out;
+            return new ArrayList<>();
         }
-        for (JsonElement el : cmd.getAsJsonArray(key)) {
+        return placeArray(game, p, cmd.getAsJsonArray(key), zone);
+    }
+
+    private static List<Card> placeArray(Game game, Player p, JsonArray arr, ZoneType zone) {
+        List<Card> out = new ArrayList<>();
+        for (JsonElement el : arr) {
             PaperCard pc = BridgeMain.lookupCard(el.getAsString());
             if (pc == null) {
                 throw new IllegalArgumentException("unknown card " + el.getAsString());
