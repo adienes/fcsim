@@ -5,11 +5,16 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import forge.game.Game;
 import forge.game.GameEndReason;
+import forge.game.GameOutcome;
+import forge.game.GameStage;
 import forge.game.card.Card;
 import forge.game.card.CardView;
 import forge.game.event.GameEventCardChangeZone;
+import forge.game.event.GameEventGameOutcome;
 import forge.game.event.GameEventPlayerLivesChanged;
+import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventSpellAbilityCast;
+import forge.game.event.GameEventSpellResolved;
 import forge.game.event.GameEventTurnBegan;
 import forge.game.event.GameEventTurnPhase;
 import forge.game.phase.PhaseType;
@@ -17,21 +22,26 @@ import forge.game.player.Player;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * Listens to Forge EventBus events during a match to record per-seat stats, card telemetry,
- * and enforce an optional max-rounds cap cleanly.
+ * full finish/elimination order, draw-turn attribution data, and enforce an optional max-rounds cap cleanly.
  */
 public final class GameTracker {
     private final Game game;
     private final int maxRounds;
+    private CrnShuffler crnShuffler;
     private int currentRound = 0;
     private int totalTurns = 0;
+    private int elimBatchSeq = 0;
+    private boolean openingHandsRecorded = false;
     private boolean hitTurnCap = false;
     /** Deadline on {@link #clockMs()}, 0 for none: the game ends as a draw at the next event after it. */
     private long deadlineMs = 0;
@@ -51,8 +61,12 @@ public final class GameTracker {
         public int damageTaken = 0;
         public int lifeGained = 0;
         public int eliminatedRound = 0;
+        public int eliminatedTurn = 0;
+        public int eliminatedOrder = 0;
+        public final List<String> openingHand = new ArrayList<>();
         public final Set<String> cardsSeen = new LinkedHashSet<>();
         public final Set<String> cardsPlayed = new LinkedHashSet<>();
+        public final Map<String, Integer> cardFirstSeenRound = new LinkedHashMap<>();
         public final Map<String, Integer> castCounts = new LinkedHashMap<>();
         /** One row per turn of this seat: its hand as the turn began, and its hand and board at its first beginning of combat. */
         public final List<JsonObject> turnsLog = new ArrayList<>();
@@ -70,8 +84,88 @@ public final class GameTracker {
         }
     }
 
+    void setCrnShuffler(CrnShuffler shuffler) {
+        this.crnShuffler = shuffler;
+    }
+
+    /**
+     * Create a tracker for a forked counterfactual game, inheriting the round/turn counters,
+     * elimination history, and opening-hand telemetry accumulated before the fork.
+     */
+    public static GameTracker forkedFrom(Game copiedGame, int maxRounds, GameTracker prior) {
+        GameTracker t = new GameTracker(copiedGame, maxRounds);
+        if (prior == null) {
+            return t;
+        }
+        t.currentRound = prior.currentRound;
+        t.totalTurns = prior.totalTurns;
+        t.elimBatchSeq = prior.elimBatchSeq;
+        t.openingHandsRecorded = prior.openingHandsRecorded;
+        for (Map.Entry<String, SeatStats> e : prior.bySeat.entrySet()) {
+            SeatStats src = e.getValue();
+            SeatStats dst = t.statsOf(e.getKey());
+            dst.turns = src.turns;
+            dst.spellsCast = src.spellsCast;
+            dst.commanderCasts = src.commanderCasts;
+            dst.landsPlayed = src.landsPlayed;
+            dst.damageTaken = src.damageTaken;
+            dst.lifeGained = src.lifeGained;
+            dst.eliminatedRound = src.eliminatedRound;
+            dst.eliminatedTurn = src.eliminatedTurn;
+            dst.eliminatedOrder = src.eliminatedOrder;
+            dst.openingHand.addAll(src.openingHand);
+            dst.cardsSeen.addAll(src.cardsSeen);
+            dst.cardsPlayed.addAll(src.cardsPlayed);
+            dst.cardFirstSeenRound.putAll(src.cardFirstSeenRound);
+            dst.castCounts.putAll(src.castCounts);
+            for (JsonObject row : src.turnsLog) {
+                dst.turnsLog.add(row.deepCopy());
+            }
+        }
+        return t;
+    }
+
     private SeatStats statsOf(String name) {
         return bySeat.computeIfAbsent(name, SeatStats::new);
+    }
+
+    private void recordOpeningHandsIfNeeded() {
+        if (openingHandsRecorded) {
+            return;
+        }
+        openingHandsRecorded = true;
+        for (Player p : game.getRegisteredPlayers()) {
+            SeatStats ps = statsOf(p.getName());
+            for (Card c : p.getCardsIn(ZoneType.Hand)) {
+                if (c.isToken()) continue;
+                String cname = c.getName();
+                ps.openingHand.add(cname);
+                ps.cardsSeen.add(cname);
+                ps.cardFirstSeenRound.putIfAbsent(cname, 0);
+            }
+        }
+    }
+
+    /** Record any newly eliminated players together as a single tie-preserving elimination batch. */
+    private void recordEliminations() {
+        List<SeatStats> newlyLost = null;
+        for (Player p : game.getRegisteredPlayers()) {
+            SeatStats ps = statsOf(p.getName());
+            if (p.hasLost() && ps.eliminatedOrder == 0) {
+                if (newlyLost == null) newlyLost = new ArrayList<>();
+                newlyLost.add(ps);
+            }
+        }
+        if (newlyLost != null) {
+            elimBatchSeq++;
+            int round = Math.max(1, currentRound);
+            int turn = Math.max(1, totalTurns);
+            for (SeatStats ps : newlyLost) {
+                ps.eliminatedOrder = elimBatchSeq;
+                ps.eliminatedRound = round;
+                ps.eliminatedTurn = turn;
+            }
+        }
     }
 
     /**
@@ -109,7 +203,11 @@ public final class GameTracker {
     @Subscribe
     public void onTurnBegan(GameEventTurnBegan ev) {
         checkDeadline();
+        recordEliminations();
         totalTurns++;
+        if (totalTurns == 1) {
+            recordOpeningHandsIfNeeded();
+        }
         String owner = ev.turnOwner() != null ? ev.turnOwner().getName() : "";
         SeatStats st = statsOf(owner);
         st.turns++;
@@ -124,13 +222,7 @@ public final class GameTracker {
             row.add("hand", names(active.getCardsIn(ZoneType.Hand), false));
             st.turnsLog.add(row);
         }
-        // Track any newly eliminated players
-        for (Player p : game.getRegisteredPlayers()) {
-            SeatStats ps = statsOf(p.getName());
-            if (p.hasLost() && ps.eliminatedRound == 0) {
-                ps.eliminatedRound = Math.max(1, currentRound);
-            }
-        }
+        recordEliminations();
         if (maxRounds > 0 && st.turns > maxRounds && !game.isGameOver()) {
             hitTurnCap = true;
             game.setGameOver(GameEndReason.Draw);
@@ -141,6 +233,7 @@ public final class GameTracker {
     @Subscribe
     public void onTurnPhase(GameEventTurnPhase ev) {
         checkDeadline();
+        recordEliminations();
         if (ev.phase() != PhaseType.COMBAT_BEGIN || ev.playerTurn() == null) return;
         SeatStats st = statsOf(ev.playerTurn().getName());
         if (st.turnsLog.isEmpty()) return;
@@ -206,6 +299,23 @@ public final class GameTracker {
     }
 
     @Subscribe
+    public void onPlayerPriority(GameEventPlayerPriority ev) {
+        checkDeadline();
+        recordEliminations();
+    }
+
+    @Subscribe
+    public void onSpellResolved(GameEventSpellResolved ev) {
+        checkDeadline();
+        recordEliminations();
+    }
+
+    @Subscribe
+    public void onGameOutcome(GameEventGameOutcome ev) {
+        recordEliminations();
+    }
+
+    @Subscribe
     public void onCardChangeZone(GameEventCardChangeZone ev) {
         if (ev.card() == null || ev.to() == null) return;
         CardView card = ev.card();
@@ -215,8 +325,12 @@ public final class GameTracker {
         SeatStats st = statsOf(owner);
         ZoneType toZone = ev.to().zoneType();
         ZoneType fromZone = ev.from() != null ? ev.from().zoneType() : null;
-        if (toZone == ZoneType.Hand || (toZone == ZoneType.Exile && fromZone == ZoneType.Library)) {
-            st.cardsSeen.add(card.getName());
+        if (game.getAge() == GameStage.Play) {
+            if (toZone == ZoneType.Hand || (toZone == ZoneType.Exile && fromZone == ZoneType.Library)) {
+                st.cardsSeen.add(card.getName());
+                // Record seat's own turn count (max(1, st.turns)) so AliveAt aligns with taking turn t
+                st.cardFirstSeenRound.putIfAbsent(card.getName(), Math.max(1, st.turns));
+            }
         }
         if (toZone == ZoneType.Battlefield && (fromZone == ZoneType.Hand || fromZone == ZoneType.Command || fromZone == ZoneType.Exile)) {
             st.cardsPlayed.add(card.getName());
@@ -247,19 +361,73 @@ public final class GameTracker {
         return hitTurnCap;
     }
 
-    public JsonObject toJson() {
-        // Final elimination check
-        for (Player p : game.getRegisteredPlayers()) {
-            SeatStats ps = statsOf(p.getName());
-            if (p.hasLost() && ps.eliminatedRound == 0) {
-                ps.eliminatedRound = Math.max(1, currentRound);
+    /**
+     * Compute 1st-to-last tie groups and average competition ranks across all seats.
+     * Survivors come first (winner alone if there is a decisive winner, or all survivors tied on a draw/cap),
+     * followed by eliminated players ordered by elimination batch descending (last eliminated = better finish).
+     */
+    public List<List<String>> computeFinishOrder() {
+        recordEliminations();
+        String winnerName = null;
+        if (!hitTurnCap && !timedOut) {
+            GameOutcome outcome = game.getOutcome();
+            if (outcome != null && !outcome.isDraw() && outcome.getWinningLobbyPlayer() != null) {
+                winnerName = outcome.getWinningLobbyPlayer().getName();
             }
+        }
+        List<String> winners = new ArrayList<>();
+        List<String> otherSurvivors = new ArrayList<>();
+        // Keyed by (-eliminatedOrder, -eliminatedTurn, -eliminatedRound) so later elimination comes first
+        TreeMap<Integer, List<String>> elimGroups = new TreeMap<>(Comparator.reverseOrder());
+        for (Player p : game.getRegisteredPlayers()) {
+            String name = p.getName();
+            SeatStats st = statsOf(name);
+            if (winnerName != null && winnerName.equals(name)) {
+                winners.add(name);
+            } else if (!p.hasLost() && st.eliminatedOrder == 0) {
+                otherSurvivors.add(name);
+            } else {
+                int order = st.eliminatedOrder > 0 ? st.eliminatedOrder : 1;
+                elimGroups.computeIfAbsent(order, k -> new ArrayList<>()).add(name);
+            }
+        }
+        List<List<String>> finishOrder = new ArrayList<>();
+        if (!winners.isEmpty()) {
+            finishOrder.add(winners);
+        }
+        if (!otherSurvivors.isEmpty()) {
+            finishOrder.add(otherSurvivors);
+        }
+        finishOrder.addAll(elimGroups.values());
+        return finishOrder;
+    }
+
+    public JsonObject toJson() {
+        if (!openingHandsRecorded) {
+            recordOpeningHandsIfNeeded();
+        }
+        List<List<String>> finishOrder = computeFinishOrder();
+        Map<String, Double> finishRanks = new LinkedHashMap<>();
+        int pos = 1;
+        for (List<String> group : finishOrder) {
+            double avgRank = pos + (group.size() - 1) / 2.0;
+            for (String name : group) {
+                finishRanks.put(name, avgRank);
+            }
+            pos += group.size();
         }
         JsonObject out = new JsonObject();
         out.addProperty("rounds", currentRound);
         out.addProperty("total_turns", totalTurns);
         out.addProperty("hit_turn_cap", hitTurnCap);
         out.addProperty("timed_out", timedOut);
+        JsonArray finishArr = new JsonArray();
+        for (List<String> group : finishOrder) {
+            JsonArray gArr = new JsonArray();
+            for (String name : group) gArr.add(name);
+            finishArr.add(gArr);
+        }
+        out.add("finish_order", finishArr);
         JsonArray seats = new JsonArray();
         for (Player p : game.getRegisteredPlayers()) {
             SeatStats st = statsOf(p.getName());
@@ -274,12 +442,36 @@ public final class GameTracker {
             so.addProperty("damage_taken", st.damageTaken);
             so.addProperty("life_gained", st.lifeGained);
             so.addProperty("eliminated_round", st.eliminatedRound);
+            so.addProperty("eliminated_turn", st.eliminatedTurn);
+            so.addProperty("eliminated_order", st.eliminatedOrder);
+            so.addProperty("finish_rank", finishRanks.getOrDefault(p.getName(), (double) game.getRegisteredPlayers().size()));
             so.addProperty("hand_at_end", p.getCardsIn(ZoneType.Hand).size());
             so.addProperty("permanents_at_end", p.getCardsIn(ZoneType.Battlefield).size());
+
+            JsonArray opening = new JsonArray();
+            for (String c : st.openingHand) opening.add(c);
+            so.add("opening_hand", opening);
 
             JsonArray seen = new JsonArray();
             for (String c : st.cardsSeen) seen.add(c);
             so.add("cards_seen", seen);
+
+            JsonObject firstSeen = new JsonObject();
+            for (Map.Entry<String, Integer> e : st.cardFirstSeenRound.entrySet()) {
+                firstSeen.addProperty(e.getKey(), e.getValue());
+            }
+            so.add("card_first_seen_round", firstSeen);
+
+            if (crnShuffler != null) {
+                Map<String, Integer> initPos = crnShuffler.getInitialPositions(p.getName());
+                if (!initPos.isEmpty()) {
+                    JsonObject posObj = new JsonObject();
+                    for (Map.Entry<String, Integer> e : initPos.entrySet()) {
+                        posObj.addProperty(e.getKey(), e.getValue());
+                    }
+                    so.add("card_initial_pos", posObj);
+                }
+            }
 
             JsonArray played = new JsonArray();
             for (String c : st.cardsPlayed) played.add(c);

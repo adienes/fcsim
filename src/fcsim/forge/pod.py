@@ -20,6 +20,7 @@ from ..workshop.project import deck_argument
 from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
 from .report import aggregate_forge, render_report
 from .runtime import ForgeError, ForgeWorker, bridge_root
+from .stats import latin_square_schedule
 
 
 def _deck_names(decks: list) -> list[str]:
@@ -140,11 +141,15 @@ def play_forge_batch(
     budget: Budget | None = None,
     max_rounds: int = 15,
     timeout_seconds: int = 1800,
+    watchdog_seconds: float | None = None,
     shuffle_seats: bool = True,
+    latin_square: bool = False,
     deck_primers: bool | frozenset[str] = False,
     allow_illegal: bool = False,
     ai_simulation: bool = False,
     save_logs: bool | None = None,
+    compact_jsonl: bool = False,
+    shard_size: int = 5000,
     forge_root: str | Path | None = None,
     heap_mb: int = 2048,
     out_root: str | Path = "games",
@@ -197,13 +202,16 @@ def play_forge_batch(
         raise ValueError("LLM seats requested but no runner_factory was provided.")
 
     base_seed = seed if seed is not None else secrets.randbelow(2**31)
-    include_log = (bool(llm_original_indices) or games <= 5) if save_logs is None else save_logs
+    include_log = (bool(llm_original_indices) or (games <= 5 and not compact_jsonl)) if save_logs is None else save_logs
 
     # Create output directory
     label = "forge_" + "-".join(names)
     stamp = f"{datetime.now():%Y-%m-%d_%H%M%S}"
     batch_dir = Path(out_root) / f"{stamp}_{slug(label)}_{base_seed % 10000:04d}"
-    (batch_dir / "games").mkdir(parents=True, exist_ok=True)
+    if compact_jsonl:
+        batch_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        (batch_dir / "games").mkdir(parents=True, exist_ok=True)
 
     meta = {
         "engine": "forge",
@@ -217,6 +225,8 @@ def play_forge_batch(
         **({"search": search or {}} if pilot == "search" or facts else {}),
         "ai_simulation": ai_simulation,
         "shuffle_seats": shuffle_seats,
+        "latin_square": latin_square,
+        "compact_jsonl": compact_jsonl,
         "seats": [
             {
                 "name": s["name"],
@@ -232,16 +242,25 @@ def play_forge_batch(
 
     # Pre-build per-game jobs
     jobs = []
-    for idx in range(games):
-        g_seed = base_seed + idx
-        order = list(range(len(specs)))
-        if shuffle_seats:
-            random.Random(f"forge-seating-{g_seed}").shuffle(order)
-        jobs.append((idx + 1, g_seed, order))
+    if latin_square:
+        n_seats = len(specs)
+        n_blocks = max(1, (games + n_seats - 1) // n_seats)
+        sched = latin_square_schedule(n_seats, [base_seed + b for b in range(n_blocks)])
+        for entry in sched[:games]:
+            jobs.append((entry["game_num"], entry["seed"], entry["seat_order"]))
+    else:
+        for idx in range(games):
+            g_seed = base_seed + idx
+            order = list(range(len(specs)))
+            if shuffle_seats:
+                random.Random(f"forge-seating-{g_seed}").shuffle(order)
+            jobs.append((idx + 1, g_seed, order))
 
     n_workers = max(1, min(workers, games))
     worker_pool: queue.Queue[ForgeWorker] = queue.Queue()
     print_lock = threading.Lock()
+    jsonl_lock = threading.Lock()
+    jsonl_written = [0]
     halted: list[str] = []  # why the batch stopped early, once a pilot has reached a subscription limit
     t_batch = time.monotonic()
 
@@ -254,14 +273,9 @@ def play_forge_batch(
         + ", ".join(f"{s['name']}({seat_mode(s['original_index'] in llm_original_indices, s['original_index']).upper()})" for s in specs)
     )
 
-    # Boot workers in parallel so JVM startup overlaps
+    # Boot workers in parallel inside try/finally so partial boot failure never leaks JVMs
     workers_created: list[ForgeWorker] = []
-    with ThreadPoolExecutor(max_workers=n_workers) as boot_exec:
-        futs = [boot_exec.submit(_boot_worker, forge_root, heap_mb) for _ in range(n_workers)]
-        for f in as_completed(futs):
-            w = f.result()
-            workers_created.append(w)
-            worker_pool.put(w)
+    results: list[dict] = []
 
     def run_one(job: tuple[int, int, list[int]]) -> dict | None:
         game_num, g_seed, order = job
@@ -269,8 +283,11 @@ def play_forge_batch(
             return None
         game_id = f"game-{game_num:03d}"
         game_dir = batch_dir / "games" / game_id
-        game_dir.mkdir(parents=True, exist_ok=True)
-        decisions_path = game_dir / "decisions.jsonl"
+        if not compact_jsonl:
+            game_dir.mkdir(parents=True, exist_ok=True)
+        decisions_path = game_dir / "decisions.jsonl" if not compact_jsonl else (batch_dir / "decisions" / f"{game_id}.jsonl")
+        if compact_jsonl and llm_original_indices:
+            decisions_path.parent.mkdir(parents=True, exist_ok=True)
 
         seat_payloads = []
         agents: dict[int, Pilot] = {}
@@ -323,6 +340,7 @@ def play_forge_batch(
                 seats=seat_payloads,
                 max_rounds=max_rounds,
                 timeout_seconds=timeout_seconds,
+                watchdog_seconds=watchdog_seconds,
                 include_log=include_log,
                 ai_simulation=ai_simulation,
                 search=search_payload(search) if pilot == "search" or facts else None,
@@ -345,10 +363,20 @@ def play_forge_batch(
         # Save log separately to keep result.json compact and fast to aggregate
         log_lines = res.pop("log", None)
         position_table = res.pop("positions", None)
-        if position_table:
-            (game_dir / "positions.json").write_text(json.dumps(position_table), encoding="utf-8")
-        if log_lines:
-            (game_dir / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+        if compact_jsonl:
+            if position_table:
+                pos_dir = batch_dir / "positions"
+                pos_dir.mkdir(parents=True, exist_ok=True)
+                (pos_dir / f"{game_id}.json").write_text(json.dumps(position_table), encoding="utf-8")
+            if log_lines and (include_log or res.get("error")):
+                log_dir = batch_dir / "logs"
+                log_dir.mkdir(parents=True, exist_ok=True)
+                (log_dir / f"{game_id}.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+        else:
+            if position_table:
+                (game_dir / "positions.json").write_text(json.dumps(position_table), encoding="utf-8")
+            if log_lines:
+                (game_dir / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 
         if agents:
             res["llm"] = {
@@ -368,7 +396,16 @@ def play_forge_batch(
                 },
             }
 
-        (game_dir / "result.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        if compact_jsonl:
+            line = json.dumps(res, ensure_ascii=False, separators=(",", ":")) + "\n"
+            with jsonl_lock:
+                shard_idx = jsonl_written[0] // max(1, shard_size)
+                jsonl_written[0] += 1
+                shard_file = batch_dir / f"results-{shard_idx:03d}.jsonl"
+                with shard_file.open("a", encoding="utf-8") as fh:
+                    fh.write(line)
+        else:
+            (game_dir / "result.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
         if res.get("stopped"):
             safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> STOPPED: {res['stopped'][:200]}")
             return res
@@ -387,8 +424,13 @@ def play_forge_batch(
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 
-    results: list[dict] = []
     try:
+        with ThreadPoolExecutor(max_workers=n_workers) as boot_exec:
+            futs = [boot_exec.submit(_boot_worker, forge_root, heap_mb) for _ in range(n_workers)]
+            for f in as_completed(futs):
+                w = f.result()
+                workers_created.append(w)
+                worker_pool.put(w)
         if n_workers == 1:
             for job in jobs:
                 if (res := run_one(job)) is not None:

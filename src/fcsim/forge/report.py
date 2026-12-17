@@ -4,8 +4,17 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
+
+from .stats import (
+    borda_scores,
+    extract_finish_order,
+    finish_ranks,
+    fit_plackett_luce,
+    stratified_card_attribution,
+)
 
 
 def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
@@ -19,13 +28,42 @@ def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
     return max(0.0, center - half), min(1.0, center + half)
 
 
+def _load_jsonl_file(path: Path) -> list[dict]:
+    records: list[dict] = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for idx, raw_line in enumerate(lines):
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            data = json.loads(line)
+        except json.JSONDecodeError:
+            if idx == len(lines) - 1:
+                print(f"Warning: skipping truncated trailing JSONL line in {path}", file=sys.stderr)
+                continue
+            raise
+        if isinstance(data, dict):
+            records.append(data)
+    return records
+
+
 def load_games(paths: list[str | Path]) -> list[dict]:
-    """Load Forge game results from any mix of batch directories, single game directories, or JSON files."""
+    """Load Forge game results from batch directories, single game directories, JSON files, or compact JSONL files."""
     found: list[dict] = []
     seen_paths: set[Path] = set()
     for raw in paths:
         p = Path(raw)
+        if p.is_file() and p.suffix == ".jsonl":
+            rp = p.resolve()
+            if rp not in seen_paths:
+                seen_paths.add(rp)
+                found.extend(g for g in _load_jsonl_file(p) if g.get("kind", "game_result") == "game_result")
+            continue
         if p.is_file() and p.suffix == ".json":
+            rp = p.resolve()
+            if rp in seen_paths:
+                continue
+            seen_paths.add(rp)
             data = json.loads(p.read_text(encoding="utf-8"))
             if data.get("kind") == "game_result":
                 found.append(data)
@@ -40,7 +78,13 @@ def load_games(paths: list[str | Path]) -> list[dict]:
             seen_paths.add(res_file.resolve())
             found.append(json.loads(res_file.read_text(encoding="utf-8")))
             continue
-        # Batch directory containing games/*/result.json
+        # Compact JSONL shards in batch directory (including nested timestamped subdirs from run_batch.py)
+        for jfile in sorted(p.rglob("results*.jsonl")):
+            rp = jfile.resolve()
+            if rp not in seen_paths:
+                seen_paths.add(rp)
+                found.extend(g for g in _load_jsonl_file(jfile) if g.get("kind", "game_result") == "game_result")
+        # Legacy batch directory containing games/*/result.json
         for child in sorted(p.glob("games/*/result.json")):
             if child.resolve() not in seen_paths:
                 seen_paths.add(child.resolve())
@@ -69,7 +113,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
     dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
 
     decks: dict[str, dict] = {}
-    cards: dict[str, dict[str, dict]] = {}
+    all_finish_orders: list[list[list[str]]] = []
 
     for g in games:
         if g.get("error"):
@@ -87,12 +131,20 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             if not is_draw:
                 win_rounds.append(rounds)
 
+        fo = extract_finish_order(g)
+        if fo:
+            all_finish_orders.append(fo)
+        borda_map = borda_scores(fo)
+        rank_map = finish_ranks(fo)
+
         llm_meta = g.get("llm") or {}
         total_cost_usd += float(llm_meta.get("estimated_cost_usd") or 0.0)
         for seat_llm in (llm_meta.get("by_seat") or {}).values():
             fallback_reasons.update(seat_llm.get("fallback_reasons") or {})
 
-        for seat in stats.get("seats") or []:
+        seat_list = stats.get("seats") or []
+        default_rank = (len(seat_list) + 1) / 2.0 if seat_list else 2.5
+        for seat in seat_list:
             name = seat["name"]
             won = (not is_draw) and (winner == name)
             d = decks.setdefault(
@@ -100,6 +152,8 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
                 {
                     "games": 0,
                     "wins": 0,
+                    "borda_sum": 0.0,
+                    "rank_sum": 0.0,
                     "modes": Counter(),
                     "turns": 0,
                     "spells": 0,
@@ -114,6 +168,8 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             )
             d["games"] += 1
             d["wins"] += int(won)
+            d["borda_sum"] += borda_map.get(name, 0.5)
+            d["rank_sum"] += rank_map.get(name, default_rank)
             d["modes"][seat.get("mode", "ai")] += 1
             d["turns"] += int(seat.get("turns") or 0)
             d["spells"] += int(seat.get("spells_cast") or 0)
@@ -136,35 +192,30 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             total_llm_fallbacks += ai_fb
             total_auto_passes += auto_p
 
-            seen_set = set(seat.get("cards_seen") or [])
-            played_set = set(seat.get("cards_played") or [])
-            stuck_set = set(seat.get("nonlands_in_hand_at_end") or [])
-            turns_log = seat.get("turns_log") or []  # games from 2026-12-13 on: the hand at the start of each of the seat's turns
-            held = Counter(c for row in turns_log for c in set(row.get("hand") or []))
-            deck_cards = cards.setdefault(name, {})
-            for cname in seen_set | played_set:
-                c = deck_cards.setdefault(cname, {"seen": 0, "played": 0, "won_when_seen": 0, "won_when_played": 0, "stuck_at_end": 0})
-                if cname in seen_set:
-                    c["seen"] += 1
-                    c["won_when_seen"] += int(won)
-                    if turns_log:
-                        c["seen_logged"] = c.get("seen_logged", 0) + 1
-                        c["turns_held"] = c.get("turns_held", 0) + held[cname]
-                if cname in played_set:
-                    c["played"] += 1
-                    c["won_when_played"] += int(won)
-                if cname in stuck_set:
-                    c["stuck_at_end"] += 1
+    # Fit L2-penalized Plackett-Luce model across all games' full finish orders (pattern-compressed Newton-Raphson)
+    pl_ratings = fit_plackett_luce(all_finish_orders)
+
+    # Card attribution per deck (initial-position ITT + draw-turn stratified with cluster-robust SE)
+    cards: dict[str, dict[str, dict]] = {
+        name: stratified_card_attribution(games, name) for name in decks
+    }
 
     # Serialize Counter objects
     deck_summary = {}
     for name, d in decks.items():
         lo, hi = wilson_ci(d["wins"], d["games"])
+        pl = pl_ratings.get(name) or {}
         deck_summary[name] = {
             "games": d["games"],
             "wins": d["wins"],
             "win_rate": round(d["wins"] / d["games"], 4) if d["games"] else 0.0,
             "ci95": [round(lo, 4), round(hi, 4)],
+            "avg_borda": round(d["borda_sum"] / d["games"], 4) if d["games"] else 0.0,
+            "avg_finish_rank": round(d["rank_sum"] / d["games"], 2) if d["games"] else 0.0,
+            "pl_elo": pl.get("elo", 1500.0),
+            "pl_log_worth": pl.get("log_worth", 0.0),
+            "pl_se": pl.get("se", 0.0),
+            "pl_implied_wr4p": pl.get("implied_win_prob_4p", 0.25),
             "modes": dict(d["modes"]),
             "avg_spells": round(d["spells"] / d["games"], 2) if d["games"] else 0.0,
             "avg_commander_casts": round(d["commander_casts"] / d["games"], 2) if d["games"] else 0.0,
@@ -225,17 +276,19 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
         lines.append(f"  Casts from effects the bridge did not make ({sum(dropped.values())}; the 5 most common):")
         lines.extend(f"    {count:>5}  {why[:150]}" for why, count in list(dropped.items())[:5])
     lines.append("")
-    lines.append("DECKS                    mode       games  wins    win%     95% CI      spells  cmd  lands  winR  elimR")
-    for name, d in sorted(summary["decks"].items(), key=lambda kv: (-kv[1]["win_rate"], -kv[1]["wins"], kv[0])):
+    lines.append("DECKS                    mode       games  wins    win%     95% CI         borda  PL-Elo  spells  cmd  lands  winR  elimR")
+    for name, d in sorted(summary["decks"].items(), key=lambda kv: (-kv[1]["win_rate"], -kv[1].get("avg_borda", 0.0), -kv[1]["wins"], kv[0])):
         modes = "/".join(f"{k}:{v}" for k, v in d["modes"].items())
         lo, hi = d["ci95"]
         wr = f"{d['win_rate'] * 100:5.1f}%"
         ci = f"[{lo * 100:4.1f}-{hi * 100:4.1f}%]"
+        borda = f"{d.get('avg_borda', 0.5) * 100:5.1f}%"
+        elo = f"{d.get('pl_elo', 1500.0):6.0f}"
         winr = f"{d['avg_win_round']:.1f}" if d["avg_win_round"] is not None else "-"
         elmr = f"{d['avg_elim_round']:.1f}" if d["avg_elim_round"] is not None else "-"
         lines.append(
             f"  {name[:22]:<22} {modes[:10]:<10} {d['games']:>5}  {d['wins']:>4}  {wr}  {ci:<13} "
-            f"{d['avg_spells']:>6.1f}  {d['avg_commander_casts']:>3.1f}  {d['avg_lands']:>5.1f}  {winr:>4}  {elmr:>5}"
+            f"{borda}  {elo}  {d['avg_spells']:>6.1f}  {d['avg_commander_casts']:>3.1f}  {d['avg_lands']:>5.1f}  {winr:>4}  {elmr:>5}"
         )
 
     if deck:
@@ -243,22 +296,35 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
         for target in matched:
             base_wr = summary["decks"][target]["win_rate"]
             lines.append("")
-            lines.append(f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by win% delta when seen, min 2 seen):")
-            lines.append("  card                                      seen  played  play%  win%|seen   delta  stuck   held")
+            lines.append(
+                f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by pos/stratified WR delta, min 2 seen):"
+            )
+            lines.append(
+                "  card                                      seen  play%   stratΔ    ±SE    posΔ    openWR  win%|seen  stuck   dead   held"
+            )
             rows = []
             for cname, c in summary["cards"][target].items():
                 if c["seen"] < 2:
                     continue
                 play_pct = c["played"] / c["seen"] if c["seen"] else 0.0
                 wr_seen = c["won_when_seen"] / c["seen"] if c["seen"] else 0.0
-                delta = wr_seen - base_wr
+                strat_d = c.get("stratified_wr_delta")
+                strat_se = c.get("stratified_wr_se")
+                pos_d = c.get("pos_itt_wr_delta")
+                sort_key = pos_d if pos_d is not None else (strat_d if strat_d is not None else (wr_seen - base_wr))
+                strat_s = f"{strat_d * 100:+6.1f}%" if strat_d is not None else "      -"
+                se_s = f"{strat_se * 100:4.1f}%" if strat_se is not None else "    -"
+                pos_s = f"{pos_d * 100:+6.1f}%" if pos_d is not None else "      -"
+                open_wr = c.get("opening_hand_wr")
+                open_s = f"{open_wr * 100:5.1f}%" if open_wr is not None else "     -"
                 # turns it began in hand, per game it was seen in (games that logged hands only)
                 held = f"{c['turns_held'] / c['seen_logged']:5.1f}" if c.get("seen_logged") else "    -"
-                rows.append((delta, c["seen"], cname, c["played"], play_pct, wr_seen, c["stuck_at_end"], held))
+                dead = f"{c['avg_dead_turns']:5.1f}" if c.get("avg_dead_turns") is not None else "    -"
+                rows.append((sort_key, c["seen"], cname, play_pct, strat_s, se_s, pos_s, open_s, wr_seen, c["stuck_at_end"], dead, held))
             rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
-            for delta, seen, cname, played, play_pct, wr_seen, stuck, held in rows:
+            for _sk, seen, cname, play_pct, strat_s, se_s, pos_s, open_s, wr_seen, stuck, dead, held in rows:
                 lines.append(
-                    f"  {cname[:40]:<40} {seen:>5}  {played:>6}  {play_pct * 100:4.0f}%   {wr_seen * 100:5.1f}%  {delta * 100:+5.1f}%  {stuck:>5}  {held}"
+                    f"  {cname[:40]:<40} {seen:>5}  {play_pct * 100:4.0f}%  {strat_s}  {se_s}  {pos_s}   {open_s}    {wr_seen * 100:5.1f}%  {stuck:>5}  {dead}  {held}"
                 )
     return "\n".join(lines)
 
@@ -270,7 +336,7 @@ def render_against(a: dict, b: dict) -> str:
         f"  Avg win round: A={a['avg_win_round'] or '-'}  B={b['avg_win_round'] or '-'} | "
         f"Draws: A={a['draws']}  B={b['draws']} | Sec/game: A={a['avg_seconds_per_game']:.2f}s  B={b['avg_seconds_per_game']:.2f}s",
         "",
-        "DECK                     A win% (W/N)        B win% (W/N)        delta   A spells  B spells",
+        "DECK                     A win% (W/N)        B win% (W/N)        delta   A borda  B borda  A spells  B spells",
     ]
     all_decks = list(dict.fromkeys([*a["decks"], *b["decks"]]))
     for name in all_decks:
@@ -279,7 +345,9 @@ def render_against(a: dict, b: dict) -> str:
         sa = f"{da['win_rate'] * 100:5.1f}% ({da['wins']}/{da['games']})" if da else "-"
         sb = f"{db['win_rate'] * 100:5.1f}% ({db['wins']}/{db['games']})" if db else "-"
         delta = f"{(da['win_rate'] - db['win_rate']) * 100:+5.1f}%" if da and db else "-"
+        ba = f"{da.get('avg_borda', 0.5) * 100:5.1f}%" if da else "     -"
+        bb = f"{db.get('avg_borda', 0.5) * 100:5.1f}%" if db else "     -"
         spa = f"{da['avg_spells']:>6.1f}" if da else "     -"
         spb = f"{db['avg_spells']:>6.1f}" if db else "     -"
-        lines.append(f"  {name[:22]:<22} {sa:<19} {sb:<19} {delta:>6}   {spa}    {spb}")
+        lines.append(f"  {name[:22]:<22} {sa:<19} {sb:<19} {delta:>6}   {ba}   {bb}  {spa}    {spb}")
     return "\n".join(lines)

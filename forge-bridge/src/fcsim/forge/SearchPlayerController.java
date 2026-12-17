@@ -58,6 +58,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private final Game game;
     private final SearchConfig cfg;
     private final int seatIndex;
+    private boolean emitScoreSamples = false;
     final Stats stats = new Stats();
 
     private int decisionCounter;
@@ -78,6 +79,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
         this.game = game;
         this.cfg = cfg;
         this.seatIndex = seatIndex;
+        this.emitScoreSamples = (seatIndex == 0);
+    }
+
+    void setEmitScoreSamples(boolean emit) {
+        this.emitScoreSamples = emit;
     }
 
     private boolean inCopy() {
@@ -2170,8 +2176,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
         lastChosenKey = null;
     }
 
-    /** Once a turn, after combat: every player's evaluator score, for calibrating the softmax temperature. */
+    /** Once a turn, after combat: every player's evaluator score, for calibrating the softmax temperature.
+     * Only the elected searching seat samples, and only when using Forge's heuristic evaluator (avoids 4x duplicate bloat). */
     private void sampleScores() {
+        if (!emitScoreSamples || cfg.learned != null) {
+            return;
+        }
         PhaseHandler ph = game.getPhaseHandler();
         int turn = ph.getTurn();
         if (turn == scoreSampleTurn || ph.getPhase() == null || !ph.getPhase().isAfter(PhaseType.COMBAT_DAMAGE)) {
@@ -2435,7 +2445,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.add("rollout", timing(rolloutNanos));
             o.add("evaluation", timingMicros(evalNanos));
             o.add("decision", timing(decisionNanos));
-            o.add("score_samples", scoreSamples);
+            if (scoreSamples.size() > 0) {
+                o.add("score_samples", scoreSamples);
+            }
             return o;
         }
     }
