@@ -120,6 +120,16 @@ final class LearnedEval {
         return modelUtility(xm);
     }
 
+    /** Whether any feature used by this model inspects the contents (not just count) of a player's hand. */
+    boolean usesHandContents() {
+        for (String f : features) {
+            if ("mana_next".equals(f) || "castable_next".equals(f) || "instants_in_hand".equals(f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The utility of a row of the model's own features, in {@link #features} order. */
     private double modelUtility(double[] xm) {
         double u = 0;

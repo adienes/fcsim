@@ -62,8 +62,8 @@ final class SearchConfig {
     boolean searchTriggers = true;
     /** ... blocks ... */
     boolean searchBlocks = true;
-    /** ... and mulligans: keeping a hand or not, and which cards go to the bottom. */
-    boolean searchMulligans = true;
+    /** ... and mulligans: keeping a hand or not, and which cards go to the bottom (off by default: slow 3-turn rollouts). */
+    boolean searchMulligans = false;
     /**
      * How far a mulligan rollout plays before it is judged: through the deciding seat's this-many-th turn (every seat's
      * whole turns, from the first player's first), long enough for a hand to show what it does.
@@ -79,12 +79,24 @@ final class SearchConfig {
     int maxPlaysPerMain = 8;
     /** Searched decisions per seat per turn; past it the heuristic decides alone (counted). */
     int maxSearchesPerTurn = 40;
-    /** Safety cap on one decision; past it the heuristic choice stands and a fallback is counted. */
-    long decisionCapMs = 120_000;
+    /** Safety cap on one decision; past it completed rollouts are scored (or heuristic stands if none finished). */
+    long decisionCapMs = 25_000;
     /** Safety cap on one rollout, checked between steps; past it the rollout is a failure (counted). */
-    long rolloutCapMs = 20_000;
+    long rolloutCapMs = 5_000;
     /** Forge's own per-decision AI timeout inside a rollout copy. */
-    int copyAiTimeoutSeconds = 5;
+    int copyAiTimeoutSeconds = 2;
+    /** Tactical priority gating: stateful pass latches, low-yield empty-stack phase gating (keeping UPKEEP), empty-hand fast-path. */
+    boolean tacticalGating = true;
+    /** Reuse seed r=0 value when r=0 touched no RNG or hidden info and no opponent could respond. */
+    boolean skipDeterministicRollouts = true;
+    /** Greedily cast free PlayEffect offers inside rollouts so MAIN1 search values free-cast engines (e.g. Gandalf). */
+    boolean rolloutPlayOffers = true;
+    /** Search new targets for spell copies (chooseNewTargetsForCopy, e.g. Alania + Narset's Reversal). */
+    boolean searchCopyTargets = true;
+    /** Propose bounded X-value candidates for unapproved mana-X spells instead of unconditionally skipping them. */
+    boolean searchXSpells = true;
+    /** Anti-kingmaking survivability tie-breaker epsilon when win probability is near zero (0 disables). */
+    double survivalTieBreaker = 0.005;
     /** The game seed, from which every rollout seed is derived. */
     long seed;
 
@@ -118,6 +130,7 @@ final class SearchConfig {
             c.searchTriggers = all || d.contains("triggers");
             c.searchBlocks = all || d.contains("blocks");
             c.searchMulligans = all || d.contains("mulligans");
+            c.searchCopyTargets = c.searchChoices || d.contains("copy");
         }
         if (o.has("mulligan_turns")) c.mulliganTurns = Math.max(1, o.get("mulligan_turns").getAsInt());
         if (o.has("mulligan_rollouts")) c.mulliganRollouts = Math.max(2, o.get("mulligan_rollouts").getAsInt());
@@ -128,6 +141,12 @@ final class SearchConfig {
         if (o.has("decision_cap_ms")) c.decisionCapMs = o.get("decision_cap_ms").getAsLong();
         if (o.has("rollout_cap_ms")) c.rolloutCapMs = o.get("rollout_cap_ms").getAsLong();
         if (o.has("copy_ai_timeout_seconds")) c.copyAiTimeoutSeconds = o.get("copy_ai_timeout_seconds").getAsInt();
+        if (o.has("tactical_gating")) c.tacticalGating = o.get("tactical_gating").getAsBoolean();
+        if (o.has("skip_deterministic_rollouts")) c.skipDeterministicRollouts = o.get("skip_deterministic_rollouts").getAsBoolean();
+        if (o.has("rollout_play_offers")) c.rolloutPlayOffers = o.get("rollout_play_offers").getAsBoolean();
+        if (o.has("copy_targets")) c.searchCopyTargets = o.get("copy_targets").getAsBoolean();
+        if (o.has("search_x_spells")) c.searchXSpells = o.get("search_x_spells").getAsBoolean();
+        if (o.has("survival_tie_breaker")) c.survivalTieBreaker = Math.max(0, o.get("survival_tie_breaker").getAsDouble());
         return c;
     }
 
@@ -161,6 +180,12 @@ final class SearchConfig {
         o.addProperty("decision_cap_ms", decisionCapMs);
         o.addProperty("rollout_cap_ms", rolloutCapMs);
         o.addProperty("copy_ai_timeout_seconds", copyAiTimeoutSeconds);
+        o.addProperty("tactical_gating", tacticalGating);
+        o.addProperty("skip_deterministic_rollouts", skipDeterministicRollouts);
+        o.addProperty("rollout_play_offers", rolloutPlayOffers);
+        o.addProperty("copy_targets", searchCopyTargets);
+        o.addProperty("search_x_spells", searchXSpells);
+        o.addProperty("survival_tie_breaker", survivalTieBreaker);
         return o;
     }
 }

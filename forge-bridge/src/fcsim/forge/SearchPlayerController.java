@@ -1,5 +1,6 @@
 package fcsim.forge;
 
+import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
@@ -7,6 +8,7 @@ import forge.ai.AiCostDecision;
 import forge.ai.AiPlayDecision;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
+import forge.ai.ComputerUtilMana;
 import forge.ai.PlayerControllerAi;
 import forge.ai.simulation.GameSimulator;
 import forge.ai.simulation.HiddenInfoShuffler;
@@ -21,11 +23,22 @@ import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
+import forge.game.event.GameEventCardChangeZone;
+import forge.game.event.GameEventFlipCoin;
+import forge.game.event.GameEventRandomLog;
+import forge.game.event.GameEventRollDie;
+import forge.game.event.GameEventRollDice;
+import forge.game.event.GameEventScry;
+import forge.game.event.GameEventShuffle;
+import forge.game.event.GameEventSurveil;
+import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.player.PlayerView;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.SpellAbility;
+import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetRestrictions;
 import forge.game.zone.ZoneType;
 import forge.util.AITimeoutTracker;
@@ -33,8 +46,11 @@ import forge.util.MyRandom;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -65,6 +81,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
     private int turnOfSearchCount = -1;
     /** Plays chosen by the search that did not change the game: not offered again while it stays the same. */
     private final Set<String> failedInState = new HashSet<>();
+    /** Tactical pass latches (ported from LlmPlayerController): avoid re-searching identical priority/trigger windows. */
+    private final Set<String> passedStateKeys = new HashSet<>();
+    private final Set<String> passedTriggerKeys = new HashSet<>();
+    private String passedStackSignature;
+    private int lastHandSize = -1;
     private String lastStateKey = "";
     private String lastChosenKey;
     private int scoreSampleTurn = -1;
@@ -93,22 +114,70 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         syncState();
         sampleScores();
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        boolean stackEmpty = game.getStack().isEmpty();
+        boolean isMyMain = game.getPhaseHandler().isPlayerTurn(player)
+                && (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) && stackEmpty;
+        String stackSig = stackSignature();
+        String topTriggerKey = topTriggerKey(phase);
+
+        if (cfg.tacticalGating) {
+            if (passedStateKeys.contains(lastStateKey)) {
+                stats.gatedPasses++;
+                return null;
+            }
+            if (!isMyMain && passedStackSignature != null && passedStackSignature.equals(stackSig) && !stackSig.isEmpty()) {
+                stats.gatedPasses++;
+                return null;
+            }
+        }
+
         List<SpellAbility> heuristic = super.chooseSpellAbilityToPlay();
         if (heuristic != null && heuristic.size() > 1) {
             stats.unsearched++;
+            clearPassLatches();
             return heuristic;
         }
-        stats.kind(Kind.PRIORITY).seen++;
         SpellAbility h = heuristic == null || heuristic.isEmpty() ? null : heuristic.get(0);
+        if (cfg.tacticalGating && h == null) {
+            if (topTriggerKey != null && passedTriggerKeys.contains(topTriggerKey)) {
+                stats.gatedPasses++;
+                return null;
+            }
+            // Gate low-yield empty-stack passes; explicitly KEEP UPKEEP (high-value interactive/tutor window).
+            if (stackEmpty && (phase == PhaseType.DRAW
+                    || phase == PhaseType.COMBAT_DECLARE_ATTACKERS
+                    || phase == PhaseType.COMBAT_END)) {
+                stats.gatedPasses++;
+                return null;
+            }
+            if (hasNoQuickPlays()) {
+                stats.fastPasses++;
+                stats.gatedPasses++;
+                passedStateKeys.add(lastStateKey);
+                return null;
+            }
+        }
+        stats.kind(Kind.PRIORITY).seen++;
         List<Candidate> cands = priorityCandidates(h);
         if (cands.size() < 2) {
             stats.single++;
             restoreStates();
+            if (h == null) {
+                recordPassLatch(stackSig, topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
             return heuristic;
         }
         if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
             stats.cappedTurns++;
             restoreStates();
+            if (h == null) {
+                recordPassLatch(stackSig, topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
             return heuristic;
         }
         searchesThisTurn++;
@@ -119,14 +188,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
             restoreStates(); // every play as it stood: the heuristic's own as the heuristic chose it
         }
         if (best <= 0) {
+            if (h == null) {
+                recordPassLatch(stackSig, topTriggerKey);
+            } else {
+                clearPassLatches();
+            }
             return heuristic;
         }
         Candidate c = cands.get(best);
         if (c.isPass()) {
+            recordPassLatch(stackSig, topTriggerKey);
             return null;
         }
-        if (c.aims != null || c.modes != null) {
-            choose(c); // the modes and targets it was searched with
+        if (c.aims != null || c.modes != null || c.xPaid != null) {
+            choose(c); // the modes, targets, and X it was searched with
         } else if (c.approved) {
             try {
                 getAi().canPlaySa(c.sa); // the targets and choices it approved the play with, for the play itself
@@ -134,10 +209,91 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 // played as it stands
             }
         }
+        clearPassLatches();
         lastChosenKey = saKey(c.sa);
         List<SpellAbility> out = new ArrayList<>();
         out.add(c.sa);
         return out;
+    }
+
+    private void recordPassLatch(String stackSig, String topTriggerKey) {
+        if (!cfg.tacticalGating) {
+            return;
+        }
+        passedStateKeys.add(lastStateKey);
+        if (stackSig != null && !stackSig.isEmpty()) {
+            passedStackSignature = stackSig;
+        }
+        if (topTriggerKey != null) {
+            passedTriggerKeys.add(topTriggerKey);
+        }
+    }
+
+    private void clearPassLatches() {
+        passedStackSignature = null;
+        passedStateKeys.clear();
+        passedTriggerKeys.clear();
+    }
+
+    /**
+     * Sound fast-path: true only when this seat has an empty hand, no castable card in command/exile/graveyard/library-top,
+     * and no non-mana activated ability on the battlefield (so {@link #legalPlays} cannot find any legal play).
+     */
+    private boolean hasNoQuickPlays() {
+        if (!player.getCardsIn(ZoneType.Hand).isEmpty()) {
+            return false;
+        }
+        for (Card c : player.getCardsIn(ZoneType.Command)) {
+            if (!c.isImmutable() || c.isEmblem()) {
+                return false;
+            }
+        }
+        for (Card c : game.getCardsIn(ZoneType.Exile)) {
+            if (!c.getMayPlay().isEmpty()) {
+                return false;
+            }
+        }
+        for (Player p : game.getPlayers()) {
+            forge.game.card.CardCollectionView lib = p.getCardsIn(ZoneType.Library);
+            if (!lib.isEmpty() && !lib.get(0).getMayPlay().isEmpty()) {
+                return false;
+            }
+        }
+        for (Card c : player.getCardsIn(ZoneType.Graveyard)) {
+            if (!c.getMayPlay().isEmpty()) {
+                return false;
+            }
+            for (SpellAbility sa : c.getSpellAbilities()) {
+                if (sa == null || sa.isManaAbility()) {
+                    continue;
+                }
+                if (sa.getRestrictions() != null && sa.getRestrictions().getZone() == ZoneType.Graveyard) {
+                    return false;
+                }
+            }
+            if (c.hasKeyword(Keyword.FLASHBACK) || c.hasKeyword(Keyword.ESCAPE) || c.hasKeyword(Keyword.JUMP_START)
+                    || c.hasKeyword(Keyword.RETRACE) || c.hasKeyword(Keyword.UNEARTH) || c.hasKeyword(Keyword.DISTURB)
+                    || c.hasKeyword(Keyword.AFTERMATH) || c.hasKeyword(Keyword.ENCORE) || c.hasKeyword(Keyword.EMBALM)
+                    || c.hasKeyword(Keyword.ETERNALIZE)) {
+                return false;
+            }
+        }
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isPhasedOut()) {
+                continue;
+            }
+            boolean mine = c.getController().equals(player);
+            for (SpellAbility sa : c.getSpellAbilities()) {
+                if (sa == null || sa.isManaAbility() || !sa.isActivatedAbility()) {
+                    continue;
+                }
+                if (mine || sa.hasParam("AnyPlayer")
+                        || (sa.getRestrictions() != null && sa.getRestrictions().getActivator() != null)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     @Override
@@ -544,8 +700,105 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return out;
     }
 
-    /** Sets a play's modes and targets as a candidate chose them (on the game's own ability: a copy maps them). */
+    /**
+     * New targets for a copy of a spell that "may choose new targets" (Alania, Narset's Reversal, Twincast):
+     * compares Forge's heuristic target with the copy's original target and other legal targets via rollouts
+     * ({@link ForcedChoices#copyTarget}), so combo loops like Alania + Narset's Reversal can run under SearchPilot.
+     */
+    @Override
+    protected void chooseNewTargetsForCopy(SpellAbility copy) {
+        GameObject originalTarget = copy != null && copy.usesTargeting()
+                && copy.getTargets() != null && !copy.getTargets().isEmpty()
+                ? copy.getTargets().get(0) : null;
+        super.chooseNewTargetsForCopy(copy);
+        if (inCopy() || !cfg.searchChoices || !cfg.searchCopyTargets || copy == null || !copy.usesTargeting()
+                || copy.isDividedAsYouChoose() || copy.hasParam("TargetingPlayer")) {
+            return;
+        }
+        for (SpellAbility s = copy.getSubAbility(); s != null; s = s.getSubAbility()) {
+            if (s.usesTargeting()) {
+                return;
+            }
+        }
+        TargetRestrictions tgt = copy.getTargetRestrictions();
+        if (tgt == null) {
+            return;
+        }
+        int min = tgt.getMinTargets(copy.getHostCard(), copy);
+        int max = tgt.getMaxTargets(copy.getHostCard(), copy);
+        if (min != 1 || max != 1) {
+            return;
+        }
+        stats.kind(Kind.COPY_TARGET).seen++;
+        if (game.getStack().isEmpty()) {
+            stats.skip("copy target: stack is empty (cannot replay in a copy)");
+            return;
+        }
+        GameObject heuristicTarget = copy.getTargets() != null && !copy.getTargets().isEmpty()
+                ? copy.getTargets().get(0) : originalTarget;
+        List<GameObject> legal = new ArrayList<>();
+        if (onlyStackTargets(tgt)) {
+            SpellAbility topResolving = game.getStack().peekAbility();
+            for (SpellAbilityStackInstance si : game.getStack()) {
+                SpellAbility targetSa = si.getSpellAbility();
+                // Skip the currently resolving ability on top of the stack: targeting it always fizzles.
+                if (targetSa != null && targetSa != topResolving && copy.canTarget(targetSa)) {
+                    legal.add(targetSa);
+                }
+            }
+        } else {
+            leader = null;
+            legal.addAll(topTargets(copy, cfg.maxCandidates));
+        }
+        List<Candidate> cands = new ArrayList<>();
+        Set<GameObject> added = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        if (heuristicTarget != null && copy.canTarget(heuristicTarget) && added.add(heuristicTarget)) {
+            cands.add(Candidate.copyTarget(heuristicTarget));
+        }
+        if (originalTarget != null && copy.canTarget(originalTarget) && added.add(originalTarget)) {
+            cands.add(Candidate.copyTarget(originalTarget));
+        }
+        for (GameObject gObj : legal) {
+            if (cands.size() >= cfg.maxCandidates) {
+                break;
+            }
+            if (added.add(gObj)) {
+                cands.add(Candidate.copyTarget(gObj));
+            }
+        }
+        if (cands.size() < 2) {
+            stats.single++;
+            return;
+        }
+        newTurn();
+        if (searchesThisTurn >= cfg.maxSearchesPerTurn) {
+            stats.cappedTurns++;
+            return;
+        }
+        searchesThisTurn++;
+        int best = search(cands, Kind.COPY_TARGET);
+        if (lastSearchDecided && best > 0) {
+            GameObject chosen = cands.get(best).copyTarget;
+            if (chosen != null && copy.canTarget(chosen)) {
+                copy.resetTargets();
+                copy.getTargets().add(chosen);
+            }
+        }
+    }
+
+    private static boolean onlyStackTargets(TargetRestrictions tgt) {
+        if (tgt == null) {
+            return false;
+        }
+        List<ZoneType> zones = tgt.getZone();
+        return zones != null && zones.size() == 1 && zones.get(0) == ZoneType.Stack;
+    }
+
+    /** Sets a play's modes, targets, and X cost as a candidate chose them (on the game's own ability: a copy maps them). */
     private static void choose(Candidate c) {
+        if (c.xPaid != null && c.sa != null) {
+            c.sa.setXManaCostPaid(c.xPaid);
+        }
         if (c.aims != null) {
             for (Map.Entry<SpellAbility, GameObject> e : c.aims.entrySet()) {
                 e.getKey().resetTargets();
@@ -560,13 +813,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * A play's modes and targets as they stood before the search tried others on it: put back before each candidate's
-     * rollouts and after the search, so the heuristic's own play is played and judged as the heuristic chose it.
+     * A play's modes, targets, and X cost as they stood before the search tried others on it: put back before each
+     * candidate's rollouts and after the search, so the heuristic's own play is played and judged as the heuristic chose it.
      */
     static final class SaState {
         private final SpellAbility sa;
         private final AbilitySub sub;
         private final List<AbilitySub> chosen;
+        private final Integer xPaid;
         private final List<SpellAbility> holders = new ArrayList<>();
         private final List<forge.game.spellability.TargetChoices> targets = new ArrayList<>();
 
@@ -574,6 +828,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             this.sa = sa;
             this.sub = sa.getSubAbility();
             this.chosen = sa.getChosenList() == null ? null : new ArrayList<>(sa.getChosenList());
+            this.xPaid = sa.getXManaCostPaid();
             for (SpellAbility a = sa; a != null; a = a.getSubAbility()) {
                 keep(a);
             }
@@ -594,6 +849,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
 
         void restore() {
+            sa.setXManaCostPaid(xPaid);
             if (sa.getApi() == ApiType.Charm) {
                 sa.setSubAbility(sub);
                 sa.setChosenList(chosen == null ? null : new ArrayList<>(chosen));
@@ -772,7 +1028,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     approved.add(Candidate.play(sa, true));
                     approvedAt.add(k);
                 } else if (sa.costHasManaX()) {
-                    stats.skip("facts: a play with X in its cost Forge's AI does not approve");
+                    if (!cfg.searchXSpells) {
+                        stats.skip("facts: a play with X in its cost Forge's AI does not approve");
+                    } else {
+                        keepState(sa);
+                        List<Candidate> xc = xPlayCandidates(sa);
+                        if (!xc.isEmpty()) {
+                            others.add(xc.get(0));
+                            othersAt.add(k);
+                        } else {
+                            stats.skip("facts: a play with X in its cost with no affordable X");
+                        }
+                    }
                 } else if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
                     keepState(sa);
                     List<Candidate> ex = choices(sa, false);
@@ -872,7 +1139,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
     // ---- Candidates ----------------------------------------------------------------------------------------------
 
     /** The kinds of decision searched. */
-    enum Kind { PRIORITY, ATTACK, OFFER, TRIGGER, BLOCK, MULLIGAN, BOTTOM }
+    enum Kind { PRIORITY, ATTACK, OFFER, TRIGGER, BLOCK, MULLIGAN, BOTTOM, COPY_TARGET }
 
     static final class Candidate {
         final SpellAbility sa;            // a play; null for pass (priority) or for an attack
@@ -883,6 +1150,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
         Map<SpellAbility, GameObject> aims;
         /** A modal play's modes chosen here (null: the heuristic's, or not modal). */
         List<AbilitySub> modes;
+        /** An X-cost play's chosen X value (null: heuristic's or not X-cost). */
+        Integer xPaid;
         /** OFFER: the card to cast from the offer, null to decline. */
         Card offer;
         /** TRIGGER: the answer to "you may". */
@@ -893,6 +1162,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
         Boolean keep;
         /** BOTTOM: the cards of the hand put on the bottom of the library. */
         List<Card> bottom;
+        /** COPY_TARGET: the target chosen for a spell copy (chooseNewTargetsForCopy). */
+        GameObject copyTarget;
 
         private Candidate(SpellAbility sa, Map<Card, GameEntity> attack, boolean approved, String label) {
             this.sa = sa;
@@ -910,6 +1181,21 @@ public final class SearchPlayerController extends PlayerControllerAi {
             String name = host != null ? host.getName() : "?";
             String what = sa.isLandAbility() ? "play " + name : (sa.isSpell() ? "cast " + name : "activate " + name);
             return new Candidate(sa, null, approved, what);
+        }
+
+        static Candidate playX(SpellAbility sa, int x) {
+            Candidate base = play(sa, false);
+            Candidate out = new Candidate(sa, null, false, base.label + " (X=" + x + ")");
+            out.xPaid = x;
+            return out;
+        }
+
+        static Candidate withX(Candidate base, int x) {
+            Candidate out = new Candidate(base.sa, null, base.approved, base.label + " (X=" + x + ")");
+            out.modes = base.modes;
+            out.aims = base.aims;
+            out.xPaid = x;
+            return out;
         }
 
         /**
@@ -977,9 +1263,15 @@ public final class SearchPlayerController extends PlayerControllerAi {
             return c;
         }
 
+        static Candidate copyTarget(GameObject target) {
+            Candidate c = new Candidate(null, null, false, "aim copy at " + nameOf(target));
+            c.copyTarget = target;
+            return c;
+        }
+
         boolean isPass() {
             return sa == null && attack == null && blocks == null && offer == null && keep == null && bottom == null
-                    && !label.startsWith("decline") && !label.startsWith("trigger");
+                    && copyTarget == null && !label.startsWith("decline") && !label.startsWith("trigger");
         }
     }
 
@@ -1039,7 +1331,18 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 approved.add(Candidate.play(sa, true));
                 approvedPlays.add(sa);
             } else if (sa.costHasManaX()) {
-                stats.skip("a play with X in its cost Forge's AI does not approve (it chooses X)");
+                if (!cfg.searchXSpells) {
+                    stats.skip("a play with X in its cost Forge's AI does not approve (it chooses X)");
+                } else {
+                    keepState(sa);
+                    List<Candidate> ex = xPlayCandidates(sa);
+                    if (!ex.isEmpty()) {
+                        first.add(ex.get(0));
+                        more.addAll(ex.subList(1, ex.size()));
+                    } else {
+                        stats.skip("a play with X in its cost with no affordable X");
+                    }
+                }
             } else if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
                 if (!cfg.searchChoices) {
                     stats.skip("a targeted or modal play Forge's AI does not approve");
@@ -1293,24 +1596,133 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return out.size() > k ? new ArrayList<>(out.subList(0, k)) : out;
     }
 
+    /**
+     * Proposes bounded candidate X values for an unapproved mana-X play: max affordable X, plus a lethal or
+     * board-relevant X (or half-max for large X) when distinct, capped at 2 X values so candidate count stays clean.
+     */
+    private List<Integer> xCandidates(SpellAbility sa) {
+        if (sa == null || sa.getPayCosts() == null) {
+            return List.of();
+        }
+        CostPartMana cpm = sa.getPayCosts().getCostMana();
+        if (cpm == null || cpm.getAmountOfX() <= 0) {
+            return List.of();
+        }
+        try {
+            sa.setActivatingPlayer(player);
+            int minX = Math.max(1, cpm.getXMin());
+            int leftover = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+            Card host = sa.getHostCard();
+            if (host != null && host.hasKeyword("Improvise")) {
+                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                    if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                        leftover++;
+                    }
+                }
+            }
+            if (host != null && host.hasKeyword("Convoke")) {
+                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                    if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                        leftover++;
+                    }
+                }
+            }
+            int maxX = leftover / cpm.getAmountOfX();
+            if (maxX < minX) {
+                return List.of();
+            }
+            Set<Integer> xs = new LinkedHashSet<>();
+            xs.add(maxX);
+            ApiType api = sa.getApi();
+            if (api == ApiType.DealDamage || api == ApiType.LoseLife || api == ApiType.DamageAll) {
+                int minOppLife = Integer.MAX_VALUE;
+                int maxOppTough = 0;
+                for (Player opp : player.getOpponents()) {
+                    if (!opp.isInGame()) {
+                        continue;
+                    }
+                    minOppLife = Math.min(minOppLife, opp.getLife());
+                    for (Card c : opp.getCreaturesInPlay()) {
+                        maxOppTough = Math.max(maxOppTough, c.getNetToughness());
+                    }
+                }
+                if (minOppLife >= minX && minOppLife < maxX) {
+                    xs.add(minOppLife);
+                } else if (maxOppTough >= minX && maxOppTough < maxX) {
+                    xs.add(maxOppTough);
+                }
+            } else if (maxX >= 4) {
+                int half = Math.max(minX, maxX / 2);
+                if (half < maxX) {
+                    xs.add(half);
+                }
+            }
+            return new ArrayList<>(xs);
+        } catch (RuntimeException ignored) {
+            return List.of();
+        }
+    }
+
+    /** Candidates for an unapproved mana-X play, pairing bounded X values with target/mode choices when needed. */
+    private List<Candidate> xPlayCandidates(SpellAbility sa) {
+        List<Integer> xs = xCandidates(sa);
+        if (xs.isEmpty()) {
+            return List.of();
+        }
+        List<Candidate> out = new ArrayList<>();
+        SaState saved = saStates.get(sa);
+        try {
+            for (int x : xs) {
+                sa.setXManaCostPaid(x);
+                if (sa.getApi() == ApiType.Charm || needsTargets(sa)) {
+                    if (!cfg.searchChoices) {
+                        continue;
+                    }
+                    for (Candidate base : choices(sa, false)) {
+                        out.add(Candidate.withX(base, x));
+                    }
+                } else {
+                    out.add(Candidate.playX(sa, x));
+                }
+            }
+        } finally {
+            if (saved != null) {
+                saved.restore();
+            }
+        }
+        return out;
+    }
+
     private Player leader() {
         if (leader != null) {
             return leader;
         }
+        leader = leader(game.getPlayers());
+        return leader;
+    }
+
+    /** The living opponent the evaluator rates highest now (LearnedEval when loaded, else Forge's GameStateEvaluator). */
+    Player leader(Collection<Player> opponents) {
+        Player best = null;
+        double bestScore = Double.NEGATIVE_INFINITY;
         try {
-            double[] s = SearchEval.scores(game, 0);
-            double best = Double.NEGATIVE_INFINITY;
-            for (Player p : game.getPlayers()) {
-                int i = SearchEval.indexOf(game, p);
-                if (p.isOpponentOf(player) && i >= 0 && i < s.length && s[i] > best) {
-                    best = s[i];
-                    leader = p;
+            double[] s = cfg.learned != null
+                    ? SearchEval.learned(game, cfg.learned)
+                    : SearchEval.scores(game, cfg.extraTurnValue);
+            for (Player o : opponents) {
+                if (o == null || !o.isInGame() || !o.isOpponentOf(player)) {
+                    continue;
+                }
+                int i = SearchEval.indexOf(game, o);
+                if (i >= 0 && i < s.length && !Double.isNaN(s[i]) && s[i] > bestScore) {
+                    bestScore = s[i];
+                    best = o;
                 }
             }
         } catch (RuntimeException ignored) {
-            // no leader: the opponents keep their order
+            // no leader: opponents keep their order
         }
-        return leader;
+        return best;
     }
 
     private int targetValue(GameObject o) {
@@ -1411,6 +1823,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     /** The heuristic's attack, attacking with nothing, everything at each opponent, and the heuristic's attackers at the leader. */
     private List<Candidate> attackCandidates(Player attacker, Map<Card, GameEntity> heuristic) {
+        leader = null;
         List<Candidate> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         addPlan(out, seen, heuristic, "the heuristic's attack");
@@ -1466,26 +1879,6 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
-    /** The opponent the evaluator rates highest now. */
-    private Player leader(List<Player> opponents) {
-        Player best = null;
-        double bestScore = Double.NEGATIVE_INFINITY;
-        forge.ai.simulation.GameStateEvaluator eval = new forge.ai.simulation.GameStateEvaluator();
-        for (Player o : opponents) {
-            double s;
-            try {
-                s = eval.getScoreForGameState(game, o).value;
-            } catch (RuntimeException e) {
-                continue;
-            }
-            if (s > bestScore) {
-                bestScore = s;
-                best = o;
-            }
-        }
-        return best;
-    }
-
     private static Map<Card, GameEntity> planOf(Combat combat) {
         Map<Card, GameEntity> plan = new LinkedHashMap<>();
         for (Card c : combat.getAttackers()) {
@@ -1533,9 +1926,23 @@ public final class SearchPlayerController extends PlayerControllerAi {
         // A candidate whose rollout failed for a reason that does not depend on the seed (a copy or engine error, a play
         // the copy cannot make) fails on every seed: it is not played again.
         boolean[] pruned = new boolean[n];
+        // A candidate whose r=0 rollout touched no RNG or hidden info and had no responsive opponent: reuse val[i][0].
+        boolean[] deterministic = new boolean[n];
         boolean capped = false;
         seeds:
         for (int r = 0; r < maxSeeds; r++) {
+            if (r > 0) {
+                boolean anyChallengerLeft = false;
+                for (int i = 1; i < n; i++) {
+                    if (!pruned[i]) {
+                        anyChallengerLeft = true;
+                        break;
+                    }
+                }
+                if (!anyChallengerLeft) {
+                    break;
+                }
+            }
             List<Integer> who = everyone;
             if (r >= rolls) {
                 List<Integer> next = new ArrayList<>(SearchRace.contenders(SearchRace.gains(val, cfg.z, need), cfg.margin, cfg.contenders));
@@ -1556,6 +1963,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 if (pruned[i]) {
                     continue;
                 }
+                if (r > 0 && deterministic[i]) {
+                    val[i][r] = val[i][0];
+                    played[i]++;
+                    stats.deterministicSkips++;
+                    continue;
+                }
                 if (System.nanoTime() - start > capNanos) {
                     capped = true; // no more rollouts: the decision is made on the seeds played so far
                     break seeds;
@@ -1563,6 +1976,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty);
                 val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
                 played[i]++;
+                if (r == 0 && p != null && lastRolloutDeterministic) {
+                    deterministic[i] = true;
+                }
                 if (p == null && lastFailureStructural) {
                     pruned[i] = true;
                     stats.pruned++;
@@ -1582,15 +1998,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         if (capped) {
             stats.cappedDecisions++;
-            if (ok[0] < need) {
+            if (ok[0] < 1) {
                 stats.fallback("decision over its wall-clock cap");
                 stats.decisionNanos.add(System.nanoTime() - start);
                 return 0;
             }
         }
+        int effectiveNeed = capped ? Math.min(need, ok[0]) : need;
         int best;
-        List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, need);
-        if (ok[0] >= need) {
+        List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, effectiveNeed);
+        if (ok[0] >= effectiveNeed) {
             // Against the heuristic's own choice, seed by seed: a challenger replaces it only when its gain's lower bound
             // is above the floor (cfg.margin). The paired standard errors are kept, to see the noise.
             int pick = SearchRace.choice(gains, cfg.margin);
@@ -1618,7 +2035,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             best = -1;
             double bestValue = Double.NEGATIVE_INFINITY;
             for (int i = 0; i < n; i++) {
-                if (ok[i] >= need && sum[i] / ok[i] > bestValue) {
+                if (ok[i] >= effectiveNeed && sum[i] / ok[i] > bestValue) {
                     bestValue = sum[i] / ok[i];
                     best = i;
                 }
@@ -1707,14 +2124,163 @@ public final class SearchPlayerController extends PlayerControllerAi {
      * over its time cap).
      */
     private boolean lastFailureStructural;
+    /** Whether the last completed rollout touched zero RNG/hidden-info and had no responsive opponent. */
+    private boolean lastRolloutDeterministic;
+
+    /** Counting RNG wrapper installed on MyRandom during rollouts to detect any RNG touch. */
+    private static final class CountingRandom extends Random {
+        private final Random delegate;
+        long calls;
+
+        CountingRandom(long seed) {
+            super(0);
+            this.delegate = new Random(seed);
+        }
+
+        @Override
+        protected int next(int bits) {
+            calls++;
+            return delegate.nextInt() >>> (32 - bits);
+        }
+
+        @Override
+        public void setSeed(long seed) {
+            if (delegate != null) {
+                delegate.setSeed(seed);
+            }
+        }
+    }
+
+    /** EventBus listener watching a rollout copy for any hidden-library, opponent-hand, or random event. */
+    private static final class RolloutWitness {
+        private final int viewerId;
+        boolean touchedHidden;
+
+        RolloutWitness(int viewerId) {
+            this.viewerId = viewerId;
+        }
+
+        @Subscribe
+        public void onZone(GameEventCardChangeZone ev) {
+            if ((ev.from() != null && ev.from().zoneType() == ZoneType.Library)
+                    || (ev.to() != null && ev.to().zoneType() == ZoneType.Library)) {
+                touchedHidden = true;
+            }
+            if ((ev.from() != null && ev.from().zoneType() == ZoneType.Hand
+                    && ev.from().player() != null && ev.from().player().getId() != viewerId)
+                    || (ev.to() != null && ev.to().zoneType() == ZoneType.Hand
+                    && ev.to().player() != null && ev.to().player().getId() != viewerId)) {
+                touchedHidden = true;
+            }
+        }
+
+        @Subscribe public void onShuffle(GameEventShuffle ev) { touchedHidden = true; }
+        @Subscribe public void onScry(GameEventScry ev) { touchedHidden = true; }
+        @Subscribe public void onSurveil(GameEventSurveil ev) { touchedHidden = true; }
+        @Subscribe public void onCoin(GameEventFlipCoin ev) { touchedHidden = true; }
+        @Subscribe public void onDie(GameEventRollDie ev) { touchedHidden = true; }
+        @Subscribe public void onDice(GameEventRollDice ev) { touchedHidden = true; }
+        @Subscribe public void onRandomLog(GameEventRandomLog ev) { touchedHidden = true; }
+    }
+
+    /**
+     * Sound precondition for deterministic rollout reuse: requires horizon 0, not mulligan/bottom, active player is this
+     * seat, and no living opponent holds hidden cards in hand alongside untapped mana/instant capability (or hand-reading
+     * model features).
+     */
+    private boolean canBeDeterministic(Kind kind) {
+        if (!cfg.skipDeterministicRollouts || kind == Kind.MULLIGAN || kind == Kind.BOTTOM || cfg.horizon > 0) {
+            return false;
+        }
+        Player active = game.getPhaseHandler().getPlayerTurn();
+        if (active == null || active.getId() != player.getId()) {
+            return false;
+        }
+        boolean modelInspectsHand = cfg.learned != null && cfg.learned.usesHandContents();
+        PlayerView viewer = player.getView();
+        for (Player p : game.getPlayers()) {
+            if (p.getId() == player.getId() || !p.isInGame()) {
+                continue;
+            }
+            boolean hasHiddenHand = false;
+            for (Card c : p.getCardsIn(ZoneType.Hand)) {
+                if (!c.getView().canBeShownTo(viewer)) {
+                    hasHiddenHand = true;
+                    break;
+                }
+            }
+            if (!hasHiddenHand) {
+                continue;
+            }
+            if (modelInspectsHand || hasUntappedMana(p)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean hasUntappedMana(Player p) {
+        if (p.getManaPool().totalMana() > 0) {
+            return true;
+        }
+        for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isPhasedOut() || c.isTapped()) {
+                continue;
+            }
+            if (!c.getManaAbilities().isEmpty() && (!c.isCreature() || !c.isSick() || c.hasKeyword(Keyword.HASTE))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static Map<Integer, int[]> snapshotZoneIds(Game g, ZoneType zone, int skipPlayerId) {
+        Map<Integer, int[]> out = new HashMap<>();
+        for (Player p : g.getPlayers()) {
+            if (p.getId() == skipPlayerId) {
+                continue;
+            }
+            forge.game.card.CardCollectionView cards = p.getCardsIn(zone);
+            int[] ids = new int[cards.size()];
+            for (int i = 0; i < ids.length; i++) {
+                ids[i] = cards.get(i).getId();
+            }
+            out.put(p.getId(), ids);
+        }
+        return out;
+    }
+
+    private static boolean zoneIdsMatch(Game g, ZoneType zone, int skipPlayerId, Map<Integer, int[]> snap) {
+        for (Player p : g.getPlayers()) {
+            if (p.getId() == skipPlayerId) {
+                continue;
+            }
+            int[] want = snap.get(p.getId());
+            if (want == null) {
+                return false;
+            }
+            forge.game.card.CardCollectionView cards = p.getCardsIn(zone);
+            if (cards.size() != want.length) {
+                return false;
+            }
+            for (int i = 0; i < want.length; i++) {
+                if (cards.get(i).getId() != want[i]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 
     private double[] rollout(Candidate cand, long seed, Kind kind, boolean stackWasEmpty) {
         stats.rollouts++;
         lastFailureStructural = true;
+        lastRolloutDeterministic = false;
         Random saved = MyRandom.getRandom();
         long t0 = System.nanoTime();
         try {
-            MyRandom.setRandom(new Random(seed));
+            CountingRandom countingRng = new CountingRandom(seed);
+            MyRandom.setRandom(countingRng);
             GameSimulator sim = GameSimulator.forRollout(game, player, !game.getStack().isEmpty());
             stats.copyNanos.add(System.nanoTime() - t0);
             stats.stack(game, sim.getGameCopier());
@@ -1722,20 +2288,36 @@ public final class SearchPlayerController extends PlayerControllerAi {
             Player meSim = sim.getSimulatedAiPlayer();
             g.AI_TIMEOUT = Math.min(g.AI_TIMEOUT, cfg.copyAiTimeoutSeconds);
             HiddenInfoShuffler.shuffle(g, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
+            boolean checkDet = canBeDeterministic(kind);
+            RolloutWitness witness = null;
+            Map<Integer, int[]> libSnap = null;
+            Map<Integer, int[]> oppHandSnap = null;
+            long rngCallsBefore = 0;
+            long globalRngBefore = 0;
+            long extraTurnsBefore = stats.extraTurnsPlayed;
+            if (checkDet) {
+                witness = new RolloutWitness(meSim.getId());
+                g.subscribeToEvents(witness);
+                libSnap = snapshotZoneIds(g, ZoneType.Library, -1);
+                oppHandSnap = snapshotZoneIds(g, ZoneType.Hand, meSim.getId());
+                rngCallsBefore = countingRng.calls;
+                globalRngBefore = MyRandom.callCount();
+            }
             long deadline = t0 + cfg.rolloutCapMs * 1_000_000L;
             boolean phaseEnds = false;
             if (kind == Kind.MULLIGAN || kind == Kind.BOTTOM) {
                 if (!startWithHand(cand, sim, g, meSim)) {
                     return null;
                 }
-                playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline);
-                long te = System.nanoTime();
-                double[] p = SearchEval.evaluate(g, cfg);
-                stats.evalNanos.add(System.nanoTime() - te);
-                stats.rolloutNanos.add(System.nanoTime() - t0);
-                return p;
+                if (cfg.rolloutPlayOffers) {
+                    ForcedChoices rolloutCtrl = ForcedChoices.rolloutController(g, meSim);
+                    meSim.runWithController(() -> playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline), rolloutCtrl);
+                } else {
+                    playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline);
+                }
+                return evaluateRollout(g, meSim, t0);
             }
-            if (kind == Kind.OFFER || kind == Kind.TRIGGER) {
+            if (kind == Kind.OFFER || kind == Kind.TRIGGER || kind == Kind.COPY_TARGET) {
                 if (!resolveForced(cand, kind, sim, g, meSim)) {
                     return null;
                 }
@@ -1767,7 +2349,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             } else if (cand.isPass()) {
                 phaseEnds = stackWasEmpty;
             } else {
-                // this candidate's modes and targets on the game's own ability, which the copy's play takes over
+                // this candidate's modes, targets, and X on the game's own ability, which the copy's play takes over
                 SaState st = saStates.get(cand.sa);
                 if (st != null) {
                     st.restore();
@@ -1775,20 +2357,33 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 choose(cand);
                 if (!sim.applySpellAbility(cand.sa, false)) {
                     stats.failure("the play could not be made in the copy: " + whyNotPlayable(cand.sa, sim, meSim)
-                            + (cand.aims != null || cand.modes != null ? " (with modes or targets chosen here)" : ""));
+                            + (cand.aims != null || cand.modes != null || cand.xPaid != null ? " (with choices chosen here)" : ""));
                     return null;
                 }
             }
             Player turnOwner = g.getPhaseHandler().getPlayerTurn();
-            resolveAll(g, deadline);
-            playToEndOfTurn(g, phaseEnds, deadline);
-            playOwedExtraTurns(g, turnOwner, deadline);
-            playRounds(g, meSim, cfg.horizon, deadline);
-            long te = System.nanoTime();
-            double[] p = SearchEval.evaluate(g, cfg);
-            stats.evalNanos.add(System.nanoTime() - te);
-            stats.rolloutNanos.add(System.nanoTime() - t0);
-            return p;
+            final boolean endPhaseNow = phaseEnds;
+            Runnable playout = () -> {
+                resolveAll(g, deadline);
+                playToEndOfTurn(g, endPhaseNow, deadline);
+                playOwedExtraTurns(g, turnOwner, deadline);
+                playRounds(g, meSim, cfg.horizon, deadline);
+            };
+            if (cfg.rolloutPlayOffers) {
+                ForcedChoices rolloutCtrl = ForcedChoices.rolloutController(g, meSim);
+                meSim.runWithController(playout, rolloutCtrl);
+            } else {
+                playout.run();
+            }
+            if (checkDet) {
+                lastRolloutDeterministic = !witness.touchedHidden
+                        && countingRng.calls == rngCallsBefore
+                        && MyRandom.callCount() == globalRngBefore
+                        && stats.extraTurnsPlayed == extraTurnsBefore
+                        && zoneIdsMatch(g, ZoneType.Library, -1, libSnap)
+                        && zoneIdsMatch(g, ZoneType.Hand, meSim.getId(), oppHandSnap);
+            }
+            return evaluateRollout(g, meSim, t0);
         } catch (RolloutTooSlow e) {
             lastFailureStructural = false;
             stats.failure("over its wall-clock cap");
@@ -1808,14 +2403,66 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
     }
 
+    private double[] evaluateRollout(Game g, Player meSim, long t0) {
+        long te = System.nanoTime();
+        double[] p = SearchEval.evaluate(g, cfg);
+        int meIdx = SearchEval.indexOf(g, meSim);
+        if (meIdx >= 0 && meIdx < p.length && cfg.survivalTieBreaker > 0) {
+            p[meIdx] = SearchEval.withSurvivalTieBreaker(g, meSim, p[meIdx], cfg.survivalTieBreaker);
+        }
+        stats.evalNanos.add(System.nanoTime() - te);
+        stats.rolloutNanos.add(System.nanoTime() - t0);
+        return p;
+    }
+
+    /** Maps a SpellAbility on the real game's stack to the corresponding SpellAbility on the copy's stack. */
+    private static SpellAbility findStackSaInCopy(Game orig, Game copy, SpellAbility targetSa) {
+        List<SpellAbilityStackInstance> origList = new ArrayList<>();
+        for (SpellAbilityStackInstance si : orig.getStack()) {
+            origList.add(si);
+        }
+        List<SpellAbilityStackInstance> copyList = new ArrayList<>();
+        for (SpellAbilityStackInstance si : copy.getStack()) {
+            copyList.add(si);
+        }
+        int origIdx = -1;
+        for (int i = 0; i < origList.size(); i++) {
+            if (origList.get(i).getSpellAbility() == targetSa) {
+                origIdx = i;
+                break;
+            }
+        }
+        Card origHost = targetSa.getHostCard();
+        int origHostId = origHost != null ? origHost.getId() : -1;
+        // Match by position from bottom of stack when stack sizes align, else by host card id + spell kind.
+        if (origIdx >= 0) {
+            int fromBottom = origList.size() - 1 - origIdx;
+            int copyIdx = copyList.size() - 1 - fromBottom;
+            if (copyIdx >= 0 && copyIdx < copyList.size()) {
+                SpellAbility candSa = copyList.get(copyIdx).getSpellAbility();
+                if (candSa != null && candSa.getHostCard() != null
+                        && (origHostId < 0 || candSa.getHostCard().getId() == origHostId)) {
+                    return candSa;
+                }
+            }
+        }
+        for (SpellAbilityStackInstance si : copyList) {
+            SpellAbility candSa = si.getSpellAbility();
+            if (candSa != null && candSa.getHostCard() != null && candSa.getHostCard().getId() == origHostId
+                    && candSa.isSpell() == targetSa.isSpell()) {
+                return candSa;
+            }
+        }
+        return null;
+    }
+
     /**
-     * OFFER and TRIGGER: the decision is asked while an ability resolves, which a copy cannot take up halfway. The copy
-     * resolves the ability on top of its stack (the same one, copied) again, with this candidate's answer forced. What the
-     * ability did before asking is done again: the same thing for Gandalf's "you may cast from your hand", another card
-     * for an effect that reveals from a library the copy has shuffled (counted as a mismatch, the rollout dropped).
+     * OFFER, TRIGGER, and COPY_TARGET: the decision is asked while an ability resolves, which a copy cannot take up
+     * halfway. The copy resolves the ability on top of its stack (the same one, copied) again, with this candidate's
+     * answer forced.
      */
     private boolean resolveForced(Candidate cand, Kind kind, GameSimulator sim, Game g, Player meSim) {
-        String what = kind == Kind.OFFER ? "offer: " : "trigger: ";
+        String what = kind == Kind.OFFER ? "offer: " : kind == Kind.COPY_TARGET ? "copy_target: " : "trigger: ";
         if (g.getStack().isEmpty() || game.getStack().isEmpty()) {
             stats.failure(what + "the copy has no stack");
             return false;
@@ -1837,13 +2484,30 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     return false;
                 }
             }
-            fc = ForcedChoices.offer(g, meSim, offer);
+            fc = ForcedChoices.offer(g, meSim, offer, cfg.rolloutPlayOffers);
+        } else if (kind == Kind.COPY_TARGET) {
+            GameObject simTarget;
+            try {
+                if (cand.copyTarget instanceof SpellAbility origSa) {
+                    simTarget = findStackSaInCopy(game, g, origSa);
+                } else {
+                    simTarget = sim.getGameCopier().find(cand.copyTarget);
+                }
+            } catch (RuntimeException e) {
+                stats.failure(what + "the copy target is not in the copy");
+                return false;
+            }
+            if (simTarget == null) {
+                stats.failure(what + "the copy target is not in the copy");
+                return false;
+            }
+            fc = ForcedChoices.copyTarget(g, meSim, simTarget, cfg.rolloutPlayOffers);
         } else {
-            fc = ForcedChoices.trigger(g, meSim, cand.answer);
+            fc = ForcedChoices.trigger(g, meSim, cand.answer, cfg.rolloutPlayOffers);
         }
         meSim.runWithController(() -> g.getStack().resolveStack(), fc);
         if (fc.mismatch) {
-            lastFailureStructural = false; // another seed reveals other cards
+            lastFailureStructural = kind == Kind.COPY_TARGET; // copy target mismatch is structural; offer reveal is seed-dependent
             stats.failure(what + "the candidate was not among the copy's options (" + top.getName() + ")");
             return false;
         }
@@ -2142,22 +2806,67 @@ public final class SearchPlayerController extends PlayerControllerAi {
 
     // ---- Bookkeeping -----------------------------------------------------------------------------------------------
 
-    /** The per-turn search budget starts again on a new turn. */
+    /** The per-turn search budget and tactical pass latches reset on a new turn. */
     private void newTurn() {
         int turn = game.getPhaseHandler().getTurn();
         if (turn != turnOfSearchCount) {
             turnOfSearchCount = turn;
             searchesThisTurn = 0;
+            clearPassLatches();
         }
+    }
+
+    private String stackSignature() {
+        if (game.getStack().isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            sb.append(si.getId()).append(',');
+        }
+        return sb.toString();
+    }
+
+    private String topTriggerKey(PhaseType phase) {
+        if (game.getStack().isEmpty()) {
+            return null;
+        }
+        SpellAbilityStackInstance topSi = game.getStack().peek();
+        if (topSi == null || !topSi.isTrigger() || topSi.getSourceCard() == null) {
+            return null;
+        }
+        String desc = topSi.getStackDescription();
+        if (desc == null) {
+            desc = "";
+        } else if (desc.length() > 80) {
+            desc = desc.substring(0, 80);
+        }
+        return game.getPhaseHandler().getTurn() + "|" + (phase != null ? phase.name() : "") + "|"
+                + topSi.getSourceCard().getName() + "|" + desc;
     }
 
     private void syncState() {
         newTurn();
         int turn = game.getPhaseHandler().getTurn();
-        String key = turn + "|" + game.getPhaseHandler().getPhase() + "|" + game.getStack().size() + "|"
-                + player.getCardsIn(ZoneType.Hand).size() + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
+        String stackSig = stackSignature();
+        int handSize = player.getCardsIn(ZoneType.Hand).size();
+        if (handSize != lastHandSize) {
+            lastHandSize = handSize;
+            passedTriggerKeys.clear();
+            passedStackSignature = null;
+        }
+        if (passedStackSignature != null && !passedStackSignature.equals(stackSig)) {
+            passedStackSignature = null;
+        }
+        int lifeSum = 0;
+        for (Player p : game.getPlayers()) {
+            lifeSum += p.getLife();
+        }
+        String key = turn + "|" + game.getPhaseHandler().getPhase() + "|" + stackSig + "|"
+                + handSize + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
                 + player.getLandsPlayedThisTurn() + "|" + player.getManaPool().totalMana() + "|"
-                + player.getCardsIn(ZoneType.Graveyard).size();
+                + player.getCardsIn(ZoneType.Graveyard).size() + "|"
+                + game.getStack().getSpellsCastThisTurn().size() + "|" + lifeSum;
         if (key.equals(lastStateKey)) {
             if (lastChosenKey != null) {
                 failedInState.add(lastChosenKey); // it was chosen and nothing changed: it did not go through
@@ -2219,6 +2928,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int unresolved;
         /** Candidates not played again after a rollout failed for a reason no seed would change. */
         int pruned;
+        /** Priority passes skipped by tactical latches, low-yield empty-stack phase gating, or empty-hand fast-path. */
+        int gatedPasses;
+        /** Priority passes taken via the empty-hand / no-external-plays fast-path without calling legalPlays(). */
+        int fastPasses;
+        /** Duplicate rollouts skipped because seed r=0 was provably deterministic. */
+        int deterministicSkips;
         /** Decisions over their wall-clock cap, decided on the seeds played by then. */
         int cappedDecisions;
         /** Turns played in mulligan rollouts. */
@@ -2387,6 +3102,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             o.addProperty("extra_rollouts", extraRollouts);
             o.addProperty("unresolved", unresolved);
             o.addProperty("pruned_candidates", pruned);
+            o.addProperty("gated_passes", gatedPasses);
+            o.addProperty("fast_passes", fastPasses);
+            o.addProperty("deterministic_skips", deterministicSkips);
             o.addProperty("capped_decisions", cappedDecisions);
             o.addProperty("mulligan_turns_played", mulliganTurns);
             if (!pairedSe.isEmpty()) {

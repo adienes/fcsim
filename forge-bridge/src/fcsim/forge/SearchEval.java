@@ -128,6 +128,28 @@ final class SearchEval {
         return probabilities(u, alive, -1, 1.0);
     }
 
+    /**
+     * Anti-kingmaking survivability tie-breaker for a single seat's rollout utility: when the game is still going and
+     * {@code winProb} is near zero, adds a tiny strictly-monotone bonus for staying alive with higher life and board
+     * presence ({@code U = P(win) + eps * weight(P(win)) * aliveAndBoard}), preventing hopeless seats from throwing away
+     * their life or board to kingmake. Finished games, eliminated seats, and competitive positions ({@code winProb >= 0.10})
+     * return {@code winProb} unchanged.
+     */
+    static double withSurvivalTieBreaker(Game game, Player me, double winProb, double eps) {
+        if (eps <= 0 || game.isGameOver() || me == null || !me.isInGame() || winProb >= 0.10) {
+            return winProb;
+        }
+        double lifeScore = Math.min(1.0, Math.max(0.0, me.getLife()) / 40.0);
+        int permanents = me.getCardsIn(forge.game.zone.ZoneType.Battlefield).size();
+        int hand = me.getCardsIn(forge.game.zone.ZoneType.Hand).size();
+        double boardScore = Math.min(1.0, (permanents + hand) / 20.0);
+        double aliveAndBoard = 0.5 * lifeScore + 0.5 * boardScore;
+        double weight = Math.max(0.0, 1.0 - winProb / 0.10);
+        // Clamp eps so dU/d(winProb) = 1 - (eps/0.10)*aliveAndBoard stays strictly positive.
+        double safeEps = Math.min(eps, 0.05);
+        return Math.min(0.999999, winProb + safeEps * weight * aliveAndBoard);
+    }
+
     /** The index of this player among the game's registered players (copies keep player ids). */
     static int indexOf(Game game, Player p) {
         List<Player> players = game.getRegisteredPlayers();

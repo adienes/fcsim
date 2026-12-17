@@ -86,10 +86,11 @@ def parsers(commands) -> None:
                      help="--pilot search: candidates compared per decision, the heuristic's choice first (default 8)")
     pod.add_argument("--search-rollouts", type=int, default=4, metavar="R",
                      help="--pilot search: rollouts per candidate, on the same seeds for every candidate (default 4)")
-    pod.add_argument("--search-decisions", default="all", metavar="KINDS",
+    pod.add_argument("--search-decisions", default="choices,offers,triggers,blocks", metavar="KINDS",
                      help="--pilot search: which decisions besides priority plays and attacks are searched, comma-separated: "
-                     "'choices' (a play's modes and targets), 'offers' (\"you may cast\"), 'triggers' (optional \"you may\"), "
-                     "'blocks', 'mulligans' (keep or not, and what goes to the bottom); 'all' (default) or 'none'")
+                     "'choices' (a play's modes, targets and spell-copy targets), 'offers' (\"you may cast\"), 'triggers' "
+                     "(optional \"you may\"), 'blocks', 'mulligans' (keep or not, and what goes to the bottom); 'all' "
+                     "(includes 'mulligans') or 'none' (default: choices,offers,triggers,blocks)")
     pod.add_argument("--search-mulligan-turns", type=int, default=3, metavar="N",
                      help="--pilot search: a mulligan rollout plays every seat's turns through the searching seat's N-th "
                      "turn before it is judged (default 3)")
