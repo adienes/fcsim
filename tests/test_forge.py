@@ -775,6 +775,23 @@ def test_bridge_the_pilot_chooses_the_card_an_opponent_discards(forge_worker):
     assert res["their_zones"]["graveyard"] == ["Sol Ring"]
 
 
+def test_bridge_the_pilot_chooses_what_pays_a_cost(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Viscera Seer", "Grizzly Bears", "Llanowar Elves"],
+                                       "library": ["Sol Ring", "Island"]},
+                        "Activate Viscera Seer", "Llanowar Elves", "Keep")
+    assert frames[1]["title"] == "Sacrifice 1 to pay: Sacrifice a creature"
+    assert res["zones"]["graveyard"] == ["Llanowar Elves"] and res["zones"]["library"][0] == "Sol Ring"
+
+
+def test_bridge_the_pilot_names_a_card_it_has_seen(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Plains"], "hand": ["Pithing Needle"],
+                                       "their_battlefield": ["Sol Ring", "Grim Monolith", "Island"]},
+                        "Cast Pithing Needle", "Grim Monolith")
+    names = [o["label"] for o in frames[1]["options"]]
+    assert {"Grim Monolith", "Sol Ring"} <= set(names) and names[-1] == "Another name (Forge's AI names one)"
+    assert "Pithing Needle (naming Grim Monolith)" in res["zones"]["battlefield"]
+
+
 @pytest.mark.parametrize("order", [[0, 1], [1, 0]])
 def test_bridge_the_pilot_orders_its_simultaneous_triggers(forge_worker, order: list[int]):
     """2026-12-16: a list of card names (Sands of Time, Tangle Wire, Pacts) ordered them."""

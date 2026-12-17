@@ -952,13 +952,15 @@ final class BridgeProbe {
         return o;
     }
 
-    /** A player's zones by name (the library top first), a tapped card marked, and life. */
+    /** A player's zones by name (the library top first), a tapped card and a card's chosen name marked, and life. */
     private static JsonObject zones(Player p) {
         JsonObject o = new JsonObject();
         for (ZoneType z : List.of(ZoneType.Battlefield, ZoneType.Hand, ZoneType.Library, ZoneType.Graveyard, ZoneType.Exile)) {
             JsonArray names = new JsonArray();
             for (Card c : p.getCardsIn(z)) {
-                names.add(c.getName() + (z == ZoneType.Battlefield && c.isTapped() ? " (tapped)" : ""));
+                String named = c.getNamedCard();
+                names.add(c.getName() + (z == ZoneType.Battlefield && c.isTapped() ? " (tapped)" : "")
+                        + (named != null && !named.isEmpty() ? " (naming " + named + ")" : ""));
             }
             o.add(z.name().toLowerCase(), names);
         }
