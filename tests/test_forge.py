@@ -733,6 +733,23 @@ def test_bridge_a_fetchland_fetches_the_land_the_pilot_chose(forge_worker):
     assert res["zones"]["battlefield"] == ["Watery Grave"] and res["zones"]["life"] == 17
 
 
+def test_bridge_gales_graveyard_card_is_the_pilots_when_gandalf_casts_the_spell(forge_worker):
+    """2026-12-16: the targets of the seat's own triggers were Forge's AI's (Gale's card 236 times in the LLM batches)."""
+    def pick(f):
+        labels = [o["label"] for o in f["options"]]
+        want = {"confirm": "Cast", "choose_targets": "Ponder" if f["source"] == "Gale, Waterdeep Prodigy" else "Grizzly Bears"}
+        return {"choices": [next((i for i, l in enumerate(labels) if want.get(f["decision"], "No") in l), 0)], "why": "probe"}
+
+    frames, res = _probe(forge_worker, {"probe": "combat_begin", "battlefield": ["Gandalf, Party Guest", "Gale, Waterdeep Prodigy"]
+                                        + ["Island"] * 4, "hand": ["Swords to Plowshares"], "graveyard": ["Time Warp", "Ponder"],
+                                        "their_battlefield": ["Grizzly Bears"], "library": ["Island"] * 6,
+                                        "their_library": ["Island"] * 5}, pick)
+    gale = next(f for f in frames if f["decision"] == "choose_targets" and f["source"] == "Gale, Waterdeep Prodigy")
+    assert sorted(o["label"] for o in gale["options"]) == ["Ponder (yours, Graveyard)", "Time Warp (yours, Graveyard)"]
+    assert "Ponder" in res["zones"]["exile"] and res["zones"]["graveyard"] == ["Time Warp", "Swords to Plowshares"]
+    assert res["stack_left"] == 0
+
+
 @pytest.mark.parametrize("entwine", [True, False])
 def test_bridge_an_optional_cost_is_the_pilots_to_pay(forge_worker, entwine: bool):
     cmd = {"phase": "COMBAT_DECLARE_BLOCKERS", "battlefield": ["Mountain"] * 7 + ["Grizzly Bears"], "hand": ["Savage Beating"]}

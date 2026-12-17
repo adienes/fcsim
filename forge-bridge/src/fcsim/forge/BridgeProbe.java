@@ -222,6 +222,30 @@ final class BridgeProbe {
                 res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
                 res.addProperty("stack_left", game.getStack().size());
             }
+            case "combat_begin" -> {
+                // the pilot's beginning-of-combat triggers go on the stack, then the stack resolves to empty with the
+                // triggers each resolution makes (a spell Gandalf, Party Guest casts, and that spell's cast triggers)
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, me);
+                game.getPhaseHandler().setCombat(new Combat(me));
+                game.getTriggerHandler().resetActiveTriggers();
+                game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Phase,
+                        forge.game.ability.AbilityKey.mapFromPlayer(me), false);
+                JsonArray resolved = new JsonArray();
+                int guard = 0;
+                do {
+                    game.getTriggerHandler().runWaitingTriggers();
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                    if (game.getStack().isEmpty()) {
+                        break;
+                    }
+                    resolved.add(game.getStack().peek().getSourceCard().getName());
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                } while (guard++ < 30);
+                res.add("resolved", resolved);
+                res.add("zones", zones(me));
+                res.addProperty("stack_left", game.getStack().size());
+            }
             case "play" -> {
                 for (Card c : battlefield) {
                     c.setSickness(false);
