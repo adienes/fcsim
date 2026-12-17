@@ -128,6 +128,7 @@ final class BridgeProbe {
         List<Card> battlefield = place(game, me, cmd, "battlefield", ZoneType.Battlefield);
         place(game, me, cmd, "hand", ZoneType.Hand);
         List<Card> offer = place(game, me, cmd, "offer", ZoneType.Hand);
+        place(game, game.getPlayers().get(1), cmd, "their_library", ZoneType.Library);
         game.getAction().checkStaticAbilities();
         LlmPlayerController ctrl = pilot.getLastController();
 
@@ -164,6 +165,45 @@ final class BridgeProbe {
                 if (ctrl.getAdvisor() != null) {
                     res.add("facts", ctrl.getAdvisor().stats.toJson());
                 }
+            }
+            case "cast_and_resolve" -> {
+                // "cast": the pilot's spells from hand, cast in this order as if paid for, each one that targets aimed
+                // at the spell cast before it; triggers go on the stack after each cast; then the stack resolves to
+                // empty, the pilot answering every decision. Result: hand, graveyard, extra turns owed to the pilot.
+                SpellAbility prev = null;
+                for (JsonElement e : cmd.getAsJsonArray("cast")) {
+                    String name = e.getAsString();
+                    Card card = me.getCardsIn(ZoneType.Hand).stream().filter(c -> c.getName().equals(name)).findFirst()
+                            .orElseThrow(() -> new IllegalArgumentException("no " + name + " in hand"));
+                    SpellAbility sa = card.getFirstSpellAbility();
+                    sa.setActivatingPlayer(me);
+                    if (sa.usesTargeting()) {
+                        if (prev == null) {
+                            throw new IllegalArgumentException(name + " targets, and no spell was cast before it");
+                        }
+                        sa.getTargets().add(prev);
+                    }
+                    Card onStack = game.getAction().moveToStack(card, sa);
+                    sa.setHostCard(onStack);
+                    game.getStack().add(sa);
+                    game.getTriggerHandler().runWaitingTriggers();
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                    prev = sa;
+                }
+                int guard = 0;
+                while (!game.getStack().isEmpty() && guard++ < 30) {
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                }
+                JsonArray hand = new JsonArray();
+                me.getCardsIn(ZoneType.Hand).forEach(c -> hand.add(c.getName()));
+                JsonArray grave = new JsonArray();
+                me.getCardsIn(ZoneType.Graveyard).forEach(c -> grave.add(c.getName()));
+                res.add("hand", hand);
+                res.add("graveyard", grave);
+                res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
+                res.addProperty("stack_left", game.getStack().size());
             }
             case "number" -> res.addProperty("result", ctrl.chooseNumber(null, "Choose a number",
                     cmd.get("min").getAsInt(), cmd.get("max").getAsInt()));

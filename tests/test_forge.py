@@ -634,6 +634,31 @@ def test_bridge_a_lone_free_cast_is_two_options_with_the_limit_forge_computed(fo
     assert res["result"] == "Opt"
 
 
+def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(forge_worker):
+    # Gandalf's loop: Temporal Manipulation, then Narset's Reversal on it; Alania copies the Reversal, the pilot aims the
+    # copy at the original Reversal, and both Reversal and Temporal Manipulation come back to hand with an extra turn.
+    # Until 2026-12-16 Forge's AI aimed every copy, and the loop never ran in 711 games.
+    def pick(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if frame["title"].startswith("Choose the copy's targets"):
+            want = "Narset's Reversal" if not seen_copy_frames else "Temporal Manipulation"
+            seen_copy_frames.append([(o["label"], o.get("current_target", False)) for o in frame["options"]])
+            return {"choices": [next(i for i, lab in enumerate(labels) if want in lab)], "why": "probe"}
+        return {"choices": [0], "why": "probe"}  # yes to Alania's triggers, the first opponent
+
+    seen_copy_frames: list = []
+    frames, res = _probe(forge_worker, {"probe": "cast_and_resolve", "battlefield": ["Alania, Divergent Storm"],
+                                        "hand": ["Temporal Manipulation", "Narset's Reversal"],
+                                        "cast": ["Temporal Manipulation", "Narset's Reversal"],
+                                        "their_library": ["Island"] * 5}, pick=pick)
+    assert seen_copy_frames, [f["title"] for f in frames]
+    first = dict(seen_copy_frames[0])
+    assert any("Narset's Reversal" in lab for lab in first) and any("Temporal Manipulation" in lab for lab in first)
+    assert [lab for lab, cur in first.items() if cur] == [next(lab for lab in first if "Temporal Manipulation" in lab)]
+    assert sorted(res["hand"]) == ["Narset's Reversal", "Temporal Manipulation"], res
+    assert res["extra_turns"] >= 1 and res["stack_left"] == 0, res
+
+
 def _pass(frame: dict) -> dict:
     return {"choices": [next(o["index"] for o in frame["options"] if o.get("action") == "pass")], "why": "probe"}
 

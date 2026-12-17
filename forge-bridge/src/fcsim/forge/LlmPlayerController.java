@@ -549,7 +549,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private void stackOption(JsonArray opts, SpellAbilityStackInstance si) {
         String ctrl = si.getActivatingPlayer() != null ? si.getActivatingPlayer().getName() + "'s " : "";
         String src = si.getSourceCard() != null ? si.getSourceCard().getName() : "ability";
-        JsonObject o = option(opts, ctrl + src + " on the stack");
+        boolean copied = si.getSpellAbility() != null && si.getSpellAbility().isCopied();
+        JsonObject o = option(opts, ctrl + src + (copied ? " (a copy)" : "") + " on the stack");
         o.addProperty("id", si.getId());
         o.addProperty("text", StateSerializer.clip(si.getStackDescription(), 220));
     }
@@ -2714,6 +2715,81 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseNewTargetsFor: " + e);
         }
         return super.chooseNewTargetsFor(ability, filter, optional);
+    }
+
+    /**
+     * A copy of a spell that "may choose new targets" (the copies of Narset's Reversal, Alania, Twincast): the pilot
+     * chooses among the legal targets, the copy's current ones marked. Until 2026-12-16 Forge's AI chose them, so a pilot
+     * could never aim a copy at another of its own spells, as Alania's copy of Narset's Reversal aimed at the original
+     * Reversal, the loop that returns Reversal and an extra-turn spell to hand each turn. A copy whose targets are in more
+     * than its first ability, or chosen by another player, stays with the AI.
+     */
+    @Override
+    protected void chooseNewTargetsForCopy(SpellAbility copy) {
+        if (bypassLlm() || activeLoop != null || copy == null || !copy.usesTargeting() || copy.isDividedAsYouChoose()
+                || copy.hasParam("TargetingPlayer")) {
+            super.chooseNewTargetsForCopy(copy);
+            return;
+        }
+        for (SpellAbility s = copy.getSubAbility(); s != null; s = s.getSubAbility()) {
+            if (s.usesTargeting()) {
+                super.chooseNewTargetsForCopy(copy);
+                return;
+            }
+        }
+        try {
+            TargetRestrictions tgt = copy.getTargetRestrictions();
+            if (tgt != null) {
+                int min = tgt.getMinTargets(copy.getHostCard(), copy);
+                int max = tgt.getMaxTargets(copy.getHostCard(), copy);
+                TargetChoices current = copy.getTargets();
+                List<GameObject> cands = new ArrayList<>();
+                JsonArray opts = new JsonArray();
+                if (onlyStackTargets(tgt)) {
+                    for (SpellAbilityStackInstance si : getLegalStackTargets(copy)) {
+                        cands.add(si.getSpellAbility());
+                        stackOption(opts, si);
+                    }
+                } else {
+                    List<GameEntity> all = tgt.getAllCandidates(copy, false);
+                    List<GameEntity> list = all != null ? new ArrayList<>(all) : new ArrayList<>();
+                    if (list.size() > 35) {
+                        List<GameEntity> nonlands = new ArrayList<>();
+                        for (GameEntity ge : list) {
+                            if (!(ge instanceof Card c) || !c.isLand() || (current != null && current.contains(ge))) {
+                                nonlands.add(ge);
+                            }
+                        }
+                        list = nonlands.size() >= min ? nonlands.subList(0, Math.min(35, nonlands.size())) : list.subList(0, 35);
+                    }
+                    for (GameEntity ge : list) {
+                        cands.add(ge);
+                        entityOption(opts, ge);
+                    }
+                }
+                for (int i = 0; i < cands.size(); i++) {
+                    if (current != null && current.contains(cands.get(i))) {
+                        opts.get(i).getAsJsonObject().addProperty("current_target", true);
+                    }
+                }
+                if (cands.size() >= Math.max(2, min)) {
+                    List<Integer> picked = choose("choose_targets",
+                            targetFrame(copy, "Choose the copy's targets (it may keep its current ones)", opts, min, max));
+                    if (picked != null) {
+                        TargetChoices tc = new TargetChoices();
+                        for (int idx : picked) {
+                            tc.add(cands.get(idx));
+                        }
+                        copy.setTargets(tc);
+                        return;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseNewTargetsForCopy fallback: " + e);
+            fallback("bridge: chooseNewTargetsForCopy: " + e);
+        }
+        super.chooseNewTargetsForCopy(copy);
     }
 
     @Override
