@@ -226,9 +226,11 @@ public final class BridgeMain {
         List<RegisteredPlayer> players = new ArrayList<>();
         List<LlmLobbyPlayer> llmLobbies = new ArrayList<>();
         List<SearchLobbyPlayer> searchLobbies = new ArrayList<>();
+        List<HybridLobbyPlayer> hybridLobbies = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
-        // One search program and budget for every seat that has "mode": "search" (the CLI gives it to all of them)
+        // One search program and budget for every seat that has "mode": "search" or "hybrid"
         SearchConfig searchCfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
+        HybridConfig hybridCfg = HybridConfig.fromJson(cmd.has("hybrid") ? cmd.getAsJsonObject("hybrid") : null);
 
         for (int i = 0; i < seatsJson.size(); i++) {
             JsonObject s = seatsJson.get(i).getAsJsonObject();
@@ -248,16 +250,25 @@ public final class BridgeMain {
                 LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, scope, facts ? searchCfg : null);
                 llmLobbies.add(llmLp);
                 searchLobbies.add(null);
+                hybridLobbies.add(null);
                 lp = llmLp;
+            } else if ("hybrid".equalsIgnoreCase(mode)) {
+                HybridLobbyPlayer hybLp = new HybridLobbyPlayer(name, aiOpts, protocol, i, scope, searchCfg, hybridCfg);
+                llmLobbies.add(null);
+                searchLobbies.add(null);
+                hybridLobbies.add(hybLp);
+                lp = hybLp;
             } else if ("search".equalsIgnoreCase(mode)) {
                 SearchLobbyPlayer searchLp = new SearchLobbyPlayer(name, i, searchCfg);
                 llmLobbies.add(null);
                 searchLobbies.add(searchLp);
+                hybridLobbies.add(null);
                 lp = searchLp;
             } else {
                 LobbyPlayerAi aiLp = new LobbyPlayerAi(name, aiOpts);
                 llmLobbies.add(null);
                 searchLobbies.add(null);
+                hybridLobbies.add(null);
                 lp = aiLp;
             }
             rp.setPlayer(lp);
@@ -328,8 +339,9 @@ public final class BridgeMain {
         res.addProperty("win_condition", winCondition);
 
         JsonObject stats = tracker.toJson();
-        // Attach per-seat LLM telemetry and mode
+        // Attach per-seat LLM / Search / Hybrid telemetry and mode
         JsonArray seatArr = stats.getAsJsonArray("seats");
+        JsonArray allDisagreements = new JsonArray();
         for (int i = 0; i < seatArr.size() && i < llmLobbies.size(); i++) {
             JsonObject so = seatArr.get(i).getAsJsonObject();
             so.addProperty("mode", seatModes.get(i));
@@ -353,9 +365,34 @@ public final class BridgeMain {
             if (sl != null && sl.getController() != null) {
                 so.add("search", sl.getController().stats.toJson());
             }
+            HybridLobbyPlayer hl = hybridLobbies.get(i);
+            if (hl != null && hl.getController() != null) {
+                HybridPlayerController hc = hl.getController();
+                LlmPlayerController lc = hc.getLlmController();
+                so.addProperty("llm_calls", lc.getLlmCalls());
+                so.addProperty("ai_fallbacks", lc.getAiFallbacks());
+                JsonObject reasons = new JsonObject();
+                lc.getFallbackReasons().forEach(reasons::addProperty);
+                so.add("fallback_reasons", reasons);
+                JsonObject dropped = new JsonObject();
+                lc.getDroppedCasts().forEach(dropped::addProperty);
+                so.add("dropped_casts", dropped);
+                so.addProperty("auto_passes", lc.getAutoPasses() + hc.stats.autoPasses);
+                so.add("search", hc.getSearchController().stats.toJson());
+                so.add("hybrid", hc.stats.toJson());
+                for (JsonElement d : hc.stats.disagreementLog) {
+                    allDisagreements.add(d);
+                }
+            }
         }
-        if (!searchLobbies.stream().allMatch(java.util.Objects::isNull)) {
+        boolean hasSearch = !searchLobbies.stream().allMatch(java.util.Objects::isNull);
+        boolean hasHybrid = !hybridLobbies.stream().allMatch(java.util.Objects::isNull);
+        if (hasSearch || hasHybrid) {
             res.add("search_config", searchCfg.toJson());
+        }
+        if (hasHybrid) {
+            res.add("hybrid_config", hybridCfg.toJson());
+            res.add("disagreements", allDisagreements);
         }
         res.add("stats", stats);
         if (positions != null) {

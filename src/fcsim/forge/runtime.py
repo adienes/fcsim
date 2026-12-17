@@ -232,14 +232,16 @@ class ForgeWorker:
         include_log: bool = True,
         ai_simulation: bool = False,
         search: dict | None = None,
+        hybrid: dict | None = None,
         positions: bool = False,
         llm_facts: bool = False,
         on_decision: Callable[[dict], dict] | None = None,
     ) -> dict:
         """Run one Commander game to completion inside this JVM worker. `search` is the budget of the seats whose mode is
-        "search" (candidates, rollouts, temperature), the same for all of them. `positions` has the result carry every
-        player's position features at the end of each turn (for fitting the search evaluator). `llm_facts` has the search,
-        with that budget, put a simulated chance to win on the options of every LLM seat's decisions it can play out."""
+        "search" or "hybrid" (candidates, rollouts, temperature), the same for all of them. `hybrid` configures selective
+        System 1 -> System 2 escalation for "hybrid" seats. `positions` has the result carry every player's position
+        features at the end of each turn (for fitting the search evaluator). `llm_facts` has the search, with that budget,
+        put a simulated chance to win on the options of every LLM seat's decisions it can play out."""
         self.start()
         self._send(
             {
@@ -252,6 +254,7 @@ class ForgeWorker:
                 "ai_simulation": ai_simulation,
                 "seats": seats,
                 **({"search": search} if search is not None else {}),
+                **({"hybrid": hybrid} if hybrid is not None else {}),
                 **({"positions": True} if positions else {}),
                 **({"llm_facts": "sim"} if llm_facts else {}),
             }
