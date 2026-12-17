@@ -58,7 +58,7 @@ def test_search_v2_defaults_and_cli_mulligan_toggle(forge_worker):
 
 def test_tactical_priority_gating_latches_phases_and_keeps_upkeep(forge_worker):
     # 1. Repeated priority pass in the exact same state hits passedStateKeys latch on the 2nd call.
-    # Giant Growth in MAIN1 with no attacker/threat: heuristic passes; search compares pass vs Giant Growth.
+    # Giant Growth in UPKEEP with no combat threat: heuristic passes; search compares pass vs Giant Growth.
     r = _probe(
         forge_worker,
         dict(
@@ -76,7 +76,7 @@ def test_tactical_priority_gating_latches_phases_and_keeps_upkeep(forge_worker):
     assert r["stats"]["priority_searched"] == 1
     assert r["stats"]["gated_passes"] == 2
 
-    # 2. Low-yield empty-stack phases (DRAW, COMBAT_DECLARE_ATTACKERS, COMBAT_END) are gated when heuristic passes.
+    # 2. Low-yield empty-stack phases (DRAW, own COMBAT_DECLARE_ATTACKERS, COMBAT_END) are gated when heuristic passes.
     for phase in ("DRAW", "COMBAT_DECLARE_ATTACKERS", "COMBAT_END"):
         r = _probe(
             forge_worker,
@@ -92,6 +92,23 @@ def test_tactical_priority_gating_latches_phases_and_keeps_upkeep(forge_worker):
         assert r["play"] == "pass", phase
         assert r["stats"]["priority_searched"] == 0, phase
         assert r["stats"]["gated_passes"] >= 1, phase
+
+    # 2b. Opponent's COMBAT_DECLARE_ATTACKERS when attacking us is NOT gated (critical defensive instant window!).
+    r_def = _probe(
+        forge_worker,
+        dict(
+            _BASE,
+            decision="priority",
+            phase="COMBAT_DECLARE_ATTACKERS",
+            their_turn=True,
+            incoming_attackers=["Hill Giant"],
+            battlefield=["Forest", "Grizzly Bears"],
+            hand=["Giant Growth"],
+            search={"candidates": 4, "rollouts": 2},
+        ),
+    )
+    assert r_def["stats"]["priority_searched"] == 1
+    assert r_def["stats"]["gated_passes"] == 0
 
     # 3. Disabling tactical_gating restores searching even in DRAW.
     r_off = _probe(
@@ -141,6 +158,8 @@ def test_deterministic_rollout_skip_is_exact_and_sound(forge_worker):
     assert r_skip["stats"]["deterministic_skips"] > 0
     assert r_skip["stats"]["rollouts"] < r_full["stats"]["rollouts"]
     assert r_skip["values"] == r_full["values"]
+    assert r_skip["gains"] == r_full["gains"]
+    assert r_skip["rollouts"] == r_full["rollouts"]
     assert r_skip["chosen"] == r_full["chosen"]
 
     # Soundness check: opponent holds hidden cards in hand + untapped mana -> MUST NOT skip!
@@ -259,6 +278,42 @@ def test_search_pilot_aims_spell_copy_of_narsets_reversal_at_original(forge_work
         assert sorted(r["hand"]) == ["Narset's Reversal", "Temporal Manipulation"], (ev, r)
         assert r["extra_turns"] >= 1 and r["stack_left"] == 0, (ev, r)
 
+    # With copy_targets=False (heuristic only), the loop does NOT return Narset's Reversal to hand.
+    cfg_off = search_payload({"candidates": 6, "rollouts": 2, "margin": 0.0, "z": 0.0, "evaluator": "gbm",
+                              "copy_targets": False})
+    r_off = _probe(
+        forge_worker,
+        dict(
+            _BASE,
+            decision="cast_and_resolve",
+            battlefield=["Island"] * 12,
+            their_battlefield=["Forest"] * 8,
+            hand=["Temporal Manipulation", "Narset's Reversal", "Twincast"],
+            cast=["Temporal Manipulation", "Narset's Reversal", "Twincast"],
+            search=cfg_off,
+        ),
+    )
+    assert "copy_target" not in r_off["stats"]["by_kind"]
+    assert "Narset's Reversal" not in r_off["hand"]
+
+    # decisions="copy" works standalone without requiring "choices".
+    cfg_copy_only = search_payload({"candidates": 6, "rollouts": 2, "margin": 0.0, "z": 0.0, "evaluator": "gbm",
+                                    "decisions": "copy"})
+    r_copy_only = _probe(
+        forge_worker,
+        dict(
+            _BASE,
+            decision="cast_and_resolve",
+            battlefield=["Island"] * 12,
+            their_battlefield=["Forest"] * 8,
+            hand=["Temporal Manipulation", "Narset's Reversal", "Twincast"],
+            cast=["Temporal Manipulation", "Narset's Reversal", "Twincast"],
+            search=cfg_copy_only,
+        ),
+    )
+    assert r_copy_only["stats"]["by_kind"]["copy_target"]["searched"] >= 1
+    assert sorted(r_copy_only["hand"]) == ["Narset's Reversal", "Temporal Manipulation"]
+
 
 def test_x_cost_spell_candidates_proposed_and_cast_cleanly(forge_worker):
     # Finale of Revelation in MAIN2: Forge AI does not approve it (heuristic passes!).
@@ -278,6 +333,9 @@ def test_x_cost_spell_candidates_proposed_and_cast_cleanly(forge_worker):
     )
     x_labels = [lb for lb in r["labels"] if "Finale of Revelation" in lb and "(X=" in lb]
     assert x_labels == ["cast Finale of Revelation (X=8)", "cast Finale of Revelation (X=4)"], r["labels"]
+    vals = dict(zip(r["labels"], r["values"]))
+    # Proves XManaCostPaid actually carried into the simulation copies with distinct game outcomes.
+    assert vals["cast Finale of Revelation (X=8)"] > vals["cast Finale of Revelation (X=4)"] > vals["pass"]
     assert r["stats"]["rollout_failures"] == 0
     assert r["play"] == "Finale of Revelation"
     assert r["play_x"] == 8

@@ -84,8 +84,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
     /** Tactical pass latches (ported from LlmPlayerController): avoid re-searching identical priority/trigger windows. */
     private final Set<String> passedStateKeys = new HashSet<>();
     private final Set<String> passedTriggerKeys = new HashSet<>();
-    private String passedStackSignature;
     private int lastHandSize = -1;
+    private int lastLife = Integer.MIN_VALUE;
     private String lastStateKey = "";
     private String lastChosenKey;
     private int scoreSampleTurn = -1;
@@ -116,21 +116,8 @@ public final class SearchPlayerController extends PlayerControllerAi {
         sampleScores();
         PhaseType phase = game.getPhaseHandler().getPhase();
         boolean stackEmpty = game.getStack().isEmpty();
-        boolean isMyMain = game.getPhaseHandler().isPlayerTurn(player)
-                && (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) && stackEmpty;
-        String stackSig = stackSignature();
+        boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
         String topTriggerKey = topTriggerKey(phase);
-
-        if (cfg.tacticalGating) {
-            if (passedStateKeys.contains(lastStateKey)) {
-                stats.gatedPasses++;
-                return null;
-            }
-            if (!isMyMain && passedStackSignature != null && passedStackSignature.equals(stackSig) && !stackSig.isEmpty()) {
-                stats.gatedPasses++;
-                return null;
-            }
-        }
 
         List<SpellAbility> heuristic = super.chooseSpellAbilityToPlay();
         if (heuristic != null && heuristic.size() > 1) {
@@ -140,13 +127,20 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         SpellAbility h = heuristic == null || heuristic.isEmpty() ? null : heuristic.get(0);
         if (cfg.tacticalGating && h == null) {
+            if (passedStateKeys.contains(lastStateKey)) {
+                stats.gatedPasses++;
+                return null;
+            }
             if (topTriggerKey != null && passedTriggerKeys.contains(topTriggerKey)) {
                 stats.gatedPasses++;
                 return null;
             }
-            // Gate low-yield empty-stack passes; explicitly KEEP UPKEEP (high-value interactive/tutor window).
+            // Gate low-yield empty-stack passes; explicitly KEEP UPKEEP (high-value interactive/tutor window)
+            // and KEEP opponent COMBAT_DECLARE_ATTACKERS when attackers are coming at us or our planeswalkers.
+            boolean gateAttackersPriority = phase == PhaseType.COMBAT_DECLARE_ATTACKERS
+                    && (isMyTurn || !isAttackedInCombat());
             if (stackEmpty && (phase == PhaseType.DRAW
-                    || phase == PhaseType.COMBAT_DECLARE_ATTACKERS
+                    || gateAttackersPriority
                     || phase == PhaseType.COMBAT_END)) {
                 stats.gatedPasses++;
                 return null;
@@ -164,7 +158,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.single++;
             restoreStates();
             if (h == null) {
-                recordPassLatch(stackSig, topTriggerKey);
+                recordPassLatch(topTriggerKey);
             } else {
                 clearPassLatches();
             }
@@ -174,7 +168,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             stats.cappedTurns++;
             restoreStates();
             if (h == null) {
-                recordPassLatch(stackSig, topTriggerKey);
+                recordPassLatch(topTriggerKey);
             } else {
                 clearPassLatches();
             }
@@ -189,7 +183,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         if (best <= 0) {
             if (h == null) {
-                recordPassLatch(stackSig, topTriggerKey);
+                recordPassLatch(topTriggerKey);
             } else {
                 clearPassLatches();
             }
@@ -197,7 +191,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         Candidate c = cands.get(best);
         if (c.isPass()) {
-            recordPassLatch(stackSig, topTriggerKey);
+            recordPassLatch(topTriggerKey);
             return null;
         }
         if (c.aims != null || c.modes != null || c.xPaid != null) {
@@ -216,28 +210,41 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return out;
     }
 
-    private void recordPassLatch(String stackSig, String topTriggerKey) {
+    private boolean isAttackedInCombat() {
+        Combat combat = game.getPhaseHandler().getCombat();
+        if (combat == null || combat.getAttackers().isEmpty()) {
+            return false;
+        }
+        if (!combat.getAttackersOf(player).isEmpty()) {
+            return true;
+        }
+        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isPlaneswalker() && !combat.getAttackersOf(c).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void recordPassLatch(String topTriggerKey) {
         if (!cfg.tacticalGating) {
             return;
         }
         passedStateKeys.add(lastStateKey);
-        if (stackSig != null && !stackSig.isEmpty()) {
-            passedStackSignature = stackSig;
-        }
         if (topTriggerKey != null) {
             passedTriggerKeys.add(topTriggerKey);
         }
     }
 
     private void clearPassLatches() {
-        passedStackSignature = null;
         passedStateKeys.clear();
         passedTriggerKeys.clear();
     }
 
     /**
      * Sound fast-path: true only when this seat has an empty hand, no castable card in command/exile/graveyard/library-top,
-     * and no non-mana activated ability on the battlefield (so {@link #legalPlays} cannot find any legal play).
+     * no face-down permanent to turn face up, and no non-mana activated ability on the battlefield (so {@link #legalPlays}
+     * cannot find any legal play).
      */
     private boolean hasNoQuickPlays() {
         if (!player.getCardsIn(ZoneType.Hand).isEmpty()) {
@@ -251,6 +258,14 @@ public final class SearchPlayerController extends PlayerControllerAi {
         for (Card c : game.getCardsIn(ZoneType.Exile)) {
             if (!c.getMayPlay().isEmpty()) {
                 return false;
+            }
+            if (c.getOwner().equals(player)) {
+                for (SpellAbility sa : c.getSpellAbilities()) {
+                    if (sa != null && !sa.isManaAbility() && sa.getRestrictions() != null
+                            && sa.getRestrictions().getZone() == ZoneType.Exile) {
+                        return false;
+                    }
+                }
             }
         }
         for (Player p : game.getPlayers()) {
@@ -283,6 +298,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 continue;
             }
             boolean mine = c.getController().equals(player);
+            if (mine && c.isFaceDown()) {
+                return false; // morph / disguise / manifest turn-face-up special action
+            }
             for (SpellAbility sa : c.getSpellAbilities()) {
                 if (sa == null || sa.isManaAbility() || !sa.isActivatedAbility()) {
                     continue;
@@ -711,7 +729,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 && copy.getTargets() != null && !copy.getTargets().isEmpty()
                 ? copy.getTargets().get(0) : null;
         super.chooseNewTargetsForCopy(copy);
-        if (inCopy() || !cfg.searchChoices || !cfg.searchCopyTargets || copy == null || !copy.usesTargeting()
+        if (inCopy() || !cfg.searchCopyTargets || copy == null || !copy.usesTargeting()
                 || copy.isDividedAsYouChoose() || copy.hasParam("TargetingPlayer")) {
             return;
         }
@@ -1707,7 +1725,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         double bestScore = Double.NEGATIVE_INFINITY;
         try {
             double[] s = cfg.learned != null
-                    ? SearchEval.learned(game, cfg.learned)
+                    ? SearchEval.learned(game, cfg.learned, player)
                     : SearchEval.scores(game, cfg.extraTurnValue);
             for (Player o : opponents) {
                 if (o == null || !o.isInGame() || !o.isOpponentOf(player)) {
@@ -1923,6 +1941,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
             everyone.add(i);
         }
         int need = Math.max(1, rolls / 2);
+        boolean decisionCanBeDet = canBeDeterministic(kind);
         // A candidate whose rollout failed for a reason that does not depend on the seed (a copy or engine error, a play
         // the copy cannot make) fails on every seed: it is not played again.
         boolean[] pruned = new boolean[n];
@@ -1973,7 +1992,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
                     capped = true; // no more rollouts: the decision is made on the seeds played so far
                     break seeds;
                 }
-                double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty);
+                double[] p = rollout(cands.get(i), seed, kind, stackWasEmpty, decisionCanBeDet && r == 0);
                 val[i][r] = p != null && me >= 0 ? p[me] : Double.NaN;
                 played[i]++;
                 if (r == 0 && p != null && lastRolloutDeterministic) {
@@ -2004,9 +2023,12 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 return 0;
             }
         }
+        // When capped with at least 1 heuristic rollout completed, avoid fallback (keep completed work), while
+        // requiring at least min(2, rolls) paired seeds before a challenger may override the heuristic.
         int effectiveNeed = capped ? Math.min(need, ok[0]) : need;
+        int overrideNeed = capped ? Math.max(Math.min(2, rolls), effectiveNeed) : effectiveNeed;
         int best;
-        List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, effectiveNeed);
+        List<SearchRace.Gain> gains = SearchRace.gains(val, cfg.z, overrideNeed);
         if (ok[0] >= effectiveNeed) {
             // Against the heuristic's own choice, seed by seed: a challenger replaces it only when its gain's lower bound
             // is above the floor (cfg.margin). The paired standard errors are kept, to see the noise.
@@ -2272,7 +2294,7 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return true;
     }
 
-    private double[] rollout(Candidate cand, long seed, Kind kind, boolean stackWasEmpty) {
+    private double[] rollout(Candidate cand, long seed, Kind kind, boolean stackWasEmpty, boolean checkDet) {
         stats.rollouts++;
         lastFailureStructural = true;
         lastRolloutDeterministic = false;
@@ -2288,7 +2310,6 @@ public final class SearchPlayerController extends PlayerControllerAi {
             Player meSim = sim.getSimulatedAiPlayer();
             g.AI_TIMEOUT = Math.min(g.AI_TIMEOUT, cfg.copyAiTimeoutSeconds);
             HiddenInfoShuffler.shuffle(g, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
-            boolean checkDet = canBeDeterministic(kind);
             RolloutWitness witness = null;
             Map<Integer, int[]> libSnap = null;
             Map<Integer, int[]> oppHandSnap = null;
@@ -2309,11 +2330,11 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 if (!startWithHand(cand, sim, g, meSim)) {
                     return null;
                 }
+                Runnable runMull = () -> playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline);
                 if (cfg.rolloutPlayOffers) {
-                    ForcedChoices rolloutCtrl = ForcedChoices.rolloutController(g, meSim);
-                    meSim.runWithController(() -> playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline), rolloutCtrl);
+                    runWithRolloutControllers(g, meSim, true, runMull);
                 } else {
-                    playThroughTurnsOf(g, meSim, cfg.mulliganTurns, deadline);
+                    runMull.run();
                 }
                 return evaluateRollout(g, meSim, t0);
             }
@@ -2370,8 +2391,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
                 playRounds(g, meSim, cfg.horizon, deadline);
             };
             if (cfg.rolloutPlayOffers) {
-                ForcedChoices rolloutCtrl = ForcedChoices.rolloutController(g, meSim);
-                meSim.runWithController(playout, rolloutCtrl);
+                // Symmetric across seats whenever opponents also take turns (horizon > 0 or opponent's turn).
+                boolean allSeats = cfg.horizon > 0 || (turnOwner != null && turnOwner.getId() != meSim.getId());
+                runWithRolloutControllers(g, meSim, allSeats, playout);
             } else {
                 playout.run();
             }
@@ -2415,6 +2437,25 @@ public final class SearchPlayerController extends PlayerControllerAi {
         return p;
     }
 
+    /** Runs {@code action} with {@link ForcedChoices#rolloutController} installed on {@code meSim} (or all living seats). */
+    private static void runWithRolloutControllers(Game g, Player meSim, boolean allSeats, Runnable action) {
+        if (!allSeats) {
+            meSim.runWithController(action, ForcedChoices.rolloutController(g, meSim));
+            return;
+        }
+        Runnable wrapped = action;
+        for (Player p : g.getPlayers()) {
+            if (!p.isInGame()) {
+                continue;
+            }
+            Runnable inner = wrapped;
+            Player seat = p;
+            ForcedChoices ctrl = ForcedChoices.rolloutController(g, seat);
+            wrapped = () -> seat.runWithController(inner, ctrl);
+        }
+        wrapped.run();
+    }
+
     /** Maps a SpellAbility on the real game's stack to the corresponding SpellAbility on the copy's stack. */
     private static SpellAbility findStackSaInCopy(Game orig, Game copy, SpellAbility targetSa) {
         List<SpellAbilityStackInstance> origList = new ArrayList<>();
@@ -2434,26 +2475,32 @@ public final class SearchPlayerController extends PlayerControllerAi {
         }
         Card origHost = targetSa.getHostCard();
         int origHostId = origHost != null ? origHost.getId() : -1;
-        // Match by position from bottom of stack when stack sizes align, else by host card id + spell kind.
+        // Match by position from bottom of stack when stack sizes align, verifying host id and copy status.
         if (origIdx >= 0) {
             int fromBottom = origList.size() - 1 - origIdx;
             int copyIdx = copyList.size() - 1 - fromBottom;
             if (copyIdx >= 0 && copyIdx < copyList.size()) {
                 SpellAbility candSa = copyList.get(copyIdx).getSpellAbility();
                 if (candSa != null && candSa.getHostCard() != null
+                        && candSa.isCopied() == targetSa.isCopied()
                         && (origHostId < 0 || candSa.getHostCard().getId() == origHostId)) {
                     return candSa;
                 }
             }
         }
+        // Fallback: require a unique match on host id + spell/copy kind; return null on ambiguity.
+        SpellAbility unique = null;
         for (SpellAbilityStackInstance si : copyList) {
             SpellAbility candSa = si.getSpellAbility();
             if (candSa != null && candSa.getHostCard() != null && candSa.getHostCard().getId() == origHostId
-                    && candSa.isSpell() == targetSa.isSpell()) {
-                return candSa;
+                    && candSa.isSpell() == targetSa.isSpell() && candSa.isCopied() == targetSa.isCopied()) {
+                if (unique != null) {
+                    return null;
+                }
+                unique = candSa;
             }
         }
-        return null;
+        return unique;
     }
 
     /**
@@ -2850,22 +2897,41 @@ public final class SearchPlayerController extends PlayerControllerAi {
         int turn = game.getPhaseHandler().getTurn();
         String stackSig = stackSignature();
         int handSize = player.getCardsIn(ZoneType.Hand).size();
+        int myLife = player.getLife();
         if (handSize != lastHandSize) {
             lastHandSize = handSize;
             passedTriggerKeys.clear();
-            passedStackSignature = null;
         }
-        if (passedStackSignature != null && !passedStackSignature.equals(stackSig)) {
-            passedStackSignature = null;
+        if (myLife != lastLife) {
+            lastLife = myLife;
+            passedTriggerKeys.clear();
         }
         int lifeSum = 0;
+        int allHands = 0;
+        int allGraves = 0;
         for (Player p : game.getPlayers()) {
             lifeSum += p.getLife();
+            allHands += p.getCardsIn(ZoneType.Hand).size();
+            allGraves += p.getCardsIn(ZoneType.Graveyard).size();
+        }
+        int tapped = 0;
+        int ptSum = 0;
+        int counterSum = 0;
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isTapped()) {
+                tapped++;
+            }
+            if (c.isCreature()) {
+                ptSum += c.getNetPower() + c.getNetToughness();
+            }
+            if (c.hasCounters()) {
+                counterSum += c.getCounters().size();
+            }
         }
         String key = turn + "|" + game.getPhaseHandler().getPhase() + "|" + stackSig + "|"
-                + handSize + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
+                + handSize + "|" + allHands + "|" + allGraves + "|"
+                + game.getCardsIn(ZoneType.Battlefield).size() + "|" + tapped + "|" + ptSum + "|" + counterSum + "|"
                 + player.getLandsPlayedThisTurn() + "|" + player.getManaPool().totalMana() + "|"
-                + player.getCardsIn(ZoneType.Graveyard).size() + "|"
                 + game.getStack().getSpellsCastThisTurn().size() + "|" + lifeSum;
         if (key.equals(lastStateKey)) {
             if (lastChosenKey != null) {

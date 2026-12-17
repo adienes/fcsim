@@ -118,7 +118,12 @@ final class SearchEval {
 
     /** The learned evaluator's probabilities for a game still going, in registration order. */
     static double[] learned(Game game, LearnedEval model) {
-        double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn());
+        return learned(game, model, null);
+    }
+
+    /** Learned probabilities from {@code viewer}'s visible information (never peeking at hidden opponent hands). */
+    static double[] learned(Game game, LearnedEval model, Player viewer) {
+        double[][] f = PositionFeatures.table(game, game.getPhaseHandler().getPlayerTurn(), viewer);
         double[] u = new double[f.length];
         boolean[] alive = new boolean[f.length];
         for (int i = 0; i < f.length; i++) {
@@ -129,11 +134,11 @@ final class SearchEval {
     }
 
     /**
-     * Anti-kingmaking survivability tie-breaker for a single seat's rollout utility: when the game is still going and
-     * {@code winProb} is near zero, adds a tiny strictly-monotone bonus for staying alive with higher life and board
-     * presence ({@code U = P(win) + eps * weight(P(win)) * aliveAndBoard}), preventing hopeless seats from throwing away
-     * their life or board to kingmake. Finished games, eliminated seats, and competitive positions ({@code winProb >= 0.10})
-     * return {@code winProb} unchanged.
+     * Anti-kingmaking survivability nudge for a single seat's rollout utility: when the game is still going and
+     * {@code winProb} is near zero ({@code < 0.10}), adds a small smooth bonus for staying alive with higher life and
+     * board presence ({@code U = P(win) + eps * weight(P(win)) * aliveAndBoard}), strictly monotone in {@code winProb}
+     * for a fixed board. Finished games, eliminated seats, and competitive positions ({@code winProb >= 0.10}) return
+     * {@code winProb} unchanged.
      */
     static double withSurvivalTieBreaker(Game game, Player me, double winProb, double eps) {
         if (eps <= 0 || game.isGameOver() || me == null || !me.isInGame() || winProb >= 0.10) {

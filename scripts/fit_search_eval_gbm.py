@@ -31,9 +31,10 @@ INCREASING = {
     "extra_turns", "my_lethality", "power_over_table_life",
     "life_share", "lands_share", "mana_share", "creatures_share", "power_share", "evasive_power_share",
     "creature_value_share", "noncreature_value_share", "loyalty_share",
-    # the tempo features (PositionFeatures.TEMPO) and held interaction features, when recorded
+    # the tempo features (PositionFeatures.TEMPO), when recorded.
+    # Held interaction features (untapped_mana, instants_in_hand) are intentionally left unconstrained (0) so a
+    # refit model does not get a monotone incentive to hoard mana/instants instead of casting spells.
     "mana_next", "attack_power_next", "castable_next", "turns_soon",
-    "untapped_mana", "instants_in_hand",
 }
 DECREASING = {"poison", "cmdr_damage_max", "threat_to_me"}
 # Left out: life_log (a tree needs no monotone transform of life), hand and hand_share (replaced by cards), library and

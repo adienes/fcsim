@@ -187,8 +187,14 @@ final class ForcedChoices extends PlayerControllerAi {
                 if (onlyStackTargets(spellCopy) && !hasOpponentSpellOnStack()) {
                     continue;
                 }
-                if (getAi().canPlayFromEffectAI(spellCopy, false, true) == AiPlayDecision.WillPlay
-                        || getAi().canPlayFromEffectAI(spellCopy, true, true) == AiPlayDecision.WillPlay) {
+                if (getAi().canPlayFromEffectAI(spellCopy, false, true) == AiPlayDecision.WillPlay) {
+                    return true;
+                }
+                // Fall back to mandatory=true so high-impact free spells Forge's PlayAi declines (Time Warp,
+                // Concentrate, River's Rebuke) are cast, while refusing untargeted symmetric sweepers that destroy
+                // our own leading board when PlayAi already declined them.
+                if (!isUntargetedBoardWipe(spellCopy)
+                        && getAi().canPlayFromEffectAI(spellCopy, true, true) == AiPlayDecision.WillPlay) {
                     return true;
                 }
             }
@@ -196,6 +202,14 @@ final class ForcedChoices extends PlayerControllerAi {
             return false;
         }
         return false;
+    }
+
+    private static boolean isUntargetedBoardWipe(SpellAbility sa) {
+        if (sa == null || sa.usesTargeting()) {
+            return false;
+        }
+        ApiType api = sa.getApi();
+        return api == ApiType.DestroyAll || api == ApiType.DamageAll || api == ApiType.ChangeZoneAll;
     }
 
     /** Picks the highest-MV legally castable card from a free PlayEffect offer (tie-breaking toward {@code heuristicPick}). */
@@ -349,22 +363,32 @@ final class ForcedChoices extends PlayerControllerAi {
             SpellAbility topResolving = getGame().getStack().peekAbility();
             GameObject cur = copy.getTargets() != null && !copy.getTargets().isEmpty() ? copy.getTargets().get(0) : null;
             if (cur == topResolving) {
-                SpellAbility best = null;
-                int bestCmc = -1;
+                boolean counterOnly = copy.getApi() == ApiType.Counter;
+                SpellAbility bestOpp = null;
+                int bestOppCmc = -1;
+                SpellAbility bestAny = null;
+                int bestAnyCmc = -1;
                 for (SpellAbilityStackInstance si : getGame().getStack()) {
                     SpellAbility cand = si.getSpellAbility();
                     if (cand == null || cand == topResolving || !copy.canTarget(cand)) {
                         continue;
                     }
                     int cmc = cand.getHostCard() != null ? cand.getHostCard().getCMC() : 0;
-                    if (best == null || cmc > bestCmc) {
-                        best = cand;
-                        bestCmc = cmc;
+                    if (player.isOpponentOf(cand.getActivatingPlayer())) {
+                        if (bestOpp == null || cmc > bestOppCmc) {
+                            bestOpp = cand;
+                            bestOppCmc = cmc;
+                        }
+                    }
+                    if (!counterOnly && (bestAny == null || cmc > bestAnyCmc)) {
+                        bestAny = cand;
+                        bestAnyCmc = cmc;
                     }
                 }
-                if (best != null) {
+                SpellAbility chosen = bestOpp != null ? bestOpp : bestAny;
+                if (chosen != null) {
                     copy.resetTargets();
-                    copy.getTargets().add(best);
+                    copy.getTargets().add(chosen);
                 }
             }
         }

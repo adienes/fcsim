@@ -305,7 +305,18 @@ final class BridgeProbe {
         }
         game.getAction().checkStaticAbilities();
         if (cmd.has("phase")) {
-            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), me);
+            Player turnPlayer = cmd.has("their_turn") && cmd.get("their_turn").getAsBoolean() ? them : me;
+            game.getPhaseHandler().devModeSet(PhaseType.valueOf(cmd.get("phase").getAsString()), turnPlayer);
+        }
+        if (cmd.has("incoming_attackers")) {
+            List<Card> incoming = place(game, them, cmd, "incoming_attackers", ZoneType.Battlefield);
+            Combat combat = new Combat(them);
+            for (Card a : incoming) {
+                a.setSickness(false);
+                combat.addAttacker(a, me);
+            }
+            game.getPhaseHandler().setCombat(combat);
+            game.getAction().checkStaticAbilities();
         }
         SearchPlayerController ctrl = pilot.getController();
         JsonObject res = new JsonObject();

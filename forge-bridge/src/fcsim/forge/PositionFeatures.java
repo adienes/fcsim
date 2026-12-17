@@ -102,6 +102,16 @@ final class PositionFeatures {
      * @param active the player whose turn it is (null if none)
      */
     static double[][] table(Game game, Player active) {
+        return table(game, active, null);
+    }
+
+    /**
+     * Features of every registered player, in registration order; null for a player who has left the game.
+     * When {@code viewer} is non-null (scoring a real game, e.g. for {@code leader()}), hand-content features
+     * ({@code mana_next}, {@code castable_next}, {@code instants_in_hand}) only inspect cards visible to {@code viewer}
+     * so hidden opponent hands are never peeked at.
+     */
+    static double[][] table(Game game, Player active, Player viewer) {
         List<Player> players = game.getRegisteredPlayers();
         int n = players.size();
         double[][] raw = new double[n][];
@@ -159,14 +169,14 @@ final class PositionFeatures {
             double cards = 0;
             for (int at : CARD_PARTS_AT) cards += r[at];
             f[k++] = cards;
-            fillTempoAndInteraction(players.get(i), r, f, k);
+            fillTempoAndInteraction(players.get(i), r, f, k, viewer);
             out[i] = f;
         }
         return out;
     }
 
     /** Fills TEMPO (mana_next, attack_power_next, castable_next, turns_soon) and INTERACTION (untapped_mana, instants_in_hand). */
-    private static void fillTempoAndInteraction(Player p, double[] r, double[] f, int offset) {
+    private static void fillTempoAndInteraction(Player p, double[] r, double[] f, int offset, Player viewer) {
         int attackPowerNext = 0;
         int untappedMana = p.getManaPool().totalMana();
         for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
@@ -179,9 +189,13 @@ final class PositionFeatures {
                 untappedMana++;
             }
         }
+        forge.game.player.PlayerView viewerView = viewer != null ? viewer.getView() : null;
         boolean hasLandInHand = false;
         int instantsInHand = 0;
         for (Card c : p.getCardsIn(ZoneType.Hand)) {
+            if (viewerView != null && !c.getView().canBeShownTo(viewerView)) {
+                continue;
+            }
             if (c.isLand()) {
                 hasLandInHand = true;
             }
@@ -192,6 +206,9 @@ final class PositionFeatures {
         double manaNext = r[MANA] + (hasLandInHand ? 1.0 : 0.0);
         int castableNext = 0;
         for (Card c : p.getCardsIn(ZoneType.Hand)) {
+            if (viewerView != null && !c.getView().canBeShownTo(viewerView)) {
+                continue;
+            }
             if (!c.isLand() && c.getCMC() <= manaNext) {
                 castableNext++;
             }
