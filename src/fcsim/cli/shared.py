@@ -122,6 +122,13 @@ def roles_of(args: argparse.Namespace, seats: int, budget: Budget) -> Roles:
     return Roles.build(table, seats, budget, notes=notes, timeout=1800)
 
 
+_UNPRICED_LABELS = {
+    "codex": "Codex",
+    "agy": "Antigravity",
+    "openai-compat": "openai-compat",
+}
+
+
 def budget_of(args: argparse.Namespace) -> Budget:
     if args.max_calls <= 0:
         raise ValueError("--max-calls must be positive.")
@@ -130,10 +137,11 @@ def budget_of(args: argparse.Namespace) -> Budget:
         getattr(args, "audit_backend", None) or args.backend,
         getattr(args, "opponent_backend", None) or args.backend,
     }
-    unpriced = backends & {"codex", "agy", "openai-compat"}
+    unpriced = backends & _UNPRICED_LABELS.keys()
     cost = getattr(args, "max_cost", None if unpriced else args.default_max_cost)
     if unpriced and cost is not None and backends <= unpriced:
-        raise ValueError(f"{', '.join(sorted(unpriced))} has no USD estimate; choose --max-cost none and bound the run with --max-calls.")
+        labels = ", ".join(_UNPRICED_LABELS[b] for b in sorted(unpriced))
+        raise ValueError(f"{labels} has no USD estimate; choose --max-cost none and bound the run with --max-calls.")
     return Budget(max_calls=args.max_calls, max_cost_usd=cost)
 
 

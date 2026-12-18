@@ -22,8 +22,10 @@ import hashlib
 import json
 from pathlib import Path
 
-import lightgbm as lgb
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # allows importing load() in minimal stdlib-only test environments
+    np = None
 
 INCREASING = {
     "life", "cards", "lands", "mana_sources", "mana", "creatures", "power", "evasive_power", "toughness",
@@ -47,45 +49,101 @@ DROPPED = {"life_log", "hand", "hand_share", "library", "graveyard", "commander_
 CARD_PARTS = ["hand", "lands", "creatures", "artifacts", "enchantments", "planeswalkers"]
 
 
+def _load_jsonl(path: Path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for idx, raw_line in enumerate(lines):
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            data = json.loads(line)
+        except json.JSONDecodeError:
+            if idx == len(lines) - 1:
+                continue
+            raise
+        if isinstance(data, dict):
+            yield data
+
+
 def load(dirs):
     """Games with a winner: per game its positions in order, each with the living seats, their features (all recorded
-    features plus "cards"), the winner's seat, the round, and which input directory it came from."""
+    features plus "cards"), the winner's seat, the round, and which input directory it came from.
+
+    Supports both standard layout (`games/<id>/positions.json` + `result.json`) and `--compact-jsonl` layout
+    (`results*.jsonl` + `positions/<game_id>.json`)."""
     names, games, skipped = None, [], {"draw": 0, "no positions": 0}
+    seen_pos: set[Path] = set()
+    seen_game_keys: set[tuple[Path, str]] = set()
+
+    def ingest(pos: Path, res: dict, game_id_str: str, src_name: str, dedup_key: tuple[Path, str] | None = None):
+        nonlocal names
+        rp = pos.resolve()
+        if rp in seen_pos or (dedup_key is not None and dedup_key in seen_game_keys):
+            return
+        seen_pos.add(rp)
+        if dedup_key is not None:
+            seen_game_keys.add(dedup_key)
+        table = json.loads(pos.read_text(encoding="utf-8"))
+        if names is None:
+            names = list(table["features"])
+        elif names != table["features"]:
+            raise SystemExit(f"{pos}: a different feature list; fit games recorded by the same bridge together")
+        winner = res.get("winner")
+        if not winner or winner not in table["seats"]:
+            skipped["draw"] += 1
+            return
+        w = table["seats"].index(winner)
+        rows = []
+        for row in table["rows"]:
+            if row.get("final"):
+                continue
+            living = [i for i, f in enumerate(row["f"]) if f is not None]
+            if w not in living or len(living) < 2:
+                continue
+            raw_x = [[float(v) for v in row["f"][i]] for i in living]
+            rows.append({"living": living, "x": np.array(raw_x, dtype=float) if np is not None else raw_x,
+                         "round": row["round"]})
+        if not rows:
+            skipped["no positions"] += 1
+            return
+        games.append({"id": game_id_str, "src": src_name,
+                      "winner": w, "seats": len(table["seats"]), "rows": rows})
+
     for src in dirs:
-        for pos in sorted(Path(src).rglob("positions.json")):
+        src_path = Path(src)
+        for pos in sorted(src_path.rglob("positions.json")):
             res_path = pos.parent / "result.json"
             if not res_path.exists():
                 continue
-            res = json.loads(res_path.read_text())
-            table = json.loads(pos.read_text())
-            if names is None:
-                names = list(table["features"])
-            elif names != table["features"]:
-                raise SystemExit(f"{pos}: a different feature list; fit games recorded by the same bridge together")
-            winner = res.get("winner")
-            if not winner or winner not in table["seats"]:
-                skipped["draw"] += 1
+            res = json.loads(res_path.read_text(encoding="utf-8"))
+            gid = res.get("game_id") or pos.parent.name
+            dedup_key = (pos.parent.parent.parent.resolve(), str(gid)) if pos.parent.parent.name == "games" else None
+            ingest(pos, res, str(pos.parent.relative_to(src_path)) + str(res.get("seed")), src_path.name, dedup_key)
+        for jfile in sorted(src_path.rglob("results*.jsonl")):
+            batch_root = jfile.parent
+            pos_dir = batch_root / "positions"
+            if not pos_dir.is_dir():
                 continue
-            w = table["seats"].index(winner)
-            rows = []
-            for row in table["rows"]:
-                if row.get("final"):
+            for res in _load_jsonl(jfile):
+                if res.get("kind", "game_result") != "game_result":
                     continue
-                living = [i for i, f in enumerate(row["f"]) if f is not None]
-                if w not in living or len(living) < 2:
+                gid = res.get("game_id")
+                if not gid:
                     continue
-                rows.append({"living": living, "x": np.array([row["f"][i] for i in living], dtype=float),
-                             "round": row["round"]})
-            if not rows:
-                skipped["no positions"] += 1
-                continue
-            games.append({"id": str(pos.parent.relative_to(Path(src))) + str(res.get("seed")), "src": Path(src).name,
-                          "winner": w, "seats": len(table["seats"]), "rows": rows})
-    if "cards" not in names:
+                pos = pos_dir / f"{gid}.json"
+                if not pos.is_file():
+                    continue
+                game_id_str = str((batch_root / "games" / str(gid)).relative_to(src_path)) + str(res.get("seed"))
+                ingest(pos, res, game_id_str, src_path.name, (batch_root.resolve(), str(gid)))
+
+    if names is not None and "cards" not in names:
         at = [names.index(n) for n in CARD_PARTS]
         for g in games:
             for r in g["rows"]:
-                r["x"] = np.hstack([r["x"], r["x"][:, at].sum(axis=1, keepdims=True)])
+                if np is not None:
+                    r["x"] = np.hstack([r["x"], r["x"][:, at].sum(axis=1, keepdims=True)])
+                else:
+                    r["x"] = [row + [sum(row[i] for i in at)] for row in r["x"]]
         names = names + ["cards"]
     return names, games, skipped
 
@@ -152,6 +210,8 @@ PARAMS = {
 def train(flat, target, feats, rounds, valid=None):
     """Boosts `rounds` trees; with a validation set, returns the booster and the round with the best validation
     log-loss (against who won)."""
+    import lightgbm as lgb
+
     mono = [1 if f in INCREASING else -1 if f in DECREASING else 0 for f in feats]
     params = dict(PARAMS, monotone_constraints=mono, objective=objective(flat, target))
     ds = lgb.Dataset(flat.X, label=flat.y, feature_name=feats, free_raw_data=False)

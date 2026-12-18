@@ -475,6 +475,72 @@ def test_compact_jsonl_truncation_nested_and_cli_parsing(tmp_path: Path):
     assert [parse_swap_spec(s) for s in cf_args.swap] == [("Lightning Bolt", "Abrade"), ("Opt", "Ponder")]
 
 
+def test_fit_search_eval_gbm_loads_compact_jsonl_and_standard_without_duplicates(tmp_path: Path):
+    """fit_search_eval_gbm.load() supports both standard games/<id>/ and --compact-jsonl layouts cleanly."""
+    import importlib.util
+
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "fit_search_eval_gbm.py"
+    spec = importlib.util.spec_from_file_location("fit_search_eval_gbm", script_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    features = ["life", "hand", "lands", "creatures", "artifacts", "enchantments", "planeswalkers"]
+    pos_table_1 = {
+        "features": features,
+        "seats": ["Gandalf", "Rakdos"],
+        "rows": [
+            {"round": 2, "f": [[40, 5, 2, 1, 1, 0, 0], [38, 4, 2, 2, 0, 1, 0]]},
+            {"round": 6, "final": True, "f": [[25, 2, 6, 3, 1, 0, 0], None]},
+        ],
+    }
+    pos_table_2 = {
+        "features": features,
+        "seats": ["Gandalf", "Rakdos"],
+        "rows": [
+            {"round": 3, "f": [[35, 3, 3, 0, 1, 0, 1], [39, 6, 3, 2, 0, 0, 0]]},
+        ],
+    }
+
+    # Compact JSONL batch with two shards, a draw, a missing-positions game, and a truncated trailing line
+    compact = tmp_path / "compact_batch"
+    (compact / "positions").mkdir(parents=True)
+    (compact / "positions" / "game-001.json").write_text(json.dumps(pos_table_1), encoding="utf-8")
+    (compact / "positions" / "game-002.json").write_text(json.dumps(pos_table_2), encoding="utf-8")
+    (compact / "positions" / "game-003.json").write_text(json.dumps(pos_table_2), encoding="utf-8")
+    r1 = {"kind": "game_result", "game_id": "game-001", "seed": 101, "winner": "Gandalf"}
+    r2 = {"kind": "game_result", "game_id": "game-002", "seed": 102, "winner": "Rakdos"}
+    r_draw = {"kind": "game_result", "game_id": "game-003", "seed": 103, "winner": None}
+    r_nopos = {"kind": "game_result", "game_id": "game-004", "seed": 104, "winner": "Gandalf"}
+    (compact / "results-000.jsonl").write_text(json.dumps(r1) + "\n" + json.dumps(r_draw) + "\n{truncated", encoding="utf-8")
+    (compact / "results-001.jsonl").write_text(json.dumps(r2) + "\n" + json.dumps(r_nopos) + "\n", encoding="utf-8")
+
+    # Standard layout batch mirroring game-001 to verify ID & feature parity
+    std = tmp_path / "std_batch"
+    g1_dir = std / "games" / "game-001"
+    g1_dir.mkdir(parents=True)
+    (g1_dir / "result.json").write_text(json.dumps(r1), encoding="utf-8")
+    (g1_dir / "positions.json").write_text(json.dumps(pos_table_1), encoding="utf-8")
+
+    names_c, games_c, skipped_c = mod.load([compact])
+    assert names_c == [*features, "cards"]
+    assert skipped_c == {"draw": 1, "no positions": 0}
+    assert [g["winner"] for g in games_c] == [0, 1]
+    assert len(games_c[0]["rows"]) == 1 and games_c[0]["rows"][0]["round"] == 2
+    # cards = hand + lands + creatures + artifacts + enchantments + planeswalkers = 5+2+1+1+0+0 = 9
+    assert float(games_c[0]["rows"][0]["x"][0][-1]) == 9.0
+
+    # Standard and compact layouts produce identical game IDs for the same game
+    names_s, games_s, _ = mod.load([std])
+    assert names_s == names_c
+    assert games_s[0]["id"] == games_c[0]["id"] == "games/game-001101"
+
+    # Mixed + duplicate inputs do not double-load
+    _, games_both, _ = mod.load([std, compact, compact])
+    assert len(games_both) == 3
+    assert [g["src"] for g in games_both] == ["std_batch", "compact_batch", "compact_batch"]
+
+
 def test_frame_reader_edge_cases_and_watchdog_kills_wedged_worker(monkeypatch):
     """Test byte-level frame reader (multi-frame read, split multi-byte UTF-8, truncated EOF -> ForgeError,
     decision-time exclusion) AND watchdog killing/respawning a wedged process."""
