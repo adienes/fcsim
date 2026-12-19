@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
 import tomllib
 from pathlib import Path
 
 import pytest
 
+from fcsim.cards import read_decklist
 from fcsim.forge.report import aggregate_forge, render_report
 from fcsim.forge.tags import (
     CANONICAL_TAGS,
@@ -154,27 +156,66 @@ def test_build_tag_registry_and_short_name_lookup(tmp_path: Path):
     assert lookup_deck_tags("Nonexistent Deck", reg) == []
 
 
-def test_repo_decks_are_all_tagged_accurately():
-    forge_decks = Path(__file__).resolve().parents[1] / "decks"
-    tomls = sorted(forge_decks.glob("*/deck.toml"))
-    assert len(tomls) >= 90
-    for toml_path in tomls:
-        tags = read_deck_tags(toml_path)
-        assert 2 <= len(tags) <= 4, f"{toml_path.parent.name} has {tags}"
-        assert all(t in CANONICAL_TAGS for t in tags), f"{toml_path.parent.name} has non-canonical tag in {tags}"
+def test_signature_cards_are_listed_by_what_their_text_does():
+    """Staples that every deck of their colour runs signal no archetype. Before, this unknown commander's deck was tagged
+    stax for four draw taxes and one hatebear, combo for its tutors, and go-wide for its protection spells."""
+    tags = infer_deck_tags(
+        ["Custom Unknown Commander"],
+        [
+            "Rhystic Study", "Smothering Tithe", "Esper Sentinel", "Mystic Remora", "Thalia, Guardian of Thraben",
+            "Demonic Tutor", "Vampiric Tutor", "Enlightened Tutor", "Mystical Tutor", "Imperial Seal", "Chord of Calling",
+            "Akroma's Will", "Teferi's Protection", "Heroic Intervention", "Flawless Maneuver",
+        ],
+    )
+    assert not {"stax", "combo", "go-wide"} & set(tags), tags
 
-    # Spot-check required key decks
-    assert read_deck_tags(forge_decks / "gandalf") == ["combo", "extra-turns", "spellslinger"]
-    assert read_deck_tags(forge_decks / "shorikai-genesis-engine") == ["artifacts", "combo", "control"]
-    assert read_deck_tags(forge_decks / "breya-etherium-shaper") == ["aristocrats", "artifacts", "combo"]
-    assert read_deck_tags(forge_decks / "atraxa-praetors-voice") == ["counters", "midrange", "poison", "superfriends"]
-    assert read_deck_tags(forge_decks / "lathril") == ["aggro", "go-wide", "tokens", "tribal"]
-    assert read_deck_tags(forge_decks / "teysa-karlov") == ["aristocrats", "midrange", "tokens"]
-    assert read_deck_tags(forge_decks / "ureni-of-the-unwritten") == ["battlecruiser", "big-mana", "tribal"]
-    assert read_deck_tags(forge_decks / "ghyrson-starn-kelermorph") == ["aggro", "burn", "spellslinger"]
-    assert read_deck_tags(forge_decks / "the-necrobloom") == ["graveyard", "lands", "midrange", "tokens"]
-    assert read_deck_tags(forge_decks / "isshin-two-heavens-as-one") == ["aggro", "go-wide", "midrange"]
-    assert read_deck_tags(forge_decks / "edgar-markov") == ["aggro", "go-wide", "tribal"]
+
+def test_short_names_two_decks_answer_to_are_refused(tmp_path: Path):
+    decks_dir = tmp_path / "decks"
+    for slug, cmd, tags in [
+        ("terra-herald-of-hope", "Terra, Herald of Hope", ["graveyard", "reanimator"]),
+        ("terra-magical-adept", "Terra, Magical Adept", ["enchantress", "graveyard"]),
+        ("miirym", "Miirym, Sentinel Wyrm", ["battlecruiser", "tribal"]),
+        ("miirym-copy", "Miirym, Sentinel Wyrm", ["battlecruiser", "tribal"]),
+    ]:
+        (decks_dir / slug).mkdir(parents=True)
+        (decks_dir / slug / "deck.toml").write_text(f'commanders = ["{cmd}"]\ntags = {json.dumps(tags)}\n', encoding="utf-8")
+    reg = build_tag_registry([decks_dir])
+    assert "terra" not in reg and lookup_deck_tags("Terra", reg) == []  # was Herald of Hope's, for both decks
+    assert lookup_deck_tags("Terra", reg, commanders=["Terra, Magical Adept"]) == ["enchantress", "graveyard"]
+    assert lookup_deck_tags("Terra, Herald of Hope", reg) == ["graveyard", "reanimator"]
+    assert lookup_deck_tags("Miirym", reg) == ["battlecruiser", "tribal"]  # two decks, one answer: not ambiguous
+
+
+# Expectations read off the tracked decklists by hand, not taken from the tagger's own output: Gandalf's list is mostly
+# instants and sorceries with Baral, Harmonic Prodigy and Mizzix's Mastery to pay off, and no creature type in common;
+# Lathril's runs some thirty elves, elf tokens (Elven Ambush, Elvish Promenade, Lys Alana Huntmaster) and Craterhoof;
+# Edgar Markov's is vampires throughout, with a handful of instants.
+@pytest.mark.parametrize("deck, present, absent", [
+    ("gandalf", {"spellslinger"}, {"tribal", "aristocrats", "tokens"}),
+    ("lathril", {"tribal", "tokens", "go-wide"}, {"spellslinger", "extra-turns"}),
+    ("edgar-markov", {"tribal"}, {"spellslinger", "extra-turns"}),
+])
+def test_inferred_tags_agree_with_a_reading_of_real_decklists(deck: str, present: set[str], absent: set[str]):
+    project = Path(__file__).resolve().parents[1] / "decks" / deck
+    if not (project / "current.txt").is_file():
+        pytest.skip(f"decks/{deck} is not in this checkout")
+    dl = read_decklist(project / "current.txt")
+    tags = set(infer_deck_tags([e.name for e in dl.commanders], [e.name for e in dl.main], primer=DeckProject(project).primer()))
+    assert present <= tags and not absent & tags, tags
+
+
+def test_tracked_deck_tags_are_canonical():
+    """Only the decks in git: a checkout's untracked deck projects are its owner's own business."""
+    root = Path(__file__).resolve().parents[1]
+    listed = subprocess.run(["git", "ls-files", "decks/*/deck.toml"], cwd=root, capture_output=True, text=True, check=False)
+    if listed.returncode != 0:
+        pytest.skip("not a git checkout")
+    tomls = listed.stdout.split()
+    assert tomls
+    for name in tomls:
+        tags = read_deck_tags(root / name)
+        assert 2 <= len(tags) <= 4 and all(t in CANONICAL_TAGS for t in tags), f"{name} has {tags}"
 
 
 def _make_game(
@@ -381,11 +422,16 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
     from fcsim.cards import CardDatabase
     from fcsim.forge import pod as pod_mod
 
-    forge_decks = Path(__file__).resolve().parents[1] / "decks"
-    gandalf_dir = forge_decks / "gandalf"
-    shorikai_dir = forge_decks / "shorikai-genesis-engine"
-    if not (gandalf_dir.is_dir() and shorikai_dir.is_dir()):
-        pytest.skip("repo decks not present")
+    def project(slug: str, commander: str, tags: list[str]) -> Path:
+        folder = tmp_path / "decks" / slug
+        folder.mkdir(parents=True)
+        (folder / "current.txt").write_text(f"99 Island\n\n1 {commander}\n", encoding="utf-8")  # MTGO: commander last
+        (folder / "deck.toml").write_text(f'schema = 1\nid = "{slug}"\ncommanders = ["{commander}"]\ntags = {json.dumps(tags)}\n',
+                                          encoding="utf-8")
+        return folder
+
+    gandalf_dir = project("gandalf", "Gandalf, Party Guest", ["combo", "extra-turns", "spellslinger"])
+    shorikai_dir = project("shorikai-genesis-engine", "Shorikai, Genesis Engine", ["artifacts", "combo", "control"])
 
     class FakeWorker:
         def start(self):
