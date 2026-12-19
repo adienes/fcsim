@@ -519,3 +519,13 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
     assert jseat_tags_map["Gandalf"] == ["combo", "extra-turns", "spellslinger"]
     assert jseat_tags_map["Shorikai"] == ["artifacts", "combo", "control"]
 
+
+
+def test_the_project_module_imports_on_its_own():
+    # workshop.project -> forge.tags ran fcsim/forge/__init__, whose pod.py imports workshop.project: importing the project
+    # module (or workshop.learn) first failed with a circular import until 2026-12-19
+    import subprocess
+    import sys
+
+    for module in ("fcsim.workshop.project", "fcsim.workshop.learn"):
+        subprocess.run([sys.executable, "-c", f"import {module}"], check=True)

@@ -31,7 +31,6 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
-from ..forge.tags import normalize_tags, read_deck_tags, write_deck_tags
 from .lessons import merge_lessons, read_lessons
 from .naming import cards_meant, meant, sentences_naming, vocabulary, without_sentences
 
@@ -107,6 +106,8 @@ class DeckProject(Guidance):
             f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
         )
         if tags is not None:
+            from ..forge.tags import normalize_tags  # here, not at the top: fcsim.forge imports this module (pod.py)
+
             toml_text += f"tags = {json.dumps(normalize_tags(tags))}\n"
         (path / "deck.toml").write_text(toml_text, encoding="utf-8")
         (path / "primer.md").write_text("", encoding="utf-8")
@@ -125,10 +126,14 @@ class DeckProject(Guidance):
 
     def tags(self) -> list[str]:
         """Normalized multi-label archetype tags from `deck.toml` (empty list if untagged)."""
+        from ..forge.tags import read_deck_tags
+
         return read_deck_tags(self.path)
 
     def set_tags(self, tags: Iterable[str]) -> list[str]:
         """Write normalized archetype tags to `deck.toml` while preserving other fields."""
+        from ..forge.tags import write_deck_tags
+
         return write_deck_tags(self.path, tags)
 
     def primer_problems(self, database: CardDatabase, text: str | None = None) -> list[str]:
