@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 import subprocess
 import sys
 import time
@@ -23,7 +24,6 @@ from fcsim.forge.counterfact import (
 from fcsim.forge.report import aggregate_forge, load_games, render_against, render_report
 from fcsim.forge.runtime import ForgeError, ForgeTimeoutError, ForgeWorker, forge_dir
 from fcsim.forge.stats import (
-    align_deck_slots,
     analyze_plackett_burman,
     borda_scores,
     ebh_reject,
@@ -32,6 +32,7 @@ from fcsim.forge.stats import (
     fit_plackett_luce,
     latin_square_schedule,
     msprt_paired,
+    pl_difference,
     plackett_burman_design,
     sprt_trinomial,
     stratified_card_attribution,
@@ -141,7 +142,6 @@ def test_stratified_and_position_attribution_eliminate_confounding():
 
     assert blank["naive_wr_delta"] > 0.06, f"Expected confounded naive delta > +6%, got {blank['naive_wr_delta']}"
     assert abs(blank["stratified_wr_delta"]) < 0.02, f"Expected unbiased ~0%, got {blank['stratified_wr_delta']}"
-    assert blank["stratified_wr_se"] is not None and blank["stratified_wr_se"] > 0.005
     assert blank["pos_itt_wr_delta"] is not None and abs(blank["pos_itt_wr_delta"]) < 0.025
     assert blank["opening_hand_delta"] is not None and abs(blank["opening_hand_delta"]) < 0.04
     assert blank["avg_dead_turns"] > 1.0
@@ -181,6 +181,51 @@ def test_stratified_and_position_attribution_eliminate_confounding():
     # Naive win%|seen is wildly confounded by draw velocity (> +10%!), while initial-position ITT stays ~0%!
     assert vel_blank["naive_wr_delta"] > 0.10
     assert vel_blank["pos_itt_wr_delta"] is not None and abs(vel_blank["pos_itt_wr_delta"]) < 0.03
+
+
+def _null_card_games(rng: random.Random, n: int) -> list[dict]:
+    """``n`` games in which card X does nothing; longer games are won more often, as in real batches."""
+    games = []
+    for _ in range(n):
+        rounds = rng.choice([6, 8, 10, 12])
+        pos = rng.randrange(99)
+        first = 0 if pos < 7 else (pos - 6 if pos - 6 <= rounds else None)
+        seen = {} if first is None else {"X": first}
+        won = rng.random() < 0.25 + 0.04 * (rounds - 9)
+        rest = ["O1", "O2", "O3"]
+        rng.shuffle(rest)
+        order = [["Hero"]] + [[o] for o in rest] if won else [[rest[0]]] + [[o] for o in rng.sample(["Hero", *rest[1:]], 3)]
+        games.append({
+            "winner": order[0][0],
+            "is_draw": False,
+            "stats": {"rounds": rounds, "finish_order": order, "seats": [{
+                "name": "Hero", "turns": rounds, "cards_seen": list(seen),
+                "card_first_seen_round": seen, "card_initial_pos": {"X": pos},
+            }]},
+        })
+    return games
+
+
+def test_card_attribution_se_covers_the_truth_95_percent_of_the_time_at_40_games():
+    """At the owner's sample size most draw-turn strata hold one drawn game. A one-game arm has no residual of its own,
+    and an SE built only from residuals came out at 0.115 against a true SD of 0.19 (67% coverage). Under the null, the
+    true value of every delta is 0, so a 95% interval should hold it 95% of the time (a little more is fine)."""
+    rng = random.Random(20261219)
+    reps = 600
+    covered = Counter()
+    defined = Counter()
+    for _ in range(reps):
+        x = stratified_card_attribution(_null_card_games(rng, 40), "Hero")["X"]
+        for kind in ("stratified_wr", "stratified_borda", "pos_itt_wr"):
+            delta, se = x[f"{kind}_delta"], x[f"{kind}_se"]
+            if delta is None:
+                continue
+            defined[kind] += 1
+            covered[kind] += abs(delta) <= 1.96 * se
+    for kind in ("stratified_wr", "stratified_borda", "pos_itt_wr"):
+        assert defined[kind] > 0.95 * reps
+        rate = covered[kind] / defined[kind]
+        assert 0.93 <= rate <= 0.99, f"{kind}: 95% interval covered 0 in {rate:.3f} of null batches"
 
 
 # ---------------------------------------------------------------------------
@@ -237,13 +282,54 @@ def test_finish_order_borda_and_plackett_luce_with_ties():
     assert math.isclose(sum(v["log_worth"] for v in pl.values()), 0.0, abs_tol=1e-2)
     assert pl["A"]["implied_win_prob_4p"] > 0.40
     assert pl["D"]["implied_win_prob_4p"] < 0.15
-    assert all(0.01 < v["se"] < 0.5 for v in pl.values())
 
     # Separable 100%-win / 0%-win deck converges cleanly via Newton-Raphson with L2 prior
     extreme = fit_plackett_luce([[["Champ"], ["Mid"], ["Zero"]]] * 25)
     assert all(v["converged"] for v in extreme.values())
     assert math.isfinite(extreme["Champ"]["elo"]) and math.isfinite(extreme["Zero"]["elo"])
     assert extreme["Champ"]["elo"] > extreme["Mid"]["elo"] > extreme["Zero"]["elo"]
+
+
+def test_plackett_luce_ses_are_calibrated_and_a_difference_uses_the_covariance():
+    """Over repeated 60-game batches from known worths, each rating's 95% interval and the interval of a difference
+    (from the covariance, since both ratings come from the same games) should hold the true value 95% of the time,
+    and the SE should match the spread of the estimates."""
+    rng = random.Random(20261219)
+    worth = {"A": 3.0, "B": 1.8, "C": 1.0, "D": 0.5}
+    log_mean = sum(math.log(w) for w in worth.values()) / 4
+    truth = {k: math.log(w) - log_mean for k, w in worth.items()}
+    elo = 400.0 / math.log(10.0)
+    reps = 250
+    est = {k: [] for k in worth}
+    ses = {k: [] for k in worth}
+    covered = Counter()
+    for _ in range(reps):
+        rankings = []
+        for _ in range(60):
+            left, order = list(worth), []
+            while left:
+                pick = rng.choices(left, weights=[worth[p] for p in left])[0]
+                order.append([pick])
+                left.remove(pick)
+            rankings.append(order)
+        pl = fit_plackett_luce(rankings)
+        for k in worth:
+            est[k].append(pl[k]["log_worth"])
+            ses[k].append(pl[k]["se"])
+            covered[k] += abs(pl[k]["log_worth"] - truth[k]) <= 1.96 * pl[k]["se"]
+        for a, b in (("A", "B"), ("A", "D"), ("C", "D")):
+            diff, se = pl_difference(pl, a, b)
+            covered[a + b] += abs(diff - elo * (truth[a] - truth[b])) <= 1.96 * se
+    for k in worth:
+        mean = sum(est[k]) / reps
+        sd = math.sqrt(sum((x - mean) ** 2 for x in est[k]) / (reps - 1))
+        assert 0.85 <= (sum(ses[k]) / reps) / sd <= 1.15, f"{k}: mean SE vs spread of estimates"
+    for key, hits in covered.items():
+        assert 0.92 <= hits / reps <= 0.985, f"{key}: 95% interval covered the truth in {hits / reps:.3f}"
+    # The difference's SE is not the two SEs added in quadrature: the shared games make the ratings correlated.
+    pl = fit_plackett_luce(rankings)
+    _, se_ab = pl_difference(pl, "A", "B")
+    assert abs(se_ab - elo * math.hypot(pl["A"]["se"], pl["B"]["se"])) > 1.0
 
 
 # ---------------------------------------------------------------------------
@@ -254,17 +340,25 @@ def test_finish_order_borda_and_plackett_luce_with_ties():
 def test_msprt_type1_control_consistency_ebh_and_sprt():
     rng = random.Random(12345)
 
-    # 2,000-trial Type-I error check under H0 with non-default variance (uniform {-1, +1}, var=1.0 != prior_var=0.25)
-    false_rejections = 0
-    n_trials = 2000
-    for _ in range(n_trials):
-        stream = [rng.choice([-1.0, 1.0]) for _ in range(100)]
-        res = msprt_paired(stream, alpha=0.05, tau=0.20, min_n=10)
-        # Running CS intersection guarantees reject_h0 iff 0 is outside [ci_low, ci_high]
-        if res["decision"] == "reject_h0":
-            false_rejections += 1
-            assert res["ci_low"] > 0.0 or res["ci_high"] < 0.0
-    assert false_rejections / n_trials <= 0.055, f"Type-I error too high: {false_rejections}/{n_trials}"
+    # Type-I error under mean-zero nulls of the shapes paired game differences take: symmetric +-1, mostly-zero
+    # (most swaps change few games), and skewed both ways (a rare big gain against frequent small losses).
+    nulls = {
+        "rademacher": lambda r: r.choice([-1.0, 1.0]),
+        "sparse": lambda r: (lambda u: 1.0 if u < 0.1 else (-1.0 if u < 0.2 else 0.0))(r.random()),
+        "skew+": lambda r: 1.0 if r.random() < 0.2 else -0.25,
+        "skew-": lambda r: -1.0 if r.random() < 0.2 else 0.25,
+    }
+    for name, draw in nulls.items():
+        for n_games in (40, 200):
+            false_rejections = 0
+            n_trials = 1000
+            for _ in range(n_trials):
+                res = msprt_paired([draw(rng) for _ in range(n_games)], alpha=0.05, tau=0.20, min_n=10)
+                # Running CS intersection guarantees reject_h0 iff 0 is outside [ci_low, ci_high]
+                if res["decision"] == "reject_h0":
+                    false_rejections += 1
+                    assert res["ci_low"] > 0.0 or res["ci_high"] < 0.0
+            assert false_rejections / n_trials <= 0.06, f"{name}, {n_games} games: {false_rejections}/{n_trials} false rejections"
 
     # Monotone always-valid p-value
     stream_h1 = [1.0 if rng.random() < 0.68 else -1.0 for _ in range(80)]
@@ -282,10 +376,13 @@ def test_msprt_type1_control_consistency_ebh_and_sprt():
     fut_res = msprt_paired([0.0] * 250, alpha=0.05, tau=0.15, min_n=10, futility_margin=0.20)
     assert fut_res["decision"] == "futility"
 
-    # e-BH FDR control across 10 swaps: 2 strong signals (e=150, 80) + 8 noise (e <= 2)
-    ebh = ebh_reject([150.0, 80.0, 1.5, 0.8, 2.0, 1.0, 0.5, 1.2, 0.9, 1.1], alpha=0.05)
-    assert ebh[:2] == [False, False] or ebh[0] is True  # threshold for rank 1 is 10/0.05 = 200; for rank 2 is 100
+    # e-BH rejects the k largest e-values for the largest k whose k-th largest is at least K / (alpha k).
+    # 10 swaps: 200 for rank 1, 100 for rank 2, ...: 150 and 80 both fall short, so nothing is rejected.
+    assert ebh_reject([150.0, 80.0, 1.5, 0.8, 2.0, 1.0, 0.5, 1.2, 0.9, 1.1], alpha=0.05) == [False] * 10
     assert ebh_reject([250.0, 120.0, 1.0, 1.0, 1.0], alpha=0.05) == [True, True, False, False, False]
+    # Step-up: rank 2 and 3 (30 < 50, 30 < 33.3) fail, rank 4 passes (30 >= 25), so the top four are all rejected.
+    assert ebh_reject([30.0, 400.0, 1.0, 30.0, 30.0], alpha=0.05) == [True, True, False, True, True]
+    assert ebh_reject([], alpha=0.05) == []
 
     # Fishtest trinomial SPRT
     assert sprt_trinomial(65, 20, 25, score0=0.50, score1=0.58)["decision"] == "accept_h1"
@@ -330,6 +427,94 @@ def test_counterfactual_summary_order_invariance_and_matched_control():
     assert s1["swaps"][0]["overall_wr_delta"] == 1.0
     assert s1["fork_fidelity"]["game_copier_controls"] == 20
     assert s1["fork_fidelity"]["divergence_rate"] == 0.5
+
+
+def _cf_record(game: int, out: str, inn: str, *, touched: bool, won: bool, base_won: bool = False, deck: dict | None = None,
+               rate: float = 0.0, checked: bool = False, swap_id: str = "swap-0", borda: float | None = None) -> dict:
+    branch = {"id": swap_id, "out": out, "in": inn, "touched": touched}
+    if touched or checked:
+        branch.update(fork_mode="from_start", touch_reason="draw", target_won=won,
+                      target_borda=borda if borda is not None else (1.0 if won else 0.0))
+    if checked:
+        branch["untouched_checked"] = True
+    rec = {"kind": "counterfactual_result", "game_id": f"cf-{game:04d}", "seed": game, "untouched_rate": rate,
+           "base": {"target_won": base_won, "target_borda": 1.0 if base_won else 0.0}, "branches": [branch]}
+    if deck is not None:
+        rec["target_deck"] = deck
+    return rec
+
+
+def test_counterfactual_swaps_are_keyed_by_deck_and_cards_not_by_position():
+    """Two runs number their first swap 'swap-0' alike; the summary must not merge them, nor one swap on two lists
+    of the same commander."""
+    recs = [_cf_record(i, "Sol Ring", "Mind Stone", touched=True, won=True) for i in range(5)]
+    recs += [_cf_record(i, "Swan Song", "Negate", touched=True, won=False) for i in range(5)]
+    v17 = {"name": "Gandalf", "path": "decks/gandalf/v17.txt", "list_hash": "aaaa"}
+    v18 = {"name": "Gandalf", "path": "decks/gandalf/v18.txt", "list_hash": "bbbb"}
+    recs += [_cf_record(10 + i, "Opt", "Ponder", touched=True, won=True, deck=v17) for i in range(4)]
+    recs += [_cf_record(20 + i, "Opt", "Ponder", touched=True, won=False, deck=v18) for i in range(4)]
+    summary = summarize_counterfactuals(recs, min_n=2)
+    by_cards = {(s["deck"], s["out"], s["in"]): s for s in summary["swaps"]}
+    assert len(by_cards) == 4
+    assert by_cards[("?", "Sol Ring", "Mind Stone")]["touched_wr_delta"] == 1.0
+    assert by_cards[("?", "Swan Song", "Negate")]["touched_wr_delta"] == 0.0
+    assert by_cards[("Gandalf (decks/gandalf/v17.txt)", "Opt", "Ponder")]["touched_wr_delta"] == 1.0
+    assert by_cards[("Gandalf (decks/gandalf/v18.txt)", "Opt", "Ponder")]["games"] == 4
+    assert summary["pilot"] == "Forge's AI in every seat"
+    assert render_counterfactual_report(summary).startswith("PILOTED BY FORGE'S AI IN EVERY SEAT")
+
+
+def test_counterfactual_untouched_games_are_measured_not_assumed_unchanged():
+    """Forge's AI plans from the whole list, so a swap can change games where the card is never touched. A sampled
+    share of those games is replayed; each counts for 1/rate games, so the overall delta is unbiased."""
+    # Known answer: 10 touched games (5 gained a win), 30 untouched of which 7 were replayed and 2 of those gained one.
+    recs = [_cf_record(i, "A", "B", touched=True, won=i < 5, rate=0.25) for i in range(10)]
+    recs += [_cf_record(i, "A", "B", touched=False, won=i in (12, 16), rate=0.25, checked=i % 4 == 0) for i in range(10, 40)]
+    swap = summarize_counterfactuals(recs, min_n=2)["swaps"][0]
+    assert swap["overall_wr_delta"] == round((5 + 2 / 0.25) / 40, 4)
+    assert (swap["untouched_checked"], swap["untouched_changed"], swap["untouched_assumed_unchanged"]) == (7, 2, 0)
+
+    # Calibration: touched in 30% of games (+0.2 there); in 40% of the untouched games the AI's plan alone changes the
+    # game (+0.1 there), so the true overall change is 0.3 * 0.2 + 0.7 * 0.4 * 0.1 = 0.088. A fifth are replayed.
+    rng = random.Random(20261219)
+    truth = 0.088
+    estimates, covered = [], 0
+    for _ in range(400):
+        batch = []
+        for g in range(40):
+            u = rng.random()
+            if rng.random() < 0.3:
+                batch.append(_cf_record(g, "A", "B", touched=True, won=u < 0.3, base_won=0.3 <= u < 0.4, rate=0.2))
+                continue
+            checked = rng.random() < 0.2
+            changed = checked and rng.random() < 0.4
+            batch.append(_cf_record(g, "A", "B", touched=False, won=changed and u < 0.25, base_won=changed and 0.25 <= u < 0.4,
+                                    rate=0.2, checked=checked))
+        swap = summarize_counterfactuals(batch, min_n=2)["swaps"][0]
+        estimates.append(swap["overall_wr_delta"])
+        covered += abs(swap["overall_wr_delta"] - truth) <= 1.96 * swap["overall_wr_se"]
+    mean = sum(estimates) / len(estimates)
+    spread = math.sqrt(sum((x - mean) ** 2 for x in estimates) / (len(estimates) - 1) / len(estimates))
+    assert abs(mean - truth) < 3 * spread, f"overall delta averages {mean:.3f}, truth {truth}"
+    assert 0.90 <= covered / 400 <= 0.98
+
+    # With nothing replayed the untouched games count as unchanged, and the report says the result is biased.
+    old = [_cf_record(i, "A", "B", touched=i < 10, won=i < 5) for i in range(40)]
+    summary = summarize_counterfactuals(old, min_n=2)
+    assert summary["untouched_assumed_unchanged"] == 30
+    assert "BIASED" in render_counterfactual_report(summary)
+
+
+def test_counterfactual_ebh_uses_the_e_value_at_the_stopping_time():
+    """A swap that looked strong for 20 games and gave it all back by game 40 has a huge running maximum but an
+    e-value near 1 at the end: e-BH must not reject it (the maximum is not an e-value)."""
+    recs = [_cf_record(i, "A", "B", touched=True, won=i < 20, base_won=i >= 20) for i in range(40)]
+    swap = summarize_counterfactuals(recs, min_n=10)["swaps"][0]
+    assert swap["msprt_borda"]["max_e_value"] > 1 / 0.05
+    assert swap["msprt_borda"]["e_value"] < 1 / 0.05
+    assert swap["ebh_borda_rejected"] is False and swap["ebh_wr_rejected"] is False
+    steady = [_cf_record(i, "A", "B", touched=True, won=i % 4 != 0) for i in range(40)]
+    assert summarize_counterfactuals(steady, min_n=10)["swaps"][0]["ebh_borda_rejected"] is True
 
 
 # ---------------------------------------------------------------------------
@@ -385,11 +570,11 @@ def test_plackett_burman_orthogonality_and_effect_recovery(n_factors: int, expec
 
 
 # ---------------------------------------------------------------------------
-# 5. 4-Seat Latin-Square (Multiset Counts) & CRN Slot Alignment
+# 5. 4-Seat Latin-Square (Multiset Counts)
 # ---------------------------------------------------------------------------
 
 
-def test_latin_square_and_align_deck_slots():
+def test_latin_square_schedule():
     sched = latin_square_schedule(4, [100, 101])
     assert len(sched) == 8
     block0 = [s["seat_order"] for s in sched[:4]]
@@ -401,20 +586,6 @@ def test_latin_square_and_align_deck_slots():
     expected_pairs = {(a, b) for a in range(4) for b in range(4) if a != b}
     assert set(linear_adj.keys()) == expected_pairs
     assert all(count == 1 for count in linear_adj.values())
-
-    # CRN slot alignment on alphabetically sorted decks differing by 2 cards
-    base_main = [{"name": n, "qty": 1} for n in ["Brainstorm", "Island", "Lightning Bolt", "Mountain", "Sol Ring"]]
-    var_main = [{"name": n, "qty": 1} for n in ["Abrade", "Brainstorm", "Island", "Mountain", "Opt"]]
-    a_base, a_var = align_deck_slots(base_main, var_main)
-    assert len(a_base) == len(a_var) == 5
-    for i, (b, v) in enumerate(zip(a_base, a_var, strict=True)):
-        if b["name"] in ("Brainstorm", "Island", "Mountain"):
-            assert v["name"] == b["name"]
-    assert {a_var[2]["name"], a_var[4]["name"]} == {"Abrade", "Opt"}
-
-    # Unequal deck sizes raise ValueError instead of silently shifting slots
-    with pytest.raises(ValueError, match="equal main-deck sizes"):
-        align_deck_slots(base_main, var_main[:-1])
 
 
 # ---------------------------------------------------------------------------
@@ -473,6 +644,111 @@ def test_compact_jsonl_truncation_nested_and_cli_parsing(tmp_path: Path):
     ])
     assert cf_args.forge_action == "counterfact"
     assert [parse_swap_spec(s) for s in cf_args.swap] == [("Lightning Bolt", "Abrade"), ("Opt", "Ponder")]
+
+
+def _write_batch(root: Path, seats: list[dict], games: list[dict], pilot: str = "llm") -> Path:
+    """A batch directory as `fcsim forge pod` writes it: batch.json and games/*/result.json."""
+    root.mkdir(parents=True)
+    (root / "batch.json").write_text(json.dumps({"engine": "forge", "pilot": pilot, "seats": seats}), encoding="utf-8")
+    for i, g in enumerate(games):
+        (root / "games" / f"game-{i:03d}").mkdir(parents=True)
+        (root / "games" / f"game-{i:03d}" / "result.json").write_text(json.dumps(g), encoding="utf-8")
+    return root
+
+
+def _pod_game(seed: int, order: list[str], modes: dict[str, str] | None = None, **extra) -> dict:
+    modes = modes or {}
+    return {"kind": "game_result", "seed": seed, "winner": order[0], "is_draw": False, "win_condition": "AllOpponentsLost",
+            "stats": {"rounds": 8, "finish_order": [[n] for n in order],
+                      "seats": [{"name": n, "mode": modes.get(n, "ai"), "turns": 8} for n in sorted(order)]}, **extra}
+
+
+def test_report_keys_seats_by_list_and_pilot_and_leaves_out_broken_games(tmp_path: Path):
+    """A parent directory holding a v17 batch, a v18 batch and an LLM-piloted v18 batch, all with a seat named
+    Gandalf: three rows, never one. A watchdog-killed game is in none of the numbers, and is counted."""
+    def seats(path: str, mode: str = "ai") -> list[dict]:
+        return [{"name": "Gandalf", "path": path, "mode": mode}, {"name": "Rakdos", "path": "decks/rakdos.txt", "mode": "ai"}]
+
+    killed = {"kind": "game_result", "seed": 99, "is_draw": True, "win_condition": "WatchdogTimeout", "watchdog_killed": True,
+              "error": "Watchdog timeout after 180.0s", "stats": {"rounds": 0, "finish_order": [["Gandalf", "Rakdos"]],
+              "seats": [{"name": "Gandalf", "mode": "ai"}, {"name": "Rakdos", "mode": "ai"}]}}
+    _write_batch(tmp_path / "all" / "v17", seats("decks/gandalf/v17.txt"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"] if s < 3 else ["Rakdos", "Gandalf"]) for s in range(4)] + [killed])
+    _write_batch(tmp_path / "all" / "v18", seats("decks/gandalf/v18.txt"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"] if s < 1 else ["Rakdos", "Gandalf"]) for s in range(4)])
+    _write_batch(tmp_path / "all" / "v18-llm", seats("decks/gandalf/v18.txt", "llm"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"], {"Gandalf": "llm"}) for s in range(2)])
+    summary = aggregate_forge([tmp_path / "all"])
+    assert (summary["games"], summary["errors"]) == (10, 1)
+    gandalf = {n: d for n, d in summary["decks"].items() if n.startswith("Gandalf")}
+    assert {n: (d["games"], d["wins"], d["pilot"]) for n, d in gandalf.items()} == {
+        "Gandalf (ai, gandalf/v17.txt)": (4, 3, "ai"),
+        "Gandalf (ai, gandalf/v18.txt)": (4, 1, "ai"),
+        "Gandalf (llm, gandalf/v18.txt)": (2, 2, "llm"),
+    }
+    assert summary["decks"]["Rakdos"]["games"] == 10
+    assert summary["pilots"] == {"ai": 18, "llm": 2}
+    text = render_report(summary, deck="gandalf (ai")
+    assert "1 errored or watchdog-killed game(s) left out" in text
+    assert "Forge's AI (ai) 18, an LLM (llm) 2" in text
+    # the two AI-piloted lists come from one fit: their difference's SE uses the covariance
+    diff, se = pl_difference(summary["pl"], "Gandalf (ai, gandalf/v17.txt)", "Gandalf (ai, gandalf/v18.txt)")
+    assert f"Gandalf (ai, gandalf/v17.txt) - Gandalf (ai, gandalf/v18.txt): {diff:+.0f} ± {se:.0f}" in text
+    assert diff > 0 and se > 0
+    assert f"{summary['decks']['Rakdos']['pl_elo_se']:3.0f}" in next(line for line in text.splitlines() if line.startswith("  Rakdos"))
+
+    # one path, two lists (the file was edited between batches): the bridge's record of the library tells them apart
+    def listed(seed: int, card: str) -> dict:
+        g = _pod_game(seed, ["Gandalf", "Rakdos"])
+        g["stats"]["seats"][0]["card_initial_pos"] = {card: 3, "Island": 0}
+        return g
+    _write_batch(tmp_path / "edited" / "a", seats("decks/gandalf/current.txt"), [listed(1, "Opt")])
+    _write_batch(tmp_path / "edited" / "b", seats("decks/gandalf/current.txt"), [listed(1, "Ponder")])
+    edited = aggregate_forge([tmp_path / "edited"])
+    assert len([n for n in edited["decks"] if n.startswith("Gandalf")]) == 2
+
+
+def test_against_pairs_games_by_seed_and_seats(tmp_path: Path):
+    """Two batches on the same seeds and seats: the paired difference and its SE have a known answer, and the
+    unpaired SE on the same games is printed beside it. Different pilots are never matched."""
+    order = lambda won: ["Hero", "Opp"] if won else ["Opp", "Hero"]
+    a = aggregate_forge([_write_batch(tmp_path / "a", [], [_pod_game(s, order(s < 6)) for s in range(10)])])
+    b = aggregate_forge([_write_batch(tmp_path / "b", [], [_pod_game(s, order(s < 4)) for s in range(10)])])
+    text = render_against(a, b)
+    lines = text.splitlines()
+    hero = next(line for line in lines[lines.index(next(x for x in lines if x.startswith("PAIRED"))):] if line.startswith("  Hero"))
+    # differences: +1 in seeds 4 and 5, 0 elsewhere: mean 0.2, SE sqrt(0.1778/10) = 13.3 points
+    # unpaired: each side has variance 0.2667, so sqrt(0.5333/10) = 23.1 points
+    assert "+20.0% 13.3" in hero and "(+20.0% 23.1)" in hero
+    assert "PAIRED  10 game(s)" in text
+
+    llm = aggregate_forge([_write_batch(tmp_path / "c", [], [_pod_game(s, order(s < 4), {"Hero": "llm"}) for s in range(10)])])
+    text = render_against(a, llm)
+    assert "no game shares a seed and the same seats" in text
+    assert sum(1 for line in text.splitlines() if line.startswith("  Hero")) == 2
+
+
+def test_card_table_shows_ses_sorts_by_signal_and_states_the_noise_floor(tmp_path: Path):
+    rng = random.Random(7)
+    games = _null_card_games(rng, 40)
+    for i, g in enumerate(games):
+        seat = g["stats"]["seats"][0]
+        seat["card_initial_pos"]["Y"] = (seat["card_initial_pos"]["X"] + 50) % 99
+        seat["cards_seen"] = seat["cards_seen"] + ["Y"]
+        g.update(kind="game_result", seed=i)
+    batch = tmp_path / "b"
+    batch.mkdir()
+    (batch / "results-000.jsonl").write_text("\n".join(json.dumps(g) for g in games) + "\n", encoding="utf-8")
+    summary = aggregate_forge([batch])
+    lines = render_report(summary, deck="hero").splitlines()
+    head = next(i for i, line in enumerate(lines) if line.startswith("CARDS FOR Hero"))
+    assert "below the noise floor" in lines[head + 1] and "at 40 games" in lines[head + 1]
+    rows = [line for line in lines[head + 3:] if line.startswith("  ")]
+    zs = [float(line.split()[-6]) for line in rows]
+    assert zs == sorted(zs, reverse=True)
+    assert any(line.count("±") == 2 for line in rows)
+    for line in rows:  # every delta shown has its SE beside it
+        assert len(re.findall(r"[+-]\d+\.\d%", line)) == line.count("±")
 
 
 def test_frame_reader_edge_cases_and_watchdog_kills_wedged_worker(monkeypatch):
@@ -655,39 +931,33 @@ def _make_4p_seats(slot0_card: str = "Lightning Bolt", mode: str = "ai") -> list
     ]
 
 
-def test_live_crn_slot_preserving_shuffle_including_land_vs_creature(live_worker: ForgeWorker):
-    """Paired games with swapped card untouched at slot 0 play out bit-for-bit identically —
-    even across alphabetical extremes (Volcanic Hammer <-> Abrade) AND composition-changing
-    swaps (Mountain <-> Gigantosaurus) checking full turns_log and cards_played!"""
-    for card_a, card_b in [("Volcanic Hammer", "Abrade"), ("Wastes", "Gigantosaurus")]:
-        untouched_checked = 0
-        for seed in range(1001, 1015):
-            seats_a = _make_2p_seats(card_a)
-            seats_b = _make_2p_seats(card_b)
-            res_a = live_worker.run_game(game_id=f"crn-a-{seed}", seed=seed, seats=seats_a, max_rounds=8, include_log=False)
-            res_b = live_worker.run_game(game_id=f"crn-b-{seed}", seed=seed, seats=seats_b, max_rounds=8, include_log=False)
-
-            seat0_a = res_a["stats"]["seats"][0]
-            seat0_b = res_b["stats"]["seats"][0]
-            assert "card_initial_pos" in seat0_a and card_a in seat0_a["card_initial_pos"]
-
-            if card_a not in seat0_a["cards_seen"]:
-                untouched_checked += 1
-                assert card_b not in seat0_b["cards_seen"]
-                assert res_a.get("winner") == res_b.get("winner")
-                assert res_a["is_draw"] == res_b["is_draw"]
-                assert res_a["stats"]["rounds"] == res_b["stats"]["rounds"]
-                assert res_a["stats"]["total_turns"] == res_b["stats"]["total_turns"]
-                assert res_a["stats"]["finish_order"] == res_b["stats"]["finish_order"]
-                for sa, sb in zip(res_a["stats"]["seats"], res_b["stats"]["seats"], strict=True):
-                    assert sa["opening_hand"] == sb["opening_hand"]
-                    assert sa["cards_seen"] == sb["cards_seen"]
-                    assert sa["cards_played"] == sb["cards_played"]
-                    assert sa["turns_log"] == sb["turns_log"]
-                    assert sa["life"] == sb["life"]
-                if untouched_checked >= 3:
-                    break
-        assert untouched_checked >= 3, f"Expected >=3 untouched paired games for {card_a}<->{card_b}"
+def test_live_crn_library_order_survives_swaps_and_land_count_changes(live_worker: ForgeWorker):
+    """Two lists that differ by a swap or a land count, on one seed: every card they share keeps its order among the
+    shared cards and moves at most one place, wherever the changed line sits in the list, and the other seat's library
+    does not change at all. (A shuffle by slot index sent every card after the changed line somewhere else, so paired
+    games differed from the opening hand on.)"""
+    spells = ["Lightning Bolt", "Shock", "Goblin Guide", "Monastery Swiftspear", "Raging Goblin", "Sol Ring",
+              "Arcane Signet", "Lightning Strike", "Lava Spike"]
+    lands_first = [{"name": "Mountain", "qty": 90}] + [{"name": c, "qty": 1} for c in spells]
+    pairs = [
+        (lands_first, [{"name": "Mountain", "qty": 89}] + [{"name": c, "qty": 1} for c in spells] + [{"name": "Fire Diamond", "qty": 1}]),
+        (_make_2p_seats("Volcanic Hammer")[0]["main"], _make_2p_seats("Abrade")[0]["main"]),
+        (_make_2p_seats("Wastes")[0]["main"], _make_2p_seats("Gigantosaurus")[0]["main"]),
+    ]
+    for base, changed in pairs:
+        shared = [c for c in spells if any(e["name"] == c for e in base)]
+        for seed in (5, 6, 7):
+            mine, theirs = [], []
+            for main in (base, changed):
+                seats = _make_2p_seats()
+                seats[0]["main"] = main
+                res = live_worker.run_game(game_id=f"crn-{seed}", seed=seed, seats=seats, max_rounds=1, include_log=False)
+                mine.append(res["stats"]["seats"][0]["card_initial_pos"])
+                theirs.append(res["stats"]["seats"][1]["card_initial_pos"])
+            moved = {c: (mine[0][c], mine[1][c]) for c in shared}
+            assert all(abs(a - b) <= 1 for a, b in moved.values()), (seed, moved)
+            assert sorted(shared, key=mine[0].get) == sorted(shared, key=mine[1].get)
+            assert theirs[0] == theirs[1]
 
 
 def test_live_game_tracker_finish_order_and_initial_pos(live_worker: ForgeWorker):
@@ -716,8 +986,8 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
     """
     seats = _make_4p_seats("Lightning Bolt")
     swaps = [
-        {"id": "noop-bolt", "out": "Lightning Bolt", "in": "Lightning Bolt"},
-        {"id": "bolt-to-abrade", "out": "Lightning Bolt", "in": "Abrade"},
+        {"id": "noop-bolt", "out": "Lightning Bolt", "in": "Lightning Bolt", "check_if_untouched": True},
+        {"id": "bolt-to-abrade", "out": "Lightning Bolt", "in": "Abrade", "check_if_untouched": True},
         {"id": "noop-shock", "out": "Shock", "in": "Shock"},
         {"id": "shock-to-piledriver", "out": "Shock", "in": "Goblin Piledriver"},
         {"id": "noop-guide", "out": "Goblin Guide", "in": "Goblin Guide"},
@@ -731,6 +1001,7 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
     saw_game_copier_real = False
     saw_opening_hand = False
     mountain_touches = 0
+    untouched_replays = 0
     records = []
 
     for seed in range(200, 220):
@@ -758,6 +1029,15 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
         had_copy_this_seed = False
         for b in res["branches"]:
             if not b.get("touched"):
+                if b.get("untouched_checked"):
+                    untouched_replays += 1
+                    assert "target_won" in b and b["fork_mode"] == "from_start"
+                    if b["id"] == "noop-bolt":
+                        # the same list replayed from the start is the base game again
+                        assert (b.get("winner"), b["rounds"], b["finish_order"]) == (
+                            res["base"].get("winner"), res["base"]["rounds"], res["base"]["finish_order"])
+                else:
+                    assert "target_won" not in b
                 continue
             assert "error" not in b, f"Branch {b['id']} errored on seed {seed}: {b.get('error')}"
             if b["fork_mode"] == "game_copier":
@@ -797,13 +1077,18 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
         f"Multi-copy Mountain swap touched in {mountain_touches}/{len(records)} games — expected slot-ID watching!"
     )
 
+    assert untouched_replays > 0, "Expected the runner to replay at least one untouched swap from the start"
+
+    for rec in records:
+        rec["untouched_rate"] = 1.0  # every check_if_untouched swap was replayed in every game
     summary = summarize_counterfactuals(records, min_n=2)
     assert summary["games"] == len(records)
     assert "fork_fidelity" in summary
-    by_sid = {s["id"]: s for s in summary["swaps"]}
-    for sid in ("noop-bolt", "noop-shock", "noop-guide", "noop-strike"):
-        assert by_sid[sid]["overall_wr_delta"] == 0.0
-        assert by_sid[sid]["overall_borda_delta"] == 0.0
+    by_cards = {(s["out"], s["in"]): s for s in summary["swaps"]}
+    for card in ("Lightning Bolt", "Shock", "Goblin Guide", "Lightning Strike"):
+        assert by_cards[(card, card)]["overall_wr_delta"] == 0.0
+        assert by_cards[(card, card)]["overall_borda_delta"] == 0.0
+    assert by_cards[("Lightning Bolt", "Lightning Bolt")]["untouched_changed"] == 0
     rendered = render_counterfactual_report(summary)
     assert "BRANCH-AT-DRAW COUNTERFACTUAL REPORT" in rendered
     assert "e-BH" in rendered

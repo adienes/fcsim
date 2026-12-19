@@ -11,7 +11,9 @@ import forge.item.PaperCard;
 import forge.util.MyRandom;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,9 +25,13 @@ import java.util.Map;
  * hands are drawn), this listener:
  * <ol>
  *   <li>Rebuilds each registered player's library cards in exact input slot order (preserving card IDs
- *       and slot indices across paired 1-card-swap runs) and records {@code slot -> cardId}.</li>
- *   <li>Shuffles each seat {@code i}'s library with an independent deterministic PRNG stream seeded solely
- *       from {@code (seed, i)} and records each card's randomized 0-based initial library position.</li>
+ *       across paired 1-card-swap runs) and records {@code slot -> cardId}.</li>
+ *   <li>Orders each seat {@code i}'s library by a key drawn from {@code (seed, i)} and the card itself (its name and
+ *       which copy of that name it is), not from its slot index, and records each card's 0-based initial position.
+ *       Two lists that share a card put it in the same order among the shared cards whatever their line order, so a
+ *       swap, a land count change or a list sorted by name shifts no other card by more than one place (a shuffle
+ *       by slot index sent every card after the change somewhere else). A swap that knows the card it replaces
+ *       passes the original slots as {@code keySlots}, and the new card then takes the old one's exact place.</li>
  *   <li>Re-seeds the gameplay {@code MyRandom} stream with a fresh {@link CloneableRandom}.</li>
  * </ol>
  */
@@ -36,16 +42,35 @@ final class CrnShuffler {
     private final Game game;
     private final long seed;
     private final List<List<PaperCard>> seatSlotCards;
+    private final List<List<PaperCard>> keySlots;
     private final int[][] slotCardIds;
     private final Map<String, Map<String, Integer>> initialPositionsBySeat = new LinkedHashMap<>();
     private CloneableRandom playRng;
     private boolean applied = false;
 
     CrnShuffler(Game game, long seed, List<List<PaperCard>> seatSlotCards) {
+        this(game, seed, seatSlotCards, seatSlotCards);
+    }
+
+    /** {@code keySlots} names the card whose library position each slot takes (the slots themselves, but for a swap). */
+    CrnShuffler(Game game, long seed, List<List<PaperCard>> seatSlotCards, List<List<PaperCard>> keySlots) {
         this.game = game;
         this.seed = seed;
         this.seatSlotCards = seatSlotCards;
+        this.keySlots = keySlots;
         this.slotCardIds = new int[seatSlotCards.size()][];
+    }
+
+    /** Each slot's ordering key: from the seat's stream and the card's identity (name, and which copy of it). */
+    private static long[] slotKeys(long seatSeed, List<PaperCard> keyCards) {
+        long[] keys = new long[keyCards.size()];
+        Map<String, Integer> copies = new HashMap<>();
+        for (int k = 0; k < keyCards.size(); k++) {
+            String name = keyCards.get(k).getName();
+            int copy = copies.merge(name, 1, Integer::sum);
+            keys[k] = CloneableRandom.deriveSeed(seatSeed, ((long) name.hashCode() << 20) ^ copy);
+        }
+        return keys;
     }
 
     /** The active gameplay RNG installed right before opening hands are drawn (cloneable for counterfactual forks). */
@@ -90,10 +115,20 @@ final class CrnShuffler {
             }
             slotCardIds[i] = ids;
 
-            // Independent per-seat RNG stream: swapping a card in seat 0 cannot perturb seats 1..3.
-            CloneableRandom seatRng = new CloneableRandom(
-                    CloneableRandom.deriveSeed(seed, SEAT_SHUFFLE_SALT * (i + 1L)));
-            Collections.shuffle(ordered, seatRng);
+            // Independent per-seat stream: swapping a card in seat 0 cannot perturb seats 1..3.
+            long seatSeed = CloneableRandom.deriveSeed(seed, SEAT_SHUFFLE_SALT * (i + 1L));
+            List<PaperCard> keyCards = i < keySlots.size() && keySlots.get(i).size() == slots.size() ? keySlots.get(i) : slots;
+            long[] keys = slotKeys(seatSeed, keyCards);
+            Integer[] bySlot = new Integer[slots.size()];
+            for (int k = 0; k < bySlot.length; k++) {
+                bySlot[k] = k;
+            }
+            Arrays.sort(bySlot, (a, b) -> keys[a] != keys[b] ? Long.compare(keys[a], keys[b]) : Integer.compare(a, b));
+            List<Card> bySlotOrder = ordered;
+            ordered = new ArrayList<>(bySlotOrder.size());
+            for (Integer k : bySlot) {
+                ordered.add(bySlotOrder.get(k));
+            }
             PlayerZone library = player.getZone(ZoneType.Library);
             library.setCards(ordered);
 

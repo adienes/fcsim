@@ -83,10 +83,12 @@ final class CounterfactualRunner {
         final PaperCard inPaper;
         final int slotIndex;
         final String invalidError;
+        /** Play this swap from the start even if the base game never touches the card (the AI plans from the list). */
+        final boolean checkIfUntouched;
         int watchedCardId = -1;
 
         SwapSpec(int index, String id, String outName, String inName,
-                 PaperCard outPaper, PaperCard inPaper, int slotIndex, String invalidError) {
+                 PaperCard outPaper, PaperCard inPaper, int slotIndex, String invalidError, boolean checkIfUntouched) {
             this.index = index;
             this.id = id;
             this.outName = outName;
@@ -95,6 +97,7 @@ final class CounterfactualRunner {
             this.inPaper = inPaper;
             this.slotIndex = slotIndex;
             this.invalidError = invalidError;
+            this.checkIfUntouched = checkIfUntouched;
         }
     }
 
@@ -230,7 +233,8 @@ final class CounterfactualRunner {
                     err = "out card not found in target seat deck: " + outName;
                 }
             }
-            SwapSpec spec = new SwapSpec(i, swId, outName, inName, outPaper, inPaper, slotIdx, err);
+            boolean check = sw.has("check_if_untouched") && sw.get("check_if_untouched").getAsBoolean();
+            SwapSpec spec = new SwapSpec(i, swId, outName, inName, outPaper, inPaper, slotIdx, err, check);
             allSwaps.add(spec);
             if (err == null) {
                 validSwaps.add(spec);
@@ -294,6 +298,18 @@ final class CounterfactualRunner {
             SavedBranch br = branchByIndex.get(spec.index);
             if (br == null) {
                 bo.addProperty("touched", false);
+                if (spec.checkIfUntouched) {
+                    // Forge's AI reads the whole list before its first decision, so the swap can change play without
+                    // the card ever being touched: a sample of such games is replayed to measure that, not assume 0.
+                    bo.addProperty("untouched_checked", true);
+                    bo.addProperty("fork_mode", "from_start");
+                    JsonObject replay = runFromStartBranch(
+                            spec, seatNames, seatCommanders, seatSlotCards,
+                            targetSeat, targetName, seed, maxRounds, branchTimeoutSec, useSimAi, GameTracker.clockMs());
+                    for (Map.Entry<String, JsonElement> e : replay.entrySet()) {
+                        bo.add(e.getKey(), e.getValue());
+                    }
+                }
                 branchesArr.add(bo);
                 continue;
             }
@@ -448,7 +464,8 @@ final class CounterfactualRunner {
 
         Match match = new Match(rules, players, "cf-branch-" + spec.id);
         Game game = match.createGame();
-        CrnShuffler shuffler = new CrnShuffler(game, seed, modifiedSlots);
+        // the in card takes the out card's place in the shuffled library: keyed by the original slots
+        CrnShuffler shuffler = new CrnShuffler(game, seed, modifiedSlots, origSlotCards);
         game.subscribeToEvents(shuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
         tracker.setCrnShuffler(shuffler);

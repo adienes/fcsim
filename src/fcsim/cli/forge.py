@@ -126,7 +126,7 @@ def parsers(commands) -> None:
     rep = sub.add_parser("report", help="Aggregate and compare Forge sim batches or game directories")
     rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, result.json, or .jsonl files")
     rep.add_argument("--deck", help="Show unconfounded draw-turn stratified card attribution, play rate, and opponent-tag matchups for this deck")
-    rep.add_argument("--by-tag", action="store_true", help="Show archetype/tag-level winrate, Borda, PL-Elo, t-stat, and p-value table")
+    rep.add_argument("--by-tag", action="store_true", help="Show archetype tags over the opponents' seats (the --deck deck's left out): win rate against each game's expectation, z over games, Holm p")
     rep.add_argument("--against", nargs="+", metavar="PATH", help="Second set of Forge games/batches for A/B comparison")
     rep.add_argument("--json", action="store_true", help="Print full JSON")
 
@@ -187,7 +187,7 @@ def parsers(commands) -> None:
 
     cf = sub.add_parser(
         "counterfact",
-        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing (AI seats)",
+        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing (Forge's AI in every seat, never an LLM)",
     )
     cf.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (first deck is the target deck by default)")
     cf.add_argument("--summarize", nargs="+", metavar="PATH", help="Summarize existing counterfactuals.jsonl file(s) or batch directories instead of running new games")
@@ -200,6 +200,9 @@ def parsers(commands) -> None:
     cf.add_argument("--max-rounds", type=int, default=15, help="Round cap before declaring a draw (default 15)")
     cf.add_argument("--timeout", type=int, default=600, help="Base game timeout in seconds (default 600)")
     cf.add_argument("--branch-timeout", type=int, default=300, help="Per-branch timeout in seconds (default 300)")
+    cf.add_argument("--untouched-rate", type=float, default=0.2, metavar="Q",
+                    help="Share of games in which a swap the base game never touched is also played from the start, since "
+                         "Forge's AI plans from the whole list (default 0.2; 0 assumes those games unchanged, a bias)")
     cf.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog timeout in seconds")
     cf.add_argument("--seed", type=int, help="Base RNG seed")
     cf.add_argument("--keep-seating", action="store_true", help="Keep seat order fixed instead of shuffling")
@@ -332,11 +335,11 @@ def _run_forge(args: argparse.Namespace) -> int:
 
     if action == "report":
         if args.against:
-            a = aggregate_forge(args.paths)
-            b = aggregate_forge(args.against)
+            a = aggregate_forge(args.paths, focus=args.deck)
+            b = aggregate_forge(args.against, focus=args.deck)
             shared.show(args, {"a": a, "b": b}, lambda d: render_against(d["a"], d["b"]))
         else:
-            summary = aggregate_forge(args.paths)
+            summary = aggregate_forge(args.paths, focus=args.deck)
             shared.show(args, summary, lambda s: render_report(s, deck=args.deck, by_tag=args.by_tag))
         return 0
 
@@ -454,6 +457,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             max_rounds=args.max_rounds,
             timeout_seconds=args.timeout,
             branch_timeout_seconds=args.branch_timeout,
+            untouched_rate=args.untouched_rate,
             watchdog_seconds=args.watchdog,
             latin_square=args.latin_square,
             shuffle_seats=not args.keep_seating,

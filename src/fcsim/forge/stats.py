@@ -216,9 +216,11 @@ def fit_plackett_luce(
                 "worth": 1.0,
                 "se": 0.0,
                 "elo": 1500.0,
+                "elo_se": 0.0,
                 "implied_win_prob_4p": 0.25,
                 "converged": True,
                 "iterations": 0,
+                "cov": {name: 0.0},
             }
         }
 
@@ -310,11 +312,11 @@ def fit_plackett_luce(
     raw_cov = _invert_matrix(final_neg_hess)
     # Project covariance onto the sum-to-zero constraint subspace (P = I - (1/m) 1 1^T)
     # so SE(theta_i) reflects the constrained marginal variance rather than the arbitrary 1/(m*prior) gauge shift.
-    proj_diag: list[float] | None = None
+    proj_cov: list[list[float]] | None = None
     if raw_cov is not None:
         row_means = [sum(raw_cov[i]) / m for i in range(m)]
         grand_mean_cov = sum(row_means) / m
-        proj_diag = [max(0.0, raw_cov[i][i] - 2.0 * row_means[i] + grand_mean_cov) for i in range(m)]
+        proj_cov = [[raw_cov[i][j] - row_means[i] - row_means[j] + grand_mean_cov for j in range(m)] for i in range(m)]
 
     gamma = [math.exp(max(-30.0, min(30.0, t))) for t in theta]
     sum_gamma = sum(gamma)
@@ -322,7 +324,7 @@ def fit_plackett_luce(
 
     out: dict[str, dict] = {}
     for i, name in enumerate(players_set):
-        se = math.sqrt(proj_diag[i]) if proj_diag is not None else (1.0 / math.sqrt(max(final_neg_hess[i][i], 1e-9)))
+        se = math.sqrt(max(0.0, proj_cov[i][i])) if proj_cov is not None else (1.0 / math.sqrt(max(final_neg_hess[i][i], 1e-9)))
         avg_other = (sum_gamma - gamma[i]) / (m - 1) if m > 1 else 1.0
         implied_4p = gamma[i] / (gamma[i] + 3.0 * avg_other) if (gamma[i] + 3.0 * avg_other) > 0 else 0.25
         out[name] = {
@@ -330,11 +332,28 @@ def fit_plackett_luce(
             "worth": round(gamma[i], 4),
             "se": round(se, 4),
             "elo": round(1500.0 + elo_scale * theta[i], 1),
+            "elo_se": round(elo_scale * se, 1),
             "implied_win_prob_4p": round(implied_4p, 4),
             "converged": converged,
             "iterations": iterations,
+            # log-worth covariances with every player, for the SE of a difference (see pl_difference)
+            "cov": {other: round(proj_cov[i][j], 6) for j, other in enumerate(players_set)} if proj_cov is not None else {},
         }
     return out
+
+
+def pl_difference(ratings: dict[str, dict], a: str, b: str) -> tuple[float, float] | None:
+    """Elo difference of ``a`` over ``b`` from one Plackett-Luce fit, and its SE.
+
+    The two ratings come from the same games, so they are correlated: the SE comes from the fit's covariance matrix,
+    ``Var(a - b) = Var(a) + Var(b) - 2 Cov(a, b)``, not from the two SEs alone.
+    """
+    ra, rb = ratings.get(a), ratings.get(b)
+    if not ra or not rb or b not in (ra.get("cov") or {}):
+        return None
+    var = ra["cov"][a] + rb["cov"][b] - 2.0 * ra["cov"][b]
+    scale = 400.0 / math.log(10.0)
+    return scale * (ra["log_worth"] - rb["log_worth"]), scale * math.sqrt(max(0.0, var))
 
 
 # ---------------------------------------------------------------------------
@@ -741,7 +760,7 @@ def analyze_plackett_burman(design: dict, outcomes: list[float] | list[list[floa
 
 
 # ---------------------------------------------------------------------------
-# 4-Seat Latin-Square Seat-Rotation Schedule & CRN Slot Alignment
+# 4-Seat Latin-Square Seat-Rotation Schedule
 # ---------------------------------------------------------------------------
 
 _WILLIAMS_LATIN_4 = (
@@ -784,67 +803,44 @@ def latin_square_schedule(n_seats: int, seeds: list[int]) -> list[dict]:
     return schedule
 
 
-def align_deck_slots(base_main: list[dict], variant_main: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Align two equal-sized deck main-card lists into slot-matched 1-qty entries for CRN synchronization.
-
-    Every card shared between ``base_main`` and ``variant_main`` is placed at the exact same slot
-    index in both decks, and each swapped-in card is placed at the exact slot index of its
-    corresponding swapped-out card. Raises ``ValueError`` if deck sizes differ.
-    """
-    def expand(entries: list[dict]) -> list[str]:
-        out: list[str] = []
-        for e in entries:
-            name = e["name"] if isinstance(e, dict) else str(e)
-            qty = int(e.get("qty", 1)) if isinstance(e, dict) else 1
-            out.extend([name] * qty)
-        return out
-
-    base_cards = expand(base_main)
-    var_cards = expand(variant_main)
-    if len(base_cards) != len(var_cards):
-        raise ValueError(
-            f"align_deck_slots requires equal main-deck sizes (got {len(base_cards)} vs {len(var_cards)})."
-        )
-
-    base_counts = Counter(base_cards)
-    var_counts = Counter(var_cards)
-    common_left = base_counts & var_counts
-
-    removed_slots: list[int] = []
-    aligned_base: list[str] = []
-    aligned_var: list[str] = []
-
-    used_common: Counter[str] = Counter()
-    for name in base_cards:
-        idx = len(aligned_base)
-        aligned_base.append(name)
-        if used_common[name] < common_left[name]:
-            used_common[name] += 1
-            aligned_var.append(name)
-        else:
-            aligned_var.append("")
-            removed_slots.append(idx)
-
-    added: list[str] = []
-    used_var_common: Counter[str] = Counter()
-    for name in var_cards:
-        if used_var_common[name] < common_left[name]:
-            used_var_common[name] += 1
-        else:
-            added.append(name)
-
-    for slot_idx, new_name in zip(removed_slots, added, strict=True):
-        aligned_var[slot_idx] = new_name
-
-    return (
-        [{"name": c, "qty": 1} for c in aligned_base],
-        [{"name": c, "qty": 1} for c in aligned_var],
-    )
-
-
 # ---------------------------------------------------------------------------
 # Card Attribution: Draw-Turn Stratified (Cluster-Robust SE) + Initial-Position ITT
 # ---------------------------------------------------------------------------
+
+
+def _mh_cluster_se(
+    strata: list[tuple[float, list[int], list[int], dict[str, float]]],
+    records: list[dict],
+    key: str,
+    delta: float,
+    w_sum: float,
+) -> float:
+    """SE of the Mantel-Haenszel difference ``delta``: the larger of a game-clustered sandwich and a pooled-variance one.
+
+    Most strata hold one or two drawn games. In the sandwich, a drawn game's residual is taken against its stratum's
+    control mean plus ``delta``, since a one-game arm centred on its own mean has residual 0 and its variance would drop
+    out; each game's terms are summed across the strata it sits in before squaring, since one game is a control in many.
+    With a handful of drawn games of a 0/1 outcome (all of them lost, say) the sandwich still comes out near zero, so the
+    pooled one, every game's variance taken as the outcome's variance over all games, sets a floor: at 40 games the
+    sandwich alone covered 80% under the null, the larger of the two 95 to 97%.
+    """
+    psi = [0.0] * len(records)
+    coef = [0.0] * len(records)
+    for wt, d_idx, c_idx, control_means in strata:
+        ref = control_means[key]
+        for gi in d_idx:
+            psi[gi] += wt / len(d_idx) * (records[gi][key] - ref - delta)
+            coef[gi] += wt / len(d_idx)
+        for gi in c_idx:
+            psi[gi] -= wt / len(c_idx) * (records[gi][key] - ref)
+            coef[gi] -= wt / len(c_idx)
+    n = len(records)
+    robust = math.sqrt(n / (n - 1.0) * sum(v * v for v in psi)) / w_sum
+    ys = [r[key] for r in records]
+    mean_y = sum(ys) / n
+    s2 = sum((y - mean_y) ** 2 for y in ys) / (n - 1.0)
+    model = math.sqrt(s2 * sum(c * c for c in coef)) / w_sum
+    return max(robust, model)
 
 
 def stratified_card_attribution(
@@ -1007,7 +1003,12 @@ def stratified_card_attribution(
             pos_itt_delta = p_e - p_l
             ve = sum((x - p_e) ** 2 for x in pos_early_w) / (n_e - 1) / n_e
             vl = sum((x - p_l) ** 2 for x in pos_late_w) / (n_l - 1) / n_l
-            pos_itt_se = math.sqrt(ve + vl)
+            # The early group is small (a fifth of the games), and when all of its games went the same way its variance
+            # is 0: the pooled variance of both groups sets a floor, as in _mh_cluster_se.
+            both = pos_early_w + pos_late_w
+            mean_all = sum(both) / len(both)
+            pooled = sum((x - mean_all) ** 2 for x in both) / (len(both) - 1)
+            pos_itt_se = max(math.sqrt(ve + vl), math.sqrt(pooled * (1.0 / n_e + 1.0 / n_l)))
 
         # Draw-turn stratified attribution with game-level cluster-robust sandwich SE
         w_sum = 0.0
@@ -1016,9 +1017,7 @@ def stratified_card_attribution(
         strat_drawn_n = 0
         strata_used = 0
         n_fs = len(fs_records)
-        # Per-game influence score accumulators (exact cluster-robust variance across strata)
-        psi_wr = [0.0] * n_fs
-        psi_borda = [0.0] * n_fs
+        strata: list[tuple[float, list[int], list[int], dict[str, float]]] = []
 
         for t in range(max_turn + 1):
             d_idx: list[int] = []
@@ -1048,15 +1047,7 @@ def stratified_card_attribution(
             w_sum += wt
             wr_num += wt * (p1 - p0)
             borda_num += wt * (b1 - b0)
-
-            w_over_n1 = wt / n1
-            w_over_n0 = wt / n0
-            for gi in d_idx:
-                psi_wr[gi] += w_over_n1 * (fs_records[gi]["won"] - p1)
-                psi_borda[gi] += w_over_n1 * (fs_records[gi]["borda"] - b1)
-            for gi in c_idx:
-                psi_wr[gi] -= w_over_n0 * (fs_records[gi]["won"] - p0)
-                psi_borda[gi] -= w_over_n0 * (fs_records[gi]["borda"] - b0)
+            strata.append((wt, d_idx, c_idx, {"won": p0, "borda": b0}))
 
         wr_seen = won_seen / seen_n if seen_n else 0.0
         open_wr = (open_wins / open_n) if open_n else None
@@ -1068,9 +1059,8 @@ def stratified_card_attribution(
         strat_wr_delta = (wr_num / w_sum) if w_sum > 0.0 else None
         strat_borda_delta = (borda_num / w_sum) if w_sum > 0.0 else None
         if w_sum > 0.0 and n_fs > 1:
-            scale = math.sqrt(n_fs / (n_fs - 1.0)) / w_sum
-            strat_wr_se = scale * math.sqrt(sum(v * v for v in psi_wr))
-            strat_borda_se = scale * math.sqrt(sum(v * v for v in psi_borda))
+            strat_wr_se = _mh_cluster_se(strata, fs_records, "won", strat_wr_delta, w_sum)
+            strat_borda_se = _mh_cluster_se(strata, fs_records, "borda", strat_borda_delta, w_sum)
         else:
             strat_wr_se = None
             strat_borda_se = None
