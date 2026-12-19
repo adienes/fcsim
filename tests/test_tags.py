@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import math
+import random
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -277,38 +279,29 @@ def test_aggregate_by_tag_and_vs_tag_welch_and_one_sample(tmp_path: Path):
     assert summary["decks"]["Gandalf"]["tags"] == ["combo", "extra-turns", "spellslinger"]
     assert summary["decks"]["Oloro"]["tags"] == ["control", "lifegain", "stax"]
 
-    # by_tag checks: Oloro (`stax`) won 10/10 games -> WR 1.0, avg_borda 1.0, high PL-Elo, significant p-value!
+    # Gandalf and Lathril sat in every game: they are the decks under test, so the tag rows describe the opponents,
+    # and the tags only they carry (tribal, extra-turns) have no row.
+    assert summary["under_test"] == ["Gandalf", "Lathril"]
+    assert "tribal" not in summary["by_tag"] and "extra-turns" not in summary["by_tag"]
+
+    # by_tag: Oloro (`stax`) won all 10 of its games. Among the counted seats (Oloro, Ghyrson) the expected win is 1/2
+    # a game; each game's excess is +1/2 with null variance 1/4, so z = 5 / sqrt(2.5).
     stax = summary["by_tag"]["stax"]
-    assert stax["games"] == 10
-    assert stax["wins"] == 10
-    assert stax["win_rate"] == 1.0
+    assert (stax["games"], stax["seats"], stax["wins"]) == (10, 10, 10)
+    assert stax["win_rate"] == 1.0 and stax["expected_win_rate"] == 0.5
     assert stax["avg_borda"] == 1.0
-    assert stax["avg_finish_rank"] == 1.0
     assert stax["avg_win_round"] == 10.0
     assert stax["decks"] == ["Oloro"]
     assert stax["pl_elo"] > 1550.0
-    assert stax["wr_tstat"] > 5.0 and stax["wr_pvalue"] < 0.001
-    assert stax["borda_tstat"] > 3.0 and stax["borda_pvalue"] < 0.01
+    assert stax["wr_z"] == pytest.approx(5 / math.sqrt(2.5), abs=1e-3) and stax["wr_pvalue"] < 0.01
+    assert stax["borda_z"] == pytest.approx(5 / math.sqrt(2.5), abs=1e-3)
 
-    # Lathril (`tribal`) won 0/20 games -> WR 0.0, low PL-Elo, significant negative t-stat
-    tribal = summary["by_tag"]["tribal"]
-    assert tribal["games"] == 20 and tribal["wins"] == 0
-    assert tribal["pl_elo"] < 1450.0
-    assert tribal["wr_tstat"] < -2.0 and tribal["wr_pvalue"] < 0.05
-    assert tribal["borda_tstat"] < -2.0 and tribal["borda_pvalue"] < 0.05
-
-    # Exact one-sample t-stat verification for `extra-turns` (Gandalf: 8x 1.0, 2x 2/3, 2x 1/3, 8x 0.0 -> mean=0.5)
-    et = summary["by_tag"]["extra-turns"]
-    assert et["games"] == 20 and et["wins"] == 8
-    assert et["avg_borda"] == pytest.approx(0.5, abs=1e-4)
-    assert et["borda_tstat"] == pytest.approx(0.0, abs=1e-4)
-    assert et["borda_pvalue"] == pytest.approx(1.0, abs=1e-4)
-    # Manual WR one-sample t-stat for 8/20 vs 0.25:
-    wr_vals = [1.0] * 8 + [0.0] * 12
-    mean_w = 8 / 20
-    s2_w = sum((x - mean_w) ** 2 for x in wr_vals) / 19
-    expected_wr_t = (mean_w - 0.25) / math.sqrt(s2_w / 20)
-    assert et["wr_tstat"] == pytest.approx(expected_wr_t, abs=1e-3)
+    # Teysa (`aristocrats`) lost to Shorikai in the 2 games Shorikai won; in the 8 Gandalf won, neither counted seat
+    # won, which says nothing about the tag (null variance 0).
+    aristo = summary["by_tag"]["aristocrats"]
+    assert aristo["wins"] == 0 and aristo["expected_win_rate"] == pytest.approx(0.1, abs=1e-4)
+    assert aristo["wr_z"] == pytest.approx(-1 / math.sqrt(0.5), abs=1e-3)
+    assert aristo["wr_pvalue_holm"] >= aristo["wr_pvalue"]
 
     # vs_tag checks for Gandalf:
     # 1) vs `artifacts` (10 games WITH, 10 games WITHOUT): Welch two-sample, huge positive delta & tiny p-val
@@ -342,11 +335,39 @@ def test_aggregate_by_tag_and_vs_tag_welch_and_one_sample(tmp_path: Path):
     assert "MATCHUPS BY OPPONENT TAG" not in plain
 
     with_tags = render_report(summary, deck="gandalf", by_tag=True)
-    assert "ARCHETYPE TAGS" in with_tags
+    assert "ARCHETYPE TAGS (opponent seats only: Gandalf, Lathril left out" in with_tags
     assert "stax" in with_tags
     assert "MATCHUPS BY OPPONENT TAG FOR Gandalf" in with_tags
     assert "artifacts" in with_tags
     assert "<0.001" in with_tags
+
+
+def test_tag_test_holds_its_level_with_draws_and_shared_games():
+    """Under the null (winners at random among the seats, a quarter of games drawn at the round cap, two seats of a
+    game sharing a tag) the tag test rejects about 5% of the time at the 5% level. A fixed 1/4 expected win rate took
+    the draws for losses, and seat-level tests took two seats of one game as independent."""
+    from fcsim.forge.report import _holm, _tag_rows
+
+    assert _holm([0.01, 0.04, 0.03, None]) == [0.03, 0.06, 0.06, None]
+    rng = random.Random(20261219)
+    reps = 400
+    rejected = Counter()
+    for _ in range(reps):
+        per_game = []
+        for g in range(40):
+            names = ["A", "B", "C", "D"]
+            tags = {n: (["x"] if n in rng.sample(names, 2) else ["y"]) for n in names}
+            decided = rng.random() >= 0.25
+            order = rng.sample(names, 4)
+            borda = {n: (3 - i) / 3 if decided else 0.5 for i, n in enumerate(order)}
+            per_game.append({"seed": g, "rounds": 8, "decided": decided, "seats": [
+                {"deck": n, "name": n, "pilot": "ai", "tags": tags[n], "won": 1.0 if decided and n == order[0] else 0.0,
+                 "borda": borda[n]} for n in names]})
+        rows = _tag_rows(per_game, set(), {}, {})
+        for metric in ("wr", "borda"):
+            rejected[metric] += rows["x"][f"{metric}_pvalue"] < 0.05
+    for metric, hits in rejected.items():
+        assert 0.025 <= hits / reps <= 0.075, f"{metric}: rejected {hits}/{reps} under the null"
 
 
 def test_historical_logs_without_embedded_tags_use_registry(tmp_path: Path):
@@ -370,7 +391,9 @@ def test_historical_logs_without_embedded_tags_use_registry(tmp_path: Path):
     }
     summary = aggregate_forge([batch], tag_registry=registry)
     assert summary["decks"]["Gandalf"]["tags"] == ["combo", "extra-turns", "spellslinger"]
-    assert summary["by_tag"]["extra-turns"]["games"] == 4
+    # every deck sat in every game, so none is taken as under test and every seat counts
+    assert summary["under_test"] == []
+    assert summary["by_tag"]["extra-turns"]["seats"] == 4
     assert summary["by_tag"]["extra-turns"]["wins"] == 4
     assert "artifacts" in summary["vs_tag"]["Gandalf"]
     assert summary["vs_tag"]["Gandalf"]["artifacts"]["test"] == "one_sample"

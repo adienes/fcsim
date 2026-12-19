@@ -124,7 +124,7 @@ def parsers(commands) -> None:
     rep = sub.add_parser("report", help="Aggregate and compare Forge sim batches or game directories")
     rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, result.json, or .jsonl files")
     rep.add_argument("--deck", help="Show unconfounded draw-turn stratified card attribution, play rate, and opponent-tag matchups for this deck")
-    rep.add_argument("--by-tag", action="store_true", help="Show archetype/tag-level winrate, Borda, PL-Elo, t-stat, and p-value table")
+    rep.add_argument("--by-tag", action="store_true", help="Show archetype tags over the opponents' seats (the --deck deck's left out): win rate against each game's expectation, z over games, Holm p")
     rep.add_argument("--against", nargs="+", metavar="PATH", help="Second set of Forge games/batches for A/B comparison")
     rep.add_argument("--json", action="store_true", help="Print full JSON")
 
@@ -326,11 +326,11 @@ def _run_forge(args: argparse.Namespace) -> int:
 
     if action == "report":
         if args.against:
-            a = aggregate_forge(args.paths)
-            b = aggregate_forge(args.against)
+            a = aggregate_forge(args.paths, focus=args.deck)
+            b = aggregate_forge(args.against, focus=args.deck)
             shared.show(args, {"a": a, "b": b}, lambda d: render_against(d["a"], d["b"]))
         else:
-            summary = aggregate_forge(args.paths)
+            summary = aggregate_forge(args.paths, focus=args.deck)
             shared.show(args, summary, lambda s: render_report(s, deck=args.deck, by_tag=args.by_tag))
         return 0
 

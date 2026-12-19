@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 import subprocess
 import sys
 import time
@@ -643,6 +644,111 @@ def test_compact_jsonl_truncation_nested_and_cli_parsing(tmp_path: Path):
     ])
     assert cf_args.forge_action == "counterfact"
     assert [parse_swap_spec(s) for s in cf_args.swap] == [("Lightning Bolt", "Abrade"), ("Opt", "Ponder")]
+
+
+def _write_batch(root: Path, seats: list[dict], games: list[dict], pilot: str = "llm") -> Path:
+    """A batch directory as `fcsim forge pod` writes it: batch.json and games/*/result.json."""
+    root.mkdir(parents=True)
+    (root / "batch.json").write_text(json.dumps({"engine": "forge", "pilot": pilot, "seats": seats}), encoding="utf-8")
+    for i, g in enumerate(games):
+        (root / "games" / f"game-{i:03d}").mkdir(parents=True)
+        (root / "games" / f"game-{i:03d}" / "result.json").write_text(json.dumps(g), encoding="utf-8")
+    return root
+
+
+def _pod_game(seed: int, order: list[str], modes: dict[str, str] | None = None, **extra) -> dict:
+    modes = modes or {}
+    return {"kind": "game_result", "seed": seed, "winner": order[0], "is_draw": False, "win_condition": "AllOpponentsLost",
+            "stats": {"rounds": 8, "finish_order": [[n] for n in order],
+                      "seats": [{"name": n, "mode": modes.get(n, "ai"), "turns": 8} for n in sorted(order)]}, **extra}
+
+
+def test_report_keys_seats_by_list_and_pilot_and_leaves_out_broken_games(tmp_path: Path):
+    """A parent directory holding a v17 batch, a v18 batch and an LLM-piloted v18 batch, all with a seat named
+    Gandalf: three rows, never one. A watchdog-killed game is in none of the numbers, and is counted."""
+    def seats(path: str, mode: str = "ai") -> list[dict]:
+        return [{"name": "Gandalf", "path": path, "mode": mode}, {"name": "Rakdos", "path": "decks/rakdos.txt", "mode": "ai"}]
+
+    killed = {"kind": "game_result", "seed": 99, "is_draw": True, "win_condition": "WatchdogTimeout", "watchdog_killed": True,
+              "error": "Watchdog timeout after 180.0s", "stats": {"rounds": 0, "finish_order": [["Gandalf", "Rakdos"]],
+              "seats": [{"name": "Gandalf", "mode": "ai"}, {"name": "Rakdos", "mode": "ai"}]}}
+    _write_batch(tmp_path / "all" / "v17", seats("decks/gandalf/v17.txt"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"] if s < 3 else ["Rakdos", "Gandalf"]) for s in range(4)] + [killed])
+    _write_batch(tmp_path / "all" / "v18", seats("decks/gandalf/v18.txt"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"] if s < 1 else ["Rakdos", "Gandalf"]) for s in range(4)])
+    _write_batch(tmp_path / "all" / "v18-llm", seats("decks/gandalf/v18.txt", "llm"),
+                 [_pod_game(s, ["Gandalf", "Rakdos"], {"Gandalf": "llm"}) for s in range(2)])
+    summary = aggregate_forge([tmp_path / "all"])
+    assert (summary["games"], summary["errors"]) == (10, 1)
+    gandalf = {n: d for n, d in summary["decks"].items() if n.startswith("Gandalf")}
+    assert {n: (d["games"], d["wins"], d["pilot"]) for n, d in gandalf.items()} == {
+        "Gandalf (ai, gandalf/v17.txt)": (4, 3, "ai"),
+        "Gandalf (ai, gandalf/v18.txt)": (4, 1, "ai"),
+        "Gandalf (llm, gandalf/v18.txt)": (2, 2, "llm"),
+    }
+    assert summary["decks"]["Rakdos"]["games"] == 10
+    assert summary["pilots"] == {"ai": 18, "llm": 2}
+    text = render_report(summary, deck="gandalf (ai")
+    assert "1 errored or watchdog-killed game(s) left out" in text
+    assert "Forge's AI (ai) 18, an LLM (llm) 2" in text
+    # the two AI-piloted lists come from one fit: their difference's SE uses the covariance
+    diff, se = pl_difference(summary["pl"], "Gandalf (ai, gandalf/v17.txt)", "Gandalf (ai, gandalf/v18.txt)")
+    assert f"Gandalf (ai, gandalf/v17.txt) - Gandalf (ai, gandalf/v18.txt): {diff:+.0f} ± {se:.0f}" in text
+    assert diff > 0 and se > 0
+    assert f"{summary['decks']['Rakdos']['pl_elo_se']:3.0f}" in next(line for line in text.splitlines() if line.startswith("  Rakdos"))
+
+    # one path, two lists (the file was edited between batches): the bridge's record of the library tells them apart
+    def listed(seed: int, card: str) -> dict:
+        g = _pod_game(seed, ["Gandalf", "Rakdos"])
+        g["stats"]["seats"][0]["card_initial_pos"] = {card: 3, "Island": 0}
+        return g
+    _write_batch(tmp_path / "edited" / "a", seats("decks/gandalf/current.txt"), [listed(1, "Opt")])
+    _write_batch(tmp_path / "edited" / "b", seats("decks/gandalf/current.txt"), [listed(1, "Ponder")])
+    edited = aggregate_forge([tmp_path / "edited"])
+    assert len([n for n in edited["decks"] if n.startswith("Gandalf")]) == 2
+
+
+def test_against_pairs_games_by_seed_and_seats(tmp_path: Path):
+    """Two batches on the same seeds and seats: the paired difference and its SE have a known answer, and the
+    unpaired SE on the same games is printed beside it. Different pilots are never matched."""
+    order = lambda won: ["Hero", "Opp"] if won else ["Opp", "Hero"]
+    a = aggregate_forge([_write_batch(tmp_path / "a", [], [_pod_game(s, order(s < 6)) for s in range(10)])])
+    b = aggregate_forge([_write_batch(tmp_path / "b", [], [_pod_game(s, order(s < 4)) for s in range(10)])])
+    text = render_against(a, b)
+    lines = text.splitlines()
+    hero = next(line for line in lines[lines.index(next(x for x in lines if x.startswith("PAIRED"))):] if line.startswith("  Hero"))
+    # differences: +1 in seeds 4 and 5, 0 elsewhere: mean 0.2, SE sqrt(0.1778/10) = 13.3 points
+    # unpaired: each side has variance 0.2667, so sqrt(0.5333/10) = 23.1 points
+    assert "+20.0% 13.3" in hero and "(+20.0% 23.1)" in hero
+    assert "PAIRED  10 game(s)" in text
+
+    llm = aggregate_forge([_write_batch(tmp_path / "c", [], [_pod_game(s, order(s < 4), {"Hero": "llm"}) for s in range(10)])])
+    text = render_against(a, llm)
+    assert "no game shares a seed and the same seats" in text
+    assert sum(1 for line in text.splitlines() if line.startswith("  Hero")) == 2
+
+
+def test_card_table_shows_ses_sorts_by_signal_and_states_the_noise_floor(tmp_path: Path):
+    rng = random.Random(7)
+    games = _null_card_games(rng, 40)
+    for i, g in enumerate(games):
+        seat = g["stats"]["seats"][0]
+        seat["card_initial_pos"]["Y"] = (seat["card_initial_pos"]["X"] + 50) % 99
+        seat["cards_seen"] = seat["cards_seen"] + ["Y"]
+        g.update(kind="game_result", seed=i)
+    batch = tmp_path / "b"
+    batch.mkdir()
+    (batch / "results-000.jsonl").write_text("\n".join(json.dumps(g) for g in games) + "\n", encoding="utf-8")
+    summary = aggregate_forge([batch])
+    lines = render_report(summary, deck="hero").splitlines()
+    head = next(i for i, line in enumerate(lines) if line.startswith("CARDS FOR Hero"))
+    assert "below the noise floor" in lines[head + 1] and "at 40 games" in lines[head + 1]
+    rows = [line for line in lines[head + 3:] if line.startswith("  ")]
+    zs = [float(line.split()[-6]) for line in rows]
+    assert zs == sorted(zs, reverse=True)
+    assert any(line.count("±") == 2 for line in rows)
+    for line in rows:  # every delta shown has its SE beside it
+        assert len(re.findall(r"[+-]\d+\.\d%", line)) == line.count("±")
 
 
 def test_frame_reader_edge_cases_and_watchdog_kills_wedged_worker(monkeypatch):
