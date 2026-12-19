@@ -123,15 +123,13 @@ final class CounterfactualRunner {
     /** Shared matched control fork (A -> A) captured at a single priority boundary for all GAME_COPIER variants there. */
     private static final class ControlFork {
         final int forkPointId;
-        final long forkSearchSeed;
         Game copy;
         GameTracker tracker;
         CloneableRandom rng;
         JsonObject outcome; // cached once run
 
-        ControlFork(int forkPointId, long forkSearchSeed, Game copy, GameTracker tracker, CloneableRandom rng) {
+        ControlFork(int forkPointId, Game copy, GameTracker tracker, CloneableRandom rng) {
             this.forkPointId = forkPointId;
-            this.forkSearchSeed = forkSearchSeed;
             this.copy = copy;
             this.tracker = tracker;
             this.rng = rng;
@@ -144,7 +142,6 @@ final class CounterfactualRunner {
         final String touchReason;
         final int touchRound;
         final int touchTurn;
-        final long forkSearchSeed;
         final ControlFork control;
         Game copy;
         GameTracker tracker;
@@ -152,14 +149,13 @@ final class CounterfactualRunner {
         final String copyError;
 
         SavedBranch(SwapSpec swap, ForkMode mode, String touchReason, int touchRound, int touchTurn,
-                    long forkSearchSeed, ControlFork control, Game copy, GameTracker tracker,
+                    ControlFork control, Game copy, GameTracker tracker,
                     CloneableRandom rng, String copyError) {
             this.swap = swap;
             this.mode = mode;
             this.touchReason = touchReason;
             this.touchRound = touchRound;
             this.touchTurn = touchTurn;
-            this.forkSearchSeed = forkSearchSeed;
             this.control = control;
             this.copy = copy;
             this.tracker = tracker;
@@ -184,22 +180,18 @@ final class CounterfactualRunner {
         if (seatsJson == null || targetSeat < 0 || targetSeat >= seatsJson.size()) {
             throw new IllegalArgumentException("Invalid target_seat: " + targetSeat);
         }
-        SearchConfig baseSearchCfg = SearchConfig.fromJson(
-                cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
 
         List<String> seatNames = new ArrayList<>();
-        List<String> seatModes = new ArrayList<>();
         List<List<PaperCard>> seatSlotCards = new ArrayList<>();
         List<JsonArray> seatCommanders = new ArrayList<>();
         for (int i = 0; i < seatsJson.size(); i++) {
             JsonObject s = seatsJson.get(i).getAsJsonObject();
             String name = s.get("name").getAsString();
             String mode = s.has("mode") ? s.get("mode").getAsString() : "ai";
-            if ("llm".equalsIgnoreCase(mode)) {
-                throw new IllegalArgumentException("run_counterfactual supports 'ai' and 'search' seats, not 'llm'");
+            if (!"ai".equalsIgnoreCase(mode)) {
+                throw new IllegalArgumentException("run_counterfactual supports 'ai' seats only, got: " + mode);
             }
             seatNames.add(name);
-            seatModes.add(mode);
             seatCommanders.add(s.getAsJsonArray("commanders"));
             List<PaperCard> slots = new ArrayList<>();
             BridgeMain.buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main"), slots);
@@ -248,7 +240,7 @@ final class CounterfactualRunner {
         // Run base game with WatchListener monitoring all valid swaps simultaneously by exact slot Card ID
         MyRandom.setRandom(new CloneableRandom(seed));
         List<RegisteredPlayer> basePlayers = buildRegisteredPlayers(
-                seatNames, seatModes, seatCommanders, seatSlotCards, useSimAi, baseSearchCfg);
+                seatNames, seatCommanders, seatSlotCards, useSimAi);
         GameRules rules = new GameRules(GameType.Commander);
         rules.setGamesPerMatch(1);
         rules.setSimTimeout(timeoutSec);
@@ -267,7 +259,7 @@ final class CounterfactualRunner {
 
         WatchListener watcher = new WatchListener(
                 baseGame, targetSeat, targetName, validSwaps, crnShuffler, baseTracker,
-                maxRounds, seed, excludedCaptureMs);
+                maxRounds, excludedCaptureMs);
         baseGame.subscribeToEvents(watcher);
 
         String baseError = null;
@@ -319,16 +311,16 @@ final class CounterfactualRunner {
                 if (ctrl != null && ctrl.outcome == null) {
                     long ct0 = GameTracker.clockMs();
                     ctrl.outcome = runCopiedGame(
-                            ctrl.copy, ctrl.tracker, ctrl.rng, cmd, ctrl.forkSearchSeed,
-                            seatModes, useSimAi, branchTimeoutSec, targetName, ct0);
+                            ctrl.copy, ctrl.tracker, ctrl.rng,
+                            useSimAi, branchTimeoutSec, targetName, ct0);
                     // Release memory immediately
                     ctrl.copy = null;
                     ctrl.tracker = null;
                     ctrl.rng = null;
                 }
                 branchOutcome = runCopiedGame(
-                        br.copy, br.tracker, br.rng, cmd, br.forkSearchSeed,
-                        seatModes, useSimAi, branchTimeoutSec, targetName, bt0);
+                        br.copy, br.tracker, br.rng,
+                        useSimAi, branchTimeoutSec, targetName, bt0);
                 // Release memory immediately
                 br.copy = null;
                 br.tracker = null;
@@ -354,8 +346,8 @@ final class CounterfactualRunner {
                 }
             } else {
                 branchOutcome = runFromStartBranch(
-                        spec, seatNames, seatModes, seatCommanders, seatSlotCards,
-                        targetSeat, targetName, seed, maxRounds, branchTimeoutSec, useSimAi, cmd, bt0);
+                        spec, seatNames, seatCommanders, seatSlotCards,
+                        targetSeat, targetName, seed, maxRounds, branchTimeoutSec, useSimAi, bt0);
             }
             for (Map.Entry<String, JsonElement> e : branchOutcome.entrySet()) {
                 bo.add(e.getKey(), e.getValue());
@@ -387,11 +379,9 @@ final class CounterfactualRunner {
 
     private static List<RegisteredPlayer> buildRegisteredPlayers(
             List<String> seatNames,
-            List<String> seatModes,
             List<JsonArray> seatCommanders,
             List<List<PaperCard>> seatSlotCards,
-            boolean useSimAi,
-            SearchConfig searchCfg) {
+            boolean useSimAi) {
         List<RegisteredPlayer> players = new ArrayList<>();
         Set<AIOption> aiOpts = useSimAi ? EnumSet.of(AIOption.USE_HYBRID_SIMULATION) : Collections.emptySet();
         for (int i = 0; i < seatNames.size(); i++) {
@@ -399,12 +389,7 @@ final class CounterfactualRunner {
             Deck deck = deckFromSlots(name, seatCommanders.get(i), seatSlotCards.get(i));
             RegisteredPlayer rp = RegisteredPlayer.forCommander(deck);
             rp.setRandomFoil(false);
-            LobbyPlayer lp;
-            if ("search".equalsIgnoreCase(seatModes.get(i))) {
-                lp = new SearchLobbyPlayer(name, i, searchCfg);
-            } else {
-                lp = new LobbyPlayerAi(name, aiOpts);
-            }
+            LobbyPlayer lp = new LobbyPlayerAi(name, aiOpts);
             rp.setPlayer(lp);
             players.add(rp);
         }
@@ -431,7 +416,6 @@ final class CounterfactualRunner {
     private static JsonObject runFromStartBranch(
             SwapSpec spec,
             List<String> seatNames,
-            List<String> seatModes,
             List<JsonArray> seatCommanders,
             List<List<PaperCard>> origSlotCards,
             int targetSeat,
@@ -440,7 +424,6 @@ final class CounterfactualRunner {
             int maxRounds,
             int branchTimeoutSec,
             boolean useSimAi,
-            JsonObject cmd,
             long bt0) {
         List<List<PaperCard>> modifiedSlots = new ArrayList<>(origSlotCards.size());
         for (int i = 0; i < origSlotCards.size(); i++) {
@@ -451,10 +434,8 @@ final class CounterfactualRunner {
             modifiedSlots.add(copySlots);
         }
         MyRandom.setRandom(new CloneableRandom(seed));
-        SearchConfig searchCfg = SearchConfig.fromJson(
-                cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
         List<RegisteredPlayer> players = buildRegisteredPlayers(
-                seatNames, seatModes, seatCommanders, modifiedSlots, useSimAi, searchCfg);
+                seatNames, seatCommanders, modifiedSlots, useSimAi);
         GameRules rules = new GameRules(GameType.Commander);
         rules.setGamesPerMatch(1);
         rules.setSimTimeout(branchTimeoutSec);
@@ -485,37 +466,25 @@ final class CounterfactualRunner {
             Game copy,
             GameTracker tracker,
             CloneableRandom rng,
-            JsonObject cmd,
-            long forkSearchSeed,
-            List<String> seatModes,
             boolean useSimAi,
             int branchTimeoutSec,
             String targetName,
             long bt0) {
         String err = null;
         try {
-            // Clear simulationCopy so SearchPlayerController searches normally in the branch suffix
             setSimulationCopy(copy, false);
             Set<AIOption> aiOpts = useSimAi ? EnumSet.of(AIOption.USE_HYBRID_SIMULATION) : Collections.emptySet();
-            SearchConfig searchCfg = SearchConfig.fromJson(
-                    cmd.has("search") ? cmd.getAsJsonObject("search") : null, forkSearchSeed);
 
             List<Player> players = copy.getRegisteredPlayers();
-            for (int i = 0; i < players.size() && i < seatModes.size(); i++) {
+            for (int i = 0; i < players.size(); i++) {
                 Player p = players.get(i);
                 if (!p.isInGame()) {
                     continue;
                 }
-                String mode = seatModes.get(i);
-                if ("search".equalsIgnoreCase(mode)) {
-                    SearchLobbyPlayer slp = new SearchLobbyPlayer(p.getName(), i, searchCfg);
-                    p.dangerouslySetController(new SearchPlayerController(copy, p, slp, searchCfg, i));
-                } else {
-                    LobbyPlayerAi aiLp = new LobbyPlayerAi(p.getName(), aiOpts);
-                    PlayerControllerAi ctrl = new PlayerControllerAi(copy, p, aiLp);
-                    ctrl.getAi().setUseSimulation(useSimAi ? AIOption.USE_HYBRID_SIMULATION : null);
-                    p.dangerouslySetController(ctrl);
-                }
+                LobbyPlayerAi aiLp = new LobbyPlayerAi(p.getName(), aiOpts);
+                PlayerControllerAi ctrl = new PlayerControllerAi(copy, p, aiLp);
+                ctrl.getAi().setUseSimulation(useSimAi ? AIOption.USE_HYBRID_SIMULATION : null);
+                p.dangerouslySetController(ctrl);
             }
             if (branchTimeoutSec > 0) {
                 tracker.setDeadline(bt0 + branchTimeoutSec * 1000L, () -> 0L);
@@ -603,7 +572,6 @@ final class CounterfactualRunner {
         private final CrnShuffler crnShuffler;
         private final GameTracker baseTracker;
         private final int maxRounds;
-        private final long baseSeed;
         private final AtomicLong excludedCaptureMs;
 
         private final List<SwapSpec> allWatched;
@@ -617,14 +585,13 @@ final class CounterfactualRunner {
 
         WatchListener(Game game, int targetSeat, String targetName, List<SwapSpec> swaps,
                       CrnShuffler crnShuffler, GameTracker baseTracker, int maxRounds,
-                      long baseSeed, AtomicLong excludedCaptureMs) {
+                      AtomicLong excludedCaptureMs) {
             this.game = game;
             this.targetSeat = targetSeat;
             this.targetName = targetName;
             this.crnShuffler = crnShuffler;
             this.baseTracker = baseTracker;
             this.maxRounds = maxRounds;
-            this.baseSeed = baseSeed;
             this.excludedCaptureMs = excludedCaptureMs;
             this.allWatched = swaps;
         }
@@ -689,7 +656,7 @@ final class CounterfactualRunner {
                     for (SwapSpec sw : matching) {
                         if (triggeredIndices.add(sw.index)) {
                             savedBranches.put(sw.index, new SavedBranch(
-                                    sw, ForkMode.FROM_START, reason, 0, 0, baseSeed, null, null, null, null, null));
+                                    sw, ForkMode.FROM_START, reason, 0, 0, null, null, null, null, null));
                         }
                     }
                 }
@@ -727,7 +694,7 @@ final class CounterfactualRunner {
                         pendingForks.add(new PendingFork(sw, reason, ZoneType.Hand, round, turn));
                     } else {
                         savedBranches.put(sw.index, new SavedBranch(
-                                sw, ForkMode.FROM_START, reason, round, turn, baseSeed, null, null, null, null, null));
+                                sw, ForkMode.FROM_START, reason, round, turn, null, null, null, null, null));
                     }
                 }
             }
@@ -815,7 +782,7 @@ final class CounterfactualRunner {
                     if (triggeredIndices.add(sw.index)) {
                         savedBranches.put(sw.index, new SavedBranch(
                                 sw, ForkMode.FROM_START, "opponent_library_search", round, turn,
-                                baseSeed, null, null, null, null, null));
+                                null, null, null, null, null));
                     }
                 }
                 return;
@@ -835,7 +802,7 @@ final class CounterfactualRunner {
                         // Tutors route cleanly to FROM_START so multi-origin/complex tutors never suffer copy drift
                         savedBranches.put(sw.index, new SavedBranch(
                                 sw, ForkMode.FROM_START, "tutor", round, turn,
-                                baseSeed, null, null, null, null, null));
+                                null, null, null, null, null));
                     }
                 }
             }
@@ -855,7 +822,7 @@ final class CounterfactualRunner {
                         } else {
                             savedBranches.put(sw.index, new SavedBranch(
                                     sw, ForkMode.FROM_START, topReason, round, turn,
-                                    baseSeed, null, null, null, null, null));
+                                    null, null, null, null, null));
                         }
                     }
                 }
@@ -948,7 +915,7 @@ final class CounterfactualRunner {
                     if (triggeredIndices.add(sw.index)) {
                         savedBranches.put(sw.index, new SavedBranch(
                                 sw, ForkMode.FROM_START, reason, round, turn,
-                                baseSeed, null, null, null, null, null));
+                                null, null, null, null, null));
                     }
                 }
             }
@@ -977,7 +944,6 @@ final class CounterfactualRunner {
             }
             CloneableRandom savedRng = liveRng.copy();
             int fpId = ++forkPointSeq;
-            long forkSearchSeed = CloneableRandom.deriveSeed(baseSeed, 0x517CC1B727220A95L ^ fpId);
 
             try {
                 // Verify combat did not start and check stack references per swap
@@ -1006,7 +972,7 @@ final class CounterfactualRunner {
                     ctrlCopy.getTriggerHandler().resetActiveTriggers();
                     GameTracker ctrlTracker = GameTracker.forkedFrom(ctrlCopy, maxRounds, baseTracker);
                     ctrlCopier.release();
-                    control = new ControlFork(fpId, forkSearchSeed, ctrlCopy, ctrlTracker, savedRng.copy());
+                    control = new ControlFork(fpId, ctrlCopy, ctrlTracker, savedRng.copy());
                 } catch (Throwable t) {
                     t.printStackTrace(System.err);
                     String err = "control copy failed: " + t.getClass().getSimpleName() + ": " + t.getMessage();
@@ -1017,7 +983,7 @@ final class CounterfactualRunner {
                 }
 
                 for (PendingFork pf : copyEligible) {
-                    savedBranches.put(pf.swap.index, captureVariantFork(pf, target, forkSearchSeed, control, savedRng));
+                    savedBranches.put(pf.swap.index, captureVariantFork(pf, target, control, savedRng));
                 }
             } finally {
                 // Restore base game's RNG to exact pre-capture state so base game is untouched!
@@ -1046,11 +1012,11 @@ final class CounterfactualRunner {
         private SavedBranch fallbackFromStart(PendingFork pf, String reason) {
             return new SavedBranch(
                     pf.swap, ForkMode.FROM_START_FALLBACK, pf.reason, pf.touchRound, pf.touchTurn,
-                    baseSeed, null, null, null, null, reason);
+                    null, null, null, null, reason);
         }
 
         private SavedBranch captureVariantFork(
-                PendingFork pf, Player target, long forkSearchSeed, ControlFork control, CloneableRandom savedRng) {
+                PendingFork pf, Player target, ControlFork control, CloneableRandom savedRng) {
             if (pf.expectedZone == ZoneType.Battlefield || pf.expectedZone == ZoneType.Stack) {
                 return fallbackFromStart(pf, "card entered " + pf.expectedZone + " before priority boundary");
             }
@@ -1074,7 +1040,7 @@ final class CounterfactualRunner {
 
                 return new SavedBranch(
                         pf.swap, ForkMode.GAME_COPIER, pf.reason, pf.touchRound, pf.touchTurn,
-                        forkSearchSeed, control, copy, branchTracker, savedRng.copy(), null);
+                        control, copy, branchTracker, savedRng.copy(), null);
             } catch (Throwable t) {
                 t.printStackTrace(System.err);
                 return fallbackFromStart(pf, t.getClass().getSimpleName() + ": " + t.getMessage());

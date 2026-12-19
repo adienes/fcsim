@@ -18,7 +18,7 @@ from pathlib import Path
 
 from ..cards import CardDatabase
 from ..play.gamedir import slug
-from .pod import _load_seat_specs, search_payload
+from .pod import _load_seat_specs
 from .runtime import ForgeError, ForgeTimeoutError, ForgeWorker
 from .stats import ebh_reject, latin_square_schedule, msprt_paired
 
@@ -324,8 +324,6 @@ def run_counterfactual_batch(
     workers: int = 1,
     seed: int | None = None,
     target_index: int = 0,
-    pilot: str = "ai",
-    search: dict | None = None,
     max_rounds: int = 15,
     timeout_seconds: int = 600,
     branch_timeout_seconds: int = 300,
@@ -342,8 +340,6 @@ def run_counterfactual_batch(
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run ``games`` amortized Branch-at-Draw counterfactual pods across persistent Forge JVM workers."""
-    if pilot not in ("ai", "search"):
-        raise ValueError(f"Counterfactual runner supports pilot 'ai' or 'search', got {pilot!r}.")
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     if not swaps:
@@ -389,10 +385,9 @@ def run_counterfactual_batch(
 
     safe_echo(
         f"Starting {n_workers} Forge worker(s) for {len(jobs)} Branch-at-Draw game(s) "
-        f"watching {len(swaps)} swap(s) on {names[target_index]} ({pilot.upper()})"
+        f"watching {len(swaps)} swap(s) on {names[target_index]} (AI)"
     )
 
-    search_arg = search_payload(search) if pilot == "search" else None
     workers_created: list[ForgeWorker] = []
     records: list[dict] = []
 
@@ -417,7 +412,7 @@ def run_counterfactual_batch(
                 seat_payloads.append(
                     {
                         "name": s["name"],
-                        "mode": pilot,
+                        "mode": "ai",
                         "commanders": s["commanders"],
                         "main": s["main"],
                     }
@@ -435,7 +430,6 @@ def run_counterfactual_batch(
                     branch_timeout_seconds=branch_timeout_seconds,
                     watchdog_seconds=watchdog_seconds,
                     ai_simulation=ai_simulation,
-                    search=search_arg,
                 )
             except (ForgeTimeoutError, ForgeError) as exc:
                 is_to = isinstance(exc, ForgeTimeoutError)
@@ -491,7 +485,7 @@ def run_counterfactual_batch(
     summary["directory"] = str(batch_dir)
     summary["wall_seconds"] = round(time.monotonic() - t_batch, 2)
     summary["base_seed"] = base_seed
-    summary["pilot"] = pilot
+    summary["pilot"] = "ai"
     summary["target_deck"] = names[target_index]
 
     (batch_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

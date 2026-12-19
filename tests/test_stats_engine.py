@@ -469,76 +469,10 @@ def test_compact_jsonl_truncation_nested_and_cli_parsing(tmp_path: Path):
     cf_args = p.parse_args([
         "forge", "counterfact", "a.txt", "b.txt",
         "--swap", "Lightning Bolt -> Abrade", "--swap", "Opt -> Ponder",
-        "--games", "10", "--latin-square", "--pilot", "ai",
+        "--games", "10", "--latin-square",
     ])
     assert cf_args.forge_action == "counterfact"
     assert [parse_swap_spec(s) for s in cf_args.swap] == [("Lightning Bolt", "Abrade"), ("Opt", "Ponder")]
-
-
-def test_fit_search_eval_gbm_loads_compact_jsonl_and_standard_without_duplicates(tmp_path: Path):
-    """fit_search_eval_gbm.load() supports both standard games/<id>/ and --compact-jsonl layouts cleanly."""
-    import importlib.util
-
-    script_path = Path(__file__).resolve().parents[1] / "scripts" / "fit_search_eval_gbm.py"
-    spec = importlib.util.spec_from_file_location("fit_search_eval_gbm", script_path)
-    assert spec is not None and spec.loader is not None
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-
-    features = ["life", "hand", "lands", "creatures", "artifacts", "enchantments", "planeswalkers"]
-    pos_table_1 = {
-        "features": features,
-        "seats": ["Gandalf", "Rakdos"],
-        "rows": [
-            {"round": 2, "f": [[40, 5, 2, 1, 1, 0, 0], [38, 4, 2, 2, 0, 1, 0]]},
-            {"round": 6, "final": True, "f": [[25, 2, 6, 3, 1, 0, 0], None]},
-        ],
-    }
-    pos_table_2 = {
-        "features": features,
-        "seats": ["Gandalf", "Rakdos"],
-        "rows": [
-            {"round": 3, "f": [[35, 3, 3, 0, 1, 0, 1], [39, 6, 3, 2, 0, 0, 0]]},
-        ],
-    }
-
-    # Compact JSONL batch with two shards, a draw, a missing-positions game, and a truncated trailing line
-    compact = tmp_path / "compact_batch"
-    (compact / "positions").mkdir(parents=True)
-    (compact / "positions" / "game-001.json").write_text(json.dumps(pos_table_1), encoding="utf-8")
-    (compact / "positions" / "game-002.json").write_text(json.dumps(pos_table_2), encoding="utf-8")
-    (compact / "positions" / "game-003.json").write_text(json.dumps(pos_table_2), encoding="utf-8")
-    r1 = {"kind": "game_result", "game_id": "game-001", "seed": 101, "winner": "Gandalf"}
-    r2 = {"kind": "game_result", "game_id": "game-002", "seed": 102, "winner": "Rakdos"}
-    r_draw = {"kind": "game_result", "game_id": "game-003", "seed": 103, "winner": None}
-    r_nopos = {"kind": "game_result", "game_id": "game-004", "seed": 104, "winner": "Gandalf"}
-    (compact / "results-000.jsonl").write_text(json.dumps(r1) + "\n" + json.dumps(r_draw) + "\n{truncated", encoding="utf-8")
-    (compact / "results-001.jsonl").write_text(json.dumps(r2) + "\n" + json.dumps(r_nopos) + "\n", encoding="utf-8")
-
-    # Standard layout batch mirroring game-001 to verify ID & feature parity
-    std = tmp_path / "std_batch"
-    g1_dir = std / "games" / "game-001"
-    g1_dir.mkdir(parents=True)
-    (g1_dir / "result.json").write_text(json.dumps(r1), encoding="utf-8")
-    (g1_dir / "positions.json").write_text(json.dumps(pos_table_1), encoding="utf-8")
-
-    names_c, games_c, skipped_c = mod.load([compact])
-    assert names_c == [*features, "cards"]
-    assert skipped_c == {"draw": 1, "no positions": 0}
-    assert [g["winner"] for g in games_c] == [0, 1]
-    assert len(games_c[0]["rows"]) == 1 and games_c[0]["rows"][0]["round"] == 2
-    # cards = hand + lands + creatures + artifacts + enchantments + planeswalkers = 5+2+1+1+0+0 = 9
-    assert float(games_c[0]["rows"][0]["x"][0][-1]) == 9.0
-
-    # Standard and compact layouts produce identical game IDs for the same game
-    names_s, games_s, _ = mod.load([std])
-    assert names_s == names_c
-    assert games_s[0]["id"] == games_c[0]["id"] == "games/game-001101"
-
-    # Mixed + duplicate inputs do not double-load
-    _, games_both, _ = mod.load([std, compact, compact])
-    assert len(games_both) == 3
-    assert [g["src"] for g in games_both] == ["std_batch", "compact_batch", "compact_batch"]
 
 
 def test_frame_reader_edge_cases_and_watchdog_kills_wedged_worker(monkeypatch):
@@ -772,47 +706,6 @@ def test_live_game_tracker_finish_order_and_initial_pos(live_worker: ForgeWorker
         assert 1.0 <= seat["finish_rank"] <= 4.0
 
 
-def test_live_search_score_samples_deduplicated_and_elected_seat(live_worker: ForgeWorker):
-    """GBM omits score_samples; Forge evaluator emits on elected lowest-index search seat only (even when seat 0 is AI!)."""
-    from fcsim.forge.pod import search_payload
-
-    seats = _make_2p_seats("Lightning Bolt", mode="search")
-    res_gbm = live_worker.run_game(
-        game_id="search-gbm-dedup",
-        seed=5,
-        seats=seats,
-        max_rounds=2,
-        include_log=False,
-        search=search_payload({"candidates": 2, "rollouts": 1, "evaluator": "gbm", "decisions": "none"}),
-    )
-    for st in res_gbm["stats"]["seats"]:
-        assert "score_samples" not in st["search"]
-
-    res_forge = live_worker.run_game(
-        game_id="search-forge-dedup",
-        seed=5,
-        seats=seats,
-        max_rounds=2,
-        include_log=False,
-        search=search_payload({"candidates": 2, "rollouts": 1, "evaluator": "forge", "decisions": "none"}),
-    )
-    assert "score_samples" in res_forge["stats"]["seats"][0]["search"]
-    assert "score_samples" not in res_forge["stats"]["seats"][1]["search"]
-
-    # Asymmetric search-seat (seat 0 AI, seat 1 search): seat 1 is elected to sample!
-    asym = _make_2p_seats("Lightning Bolt", mode="ai")
-    asym[1]["mode"] = "search"
-    res_asym = live_worker.run_game(
-        game_id="search-forge-asym",
-        seed=5,
-        seats=asym,
-        max_rounds=2,
-        include_log=False,
-        search=search_payload({"candidates": 2, "rollouts": 1, "evaluator": "forge", "decisions": "none"}),
-    )
-    assert "score_samples" in res_asym["stats"]["seats"][1]["search"]
-
-
 def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_worker: ForgeWorker):
     """End-to-end verification of Multi-Slot Branch-at-Draw via GameCopier:
     1. RNG neutrality: base game with K captures matches a plain run_game on the same seed identically!
@@ -914,35 +807,3 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
     rendered = render_counterfactual_report(summary)
     assert "BRANCH-AT-DRAW COUNTERFACTUAL REPORT" in rendered
     assert "e-BH" in rendered
-
-
-def test_live_branch_at_draw_with_search_pilot_matched_control(live_worker: ForgeWorker):
-    """Verify Branch-at-Draw with pilot='search' gives exact 0.0 delta on a no-op swap via matched control."""
-    from fcsim.forge.pod import search_payload
-
-    seats = _make_2p_seats("Lightning Bolt", mode="search")
-    swaps = [
-        {"id": "noop-bolt", "out": "Lightning Bolt", "in": "Lightning Bolt"},
-        {"id": "shock-to-strike", "out": "Shock", "in": "Volcanic Hammer"},
-    ]
-    res = live_worker.run_counterfactual(
-        game_id="cf-search-smoke",
-        seed=42,
-        seats=seats,
-        swaps=swaps,
-        target_seat=0,
-        max_rounds=3,
-        timeout_seconds=60,
-        branch_timeout_seconds=60,
-        search=search_payload({"candidates": 2, "rollouts": 1, "evaluator": "gbm", "decisions": "none"}),
-    )
-    assert res["kind"] == "counterfactual_result"
-    assert "error" not in res["base"]
-    by_id = {b["id"]: b for b in res["branches"]}
-    assert "error" not in by_id["noop-bolt"]
-    if by_id["noop-bolt"].get("touched"):
-        if by_id["noop-bolt"]["fork_mode"] == "game_copier":
-            assert by_id["noop-bolt"]["target_won"] == by_id["noop-bolt"]["control_target_won"]
-            assert by_id["noop-bolt"]["finish_order"] == by_id["noop-bolt"]["control_finish_order"]
-        else:
-            assert by_id["noop-bolt"]["target_won"] == res["base"]["target_won"]

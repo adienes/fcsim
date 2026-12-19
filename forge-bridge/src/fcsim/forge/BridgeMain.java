@@ -27,7 +27,6 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -177,25 +176,6 @@ public final class BridgeMain {
         protocol.send(res);
     }
 
-    private static Set<String> deckCardNames(JsonArray commanders, JsonArray mainCards) {
-        Set<String> names = new HashSet<>();
-        if (commanders != null) {
-            for (JsonElement el : commanders) {
-                names.add(el.getAsString());
-            }
-        }
-        if (mainCards != null) {
-            for (JsonElement el : mainCards) {
-                if (el.isJsonObject()) {
-                    names.add(el.getAsJsonObject().get("name").getAsString());
-                } else {
-                    names.add(el.getAsString());
-                }
-            }
-        }
-        return names;
-    }
-
     static Deck buildDeck(String deckName, JsonArray commanders, JsonArray mainCards, List<PaperCard> slotOrderOut) {
         Deck deck = new Deck(deckName);
         CardPool cmdPool = deck.getOrCreate(DeckSection.Commander);
@@ -251,7 +231,6 @@ public final class BridgeMain {
         int timeoutSec = cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 1800;
         boolean includeLog = !cmd.has("include_log") || cmd.get("include_log").getAsBoolean();
         boolean useSimAi = cmd.has("ai_simulation") && cmd.get("ai_simulation").getAsBoolean();
-        boolean recordPositions = cmd.has("positions") && cmd.get("positions").getAsBoolean();
 
         MyRandom.setRandom(new CloneableRandom(seed));
 
@@ -259,12 +238,7 @@ public final class BridgeMain {
         List<RegisteredPlayer> players = new ArrayList<>();
         List<List<PaperCard>> seatSlotCards = new ArrayList<>();
         List<LlmLobbyPlayer> llmLobbies = new ArrayList<>();
-        List<SearchLobbyPlayer> searchLobbies = new ArrayList<>();
-        List<HybridLobbyPlayer> hybridLobbies = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
-        // One search program and budget for every seat that has "mode": "search" or "hybrid"
-        SearchConfig searchCfg = SearchConfig.fromJson(cmd.has("search") ? cmd.getAsJsonObject("search") : null, seed);
-        HybridConfig hybridCfg = HybridConfig.fromJson(cmd.has("hybrid") ? cmd.getAsJsonObject("hybrid") : null);
 
         for (int i = 0; i < seatsJson.size(); i++) {
             JsonObject s = seatsJson.get(i).getAsJsonObject();
@@ -281,40 +255,12 @@ public final class BridgeMain {
 
             LobbyPlayer lp;
             if ("llm".equalsIgnoreCase(mode)) {
-                // "llm_facts": "sim": the search, with the same budget, simulates the options this seat is asked about
-                boolean facts = cmd.has("llm_facts") && "sim".equals(cmd.get("llm_facts").getAsString());
-                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i, facts ? searchCfg : null);
+                LlmLobbyPlayer llmLp = new LlmLobbyPlayer(name, aiOpts, protocol, i);
                 llmLobbies.add(llmLp);
-                searchLobbies.add(null);
-                hybridLobbies.add(null);
                 lp = llmLp;
-            } else if ("hybrid".equalsIgnoreCase(mode)) {
-                DeckBrain brain = null;
-                if (s.has("brain") && s.get("brain").isJsonObject()) {
-                    Set<String> cardNames = deckCardNames(s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
-                    brain = DeckBrain.fromJson(s.getAsJsonObject("brain"), cardNames);
-                }
-                HybridLobbyPlayer hybLp = new HybridLobbyPlayer(name, aiOpts, protocol, i, searchCfg, hybridCfg, brain);
-                llmLobbies.add(null);
-                searchLobbies.add(null);
-                hybridLobbies.add(hybLp);
-                lp = hybLp;
-            } else if ("search".equalsIgnoreCase(mode)) {
-                DeckBrain brain = null;
-                if (s.has("brain") && s.get("brain").isJsonObject()) {
-                    Set<String> cardNames = deckCardNames(s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
-                    brain = DeckBrain.fromJson(s.getAsJsonObject("brain"), cardNames);
-                }
-                SearchLobbyPlayer searchLp = new SearchLobbyPlayer(name, i, searchCfg, brain);
-                llmLobbies.add(null);
-                searchLobbies.add(searchLp);
-                hybridLobbies.add(null);
-                lp = searchLp;
             } else {
                 LobbyPlayerAi aiLp = new LobbyPlayerAi(name, aiOpts);
                 llmLobbies.add(null);
-                searchLobbies.add(null);
-                hybridLobbies.add(null);
                 lp = aiLp;
             }
             rp.setPlayer(lp);
@@ -331,24 +277,11 @@ public final class BridgeMain {
         game.subscribeToEvents(crnShuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
         tracker.setCrnShuffler(crnShuffler);
-        // Elect only the lowest-index search seat to emit score_samples (prevents 4x bloat while supporting search-seat)
-        boolean electedScoreSampler = false;
-        for (SearchLobbyPlayer sl : searchLobbies) {
-            if (sl != null && sl.getController() != null) {
-                sl.getController().setEmitScoreSamples(!electedScoreSampler);
-                electedScoreSampler = true;
-            }
-        }
         if (timeoutSec > 0) {
             long waitedAtStart = protocol.waitedMillis();
             tracker.setDeadline(t0 + timeoutSec * 1000L, () -> protocol.waitedMillis() - waitedAtStart);
         }
         game.subscribeToEvents(tracker);
-        // Every player's position features at the end of each turn, for fitting the search pilot's evaluator
-        PositionRecorder positions = recordPositions ? new PositionRecorder(game) : null;
-        if (positions != null) {
-            game.subscribeToEvents(positions);
-        }
 
         String error = null;
         try {
@@ -396,9 +329,8 @@ public final class BridgeMain {
         res.addProperty("win_condition", winCondition);
 
         JsonObject stats = tracker.toJson();
-        // Attach per-seat LLM / Search / Hybrid telemetry and mode
+        // Attach per-seat LLM telemetry and mode
         JsonArray seatArr = stats.getAsJsonArray("seats");
-        JsonArray allDisagreements = new JsonArray();
         for (int i = 0; i < seatArr.size() && i < llmLobbies.size(); i++) {
             JsonObject so = seatArr.get(i).getAsJsonObject();
             so.addProperty("mode", seatModes.get(i));
@@ -414,51 +346,9 @@ public final class BridgeMain {
                 c.getDroppedCasts().forEach(dropped::addProperty);
                 so.add("dropped_casts", dropped);
                 so.addProperty("auto_passes", c.getAutoPasses());
-                if (c.getAdvisor() != null) {
-                    so.add("facts", c.getAdvisor().stats.toJson());
-                }
             }
-            SearchLobbyPlayer sl = searchLobbies.get(i);
-            if (sl != null && sl.getController() != null) {
-                so.add("search", sl.getController().stats.toJson());
-                if (sl.getController().brain != null) {
-                    so.add("brain", sl.getController().brainStats.toJson());
-                }
-            }
-            HybridLobbyPlayer hl = hybridLobbies.get(i);
-            if (hl != null && hl.getController() != null) {
-                HybridPlayerController hc = hl.getController();
-                LlmPlayerController lc = hc.getLlmController();
-                so.addProperty("llm_calls", lc.getLlmCalls());
-                so.addProperty("ai_fallbacks", lc.getAiFallbacks());
-                JsonObject reasons = new JsonObject();
-                lc.getFallbackReasons().forEach(reasons::addProperty);
-                so.add("fallback_reasons", reasons);
-                JsonObject dropped = new JsonObject();
-                lc.getDroppedCasts().forEach(dropped::addProperty);
-                so.add("dropped_casts", dropped);
-                so.addProperty("auto_passes", lc.getAutoPasses() + hc.stats.autoPasses);
-                so.add("search", hc.getSearchController().stats.toJson());
-                so.add("hybrid", hc.stats.toJson());
-                for (JsonElement d : hc.stats.disagreementLog) {
-                    allDisagreements.add(d);
-                }
-            }
-        }
-        boolean hasSearch = !searchLobbies.stream().allMatch(java.util.Objects::isNull);
-        boolean hasHybrid = !hybridLobbies.stream().allMatch(java.util.Objects::isNull);
-        if (hasSearch || hasHybrid) {
-            res.add("search_config", searchCfg.toJson());
-        }
-        if (hasHybrid) {
-            res.add("hybrid_config", hybridCfg.toJson());
-            res.add("disagreements", allDisagreements);
         }
         res.add("stats", stats);
-        if (positions != null) {
-            positions.finish();
-            res.add("positions", positions.toJson());
-        }
 
         if (includeLog) {
             JsonArray logArr = new JsonArray();
