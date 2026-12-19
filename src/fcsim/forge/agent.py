@@ -23,7 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..agents import BudgetExceeded, LimitReached, Runner, RunnerError, seconds_until_reset
+from ..agents import Halt, LimitReached, Reply, Runner, RunnerError, UnusableReply, seconds_until_reset
 
 DECISIONS = (
     "mulligan", "mulligan_bottom", "choose_action", "choose_loop", "declare_attackers", "declare_blockers",
@@ -364,16 +364,18 @@ class Pilot:
     calls: int = 0
     seconds: float = 0.0
     cost_usd: float = 0.0
+    unpriced_calls: int = 0  # calls with no price: `cost_usd` leaves them out, so it is a floor, not an estimate
     fallbacks: int = 0
     fallback_reasons: Counter[str] = field(default_factory=Counter)
     history: list[dict] = field(default_factory=list)
 
     def decide(self, frame: dict) -> dict:
         """The seat's answer to one of Forge's questions; or `{"fallback_ai": True}` with the reason, for Forge's AI to answer
-        it, which is counted and written to the decisions log. A subscription limit is not a fallback: `LimitReached`."""
+        it, which is counted and written to the decisions log. A limit reached, or an API that refuses every request, is not
+        a fallback: `Halt` stops the game."""
         try:
             return self._decide(frame)
-        except LimitReached:
+        except Halt:
             raise
         except Exception as exc:  # noqa: BLE001 - a fault of ours on the way to an answer: Forge's AI answers, and why is kept
             return self._fallback(frame, f"bridge error: {type(exc).__name__}: {exc}")
@@ -454,11 +456,8 @@ class SeatAgent(Pilot):
     # Antigravity's quota ran out in game 11, and games 11 to 20 were played more and more by Forge, the last of them wholly.
     wait_for_limit: bool = False
     sleep: Callable[[float], None] = time.sleep
-    budget_exhausted: bool = False
 
     def _decide(self, frame: dict) -> dict:
-        if self.budget_exhausted:
-            return self._fallback(frame, "budget: the run's limit was reached earlier in the game")
         decision = frame.get("decision", "")
         if decision not in DECISIONS:
             return self._fallback(frame, f"no such decision {decision!r}")
@@ -472,33 +471,39 @@ class SeatAgent(Pilot):
         err = None
         for _ in range(2):
             t0 = time.monotonic()
-            reply = self._ask(prompt, schema)
-            if isinstance(reply, str):
-                return self._fallback(frame, reply)
+            reply, err = self._ask(prompt, schema)
+            if reply is None:
+                return self._fallback(frame, err)
             spent += reply.seconds or round(time.monotonic() - t0, 2)
             self.calls += 1
             if reply.cost_usd is not None:
                 self.cost_usd += reply.cost_usd
+            else:
+                self.unpriced_calls += 1
             cost += reply.estimated_cost_usd or 0.0
-            err = check_answer(frame, reply.data)
+            err = err or check_answer(frame, reply.data)
             if err is None:
                 return self._record(frame, reply.data, spent, round(cost, 6))
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")
 
-    def _ask(self, prompt: str, schema: dict):
-        """The runner's reply, waiting out a subscription limit if told to; or, when there is no reply to be had, why."""
+    def _ask(self, prompt: str, schema: dict) -> tuple[Reply | None, str | None]:
+        """The runner's reply and what is wrong with it, if anything, waiting out a subscription limit if told to; or no
+        reply and why there is none. A billed reply without a usable answer comes back with its fault, to be asked again
+        and counted like any other call."""
         while True:
             try:
-                return self.runner.ask(self.system_prompt, prompt, schema=schema)
-            except BudgetExceeded as exc:
-                self.budget_exhausted = True
-                self._say(f"  [{self.name}] LLM budget reached; finishing game with Forge AI fallback.")
-                return f"budget: {exc}"
+                return self.runner.ask(self.system_prompt, prompt, schema=schema), None
+            except UnusableReply as exc:
+                return exc.reply, str(exc)
+            except Halt:
+                # A spent budget once came here and handed the rest of the game to Forge's AI, and a shared budget the rest
+                # of the run: Forge against Forge, recorded as the pilots' games.
+                raise
             except RunnerError as exc:
                 wait = seconds_until_reset(str(exc))
                 if wait is None:
-                    return f"model error: {exc}"
+                    return None, f"model error: {exc}"
                 if not self.wait_for_limit:
                     raise LimitReached(str(exc), wait) from exc
                 self._say(f"  [{self.name}] subscription limit reached; waiting {wait // 60} minutes for it to reset, then asking again.")

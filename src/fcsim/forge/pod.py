@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from ..agents import Budget, LimitReached, Runner
+from ..agents import Budget, Halt, LimitReached, Runner
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
@@ -141,9 +141,9 @@ def play_forge_batch(
     is amortized across the whole batch. Saves per-game JSON results, LLM decision logs, and a
     batch summary report under `out_root`.
 
-    A subscription limit reached by a pilot stops the batch: the game it came in is recorded as stopped and left out of
-    the win rates, and the games not yet begun are not played. With `wait_for_limit`, the pilot waits for the limit to
-    reset and the game goes on.
+    A pilot that can go no further (`Halt`: a subscription limit, the run's budget spent, an API that refuses every
+    request) stops the batch: the game it came in is recorded as stopped and left out of the win rates, and the games not
+    yet begun are not played. With `wait_for_limit`, a pilot waits for a subscription limit to reset and the game goes on.
 
     `pilot` says who answers the seats `llm_seats` names: "llm" (a model, through `runner_factory`) or "random" (a seeded
     random choice among the legal options, no model calls).
@@ -227,7 +227,7 @@ def play_forge_batch(
     print_lock = threading.Lock()
     jsonl_lock = threading.Lock()
     jsonl_written = [0]
-    halted: list[str] = []  # why the batch stopped early, once a pilot has reached a subscription limit
+    halted: list[str] = []  # why the batch stopped early, once a pilot could go no further (`Halt`)
     t_batch = time.monotonic()
 
     def safe_echo(msg: str) -> None:
@@ -316,6 +316,9 @@ def play_forge_batch(
             halted.append(f"game {game_num}: subscription limit reached, resets in about {hours}h{minutes:02d}m: {str(exc)[:300].rstrip('.')}")
             res = {"kind": "game_result", "game_id": game_id, "seed": g_seed, "stopped": f"subscription limit: {str(exc)[:500]}",
                    "resets_in_seconds": exc.seconds}
+        except Halt as exc:
+            halted.append(f"game {game_num}: {str(exc)[:300].rstrip('.')}")
+            res = {"kind": "game_result", "game_id": game_id, "seed": g_seed, "stopped": f"{type(exc).__name__}: {str(exc)[:500]}"}
         finally:
             worker_pool.put(worker)
             for agent in agents.values():
@@ -350,13 +353,16 @@ def play_forge_batch(
             res["llm"] = {
                 "calls": sum(a.calls for a in agents.values()),
                 "seconds": round(sum(a.seconds for a in agents.values()), 2),
-                "estimated_cost_usd": round(sum(a.cost_usd for a in agents.values()), 4),
+                # None, not a low figure, when any call had no price
+                "estimated_cost_usd": None if any(a.unpriced_calls for a in agents.values())
+                else round(sum(a.cost_usd for a in agents.values()), 4),
                 "fallbacks": sum(a.fallbacks for a in agents.values()),
                 "by_seat": {
                     a.name: {
                         "calls": a.calls,
                         "seconds": round(a.seconds, 2),
-                        "estimated_cost_usd": round(a.cost_usd, 4),
+                        "estimated_cost_usd": None if a.unpriced_calls else round(a.cost_usd, 4),
+                        "unpriced_calls": a.unpriced_calls,
                         "fallbacks": a.fallbacks,
                         "fallback_reasons": dict(a.fallback_reasons.most_common()),
                     }
@@ -383,7 +389,8 @@ def play_forge_batch(
         elapsed_s = (res.get("elapsed_ms") or 0) / 1000.0
         llm_note = ""
         if "llm" in res:
-            llm_note = f" | LLM {res['llm']['calls']} calls (${res['llm']['estimated_cost_usd']:.2f})"
+            cost = res["llm"]["estimated_cost_usd"]
+            llm_note = f" | LLM {res['llm']['calls']} calls ({'cost unknown' if cost is None else f'${cost:.2f}'})"
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 
@@ -409,7 +416,7 @@ def play_forge_batch(
             w.close()
     if halted:
         safe_echo(f"Stopped early, {games - len(results)} game(s) not played: " + "; ".join(halted)
-                  + ". Run again after the reset, or with --wait-for-limit to wait for it.")
+                  + (". Run again after the reset, or with --wait-for-limit to wait for it." if any("subscription limit" in h for h in halted) else "."))
 
     wall_seconds = round(time.monotonic() - t_batch, 2)
     summary = aggregate_forge([batch_dir])

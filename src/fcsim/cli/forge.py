@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from ..agents import BACKENDS, make_runner
+from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
 from ..forge.evolve import classify_deck_bracket
 from ..forge import (
@@ -109,8 +110,9 @@ def parsers(commands) -> None:
     pod.add_argument(
         "--session-turns",
         type=int,
-        default=60,
-        help="Max decisions per persistent stream-json session before recycling (default 60)",
+        default=SESSION_TURNS,
+        help=f"Max decisions per persistent stream-json session before recycling (default {SESSION_TURNS}: past it a Haiku 5.5 "
+        "session's prompts cross the 100,000-token price tier)",
     )
     pod.add_argument(
         "--wait-for-limit",
@@ -165,7 +167,7 @@ def parsers(commands) -> None:
     evo.add_argument("--no-primers", dest="primers", action="store_false", help="Disable deck primers")
     evo.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
     evo.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
-    evo.add_argument("--session-turns", type=int, default=60, help="Max decisions per stream-json session (default 60)")
+    evo.add_argument("--session-turns", type=int, default=SESSION_TURNS, help=f"Max decisions per stream-json session (default {SESSION_TURNS})")
     evo.add_argument("--max-calls", type=int, default=3000, help="Max LLM calls per stage evaluation batch (default 3000)")
     evo.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
     evo.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")

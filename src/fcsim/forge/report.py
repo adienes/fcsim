@@ -160,7 +160,8 @@ def aggregate_forge(
     tag_registry: Mapping[str, list[str]] | None = None,
 ) -> dict:
     """Aggregate win rates, turn lengths, deck metrics, tag analytics, card impact, and LLM/runtime telemetry. A game a
-    subscription limit stopped part way (`stopped`) is counted apart and in nothing else: it was neither won nor drawn."""
+    pilot's halt stopped part way (`stopped`: a subscription limit, a spent budget, an API refusing every request) is counted
+    apart and in nothing else: it was neither won nor drawn."""
     loaded = load_games(paths)
     games = [g for g in loaded if not g.get("stopped")]
     stopped = len(loaded) - len(games)
@@ -174,6 +175,7 @@ def aggregate_forge(
     total_llm_fallbacks = 0
     total_auto_passes = 0
     total_cost_usd = 0.0
+    unpriced_games = 0  # games whose model calls had no price: left out of the total, and said so
     win_conditions: Counter[str] = Counter()
     fallback_reasons: Counter[str] = Counter()
     dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
@@ -209,6 +211,8 @@ def aggregate_forge(
         rank_map = finish_ranks(fo)
 
         llm_meta = g.get("llm") or {}
+        if llm_meta.get("calls") and llm_meta.get("estimated_cost_usd") is None:
+            unpriced_games += 1
         total_cost_usd += float(llm_meta.get("estimated_cost_usd") or 0.0)
         for seat_llm in (llm_meta.get("by_seat") or {}).values():
             fallback_reasons.update(seat_llm.get("fallback_reasons") or {})
@@ -472,6 +476,7 @@ def aggregate_forge(
         "dropped_casts": dict(dropped_casts.most_common()),
         "auto_passes": total_auto_passes,
         "estimated_cost_usd": round(total_cost_usd, 4),
+        "unpriced_games": unpriced_games,
         "decks": deck_summary,
         "by_tag": by_tag,
         "vs_tag": vs_tag,
@@ -484,18 +489,19 @@ def render_report(summary: dict, *, deck: str | None = None, by_tag: bool = Fals
     n = summary["games"]
     stopped = summary.get("stopped") or 0
     if n == 0:
-        return "No Forge game results found." + (f" ({stopped} stopped by a subscription limit.)" if stopped else "")
+        return "No Forge game results found." + (f" ({stopped} stopped part way.)" if stopped else "")
     lines = [
         f"FORGE SIM REPORT  {n} game(s) ({summary['decided']} decided, {summary['draws']} draw/cap, {summary['errors']} error(s))"
-        + (f"; {stopped} more stopped by a subscription limit, left out" if stopped else ""),
+        + (f"; {stopped} more stopped part way, left out" if stopped else ""),
         f"  Avg rounds: {summary['avg_rounds']:.1f} (decided wins: {summary['avg_win_round'] or '-'}) | "
         f"Engine time: {summary['elapsed_seconds']:.1f}s ({summary['avg_seconds_per_game']:.2f}s/game)",
     ]
-    if summary["llm_calls"] or summary["estimated_cost_usd"]:
+    if summary["llm_calls"] or summary["estimated_cost_usd"] or summary.get("unpriced_games"):
         lines.append(
             f"  LLM telemetry: {summary['llm_calls']} call(s) ({summary['llm_calls'] / n:.1f}/game), "
             f"{summary['auto_passes']} auto-passes, {summary['ai_fallbacks']} AI fallbacks, "
             f"${summary['estimated_cost_usd']:.2f} est. (${summary['estimated_cost_usd'] / n:.2f}/game)"
+            + (f", not counting {summary['unpriced_games']} game(s) with unpriced calls" if summary.get("unpriced_games") else "")
         )
     reasons = summary.get("fallback_reasons") or {}
     if reasons:

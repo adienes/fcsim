@@ -60,11 +60,26 @@ class RunnerError(RuntimeError):
     """The model could not be run, or did not answer in the form asked for."""
 
 
-class BudgetExceeded(RunnerError):
+class UnusableReply(RunnerError):
+    """A reply that came back, and was billed, without an answer in the form asked for: it broke the schema, was cut off,
+    or was declined. It carries the reply, so a caller that asks again can count what the miss cost."""
+
+    def __init__(self, message: str, reply: Reply):
+        super().__init__(message)
+        self.reply = reply
+
+
+class Halt(RunnerError):
+    """No further call will be answered in this run as things stand: a limit is reached, or the API refuses every request
+    (a bad key, no credit, a request it will never accept). A game stops where it is rather than go on with another player
+    in the seat, and a batch stops with it: a game finished by Forge's AI would be recorded as the pilot's."""
+
+
+class BudgetExceeded(Halt):
     """A hard limit was reached. Nothing further is sent."""
 
 
-class LimitReached(RunnerError):
+class LimitReached(Halt):
     """The subscription's limit was reached (Claude Code's session limit, Antigravity's quota): no call will be answered
     until it resets, `seconds` from when this was raised."""
 
@@ -87,6 +102,9 @@ class Budget:
     seconds: float = 0.0
     tokens: dict[str, int] = field(default_factory=dict)
     unpriced_calls: int = 0
+    # Requests that went out and whose reply never came (a reset or a timeout after sending): the server may have run them
+    # and billed them, at a cost no one here knows, so they make the estimate unavailable rather than low.
+    lost_replies: int = 0
 
     def check(self) -> None:
         if self.calls >= self.max_calls:
@@ -110,8 +128,9 @@ class Budget:
 
     def to_dict(self) -> dict:
         return {"calls": self.calls, "max_calls": self.max_calls,
-                "estimated_cost_usd": None if self.unpriced_calls else round(self.cost_usd, 4),
+                "estimated_cost_usd": None if self.unpriced_calls or self.lost_replies else round(self.cost_usd, 4),
                 "reported_cost_usd": round(self.cost_usd, 4), "unpriced_calls": self.unpriced_calls,
+                "lost_replies": self.lost_replies,
                 "max_cost_usd": self.max_cost_usd, "seconds": round(self.seconds, 1), "tokens": self.tokens}
 
 
@@ -141,7 +160,8 @@ class Runner(Protocol):
 def cost_summary(usage: dict) -> str:
     cost = usage["estimated_cost_usd"]
     if cost is None:
-        return (f"USD estimate unavailable for {usage['unpriced_calls']} call(s); "
+        unknown = usage["unpriced_calls"] + usage.get("lost_replies", 0)
+        return (f"USD estimate unavailable for {unknown} call(s); "
                 f"${usage['reported_cost_usd']:.2f} reported for the remaining calls")
     return f"${cost:.2f} estimated at list prices (subscription usage, not a charge)"
 

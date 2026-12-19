@@ -2,8 +2,8 @@
 
 Supports:
   - `anthropic-api`: Anthropic Messages API (`ANTHROPIC_API_KEY`) with `cache_control: {"type": "ephemeral"}`
-    on the system prompt, constant tool schema (preserving prompt cache across varying option counts),
-    client-side per-frame schema validation, and exact token + cache + USD accounting.
+    on the system prompt, structured outputs in one format for every decision frame (preserving the prompt cache
+    across varying option counts), client-side per-frame schema validation, and exact token + cache + USD accounting.
   - `gemini-api`: Google Gemini `generateContent` API (`GEMINI_API_KEY`) with `responseMimeType` +
     `responseSchema`, implicit (or optional TTL-managed explicit `cachedContents`) prefix caching,
     thinking-budget-safe `maxOutputTokens`, and USD accounting.
@@ -28,37 +28,55 @@ import warnings
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import Budget, Reply, RunnerError
+from .runner import _PAUSES, Budget, Halt, Reply, RunnerError, UnusableReply
 from .stream import compact_schema_instruction, extract_json_object, validate_against_schema
 
-DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5"
+# The cheapest current model: this backend is billed by the token, and the owner's own API batches run Haiku 5.5. Haiku 4.5,
+# the old default, rejects the `effort` the pod sends by default.
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
 DEFAULT_OPENAI_COMPAT_BASE = "http://127.0.0.1:8080/v1"
 DEFAULT_OPENAI_COMPAT_MODEL = "local"
 
-_RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504, 529})
-_DEFAULT_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
+# The pauses the CLI runners take before trying a failed call again: an overloaded API or a rate limit seldom clears in
+# seconds, and four tries in fifteen seconds once handed a decision to Forge's AI. A `retry-after` header overrides them.
+_DEFAULT_RETRY_DELAYS: tuple[float, ...] = tuple(float(p) for p in _PAUSES)
+_MAX_RETRY_AFTER = 900.0  # seconds: past this a header is more likely a mistake than a plan
 
 # Protects shared Budget instances accessed concurrently across Forge worker threads.
 _BUDGET_LOCK = threading.Lock()
 
-# Prices in USD per 1M tokens: (input_per_m, output_per_m).
-# Matched by longest prefix against the lowercased model name.
-_ANTHROPIC_PRICES: dict[str, tuple[float, float]] = {
-    "claude-opus-5": (5.0, 25.0),
-    "claude-sonnet-5": (3.0, 15.0),
-    "claude-haiku-5": (1.0, 5.0),
-    "claude-opus-4-6": (5.0, 25.0),
-    "claude-opus-4-5": (5.0, 25.0),
-    "claude-opus-4": (15.0, 75.0),
-    "claude-3-opus": (15.0, 75.0),
-    "claude-sonnet-4": (3.0, 15.0),
-    "claude-3-7-sonnet": (3.0, 15.0),
-    "claude-3-5-sonnet": (3.0, 15.0),
-    "claude-haiku-4-5": (1.0, 5.0),
-    "claude-3-5-haiku": (0.80, 4.0),
-    "claude-3-haiku": (0.25, 1.25),
+# USD per million tokens as (base input, cache hit, output), from the docs' pricing page, "Model pricing". Cache hits are
+# listed rather than derived: they are 0.025x base input on Fable and Mythos 5.1-5.2, 0.05x on Opus 5.5 and Sonnet 5.5, and
+# 0.1x elsewhere. Cache writes are derived ("Prompt caching": 5-minute writes 1.25x base input, 1-hour writes 2x). Each
+# model maps prompt lengths to rates: a request whose prompt (input, cache reads and cache writes together) is over a key
+# pays that key's rates ("Long context pricing": Haiku 5.5 over 100,000 tokens). Keys are exact model ids, matched after
+# a date suffix is removed: a prefix match once priced Haiku 5.5 as Haiku 5's guess, and would price a new model as an old one.
+_ANTHROPIC_PRICES: dict[str, dict[int, tuple[float, float, float]]] = {
+    "claude-fable-5-2": {0: (8.0, 0.20, 40.0)},
+    "claude-mythos-5-2": {0: (8.0, 0.20, 40.0)},
+    "claude-fable-5-1": {0: (10.0, 0.25, 50.0)},
+    "claude-mythos-5-1": {0: (10.0, 0.25, 50.0)},
+    "claude-fable-5": {0: (10.0, 1.0, 50.0)},
+    "claude-mythos-5": {0: (10.0, 1.0, 50.0)},
+    "claude-opus-5-5": {0: (4.0, 0.20, 20.0)},
+    "claude-opus-5": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-8": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-7": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-6": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-5": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-1": {0: (15.0, 1.50, 75.0)},
+    "claude-opus-4": {0: (15.0, 1.50, 75.0)},
+    "claude-sonnet-5-5": {0: (2.0, 0.10, 10.0)},
+    "claude-sonnet-5": {0: (2.0, 0.20, 10.0)},
+    "claude-sonnet-4-6": {0: (3.0, 0.30, 15.0)},
+    "claude-sonnet-4-5": {0: (3.0, 0.30, 15.0)},
+    "claude-sonnet-4": {0: (3.0, 0.30, 15.0)},
+    "claude-haiku-5-5": {0: (0.10, 0.01, 0.50), 100_000: (0.50, 0.05, 2.50)},
+    "claude-haiku-4-5": {0: (1.0, 0.10, 5.0)},
 }
+_CACHE_WRITE_5M = 1.25
+_CACHE_WRITE_1H = 2.0
 
 # Prices in USD per 1M tokens: (input_per_m, cache_read_per_m, output_per_m).
 _GEMINI_PRICES: dict[str, tuple[float, float, float]] = {
@@ -87,27 +105,83 @@ _GEMINI_EFFORT_BUDGETS: dict[str, int] = {
     "max": 8192,
 }
 
-# Invariant Anthropic tool definition for Forge decision frames. Because Anthropic's prompt cache prefix is
-# ordered (tools -> system -> messages), keeping `tools` byte-for-byte identical across frames with varying
-# option counts prevents invalidating the cached system prompt on every decision. Exact per-frame bounds are
-# already stated in the user prompt and validated strictly client-side.
-_STATIC_DECISION_TOOL: dict[str, Any] = {
-    "name": "answer",
-    "description": (
-        "Submit the structured decision answer. Use `choices` (array of integer option indices) for option frames, "
-        "or `number` (integer) for bounded-number frames, plus a concise `why`."
-    ),
-    "input_schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["why"],
-        "properties": {
-            "choices": {"type": "array", "items": {"type": "integer"}},
-            "number": {"type": "integer"},
-            "why": {"type": "string", "description": "One short sentence."},
-        },
+# One output format for every Forge decision frame, sent byte for byte the same: the docs say changing
+# `output_config.format` invalidates the prompt cache, and the cached system prompt (deck list, primer) is most of each
+# request. So the frame's own bounds stay out of it. Strict mode could not carry most of them anyway: it rejects
+# `minimum`, `maximum`, `maxItems` and `uniqueItems` with a 400, and takes `minItems` only as 0 or 1; an `enum` of the legal
+# indices would fit, at the price of a new format, and a new cache, whenever the option count changed. The prompt states
+# the bounds, `validate_against_schema` checks them, and a miss is asked again.
+_DECISION_FORMAT: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["why"],
+    "properties": {
+        "why": {"type": "string", "description": "One short sentence."},
+        "choices": {"type": "array", "items": {"type": "integer"},
+                    "description": "The indices of the options chosen, for a decision that lists options."},
+        "number": {"type": "integer", "description": "The number chosen, for a decision that asks for a number."},
     },
 }
+
+# What strict mode cannot carry (docs: Structured outputs schema rules). Constraints are dropped and named in the
+# description, as the SDK helpers do; the reply is still checked against the full schema here. A `pattern` goes too: some
+# regex features are a 400, and a 400 stops the run. Keywords whose meaning would be lost, or that can 400 in ways not
+# worth predicting ($ref may recurse, allOf may conflict), send the schema in words instead.
+_STRICT_DROPPED = ("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength",
+                   "maxItems", "uniqueItems", "minProperties", "maxProperties", "pattern")
+_STRICT_UNSUPPORTED = ("not", "if", "then", "else", "patternProperties", "propertyNames", "dependentRequired",
+                       "dependentSchemas", "prefixItems", "contains", "unevaluatedProperties", "$ref", "allOf")
+_STRICT_FORMATS = frozenset({"date-time", "time", "date", "duration", "email", "hostname", "uri", "ipv4", "ipv6", "uuid"})
+_STRICT_MAX_OPTIONAL = 24
+_STRICT_MAX_UNIONS = 16
+
+
+def _strict_form(schema: dict) -> dict | None:
+    """The schema as strict structured outputs accept it, or None where it would change what the schema means (an object
+    with keys of its own choosing, a keyword with no strict form) or pass the documented complexity limits."""
+    counts = {"optional": 0, "unions": 0}
+
+    def convert(node: Any) -> Any:
+        if not isinstance(node, dict):
+            return node
+        if any(k in node for k in _STRICT_UNSUPPORTED):
+            raise ValueError
+        if ("anyOf" in node or "oneOf" in node) and ("type" in node or "properties" in node):
+            raise ValueError  # a union beside `type` or `properties` is a 400
+        if any(isinstance(v, (dict, list)) for v in node.get("enum") or ()):
+            raise ValueError  # enum values must be scalars
+        out: dict[str, Any] = {}
+        notes = []
+        for key, value in node.items():
+            if key in _STRICT_DROPPED or (key == "minItems" and value not in (0, 1)) or (key == "format" and value not in _STRICT_FORMATS):
+                notes.append(f"{key}: {json.dumps(value)}")
+            elif key == "properties":
+                out[key] = {k: convert(v) for k, v in value.items()}
+            elif key == "items":
+                out[key] = convert(value)
+            elif key in ("anyOf", "oneOf"):
+                out["anyOf"] = [convert(v) for v in value]  # oneOf is a 400; for answers this simple anyOf means the same
+            else:
+                out[key] = value
+        if notes:
+            out["description"] = "; ".join(filter(None, [out.get("description"), "{" + ", ".join(notes) + "}"]))
+        if "anyOf" in out or isinstance(out.get("type"), list):
+            counts["unions"] += 1
+        if out.get("type") == "object" or "properties" in out:
+            if not out.get("properties") or node.get("additionalProperties") not in (None, False):
+                raise ValueError  # keys of the model's own choosing: strict mode would allow only {}
+            out["additionalProperties"] = False
+            counts["optional"] += len(set(out["properties"]) - set(out.get("required") or ()))
+        return out
+
+    try:
+        converted = convert(schema)
+    except ValueError:
+        return None
+    if counts["optional"] > _STRICT_MAX_OPTIONAL or counts["unions"] > _STRICT_MAX_UNIONS:
+        return None
+    return converted
+
 
 _REASONING_OPENAI_RE = re.compile(r"^(o[134](?:\b|-)|gpt-5(?:\b|-))", re.I)
 _VERSION_SEGMENT_RE = re.compile(r"/v\d+(?:alpha|beta)?(?:/|$)", re.I)
@@ -136,6 +210,11 @@ def _match_prefix(model: str, table: dict[str, Any]) -> Any | None:
     return best_val
 
 
+def _anthropic_rates(model: str) -> dict[int, tuple[float, float, float]] | None:
+    key = re.sub(r"[-@]\d{8}$", "", model.lower().strip().rsplit("/", 1)[-1])
+    return _ANTHROPIC_PRICES.get(key)
+
+
 def anthropic_cost_usd(
     model: str,
     *,
@@ -143,15 +222,21 @@ def anthropic_cost_usd(
     output_tokens: int,
     cache_read_tokens: int = 0,
     cache_creation_tokens: int = 0,
+    cache_creation_1h_tokens: int = 0,
 ) -> float | None:
-    rates = _match_prefix(model, _ANTHROPIC_PRICES)
-    if rates is None:
+    """List price of one request. `cache_creation_tokens` is every cache write, of which `cache_creation_1h_tokens` went to
+    the 1-hour cache. None for a model not in the table."""
+    tiers = _anthropic_rates(model)
+    if tiers is None:
         return None
-    in_rate, out_rate = rates
+    prompt = input_tokens + cache_read_tokens + cache_creation_tokens
+    in_rate, hit_rate, out_rate = tiers[max(over for over in tiers if over == 0 or prompt > over)]
+    writes_1h = min(cache_creation_1h_tokens, cache_creation_tokens)
     return (
         input_tokens * in_rate
-        + cache_creation_tokens * (in_rate * 1.25)
-        + cache_read_tokens * (in_rate * 0.10)
+        + (cache_creation_tokens - writes_1h) * in_rate * _CACHE_WRITE_5M
+        + writes_1h * in_rate * _CACHE_WRITE_1H
+        + cache_read_tokens * hit_rate
         + output_tokens * out_rate
     ) / 1_000_000.0
 
@@ -253,6 +338,8 @@ class _KeepAliveClient:
         payload: dict,
         headers: dict[str, str],
     ) -> tuple[int, dict[str, str], bytes]:
+        """POST and read the whole reply. Raises `_Unanswered` when the request went out and no complete reply came back
+        (the server may have run it), and the transport's own error when it never went out."""
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req_headers = {
             "Content-Type": "application/json",
@@ -268,35 +355,42 @@ class _KeepAliveClient:
         else:
             full_path = f"/{clean}"
         with self._lock:
-            # Reconnect transparently once ONLY on stale idle keep-alive socket errors, never on read timeouts.
             for attempt in range(2):
                 was_reused = self._conn is not None
                 conn = self._connect_locked()
                 try:
                     conn.request("POST", full_path, body=body, headers=req_headers)
-                    resp = conn.getresponse()
-                    raw = resp.read()
-                    resp_headers = {k.lower(): v for k, v in resp.getheaders()}
-                    status = resp.status
-                    if resp_headers.get("connection", "").lower() == "close":
-                        self._close_locked()
-                    return status, resp_headers, raw
-                except (
-                    http.client.RemoteDisconnected,
-                    http.client.BadStatusLine,
-                    http.client.CannotSendRequest,
-                    http.client.ResponseNotReady,
-                    BrokenPipeError,
-                    ConnectionResetError,
-                ) as exc:
+                except (OSError, http.client.HTTPException):
                     self._close_locked()
                     if attempt == 0 and was_reused:
-                        continue
-                    raise exc
-                except (TimeoutError, OSError, http.client.HTTPException):
-                    self._close_locked()
+                        continue  # a kept-alive socket the server had closed: nothing was sent
                     raise
+                try:
+                    resp = conn.getresponse()
+                except http.client.RemoteDisconnected as exc:
+                    self._close_locked()
+                    if attempt == 0 and was_reused:
+                        # Closed without a status line on a socket that sat idle: the server dropped the idle connection,
+                        # and the request was not run.
+                        continue
+                    raise _Unanswered(f"connection closed before a reply: {exc}") from exc
+                except (OSError, http.client.HTTPException) as exc:
+                    self._close_locked()
+                    raise _Unanswered(f"no reply ({type(exc).__name__}: {exc})") from exc
+                try:
+                    raw = resp.read()
+                except (OSError, http.client.HTTPException) as exc:
+                    self._close_locked()
+                    raise _Unanswered(f"reply cut off ({type(exc).__name__}: {exc})") from exc
+                resp_headers = {k.lower(): v for k, v in resp.getheaders()}
+                if resp_headers.get("connection", "").lower() == "close":
+                    self._close_locked()
+                return resp.status, resp_headers, raw
         raise AssertionError("unreachable")  # pragma: no cover
+
+
+class _Unanswered(OSError):
+    """The request went out and no complete reply came back: a reset, a timeout. The server may have run it and billed it."""
 
 
 def _parse_retry_after(headers: dict[str, str]) -> float | None:
@@ -307,7 +401,43 @@ def _parse_retry_after(headers: dict[str, str]) -> float | None:
         val = float(raw.strip())
     except ValueError:
         return None
-    return max(0.0, min(val, 60.0))
+    return max(0.0, min(val, _MAX_RETRY_AFTER))
+
+
+def _decode(raw: bytes) -> dict | None:
+    try:
+        body = json.loads(raw.decode("utf-8", errors="replace"))
+    except ValueError:
+        return None
+    return body if isinstance(body, dict) else None
+
+
+def _error_fields(body: dict | None) -> tuple[str, str, str]:
+    """(type, error code, message) of an error body: Anthropic's `error.type` and `error.details.error_code`, Gemini's
+    `error.status`, OpenAI's `error.code`."""
+    err = (body or {}).get("error")
+    if not isinstance(err, dict):
+        return "", "", str(err or "")
+    details = err.get("details")
+    code = details.get("error_code") if isinstance(details, dict) else err.get("code")
+    return str(err.get("type") or err.get("status") or ""), str(code or ""), str(err.get("message") or "")
+
+
+def _will_not_clear(status: int, code: str) -> bool:
+    """Whether asking again cannot help. A 4xx other than a timeout, a conflict or a rate limit is the request, the key or
+    the account (400 invalid request, which is also a spend limit you set; 401; 402 billing; 403; 404 no such model; 413);
+    a 429 whose code is a spend limit keeps failing until access resumes (docs: Claude API errors)."""
+    if status == 429:
+        return code.endswith("spend_limit_reached")
+    return 400 <= status < 500 and status not in (408, 409)
+
+
+def _worth_retrying(status: int, headers: dict[str, str], code: str) -> bool:
+    """The SDKs' rule: follow `x-should-retry` when the server sends it, else retry 408, 409, 429 and every 5xx."""
+    should = headers.get("x-should-retry", "").lower()
+    if should in ("true", "false"):
+        return should == "true"
+    return not _will_not_clear(status, code) and (status in (408, 409, 429) or status >= 500)
 
 
 class _BaseApiRunner:
@@ -337,6 +467,13 @@ class _BaseApiRunner:
         self._sleep = sleep
         self._client = _KeepAliveClient(base_url, timeout=timeout)
         self._warned_unpriced = False
+        if self._expect_priced and self.budget.max_cost_usd is not None and not self._priced(model):
+            raise RunnerError(f"{self.backend} has no price for model {model!r}, so --max-cost "
+                              f"(${self.budget.max_cost_usd:.2f}) cannot be kept. Add its prices to the table in "
+                              f"agents/api.py, or run without --max-cost and bound the run with --max-calls.")
+
+    def _priced(self, model: str) -> bool:
+        return True
 
     @property
     def connections_opened(self) -> int:
@@ -368,32 +505,47 @@ class _BaseApiRunner:
         payload: dict,
         headers: dict[str, str],
     ) -> tuple[int, dict[str, str], bytes]:
-        last_err: Exception | None = None
+        """POST, trying again with the pauses in `retry_delays` (or as long as `retry-after` says) while the failure is the
+        API's passing trouble or the network's. A request whose reply was lost is counted in the budget's `lost_replies`
+        before it is sent again: it may have been run and billed."""
+        problem = ""
         for attempt in range(len(self._retry_delays) + 1):
+            retry_after = None
             try:
                 status, resp_headers, raw = self._client.post_json(path, payload, headers)
-            except TimeoutError as exc:
-                # Never retry a read timeout on a non-idempotent generation POST (would risk double-billing).
-                raise RunnerError(f"{self.backend} timed out after {self.timeout}s: {exc}") from exc
-            except (ConnectionError, http.client.RemoteDisconnected, http.client.BadStatusLine) as exc:
-                last_err = exc
-                if attempt >= len(self._retry_delays):
-                    raise RunnerError(f"{self.backend} HTTP connection error: {exc}") from exc
-                delay = self._retry_delays[attempt]
-                if delay > 0:
-                    self._sleep(delay * (0.8 + 0.4 * random.random()))
-                continue
+            except _Unanswered as exc:
+                with _BUDGET_LOCK:
+                    self.budget.lost_replies += 1
+                problem = f"the request went out and its reply was lost: {exc}"
             except (OSError, http.client.HTTPException) as exc:
-                raise RunnerError(f"{self.backend} HTTP transport error: {exc}") from exc
-
-            if status in _RETRYABLE_STATUSES and attempt < len(self._retry_delays):
+                problem = f"could not reach the API ({type(exc).__name__}: {exc})"
+            else:
+                if status == 200:
+                    return status, resp_headers, raw
+                kind, code, message = _error_fields(_decode(raw))
+                if not _worth_retrying(status, resp_headers, code):
+                    return status, resp_headers, raw
                 retry_after = _parse_retry_after(resp_headers)
-                delay = retry_after if retry_after is not None else self._retry_delays[attempt]
-                if delay > 0:
-                    self._sleep(delay * (0.8 + 0.4 * random.random()) if retry_after is None else delay)
-                continue
-            return status, resp_headers, raw
-        raise RunnerError(f"{self.backend} HTTP request failed: {last_err}")
+                problem = f"HTTP {status} {kind}: {message[:300]}"
+            if attempt == len(self._retry_delays):
+                break
+            delay = retry_after if retry_after is not None else self._retry_delays[attempt] * (0.8 + 0.4 * random.random())
+            if delay > 0:
+                self._sleep(delay)
+        raise RunnerError(f"{self.backend} failed {len(self._retry_delays) + 1} times, the last: {problem}")
+
+    def _body_or_raise(self, status: int, headers: dict[str, str], raw: bytes) -> dict:
+        """The decoded reply, or the error it reports: `Halt` when asking again cannot help, else `RunnerError`."""
+        body = _decode(raw)
+        kind, code, message = _error_fields(body)
+        if status == 200 and body is not None and not kind and "error" not in body:
+            return body
+        request_id = headers.get("request-id") or str((body or {}).get("request_id") or "")
+        label = ", ".join(x for x in (f"HTTP {status}", kind, code, request_id and f"request {request_id}") if x)
+        what = f"{self.backend} error ({label}): {(message or raw[:400].decode('utf-8', errors='replace'))[:400]}"
+        if status != 200 and _will_not_clear(status, code):
+            raise Halt(f"{what}. Asking again cannot clear this, so the run stops rather than hand the seat to Forge's AI.")
+        raise RunnerError(what)
 
     def ask(
         self,
@@ -416,7 +568,7 @@ class _BaseApiRunner:
             self._record_usage(reply)
             recorded = True
             if validation_err is not None:
-                raise RunnerError(validation_err)
+                raise UnusableReply(validation_err, reply)
             return reply
         except Exception:
             if not recorded:
@@ -428,8 +580,13 @@ class _BaseApiRunner:
         raise NotImplementedError
 
 
+ANTHROPIC_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
 class AnthropicApiRunner(_BaseApiRunner):
-    """Direct Anthropic Messages API runner with ephemeral system-prompt caching and cache-stable tool schemas."""
+    """Direct Anthropic Messages API runner: the system prompt cached, the answer's shape held by structured outputs
+    (`output_config.format`) in one format for every Forge frame, effort sent as `output_config.effort`, and every reply's
+    tokens priced. Thinking is left at the model's default: adaptive and always on for current models."""
 
     backend = "anthropic-api"
     _expect_priced = True
@@ -440,8 +597,11 @@ class AnthropicApiRunner(_BaseApiRunner):
         model: str | None = None,
         effort: str | None = None,
         budget: Budget | None = None,
-        timeout: int = 120,
-        max_tokens: int = 1024,
+        # Ten minutes, the SDKs' default: a reply that thinks at length takes minutes, and a request cut off is a lost reply.
+        timeout: int = 600,
+        # Thinking counts toward `max_tokens`; the docs suggest about 16,000 for a non-streaming request, enough to think and
+        # still under the HTTP timeouts. A decision's answer is a few dozen tokens.
+        max_tokens: int = 16_000,
         api_key: str | None = None,
         base_url: str | None = None,
         retry_delays: tuple[float, ...] = _DEFAULT_RETRY_DELAYS,
@@ -450,6 +610,9 @@ class AnthropicApiRunner(_BaseApiRunner):
         resolved_key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
         if not resolved_key:
             raise RunnerError("ANTHROPIC_API_KEY is not set; required for `--backend anthropic-api`.")
+        effort = effort or None
+        if effort not in (None, *ANTHROPIC_EFFORTS):
+            raise RunnerError(f"Unsupported effort {effort!r} for anthropic-api; use {', '.join(ANTHROPIC_EFFORTS)}.")
         self._api_key = resolved_key
         resolved_base = base_url or os.environ.get("FCSIM_ANTHROPIC_BASE") or "https://api.anthropic.com"
         super().__init__(
@@ -462,6 +625,9 @@ class AnthropicApiRunner(_BaseApiRunner):
             retry_delays=retry_delays,
             sleep=sleep,
         )
+
+    def _priced(self, model: str) -> bool:
+        return _anthropic_rates(model) is not None
 
     def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         payload: dict[str, Any] = {
@@ -477,34 +643,26 @@ class AnthropicApiRunner(_BaseApiRunner):
                     "cache_control": {"type": "ephemeral"},
                 }
             ]
-        use_static_tool = schema is not None and _is_forge_decision_schema(schema)
-        if schema is not None:
-            if use_static_tool:
-                payload["tools"] = [_STATIC_DECISION_TOOL]
-            else:
-                payload["tools"] = [
-                    {
-                        "name": "answer",
-                        "description": "Submit the decision JSON strictly matching the required schema.",
-                        "input_schema": schema,
-                    }
-                ]
-            payload["tool_choice"] = {"type": "tool", "name": "answer"}
+        output_config: dict[str, Any] = {}
+        if self.effort:
+            output_config["effort"] = self.effort
+        # Structured outputs, not a forced tool call: `tool_choice` "tool" and "any" are a 400 on Opus 5.5, Sonnet 5.5 and
+        # Fable 5.1 and later, and the docs point a request that wants "the response itself in a fixed JSON shape" here.
+        decision = schema is not None and _is_forge_decision_schema(schema)
+        sent = _DECISION_FORMAT if decision else _strict_form(schema) if schema is not None else None
+        if sent is not None:
+            output_config["format"] = {"type": "json_schema", "schema": sent}
+        elif schema is not None:
+            payload["messages"][0]["content"] = prompt.strip() + compact_schema_instruction(schema)
+        if output_config:
+            payload["output_config"] = output_config
 
         headers = {
             "x-api-key": self._api_key,
             "anthropic-version": "2023-06-01",
         }
-        status, _, raw = self._post_with_retries("/v1/messages", payload, headers)
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"anthropic-api returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or body.get("type") == "error":
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"anthropic-api error (HTTP {status}): {str(msg)[:400]}")
+        status, resp_headers, raw = self._post_with_retries("/v1/messages", payload, headers)
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usage") or {}
         in_tok = int(usage.get("input_tokens") or 0)
@@ -518,43 +676,42 @@ class AnthropicApiRunner(_BaseApiRunner):
             "cache_creation_input_tokens": cache_create,
         }
         model_used = str(body.get("model") or self.model)
+        writes = usage.get("cache_creation") if isinstance(usage.get("cache_creation"), dict) else {}
+        # The reply names the model that ran; a name the table lacks (a new snapshot id) is priced as the one asked for.
         cost = anthropic_cost_usd(
-            model_used,
+            model_used if self._priced(model_used) else self.model,
             input_tokens=in_tok,
             output_tokens=out_tok,
             cache_read_tokens=cache_read,
             cache_creation_tokens=cache_create,
+            cache_creation_1h_tokens=int(writes.get("ephemeral_1h_input_tokens") or 0),
         )
 
-        content = body.get("content") or []
-        data: dict | None = None
-        text_parts: list[str] = []
-        for block in content:
-            if not isinstance(block, dict):
-                continue
-            btype = block.get("type")
-            if btype == "tool_use" and block.get("name") == "answer" and isinstance(block.get("input"), dict):
-                data = dict(block["input"])
-            elif btype == "text" and isinstance(block.get("text"), str):
-                text_parts.append(block["text"])
-        text = "\n".join(text_parts).strip()
-        if data is not None:
-            if use_static_tool and schema is not None:
-                # Strip unset optional companion key (e.g. `number: None` on a choices frame) before strict validation.
-                allowed = set((schema.get("properties") or {}).keys())
-                data = {k: v for k, v in data.items() if k in allowed or v is not None}
-            if not text:
-                text = json.dumps(data, ensure_ascii=False)
-        elif schema is not None:
-            data = extract_json_object(text)
+        # Thinking blocks come first and are empty by default; the answer is the text.
+        text = "\n".join(
+            b["text"] for b in body.get("content") or [] if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str)
+        ).strip()
+        data = extract_json_object(text) if schema is not None else None
+        if decision and data is not None:
+            # The format is every frame's answer at once: judge this one on its own keys, whatever else it filled in.
+            data = {k: v for k, v in data.items() if k in schema["properties"]}
+        reply = Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens)
 
-        validation_err: str | None = None
-        if schema is not None:
-            err = validate_against_schema(data, schema)
-            if err is not None:
-                validation_err = f"anthropic-api did not match schema ({err}): {text[:300]}"
-
-        return Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens), validation_err
+        # The docs: parse the JSON only when the turn ended; a cut-off or declined reply need not match the schema.
+        stop = body.get("stop_reason")
+        problem: str | None = None
+        if stop == "refusal":
+            category = (body.get("stop_details") or {}).get("category")
+            problem = f"declined to answer (stop_reason refusal, category {category})"
+        elif stop in ("max_tokens", "model_context_window_exceeded"):
+            problem = f"was cut off (stop_reason {stop}, max_tokens {self.max_tokens}) before it finished"
+        elif stop not in ("end_turn", "stop_sequence"):
+            problem = f"stopped with stop_reason {stop!r} and no answer"
+        elif schema is not None and data is None:
+            problem = "ended its turn with no JSON answer"
+        elif schema is not None and (err := validate_against_schema(data, schema)) is not None:
+            problem = f"did not match schema ({err})"
+        return reply, problem and f"anthropic-api reply {problem}: {text[:300]}"
 
 
 class GeminiApiRunner(_BaseApiRunner):
@@ -603,6 +760,9 @@ class GeminiApiRunner(_BaseApiRunner):
             retry_delays=retry_delays,
             sleep=sleep,
         )
+
+    def _priced(self, model: str) -> bool:
+        return _match_prefix(model, _GEMINI_PRICES) is not None
 
     def _thinking_budget(self) -> int | None:
         if self.effort is None or self.effort not in _GEMINI_EFFORT_BUDGETS:
@@ -682,7 +842,7 @@ class GeminiApiRunner(_BaseApiRunner):
 
         model_path = urllib.parse.quote(self.model, safe="")
         endpoint = f"/v1beta/models/{model_path}:generateContent"
-        status, _, raw = self._post_with_retries(endpoint, payload, headers)
+        status, resp_headers, raw = self._post_with_retries(endpoint, payload, headers)
 
         # If an explicit cache expired server-side, invalidate and retry once with inline systemInstruction.
         if cache_name and status in (400, 404):
@@ -690,17 +850,9 @@ class GeminiApiRunner(_BaseApiRunner):
             payload.pop("cachedContent", None)
             if system.strip():
                 payload["systemInstruction"] = {"parts": [{"text": system}]}
-            status, _, raw = self._post_with_retries(endpoint, payload, headers)
+            status, resp_headers, raw = self._post_with_retries(endpoint, payload, headers)
 
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"gemini-api returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or "error" in body:
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"gemini-api error (HTTP {status}): {str(msg)[:400]}")
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usageMetadata") or {}
         prompt_tok = int(usage.get("promptTokenCount") or 0)
@@ -824,7 +976,7 @@ class OpenAiCompatRunner(_BaseApiRunner):
 
         use_schema = schema is not None and self._supports_json_schema
         payload = self._build_payload(system, prompt, schema=schema, use_json_schema=use_schema)
-        status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
+        status, resp_headers, raw = self._post_with_retries(self._endpoint, payload, headers)
 
         # Graceful downgrade specifically when a server rejects `response_format.type = "json_schema"`.
         if status == 400 and use_schema:
@@ -832,17 +984,9 @@ class OpenAiCompatRunner(_BaseApiRunner):
             if "json_schema" in low_raw:
                 self._supports_json_schema = False
                 payload = self._build_payload(system, prompt, schema=schema, use_json_schema=False)
-                status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
+                status, resp_headers, raw = self._post_with_retries(self._endpoint, payload, headers)
 
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"openai-compat returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or "error" in body:
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"openai-compat error (HTTP {status}): {str(msg)[:400]}")
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usage") or {}
         prompt_tok = int(usage.get("prompt_tokens") or 0)
