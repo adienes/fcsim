@@ -12,6 +12,7 @@ ap.add_argument("--model", default="claude-haiku-5-5"); ap.add_argument("--effor
 ap.add_argument("--workers", type=int, default=12); ap.add_argument("--pods")
 ap.add_argument("--max-cost", default="20")
 ap.add_argument("--pilot", choices=["llm", "ai", "random"], default="llm", help="who plays Gandalf: a model, Forge's own AI, or random legal options")
+ap.add_argument("--primers", action="store_true", help="put each deck's primer.md in its pilot's prompt (off: primers measured no better, 2026-12)")
 ap.add_argument("--extra", default="", help="more fcsim forge pod arguments, space-separated")
 ap.add_argument("--java-opts", default="", help="more JVM options (e.g. -Dflatmc.trace=true)")
 ap.add_argument("--game-timeout", type=int, default=2400, help="seconds of wall time before a game is killed as hung")
@@ -31,7 +32,7 @@ def run_one(pod):
         return 0
     if a.pilot == "llm":
         who = ["--llm", "0", "--backend", "claude", "--model", a.model, "--effort", a.effort, "--stream-json", "--session-turns", "20",
-               "--primers", "--max-calls", "600", "--max-cost", a.max_cost, "--wait-for-limit"]
+               "--max-calls", "600", "--max-cost", a.max_cost, "--wait-for-limit", *(["--primers"] if a.primers else [])]
     elif a.pilot == "random":
         who = ["--llm", "0", "--pilot", "random"]
     else:
