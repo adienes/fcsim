@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import queue
@@ -64,6 +65,34 @@ def load_counterfactuals(paths: list[str | Path]) -> list[dict]:
     return records
 
 
+PILOT = "Forge's AI in every seat"
+
+
+def _deck_key(record: dict) -> str:
+    """The target deck's identity: the hash of its list, else its path, else its name (records from before either)."""
+    deck = record.get("target_deck") or {}
+    return str(deck.get("list_hash") or deck.get("path") or record.get("target_name") or "?")
+
+
+def _deck_labels(records: list[dict]) -> dict[str, str]:
+    """A name for each deck key: the deck's name, with its path or hash added when two different lists share it."""
+    names: dict[str, dict] = {}
+    for r in records:
+        deck = r.get("target_deck") or {}
+        names.setdefault(_deck_key(r), {"name": str(deck.get("name") or r.get("target_name") or "?"), "path": deck.get("path")})
+    by_name = Counter(v["name"] for v in names.values())
+    return {
+        key: v["name"] if by_name[v["name"]] == 1 else f"{v['name']} ({v['path'] or key[:8]})"
+        for key, v in names.items()
+    }
+
+
+def _list_hash(commanders: list[str], main: list[dict]) -> str:
+    """A short hash of a deck's list, independent of line order."""
+    lines = sorted(f"C {c}" for c in commanders) + sorted(f"{int(e.get('qty', 1))} {e['name']}" for e in main)
+    return hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()[:12]
+
+
 def _mean_se(values: list[float]) -> tuple[float, float]:
     n = len(values)
     if n == 0:
@@ -91,6 +120,15 @@ def summarize_counterfactuals(
       against the exact CRN ``base`` outcome.
     - Reports measured fork fidelity (``control_diverged_from_base`` rate broken down by ``touch_reason``).
     - Pairs where either arm errored or timed out are excluded cleanly and counted separately.
+    - A swap is keyed by its deck (the list's hash, else its path, else its name) and its two cards, never by the
+      positional id the runner gives it (``swap-0``), which two runs with different swaps share.
+    - A game where the base never touched the swapped card is not assumed unchanged: Forge's AI plans from the whole
+      decklist, so a swap can change play before the card is drawn. In a random share of such games (the record's
+      ``untouched_rate``) the runner also plays the swap from the start; each such difference, divided by that share,
+      stands for all the untouched games it was drawn from (Horvitz-Thompson), so the overall delta stays unbiased.
+      Games from a run that checked none count as unchanged, and the summary says so (``untouched_assumed_unchanged``).
+    - The e-value given to e-BH is each swap's e-process at the stopping time (the last game), which is a valid
+      e-value; its running maximum is not.
     """
     ordered = sorted(records, key=lambda r: (str(r.get("game_id", "")), int(r.get("seed") or 0)))
 
@@ -131,19 +169,29 @@ def summarize_counterfactuals(
     fidelity_total_by_reason: Counter[str] = Counter()
     fidelity_div_by_reason: Counter[str] = Counter()
 
+    untouched_wr: dict[tuple, list[float]] = {}
+    untouched_borda: dict[tuple, list[float]] = {}
+    untouched_assumed: Counter[tuple] = Counter()
+    deck_labels = _deck_labels(valid_games)
+
     for r in valid_games:
         base = r.get("base") or {}
         base_won = 1.0 if base.get("target_won") else 0.0
         base_b = float(base.get("target_borda", 0.5))
+        deck = _deck_key(r)
+        rate = float(r.get("untouched_rate") or 0.0)
 
         for br in r.get("branches") or []:
-            sid = str(br.get("id") or f"{br.get('out')}->{br.get('in')}")
+            sid = (deck, str(br.get("out", "")).casefold(), str(br.get("in", "")).casefold())
             if sid not in swap_meta:
-                swap_meta[sid] = {"id": sid, "out": br.get("out", ""), "in": br.get("in", "")}
+                label = f"{deck_labels[deck]}: {br.get('out', '')} -> {br.get('in', '')}"
+                swap_meta[sid] = {"id": label, "deck": deck_labels[deck], "out": br.get("out", ""), "in": br.get("in", "")}
                 overall_wr_diffs[sid] = []
                 overall_borda_diffs[sid] = []
                 touched_wr_diffs[sid] = []
                 touched_borda_diffs[sid] = []
+                untouched_wr[sid] = []
+                untouched_borda[sid] = []
                 touch_rounds[sid] = []
                 touch_reasons[sid] = Counter()
                 fork_modes[sid] = Counter()
@@ -154,8 +202,21 @@ def summarize_counterfactuals(
                 continue
 
             if not br.get("touched"):
-                overall_wr_diffs[sid].append(0.0)
-                overall_borda_diffs[sid].append(0.0)
+                if br.get("untouched_checked") and "target_won" in br and rate > 0.0:
+                    if br.get("win_condition") in ("Timeout", "WatchdogTimeout"):
+                        branch_timeouts[sid] += 1
+                        continue
+                    d_wr = (1.0 if br.get("target_won") else 0.0) - base_won
+                    d_b = float(br.get("target_borda", 0.5)) - base_b
+                    untouched_wr[sid].append(d_wr)
+                    untouched_borda[sid].append(d_b)
+                    overall_wr_diffs[sid].append(d_wr / rate)
+                    overall_borda_diffs[sid].append(d_b / rate)
+                else:
+                    if rate <= 0.0:
+                        untouched_assumed[sid] += 1
+                    overall_wr_diffs[sid].append(0.0)
+                    overall_borda_diffs[sid].append(0.0)
                 continue
 
             if br.get("win_condition") in ("Timeout", "WatchdogTimeout") or br.get("control_win_condition") in (
@@ -210,6 +271,8 @@ def summarize_counterfactuals(
         ob_m, ob_se = _mean_se(ob)
         twr_m, twr_se = _mean_se(twr)
         tb_m, tb_se = _mean_se(tb)
+        uwr_m, uwr_se = _mean_se(untouched_wr[sid])
+        ub_m, ub_se = _mean_se(untouched_borda[sid])
 
         swaps_summary.append(
             {
@@ -233,17 +296,23 @@ def summarize_counterfactuals(
                 "touched_wr_se": round(twr_se, 4),
                 "touched_borda_delta": round(tb_m, 4),
                 "touched_borda_se": round(tb_se, 4),
+                "untouched_checked": len(untouched_wr[sid]),
+                "untouched_changed": sum(1 for d in untouched_borda[sid] if d != 0.0),
+                "untouched_wr_delta": round(uwr_m, 4) if untouched_wr[sid] else None,
+                "untouched_wr_se": round(uwr_se, 4) if untouched_wr[sid] else None,
+                "untouched_borda_delta": round(ub_m, 4) if untouched_borda[sid] else None,
+                "untouched_borda_se": round(ub_se, 4) if untouched_borda[sid] else None,
+                "untouched_assumed_unchanged": untouched_assumed[sid],
                 "msprt_wr": msprt_paired(twr, alpha=alpha, tau=tau, min_n=min_n),
                 "msprt_borda": msprt_paired(tb, alpha=alpha, tau=tau, min_n=min_n),
                 "msprt_overall_wr": msprt_paired(owr, alpha=alpha, tau=tau, min_n=min_n),
             }
         )
 
-    # Apply Wang & Ramdas e-BH FDR control across all K swaps
-    borda_e_vals = [float(s["msprt_borda"]["max_e_value"]) for s in swaps_summary]
-    wr_e_vals = [float(s["msprt_wr"]["max_e_value"]) for s in swaps_summary]
-    borda_ebh = ebh_reject(borda_e_vals, alpha=alpha)
-    wr_ebh = ebh_reject(wr_e_vals, alpha=alpha)
+    # Wang & Ramdas e-BH across all K swaps, on each e-process's value at the stopping time (the last game): that value
+    # is an e-value, while its running maximum is not and would let noise through.
+    borda_ebh = ebh_reject([float(s["msprt_borda"]["e_value"]) for s in swaps_summary], alpha=alpha)
+    wr_ebh = ebh_reject([float(s["msprt_wr"]["e_value"]) for s in swaps_summary], alpha=alpha)
     for s, rb, rw in zip(swaps_summary, borda_ebh, wr_ebh, strict=True):
         s["ebh_borda_rejected"] = rb
         s["ebh_wr_rejected"] = rw
@@ -267,8 +336,11 @@ def summarize_counterfactuals(
     }
 
     return {
+        # Every counterfactual game is Forge's AI in every seat (the runner takes no other seat): never an LLM result.
+        "pilot": PILOT,
         "games": n_games,
         "total_records": len(ordered),
+        "untouched_assumed_unchanged": sum(untouched_assumed.values()),
         "base_errors": base_errors,
         "base_timeouts": base_timeouts,
         "base_wins": base_wins,
@@ -282,9 +354,10 @@ def summarize_counterfactuals(
 
 def render_counterfactual_report(summary: dict) -> str:
     """Render a compact terminal summary of Branch-at-Draw counterfactual results."""
+    pilot_line = f"PILOTED BY {summary.get('pilot', PILOT).upper()}: a Forge AI result, not an LLM one."
     n = summary["games"]
     if n == 0:
-        return "No valid counterfactual games completed."
+        return pilot_line + "\nNo valid counterfactual games completed."
     fid = summary.get("fork_fidelity") or {}
     fid_note = ""
     if fid.get("game_copier_controls"):
@@ -293,24 +366,42 @@ def render_counterfactual_report(summary: dict) -> str:
             f"({fid['divergence_rate'] * 100:.1f}%) control diverged"
         )
     lines = [
+        pilot_line,
         f"BRANCH-AT-DRAW COUNTERFACTUAL REPORT  {n} base game(s) | "
         f"Base WR: {summary['base_win_rate'] * 100:.1f}% ({summary['base_wins']}/{n}) | "
         f"Base Borda: {summary['base_borda'] * 100:.1f}% | Engine time: {summary['elapsed_seconds']:.1f}s{fid_note}",
+    ]
+    if summary.get("untouched_assumed_unchanged"):
+        lines.append(
+            f"  BIASED: {summary['untouched_assumed_unchanged']} swap-game(s) where the swapped card was never touched are "
+            "counted as unchanged, but Forge's AI plans from the whole list and may play differently anyway; allΔ and "
+            "bordaΔ leave that out (rerun with --untouched-rate above 0 to measure it)."
+        )
+    lines += [
+        "  drawnΔ: win rate change in games that touched the card; allΔ, bordaΔ: over all games; untouched: games that",
+        "  never touched it, replayed from the start (n, how many came out different, their Borda change).",
         "",
-        "SWAP (out -> in)                           touch    W/L/T   drawnΔ    allΔ    bordaΔ   av-p   e-BH  status",
+        "SWAP (out -> in)                           touch    W/L/T   drawnΔ    allΔ    bordaΔ   untouched           "
+        "Borda: av-p  e-BH  status       Wins: av-p  e-BH  status",
     ]
     for s in summary["swaps"]:
-        label = f"{s['out']} -> {s['in']}"
+        label = f"{s['out']} -> {s['in']}" if len({x.get("deck") for x in summary["swaps"]}) <= 1 else s["id"]
         touch = f"{s['touched']:>3}/{s['games']:<3}"
         wlt_s = f"{s['wins_gained']}/{s['wins_lost']}/{s['ties']}"
         d_wr = f"{s['touched_wr_delta'] * 100:+5.1f}%"
         o_wr = f"{s['overall_wr_delta'] * 100:+5.1f}%"
         o_b = f"{s['overall_borda_delta'] * 100:+5.1f}%"
-        av_p = f"{s['msprt_borda']['always_valid_p']:.3f}"
-        ebh_s = "YES" if s.get("ebh_borda_rejected") else "no "
-        dec = s["msprt_borda"]["decision"]
+        if s.get("untouched_checked"):
+            untouched = f"{s['untouched_checked']:>3} {s['untouched_changed']:>2}x {s['untouched_borda_delta'] * 100:+5.1f}%"
+        else:
+            untouched = "  - (assumed 0)"
+        cols = []
+        for key, ebh in (("msprt_borda", "ebh_borda_rejected"), ("msprt_wr", "ebh_wr_rejected")):
+            m = s[key]
+            cols.append(f"{m['always_valid_p']:.3f}  {'YES' if s.get(ebh) else 'no '}   {m['decision']:<11}")
         lines.append(
-            f"  {label[:40]:<40} {touch}  {wlt_s:<7} {d_wr}   {o_wr}   {o_b}   {av_p}  {ebh_s}   {dec}"
+            f"  {label[:40]:<40} {touch}  {wlt_s:<7} {d_wr}   {o_wr}   {o_b}   {untouched:<18}        "
+            f"{cols[0]}       {cols[1]}"
         )
     return "\n".join(lines)
 
@@ -327,6 +418,7 @@ def run_counterfactual_batch(
     max_rounds: int = 15,
     timeout_seconds: int = 600,
     branch_timeout_seconds: int = 300,
+    untouched_rate: float = 0.2,
     watchdog_seconds: float | None = None,
     latin_square: bool = False,
     shuffle_seats: bool = True,
@@ -339,7 +431,11 @@ def run_counterfactual_batch(
     tau: float = 0.15,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
-    """Run ``games`` amortized Branch-at-Draw counterfactual pods across persistent Forge JVM workers."""
+    """Run ``games`` amortized Branch-at-Draw counterfactual pods across persistent Forge JVM workers, Forge's AI in every
+    seat. In a random ``untouched_rate`` share of games, each swap the base game never touches is also played from the
+    start (see ``summarize_counterfactuals``)."""
+    if not 0.0 <= untouched_rate <= 1.0:
+        raise ValueError("untouched_rate is a share of games, between 0 and 1.")
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     if not swaps:
@@ -352,6 +448,8 @@ def run_counterfactual_batch(
     base_seed = seed if seed is not None else secrets.randbelow(2**31)
     names = [s["name"] for s in specs]
     swap_payloads = [{"id": f"swap-{i}", "out": a, "in": b} for i, (a, b) in enumerate(swaps)]
+    target = specs[target_index]
+    target_deck = {"name": target["name"], "path": target["path"], "list_hash": _list_hash(target["commanders"], target["main"])}
 
     label = "cf_" + names[target_index]
     stamp = f"{datetime.now():%Y-%m-%d_%H%M%S}"
@@ -385,7 +483,7 @@ def run_counterfactual_batch(
 
     safe_echo(
         f"Starting {n_workers} Forge worker(s) for {len(jobs)} Branch-at-Draw game(s) "
-        f"watching {len(swaps)} swap(s) on {names[target_index]} (AI)"
+        f"watching {len(swaps)} swap(s) on {names[target_index]}, piloted by {PILOT}"
     )
 
     workers_created: list[ForgeWorker] = []
@@ -417,13 +515,16 @@ def run_counterfactual_batch(
                         "main": s["main"],
                     }
                 )
+            # which untouched swaps this game checks: drawn before play, so independent of how the game goes
+            pick = random.Random(f"untouched-{g_seed}")
+            game_swaps = [{**sw, "check_if_untouched": pick.random() < untouched_rate} for sw in swap_payloads]
             worker = worker_pool.get()
             try:
                 res = worker.run_counterfactual(
                     game_id=game_id,
                     seed=g_seed,
                     seats=seat_payloads,
-                    swaps=swap_payloads,
+                    swaps=game_swaps,
                     target_seat=target_pos,
                     max_rounds=max_rounds,
                     timeout_seconds=timeout_seconds,
@@ -454,6 +555,7 @@ def run_counterfactual_batch(
                 }
             finally:
                 worker_pool.put(worker)
+            res.update(pilot=PILOT, target_deck=target_deck, untouched_rate=untouched_rate)
 
             with write_lock:
                 with jsonl_path.open("a", encoding="utf-8") as fh:
@@ -485,8 +587,7 @@ def run_counterfactual_batch(
     summary["directory"] = str(batch_dir)
     summary["wall_seconds"] = round(time.monotonic() - t_batch, 2)
     summary["base_seed"] = base_seed
-    summary["pilot"] = "ai"
-    summary["target_deck"] = names[target_index]
+    summary["target_deck"] = target_deck
 
     (batch_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (batch_dir / "report.md").write_text(render_counterfactual_report(summary) + "\n", encoding="utf-8")
