@@ -67,7 +67,11 @@ class AgyRunner:
             ]
             if self.model:
                 command += ["--model", self.model]
-            if self.effort:
+            model_low = self.model.strip().lower()
+            encodes_effort = "helium" in model_low or any(
+                model_low.endswith(s) for s in ("(low)", "(medium)", "(high)", "(xhigh)", "(max)", "(none)")
+            )
+            if self.effort and not encodes_effort:
                 command += ["--effort", self.effort]
             if schema is not None:
                 schema_file = f"{scratch}/schema.json"
