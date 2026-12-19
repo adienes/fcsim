@@ -14,9 +14,12 @@ import forge.game.combat.Combat;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseHandler;
 import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -54,6 +57,25 @@ public final class StateSerializer {
         }
         root.add("hand", handArr);
 
+        // Cards in exile that viewer currently has permission to play (Gandalf, Jeska's Will, Foretell, Adventure, etc.)
+        JsonArray playableExileArr = new JsonArray();
+        for (Card c : game.getCardsIn(ZoneType.Exile)) {
+            try {
+                if (!c.mayPlay(viewer).isEmpty()) {
+                    JsonObject eo = serializeCardFull(c);
+                    if (c.getOwner() != null && !c.getOwner().equals(viewer)) {
+                        eo.addProperty("owner", c.getOwner().getName());
+                    }
+                    playableExileArr.add(eo);
+                }
+            } catch (Exception ignored) {
+                // Defensive: skip cards whose static mayPlay check throws during state serialization
+            }
+        }
+        if (playableExileArr.size() > 0) {
+            root.add("playable_exile", playableExileArr);
+        }
+
         // Current stack (top first)
         JsonArray stackArr = new JsonArray();
         for (SpellAbilityStackInstance si : game.getStack()) {
@@ -66,6 +88,25 @@ public final class StateSerializer {
             item.addProperty("is_spell", si.isSpell());
             item.addProperty("is_trigger", si.isTrigger());
             item.addProperty("description", clip(si.getStackDescription(), 260));
+            TargetChoices tc = si.getTargetChoices();
+            if (tc != null && !tc.isEmpty()) {
+                JsonArray tgts = new JsonArray();
+                for (Player tp : tc.getTargetPlayers()) {
+                    tgts.add(tp.getName());
+                }
+                for (Card tcCard : tc.getTargetCards()) {
+                    String tCtrl = tcCard.getController() != null ? tcCard.getController().getName() + "'s " : "";
+                    tgts.add(tCtrl + tcCard.getName());
+                }
+                for (SpellAbility ts : tc.getTargetSpells()) {
+                    String tCtrl = ts.getActivatingPlayer() != null ? ts.getActivatingPlayer().getName() + "'s " : "";
+                    String tName = ts.getHostCard() != null ? ts.getHostCard().getName() : "ability";
+                    tgts.add(tCtrl + tName + " (on stack)");
+                }
+                if (tgts.size() > 0) {
+                    item.add("targets", tgts);
+                }
+            }
             stackArr.add(item);
         }
         root.add("stack", stackArr);
@@ -170,14 +211,24 @@ public final class StateSerializer {
         po.addProperty("lands_total", totalLands);
         po.addProperty("lands_untapped", untappedLands);
 
-        // Graveyard (names + ids, capped to 25 most recent)
+        // Graveyard (names for backward compatibility + compact type/mv details, capped to 25 most recent)
         CardCollectionView gy = p.getCardsIn(ZoneType.Graveyard);
         JsonArray gyArr = new JsonArray();
+        JsonArray gyDetArr = new JsonArray();
         int gyStart = Math.max(0, gy.size() - 25);
         for (int i = gyStart; i < gy.size(); i++) {
-            gyArr.add(gy.get(i).getName());
+            Card gc = gy.get(i);
+            gyArr.add(gc.getName());
+            JsonObject gd = new JsonObject();
+            gd.addProperty("name", gc.getName());
+            gd.addProperty("types", gc.getType().toString());
+            gd.addProperty("mana_value", gc.getCMC());
+            gyDetArr.add(gd);
         }
         po.add("graveyard", gyArr);
+        if (gyDetArr.size() > 0) {
+            po.add("graveyard_details", gyDetArr);
+        }
         po.addProperty("graveyard_count", gy.size());
 
         // Visible exile
@@ -285,6 +336,49 @@ public final class StateSerializer {
             }
         }
         if (cnts.size() > 0) o.add("counters", cnts);
+
+        CardCollectionView imprinted = c.getImprintedCards();
+        if (imprinted != null && !imprinted.isEmpty()) {
+            JsonArray impArr = new JsonArray();
+            for (Card ic : imprinted) {
+                impArr.add(ic.getName());
+            }
+            o.add("imprinted", impArr);
+        }
+        String chosenType = c.getChosenType();
+        if (chosenType != null && !chosenType.isEmpty()) {
+            String ct2 = c.getChosenType2();
+            o.addProperty("chosen_type", (ct2 != null && !ct2.isEmpty()) ? (chosenType + "/" + ct2) : chosenType);
+        }
+        List<String> colors = new ArrayList<>();
+        if (c.getChosenColors() != null) {
+            for (String col : c.getChosenColors()) {
+                if (col != null && !col.isEmpty() && !colors.contains(col)) {
+                    colors.add(col);
+                }
+            }
+        }
+        if (colors.isEmpty() && c.getChosenColor() != null && !c.getChosenColor().isEmpty()) {
+            colors.add(c.getChosenColor());
+        }
+        if (!colors.isEmpty()) {
+            o.addProperty("chosen_color", String.join("/", colors));
+        }
+        if (c.getClassLevel() > 0) {
+            o.addProperty("class_level", c.getClassLevel());
+        }
+        List<String> named = c.getNamedCards();
+        if (named != null && !named.isEmpty()) {
+            JsonArray namedArr = new JsonArray();
+            for (String nc : named) {
+                if (nc != null && !nc.isEmpty()) namedArr.add(nc);
+            }
+            if (namedArr.size() > 0) o.add("named_cards", namedArr);
+        } else if (c.getNamedCard() != null && !c.getNamedCard().isEmpty()) {
+            JsonArray namedArr = new JsonArray();
+            namedArr.add(c.getNamedCard());
+            o.add("named_cards", namedArr);
+        }
         return o;
     }
 

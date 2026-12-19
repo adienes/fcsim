@@ -156,7 +156,7 @@ class PersistentStreamRunner:
         effort: str | None = None,
         budget: Budget | None = None,
         timeout: int = 120,
-        max_turns: int = 20,
+        max_turns: int = 60,
         executable: str | None = None,
     ):
         if backend not in ("claude", "agy"):

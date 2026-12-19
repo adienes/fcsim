@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import random
+import sys
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -104,6 +105,10 @@ def chosen_labels(frame: dict, data: dict) -> list[str]:
     return [options[c]["label"] for c in data.get("choices") or [] if isinstance(c, int) and 0 <= c < len(options)]
 
 
+PRIMER_MAX_CHARS = 12000
+DECKLIST_MAX_CHARS = 8000
+
+
 def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: str = "", primer: str = "") -> str:
     """System prompt for a Forge-backed Commander pilot."""
     parts = [
@@ -115,10 +120,20 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
         "Each decision lists its legal options by index. Answer with the indices of the options you choose, as JSON "
         "matching the requested schema. Keep `why` to one concise sentence.",
     ]
-    if primer.strip():
-        parts.append("\nDECK PRIMER:\n" + primer.strip()[:3500])
-    if decklist_text.strip():
-        parts.append("\nYOUR DECKLIST:\n" + decklist_text.strip()[:3500])
+    primer_clean = primer.strip()
+    if primer_clean:
+        if len(primer_clean) > PRIMER_MAX_CHARS:
+            sys.stderr.write(
+                f"[fcsim] warning: primer for '{seat_name}' truncated from {len(primer_clean)} to {PRIMER_MAX_CHARS} chars\n"
+            )
+        parts.append("\nDECK PRIMER:\n" + primer_clean[:PRIMER_MAX_CHARS])
+    deck_clean = decklist_text.strip()
+    if deck_clean:
+        if len(deck_clean) > DECKLIST_MAX_CHARS:
+            sys.stderr.write(
+                f"[fcsim] warning: decklist for '{seat_name}' truncated from {len(deck_clean)} to {DECKLIST_MAX_CHARS} chars\n"
+            )
+        parts.append("\nYOUR DECKLIST:\n" + deck_clean[:DECKLIST_MAX_CHARS])
     return "\n\n".join(parts)
 
 
@@ -140,8 +155,37 @@ def _fmt_perm(p: dict) -> str:
         flags.append(f"attached to {p['attached_to']}")
     if p.get("equipped_by"):
         flags.append("equipped: " + ", ".join(p["equipped_by"]))
+    if p.get("imprinted"):
+        flags.append("imprinted: " + ", ".join(p["imprinted"]))
+    if p.get("chosen_type"):
+        flags.append(f"type={p['chosen_type']}")
+    if p.get("chosen_color"):
+        flags.append(f"color={p['chosen_color']}")
+    if p.get("class_level"):
+        flags.append(f"lvl {p['class_level']}")
+    if p.get("named_cards"):
+        flags.append("named: " + ", ".join(p["named_cards"]))
     suffix = f" ({'; '.join(flags)})" if flags else ""
     return f"{p['name']}{suffix}"
+
+
+def _short_gy_type(types_str: str) -> str:
+    """Compact primary card type label for graveyard entries (empty for lands)."""
+    if not types_str or "Land" in types_str:
+        return ""
+    for primary in ("Instant", "Sorcery", "Planeswalker", "Creature", "Artifact", "Enchantment", "Battle"):
+        if primary in types_str:
+            return primary
+    return types_str.split("—")[0].strip()
+
+
+def _fmt_gy_entry(entry: dict) -> str:
+    name = entry.get("name", "")
+    kind = _short_gy_type(entry.get("types", ""))
+    if not kind:
+        return name
+    mv = entry.get("mana_value")
+    return f"{name} ({kind}, mv {mv})" if mv is not None else f"{name} ({kind})"
 
 
 def format_state(state: dict) -> str:
@@ -191,8 +235,14 @@ def format_state(state: dict) -> str:
             if tapped_names:
                 parts.append("tapped: " + ", ".join(f"{k}" + (f" x{v}" if v > 1 else "") for k, v in tapped_names.items()))
             lines.append("  Lands: " + " | ".join(parts))
+        gy_det = p.get("graveyard_details") or []
         gy = p.get("graveyard") or []
-        if gy:
+        if gy_det:
+            lines.append(
+                f"  Graveyard ({p.get('graveyard_count', len(gy_det))}): "
+                + ", ".join(_fmt_gy_entry(g) for g in gy_det[-16:])
+            )
+        elif gy:
             lines.append(f"  Graveyard ({p.get('graveyard_count', len(gy))}): " + ", ".join(gy[-12:]))
 
     hand = state.get("hand") or []
@@ -202,11 +252,22 @@ def format_state(state: dict) -> str:
         text = f" — {c['oracle_text']}" if c.get("oracle_text") else ""
         lines.append(f"  [{i}] {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{text}")
 
+    playable_exile = state.get("playable_exile") or []
+    if playable_exile:
+        lines.append(f"\nPLAYABLE FROM EXILE ({len(playable_exile)}):")
+        for c in playable_exile:
+            pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
+            owner = f" (owned by {c['owner']})" if c.get("owner") else ""
+            text = f" — {c['oracle_text']}" if c.get("oracle_text") else ""
+            lines.append(f"  - {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{owner}{text}")
+
     stack = state.get("stack") or []
     if stack:
         lines.append("\nSTACK (top first):")
         for idx, item in enumerate(stack, 1):
-            lines.append(f"  {idx}. {item.get('controller')}'s {item.get('source')}: {item.get('description')}")
+            tgts = item.get("targets") or []
+            tgt_str = f" -> targets: {', '.join(tgts)}" if tgts else ""
+            lines.append(f"  {idx}. {item.get('controller')}'s {item.get('source')}: {item.get('description')}{tgt_str}")
 
     combat = state.get("combat") or []
     if combat:

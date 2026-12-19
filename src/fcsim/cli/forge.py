@@ -99,8 +99,8 @@ def parsers(commands) -> None:
     pod.add_argument(
         "--session-turns",
         type=int,
-        default=20,
-        help="Max decisions per persistent stream-json session before recycling (default 20)",
+        default=60,
+        help="Max decisions per persistent stream-json session before recycling (default 60)",
     )
     pod.add_argument(
         "--wait-for-limit",

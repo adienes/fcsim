@@ -997,3 +997,165 @@ def test_bridge_a_game_copy_keeps_a_token_copy_whose_keyword_names_an_ability_sc
     assert "error" not in r, r.get("error")
     assert r["original"]["token"] and "Wizard" in r["original"]["types"]
     assert r["copy"] == r["original"]
+
+
+def test_primer_not_truncated_under_12k_and_warns_above(capsys):
+    # Gandalf's primer is ~6.3KB; previously truncated silently at 3500 chars, hiding the entire protection section.
+    long_primer = "Intro.\n" + ("Strategic detail about Gandalf. " * 220) + "\nEND_MARKER"
+    assert 6000 < len(long_primer) < 12000
+    sys_prompt = build_system_prompt("Gandalf", ["Gandalf, Party Guest"], primer=long_primer)
+    assert "END_MARKER" in sys_prompt
+    assert capsys.readouterr().err == ""
+
+    huge_primer = "x" * 12500
+    sys_prompt2 = build_system_prompt("Gandalf", ["Gandalf, Party Guest"], primer=huge_primer)
+    assert len(sys_prompt2) < len(huge_primer) + 2000
+    assert "truncated" in capsys.readouterr().err
+
+
+def test_format_state_rich_metadata_exile_graveyard_and_stack_targets():
+    from fcsim.forge.agent import format_state
+
+    st = {
+        "round": 5,
+        "turn": 17,
+        "phase": "MAIN1",
+        "active_player": "Gandalf",
+        "viewer": "Gandalf",
+        "is_your_turn": True,
+        "players": [
+            {
+                "name": "Gandalf",
+                "life": 35,
+                "alive": True,
+                "hand_count": 1,
+                "lands_untapped": 3,
+                "lands_total": 5,
+                "command_zone": [],
+                "battlefield": [
+                    {
+                        "name": "Roaming Throne",
+                        "types": "Artifact Creature — Golem",
+                        "power": 4,
+                        "toughness": 4,
+                        "chosen_type": "Wizard",
+                    },
+                    {
+                        "name": "Isochron Scepter",
+                        "types": "Artifact",
+                        "imprinted": ["Narset's Reversal"],
+                    },
+                    {
+                        "name": "Wizard Class",
+                        "types": "Enchantment — Class",
+                        "class_level": 3,
+                    },
+                ],
+                "graveyard": ["Island", "Temporal Manipulation", "Swan Song"],
+                "graveyard_details": [
+                    {"name": "Island", "types": "Basic Land — Island", "mana_value": 0},
+                    {"name": "Temporal Manipulation", "types": "Sorcery", "mana_value": 5},
+                    {"name": "Swan Song", "types": "Instant", "mana_value": 1},
+                ],
+                "graveyard_count": 3,
+            }
+        ],
+        "hand": [],
+        "playable_exile": [
+            {
+                "name": "Time Warp",
+                "mana_cost": "{3}{U}{U}",
+                "types": "Sorcery",
+                "oracle_text": "Target player takes an extra turn after this one.",
+            }
+        ],
+        "stack": [
+            {
+                "controller": "Breya",
+                "source": "Path to Exile",
+                "description": "Exile target creature.",
+                "targets": ["Gandalf's Gandalf, Party Guest"],
+            }
+        ],
+        "recent_log": [],
+    }
+    txt = format_state(st)
+    assert "type=Wizard" in txt
+    assert "imprinted: Narset's Reversal" in txt
+    assert "lvl 3" in txt
+    assert "Temporal Manipulation (Sorcery, mv 5)" in txt
+    assert "Swan Song (Instant, mv 1)" in txt
+    assert "Island (Land" not in txt
+    assert "PLAYABLE FROM EXILE (1):" in txt and "Time Warp {3}{U}{U}" in txt
+    assert "-> targets: Gandalf's Gandalf, Party Guest" in txt
+
+
+def test_session_turns_default_is_60():
+    p = parser()
+    parsed = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--stream-json"])
+    assert parsed.session_turns == 60
+
+
+def test_bridge_filters_noop_voltaic_key_and_offers_own_turn_pass_to_main2(forge_worker):
+    # With Voltaic Key and only untapped artifacts, Voltaic Key is a no-op and must not be offered;
+    # meanwhile, MAIN1 priority offers pass_to_main2 and passes cleanly.
+    frames, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "battlefield": ["Voltaic Key", "Sol Ring", "Island", "Island"],
+            "hand": ["Opt"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {
+            "choices": [next(i for i, o in enumerate(f["options"]) if o.get("action") == "pass_to_main2")],
+            "why": "probe",
+        },
+    )
+    assert len(frames) == 1
+    labels = [o["label"] for o in frames[0]["options"]]
+    assert not any("Voltaic Key" in lab for lab in labels), labels
+    actions = {o.get("action") for o in frames[0]["options"] if o.get("action")}
+    assert "pass_to_main2" in actions
+
+
+def test_bridge_filters_noop_kaza_without_instant_or_sorcery(forge_worker):
+    # Kaza's tap discount is useless when the pilot has no instant or sorcery available to cast.
+    frames, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "battlefield": ["Kaza, Roil Chaser", "Forest", "Mountain"],
+            "hand": ["Grizzly Bears"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {
+            "choices": [next(i for i, o in enumerate(f["options"]) if o.get("action") == "pass")],
+            "why": "probe",
+        },
+    )
+    assert len(frames) == 1
+    labels = [o["label"] for o in frames[0]["options"]]
+    assert not any("Kaza, Roil Chaser" in lab for lab in labels), labels
+    assert any("Grizzly Bears" in lab for lab in labels), labels
+
+    # With an instant in hand, Kaza IS offered as normal.
+    frames2, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "battlefield": ["Kaza, Roil Chaser", "Island", "Mountain"],
+            "hand": ["Opt"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {
+            "choices": [next(i for i, o in enumerate(f["options"]) if o.get("action") == "pass")],
+            "why": "probe",
+        },
+    )
+    assert len(frames2) == 1
+    labels2 = [o["label"] for o in frames2[0]["options"]]
+    assert any("Kaza, Roil Chaser" in lab for lab in labels2), labels2
