@@ -20,6 +20,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import time
 from collections import Counter
@@ -66,6 +67,26 @@ _BRACKET_LIMITS: dict[int, tuple[int | None, int | None]] = {
 }
 
 _INTERACTION_ROLES = frozenset({"removal", "counterspell", "wipe"})
+
+DECK_SIZE = 100  # a Commander deck: its commanders and its main deck together
+
+# The rules text that lifts the singleton rule for a card: "A deck can have any number of cards named Relentless Rats",
+# "A deck can have up to nine cards named Nazgûl".
+_COPY_LIMIT = re.compile(r"\bA deck can have (?:any number of|up to (\w+)) cards? named\b", re.IGNORECASE)
+_NUMBER_WORDS = {word: n for n, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
+
+
+def copy_limit(oracle_text: str) -> int | None:
+    """How many cards of one name a deck may have by the card's own text: None for any number, 1 when the text says
+    nothing (the singleton rule). A number the text spells in a way not understood here counts as 1, the strict reading."""
+    found = _COPY_LIMIT.search(oracle_text)
+    if found is None:
+        return 1
+    if found.group(1) is None:
+        return None
+    word = found.group(1).lower()
+    return int(word) if word.isdigit() else _NUMBER_WORDS.get(word, 1)
 
 
 def _bracket_signals(card_names: Sequence[str], card_db: CardDatabase | None) -> tuple[bool, int]:
@@ -166,6 +187,7 @@ class EvolutionConfig:
     opponent_effort: str | None = None
     wait_for_limit: bool = False
     check_forge_pool: bool = True
+    allow_invalid_base: bool = False  # evolve a base deck that fails validation; mutations then repair what swaps can
 
     def __post_init__(self) -> None:
         self.base_deck = Path(self.base_deck)
@@ -499,7 +521,6 @@ def validate_candidate(
     card_db: CardDatabase | None = None,
     land_cards: AbstractSet[str] | None = None,
     role_map: dict[str, Any] | None = None,
-    expected_size: int = 100,
 ) -> tuple[bool, list[str]]:
     """Validate a candidate Commander deck against size, singleton, locked cards, land bounds, legality, and bracket rules."""
     issues: list[str] = []
@@ -510,10 +531,10 @@ def validate_candidate(
         issues.append(f"Deck has {len(commanders)} commanders; maximum is 2.")
 
     total = len(commanders) + len(main_cards)
-    if total != expected_size:
-        issues.append(f"Deck has {total} cards including commanders; expected exactly {expected_size}.")
+    if total != DECK_SIZE:
+        issues.append(f"Deck has {total} cards including commanders; expected exactly {DECK_SIZE}.")
 
-    # Singleton check (excluding basic lands and 'any number' cards when card_db is available)
+    # Singleton check: basic lands are exempt, and a card's own text may allow more copies (when card_db is available)
     norm_counts: Counter[str] = Counter()
     display_name: dict[str, str] = {}
     for name in (*commanders, *main_cards):
@@ -527,10 +548,12 @@ def validate_candidate(
         name = display_name[norm]
         if _is_basic_land(name, card_db=card_db):
             continue
-        if card_db is not None and (card := card_db.find(name)) is not None:
-            if "A deck can have any number of cards named" in card.text:
-                continue
-        issues.append(f"Singleton violation: {count} copies of {name}.")
+        card = card_db.find(name) if card_db is not None else None
+        limit = copy_limit(card.text) if card is not None else 1
+        if limit is None or count <= limit:
+            continue
+        allowed = "" if limit == 1 else f" (its text allows {limit})"
+        issues.append(f"Singleton violation: {count} copies of {name}{allowed}.")
 
     # Locked cards check
     if locked_cards:
@@ -673,7 +696,6 @@ def mutate_deck(
     if n_swaps <= 0 or not current or not pool_cards:
         return current, swaps
 
-    expected_size = len(commanders) + len(current)
     cmd_norms = {normalize_name(c) for c in commanders}
     locked_norms = {normalize_name(c) for c in locked_cards}
 
@@ -694,7 +716,6 @@ def mutate_deck(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
     )
     current_issue_count = len(parent_issues)
 
@@ -783,7 +804,6 @@ def mutate_deck(
                 card_db=card_db,
                 land_cards=land_cards,
                 role_map=role_map,
-                expected_size=expected_size,
             )
             if ok or (not parent_valid and len(trial_issues) < current_issue_count):
                 current = trial
@@ -893,10 +913,9 @@ def crossover_decks(
 ) -> tuple[list[str], dict]:
     """Package-aware crossover combining non-overlapping diffs `(parent_a - base)` and `(parent_b - base)`.
 
-    Preserves exact `len(base_main)` deck size, singleton, locked cards, land bounds, and bracket compliance.
-    Returns `(child_main, metadata)`.
+    Swaps are one-for-one, so the child keeps the base's size; it is held to singleton, locked cards, land bounds and
+    bracket compliance. Returns `(child_main, metadata)`.
     """
-    expected_size = len(commanders) + len(base_main)
     swaps_a = _extract_swap_packages(base_main, parent_a, card_db=card_db, role_map=role_map)
     swaps_b = _extract_swap_packages(base_main, parent_b, card_db=card_db, role_map=role_map)
 
@@ -979,7 +998,6 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
     )
     if ok:
         return candidate, {
@@ -1006,7 +1024,6 @@ def crossover_decks(
             card_db=card_db,
             land_cards=land_cards,
             role_map=role_map,
-            expected_size=expected_size,
         )
         if trial_ok:
             accepted.append((src, sw))
@@ -1023,7 +1040,6 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
     )
     return current_deck, {
         "shared": [sw for src, sw in accepted if src == "shared"],
@@ -1677,6 +1693,22 @@ def run_evolution(
             commanders, base_main, base_project = _load_base_deck(config.base_deck, card_db)
             if not commanders:
                 raise ValueError(f"Base deck {config.base_deck} has no commander.")
+            # Before anything is spent: every candidate descends from the base, and an invalid one makes invalid children
+            base_ok, base_issues = validate_candidate(
+                commanders,
+                base_main,
+                target_bracket=config.target_bracket,
+                locked_cards=config.locked_cards,
+                land_bounds=config.land_bounds,
+                card_db=card_db,
+                role_map=role_map if role_map is not None else build_role_map(base_main, card_db=card_db),
+            )
+            if not base_ok and not config.allow_invalid_base:
+                raise ValueError(
+                    f"The base deck {config.base_deck} fails validation, so nothing was played:\n"
+                    + "".join(f"  - {issue}\n" for issue in base_issues)
+                    + "Fix the list or the constraints, or pass --allow-invalid-base to evolve it as it is."
+                )
             pool_cards, rejected_pool = validate_pool_cards(
                 config.pool_cards,
                 commanders,
@@ -1688,16 +1720,6 @@ def run_evolution(
                 detail = f" ({len(rejected_pool)} rejected: {'; '.join(rejected_pool[:5])})" if rejected_pool else ""
                 raise ValueError(f"No valid pool cards available for evolution{detail}.")
 
-            base_ok, base_issues = validate_candidate(
-                commanders,
-                base_main,
-                target_bracket=config.target_bracket,
-                locked_cards=config.locked_cards,
-                land_bounds=config.land_bounds,
-                card_db=card_db,
-                role_map=role_map,
-                expected_size=len(commanders) + len(base_main),
-            )
             state = {
                 "schema": 1,
                 "created_at": datetime.now().isoformat(timespec="seconds"),

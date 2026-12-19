@@ -153,6 +153,9 @@ def parsers(commands) -> None:
     evo.add_argument("--lock-file", help="Text file of card names to lock from cutting")
     evo.add_argument("--land-bounds", default="34,40", help="Allowed land count min,max (default 34,40; 'none' to disable)")
     evo.add_argument("--no-preserve-roles", action="store_true", help="Allow unrestricted cross-role card swaps")
+    evo.add_argument("--allow-invalid-base", action="store_true",
+                     help="Evolve a base deck that fails validation (size, singleton, locks, lands, bracket) instead of "
+                     "stopping before any game; mutations then repair what swaps can")
     evo.add_argument("--borda-weight", type=float, default=0.6, help="Weight on avg Borda vs win rate in fitness (default 0.6)")
     evo.add_argument("--seed", type=int, default=42, help="Base RNG seed for evolution and CRN pods (default 42)")
     evo.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
@@ -388,6 +391,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             locked_cards=frozenset(locked),
             land_bounds=land_bounds,
             preserve_roles=not args.no_preserve_roles,
+            allow_invalid_base=args.allow_invalid_base,
             borda_weight=args.borda_weight,
             seed=args.seed,
             pilot=args.pilot,

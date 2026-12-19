@@ -12,6 +12,7 @@ from fcsim.cards import read_decklist
 from fcsim.forge.evolve import (
     EvolutionConfig,
     compute_cut_weights,
+    copy_limit,
     compute_fitness,
     crossover_decks,
     format_decklist_mtgo,
@@ -141,6 +142,61 @@ def test_validate_candidate_enforces_dec_2026_bracket_rules():
     ok_b2, issues_b2 = validate_candidate(cmd, main_1gc, target_bracket=2)
     assert not ok_b2
     assert any("Game Changer" in msg for msg in issues_b2)
+
+
+def test_copy_limit_reads_any_number_and_up_to_a_number():
+    assert copy_limit("A deck can have any number of cards named Relentless Rats.") is None
+    # Nazgûl's own text, from `fcsim cards show "Nazgûl"`
+    assert copy_limit("Deathtouch\nWhen this creature enters, the Ring tempts you.\nWhenever the Ring tempts you, put a "
+                      "+1/+1 counter on each Wraith you control.\nA deck can have up to nine cards named Nazgûl.") == 9
+    assert copy_limit("A deck can have up to seven cards named Seven Dwarves.") == 7
+    assert copy_limit("Draw a card.") == 1
+
+
+def test_validate_candidate_holds_copies_to_the_card_text(database):
+    cmd = ["Talrand, Sky Summoner"]
+    fillers = [f"Filler Spell {i:02d}" for i in range(63)]
+    lands = ["Island"] * 36
+
+    def copies_issues(main: list[str]) -> list[str]:
+        _, issues = validate_candidate(cmd, main, target_bracket=None, card_db=database)
+        return [issue for issue in issues if "Singleton" in issue]  # the off-colour cards are another matter
+
+    assert copies_issues(lands + ["Relentless Rats"] * 12 + fillers[:51]) == []
+    assert copies_issues(lands + ["Seven Dwarves"] * 7 + fillers[:56]) == []
+    assert copies_issues(lands + ["Seven Dwarves"] * 8 + fillers[:55]) == ["Singleton violation: 8 copies of Seven Dwarves (its text allows 7)."]
+    assert copies_issues(lands + ["Counterspell"] * 2 + fillers[:61]) == ["Singleton violation: 2 copies of Counterspell."]
+
+
+def test_mutation_and_crossover_hold_a_short_deck_to_100_cards():
+    """The deck's own size used to be the expected size, so a 99-card list passed every check."""
+    cmd, short_main = _make_synthetic_deck(n_lands=36, n_nonlands=62)
+    mutant, swaps = mutate_deck(short_main, ["Ponder", "Preordain"], rng=random.Random(3), n_swaps=1,
+                                target_bracket=None, commanders=cmd)
+    assert swaps == [] and mutant == short_main  # no swap can fix the size, so none is taken as valid
+    child, meta = crossover_decks(short_main, short_main, short_main, rng=random.Random(3), target_bracket=None,
+                                  commanders=cmd)
+    assert meta["valid"] is False
+
+
+def test_run_evolution_refuses_an_invalid_base_before_playing(tmp_path: Path):
+    cmd, base_main, _, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    short = _write_deck_file(tmp_path / "short.txt", cmd, base_main[:-1])
+    calls: list[dict] = []
+    config = EvolutionConfig(base_deck=short, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
+                             generations=1, population_size=3, stage_games=(2,), locked_cards=locked, pilot="random")
+    with pytest.raises(ValueError, match=r"fails validation(.|\n)*99 cards"):
+        run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                      echo=lambda _: None)
+    assert calls == [] and not (tmp_path / "out" / "evolve_state.json").exists()
+
+    # Asked for, an invalid base is evolved; mutations can only repair, and a size cannot be repaired by swaps
+    allowed = EvolutionConfig(base_deck=short, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
+                              generations=1, population_size=3, stage_games=(2,), locked_cards=locked, pilot="random",
+                              allow_invalid_base=True)
+    state = run_evolution(allowed, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                          echo=lambda _: None)
+    assert state["completed_generations"] == 1 and state["base_validation"]["valid"] is False
 
 
 # ---------------------------------------------------------------------------
