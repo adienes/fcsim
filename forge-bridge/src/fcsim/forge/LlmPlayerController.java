@@ -668,9 +668,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /** A play to make with priority: what it is, what it costs, where the card is. */
-    private static void playOption(JsonArray opts, SpellAbility sa) {
+    private static void playOption(JsonArray opts, SpellAbility sa, Player viewer) {
         Card host = sa.getHostCard();
-        String name = host != null ? host.getName() : "ability";
+        String name = host != null ? StateSerializer.knownName(host, viewer) : "ability";
         ZoneType zone = host != null && host.getZone() != null ? host.getZone().getZoneType() : null;
         String from = zone != null && zone != ZoneType.Hand && zone != ZoneType.Battlefield ? " from " + zone.name().toLowerCase() : "";
         String desc = StateSerializer.clip(sa.getDescription(), 260);
@@ -1562,7 +1562,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
                 JsonArray opts = new JsonArray();
                 for (SpellAbility sa : options) {
-                    playOption(opts, sa);
+                    playOption(opts, sa, player);
                 }
                 int nPlays = options.size();
                 List<String> actions = new ArrayList<>();
@@ -1844,7 +1844,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private List<SpellAbility> startLoop(List<SpellAbility> options) {
         JsonArray opts = new JsonArray();
         for (SpellAbility sa : options) {
-            playOption(opts, sa);
+            playOption(opts, sa, player);
         }
         JsonObject f = frame("", "The steps of one pass through the loop, in order", null, opts, 1, MAX_LOOP_STEPS);
         f.addProperty("ordered", true);
@@ -2435,7 +2435,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         try {
             JsonArray opts = new JsonArray();
             for (SpellAbility sa : abilities) {
-                playOption(opts, sa);
+                playOption(opts, sa, player);
             }
             List<Integer> picked = choose("choose_entity", frame(hostCard != null ? hostCard.getName() : "",
                     "Choose how to play this card", null, opts, 1, 1));

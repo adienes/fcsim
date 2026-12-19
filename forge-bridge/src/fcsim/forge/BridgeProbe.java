@@ -162,6 +162,28 @@ final class BridgeProbe {
                 res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
                 res.addProperty("stack_left", game.getStack().size());
             }
+            case "face_down_exile" -> {
+                // the "exile" cards go to the pilot's exile face down; those in "may_look" the pilot may look at.
+                // Result: each player's view of the pilot's exile
+                List<Card> exiled = place(game, me, cmd, "exile", ZoneType.Exile);
+                java.util.Set<String> mayLook = new java.util.HashSet<>();
+                if (cmd.has("may_look")) cmd.getAsJsonArray("may_look").forEach(e -> mayLook.add(e.getAsString()));
+                for (Card c : exiled) {
+                    c.turnFaceDown(true);
+                    if (mayLook.contains(c.getName(c.getState(forge.card.CardStateName.Original)))) {
+                        c.addMayLookAt(game.getNextTimestamp(), List.of(me));
+                    }
+                }
+                for (Player viewer : List.of(me, them)) {
+                    JsonObject seen = StateSerializer.serialize(game, viewer, 0);
+                    for (var pe : seen.getAsJsonArray("players")) {
+                        JsonObject po = pe.getAsJsonObject();
+                        if (po.get("name").getAsString().equals(me.getName())) {
+                            res.add(viewer == me ? "pilot_sees" : "opponent_sees", po.has("exile") ? po.get("exile") : new JsonArray());
+                        }
+                    }
+                }
+            }
             case "combat_begin" -> {
                 // the pilot's beginning-of-combat triggers go on the stack, then the stack resolves to empty with the
                 // triggers each resolution makes (a spell Gandalf, Party Guest casts, and that spell's cast triggers)

@@ -3,6 +3,7 @@ package fcsim.forge;
 import com.google.common.collect.Multiset;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import forge.card.CardStateName;
 import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntity;
@@ -46,7 +47,7 @@ public final class StateSerializer {
         // Players in turn order
         JsonArray playersArr = new JsonArray();
         for (Player p : game.getRegisteredPlayers()) {
-            playersArr.add(serializePlayer(p, p.equals(viewer)));
+            playersArr.add(serializePlayer(p, viewer));
         }
         root.add("players", playersArr);
 
@@ -152,7 +153,8 @@ public final class StateSerializer {
         return root;
     }
 
-    private static JsonObject serializePlayer(Player p, boolean isViewer) {
+    private static JsonObject serializePlayer(Player p, Player viewer) {
+        boolean isViewer = p.equals(viewer);
         JsonObject po = new JsonObject();
         po.addProperty("name", p.getName());
         po.addProperty("life", p.getLife());
@@ -237,9 +239,7 @@ public final class StateSerializer {
         int exStart = Math.max(0, ex.size() - 15);
         for (int i = exStart; i < ex.size(); i++) {
             Card c = ex.get(i);
-            if (!c.isFaceDown() || isViewer) {
-                exArr.add(c.getName());
-            }
+            exArr.add(knownName(c, viewer)); // a face-down card is there for all to see, its name only for some
         }
         if (exArr.size() > 0) {
             po.add("exile", exArr);
@@ -380,6 +380,22 @@ public final class StateSerializer {
             o.add("named_cards", namedArr);
         }
         return o;
+    }
+
+
+    /** Whether a player may look at a face-down card: one that Forge lets them look at, or one they may play. */
+    static boolean mayLook(Card c, Player viewer) {
+        return viewer != null && (c.mayPlayerLook(viewer) || !c.mayPlay(viewer).isEmpty());
+    }
+
+    /** A card's name as the viewer knows it. Forge names a face-down card's state "", so until 2026-12-19 a hideaway or
+     *  foretold card the pilot could play was listed and offered with no name. */
+    static String knownName(Card c, Player viewer) {
+        if (!c.isFaceDown()) {
+            return c.getName();
+        }
+        String name = c.getName(c.getState(CardStateName.Original));
+        return mayLook(c, viewer) && name != null && !name.isEmpty() ? name + " (face down)" : "a face-down card";
     }
 
     public static String clip(String s, int max) {

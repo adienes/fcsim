@@ -980,6 +980,15 @@ def test_bridge_games_apply_commanders_rules_so_21_commander_damage_ends_a_game(
     assert not loser["alive"] and loser["life"] > 0 and loser["damage_taken"] >= 21
 
 
+def test_bridge_a_face_down_exiled_card_is_named_only_to_a_player_who_may_look_at_it(forge_worker):
+    # Forge names a face-down card's state "": until 2026-12-19 a face-down card the pilot could play was offered as
+    # "Play  from exile" and listed in its exile with no name. Everyone sees that the cards are there; the pilot sees the
+    # name of the one it may look at.
+    _, res = _probe(forge_worker, {"probe": "face_down_exile", "exile": ["Island", "Shock"], "may_look": ["Shock"]})
+    assert sorted(res["pilot_sees"]) == ["Shock (face down)", "a face-down card"]
+    assert res["opponent_sees"] == ["a face-down card", "a face-down card"]
+
+
 def test_the_bridge_build_keeps_only_its_own_classes(tmp_path: Path):
     # Classes of another package in the build directory would replace the Forge jar's; fixes to Forge go in the fork.
     from fcsim.forge.runtime import _foreign_build_entries
