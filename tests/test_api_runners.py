@@ -20,7 +20,8 @@ from fcsim.agents import (
     UnusableReply,
     make_runner,
 )
-from fcsim.forge.agent import SeatAgent
+from fcsim.agents.api import _DECISION_FORMAT, _strict_form
+from fcsim.forge.agent import SeatAgent, answer_schema
 from fcsim.cli import parser
 
 
@@ -118,7 +119,9 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
             "id": f"msg_{idx}",
             "type": "message",
             "model": "claude-haiku-5-5",
-            "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": answers[idx]}],
+            "stop_reason": "end_turn",
+            # Thinking first (empty at the default display), then the answer as text
+            "content": [{"type": "thinking", "thinking": "", "signature": "sig"}, {"type": "text", "text": json.dumps(answers[idx])}],
             "usage": usage,
         }
 
@@ -145,6 +148,7 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     with _MockServer(handle) as srv:
         with AnthropicApiRunner(
             model="claude-haiku-5-5",
+            effort="low",
             api_key="sk-ant-test",
             base_url=srv.url,
             budget=budget,
@@ -158,15 +162,20 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     assert r1.data == answers[0] and r2.data == answers[1] and r3.data == answers[2]
     assert len(srv.requests) == 3
 
-    # Verify cache_control, stateless single-turn messages, and INVARIANT tool schema across varying frame schemas!
+    # Verify cache_control, stateless single-turn messages, and ONE output format across varying frame schemas
     req0, req1, req2 = srv.requests
     assert req0["path"] == "/v1/messages"
     assert req0["headers"]["x-api-key"] == "sk-ant-test"
     assert req0["headers"]["anthropic-version"] == "2023-06-01"
     assert req0["body"]["system"] == [{"type": "text", "text": "System primer + decklist", "cache_control": {"type": "ephemeral"}}]
     assert req0["body"]["messages"] == [{"role": "user", "content": "Turn 1 prompt"}]
-    assert req0["body"]["tool_choice"] == {"type": "tool", "name": "answer"}
-    assert req0["body"]["tools"] == req1["body"]["tools"] == req2["body"]["tools"]  # prompt cache never busted!
+    # No forced tool call (a 400 on Opus 5.5, Sonnet 5.5, Fable 5.1+), no tools at all: structured outputs and effort
+    assert "tool_choice" not in req0["body"] and "tools" not in req0["body"] and "thinking" not in req0["body"]
+    assert req0["body"]["max_tokens"] == 16_000
+    assert req0["body"]["output_config"] == {"effort": "low", "format": {"type": "json_schema", "schema": _DECISION_FORMAT}}
+    assert req0["body"]["output_config"] == req1["body"]["output_config"] == req2["body"]["output_config"]  # prompt cache kept
+    fmt = req0["body"]["output_config"]["format"]["schema"]
+    assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "number", "why"} and fmt["required"] == ["why"]
     assert len(req1["body"]["messages"]) == 1  # stateless: no history growth
 
     # Exact Haiku 5.5 pricing ($1/M in, $1.25/M cache write, $0.10/M cache read, $5/M out)
@@ -184,7 +193,8 @@ def test_api_records_billed_cost_on_schema_failure():
         return 200, {}, {
             "type": "message",
             "model": "claude-haiku-4-5",
-            "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": {"choices": [99], "why": "out of bounds"}}],
+            "stop_reason": "end_turn",
+            "content": [{"type": "text", "text": json.dumps({"choices": [99], "why": "out of bounds"})}],
             "usage": {"input_tokens": 500, "output_tokens": 40},
         }
 
@@ -219,7 +229,8 @@ def test_anthropic_api_retries_429_529_and_fails_fast_on_400():
             return 200, {}, {
                 "type": "message",
                 "model": "claude-haiku-4-5",
-                "content": [{"type": "tool_use", "id": "tu_1", "name": "answer", "input": {"choices": [2], "why": "Recovered."}}],
+                "stop_reason": "end_turn",
+                "content": [{"type": "text", "text": json.dumps({"choices": [2], "why": "Recovered."})}],
                 "usage": {"input_tokens": 50, "output_tokens": 10},
             }
         return 400, {}, {"type": "error", "error": {"message": "invalid_request_error"}}
@@ -508,3 +519,71 @@ def test_a_schema_miss_is_asked_again_and_counted_on_the_seat():
     assert budget.calls == 2 and budget.cost_usd == pytest.approx(2 * one_call)
     assert "broke a rule" in srv.requests[1]["body"]["messages"][0]["content"]
     assert agent.history[0]["choices"] == [1] and agent.history[0]["cost_usd"] == pytest.approx(2 * one_call, abs=1e-4)
+
+
+def _reply(text: str, stop: str = "end_turn", **extra) -> tuple[int, dict, dict]:
+    return 200, {}, {"type": "message", "model": "claude-haiku-4-5", "stop_reason": stop,
+                     "content": [{"type": "text", "text": text}] if text else [],
+                     "usage": {"input_tokens": 50, "output_tokens": 10}, **extra}
+
+
+@pytest.mark.parametrize(("first", "fault"), [
+    (_reply('{"choices": [0', stop="max_tokens"), "was cut off (stop_reason max_tokens, max_tokens 16000)"),
+    (_reply("", stop="refusal", stop_details={"type": "refusal", "category": "cyber", "explanation": None}),
+     "declined to answer (stop_reason refusal, category cyber)"),
+    (_reply("I keep."), "ended its turn with no JSON answer"),
+    (_reply('{"choices": [0], "why": "Keep."}', stop="pause_turn"), "stopped with stop_reason 'pause_turn'"),
+])
+def test_a_reply_that_did_not_finish_its_answer_is_asked_again(first, fault):
+    """Only a turn that ended is read for its JSON (the docs: a refusal or the max_tokens limit can end a response that does
+    not match the schema). Anything else is a billed miss: counted on the seat and asked once more, with the fault named."""
+    script = [first, _reply('{"choices": [1], "why": "Mulligan."}')]
+    with _MockServer(lambda idx, req: script[idx]) as srv:
+        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url,
+                                budget=Budget(max_calls=10, max_cost_usd=5.0)) as runner:
+            agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="sys")
+            assert agent.decide(_FRAME)["choices"] == [1]
+    assert agent.calls == 2 and agent.fallbacks == 0
+    assert fault in srv.requests[1]["body"]["messages"][0]["content"]
+
+
+def test_a_decision_answer_is_judged_on_its_own_frame_keys():
+    """The one format is every frame's answer at once; a `number` filled in on an options frame is not this frame's key,
+    and is dropped rather than failing the answer."""
+    with _MockServer(lambda idx, req: _reply('{"why": "Keep.", "choices": [0], "number": 3}')) as srv:
+        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url) as runner:
+            reply = runner.ask("sys", "prompt", schema=answer_schema(_FRAME))
+    assert reply.data == {"why": "Keep.", "choices": [0]}
+
+
+def test_a_general_schema_is_sent_in_its_strict_form_and_checked_in_full():
+    schema = {"type": "object", "additionalProperties": False, "required": ["n", "tags"], "properties": {
+        "n": {"type": "integer", "minimum": 1, "maximum": 5, "description": "How many."},
+        "tags": {"type": "array", "items": {"type": "string", "format": "card-name"}, "minItems": 2, "uniqueItems": True}}}
+    strict = _strict_form(schema)
+    assert strict["properties"]["n"] == {"type": "integer", "description": "How many.; {minimum: 1, maximum: 5}"}
+    assert strict["properties"]["tags"] == {"type": "array", "items": {"type": "string", "description": '{format: "card-name"}'},
+                                            "description": "{minItems: 2, uniqueItems: true}"}
+    # Keys of the model's own choosing cannot be strict: such a schema is asked for in words instead
+    free = {"type": "object", "required": ["fix"], "properties": {"fix": {"type": "array", "items": {"type": "object"}}}}
+    assert _strict_form(free) is None
+    assert _strict_form({"type": "object", "properties": {f"k{i}": {"type": "string"} for i in range(25)}}) is None  # > 24 optional
+    assert _strict_form({"type": "object", "properties": {"a": {"type": "string", "anyOf": [{"enum": ["x"]}]}}}) is None  # a 400
+    assert _strict_form({"type": "object", "properties": {"a": {"oneOf": [{"type": "string"}, {"type": "integer"}]}}}) == {
+        "type": "object", "properties": {"a": {"anyOf": [{"type": "string"}, {"type": "integer"}]}}, "additionalProperties": False}
+
+    with _MockServer(lambda idx, req: _reply('{"n": 9, "tags": ["a", "b"]}')) as srv:
+        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url) as runner:
+            with pytest.raises(UnusableReply, match="must be at most 5"):
+                runner.ask("sys", "prompt", schema=schema)
+            with pytest.raises(UnusableReply):
+                runner.ask("sys", "prompt", schema=free)
+    assert srv.requests[0]["body"]["output_config"]["format"]["schema"] == strict
+    assert "output_config" not in srv.requests[1]["body"] and "OUTPUT CONTRACT" in srv.requests[1]["body"]["messages"][0]["content"]
+
+
+def test_effort_is_checked_before_any_call():
+    with pytest.raises(RunnerError, match="Unsupported effort 'extreme'"):
+        AnthropicApiRunner(model="claude-haiku-5-5", effort="extreme", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
+    runner = AnthropicApiRunner(model="claude-haiku-5-5", effort="", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
+    assert runner.effort is None

@@ -2,8 +2,8 @@
 
 Supports:
   - `anthropic-api`: Anthropic Messages API (`ANTHROPIC_API_KEY`) with `cache_control: {"type": "ephemeral"}`
-    on the system prompt, constant tool schema (preserving prompt cache across varying option counts),
-    client-side per-frame schema validation, and exact token + cache + USD accounting.
+    on the system prompt, structured outputs in one format for every decision frame (preserving the prompt cache
+    across varying option counts), client-side per-frame schema validation, and exact token + cache + USD accounting.
   - `gemini-api`: Google Gemini `generateContent` API (`GEMINI_API_KEY`) with `responseMimeType` +
     `responseSchema`, implicit (or optional TTL-managed explicit `cachedContents`) prefix caching,
     thinking-budget-safe `maxOutputTokens`, and USD accounting.
@@ -89,27 +89,83 @@ _GEMINI_EFFORT_BUDGETS: dict[str, int] = {
     "max": 8192,
 }
 
-# Invariant Anthropic tool definition for Forge decision frames. Because Anthropic's prompt cache prefix is
-# ordered (tools -> system -> messages), keeping `tools` byte-for-byte identical across frames with varying
-# option counts prevents invalidating the cached system prompt on every decision. Exact per-frame bounds are
-# already stated in the user prompt and validated strictly client-side.
-_STATIC_DECISION_TOOL: dict[str, Any] = {
-    "name": "answer",
-    "description": (
-        "Submit the structured decision answer. Use `choices` (array of integer option indices) for option frames, "
-        "or `number` (integer) for bounded-number frames, plus a concise `why`."
-    ),
-    "input_schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["why"],
-        "properties": {
-            "choices": {"type": "array", "items": {"type": "integer"}},
-            "number": {"type": "integer"},
-            "why": {"type": "string", "description": "One short sentence."},
-        },
+# One output format for every Forge decision frame, sent byte for byte the same: the docs say changing
+# `output_config.format` invalidates the prompt cache, and the cached system prompt (deck list, primer) is most of each
+# request. So the frame's own bounds stay out of it. Strict mode could not carry most of them anyway: it rejects
+# `minimum`, `maximum`, `maxItems` and `uniqueItems` with a 400, and takes `minItems` only as 0 or 1; an `enum` of the legal
+# indices would fit, at the price of a new format, and a new cache, whenever the option count changed. The prompt states
+# the bounds, `validate_against_schema` checks them, and a miss is asked again.
+_DECISION_FORMAT: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["why"],
+    "properties": {
+        "why": {"type": "string", "description": "One short sentence."},
+        "choices": {"type": "array", "items": {"type": "integer"},
+                    "description": "The indices of the options chosen, for a decision that lists options."},
+        "number": {"type": "integer", "description": "The number chosen, for a decision that asks for a number."},
     },
 }
+
+# What strict mode cannot carry (docs: Structured outputs schema rules). Constraints are dropped and named in the
+# description, as the SDK helpers do; the reply is still checked against the full schema here. A `pattern` goes too: some
+# regex features are a 400, and a 400 stops the run. Keywords whose meaning would be lost, or that can 400 in ways not
+# worth predicting ($ref may recurse, allOf may conflict), send the schema in words instead.
+_STRICT_DROPPED = ("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength",
+                   "maxItems", "uniqueItems", "minProperties", "maxProperties", "pattern")
+_STRICT_UNSUPPORTED = ("not", "if", "then", "else", "patternProperties", "propertyNames", "dependentRequired",
+                       "dependentSchemas", "prefixItems", "contains", "unevaluatedProperties", "$ref", "allOf")
+_STRICT_FORMATS = frozenset({"date-time", "time", "date", "duration", "email", "hostname", "uri", "ipv4", "ipv6", "uuid"})
+_STRICT_MAX_OPTIONAL = 24
+_STRICT_MAX_UNIONS = 16
+
+
+def _strict_form(schema: dict) -> dict | None:
+    """The schema as strict structured outputs accept it, or None where it would change what the schema means (an object
+    with keys of its own choosing, a keyword with no strict form) or pass the documented complexity limits."""
+    counts = {"optional": 0, "unions": 0}
+
+    def convert(node: Any) -> Any:
+        if not isinstance(node, dict):
+            return node
+        if any(k in node for k in _STRICT_UNSUPPORTED):
+            raise ValueError
+        if ("anyOf" in node or "oneOf" in node) and ("type" in node or "properties" in node):
+            raise ValueError  # a union beside `type` or `properties` is a 400
+        if any(isinstance(v, (dict, list)) for v in node.get("enum") or ()):
+            raise ValueError  # enum values must be scalars
+        out: dict[str, Any] = {}
+        notes = []
+        for key, value in node.items():
+            if key in _STRICT_DROPPED or (key == "minItems" and value not in (0, 1)) or (key == "format" and value not in _STRICT_FORMATS):
+                notes.append(f"{key}: {json.dumps(value)}")
+            elif key == "properties":
+                out[key] = {k: convert(v) for k, v in value.items()}
+            elif key == "items":
+                out[key] = convert(value)
+            elif key in ("anyOf", "oneOf"):
+                out["anyOf"] = [convert(v) for v in value]  # oneOf is a 400; for answers this simple anyOf means the same
+            else:
+                out[key] = value
+        if notes:
+            out["description"] = "; ".join(filter(None, [out.get("description"), "{" + ", ".join(notes) + "}"]))
+        if "anyOf" in out or isinstance(out.get("type"), list):
+            counts["unions"] += 1
+        if out.get("type") == "object" or "properties" in out:
+            if not out.get("properties") or node.get("additionalProperties") not in (None, False):
+                raise ValueError  # keys of the model's own choosing: strict mode would allow only {}
+            out["additionalProperties"] = False
+            counts["optional"] += len(set(out["properties"]) - set(out.get("required") or ()))
+        return out
+
+    try:
+        converted = convert(schema)
+    except ValueError:
+        return None
+    if counts["optional"] > _STRICT_MAX_OPTIONAL or counts["unions"] > _STRICT_MAX_UNIONS:
+        return None
+    return converted
+
 
 _REASONING_OPENAI_RE = re.compile(r"^(o[134](?:\b|-)|gpt-5(?:\b|-))", re.I)
 _VERSION_SEGMENT_RE = re.compile(r"/v\d+(?:alpha|beta)?(?:/|$)", re.I)
@@ -490,8 +546,13 @@ class _BaseApiRunner:
         raise NotImplementedError
 
 
+ANTHROPIC_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
 class AnthropicApiRunner(_BaseApiRunner):
-    """Direct Anthropic Messages API runner with ephemeral system-prompt caching and cache-stable tool schemas."""
+    """Direct Anthropic Messages API runner: the system prompt cached, the answer's shape held by structured outputs
+    (`output_config.format`) in one format for every Forge frame, effort sent as `output_config.effort`, and every reply's
+    tokens priced. Thinking is left at the model's default: adaptive and always on for current models."""
 
     backend = "anthropic-api"
     _expect_priced = True
@@ -502,8 +563,11 @@ class AnthropicApiRunner(_BaseApiRunner):
         model: str | None = None,
         effort: str | None = None,
         budget: Budget | None = None,
-        timeout: int = 120,
-        max_tokens: int = 1024,
+        # Ten minutes, the SDKs' default: a reply that thinks at length takes minutes, and a request cut off is a lost reply.
+        timeout: int = 600,
+        # Thinking counts toward `max_tokens`; the docs suggest about 16,000 for a non-streaming request, enough to think and
+        # still under the HTTP timeouts. A decision's answer is a few dozen tokens.
+        max_tokens: int = 16_000,
         api_key: str | None = None,
         base_url: str | None = None,
         retry_delays: tuple[float, ...] = _DEFAULT_RETRY_DELAYS,
@@ -512,6 +576,9 @@ class AnthropicApiRunner(_BaseApiRunner):
         resolved_key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
         if not resolved_key:
             raise RunnerError("ANTHROPIC_API_KEY is not set; required for `--backend anthropic-api`.")
+        effort = effort or None
+        if effort not in (None, *ANTHROPIC_EFFORTS):
+            raise RunnerError(f"Unsupported effort {effort!r} for anthropic-api; use {', '.join(ANTHROPIC_EFFORTS)}.")
         self._api_key = resolved_key
         resolved_base = base_url or os.environ.get("FCSIM_ANTHROPIC_BASE") or "https://api.anthropic.com"
         super().__init__(
@@ -539,19 +606,19 @@ class AnthropicApiRunner(_BaseApiRunner):
                     "cache_control": {"type": "ephemeral"},
                 }
             ]
-        use_static_tool = schema is not None and _is_forge_decision_schema(schema)
-        if schema is not None:
-            if use_static_tool:
-                payload["tools"] = [_STATIC_DECISION_TOOL]
-            else:
-                payload["tools"] = [
-                    {
-                        "name": "answer",
-                        "description": "Submit the decision JSON strictly matching the required schema.",
-                        "input_schema": schema,
-                    }
-                ]
-            payload["tool_choice"] = {"type": "tool", "name": "answer"}
+        output_config: dict[str, Any] = {}
+        if self.effort:
+            output_config["effort"] = self.effort
+        # Structured outputs, not a forced tool call: `tool_choice` "tool" and "any" are a 400 on Opus 5.5, Sonnet 5.5 and
+        # Fable 5.1 and later, and the docs point a request that wants "the response itself in a fixed JSON shape" here.
+        decision = schema is not None and _is_forge_decision_schema(schema)
+        sent = _DECISION_FORMAT if decision else _strict_form(schema) if schema is not None else None
+        if sent is not None:
+            output_config["format"] = {"type": "json_schema", "schema": sent}
+        elif schema is not None:
+            payload["messages"][0]["content"] = prompt.strip() + compact_schema_instruction(schema)
+        if output_config:
+            payload["output_config"] = output_config
 
         headers = {
             "x-api-key": self._api_key,
@@ -580,35 +647,31 @@ class AnthropicApiRunner(_BaseApiRunner):
             cache_creation_tokens=cache_create,
         )
 
-        content = body.get("content") or []
-        data: dict | None = None
-        text_parts: list[str] = []
-        for block in content:
-            if not isinstance(block, dict):
-                continue
-            btype = block.get("type")
-            if btype == "tool_use" and block.get("name") == "answer" and isinstance(block.get("input"), dict):
-                data = dict(block["input"])
-            elif btype == "text" and isinstance(block.get("text"), str):
-                text_parts.append(block["text"])
-        text = "\n".join(text_parts).strip()
-        if data is not None:
-            if use_static_tool and schema is not None:
-                # Strip unset optional companion key (e.g. `number: None` on a choices frame) before strict validation.
-                allowed = set((schema.get("properties") or {}).keys())
-                data = {k: v for k, v in data.items() if k in allowed or v is not None}
-            if not text:
-                text = json.dumps(data, ensure_ascii=False)
-        elif schema is not None:
-            data = extract_json_object(text)
+        # Thinking blocks come first and are empty by default; the answer is the text.
+        text = "\n".join(
+            b["text"] for b in body.get("content") or [] if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str)
+        ).strip()
+        data = extract_json_object(text) if schema is not None else None
+        if decision and data is not None:
+            # The format is every frame's answer at once: judge this one on its own keys, whatever else it filled in.
+            data = {k: v for k, v in data.items() if k in schema["properties"]}
+        reply = Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens)
 
-        validation_err: str | None = None
-        if schema is not None:
-            err = validate_against_schema(data, schema)
-            if err is not None:
-                validation_err = f"anthropic-api did not match schema ({err}): {text[:300]}"
-
-        return Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens), validation_err
+        # The docs: parse the JSON only when the turn ended; a cut-off or declined reply need not match the schema.
+        stop = body.get("stop_reason")
+        problem: str | None = None
+        if stop == "refusal":
+            category = (body.get("stop_details") or {}).get("category")
+            problem = f"declined to answer (stop_reason refusal, category {category})"
+        elif stop in ("max_tokens", "model_context_window_exceeded"):
+            problem = f"was cut off (stop_reason {stop}, max_tokens {self.max_tokens}) before it finished"
+        elif stop not in ("end_turn", "stop_sequence"):
+            problem = f"stopped with stop_reason {stop!r} and no answer"
+        elif schema is not None and data is None:
+            problem = "ended its turn with no JSON answer"
+        elif schema is not None and (err := validate_against_schema(data, schema)) is not None:
+            problem = f"did not match schema ({err})"
+        return reply, problem and f"anthropic-api reply {problem}: {text[:300]}"
 
 
 class GeminiApiRunner(_BaseApiRunner):
