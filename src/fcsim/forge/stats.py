@@ -847,6 +847,41 @@ def align_deck_slots(base_main: list[dict], variant_main: list[dict]) -> tuple[l
 # ---------------------------------------------------------------------------
 
 
+def _mh_cluster_se(
+    strata: list[tuple[float, list[int], list[int], dict[str, float]]],
+    records: list[dict],
+    key: str,
+    delta: float,
+    w_sum: float,
+) -> float:
+    """SE of the Mantel-Haenszel difference ``delta``: the larger of a game-clustered sandwich and a pooled-variance one.
+
+    Most strata hold one or two drawn games. In the sandwich, a drawn game's residual is taken against its stratum's
+    control mean plus ``delta``, since a one-game arm centred on its own mean has residual 0 and its variance would drop
+    out; each game's terms are summed across the strata it sits in before squaring, since one game is a control in many.
+    With a handful of drawn games of a 0/1 outcome (all of them lost, say) the sandwich still comes out near zero, so the
+    pooled one, every game's variance taken as the outcome's variance over all games, sets a floor: at 40 games the
+    sandwich alone covered 80% under the null, the larger of the two 95 to 97%.
+    """
+    psi = [0.0] * len(records)
+    coef = [0.0] * len(records)
+    for wt, d_idx, c_idx, control_means in strata:
+        ref = control_means[key]
+        for gi in d_idx:
+            psi[gi] += wt / len(d_idx) * (records[gi][key] - ref - delta)
+            coef[gi] += wt / len(d_idx)
+        for gi in c_idx:
+            psi[gi] -= wt / len(c_idx) * (records[gi][key] - ref)
+            coef[gi] -= wt / len(c_idx)
+    n = len(records)
+    robust = math.sqrt(n / (n - 1.0) * sum(v * v for v in psi)) / w_sum
+    ys = [r[key] for r in records]
+    mean_y = sum(ys) / n
+    s2 = sum((y - mean_y) ** 2 for y in ys) / (n - 1.0)
+    model = math.sqrt(s2 * sum(c * c for c in coef)) / w_sum
+    return max(robust, model)
+
+
 def stratified_card_attribution(
     games: list[dict],
     deck_name: str,
@@ -1007,7 +1042,12 @@ def stratified_card_attribution(
             pos_itt_delta = p_e - p_l
             ve = sum((x - p_e) ** 2 for x in pos_early_w) / (n_e - 1) / n_e
             vl = sum((x - p_l) ** 2 for x in pos_late_w) / (n_l - 1) / n_l
-            pos_itt_se = math.sqrt(ve + vl)
+            # The early group is small (a fifth of the games), and when all of its games went the same way its variance
+            # is 0: the pooled variance of both groups sets a floor, as in _mh_cluster_se.
+            both = pos_early_w + pos_late_w
+            mean_all = sum(both) / len(both)
+            pooled = sum((x - mean_all) ** 2 for x in both) / (len(both) - 1)
+            pos_itt_se = max(math.sqrt(ve + vl), math.sqrt(pooled * (1.0 / n_e + 1.0 / n_l)))
 
         # Draw-turn stratified attribution with game-level cluster-robust sandwich SE
         w_sum = 0.0
@@ -1016,9 +1056,7 @@ def stratified_card_attribution(
         strat_drawn_n = 0
         strata_used = 0
         n_fs = len(fs_records)
-        # Per-game influence score accumulators (exact cluster-robust variance across strata)
-        psi_wr = [0.0] * n_fs
-        psi_borda = [0.0] * n_fs
+        strata: list[tuple[float, list[int], list[int], dict[str, float]]] = []
 
         for t in range(max_turn + 1):
             d_idx: list[int] = []
@@ -1048,15 +1086,7 @@ def stratified_card_attribution(
             w_sum += wt
             wr_num += wt * (p1 - p0)
             borda_num += wt * (b1 - b0)
-
-            w_over_n1 = wt / n1
-            w_over_n0 = wt / n0
-            for gi in d_idx:
-                psi_wr[gi] += w_over_n1 * (fs_records[gi]["won"] - p1)
-                psi_borda[gi] += w_over_n1 * (fs_records[gi]["borda"] - b1)
-            for gi in c_idx:
-                psi_wr[gi] -= w_over_n0 * (fs_records[gi]["won"] - p0)
-                psi_borda[gi] -= w_over_n0 * (fs_records[gi]["borda"] - b0)
+            strata.append((wt, d_idx, c_idx, {"won": p0, "borda": b0}))
 
         wr_seen = won_seen / seen_n if seen_n else 0.0
         open_wr = (open_wins / open_n) if open_n else None
@@ -1068,9 +1098,8 @@ def stratified_card_attribution(
         strat_wr_delta = (wr_num / w_sum) if w_sum > 0.0 else None
         strat_borda_delta = (borda_num / w_sum) if w_sum > 0.0 else None
         if w_sum > 0.0 and n_fs > 1:
-            scale = math.sqrt(n_fs / (n_fs - 1.0)) / w_sum
-            strat_wr_se = scale * math.sqrt(sum(v * v for v in psi_wr))
-            strat_borda_se = scale * math.sqrt(sum(v * v for v in psi_borda))
+            strat_wr_se = _mh_cluster_se(strata, fs_records, "won", strat_wr_delta, w_sum)
+            strat_borda_se = _mh_cluster_se(strata, fs_records, "borda", strat_borda_delta, w_sum)
         else:
             strat_wr_se = None
             strat_borda_se = None

@@ -141,7 +141,6 @@ def test_stratified_and_position_attribution_eliminate_confounding():
 
     assert blank["naive_wr_delta"] > 0.06, f"Expected confounded naive delta > +6%, got {blank['naive_wr_delta']}"
     assert abs(blank["stratified_wr_delta"]) < 0.02, f"Expected unbiased ~0%, got {blank['stratified_wr_delta']}"
-    assert blank["stratified_wr_se"] is not None and blank["stratified_wr_se"] > 0.005
     assert blank["pos_itt_wr_delta"] is not None and abs(blank["pos_itt_wr_delta"]) < 0.025
     assert blank["opening_hand_delta"] is not None and abs(blank["opening_hand_delta"]) < 0.04
     assert blank["avg_dead_turns"] > 1.0
@@ -181,6 +180,51 @@ def test_stratified_and_position_attribution_eliminate_confounding():
     # Naive win%|seen is wildly confounded by draw velocity (> +10%!), while initial-position ITT stays ~0%!
     assert vel_blank["naive_wr_delta"] > 0.10
     assert vel_blank["pos_itt_wr_delta"] is not None and abs(vel_blank["pos_itt_wr_delta"]) < 0.03
+
+
+def _null_card_games(rng: random.Random, n: int) -> list[dict]:
+    """``n`` games in which card X does nothing; longer games are won more often, as in real batches."""
+    games = []
+    for _ in range(n):
+        rounds = rng.choice([6, 8, 10, 12])
+        pos = rng.randrange(99)
+        first = 0 if pos < 7 else (pos - 6 if pos - 6 <= rounds else None)
+        seen = {} if first is None else {"X": first}
+        won = rng.random() < 0.25 + 0.04 * (rounds - 9)
+        rest = ["O1", "O2", "O3"]
+        rng.shuffle(rest)
+        order = [["Hero"]] + [[o] for o in rest] if won else [[rest[0]]] + [[o] for o in rng.sample(["Hero", *rest[1:]], 3)]
+        games.append({
+            "winner": order[0][0],
+            "is_draw": False,
+            "stats": {"rounds": rounds, "finish_order": order, "seats": [{
+                "name": "Hero", "turns": rounds, "cards_seen": list(seen),
+                "card_first_seen_round": seen, "card_initial_pos": {"X": pos},
+            }]},
+        })
+    return games
+
+
+def test_card_attribution_se_covers_the_truth_95_percent_of_the_time_at_40_games():
+    """At the owner's sample size most draw-turn strata hold one drawn game. A one-game arm has no residual of its own,
+    and an SE built only from residuals came out at 0.115 against a true SD of 0.19 (67% coverage). Under the null, the
+    true value of every delta is 0, so a 95% interval should hold it 95% of the time (a little more is fine)."""
+    rng = random.Random(20261219)
+    reps = 600
+    covered = Counter()
+    defined = Counter()
+    for _ in range(reps):
+        x = stratified_card_attribution(_null_card_games(rng, 40), "Hero")["X"]
+        for kind in ("stratified_wr", "stratified_borda", "pos_itt_wr"):
+            delta, se = x[f"{kind}_delta"], x[f"{kind}_se"]
+            if delta is None:
+                continue
+            defined[kind] += 1
+            covered[kind] += abs(delta) <= 1.96 * se
+    for kind in ("stratified_wr", "stratified_borda", "pos_itt_wr"):
+        assert defined[kind] > 0.95 * reps
+        rate = covered[kind] / defined[kind]
+        assert 0.93 <= rate <= 0.99, f"{kind}: 95% interval covered 0 in {rate:.3f} of null batches"
 
 
 # ---------------------------------------------------------------------------
