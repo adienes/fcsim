@@ -1233,6 +1233,34 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return false;
     }
 
+    /** True if any playable option manipulates the top of the library before drawing (e.g. Mystical/Vampiric Tutor, Top, Brainstorm, Scry). */
+    private static boolean hasPreDrawLibraryPlay(List<SpellAbility> options) {
+        for (SpellAbility sa : options) {
+            for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
+                ApiType api = cur.getApi();
+                if (api == ApiType.Scry || api == ApiType.Surveil || api == ApiType.RearrangeTopOfLibrary || api == ApiType.Dig) {
+                    return true;
+                }
+                if (api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll) {
+                    String dest = cur.getParam("Destination");
+                    if ("Library".equalsIgnoreCase(dest)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasCrewPlay(List<SpellAbility> options) {
+        for (SpellAbility sa : options) {
+            if (sa.isCrew()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** True if any playable option explicitly restricts casting/activation to specific phases (e.g. Savage Beating, Ninjutsu). */
     private static boolean hasPhaseRestrictedPlay(List<SpellAbility> options) {
         for (SpellAbility sa : options) {
@@ -1509,16 +1537,25 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         }
 
-        // Auto-pass empty-stack own-turn transition steps (DRAW before MAIN1, post-damage combat steps before MAIN2)
-        // unless an available option has a phase-specific cast/activation restriction (e.g. Savage Beating, Ninjutsu).
-        if (isMyTurn && game.getStack().isEmpty()
-                && (phase == PhaseType.DRAW
+        // Auto-pass empty-stack own-turn transition steps (UPKEEP without top-of-library plays, DRAW before MAIN1,
+        // COMBAT_BEGIN without Crew, post-damage combat steps before MAIN2) unless a phase-restricted play is available
+        // (e.g. Savage Beating, Ninjutsu). Non-empty stacks (upkeep/combat triggers, opponent responses) always wake up.
+        if (isMyTurn && game.getStack().isEmpty() && !hasPhaseRestrictedPlay(options)) {
+            if (phase == PhaseType.DRAW
                     || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE
                     || phase == PhaseType.COMBAT_DAMAGE
-                    || phase == PhaseType.COMBAT_END)
-                && !hasPhaseRestrictedPlay(options)) {
-            autoPasses++;
-            return null;
+                    || phase == PhaseType.COMBAT_END) {
+                autoPasses++;
+                return null;
+            }
+            if (phase == PhaseType.UPKEEP && !hasPreDrawLibraryPlay(options)) {
+                autoPasses++;
+                return null;
+            }
+            if (phase == PhaseType.COMBAT_BEGIN && !hasCrewPlay(options)) {
+                autoPasses++;
+                return null;
+            }
         }
 
         try {

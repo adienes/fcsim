@@ -1159,3 +1159,71 @@ def test_bridge_filters_noop_kaza_without_instant_or_sorcery(forge_worker):
     assert len(frames2) == 1
     labels2 = [o["label"] for o in frames2[0]["options"]]
     assert any("Kaza, Roil Chaser" in lab for lab in labels2), labels2
+
+
+def test_bridge_auto_passes_empty_upkeep_and_combat_begin_unless_relevant(forge_worker):
+    # Own-turn empty-stack UPKEEP with only generic removal auto-passes, but wakes up for top-of-library tutors (Mystical Tutor).
+    frames_skip, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "phase": "UPKEEP",
+            "battlefield": ["Plains", "Grizzly Bears"],
+            "hand": ["Path to Exile"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {"choices": [0], "why": "probe"},
+    )
+    assert len(frames_skip) == 0
+
+    frames_tutor, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "phase": "UPKEEP",
+            "battlefield": ["Island"],
+            "hand": ["Mystical Tutor"],
+            "library": ["Time Warp", "Island", "Island"],
+            "steps": 1,
+        },
+        pick=lambda f: {
+            "choices": [next(i for i, o in enumerate(f["options"]) if o.get("action") == "pass")],
+            "why": "probe",
+        },
+    )
+    assert len(frames_tutor) == 1
+    assert any("Mystical Tutor" in o["label"] for o in frames_tutor[0]["options"])
+
+    # Own-turn empty-stack COMBAT_BEGIN with only generic removal auto-passes, but wakes up for combat-only spells (Savage Beating).
+    frames_cb_skip, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "phase": "COMBAT_BEGIN",
+            "battlefield": ["Plains", "Grizzly Bears"],
+            "hand": ["Path to Exile"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {"choices": [0], "why": "probe"},
+    )
+    assert len(frames_cb_skip) == 0
+
+    frames_cb_savage, _ = _probe(
+        forge_worker,
+        {
+            "probe": "play",
+            "phase": "COMBAT_BEGIN",
+            "battlefield": ["Mountain"] * 5 + ["Grizzly Bears"],
+            "hand": ["Savage Beating"],
+            "library": ["Island"] * 5,
+            "steps": 1,
+        },
+        pick=lambda f: {
+            "choices": [next(i for i, o in enumerate(f["options"]) if o.get("action") == "pass")],
+            "why": "probe",
+        },
+    )
+    assert len(frames_cb_savage) == 1
+    assert any("Savage Beating" in o["label"] for o in frames_cb_savage[0]["options"])
