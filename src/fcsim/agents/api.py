@@ -31,7 +31,9 @@ from ..mcp.connection import McpConnection
 from .runner import _PAUSES, Budget, Halt, Reply, RunnerError, UnusableReply
 from .stream import compact_schema_instruction, extract_json_object, validate_against_schema
 
-DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5"
+# The cheapest current model: this backend is billed by the token, and the owner's own API batches run Haiku 5.5. Haiku 4.5,
+# the old default, rejects the `effort` the pod sends by default.
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
 DEFAULT_OPENAI_COMPAT_BASE = "http://127.0.0.1:8080/v1"
 DEFAULT_OPENAI_COMPAT_MODEL = "local"

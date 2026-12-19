@@ -12,6 +12,8 @@ import subprocess
 import sys
 
 from ..agents import BACKENDS, Budget, Role, Roles, make_runner
+from ..agents.api import DEFAULT_ANTHROPIC_MODEL, DEFAULT_GEMINI_MODEL
+from ..agents.runner import DEFAULT_MODEL
 from ..agents.roles import STANDS_IN
 from ..rules import RulesError, RulesReference
 
@@ -68,7 +70,8 @@ def model_options(parser: argparse.ArgumentParser, *, audited: bool, cost_defaul
     `effort_default` is the effort where none is given: a command that seats pilots gives `PILOT_EFFORT`, and the others leave
     it to the backend."""
     parser.add_argument("--backend", choices=BACKENDS, default="claude", help="Model CLI backend (default: claude)")
-    parser.add_argument("--model", help="Model ID for this backend (default: Claude Opus 5.5 or Codex's built-in default)")
+    parser.add_argument("--model", help=f"Model ID for this backend (default: {DEFAULT_MODEL} for claude, {DEFAULT_ANTHROPIC_MODEL} "
+                        f"for anthropic-api, {DEFAULT_GEMINI_MODEL} for gemini-api, else the backend's own)")
     parser.add_argument("--effort", default=effort_default, help="Backend reasoning effort, e.g. low, medium, high or xhigh"
                         + (f" (default: {effort_default})" if effort_default else " (default: the backend's own)"))
     if audited:

@@ -388,6 +388,7 @@ def test_factory_and_cli_wire_api_backends(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("GEMINI_API_KEY", "gem-k")
 
     assert isinstance(make_runner("anthropic-api", persistent=True), AnthropicApiRunner)
+    assert make_runner("anthropic-api").model == "claude-haiku-5-5"
     assert isinstance(make_runner("gemini-api", persistent=True), GeminiApiRunner)
     assert isinstance(make_runner("openai-compat", base_url="http://127.0.0.1:8080"), OpenAiCompatRunner)
 
