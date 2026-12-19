@@ -6,12 +6,16 @@ Designed specifically for noisy, expensive 4-player Commander simulations:
 - Successive Halving: evaluates the full population on a short Stage 1 block, then advances only
   the top candidates to deeper Stage 2+ evaluation blocks.
 - Composite Borda + Win-Rate fitness: leverages lower-variance placement signal alongside wins.
-- Attribution-guided mutation: uses `stratified_card_attribution` from prior games to target
-  underperforming / dead cards for cuts while protecting strong performers and locked cards.
+- Attribution-guided mutation: uses `stratified_card_attribution` from prior games, each card's delta shrunk by its
+  standard error, to target underperforming cards for cuts while protecting strong performers, locked cards and the
+  pieces of the base deck's declared combos.
 - Role-preserving & curve-aware swaps with strict Commander legality, singleton, land-count, and
-  Dec 14, 2026 WotC Bracket compliance on every mutant and crossover child.
+  Dec 14, 2026 WotC Bracket compliance (declared combos included) on every mutant and crossover child.
 - Package-aware crossover combining non-overlapping winning diffs from two parent lists.
-- Atomic checkpointing and seamless resume from `out_dir/evolve_state.json`.
+- The final best is chosen among decks measured on the same games, then confirmed against the base deck on fresh
+  shared seeds: a paired difference with its standard error.
+- Atomic checkpointing and resume from `out_dir/evolve_state.json`, refused when the settings that fix the seeds or
+  the constraints differ; the budget counts across resumes, and a halted batch stops the run.
 """
 
 from __future__ import annotations
@@ -20,23 +24,28 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from collections.abc import Set as AbstractSet
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from ..agents import Budget, make_runner
+from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, Decklist, Entry, normalize_name, parse_decklist, read_decklist, resolve
 from ..cards.brackets import classify_bracket, fits_bracket
 from ..workshop.project import DeckProject, deck_argument
 from ..workshop.static import primary_type, roles
 from .pod import play_forge_batch
+from .report import load_games
 from .runtime import ForgeWorker
+from .stats import _two_sided_t_p, borda_scores, extract_finish_order, stratified_card_attribution
+from .tags import read_deck_combos
 
 BASIC_LANDS: frozenset[str] = frozenset(
     {
@@ -67,6 +76,46 @@ _BRACKET_LIMITS: dict[int, tuple[int | None, int | None]] = {
 
 _INTERACTION_ROLES = frozenset({"removal", "counterspell", "wipe"})
 
+# Cards that wait in hand for something to answer: interaction, and protection cast at instant speed. Held unplayed and
+# seldom cast is how they look when they work, so neither counts against them.
+_REACTIVE_ROLES = _INTERACTION_ROLES | {"protection"}
+_PROTECTION = re.compile(r"\b(?:gains?|have|has)\b[^.]*?\b(?:hexproof|indestructible|shroud|protection from)\b|\bphases? out\b",
+                         re.IGNORECASE)
+
+
+def grants_protection(oracle_text: str) -> bool:
+    """Whether a card's text protects permanents or a player: hexproof, indestructible, shroud, protection, phasing out."""
+    return bool(_PROTECTION.search(oracle_text))
+
+
+def _card_roles(card: Any) -> set[str]:
+    """`workshop.static.roles`, and `protection` for a protection spell cast at instant speed (Heroic Intervention,
+    Teferi's Protection): an equipment that grants hexproof is not held for a response."""
+    found = roles(card)
+    if ("Instant" in card.types or "Flash" in card.keywords) and grants_protection(card.text):
+        found.add("protection")
+    return found
+
+DECK_SIZE = 100  # a Commander deck: its commanders and its main deck together
+
+# The rules text that lifts the singleton rule for a card: "A deck can have any number of cards named Relentless Rats",
+# "A deck can have up to nine cards named Nazgûl".
+_COPY_LIMIT = re.compile(r"\bA deck can have (?:any number of|up to (\w+)) cards? named\b", re.IGNORECASE)
+_NUMBER_WORDS = {word: n for n, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
+
+
+def copy_limit(oracle_text: str) -> int | None:
+    """How many cards of one name a deck may have by the card's own text: None for any number, 1 when the text says
+    nothing (the singleton rule). A number the text spells in a way not understood here counts as 1, the strict reading."""
+    found = _COPY_LIMIT.search(oracle_text)
+    if found is None:
+        return 1
+    if found.group(1) is None:
+        return None
+    word = found.group(1).lower()
+    return int(word) if word.isdigit() else _NUMBER_WORDS.get(word, 1)
+
 
 def _bracket_signals(card_names: Sequence[str], card_db: CardDatabase | None) -> tuple[bool, int]:
     """Detect mass land denial and extra-turn card counts when `card_db` is available."""
@@ -90,8 +139,15 @@ def two_card_combo_present(card_names: Sequence[str], combos: Sequence[Sequence[
     """Whether a declared two-card combo is wholly in the deck; None when no combos were declared (unchecked)."""
     if combos is None:
         return None
-    names = set(card_names)
-    return any(len(combo) == 2 and all(card in names for card in combo) for combo in combos)
+    names = {normalize_name(card) for card in card_names}
+    return any(len(combo) == 2 and all(normalize_name(card) in names for card in combo) for combo in combos)
+
+
+def combo_locks(combos: Sequence[Sequence[str]] | None, main_cards: Sequence[str]) -> frozenset[str]:
+    """The pieces of the declared combos that the deck runs. Locked, so no mutation or crossover splits a combo: a combo
+    piece is judged by its combo, which a per-card cut cannot see."""
+    in_deck = {normalize_name(card): card for card in main_cards}
+    return frozenset(in_deck[norm] for combo in combos or () for card in combo if (norm := normalize_name(card)) in in_deck)
 
 
 def classify_deck_bracket(card_names: Sequence[str], *, card_db: CardDatabase | None = None,
@@ -148,9 +204,9 @@ class EvolutionConfig:
     max_rounds: int = 15
     timeout: int = 1800
     watchdog: float | None = None
-    primers: bool = True
+    primers: bool = False  # primers measured no better than none (2026-12); `--primers` turns them on
     stream_json: bool = True
-    session_turns: int = 60
+    session_turns: int = SESSION_TURNS
     latin_square: bool = True
     compact_jsonl: bool = True
     ai_simulation: bool = False
@@ -166,6 +222,8 @@ class EvolutionConfig:
     opponent_effort: str | None = None
     wait_for_limit: bool = False
     check_forge_pool: bool = True
+    allow_invalid_base: bool = False  # evolve a base deck that fails validation; mutations then repair what swaps can
+    confirm_games: int = 40  # the final best against the base, on games both play and neither was chosen on; 0 for none
 
     def __post_init__(self) -> None:
         self.base_deck = Path(self.base_deck)
@@ -192,6 +250,8 @@ class EvolutionConfig:
             raise ValueError("crossover_rate must be in [0.0, 1.0].")
         if not self.stage_games or any(g < 1 for g in self.stage_games):
             raise ValueError("stage_games must be a non-empty tuple of positive integers.")
+        if self.confirm_games < 0:
+            raise ValueError("confirm_games must be >= 0.")
         if not (0.0 <= self.borda_weight <= 1.0):
             raise ValueError("borda_weight must be in [0.0, 1.0].")
         if self.pilot not in ("llm", "random"):
@@ -203,8 +263,9 @@ class EvolutionConfig:
 
     def to_snapshot(self) -> dict:
         return {
-            "base_deck": str(self.base_deck),
-            "opponents": [str(p) for p in self.opponents],
+            "base_deck": str(self.base_deck.resolve()),
+            "opponents": [str(p.resolve()) for p in self.opponents],
+            "pool_cards": sorted(self.pool_cards),
             "out_dir": str(self.out_dir),
             "generations": self.generations,
             "population_size": self.population_size,
@@ -230,9 +291,42 @@ class EvolutionConfig:
             "backend": self.backend,
             "model": self.model,
             "effort": self.effort,
+            "opponent_backend": self.opponent_backend,
+            "opponent_model": self.opponent_model,
+            "opponent_effort": self.opponent_effort,
+            "session_turns": self.session_turns,
+            "allow_invalid_base": self.allow_invalid_base,
+            "confirm_games": self.confirm_games,
             "max_calls": self.max_calls,
             "max_cost_usd": self.max_cost_usd,
         }
+
+
+# What a resumed run must share with the run it resumes: what fixes the seeds, pods and seats every candidate is measured
+# on (common random numbers), the constraints every candidate is held to, and how games are played and scored. The
+# budget, workers and timeouts may change, and so may the number of generations, which a resume extends.
+_RESUME_KEYS = (
+    "base_deck", "opponents", "pool_cards", "population_size", "elites", "swaps_per_mutation", "crossover_rate",
+    "stage_games", "target_bracket", "locked_cards", "land_bounds", "preserve_roles", "allow_invalid_base",
+    "borda_weight", "seed", "pilot", "llm_seats", "max_rounds", "primers", "latin_square", "session_turns",
+    "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort",
+)
+_PATH_KEYS = frozenset({"base_deck", "opponents"})
+
+
+def resume_mismatches(saved: dict, current: dict) -> list[str]:
+    """The settings a resume would change, one line each; a checkpoint written before a key was recorded is not held to it."""
+
+    def comparable(key: str, value: Any) -> Any:
+        if key in _PATH_KEYS and value is not None:  # a checkpoint from before paths were stored resolved
+            return [str(Path(v).resolve()) for v in value] if isinstance(value, list) else str(Path(value).resolve())
+        return json.loads(json.dumps(value))  # tuples and lists alike, as the checkpoint has them
+
+    return [
+        f"{key}: {saved[key]!r} when the run began, {current.get(key)!r} now"
+        for key in _RESUME_KEYS
+        if key in saved and comparable(key, saved[key]) != comparable(key, current.get(key))
+    ]
 
 
 def load_pool_file(path: str | Path) -> list[str]:
@@ -401,7 +495,7 @@ def _extract_role_and_mv(
         if card is not None:
             if card.is_land:
                 return "land", 0.0, True
-            found = roles(card)
+            found = _card_roles(card)
             if "ramp" in found:
                 coarse = "ramp"
             elif found & _INTERACTION_ROLES:
@@ -426,7 +520,7 @@ def build_role_map(card_names: Iterable[str], card_db: CardDatabase | None = Non
         if name in out:
             continue
         if card_db is not None and (card := card_db.find(name)) is not None:
-            found = roles(card)
+            found = _card_roles(card)
             if card.is_land:
                 coarse = "land"
             elif "ramp" in found:
@@ -499,9 +593,10 @@ def validate_candidate(
     card_db: CardDatabase | None = None,
     land_cards: AbstractSet[str] | None = None,
     role_map: dict[str, Any] | None = None,
-    expected_size: int = 100,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> tuple[bool, list[str]]:
-    """Validate a candidate Commander deck against size, singleton, locked cards, land bounds, legality, and bracket rules."""
+    """Validate a candidate Commander deck against size, singleton, locked cards, land bounds, legality, and bracket rules.
+    `combos` are the base deck's declared combos (deck.toml): without them two-card combos go unchecked."""
     issues: list[str] = []
 
     if not commanders:
@@ -510,10 +605,10 @@ def validate_candidate(
         issues.append(f"Deck has {len(commanders)} commanders; maximum is 2.")
 
     total = len(commanders) + len(main_cards)
-    if total != expected_size:
-        issues.append(f"Deck has {total} cards including commanders; expected exactly {expected_size}.")
+    if total != DECK_SIZE:
+        issues.append(f"Deck has {total} cards including commanders; expected exactly {DECK_SIZE}.")
 
-    # Singleton check (excluding basic lands and 'any number' cards when card_db is available)
+    # Singleton check: basic lands are exempt, and a card's own text may allow more copies (when card_db is available)
     norm_counts: Counter[str] = Counter()
     display_name: dict[str, str] = {}
     for name in (*commanders, *main_cards):
@@ -527,10 +622,12 @@ def validate_candidate(
         name = display_name[norm]
         if _is_basic_land(name, card_db=card_db):
             continue
-        if card_db is not None and (card := card_db.find(name)) is not None:
-            if "A deck can have any number of cards named" in card.text:
-                continue
-        issues.append(f"Singleton violation: {count} copies of {name}.")
+        card = card_db.find(name) if card_db is not None else None
+        limit = copy_limit(card.text) if card is not None else 1
+        if limit is None or count <= limit:
+            continue
+        allowed = "" if limit == 1 else f" (its text allows {limit})"
+        issues.append(f"Singleton violation: {count} copies of {name}{allowed}.")
 
     # Locked cards check
     if locked_cards:
@@ -568,11 +665,62 @@ def validate_candidate(
 
     # Dec 14, 2026 WotC Bracket compliance check
     if target_bracket is not None:
-        ok_b, b_reasons = check_bracket_compliance([*commanders, *main_cards], target_bracket, card_db=card_db)
+        ok_b, b_reasons = check_bracket_compliance([*commanders, *main_cards], target_bracket, card_db=card_db,
+                                                   combos=combos)
         if not ok_b:
             issues.extend(b_reasons)
 
     return len(issues) == 0, issues
+
+
+def reactive_cards(
+    card_names: Iterable[str],
+    *,
+    role_map: dict[str, Any] | None = None,
+    card_db: CardDatabase | None = None,
+) -> frozenset[str]:
+    """The reactive cards among `card_names`: removal, counterspells, wipes and instant-speed protection."""
+    found: set[str] = set()
+    for name in card_names:
+        entry = role_map.get(name) if role_map is not None else None
+        if isinstance(entry, str):
+            card_roles = {entry.casefold()}
+        elif isinstance(entry, dict):
+            card_roles = {str(entry.get("role") or "").casefold(), *map(str, entry.get("roles") or ())}
+        elif card_db is not None and (card := card_db.find(name)) is not None:
+            card_roles = _card_roles(card)
+        else:
+            card_roles = set()
+        if card_roles & (_REACTIVE_ROLES | {"interaction"}):
+            found.add(name)
+    return frozenset(found)
+
+
+# A card's effect on winning and its standard error, best estimand first: the initial-position ITT is unconfounded by
+# draw speed, the draw-turn stratified delta is not. A delta that comes without its error is not used.
+_CARD_EFFECTS = (("pos_itt_wr_delta", "pos_itt_wr_se"), ("stratified_wr_delta", "stratified_wr_se"))
+
+
+def shrunk_card_effects(attribution: dict[str, dict] | None) -> dict[str, float]:
+    """Each card's win-rate delta, shrunk toward zero by its standard error (empirical Bayes), by normalized name:
+    delta * tau² / (tau² + se²), where tau², the spread of the cards' true effects, is how far the deck's deltas spread
+    beyond their errors (method of moments). A card seen in three games has a wide error and keeps little of its delta.
+    When the deltas spread no wider than their errors, tau² is 0 and every effect is 0: below the noise floor, single
+    cards cannot be told apart, and the cut chances say so."""
+    measured: dict[str, tuple[float, float]] = {}
+    for name, stats in (attribution or {}).items():
+        if not isinstance(stats, dict):
+            continue
+        for delta_key, se_key in _CARD_EFFECTS:
+            delta, se = stats.get(delta_key), stats.get(se_key)
+            if delta is not None and se is not None and float(se) > 0.0:
+                measured[normalize_name(name)] = (float(delta), float(se))
+                break
+    if not measured:
+        return {}
+    n = len(measured)
+    tau2 = max(0.0, sum(d * d for d, _ in measured.values()) / n - sum(se * se for _, se in measured.values()) / n)
+    return {norm: delta * tau2 / (tau2 + se * se) for norm, (delta, se) in measured.items()}
 
 
 def compute_cut_weights(
@@ -581,23 +729,27 @@ def compute_cut_weights(
     *,
     locked_cards: AbstractSet[str] = frozenset(),
     land_cards: AbstractSet[str] = frozenset(),
+    reactive: AbstractSet[str] = frozenset(),
 ) -> list[float]:
     """Compute per-slot cut weights guided by `stratified_card_attribution`.
 
     - Locked cards always receive weight `0.0` (never cut).
     - When `attribution` is empty/None, all unlocked cards receive uniform weight `1.0`.
-    - When `attribution` is populated, cards with negative `stratified_wr_delta` (or `pos_itt_wr_delta` /
-      `stratified_borda_delta`) or high `avg_dead_turns` receive higher cut probability, while strong
-      performers receive lower cut probability.
+    - Otherwise a card's weight is `exp(-4 * effect)`, its win-rate delta shrunk by its standard error
+      (`shrunk_card_effects`): measured losers are cut more, measured winners less, and noise moves nothing.
+    - A card held dead in hand, or seen and never cast, is cut more, unless it is `reactive` (removal, counterspells,
+      wipes, instant-speed protection): waiting for something to answer is their job, and how often they are cast
+      measures how often that came, not what they are worth.
     """
     locked_norms = {normalize_name(c) for c in locked_cards}
     land_norms = {normalize_name(c) for c in land_cards}
+    reactive_norms = {normalize_name(c) for c in reactive}
 
     if not attribution:
         return [0.0 if normalize_name(c) in locked_norms else 1.0 for c in main_cards]
 
-    # Case-insensitive lookup for attribution entries
     attr_by_norm: dict[str, dict] = {normalize_name(k): v for k, v in attribution.items() if isinstance(v, dict)}
+    effects = shrunk_card_effects(attribution)
 
     weights: list[float] = []
     for name in main_cards:
@@ -608,34 +760,20 @@ def compute_cut_weights(
 
         stats = attr_by_norm.get(norm)
         if not stats:
-            base = 0.5 if norm in land_norms else 1.0
-            weights.append(base)
+            weights.append(0.5 if norm in land_norms else 1.0)
             continue
 
-        # Prefer stratified_wr_delta, with fallbacks to pos_itt_wr_delta / stratified_borda_delta / naive_wr_delta
-        delta: float | None = stats.get("stratified_wr_delta")
-        if delta is None:
-            delta = stats.get("pos_itt_wr_delta")
-        if delta is None:
-            delta = stats.get("stratified_borda_delta")
-        if delta is None and stats.get("seen"):
-            delta = stats.get("naive_wr_delta")
+        w = math.exp(-4.0 * effects.get(norm, 0.0))
 
-        seen = stats.get("seen")
-        conf = min(1.0, float(seen) / 5.0) if (seen is not None and seen > 0) else 1.0
-
-        w = 1.0
-        if delta is not None:
-            # Negative delta -> exponentially higher cut probability; positive delta -> protected
-            w *= math.exp(-4.0 * float(delta) * conf)
-
-        dead = stats.get("avg_dead_turns")
-        if dead is not None and float(dead) > 1.0:
-            w *= 1.0 + 0.4 * min(float(dead) - 1.0, 5.0) * conf
-
-        played = stats.get("played")
-        if seen is not None and seen >= 2 and played is not None and played == 0:
-            w *= 1.3
+        if norm not in reactive_norms:
+            seen = stats.get("seen")
+            conf = min(1.0, float(seen) / 5.0) if (seen is not None and seen > 0) else 1.0
+            dead = stats.get("avg_dead_turns")
+            if dead is not None and float(dead) > 1.0:
+                w *= 1.0 + 0.4 * min(float(dead) - 1.0, 5.0) * conf
+            played = stats.get("played")
+            if seen is not None and seen >= 2 and played is not None and played == 0:
+                w *= 1.3
 
         if norm in land_norms:
             # Dampen land churn relative to spells unless the land has poor stats
@@ -660,6 +798,7 @@ def mutate_deck(
     land_bounds: tuple[int, int] | None = None,
     commanders: Sequence[str] = (),
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
     max_attempts: int = 80,
 ) -> tuple[list[str], list[tuple[str, str]]]:
     """Mutate `parent_main` by performing up to `n_swaps` valid swaps from `pool_cards`.
@@ -673,7 +812,6 @@ def mutate_deck(
     if n_swaps <= 0 or not current or not pool_cards:
         return current, swaps
 
-    expected_size = len(commanders) + len(current)
     cmd_norms = {normalize_name(c) for c in commanders}
     locked_norms = {normalize_name(c) for c in locked_cards}
 
@@ -694,11 +832,12 @@ def mutate_deck(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
+        combos=combos,
     )
     current_issue_count = len(parent_issues)
 
     protected_indices: set[int] = set()  # don't immediately re-cut cards added in this same mutation
+    reactive = reactive_cards(all_names, role_map=role_map, card_db=card_db)
 
     for _ in range(n_swaps):
         weights = compute_cut_weights(
@@ -706,6 +845,7 @@ def mutate_deck(
             attribution,
             locked_cards=locked_cards,
             land_cards=land_cards,
+            reactive=reactive,
         )
         for idx in protected_indices:
             if 0 <= idx < len(weights):
@@ -713,7 +853,7 @@ def mutate_deck(
 
         # If parent currently violates bracket rules, strongly prioritize cutting violating cards
         if not parent_valid and target_bracket is not None:
-            info = classify_deck_bracket([*commanders, *current], card_db=card_db)
+            info = classify_deck_bracket([*commanders, *current], card_db=card_db, combos=combos)
             max_gc, max_pfm = _BRACKET_LIMITS[target_bracket]
             violating: set[str] = set()
             if max_pfm is not None and len(info.get("permanent_fast_mana") or []) > max_pfm:
@@ -783,7 +923,7 @@ def mutate_deck(
                 card_db=card_db,
                 land_cards=land_cards,
                 role_map=role_map,
-                expected_size=expected_size,
+                combos=combos,
             )
             if ok or (not parent_valid and len(trial_issues) < current_issue_count):
                 current = trial
@@ -890,13 +1030,13 @@ def crossover_decks(
     commanders: Sequence[str] = (),
     card_db: CardDatabase | None = None,
     role_map: dict[str, Any] | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> tuple[list[str], dict]:
     """Package-aware crossover combining non-overlapping diffs `(parent_a - base)` and `(parent_b - base)`.
 
-    Preserves exact `len(base_main)` deck size, singleton, locked cards, land bounds, and bracket compliance.
-    Returns `(child_main, metadata)`.
+    Swaps are one-for-one, so the child keeps the base's size; it is held to singleton, locked cards, land bounds and
+    bracket compliance. Returns `(child_main, metadata)`.
     """
-    expected_size = len(commanders) + len(base_main)
     swaps_a = _extract_swap_packages(base_main, parent_a, card_db=card_db, role_map=role_map)
     swaps_b = _extract_swap_packages(base_main, parent_b, card_db=card_db, role_map=role_map)
 
@@ -979,7 +1119,7 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
+        combos=combos,
     )
     if ok:
         return candidate, {
@@ -1006,7 +1146,7 @@ def crossover_decks(
             card_db=card_db,
             land_cards=land_cards,
             role_map=role_map,
-            expected_size=expected_size,
+            combos=combos,
         )
         if trial_ok:
             accepted.append((src, sw))
@@ -1023,7 +1163,7 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
-        expected_size=expected_size,
+        combos=combos,
     )
     return current_deck, {
         "shared": [sw for src, sw in accepted if src == "shared"],
@@ -1074,6 +1214,7 @@ def select_next_generation(
     role_map: dict[str, Any] | None = None,
     card_db: CardDatabase | None = None,
     generation: int = 1,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> list[dict]:
     """Produce generation `generation` of size `config.population_size` via elitism, crossover, and mutation."""
     ranked = sorted(evaluated_population, key=_candidate_rank_key)
@@ -1151,6 +1292,7 @@ def select_next_generation(
                     commanders=commanders,
                     card_db=card_db,
                     role_map=role_map,
+                    combos=combos,
                 )
                 sig = _deck_signature(child_main)
                 if sig in seen_sigs:
@@ -1168,6 +1310,7 @@ def select_next_generation(
                         land_bounds=config.land_bounds,
                         commanders=commanders,
                         card_db=card_db,
+                        combos=combos,
                     )
                     meta["nudge_swaps"] = extra_swaps
                     sig = _deck_signature(child_main)
@@ -1201,6 +1344,7 @@ def select_next_generation(
                     land_bounds=config.land_bounds,
                     commanders=commanders,
                     card_db=card_db,
+                    combos=combos,
                 )
                 sig = _deck_signature(mutant_main)
                 if sig not in seen_sigs:
@@ -1233,6 +1377,7 @@ def select_next_generation(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             seen_sigs.add(_deck_signature(mutant_main))
             next_pop.append(
@@ -1299,6 +1444,28 @@ def _prepare_candidate_deck_arg(
     return proj_dir
 
 
+def game_records(games: Sequence[dict], deck_name: str) -> list[dict]:
+    """One record per finished game of `deck_name`: whether it won, its Borda score, and how often its own seat and the
+    others fell back to Forge's AI (`ai_fallbacks` in the seat stats). A game a limit stopped is not finished."""
+    records: list[dict] = []
+    for game in games:
+        if game.get("stopped"):
+            continue
+        seats = (game.get("stats") or {}).get("seats") or []
+        own = next((seat for seat in seats if seat.get("name") == deck_name), None)
+        if own is None:
+            continue
+        winner = game.get("winner")
+        records.append({
+            "game": str(game.get("game_id") or len(records)),
+            "won": not (game.get("is_draw") or winner is None) and winner == deck_name,
+            "borda": borda_scores(extract_finish_order(game)).get(deck_name, 0.5),
+            "own_fallbacks": int(own.get("ai_fallbacks") or 0),
+            "other_fallbacks": sum(int(seat.get("ai_fallbacks") or 0) for seat in seats if seat is not own),
+        })
+    return sorted(records, key=lambda record: record["game"])
+
+
 def _build_default_evaluator(
     config: EvolutionConfig,
     card_db: CardDatabase,
@@ -1343,10 +1510,13 @@ def _build_default_evaluator(
             base_project,
             use_primers=config.primers,
         )
-        eval_out = config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"]
+        eval_out = (Path(candidate["eval_dir"]) if candidate.get("eval_dir")
+                    else config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"])
         eval_out.mkdir(parents=True, exist_ok=True)
 
         needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
+        # What this batch spent, from the shared budget: the summary leaves out the games a limit stopped, which cost too
+        calls_before, cost_before = (budget.calls, budget.cost_usd) if budget is not None else (0, 0.0)
         summary = play_forge_batch(
             [deck_arg, *opponents],
             card_db,
@@ -1384,21 +1554,19 @@ def _build_default_evaluator(
             decks = summary.get("decks") or {}
             seat0_name = next(iter(decks), "")
 
-        deck_stats = (summary.get("decks") or {}).get(seat0_name) or {}
-        n_played = int(deck_stats.get("games") or 0)
-        wins = int(deck_stats.get("wins") or 0)
-        win_rate = float(deck_stats.get("win_rate") or 0.0)
-        avg_borda = float(deck_stats.get("avg_borda") if deck_stats.get("avg_borda") is not None else win_rate)
-        attribution = (summary.get("cards") or {}).get(seat0_name) or {}
+        # Fitness and card attribution from the games the deck's own pilot played throughout: where it fell back to
+        # Forge's AI, part of the game measured Forge's play of the deck, not the pilot's
+        played = load_games([batch_dir])
+        per_game = game_records(played, seat0_name)
+        piloted = {record["game"] for record in per_game if not record["own_fallbacks"]}
+        attribution = stratified_card_attribution([g for g in played if str(g.get("game_id")) in piloted], seat0_name)
 
         return {
-            "games": n_played,
-            "wins": wins,
-            "win_rate": win_rate,
-            "avg_borda": avg_borda,
+            "per_game": per_game,
             "attribution": attribution,
-            "estimated_cost_usd": float(summary.get("estimated_cost_usd") or 0.0),
-            "llm_calls": int(summary.get("llm_calls") or 0),
+            "estimated_cost_usd": (budget.cost_usd - cost_before) if budget is not None
+            else float(summary.get("estimated_cost_usd") or 0.0),
+            "llm_calls": (budget.calls - calls_before) if budget is not None else int(summary.get("llm_calls") or 0),
             "batch_dir": str(batch_dir),
             "halted": summary.get("halted"),
         }
@@ -1412,20 +1580,37 @@ def _build_default_evaluator(
 
 
 def _normalize_eval_result(raw: dict, requested_games: int) -> dict:
-    """Normalize an evaluator return dict into standard fields."""
-    games = int(raw.get("games") if raw.get("games") is not None else requested_games)
-    if "wins" in raw and raw["wins"] is not None:
-        wins = int(raw["wins"])
-        win_rate = float(raw["win_rate"]) if raw.get("win_rate") is not None else (wins / games if games else 0.0)
+    """Normalize an evaluator return dict into standard fields. With per-game records (`per_game`, as `game_records`
+    gives them), the games in which the deck under test fell back to Forge's AI are left out of `games`, `wins` and
+    `avg_borda` and counted in `excluded_games`; `fallback_games` counts the games in which any seat fell back."""
+    per_game = raw.get("per_game")
+    if per_game is not None:
+        counted = [record for record in per_game if not record.get("own_fallbacks")]
+        games = len(counted)
+        wins = sum(1 for record in counted if record.get("won"))
+        win_rate = wins / games if games else 0.0
+        avg_borda = sum(float(record.get("borda", 0.5)) for record in counted) / games if games else 0.0
+        excluded = len(per_game) - games
+        fallback_games = sum(1 for record in per_game if record.get("own_fallbacks") or record.get("other_fallbacks"))
     else:
-        win_rate = float(raw.get("win_rate") or 0.0)
-        wins = round(win_rate * games)
-    avg_borda = float(raw["avg_borda"]) if raw.get("avg_borda") is not None else win_rate
+        games = int(raw.get("games") if raw.get("games") is not None else requested_games)
+        if "wins" in raw and raw["wins"] is not None:
+            wins = int(raw["wins"])
+            win_rate = float(raw["win_rate"]) if raw.get("win_rate") is not None else (wins / games if games else 0.0)
+        else:
+            win_rate = float(raw.get("win_rate") or 0.0)
+            wins = round(win_rate * games)
+        avg_borda = float(raw["avg_borda"]) if raw.get("avg_borda") is not None else win_rate
+        excluded = int(raw.get("excluded_games") or 0)
+        fallback_games = int(raw.get("fallback_games") or 0)
     return {
         "games": games,
         "wins": wins,
         "win_rate": round(win_rate, 6),
         "avg_borda": round(avg_borda, 6),
+        "excluded_games": excluded,
+        "fallback_games": fallback_games,
+        "per_game": per_game,
         "attribution": raw.get("attribution") or {},
         "estimated_cost_usd": float(raw.get("estimated_cost_usd") or 0.0),
         "llm_calls": int(raw.get("llm_calls") or 0),
@@ -1452,48 +1637,103 @@ def _load_base_deck(
     return commanders, main_cards, project
 
 
-def _update_hall_of_fame(
-    hall_of_fame: list[dict],
-    evaluated: Sequence[dict],
-    base_main: Sequence[str],
-    *,
-    limit: int = 10,
-) -> list[dict]:
-    """Maintain top-`limit` unique decks across all generations sorted by fitness."""
-    by_sig: dict[tuple[str, ...], dict] = {}
-    for entry in hall_of_fame:
-        sig = _deck_signature(entry["main"])
-        by_sig[sig] = entry
+def _best_record(cand: dict, base_main: Sequence[str]) -> dict:
+    """A generation's best finalist, as best.txt and the confirmation take it."""
+    keys = ("id", "generation", "origin", "stage_reached", "games", "wins", "win_rate", "avg_borda", "fitness", "excluded_games")
+    return {**{key: cand.get(key) for key in keys}, "commanders": list(cand["commanders"]), "main": list(cand["main"]),
+            "diff_vs_base": deck_diff_vs_base(base_main, cand["main"])}
 
-    for cand in evaluated:
-        sig = _deck_signature(cand["main"])
-        record = {
-            "id": cand["id"],
-            "generation": cand["generation"],
-            "origin": cand["origin"],
-            "stage_reached": cand.get("stage_reached", 1),
-            "games": cand.get("games", 0),
-            "wins": cand.get("wins", 0),
-            "win_rate": cand.get("win_rate", 0.0),
-            "avg_borda": cand.get("avg_borda", 0.0),
-            "fitness": cand.get("fitness", 0.0),
-            "commanders": list(cand["commanders"]),
-            "main": list(cand["main"]),
-            "diff_vs_base": deck_diff_vs_base(base_main, cand["main"]),
-        }
-        prev = by_sig.get(sig)
-        if prev is None or (record["stage_reached"], record["fitness"], record["games"]) > (
-            prev.get("stage_reached", 0),
-            prev.get("fitness", 0.0),
-            prev.get("games", 0),
-        ):
-            by_sig[sig] = record
 
-    ranked = sorted(
-        by_sig.values(),
-        key=lambda e: (-e.get("stage_reached", 0), -e.get("fitness", 0.0), -e.get("avg_borda", 0.0), e["id"]),
-    )
-    return ranked[:limit]
+# The confirmation's seeds start far past any generation's (gen * 100_000 + stage * 10_000), so the best is measured on
+# games it was not chosen on.
+_CONFIRM_SEED_OFFSET = 50_000_000
+
+
+def _confirmation_pods(config: EvolutionConfig) -> list[tuple[int, list[Path], int]]:
+    """`(seed, pod, games)` for each block of the confirmation. A gauntlet of three is one pod; a larger one is split into
+    pods of about ten games, rotated as the generations' are, so the verdict is not one pod's."""
+    if len(config.opponents) == 3:
+        return [(config.seed + _CONFIRM_SEED_OFFSET, list(config.opponents), config.confirm_games)]
+    n_pods = max(1, round(config.confirm_games / 10))
+    sizes = [config.confirm_games // n_pods + (1 if k < config.confirm_games % n_pods else 0) for k in range(n_pods)]
+    return [
+        (config.seed + _CONFIRM_SEED_OFFSET + k * 1_000, select_pod_opponents(config.opponents, generation=-1, stage=k, seed=config.seed), n)
+        for k, n in enumerate(sizes)
+        if n
+    ]
+
+
+def _t_critical_95(df: int) -> float:
+    """Student's t two-sided 95% critical value, by bisection on its p-value."""
+    lo, hi = 0.0, 1_000.0
+    for _ in range(100):
+        mid = (lo + hi) / 2.0
+        lo, hi = (mid, hi) if _two_sided_t_p(mid, df) > 0.05 else (lo, mid)
+    return hi
+
+
+def paired_difference(best_games: Sequence[dict], base_games: Sequence[dict], *, borda_weight: float) -> dict:
+    """The best deck's fitness minus the base's, game by game on the same games (same seed, seats and pod, paired by
+    `game`), with its standard error and 95% interval. A pair in which either deck's pilot fell back to Forge's AI is
+    left out, as fitness leaves such games out."""
+    base_by_game = {record["game"]: record for record in base_games}
+    diffs: list[float] = []
+    dropped = 0
+    for record in best_games:
+        other = base_by_game.get(record["game"])
+        if other is None:
+            continue
+        if record.get("own_fallbacks") or other.get("own_fallbacks"):
+            dropped += 1
+            continue
+        diffs.append(compute_fitness(float(record["won"]), float(record["borda"]), borda_weight=borda_weight)
+                     - compute_fitness(float(other["won"]), float(other["borda"]), borda_weight=borda_weight))
+    n = len(diffs)
+    mean = sum(diffs) / n if n else None
+    se = ci = None
+    if n >= 2:
+        se = math.sqrt(sum((d - mean) ** 2 for d in diffs) / (n - 1) / n)
+        half = _t_critical_95(n - 1) * se
+        ci = [round(mean - half, 6), round(mean + half, 6)]
+    distinguishable = ci is not None and (ci[0] > 0.0 or ci[1] < 0.0)
+    dropped_note = f"; {dropped} pair(s) left out for AI fallbacks" if dropped else ""
+    if ci is None:
+        verdict = f"Too few paired games ({n}) for an interval; the best cannot be told apart from the base{dropped_note}."
+    elif not distinguishable:
+        verdict = (f"Not distinguishable from the base deck: {mean:+.3f} fitness per game, 95% CI {ci[0]:+.3f} to "
+                   f"{ci[1]:+.3f} includes zero ({n} paired games{dropped_note}).")
+    else:
+        verdict = (f"The best deck {'beat' if mean > 0 else 'did worse than'} the base: {mean:+.3f} fitness per game, "
+                   f"95% CI {ci[0]:+.3f} to {ci[1]:+.3f} ({n} paired games{dropped_note}).")
+    return {"pairs": n, "dropped_fallback_pairs": dropped, "mean_diff": round(mean, 6) if mean is not None else None,
+            "se": round(se, 6) if se is not None else None, "ci95": ci, "distinguishable": distinguishable, "verdict": verdict}
+
+
+def confirmation_summary(results: dict[str, dict], *, borda_weight: float) -> dict:
+    """The confirmation's verdict from its batches, keyed `"<block>:base"` and `"<block>:best"`."""
+    blocks = sorted({key.split(":", 1)[0] for key in results}, key=int)
+    best = [results[f"{k}:best"] for k in blocks]
+    base = [results[f"{k}:base"] for k in blocks]
+
+    def pooled_fitness(batches: list[dict]) -> float:
+        games = sum(r["games"] for r in batches)
+        if not games:
+            return 0.0
+        return compute_fitness(sum(r["wins"] for r in batches) / games,
+                               sum(r["avg_borda"] * r["games"] for r in batches) / games, borda_weight=borda_weight)
+
+    totals = {"best_fitness": pooled_fitness(best), "base_fitness": pooled_fitness(base),
+              "games_each": sum(r["games"] + r["excluded_games"] for r in best)}
+    if any(r.get("per_game") is None for r in (*best, *base)):
+        diff = totals["best_fitness"] - totals["base_fitness"]
+        return {**totals, "pairs": 0, "mean_diff": round(diff, 6), "se": None, "ci95": None, "distinguishable": False,
+                "verdict": f"{diff:+.3f} fitness against the base, but without per-game records there is no standard "
+                           "error: not distinguishable from the base deck on this evidence."}
+
+    def games_of(label: str) -> list[dict]:  # a game is known by its block and its id: same seed, seats and pod
+        return [{**record, "game": f"{k}:{record['game']}"} for k in blocks for record in results[f"{k}:{label}"]["per_game"]]
+
+    return {**totals, **paired_difference(games_of("best"), games_of("base"), borda_weight=borda_weight)}
 
 
 def _render_best_diff(
@@ -1502,16 +1742,20 @@ def _render_best_diff(
     commanders: Sequence[str],
     *,
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
+    confirmation: dict | None = None,
 ) -> str:
     """Render a readable Markdown diff of the best evolved deck vs the base deck."""
     diff = deck_diff_vs_base(base_main, best["main"])
-    bracket_info = classify_deck_bracket([*commanders, *best["main"]], card_db=card_db)
+    bracket_info = classify_deck_bracket([*commanders, *best["main"]], card_db=card_db, combos=combos)
     lines = [
         f"# Best Evolved Deck: {best['id']}",
         "",
         f"- **Commander(s):** {', '.join(commanders)}",
-        f"- **Found in generation:** {best['generation']} ({best['origin']})",
-        f"- **Fitness:** {best['fitness']:.4f} (Borda {best['avg_borda'] * 100:.1f}%, WR {best['win_rate'] * 100:.1f}%, {best['wins']}/{best['games']} games)",
+        f"- **Chosen in generation:** {best['generation']} ({best['origin']}), the best of its finalists, all measured on the same games",
+        f"- **Fitness where chosen:** {best['fitness']:.4f} (Borda {best['avg_borda'] * 100:.1f}%, WR {best['win_rate'] * 100:.1f}%, "
+        f"{best['wins']}/{best['games']} games); biased upward, since it is the best of several on those games",
+        f"- **Against the base on fresh games:** {confirmation['verdict'] if confirmation else 'not confirmed yet'}",
         f"- **Bracket:** {bracket_info.get('min_bracket', bracket_info.get('bracket', '?'))} "
         f"({bracket_info.get('bracket_name', '')}) "
         f"(GCs: {len(bracket_info.get('game_changers') or [])}, PFM: {len(bracket_info.get('permanent_fast_mana') or [])})",
@@ -1537,10 +1781,12 @@ def _write_best_artifacts(
     commanders: Sequence[str],
     *,
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
+    confirmation: dict | None = None,
 ) -> None:
     (out_dir / "best.txt").write_text(format_decklist_mtgo(commanders, best["main"]), encoding="utf-8")
     (out_dir / "best_diff.md").write_text(
-        _render_best_diff(best, base_main, commanders, card_db=card_db),
+        _render_best_diff(best, base_main, commanders, card_db=card_db, combos=combos, confirmation=confirmation),
         encoding="utf-8",
     )
 
@@ -1554,6 +1800,7 @@ def _build_initial_population(
     rng: random.Random,
     role_map: dict[str, Any] | None,
     card_db: CardDatabase | None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> list[dict]:
     """Create Generation 0: Candidate 0 is the unmodified base deck; rest are valid mutants."""
     pop: list[dict] = [
@@ -1587,6 +1834,7 @@ def _build_initial_population(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             sig = _deck_signature(mutant_main)
             if sig not in seen_sigs:
@@ -1607,6 +1855,7 @@ def _build_initial_population(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             created = (mutant_main, swaps)
             seen_sigs.add(_deck_signature(mutant_main))
@@ -1666,9 +1915,17 @@ def run_evolution(
         resuming = state_path.is_file()
         if resuming:
             state = json.loads(state_path.read_text(encoding="utf-8"))
+            if mismatches := resume_mismatches(state.get("config") or {}, config.to_snapshot()):
+                raise ValueError(
+                    f"Cannot resume the evolution in {out_dir}: these settings differ from the run's, and its candidates "
+                    "would no longer share seeds, pods or constraints:\n" + "".join(f"  - {m}\n" for m in mismatches)
+                    + "Pass the run's own settings, or choose another --out."
+                )
+            state.pop("halted", None)  # a resume goes on from where a halt left it
             commanders = list(state["commanders"])
             base_main = list(state["base_main"])
             pool_cards = list(state["pool_cards"])
+            combos = state.get("combos")
             _, base_project = deck_argument(config.base_deck)
             echo(
                 f"Resuming evolution in {out_dir} from generation {state.get('completed_generations', 0)}/{config.generations}"
@@ -1677,6 +1934,24 @@ def run_evolution(
             commanders, base_main, base_project = _load_base_deck(config.base_deck, card_db)
             if not commanders:
                 raise ValueError(f"Base deck {config.base_deck} has no commander.")
+            combos = read_deck_combos(config.base_deck)
+            # Before anything is spent: every candidate descends from the base, and an invalid one makes invalid children
+            base_ok, base_issues = validate_candidate(
+                commanders,
+                base_main,
+                target_bracket=config.target_bracket,
+                locked_cards=config.locked_cards | combo_locks(combos, base_main),
+                land_bounds=config.land_bounds,
+                card_db=card_db,
+                role_map=role_map if role_map is not None else build_role_map(base_main, card_db=card_db),
+                combos=combos,
+            )
+            if not base_ok and not config.allow_invalid_base:
+                raise ValueError(
+                    f"The base deck {config.base_deck} fails validation, so nothing was played:\n"
+                    + "".join(f"  - {issue}\n" for issue in base_issues)
+                    + "Fix the list or the constraints, or pass --allow-invalid-base to evolve it as it is."
+                )
             pool_cards, rejected_pool = validate_pool_cards(
                 config.pool_cards,
                 commanders,
@@ -1688,16 +1963,6 @@ def run_evolution(
                 detail = f" ({len(rejected_pool)} rejected: {'; '.join(rejected_pool[:5])})" if rejected_pool else ""
                 raise ValueError(f"No valid pool cards available for evolution{detail}.")
 
-            base_ok, base_issues = validate_candidate(
-                commanders,
-                base_main,
-                target_bracket=config.target_bracket,
-                locked_cards=config.locked_cards,
-                land_bounds=config.land_bounds,
-                card_db=card_db,
-                role_map=role_map,
-                expected_size=len(commanders) + len(base_main),
-            )
             state = {
                 "schema": 1,
                 "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -1706,15 +1971,17 @@ def run_evolution(
                 "commanders": commanders,
                 "base_main": base_main,
                 "pool_cards": pool_cards,
+                "combos": combos,  # as declared when the run began: the constraints stay those every candidate met
                 "rejected_pool": rejected_pool,
                 "base_validation": {"valid": base_ok, "issues": base_issues},
                 "completed_generations": 0,
                 "generations_history": [],
                 "last_population": [],
                 "partial_generation": None,
-                "hall_of_fame": [],
                 "best_candidate": None,
+                "confirmation": None,
                 "total_games": 0,
+                "total_excluded_games": 0,
                 "total_llm_calls": 0,
                 "total_cost_usd": 0.0,
                 "wall_seconds": 0.0,
@@ -1722,17 +1989,63 @@ def run_evolution(
             _write_json_atomic(state_path, state)
 
         effective_role_map = role_map if role_map is not None else build_role_map([*base_main, *pool_cards], card_db=card_db)
+        # The run's constraints: the owner's locks and every piece of a declared combo the base runs
+        run_config = replace(config, locked_cards=config.locked_cards | combo_locks(combos, base_main))
 
         eval_fn = evaluator
         if eval_fn is None:
             assert card_db is not None
-            budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd)
+            # The limits are the run's, resumes included: the budget starts from what the checkpoint has spent
+            budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd,
+                            calls=int(state.get("total_llm_calls", 0)), cost_usd=float(state.get("total_cost_usd", 0.0)))
             eval_fn = _build_default_evaluator(config, card_db, base_project, budget, echo)
+
+        def over_budget() -> str | None:
+            calls, cost = int(state.get("total_llm_calls", 0)), float(state.get("total_cost_usd", 0.0))
+            if calls >= config.max_calls:
+                return (f"the run's limit of {config.max_calls} model calls is used up ({calls} made by this run and the "
+                        "runs it resumes); raise --max-calls to go on")
+            if config.max_cost_usd is not None and cost >= config.max_cost_usd:
+                return (f"the run's limit of ${config.max_cost_usd:.2f} (estimated) is used up (${cost:.2f} spent by this "
+                        "run and the runs it resumes); raise --max-cost to go on")
+            return None
+
+        def halt(reasons: list[str]) -> None:
+            state["halted"] = reasons
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            echo(f"Evolution stopped; run the same command again to resume from here: {'; '.join(reasons)}")
+
+        def evaluate(cache: dict, key: str, *, candidate: dict, opponents: list[Path], games: int, seed: int,
+                     generation: int, stage: int) -> dict | None:
+            """One candidate's batch, from the checkpoint if it was played before. None when the run must stop: the
+            budget is used up, or the batch came back halted (a subscription limit, the budget). A halted batch is not
+            kept, so a resume plays the candidate's whole batch again on the same seeds and pods."""
+            if key in cache:
+                return cache[key]
+            if why := over_budget():
+                halt([why])
+                return None
+            res = _normalize_eval_result(
+                eval_fn(candidate=candidate, opponents=opponents, games=games, seed=seed, generation=generation, stage=stage),
+                games,
+            )
+            # Spent is spent, whether or not the batch finished
+            state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + res["llm_calls"]
+            state["total_cost_usd"] = round(float(state.get("total_cost_usd", 0.0)) + res["estimated_cost_usd"], 4)
+            if res.get("halted"):
+                halt(list(res["halted"]))
+                return None
+            cache[key] = res
+            state["total_games"] = int(state.get("total_games", 0)) + res["games"] + res["excluded_games"]
+            state["total_excluded_games"] = int(state.get("total_excluded_games", 0)) + res["excluded_games"]
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            return res
 
         start_gen = int(state.get("completed_generations", 0))
         if start_gen >= config.generations:
             echo(f"Evolution already completed {start_gen}/{config.generations} generation(s).")
-            return state
 
         for gen in range(start_gen, config.generations):
             gen_dir = out_dir / f"gen-{gen:03d}"
@@ -1748,22 +2061,24 @@ def run_evolution(
                         commanders,
                         base_main,
                         pool_cards,
-                        config=config,
+                        config=run_config,
                         rng=gen_rng,
                         role_map=effective_role_map,
                         card_db=card_db,
+                        combos=combos,
                     )
                 else:
                     population = select_next_generation(
                         state["last_population"],
                         base_main,
                         pool_cards,
-                        config=config,
+                        config=run_config,
                         rng=gen_rng,
                         commanders=commanders,
                         role_map=effective_role_map,
                         card_db=card_db,
                         generation=gen,
+                        combos=combos,
                     )
                 cached_stage_results = {}
 
@@ -1786,6 +2101,8 @@ def run_evolution(
                     "attribution": {},
                     "llm_calls": 0,
                     "cost_usd": 0.0,
+                    "excluded_games": 0,
+                    "fallback_games": 0,
                 }
                 for c in population
             }
@@ -1794,7 +2111,6 @@ def run_evolution(
             cand_by_id = {c["id"]: c for c in population}
             stage_logs: list[dict] = []
             gen_seed_base = config.seed + gen * 100_000
-            halted_reason: list[str] | None = None
 
             for stage_idx, stage_n_games in enumerate(config.stage_games):
                 stage_seed = gen_seed_base + stage_idx * 10_000
@@ -1810,27 +2126,18 @@ def run_evolution(
                 )
 
                 for cid in active_ids:
-                    cache_key = f"{stage_idx}:{cid}"
-                    if cache_key in cached_stage_results:
-                        norm_res = cached_stage_results[cache_key]
-                    else:
-                        raw_res = eval_fn(
-                            candidate=cand_by_id[cid],
-                            opponents=pod_opponents,
-                            games=stage_n_games,
-                            seed=stage_seed,
-                            generation=gen,
-                            stage=stage_idx,
-                        )
-                        norm_res = _normalize_eval_result(raw_res, stage_n_games)
-                        cached_stage_results[cache_key] = norm_res
-                        state["total_games"] = int(state.get("total_games", 0)) + norm_res["games"]
-                        state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + norm_res["llm_calls"]
-                        state["total_cost_usd"] = round(
-                            float(state.get("total_cost_usd", 0.0)) + norm_res["estimated_cost_usd"], 4
-                        )
-                        state["updated_at"] = datetime.now().isoformat(timespec="seconds")
-                        _write_json_atomic(state_path, state)
+                    norm_res = evaluate(
+                        cached_stage_results,
+                        f"{stage_idx}:{cid}",
+                        candidate=cand_by_id[cid],
+                        opponents=pod_opponents,
+                        games=stage_n_games,
+                        seed=stage_seed,
+                        generation=gen,
+                        stage=stage_idx,
+                    )
+                    if norm_res is None:
+                        return state
 
                     a = acc[cid]
                     a["games"] += norm_res["games"]
@@ -1839,11 +2146,14 @@ def run_evolution(
                     a["stage_reached"] = stage_idx + 1
                     a["llm_calls"] += norm_res["llm_calls"]
                     a["cost_usd"] = round(a["cost_usd"] + norm_res["estimated_cost_usd"], 4)
+                    a["excluded_games"] += norm_res["excluded_games"]
+                    a["fallback_games"] += norm_res["fallback_games"]
                     a["stages"].append(
                         {
                             "stage": stage_idx,
                             "seed": stage_seed,
                             "games": norm_res["games"],
+                            "excluded_games": norm_res["excluded_games"],
                             "wins": norm_res["wins"],
                             "win_rate": norm_res["win_rate"],
                             "avg_borda": norm_res["avg_borda"],
@@ -1855,13 +2165,6 @@ def run_evolution(
                             prev = a["attribution"].get(cname)
                             if prev is None or int(cstats.get("seen", 0)) >= int(prev.get("seen", 0)):
                                 a["attribution"][cname] = cstats
-
-                    if norm_res.get("halted"):
-                        halted_reason = list(norm_res["halted"])
-                        break
-
-                if halted_reason:
-                    break
 
                 # Compute cumulative fitness for currently active candidates
                 for cid in active_ids:
@@ -1905,13 +2208,6 @@ def run_evolution(
                 )
                 active_ids = advanced_ids
 
-            if halted_reason:
-                state["halted"] = halted_reason
-                state["updated_at"] = datetime.now().isoformat(timespec="seconds")
-                _write_json_atomic(state_path, state)
-                echo(f"Evolution paused cleanly due to halted batch: {'; '.join(halted_reason)}")
-                return state
-
             # Finalize candidate records for this generation
             evaluated_pop: list[dict] = []
             for cand in population:
@@ -1928,6 +2224,10 @@ def run_evolution(
                     "attribution": a["attribution"],
                     "llm_calls": a["llm_calls"],
                     "cost_usd": a["cost_usd"],
+                    # games left out of fitness because this deck's pilot fell back to Forge's AI, and games in
+                    # which any seat did
+                    "excluded_games": a["excluded_games"],
+                    "fallback_games": a["fallback_games"],
                 }
                 evaluated_pop.append(rec)
 
@@ -1946,6 +2246,7 @@ def run_evolution(
                 "best_win_rate": gen_best["win_rate"],
                 "best_borda": gen_best["avg_borda"],
                 "best_origin": gen_best["origin"],
+                "excluded_games": sum(c["excluded_games"] for c in evaluated_pop),
                 "stages": stage_logs,
                 "candidates": [
                     {k: v for k, v in c.items() if k != "attribution"}
@@ -1954,11 +2255,10 @@ def run_evolution(
             }
             _write_json_atomic(gen_dir / "summary.json", gen_summary)
 
-            # Update cumulative Hall of Fame and best deck artifacts
-            hof = _update_hall_of_fame(state.get("hall_of_fame") or [], evaluated_pop, base_main)
-            best_all_time = hof[0]
-            _write_json_atomic(out_dir / "hall_of_fame.json", hof)
-            _write_best_artifacts(out_dir, best_all_time, base_main, commanders, card_db=card_db)
+            # The best is chosen among this generation's finalists only: they played the same games. A best kept across
+            # generations compares scores from different pods, and the luckiest of many draws wins it (winner's curse).
+            best = _best_record(gen_best, base_main)
+            _write_best_artifacts(out_dir, best, base_main, commanders, card_db=card_db, combos=combos)
 
             state["completed_generations"] = gen + 1
             state["generations_history"].append(
@@ -1972,12 +2272,12 @@ def run_evolution(
                     "best_win_rate": gen_best["win_rate"],
                     "best_borda": gen_best["avg_borda"],
                     "best_origin": gen_best["origin"],
+                    "excluded_games": sum(c["excluded_games"] for c in evaluated_pop),
                 }
             )
             state["last_population"] = evaluated_pop
             state["partial_generation"] = None
-            state["hall_of_fame"] = hof
-            state["best_candidate"] = best_all_time
+            state["best_candidate"] = best
             state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
             t0 = time.monotonic()
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
@@ -1989,6 +2289,51 @@ def run_evolution(
                 f"WR={gen_best['win_rate'] * 100:.1f}% | mean={mean_fit:.4f}"
             )
 
+        # Confirmation: the best against the base on fresh seeds and pods that both decks play, game for game. The best
+        # won a selection on its generation's games, so its score there is biased upward; on games it was not chosen
+        # on, the paired difference is not.
+        best = state.get("best_candidate")
+        if best is None or config.confirm_games == 0:
+            return state
+        confirmation = state.get("confirmation") or {}
+        if confirmation.get("best_id") != best["id"] or confirmation.get("games") != config.confirm_games:
+            confirmation = {"best_id": best["id"], "games": config.confirm_games, "results": {}, "summary": None}
+            state["confirmation"] = confirmation
+        if confirmation["summary"] is None:
+            if _deck_signature(best["main"]) == _deck_signature(base_main):
+                confirmation["summary"] = {"same_as_base": True, "distinguishable": False,
+                                           "verdict": "The best deck is the base deck: there is nothing to confirm."}
+            else:
+                confirm_dir = out_dir / "confirm"
+                confirm_dir.mkdir(parents=True, exist_ok=True)
+                decks: dict[str, dict] = {}
+                for label, main in (("base", base_main), ("best", best["main"])):
+                    path = confirm_dir / f"{label}.txt"
+                    path.write_text(format_decklist_mtgo(commanders, main), encoding="utf-8")
+                    decks[label] = {"id": f"confirm-{label}", "generation": -1, "origin": label,
+                                    "commanders": list(commanders), "main": list(main), "deck_path": str(path)}
+                echo(f"[Confirmation] {best['id']} against the base deck, {config.confirm_games} game(s) each on shared seeds")
+                for block, (seed, pod, n_games) in enumerate(_confirmation_pods(config)):
+                    for label, deck in decks.items():
+                        res = evaluate(
+                            confirmation["results"],
+                            f"{block}:{label}",
+                            candidate={**deck, "eval_dir": str(confirm_dir / "evals" / f"pod-{block}" / label)},
+                            opponents=pod,
+                            games=n_games,
+                            seed=seed,
+                            generation=-1,
+                            stage=block,
+                        )
+                        if res is None:
+                            return state
+                confirmation["summary"] = confirmation_summary(confirmation["results"], borda_weight=config.borda_weight)
+            state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            _write_best_artifacts(out_dir, best, base_main, commanders, card_db=card_db, combos=combos,
+                                  confirmation=confirmation["summary"])
+            echo(f"[Confirmation] {confirmation['summary']['verdict']}")
         return state
     finally:
         if owns_db and card_db is not None:
@@ -2013,6 +2358,10 @@ def render_evolution_report(state: dict) -> str:
     lines = [
         f"FORGE EVOLUTION REPORT  {len(history)} generation(s) | {total_games} game(s) | {bracket_lbl} | Best fitness: {best_fit}",
     ]
+    if excluded := int(state.get("total_excluded_games") or 0):
+        lines.append(f"  {excluded} game(s) left out of fitness: the deck under test fell back to Forge's AI in them")
+    if state.get("halted"):
+        lines.append(f"  STOPPED: {'; '.join(state['halted'])}")
     if state.get("total_llm_calls") or state.get("total_cost_usd"):
         lines.append(
             f"  LLM telemetry: {state.get('total_llm_calls', 0)} call(s), "
@@ -2029,19 +2378,15 @@ def render_evolution_report(state: dict) -> str:
                 f"{row['mean_fitness']:>8.4f}  {row['best_id']} ({row.get('best_origin', '')})"
             )
 
-    hof = state.get("hall_of_fame") or []
-    if hof:
+    summary = (state.get("confirmation") or {}).get("summary")
+    if best:
         lines.append("")
-        lines.append("HALL OF FAME (top 5)")
-        lines.append("  #  id                gen  origin     games  win%   borda%  fitness  swaps")
-        for rank, entry in enumerate(hof[:5], start=1):
-            n_swaps = len((entry.get("diff_vs_base") or {}).get("added") or [])
-            lines.append(
-                f"  {rank}  {entry['id']:<16}  {entry['generation']:>3}  {entry['origin']:<9}  "
-                f"{entry['games']:>5}  {entry['win_rate'] * 100:>4.1f}%  {entry['avg_borda'] * 100:>5.1f}%  "
-                f"{entry['fitness']:>7.4f}  {n_swaps:>5}"
-            )
-
+        lines.append(f"BEST  {best['id']}, the best finalist of generation {best['generation']} on the games they shared "
+                     f"(fitness {best['fitness']:.4f} there, biased upward by the choice)")
+        if summary:
+            lines.append(f"CONFIRMATION  {summary['verdict']}")
+        elif int(cfg.get("confirm_games") or 0) > 0:
+            lines.append("CONFIRMATION  not run yet: resume the run to play it")
     if best:
         diff = best.get("diff_vs_base") or {}
         removed = diff.get("removed") or []
@@ -2061,21 +2406,31 @@ def render_evolution_report(state: dict) -> str:
 
 __all__ = [
     "BASIC_LANDS",
+    "DECK_SIZE",
     "EvolutionConfig",
     "build_role_map",
     "check_bracket_compliance",
     "classify_deck_bracket",
+    "combo_locks",
     "compute_cut_weights",
     "compute_fitness",
+    "confirmation_summary",
+    "copy_limit",
     "crossover_decks",
     "deck_diff_vs_base",
     "format_decklist_mtgo",
+    "game_records",
+    "grants_protection",
     "load_pool_file",
     "mutate_deck",
+    "paired_difference",
+    "reactive_cards",
     "render_evolution_report",
+    "resume_mismatches",
     "run_evolution",
     "select_next_generation",
     "select_pod_opponents",
+    "shrunk_card_effects",
     "validate_candidate",
     "validate_pool_cards",
 ]

@@ -224,7 +224,10 @@ _COMMANDER_PROFILES: dict[str, dict[str, float]] = {
     "zhulodok, void gorger": {"battlecruiser": 4.5, "big-mana": 4.5, "tribal": 4.0, "artifacts": 3.0},
 }
 
-# Signature card sets (all lowercase) for decklist-driven inference
+# Signature card sets (all lowercase) for decklist-driven inference. A card belongs to a set when its own text does that
+# archetype's work, not when the archetype's decks happen to run it: Rhystic Study and Esper Sentinel draw cards rather
+# than restrict anyone (not stax), Teferi's Protection and Heroic Intervention protect (not go-wide), and a tutor finds a
+# combo without being one.
 _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
     "combo": frozenset({
         "thassa's oracle", "demonic consultation", "tainted pact", "isochron scepter",
@@ -237,8 +240,6 @@ _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
         "sensei's divining top", "karmic guide", "reveilark", "reveillark", "protean hulk",
         "worldgorger dragon", "narset's reversal", "dockside extortionist",
         "mindcrank", "bloodchief ascension",
-        "demonic tutor", "vampiric tutor", "enlightened tutor", "mystical tutor",
-        "imperial seal", "finale of devastation", "chord of calling",
     }),
     "extra-turns": frozenset({
         "time warp", "temporal manipulation", "capture of jingzhou", "nexus of fate",
@@ -251,11 +252,10 @@ _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
         "grand arbiter augustin iv", "back to basics", "trinisphere", "collector ouphe",
         "ghostly prison", "propaganda", "sphere of safety", "blind obedience",
         "authority of the consuls", "rest in peace", "torpor orb", "cursed totem",
-        "smothering tithe", "rhystic study", "narset, parter of veils", "notion thief",
+        "narset, parter of veils", "notion thief",
         "deafening silence", "archon of emeria", "aven mindcensor", "thalia, guardian of thraben",
-        "esper sentinel", "mystic remora", "grafdigger's cage", "blood moon", "magus of the moon",
-        "humility", "tangle wire", "smokestack", "norn's annex", "windborn muse",
-        "kambal, consul of allocation", "sheoldred, the apocalypse", "strict proctor",
+        "grafdigger's cage", "blood moon", "magus of the moon",
+        "humility", "tangle wire", "smokestack", "norn's annex", "windborn muse", "strict proctor",
     }),
     "hard-stax": frozenset({
         "winter orb", "static orb", "stasis", "drannith magistrate", "rule of law",
@@ -288,12 +288,11 @@ _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
     }),
     "go-wide": frozenset({
         "craterhoof behemoth", "overwhelming stampede", "triumph of the hordes",
-        "beastmaster ascension", "coat of arms", "shared animosity", "akroma's will",
+        "beastmaster ascension", "coat of arms", "shared animosity",
         "moonshaker cavalry", "cathars' crusade", "impact tremors", "purphoros, god of the forge",
-        "warleader's call", "jetmir, nexus of revels", "finale of devastation", "return of the wildspeaker",
+        "warleader's call", "jetmir, nexus of revels", "return of the wildspeaker",
         "eldrazi monument", "banner of kinship", "elvish archdruid", "ezuri, renegade leader",
         "goblin chieftain", "goblin king", "goblin trashmaster", "captivating vampire",
-        "chord of calling", "heroic intervention", "flawless maneuver", "teferi's protection",
     }),
     "aristocrats": frozenset({
         "blood artist", "zulaport cutthroat", "cruel celebrant", "bastion of remembrance",
@@ -472,7 +471,7 @@ _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
         "damn", "blasphemous act", "austere command", "swords to plowshares", "path to exile",
         "pongify", "rapid hybridization", "anguished unmaking", "generous gift", "beast within",
         "vanquish the horde", "deadly rollick", "teferi's protection", "propaganda",
-        "ghostly prison", "rhystic study", "mystic remora", "mana leak", "flusterstorm",
+        "ghostly prison", "mana leak", "flusterstorm",
         "mental misstep", "pact of negation", "dispel", "spell pierce", "force of vigor",
         "assassin's trophy", "abrupt decay", "void rend", "despark", "chaos warp",
         "aetherize", "evacuation", "damnation", "merciless eviction", "sunfall",
@@ -528,7 +527,7 @@ _SIGNATURE_CARDS: dict[str, frozenset[str]] = {
         "dolmen gate", "iroas, god of victory", "reconnaissance", "hellrider",
         "brutal hordechief", "commissar severina raine", "embercleave", "aurelia, the warleader",
         "karlach, fury of avernus", "professional face-breaker", "ragavan, nimble pilferer",
-        "esper sentinel", "fervent champion", "gingerbrute", "ornithopter",
+        "fervent champion", "gingerbrute", "ornithopter",
     }),
 }
 
@@ -860,17 +859,23 @@ def _commander_short_name(cmd: str) -> str:
 
 
 def build_tag_registry(search_dirs: Sequence[Path] | None = None) -> dict[str, list[str]]:
-    """Build a case-insensitive mapping from deck names / slugs / commander short names to tags.
+    """Build a case-insensitive mapping from deck names / slugs / commander names and short names to tags.
 
     Scans `*/deck.toml` in `search_dirs` (or default workspace `decks/` directories when `None`)
     so `report.py` can also tag historical game logs that predate embedded `tags` in `result.json`.
+    A name that decks with different tags answer to is left out: "Terra" is both Terra, Herald of Hope and Terra,
+    Magical Adept, and whichever deck was read first would have tagged the other's games. A deck found again in a later
+    search directory (the same slug) is the first one's copy, and only the first counts.
     """
     dirs = _default_search_dirs() if search_dirs is None else [Path(d) for d in search_dirs if Path(d).is_dir()]
-    exact_map: dict[str, list[str]] = {}
-    short_map: dict[str, list[str]] = {}
+    exact: dict[str, set[tuple[str, ...]]] = {}
+    short: dict[str, set[tuple[str, ...]]] = {}
+    slugs: set[str] = set()
 
     for root in dirs:
         for toml_path in sorted(root.glob("*/deck.toml")):
+            if toml_path.parent.name in slugs:
+                continue
             try:
                 data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
             except (OSError, tomllib.TOMLDecodeError):
@@ -878,9 +883,10 @@ def build_tag_registry(search_dirs: Sequence[Path] | None = None) -> dict[str, l
             raw_tags = data.get("tags")
             if not isinstance(raw_tags, list) or not raw_tags:
                 continue
-            tags = normalize_tags(str(t) for t in raw_tags)
+            tags = tuple(normalize_tags(str(t) for t in raw_tags))
             if not tags:
                 continue
+            slugs.add(toml_path.parent.name)
 
             # Exact identifiers (dir slug, deck id, display name, full commander names)
             exact_keys = [toml_path.parent.name]
@@ -888,33 +894,29 @@ def build_tag_registry(search_dirs: Sequence[Path] | None = None) -> dict[str, l
                 val = data.get(field)
                 if isinstance(val, str) and val.strip():
                     exact_keys.append(val.strip())
-            commanders = data.get("commanders") or []
+            commanders = [cmd.strip() for cmd in data.get("commanders") or [] if isinstance(cmd, str) and cmd.strip()]
             for cmd in commanders:
-                if isinstance(cmd, str) and cmd.strip():
-                    exact_keys.append(cmd.strip())
-                    if " // " in cmd:
-                        exact_keys.append(cmd.split(" // ", 1)[0].strip())
-
-            for k in exact_keys:
-                ck = k.casefold()
-                if ck and ck not in exact_map:
-                    exact_map[ck] = list(tags)
+                exact_keys.append(cmd)
+                if " // " in cmd:
+                    exact_keys.append(cmd.split(" // ", 1)[0].strip())
+            for key in exact_keys:
+                exact.setdefault(key.casefold(), set()).add(tags)
 
             # Derived short names (matching `pod._deck_names`)
             for cmd in commanders:
-                if not isinstance(cmd, str) or not cmd.strip():
-                    continue
-                short_candidates = [_commander_short_name(cmd)]
+                short_names = [_commander_short_name(cmd)]
                 if " // " in cmd:
-                    short_candidates.append(_commander_short_name(cmd.split(" // ", 1)[0]))
-                for sc in short_candidates:
-                    ck = sc.casefold()
-                    if ck and ck not in short_map:
-                        short_map[ck] = list(tags)
+                    short_names.append(_commander_short_name(cmd.split(" // ", 1)[0]))
+                for name in short_names:
+                    if name:
+                        short.setdefault(name.casefold(), set()).add(tags)
 
-    # Exact keys take precedence over derived short names
-    registry: dict[str, list[str]] = dict(short_map)
-    registry.update(exact_map)
+    registry = {key: list(next(iter(found))) for key, found in short.items() if len(found) == 1}
+    for key, found in exact.items():  # exact keys take precedence over derived short names, ambiguous ones included
+        if len(found) == 1:
+            registry[key] = list(next(iter(found)))
+        else:
+            registry.pop(key, None)
     return registry
 
 

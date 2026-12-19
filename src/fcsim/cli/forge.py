@@ -149,12 +149,18 @@ def parsers(commands) -> None:
     evo.add_argument("--elites", type=int, default=2, help="Top elites preserved each generation (default 2)")
     evo.add_argument("--stage-games", default="4,8", help="Comma-separated Successive Halving game schedule per stage (default 4,8)")
     evo.add_argument("--swaps", default="1,3", help="Min,max card swaps per mutation (default 1,3)")
+    evo.add_argument("--confirm-games", type=int, default=40,
+                     help="Games the final best and the base deck each play on the same fresh seeds and pods, for a paired "
+                     "difference with its standard error; 0 to skip (default 40)")
     evo.add_argument("--crossover-rate", type=float, default=0.4, help="Fraction of non-elite offspring built by package crossover (default 0.4)")
     evo.add_argument("--target-bracket", type=int, default=3, help="WotC Dec 2026 bracket ceiling (1-5, or 0 for none; default 3)")
     evo.add_argument("--lock", action="append", default=[], metavar="CARD", help="Card name that mutations must never cut (repeatable)")
     evo.add_argument("--lock-file", help="Text file of card names to lock from cutting")
     evo.add_argument("--land-bounds", default="34,40", help="Allowed land count min,max (default 34,40; 'none' to disable)")
     evo.add_argument("--no-preserve-roles", action="store_true", help="Allow unrestricted cross-role card swaps")
+    evo.add_argument("--allow-invalid-base", action="store_true",
+                     help="Evolve a base deck that fails validation (size, singleton, locks, lands, bracket) instead of "
+                     "stopping before any game; mutations then repair what swaps can")
     evo.add_argument("--borda-weight", type=float, default=0.6, help="Weight on avg Borda vs win rate in fitness (default 0.6)")
     evo.add_argument("--seed", type=int, default=42, help="Base RNG seed for evolution and CRN pods (default 42)")
     evo.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
@@ -163,12 +169,13 @@ def parsers(commands) -> None:
     evo.add_argument("--max-rounds", type=int, default=15, help="Round cap per game (default 15)")
     evo.add_argument("--timeout", type=int, default=1800, help="Forge engine timeout per game in seconds (default 1800)")
     evo.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog per game")
-    evo.add_argument("--primers", action="store_true", default=True, help="Include deck primers (default on)")
+    evo.add_argument("--primers", action="store_true", default=False, help="Include deck primers (default off: they measured no better than none)")
     evo.add_argument("--no-primers", dest="primers", action="store_false", help="Disable deck primers")
     evo.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
     evo.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
     evo.add_argument("--session-turns", type=int, default=SESSION_TURNS, help=f"Max decisions per stream-json session (default {SESSION_TURNS})")
-    evo.add_argument("--max-calls", type=int, default=3000, help="Max LLM calls per stage evaluation batch (default 3000)")
+    evo.add_argument("--max-calls", type=int, default=3000,
+                     help="Max LLM calls for the whole evolution run, counted across resumes as --max-cost is (default 3000)")
     evo.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
     evo.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
     evo.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for opponent LLM seats")
@@ -374,6 +381,7 @@ def _run_forge(args: argparse.Namespace) -> int:
         if args.lock_file:
             locked.update(load_pool_file(args.lock_file))
         target_bracket = None if args.target_bracket == 0 else args.target_bracket
+        budget = shared.budget_of(args)  # --max-cost is SUPPRESSed when not given: the shared default decides
         cfg = EvolutionConfig(
             base_deck=Path(args.base_deck),
             pool_cards=pool_cards,
@@ -385,10 +393,12 @@ def _run_forge(args: argparse.Namespace) -> int:
             swaps_per_mutation=swaps_range,
             crossover_rate=args.crossover_rate,
             stage_games=stage_games,
+            confirm_games=args.confirm_games,
             target_bracket=target_bracket,
             locked_cards=frozenset(locked),
             land_bounds=land_bounds,
             preserve_roles=not args.no_preserve_roles,
+            allow_invalid_base=args.allow_invalid_base,
             borda_weight=args.borda_weight,
             seed=args.seed,
             pilot=args.pilot,
@@ -405,8 +415,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             backend=args.backend,
             model=args.model,
             effort=args.effort,
-            max_calls=args.max_calls,
-            max_cost_usd=args.max_cost,
+            max_calls=budget.max_calls,
+            max_cost_usd=budget.max_cost_usd,
             opponent_backend=args.opponent_backend,
             opponent_model=args.opponent_model,
             opponent_effort=args.opponent_effort,
