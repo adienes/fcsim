@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.server
 import json
+import socket
 import threading
 
 import pytest
@@ -13,10 +14,12 @@ from fcsim.agents import (
     AnthropicApiRunner,
     Budget,
     GeminiApiRunner,
+    Halt,
     OpenAiCompatRunner,
     RunnerError,
     make_runner,
 )
+from fcsim.forge.agent import SeatAgent
 from fcsim.cli import parser
 
 
@@ -51,7 +54,12 @@ class _MockServer:
                 with server_ref._lock:
                     idx = len(server_ref.requests)
                     server_ref.requests.append(req)
-                status, resp_headers, resp_body = server_ref.handler_fn(idx, req)
+                answer = server_ref.handler_fn(idx, req)
+                if answer is None:  # drop the connection with no reply, after the request was read
+                    self.close_connection = True
+                    self.connection.shutdown(socket.SHUT_RDWR)
+                    return
+                status, resp_headers, resp_body = answer
                 encoded = json.dumps(resp_body).encode("utf-8") if isinstance(resp_body, (dict, list)) else str(resp_body).encode("utf-8")
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")
@@ -170,7 +178,7 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     assert budget.tokens["cache_read_input_tokens"] == 4000
 
 
-def test_api_records_billed_cost_on_schema_failure_and_never_retries_timeout():
+def test_api_records_billed_cost_on_schema_failure():
     def handle(idx: int, req: dict):
         return 200, {}, {
             "type": "message",
@@ -195,18 +203,6 @@ def test_api_records_billed_cost_on_schema_failure_and_never_retries_timeout():
             assert budget.cost_usd == pytest.approx(expected_cost)
             assert budget.tokens["input_tokens"] == 500 and budget.tokens["output_tokens"] == 40
 
-            # Timeout must fail fast without retrying a billed POST!
-            calls_attempted = 0
-
-            def raise_timeout(*args, **kwargs):
-                nonlocal calls_attempted
-                calls_attempted += 1
-                raise TimeoutError("read timed out")
-
-            runner._client.post_json = raise_timeout
-            with pytest.raises(RunnerError, match="timed out"):
-                runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
-            assert calls_attempted == 1
 
 
 def test_anthropic_api_retries_429_529_and_fails_fast_on_400():
@@ -241,8 +237,8 @@ def test_anthropic_api_retries_429_529_and_fails_fast_on_400():
             assert len(slept) == 2 and slept[0] == pytest.approx(0.25)
             assert budget.calls == 1
 
-            # 400 must fail immediately with zero retries
-            with pytest.raises(RunnerError, match="HTTP 400"):
+            # 400 must fail immediately with zero retries, and halt: asking again cannot clear it
+            with pytest.raises(Halt, match="HTTP 400"):
                 runner.ask("sys", "bad", schema=_DECISION_SCHEMA)
             assert len(srv.requests) == 4  # 3 for retried call + 1 for 400
 
@@ -391,3 +387,106 @@ def test_factory_and_cli_wire_api_backends(monkeypatch: pytest.MonkeyPatch):
     assert args.pilot == "llm"
     assert args.backend == "anthropic-api"
     assert args.model == "claude-haiku-4-5"
+
+
+def _ok(idx: int = 0, answer: dict | None = None) -> tuple[int, dict, dict]:
+    return 200, {}, {"type": "message", "model": "claude-haiku-4-5", "stop_reason": "end_turn",
+                     "content": [{"type": "text", "text": json.dumps(answer or {"choices": [0], "why": "Keep."})}],
+                     "usage": {"input_tokens": 50, "output_tokens": 10}}
+
+
+_FRAME = {"decision": "mulligan", "title": "Mulligan?", "state": {}, "min": 1, "max": 1,
+          "options": [{"index": 0, "label": "Keep"}, {"index": 1, "label": "Mulligan"}]}
+
+
+@pytest.mark.parametrize(("status", "kind", "code"), [
+    (400, "invalid_request_error", None),
+    (401, "authentication_error", None),
+    (402, "billing_error", None),
+    (403, "permission_error", None),
+    (429, "rate_limit_error", "enforced_spend_limit_reached"),
+])
+def test_an_error_that_will_never_clear_stops_the_game_instead_of_falling_back(status, kind, code):
+    """A bad key, no credit, a spend cap or a request the API will never take: every later decision would fail the same
+    way, so the seat halts the game at once, with the API's words, rather than hand the game to Forge's AI."""
+    error = {"type": kind, "message": f"{kind} from the mock"}
+    if code:
+        error["details"] = {"error_code": code}
+    slept: list[float] = []
+    with _MockServer(lambda idx, req: (status, {"request-id": "req_123"}, {"type": "error", "error": error})) as srv:
+        with AnthropicApiRunner(model="claude-haiku-5-5", api_key="sk-ant-test", base_url=srv.url, sleep=slept.append,
+                                budget=Budget(max_calls=10, max_cost_usd=5.0)) as runner:
+            agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="sys")
+            with pytest.raises(Halt) as raised:
+                agent.decide(_FRAME)
+    assert f"HTTP {status}" in str(raised.value) and kind in str(raised.value) and "request req_123" in str(raised.value)
+    assert len(srv.requests) == 1 and slept == []  # not retried
+    assert agent.fallbacks == 0
+
+
+def test_transient_errors_back_off_like_the_cli_runner_and_honour_retry_after(monkeypatch: pytest.MonkeyPatch):
+    """529 and 500 wait the CLI runner's 30 and 90 s (with jitter); a 429 waits what its `retry-after` says. The clock is
+    injected: nothing sleeps."""
+    monkeypatch.setattr("fcsim.agents.api.random.random", lambda: 0.5)  # no jitter
+    script = [
+        (529, {}, {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}),
+        (500, {}, {"type": "error", "error": {"type": "api_error", "message": "Internal server error"}}),
+        (429, {"retry-after": "7"}, {"type": "error", "error": {"type": "rate_limit_error", "message": "slow down"}}),
+        _ok(),
+    ]
+    slept: list[float] = []
+    with _MockServer(lambda idx, req: script[idx]) as srv:
+        with AnthropicApiRunner(model="claude-haiku-5-5", api_key="sk-ant-test", base_url=srv.url, sleep=slept.append) as runner:
+            reply = runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+    assert reply.data == {"choices": [0], "why": "Keep."}
+    assert slept == [30.0, 90.0, 7.0] and len(srv.requests) == 4
+
+
+def test_retries_run_out_into_a_plain_error_and_x_should_retry_is_followed():
+    overloaded = (529, {}, {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}})
+    slept: list[float] = []
+    with _MockServer(lambda idx, req: overloaded) as srv:
+        with AnthropicApiRunner(model="claude-haiku-5-5", api_key="sk-ant-test", base_url=srv.url, sleep=slept.append) as runner:
+            with pytest.raises(RunnerError, match="failed 4 times, the last: HTTP 529 overloaded_error") as raised:
+                runner.ask("sys", "prompt")
+    assert not isinstance(raised.value, Halt) and len(slept) == 3 and len(srv.requests) == 4
+
+    no_retry = (500, {"x-should-retry": "false"}, {"type": "error", "error": {"type": "api_error", "message": "boom"}})
+    with _MockServer(lambda idx, req: no_retry) as srv:
+        with AnthropicApiRunner(model="claude-haiku-5-5", api_key="sk-ant-test", base_url=srv.url, sleep=slept.append) as runner:
+            with pytest.raises(RunnerError, match="HTTP 500") as raised:
+                runner.ask("sys", "prompt")
+    assert not isinstance(raised.value, Halt) and len(srv.requests) == 1
+
+
+def test_a_reply_lost_after_the_request_went_out_is_recorded_then_asked_again():
+    """The server reads the request and drops the connection: it may have run and billed it. The budget counts it, which
+    makes its USD estimate unavailable rather than low, and the call is tried again after the usual pause."""
+    slept: list[float] = []
+    budget = Budget(max_calls=10, max_cost_usd=5.0)
+    with _MockServer(lambda idx, req: None if idx == 0 else _ok()) as srv:
+        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url, budget=budget,
+                                sleep=slept.append) as runner:
+            reply = runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+    assert reply.data == {"choices": [0], "why": "Keep."} and len(srv.requests) == 2 and len(slept) == 1
+    assert budget.lost_replies == 1 and budget.calls == 1
+    assert budget.to_dict()["estimated_cost_usd"] is None and budget.to_dict()["lost_replies"] == 1
+
+
+def test_a_read_timeout_is_recorded_as_a_lost_reply_and_retried():
+    from fcsim.agents.api import _Unanswered
+
+    budget = Budget(max_calls=10, max_cost_usd=5.0)
+    slept: list[float] = []
+    with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url="http://127.0.0.1:9", budget=budget,
+                            sleep=slept.append) as runner:
+        attempts = []
+
+        def time_out(*args, **kwargs):
+            attempts.append(1)
+            raise _Unanswered("no reply (TimeoutError: timed out)")
+
+        runner._client.post_json = time_out
+        with pytest.raises(RunnerError, match="reply was lost: no reply \\(TimeoutError"):
+            runner.ask("sys", "prompt")
+    assert len(attempts) == 4 and budget.lost_replies == 4 and len(slept) == 3

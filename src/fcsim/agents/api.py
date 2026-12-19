@@ -28,7 +28,7 @@ import warnings
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import Budget, Reply, RunnerError
+from .runner import _PAUSES, Budget, Halt, Reply, RunnerError
 from .stream import compact_schema_instruction, extract_json_object, validate_against_schema
 
 DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5"
@@ -36,8 +36,10 @@ DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
 DEFAULT_OPENAI_COMPAT_BASE = "http://127.0.0.1:8080/v1"
 DEFAULT_OPENAI_COMPAT_MODEL = "local"
 
-_RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504, 529})
-_DEFAULT_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
+# The pauses the CLI runners take before trying a failed call again: an overloaded API or a rate limit seldom clears in
+# seconds, and four tries in fifteen seconds once handed a decision to Forge's AI. A `retry-after` header overrides them.
+_DEFAULT_RETRY_DELAYS: tuple[float, ...] = tuple(float(p) for p in _PAUSES)
+_MAX_RETRY_AFTER = 900.0  # seconds: past this a header is more likely a mistake than a plan
 
 # Protects shared Budget instances accessed concurrently across Forge worker threads.
 _BUDGET_LOCK = threading.Lock()
@@ -253,6 +255,8 @@ class _KeepAliveClient:
         payload: dict,
         headers: dict[str, str],
     ) -> tuple[int, dict[str, str], bytes]:
+        """POST and read the whole reply. Raises `_Unanswered` when the request went out and no complete reply came back
+        (the server may have run it), and the transport's own error when it never went out."""
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req_headers = {
             "Content-Type": "application/json",
@@ -268,35 +272,42 @@ class _KeepAliveClient:
         else:
             full_path = f"/{clean}"
         with self._lock:
-            # Reconnect transparently once ONLY on stale idle keep-alive socket errors, never on read timeouts.
             for attempt in range(2):
                 was_reused = self._conn is not None
                 conn = self._connect_locked()
                 try:
                     conn.request("POST", full_path, body=body, headers=req_headers)
-                    resp = conn.getresponse()
-                    raw = resp.read()
-                    resp_headers = {k.lower(): v for k, v in resp.getheaders()}
-                    status = resp.status
-                    if resp_headers.get("connection", "").lower() == "close":
-                        self._close_locked()
-                    return status, resp_headers, raw
-                except (
-                    http.client.RemoteDisconnected,
-                    http.client.BadStatusLine,
-                    http.client.CannotSendRequest,
-                    http.client.ResponseNotReady,
-                    BrokenPipeError,
-                    ConnectionResetError,
-                ) as exc:
+                except (OSError, http.client.HTTPException):
                     self._close_locked()
                     if attempt == 0 and was_reused:
-                        continue
-                    raise exc
-                except (TimeoutError, OSError, http.client.HTTPException):
-                    self._close_locked()
+                        continue  # a kept-alive socket the server had closed: nothing was sent
                     raise
+                try:
+                    resp = conn.getresponse()
+                except http.client.RemoteDisconnected as exc:
+                    self._close_locked()
+                    if attempt == 0 and was_reused:
+                        # Closed without a status line on a socket that sat idle: the server dropped the idle connection,
+                        # and the request was not run.
+                        continue
+                    raise _Unanswered(f"connection closed before a reply: {exc}") from exc
+                except (OSError, http.client.HTTPException) as exc:
+                    self._close_locked()
+                    raise _Unanswered(f"no reply ({type(exc).__name__}: {exc})") from exc
+                try:
+                    raw = resp.read()
+                except (OSError, http.client.HTTPException) as exc:
+                    self._close_locked()
+                    raise _Unanswered(f"reply cut off ({type(exc).__name__}: {exc})") from exc
+                resp_headers = {k.lower(): v for k, v in resp.getheaders()}
+                if resp_headers.get("connection", "").lower() == "close":
+                    self._close_locked()
+                return resp.status, resp_headers, raw
         raise AssertionError("unreachable")  # pragma: no cover
+
+
+class _Unanswered(OSError):
+    """The request went out and no complete reply came back: a reset, a timeout. The server may have run it and billed it."""
 
 
 def _parse_retry_after(headers: dict[str, str]) -> float | None:
@@ -307,7 +318,43 @@ def _parse_retry_after(headers: dict[str, str]) -> float | None:
         val = float(raw.strip())
     except ValueError:
         return None
-    return max(0.0, min(val, 60.0))
+    return max(0.0, min(val, _MAX_RETRY_AFTER))
+
+
+def _decode(raw: bytes) -> dict | None:
+    try:
+        body = json.loads(raw.decode("utf-8", errors="replace"))
+    except ValueError:
+        return None
+    return body if isinstance(body, dict) else None
+
+
+def _error_fields(body: dict | None) -> tuple[str, str, str]:
+    """(type, error code, message) of an error body: Anthropic's `error.type` and `error.details.error_code`, Gemini's
+    `error.status`, OpenAI's `error.code`."""
+    err = (body or {}).get("error")
+    if not isinstance(err, dict):
+        return "", "", str(err or "")
+    details = err.get("details")
+    code = details.get("error_code") if isinstance(details, dict) else err.get("code")
+    return str(err.get("type") or err.get("status") or ""), str(code or ""), str(err.get("message") or "")
+
+
+def _will_not_clear(status: int, code: str) -> bool:
+    """Whether asking again cannot help. A 4xx other than a timeout, a conflict or a rate limit is the request, the key or
+    the account (400 invalid request, which is also a spend limit you set; 401; 402 billing; 403; 404 no such model; 413);
+    a 429 whose code is a spend limit keeps failing until access resumes (docs: Claude API errors)."""
+    if status == 429:
+        return code.endswith("spend_limit_reached")
+    return 400 <= status < 500 and status not in (408, 409)
+
+
+def _worth_retrying(status: int, headers: dict[str, str], code: str) -> bool:
+    """The SDKs' rule: follow `x-should-retry` when the server sends it, else retry 408, 409, 429 and every 5xx."""
+    should = headers.get("x-should-retry", "").lower()
+    if should in ("true", "false"):
+        return should == "true"
+    return not _will_not_clear(status, code) and (status in (408, 409, 429) or status >= 500)
 
 
 class _BaseApiRunner:
@@ -368,32 +415,47 @@ class _BaseApiRunner:
         payload: dict,
         headers: dict[str, str],
     ) -> tuple[int, dict[str, str], bytes]:
-        last_err: Exception | None = None
+        """POST, trying again with the pauses in `retry_delays` (or as long as `retry-after` says) while the failure is the
+        API's passing trouble or the network's. A request whose reply was lost is counted in the budget's `lost_replies`
+        before it is sent again: it may have been run and billed."""
+        problem = ""
         for attempt in range(len(self._retry_delays) + 1):
+            retry_after = None
             try:
                 status, resp_headers, raw = self._client.post_json(path, payload, headers)
-            except TimeoutError as exc:
-                # Never retry a read timeout on a non-idempotent generation POST (would risk double-billing).
-                raise RunnerError(f"{self.backend} timed out after {self.timeout}s: {exc}") from exc
-            except (ConnectionError, http.client.RemoteDisconnected, http.client.BadStatusLine) as exc:
-                last_err = exc
-                if attempt >= len(self._retry_delays):
-                    raise RunnerError(f"{self.backend} HTTP connection error: {exc}") from exc
-                delay = self._retry_delays[attempt]
-                if delay > 0:
-                    self._sleep(delay * (0.8 + 0.4 * random.random()))
-                continue
+            except _Unanswered as exc:
+                with _BUDGET_LOCK:
+                    self.budget.lost_replies += 1
+                problem = f"the request went out and its reply was lost: {exc}"
             except (OSError, http.client.HTTPException) as exc:
-                raise RunnerError(f"{self.backend} HTTP transport error: {exc}") from exc
-
-            if status in _RETRYABLE_STATUSES and attempt < len(self._retry_delays):
+                problem = f"could not reach the API ({type(exc).__name__}: {exc})"
+            else:
+                if status == 200:
+                    return status, resp_headers, raw
+                kind, code, message = _error_fields(_decode(raw))
+                if not _worth_retrying(status, resp_headers, code):
+                    return status, resp_headers, raw
                 retry_after = _parse_retry_after(resp_headers)
-                delay = retry_after if retry_after is not None else self._retry_delays[attempt]
-                if delay > 0:
-                    self._sleep(delay * (0.8 + 0.4 * random.random()) if retry_after is None else delay)
-                continue
-            return status, resp_headers, raw
-        raise RunnerError(f"{self.backend} HTTP request failed: {last_err}")
+                problem = f"HTTP {status} {kind}: {message[:300]}"
+            if attempt == len(self._retry_delays):
+                break
+            delay = retry_after if retry_after is not None else self._retry_delays[attempt] * (0.8 + 0.4 * random.random())
+            if delay > 0:
+                self._sleep(delay)
+        raise RunnerError(f"{self.backend} failed {len(self._retry_delays) + 1} times, the last: {problem}")
+
+    def _body_or_raise(self, status: int, headers: dict[str, str], raw: bytes) -> dict:
+        """The decoded reply, or the error it reports: `Halt` when asking again cannot help, else `RunnerError`."""
+        body = _decode(raw)
+        kind, code, message = _error_fields(body)
+        if status == 200 and body is not None and not kind and "error" not in body:
+            return body
+        request_id = headers.get("request-id") or str((body or {}).get("request_id") or "")
+        label = ", ".join(x for x in (f"HTTP {status}", kind, code, request_id and f"request {request_id}") if x)
+        what = f"{self.backend} error ({label}): {(message or raw[:400].decode('utf-8', errors='replace'))[:400]}"
+        if status != 200 and _will_not_clear(status, code):
+            raise Halt(f"{what}. Asking again cannot clear this, so the run stops rather than hand the seat to Forge's AI.")
+        raise RunnerError(what)
 
     def ask(
         self,
@@ -495,16 +557,8 @@ class AnthropicApiRunner(_BaseApiRunner):
             "x-api-key": self._api_key,
             "anthropic-version": "2023-06-01",
         }
-        status, _, raw = self._post_with_retries("/v1/messages", payload, headers)
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"anthropic-api returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or body.get("type") == "error":
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"anthropic-api error (HTTP {status}): {str(msg)[:400]}")
+        status, resp_headers, raw = self._post_with_retries("/v1/messages", payload, headers)
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usage") or {}
         in_tok = int(usage.get("input_tokens") or 0)
@@ -682,7 +736,7 @@ class GeminiApiRunner(_BaseApiRunner):
 
         model_path = urllib.parse.quote(self.model, safe="")
         endpoint = f"/v1beta/models/{model_path}:generateContent"
-        status, _, raw = self._post_with_retries(endpoint, payload, headers)
+        status, resp_headers, raw = self._post_with_retries(endpoint, payload, headers)
 
         # If an explicit cache expired server-side, invalidate and retry once with inline systemInstruction.
         if cache_name and status in (400, 404):
@@ -690,17 +744,9 @@ class GeminiApiRunner(_BaseApiRunner):
             payload.pop("cachedContent", None)
             if system.strip():
                 payload["systemInstruction"] = {"parts": [{"text": system}]}
-            status, _, raw = self._post_with_retries(endpoint, payload, headers)
+            status, resp_headers, raw = self._post_with_retries(endpoint, payload, headers)
 
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"gemini-api returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or "error" in body:
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"gemini-api error (HTTP {status}): {str(msg)[:400]}")
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usageMetadata") or {}
         prompt_tok = int(usage.get("promptTokenCount") or 0)
@@ -824,7 +870,7 @@ class OpenAiCompatRunner(_BaseApiRunner):
 
         use_schema = schema is not None and self._supports_json_schema
         payload = self._build_payload(system, prompt, schema=schema, use_json_schema=use_schema)
-        status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
+        status, resp_headers, raw = self._post_with_retries(self._endpoint, payload, headers)
 
         # Graceful downgrade specifically when a server rejects `response_format.type = "json_schema"`.
         if status == 400 and use_schema:
@@ -832,17 +878,9 @@ class OpenAiCompatRunner(_BaseApiRunner):
             if "json_schema" in low_raw:
                 self._supports_json_schema = False
                 payload = self._build_payload(system, prompt, schema=schema, use_json_schema=False)
-                status, _, raw = self._post_with_retries(self._endpoint, payload, headers)
+                status, resp_headers, raw = self._post_with_retries(self._endpoint, payload, headers)
 
-        try:
-            body = json.loads(raw.decode("utf-8", errors="replace"))
-        except ValueError as exc:
-            raise RunnerError(f"openai-compat returned non-JSON (HTTP {status}): {raw[:400]!r}") from exc
-
-        if status != 200 or "error" in body:
-            err = body.get("error") or body
-            msg = err.get("message") if isinstance(err, dict) else str(err)
-            raise RunnerError(f"openai-compat error (HTTP {status}): {str(msg)[:400]}")
+        body = self._body_or_raise(status, resp_headers, raw)
 
         usage = body.get("usage") or {}
         prompt_tok = int(usage.get("prompt_tokens") or 0)

@@ -93,6 +93,9 @@ class Budget:
     seconds: float = 0.0
     tokens: dict[str, int] = field(default_factory=dict)
     unpriced_calls: int = 0
+    # Requests that went out and whose reply never came (a reset or a timeout after sending): the server may have run them
+    # and billed them, at a cost no one here knows, so they make the estimate unavailable rather than low.
+    lost_replies: int = 0
 
     def check(self) -> None:
         if self.calls >= self.max_calls:
@@ -116,8 +119,9 @@ class Budget:
 
     def to_dict(self) -> dict:
         return {"calls": self.calls, "max_calls": self.max_calls,
-                "estimated_cost_usd": None if self.unpriced_calls else round(self.cost_usd, 4),
+                "estimated_cost_usd": None if self.unpriced_calls or self.lost_replies else round(self.cost_usd, 4),
                 "reported_cost_usd": round(self.cost_usd, 4), "unpriced_calls": self.unpriced_calls,
+                "lost_replies": self.lost_replies,
                 "max_cost_usd": self.max_cost_usd, "seconds": round(self.seconds, 1), "tokens": self.tokens}
 
 
@@ -147,7 +151,8 @@ class Runner(Protocol):
 def cost_summary(usage: dict) -> str:
     cost = usage["estimated_cost_usd"]
     if cost is None:
-        return (f"USD estimate unavailable for {usage['unpriced_calls']} call(s); "
+        unknown = usage["unpriced_calls"] + usage.get("lost_replies", 0)
+        return (f"USD estimate unavailable for {unknown} call(s); "
                 f"${usage['reported_cost_usd']:.2f} reported for the remaining calls")
     return f"${cost:.2f} estimated at list prices (subscription usage, not a charge)"
 
