@@ -18,9 +18,11 @@ from fcsim.forge.evolve import (
     crossover_decks,
     format_decklist_mtgo,
     game_records,
+    grants_protection,
     load_pool_file,
     mutate_deck,
     paired_difference,
+    reactive_cards,
     render_evolution_report,
     run_evolution,
     select_pod_opponents,
@@ -249,12 +251,13 @@ def test_compute_cut_weights_uniform_fallback_and_locked_protection():
 
 def test_compute_cut_weights_attribution_guided():
     cards = ["Weak Card", "Dead Card", "Neutral Card", "Strong Card", "Locked Bad"]
+    se = {"stratified_wr_se": 0.05}
     attribution = {
-        "Weak Card": {"seen": 6, "played": 4, "stratified_wr_delta": -0.25, "avg_dead_turns": 0.5},
-        "Dead Card": {"seen": 6, "played": 1, "stratified_wr_delta": -0.05, "avg_dead_turns": 4.5},
-        "Neutral Card": {"seen": 6, "played": 5, "stratified_wr_delta": 0.0, "avg_dead_turns": 0.5},
-        "Strong Card": {"seen": 6, "played": 6, "stratified_wr_delta": 0.25, "avg_dead_turns": 0.2},
-        "Locked Bad": {"seen": 6, "played": 0, "stratified_wr_delta": -0.40, "avg_dead_turns": 5.0},
+        "Weak Card": {"seen": 6, "played": 4, "stratified_wr_delta": -0.25, "avg_dead_turns": 0.5, **se},
+        "Dead Card": {"seen": 6, "played": 1, "stratified_wr_delta": -0.05, "avg_dead_turns": 4.5, **se},
+        "Neutral Card": {"seen": 6, "played": 5, "stratified_wr_delta": 0.0, "avg_dead_turns": 0.5, **se},
+        "Strong Card": {"seen": 6, "played": 6, "stratified_wr_delta": 0.25, "avg_dead_turns": 0.2, **se},
+        "Locked Bad": {"seen": 6, "played": 0, "stratified_wr_delta": -0.40, "avg_dead_turns": 5.0, **se},
     }
     w_weak, w_dead, w_neutral, w_strong, w_locked = compute_cut_weights(
         cards,
@@ -265,6 +268,43 @@ def test_compute_cut_weights_attribution_guided():
     assert w_locked == 0.0
     assert w_weak > w_neutral > w_strong > 0.0
     assert w_dead > w_neutral
+
+
+def test_cut_weights_shrink_each_delta_by_its_standard_error():
+    """A card seen in three games, with a wide error, does not outweigh one measured over forty."""
+    steady = [0.02, -0.01, 0.03, 0.0, 0.01, -0.02]
+    attribution = {
+        "Three Games": {"seen": 3, "played": 2, "stratified_wr_delta": -0.6, "stratified_wr_se": 0.45},
+        "Forty Games": {"seen": 40, "played": 30, "stratified_wr_delta": -0.15, "stratified_wr_se": 0.04},
+        **{f"Steady {i}": {"seen": 40, "played": 30, "stratified_wr_delta": d, "stratified_wr_se": 0.04} for i, d in enumerate(steady)},
+    }
+    w_three, w_forty, *w_steady = compute_cut_weights(list(attribution), attribution)
+    assert w_forty > w_three > max(w_steady)
+
+    # Deltas that spread no wider than their errors are noise: every card keeps an even chance
+    noise = {f"Card {i}": {"seen": 4, "played": 2, "stratified_wr_delta": d, "stratified_wr_se": 0.4} for i, d in enumerate([-0.3, 0.2, 0.1, -0.1])}
+    assert compute_cut_weights(list(noise), noise) == [1.0] * 4
+    # A delta without its error is not evidence
+    assert compute_cut_weights(["Bare"], {"Bare": {"seen": 9, "played": 5, "stratified_wr_delta": -0.5}}) == [1.0]
+
+
+def test_reactive_cards_are_not_cut_for_waiting_in_hand(database):
+    names = ["Counterspell", "Swords to Plowshares", "Opt", "Sol Ring"]
+    reactive = reactive_cards(names, card_db=database)
+    assert reactive == {"Counterspell", "Swords to Plowshares"}
+    held = {"seen": 6, "played": 0, "stratified_wr_delta": 0.0, "stratified_wr_se": 0.05, "avg_dead_turns": 4.5}
+    w_counter, w_swords, w_opt = compute_cut_weights(names[:3], dict.fromkeys(names[:3], held), reactive=reactive)
+    assert w_counter == w_swords == 1.0 and w_opt > 3.0
+
+
+def test_protection_text_is_recognised():
+    # Oracle texts from `fcsim cards show`
+    assert grants_protection("Until your next turn, your life total can't change and you gain protection from everything. "
+                             "All permanents you control phase out.")  # Teferi's Protection
+    assert grants_protection("Permanents you control gain hexproof and indestructible until end of turn.")  # Heroic Intervention
+    assert grants_protection("If you control a commander, you may cast this spell without paying its mana cost.\n"
+                             "Creatures you control gain indestructible until end of turn.")  # Flawless Maneuver
+    assert not grants_protection("Counter target spell.")
 
 
 # ---------------------------------------------------------------------------
@@ -553,6 +593,7 @@ def _make_deterministic_evaluator(card_scores: dict[str, float], call_log: list[
                     "seen": max(4, games),
                     "played": max(2, games // 2),
                     "stratified_wr_delta": card_scores[c] * 3.0,
+                    "stratified_wr_se": 0.05,
                     "avg_dead_turns": 3.5 if card_scores[c] < 0 else 0.4,
                 }
 
@@ -750,8 +791,8 @@ def test_mutate_deck_attribution_cuts_weak_cards_more_often_than_strong_cards():
     )
     locked = frozenset(c for c in base_main if c not in {"Weak Dud", "Star Engine"})
     attribution = {
-        "Weak Dud": {"seen": 10, "played": 2, "stratified_wr_delta": -0.35, "avg_dead_turns": 4.0},
-        "Star Engine": {"seen": 10, "played": 10, "stratified_wr_delta": 0.35, "avg_dead_turns": 0.1},
+        "Weak Dud": {"seen": 10, "played": 2, "stratified_wr_delta": -0.35, "stratified_wr_se": 0.05, "avg_dead_turns": 4.0},
+        "Star Engine": {"seen": 10, "played": 10, "stratified_wr_delta": 0.35, "stratified_wr_se": 0.05, "avg_dead_turns": 0.1},
     }
     pool = ["Replacement A", "Replacement B"]
     rng = random.Random(2026)

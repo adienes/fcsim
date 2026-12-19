@@ -71,6 +71,26 @@ _BRACKET_LIMITS: dict[int, tuple[int | None, int | None]] = {
 
 _INTERACTION_ROLES = frozenset({"removal", "counterspell", "wipe"})
 
+# Cards that wait in hand for something to answer: interaction, and protection cast at instant speed. Held unplayed and
+# seldom cast is how they look when they work, so neither counts against them.
+_REACTIVE_ROLES = _INTERACTION_ROLES | {"protection"}
+_PROTECTION = re.compile(r"\b(?:gains?|have|has)\b[^.]*?\b(?:hexproof|indestructible|shroud|protection from)\b|\bphases? out\b",
+                         re.IGNORECASE)
+
+
+def grants_protection(oracle_text: str) -> bool:
+    """Whether a card's text protects permanents or a player: hexproof, indestructible, shroud, protection, phasing out."""
+    return bool(_PROTECTION.search(oracle_text))
+
+
+def _card_roles(card: Any) -> set[str]:
+    """`workshop.static.roles`, and `protection` for a protection spell cast at instant speed (Heroic Intervention,
+    Teferi's Protection): an equipment that grants hexproof is not held for a response."""
+    found = roles(card)
+    if ("Instant" in card.types or "Flash" in card.keywords) and grants_protection(card.text):
+        found.add("protection")
+    return found
+
 DECK_SIZE = 100  # a Commander deck: its commanders and its main deck together
 
 # The rules text that lifts the singleton rule for a card: "A deck can have any number of cards named Relentless Rats",
@@ -470,7 +490,7 @@ def _extract_role_and_mv(
         if card is not None:
             if card.is_land:
                 return "land", 0.0, True
-            found = roles(card)
+            found = _card_roles(card)
             if "ramp" in found:
                 coarse = "ramp"
             elif found & _INTERACTION_ROLES:
@@ -495,7 +515,7 @@ def build_role_map(card_names: Iterable[str], card_db: CardDatabase | None = Non
         if name in out:
             continue
         if card_db is not None and (card := card_db.find(name)) is not None:
-            found = roles(card)
+            found = _card_roles(card)
             if card.is_land:
                 coarse = "land"
             elif "ramp" in found:
@@ -648,29 +668,83 @@ def validate_candidate(
     return len(issues) == 0, issues
 
 
+def reactive_cards(
+    card_names: Iterable[str],
+    *,
+    role_map: dict[str, Any] | None = None,
+    card_db: CardDatabase | None = None,
+) -> frozenset[str]:
+    """The reactive cards among `card_names`: removal, counterspells, wipes and instant-speed protection."""
+    found: set[str] = set()
+    for name in card_names:
+        entry = role_map.get(name) if role_map is not None else None
+        if isinstance(entry, str):
+            card_roles = {entry.casefold()}
+        elif isinstance(entry, dict):
+            card_roles = {str(entry.get("role") or "").casefold(), *map(str, entry.get("roles") or ())}
+        elif card_db is not None and (card := card_db.find(name)) is not None:
+            card_roles = _card_roles(card)
+        else:
+            card_roles = set()
+        if card_roles & (_REACTIVE_ROLES | {"interaction"}):
+            found.add(name)
+    return frozenset(found)
+
+
+# A card's effect on winning and its standard error, best estimand first: the initial-position ITT is unconfounded by
+# draw speed, the draw-turn stratified delta is not. A delta that comes without its error is not used.
+_CARD_EFFECTS = (("pos_itt_wr_delta", "pos_itt_wr_se"), ("stratified_wr_delta", "stratified_wr_se"))
+
+
+def shrunk_card_effects(attribution: dict[str, dict] | None) -> dict[str, float]:
+    """Each card's win-rate delta, shrunk toward zero by its standard error (empirical Bayes), by normalized name:
+    delta * tau² / (tau² + se²), where tau², the spread of the cards' true effects, is how far the deck's deltas spread
+    beyond their errors (method of moments). A card seen in three games has a wide error and keeps little of its delta.
+    When the deltas spread no wider than their errors, tau² is 0 and every effect is 0: below the noise floor, single
+    cards cannot be told apart, and the cut chances say so."""
+    measured: dict[str, tuple[float, float]] = {}
+    for name, stats in (attribution or {}).items():
+        if not isinstance(stats, dict):
+            continue
+        for delta_key, se_key in _CARD_EFFECTS:
+            delta, se = stats.get(delta_key), stats.get(se_key)
+            if delta is not None and se is not None and float(se) > 0.0:
+                measured[normalize_name(name)] = (float(delta), float(se))
+                break
+    if not measured:
+        return {}
+    n = len(measured)
+    tau2 = max(0.0, sum(d * d for d, _ in measured.values()) / n - sum(se * se for _, se in measured.values()) / n)
+    return {norm: delta * tau2 / (tau2 + se * se) for norm, (delta, se) in measured.items()}
+
+
 def compute_cut_weights(
     main_cards: Sequence[str],
     attribution: dict[str, dict] | None,
     *,
     locked_cards: AbstractSet[str] = frozenset(),
     land_cards: AbstractSet[str] = frozenset(),
+    reactive: AbstractSet[str] = frozenset(),
 ) -> list[float]:
     """Compute per-slot cut weights guided by `stratified_card_attribution`.
 
     - Locked cards always receive weight `0.0` (never cut).
     - When `attribution` is empty/None, all unlocked cards receive uniform weight `1.0`.
-    - When `attribution` is populated, cards with negative `stratified_wr_delta` (or `pos_itt_wr_delta` /
-      `stratified_borda_delta`) or high `avg_dead_turns` receive higher cut probability, while strong
-      performers receive lower cut probability.
+    - Otherwise a card's weight is `exp(-4 * effect)`, its win-rate delta shrunk by its standard error
+      (`shrunk_card_effects`): measured losers are cut more, measured winners less, and noise moves nothing.
+    - A card held dead in hand, or seen and never cast, is cut more, unless it is `reactive` (removal, counterspells,
+      wipes, instant-speed protection): waiting for something to answer is their job, and how often they are cast
+      measures how often that came, not what they are worth.
     """
     locked_norms = {normalize_name(c) for c in locked_cards}
     land_norms = {normalize_name(c) for c in land_cards}
+    reactive_norms = {normalize_name(c) for c in reactive}
 
     if not attribution:
         return [0.0 if normalize_name(c) in locked_norms else 1.0 for c in main_cards]
 
-    # Case-insensitive lookup for attribution entries
     attr_by_norm: dict[str, dict] = {normalize_name(k): v for k, v in attribution.items() if isinstance(v, dict)}
+    effects = shrunk_card_effects(attribution)
 
     weights: list[float] = []
     for name in main_cards:
@@ -681,34 +755,20 @@ def compute_cut_weights(
 
         stats = attr_by_norm.get(norm)
         if not stats:
-            base = 0.5 if norm in land_norms else 1.0
-            weights.append(base)
+            weights.append(0.5 if norm in land_norms else 1.0)
             continue
 
-        # Prefer stratified_wr_delta, with fallbacks to pos_itt_wr_delta / stratified_borda_delta / naive_wr_delta
-        delta: float | None = stats.get("stratified_wr_delta")
-        if delta is None:
-            delta = stats.get("pos_itt_wr_delta")
-        if delta is None:
-            delta = stats.get("stratified_borda_delta")
-        if delta is None and stats.get("seen"):
-            delta = stats.get("naive_wr_delta")
+        w = math.exp(-4.0 * effects.get(norm, 0.0))
 
-        seen = stats.get("seen")
-        conf = min(1.0, float(seen) / 5.0) if (seen is not None and seen > 0) else 1.0
-
-        w = 1.0
-        if delta is not None:
-            # Negative delta -> exponentially higher cut probability; positive delta -> protected
-            w *= math.exp(-4.0 * float(delta) * conf)
-
-        dead = stats.get("avg_dead_turns")
-        if dead is not None and float(dead) > 1.0:
-            w *= 1.0 + 0.4 * min(float(dead) - 1.0, 5.0) * conf
-
-        played = stats.get("played")
-        if seen is not None and seen >= 2 and played is not None and played == 0:
-            w *= 1.3
+        if norm not in reactive_norms:
+            seen = stats.get("seen")
+            conf = min(1.0, float(seen) / 5.0) if (seen is not None and seen > 0) else 1.0
+            dead = stats.get("avg_dead_turns")
+            if dead is not None and float(dead) > 1.0:
+                w *= 1.0 + 0.4 * min(float(dead) - 1.0, 5.0) * conf
+            played = stats.get("played")
+            if seen is not None and seen >= 2 and played is not None and played == 0:
+                w *= 1.3
 
         if norm in land_norms:
             # Dampen land churn relative to spells unless the land has poor stats
@@ -772,6 +832,7 @@ def mutate_deck(
     current_issue_count = len(parent_issues)
 
     protected_indices: set[int] = set()  # don't immediately re-cut cards added in this same mutation
+    reactive = reactive_cards(all_names, role_map=role_map, card_db=card_db)
 
     for _ in range(n_swaps):
         weights = compute_cut_weights(
@@ -779,6 +840,7 @@ def mutate_deck(
             attribution,
             locked_cards=locked_cards,
             land_cards=land_cards,
+            reactive=reactive,
         )
         for idx in protected_indices:
             if 0 <= idx < len(weights):
