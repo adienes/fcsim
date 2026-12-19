@@ -60,11 +60,17 @@ class RunnerError(RuntimeError):
     """The model could not be run, or did not answer in the form asked for."""
 
 
-class BudgetExceeded(RunnerError):
+class Halt(RunnerError):
+    """No further call will be answered in this run as things stand: a limit is reached, or the API refuses every request
+    (a bad key, no credit, a request it will never accept). A game stops where it is rather than go on with another player
+    in the seat, and a batch stops with it: a game finished by Forge's AI would be recorded as the pilot's."""
+
+
+class BudgetExceeded(Halt):
     """A hard limit was reached. Nothing further is sent."""
 
 
-class LimitReached(RunnerError):
+class LimitReached(Halt):
     """The subscription's limit was reached (Claude Code's session limit, Antigravity's quota): no call will be answered
     until it resets, `seconds` from when this was raised."""
 

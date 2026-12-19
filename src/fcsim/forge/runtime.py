@@ -12,7 +12,7 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
-from ..agents import LimitReached
+from ..agents import Halt
 
 JAVA_SEARCH_PATHS = (
     "/opt/homebrew/opt/openjdk@21/bin",
@@ -448,7 +448,7 @@ class ForgeWorker:
                 else:
                     try:
                         reply = on_decision(frame)
-                    except LimitReached:
+                    except Halt:
                         # Forge cannot stop a game half played, and a `quit` now would be read as the answer it waits
                         # for: the JVM goes, and the game with it. The next game boots a fresh one.
                         self.kill()

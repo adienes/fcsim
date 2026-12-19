@@ -160,7 +160,8 @@ def aggregate_forge(
     tag_registry: Mapping[str, list[str]] | None = None,
 ) -> dict:
     """Aggregate win rates, turn lengths, deck metrics, tag analytics, card impact, and LLM/runtime telemetry. A game a
-    subscription limit stopped part way (`stopped`) is counted apart and in nothing else: it was neither won nor drawn."""
+    pilot's halt stopped part way (`stopped`: a subscription limit, a spent budget, an API refusing every request) is counted
+    apart and in nothing else: it was neither won nor drawn."""
     loaded = load_games(paths)
     games = [g for g in loaded if not g.get("stopped")]
     stopped = len(loaded) - len(games)
@@ -484,10 +485,10 @@ def render_report(summary: dict, *, deck: str | None = None, by_tag: bool = Fals
     n = summary["games"]
     stopped = summary.get("stopped") or 0
     if n == 0:
-        return "No Forge game results found." + (f" ({stopped} stopped by a subscription limit.)" if stopped else "")
+        return "No Forge game results found." + (f" ({stopped} stopped part way.)" if stopped else "")
     lines = [
         f"FORGE SIM REPORT  {n} game(s) ({summary['decided']} decided, {summary['draws']} draw/cap, {summary['errors']} error(s))"
-        + (f"; {stopped} more stopped by a subscription limit, left out" if stopped else ""),
+        + (f"; {stopped} more stopped part way, left out" if stopped else ""),
         f"  Avg rounds: {summary['avg_rounds']:.1f} (decided wins: {summary['avg_win_round'] or '-'}) | "
         f"Engine time: {summary['elapsed_seconds']:.1f}s ({summary['avg_seconds_per_game']:.2f}s/game)",
     ]

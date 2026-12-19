@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.agents import Budget, BudgetExceeded, LimitReached, Reply, RunnerError
+from fcsim.agents import Budget, BudgetExceeded, FakeRunner, LimitReached, Reply, RunnerError
 from fcsim.cli import parser
 from fcsim.forge.agent import (
     DECISIONS,
@@ -92,32 +92,58 @@ _X = {"decision": "choose_number", "source": "Blue Sun's Zenith", "title": "Choo
       "description": "Target player draws X cards.", "number_min": 0, "number_max": 95}
 
 
-def test_seat_agent_decisions_and_budget_fallback(tmp_path: Path):
-    runner = ScriptedRunner([
-        {"choices": [0], "why": "Three lands and Sol Ring."},
-        {"choices": [0], "why": "Play Island for turn."},
-        BudgetExceeded("limit hit"),
-    ])
+def test_a_spent_budget_stops_the_game_instead_of_handing_it_to_forge(tmp_path: Path):
+    # A spent budget once fell back to Forge's AI for the rest of the game, and with a shared budget for the rest of the run:
+    # Forge against Forge, recorded as the pilots' games. A budget of two calls: the third decision halts.
+    budget = Budget(max_calls=2, max_cost_usd=None)
+    runner = FakeRunner([{"choices": [0], "why": "Three lands and Sol Ring."}, {"choices": [0], "why": "Play Island for turn."}],
+                        budget=budget)
     log_path = tmp_path / "decisions.jsonl"
-    agent = SeatAgent(
-        seat_index=0,
-        name="Gandalf",
-        runner=runner,
-        system_prompt=build_system_prompt("Gandalf", ["Gandalf, Party Guest"]),
-        decisions_log=log_path,
-    )
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner,
+                      system_prompt=build_system_prompt("Gandalf", ["Gandalf, Party Guest"]), decisions_log=log_path)
     assert agent.decide(_MULLIGAN)["choices"] == [0]
     assert agent.decide(_frame("choose_action", ["Play Island", "Pass priority (go on to the next step)"]))["choices"] == [0]
+    with pytest.raises(BudgetExceeded, match="limit of 2 model calls"):
+        agent.decide(_ATTACK)
+    assert (agent.calls, agent.fallbacks) == (2, 0)
+    assert len(log_path.read_text(encoding="utf-8").splitlines()) == 2  # no fallback written for the halted decision
 
-    # Budget exceeded falls back cleanly to Forge AI and stays in fallback mode, and says why in the decisions log
-    r3 = agent.decide(_ATTACK)
-    assert r3["fallback_ai"] is True and r3["reason"] == "budget: limit hit"
-    assert agent.budget_exhausted is True
-    assert agent.calls == 2
-    assert agent.fallbacks == 1
-    logged = [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
-    assert len(logged) == 3 and logged[2]["fallback"] == "budget: limit hit" and logged[2]["decision"] == "declare_attackers"
-    assert dict(agent.fallback_reasons) == {"budget: limit hit": 1}
+
+def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """`play_forge_batch` with a stand-in Forge worker that asks seat 0 for decisions: once the budget is spent, the game is
+    recorded as stopped, the games not begun are not played, and nothing is counted as won."""
+    import fcsim.forge.pod as pod_module
+
+    class FakeWorker:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def start(self):
+            pass
+
+        def close(self):
+            pass
+
+        def run_game(self, *, game_id, seed, seats, on_decision, **_):
+            for _ in range(3):
+                on_decision({**_MULLIGAN, "seat": 0})
+            return {"kind": "game_result", "game_id": game_id, "seed": seed, "winner": seats[0]["name"], "is_draw": False,
+                    "stats": {"rounds": 1, "seats": []}}
+
+    monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
+    monkeypatch.setattr(pod_module, "_load_seat_specs", lambda paths, *a, **k: [
+        {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
+         "tags": []}
+        for i in range(len(paths))])
+    budget = Budget(max_calls=4, max_cost_usd=None)
+    summary = pod_module.play_forge_batch(
+        ["a", "b"], None, games=3, workers=1, seed=1, llm_seats="0", budget=budget, shuffle_seats=False, out_root=tmp_path,
+        runner_factory=lambda i, name: FakeRunner([{"choices": [0], "why": "Keep."}] * 9, budget=budget), echo=lambda line: None)
+    assert summary["games"] == 1 and summary["stopped"] == 1  # game 1 played (3 calls); game 2 halted at its 2nd call
+    assert summary["halted"] and "limit of 4 model calls" in summary["halted"][0]
+    stopped = [json.loads(p.read_text()) for p in tmp_path.rglob("result.json") if "stopped" in p.read_text()]
+    assert len(stopped) == 1 and stopped[0]["stopped"].startswith("BudgetExceeded:")
+    assert len(list(tmp_path.rglob("result.json"))) == 2  # the third game was never begun
 
 
 def test_the_decisions_log_keeps_indices_labels_and_why(tmp_path: Path):
@@ -336,7 +362,7 @@ def test_a_game_a_limit_stopped_is_left_out_and_fallback_reasons_are_summed(tmp_
     assert (summary["games"], summary["stopped"], summary["draws"], summary["decks"]["Gandalf"]["games"]) == (1, 1, 0, 1)
     assert summary["fallback_reasons"] == {"model error: agy did not return JSON": 2, "bridge: declareBlockers: java.lang.IllegalStateException": 1}
     rendered = render_report(summary)
-    assert "1 more stopped by a subscription limit, left out" in rendered and "model error: agy did not return JSON" in rendered
+    assert "1 more stopped part way, left out" in rendered and "model error: agy did not return JSON" in rendered
 
 
 def test_cli_parses_forge_subcommands():
