@@ -86,10 +86,20 @@ def _bracket_signals(card_names: Sequence[str], card_db: CardDatabase | None) ->
     return has_mld, extra_turns
 
 
-def classify_deck_bracket(card_names: Sequence[str], *, card_db: CardDatabase | None = None) -> dict:
+def two_card_combo_present(card_names: Sequence[str], combos: Sequence[Sequence[str]] | None) -> bool | None:
+    """Whether a declared two-card combo is wholly in the deck; None when no combos were declared (unchecked)."""
+    if combos is None:
+        return None
+    names = set(card_names)
+    return any(len(combo) == 2 and all(card in names for card in combo) for combo in combos)
+
+
+def classify_deck_bracket(card_names: Sequence[str], *, card_db: CardDatabase | None = None,
+                          combos: Sequence[Sequence[str]] | None = None) -> dict:
     """Classify a Commander deck under Dec 14, 2026 WotC bracket rules via `fcsim.cards.brackets`."""
     has_mld, extra_turns = _bracket_signals(card_names, card_db)
-    return classify_bracket(card_names, has_mld=has_mld, extra_turn_count=extra_turns)
+    return classify_bracket(card_names, has_mld=has_mld, extra_turn_count=extra_turns,
+                            has_two_card_combo=two_card_combo_present(card_names, combos))
 
 
 def check_bracket_compliance(
@@ -97,12 +107,14 @@ def check_bracket_compliance(
     target_bracket: int,
     *,
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> tuple[bool, list[str]]:
     """Return `(ok, reasons)` checking whether `card_names` fits `target_bracket`."""
     if target_bracket not in _BRACKET_LIMITS:
         return False, [f"Unknown target bracket {target_bracket!r}; expected 1..5."]
     has_mld, extra_turns = _bracket_signals(card_names, card_db)
-    return fits_bracket(card_names, target_bracket, has_mld=has_mld, extra_turn_count=extra_turns)
+    return fits_bracket(card_names, target_bracket, has_mld=has_mld, extra_turn_count=extra_turns,
+                        has_two_card_combo=two_card_combo_present(card_names, combos))
 
 
 # ---------------------------------------------------------------------------

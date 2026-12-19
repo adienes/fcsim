@@ -82,6 +82,21 @@ def read_deck_tags(deck_path: str | Path) -> list[str]:
     return []
 
 
+def read_deck_combos(deck_path: str | Path) -> list[list[str]] | None:
+    """The deck's declared combos, `combos = [["Card A", "Card B"], ...]` in its `deck.toml`; None when it declares none.
+
+    Combos are the owner's to name: nothing here finds them from card text, so an undeclared deck stays unchecked."""
+    toml_path = _resolve_toml_path(deck_path)
+    try:
+        data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    raw = data.get("combos")
+    if not isinstance(raw, list):
+        return None
+    return [[str(card) for card in combo] for combo in raw if isinstance(combo, list)]
+
+
 def write_deck_tags(project_dir: str | Path, tags: Iterable[str]) -> list[str]:
     """Add or update `tags = [...]` in `deck.toml` while preserving all other fields.
 

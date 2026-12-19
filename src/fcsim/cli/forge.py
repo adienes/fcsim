@@ -6,7 +6,8 @@ import argparse
 from pathlib import Path
 
 from ..agents import BACKENDS, make_runner
-from ..cards import CardDatabase, classify_bracket, read_decklist
+from ..cards import CardDatabase, read_decklist
+from ..forge.evolve import classify_deck_bracket
 from ..forge import (
     EvolutionConfig,
     ForgeWorker,
@@ -22,6 +23,7 @@ from ..forge import (
     normalize_tags,
     parse_swap_spec,
     play_forge_batch,
+    read_deck_combos,
     read_deck_tags,
     render_against,
     render_counterfactual_report,
@@ -227,6 +229,7 @@ def _run_forge(args: argparse.Namespace) -> int:
         return 0
 
     if action == "check":
+        card_db = CardDatabase()
         with ForgeWorker(args.forge_dir) as worker:
             all_ok = True
             for raw in args.decks:
@@ -236,14 +239,18 @@ def _run_forge(args: argparse.Namespace) -> int:
                 res = worker.check_cards(names)
                 missing = res.get("missing") or []
                 status = "OK" if not missing else f"MISSING {len(missing)}"
-                br = classify_bracket(names)
+                # the same bracket the evolver enforces: Game Changers, extra turns, land denial and declared combos
+                br = classify_deck_bracket(names, card_db=card_db, combos=read_deck_combos(path))
                 tags = read_deck_tags(path)
                 tag_str = f"  tags={','.join(tags)}" if tags else ""
                 pfm_str = f", {br['pfm_count']} PFM" if br["pfm_count"] else ""
+                unchecked = f"  ({', '.join(br['unchecked'])} unchecked)" if br["unchecked"] else ""
                 print(
                     f"{raw:<36} {res['found']}/{res['total']} in Forge  [{status}]  "
-                    f"B{br['min_bracket']} {br['bracket_name']} ({br['gc_count']} GC{pfm_str}){tag_str}"
+                    f"B{br['min_bracket']} {br['bracket_name']} ({br['gc_count']} GC{pfm_str}){tag_str}{unchecked}"
                 )
+                for reason in br["reasons"]:
+                    print(f"  - {reason}")
                 if missing:
                     all_ok = False
                     for m in missing:

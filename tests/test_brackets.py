@@ -144,10 +144,13 @@ def test_classify_bracket_clean_exhibition_and_battlecruiser():
     assert clean["by_category"] == {}
     assert clean["reasons"] == []
 
+    # "No intent to take multiple extra turns": one extra-turn card is allowed even in Bracket 1
     one_extra_turn = classify_bracket(["Sol Ring", "Island"], extra_turn_count=1)
-    assert one_extra_turn["min_bracket"] == 2
-    assert one_extra_turn["bracket_name"] == "Battlecruiser"
-    assert len(one_extra_turn["reasons"]) == 1
+    assert one_extra_turn["min_bracket"] == 1
+    assert one_extra_turn["reasons"] == []
+    # combos are not found from card text, so they are reported as unchecked until a deck says
+    assert clean["unchecked"] == ["two-card combos"]
+    assert classify_bracket(["Island"], has_two_card_combo=False)["unchecked"] == []
 
 
 def test_classify_bracket_clash_up_to_three_non_pfm_gcs():
@@ -202,9 +205,9 @@ def test_classify_bracket_high_power_boundaries():
     assert four_gcs["min_bracket"] == 4
     assert four_gcs["pfm_count"] == 0
 
-    # 2-card combos, MLD, and chaining extra turns each require Bracket 4+.
+    # 2-card combos and more than one extra-turn card require Bracket 4+; mass land denial is barred through Bracket 4.
     assert classify_bracket(["Island"], has_two_card_combo=True)["min_bracket"] == 4
-    assert classify_bracket(["Island"], has_mld=True)["min_bracket"] == 4
+    assert classify_bracket(["Island"], has_mld=True)["min_bracket"] == 5
     assert classify_bracket(["Island"], extra_turn_count=2)["min_bracket"] == 4
 
 
@@ -346,12 +349,31 @@ def test_static_roles_and_analyze_include_bracket_classification():
     assert hp_pfm_bracket["pfm_count"] == 1
     assert hp_pfm_bracket["permanent_fast_mana"] == ["Ancient Tomb"]
 
-    # MLD bumps a 0-GC deck to Bracket 4.
+    # Mass land denial is barred through Bracket 4.
     mld_deck = Deck(commanders=(commander,), cards=((armageddon, 1), (island, 98)))
-    assert analyze(mld_deck)["bracket"]["min_bracket"] == 4
+    assert analyze(mld_deck)["bracket"]["min_bracket"] == 5
 
-    # 1 extra turn -> Bracket 2; 2 extra turns -> Bracket 4.
+    # 1 extra turn is allowed everywhere; 2 extra turns -> Bracket 4.
     one_turn_deck = Deck(commanders=(commander,), cards=((time_warp, 1), (island, 98)))
-    assert analyze(one_turn_deck)["bracket"]["min_bracket"] == 2
+    assert analyze(one_turn_deck)["bracket"]["min_bracket"] == 1
     two_turn_deck = Deck(commanders=(commander,), cards=((time_warp, 1), (temporal_manipulation, 1), (island, 97)))
     assert analyze(two_turn_deck)["bracket"]["min_bracket"] == 4
+
+
+def test_declared_combos_decide_the_two_card_combo_rule(tmp_path):
+    """Combos are the deck's to declare: undeclared stays unchecked, a whole two-card combo needs Bracket 4."""
+    from fcsim.forge.evolve import classify_deck_bracket
+    from fcsim.forge.tags import read_deck_combos
+
+    (tmp_path / "deck.toml").write_text('schema = 1\ncombos = [["Surge to Victory", "Savage Beating"], '
+                                        '["Alania, Divergent Storm", "Narset\'s Reversal", "Temporal Manipulation"]]\n')
+    combos = read_deck_combos(tmp_path / "current.txt")
+    assert combos is not None and len(combos) == 2
+    both = classify_deck_bracket(["Surge to Victory", "Savage Beating", "Island"], combos=combos)
+    assert both["min_bracket"] == 4 and both["unchecked"] == []
+    one = classify_deck_bracket(["Surge to Victory", "Island"], combos=combos)  # a piece alone is no combo
+    assert one["min_bracket"] == 1 and one["unchecked"] == []
+    three = classify_deck_bracket(["Alania, Divergent Storm", "Narset's Reversal", "Temporal Manipulation"], combos=combos)
+    assert three["min_bracket"] == 1  # the rule is about two-card combos
+    assert read_deck_combos(tmp_path / "missing" / "current.txt") is None
+    assert classify_deck_bracket(["Island"])["unchecked"] == ["two-card combos"]

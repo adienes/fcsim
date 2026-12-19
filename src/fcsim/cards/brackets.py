@@ -95,10 +95,12 @@ _SPLIT_SEP = re.compile(r"\s*//\s*")
 
 # Per-bracket hard limits (None means unlimited).
 _BRACKET_LIMITS: dict[int, dict[str, int | bool | None]] = {
-    1: {"max_gc": 0, "max_pfm": 0, "allow_two_card_combo": False, "allow_mld": False, "max_extra_turns": 0},
+    # Brackets 1-3 allow no intent to take more than one extra turn: the announcement's test is "more than one
+    # extra-turn card in your deck". Bracket 4 still bans mass land denial; only Bracket 5 has no restrictions.
+    1: {"max_gc": 0, "max_pfm": 0, "allow_two_card_combo": False, "allow_mld": False, "max_extra_turns": 1},
     2: {"max_gc": 0, "max_pfm": 0, "allow_two_card_combo": False, "allow_mld": False, "max_extra_turns": 1},
     3: {"max_gc": 3, "max_pfm": 0, "allow_two_card_combo": False, "allow_mld": False, "max_extra_turns": 1},
-    4: {"max_gc": 6, "max_pfm": 3, "allow_two_card_combo": True, "allow_mld": True, "max_extra_turns": None},
+    4: {"max_gc": 6, "max_pfm": 3, "allow_two_card_combo": True, "allow_mld": False, "max_extra_turns": None},
     5: {"max_gc": None, "max_pfm": None, "allow_two_card_combo": True, "allow_mld": True, "max_extra_turns": None},
 }
 
@@ -168,11 +170,14 @@ def _collect_game_changers(card_names: Iterable[str]) -> tuple[list[str], list[s
 def classify_bracket(
     card_names: Iterable[str],
     *,
-    has_two_card_combo: bool = False,
+    has_two_card_combo: bool | None = None,
     has_mld: bool = False,
     extra_turn_count: int = 0,
 ) -> dict:
-    """Classify the minimum official Commander Bracket (Dec 14, 2026 rules) required for a deck."""
+    """Classify the minimum official Commander Bracket (Dec 14, 2026 rules) required for a deck.
+
+    Two-card combos are not found from the card text: `has_two_card_combo` is None until someone says (a deck.toml's
+    `combos`), and the result then lists them under `unchecked` rather than passing them as absent."""
     game_changers, permanent_fast_mana, by_category = _collect_game_changers(card_names)
     gc_count = len(game_changers)
     pfm_count = len(permanent_fast_mana)
@@ -207,15 +212,12 @@ def classify_bracket(
         reasons.append("2-card combo (requires Bracket 4+)")
 
     if has_mld:
-        min_bracket = max(min_bracket, 4)
-        reasons.append("mass land denial (requires Bracket 4+)")
+        min_bracket = max(min_bracket, 5)
+        reasons.append("mass land denial (requires Bracket 5)")
 
     if extra_turn_count >= 2:
         min_bracket = max(min_bracket, 4)
-        reasons.append(f"{extra_turn_count} extra-turn cards (chaining extra turns requires Bracket 4+)")
-    elif extra_turn_count == 1:
-        min_bracket = max(min_bracket, 2)
-        reasons.append("1 extra-turn card (Bracket 1 allows none)")
+        reasons.append(f"{extra_turn_count} extra-turn cards (Brackets 1-3: no intent to take multiple extra turns)")
 
     return {
         "min_bracket": min_bracket,
@@ -227,6 +229,7 @@ def classify_bracket(
         "pfm_count": pfm_count,
         "by_category": by_category,
         "reasons": reasons,
+        "unchecked": ["two-card combos"] if has_two_card_combo is None else [],
     }
 
 
@@ -234,7 +237,7 @@ def fits_bracket(
     card_names: Iterable[str],
     target_bracket: int,
     *,
-    has_two_card_combo: bool = False,
+    has_two_card_combo: bool | None = None,
     has_mld: bool = False,
     extra_turn_count: int = 0,
 ) -> tuple[bool, list[str]]:

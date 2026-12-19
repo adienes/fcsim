@@ -27,6 +27,7 @@ from .tags import (
     infer_deck_tags,
     lookup_deck_tags,
     normalize_tags,
+    read_deck_combos,
     read_deck_tags,
     write_deck_tags,
 )
@@ -97,6 +98,7 @@ __all__ = [
     "parse_swap_spec",
     "plackett_burman_design",
     "play_forge_batch",
+    "read_deck_combos",
     "read_deck_tags",
     "render_against",
     "render_counterfactual_report",
