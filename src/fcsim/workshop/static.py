@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from ..cards.brackets import classify_bracket, is_game_changer
 from ..cards.model import COLORS, Card, color_pips
 from ..cards.validate import Deck
 
@@ -95,7 +96,7 @@ def roles(card: Card) -> set[str]:
         found.add("tutor")
     if card.name in _FAST_MANA or (is_mana_source(card) and card.mana_value == 0):
         found.add("fast_mana")
-    if card.game_changer:
+    if is_game_changer(card.name):
         found.add("game_changer")
     return found
 
@@ -150,6 +151,11 @@ def analyze(deck: Deck) -> dict:
 
     prices = [(card.price_usd, count) for card, count in everything]
     signals = ("game_changer", "fast_mana", "tutor", "extra_turn", "mass_land_denial")
+    bracket = classify_bracket(
+        (card.name for card, _ in everything),
+        has_mld=bool(by_role.get("mass_land_denial")),
+        extra_turn_count=len(by_role.get("extra_turn", ())),
+    )
     return {
         "cards": total,
         "commanders": [card.name for card in deck.commanders],
@@ -166,6 +172,7 @@ def analyze(deck: Deck) -> dict:
         # Reported for information. Nothing is rejected for them (PLAN.md §12.1).
         "power_signals": {role: {"count": len(by_role.get(role, [])), "cards": sorted(by_role.get(role, []))}
                           for role in signals},
+        "bracket": bracket,
         "price_usd": {"total": round(sum(p * n for p, n in prices if p), 2),
                       "unpriced_cards": sum(n for p, n in prices if not p)},
         "notes": _notes(lands + flexible_lands / 2, by_role, colors),

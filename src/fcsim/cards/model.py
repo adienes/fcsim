@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass
 
+from .brackets import is_game_changer
+
 COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
 _CARD_TYPES = frozenset("Artifact Battle Creature Enchantment Instant Kindred Land Planeswalker Sorcery".split())
@@ -132,13 +134,14 @@ class Card:
                    keywords=tuple(obj.get("keywords") or ()),
                    produced_mana=tuple(obj.get("produced_mana") or ()),
                    legality=(obj.get("legalities") or {}).get("commander", "not_legal"),
-                   game_changer=bool(obj.get("game_changer")), faces=faces,
+                   game_changer=is_game_changer(obj["name"]), faces=faces,
                    edhrec_rank=obj.get("edhrec_rank"), price_usd=float(price) if price else None,
                    scryfall_uri=(obj.get("scryfall_uri") or "").split("?")[0])
 
     @classmethod
     def from_dict(cls, data: dict) -> Card:
         fields = dict(data)
+        fields["game_changer"] = is_game_changer(fields["name"])
         fields["faces"] = tuple(Face(**face) for face in fields["faces"])
         for key in ("color_identity", "keywords", "produced_mana"):
             fields[key] = tuple(fields[key])
