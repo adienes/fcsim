@@ -32,6 +32,7 @@ from fcsim.forge.stats import (
     fit_plackett_luce,
     latin_square_schedule,
     msprt_paired,
+    pl_difference,
     plackett_burman_design,
     sprt_trinomial,
     stratified_card_attribution,
@@ -281,13 +282,54 @@ def test_finish_order_borda_and_plackett_luce_with_ties():
     assert math.isclose(sum(v["log_worth"] for v in pl.values()), 0.0, abs_tol=1e-2)
     assert pl["A"]["implied_win_prob_4p"] > 0.40
     assert pl["D"]["implied_win_prob_4p"] < 0.15
-    assert all(0.01 < v["se"] < 0.5 for v in pl.values())
 
     # Separable 100%-win / 0%-win deck converges cleanly via Newton-Raphson with L2 prior
     extreme = fit_plackett_luce([[["Champ"], ["Mid"], ["Zero"]]] * 25)
     assert all(v["converged"] for v in extreme.values())
     assert math.isfinite(extreme["Champ"]["elo"]) and math.isfinite(extreme["Zero"]["elo"])
     assert extreme["Champ"]["elo"] > extreme["Mid"]["elo"] > extreme["Zero"]["elo"]
+
+
+def test_plackett_luce_ses_are_calibrated_and_a_difference_uses_the_covariance():
+    """Over repeated 60-game batches from known worths, each rating's 95% interval and the interval of a difference
+    (from the covariance, since both ratings come from the same games) should hold the true value 95% of the time,
+    and the SE should match the spread of the estimates."""
+    rng = random.Random(20261219)
+    worth = {"A": 3.0, "B": 1.8, "C": 1.0, "D": 0.5}
+    log_mean = sum(math.log(w) for w in worth.values()) / 4
+    truth = {k: math.log(w) - log_mean for k, w in worth.items()}
+    elo = 400.0 / math.log(10.0)
+    reps = 250
+    est = {k: [] for k in worth}
+    ses = {k: [] for k in worth}
+    covered = Counter()
+    for _ in range(reps):
+        rankings = []
+        for _ in range(60):
+            left, order = list(worth), []
+            while left:
+                pick = rng.choices(left, weights=[worth[p] for p in left])[0]
+                order.append([pick])
+                left.remove(pick)
+            rankings.append(order)
+        pl = fit_plackett_luce(rankings)
+        for k in worth:
+            est[k].append(pl[k]["log_worth"])
+            ses[k].append(pl[k]["se"])
+            covered[k] += abs(pl[k]["log_worth"] - truth[k]) <= 1.96 * pl[k]["se"]
+        for a, b in (("A", "B"), ("A", "D"), ("C", "D")):
+            diff, se = pl_difference(pl, a, b)
+            covered[a + b] += abs(diff - elo * (truth[a] - truth[b])) <= 1.96 * se
+    for k in worth:
+        mean = sum(est[k]) / reps
+        sd = math.sqrt(sum((x - mean) ** 2 for x in est[k]) / (reps - 1))
+        assert 0.85 <= (sum(ses[k]) / reps) / sd <= 1.15, f"{k}: mean SE vs spread of estimates"
+    for key, hits in covered.items():
+        assert 0.92 <= hits / reps <= 0.985, f"{key}: 95% interval covered the truth in {hits / reps:.3f}"
+    # The difference's SE is not the two SEs added in quadrature: the shared games make the ratings correlated.
+    pl = fit_plackett_luce(rankings)
+    _, se_ab = pl_difference(pl, "A", "B")
+    assert abs(se_ab - elo * math.hypot(pl["A"]["se"], pl["B"]["se"])) > 1.0
 
 
 # ---------------------------------------------------------------------------

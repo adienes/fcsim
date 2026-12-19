@@ -216,9 +216,11 @@ def fit_plackett_luce(
                 "worth": 1.0,
                 "se": 0.0,
                 "elo": 1500.0,
+                "elo_se": 0.0,
                 "implied_win_prob_4p": 0.25,
                 "converged": True,
                 "iterations": 0,
+                "cov": {name: 0.0},
             }
         }
 
@@ -310,11 +312,11 @@ def fit_plackett_luce(
     raw_cov = _invert_matrix(final_neg_hess)
     # Project covariance onto the sum-to-zero constraint subspace (P = I - (1/m) 1 1^T)
     # so SE(theta_i) reflects the constrained marginal variance rather than the arbitrary 1/(m*prior) gauge shift.
-    proj_diag: list[float] | None = None
+    proj_cov: list[list[float]] | None = None
     if raw_cov is not None:
         row_means = [sum(raw_cov[i]) / m for i in range(m)]
         grand_mean_cov = sum(row_means) / m
-        proj_diag = [max(0.0, raw_cov[i][i] - 2.0 * row_means[i] + grand_mean_cov) for i in range(m)]
+        proj_cov = [[raw_cov[i][j] - row_means[i] - row_means[j] + grand_mean_cov for j in range(m)] for i in range(m)]
 
     gamma = [math.exp(max(-30.0, min(30.0, t))) for t in theta]
     sum_gamma = sum(gamma)
@@ -322,7 +324,7 @@ def fit_plackett_luce(
 
     out: dict[str, dict] = {}
     for i, name in enumerate(players_set):
-        se = math.sqrt(proj_diag[i]) if proj_diag is not None else (1.0 / math.sqrt(max(final_neg_hess[i][i], 1e-9)))
+        se = math.sqrt(max(0.0, proj_cov[i][i])) if proj_cov is not None else (1.0 / math.sqrt(max(final_neg_hess[i][i], 1e-9)))
         avg_other = (sum_gamma - gamma[i]) / (m - 1) if m > 1 else 1.0
         implied_4p = gamma[i] / (gamma[i] + 3.0 * avg_other) if (gamma[i] + 3.0 * avg_other) > 0 else 0.25
         out[name] = {
@@ -330,11 +332,28 @@ def fit_plackett_luce(
             "worth": round(gamma[i], 4),
             "se": round(se, 4),
             "elo": round(1500.0 + elo_scale * theta[i], 1),
+            "elo_se": round(elo_scale * se, 1),
             "implied_win_prob_4p": round(implied_4p, 4),
             "converged": converged,
             "iterations": iterations,
+            # log-worth covariances with every player, for the SE of a difference (see pl_difference)
+            "cov": {other: round(proj_cov[i][j], 6) for j, other in enumerate(players_set)} if proj_cov is not None else {},
         }
     return out
+
+
+def pl_difference(ratings: dict[str, dict], a: str, b: str) -> tuple[float, float] | None:
+    """Elo difference of ``a`` over ``b`` from one Plackett-Luce fit, and its SE.
+
+    The two ratings come from the same games, so they are correlated: the SE comes from the fit's covariance matrix,
+    ``Var(a - b) = Var(a) + Var(b) - 2 Cov(a, b)``, not from the two SEs alone.
+    """
+    ra, rb = ratings.get(a), ratings.get(b)
+    if not ra or not rb or b not in (ra.get("cov") or {}):
+        return None
+    var = ra["cov"][a] + rb["cov"][b] - 2.0 * ra["cov"][b]
+    scale = 400.0 / math.log(10.0)
+    return scale * (ra["log_worth"] - rb["log_worth"]), scale * math.sqrt(max(0.0, var))
 
 
 # ---------------------------------------------------------------------------
