@@ -968,6 +968,18 @@ def test_bridge_a_game_past_its_timeout_ends_as_a_timeout_draw(forge_worker):
     assert res["elapsed_ms"] < 20_000
 
 
+def test_bridge_games_apply_commanders_rules_so_21_commander_damage_ends_a_game(forge_worker):
+    # GameRules(GameType.Commander) alone leaves Forge's Commander variant off: until 2026-12-19 a dead or exiled commander
+    # never returned to the command zone (CR 903.9a) and 21 commander damage never ended a game. Surrak (4/3) is the only
+    # creature; six hits deal 24 commander damage while the defender, at 40, still has 16 life.
+    seats = [{"name": "Surrak", "mode": "ai", "commanders": ["Surrak, Elusive Hunter"], "main": [{"name": "Forest", "qty": 99}]},
+             {"name": "Krenko", "mode": "ai", "commanders": ["Krenko, Mob Boss"], "main": [{"name": "Island", "qty": 99}]}]
+    res = forge_worker.run_game(game_id="commander-damage", seed=5, seats=seats, max_rounds=15, timeout_seconds=120, include_log=False)
+    assert res["winner"] == "Surrak"
+    loser = next(s for s in res["stats"]["seats"] if s["name"] == "Krenko")
+    assert not loser["alive"] and loser["life"] > 0 and loser["damage_taken"] >= 21
+
+
 def test_the_bridge_build_keeps_only_its_own_classes(tmp_path: Path):
     # Classes of another package in the build directory would replace the Forge jar's; fixes to Forge go in the fork.
     from fcsim.forge.runtime import _foreign_build_entries

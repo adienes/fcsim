@@ -268,6 +268,9 @@ public final class BridgeMain {
         }
 
         GameRules rules = new GameRules(GameType.Commander);
+        // The game type alone does not apply Commander's rules: without the variant a commander that dies or is exiled
+        // never returns to the command zone (CR 903.9a) and 21 commander damage never ends a game (until 2026-12-19)
+        rules.setAppliedVariants(java.util.EnumSet.of(GameType.Commander));
         rules.setGamesPerMatch(1);
         rules.setSimTimeout(timeoutSec);
 
