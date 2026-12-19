@@ -2,3 +2,4 @@ schema = 1
 id = "foxglove"
 name = "foxglove"
 commanders = ["Mr. Foxglove"]
+tags = ["battlecruiser", "big-mana", "midrange"]

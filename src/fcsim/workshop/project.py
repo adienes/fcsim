@@ -26,10 +26,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
+from ..forge.tags import normalize_tags, read_deck_tags, write_deck_tags
 from .lessons import merge_lessons, read_lessons
 from .naming import cards_meant, meant, sentences_naming, vocabulary, without_sentences
 
@@ -81,7 +83,15 @@ class DeckProject(Guidance):
             raise ValueError(f"{self.path} is not a deck project: it has no current.txt. Make one with `fcsim deck init`.")
 
     @classmethod
-    def init(cls, decklist: str | Path, database: CardDatabase, *, root: str | Path = "decks", name: str | None = None) -> DeckProject:
+    def init(
+        cls,
+        decklist: str | Path,
+        database: CardDatabase,
+        *,
+        root: str | Path = "decks",
+        name: str | None = None,
+        tags: Iterable[str] | None = None,
+    ) -> DeckProject:
         """Make a project from a list. The list is copied; the original is left where it is."""
         deck = resolve(read_decklist(decklist), database, online=True)
         if deck.unknown or not deck.commanders:
@@ -92,8 +102,13 @@ class DeckProject(Guidance):
             raise ValueError(f"{path} already exists.")
         (path / "reviews").mkdir(parents=True, exist_ok=True)
         (path / "current.txt").write_text(read_decklist(decklist).to_mtgo(), encoding="utf-8")
-        (path / "deck.toml").write_text(f'schema = 1\nid = "{slug}"\nname = "{name or deck.commanders[0].name}"\n'
-                                        f'commanders = {json.dumps([c.name for c in deck.commanders])}\n', encoding="utf-8")
+        toml_text = (
+            f'schema = 1\nid = "{slug}"\nname = "{name or deck.commanders[0].name}"\n'
+            f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
+        )
+        if tags is not None:
+            toml_text += f"tags = {json.dumps(normalize_tags(tags))}\n"
+        (path / "deck.toml").write_text(toml_text, encoding="utf-8")
         (path / "primer.md").write_text("", encoding="utf-8")
         (path / "lessons.jsonl").write_text("", encoding="utf-8")
         (path / "CHANGELOG.md").write_text(f"# {name or deck.commanders[0].name}\n\n- {date.today()}: project made from `{decklist}`.\n", encoding="utf-8")
@@ -107,6 +122,14 @@ class DeckProject(Guidance):
     def deck_id(self) -> str:
         found = re.search(r'^id = "(.+)"$', (self.path / "deck.toml").read_text(encoding="utf-8"), re.M) if (self.path / "deck.toml").is_file() else None
         return found[1] if found else self.path.name
+
+    def tags(self) -> list[str]:
+        """Normalized multi-label archetype tags from `deck.toml` (empty list if untagged)."""
+        return read_deck_tags(self.path)
+
+    def set_tags(self, tags: Iterable[str]) -> list[str]:
+        """Write normalized archetype tags to `deck.toml` while preserving other fields."""
+        return write_deck_tags(self.path, tags)
 
     def primer_problems(self, database: CardDatabase, text: str | None = None) -> list[str]:
         """The cards the primer (or `text`) names that are not in the current list: a pilot told to play around

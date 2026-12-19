@@ -2,3 +2,4 @@ schema = 1
 id = "zuko"
 name = "zuko"
 commanders = ["Fire Lord Zuko"]
+tags = ["aggro", "counters", "midrange", "spellslinger"]

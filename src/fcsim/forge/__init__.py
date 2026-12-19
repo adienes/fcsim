@@ -8,8 +8,28 @@ from .counterfact import (
     run_counterfactual_batch,
     summarize_counterfactuals,
 )
+from .evolve import (
+    EvolutionConfig,
+    compute_cut_weights,
+    crossover_decks,
+    load_pool_file,
+    mutate_deck,
+    render_evolution_report,
+    run_evolution,
+    select_next_generation,
+    validate_candidate,
+)
 from .pod import play_forge_batch, resolve_llm_seats
 from .report import aggregate_forge, load_games, render_against, render_report
+from .tags import (
+    CANONICAL_TAGS,
+    build_tag_registry,
+    infer_deck_tags,
+    lookup_deck_tags,
+    normalize_tags,
+    read_deck_tags,
+    write_deck_tags,
+)
 from .runtime import (
     ForgeError,
     ForgeTimeoutError,
@@ -37,6 +57,8 @@ from .stats import (
 )
 
 __all__ = [
+    "CANONICAL_TAGS",
+    "EvolutionConfig",
     "ForgeError",
     "ForgeTimeoutError",
     "ForgeWorker",
@@ -48,6 +70,9 @@ __all__ = [
     "analyze_plackett_burman",
     "borda_scores",
     "build_system_prompt",
+    "build_tag_registry",
+    "compute_cut_weights",
+    "crossover_decks",
     "default_forge_dir",
     "ebh_reject",
     "ensure_bridge_compiled",
@@ -60,19 +85,30 @@ __all__ = [
     "forge_workdir",
     "format_decision_prompt",
     "format_state",
+    "infer_deck_tags",
     "latin_square_schedule",
     "load_counterfactuals",
     "load_games",
+    "load_pool_file",
+    "lookup_deck_tags",
     "msprt_paired",
+    "mutate_deck",
+    "normalize_tags",
     "parse_swap_spec",
     "plackett_burman_design",
     "play_forge_batch",
+    "read_deck_tags",
     "render_against",
     "render_counterfactual_report",
+    "render_evolution_report",
     "render_report",
     "resolve_llm_seats",
     "run_counterfactual_batch",
+    "run_evolution",
+    "select_next_generation",
     "sprt_trinomial",
     "stratified_card_attribution",
     "summarize_counterfactuals",
+    "validate_candidate",
+    "write_deck_tags",
 ]

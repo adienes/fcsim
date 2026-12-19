@@ -2,3 +2,4 @@ schema = 1
 id = "aragorn-the-uniter"
 name = "aragorn-the-uniter"
 commanders = ["Aragorn, the Uniter"]
+tags = ["go-wide", "midrange", "spellslinger"]

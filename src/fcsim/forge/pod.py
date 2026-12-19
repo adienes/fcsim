@@ -21,6 +21,7 @@ from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
 from .report import aggregate_forge, render_report
 from .runtime import ForgeWorker
 from .stats import latin_square_schedule
+from .tags import read_deck_tags
 
 
 def _deck_names(decks: list) -> list[str]:
@@ -90,6 +91,7 @@ def _load_seat_specs(
         )
         primer_text = proj.primer() if use_primer else ""
         dl = read_decklist(path)
+        tags = proj.tags() if proj is not None else read_deck_tags(path)
         specs.append(
             {
                 "original_index": idx,
@@ -99,6 +101,7 @@ def _load_seat_specs(
                 "main": [{"name": c.name, "qty": count} for c, count in deck.cards],
                 "decklist_text": dl.to_mtgo(),
                 "primer": primer_text,
+                "tags": tags,
             }
         )
     return specs
@@ -194,6 +197,7 @@ def play_forge_batch(
                 "name": s["name"],
                 "path": s["path"],
                 "commanders": s["commanders"],
+                "tags": list(s.get("tags") or []),
                 "mode": seat_mode(s["original_index"] in llm_original_indices),
                 "has_primer": bool(s["primer"]),
             }
@@ -318,6 +322,18 @@ def play_forge_batch(
                 close = getattr(getattr(agent, "runner", None), "close", None)
                 if callable(close):
                     close()
+
+        # Attach multi-label deck tags to each seat record so game results are self-describing
+        stats_seats = (res.get("stats") or {}).get("seats")
+        if isinstance(stats_seats, list):
+            tags_by_name = {specs[orig_idx]["name"]: list(specs[orig_idx].get("tags") or []) for orig_idx in order}
+            for seat_idx, seat_stat in enumerate(stats_seats):
+                if isinstance(seat_stat, dict):
+                    sname = seat_stat.get("name")
+                    if sname in tags_by_name:
+                        seat_stat["tags"] = tags_by_name[sname]
+                    elif seat_idx < len(order):
+                        seat_stat["tags"] = list(specs[order[seat_idx]].get("tags") or [])
 
         # Save log separately to keep result.json compact
         log_lines = res.pop("log", None)

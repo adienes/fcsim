@@ -6,15 +6,18 @@ import json
 import math
 import sys
 from collections import Counter
+from collections.abc import Mapping
 from pathlib import Path
 
 from .stats import (
+    _two_sided_t_p,
     borda_scores,
     extract_finish_order,
     finish_ranks,
     fit_plackett_luce,
     stratified_card_attribution,
 )
+from .tags import build_tag_registry, lookup_deck_tags, normalize_tags
 
 
 def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
@@ -26,6 +29,65 @@ def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
     center = (p + z * z / (2.0 * total)) / denom
     half = z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * total)) / total) / denom
     return max(0.0, center - half), min(1.0, center + half)
+
+
+def _one_sample_t_test(
+    values: list[float],
+    mu0: float,
+    *,
+    null_var: float | None = None,
+) -> tuple[float | None, float | None]:
+    """One-sample Student-t test against `mu0`, returning `(t_stat, two_sided_p)`."""
+    n = len(values)
+    if n < 2:
+        return None, None
+    mean_v = sum(values) / n
+    s2 = sum((x - mean_v) ** 2 for x in values) / (n - 1)
+    if s2 > 1e-12:
+        t_val = (mean_v - mu0) / math.sqrt(s2 / n)
+        return round(t_val, 4), round(_two_sided_t_p(t_val, float(n - 1)), 6)
+    if abs(mean_v - mu0) <= 1e-12:
+        return 0.0, 1.0
+    if null_var is not None and null_var > 0.0:
+        t_val = (mean_v - mu0) / math.sqrt(null_var / n)
+        return round(t_val, 4), round(_two_sided_t_p(t_val, float(n - 1)), 6)
+    return None, None
+
+
+def _welch_two_sample_t_test(
+    xs: list[float],
+    ys: list[float],
+    *,
+    null_var: float | None = None,
+) -> tuple[float | None, float | None]:
+    """Two-sample Welch t-test comparing `xs` vs `ys`, returning `(t_stat, two_sided_p)`."""
+    n1, n2 = len(xs), len(ys)
+    if n1 < 2 or n2 < 2:
+        return None, None
+    m1 = sum(xs) / n1
+    m2 = sum(ys) / n2
+    v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)
+    v2 = sum((y - m2) ** 2 for y in ys) / (n2 - 1)
+    se2 = v1 / n1 + v2 / n2
+    if se2 > 1e-12:
+        t_val = (m1 - m2) / math.sqrt(se2)
+        den = ((v1 / n1) ** 2) / (n1 - 1) + ((v2 / n2) ** 2) / (n2 - 1)
+        df = (se2 * se2) / den if den > 1e-18 else float(n1 + n2 - 2)
+        return round(t_val, 4), round(_two_sided_t_p(t_val, df), 6)
+    if abs(m1 - m2) <= 1e-12:
+        return 0.0, 1.0
+    if null_var is not None and null_var > 0.0:
+        t_val = (m1 - m2) / math.sqrt(null_var * (1.0 / n1 + 1.0 / n2))
+        return round(t_val, 4), round(_two_sided_t_p(t_val, float(n1 + n2 - 2)), 6)
+    return None, None
+
+
+def _format_pval(p: float | None) -> str:
+    if p is None:
+        return "     -"
+    if p < 0.001:
+        return "<0.001"
+    return f"{p:6.3f}"
 
 
 def _load_jsonl_file(path: Path) -> list[dict]:
@@ -84,17 +146,21 @@ def load_games(paths: list[str | Path]) -> list[dict]:
             if rp not in seen_paths:
                 seen_paths.add(rp)
                 found.extend(g for g in _load_jsonl_file(jfile) if g.get("kind", "game_result") == "game_result")
-        # Legacy batch directory containing games/*/result.json
-        for child in sorted(p.glob("games/*/result.json")):
+        # Legacy batch directory containing games/*/result.json (including nested timestamped batch dirs)
+        for child in sorted(p.rglob("games/*/result.json")):
             if child.resolve() not in seen_paths:
                 seen_paths.add(child.resolve())
                 found.append(json.loads(child.read_text(encoding="utf-8")))
     return found
 
 
-def aggregate_forge(paths: list[str | Path]) -> dict:
-    """Aggregate win rates, turn lengths, deck metrics, card impact, and LLM/runtime telemetry. A game a subscription limit
-    stopped part way (`stopped`) is counted apart and in nothing else: it was neither won nor drawn."""
+def aggregate_forge(
+    paths: list[str | Path],
+    *,
+    tag_registry: Mapping[str, list[str]] | None = None,
+) -> dict:
+    """Aggregate win rates, turn lengths, deck metrics, tag analytics, card impact, and LLM/runtime telemetry. A game a
+    subscription limit stopped part way (`stopped`) is counted apart and in nothing else: it was neither won nor drawn."""
     loaded = load_games(paths)
     games = [g for g in loaded if not g.get("stopped")]
     stopped = len(loaded) - len(games)
@@ -112,8 +178,13 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
     fallback_reasons: Counter[str] = Counter()
     dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
 
+    registry: Mapping[str, list[str]] = build_tag_registry() if tag_registry is None else tag_registry
+
     decks: dict[str, dict] = {}
     all_finish_orders: list[list[list[str]]] = []
+    # Tag-level & matchup-by-tag accumulators
+    tag_obs: dict[str, dict] = {}
+    deck_game_obs: dict[str, list[tuple[float, float, float, frozenset[str]]]] = {}
 
     for g in games:
         if g.get("error"):
@@ -143,10 +214,30 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             fallback_reasons.update(seat_llm.get("fallback_reasons") or {})
 
         seat_list = stats.get("seats") or []
-        default_rank = (len(seat_list) + 1) / 2.0 if seat_list else 2.5
+        n_seats = len(seat_list)
+        default_rank = (n_seats + 1) / 2.0 if n_seats else 2.5
+        exp_wr = (1.0 / n_seats) if n_seats > 0 else 0.25
+
+        # Resolve multi-label tags for each seat in this game (embedded tags first, falling back to registry)
+        seat_tags_list: list[list[str]] = []
         for seat in seat_list:
+            raw_tags = seat.get("tags")
+            if isinstance(raw_tags, list) and raw_tags:
+                resolved_tags = normalize_tags(str(t) for t in raw_tags)
+            else:
+                resolved_tags = lookup_deck_tags(
+                    str(seat["name"]),
+                    registry,
+                    commanders=seat.get("commanders"),
+                )
+            seat_tags_list.append(resolved_tags)
+
+        for seat_idx, seat in enumerate(seat_list):
             name = seat["name"]
             won = (not is_draw) and (winner == name)
+            borda_val = borda_map.get(name, 0.5)
+            rank_val = rank_map.get(name, default_rank)
+            stags = seat_tags_list[seat_idx]
             d = decks.setdefault(
                 name,
                 {
@@ -164,17 +255,19 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
                     "llm_calls": 0,
                     "ai_fallbacks": 0,
                     "auto_passes": 0,
+                    "tags": set(),
                 },
             )
             d["games"] += 1
             d["wins"] += int(won)
-            d["borda_sum"] += borda_map.get(name, 0.5)
-            d["rank_sum"] += rank_map.get(name, default_rank)
+            d["borda_sum"] += borda_val
+            d["rank_sum"] += rank_val
             d["modes"][seat.get("mode", "ai")] += 1
             d["turns"] += int(seat.get("turns") or 0)
             d["spells"] += int(seat.get("spells_cast") or 0)
             d["commander_casts"] += int(seat.get("commander_casts") or 0)
             d["lands"] += int(seat.get("lands_played") or 0)
+            d["tags"].update(stags)
             if won and rounds:
                 d["win_rounds"].append(rounds)
             elim = int(seat.get("eliminated_round") or 0)
@@ -191,6 +284,36 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             total_llm_calls += llm_c
             total_llm_fallbacks += ai_fb
             total_auto_passes += auto_p
+
+            # Accumulate per-tag seat-appearance stats
+            for tag in stags:
+                t_acc = tag_obs.setdefault(
+                    tag,
+                    {
+                        "wins": [],
+                        "borda": [],
+                        "ranks": [],
+                        "exp_wr": [],
+                        "win_rounds": [],
+                        "decks": set(),
+                    },
+                )
+                t_acc["wins"].append(1.0 if won else 0.0)
+                t_acc["borda"].append(borda_val)
+                t_acc["ranks"].append(rank_val)
+                t_acc["exp_wr"].append(exp_wr)
+                if won and rounds:
+                    t_acc["win_rounds"].append(rounds)
+                t_acc["decks"].add(name)
+
+            # Accumulate deck-vs-opponent-tag observations
+            opp_tags: set[str] = set()
+            for other_idx, other_tags in enumerate(seat_tags_list):
+                if other_idx != seat_idx:
+                    opp_tags.update(other_tags)
+            deck_game_obs.setdefault(name, []).append(
+                (1.0 if won else 0.0, borda_val, exp_wr, frozenset(opp_tags))
+            )
 
     # Fit L2-penalized Plackett-Luce model across all games' full finish orders (pattern-compressed Newton-Raphson)
     pl_ratings = fit_plackett_luce(all_finish_orders)
@@ -216,6 +339,7 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             "pl_log_worth": pl.get("log_worth", 0.0),
             "pl_se": pl.get("se", 0.0),
             "pl_implied_wr4p": pl.get("implied_win_prob_4p", 0.25),
+            "tags": sorted(d["tags"]),
             "modes": dict(d["modes"]),
             "avg_spells": round(d["spells"] / d["games"], 2) if d["games"] else 0.0,
             "avg_commander_casts": round(d["commander_casts"] / d["games"], 2) if d["games"] else 0.0,
@@ -226,6 +350,110 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
             "ai_fallbacks": d["ai_fallbacks"],
             "auto_passes": d["auto_passes"],
         }
+
+    # Tag-level summary (`by_tag`): precision-weighted PL-Elo + one-sample t-tests vs expected WR and 50% Borda
+    elo_scale = 400.0 / math.log(10.0)
+    by_tag: dict[str, dict] = {}
+    for tag in sorted(tag_obs):
+        acc = tag_obs[tag]
+        n_tag = len(acc["wins"])
+        w_tag = int(sum(acc["wins"]))
+        lo, hi = wilson_ci(w_tag, n_tag)
+        mu0_wr = sum(acc["exp_wr"]) / n_tag if n_tag else 0.25
+        wr_t, wr_p = _one_sample_t_test(acc["wins"], mu0_wr, null_var=mu0_wr * (1.0 - mu0_wr))
+        borda_t, borda_p = _one_sample_t_test(acc["borda"], 0.5, null_var=5.0 / 36.0)
+
+        # Precision-weighted pooled Plackett-Luce log-worth / Elo across decks with this tag
+        wt_sum = 0.0
+        theta_wt_sum = 0.0
+        prec_sum = 0.0
+        for d_name in acc["decks"]:
+            pl = pl_ratings.get(d_name)
+            if not pl:
+                continue
+            se = float(pl.get("se") or 0.0)
+            theta = float(pl.get("log_worth") or 0.0)
+            if se > 1e-6:
+                wt = 1.0 / (se * se)
+                prec_sum += wt
+            else:
+                wt = float(decks[d_name]["games"])
+            wt_sum += wt
+            theta_wt_sum += wt * theta
+        pooled_theta = (theta_wt_sum / wt_sum) if wt_sum > 0.0 else 0.0
+        pooled_se = (1.0 / math.sqrt(prec_sum)) if prec_sum > 0.0 else 0.0
+        pooled_elo = round(1500.0 + elo_scale * pooled_theta, 1)
+
+        by_tag[tag] = {
+            "games": n_tag,
+            "wins": w_tag,
+            "win_rate": round(w_tag / n_tag, 4) if n_tag else 0.0,
+            "ci95": [round(lo, 4), round(hi, 4)],
+            "avg_borda": round(sum(acc["borda"]) / n_tag, 4) if n_tag else 0.0,
+            "avg_finish_rank": round(sum(acc["ranks"]) / n_tag, 2) if n_tag else 0.0,
+            "pl_elo": pooled_elo,
+            "pl_se": round(pooled_se, 4),
+            "wr_tstat": wr_t,
+            "wr_pvalue": wr_p,
+            "borda_tstat": borda_t,
+            "borda_pvalue": borda_p,
+            "avg_win_round": round(sum(acc["win_rounds"]) / len(acc["win_rounds"]), 2) if acc["win_rounds"] else None,
+            "decks": sorted(acc["decks"]),
+        }
+
+    # Deck-vs-opponent-tag matchup matrix (`vs_tag`)
+    vs_tag: dict[str, dict[str, dict]] = {}
+    for d_name, obs in deck_game_obs.items():
+        base_wr = deck_summary[d_name]["win_rate"]
+        base_borda = deck_summary[d_name]["avg_borda"]
+        seen_opp_tags = sorted({t for _, _, _, otags in obs for t in otags})
+        matchups: dict[str, dict] = {}
+        for opp_tag in seen_opp_tags:
+            with_obs = [o for o in obs if opp_tag in o[3]]
+            without_obs = [o for o in obs if opp_tag not in o[3]]
+            n_with = len(with_obs)
+            wins_with_list = [o[0] for o in with_obs]
+            borda_with_list = [o[1] for o in with_obs]
+            exp_wr_with = sum(o[2] for o in with_obs) / n_with if n_with else 0.25
+            w_with = int(sum(wins_with_list))
+            wr_with = (w_with / n_with) if n_with else 0.0
+            borda_with = (sum(borda_with_list) / n_with) if n_with else 0.0
+            lo, hi = wilson_ci(w_with, n_with)
+
+            if n_with >= 2 and len(without_obs) >= 2:
+                t_val, p_val = _welch_two_sample_t_test(
+                    borda_with_list, [o[1] for o in without_obs], null_var=5.0 / 36.0
+                )
+                wr_t_val, wr_p_val = _welch_two_sample_t_test(
+                    wins_with_list, [o[0] for o in without_obs], null_var=exp_wr_with * (1.0 - exp_wr_with)
+                )
+                test_kind = "welch_two_sample"
+            elif n_with >= 2:
+                t_val, p_val = _one_sample_t_test(borda_with_list, 0.5, null_var=5.0 / 36.0)
+                wr_t_val, wr_p_val = _one_sample_t_test(
+                    wins_with_list, exp_wr_with, null_var=exp_wr_with * (1.0 - exp_wr_with)
+                )
+                test_kind = "one_sample"
+            else:
+                t_val, p_val = None, None
+                wr_t_val, wr_p_val = None, None
+                test_kind = "insufficient_n"
+
+            matchups[opp_tag] = {
+                "games": n_with,
+                "wins": w_with,
+                "win_rate": round(wr_with, 4),
+                "ci95": [round(lo, 4), round(hi, 4)],
+                "delta_wr": round(wr_with - base_wr, 4),
+                "avg_borda": round(borda_with, 4),
+                "delta_borda": round(borda_with - base_borda, 4),
+                "tstat": t_val,
+                "pvalue": p_val,
+                "wr_tstat": wr_t_val,
+                "wr_pvalue": wr_p_val,
+                "test": test_kind,
+            }
+        vs_tag[d_name] = matchups
 
     return {
         "games": total_games,
@@ -245,11 +473,13 @@ def aggregate_forge(paths: list[str | Path]) -> dict:
         "auto_passes": total_auto_passes,
         "estimated_cost_usd": round(total_cost_usd, 4),
         "decks": deck_summary,
+        "by_tag": by_tag,
+        "vs_tag": vs_tag,
         "cards": cards,
     }
 
 
-def render_report(summary: dict, *, deck: str | None = None) -> str:
+def render_report(summary: dict, *, deck: str | None = None, by_tag: bool = False) -> str:
     """Render an aggregated Forge sim summary for terminal display."""
     n = summary["games"]
     stopped = summary.get("stopped") or 0
@@ -291,10 +521,56 @@ def render_report(summary: dict, *, deck: str | None = None) -> str:
             f"{borda}  {elo}  {d['avg_spells']:>6.1f}  {d['avg_commander_casts']:>3.1f}  {d['avg_lands']:>5.1f}  {winr:>4}  {elmr:>5}"
         )
 
+    tag_summary = summary.get("by_tag") or {}
+    if by_tag and tag_summary:
+        lines.append("")
+        lines.append(
+            "ARCHETYPE TAGS           decks  games  wins    win%     95% CI        borda  PL-Elo  t-stat   p-val  winR"
+        )
+        for tag, t in sorted(
+            tag_summary.items(),
+            key=lambda kv: (-kv[1]["win_rate"], -kv[1].get("avg_borda", 0.0), -kv[1]["games"], kv[0]),
+        ):
+            lo, hi = t["ci95"]
+            wr = f"{t['win_rate'] * 100:5.1f}%"
+            ci = f"[{lo * 100:4.1f}-{hi * 100:4.1f}%]"
+            borda = f"{t.get('avg_borda', 0.5) * 100:5.1f}%"
+            elo = f"{t.get('pl_elo', 1500.0):6.0f}"
+            tstat = f"{t['borda_tstat']:+6.2f}" if t.get("borda_tstat") is not None else "     -"
+            pval = _format_pval(t.get("borda_pvalue"))
+            winr = f"{t['avg_win_round']:4.1f}" if t.get("avg_win_round") is not None else "   -"
+            lines.append(
+                f"  {tag[:22]:<22} {len(t.get('decks') or []):>5}  {t['games']:>5}  {t['wins']:>4}  "
+                f"{wr}  {ci:<13} {borda}  {elo}  {tstat}  {pval}  {winr}"
+            )
+
     if deck:
-        matched = [name for name in summary["cards"] if deck.casefold() in name.casefold()]
+        matched = [name for name in summary["decks"] if deck.casefold() in name.casefold()]
         for target in matched:
             base_wr = summary["decks"][target]["win_rate"]
+            base_borda = summary["decks"][target].get("avg_borda", 0.5)
+            matchups = (summary.get("vs_tag") or {}).get(target) or {}
+            if matchups:
+                lines.append("")
+                lines.append(
+                    f"MATCHUPS BY OPPONENT TAG FOR {target} (overall {base_wr * 100:.1f}% WR, {base_borda * 100:.1f}% borda):"
+                )
+                lines.append("  opp_tag                games  wins    win%    delta   borda  t-stat   p-val")
+                for opp_tag, m in sorted(
+                    matchups.items(),
+                    key=lambda kv: (-kv[1]["win_rate"], -kv[1].get("avg_borda", 0.0), -kv[1]["games"], kv[0]),
+                ):
+                    wr = f"{m['win_rate'] * 100:5.1f}%"
+                    delta = f"{m['delta_wr'] * 100:+6.1f}%"
+                    borda = f"{m.get('avg_borda', 0.5) * 100:5.1f}%"
+                    tstat = f"{m['tstat']:+6.2f}" if m.get("tstat") is not None else "     -"
+                    pval = _format_pval(m.get("pvalue"))
+                    lines.append(
+                        f"  {opp_tag[:22]:<22} {m['games']:>5}  {m['wins']:>4}  {wr}  {delta}  {borda}  {tstat}  {pval}"
+                    )
+
+            if target not in summary.get("cards", {}):
+                continue
             lines.append("")
             lines.append(
                 f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, sorted by pos/stratified WR delta, min 2 seen):"

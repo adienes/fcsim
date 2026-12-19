@@ -6,8 +6,9 @@ import argparse
 from pathlib import Path
 
 from ..agents import BACKENDS, make_runner
-from ..cards import CardDatabase, read_decklist
+from ..cards import CardDatabase, classify_bracket, read_decklist
 from ..forge import (
+    EvolutionConfig,
     ForgeWorker,
     aggregate_forge,
     ensure_bridge_compiled,
@@ -15,14 +16,21 @@ from ..forge import (
     forge_dir,
     forge_jar,
     forge_workdir,
+    infer_deck_tags,
     load_counterfactuals,
+    load_pool_file,
+    normalize_tags,
     parse_swap_spec,
     play_forge_batch,
+    read_deck_tags,
     render_against,
     render_counterfactual_report,
+    render_evolution_report,
     render_report,
     run_counterfactual_batch,
+    run_evolution,
     summarize_counterfactuals,
+    write_deck_tags,
 )
 from ..workshop.project import deck_argument
 from . import play as play_cli
@@ -113,9 +121,58 @@ def parsers(commands) -> None:
 
     rep = sub.add_parser("report", help="Aggregate and compare Forge sim batches or game directories")
     rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, result.json, or .jsonl files")
-    rep.add_argument("--deck", help="Show unconfounded draw-turn stratified card attribution and play rate for this deck")
+    rep.add_argument("--deck", help="Show unconfounded draw-turn stratified card attribution, play rate, and opponent-tag matchups for this deck")
+    rep.add_argument("--by-tag", action="store_true", help="Show archetype/tag-level winrate, Borda, PL-Elo, t-stat, and p-value table")
     rep.add_argument("--against", nargs="+", metavar="PATH", help="Second set of Forge games/batches for A/B comparison")
     rep.add_argument("--json", action="store_true", help="Print full JSON")
+
+    tg = sub.add_parser("tags", help="Inspect, infer, or update non-disjoint archetype tags in deck.toml")
+    tg.add_argument("decks", nargs="+", help="One or more deck projects or decklists")
+    tg.add_argument("--set", dest="set_tags", help="Comma-separated tags to write into deck.toml (e.g. spellslinger,extra-turns,combo)")
+    tg.add_argument("--infer", action="store_true", help="Infer tags from commander, decklist, and primer (add --write to save)")
+    tg.add_argument("--write", action="store_true", help="Persist inferred tags into deck.toml")
+
+    evo = sub.add_parser(
+        "evolve",
+        help="Evolutionary / genetic Commander deck optimizer with CRN, Successive Halving, attribution-guided mutations, and Dec 2026 bracket compliance",
+    )
+    evo.add_argument("base_deck", help="Base decklist or deck project to evolve")
+    evo.add_argument("--pool", required=True, help="Text file of candidate pool cards (one per line or MTGO decklist format)")
+    evo.add_argument("--opponents", nargs="+", required=True, help="At least 3 opponent decklists or deck projects")
+    evo.add_argument("--out", required=True, help="Output / checkpoint directory for evolution generations")
+    evo.add_argument("--generations", type=int, default=5, help="Number of generations to run (default 5)")
+    evo.add_argument("--population", type=int, default=6, help="Population size per generation (default 6)")
+    evo.add_argument("--elites", type=int, default=2, help="Top elites preserved each generation (default 2)")
+    evo.add_argument("--stage-games", default="4,8", help="Comma-separated Successive Halving game schedule per stage (default 4,8)")
+    evo.add_argument("--swaps", default="1,3", help="Min,max card swaps per mutation (default 1,3)")
+    evo.add_argument("--crossover-rate", type=float, default=0.4, help="Fraction of non-elite offspring built by package crossover (default 0.4)")
+    evo.add_argument("--target-bracket", type=int, default=3, help="WotC Dec 2026 bracket ceiling (1-5, or 0 for none; default 3)")
+    evo.add_argument("--lock", action="append", default=[], metavar="CARD", help="Card name that mutations must never cut (repeatable)")
+    evo.add_argument("--lock-file", help="Text file of card names to lock from cutting")
+    evo.add_argument("--land-bounds", default="34,40", help="Allowed land count min,max (default 34,40; 'none' to disable)")
+    evo.add_argument("--no-preserve-roles", action="store_true", help="Allow unrestricted cross-role card swaps")
+    evo.add_argument("--borda-weight", type=float, default=0.6, help="Weight on avg Borda vs win rate in fitness (default 0.6)")
+    evo.add_argument("--seed", type=int, default=42, help="Base RNG seed for evolution and CRN pods (default 42)")
+    evo.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
+    evo.add_argument("--pilot", choices=["llm", "random"], default="llm", help="Pilot mode ('llm' or 'random')")
+    evo.add_argument("--workers", type=int, default=4, help="Parallel Forge workers (default 4)")
+    evo.add_argument("--max-rounds", type=int, default=15, help="Round cap per game (default 15)")
+    evo.add_argument("--timeout", type=int, default=1800, help="Forge engine timeout per game in seconds (default 1800)")
+    evo.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog per game")
+    evo.add_argument("--primers", action="store_true", default=True, help="Include deck primers (default on)")
+    evo.add_argument("--no-primers", dest="primers", action="store_false", help="Disable deck primers")
+    evo.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
+    evo.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
+    evo.add_argument("--session-turns", type=int, default=60, help="Max decisions per stream-json session (default 60)")
+    evo.add_argument("--max-calls", type=int, default=3000, help="Max LLM calls per stage evaluation batch (default 3000)")
+    evo.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
+    evo.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
+    evo.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for opponent LLM seats")
+    evo.add_argument("--opponent-model", help="Model for opponent LLM seats")
+    evo.add_argument("--opponent-effort", help="Effort for opponent LLM seats")
+    evo.add_argument("--wait-for-limit", action="store_true", help="Wait for subscription limit reset instead of stopping")
+    evo.add_argument("--json", action="store_true", help="Print full evolution state JSON")
+    shared.model_options(evo, audited=False, cost_default=10.0, effort_default="low")
 
     cf = sub.add_parser(
         "counterfact",
@@ -179,7 +236,14 @@ def _run_forge(args: argparse.Namespace) -> int:
                 res = worker.check_cards(names)
                 missing = res.get("missing") or []
                 status = "OK" if not missing else f"MISSING {len(missing)}"
-                print(f"{raw:<36} {res['found']}/{res['total']} in Forge  [{status}]")
+                br = classify_bracket(names)
+                tags = read_deck_tags(path)
+                tag_str = f"  tags={','.join(tags)}" if tags else ""
+                pfm_str = f", {br['pfm_count']} PFM" if br["pfm_count"] else ""
+                print(
+                    f"{raw:<36} {res['found']}/{res['total']} in Forge  [{status}]  "
+                    f"B{br['min_bracket']} {br['bracket_name']} ({br['gc_count']} GC{pfm_str}){tag_str}"
+                )
                 if missing:
                     all_ok = False
                     for m in missing:
@@ -257,7 +321,91 @@ def _run_forge(args: argparse.Namespace) -> int:
             shared.show(args, {"a": a, "b": b}, lambda d: render_against(d["a"], d["b"]))
         else:
             summary = aggregate_forge(args.paths)
-            shared.show(args, summary, lambda s: render_report(s, deck=args.deck))
+            shared.show(args, summary, lambda s: render_report(s, deck=args.deck, by_tag=args.by_tag))
+        return 0
+
+    if action == "tags":
+        for raw in args.decks:
+            path, project = deck_argument(raw)
+            if args.set_tags is not None:
+                if project is None:
+                    raise ValueError(f"{raw} is not a deck project directory (no deck.toml).")
+                saved = write_deck_tags(project.path, normalize_tags(args.set_tags.split(",")))
+                print(f"{raw:<36} tags = {saved}")
+            elif args.infer:
+                dl = read_decklist(path)
+                primer = project.primer() if project is not None else ""
+                inferred = infer_deck_tags(
+                    [e.name for e in dl.commanders],
+                    [e.name for e in dl.main],
+                    primer=primer,
+                )
+                if args.write:
+                    if project is None:
+                        raise ValueError(f"{raw} is not a deck project directory (no deck.toml).")
+                    inferred = write_deck_tags(project.path, inferred)
+                print(f"{raw:<36} inferred = {inferred}")
+            else:
+                tags = read_deck_tags(path)
+                print(f"{raw:<36} tags = {tags}")
+        return 0
+
+    if action == "evolve":
+        pool_cards = load_pool_file(args.pool)
+        stage_games = tuple(int(x.strip()) for x in args.stage_games.split(",") if x.strip())
+        swaps_parts = [int(x.strip()) for x in args.swaps.split(",") if x.strip()]
+        swaps_range = (swaps_parts[0], swaps_parts[0] if len(swaps_parts) == 1 else swaps_parts[1])
+        land_bounds: tuple[int, int] | None
+        if str(args.land_bounds).strip().lower() == "none":
+            land_bounds = None
+        else:
+            lb_parts = [int(x.strip()) for x in args.land_bounds.split(",") if x.strip()]
+            land_bounds = (lb_parts[0], lb_parts[1])
+        locked = set(args.lock)
+        if args.lock_file:
+            locked.update(load_pool_file(args.lock_file))
+        target_bracket = None if args.target_bracket == 0 else args.target_bracket
+        cfg = EvolutionConfig(
+            base_deck=Path(args.base_deck),
+            pool_cards=pool_cards,
+            opponents=[Path(p) for p in args.opponents],
+            out_dir=Path(args.out),
+            generations=args.generations,
+            population_size=args.population,
+            elites=args.elites,
+            swaps_per_mutation=swaps_range,
+            crossover_rate=args.crossover_rate,
+            stage_games=stage_games,
+            target_bracket=target_bracket,
+            locked_cards=frozenset(locked),
+            land_bounds=land_bounds,
+            preserve_roles=not args.no_preserve_roles,
+            borda_weight=args.borda_weight,
+            seed=args.seed,
+            pilot=args.pilot,
+            llm_seats=args.llm,
+            workers=args.workers,
+            max_rounds=args.max_rounds,
+            timeout=args.timeout,
+            watchdog=args.watchdog,
+            primers=args.primers,
+            stream_json=args.stream_json,
+            session_turns=args.session_turns,
+            heap_mb=args.heap_mb,
+            forge_root=Path(args.forge_dir) if args.forge_dir else None,
+            backend=args.backend,
+            model=args.model,
+            effort=args.effort,
+            max_calls=args.max_calls,
+            max_cost_usd=args.max_cost,
+            opponent_backend=args.opponent_backend,
+            opponent_model=args.opponent_model,
+            opponent_effort=args.opponent_effort,
+            wait_for_limit=args.wait_for_limit,
+        )
+        state = run_evolution(cfg)
+        shared.show(args, state, render_evolution_report)
+        print(f"\nSaved evolution run to {cfg.out_dir}")
         return 0
 
     if action == "counterfact":

@@ -2,3 +2,4 @@ schema = 1
 id = "gandalf"
 name = "gandalf"
 commanders = ["Gandalf, Party Guest"]
+tags = ["combo", "extra-turns", "spellslinger"]

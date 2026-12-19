@@ -2,3 +2,4 @@ schema = 1
 id = "anhelo"
 name = "anhelo"
 commanders = ["Anhelo, the Painter"]
+tags = ["aristocrats", "combo", "spellslinger"]
