@@ -442,7 +442,8 @@ final class CounterfactualRunner {
 
         Match match = new Match(rules, players, "cf-branch-" + spec.id);
         Game game = match.createGame();
-        CrnShuffler shuffler = new CrnShuffler(game, seed, modifiedSlots);
+        // the in card takes the out card's place in the shuffled library: keyed by the original slots
+        CrnShuffler shuffler = new CrnShuffler(game, seed, modifiedSlots, origSlotCards);
         game.subscribeToEvents(shuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
         tracker.setCrnShuffler(shuffler);

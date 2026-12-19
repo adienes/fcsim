@@ -23,7 +23,6 @@ from fcsim.forge.counterfact import (
 from fcsim.forge.report import aggregate_forge, load_games, render_against, render_report
 from fcsim.forge.runtime import ForgeError, ForgeTimeoutError, ForgeWorker, forge_dir
 from fcsim.forge.stats import (
-    align_deck_slots,
     analyze_plackett_burman,
     borda_scores,
     ebh_reject,
@@ -471,11 +470,11 @@ def test_plackett_burman_orthogonality_and_effect_recovery(n_factors: int, expec
 
 
 # ---------------------------------------------------------------------------
-# 5. 4-Seat Latin-Square (Multiset Counts) & CRN Slot Alignment
+# 5. 4-Seat Latin-Square (Multiset Counts)
 # ---------------------------------------------------------------------------
 
 
-def test_latin_square_and_align_deck_slots():
+def test_latin_square_schedule():
     sched = latin_square_schedule(4, [100, 101])
     assert len(sched) == 8
     block0 = [s["seat_order"] for s in sched[:4]]
@@ -487,20 +486,6 @@ def test_latin_square_and_align_deck_slots():
     expected_pairs = {(a, b) for a in range(4) for b in range(4) if a != b}
     assert set(linear_adj.keys()) == expected_pairs
     assert all(count == 1 for count in linear_adj.values())
-
-    # CRN slot alignment on alphabetically sorted decks differing by 2 cards
-    base_main = [{"name": n, "qty": 1} for n in ["Brainstorm", "Island", "Lightning Bolt", "Mountain", "Sol Ring"]]
-    var_main = [{"name": n, "qty": 1} for n in ["Abrade", "Brainstorm", "Island", "Mountain", "Opt"]]
-    a_base, a_var = align_deck_slots(base_main, var_main)
-    assert len(a_base) == len(a_var) == 5
-    for i, (b, v) in enumerate(zip(a_base, a_var, strict=True)):
-        if b["name"] in ("Brainstorm", "Island", "Mountain"):
-            assert v["name"] == b["name"]
-    assert {a_var[2]["name"], a_var[4]["name"]} == {"Abrade", "Opt"}
-
-    # Unequal deck sizes raise ValueError instead of silently shifting slots
-    with pytest.raises(ValueError, match="equal main-deck sizes"):
-        align_deck_slots(base_main, var_main[:-1])
 
 
 # ---------------------------------------------------------------------------
@@ -741,39 +726,33 @@ def _make_4p_seats(slot0_card: str = "Lightning Bolt", mode: str = "ai") -> list
     ]
 
 
-def test_live_crn_slot_preserving_shuffle_including_land_vs_creature(live_worker: ForgeWorker):
-    """Paired games with swapped card untouched at slot 0 play out bit-for-bit identically —
-    even across alphabetical extremes (Volcanic Hammer <-> Abrade) AND composition-changing
-    swaps (Mountain <-> Gigantosaurus) checking full turns_log and cards_played!"""
-    for card_a, card_b in [("Volcanic Hammer", "Abrade"), ("Wastes", "Gigantosaurus")]:
-        untouched_checked = 0
-        for seed in range(1001, 1015):
-            seats_a = _make_2p_seats(card_a)
-            seats_b = _make_2p_seats(card_b)
-            res_a = live_worker.run_game(game_id=f"crn-a-{seed}", seed=seed, seats=seats_a, max_rounds=8, include_log=False)
-            res_b = live_worker.run_game(game_id=f"crn-b-{seed}", seed=seed, seats=seats_b, max_rounds=8, include_log=False)
-
-            seat0_a = res_a["stats"]["seats"][0]
-            seat0_b = res_b["stats"]["seats"][0]
-            assert "card_initial_pos" in seat0_a and card_a in seat0_a["card_initial_pos"]
-
-            if card_a not in seat0_a["cards_seen"]:
-                untouched_checked += 1
-                assert card_b not in seat0_b["cards_seen"]
-                assert res_a.get("winner") == res_b.get("winner")
-                assert res_a["is_draw"] == res_b["is_draw"]
-                assert res_a["stats"]["rounds"] == res_b["stats"]["rounds"]
-                assert res_a["stats"]["total_turns"] == res_b["stats"]["total_turns"]
-                assert res_a["stats"]["finish_order"] == res_b["stats"]["finish_order"]
-                for sa, sb in zip(res_a["stats"]["seats"], res_b["stats"]["seats"], strict=True):
-                    assert sa["opening_hand"] == sb["opening_hand"]
-                    assert sa["cards_seen"] == sb["cards_seen"]
-                    assert sa["cards_played"] == sb["cards_played"]
-                    assert sa["turns_log"] == sb["turns_log"]
-                    assert sa["life"] == sb["life"]
-                if untouched_checked >= 3:
-                    break
-        assert untouched_checked >= 3, f"Expected >=3 untouched paired games for {card_a}<->{card_b}"
+def test_live_crn_library_order_survives_swaps_and_land_count_changes(live_worker: ForgeWorker):
+    """Two lists that differ by a swap or a land count, on one seed: every card they share keeps its order among the
+    shared cards and moves at most one place, wherever the changed line sits in the list, and the other seat's library
+    does not change at all. (A shuffle by slot index sent every card after the changed line somewhere else, so paired
+    games differed from the opening hand on.)"""
+    spells = ["Lightning Bolt", "Shock", "Goblin Guide", "Monastery Swiftspear", "Raging Goblin", "Sol Ring",
+              "Arcane Signet", "Lightning Strike", "Lava Spike"]
+    lands_first = [{"name": "Mountain", "qty": 90}] + [{"name": c, "qty": 1} for c in spells]
+    pairs = [
+        (lands_first, [{"name": "Mountain", "qty": 89}] + [{"name": c, "qty": 1} for c in spells] + [{"name": "Fire Diamond", "qty": 1}]),
+        (_make_2p_seats("Volcanic Hammer")[0]["main"], _make_2p_seats("Abrade")[0]["main"]),
+        (_make_2p_seats("Wastes")[0]["main"], _make_2p_seats("Gigantosaurus")[0]["main"]),
+    ]
+    for base, changed in pairs:
+        shared = [c for c in spells if any(e["name"] == c for e in base)]
+        for seed in (5, 6, 7):
+            mine, theirs = [], []
+            for main in (base, changed):
+                seats = _make_2p_seats()
+                seats[0]["main"] = main
+                res = live_worker.run_game(game_id=f"crn-{seed}", seed=seed, seats=seats, max_rounds=1, include_log=False)
+                mine.append(res["stats"]["seats"][0]["card_initial_pos"])
+                theirs.append(res["stats"]["seats"][1]["card_initial_pos"])
+            moved = {c: (mine[0][c], mine[1][c]) for c in shared}
+            assert all(abs(a - b) <= 1 for a, b in moved.values()), (seed, moved)
+            assert sorted(shared, key=mine[0].get) == sorted(shared, key=mine[1].get)
+            assert theirs[0] == theirs[1]
 
 
 def test_live_game_tracker_finish_order_and_initial_pos(live_worker: ForgeWorker):

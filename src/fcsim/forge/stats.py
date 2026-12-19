@@ -760,7 +760,7 @@ def analyze_plackett_burman(design: dict, outcomes: list[float] | list[list[floa
 
 
 # ---------------------------------------------------------------------------
-# 4-Seat Latin-Square Seat-Rotation Schedule & CRN Slot Alignment
+# 4-Seat Latin-Square Seat-Rotation Schedule
 # ---------------------------------------------------------------------------
 
 _WILLIAMS_LATIN_4 = (
@@ -801,64 +801,6 @@ def latin_square_schedule(n_seats: int, seeds: list[int]) -> list[dict]:
                 }
             )
     return schedule
-
-
-def align_deck_slots(base_main: list[dict], variant_main: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Align two equal-sized deck main-card lists into slot-matched 1-qty entries for CRN synchronization.
-
-    Every card shared between ``base_main`` and ``variant_main`` is placed at the exact same slot
-    index in both decks, and each swapped-in card is placed at the exact slot index of its
-    corresponding swapped-out card. Raises ``ValueError`` if deck sizes differ.
-    """
-    def expand(entries: list[dict]) -> list[str]:
-        out: list[str] = []
-        for e in entries:
-            name = e["name"] if isinstance(e, dict) else str(e)
-            qty = int(e.get("qty", 1)) if isinstance(e, dict) else 1
-            out.extend([name] * qty)
-        return out
-
-    base_cards = expand(base_main)
-    var_cards = expand(variant_main)
-    if len(base_cards) != len(var_cards):
-        raise ValueError(
-            f"align_deck_slots requires equal main-deck sizes (got {len(base_cards)} vs {len(var_cards)})."
-        )
-
-    base_counts = Counter(base_cards)
-    var_counts = Counter(var_cards)
-    common_left = base_counts & var_counts
-
-    removed_slots: list[int] = []
-    aligned_base: list[str] = []
-    aligned_var: list[str] = []
-
-    used_common: Counter[str] = Counter()
-    for name in base_cards:
-        idx = len(aligned_base)
-        aligned_base.append(name)
-        if used_common[name] < common_left[name]:
-            used_common[name] += 1
-            aligned_var.append(name)
-        else:
-            aligned_var.append("")
-            removed_slots.append(idx)
-
-    added: list[str] = []
-    used_var_common: Counter[str] = Counter()
-    for name in var_cards:
-        if used_var_common[name] < common_left[name]:
-            used_var_common[name] += 1
-        else:
-            added.append(name)
-
-    for slot_idx, new_name in zip(removed_slots, added, strict=True):
-        aligned_var[slot_idx] = new_name
-
-    return (
-        [{"name": c, "qty": 1} for c in aligned_base],
-        [{"name": c, "qty": 1} for c in aligned_var],
-    )
 
 
 # ---------------------------------------------------------------------------

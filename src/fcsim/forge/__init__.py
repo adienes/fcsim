@@ -43,7 +43,6 @@ from .runtime import (
     forge_workdir,
 )
 from .stats import (
-    align_deck_slots,
     analyze_plackett_burman,
     borda_scores,
     ebh_reject,
@@ -67,7 +66,6 @@ __all__ = [
     "RandomPilot",
     "SeatAgent",
     "aggregate_forge",
-    "align_deck_slots",
     "analyze_plackett_burman",
     "borda_scores",
     "build_system_prompt",
