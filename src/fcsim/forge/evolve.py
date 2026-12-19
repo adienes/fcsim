@@ -6,12 +6,16 @@ Designed specifically for noisy, expensive 4-player Commander simulations:
 - Successive Halving: evaluates the full population on a short Stage 1 block, then advances only
   the top candidates to deeper Stage 2+ evaluation blocks.
 - Composite Borda + Win-Rate fitness: leverages lower-variance placement signal alongside wins.
-- Attribution-guided mutation: uses `stratified_card_attribution` from prior games to target
-  underperforming / dead cards for cuts while protecting strong performers and locked cards.
+- Attribution-guided mutation: uses `stratified_card_attribution` from prior games, each card's delta shrunk by its
+  standard error, to target underperforming cards for cuts while protecting strong performers, locked cards and the
+  pieces of the base deck's declared combos.
 - Role-preserving & curve-aware swaps with strict Commander legality, singleton, land-count, and
-  Dec 14, 2026 WotC Bracket compliance on every mutant and crossover child.
+  Dec 14, 2026 WotC Bracket compliance (declared combos included) on every mutant and crossover child.
 - Package-aware crossover combining non-overlapping winning diffs from two parent lists.
-- Atomic checkpointing and seamless resume from `out_dir/evolve_state.json`.
+- The final best is chosen among decks measured on the same games, then confirmed against the base deck on fresh
+  shared seeds: a paired difference with its standard error.
+- Atomic checkpointing and resume from `out_dir/evolve_state.json`, refused when the settings that fix the seeds or
+  the constraints differ; the budget counts across resumes, and a halted batch stops the run.
 """
 
 from __future__ import annotations
@@ -1551,10 +1555,10 @@ def _build_default_evaluator(
 
         # Fitness and card attribution from the games the deck's own pilot played throughout: where it fell back to
         # Forge's AI, part of the game measured Forge's play of the deck, not the pilot's
-        games = load_games([batch_dir])
-        per_game = game_records(games, seat0_name)
+        played = load_games([batch_dir])
+        per_game = game_records(played, seat0_name)
         piloted = {record["game"] for record in per_game if not record["own_fallbacks"]}
-        attribution = stratified_card_attribution([g for g in games if str(g.get("game_id")) in piloted], seat0_name)
+        attribution = stratified_card_attribution([g for g in played if str(g.get("game_id")) in piloted], seat0_name)
 
         return {
             "per_game": per_game,
@@ -2323,6 +2327,7 @@ def run_evolution(
                         if res is None:
                             return state
                 confirmation["summary"] = confirmation_summary(confirmation["results"], borda_weight=config.borda_weight)
+            state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
             _write_json_atomic(state_path, state)
             _write_best_artifacts(out_dir, best, base_main, commanders, card_db=card_db, combos=combos,
@@ -2400,21 +2405,31 @@ def render_evolution_report(state: dict) -> str:
 
 __all__ = [
     "BASIC_LANDS",
+    "DECK_SIZE",
     "EvolutionConfig",
     "build_role_map",
     "check_bracket_compliance",
     "classify_deck_bracket",
+    "combo_locks",
     "compute_cut_weights",
     "compute_fitness",
+    "confirmation_summary",
+    "copy_limit",
     "crossover_decks",
     "deck_diff_vs_base",
     "format_decklist_mtgo",
+    "game_records",
+    "grants_protection",
     "load_pool_file",
     "mutate_deck",
+    "paired_difference",
+    "reactive_cards",
     "render_evolution_report",
+    "resume_mismatches",
     "run_evolution",
     "select_next_generation",
     "select_pod_opponents",
+    "shrunk_card_effects",
     "validate_candidate",
     "validate_pool_cards",
 ]
