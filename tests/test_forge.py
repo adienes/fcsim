@@ -1168,10 +1168,12 @@ def test_format_state_rich_metadata_exile_graveyard_and_stack_targets():
     assert "-> targets: Gandalf's Gandalf, Party Guest" in txt
 
 
-def test_session_turns_default_is_60():
+def test_session_turns_default_keeps_a_haiku_session_under_its_price_tier():
+    """20 decisions of about 3K tokens on a 6K system prompt stay under Haiku 5.5's 100,000-token tier; 60 did not."""
     p = parser()
     parsed = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--stream-json"])
-    assert parsed.session_turns == 60
+    assert parsed.session_turns == 20
+    assert p.parse_args(["forge", "evolve", "d1.txt", "--pool", "p", "--opponents", "o", "--out", "x"]).session_turns == 20
 
 
 def test_bridge_filters_noop_voltaic_key_and_offers_own_turn_pass_to_main2(forge_worker):

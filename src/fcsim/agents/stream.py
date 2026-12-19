@@ -24,6 +24,13 @@ from .runner import _PAUSES, _QUIET, DEFAULT_MODEL, Budget, Reply, RunnerError, 
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.S | re.I)
 
+# Decisions per session before a fresh one. A session's prompt grows by about 3K tokens a decision on a system prompt of
+# about 6K, and Claude Haiku 5.5 bills a whole request at 5x (input, cache reads and writes, output) once its prompt passes
+# 100,000 tokens, cache reads included (docs: pricing, "Long context pricing"). At 60 the second half of each session was
+# over the line, about five times the cost per decision of 20, which ends near 70K with room for repair turns. Other
+# current models are priced flat across their context window; for them a fresh session costs only a cache write.
+SESSION_TURNS = 20
+
 
 def extract_json_object(text: str) -> dict | None:
     """Extract a JSON object from raw text, stripping markdown code fences if present."""
@@ -156,7 +163,7 @@ class PersistentStreamRunner:
         effort: str | None = None,
         budget: Budget | None = None,
         timeout: int = 120,
-        max_turns: int = 60,
+        max_turns: int = SESSION_TURNS,
         executable: str | None = None,
     ):
         if backend not in ("claude", "agy"):

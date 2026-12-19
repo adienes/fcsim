@@ -4,7 +4,7 @@ from .agy import AgyRunner
 from .api import AnthropicApiRunner, GeminiApiRunner, OpenAiCompatRunner
 from .codex import CodexRunner
 from .runner import DEFAULT_MODEL, ClaudeCodeRunner, Runner, RunnerError
-from .stream import PersistentStreamRunner
+from .stream import SESSION_TURNS, PersistentStreamRunner
 
 BACKENDS = ("claude", "codex", "agy", "anthropic-api", "gemini-api", "openai-compat")
 
@@ -14,7 +14,7 @@ def make_runner(
     *,
     model: str | None = None,
     persistent: bool = False,
-    max_turns: int = 20,
+    max_turns: int = SESSION_TURNS,
     **options,
 ) -> Runner:
     if persistent and backend in ("claude", "agy"):
