@@ -372,6 +372,7 @@ def _run_forge(args: argparse.Namespace) -> int:
         if args.lock_file:
             locked.update(load_pool_file(args.lock_file))
         target_bracket = None if args.target_bracket == 0 else args.target_bracket
+        budget = shared.budget_of(args)  # --max-cost is SUPPRESSed when not given: the shared default decides
         cfg = EvolutionConfig(
             base_deck=Path(args.base_deck),
             pool_cards=pool_cards,
@@ -403,8 +404,8 @@ def _run_forge(args: argparse.Namespace) -> int:
             backend=args.backend,
             model=args.model,
             effort=args.effort,
-            max_calls=args.max_calls,
-            max_cost_usd=args.max_cost,
+            max_calls=budget.max_calls,
+            max_cost_usd=budget.max_cost_usd,
             opponent_backend=args.opponent_backend,
             opponent_model=args.opponent_model,
             opponent_effort=args.opponent_effort,

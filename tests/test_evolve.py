@@ -713,3 +713,30 @@ def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Pat
     with pytest.raises(ValueError, match="stage_games"):
         EvolutionConfig(base_deck=base_path, pool_cards=pool, opponents=opponents, out_dir=out_dir, stage_games=())
 
+
+
+# ---------------------------------------------------------------------------
+# 7. Command line
+# ---------------------------------------------------------------------------
+
+
+def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys):
+    """--max-cost is SUPPRESSed when not given; the command takes the shared default instead of crashing on it."""
+    from fcsim import cli
+    from fcsim.cli import forge as forge_cli
+    from fcsim.cli import shared
+
+    cmd, base_main, base_path, opponents, pool, _, _, _ = _setup_evolution_fixture(tmp_path)
+    pool_file = tmp_path / "pool.txt"
+    pool_file.write_text("\n".join(pool) + "\n", encoding="utf-8")
+    seen: list[EvolutionConfig] = []
+    monkeypatch.setattr(forge_cli, "run_evolution", lambda config: seen.append(config) or {"config": config.to_snapshot()})
+    monkeypatch.setattr(shared, "stay_awake", lambda: None)
+
+    argv = ["forge", "evolve", str(base_path), "--pool", str(pool_file), "--opponents", *map(str, opponents[:3]),
+            "--out", str(tmp_path / "out"), "--json"]
+    assert cli.main(argv) == 0
+    assert seen[0].max_cost_usd == 10.0 and seen[0].max_calls == 3000
+
+    assert cli.main([*argv, "--max-cost", "none", "--max-calls", "12"]) == 0
+    assert seen[1].max_cost_usd is None and seen[1].max_calls == 12
