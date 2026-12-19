@@ -60,6 +60,15 @@ class RunnerError(RuntimeError):
     """The model could not be run, or did not answer in the form asked for."""
 
 
+class UnusableReply(RunnerError):
+    """A reply that came back, and was billed, without an answer in the form asked for: it broke the schema, was cut off,
+    or was declined. It carries the reply, so a caller that asks again can count what the miss cost."""
+
+    def __init__(self, message: str, reply: Reply):
+        super().__init__(message)
+        self.reply = reply
+
+
 class Halt(RunnerError):
     """No further call will be answered in this run as things stand: a limit is reached, or the API refuses every request
     (a bad key, no credit, a request it will never accept). A game stops where it is rather than go on with another player

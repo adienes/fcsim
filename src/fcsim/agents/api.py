@@ -28,7 +28,7 @@ import warnings
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import _PAUSES, Budget, Halt, Reply, RunnerError
+from .runner import _PAUSES, Budget, Halt, Reply, RunnerError, UnusableReply
 from .stream import compact_schema_instruction, extract_json_object, validate_against_schema
 
 DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5"
@@ -478,7 +478,7 @@ class _BaseApiRunner:
             self._record_usage(reply)
             recorded = True
             if validation_err is not None:
-                raise RunnerError(validation_err)
+                raise UnusableReply(validation_err, reply)
             return reply
         except Exception:
             if not recorded:

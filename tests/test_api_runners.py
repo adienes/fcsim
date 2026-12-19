@@ -17,6 +17,7 @@ from fcsim.agents import (
     Halt,
     OpenAiCompatRunner,
     RunnerError,
+    UnusableReply,
     make_runner,
 )
 from fcsim.forge.agent import SeatAgent
@@ -196,8 +197,9 @@ def test_api_records_billed_cost_on_schema_failure():
             budget=budget,
             retry_delays=(0.0, 0.0),
         ) as runner:
-            with pytest.raises(RunnerError, match="did not match schema"):
+            with pytest.raises(UnusableReply, match="did not match schema") as raised:
                 runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+            assert raised.value.reply.data == {"choices": [99], "why": "out of bounds"}
             # Even though validation failed, the billed 200 response's tokens and USD cost MUST be recorded!
             expected_cost = (500 * 1.0 + 40 * 5.0) / 1_000_000.0
             assert budget.cost_usd == pytest.approx(expected_cost)
@@ -490,3 +492,19 @@ def test_a_read_timeout_is_recorded_as_a_lost_reply_and_retried():
         with pytest.raises(RunnerError, match="reply was lost: no reply \\(TimeoutError"):
             runner.ask("sys", "prompt")
     assert len(attempts) == 4 and budget.lost_replies == 4 and len(slept) == 3
+
+
+def test_a_schema_miss_is_asked_again_and_counted_on_the_seat():
+    """The miss was billed: it reaches the run's budget and the seat's own calls and cost, and the seat asks once more
+    with the fault named, as it does for any broken answer."""
+    script = [_ok(answer={"choices": [7], "why": "No such option."}), _ok(answer={"choices": [1], "why": "Mulligan."})]
+    budget = Budget(max_calls=10, max_cost_usd=5.0)
+    with _MockServer(lambda idx, req: script[idx]) as srv:
+        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url, budget=budget) as runner:
+            agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="sys")
+            assert agent.decide(_FRAME)["choices"] == [1]
+    one_call = (50 * 1.0 + 10 * 5.0) / 1_000_000.0  # Haiku 4.5: $1 in, $5 out per million
+    assert agent.calls == 2 and agent.fallbacks == 0 and agent.cost_usd == pytest.approx(2 * one_call)
+    assert budget.calls == 2 and budget.cost_usd == pytest.approx(2 * one_call)
+    assert "broke a rule" in srv.requests[1]["body"]["messages"][0]["content"]
+    assert agent.history[0]["choices"] == [1] and agent.history[0]["cost_usd"] == pytest.approx(2 * one_call, abs=1e-4)

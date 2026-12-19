@@ -23,7 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..agents import Halt, LimitReached, Runner, RunnerError, seconds_until_reset
+from ..agents import Halt, LimitReached, Reply, Runner, RunnerError, UnusableReply, seconds_until_reset
 
 DECISIONS = (
     "mulligan", "mulligan_bottom", "choose_action", "choose_loop", "declare_attackers", "declare_blockers",
@@ -470,25 +470,29 @@ class SeatAgent(Pilot):
         err = None
         for _ in range(2):
             t0 = time.monotonic()
-            reply = self._ask(prompt, schema)
-            if isinstance(reply, str):
-                return self._fallback(frame, reply)
+            reply, err = self._ask(prompt, schema)
+            if reply is None:
+                return self._fallback(frame, err)
             spent += reply.seconds or round(time.monotonic() - t0, 2)
             self.calls += 1
             if reply.cost_usd is not None:
                 self.cost_usd += reply.cost_usd
             cost += reply.estimated_cost_usd or 0.0
-            err = check_answer(frame, reply.data)
+            err = err or check_answer(frame, reply.data)
             if err is None:
                 return self._record(frame, reply.data, spent, round(cost, 6))
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")
 
-    def _ask(self, prompt: str, schema: dict):
-        """The runner's reply, waiting out a subscription limit if told to; or, when there is no reply to be had, why."""
+    def _ask(self, prompt: str, schema: dict) -> tuple[Reply | None, str | None]:
+        """The runner's reply and what is wrong with it, if anything, waiting out a subscription limit if told to; or no
+        reply and why there is none. A billed reply without a usable answer comes back with its fault, to be asked again
+        and counted like any other call."""
         while True:
             try:
-                return self.runner.ask(self.system_prompt, prompt, schema=schema)
+                return self.runner.ask(self.system_prompt, prompt, schema=schema), None
+            except UnusableReply as exc:
+                return exc.reply, str(exc)
             except Halt:
                 # A spent budget once came here and handed the rest of the game to Forge's AI, and a shared budget the rest
                 # of the run: Forge against Forge, recorded as the pilots' games.
@@ -496,7 +500,7 @@ class SeatAgent(Pilot):
             except RunnerError as exc:
                 wait = seconds_until_reset(str(exc))
                 if wait is None:
-                    return f"model error: {exc}"
+                    return None, f"model error: {exc}"
                 if not self.wait_for_limit:
                     raise LimitReached(str(exc), wait) from exc
                 self._say(f"  [{self.name}] subscription limit reached; waiting {wait // 60} minutes for it to reset, then asking again.")
