@@ -827,3 +827,86 @@ def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytes
 
     assert cli.main([*argv, "--max-cost", "none", "--max-calls", "12"]) == 0
     assert seen[1].max_cost_usd is None and seen[1].max_calls == 12
+
+
+# ---------------------------------------------------------------------------
+# 8. Halts, budget and resume
+# ---------------------------------------------------------------------------
+
+
+def _small_config(tmp_path: Path, base_path: Path, opponents, pool, locked, **given) -> EvolutionConfig:
+    settings = dict(base_deck=base_path, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "run", generations=2,
+                    population_size=4, elites=2, stage_games=(4, 6), target_bracket=3, locked_cards=locked,
+                    land_bounds=(34, 40), seed=11, pilot="random")
+    return EvolutionConfig(**{**settings, **given})
+
+
+def test_a_halted_batch_is_not_kept_and_stops_the_run(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    honest = _make_deterministic_evaluator(card_scores, calls)
+
+    def limited(**kwargs):
+        if len(calls) == 2:  # the third batch: one game played, then the subscription limit
+            calls.append({"id": kwargs["candidate"]["id"], "seed": kwargs["seed"], "halted": True})
+            return {"games": 1, "wins": 1, "win_rate": 1.0, "avg_borda": 1.0, "estimated_cost_usd": 0.5, "llm_calls": 7,
+                    "halted": ["game 2: subscription limit reached, resets in about 1h00m"]}
+        return honest(**kwargs)
+
+    config = _small_config(tmp_path, base_path, opponents, pool, locked)
+    state = run_evolution(config, evaluator=limited, role_map=role_map, echo=lambda _: None)
+    assert state["halted"] and state["completed_generations"] == 0 and len(calls) == 3
+    assert sorted(state["partial_generation"]["stage_results"]) == ["0:gen-000-cand-00", "0:gen-000-cand-01"]
+    assert state["total_cost_usd"] == pytest.approx(0.04 + 0.04 + 0.5)  # what the halted batch spent is spent
+    assert state["total_llm_calls"] == 20 + 20 + 7 and state["total_games"] == 8
+
+    resumed_calls: list[dict] = []
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed_calls), role_map=role_map,
+                          echo=lambda _: None)
+    assert "halted" not in state and state["completed_generations"] == 2
+    halted = calls[2]
+    assert (resumed_calls[0]["id"], resumed_calls[0]["seed"], resumed_calls[0]["games"]) == (halted["id"], halted["seed"], 4)
+    gen0 = json.loads((tmp_path / "run" / "gen-000" / "summary.json").read_text(encoding="utf-8"))
+    assert all(c["games"] in (4, 10) for c in gen0["candidates"])  # the halted candidate kept none of its single game
+
+
+def test_the_budget_counts_across_resumes(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    tight = _small_config(tmp_path, base_path, opponents, pool, locked, max_cost_usd=0.10)  # $0.04 a 4-game batch
+    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                          echo=lambda _: None)
+    assert len(calls) == 3 and state["total_cost_usd"] == pytest.approx(0.12)
+    assert "raise --max-cost" in state["halted"][0]
+
+    again: list[dict] = []
+    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, again), role_map=role_map,
+                          echo=lambda _: None)
+    assert again == [] and state["halted"]  # a resume does not start the budget afresh
+
+    roomy = _small_config(tmp_path, base_path, opponents, pool, locked, max_cost_usd=5.0)
+    state = run_evolution(roomy, evaluator=_make_deterministic_evaluator(card_scores, again), role_map=role_map,
+                          echo=lambda _: None)
+    assert "halted" not in state and state["completed_generations"] == 2
+
+
+def test_resume_refuses_settings_that_break_shared_seeds_or_constraints(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1)
+    run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+
+    changed = _small_config(tmp_path, base_path, opponents, pool, frozenset(list(locked)[:5]), generations=2, seed=12,
+                            stage_games=(4, 8), target_bracket=4)
+    calls: list[dict] = []
+    with pytest.raises(ValueError, match="Cannot resume") as refused:
+        run_evolution(changed, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                      echo=lambda _: None)
+    message = str(refused.value)
+    assert all(f"  - {key}:" in message for key in ("seed", "stage_games", "locked_cards", "target_bracket"))
+    assert "generations" not in message and calls == []
+
+    # More generations and another budget are a resume's to change
+    extended = _small_config(tmp_path, base_path, opponents, pool, locked, generations=2, max_cost_usd=3.0, workers=2)
+    state = run_evolution(extended, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                          echo=lambda _: None)
+    assert state["completed_generations"] == 2

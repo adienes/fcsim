@@ -233,8 +233,9 @@ class EvolutionConfig:
 
     def to_snapshot(self) -> dict:
         return {
-            "base_deck": str(self.base_deck),
-            "opponents": [str(p) for p in self.opponents],
+            "base_deck": str(self.base_deck.resolve()),
+            "opponents": [str(p.resolve()) for p in self.opponents],
+            "pool_cards": sorted(self.pool_cards),
             "out_dir": str(self.out_dir),
             "generations": self.generations,
             "population_size": self.population_size,
@@ -260,9 +261,41 @@ class EvolutionConfig:
             "backend": self.backend,
             "model": self.model,
             "effort": self.effort,
+            "opponent_backend": self.opponent_backend,
+            "opponent_model": self.opponent_model,
+            "opponent_effort": self.opponent_effort,
+            "session_turns": self.session_turns,
+            "allow_invalid_base": self.allow_invalid_base,
             "max_calls": self.max_calls,
             "max_cost_usd": self.max_cost_usd,
         }
+
+
+# What a resumed run must share with the run it resumes: what fixes the seeds, pods and seats every candidate is measured
+# on (common random numbers), the constraints every candidate is held to, and how games are played and scored. The
+# budget, workers and timeouts may change, and so may the number of generations, which a resume extends.
+_RESUME_KEYS = (
+    "base_deck", "opponents", "pool_cards", "population_size", "elites", "swaps_per_mutation", "crossover_rate",
+    "stage_games", "target_bracket", "locked_cards", "land_bounds", "preserve_roles", "allow_invalid_base",
+    "borda_weight", "seed", "pilot", "llm_seats", "max_rounds", "primers", "latin_square", "session_turns",
+    "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort",
+)
+_PATH_KEYS = frozenset({"base_deck", "opponents"})
+
+
+def resume_mismatches(saved: dict, current: dict) -> list[str]:
+    """The settings a resume would change, one line each; a checkpoint written before a key was recorded is not held to it."""
+
+    def comparable(key: str, value: Any) -> Any:
+        if key in _PATH_KEYS and value is not None:  # a checkpoint from before paths were stored resolved
+            return [str(Path(v).resolve()) for v in value] if isinstance(value, list) else str(Path(value).resolve())
+        return json.loads(json.dumps(value))  # tuples and lists alike, as the checkpoint has them
+
+    return [
+        f"{key}: {saved[key]!r} when the run began, {current.get(key)!r} now"
+        for key in _RESUME_KEYS
+        if key in saved and comparable(key, saved[key]) != comparable(key, current.get(key))
+    ]
 
 
 def load_pool_file(path: str | Path) -> list[str]:
@@ -1386,6 +1419,8 @@ def _build_default_evaluator(
         eval_out.mkdir(parents=True, exist_ok=True)
 
         needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
+        # What this batch spent, from the shared budget: the summary leaves out the games a limit stopped, which cost too
+        calls_before, cost_before = (budget.calls, budget.cost_usd) if budget is not None else (0, 0.0)
         summary = play_forge_batch(
             [deck_arg, *opponents],
             card_db,
@@ -1436,8 +1471,9 @@ def _build_default_evaluator(
             "win_rate": win_rate,
             "avg_borda": avg_borda,
             "attribution": attribution,
-            "estimated_cost_usd": float(summary.get("estimated_cost_usd") or 0.0),
-            "llm_calls": int(summary.get("llm_calls") or 0),
+            "estimated_cost_usd": (budget.cost_usd - cost_before) if budget is not None
+            else float(summary.get("estimated_cost_usd") or 0.0),
+            "llm_calls": (budget.calls - calls_before) if budget is not None else int(summary.get("llm_calls") or 0),
             "batch_dir": str(batch_dir),
             "halted": summary.get("halted"),
         }
@@ -1710,6 +1746,13 @@ def run_evolution(
         resuming = state_path.is_file()
         if resuming:
             state = json.loads(state_path.read_text(encoding="utf-8"))
+            if mismatches := resume_mismatches(state.get("config") or {}, config.to_snapshot()):
+                raise ValueError(
+                    f"Cannot resume the evolution in {out_dir}: these settings differ from the run's, and its candidates "
+                    "would no longer share seeds, pods or constraints:\n" + "".join(f"  - {m}\n" for m in mismatches)
+                    + "Pass the run's own settings, or choose another --out."
+                )
+            state.pop("halted", None)  # a resume goes on from where a halt left it
             commanders = list(state["commanders"])
             base_main = list(state["base_main"])
             pool_cards = list(state["pool_cards"])
@@ -1782,8 +1825,52 @@ def run_evolution(
         eval_fn = evaluator
         if eval_fn is None:
             assert card_db is not None
-            budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd)
+            # The limits are the run's, resumes included: the budget starts from what the checkpoint has spent
+            budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd,
+                            calls=int(state.get("total_llm_calls", 0)), cost_usd=float(state.get("total_cost_usd", 0.0)))
             eval_fn = _build_default_evaluator(config, card_db, base_project, budget, echo)
+
+        def over_budget() -> str | None:
+            calls, cost = int(state.get("total_llm_calls", 0)), float(state.get("total_cost_usd", 0.0))
+            if calls >= config.max_calls:
+                return (f"the run's limit of {config.max_calls} model calls is used up ({calls} made by this run and the "
+                        "runs it resumes); raise --max-calls to go on")
+            if config.max_cost_usd is not None and cost >= config.max_cost_usd:
+                return (f"the run's limit of ${config.max_cost_usd:.2f} (estimated) is used up (${cost:.2f} spent by this "
+                        "run and the runs it resumes); raise --max-cost to go on")
+            return None
+
+        def halt(reasons: list[str]) -> None:
+            state["halted"] = reasons
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            echo(f"Evolution stopped; run the same command again to resume from here: {'; '.join(reasons)}")
+
+        def evaluate(cache: dict, key: str, *, candidate: dict, opponents: list[Path], games: int, seed: int,
+                     generation: int, stage: int) -> dict | None:
+            """One candidate's batch, from the checkpoint if it was played before. None when the run must stop: the
+            budget is used up, or the batch came back halted (a subscription limit, the budget). A halted batch is not
+            kept, so a resume plays the candidate's whole batch again on the same seeds and pods."""
+            if key in cache:
+                return cache[key]
+            if why := over_budget():
+                halt([why])
+                return None
+            res = _normalize_eval_result(
+                eval_fn(candidate=candidate, opponents=opponents, games=games, seed=seed, generation=generation, stage=stage),
+                games,
+            )
+            # Spent is spent, whether or not the batch finished
+            state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + res["llm_calls"]
+            state["total_cost_usd"] = round(float(state.get("total_cost_usd", 0.0)) + res["estimated_cost_usd"], 4)
+            if res.get("halted"):
+                halt(list(res["halted"]))
+                return None
+            cache[key] = res
+            state["total_games"] = int(state.get("total_games", 0)) + res["games"]
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            return res
 
         start_gen = int(state.get("completed_generations", 0))
         if start_gen >= config.generations:
@@ -1852,7 +1939,6 @@ def run_evolution(
             cand_by_id = {c["id"]: c for c in population}
             stage_logs: list[dict] = []
             gen_seed_base = config.seed + gen * 100_000
-            halted_reason: list[str] | None = None
 
             for stage_idx, stage_n_games in enumerate(config.stage_games):
                 stage_seed = gen_seed_base + stage_idx * 10_000
@@ -1868,27 +1954,18 @@ def run_evolution(
                 )
 
                 for cid in active_ids:
-                    cache_key = f"{stage_idx}:{cid}"
-                    if cache_key in cached_stage_results:
-                        norm_res = cached_stage_results[cache_key]
-                    else:
-                        raw_res = eval_fn(
-                            candidate=cand_by_id[cid],
-                            opponents=pod_opponents,
-                            games=stage_n_games,
-                            seed=stage_seed,
-                            generation=gen,
-                            stage=stage_idx,
-                        )
-                        norm_res = _normalize_eval_result(raw_res, stage_n_games)
-                        cached_stage_results[cache_key] = norm_res
-                        state["total_games"] = int(state.get("total_games", 0)) + norm_res["games"]
-                        state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + norm_res["llm_calls"]
-                        state["total_cost_usd"] = round(
-                            float(state.get("total_cost_usd", 0.0)) + norm_res["estimated_cost_usd"], 4
-                        )
-                        state["updated_at"] = datetime.now().isoformat(timespec="seconds")
-                        _write_json_atomic(state_path, state)
+                    norm_res = evaluate(
+                        cached_stage_results,
+                        f"{stage_idx}:{cid}",
+                        candidate=cand_by_id[cid],
+                        opponents=pod_opponents,
+                        games=stage_n_games,
+                        seed=stage_seed,
+                        generation=gen,
+                        stage=stage_idx,
+                    )
+                    if norm_res is None:
+                        return state
 
                     a = acc[cid]
                     a["games"] += norm_res["games"]
@@ -1913,13 +1990,6 @@ def run_evolution(
                             prev = a["attribution"].get(cname)
                             if prev is None or int(cstats.get("seen", 0)) >= int(prev.get("seen", 0)):
                                 a["attribution"][cname] = cstats
-
-                    if norm_res.get("halted"):
-                        halted_reason = list(norm_res["halted"])
-                        break
-
-                if halted_reason:
-                    break
 
                 # Compute cumulative fitness for currently active candidates
                 for cid in active_ids:
@@ -1962,13 +2032,6 @@ def run_evolution(
                     }
                 )
                 active_ids = advanced_ids
-
-            if halted_reason:
-                state["halted"] = halted_reason
-                state["updated_at"] = datetime.now().isoformat(timespec="seconds")
-                _write_json_atomic(state_path, state)
-                echo(f"Evolution paused cleanly due to halted batch: {'; '.join(halted_reason)}")
-                return state
 
             # Finalize candidate records for this generation
             evaluated_pop: list[dict] = []

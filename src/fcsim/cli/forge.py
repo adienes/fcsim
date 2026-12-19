@@ -169,7 +169,8 @@ def parsers(commands) -> None:
     evo.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
     evo.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
     evo.add_argument("--session-turns", type=int, default=60, help="Max decisions per stream-json session (default 60)")
-    evo.add_argument("--max-calls", type=int, default=3000, help="Max LLM calls per stage evaluation batch (default 3000)")
+    evo.add_argument("--max-calls", type=int, default=3000,
+                     help="Max LLM calls for the whole evolution run, counted across resumes as --max-cost is (default 3000)")
     evo.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
     evo.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
     evo.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for opponent LLM seats")
