@@ -76,8 +76,13 @@ final class ForcedChoices extends PlayerControllerAi {
         this.blocks = blocks;
         this.copyTarget = copyTarget;
         this.greedyOffers = greedyOffers;
-        this.brain = (p.getLobbyPlayer() instanceof SearchLobbyPlayer slp
-                && slp.brain() != null && !slp.brain().tutors.isEmpty()) ? slp.brain() : null;
+        DeckBrain lobbyBrain = null;
+        if (p.getLobbyPlayer() instanceof SearchLobbyPlayer slp && slp.brain() != null && !slp.brain().tutors.isEmpty()) {
+            lobbyBrain = slp.brain();
+        } else if (p.getLobbyPlayer() instanceof HybridLobbyPlayer hlp && hlp.brain() != null && !hlp.brain().tutors.isEmpty()) {
+            lobbyBrain = hlp.brain();
+        }
+        this.brain = lobbyBrain;
         this.pending = pending;
     }
 

@@ -55,11 +55,16 @@ public final class HybridPlayerController extends PlayerControllerAi {
 
     public HybridPlayerController(Game game, Player player, LobbyPlayer lp, BridgeProtocol protocol, int seatIndex,
             SearchConfig searchCfg, HybridConfig hybridCfg) {
+        this(game, player, lp, protocol, seatIndex, searchCfg, hybridCfg, null);
+    }
+
+    public HybridPlayerController(Game game, Player player, LobbyPlayer lp, BridgeProtocol protocol, int seatIndex,
+            SearchConfig searchCfg, HybridConfig hybridCfg, DeckBrain brain) {
         super(game, player, lp);
         this.game = game;
         this.seatIndex = seatIndex;
         this.hybridCfg = hybridCfg != null ? hybridCfg : new HybridConfig();
-        this.search = new SearchPlayerController(game, player, lp, searchCfg, seatIndex);
+        this.search = new SearchPlayerController(game, player, lp, searchCfg, seatIndex, brain);
         this.llm = new LlmPlayerController(game, player, lp, protocol, seatIndex);
         // Hybrid passes precomputed SearchOutcome directly into LlmPlayerController.*WithFacts (zero duplicate rollouts).
         this.llm.setAdvisor(null);

@@ -289,7 +289,12 @@ public final class BridgeMain {
                 hybridLobbies.add(null);
                 lp = llmLp;
             } else if ("hybrid".equalsIgnoreCase(mode)) {
-                HybridLobbyPlayer hybLp = new HybridLobbyPlayer(name, aiOpts, protocol, i, searchCfg, hybridCfg);
+                DeckBrain brain = null;
+                if (s.has("brain") && s.get("brain").isJsonObject()) {
+                    Set<String> cardNames = deckCardNames(s.getAsJsonArray("commanders"), s.getAsJsonArray("main"));
+                    brain = DeckBrain.fromJson(s.getAsJsonObject("brain"), cardNames);
+                }
+                HybridLobbyPlayer hybLp = new HybridLobbyPlayer(name, aiOpts, protocol, i, searchCfg, hybridCfg, brain);
                 llmLobbies.add(null);
                 searchLobbies.add(null);
                 hybridLobbies.add(hybLp);

@@ -2445,8 +2445,16 @@ public final class SearchPlayerController extends PlayerControllerAi {
         List<GameObject> mine = new ArrayList<>();
         List<GameObject> opps = new ArrayList<>();
         GameObject self = null;
+        Card equipHost = (a.getApi() == ApiType.Attach && a.getHostCard() != null && a.getHostCard().isEquipment())
+                ? a.getHostCard() : null;
+        GameEntity alreadyAttached = equipHost != null ? equipHost.getAttachedTo() : null;
+        boolean pureCounter = a.getApi() == ApiType.Counter
+                && !"Hand".equalsIgnoreCase(a.getParam("Destination"));
         try {
             for (GameEntity e : a.getTargetRestrictions().getAllCandidates(a, false)) {
+                if (alreadyAttached != null && e.equals(alreadyAttached)) {
+                    continue;
+                }
                 if (e instanceof Player p) {
                     if (p.equals(player)) {
                         self = p;
@@ -2460,6 +2468,9 @@ public final class SearchPlayerController extends PlayerControllerAi {
             for (forge.game.spellability.SpellAbilityStackInstance si : game.getStack()) {
                 SpellAbility s = si.getSpellAbility();
                 if (s != null && a.canTarget(s)) {
+                    if (pureCounter && !player.isOpponentOf(s.getActivatingPlayer())) {
+                        continue;
+                    }
                     (player.isOpponentOf(s.getActivatingPlayer()) ? theirs : mine).add(s);
                 }
             }

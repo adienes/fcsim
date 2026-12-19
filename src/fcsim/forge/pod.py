@@ -204,9 +204,11 @@ def play_forge_batch(
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     def _allowed_brains(seat_names: list[str]) -> set[int]:
-        if pilot != "search":
-            return set()
-        return set(range(len(seat_names))) if search_seats is None else resolve_llm_seats(search_seats, seat_names)
+        if pilot == "search":
+            return set(range(len(seat_names))) if search_seats is None else resolve_llm_seats(search_seats, seat_names)
+        if pilot == "hybrid":
+            return resolve_llm_seats(llm_seats, seat_names)
+        return set()
 
     specs = _load_seat_specs(
         deck_paths,

@@ -17,32 +17,47 @@ public final class HybridLobbyPlayer extends LobbyPlayerAi {
     private final int seatIndex;
     private final SearchConfig searchCfg;
     private final HybridConfig hybridCfg;
+    private final DeckBrain brain;
     private Game realGame;
     private HybridPlayerController controller;
 
     public HybridLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex,
             SearchConfig searchCfg, HybridConfig hybridCfg) {
+        this(name, options, protocol, seatIndex, searchCfg, hybridCfg, null);
+    }
+
+    public HybridLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex,
+            SearchConfig searchCfg, HybridConfig hybridCfg, DeckBrain brain) {
         super(name, options);
         this.protocol = protocol;
         this.seatIndex = seatIndex;
         this.searchCfg = searchCfg;
         this.hybridCfg = hybridCfg;
+        this.brain = brain;
     }
 
     @Override
     public Player createIngamePlayer(Game game, int id) {
         Player p = new Player(getName(), game, id);
         if (realGame != null && realGame != game) {
-            p.setFirstController(new PlayerControllerAi(game, p, this));
+            if (brain != null && !brain.tutors.isEmpty()) {
+                p.setFirstController(new SearchLobbyPlayer.BrainRolloutController(game, p, this, brain));
+            } else {
+                p.setFirstController(new PlayerControllerAi(game, p, this));
+            }
             return p;
         }
         realGame = game;
-        controller = new HybridPlayerController(game, p, this, protocol, seatIndex, searchCfg, hybridCfg);
+        controller = new HybridPlayerController(game, p, this, protocol, seatIndex, searchCfg, hybridCfg, brain);
         p.setFirstController(controller);
         return p;
     }
 
     public HybridPlayerController getController() {
         return controller;
+    }
+
+    DeckBrain brain() {
+        return brain;
     }
 }

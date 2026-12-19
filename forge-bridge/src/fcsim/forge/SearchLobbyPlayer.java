@@ -64,7 +64,7 @@ public final class SearchLobbyPlayer extends LobbyPlayerAi {
     }
 
     /** Lightweight rollout controller that applies only DeckBrain tutor rules inside simulation copies. */
-    private static final class BrainRolloutController extends PlayerControllerAi {
+    static final class BrainRolloutController extends PlayerControllerAi {
         private final Game game;
         private final DeckBrain brain;
 
