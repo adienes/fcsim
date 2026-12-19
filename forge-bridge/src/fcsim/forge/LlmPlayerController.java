@@ -121,6 +121,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private int passUntilTurnNumber = -1;
     private int passUntilOppCastsSnapshot = 0;
     private int passUntilTopStackId = -1;
+    private boolean passUntilNextMain = false;
+    private int passUntilNextMainTurn = -1;
+    private PhaseType passUntilTargetMain = null;
+    private int passUntilNextMainStackId = -1;
     private String passedStackSignature = null;
     private int actionsTakenThisTurn = 0;
     private int actionsTurnNumber = -1;
@@ -270,9 +274,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
             passedStateKeys.clear();
             passedTriggerKeys.clear();
             passedStackSignature = null;
+            passUntilNextMain = false;
+            passUntilTargetMain = null;
         }
         if (game.getPhaseHandler().isPlayerTurn(player) && turn != passUntilTurnNumber) {
             passUntilMyTurn = false;
+        }
+        if (passUntilNextMain && (!game.getPhaseHandler().isPlayerTurn(player) || turn != passUntilNextMainTurn
+                || game.getPhaseHandler().getPhase() == passUntilTargetMain)) {
+            passUntilNextMain = false;
+            passUntilTargetMain = null;
         }
     }
 
@@ -999,7 +1010,37 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                     && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
                                 continue;
                             }
+                            // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped
+                            if (!ignoreFailedPhase && !sa.isSpell() && sa.getApi() == ApiType.Untap
+                                    && sa.getSubAbility() == null) {
+                                boolean anyTapped = false;
+                                for (GameEntity cand : cands) {
+                                    if (cand instanceof Card cc && cc.isTapped()) {
+                                        anyTapped = true;
+                                        break;
+                                    }
+                                }
+                                if (!anyTapped) {
+                                    continue;
+                                }
+                            }
                         }
+                    }
+                }
+                // Skip no-op instant/sorcery discount activations (e.g. Kaza) when no instant/sorcery is available to cast
+                if (!ignoreFailedPhase && !sa.isSpell() && sa.getApi() == ApiType.Effect
+                        && sa.getDescription() != null
+                        && sa.getDescription().toLowerCase().contains("next instant or sorcery spell you cast this turn costs")
+                        && !hasCastableInstantOrSorcery()) {
+                    continue;
+                }
+                // Skip Crew on opponents' non-combat empty-stack phases (still offered during combat, end step, or non-empty stack)
+                if (!ignoreFailedPhase && sa.isCrew() && !game.getPhaseHandler().isPlayerTurn(player)
+                        && game.getStack().isEmpty()) {
+                    PhaseType curPhase = game.getPhaseHandler().getPhase();
+                    if (curPhase == PhaseType.UPKEEP || curPhase == PhaseType.DRAW
+                            || curPhase == PhaseType.MAIN1 || curPhase == PhaseType.MAIN2) {
+                        continue;
                     }
                 }
                 String key = saKey(sa);
@@ -1104,6 +1145,104 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     for (Card tc : si.getTargetChoices().getTargetCards()) {
                         if (player.equals(tc.getController())) return true;
                     }
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean hasOpponentOnStack() {
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (si.getActivatingPlayer() != null && !si.getActivatingPlayer().equals(player)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isCombatPhase(PhaseType phase) {
+        return phase == PhaseType.COMBAT_BEGIN
+                || phase == PhaseType.COMBAT_DECLARE_ATTACKERS
+                || phase == PhaseType.COMBAT_DECLARE_BLOCKERS
+                || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE
+                || phase == PhaseType.COMBAT_DAMAGE
+                || phase == PhaseType.COMBAT_END;
+    }
+
+    private boolean hasCastableInstantOrSorcery() {
+        boolean myTurn = game.getPhaseHandler().isPlayerTurn(player);
+        for (ZoneType z : new ZoneType[]{ZoneType.Hand, ZoneType.Exile, ZoneType.Graveyard, ZoneType.Command}) {
+            for (Card c : player.getCardsIn(z)) {
+                if (!c.isInstant() && !c.isSorcery()) {
+                    continue;
+                }
+                if (z == ZoneType.Exile && c.isFaceDown() && c.mayPlay(player).isEmpty()) {
+                    continue;
+                }
+                if (myTurn || c.isInstant() || c.hasKeyword("Flash")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** True if any playable option can target, copy, or redirect something on the stack. */
+    private boolean hasStackInteraction(List<SpellAbility> options) {
+        for (SpellAbility sa : options) {
+            for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
+                ApiType api = cur.getApi();
+                if (api == ApiType.CopySpellAbility || api == ApiType.ChangeTargets) {
+                    return true;
+                }
+                if (cur.usesTargeting()) {
+                    TargetRestrictions tgt = cur.getTargetRestrictions();
+                    if (tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack)
+                            && !getLegalStackTargets(cur).isEmpty()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Auto-pass holding priority on your own stack when no opponent has anything on the stack and none of your
+     * options can target, copy, or redirect the stack. Keeps UPKEEP triggers (e.g. Sands of Time) and win-the-game
+     * triggers (e.g. Thassa's Oracle) interactive, and wakes immediately if any opponent responds.
+     */
+    private boolean shouldAutoPassOwnStack(PhaseType phase, List<SpellAbility> options) {
+        if (game.getStack().isEmpty() || hasOpponentOnStack() || hasStackInteraction(options)) {
+            return false;
+        }
+        SpellAbilityStackInstance topSi = game.getStack().peek();
+        if (topSi.isSpell()) {
+            return true;
+        }
+        if (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) {
+            for (SpellAbilityStackInstance si : game.getStack()) {
+                for (SpellAbility cur = unwrap(si.getSpellAbility()); cur != null; cur = cur.getSubAbility()) {
+                    if (cur.getApi() == ApiType.WinsGame || cur.getApi() == ApiType.LosesGame) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /** True if any playable option explicitly restricts casting/activation to specific phases (e.g. Savage Beating, Ninjutsu). */
+    private static boolean hasPhaseRestrictedPlay(List<SpellAbility> options) {
+        for (SpellAbility sa : options) {
+            if (sa.getRestrictions() != null && !sa.getRestrictions().getPhases().isEmpty()) {
+                return true;
+            }
+            if (sa.isSpell() && sa.getDescription() != null) {
+                String d = sa.getDescription().toLowerCase();
+                if (d.contains("only during combat") || d.contains("only during your draw step")) {
+                    return true;
                 }
             }
         }
@@ -1275,17 +1414,55 @@ public final class LlmPlayerController extends PlayerControllerAi {
         PhaseType phase = game.getPhaseHandler().getPhase();
         boolean isMyMain = isMyTurn && (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) && game.getStack().isEmpty();
 
-        // Respect pass_until_my_turn latch unless a NEW threat targets me or a NEW spell is cast on a big opponent turn
-        if (!isMyTurn && passUntilMyTurn) {
+        // Respect pass_until_my_turn latch (covers opponents' turns and own END_OF_TURN if set in MAIN2/END_OF_TURN)
+        // unless a NEW threat targets me or a NEW opponent spell is cast on a big opponent turn.
+        boolean wokeFromPassUntilMyTurn = false;
+        if (passUntilMyTurn && (!isMyTurn || phase == PhaseType.END_OF_TURN)) {
             int oppCasts = game.getStack().getSpellsCastThisTurn().size();
-            int topId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
-            boolean newThreat = topId != passUntilTopStackId && stackThreatensMe();
-            boolean newBigSpell = topId != passUntilTopStackId && oppCasts >= Math.max(3, passUntilOppCastsSnapshot + 1);
+            boolean stackNonEmpty = !game.getStack().isEmpty();
+            SpellAbilityStackInstance topSi = stackNonEmpty ? game.getStack().peek() : null;
+            int topId = topSi != null ? topSi.getId() : -1;
+            boolean newThreat = stackNonEmpty && topId != passUntilTopStackId && stackThreatensMe();
+            boolean newBigSpell = stackNonEmpty && topId != passUntilTopStackId
+                    && topSi.isSpell() && !player.equals(topSi.getActivatingPlayer())
+                    && oppCasts >= Math.max(3, passUntilOppCastsSnapshot + 1);
             if (!newThreat && !newBigSpell) {
                 autoPasses++;
                 return null;
             }
-            passUntilMyTurn = false;
+            // Keep latch armed across pass/pass_stack; advance snapshots so we only wake again on a NEW threat/spell.
+            passUntilTopStackId = topId;
+            passUntilOppCastsSnapshot = oppCasts;
+            wokeFromPassUntilMyTurn = true;
+        }
+
+        // Respect own-turn pass_to_next_main latch unless an opponent acts on the stack or blockers are declared
+        if (isMyTurn && passUntilNextMain && game.getPhaseHandler().getTurn() == passUntilNextMainTurn
+                && phase != passUntilTargetMain) {
+            int topId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
+            boolean oppActed = hasOpponentOnStack() && topId != passUntilNextMainStackId;
+            boolean blockersDeclared = false;
+            if (phase == PhaseType.COMBAT_DECLARE_BLOCKERS) {
+                Combat combat = game.getPhaseHandler().getCombat();
+                if (combat != null) {
+                    for (Card atk : combat.getAttackers()) {
+                        if (player.equals(atk.getController()) && !combat.getBlockers(atk).isEmpty()) {
+                            blockersDeclared = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!oppActed && !blockersDeclared) {
+                autoPasses++;
+                return null;
+            }
+            if (blockersDeclared) {
+                passUntilNextMain = false;
+                passUntilTargetMain = null;
+            } else {
+                passUntilNextMainStackId = topId;
+            }
         }
 
         // Respect stack-pass latch
@@ -1326,6 +1503,24 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         }
 
+        // Auto-pass holding priority on our own stack when no opponent is on the stack and we have no stack-targeting play
+        if (isMyTurn && !game.getStack().isEmpty() && shouldAutoPassOwnStack(phase, options)) {
+            autoPasses++;
+            return null;
+        }
+
+        // Auto-pass empty-stack own-turn transition steps (DRAW before MAIN1, post-damage combat steps before MAIN2)
+        // unless an available option has a phase-specific cast/activation restriction (e.g. Savage Beating, Ninjutsu).
+        if (isMyTurn && game.getStack().isEmpty()
+                && (phase == PhaseType.DRAW
+                    || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE
+                    || phase == PhaseType.COMBAT_DAMAGE
+                    || phase == PhaseType.COMBAT_END)
+                && !hasPhaseRestrictedPlay(options)) {
+            autoPasses++;
+            return null;
+        }
+
         try {
             for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
                 JsonArray opts = new JsonArray();
@@ -1338,7 +1533,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!stackSig.isEmpty()) {
                     actionOption(opts, actions, "pass_stack", "Pass until the stack has resolved");
                 }
-                if (!isMyTurn) {
+                if (isMyTurn && (phase == PhaseType.UPKEEP || phase == PhaseType.DRAW)) {
+                    actionOption(opts, actions, "pass_to_main1",
+                            "Pass until your first main phase (wakes up if an opponent acts)");
+                } else if (isMyTurn && (phase == PhaseType.MAIN1 || isCombatPhase(phase))) {
+                    actionOption(opts, actions, "pass_to_main2",
+                            "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)");
+                }
+                if (!isMyTurn || phase == PhaseType.MAIN2 || phase == PhaseType.END_OF_TURN) {
                     actionOption(opts, actions, "pass_until_my_turn", "Pass until your next turn (you are asked again if a new "
                             + "spell or ability targets you or your permanents, or a third spell is cast this turn)");
                 }
@@ -1373,6 +1575,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     chosen.setXManaCostPaid(null);
                     announceIfNeeded(chosen);
                     actionsTakenThisTurn++;
+                    passUntilMyTurn = false;
+                    passUntilNextMain = false;
+                    passUntilTargetMain = null;
                     passedStackSignature = null;
                     failedKeysInState.add(saKey(chosen));
                     if (chosen.isSpell() && chosen.getHostCard() != null) {
@@ -1381,6 +1586,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     return Collections.singletonList(chosen);
                 }
                 String action = actions.get(k - nPlays);
+                if ("pass_to_main1".equals(action) || "pass_to_main2".equals(action)) {
+                    passUntilNextMain = true;
+                    passUntilNextMainTurn = game.getPhaseHandler().getTurn();
+                    passUntilTargetMain = "pass_to_main1".equals(action) ? PhaseType.MAIN1 : PhaseType.MAIN2;
+                    passUntilNextMainStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
+                    passedStateKeys.add(lastStateKey);
+                    return null;
+                }
                 if ("pass_until_my_turn".equals(action)) {
                     passUntilMyTurn = true;
                     passUntilTurnNumber = game.getPhaseHandler().getTurn();
@@ -1395,6 +1608,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     return null;
                 }
                 if ("float_mana".equals(action)) {
+                    passUntilMyTurn = false;
+                    passUntilNextMain = false;
+                    passUntilTargetMain = null;
                     int added = floatSafeManaSources(Collections.emptySet());
                     if (added == 0) {
                         passedStateKeys.add(lastStateKey);
@@ -1411,6 +1627,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     continue;
                 }
                 if ("loop".equals(action)) {
+                    passUntilMyTurn = false;
+                    passUntilNextMain = false;
+                    passUntilTargetMain = null;
                     List<SpellAbility> first = startLoop(options);
                     if (first != null) {
                         return first.isEmpty() ? null : first;
@@ -1422,6 +1641,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 passedStateKeys.add(lastStateKey);
                 if (topTriggerKey != null) {
                     passedTriggerKeys.add(topTriggerKey);
+                }
+                if (wokeFromPassUntilMyTurn) {
+                    // Stay latched on pass_until_my_turn after declining to respond to a wakeup
+                    passUntilTopStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
+                    passUntilOppCastsSnapshot = game.getStack().getSpellsCastThisTurn().size();
                 }
                 return null;
             }
@@ -2538,7 +2762,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         Map<String, List<SpellAbility>> byText = new LinkedHashMap<>();
         for (SpellAbility sa : activePlayerSAs) {
-            String text = sourceName(sa) + "|" + sa.isCopied() + "|" + sa.getStackDescription();
+            String src = sourceName(sa);
+            String desc = sa.getStackDescription() != null ? sa.getStackDescription() : "";
+            String normDesc = !src.isEmpty() ? desc.replace(src, "CARDNAME") : desc;
+            String text = sa.isCopied() + "|" + normDesc;
             byText.computeIfAbsent(text, k -> new ArrayList<>()).add(sa);
         }
         if (byText.size() < 2 || inLoop("the order of simultaneous triggers")) {
