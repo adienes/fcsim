@@ -39,7 +39,7 @@ from ..workshop.static import primary_type, roles
 from .pod import play_forge_batch
 from .report import load_games
 from .runtime import ForgeWorker
-from .stats import borda_scores, extract_finish_order, stratified_card_attribution
+from .stats import _two_sided_t_p, borda_scores, extract_finish_order, stratified_card_attribution
 from .tags import read_deck_combos
 
 BASIC_LANDS: frozenset[str] = frozenset(
@@ -198,6 +198,7 @@ class EvolutionConfig:
     wait_for_limit: bool = False
     check_forge_pool: bool = True
     allow_invalid_base: bool = False  # evolve a base deck that fails validation; mutations then repair what swaps can
+    confirm_games: int = 40  # the final best against the base, on games both play and neither was chosen on; 0 for none
 
     def __post_init__(self) -> None:
         self.base_deck = Path(self.base_deck)
@@ -224,6 +225,8 @@ class EvolutionConfig:
             raise ValueError("crossover_rate must be in [0.0, 1.0].")
         if not self.stage_games or any(g < 1 for g in self.stage_games):
             raise ValueError("stage_games must be a non-empty tuple of positive integers.")
+        if self.confirm_games < 0:
+            raise ValueError("confirm_games must be >= 0.")
         if not (0.0 <= self.borda_weight <= 1.0):
             raise ValueError("borda_weight must be in [0.0, 1.0].")
         if self.pilot not in ("llm", "random"):
@@ -268,6 +271,7 @@ class EvolutionConfig:
             "opponent_effort": self.opponent_effort,
             "session_turns": self.session_turns,
             "allow_invalid_base": self.allow_invalid_base,
+            "confirm_games": self.confirm_games,
             "max_calls": self.max_calls,
             "max_cost_usd": self.max_cost_usd,
         }
@@ -1439,7 +1443,8 @@ def _build_default_evaluator(
             base_project,
             use_primers=config.primers,
         )
-        eval_out = config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"]
+        eval_out = (Path(candidate["eval_dir"]) if candidate.get("eval_dir")
+                    else config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"])
         eval_out.mkdir(parents=True, exist_ok=True)
 
         needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
@@ -1565,48 +1570,103 @@ def _load_base_deck(
     return commanders, main_cards, project
 
 
-def _update_hall_of_fame(
-    hall_of_fame: list[dict],
-    evaluated: Sequence[dict],
-    base_main: Sequence[str],
-    *,
-    limit: int = 10,
-) -> list[dict]:
-    """Maintain top-`limit` unique decks across all generations sorted by fitness."""
-    by_sig: dict[tuple[str, ...], dict] = {}
-    for entry in hall_of_fame:
-        sig = _deck_signature(entry["main"])
-        by_sig[sig] = entry
+def _best_record(cand: dict, base_main: Sequence[str]) -> dict:
+    """A generation's best finalist, as best.txt and the confirmation take it."""
+    keys = ("id", "generation", "origin", "stage_reached", "games", "wins", "win_rate", "avg_borda", "fitness", "excluded_games")
+    return {**{key: cand.get(key) for key in keys}, "commanders": list(cand["commanders"]), "main": list(cand["main"]),
+            "diff_vs_base": deck_diff_vs_base(base_main, cand["main"])}
 
-    for cand in evaluated:
-        sig = _deck_signature(cand["main"])
-        record = {
-            "id": cand["id"],
-            "generation": cand["generation"],
-            "origin": cand["origin"],
-            "stage_reached": cand.get("stage_reached", 1),
-            "games": cand.get("games", 0),
-            "wins": cand.get("wins", 0),
-            "win_rate": cand.get("win_rate", 0.0),
-            "avg_borda": cand.get("avg_borda", 0.0),
-            "fitness": cand.get("fitness", 0.0),
-            "commanders": list(cand["commanders"]),
-            "main": list(cand["main"]),
-            "diff_vs_base": deck_diff_vs_base(base_main, cand["main"]),
-        }
-        prev = by_sig.get(sig)
-        if prev is None or (record["stage_reached"], record["fitness"], record["games"]) > (
-            prev.get("stage_reached", 0),
-            prev.get("fitness", 0.0),
-            prev.get("games", 0),
-        ):
-            by_sig[sig] = record
 
-    ranked = sorted(
-        by_sig.values(),
-        key=lambda e: (-e.get("stage_reached", 0), -e.get("fitness", 0.0), -e.get("avg_borda", 0.0), e["id"]),
-    )
-    return ranked[:limit]
+# The confirmation's seeds start far past any generation's (gen * 100_000 + stage * 10_000), so the best is measured on
+# games it was not chosen on.
+_CONFIRM_SEED_OFFSET = 50_000_000
+
+
+def _confirmation_pods(config: EvolutionConfig) -> list[tuple[int, list[Path], int]]:
+    """`(seed, pod, games)` for each block of the confirmation. A gauntlet of three is one pod; a larger one is split into
+    pods of about ten games, rotated as the generations' are, so the verdict is not one pod's."""
+    if len(config.opponents) == 3:
+        return [(config.seed + _CONFIRM_SEED_OFFSET, list(config.opponents), config.confirm_games)]
+    n_pods = max(1, round(config.confirm_games / 10))
+    sizes = [config.confirm_games // n_pods + (1 if k < config.confirm_games % n_pods else 0) for k in range(n_pods)]
+    return [
+        (config.seed + _CONFIRM_SEED_OFFSET + k * 1_000, select_pod_opponents(config.opponents, generation=-1, stage=k, seed=config.seed), n)
+        for k, n in enumerate(sizes)
+        if n
+    ]
+
+
+def _t_critical_95(df: int) -> float:
+    """Student's t two-sided 95% critical value, by bisection on its p-value."""
+    lo, hi = 0.0, 1_000.0
+    for _ in range(100):
+        mid = (lo + hi) / 2.0
+        lo, hi = (mid, hi) if _two_sided_t_p(mid, df) > 0.05 else (lo, mid)
+    return hi
+
+
+def paired_difference(best_games: Sequence[dict], base_games: Sequence[dict], *, borda_weight: float) -> dict:
+    """The best deck's fitness minus the base's, game by game on the same games (same seed, seats and pod, paired by
+    `game`), with its standard error and 95% interval. A pair in which either deck's pilot fell back to Forge's AI is
+    left out, as fitness leaves such games out."""
+    base_by_game = {record["game"]: record for record in base_games}
+    diffs: list[float] = []
+    dropped = 0
+    for record in best_games:
+        other = base_by_game.get(record["game"])
+        if other is None:
+            continue
+        if record.get("own_fallbacks") or other.get("own_fallbacks"):
+            dropped += 1
+            continue
+        diffs.append(compute_fitness(float(record["won"]), float(record["borda"]), borda_weight=borda_weight)
+                     - compute_fitness(float(other["won"]), float(other["borda"]), borda_weight=borda_weight))
+    n = len(diffs)
+    mean = sum(diffs) / n if n else None
+    se = ci = None
+    if n >= 2:
+        se = math.sqrt(sum((d - mean) ** 2 for d in diffs) / (n - 1) / n)
+        half = _t_critical_95(n - 1) * se
+        ci = [round(mean - half, 6), round(mean + half, 6)]
+    distinguishable = ci is not None and (ci[0] > 0.0 or ci[1] < 0.0)
+    dropped_note = f"; {dropped} pair(s) left out for AI fallbacks" if dropped else ""
+    if ci is None:
+        verdict = f"Too few paired games ({n}) for an interval; the best cannot be told apart from the base{dropped_note}."
+    elif not distinguishable:
+        verdict = (f"Not distinguishable from the base deck: {mean:+.3f} fitness per game, 95% CI {ci[0]:+.3f} to "
+                   f"{ci[1]:+.3f} includes zero ({n} paired games{dropped_note}).")
+    else:
+        verdict = (f"The best deck {'beat' if mean > 0 else 'did worse than'} the base: {mean:+.3f} fitness per game, "
+                   f"95% CI {ci[0]:+.3f} to {ci[1]:+.3f} ({n} paired games{dropped_note}).")
+    return {"pairs": n, "dropped_fallback_pairs": dropped, "mean_diff": round(mean, 6) if mean is not None else None,
+            "se": round(se, 6) if se is not None else None, "ci95": ci, "distinguishable": distinguishable, "verdict": verdict}
+
+
+def confirmation_summary(results: dict[str, dict], *, borda_weight: float) -> dict:
+    """The confirmation's verdict from its batches, keyed `"<block>:base"` and `"<block>:best"`."""
+    blocks = sorted({key.split(":", 1)[0] for key in results}, key=int)
+    best = [results[f"{k}:best"] for k in blocks]
+    base = [results[f"{k}:base"] for k in blocks]
+
+    def pooled_fitness(batches: list[dict]) -> float:
+        games = sum(r["games"] for r in batches)
+        if not games:
+            return 0.0
+        return compute_fitness(sum(r["wins"] for r in batches) / games,
+                               sum(r["avg_borda"] * r["games"] for r in batches) / games, borda_weight=borda_weight)
+
+    totals = {"best_fitness": pooled_fitness(best), "base_fitness": pooled_fitness(base),
+              "games_each": sum(r["games"] + r["excluded_games"] for r in best)}
+    if any(r.get("per_game") is None for r in (*best, *base)):
+        diff = totals["best_fitness"] - totals["base_fitness"]
+        return {**totals, "pairs": 0, "mean_diff": round(diff, 6), "se": None, "ci95": None, "distinguishable": False,
+                "verdict": f"{diff:+.3f} fitness against the base, but without per-game records there is no standard "
+                           "error: not distinguishable from the base deck on this evidence."}
+
+    def games_of(label: str) -> list[dict]:  # a game is known by its block and its id: same seed, seats and pod
+        return [{**record, "game": f"{k}:{record['game']}"} for k in blocks for record in results[f"{k}:{label}"]["per_game"]]
+
+    return {**totals, **paired_difference(games_of("best"), games_of("base"), borda_weight=borda_weight)}
 
 
 def _render_best_diff(
@@ -1616,6 +1676,7 @@ def _render_best_diff(
     *,
     card_db: CardDatabase | None = None,
     combos: Sequence[Sequence[str]] | None = None,
+    confirmation: dict | None = None,
 ) -> str:
     """Render a readable Markdown diff of the best evolved deck vs the base deck."""
     diff = deck_diff_vs_base(base_main, best["main"])
@@ -1624,8 +1685,10 @@ def _render_best_diff(
         f"# Best Evolved Deck: {best['id']}",
         "",
         f"- **Commander(s):** {', '.join(commanders)}",
-        f"- **Found in generation:** {best['generation']} ({best['origin']})",
-        f"- **Fitness:** {best['fitness']:.4f} (Borda {best['avg_borda'] * 100:.1f}%, WR {best['win_rate'] * 100:.1f}%, {best['wins']}/{best['games']} games)",
+        f"- **Chosen in generation:** {best['generation']} ({best['origin']}), the best of its finalists, all measured on the same games",
+        f"- **Fitness where chosen:** {best['fitness']:.4f} (Borda {best['avg_borda'] * 100:.1f}%, WR {best['win_rate'] * 100:.1f}%, "
+        f"{best['wins']}/{best['games']} games); biased upward, since it is the best of several on those games",
+        f"- **Against the base on fresh games:** {confirmation['verdict'] if confirmation else 'not confirmed yet'}",
         f"- **Bracket:** {bracket_info.get('min_bracket', bracket_info.get('bracket', '?'))} "
         f"({bracket_info.get('bracket_name', '')}) "
         f"(GCs: {len(bracket_info.get('game_changers') or [])}, PFM: {len(bracket_info.get('permanent_fast_mana') or [])})",
@@ -1652,10 +1715,11 @@ def _write_best_artifacts(
     *,
     card_db: CardDatabase | None = None,
     combos: Sequence[Sequence[str]] | None = None,
+    confirmation: dict | None = None,
 ) -> None:
     (out_dir / "best.txt").write_text(format_decklist_mtgo(commanders, best["main"]), encoding="utf-8")
     (out_dir / "best_diff.md").write_text(
-        _render_best_diff(best, base_main, commanders, card_db=card_db, combos=combos),
+        _render_best_diff(best, base_main, commanders, card_db=card_db, combos=combos, confirmation=confirmation),
         encoding="utf-8",
     )
 
@@ -1847,8 +1911,8 @@ def run_evolution(
                 "generations_history": [],
                 "last_population": [],
                 "partial_generation": None,
-                "hall_of_fame": [],
                 "best_candidate": None,
+                "confirmation": None,
                 "total_games": 0,
                 "total_excluded_games": 0,
                 "total_llm_calls": 0,
@@ -1915,7 +1979,6 @@ def run_evolution(
         start_gen = int(state.get("completed_generations", 0))
         if start_gen >= config.generations:
             echo(f"Evolution already completed {start_gen}/{config.generations} generation(s).")
-            return state
 
         for gen in range(start_gen, config.generations):
             gen_dir = out_dir / f"gen-{gen:03d}"
@@ -2125,11 +2188,10 @@ def run_evolution(
             }
             _write_json_atomic(gen_dir / "summary.json", gen_summary)
 
-            # Update cumulative Hall of Fame and best deck artifacts
-            hof = _update_hall_of_fame(state.get("hall_of_fame") or [], evaluated_pop, base_main)
-            best_all_time = hof[0]
-            _write_json_atomic(out_dir / "hall_of_fame.json", hof)
-            _write_best_artifacts(out_dir, best_all_time, base_main, commanders, card_db=card_db, combos=combos)
+            # The best is chosen among this generation's finalists only: they played the same games. A best kept across
+            # generations compares scores from different pods, and the luckiest of many draws wins it (winner's curse).
+            best = _best_record(gen_best, base_main)
+            _write_best_artifacts(out_dir, best, base_main, commanders, card_db=card_db, combos=combos)
 
             state["completed_generations"] = gen + 1
             state["generations_history"].append(
@@ -2148,8 +2210,7 @@ def run_evolution(
             )
             state["last_population"] = evaluated_pop
             state["partial_generation"] = None
-            state["hall_of_fame"] = hof
-            state["best_candidate"] = best_all_time
+            state["best_candidate"] = best
             state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
             t0 = time.monotonic()
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
@@ -2161,6 +2222,50 @@ def run_evolution(
                 f"WR={gen_best['win_rate'] * 100:.1f}% | mean={mean_fit:.4f}"
             )
 
+        # Confirmation: the best against the base on fresh seeds and pods that both decks play, game for game. The best
+        # won a selection on its generation's games, so its score there is biased upward; on games it was not chosen
+        # on, the paired difference is not.
+        best = state.get("best_candidate")
+        if best is None or config.confirm_games == 0:
+            return state
+        confirmation = state.get("confirmation") or {}
+        if confirmation.get("best_id") != best["id"] or confirmation.get("games") != config.confirm_games:
+            confirmation = {"best_id": best["id"], "games": config.confirm_games, "results": {}, "summary": None}
+            state["confirmation"] = confirmation
+        if confirmation["summary"] is None:
+            if _deck_signature(best["main"]) == _deck_signature(base_main):
+                confirmation["summary"] = {"same_as_base": True, "distinguishable": False,
+                                           "verdict": "The best deck is the base deck: there is nothing to confirm."}
+            else:
+                confirm_dir = out_dir / "confirm"
+                confirm_dir.mkdir(parents=True, exist_ok=True)
+                decks: dict[str, dict] = {}
+                for label, main in (("base", base_main), ("best", best["main"])):
+                    path = confirm_dir / f"{label}.txt"
+                    path.write_text(format_decklist_mtgo(commanders, main), encoding="utf-8")
+                    decks[label] = {"id": f"confirm-{label}", "generation": -1, "origin": label,
+                                    "commanders": list(commanders), "main": list(main), "deck_path": str(path)}
+                echo(f"[Confirmation] {best['id']} against the base deck, {config.confirm_games} game(s) each on shared seeds")
+                for block, (seed, pod, n_games) in enumerate(_confirmation_pods(config)):
+                    for label, deck in decks.items():
+                        res = evaluate(
+                            confirmation["results"],
+                            f"{block}:{label}",
+                            candidate={**deck, "eval_dir": str(confirm_dir / "evals" / f"pod-{block}" / label)},
+                            opponents=pod,
+                            games=n_games,
+                            seed=seed,
+                            generation=-1,
+                            stage=block,
+                        )
+                        if res is None:
+                            return state
+                confirmation["summary"] = confirmation_summary(confirmation["results"], borda_weight=config.borda_weight)
+            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            _write_json_atomic(state_path, state)
+            _write_best_artifacts(out_dir, best, base_main, commanders, card_db=card_db, combos=combos,
+                                  confirmation=confirmation["summary"])
+            echo(f"[Confirmation] {confirmation['summary']['verdict']}")
         return state
     finally:
         if owns_db and card_db is not None:
@@ -2187,6 +2292,8 @@ def render_evolution_report(state: dict) -> str:
     ]
     if excluded := int(state.get("total_excluded_games") or 0):
         lines.append(f"  {excluded} game(s) left out of fitness: the deck under test fell back to Forge's AI in them")
+    if state.get("halted"):
+        lines.append(f"  STOPPED: {'; '.join(state['halted'])}")
     if state.get("total_llm_calls") or state.get("total_cost_usd"):
         lines.append(
             f"  LLM telemetry: {state.get('total_llm_calls', 0)} call(s), "
@@ -2203,19 +2310,15 @@ def render_evolution_report(state: dict) -> str:
                 f"{row['mean_fitness']:>8.4f}  {row['best_id']} ({row.get('best_origin', '')})"
             )
 
-    hof = state.get("hall_of_fame") or []
-    if hof:
+    summary = (state.get("confirmation") or {}).get("summary")
+    if best:
         lines.append("")
-        lines.append("HALL OF FAME (top 5)")
-        lines.append("  #  id                gen  origin     games  win%   borda%  fitness  swaps")
-        for rank, entry in enumerate(hof[:5], start=1):
-            n_swaps = len((entry.get("diff_vs_base") or {}).get("added") or [])
-            lines.append(
-                f"  {rank}  {entry['id']:<16}  {entry['generation']:>3}  {entry['origin']:<9}  "
-                f"{entry['games']:>5}  {entry['win_rate'] * 100:>4.1f}%  {entry['avg_borda'] * 100:>5.1f}%  "
-                f"{entry['fitness']:>7.4f}  {n_swaps:>5}"
-            )
-
+        lines.append(f"BEST  {best['id']}, the best finalist of generation {best['generation']} on the games they shared "
+                     f"(fitness {best['fitness']:.4f} there, biased upward by the choice)")
+        if summary:
+            lines.append(f"CONFIRMATION  {summary['verdict']}")
+        elif int(cfg.get("confirm_games") or 0) > 0:
+            lines.append("CONFIRMATION  not run yet: resume the run to play it")
     if best:
         diff = best.get("diff_vs_base") or {}
         removed = diff.get("removed") or []

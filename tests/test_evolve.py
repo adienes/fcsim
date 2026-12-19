@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import random
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from fcsim.forge.evolve import (
     game_records,
     load_pool_file,
     mutate_deck,
+    paired_difference,
     render_evolution_report,
     run_evolution,
     select_pod_opponents,
@@ -647,7 +649,6 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
 
     # 3. Verify all output artifacts exist and parse cleanly
     assert (out_dir / "evolve_state.json").is_file()
-    assert (out_dir / "hall_of_fame.json").is_file()
     assert (out_dir / "best.txt").is_file()
     assert (out_dir / "best_diff.md").is_file()
     assert (out_dir / "gen-000" / "cand-00.txt").is_file()
@@ -655,13 +656,16 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
     best_dl = read_decklist(out_dir / "best.txt")
     assert sum(e.count for e in best_dl.commanders) + sum(e.count for e in best_dl.main) == 100
 
-    hof = json.loads((out_dir / "hall_of_fame.json").read_text(encoding="utf-8"))
-    assert len(hof) >= 1
-    assert hof[0]["fitness"] == best["fitness"]
+    # The best is the last generation's best finalist, chosen among decks that played the same games
+    last = json.loads((out_dir / "gen-003" / "summary.json").read_text(encoding="utf-8"))
+    assert best["id"] == last["best_id"] and best["generation"] == 3 and best["stage_reached"] == 2
+
+    # This evaluator gives no per-game records, so the confirmation cannot pair games and says so
+    assert "no standard error" in state["confirmation"]["summary"]["verdict"]
 
     report = render_evolution_report(state)
     assert "FORGE EVOLUTION REPORT" in report
-    assert "HALL OF FAME" in report
+    assert "CONFIRMATION" in report
     assert "BEST DECK DIFF VS BASE" in report
     assert compute_fitness(0.5, 0.7, borda_weight=0.6) == pytest.approx(0.62)
 
@@ -693,6 +697,7 @@ def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Pa
         land_bounds=(34, 40),
         seed=99,
         pilot="random",
+        confirm_games=0,
     )
 
     with pytest.raises(RuntimeError, match="Simulated interruption"):
@@ -725,6 +730,7 @@ def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Pa
         land_bounds=(34, 40),
         seed=99,
         pilot="random",
+        confirm_games=0,
     )
     call_log_3: list[dict] = []
     eval_3 = _make_deterministic_evaluator(card_scores, call_log_3)
@@ -789,6 +795,7 @@ def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Pat
         land_bounds=(34, 40),
         seed=7,
         pilot="random",
+        confirm_games=0,
     )
     call_log: list[dict] = []
     state = run_evolution(cfg, evaluator=_make_deterministic_evaluator(card_scores, call_log), role_map=role_map, echo=lambda _: None)
@@ -824,7 +831,7 @@ def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytes
     argv = ["forge", "evolve", str(base_path), "--pool", str(pool_file), "--opponents", *map(str, opponents[:3]),
             "--out", str(tmp_path / "out"), "--json"]
     assert cli.main(argv) == 0
-    assert seen[0].max_cost_usd == 10.0 and seen[0].max_calls == 3000
+    assert seen[0].max_cost_usd == 10.0 and seen[0].max_calls == 3000 and seen[0].confirm_games == 40
 
     assert cli.main([*argv, "--max-cost", "none", "--max-calls", "12"]) == 0
     assert seen[1].max_cost_usd is None and seen[1].max_calls == 12
@@ -838,7 +845,7 @@ def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytes
 def _small_config(tmp_path: Path, base_path: Path, opponents, pool, locked, **given) -> EvolutionConfig:
     settings = dict(base_deck=base_path, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "run", generations=2,
                     population_size=4, elites=2, stage_games=(4, 6), target_bracket=3, locked_cards=locked,
-                    land_bounds=(34, 40), seed=11, pilot="random")
+                    land_bounds=(34, 40), seed=11, pilot="random", confirm_games=0)
     return EvolutionConfig(**{**settings, **given})
 
 
@@ -974,3 +981,63 @@ def test_games_where_the_tested_deck_fell_back_are_left_out_of_fitness(tmp_path:
     assert excluded > 0 and state["total_excluded_games"] == excluded and summary["excluded_games"] == excluded
     assert state["total_games"] == 4 * 4
     assert f"{excluded} game(s) left out of fitness" in render_evolution_report(state)
+
+
+# ---------------------------------------------------------------------------
+# 10. The final best and its confirmation against the base
+# ---------------------------------------------------------------------------
+
+
+def test_with_all_decks_equal_the_confirmation_finds_no_difference(tmp_path: Path):
+    """Every deck wins a quarter of its games (fitness 0.40). The best of a generation's finalists scores above that on
+    the games it was chosen on; against the base on fresh shared games it is not told apart from it."""
+    cmd, base_main, base_path, opponents, pool, role_map, locked, _ = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=3, population_size=6,
+                           stage_games=(4, 8), confirm_games=40)
+    state = run_evolution(config, evaluator=_make_per_game_evaluator({}, calls, deck_noise=True), role_map=role_map,
+                          echo=lambda _: None)
+    best, summary = state["best_candidate"], state["confirmation"]["summary"]
+    assert best["generation"] == 2 and best["origin"] != "base"
+    assert best["fitness"] > 0.40 + 0.05  # the luckiest of several on the games it was chosen on
+    assert summary["pairs"] == 40 and not summary["distinguishable"]
+    assert summary["ci95"][0] <= 0.0 <= summary["ci95"][1] and summary["se"] > 0
+    assert summary["verdict"].startswith("Not distinguishable from the base deck")
+    assert "Not distinguishable from the base deck" in render_evolution_report(state)
+    assert "Not distinguishable from the base deck" in (tmp_path / "run" / "best_diff.md").read_text(encoding="utf-8")
+
+    # Base and best play the same seeds and pods, block by block, on seeds no generation used
+    confirm = [c for c in calls if c["generation"] == -1]
+    generation_seeds = {c["seed"] for c in calls if c["generation"] >= 0}
+    assert len(confirm) == 8 and sum(c["games"] for c in confirm) == 80
+    for block in range(4):
+        pair = [c for c in confirm if c["stage"] == block]
+        assert sorted(c["id"] for c in pair) == ["confirm-base", "confirm-best"]
+        assert pair[0]["seed"] == pair[1]["seed"] not in generation_seeds and pair[0]["opponents"] == pair[1]["opponents"]
+
+    # Done is done: a resume plays nothing more
+    again: list[dict] = []
+    run_evolution(config, evaluator=_make_per_game_evaluator({}, again, deck_noise=True), role_map=role_map, echo=lambda _: None)
+    assert again == []
+
+
+def test_a_real_improvement_is_confirmed(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, _ = _setup_evolution_fixture(tmp_path)
+    scores = {f"Weak Card {i:02d}": -0.01 for i in range(15)} | {f"Super Upgrade {i:02d}": 0.06 for i in range(8)}
+    config = _small_config(tmp_path, base_path, opponents[:3], pool, locked, generations=3, population_size=6,
+                           stage_games=(4, 8), swaps_per_mutation=(2, 3), confirm_games=40)
+    state = run_evolution(config, evaluator=_make_per_game_evaluator(scores, []), role_map=role_map, echo=lambda _: None)
+    summary = state["confirmation"]["summary"]
+    assert summary["distinguishable"] and summary["mean_diff"] > 0 and summary["ci95"][0] > 0
+    assert summary["verdict"].startswith("The best deck beat the base")
+
+
+def test_paired_difference_leaves_out_pairs_with_fallbacks():
+    best = [{"game": f"g{i}", "won": i < 3, "borda": 1.0 if i < 3 else 0.0, "own_fallbacks": int(i == 9)} for i in range(10)]
+    base = [{"game": f"g{i}", "won": i < 1, "borda": 1.0 if i < 1 else 0.0, "own_fallbacks": int(i == 8)} for i in range(10)]
+    result = paired_difference(best, base, borda_weight=0.6)
+    assert result["pairs"] == 8 and result["dropped_fallback_pairs"] == 2
+    assert result["mean_diff"] == pytest.approx(2 / 8)
+    sd = math.sqrt((2 * (1 - 0.25) ** 2 + 6 * 0.25**2) / 7)
+    assert result["se"] == pytest.approx(sd / math.sqrt(8), abs=1e-6)
+    assert result["ci95"][0] < 0 < result["ci95"][1] and "includes zero" in result["verdict"]

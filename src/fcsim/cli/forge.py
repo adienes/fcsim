@@ -147,6 +147,9 @@ def parsers(commands) -> None:
     evo.add_argument("--elites", type=int, default=2, help="Top elites preserved each generation (default 2)")
     evo.add_argument("--stage-games", default="4,8", help="Comma-separated Successive Halving game schedule per stage (default 4,8)")
     evo.add_argument("--swaps", default="1,3", help="Min,max card swaps per mutation (default 1,3)")
+    evo.add_argument("--confirm-games", type=int, default=40,
+                     help="Games the final best and the base deck each play on the same fresh seeds and pods, for a paired "
+                     "difference with its standard error; 0 to skip (default 40)")
     evo.add_argument("--crossover-rate", type=float, default=0.4, help="Fraction of non-elite offspring built by package crossover (default 0.4)")
     evo.add_argument("--target-bracket", type=int, default=3, help="WotC Dec 2026 bracket ceiling (1-5, or 0 for none; default 3)")
     evo.add_argument("--lock", action="append", default=[], metavar="CARD", help="Card name that mutations must never cut (repeatable)")
@@ -388,6 +391,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             swaps_per_mutation=swaps_range,
             crossover_rate=args.crossover_rate,
             stage_games=stage_games,
+            confirm_games=args.confirm_games,
             target_bracket=target_bracket,
             locked_cards=frozenset(locked),
             land_bounds=land_bounds,
