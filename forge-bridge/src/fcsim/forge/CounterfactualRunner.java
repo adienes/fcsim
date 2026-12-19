@@ -773,6 +773,9 @@ final class CounterfactualRunner {
                 }
 
                 if ((api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll) && originHasLibrary) {
+                    if (!isTargetController && !canSearchOpponentLibrary(sa, target)) {
+                        continue;
+                    }
                     // Check if EVERY comma-separated ChangeType clause is strictly a land type (fixes fetchlands!)
                     if (isStrictLandOnlyChangeType(sa.getParamOrDefault("ChangeType", ""))) {
                         isLandOnlyTutor = true;
@@ -799,14 +802,9 @@ final class CounterfactualRunner {
                 }
             }
 
-            // If an opponent casts a library-search spell (e.g., Praetor's Grasp, Bribery, Acquire),
-            // check whether it can search the target player's library; if so, route conservatively to FROM_START.
+            // If an opponent casts a library-search spell that can search target's library (e.g., Bribery, Praetor's
+            // Grasp, Scheming Symmetry targeting us, Collective Voyage), route conservatively to FROM_START.
             if (!isTargetController && (isTutor || isLandOnlyTutor)) {
-                String defined = rootSa.getParamOrDefault("Defined", "").toLowerCase();
-                if (!defined.isEmpty() && defined.equals("you")) {
-                    // Opponent searching their own library only -> does not touch targetPlayer's library
-                    return;
-                }
                 int round = Math.max(1, baseTracker.getCurrentRound());
                 int turn = Math.max(1, baseTracker.getTotalTurns());
                 Set<Integer> libIds = new HashSet<>();
@@ -869,7 +867,28 @@ final class CounterfactualRunner {
                     || sw.inPaper.getRules().getType().isLand();
         }
 
-        /** True iff ChangeType is non-empty and EVERY comma-separated alternative is strictly a land type (e.g. fetchlands). */
+        private static final Set<String> LAND_TYPES = Set.of(
+                "land", "plains", "island", "swamp", "mountain", "forest",
+                "desert", "gate", "locus", "cave", "sphere", "town");
+
+        /** True iff an opponent's library-searching ChangeZone sub-ability can search {@code target}'s library. */
+        private static boolean canSearchOpponentLibrary(SpellAbility sa, Player target) {
+            if (sa.usesTargeting()) {
+                if (sa.getTargets() != null && !sa.getTargets().isEmpty()) {
+                    return sa.getTargets().contains(target);
+                }
+                return true;
+            }
+            // In Forge ChangeZone scripts, omitted Defined$ (or Defined$ You) searches only the activating player.
+            String defined = sa.getParamOrDefault("Defined", "").trim().toLowerCase();
+            if (!defined.isEmpty() && !defined.equals("you")) {
+                return true;
+            }
+            String ct = sa.getParamOrDefault("ChangeType", "").toLowerCase();
+            return ct.contains("oppown") || ct.contains("targeted");
+        }
+
+        /** True iff ChangeType is non-empty and EVERY comma-separated alternative is strictly a land type (incl. basic subtypes). */
         static boolean isStrictLandOnlyChangeType(String changeType) {
             if (changeType == null || changeType.isBlank()) return false;
             String[] clauses = changeType.split(",");
@@ -878,7 +897,18 @@ final class CounterfactualRunner {
                 String c = raw.trim().toLowerCase();
                 if (c.isEmpty()) continue;
                 sawAny = true;
-                if (c.contains("nonland") || !c.contains("land")) {
+                boolean hasLandType = false;
+                for (String tok : c.split("\\.")) {
+                    String t = tok.trim();
+                    if (t.isEmpty()) continue;
+                    if (t.equals("nonland") || t.startsWith("!land")) {
+                        return false;
+                    }
+                    if (LAND_TYPES.contains(t)) {
+                        hasLandType = true;
+                    }
+                }
+                if (!hasLandType) {
                     return false;
                 }
             }
