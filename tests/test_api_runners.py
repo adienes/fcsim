@@ -20,7 +20,7 @@ from fcsim.agents import (
     UnusableReply,
     make_runner,
 )
-from fcsim.agents.api import _DECISION_FORMAT, _strict_form
+from fcsim.agents.api import _DECISION_FORMAT, anthropic_cost_usd, _strict_form
 from fcsim.forge.agent import SeatAgent, answer_schema
 from fcsim.cli import parser
 
@@ -178,9 +178,9 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "number", "why"} and fmt["required"] == ["why"]
     assert len(req1["body"]["messages"]) == 1  # stateless: no history growth
 
-    # Exact Haiku 5.5 pricing ($1/M in, $1.25/M cache write, $0.10/M cache read, $5/M out)
-    expected_c1 = (100 * 1.0 + 2000 * 1.25 + 20 * 5.0) / 1_000_000.0
-    expected_c2 = (120 * 1.0 + 2000 * 0.10 + 15 * 5.0) / 1_000_000.0
+    # Haiku 5.5 at the docs' prices for prompts up to 100,000 tokens: $0.10 in, $0.125 5-minute write, $0.01 hit, $0.50 out
+    expected_c1 = (100 * 0.10 + 2000 * 0.125 + 20 * 0.50) / 1_000_000.0
+    expected_c2 = (120 * 0.10 + 2000 * 0.01 + 15 * 0.50) / 1_000_000.0
     assert r1.cost_usd == pytest.approx(expected_c1)
     assert r2.cost_usd == pytest.approx(expected_c2)
     assert budget.calls == 3
@@ -587,3 +587,54 @@ def test_effort_is_checked_before_any_call():
         AnthropicApiRunner(model="claude-haiku-5-5", effort="extreme", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
     runner = AnthropicApiRunner(model="claude-haiku-5-5", effort="", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
     assert runner.effort is None
+
+
+@pytest.mark.parametrize(("model", "usage", "dollars"), [
+    # Each line is the docs' "Model pricing" row times the tokens, worked by hand: base input, 5m write (1.25x base),
+    # 1h write (2x base), cache hit, output.
+    ("claude-opus-5-5", dict(input_tokens=1000, cache_read_tokens=50_000, cache_creation_tokens=4000, output_tokens=300),
+     1000 * 4 + 50_000 * 0.20 + 4000 * 5 + 300 * 20),
+    ("claude-sonnet-5-5", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 2 + 50_000 * 0.10 + 300 * 10),
+    ("claude-fable-5-2", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 8 + 50_000 * 0.20 + 300 * 40),
+    ("claude-mythos-5-1", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 10 + 50_000 * 0.25 + 300 * 50),
+    ("claude-fable-5", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 10 + 50_000 * 1 + 300 * 50),
+    ("claude-sonnet-5", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 2 + 50_000 * 0.20 + 300 * 10),
+    ("claude-haiku-4-5-20251001", dict(input_tokens=1000, cache_read_tokens=50_000, output_tokens=300), 1000 * 1 + 50_000 * 0.10 + 300 * 5),
+    ("claude-opus-4-1", dict(input_tokens=1000, output_tokens=300), 1000 * 15 + 300 * 75),
+    # 1-hour writes at 2x base: 3000 of the 4000 written
+    ("claude-opus-5", dict(input_tokens=100, cache_creation_tokens=4000, cache_creation_1h_tokens=3000, output_tokens=10),
+     100 * 5 + 1000 * 6.25 + 3000 * 10 + 10 * 25),
+    # Haiku 5.5 at exactly 100,000 prompt tokens pays the lower prices; one more, counting cache reads, pays the higher on all
+    ("claude-haiku-5-5", dict(input_tokens=2000, cache_read_tokens=97_000, cache_creation_tokens=1000, output_tokens=100),
+     2000 * 0.10 + 97_000 * 0.01 + 1000 * 0.125 + 100 * 0.50),
+    ("claude-haiku-5-5", dict(input_tokens=2001, cache_read_tokens=97_000, cache_creation_tokens=1000, output_tokens=100),
+     2001 * 0.50 + 97_000 * 0.05 + 1000 * 0.625 + 100 * 2.50),
+])
+def test_anthropic_prices_match_the_docs(model, usage, dollars):
+    assert anthropic_cost_usd(model, **usage) == pytest.approx(dollars / 1_000_000.0)
+
+
+def test_a_model_without_a_price_fails_loudly_only_under_a_cost_limit():
+    assert anthropic_cost_usd("claude-opus-9", input_tokens=10, output_tokens=10) is None
+    assert anthropic_cost_usd("claude-mythos-preview", input_tokens=10, output_tokens=10) is None  # not on the pricing page
+    with pytest.raises(RunnerError, match="no price for model 'claude-opus-9'.*--max-cost"):
+        AnthropicApiRunner(model="claude-opus-9", api_key="sk-ant-test", base_url="http://127.0.0.1:9",
+                           budget=Budget(max_calls=10, max_cost_usd=5.0))
+    # Without a cost limit it runs, and its calls are counted as unpriced rather than free
+    with _MockServer(lambda idx, req: (200, {}, {**_reply('{"choices": [0], "why": "Keep."}')[2], "model": "claude-opus-9"})) as srv:
+        budget = Budget(max_calls=10, max_cost_usd=None)
+        with AnthropicApiRunner(model="claude-opus-9", api_key="sk-ant-test", base_url=srv.url, budget=budget) as runner:
+            agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="sys")
+            agent.decide(_FRAME)
+    assert budget.unpriced_calls == 1 and budget.to_dict()["estimated_cost_usd"] is None
+    assert agent.unpriced_calls == 1 and agent.cost_usd == 0.0
+
+
+def test_a_reply_from_a_snapshot_the_table_lacks_is_priced_as_the_model_asked_for():
+    body = {**_reply('{"choices": [0], "why": "Keep."}')[2], "model": "claude-sonnet-5-5-preview",
+            "usage": {"input_tokens": 1000, "output_tokens": 100, "cache_creation": {"ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 0}}}
+    with _MockServer(lambda idx, req: (200, {}, body)) as srv:
+        with AnthropicApiRunner(model="claude-sonnet-5-5", api_key="sk-ant-test", base_url=srv.url) as runner:
+            reply = runner.ask("sys", "prompt", schema=_DECISION_SCHEMA)
+    assert reply.model == "claude-sonnet-5-5-preview" and reply.cost_usd == pytest.approx((1000 * 2 + 100 * 10) / 1_000_000.0)

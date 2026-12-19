@@ -146,6 +146,46 @@ def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: P
     assert len(list(tmp_path.rglob("result.json"))) == 2  # the third game was never begun
 
 
+def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    import fcsim.forge.pod as pod_module
+
+    class FakeWorker:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def start(self):
+            pass
+
+        def close(self):
+            pass
+
+        def run_game(self, *, game_id, seed, seats, on_decision, **_):
+            on_decision({**_MULLIGAN, "seat": 0})
+            return {"kind": "game_result", "game_id": game_id, "seed": seed, "winner": seats[0]["name"], "is_draw": False,
+                    "stats": {"rounds": 1, "seats": []}}
+
+    class Unpriced(FakeRunner):
+        def ask(self, *args, **kwargs):
+            reply = super().ask(*args, **kwargs)
+            reply.cost_usd = None
+            return reply
+
+    monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
+    monkeypatch.setattr(pod_module, "_load_seat_specs", lambda paths, *a, **k: [
+        {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
+         "tags": []}
+        for i in range(len(paths))])
+    lines: list[str] = []
+    pod_module.play_forge_batch(
+        ["a", "b"], None, games=1, workers=1, seed=1, llm_seats="0", budget=Budget(max_calls=10, max_cost_usd=None),
+        shuffle_seats=False, out_root=tmp_path, runner_factory=lambda i, name: Unpriced([{"choices": [0], "why": "Keep."}]),
+        echo=lines.append)
+    (result,) = [json.loads(p.read_text()) for p in tmp_path.rglob("result.json")]
+    assert result["llm"]["estimated_cost_usd"] is None and result["llm"]["by_seat"]["Deck0"]["unpriced_calls"] == 1
+    assert any("LLM 1 calls (cost unknown)" in line for line in lines)
+    assert "not counting 1 game(s) with unpriced calls" in render_report(aggregate_forge([tmp_path]))
+
+
 def test_the_decisions_log_keeps_indices_labels_and_why(tmp_path: Path):
     log_path = tmp_path / "decisions.jsonl"
     agent = SeatAgent(seat_index=1, name="Gandalf", runner=ScriptedRunner([

@@ -364,6 +364,7 @@ class Pilot:
     calls: int = 0
     seconds: float = 0.0
     cost_usd: float = 0.0
+    unpriced_calls: int = 0  # calls with no price: `cost_usd` leaves them out, so it is a floor, not an estimate
     fallbacks: int = 0
     fallback_reasons: Counter[str] = field(default_factory=Counter)
     history: list[dict] = field(default_factory=list)
@@ -477,6 +478,8 @@ class SeatAgent(Pilot):
             self.calls += 1
             if reply.cost_usd is not None:
                 self.cost_usd += reply.cost_usd
+            else:
+                self.unpriced_calls += 1
             cost += reply.estimated_cost_usd or 0.0
             err = err or check_answer(frame, reply.data)
             if err is None:

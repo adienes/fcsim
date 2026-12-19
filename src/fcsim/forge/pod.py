@@ -353,13 +353,16 @@ def play_forge_batch(
             res["llm"] = {
                 "calls": sum(a.calls for a in agents.values()),
                 "seconds": round(sum(a.seconds for a in agents.values()), 2),
-                "estimated_cost_usd": round(sum(a.cost_usd for a in agents.values()), 4),
+                # None, not a low figure, when any call had no price
+                "estimated_cost_usd": None if any(a.unpriced_calls for a in agents.values())
+                else round(sum(a.cost_usd for a in agents.values()), 4),
                 "fallbacks": sum(a.fallbacks for a in agents.values()),
                 "by_seat": {
                     a.name: {
                         "calls": a.calls,
                         "seconds": round(a.seconds, 2),
-                        "estimated_cost_usd": round(a.cost_usd, 4),
+                        "estimated_cost_usd": None if a.unpriced_calls else round(a.cost_usd, 4),
+                        "unpriced_calls": a.unpriced_calls,
                         "fallbacks": a.fallbacks,
                         "fallback_reasons": dict(a.fallback_reasons.most_common()),
                     }
@@ -386,7 +389,8 @@ def play_forge_batch(
         elapsed_s = (res.get("elapsed_ms") or 0) / 1000.0
         llm_note = ""
         if "llm" in res:
-            llm_note = f" | LLM {res['llm']['calls']} calls (${res['llm']['estimated_cost_usd']:.2f})"
+            cost = res["llm"]["estimated_cost_usd"]
+            llm_note = f" | LLM {res['llm']['calls']} calls ({'cost unknown' if cost is None else f'${cost:.2f}'})"
         safe_echo(f"  [{game_num:>3}/{games}] seed={g_seed} -> {winner:<16} R{rounds:<2} ({elapsed_s:.1f}s){llm_note}")
         return res
 

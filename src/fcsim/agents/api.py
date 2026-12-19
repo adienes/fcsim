@@ -44,23 +44,37 @@ _MAX_RETRY_AFTER = 900.0  # seconds: past this a header is more likely a mistake
 # Protects shared Budget instances accessed concurrently across Forge worker threads.
 _BUDGET_LOCK = threading.Lock()
 
-# Prices in USD per 1M tokens: (input_per_m, output_per_m).
-# Matched by longest prefix against the lowercased model name.
-_ANTHROPIC_PRICES: dict[str, tuple[float, float]] = {
-    "claude-opus-5": (5.0, 25.0),
-    "claude-sonnet-5": (3.0, 15.0),
-    "claude-haiku-5": (1.0, 5.0),
-    "claude-opus-4-6": (5.0, 25.0),
-    "claude-opus-4-5": (5.0, 25.0),
-    "claude-opus-4": (15.0, 75.0),
-    "claude-3-opus": (15.0, 75.0),
-    "claude-sonnet-4": (3.0, 15.0),
-    "claude-3-7-sonnet": (3.0, 15.0),
-    "claude-3-5-sonnet": (3.0, 15.0),
-    "claude-haiku-4-5": (1.0, 5.0),
-    "claude-3-5-haiku": (0.80, 4.0),
-    "claude-3-haiku": (0.25, 1.25),
+# USD per million tokens as (base input, cache hit, output), from the docs' pricing page, "Model pricing". Cache hits are
+# listed rather than derived: they are 0.025x base input on Fable and Mythos 5.1-5.2, 0.05x on Opus 5.5 and Sonnet 5.5, and
+# 0.1x elsewhere. Cache writes are derived ("Prompt caching": 5-minute writes 1.25x base input, 1-hour writes 2x). Each
+# model maps prompt lengths to rates: a request whose prompt (input, cache reads and cache writes together) is over a key
+# pays that key's rates ("Long context pricing": Haiku 5.5 over 100,000 tokens). Keys are exact model ids, matched after
+# a date suffix is removed: a prefix match once priced Haiku 5.5 as Haiku 5's guess, and would price a new model as an old one.
+_ANTHROPIC_PRICES: dict[str, dict[int, tuple[float, float, float]]] = {
+    "claude-fable-5-2": {0: (8.0, 0.20, 40.0)},
+    "claude-mythos-5-2": {0: (8.0, 0.20, 40.0)},
+    "claude-fable-5-1": {0: (10.0, 0.25, 50.0)},
+    "claude-mythos-5-1": {0: (10.0, 0.25, 50.0)},
+    "claude-fable-5": {0: (10.0, 1.0, 50.0)},
+    "claude-mythos-5": {0: (10.0, 1.0, 50.0)},
+    "claude-opus-5-5": {0: (4.0, 0.20, 20.0)},
+    "claude-opus-5": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-8": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-7": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-6": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-5": {0: (5.0, 0.50, 25.0)},
+    "claude-opus-4-1": {0: (15.0, 1.50, 75.0)},
+    "claude-opus-4": {0: (15.0, 1.50, 75.0)},
+    "claude-sonnet-5-5": {0: (2.0, 0.10, 10.0)},
+    "claude-sonnet-5": {0: (2.0, 0.20, 10.0)},
+    "claude-sonnet-4-6": {0: (3.0, 0.30, 15.0)},
+    "claude-sonnet-4-5": {0: (3.0, 0.30, 15.0)},
+    "claude-sonnet-4": {0: (3.0, 0.30, 15.0)},
+    "claude-haiku-5-5": {0: (0.10, 0.01, 0.50), 100_000: (0.50, 0.05, 2.50)},
+    "claude-haiku-4-5": {0: (1.0, 0.10, 5.0)},
 }
+_CACHE_WRITE_5M = 1.25
+_CACHE_WRITE_1H = 2.0
 
 # Prices in USD per 1M tokens: (input_per_m, cache_read_per_m, output_per_m).
 _GEMINI_PRICES: dict[str, tuple[float, float, float]] = {
@@ -194,6 +208,11 @@ def _match_prefix(model: str, table: dict[str, Any]) -> Any | None:
     return best_val
 
 
+def _anthropic_rates(model: str) -> dict[int, tuple[float, float, float]] | None:
+    key = re.sub(r"[-@]\d{8}$", "", model.lower().strip().rsplit("/", 1)[-1])
+    return _ANTHROPIC_PRICES.get(key)
+
+
 def anthropic_cost_usd(
     model: str,
     *,
@@ -201,15 +220,21 @@ def anthropic_cost_usd(
     output_tokens: int,
     cache_read_tokens: int = 0,
     cache_creation_tokens: int = 0,
+    cache_creation_1h_tokens: int = 0,
 ) -> float | None:
-    rates = _match_prefix(model, _ANTHROPIC_PRICES)
-    if rates is None:
+    """List price of one request. `cache_creation_tokens` is every cache write, of which `cache_creation_1h_tokens` went to
+    the 1-hour cache. None for a model not in the table."""
+    tiers = _anthropic_rates(model)
+    if tiers is None:
         return None
-    in_rate, out_rate = rates
+    prompt = input_tokens + cache_read_tokens + cache_creation_tokens
+    in_rate, hit_rate, out_rate = tiers[max(over for over in tiers if over == 0 or prompt > over)]
+    writes_1h = min(cache_creation_1h_tokens, cache_creation_tokens)
     return (
         input_tokens * in_rate
-        + cache_creation_tokens * (in_rate * 1.25)
-        + cache_read_tokens * (in_rate * 0.10)
+        + (cache_creation_tokens - writes_1h) * in_rate * _CACHE_WRITE_5M
+        + writes_1h * in_rate * _CACHE_WRITE_1H
+        + cache_read_tokens * hit_rate
         + output_tokens * out_rate
     ) / 1_000_000.0
 
@@ -440,6 +465,13 @@ class _BaseApiRunner:
         self._sleep = sleep
         self._client = _KeepAliveClient(base_url, timeout=timeout)
         self._warned_unpriced = False
+        if self._expect_priced and self.budget.max_cost_usd is not None and not self._priced(model):
+            raise RunnerError(f"{self.backend} has no price for model {model!r}, so --max-cost "
+                              f"(${self.budget.max_cost_usd:.2f}) cannot be kept. Add its prices to the table in "
+                              f"agents/api.py, or run without --max-cost and bound the run with --max-calls.")
+
+    def _priced(self, model: str) -> bool:
+        return True
 
     @property
     def connections_opened(self) -> int:
@@ -592,6 +624,9 @@ class AnthropicApiRunner(_BaseApiRunner):
             sleep=sleep,
         )
 
+    def _priced(self, model: str) -> bool:
+        return _anthropic_rates(model) is not None
+
     def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         payload: dict[str, Any] = {
             "model": self.model,
@@ -639,12 +674,15 @@ class AnthropicApiRunner(_BaseApiRunner):
             "cache_creation_input_tokens": cache_create,
         }
         model_used = str(body.get("model") or self.model)
+        writes = usage.get("cache_creation") if isinstance(usage.get("cache_creation"), dict) else {}
+        # The reply names the model that ran; a name the table lacks (a new snapshot id) is priced as the one asked for.
         cost = anthropic_cost_usd(
-            model_used,
+            model_used if self._priced(model_used) else self.model,
             input_tokens=in_tok,
             output_tokens=out_tok,
             cache_read_tokens=cache_read,
             cache_creation_tokens=cache_create,
+            cache_creation_1h_tokens=int(writes.get("ephemeral_1h_input_tokens") or 0),
         )
 
         # Thinking blocks come first and are empty by default; the answer is the text.
@@ -720,6 +758,9 @@ class GeminiApiRunner(_BaseApiRunner):
             retry_delays=retry_delays,
             sleep=sleep,
         )
+
+    def _priced(self, model: str) -> bool:
+        return _match_prefix(model, _GEMINI_PRICES) is not None
 
     def _thinking_budget(self) -> int | None:
         if self.effort is None or self.effort not in _GEMINI_EFFORT_BUDGETS:
