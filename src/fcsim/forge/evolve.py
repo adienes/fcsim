@@ -26,7 +26,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from collections.abc import Set as AbstractSet
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -38,6 +38,7 @@ from ..workshop.project import DeckProject, deck_argument
 from ..workshop.static import primary_type, roles
 from .pod import play_forge_batch
 from .runtime import ForgeWorker
+from .tags import read_deck_combos
 
 BASIC_LANDS: frozenset[str] = frozenset(
     {
@@ -111,8 +112,15 @@ def two_card_combo_present(card_names: Sequence[str], combos: Sequence[Sequence[
     """Whether a declared two-card combo is wholly in the deck; None when no combos were declared (unchecked)."""
     if combos is None:
         return None
-    names = set(card_names)
-    return any(len(combo) == 2 and all(card in names for card in combo) for combo in combos)
+    names = {normalize_name(card) for card in card_names}
+    return any(len(combo) == 2 and all(normalize_name(card) in names for card in combo) for combo in combos)
+
+
+def combo_locks(combos: Sequence[Sequence[str]] | None, main_cards: Sequence[str]) -> frozenset[str]:
+    """The pieces of the declared combos that the deck runs. Locked, so no mutation or crossover splits a combo: a combo
+    piece is judged by its combo, which a per-card cut cannot see."""
+    in_deck = {normalize_name(card): card for card in main_cards}
+    return frozenset(in_deck[norm] for combo in combos or () for card in combo if (norm := normalize_name(card)) in in_deck)
 
 
 def classify_deck_bracket(card_names: Sequence[str], *, card_db: CardDatabase | None = None,
@@ -521,8 +529,10 @@ def validate_candidate(
     card_db: CardDatabase | None = None,
     land_cards: AbstractSet[str] | None = None,
     role_map: dict[str, Any] | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> tuple[bool, list[str]]:
-    """Validate a candidate Commander deck against size, singleton, locked cards, land bounds, legality, and bracket rules."""
+    """Validate a candidate Commander deck against size, singleton, locked cards, land bounds, legality, and bracket rules.
+    `combos` are the base deck's declared combos (deck.toml): without them two-card combos go unchecked."""
     issues: list[str] = []
 
     if not commanders:
@@ -591,7 +601,8 @@ def validate_candidate(
 
     # Dec 14, 2026 WotC Bracket compliance check
     if target_bracket is not None:
-        ok_b, b_reasons = check_bracket_compliance([*commanders, *main_cards], target_bracket, card_db=card_db)
+        ok_b, b_reasons = check_bracket_compliance([*commanders, *main_cards], target_bracket, card_db=card_db,
+                                                   combos=combos)
         if not ok_b:
             issues.extend(b_reasons)
 
@@ -683,6 +694,7 @@ def mutate_deck(
     land_bounds: tuple[int, int] | None = None,
     commanders: Sequence[str] = (),
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
     max_attempts: int = 80,
 ) -> tuple[list[str], list[tuple[str, str]]]:
     """Mutate `parent_main` by performing up to `n_swaps` valid swaps from `pool_cards`.
@@ -716,6 +728,7 @@ def mutate_deck(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
+        combos=combos,
     )
     current_issue_count = len(parent_issues)
 
@@ -734,7 +747,7 @@ def mutate_deck(
 
         # If parent currently violates bracket rules, strongly prioritize cutting violating cards
         if not parent_valid and target_bracket is not None:
-            info = classify_deck_bracket([*commanders, *current], card_db=card_db)
+            info = classify_deck_bracket([*commanders, *current], card_db=card_db, combos=combos)
             max_gc, max_pfm = _BRACKET_LIMITS[target_bracket]
             violating: set[str] = set()
             if max_pfm is not None and len(info.get("permanent_fast_mana") or []) > max_pfm:
@@ -804,6 +817,7 @@ def mutate_deck(
                 card_db=card_db,
                 land_cards=land_cards,
                 role_map=role_map,
+                combos=combos,
             )
             if ok or (not parent_valid and len(trial_issues) < current_issue_count):
                 current = trial
@@ -910,6 +924,7 @@ def crossover_decks(
     commanders: Sequence[str] = (),
     card_db: CardDatabase | None = None,
     role_map: dict[str, Any] | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> tuple[list[str], dict]:
     """Package-aware crossover combining non-overlapping diffs `(parent_a - base)` and `(parent_b - base)`.
 
@@ -998,6 +1013,7 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
+        combos=combos,
     )
     if ok:
         return candidate, {
@@ -1024,6 +1040,7 @@ def crossover_decks(
             card_db=card_db,
             land_cards=land_cards,
             role_map=role_map,
+            combos=combos,
         )
         if trial_ok:
             accepted.append((src, sw))
@@ -1040,6 +1057,7 @@ def crossover_decks(
         card_db=card_db,
         land_cards=land_cards,
         role_map=role_map,
+        combos=combos,
     )
     return current_deck, {
         "shared": [sw for src, sw in accepted if src == "shared"],
@@ -1090,6 +1108,7 @@ def select_next_generation(
     role_map: dict[str, Any] | None = None,
     card_db: CardDatabase | None = None,
     generation: int = 1,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> list[dict]:
     """Produce generation `generation` of size `config.population_size` via elitism, crossover, and mutation."""
     ranked = sorted(evaluated_population, key=_candidate_rank_key)
@@ -1167,6 +1186,7 @@ def select_next_generation(
                     commanders=commanders,
                     card_db=card_db,
                     role_map=role_map,
+                    combos=combos,
                 )
                 sig = _deck_signature(child_main)
                 if sig in seen_sigs:
@@ -1184,6 +1204,7 @@ def select_next_generation(
                         land_bounds=config.land_bounds,
                         commanders=commanders,
                         card_db=card_db,
+                        combos=combos,
                     )
                     meta["nudge_swaps"] = extra_swaps
                     sig = _deck_signature(child_main)
@@ -1217,6 +1238,7 @@ def select_next_generation(
                     land_bounds=config.land_bounds,
                     commanders=commanders,
                     card_db=card_db,
+                    combos=combos,
                 )
                 sig = _deck_signature(mutant_main)
                 if sig not in seen_sigs:
@@ -1249,6 +1271,7 @@ def select_next_generation(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             seen_sigs.add(_deck_signature(mutant_main))
             next_pop.append(
@@ -1518,10 +1541,11 @@ def _render_best_diff(
     commanders: Sequence[str],
     *,
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> str:
     """Render a readable Markdown diff of the best evolved deck vs the base deck."""
     diff = deck_diff_vs_base(base_main, best["main"])
-    bracket_info = classify_deck_bracket([*commanders, *best["main"]], card_db=card_db)
+    bracket_info = classify_deck_bracket([*commanders, *best["main"]], card_db=card_db, combos=combos)
     lines = [
         f"# Best Evolved Deck: {best['id']}",
         "",
@@ -1553,10 +1577,11 @@ def _write_best_artifacts(
     commanders: Sequence[str],
     *,
     card_db: CardDatabase | None = None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> None:
     (out_dir / "best.txt").write_text(format_decklist_mtgo(commanders, best["main"]), encoding="utf-8")
     (out_dir / "best_diff.md").write_text(
-        _render_best_diff(best, base_main, commanders, card_db=card_db),
+        _render_best_diff(best, base_main, commanders, card_db=card_db, combos=combos),
         encoding="utf-8",
     )
 
@@ -1570,6 +1595,7 @@ def _build_initial_population(
     rng: random.Random,
     role_map: dict[str, Any] | None,
     card_db: CardDatabase | None,
+    combos: Sequence[Sequence[str]] | None = None,
 ) -> list[dict]:
     """Create Generation 0: Candidate 0 is the unmodified base deck; rest are valid mutants."""
     pop: list[dict] = [
@@ -1603,6 +1629,7 @@ def _build_initial_population(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             sig = _deck_signature(mutant_main)
             if sig not in seen_sigs:
@@ -1623,6 +1650,7 @@ def _build_initial_population(
                 land_bounds=config.land_bounds,
                 commanders=commanders,
                 card_db=card_db,
+                combos=combos,
             )
             created = (mutant_main, swaps)
             seen_sigs.add(_deck_signature(mutant_main))
@@ -1685,6 +1713,7 @@ def run_evolution(
             commanders = list(state["commanders"])
             base_main = list(state["base_main"])
             pool_cards = list(state["pool_cards"])
+            combos = state.get("combos")
             _, base_project = deck_argument(config.base_deck)
             echo(
                 f"Resuming evolution in {out_dir} from generation {state.get('completed_generations', 0)}/{config.generations}"
@@ -1693,15 +1722,17 @@ def run_evolution(
             commanders, base_main, base_project = _load_base_deck(config.base_deck, card_db)
             if not commanders:
                 raise ValueError(f"Base deck {config.base_deck} has no commander.")
+            combos = read_deck_combos(config.base_deck)
             # Before anything is spent: every candidate descends from the base, and an invalid one makes invalid children
             base_ok, base_issues = validate_candidate(
                 commanders,
                 base_main,
                 target_bracket=config.target_bracket,
-                locked_cards=config.locked_cards,
+                locked_cards=config.locked_cards | combo_locks(combos, base_main),
                 land_bounds=config.land_bounds,
                 card_db=card_db,
                 role_map=role_map if role_map is not None else build_role_map(base_main, card_db=card_db),
+                combos=combos,
             )
             if not base_ok and not config.allow_invalid_base:
                 raise ValueError(
@@ -1728,6 +1759,7 @@ def run_evolution(
                 "commanders": commanders,
                 "base_main": base_main,
                 "pool_cards": pool_cards,
+                "combos": combos,  # as declared when the run began: the constraints stay those every candidate met
                 "rejected_pool": rejected_pool,
                 "base_validation": {"valid": base_ok, "issues": base_issues},
                 "completed_generations": 0,
@@ -1744,6 +1776,8 @@ def run_evolution(
             _write_json_atomic(state_path, state)
 
         effective_role_map = role_map if role_map is not None else build_role_map([*base_main, *pool_cards], card_db=card_db)
+        # The run's constraints: the owner's locks and every piece of a declared combo the base runs
+        run_config = replace(config, locked_cards=config.locked_cards | combo_locks(combos, base_main))
 
         eval_fn = evaluator
         if eval_fn is None:
@@ -1770,22 +1804,24 @@ def run_evolution(
                         commanders,
                         base_main,
                         pool_cards,
-                        config=config,
+                        config=run_config,
                         rng=gen_rng,
                         role_map=effective_role_map,
                         card_db=card_db,
+                        combos=combos,
                     )
                 else:
                     population = select_next_generation(
                         state["last_population"],
                         base_main,
                         pool_cards,
-                        config=config,
+                        config=run_config,
                         rng=gen_rng,
                         commanders=commanders,
                         role_map=effective_role_map,
                         card_db=card_db,
                         generation=gen,
+                        combos=combos,
                     )
                 cached_stage_results = {}
 
@@ -1980,7 +2016,7 @@ def run_evolution(
             hof = _update_hall_of_fame(state.get("hall_of_fame") or [], evaluated_pop, base_main)
             best_all_time = hof[0]
             _write_json_atomic(out_dir / "hall_of_fame.json", hof)
-            _write_best_artifacts(out_dir, best_all_time, base_main, commanders, card_db=card_db)
+            _write_best_artifacts(out_dir, best_all_time, base_main, commanders, card_db=card_db, combos=combos)
 
             state["completed_generations"] = gen + 1
             state["generations_history"].append(

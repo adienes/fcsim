@@ -199,6 +199,37 @@ def test_run_evolution_refuses_an_invalid_base_before_playing(tmp_path: Path):
     assert state["completed_generations"] == 1 and state["base_validation"]["valid"] is False
 
 
+def test_validate_candidate_checks_declared_two_card_combos():
+    cmd, main = _make_synthetic_deck(extra_cards=["Piece A", "Piece B"])
+    combos = [["Piece A", "Piece B"], ["Piece A", "Piece C", "Piece D"]]
+    ok, issues = validate_candidate(cmd, main, target_bracket=3, combos=combos)
+    assert not ok and any("2-card combo" in issue for issue in issues)
+    assert validate_candidate(cmd, main, target_bracket=4, combos=combos)[0]
+    assert validate_candidate(cmd, main, target_bracket=3, combos=[["Piece A", "Piece C"]])[0]  # not all in the deck
+
+
+def test_run_evolution_locks_combo_pieces_and_checks_combos_on_every_candidate(tmp_path: Path):
+    cmd, base_main, _, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    project = tmp_path / "base"
+    project.mkdir()
+    base_path = _write_deck_file(project / "list.txt", cmd, base_main)
+    # A three-card line among the weakest cards, and a two-card one whose second piece is the pool's most tempting card
+    (project / "deck.toml").write_text(
+        'combos = [["Weak Card 00", "Weak Card 01", "Weak Card 02"], ["Weak Card 03", "Super Upgrade 00"]]\n',
+        encoding="utf-8")
+    card_scores["Super Upgrade 00"] = 0.5
+    config = EvolutionConfig(base_deck=base_path, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
+                             generations=3, population_size=6, stage_games=(4, 8), target_bracket=3,
+                             locked_cards=locked, land_bounds=(34, 40), seed=5, pilot="random")
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map,
+                          echo=lambda _: None)
+    assert state["combos"][0] == ["Weak Card 00", "Weak Card 01", "Weak Card 02"]
+    for g in range(3):
+        for cand in json.loads((tmp_path / "out" / f"gen-{g:03d}" / "summary.json").read_text())["candidates"]:
+            assert {"Weak Card 00", "Weak Card 01", "Weak Card 02", "Weak Card 03"} <= set(cand["main"]), cand["id"]
+            assert "Super Upgrade 00" not in cand["main"], cand["id"]  # would complete a two-card combo in Bracket 3
+
+
 # ---------------------------------------------------------------------------
 # 2. compute_cut_weights
 # ---------------------------------------------------------------------------
