@@ -16,6 +16,7 @@ from fcsim.forge.evolve import (
     compute_fitness,
     crossover_decks,
     format_decklist_mtgo,
+    game_records,
     load_pool_file,
     mutate_deck,
     render_evolution_report,
@@ -910,3 +911,66 @@ def test_resume_refuses_settings_that_break_shared_seeds_or_constraints(tmp_path
     state = run_evolution(extended, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
                           echo=lambda _: None)
     assert state["completed_generations"] == 2
+
+
+# ---------------------------------------------------------------------------
+# 9. Games in which a seat fell back to Forge's AI
+# ---------------------------------------------------------------------------
+
+
+def _make_per_game_evaluator(card_scores: dict[str, float], call_log: list[dict], *, deck_noise: bool = False,
+                             own_fallback=lambda candidate, game: False):
+    """Game-by-game outcomes, as the Forge evaluator reports them. A game's luck comes from its seed alone, the same for
+    every deck (common random numbers), unless `deck_noise` gives each deck its own luck in each game too."""
+
+    def evaluator(*, candidate: dict, opponents: list[Path], games: int, seed: int, generation: int, stage: int) -> dict:
+        call_log.append({"id": candidate["id"], "generation": generation, "stage": stage, "games": games, "seed": seed,
+                         "opponents": [str(p) for p in opponents], "main": list(candidate["main"])})
+        strength = sum(card_scores.get(c, 0.0) for c in candidate["main"])
+        deck_key = "|".join(sorted(candidate["main"])) if deck_noise else ""
+        per_game = []
+        for i in range(games):
+            luck = random.Random(f"{seed}-{i}-{deck_key}")
+            won = luck.random() < min(0.95, max(0.02, 0.25 + strength))
+            per_game.append({"game": f"game-{i + 1:03d}", "won": won, "borda": 1.0 if won else luck.choice([0.0, 1 / 3, 2 / 3]),
+                             "own_fallbacks": int(own_fallback(candidate, i)), "other_fallbacks": int(i % 5 == 0)})
+        return {"per_game": per_game, "attribution": {}, "estimated_cost_usd": 0.01 * games, "llm_calls": 5 * games}
+
+    return evaluator
+
+
+def test_game_records_read_wins_borda_and_fallbacks():
+    seats = [{"name": "Talrand", "ai_fallbacks": 2}, {"name": "Opp A"}, {"name": "Opp B", "ai_fallbacks": 1}, {"name": "Opp C"}]
+    games = [
+        {"game_id": "game-002", "winner": "Opp A", "stats": {"seats": seats, "finish_order": [["Opp A"], ["Talrand"], ["Opp B"], ["Opp C"]]}},
+        {"game_id": "game-001", "winner": "Talrand", "stats": {"seats": [{"name": "Talrand"}, {"name": "Opp A"}], "finish_order": [["Talrand"], ["Opp A"]]}},
+        {"game_id": "game-003", "stopped": "subscription limit"},
+    ]
+    assert game_records(games, "Talrand") == [
+        {"game": "game-001", "won": True, "borda": 1.0, "own_fallbacks": 0, "other_fallbacks": 0},
+        {"game": "game-002", "won": False, "borda": pytest.approx(2 / 3), "own_fallbacks": 2, "other_fallbacks": 1},
+    ]
+
+
+def test_games_where_the_tested_deck_fell_back_are_left_out_of_fitness(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    falls_back = lambda candidate, game: "Weak Card 00" in candidate["main"] and game % 2 == 0  # noqa: E731
+    calls: list[dict] = []
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, stage_games=(4,))
+    state = run_evolution(config, evaluator=_make_per_game_evaluator(card_scores, calls, own_fallback=falls_back),
+                          role_map=role_map, echo=lambda _: None)
+    summary = json.loads((tmp_path / "run" / "gen-000" / "summary.json").read_text(encoding="utf-8"))
+    for cand in summary["candidates"]:
+        fell_back = "Weak Card 00" in cand["main"]
+        assert (cand["games"], cand["excluded_games"]) == ((2, 2) if fell_back else (4, 0)), cand["id"]
+        assert cand["fallback_games"] == (2 if fell_back else 1)  # game 1 had an opponent fall back too
+        assert cand["stages"][0]["excluded_games"] == cand["excluded_games"]
+    base = next(c for c in summary["candidates"] if c["origin"] == "base")
+    counted = [g for g in _make_per_game_evaluator(card_scores, [])(candidate=base, opponents=[], games=4, seed=calls[0]["seed"],
+                                                                     generation=0, stage=0)["per_game"] if not falls_back(base, int(g["game"][-3:]) - 1)]
+    assert base["win_rate"] == pytest.approx(sum(g["won"] for g in counted) / 2)
+    assert base["avg_borda"] == pytest.approx(sum(g["borda"] for g in counted) / 2, abs=1e-6)
+    excluded = sum(c["excluded_games"] for c in summary["candidates"])
+    assert excluded > 0 and state["total_excluded_games"] == excluded and summary["excluded_games"] == excluded
+    assert state["total_games"] == 4 * 4
+    assert f"{excluded} game(s) left out of fitness" in render_evolution_report(state)

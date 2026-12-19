@@ -37,7 +37,9 @@ from ..cards.brackets import classify_bracket, fits_bracket
 from ..workshop.project import DeckProject, deck_argument
 from ..workshop.static import primary_type, roles
 from .pod import play_forge_batch
+from .report import load_games
 from .runtime import ForgeWorker
+from .stats import borda_scores, extract_finish_order, stratified_card_attribution
 from .tags import read_deck_combos
 
 BASIC_LANDS: frozenset[str] = frozenset(
@@ -1371,6 +1373,28 @@ def _prepare_candidate_deck_arg(
     return proj_dir
 
 
+def game_records(games: Sequence[dict], deck_name: str) -> list[dict]:
+    """One record per finished game of `deck_name`: whether it won, its Borda score, and how often its own seat and the
+    others fell back to Forge's AI (`ai_fallbacks` in the seat stats). A game a limit stopped is not finished."""
+    records: list[dict] = []
+    for game in games:
+        if game.get("stopped"):
+            continue
+        seats = (game.get("stats") or {}).get("seats") or []
+        own = next((seat for seat in seats if seat.get("name") == deck_name), None)
+        if own is None:
+            continue
+        winner = game.get("winner")
+        records.append({
+            "game": str(game.get("game_id") or len(records)),
+            "won": not (game.get("is_draw") or winner is None) and winner == deck_name,
+            "borda": borda_scores(extract_finish_order(game)).get(deck_name, 0.5),
+            "own_fallbacks": int(own.get("ai_fallbacks") or 0),
+            "other_fallbacks": sum(int(seat.get("ai_fallbacks") or 0) for seat in seats if seat is not own),
+        })
+    return sorted(records, key=lambda record: record["game"])
+
+
 def _build_default_evaluator(
     config: EvolutionConfig,
     card_db: CardDatabase,
@@ -1458,18 +1482,15 @@ def _build_default_evaluator(
             decks = summary.get("decks") or {}
             seat0_name = next(iter(decks), "")
 
-        deck_stats = (summary.get("decks") or {}).get(seat0_name) or {}
-        n_played = int(deck_stats.get("games") or 0)
-        wins = int(deck_stats.get("wins") or 0)
-        win_rate = float(deck_stats.get("win_rate") or 0.0)
-        avg_borda = float(deck_stats.get("avg_borda") if deck_stats.get("avg_borda") is not None else win_rate)
-        attribution = (summary.get("cards") or {}).get(seat0_name) or {}
+        # Fitness and card attribution from the games the deck's own pilot played throughout: where it fell back to
+        # Forge's AI, part of the game measured Forge's play of the deck, not the pilot's
+        games = load_games([batch_dir])
+        per_game = game_records(games, seat0_name)
+        piloted = {record["game"] for record in per_game if not record["own_fallbacks"]}
+        attribution = stratified_card_attribution([g for g in games if str(g.get("game_id")) in piloted], seat0_name)
 
         return {
-            "games": n_played,
-            "wins": wins,
-            "win_rate": win_rate,
-            "avg_borda": avg_borda,
+            "per_game": per_game,
             "attribution": attribution,
             "estimated_cost_usd": (budget.cost_usd - cost_before) if budget is not None
             else float(summary.get("estimated_cost_usd") or 0.0),
@@ -1487,20 +1508,37 @@ def _build_default_evaluator(
 
 
 def _normalize_eval_result(raw: dict, requested_games: int) -> dict:
-    """Normalize an evaluator return dict into standard fields."""
-    games = int(raw.get("games") if raw.get("games") is not None else requested_games)
-    if "wins" in raw and raw["wins"] is not None:
-        wins = int(raw["wins"])
-        win_rate = float(raw["win_rate"]) if raw.get("win_rate") is not None else (wins / games if games else 0.0)
+    """Normalize an evaluator return dict into standard fields. With per-game records (`per_game`, as `game_records`
+    gives them), the games in which the deck under test fell back to Forge's AI are left out of `games`, `wins` and
+    `avg_borda` and counted in `excluded_games`; `fallback_games` counts the games in which any seat fell back."""
+    per_game = raw.get("per_game")
+    if per_game is not None:
+        counted = [record for record in per_game if not record.get("own_fallbacks")]
+        games = len(counted)
+        wins = sum(1 for record in counted if record.get("won"))
+        win_rate = wins / games if games else 0.0
+        avg_borda = sum(float(record.get("borda", 0.5)) for record in counted) / games if games else 0.0
+        excluded = len(per_game) - games
+        fallback_games = sum(1 for record in per_game if record.get("own_fallbacks") or record.get("other_fallbacks"))
     else:
-        win_rate = float(raw.get("win_rate") or 0.0)
-        wins = round(win_rate * games)
-    avg_borda = float(raw["avg_borda"]) if raw.get("avg_borda") is not None else win_rate
+        games = int(raw.get("games") if raw.get("games") is not None else requested_games)
+        if "wins" in raw and raw["wins"] is not None:
+            wins = int(raw["wins"])
+            win_rate = float(raw["win_rate"]) if raw.get("win_rate") is not None else (wins / games if games else 0.0)
+        else:
+            win_rate = float(raw.get("win_rate") or 0.0)
+            wins = round(win_rate * games)
+        avg_borda = float(raw["avg_borda"]) if raw.get("avg_borda") is not None else win_rate
+        excluded = int(raw.get("excluded_games") or 0)
+        fallback_games = int(raw.get("fallback_games") or 0)
     return {
         "games": games,
         "wins": wins,
         "win_rate": round(win_rate, 6),
         "avg_borda": round(avg_borda, 6),
+        "excluded_games": excluded,
+        "fallback_games": fallback_games,
+        "per_game": per_game,
         "attribution": raw.get("attribution") or {},
         "estimated_cost_usd": float(raw.get("estimated_cost_usd") or 0.0),
         "llm_calls": int(raw.get("llm_calls") or 0),
@@ -1812,6 +1850,7 @@ def run_evolution(
                 "hall_of_fame": [],
                 "best_candidate": None,
                 "total_games": 0,
+                "total_excluded_games": 0,
                 "total_llm_calls": 0,
                 "total_cost_usd": 0.0,
                 "wall_seconds": 0.0,
@@ -1867,7 +1906,8 @@ def run_evolution(
                 halt(list(res["halted"]))
                 return None
             cache[key] = res
-            state["total_games"] = int(state.get("total_games", 0)) + res["games"]
+            state["total_games"] = int(state.get("total_games", 0)) + res["games"] + res["excluded_games"]
+            state["total_excluded_games"] = int(state.get("total_excluded_games", 0)) + res["excluded_games"]
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
             _write_json_atomic(state_path, state)
             return res
@@ -1931,6 +1971,8 @@ def run_evolution(
                     "attribution": {},
                     "llm_calls": 0,
                     "cost_usd": 0.0,
+                    "excluded_games": 0,
+                    "fallback_games": 0,
                 }
                 for c in population
             }
@@ -1974,11 +2016,14 @@ def run_evolution(
                     a["stage_reached"] = stage_idx + 1
                     a["llm_calls"] += norm_res["llm_calls"]
                     a["cost_usd"] = round(a["cost_usd"] + norm_res["estimated_cost_usd"], 4)
+                    a["excluded_games"] += norm_res["excluded_games"]
+                    a["fallback_games"] += norm_res["fallback_games"]
                     a["stages"].append(
                         {
                             "stage": stage_idx,
                             "seed": stage_seed,
                             "games": norm_res["games"],
+                            "excluded_games": norm_res["excluded_games"],
                             "wins": norm_res["wins"],
                             "win_rate": norm_res["win_rate"],
                             "avg_borda": norm_res["avg_borda"],
@@ -2049,6 +2094,10 @@ def run_evolution(
                     "attribution": a["attribution"],
                     "llm_calls": a["llm_calls"],
                     "cost_usd": a["cost_usd"],
+                    # games left out of fitness because this deck's pilot fell back to Forge's AI, and games in
+                    # which any seat did
+                    "excluded_games": a["excluded_games"],
+                    "fallback_games": a["fallback_games"],
                 }
                 evaluated_pop.append(rec)
 
@@ -2067,6 +2116,7 @@ def run_evolution(
                 "best_win_rate": gen_best["win_rate"],
                 "best_borda": gen_best["avg_borda"],
                 "best_origin": gen_best["origin"],
+                "excluded_games": sum(c["excluded_games"] for c in evaluated_pop),
                 "stages": stage_logs,
                 "candidates": [
                     {k: v for k, v in c.items() if k != "attribution"}
@@ -2093,6 +2143,7 @@ def run_evolution(
                     "best_win_rate": gen_best["win_rate"],
                     "best_borda": gen_best["avg_borda"],
                     "best_origin": gen_best["origin"],
+                    "excluded_games": sum(c["excluded_games"] for c in evaluated_pop),
                 }
             )
             state["last_population"] = evaluated_pop
@@ -2134,6 +2185,8 @@ def render_evolution_report(state: dict) -> str:
     lines = [
         f"FORGE EVOLUTION REPORT  {len(history)} generation(s) | {total_games} game(s) | {bracket_lbl} | Best fitness: {best_fit}",
     ]
+    if excluded := int(state.get("total_excluded_games") or 0):
+        lines.append(f"  {excluded} game(s) left out of fitness: the deck under test fell back to Forge's AI in them")
     if state.get("total_llm_calls") or state.get("total_cost_usd"):
         lines.append(
             f"  LLM telemetry: {state.get('total_llm_calls', 0)} call(s), "
