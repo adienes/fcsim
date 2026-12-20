@@ -224,6 +224,12 @@ class PersistentStreamRunner:
                 pass
             self._scratch = None
 
+    def starts_session(self, system: str) -> bool:
+        """Whether the next ask starts a new conversation, with nothing said before in its context."""
+        with self._lock:
+            return (self._proc is None or self._proc.poll() is not None or self._turns_in_session >= self.max_turns
+                    or system != self._system)
+
     def _ensure_session_locked(self, system: str) -> None:
         needs_restart = (
             self._proc is None

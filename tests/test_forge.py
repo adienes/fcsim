@@ -18,6 +18,7 @@ from fcsim.forge.agent import (
     answer_schema,
     build_system_prompt,
     check_answer,
+    clean_text,
     format_decision_prompt,
     format_state,
 )
@@ -108,6 +109,51 @@ def test_a_spent_budget_stops_the_game_instead_of_handing_it_to_forge(tmp_path: 
         agent.decide(_ATTACK)
     assert (agent.calls, agent.fallbacks) == (2, 0)
     assert len(log_path.read_text(encoding="utf-8").splitlines()) == 2  # no fallback written for the halted decision
+
+
+def test_engine_text_reads_as_a_player_would_read_it():
+    # Forge's texts carry a literal backslash-n, "CARDNAME", card ids and a trailing note of what set a trigger off; until
+    # 2026-12-19 the prompt showed them raw ("[Card: Flameshape (523), Activator: Gandalf, SpellAbility: Look at ...]").
+    assert clean_text("Flying\\nWhen CARDNAME enters, draw a card.", "Wall of Omens") == "Flying When Wall of Omens enters, draw a card."
+    assert clean_text("It gains skulk until end of turn. [Attacker: MacCready, Lamplight Mayor (748)]") == (
+        "It gains skulk until end of turn. (attacker: MacCready, Lamplight Mayor)")
+    assert clean_text("It deals 1 damage to each opponent. [Card: Flameshape (523), Activator: Gandalf, SpellAbility: Look at "
+                      "the top two cards of your library.]") == "It deals 1 damage to each opponent. (set off by: Flameshape)"
+    assert clean_text("Return target spell to its owner's hand. (Targeting: [[Wrenn and Seven (700)]]) [Zone Changer: Venser, "
+                      "Shaper Savant (589)]") == "Return target spell to its owner's hand. (Targeting: Wrenn and Seven)"
+    assert clean_text("You may cast an instant or sorcery spell. [Phase: Gandalf]") == "You may cast an instant or sorcery spell."
+
+
+def test_a_conversation_is_shown_each_card_s_text_once():
+    # Permanents were names only: a card newer than the model's training was a name it could not read. Each card's text is
+    # shown the first time it is on the table in a conversation, again after the runner starts a new one; basic lands and
+    # the cards in hand (shown in full anyway) are not.
+    def state(*names: str) -> dict:
+        texts = {"Bastion of Remembrance": "When CARDNAME enters, create a 1/1 Human Soldier token.",
+                 "Horn of Gondor": "{3}, {T}: Create X 1/1 Human Soldier tokens.", "Forest": "({T}: Add {G}.)",
+                 "Counterspell": "Counter target spell."}
+        board = [{"name": n, "types": "Basic Land - Forest" if n == "Forest" else "Artifact", "text": texts[n]} for n in names]
+        return {**_STATE, "players": [{"name": "Caesar", "life": 40, "alive": True, "hand_count": 0, "battlefield": board}],
+                "hand": [{"name": "Counterspell", "mana_cost": "{U}{U}", "types": "Instant", "oracle_text": "Counter target spell."}]}
+
+    class Conversations(FakeRunner):
+        def __init__(self, answers, new):
+            super().__init__(answers)
+            self.new = list(new)
+
+        def starts_session(self, system: str) -> bool:
+            return self.new.pop(0)
+
+    runner = Conversations([{"choices": [0], "why": ""}] * 3, new=[True, False, True])
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="")
+    for names in (("Bastion of Remembrance", "Forest", "Counterspell"), ("Bastion of Remembrance", "Horn of Gondor"),
+                  ("Bastion of Remembrance",)):
+        agent.decide({**_frame("choose_action", ["Pass priority"]), "state": state(*names)})
+    first, second, third = (a["prompt"] for a in runner.asked)
+    assert "  Bastion of Remembrance: When Bastion of Remembrance enters, create a 1/1 Human Soldier token." in first
+    assert "Forest: (" not in first and "  Counterspell: " not in first
+    assert "Bastion of Remembrance: When" not in second and "  Horn of Gondor: {3}, {T}: Create X" in second
+    assert "  Bastion of Remembrance: When" in third  # a new conversation has none of it
 
 
 def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -999,6 +1045,24 @@ def test_bridge_a_combat_forge_refuses_as_a_whole_is_asked_again_with_its_reason
     assert "was not allowed: No more than 1 creatures can block each combat. Choose again." in again["description"]
     assert len(res["result"]) == 1 and res["result"][0].startswith("Serra Angel -> ") and res["ai_fallbacks"] == 0
 
+def test_bridge_mana_in_any_combination_of_colors_is_one_question(forge_worker):
+    # Forge asks the colors of "X mana in any combination of colors" one at a time: Klauth, Unrivaled Ancient attacking
+    # with 8 power was 8 questions (111 in the 2026-12-19 Sonnet suite). Manamorphose: two mana, one question.
+    def pick(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_action":
+            cast = [i for i, label in enumerate(labels) if label.startswith("Cast Manamorphose")]
+            return {"choices": cast or [labels.index("Pass priority (go on to the next step)")], "why": ""}
+        return {"choices": [labels.index("blue"), labels.index("blue")], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Mountain", "Forest"], "hand": ["Manamorphose"],
+                                        "library": ["Island"]}, pick)
+    (colors,) = [f for f in frames if f["decision"] == "choose_entity"]
+    assert colors["title"] == "Choose the colors of 2 mana" and colors["repeats"] and (colors["min"], colors["max"]) == (2, 2)
+    assert [o["label"] for o in colors["options"]] == ["white", "blue", "black", "red", "green"]
+    assert res["played"] == ["Manamorphose"] and res["ai_fallbacks"] == 0
+
+
 def _numbers(*answers):
     """Answers number questions in turn: the listed option with that number, or the number itself."""
     queue = list(answers)
@@ -1046,6 +1110,8 @@ def test_bridge_the_state_says_what_mana_each_player_can_make_and_from_what(forg
     text = format_state(state)
     assert "lands 1/1 untapped | can make 4 mana now" in text and "Mana sources you can use now: Island: {T}: Add {U}.;" in text
     assert "lvl" not in text  # Forge gives every card class level 1; only a Class shows it
+    talisman = next(c for c in me["battlefield"] if c["name"] == "Talisman of Progress")
+    assert talisman["text"].startswith("{T}: Add {C}.")  # what a permanent does, for the prompt's card text
 
 
 def test_bridge_a_face_down_card_the_pilot_may_play_is_offered_once_as_the_card_it_is(forge_worker):

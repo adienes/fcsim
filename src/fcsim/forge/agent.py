@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 import time
 from collections import Counter
@@ -137,6 +138,44 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
     return "\n\n".join(parts)
 
 
+# The engine's trailing note on a trigger or log line of what set it off: "[Attacker: Grizzly Bears (12)]",
+# "[Card: Flameshape (523), Activator: Gandalf, SpellAbility: Look at ...]".
+_ENGINE_TAG = re.compile(r"\s*\[([A-Z][A-Za-z ]*): (.*)\]\s*$", re.S)
+_TAGS_SAID = {"Card": "set off by", "Attacker": "attacker", "Number Attackers": "attackers", "Damage Source": "damage source",
+              "Damaged": "damaged", "Amount": "amount"}
+
+
+def clean_text(text: str, name: str = "") -> str:
+    """Engine text as a player reads it: line breaks as spaces (Forge's texts carry a literal backslash-n), "CARDNAME" as
+    the card's name, card ids dropped, and the engine's trailing note of what set a trigger off as a short aside, or
+    nothing when it says only whose turn it is or that the card itself moved. Until 2026-12-19 all of it was shown raw."""
+    text = text.replace("\\n", " ").replace("\n", " ")
+    if name:
+        text = text.replace("CARDNAME", name)
+    m = _ENGINE_TAG.search(text)
+    if m:
+        said = _TAGS_SAID.get(m.group(1))
+        value = re.split(r", (?:Activator|SpellAbility|Cause): ", m.group(2), maxsplit=1)[0]
+        value = value.replace("[", "").replace("]", "").strip()
+        text = text[:m.start()].rstrip() + (f" ({said}: {value})" if said and value else "")
+    text = re.sub(r"\[\[(.*?)\]\]", r"\1", text)
+    return re.sub(r" \(\d{2,}\)", "", text)
+
+
+def card_texts(state: dict) -> dict[str, str]:
+    """What the cards on the table do, by name: every permanent's and commander's text, but for basic lands and the cards
+    in the viewer's hand, which the prompt shows anyway. Until 2026-12-19 the pilot saw permanents by name only, and
+    cards newer than its training were names it could not read."""
+    in_hand = {c.get("name") for c in state.get("hand") or []}
+    out: dict[str, str] = {}
+    for p in state.get("players") or []:
+        for c in [*(p.get("command_zone") or []), *(p.get("battlefield") or [])]:
+            name, text = c.get("name") or "", c.get("text") or ""
+            if name and text and name not in in_hand and "Basic" not in (c.get("types") or "") and name not in out:
+                out[name] = clean_text(text, name)
+    return out
+
+
 def _fmt_perm(p: dict) -> str:
     flags = []
     if p.get("is_commander"):
@@ -188,8 +227,9 @@ def _fmt_gy_entry(entry: dict) -> str:
     return f"{name} ({kind}, mv {mv})" if mv is not None else f"{name} ({kind})"
 
 
-def format_state(state: dict) -> str:
-    """Compact, human-readable board state optimized for minimal tokens and maximum clarity."""
+def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
+    """Compact, human-readable board state optimized for minimal tokens and maximum clarity. `card_text`, what the cards
+    not yet described to this pilot do, follows the players."""
     lines = [
         f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: {state.get('active_player')} | YOU: {state.get('viewer')}"
     ]
@@ -248,11 +288,16 @@ def format_state(state: dict) -> str:
         elif gy:
             lines.append(f"  Graveyard ({p.get('graveyard_count', len(gy))}): " + ", ".join(gy[-12:]))
 
+    if card_text:
+        lines.append("\nCARD TEXT (what these cards on the table do; each is shown once in this conversation, so earlier "
+                     "messages have the rest):")
+        lines.extend(f"  {name}: {text}" for name, text in card_text.items())
+
     hand = state.get("hand") or []
     lines.append(f"\nYOUR HAND ({len(hand)}):")
     for i, c in enumerate(hand):
         pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
-        text = f" — {c['oracle_text']}" if c.get("oracle_text") else ""
+        text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
         lines.append(f"  [{i}] {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{text}")
 
     playable_exile = state.get("playable_exile") or []
@@ -261,7 +306,7 @@ def format_state(state: dict) -> str:
         for c in playable_exile:
             pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
             owner = f" (owned by {c['owner']})" if c.get("owner") else ""
-            text = f" — {c['oracle_text']}" if c.get("oracle_text") else ""
+            text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
             lines.append(f"  - {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{owner}{text}")
 
     stack = state.get("stack") or []
@@ -270,7 +315,8 @@ def format_state(state: dict) -> str:
         for idx, item in enumerate(stack, 1):
             tgts = item.get("targets") or []
             tgt_str = f" -> targets: {', '.join(tgts)}" if tgts else ""
-            lines.append(f"  {idx}. {item.get('controller')}'s {item.get('source')}: {item.get('description')}{tgt_str}")
+            said = item.get("text") or item.get("description") or ""  # a spell: its card's text; an ability: what it does
+            lines.append(f"  {idx}. {item.get('controller')}'s {item.get('source')}: {clean_text(said, item.get('source') or '')}{tgt_str}")
 
     combat = state.get("combat") or []
     if combat:
@@ -283,7 +329,7 @@ def format_state(state: dict) -> str:
     if log:
         lines.append("\nRECENT EVENTS:")
         for entry in log[-12:]:
-            lines.append(f"  - {entry}")
+            lines.append(f"  - {clean_text(entry)}")
 
     return "\n".join(lines)
 
@@ -298,13 +344,13 @@ def _fmt_fact(key: str, value: object) -> str:
     return f"{key.replace('_', ' ')} {shown}"
 
 
-def _fmt_option(o: dict) -> str:
-    line = f"  [{o['index']}] {o['label']}"
+def _fmt_option(o: dict, name: str = "") -> str:
+    line = f"  [{o['index']}] {clean_text(o['label'], name)}"
     facts = [_fmt_fact(k, v) for k, v in o.items() if k not in _NOT_FACTS and v is not None and v != ""]
     if facts:
         line += f" ({'; '.join(facts)})"
     if o.get("text"):
-        line += f" — {o['text']}"
+        line += f" — {clean_text(o['text'], name)}"
     return line
 
 
@@ -330,13 +376,14 @@ def _answer_rule(frame: dict) -> str:
     return f"ANSWER: `choices`, {how}" + (f" ({'; '.join(notes)})" if notes else "") + "."
 
 
-def format_decision_prompt(frame: dict) -> str:
+def format_decision_prompt(frame: dict, card_text: dict[str, str] | None = None) -> str:
     """The user prompt for one decision: the state, then the engine's options by index and how many to choose."""
-    lines = [format_state(frame.get("state") or {}), ""]
-    source = f" (source: {frame['source']})" if frame.get("source") else ""
-    lines.append(f"DECISION: {frame.get('title') or frame.get('decision', '')}{source}")
+    lines = [format_state(frame.get("state") or {}, card_text), ""]
+    name = frame.get("source") or ""
+    source = f" (source: {name})" if name else ""
+    lines.append(f"DECISION: {clean_text(frame.get('title') or frame.get('decision', ''), name)}{source}")
     if frame.get("description"):
-        lines.append(frame["description"])
+        lines.append(clean_text(frame["description"], name))
     options = frame.get("options") or []
     if frame.get("groups"):
         by_group: dict[int, list[dict]] = {}
@@ -345,10 +392,10 @@ def format_decision_prompt(frame: dict) -> str:
         lines.append("OPTIONS:")
         for g in frame["groups"]:
             lines.append(f"{g.get('label', '')}:")
-            lines.extend(_fmt_option(o) for o in by_group.get(g["group"], []))
+            lines.extend(_fmt_option(o, name) for o in by_group.get(g["group"], []))
     elif options:
         lines.append("OPTIONS:")
-        lines.extend(_fmt_option(o) for o in options)
+        lines.extend(_fmt_option(o, name) for o in options)
     lines.append(_answer_rule(frame))
     return "\n".join(lines)
 
@@ -459,6 +506,9 @@ class SeatAgent(Pilot):
     # Antigravity's quota ran out in game 11, and games 11 to 20 were played more and more by Forge, the last of them wholly.
     wait_for_limit: bool = False
     sleep: Callable[[float], None] = time.sleep
+    # The cards whose text this conversation has been shown: a runner that keeps a conversation (stream-json, up to
+    # --session-turns decisions) has it in context; one that starts a new one for each ask is shown it every time.
+    described: set[str] = field(default_factory=set)
 
     def _decide(self, frame: dict) -> dict:
         decision = frame.get("decision", "")
@@ -468,7 +518,12 @@ class SeatAgent(Pilot):
             return self._fallback(frame, f"no options in the {decision!r} frame")
 
         schema = answer_schema(frame)
-        prompt = format_decision_prompt(frame)
+        starts = getattr(self.runner, "starts_session", None)
+        if starts is None or starts(self.system_prompt):
+            self.described.clear()
+        texts = {n: t for n, t in card_texts(frame.get("state") or {}).items() if n not in self.described}
+        self.described.update(texts)
+        prompt = format_decision_prompt(frame, texts)
         spent = 0.0
         cost = 0.0
         err = None

@@ -92,6 +92,10 @@ public final class StateSerializer {
             item.addProperty("is_spell", si.isSpell());
             item.addProperty("is_trigger", si.isTrigger());
             item.addProperty("description", clip(si.getStackDescription(), 260));
+            if (si.isSpell() && src != null && !src.isFaceDown()) {
+                // a permanent spell's description is its name: the text is what a player deciding to respond needs
+                item.addProperty("text", clip(src.getOracleText(), 400));
+            }
             TargetChoices tc = si.getTargetChoices();
             if (tc != null && !tc.isEmpty()) {
                 JsonArray tgts = new JsonArray();
@@ -146,7 +150,10 @@ public final class StateSerializer {
         JsonArray logArr = new JsonArray();
         for (int i = start; i < total; i++) {
             String msg = entries.get(i).message();
-            if (msg != null && !msg.isEmpty()) {
+            // tapping for mana and step changes ("Caesar's End step") took most of the twelve events shown at a time
+            // (until 2026-12-19); the state says what step it is, and a new turn is still an event
+            forge.game.GameLogEntryType type = entries.get(i).type();
+            if (msg != null && !msg.isEmpty() && type != forge.game.GameLogEntryType.MANA && type != forge.game.GameLogEntryType.PHASE) {
                 logArr.add(clip(msg, 220));
             }
         }
@@ -192,11 +199,12 @@ public final class StateSerializer {
         // Command zone
         JsonArray cmdArr = new JsonArray();
         for (Card c : p.getCardsIn(ZoneType.Command)) {
+            if (c.isImmutable()) { // Forge's own effect objects ("Commander Effect"), not cards: until 2026-12-19 every
+                continue;          // command zone listed one
+            }
             JsonObject co = serializeCardBrief(c);
             co.addProperty("times_cast", p.getCommanderCast(c));
-            if (isViewer) {
-                co.addProperty("oracle_text", clip(c.getOracleText(), 320));
-            }
+            co.addProperty("text", clip(c.getOracleText(), 400));
             cmdArr.add(co);
         }
         po.add("command_zone", cmdArr);
@@ -348,6 +356,10 @@ public final class StateSerializer {
         o.addProperty("id", c.getId());
         o.addProperty("name", c.getName());
         o.addProperty("types", c.getType().toString());
+        if (!c.isFaceDown() && !c.getOracleText().isEmpty()) {
+            // what it does: the prompt shows it once a conversation (agent.py); until 2026-12-19 a permanent was its name
+            o.addProperty("text", clip(c.getOracleText(), 400));
+        }
         if (c.isTapped()) o.addProperty("tapped", true);
         if (c.isCommander()) o.addProperty("is_commander", true);
         if (c.isCreature()) {

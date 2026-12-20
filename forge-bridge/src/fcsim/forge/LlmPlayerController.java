@@ -2979,6 +2979,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * the first to resolve first; identical ones are one option with copies. Until 2026-12-16 a list of card names (Sands
      * of Time, Tangle Wire, Pacts) ordered them.
      */
+    /** The engine's trailing note on a trigger's text of what set it off: "[Card: ...]", "[Attacker: ...]". */
+    private static final java.util.regex.Pattern ENGINE_TAG =
+            java.util.regex.Pattern.compile("\\s*\\[[A-Z][A-Za-z ]*: .*\\]\\s*$", java.util.regex.Pattern.DOTALL);
+
     @Override
     public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
         if (bypassLlm() || activePlayerSAs == null || activePlayerSAs.size() < 2) {
@@ -2988,6 +2992,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         for (SpellAbility sa : activePlayerSAs) {
             String src = sourceName(sa);
             String desc = sa.getStackDescription() != null ? sa.getStackDescription() : "";
+            // the engine's note of what set a trigger off ("[Attacker: Grizzly Bears (12)]") made copies of one ability
+            // look different, and the pilot was asked to order 76-135 lists of identical triggers a suite (2026-12-19)
+            desc = ENGINE_TAG.matcher(desc).replaceFirst("");
             String normDesc = !src.isEmpty() ? desc.replace(src, "CARDNAME") : desc;
             String text = sa.isCopied() + "|" + normDesc;
             byText.computeIfAbsent(text, k -> new ArrayList<>()).add(sa);
@@ -3933,6 +3940,46 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: vote: " + e);
         }
         return super.vote(sa, prompt, options, votes, forPlayer, optional);
+    }
+
+    /**
+     * The colors of mana added "in any combination of colors": one question for all of it. Forge's default asks a color
+     * at a time, so Klauth, Unrivaled Ancient attacking with 8 power was 8 questions (111 in the 2026-12-19 Sonnet suite).
+     */
+    @Override
+    public Map<Byte, Integer> specifyManaCombo(SpellAbility sa, ColorSet colorSet, int manaAmount, boolean different) {
+        List<MagicColor.Color> list = new ArrayList<>();
+        if (colorSet != null) {
+            for (MagicColor.Color c : colorSet) list.add(c);
+        }
+        if (bypassLlm() || manaAmount < 2 || list.size() < 2 || different && list.size() < manaAmount
+                || inLoop("specifyManaCombo")) {
+            return super.specifyManaCombo(sa, colorSet, manaAmount, different);
+        }
+        try {
+            JsonArray opts = new JsonArray();
+            for (MagicColor.Color c : list) {
+                option(opts, c.getName());
+            }
+            JsonObject f = frame(sourceName(sa), "Choose the colors of " + manaAmount + " mana",
+                    different ? "Each a different color." : "One color for each mana; a color may be chosen more than once.",
+                    opts, manaAmount, manaAmount);
+            if (!different) {
+                f.addProperty("repeats", true);
+            }
+            List<Integer> picked = choose("choose_entity", f);
+            if (picked != null && picked.size() == manaAmount) {
+                Map<Byte, Integer> out = new HashMap<>();
+                for (int i : picked) {
+                    out.merge(list.get(i).getColorMask(), 1, Integer::sum);
+                }
+                return out;
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] specifyManaCombo fallback: " + e);
+            fallback("bridge: specifyManaCombo: " + e);
+        }
+        return super.specifyManaCombo(sa, colorSet, manaAmount, different);
     }
 
     @Override
