@@ -41,6 +41,8 @@ import java.util.Map;
  *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
  *     in order, and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
  *   - "state": the state as the pilot is shown it;
+ *   - "rounds": turns begin as "turns" lists them, [seat, extra?] each, with a round cap of "max_rounds". Result: the
+ *     round after each turn, and whether the cap ended the game;
  *   - "damage": the first battlefield card attacks the opponent, every creature on their battlefield blocks it, and the
  *     pilot divides its combat damage. Result: what each blocker (by name) and the player ("player") are assigned.
  * Every result also counts the decisions handed to Forge's AI ("ai_fallbacks").
@@ -311,6 +313,18 @@ final class BridgeProbe {
                 res.add("result", blocks);
             }
             case "state" -> res.add("result", StateSerializer.serialize(game, me, 0));
+            case "rounds" -> {
+                GameTracker tracker = new GameTracker(game, cmd.get("max_rounds").getAsInt());
+                JsonArray rounds = new JsonArray();
+                for (JsonElement e : cmd.getAsJsonArray("turns")) {
+                    Player p = game.getPlayers().get(e.getAsJsonArray().get(0).getAsInt());
+                    p.setExtraTurn(e.getAsJsonArray().get(1).getAsBoolean());
+                    tracker.onTurnBegan(new forge.game.event.GameEventTurnBegan(p.getView(), rounds.size() + 1));
+                    rounds.add(StateSerializer.serialize(game, me, 0).get("round").getAsInt());
+                }
+                res.add("result", rounds);
+                res.addProperty("capped", game.isGameOver());
+            }
             case "damage" -> {
                 Card attacker = battlefield.get(0);
                 attacker.setSickness(false);

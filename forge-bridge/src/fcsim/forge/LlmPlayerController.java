@@ -695,11 +695,30 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String with = paid.isEmpty() ? "" : " with " + String.join(" and ", paid);
             o = option(opts, "Cast " + name + with + " " + (cost == null || cost.isBlank() ? "(no cost)" : cost) + from);
             o.addProperty("text", desc);
+            // the mana it takes now, when that is not the printed cost: commander tax, Thalia, Sapphire Medallion. Until
+            // 2026-12-19 a commander's recast was offered at its printed cost (the reviewer of 1210: six paid for four)
+            try {
+                if (sa.getPayCosts() != null && !sa.costHasManaX()) {
+                    ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, viewer, true, 0, false);
+                    int printed = sa.getPayCosts().getTotalMana().getCMC();
+                    String now = due.isPaid() ? "{0}" : due.toString();
+                    if (manaValueOf(due) != printed) {
+                        o.addProperty("costs_now", now);
+                    }
+                }
+            } catch (Exception ignored) {
+                // what it costs now is left out, not the play
+            }
         } else {
             o = option(opts, "Activate " + name + from + ": " + desc);
         }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
+    }
+
+    /** The mana value of a cost still to pay. */
+    private static int manaValueOf(ManaCostBeingPaid due) {
+        return due.isPaid() ? 0 : due.getConvertedManaCost();
     }
 
     /**
@@ -2471,7 +2490,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     private static JsonObject targetFrame(SpellAbility sa, String prefix, JsonArray opts, int min, int max) {
-        String desc = StateSerializer.clip(sa.getDescription(), 260);
+        // until 2026-12-19 a triggered ability's targets came with no text (Venser, Shaper Savant: 34 options, no word of
+        // what happens to the one chosen)
+        String desc = spellText(sa);
         return frame(sourceName(sa), prefix != null ? prefix : "Choose targets", desc, opts, min, max);
     }
 
@@ -3008,7 +3029,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
             for (List<SpellAbility> g : groups) {
                 SpellAbility sa = g.get(0);
                 JsonObject o = option(opts, sourceName(sa) + (sa.isCopied() ? " (a copy)" : sa.isTrigger() ? " (trigger)" : ""));
-                o.addProperty("text", StateSerializer.clip(sa.getStackDescription(), 220));
+                String said = sa.getStackDescription();
+                if (said == null || said.isBlank() || said.contains("take no action")) {
+                    said = spellText(sa); // a modal or reflexive trigger reads "<take no action>" until its modes are chosen
+                }
+                o.addProperty("text", StateSerializer.clip(said, 400));
             }
             int n = activePlayerSAs.size();
             JsonObject f = frame("", "Order your simultaneous triggers: list all of them, the first to resolve first", null, opts, n, n);
@@ -3034,6 +3059,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return "";
         }
         String d = StateSerializer.clip(sa.getDescription(), 260);
+        if (d.isEmpty() && sa.getTrigger() != null) {
+            d = StateSerializer.clip(sa.getTrigger().toString(), 400); // a trigger's ability has no description of its own
+        }
         return d.isEmpty() && sa.getHostCard() != null ? StateSerializer.clip(sa.getHostCard().getOracleText(), 280) : d;
     }
 
@@ -3173,6 +3201,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** The pilot just chose no card to move: Forge's "stop searching?" that follows is answered yes. */
     private boolean declinedMove;
 
+    /** A pick of several asked one at a time: its step, "(2 / 4)", and the earlier picks of the sequence. */
+    private static final java.util.regex.Pattern PICK_STEP = java.util.regex.Pattern.compile("\\((\\d+) ?/ ?\\d+\\)\\s*$");
+    private String pickSequence = "";
+    private final List<String> pickedInSequence = new ArrayList<>();
+
     /** The card the pilot moves, in a list: empty for none, null for no answer. */
     private List<Card> pickCardToMove(ZoneType destination, SpellAbility sa, CardCollection fetchList, DelayedReveal delayedReveal,
                                 String selectPrompt, boolean isOptional) {
@@ -3187,11 +3220,26 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String title = (selectPrompt != null && !selectPrompt.isEmpty())
                     ? selectPrompt
                     : ("Choose a card to move to " + (destination != null ? destination.name() : "zone"));
-            String description = destination == ZoneType.Library
-                    ? "If you put more than one card into your library this way, they go in the order you choose them: the first one ends on top."
-                    : spellText(sa);
+            // the order note is for cards put into the library from elsewhere: Cultivate and Gifts Ungiven move cards
+            // "from library to library" as they are chosen, and were shown the note instead of their text (until 2026-12-19)
+            boolean intoLibrary = destination == ZoneType.Library && fetchList.anyMatch(c -> !c.isInZone(ZoneType.Library));
+            String description = spellText(sa) + (intoLibrary ? " If you put more than one card into your library this way, "
+                    + "they go in the order you choose them: the first one ends on top." : "");
+            // a pick of several, asked one at a time ("(2 / 4)"): the ones already chosen, which until 2026-12-19 the
+            // pilot was not told (Brainstorm's second card to put back, with the first still listed in hand)
+            java.util.regex.Matcher step = PICK_STEP.matcher(title);
+            boolean stepped = step.find();
+            String sequence = sourceName(sa) + "|" + (stepped ? title.substring(0, step.start()) : title);
+            if (!stepped || Integer.parseInt(step.group(1)) <= 1 || !sequence.equals(pickSequence)) {
+                pickSequence = sequence;
+                pickedInSequence.clear();
+            }
+            if (!pickedInSequence.isEmpty()) {
+                description += " Already chosen: " + String.join(", ", pickedInSequence) + ".";
+            }
             List<Card> chosen = pickCards(sourceName(sa), title, description, fetchList, isOptional ? 0 : 1, 1, false);
             if (chosen != null) {
+                chosen.forEach(c -> pickedInSequence.add(StateSerializer.knownName(c, player)));
                 return chosen;
             }
         } catch (Exception e) {

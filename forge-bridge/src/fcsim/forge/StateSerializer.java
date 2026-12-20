@@ -40,7 +40,12 @@ public final class StateSerializer {
         Player priority = ph.getPriorityPlayer();
 
         root.addProperty("turn", ph.getTurn());
-        root.addProperty("round", active != null ? active.getTurn() : 0);
+        // the round as the tracker counts it, extra turns not counted (until 2026-12-19 the active player's own turn count)
+        int round = GameTracker.roundOf(game);
+        root.addProperty("round", round > 0 ? round : active != null ? active.getTurn() : 0);
+        if (active != null && active.isExtraTurn()) {
+            root.addProperty("extra_turn", true);
+        }
         root.addProperty("phase", ph.getPhase() != null ? ph.getPhase().name() : "NONE");
         root.addProperty("active_player", active != null ? active.getName() : "");
         root.addProperty("priority_player", priority != null ? priority.getName() : "");
@@ -138,6 +143,9 @@ public final class StateSerializer {
                     blkArr.add(blk.getName() + " (" + blk.getNetPower() + "/" + blk.getNetToughness() + ")");
                 }
                 ao.add("blockers", blkArr);
+                // blocked stays blocked when its blockers leave (no damage to the player without trample): until 2026-12-19
+                // such an attacker read "(unblocked)"
+                ao.addProperty("blocked", combat.isBlocked(atk));
                 atkArr.add(ao);
             }
             root.add("combat", atkArr);
@@ -146,7 +154,7 @@ public final class StateSerializer {
         // Recent game log entries since lastLogIndex (capped to last 20)
         List<GameLogEntry> entries = game.getGameLog().getAllEntries();
         int total = entries.size();
-        int start = Math.max(Math.max(0, lastLogIndex), total - 20);
+        int start = Math.max(Math.max(0, lastLogIndex), total - 60); // since the pilot's last question; was 20
         JsonArray logArr = new JsonArray();
         for (int i = start; i < total; i++) {
             String msg = entries.get(i).message();
@@ -198,9 +206,15 @@ public final class StateSerializer {
 
         // Command zone
         JsonArray cmdArr = new JsonArray();
+        JsonArray effects = new JsonArray();
         for (Card c : p.getCardsIn(ZoneType.Command)) {
-            if (c.isImmutable()) { // Forge's own effect objects ("Commander Effect"), not cards: until 2026-12-19 every
-                continue;          // command zone listed one
+            if (c.isImmutable()) {
+                // an effect: one a card made (Surge to Victory's, an emblem) is shown with its text; the game's own rules
+                // effects ("Commander Effect", made by no card) are not: until 2026-12-19 every command zone listed one
+                if (c.getEffectSource() != null) {
+                    effects.add(c.getName() + ": " + clip(c.getOracleText().isEmpty() ? String.join(" ", abilityTexts(c)) : c.getOracleText(), 400));
+                }
+                continue;
             }
             JsonObject co = serializeCardBrief(c);
             co.addProperty("times_cast", p.getCommanderCast(c));
@@ -208,6 +222,13 @@ public final class StateSerializer {
             cmdArr.add(co);
         }
         po.add("command_zone", cmdArr);
+        if (effects.size() > 0) {
+            po.add("effects", effects);
+        }
+        int extraTurns = p.getGame().getPhaseHandler().getExtraTurnForPlayer(p);
+        if (extraTurns > 0) {
+            po.addProperty("extra_turns", extraTurns); // owed to this player: until 2026-12-19 nowhere in the state
+        }
 
         // Battlefield
         JsonArray bfArr = new JsonArray();
@@ -277,7 +298,8 @@ public final class StateSerializer {
         int exStart = Math.max(0, ex.size() - 15);
         for (int i = exStart; i < ex.size(); i++) {
             Card c = ex.get(i);
-            exArr.add(knownName(c, viewer)); // a face-down card is there for all to see, its name only for some
+            String counted = c.isFaceDown() ? "" : countersOf(c); // suspend's time counters: when it comes back
+            exArr.add(knownName(c, viewer) + (counted.isEmpty() ? "" : " (" + counted + ")")); // a face-down card is there for all to see, its name only for some
         }
         if (exArr.size() > 0) {
             po.add("exile", exArr);
@@ -314,11 +336,62 @@ public final class StateSerializer {
     public static JsonObject serializeCardFull(Card c) {
         JsonObject o = serializeCardBrief(c);
         o.addProperty("oracle_text", clip(c.getOracleText(), 400));
+        // A card with more than one face: each with its own cost and text. Until 2026-12-19 a split card showed its halves'
+        // costs added up (Dusk // Dawn "{5}{W}{W}{W}{W}") and an adventure card only its creature (no Flameshape).
+        List<CardStateName> parts = new ArrayList<>();
+        if (c.isSplitCard() && c.hasState(CardStateName.LeftSplit) && c.hasState(CardStateName.RightSplit)) {
+            parts.add(CardStateName.LeftSplit);
+            parts.add(CardStateName.RightSplit);
+        } else if (!c.isFaceDown()) {
+            for (CardStateName n : List.of(CardStateName.Secondary, CardStateName.Backside)) {
+                if (c.hasState(n)) parts.add(n);
+            }
+            if (!parts.isEmpty()) parts.add(0, CardStateName.Original);
+        }
+        if (!parts.isEmpty()) {
+            JsonArray faces = new JsonArray();
+            List<String> costs = new ArrayList<>();
+            for (CardStateName n : parts) {
+                CardState face = c.getState(n);
+                JsonObject fo = new JsonObject();
+                fo.addProperty("name", face.getName());
+                String cost = face.getManaCost() != null ? face.getManaCost().toString() : "";
+                fo.addProperty("mana_cost", cost);
+                fo.addProperty("types", face.getType().toString());
+                fo.addProperty("oracle_text", clip(face.getOracleText(), 400));
+                faces.add(fo);
+                costs.add(cost);
+            }
+            o.add("faces", faces);
+            if (c.isSplitCard()) {
+                o.addProperty("mana_cost", String.join(" // ", costs));
+            }
+        }
         if (c.isCreature()) {
             o.addProperty("power", c.getNetPower());
             o.addProperty("toughness", c.getNetToughness());
         }
         return o;
+    }
+
+    /** A card's counters, "time 3, +1/+1 2", or "". */
+    static String countersOf(Card c) {
+        List<String> out = new ArrayList<>();
+        for (Multiset.Entry<CounterType> e : c.getCounters().entrySet()) {
+            if (e.getCount() > 0) {
+                out.add(e.getElement().getName().toLowerCase() + " " + e.getCount());
+            }
+        }
+        return String.join(", ", out);
+    }
+
+    /** The texts of a card's abilities, for an effect with no oracle text of its own. */
+    static List<String> abilityTexts(Card c) {
+        List<String> out = new ArrayList<>();
+        c.getTriggers().forEach(t -> { if (!t.toString().isEmpty()) out.add(t.toString()); });
+        c.getStaticAbilities().forEach(st -> { if (!st.toString().isEmpty()) out.add(st.toString()); });
+        c.getReplacementEffects().forEach(r -> { if (!r.toString().isEmpty()) out.add(r.toString()); });
+        return out;
     }
 
     /** A face-down card as a viewer who may look at it knows it: its own name, cost, types and text, not a 2/2's. */
@@ -362,6 +435,11 @@ public final class StateSerializer {
         }
         if (c.isTapped()) o.addProperty("tapped", true);
         if (c.isCommander()) o.addProperty("is_commander", true);
+        if (c.isGoaded()) { // attacks each combat, not its goader if it can: until 2026-12-19 not shown
+            List<String> by = new ArrayList<>();
+            c.getGoaded().forEach(gp -> by.add(gp.getName()));
+            o.addProperty("goaded_by", String.join(", ", by));
+        }
         if (c.isCreature()) {
             o.addProperty("power", c.getNetPower());
             o.addProperty("toughness", c.getNetToughness());

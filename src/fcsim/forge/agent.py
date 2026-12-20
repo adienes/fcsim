@@ -204,6 +204,8 @@ def _fmt_perm(p: dict) -> str:
         flags.append(f"lvl {p['class_level']}")
     if p.get("named_cards"):
         flags.append("named: " + ", ".join(p["named_cards"]))
+    if p.get("goaded_by"):
+        flags.append(f"goaded by {p['goaded_by']}: attacks each combat, a player other than {p['goaded_by']} if it can")
     suffix = f" ({'; '.join(flags)})" if flags else ""
     return f"{p['name']}{suffix}"
 
@@ -230,8 +232,10 @@ def _fmt_gy_entry(entry: dict) -> str:
 def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
     """Compact, human-readable board state optimized for minimal tokens and maximum clarity. `card_text`, what the cards
     not yet described to this pilot do, follows the players."""
+    extra_turn = " (an extra turn)" if state.get("extra_turn") else ""
     lines = [
-        f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: {state.get('active_player')} | YOU: {state.get('viewer')}"
+        f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: "
+        f"{state.get('active_player')}{extra_turn} | YOU: {state.get('viewer')}"
     ]
     lines.append("\nPLAYERS:")
     for p in state.get("players", []):
@@ -247,6 +251,9 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         extra_str = f" | {'; '.join(extra)}" if extra else ""
         lib = f" | {p['library_count']} in library" if "library_count" in p else ""
         mana = f" | can make {p['mana_available']} mana now" if "mana_available" in p and p.get("alive") else ""
+        if p.get("extra_turns"):
+            n = p["extra_turns"]
+            mana += f" | {n} extra turn{'s' if n > 1 else ''} to come"
         lines.append(
             f"- {p['name']}{you} [{status}]: {p['life']} life | {p['hand_count']} in hand{lib} | "
             f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped{mana}{extra_str}"
@@ -260,6 +267,8 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
             lines.append(
                 "  Command zone: " + "; ".join(f"{c['name']} ({c.get('mana_cost', '')}, cast {c.get('times_cast', 0)}x)" for c in cmds)
             )
+        if p.get("effects"):
+            lines.append("  Effects: " + "; ".join(clean_text(e) for e in p["effects"]))
         bf = p.get("battlefield") or []
         nonlands = [b for b in bf if "Land" not in b.get("types", "")]
         lands = [b for b in bf if "Land" in b.get("types", "")]
@@ -281,12 +290,13 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         gy_det = p.get("graveyard_details") or []
         gy = p.get("graveyard") or []
         if gy_det:
-            lines.append(
-                f"  Graveyard ({p.get('graveyard_count', len(gy_det))}): "
-                + ", ".join(_fmt_gy_entry(g) for g in gy_det[-16:])
-            )
+            count = p.get("graveyard_count", len(gy_det))
+            latest = ", the latest 16" if count > 16 else ""
+            lines.append(f"  Graveyard ({count}{latest}): " + ", ".join(_fmt_gy_entry(g) for g in gy_det[-16:]))
         elif gy:
             lines.append(f"  Graveyard ({p.get('graveyard_count', len(gy))}): " + ", ".join(gy[-12:]))
+        if p.get("exile"):  # sent all along, shown since 2026-12-19: suspended cards, what Surge to Victory exiled
+            lines.append(f"  Exile ({len(p['exile'])}): " + ", ".join(p["exile"]))
 
     if card_text:
         lines.append("\nCARD TEXT (what these cards on the table do; each is shown once in this conversation, so earlier "
@@ -296,6 +306,11 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
     hand = state.get("hand") or []
     lines.append(f"\nYOUR HAND ({len(hand)}):")
     for i, c in enumerate(hand):
+        if c.get("faces"):  # a split, adventure or double-faced card: each face with its own cost and text
+            faces = " // ".join(f"{f['name']} {f.get('mana_cost', '')} [{f.get('types', '')}] — {clean_text(f.get('oracle_text', ''), f['name'])}"
+                                for f in c["faces"])
+            lines.append(f"  [{i}] {faces}")
+            continue
         pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
         text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
         lines.append(f"  [{i}] {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{text}")
@@ -322,13 +337,14 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
     if combat:
         lines.append("\nCOMBAT:")
         for atk in combat:
-            blks = f" blocked by {', '.join(atk['blockers'])}" if atk.get("blockers") else " (unblocked)"
+            blks = (f" blocked by {', '.join(atk['blockers'])}" if atk.get("blockers")
+                    else " (blocked; its blockers have left combat)" if atk.get("blocked") else " (unblocked)")
             lines.append(f"  {atk['controller']}'s {atk['attacker']} ({atk['power']}/{atk['toughness']}) -> {atk['defender']}{blks}")
 
     log = state.get("recent_log") or []
     if log:
         lines.append("\nRECENT EVENTS:")
-        for entry in log[-12:]:
+        for entry in log[-30:]:  # since this seat's last question; was 12, mostly step changes and mana taps
             lines.append(f"  - {clean_text(entry)}")
 
     return "\n".join(lines)

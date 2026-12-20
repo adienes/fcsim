@@ -55,6 +55,8 @@ public final class GameTracker {
     public static final class SeatStats {
         public final String name;
         public int turns = 0;
+        /** Turns that were not extra turns: the rounds this seat has been in. */
+        public int normalTurns = 0;
         public int spellsCast = 0;
         public int commanderCasts = 0;
         public int landsPlayed = 0;
@@ -76,9 +78,19 @@ public final class GameTracker {
         }
     }
 
+    /** Each game's tracker, so the state can say what round it is. */
+    private static final Map<Game, GameTracker> BY_GAME = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /** The game's round as its tracker counts it (extra turns not counted), or 0 if it has none. */
+    static int roundOf(Game game) {
+        GameTracker t = BY_GAME.get(game);
+        return t != null ? t.currentRound : 0;
+    }
+
     public GameTracker(Game game, int maxRounds) {
         this.game = game;
         this.maxRounds = maxRounds;
+        BY_GAME.put(game, this);
         for (Player p : game.getRegisteredPlayers()) {
             bySeat.put(p.getName(), new SeatStats(p.getName()));
         }
@@ -105,6 +117,7 @@ public final class GameTracker {
             SeatStats src = e.getValue();
             SeatStats dst = t.statsOf(e.getKey());
             dst.turns = src.turns;
+            dst.normalTurns = src.normalTurns;
             dst.spellsCast = src.spellsCast;
             dst.commanderCasts = src.commanderCasts;
             dst.landsPlayed = src.landsPlayed;
@@ -211,19 +224,29 @@ public final class GameTracker {
         String owner = ev.turnOwner() != null ? ev.turnOwner().getName() : "";
         SeatStats st = statsOf(owner);
         st.turns++;
-        if (st.turns > currentRound) {
-            currentRound = st.turns;
-        }
+        // A round is a turn for each player: an extra turn is not one. Until 2026-12-19 a seat's extra turns counted as
+        // rounds, so a game ended at the round cap on Gandalf's 16th turn when the others had had 11, and his win and
+        // elimination rounds read late.
         Player active = playerNamed(owner);
+        boolean extra = active != null && active.isExtraTurn();
+        if (!extra) {
+            st.normalTurns++;
+        }
+        if (st.normalTurns > currentRound) {
+            currentRound = st.normalTurns;
+        }
         if (active != null && st.turnsLog.size() < MAX_TURN_ROWS) {
             JsonObject row = new JsonObject();
             row.addProperty("turn", st.turns);
             row.addProperty("round", currentRound);
+            if (extra) {
+                row.addProperty("extra", true);
+            }
             row.add("hand", names(active.getCardsIn(ZoneType.Hand), false));
             st.turnsLog.add(row);
         }
         recordEliminations();
-        if (maxRounds > 0 && st.turns > maxRounds && !game.isGameOver()) {
+        if (maxRounds > 0 && st.normalTurns > maxRounds && !game.isGameOver()) {
             hitTurnCap = true;
             game.setGameOver(GameEndReason.Draw);
         }

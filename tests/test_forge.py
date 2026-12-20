@@ -124,6 +124,27 @@ def test_engine_text_reads_as_a_player_would_read_it():
     assert clean_text("You may cast an instant or sorcery spell. [Phase: Gandalf]") == "You may cast an instant or sorcery spell."
 
 
+def test_the_state_shows_extra_turns_effects_exile_goad_and_a_blocked_attacker_without_blockers():
+    # Sent or knowable all along and not shown until 2026-12-19: the extra turns a player is owed, the effects cards made
+    # (Surge to Victory's), exile (a suspended card's time counters), goad, and an attacker whose blockers left combat,
+    # which read "(unblocked)".
+    state = {**_STATE, "extra_turn": True, "players": [
+        {"name": "Gandalf", "life": 30, "alive": True, "hand_count": 2, "extra_turns": 2,
+         "effects": ["Surge to Victory's Effect: Whenever a creature you control deals combat damage to a player this turn, "
+                     "copy the exiled card."],
+         "exile": ["Time Warp", "Rampaging Baloths (time 3)"],
+         "battlefield": [{"name": "Gandalf, Party Guest", "types": "Legendary Creature - Avatar Wizard", "power": 3,
+                          "toughness": 4, "goaded_by": "Alela"}]}],
+        "combat": [{"controller": "Gandalf", "attacker": "Gandalf, Party Guest", "power": 3, "toughness": 4,
+                    "defender": "Omnath", "blockers": [], "blocked": True}]}
+    text = format_state(state)
+    assert "(an extra turn)" in text and "| 2 extra turns to come" in text
+    assert "  Effects: Surge to Victory's Effect: Whenever a creature you control deals combat damage" in text
+    assert "  Exile (2): Time Warp, Rampaging Baloths (time 3)" in text
+    assert "goaded by Alela" in text
+    assert "-> Omnath (blocked; its blockers have left combat)" in text
+
+
 def test_a_conversation_is_shown_each_card_s_text_once():
     # Permanents were names only: a card newer than the model's training was a name it could not read. Each card's text is
     # shown the first time it is on the table in a conversation, again after the runner starts a new one; basic lands and
@@ -1061,6 +1082,77 @@ def test_bridge_mana_in_any_combination_of_colors_is_one_question(forge_worker):
     assert colors["title"] == "Choose the colors of 2 mana" and colors["repeats"] and (colors["min"], colors["max"]) == (2, 2)
     assert [o["label"] for o in colors["options"]] == ["white", "blue", "black", "red", "green"]
     assert res["played"] == ["Manamorphose"] and res["ai_fallbacks"] == 0
+
+
+def test_bridge_an_extra_turn_is_not_a_round(forge_worker):
+    # Rounds counted each seat's own turns, extra turns too: game 1210 of the 2026-12-19 Haiku suite ended at the round
+    # cap on Gandalf's 16th turn when the others had had 11. Seat 0 takes two extra turns in round 1; a cap of 2 rounds
+    # ends the game as round 3 begins, not on seat 0's third turn.
+    _, res = _probe(forge_worker, {"probe": "rounds", "max_rounds": 2, "turns": [
+        [0, False], [1, False], [0, True], [0, True], [0, False], [1, False], [0, False]]})
+    assert res["result"] == [1, 1, 1, 1, 2, 2, 3] and res["capped"]
+    _, res = _probe(forge_worker, {"probe": "rounds", "max_rounds": 2, "turns": [[0, False], [1, False], [0, True], [0, True]]})
+    assert not res["capped"]
+
+
+def _cast_or_pass(name: str):
+    """Casts the named card when it is offered, passes otherwise; takes the first options of anything else asked."""
+    def pick(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        if frame["decision"] == "choose_action":
+            cast = [i for i, label in enumerate(labels) if label.startswith("Cast " + name)]
+            return {"choices": cast[:1] or [labels.index("Pass priority (go on to the next step)")], "why": ""}
+        return {"choices": list(range(max(frame.get("min", 1), 1))), "why": ""}
+    return pick
+
+
+def test_bridge_a_cast_on_offer_says_what_it_costs_now(forge_worker):
+    # A commander's recast was offered at its printed cost with its tax unsaid (game 1210: six mana paid for a four-mana
+    # Gandalf). The mana a cast takes now is shown when it differs: Thalia's tax, Sapphire Medallion's reduction.
+    for theirs, mine, now in ((["Thalia, Guardian of Thraben"], [], "{3}{U}"), ([], ["Sapphire Medallion"], "{1}{U}")):
+        frames, _ = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"] * 4 + mine, "hand": ["Divination"],
+                                          "their_battlefield": theirs, "steps": 1}, _cast_or_pass("Nothing"))
+        (cast,) = [o for o in frames[0]["options"] if o.get("kind") == "cast"]
+        assert (cast["label"], cast["costs_now"]) == ("Cast Divination {2}{U}", now)
+    frames, _ = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"] * 4, "hand": ["Divination"], "steps": 1},
+                       _cast_or_pass("Nothing"))
+    assert "costs_now" not in next(o for o in frames[0]["options"] if o.get("kind") == "cast")
+
+
+def test_bridge_a_card_with_two_faces_shows_each_in_hand(forge_worker):
+    # Dusk // Dawn showed its halves' costs added up; Gandalf, Goblins' Bane showed no Flameshape.
+    _, res = _probe(forge_worker, {"probe": "state", "hand": ["Dusk // Dawn", "Gandalf, Goblins' Bane"]})
+    dusk, gandalf = res["result"]["hand"]
+    assert [(f["name"], f["mana_cost"]) for f in dusk["faces"]] == [("Dusk", "{2}{W}{W}"), ("Dawn", "{3}{W}{W}")]
+    assert dusk["mana_cost"] == "{2}{W}{W} // {3}{W}{W}"
+    assert [(f["name"], f["mana_cost"]) for f in gandalf["faces"]] == [("Gandalf, Goblins' Bane", "{2}{R}"), ("Flameshape", "{1}{R}")]
+    text = format_state(res["result"])
+    assert "[0] Dusk {2}{W}{W} [Sorcery] — Destroy all creatures with power 3 or greater. // Dawn {3}{W}{W}" in text
+
+
+def test_bridge_a_triggered_ability_s_targets_come_with_its_text(forge_worker):
+    # Venser, Shaper Savant's targets were 34 options and no word of what happens to the one chosen (game 1210).
+    frames, _ = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"] * 4, "hand": ["Venser, Shaper Savant"],
+                                      "their_battlefield": ["Grizzly Bears"], "steps": 1}, _cast_or_pass("Venser"))
+    (targets,) = [f for f in frames if f["decision"] == "choose_targets"]
+    assert targets["description"] == "When Venser, Shaper Savant enters, return target spell or permanent to its owner's hand."
+
+
+def test_bridge_a_pick_of_several_says_what_is_already_chosen(forge_worker):
+    # Brainstorm's second card to put back was asked with the first still listed in hand and not said to be chosen; and
+    # Cultivate's search was shown a note about the order of cards put into the library instead of its text.
+    frames, _ = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"], "hand": ["Brainstorm", "Opt"],
+                                      "library": ["Plains", "Mountain", "Forest", "Swamp"], "steps": 1}, _cast_or_pass("Brainstorm"))
+    first, second = [f for f in frames if f["decision"] == "choose_cards"]
+    assert first["title"] == "Select a card from your hand (1 / 2)" and "Already chosen" not in first["description"]
+    assert "the first one ends on top" in first["description"]
+    chosen = first["options"][0]["label"].split(" — ")[0]
+    assert second["description"].endswith(f"Already chosen: {chosen}.")
+    frames, _ = _probe(forge_worker, {"probe": "play", "battlefield": ["Forest"] * 3, "hand": ["Cultivate"],
+                                      "library": ["Forest", "Plains", "Island"], "steps": 1}, _cast_or_pass("Cultivate"))
+    search = [f for f in frames if f["decision"] == "choose_cards"]
+    assert search[0]["description"].startswith("Search your library for up to two basic land cards")
+    assert not any("ends on top" in f["description"] for f in search)
 
 
 def _numbers(*answers):
