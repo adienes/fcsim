@@ -1458,13 +1458,18 @@ def _prepare_candidate_deck_arg(
         return cand_txt_path
     proj_dir = cand_txt_path.with_suffix("")
     proj_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(cand_txt_path, proj_dir / "current.txt")
-    src_toml = base_project.path / "deck.toml"
-    if src_toml.is_file():
-        shutil.copyfile(src_toml, proj_dir / "deck.toml")
-    src_primer = base_project.path / "primer.md"
-    if src_primer.is_file():
-        shutil.copyfile(src_primer, proj_dir / "primer.md")
+
+    def place(src: Path, name: str) -> None:
+        # a candidate's batches may be played at once, each placing these files: replace whole, never truncate one
+        # that another batch is reading
+        part = proj_dir / f".{name}.{threading.get_ident()}"
+        shutil.copyfile(src, part)
+        os.replace(part, proj_dir / name)
+
+    place(cand_txt_path, "current.txt")
+    for name in ("deck.toml", "primer.md"):
+        if (base_project.path / name).is_file():
+            place(base_project.path / name, name)
     return proj_dir
 
 

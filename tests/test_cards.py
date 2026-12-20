@@ -537,3 +537,27 @@ def test_legality_error_identifies_its_snapshot(database):
     deck = Deck((database.get("Talrand, Sky Summoner"),), ((newer, 1), (database.get("Island"), 98)))
     issue, = validate_deck(deck, database)
     assert issue.code == "not_legal" and "2026-09-20" in issue.message and "fcsim cards update" in issue.message
+
+
+def test_one_database_answers_several_threads_at_once(database):
+    """Batches played at once load their decks from one database: lookups from several threads must not share a
+    statement on its one connection, which failed decks at random as unrecognized."""
+    import threading
+
+    fresh = CardDatabase(database.path)
+    names = sorted({card.name for card in database.all_cards()})[:200]
+    wrong: list[str] = []
+    start = threading.Barrier(8)
+
+    def look(part: list[str]) -> None:
+        start.wait()
+        for _ in range(5):
+            wrong.extend(name for name in part if (card := fresh.find(name)) is None or card.name != name)
+            fresh._cache.clear()
+
+    threads = [threading.Thread(target=look, args=(names[i::8],)) for i in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert wrong == []
