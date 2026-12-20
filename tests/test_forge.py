@@ -700,6 +700,33 @@ def test_bridge_a_lone_free_cast_is_two_options_with_the_limit_forge_computed(fo
     assert res["result"] == "Opt"
 
 
+@pytest.mark.parametrize("lands, payable", [([], False), (["Island"], True)])
+def test_bridge_a_paid_cast_an_effect_offers_says_whether_it_can_be_paid_now(forge_worker, lands, payable):
+    # Gale's cast is paid. Offered as "legal now" while tapped out, a pilot cast Gale's Brainstorm and it was dropped as
+    # unpayable (2026-12-19 Sonnet suite).
+    frames, _ = _probe(forge_worker, {"probe": "play_offer", "offer": ["Brainstorm"], "battlefield": ["Gale, Waterdeep Prodigy", *lands]},
+                       pick=lambda f: {"choices": [1], "why": "keep it"})
+    cast = frames[0]["options"][0]
+    assert cast["label"] == "Cast Brainstorm, paying its mana cost {U}" and cast["payable_now"] is payable
+
+def test_bridge_surge_to_victory_casts_a_free_copy_for_each_creature_that_connects_with_its_caster_tapped_out(forge_worker):
+    # The deck's kill: Surge exiles Time Warp, and each creature that deals combat damage casts a copy without paying its
+    # mana cost. In one game of the 2026-12-19 Sonnet suite both copies were dropped as unpayable; set up by hand, both
+    # are cast, so the dropped-cast record now says why (see LlmPlayerController.unpayable).
+    def pilot(frame: dict) -> dict:
+        options = frame["options"]
+        if frame["decision"] == "choose_cards" and frame["title"].startswith("Order"):
+            return {"choices": list(range(len(options))), "why": ""}
+        want = "Cast Surge to Victory" if frame["decision"] == "choose_action" else "Time Warp" if frame["source"] == "Surge to Victory" else "(you)"
+        return {"choices": [next(o["index"] for o in options if want in o["label"])], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Mountain"] * 6 + ["Grizzly Bears", "Hill Giant"],
+                                        "hand": ["Surge to Victory"], "graveyard": ["Time Warp"],
+                                        "combat_damage": ["Grizzly Bears", "Hill Giant"]}, pilot)
+    assert res["resolved"].count("Time Warp") == 2 and res["extra_turns"] == 2 and res["ai_fallbacks"] == 0, res
+    assert res["their_life"] == 20 - (2 + 5) - (3 + 5)  # each creature +5/+0, Time Warp's mana value
+    assert res["zones"]["exile"] == ["Time Warp"] and all("(tapped)" in c for c in res["zones"]["battlefield"][:6])
+
 def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(forge_worker):
     # Gandalf's loop: Temporal Manipulation, then Narset's Reversal on it; Alania copies the Reversal, the pilot aims the
     # copy at the original Reversal, and both Reversal and Temporal Manipulation come back to hand with an extra turn.
@@ -913,6 +940,35 @@ def test_bridge_attackers_choose_one_option_each(forge_worker):
     assert [o["label"] for o in frame["options"] if o["group"] == 0] == ["Don't attack", "Attack Opponent, 20 life, 0 untapped creature(s)"]
     assert res["result"] == ["Serra Angel -> Opponent"]
 
+
+def test_bridge_a_combat_forge_refuses_as_a_whole_is_asked_again_with_its_reason(forge_worker):
+    # Silent Arbiter: no more than one creature can attack, or block, each combat. Each creature is a choice of its own, so
+    # the limit is said in the question, and an answer that breaks it goes back to the pilot with Forge's reason. It was
+    # handed to Forge's AI instead, which declared 6 combats of one game in the 2026-12-19 Sonnet suite.
+    asked: list[dict] = []
+
+    def everyone_then_the_angel(frame: dict) -> dict:
+        asked.append(frame)
+        everyone = len(asked) == 1
+        return {"choices": [next(o["index"] for o in frame["options"] if o["group"] == g["group"]
+                                 and (o["label"] not in ("Don't attack", "Don't block")) == (everyone or "Serra" in g["label"]))
+                            for g in frame["groups"]], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "attack", "battlefield": ["Silent Arbiter", "Grizzly Bears", "Serra Angel"]},
+                         everyone_then_the_angel)
+    first, again = frames
+    assert "No more than 1 creature can attack this combat." in first["description"]
+    assert "Silent Arbiter attacks Opponent" in again["description"]
+    assert "was not allowed: no more than 1 creature can attack this combat. Choose again." in again["description"]
+    assert res["result"] == ["Serra Angel -> Opponent"] and res["ai_fallbacks"] == 0
+
+    asked.clear()
+    frames, res = _probe(forge_worker, {"probe": "block", "battlefield": ["Silent Arbiter", "Serra Angel"],
+                                        "attackers": ["Grizzly Bears", "Hill Giant"]}, everyone_then_the_angel)
+    first, again = frames
+    assert "No more than 1 creature can block this combat." in first["description"]
+    assert "was not allowed: No more than 1 creatures can block each combat. Choose again." in again["description"]
+    assert len(res["result"]) == 1 and res["result"][0].startswith("Serra Angel -> ") and res["ai_fallbacks"] == 0
 
 def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
     # The states that broke Forge's GameCopier once a player had left a multiplayer game (a third of the search pilot's

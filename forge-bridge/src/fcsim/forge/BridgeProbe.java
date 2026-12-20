@@ -37,8 +37,10 @@ import java.util.Map;
  *   - "attack": the battlefield's creatures declare attackers;
  *   - "play": the pilot takes priority "steps" times (default 1) in "phase" (default MAIN1) and its plays are made as a
  *     game makes them, paid for with the mana on the battlefield, triggers and all, the stack resolving after each;
- *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand". Result: what was
- *     played, the sources of what resolved in order, and each player's zones.
+ *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand"; then the creatures in
+ *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
+ *     in order, and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
+ * Every result also counts the decisions handed to Forge's AI ("ai_fallbacks").
  */
 final class BridgeProbe {
     private BridgeProbe() {}
@@ -237,6 +239,32 @@ final class BridgeProbe {
                         game.getAction().checkStateEffects(true);
                     } while (guard++ < 30);
                 }
+                // "combat_damage": then each of these creatures deals combat damage equal to its power to the opponent, as
+                // the combat damage step deals it, and what that triggers resolves (Surge to Victory's copies).
+                if (cmd.has("combat_damage")) {
+                    game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DAMAGE, me);
+                    forge.game.card.CardDamageTable damage = new forge.game.card.CardDamageTable();
+                    for (JsonElement e : cmd.getAsJsonArray("combat_damage")) {
+                        Card c = me.getCardsIn(ZoneType.Battlefield).stream().filter(x -> x.getName().equals(e.getAsString()))
+                                .findFirst().orElseThrow(() -> new IllegalArgumentException("no " + e.getAsString() + " in play"));
+                        damage.put(c, them, c.getNetPower());
+                    }
+                    game.getAction().dealDamage(true, damage, new forge.game.card.CardDamageTable(),
+                            new forge.game.GameEntityCounterTable(), null);
+                    int guard = 0;
+                    do {
+                        game.getTriggerHandler().runWaitingTriggers();
+                        game.getStack().addAllTriggeredAbilitiesToStack();
+                        if (game.getStack().isEmpty()) {
+                            break;
+                        }
+                        resolved.add(game.getStack().peek().getSourceCard().getName());
+                        game.getStack().resolveStack();
+                        game.getAction().checkStateEffects(true);
+                    } while (guard++ < 30);
+                    res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
+                    res.addProperty("their_life", them.getLife());
+                }
                 res.add("played", played);
                 res.add("resolved", resolved);
                 res.add("zones", zones(me));
@@ -281,6 +309,7 @@ final class BridgeProbe {
             }
             default -> throw new IllegalArgumentException("unknown probe " + probe);
         }
+        res.addProperty("ai_fallbacks", ctrl.getAiFallbacks());
         return res;
     }
 

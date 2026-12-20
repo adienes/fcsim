@@ -29,10 +29,14 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
 import forge.game.card.CounterType;
+import forge.game.cost.CostAdjustment;
 import forge.game.combat.AttackConstraints;
 import forge.game.combat.AttackRequirement;
+import forge.game.combat.AttackRestriction;
+import forge.game.combat.AttackRestrictionType;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
+import forge.game.combat.GlobalAttackRestrictions;
 import forge.game.cost.Cost;
 import forge.game.cost.CostDecisionMakerBase;
 import forge.game.cost.CostDiscard;
@@ -69,6 +73,8 @@ import forge.game.zone.ZoneType;
 import forge.util.ITriggerEvent;
 import forge.util.collect.FCollectionView;
 import org.apache.commons.lang3.tuple.ImmutablePair;
+
+import forge.game.staticability.StaticAbilityBlockRestrict;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -769,8 +775,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         o.addProperty("free", free);
         // Forge offers only cards that meet the effect's conditions (type, zone, mana value); the bridge has checked the
-        // card has the targets it needs. A paid cast may still find no mana.
+        // card has the targets it needs. A paid cast may still find no mana: said, since "legal now" alone led a pilot
+        // tapped out to cast Gale's Brainstorm, which was dropped (2026-12-19 Sonnet suite).
         o.addProperty("legal_now", true);
+        if (!free && !c.isLand() && c.getFirstSpellAbility() != null) {
+            SpellAbility spell = c.getFirstSpellAbility();
+            spell.setActivatingPlayer(player);
+            o.addProperty("payable_now", ComputerUtilCost.canPayCost(spell, player, false));
+        }
         o.addProperty("text", StateSerializer.clip(c.getOracleText(), 280));
     }
 
@@ -1964,31 +1976,132 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     optDefender.add(d);
                 }
             }
-            JsonObject f = frame("", "Declare attackers: one choice for each creature that can attack",
-                    null, opts, groups.size(), groups.size());
-            f.add("groups", groups);
-
-            List<Integer> picked = choose("declare_attackers", f);
-            if (picked == null) {
-                super.declareAttackers(attackingPlayer, combat);
-                return;
-            }
-            for (int i : picked) {
-                if (optDefender.get(i) != null) {
-                    combat.addAttacker(optAttacker.get(i), optDefender.get(i));
+            // Rules across creatures ("no more than one creature can attack each combat", "can't attack alone") are said
+            // up front, since each creature is a choice of its own, and an attack that still breaks one is asked again with
+            // Forge's reason. Handing it to Forge's AI instead played 6 combats in one game of the 2026-12-19 Sonnet suite.
+            String rules = attackRules(constraints);
+            String err = null;
+            for (int ask = 0; ask <= COMBAT_REASKS; ask++) {
+                String again = err == null ? null : "Your last answer, " + declared(combat) + ", was not allowed: " + err + " Choose again.";
+                combat.clearAttackers();
+                JsonObject f = frame("", "Declare attackers: one choice for each creature that can attack",
+                        joined(rules, again), opts, groups.size(), groups.size());
+                f.add("groups", groups);
+                List<Integer> picked = choose("declare_attackers", f);
+                if (picked == null) {
+                    super.declareAttackers(attackingPlayer, combat);
+                    return;
+                }
+                for (int i : picked) {
+                    if (optDefender.get(i) != null) {
+                        combat.addAttacker(optAttacker.get(i), optDefender.get(i));
+                    }
+                }
+                err = attackError(combat);
+                if (err == null) {
+                    return;
                 }
             }
-            // Rules across creatures ("can't attack alone", "no more than two creatures can attack you") are checked here.
-            if (!CombatUtil.validateAttackers(combat)) {
-                combat.clearAttackers();
-                fallback("bridge: declare_attackers: the attack broke a rule Forge checks across creatures");
-                super.declareAttackers(attackingPlayer, combat);
-            }
+            combat.clearAttackers();
+            fallback("bridge: declare_attackers: " + err);
+            super.declareAttackers(attackingPlayer, combat);
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareAttackers fallback: " + e);
             fallback("bridge: declareAttackers: " + e);
             super.declareAttackers(attackingPlayer, combat);
         }
+    }
+
+    /** How many times a combat Forge refuses as a whole is put back to the pilot, with Forge's reason, before Forge's AI declares it. */
+    static final int COMBAT_REASKS = 2;
+
+    private static String joined(String a, String b) {
+        return a == null ? b : b == null ? a : a + " " + b;
+    }
+
+    private static String plural(int n, String one) {
+        return n + " " + one + (n == 1 ? "" : "s");
+    }
+
+    /** The rules across this combat's attackers, in Forge's words, or null when there are none. */
+    private static String attackRules(AttackConstraints constraints) {
+        List<String> rules = new ArrayList<>();
+        GlobalAttackRestrictions global = constraints.getGlobalRestrictions();
+        if (global.getMax() != null) {
+            rules.add("No more than " + plural(global.getMax(), "creature") + " can attack this combat.");
+        }
+        for (Map.Entry<GameEntity, Integer> e : global.getDefenderMax().entrySet()) {
+            rules.add("No more than " + plural(e.getValue(), "creature") + " can attack " + e.getKey().getName() + ".");
+        }
+        for (Map.Entry<Card, AttackRestriction> e : constraints.getRestrictions().entrySet()) {
+            for (AttackRestrictionType t : e.getValue().getTypes()) {
+                String keyword = e.getValue().getKeyword(t);
+                if (keyword != null) {
+                    rules.add(keyword.replace("CARDNAME", e.getKey().getName()));
+                }
+            }
+        }
+        return rules.isEmpty() ? null : String.join(" ", rules);
+    }
+
+    /** Why Forge refuses this attack as a whole, or null when it is legal. */
+    static String attackError(Combat combat) {
+        if (CombatUtil.validateAttackers(combat)) {
+            return null;
+        }
+        AttackConstraints constraints = combat.getAttackConstraints();
+        Map<Card, GameEntity> attackers = combat.getAttackersAndDefenders();
+        if (constraints.countViolations(attackers) != -1) {
+            return "creatures that must attack if able (goaded, or \"attacks each combat if able\") were held back: an attack must "
+                    + "break as few of those requirements as it can.";
+        }
+        GlobalAttackRestrictions global = constraints.getGlobalRestrictions();
+        if (global.getMax() != null && attackers.size() > global.getMax()) {
+            return "no more than " + plural(global.getMax(), "creature") + " can attack this combat.";
+        }
+        for (Map.Entry<GameEntity, Integer> e : global.getDefenderMax().entrySet()) {
+            long n = attackers.values().stream().filter(d -> d == e.getKey()).count();
+            if (n > e.getValue()) {
+                return "no more than " + plural(e.getValue(), "creature") + " can attack " + e.getKey().getName() + ".";
+            }
+        }
+        for (Card c : attackers.keySet()) {
+            AttackRestriction r = constraints.getRestrictions().get(c);
+            if (r != null) {
+                for (AttackRestrictionType t : r.getViolation(attackers)) {
+                    String keyword = r.getKeyword(t);
+                    return keyword != null ? keyword.replace("CARDNAME", c.getName()) : c.getName() + " can't attack with the others.";
+                }
+            }
+        }
+        return "the attack breaks a rule across creatures.";
+    }
+
+    private static String declared(Combat combat) {
+        List<String> out = new ArrayList<>();
+        for (Map.Entry<Card, GameEntity> e : combat.getAttackersAndDefenders().entrySet()) {
+            out.add(e.getKey().getName() + " attacks " + e.getValue().getName());
+        }
+        return out.isEmpty() ? "no attack" : String.join(", ", out);
+    }
+
+    /** The rules across this combat's blockers, in Forge's words, or null when there are none. */
+    private static String blockRules(Player defender, List<Card> blockers) {
+        List<String> rules = new ArrayList<>();
+        int max = StaticAbilityBlockRestrict.blockRestrictNum(defender);
+        if (max != Integer.MAX_VALUE) {
+            rules.add("No more than " + plural(max, "creature") + " can block this combat.");
+        }
+        for (Card b : blockers) {
+            for (String keyword : List.of("CARDNAME can't attack or block alone.", "CARDNAME can't block alone.",
+                    "CARDNAME can't block unless at least two other creatures block.",
+                    "CARDNAME can't block unless a creature with greater power also blocks.")) {
+                if (b.hasKeyword(keyword)) {
+                    rules.add(keyword.replace("CARDNAME", b.getName()));
+                }
+            }
+        }
+        return rules.isEmpty() ? null : String.join(" ", rules);
     }
 
     private String defenderLabel(GameEntity d) {
@@ -2065,43 +2178,39 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     optAttacker.add(a);
                 }
             }
-            JsonObject f = frame("", "Declare blockers: one choice for each creature that can block",
-                    null, opts, groups.size(), groups.size());
-            f.add("groups", groups);
-
-            List<Integer> picked = choose("declare_blockers", f);
-            if (picked == null) {
-                super.declareBlockers(defender, combat);
-                return;
-            }
-            for (int i : picked) {
-                if (optAttacker.get(i) != null) {
-                    combat.addBlocker(optAttacker.get(i), optBlocker.get(i));
+            // As for attackers: the rules across blockers are said up front, and a block Forge refuses ("no more than one
+            // creature can block each combat", too few blockers for menace, a creature that must block) is asked again.
+            String rules = blockRules(defender, eligibleBlockers);
+            String err = null;
+            String last = null;
+            for (int ask = 0; ask <= COMBAT_REASKS; ask++) {
+                String again = err == null ? null : "Your last answer, " + last + ", was not allowed: " + err + " Choose again.";
+                JsonObject f = frame("", "Declare blockers: one choice for each creature that can block",
+                        joined(rules, again), opts, groups.size(), groups.size());
+                f.add("groups", groups);
+                List<Integer> picked = choose("declare_blockers", f);
+                if (picked == null) {
+                    super.declareBlockers(defender, combat);
+                    return;
                 }
-            }
-            // A block one creature cannot make alone (menace, "can't be blocked except by three or more") is dropped: it
-            // is the one rule across creatures that a creature-by-creature choice cannot see.
-            String err = CombatUtil.validateBlocks(combat, defender);
-            if (err != null) {
-                for (Card a : incoming) {
-                    CardCollection blockers = combat.getBlockers(a);
-                    if (!blockers.isEmpty() && !CombatUtil.canAttackerBeBlockedWithAmount(a, blockers.size(), combat)) {
-                        System.err.println("[fcsim-bridge] declare_blockers: too few blockers for " + a + ", dropped " + blockers);
-                        dropped("block on " + a.getName() + ": too few blockers");
-                        for (Card blk : blockers) {
-                            combat.removeBlockAssignment(a, blk);
-                        }
+                List<String> blocks = new ArrayList<>();
+                for (int i : picked) {
+                    if (optAttacker.get(i) != null) {
+                        combat.addBlocker(optAttacker.get(i), optBlocker.get(i));
+                        blocks.add(optBlocker.get(i).getName() + " blocks " + optAttacker.get(i).getName());
                     }
                 }
+                last = blocks.isEmpty() ? "no blocks" : String.join(", ", blocks);
                 err = CombatUtil.validateBlocks(combat, defender);
-            }
-            if (err != null) {
+                if (err == null) {
+                    return;
+                }
                 for (Card b : eligibleBlockers) {
                     combat.undoBlockingAssignment(b);
                 }
-                fallback("bridge: declare_blockers: " + err);
-                super.declareBlockers(defender, combat);
             }
+            fallback("bridge: declare_blockers: " + err);
+            super.declareBlockers(defender, combat);
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] declareBlockers fallback: " + e);
             fallback("bridge: declareBlockers: " + e);
@@ -2144,7 +2253,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
             if (!canPay) {
-                dropped("cost unpayable: " + sa.getHostCard().getName());
+                dropped("cost unpayable: " + sa.getHostCard().getName() + unpayable(sa));
                 return false;
             }
             boolean ok;
@@ -2162,6 +2271,23 @@ public final class LlmPlayerController extends PlayerControllerAi {
             System.err.println("[fcsim-bridge] playSaFromPlayEffect fallback: " + e);
             fallback("bridge: playSaFromPlayEffect: " + e);
             return super.playSaFromPlayEffect(sa);
+        }
+    }
+
+    /**
+     * What Forge makes a cast cost and which part of it can't be paid, for the record of a dropped cast. Surge to Victory's
+     * two free copies of Time Warp were dropped as unpayable in one game of the 2026-12-19 Sonnet suite, and the same line
+     * set up by hand casts both: the record has to say why.
+     */
+    private String unpayable(SpellAbility sa) {
+        try {
+            Cost cost = CostAdjustment.adjust(sa.getPayCosts(), sa, false);
+            boolean mana = ComputerUtilMana.canPayManaCost(sa, player, 0, false);
+            boolean other = CostPayment.canPayAdditionalCosts(sa.getPayCosts(), sa, false, player);
+            return " (cost " + (cost == null ? "none" : cost.toSimpleString()) + (mana ? "" : "; the mana can't be paid")
+                    + (other ? "" : "; a cost other than mana can't be paid") + (mana && other ? "; Forge's AI check refused it" : "") + ")";
+        } catch (Exception e) {
+            return " (" + e + ")";
         }
     }
 
