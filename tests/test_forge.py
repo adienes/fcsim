@@ -1316,3 +1316,17 @@ def test_bridge_auto_passes_empty_upkeep_and_combat_begin_unless_relevant(forge_
     )
     assert len(frames_cb_savage) == 1
     assert any("Savage Beating" in o["label"] for o in frames_cb_savage[0]["options"])
+
+
+def test_an_errored_game_keeps_the_workers_stack_trace_and_an_out_of_memory_worker_is_retired():
+    # The bridge prints a crash's stack trace to stderr, which the worker held only in memory: an OutOfMemoryError in a
+    # Sonnet game (2026-12-19) left a result with no trace of where it happened.
+    from fcsim.forge.runtime import ForgeWorker
+
+    worker = ForgeWorker.__new__(ForgeWorker)
+    worker._stderr_lines = ["java.lang.OutOfMemoryError: Java heap space", "\tat forge.game.Game.copy(Game.java:1)"]
+    worker._read_frame = lambda deadline=None: {"kind": "game_result", "game_id": "g", "error": "OutOfMemoryError: Java heap space"}
+    closed = []
+    worker.close = lambda: closed.append(True)
+    res = worker._converse("game_result", "g", None)
+    assert res["stderr_tail"][1] == "\tat forge.game.Game.copy(Game.java:1)" and closed == [True]

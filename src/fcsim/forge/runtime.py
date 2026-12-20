@@ -460,6 +460,14 @@ class ForgeWorker:
                     deadline += time.monotonic() - t_dec
                 self._send(reply)
             elif kind == until:
+                if frame.get("error"):
+                    # The bridge printed the stack trace to stderr before it sent the result; keep it, since the worker's
+                    # stderr is otherwise only held in memory (an OutOfMemoryError in a Sonnet game, 2026-12-19, left no
+                    # trace of where). A worker that ran out of memory is not reused.
+                    time.sleep(0.2)
+                    frame["stderr_tail"] = self._stderr_lines[-60:]
+                    if "OutOfMemoryError" in str(frame["error"]):
+                        self.close()
                 return frame
             elif kind == "error":
                 raise ForgeError(f"Forge worker error ({frame.get('code')}): {frame.get('message')}")
