@@ -46,12 +46,17 @@ def choice_bounds(frame: dict) -> tuple[int, int]:
     return int(frame.get("min", 1)), int(frame.get("max", 1))
 
 
+PLAN_MAX_CHARS = 400
+_PLAN = {"type": "string", "maxLength": PLAN_MAX_CHARS}
+
+
 def answer_schema(frame: dict) -> dict:
-    """The JSON schema of an answer to this frame: indices into its options, as many as it allows; or a bounded number."""
+    """The JSON schema of an answer to this frame: indices into its options, as many as it allows; or a bounded number.
+    Either may carry a `plan`, which the seat is shown with its next decisions."""
     if is_number_frame(frame):
         number = {"type": "integer", "minimum": frame["number_min"], "maximum": frame["number_max"]}
         return {"type": "object", "additionalProperties": False, "required": ["number", "why"],
-                "properties": {"number": number, "why": _WHY}}
+                "properties": {"number": number, "why": _WHY, "plan": _PLAN}}
     lo, hi = choice_bounds(frame)
     n = len(frame.get("options") or [])
     choices: dict = {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": max(0, n - 1)},
@@ -59,7 +64,7 @@ def answer_schema(frame: dict) -> dict:
     if not frame.get("repeats"):
         choices["uniqueItems"] = True
     return {"type": "object", "additionalProperties": False, "required": ["choices", "why"],
-            "properties": {"choices": choices, "why": _WHY}}
+            "properties": {"choices": choices, "why": _WHY, "plan": _PLAN}}
 
 
 def check_answer(frame: dict, data: object) -> str | None:
@@ -120,6 +125,9 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
         "permanents, assessing multiplayer threats, holding interaction for game-winning plays, and closing lethal.",
         "Each decision lists its legal options by index. Answer with the indices of the options you choose, as JSON "
         "matching the requested schema. Keep `why` to one concise sentence.",
+        "Whenever you settle on a plan for this turn and the next ones, or change it, add `plan`: a sentence or two on what "
+        "you mean to do and why. Your latest plan is shown to you with every later decision, so you need not keep it in "
+        "your head; leave `plan` out while it still holds.",
     ]
     primer_clean = primer.strip()
     if primer_clean:
@@ -229,6 +237,19 @@ def _fmt_gy_entry(entry: dict) -> str:
     return f"{name} ({kind}, mv {mv})" if mv is not None else f"{name} ({kind})"
 
 
+def _ordinal(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _fmt_known_library(known: list[dict]) -> str:
+    """Known library cards by place: from the top down, then from the bottom up."""
+    top = sorted((k for k in known if "from_top" in k), key=lambda k: k["from_top"])
+    bottom = sorted((k for k in known if "from_bottom" in k), key=lambda k: k["from_bottom"])
+    said = [f"{'top' if k['from_top'] == 1 else _ordinal(k['from_top']) + ' from the top'}: {k['name']}" for k in top]
+    said += [f"{'bottom' if k['from_bottom'] == 1 else _ordinal(k['from_bottom']) + ' from the bottom'}: {k['name']}" for k in bottom]
+    return "; ".join(said)
+
+
 def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
     """Compact, human-readable board state optimized for minimal tokens and maximum clarity. `card_text`, what the cards
     not yet described to this pilot do, follows the players."""
@@ -297,6 +318,12 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
             lines.append(f"  Graveyard ({p.get('graveyard_count', len(gy))}): " + ", ".join(gy[-12:]))
         if p.get("exile"):  # sent all along, shown since 2026-12-19: suspended cards, what Surge to Victory exiled
             lines.append(f"  Exile ({len(p['exile'])}): " + ", ".join(p["exile"]))
+        # What this seat has seen of the player's hidden cards (the bridge's SeatMemory), whatever its conversation keeps
+        if p.get("known_library"):
+            whose = "Your" if you else "Their"
+            lines.append(f"  {whose} library, cards you know: " + _fmt_known_library(p["known_library"]))
+        if p.get("known_hand"):
+            lines.append("  In their hand, cards you know: " + ", ".join(p["known_hand"]))
 
     if card_text:
         lines.append("\nCARD TEXT (what these cards on the table do; each is shown once in this conversation, so earlier "
@@ -392,9 +419,12 @@ def _answer_rule(frame: dict) -> str:
     return f"ANSWER: `choices`, {how}" + (f" ({'; '.join(notes)})" if notes else "") + "."
 
 
-def format_decision_prompt(frame: dict, card_text: dict[str, str] | None = None) -> str:
-    """The user prompt for one decision: the state, then the engine's options by index and how many to choose."""
+def format_decision_prompt(frame: dict, card_text: dict[str, str] | None = None, plan: dict | None = None) -> str:
+    """The user prompt for one decision: the state, the seat's latest plan, then the engine's options by index and how many
+    to choose."""
     lines = [format_state(frame.get("state") or {}, card_text), ""]
+    if plan and plan.get("text"):
+        lines += [f"YOUR PLAN (as you wrote it in round {plan.get('round', '?')}): {plan['text']}", ""]
     name = frame.get("source") or ""
     source = f" (source: {name})" if name else ""
     lines.append(f"DECISION: {clean_text(frame.get('title') or frame.get('decision', ''), name)}{source}")
@@ -463,6 +493,7 @@ class Pilot:
             **({"number": data.get("number")} if is_number_frame(frame) else {"choices": data.get("choices")}),
             "labels": chosen_labels(frame, data),
             "why": str(data.get("why", "")),
+            **({"plan": str(data["plan"])} if data.get("plan") else {}),
             "seconds": round(seconds, 2),
             "cost_usd": cost_usd,
             # What was on offer, so a declined option can be read back with its facts (a free cast's mana value limit);
@@ -525,6 +556,9 @@ class SeatAgent(Pilot):
     # The cards whose text this conversation has been shown: a runner that keeps a conversation (stream-json, up to
     # --session-turns decisions) has it in context; one that starts a new one for each ask is shown it every time.
     described: set[str] = field(default_factory=set)
+    # The seat's latest plan, {"text", "round"}: shown with each decision, so a plan outlives the conversation it was made in
+    # (until 2026-12-20 the conversation was the only memory, restarted every --session-turns decisions or never kept).
+    plan: dict = field(default_factory=dict)
 
     def _decide(self, frame: dict) -> dict:
         decision = frame.get("decision", "")
@@ -539,7 +573,7 @@ class SeatAgent(Pilot):
             self.described.clear()
         texts = {n: t for n, t in card_texts(frame.get("state") or {}).items() if n not in self.described}
         self.described.update(texts)
-        prompt = format_decision_prompt(frame, texts)
+        prompt = format_decision_prompt(frame, texts, self.plan)
         spent = 0.0
         cost = 0.0
         err = None
@@ -557,6 +591,9 @@ class SeatAgent(Pilot):
             cost += reply.estimated_cost_usd or 0.0
             err = err or check_answer(frame, reply.data)
             if err is None:
+                said = reply.data.get("plan")
+                if isinstance(said, str) and said.strip():
+                    self.plan = {"text": said.strip()[:PLAN_MAX_CHARS], "round": (frame.get("state") or {}).get("round", 0)}
                 return self._record(frame, reply.data, spent, round(cost, 6))
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")

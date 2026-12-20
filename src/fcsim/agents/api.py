@@ -120,6 +120,7 @@ _DECISION_FORMAT: dict[str, Any] = {
         "choices": {"type": "array", "items": {"type": "integer"},
                     "description": "The indices of the options chosen, for a decision that lists options."},
         "number": {"type": "integer", "description": "The number chosen, for a decision that asks for a number."},
+        "plan": {"type": "string", "description": "The seat's plan, when it is new or has changed: a sentence or two."},
     },
 }
 
@@ -192,9 +193,8 @@ def _is_forge_decision_schema(schema: dict) -> bool:
     req = set(schema.get("required") or ())
     if not isinstance(props, dict):
         return False
-    return (req == {"choices", "why"} and set(props) == {"choices", "why"}) or (
-        req == {"number", "why"} and set(props) == {"number", "why"}
-    )
+    keys = set(props) - {"plan"}  # optional in every decision answer since 2026-12-20
+    return (req == {"choices", "why"} and keys == {"choices", "why"}) or (req == {"number", "why"} and keys == {"number", "why"})
 
 
 def _match_prefix(model: str, table: dict[str, Any]) -> Any | None:

@@ -177,6 +177,41 @@ def test_a_conversation_is_shown_each_card_s_text_once():
     assert "  Bastion of Remembrance: When" in third  # a new conversation has none of it
 
 
+def test_a_seat_s_plan_is_shown_with_its_later_decisions_whatever_its_conversation_keeps(tmp_path: Path):
+    # A seat's only memory was its conversation: restarted every --session-turns decisions by the CLI runners, never kept by
+    # the others, so what a pilot remembered depended on its model. The latest plan it gave is shown with each decision.
+    runner = FakeRunner([{"choices": [0], "why": "", "plan": "Hold Time Warp until Alania is down, then chain it."},
+                         {"choices": [0], "why": ""},
+                         {"choices": [0], "why": "", "plan": "Race: cast Surge on Savage Beating next combat."},
+                         {"choices": [0], "why": ""}])
+    log = tmp_path / "decisions.jsonl"
+    agent = SeatAgent(seat_index=0, name="Gandalf", runner=runner, system_prompt="", decisions_log=log)
+    for rnd in (3, 3, 4, 5):
+        agent.decide({**_frame("choose_action", ["Pass priority"]), "state": {**_STATE, "round": rnd}})
+    prompts = [a["prompt"] for a in runner.asked]
+    assert "YOUR PLAN" not in prompts[0]
+    assert "YOUR PLAN (as you wrote it in round 3): Hold Time Warp until Alania is down, then chain it." in prompts[1]
+    assert "YOUR PLAN (as you wrote it in round 3): Hold Time Warp" in prompts[2]
+    assert "YOUR PLAN (as you wrote it in round 4): Race: cast Surge on Savage Beating next combat." in prompts[3]
+    records = [json.loads(line) for line in log.read_text().splitlines()]
+    assert [r.get("plan") for r in records] == ["Hold Time Warp until Alania is down, then chain it.", None,
+                                                "Race: cast Surge on Savage Beating next combat.", None]
+    assert "plan" in answer_schema(_frame("choose_action", ["Pass priority"]))["properties"]
+
+
+def test_the_state_says_which_hidden_cards_the_seat_knows():
+    state = {**_STATE, "players": [
+        {"name": "Gandalf", "life": 40, "alive": True, "hand_count": 2,
+         "known_library": [{"name": "Wastes", "from_bottom": 1}, {"name": "Time Warp", "from_top": 1},
+                           {"name": "Island", "from_top": 2}, {"name": "Opt", "from_top": 11}]},
+        {"name": "Isshin", "life": 40, "alive": True, "hand_count": 5, "known_hand": ["Aurelia, the Law Above"],
+         "known_library": [{"name": "Grizzly Bears", "from_top": 1}]}]}
+    text = format_state(state)
+    assert "  Your library, cards you know: top: Time Warp; 2nd from the top: Island; 11th from the top: Opt; bottom: Wastes" in text
+    assert "  Their library, cards you know: top: Grizzly Bears" in text
+    assert "  In their hand, cards you know: Aurelia, the Law Above" in text
+
+
 def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """`play_forge_batch` with a stand-in Forge worker that asks seat 0 for decisions: once the budget is spent, the game is
     recorded as stopped, the games not begun are not played, and nothing is counted as won."""
@@ -1153,6 +1188,46 @@ def test_bridge_a_pick_of_several_says_what_is_already_chosen(forge_worker):
     search = [f for f in frames if f["decision"] == "choose_cards"]
     assert search[0]["description"].startswith("Search your library for up to two basic land cards")
     assert not any("ends on top" in f["description"] for f in search)
+
+
+def test_bridge_a_seat_knows_the_hidden_cards_it_has_seen_until_they_are_shuffled(forge_worker):
+    # The seat's memory is the bridge's, not its conversation's. Brainstorm's put-backs are known on top of the library,
+    # in the order Forge put them there; a shuffle forgets them; a creature bounced to its owner's hand is known there.
+    def plays(*names):
+        todo = list(names)
+        def pick(frame: dict) -> dict:
+            labels = [o["label"] for o in frame.get("options") or []]
+            if frame["decision"] == "choose_action":
+                for name in list(todo):
+                    hit = [i for i, label in enumerate(labels) if label.startswith(name)]
+                    if hit:
+                        todo.remove(name)
+                        return {"choices": hit[:1], "why": ""}
+                return {"choices": [labels.index("Pass priority (go on to the next step)")], "why": ""}
+            if frame["decision"] == "choose_targets":
+                return {"choices": [i for i, label in enumerate(labels) if "Grizzly Bears" in label][:1], "why": ""}
+            return {"choices": list(range(max(frame.get("min", 1), 1))), "why": ""}
+        return pick
+
+    def known(frame: dict, who: str) -> dict:
+        return next({k: p[k] for k in ("known_library", "known_hand") if k in p} for p in frame["state"]["players"] if p["name"] == who)
+
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Island", "Evolving Wilds"], "hand": ["Brainstorm", "Opt"],
+                                        "library": ["Plains", "Mountain", "Forest", "Swamp", "Island", "Wastes"], "steps": 3},
+                         plays("Cast Brainstorm", "Activate Evolving Wilds"))
+    menus = [f for f in frames if f["decision"] == "choose_action"]
+    put_back = [f["options"][0]["label"].split(" — ")[0] for f in frames if f.get("title", "").startswith("Select a card from your hand")]
+    assert known(menus[1], "Probe")["known_library"] == [{"name": put_back[0], "from_top": 1}, {"name": put_back[1], "from_top": 2}]
+    assert known(menus[-1], "Probe") == {}  # Evolving Wilds shuffled the library
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"], "hand": ["Brainstorm", "Opt"],
+                                        "library": ["Plains", "Mountain", "Forest", "Swamp", "Island", "Wastes"], "steps": 2},
+                         plays("Cast Brainstorm"))
+    after = [f for f in frames if f["decision"] == "choose_action"][-1]
+    assert [k["name"] for k in known(after, "Probe")["known_library"]] == res["zones"]["library"][:2]  # the library's own order
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Island"] * 5, "hand": ["Venser, Shaper Savant", "Opt"],
+                                        "their_battlefield": ["Grizzly Bears"], "steps": 2}, plays("Cast Venser"))
+    assert res["their_zones"]["hand"] == ["Grizzly Bears"]
+    assert known(frames[-1], "Opponent") == {"known_hand": ["Grizzly Bears"]}
 
 
 def _numbers(*answers):

@@ -175,7 +175,7 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     assert req0["body"]["output_config"] == {"effort": "low", "format": {"type": "json_schema", "schema": _DECISION_FORMAT}}
     assert req0["body"]["output_config"] == req1["body"]["output_config"] == req2["body"]["output_config"]  # prompt cache kept
     fmt = req0["body"]["output_config"]["format"]["schema"]
-    assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "number", "why"} and fmt["required"] == ["why"]
+    assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "number", "why", "plan"} and fmt["required"] == ["why"]
     assert len(req1["body"]["messages"]) == 1  # stateless: no history growth
 
     # Haiku 5.5 at the docs' prices for prompts up to 100,000 tokens: $0.10 in, $0.125 5-minute write, $0.01 hit, $0.50 out

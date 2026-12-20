@@ -193,6 +193,25 @@ public final class LlmPlayerController extends PlayerControllerAi {
         this.game = game;
         this.protocol = protocol;
         this.seatIndex = seatIndex;
+        this.memory = new SeatMemory(player);
+    }
+
+    /** The hidden cards this seat knows, shown with every question whatever the pilot's model keeps of its conversation. */
+    private final SeatMemory memory;
+
+    @Override
+    public void reveal(CardCollectionView cards, ZoneType zone, Player owner, String messagePrefix, boolean addSuffix) {
+        memory.saw(cards);
+        super.reveal(cards, zone, owner, messagePrefix, addSuffix);
+    }
+
+    @Override
+    public void reveal(List<forge.game.card.CardView> cards, ZoneType zone, forge.game.player.PlayerView owner, String messagePrefix,
+                       boolean addSuffix) {
+        if (cards != null) {
+            cards.forEach(cv -> memory.saw(cv.getId()));
+        }
+        super.reveal(cards, zone, owner, messagePrefix, addSuffix);
     }
 
     public int getLlmCalls() { return llmCalls; }
@@ -298,7 +317,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         req.addProperty("seat", seatIndex);
         req.addProperty("seat_name", player.getName());
         req.addProperty("decision", decisionType);
+        memory.attach(game);
+        memory.observe(game);
+        memory.observeOptions(game, extra);
         JsonObject state = StateSerializer.serialize(game, player, lastLogIndex);
+        memory.addTo(state, game);
         req.add("state", state);
         if (state.has("log_size")) {
             lastLogIndex = state.get("log_size").getAsInt();

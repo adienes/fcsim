@@ -8,6 +8,8 @@ REPO = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 ap = argparse.ArgumentParser()
 ap.add_argument("--repo", default=REPO, help="the fcsim-forge checkout (or worktree) to run")
 ap.add_argument("out"); ap.add_argument("deck")
+ap.add_argument("--backend", default="claude", help="the pilots' model backend (claude, agy, codex, anthropic-api, gemini-api, "
+                "openai-compat); claude and agy keep a stream-json conversation per seat")
 ap.add_argument("--model", default="claude-haiku-5-5"); ap.add_argument("--effort", default="low")
 ap.add_argument("--workers", type=int, default=12); ap.add_argument("--pods")
 ap.add_argument("--max-cost", default="20")
@@ -31,7 +33,8 @@ def run_one(pod):
     if done(log):
         return 0
     if a.pilot == "llm":
-        who = ["--llm", "0", "--backend", "claude", "--model", a.model, "--effort", a.effort, "--stream-json", "--session-turns", "20",
+        who = ["--llm", "0", "--backend", a.backend, "--model", a.model, "--effort", a.effort,
+               *(["--stream-json", "--session-turns", "20"] if a.backend in ("claude", "agy") else []),
                "--max-calls", "600", "--max-cost", a.max_cost, "--wait-for-limit", *(["--primers"] if a.primers else [])]
     elif a.pilot == "random":
         who = ["--llm", "0", "--pilot", "random"]
