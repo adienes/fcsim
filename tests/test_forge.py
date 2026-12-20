@@ -927,6 +927,19 @@ def test_bridge_a_short_number_range_is_options_and_a_wide_one_is_a_bounded_numb
     assert [o["label"] for o in frames[0]["options"]] == ["2", "3", "4", "5", "6"] and res["result"] == 5
     frames, res = _probe(forge_worker, {"probe": "number", "min": 0, "max": 95}, pick=lambda f: {"number": 40, "why": ""})
     assert (frames[0]["number_min"], frames[0]["number_max"], "options" in frames[0]) == (0, 95, False) and res["result"] == 40
+    # The widest range there is: max - min + 1 wrapped to a negative count in int, and the bridge listed numbers until the
+    # JVM ran out of memory (pod 1302 of the 2026-12-19 Sonnet suite).
+    frames, res = _probe(forge_worker, {"probe": "number", "min": 0, "max": 2**31 - 1}, pick=lambda f: {"number": 3, "why": ""})
+    assert (frames[0]["number_min"], frames[0]["number_max"], "options" in frames[0]) == (0, 2**31 - 1, False) and res["result"] == 3
+
+
+def test_bridge_multikicker_is_offered_as_often_as_the_mana_allows(forge_worker):
+    # Forge asks how often to pay multikicker with no limit (Integer.MAX_VALUE). Four lands: Everflowing Chalice, {0}, kicked
+    # at most twice at {2} each.
+    frames, res = _play(forge_worker, {"battlefield": ["Island"] * 4, "hand": ["Everflowing Chalice"]},
+                        "Cast Everflowing Chalice", "2")
+    assert [o["label"] for o in frames[1]["options"]] == ["0", "1", "2"], frames[1]
+    assert res["zones"]["battlefield"].count("Island (tapped)") == 4 and "Everflowing Chalice" in res["zones"]["battlefield"]
 
 
 def test_bridge_attackers_choose_one_option_each(forge_worker):

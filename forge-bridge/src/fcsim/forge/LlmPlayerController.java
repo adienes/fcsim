@@ -456,7 +456,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     /** A number from min to max: listed as options when there are few, else asked as a bounded number. Null: no answer. */
     private Integer chooseNumberIn(String source, String title, String description, int min, int max) {
-        if (max - min + 1 <= MAX_LISTED_NUMBERS) {
+        // in long: Forge asks how often to pay multikicker with a maximum of Integer.MAX_VALUE, and max - min + 1 in int wrapped
+        // to a negative count, which listed two billion options until the JVM ran out of memory (pod 1302 of the 2026-12-19
+        // Sonnet suite, Urza casting Everflowing Chalice)
+        if ((long) max - min + 1 <= MAX_LISTED_NUMBERS) {
             JsonArray opts = new JsonArray();
             for (int v = min; v <= max; v++) {
                 option(opts, String.valueOf(v)).addProperty("value", v);
@@ -1142,6 +1145,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
         }
         String what = keyword != null ? keyword.getOriginal().split(":")[0] : "the cost";
+        // Forge passes no real limit (Integer.MAX_VALUE): a mana cost can be paid at most as often as the mana there is allows
+        if (cost != null && cost.hasOnlySpecificCostType(CostPartMana.class) && cost.getTotalMana().getCMC() > 0) {
+            max = Math.min(max, ComputerUtilMana.getAvailableManaEstimate(player, true) / cost.getTotalMana().getCMC());
+            if (max == 0) {
+                return 0;  // nothing to choose: not once
+            }
+        }
         Integer n = chooseNumberIn(sourceName(sa), "How many times to pay " + what + " (" + cost.toSimpleString() + " each)",
                 prompt != null ? StateSerializer.clip(prompt, 260) : spellText(sa), 0, max);
         return n != null ? n : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
