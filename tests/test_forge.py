@@ -707,12 +707,15 @@ def test_bridge_a_paid_cast_an_effect_offers_says_whether_it_can_be_paid_now(for
     frames, _ = _probe(forge_worker, {"probe": "play_offer", "offer": ["Brainstorm"], "battlefield": ["Gale, Waterdeep Prodigy", *lands]},
                        pick=lambda f: {"choices": [1], "why": "keep it"})
     cast = frames[0]["options"][0]
-    assert cast["label"] == "Cast Brainstorm, paying its mana cost {U}" and cast["payable_now"] is payable
+    assert cast["label"] == "Cast Brainstorm, paying its mana cost {U}" and cast["payable_now"] is payable and cast["costs_now"] == "{U}"
 
-def test_bridge_surge_to_victory_casts_a_free_copy_for_each_creature_that_connects_with_its_caster_tapped_out(forge_worker):
+@pytest.mark.parametrize("statue, lands, extra_turns", [(False, 6, 2), (True, 8, 0), (True, 12, 2)])
+def test_bridge_surge_to_victory_casts_a_copy_for_each_creature_that_connects_and_a_tax_applies_to_each(
+        forge_worker, statue, lands, extra_turns):
     # The deck's kill: Surge exiles Time Warp, and each creature that deals combat damage casts a copy without paying its
-    # mana cost. In one game of the 2026-12-19 Sonnet suite both copies were dropped as unpayable; set up by hand, both
-    # are cast, so the dropped-cast record now says why (see LlmPlayerController.unpayable).
+    # mana cost; tapped out, both are cast. Under God-Pharaoh's Statue every spell Gandalf casts costs {2} more, the free
+    # copies too (CR 601.2f): Surge costs 8, and each copy 2 that a tapped-out Gandalf can't pay. That was pod 1209 of the
+    # 2026-12-19 Sonnet suite, where both copies were refused, found by replaying the game from its decisions.
     def pilot(frame: dict) -> dict:
         options = frame["options"]
         if frame["decision"] == "choose_cards" and frame["title"].startswith("Order"):
@@ -720,12 +723,24 @@ def test_bridge_surge_to_victory_casts_a_free_copy_for_each_creature_that_connec
         want = "Cast Surge to Victory" if frame["decision"] == "choose_action" else "Time Warp" if frame["source"] == "Surge to Victory" else "(you)"
         return {"choices": [next(o["index"] for o in options if want in o["label"])], "why": ""}
 
-    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Mountain"] * 6 + ["Grizzly Bears", "Hill Giant"],
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Mountain"] * lands + ["Grizzly Bears", "Hill Giant"],
                                         "hand": ["Surge to Victory"], "graveyard": ["Time Warp"],
+                                        "their_battlefield": ["God-Pharaoh's Statue"] if statue else [],
                                         "combat_damage": ["Grizzly Bears", "Hill Giant"]}, pilot)
-    assert res["resolved"].count("Time Warp") == 2 and res["extra_turns"] == 2 and res["ai_fallbacks"] == 0, res
+    assert res["extra_turns"] == extra_turns and res["ai_fallbacks"] == 0, res
     assert res["their_life"] == 20 - (2 + 5) - (3 + 5)  # each creature +5/+0, Time Warp's mana value
-    assert res["zones"]["exile"] == ["Time Warp"] and all("(tapped)" in c for c in res["zones"]["battlefield"][:6])
+    assert res["zones"]["exile"] == ["Time Warp"] and all("(tapped)" in c for c in res["zones"]["battlefield"][:lands])
+
+
+@pytest.mark.parametrize("statue, lands, costs, payable", [(False, 0, "{0}", True), (True, 0, "{2}", False), (True, 2, "{2}", True)])
+def test_bridge_a_free_cast_an_effect_offers_says_what_it_costs_under_a_tax(forge_worker, statue, lands, costs, payable):
+    frames, _ = _probe(forge_worker, {"probe": "play_offer", "offer": ["Brainstorm"], "battlefield": ["Gandalf, Party Guest", *lands * ["Island"]],
+                                      "their_battlefield": ["God-Pharaoh's Statue"] if statue else []},
+                       pick=lambda f: {"choices": [1], "why": "keep it"})
+    cast = frames[0]["options"][0]
+    assert cast["label"] == "Cast Brainstorm without paying its mana cost" and cast["free"] is True
+    assert (cast["costs_now"], cast["payable_now"]) == (costs, payable)
+
 
 def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(forge_worker):
     # Gandalf's loop: Temporal Manipulation, then Narset's Reversal on it; Alania copies the Reversal, the pilot aims the

@@ -29,7 +29,7 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
 import forge.game.card.CounterType;
-import forge.game.cost.CostAdjustment;
+import forge.game.mana.ManaCostBeingPaid;
 import forge.game.combat.AttackConstraints;
 import forge.game.combat.AttackRequirement;
 import forge.game.combat.AttackRestriction;
@@ -781,10 +781,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // card has the targets it needs. A paid cast may still find no mana: said, since "legal now" alone led a pilot
         // tapped out to cast Gale's Brainstorm, which was dropped (2026-12-19 Sonnet suite).
         o.addProperty("legal_now", true);
-        if (!free && !c.isLand() && c.getFirstSpellAbility() != null) {
+        // What the cast costs now, increases and reductions applied, and whether it can be paid: a free cast is not free
+        // under a tax (God-Pharaoh's Statue, Thalia), which applies to a spell cast without paying its mana cost (CR
+        // 601.2f). Surge to Victory's two free Time Warps cost {2} each under the Statue and were refused with Gandalf
+        // tapped out (pod 1209 of the 2026-12-19 Sonnet suite); offered as "free", the tax went unsaid.
+        if (!c.isLand() && c.getFirstSpellAbility() != null) {
             SpellAbility spell = c.getFirstSpellAbility();
             spell.setActivatingPlayer(player);
-            o.addProperty("payable_now", ComputerUtilCost.canPayCost(spell, player, false));
+            SpellAbility cast = free ? spell.copyWithNoManaCost(player) : spell;
+            o.addProperty("costs_now", costNow(cast));
+            o.addProperty("payable_now", ComputerUtilCost.canPayCost(cast, player, false));
         }
         o.addProperty("text", StateSerializer.clip(c.getOracleText(), 280));
     }
@@ -2284,17 +2290,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    /** The mana a cast costs now, as Forge charges it: its cost or alternative cost with every increase and reduction. */
+    private String costNow(SpellAbility sa) {
+        ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false);
+        return due.isPaid() ? "{0}" : due.toString();
+    }
+
     /**
-     * What Forge makes a cast cost and which part of it can't be paid, for the record of a dropped cast. Surge to Victory's
-     * two free copies of Time Warp were dropped as unpayable in one game of the 2026-12-19 Sonnet suite, and the same line
-     * set up by hand casts both: the record has to say why.
+     * What Forge makes a cast cost and which part of it can't be paid, for the record of a dropped cast. A dropped cast
+     * of Surge to Victory's free Time Warp copies took a game replay to explain (God-Pharaoh's Statue's {2}).
      */
     private String unpayable(SpellAbility sa) {
         try {
-            Cost cost = CostAdjustment.adjust(sa.getPayCosts(), sa, false);
             boolean mana = ComputerUtilMana.canPayManaCost(sa, player, 0, false);
             boolean other = CostPayment.canPayAdditionalCosts(sa.getPayCosts(), sa, false, player);
-            return " (cost " + (cost == null ? "none" : cost.toSimpleString()) + (mana ? "" : "; the mana can't be paid")
+            return " (costs " + costNow(sa) + (mana ? "" : "; the mana can't be paid")
                     + (other ? "" : "; a cost other than mana can't be paid") + (mana && other ? "; Forge's AI check refused it" : "") + ")";
         } catch (Exception e) {
             return " (" + e + ")";
