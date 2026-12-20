@@ -1168,3 +1168,16 @@ def test_a_child_budget_counts_its_own_spend_and_the_runs_limit_stops_it():
     assert (a.calls, b.calls, run.calls) == (2, 1, 3) and (a.cost_usd, b.cost_usd, run.cost_usd) == (0.5, 0.25, 0.75)
     with pytest.raises(BudgetExceeded):
         b.begin()  # the run's limit, though this batch made one call
+
+
+def test_with_pods_split_the_confirmation_plays_pods_of_that_size_at_once(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, swaps_per_mutation=(2, 3),
+                           confirm_games=12, pod_games=4, workers=8)
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                          echo=lambda _: None)
+    confirm = [c for c in calls if c["generation"] == -1]
+    assert len(confirm) == 6 and {c["games"] for c in confirm} == {4}  # three pods of four, each deck on each
+    assert {c["id"] for c in confirm} == {"confirm-base", "confirm-best"}
+    assert state["confirmation"]["summary"]["games_each"] == 12

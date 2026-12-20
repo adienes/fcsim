@@ -1682,7 +1682,9 @@ def _confirmation_pods(config: EvolutionConfig) -> list[tuple[int, list[Path], i
     pods of about ten games, rotated as the generations' are, so the verdict is not one pod's."""
     if len(config.opponents) == 3:
         return [(config.seed + _CONFIRM_SEED_OFFSET, list(config.opponents), config.confirm_games)]
-    n_pods = max(1, round(config.confirm_games / 10))
+    # pods of about ten games, or of `pod_games` when the stages are split so, which lets blocks be played at once
+    n_pods = max(1, math.ceil(config.confirm_games / config.pod_games) if config.pod_games > 0
+                 else round(config.confirm_games / 10))
     sizes = [config.confirm_games // n_pods + (1 if k < config.confirm_games % n_pods else 0) for k in range(n_pods)]
     return [
         (config.seed + _CONFIRM_SEED_OFFSET + k * 1_000, select_pod_opponents(config.opponents, generation=-1, stage=k, seed=config.seed), n)
@@ -2359,20 +2361,25 @@ def run_evolution(
                     decks[label] = {"id": f"confirm-{label}", "generation": -1, "origin": label,
                                     "commanders": list(commanders), "main": list(main), "deck_path": str(path)}
                 echo(f"[Confirmation] {best['id']} against the base deck, {config.confirm_games} game(s) each on shared seeds")
-                for block, (seed, pod, n_games) in enumerate(_confirmation_pods(config)):
-                    for label, deck in decks.items():
-                        res = evaluate(
-                            confirmation["results"],
-                            f"{block}:{label}",
-                            candidate={**deck, "eval_dir": str(confirm_dir / "evals" / f"pod-{block}" / label)},
-                            opponents=pod,
-                            games=n_games,
-                            seed=seed,
-                            generation=-1,
-                            stage=block,
-                        )
-                        if res is None:
-                            return state
+                def confirm(job: tuple[int, tuple[int, list[Path], int], str]) -> dict | None:
+                    block, (seed, pod, n_games), label = job
+                    return evaluate(confirmation["results"], f"{block}:{label}",
+                                    candidate={**decks[label], "eval_dir": str(confirm_dir / "evals" / f"pod-{block}" / label)},
+                                    opponents=pod, games=n_games, seed=seed, generation=-1, stage=block)
+
+                jobs = [(block, pod, label) for block, pod in enumerate(_confirmation_pods(config)) for label in decks]
+                at_once = max(1, config.workers // config.pod_games) if config.pod_games > 0 else 1
+                if at_once > 1 and len(jobs) > 1:
+                    with ThreadPoolExecutor(max_workers=min(at_once, len(jobs))) as pool:
+                        outcomes = list(pool.map(confirm, jobs))
+                else:
+                    outcomes = []
+                    for job in jobs:
+                        outcomes.append(confirm(job))
+                        if outcomes[-1] is None:
+                            break
+                if len(outcomes) < len(jobs) or any(res is None for res in outcomes):
+                    return state
                 confirmation["summary"] = confirmation_summary(confirmation["results"], borda_weight=config.borda_weight)
             state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
