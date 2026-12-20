@@ -206,12 +206,15 @@ def format_state(state: dict) -> str:
             extra.append(f"pool={p['mana_pool']}")
         extra_str = f" | {'; '.join(extra)}" if extra else ""
         lib = f" | {p['library_count']} in library" if "library_count" in p else ""
+        mana = f" | can make {p['mana_available']} mana now" if "mana_available" in p and p.get("alive") else ""
         lines.append(
             f"- {p['name']}{you} [{status}]: {p['life']} life | {p['hand_count']} in hand{lib} | "
-            f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped{extra_str}"
+            f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped{mana}{extra_str}"
         )
         if not p.get("alive"):
             continue
+        if p.get("mana_sources"):
+            lines.append("  Mana sources you can use now: " + "; ".join(p["mana_sources"]))
         cmds = p.get("command_zone") or []
         if cmds:
             lines.append(

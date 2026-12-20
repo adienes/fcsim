@@ -679,7 +679,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** A play to make with priority: what it is, what it costs, where the card is. */
     private static void playOption(JsonArray opts, SpellAbility sa, Player viewer) {
         Card host = sa.getHostCard();
-        String name = host != null ? StateSerializer.knownName(host, viewer) : "ability";
+        String name = host != null ? playName(sa, host, viewer) : "ability";
         ZoneType zone = host != null && host.getZone() != null ? host.getZone().getZoneType() : null;
         String from = zone != null && zone != ZoneType.Hand && zone != ZoneType.Battlefield ? " from " + zone.name().toLowerCase() : "";
         String desc = StateSerializer.clip(sa.getDescription(), 260);
@@ -700,6 +700,20 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
+    }
+
+    /**
+     * What a play is called: the card's name, or for an adventure, a split card's half or a modal double-faced card's back
+     * face, that part's name with the card's. Until 2026-12-19 Flameshape was offered as "Cast Gandalf, Goblins' Bane
+     * {1}{R}" beside the creature's "Cast Gandalf, Goblins' Bane {2}{R}".
+     */
+    private static String playName(SpellAbility sa, Card host, Player viewer) {
+        String name = StateSerializer.knownName(host, viewer);
+        if (host.isFaceDown() || sa.getCardState() == null) {
+            return name;
+        }
+        String part = sa.getCardState().getName();
+        return part == null || part.isEmpty() || part.equals(host.getName()) ? name : part + " (" + name + ")";
     }
 
     /** The "you may cast/play" effect among sa and its sub-abilities (or the ability a trigger wraps). */
@@ -1074,6 +1088,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 // Skip abilities that throw during speculative legality checks
             }
         }
+        // Plays the pilot cannot tell apart are offered once: two "you may play" permissions on one card (Flameshape's)
+        // made two options "Cast Narset's Reversal (face down) {U}{U} from exile" (pod 1302, 2026-12-19 Haiku suite).
+        Set<String> shown = new HashSet<>();
+        results.removeIf(sa -> {
+            JsonArray scratch = new JsonArray();
+            playOption(scratch, sa, player);
+            JsonObject o = scratch.get(0).getAsJsonObject();
+            return !shown.add(o.get("card_id").getAsInt() + "|" + o.get("label").getAsString());
+        });
         return results;
     }
 
@@ -2598,6 +2621,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /**
      * How an attacker's combat damage is divided among its blockers (and, with trample, the player or planeswalker it
      * attacks): the pilot says what each but the last gets, the last gets the rest. Until 2026-12-16 Forge's AI did.
+     * With trample the pilot first says how much goes past the blockers, at most what is left once each has lethal
+     * (CR 702.19c); then, if any does, each blocker is asked from its lethal up. Until 2026-12-19 the pilot was asked
+     * blocker by blocker with the rest to the player, and an answer that left a blocker short was handed to Forge's AI
+     * (twice in the 2026-12-19 Haiku suite), checked on the blockers' total, not each one.
      */
     @Override
     public Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining,
@@ -2609,34 +2636,48 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         try {
             boolean deathtouch = attacker.hasKeyword(forge.game.keyword.Keyword.DEATHTOUCH);
-            Map<Card, Integer> out = new LinkedHashMap<>();
-            int left = damageDealt;
-            int lethalAll = 0;
             List<Card> list = new ArrayList<>(blockers);
+            int[] lethal = new int[list.size()];
+            int lethalAll = 0;
+            for (int i = 0; i < list.size(); i++) {
+                lethal[i] = deathtouch ? 1 : Math.max(0, list.get(i).getLethalDamage());
+                lethalAll += lethal[i];
+            }
+            int past = 0;
+            if (trample && damageDealt > lethalAll) {
+                Integer v = chooseNumberIn(attacker.getName(), "Combat damage: " + damageDealt + " to divide. How much tramples over to "
+                        + entityLabel(defender) + "?", "The blockers need " + lethalAll + " between them for lethal damage to each; "
+                        + "the rest is divided among them next.", 0, damageDealt - lethalAll);
+                if (v == null) {
+                    return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+                }
+                past = v;
+            }
+            Map<Card, Integer> out = new LinkedHashMap<>();
+            int left = damageDealt - past;
+            int lethalAfter = lethalAll; // what the blockers after this one need, when damage goes past them
             for (int i = 0; i < list.size(); i++) {
                 Card b = list.get(i);
-                int lethal = deathtouch ? 1 : Math.max(0, b.getLethalDamage());
-                lethalAll += lethal;
-                boolean last = i == list.size() - 1 && !trample;
+                lethalAfter -= lethal[i];
+                int min = past > 0 ? lethal[i] : 0;
+                int max = past > 0 ? left - lethalAfter : left;
                 int amount = left;
-                if (!last && left > 0) {
-                    Integer v = chooseNumberIn(attacker.getName(), "Combat damage: " + damageDealt + " to divide. How much to "
-                            + entityLabel(b) + " (lethal is " + lethal + ")?", left + " left for it and the rest", 0, left);
+                if (i < list.size() - 1 && min < max) {
+                    Integer v = chooseNumberIn(attacker.getName(), "Combat damage: " + (damageDealt - past) + " to divide among the "
+                            + "blockers. How much to " + entityLabel(b) + " (lethal is " + lethal[i] + ")?", left
+                            + " left for it and the rest", min, max);
                     if (v == null) {
                         return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
                     }
                     amount = v;
+                } else if (i < list.size() - 1) {
+                    amount = min;
                 }
                 out.put(b, amount);
                 left -= amount;
             }
             if (trample) {
-                // CR 702.19c: the player may get damage only once each blocker has been assigned lethal damage
-                if (left > 0 && out.values().stream().mapToInt(Integer::intValue).sum() < lethalAll) {
-                    fallback("bridge: combat damage: trample past blockers without lethal to each");
-                    return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
-                }
-                out.put(null, left);
+                out.put(null, past);
             }
             return out;
         } catch (Exception e) {

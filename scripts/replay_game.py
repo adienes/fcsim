@@ -9,7 +9,8 @@ copies were refused because God-Pharaoh's Statue made each cost {2}, which no re
 
 Usage: uv run --directory CHECKOUT python scripts/replay_game.py GAME_DIR OUT_DIR [-- more fcsim forge pod arguments]
 GAME_DIR is a game's own directory (BATCH/games/game-001), holding decisions.jsonl and result.json beside BATCH's
-batch.json.
+batch.json. FCSIM_REPLAY_DUMP=12,40 prints the questions asked at those lines of decisions.jsonl (counted from 0), board
+and all, as the pilot saw them.
 """
 import collections
 import json
@@ -29,6 +30,7 @@ def main() -> int:
     batch = json.loads((game_dir.parent.parent / "batch.json").read_text())
     result = json.loads((game_dir / "result.json").read_text())
 
+    dump = {int(x) for x in os.environ.get("FCSIM_REPLAY_DUMP", "").split(",") if x.strip()}
     queues: dict[str, collections.deque] = collections.defaultdict(collections.deque)
     for i, line in enumerate((game_dir / "decisions.jsonl").read_text().splitlines()):
         d = json.loads(line)
@@ -46,6 +48,8 @@ def main() -> int:
         if not queue:
             stop(f"REPLAY ENDED: {self.name} has no recorded answer left for {frame.get('decision')} {frame.get('title')!r}")
         i, d = queue.popleft()
+        if i in dump:  # the question as the pilot saw it, to read the board at that moment
+            print(f"FRAME {i} ({self.name}): " + json.dumps(frame, ensure_ascii=False), flush=True)
         if "fallback" in d:  # Forge's AI answered this one in the game, and answers it again
             if frame.get("decision") != d["decision"]:
                 stop(f"DIVERGED at record {i} ({self.name}): asked {frame.get('decision')}, recorded a fallback at {d['decision']}")

@@ -3,13 +3,16 @@ package fcsim.forge;
 import com.google.common.collect.Multiset;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import forge.ai.ComputerUtilMana;
 import forge.card.CardStateName;
 import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameLogEntry;
 import forge.game.card.Card;
+import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
+import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.combat.Combat;
 import forge.game.keyword.KeywordInterface;
@@ -63,7 +66,7 @@ public final class StateSerializer {
         for (Card c : game.getCardsIn(ZoneType.Exile)) {
             try {
                 if (!c.mayPlay(viewer).isEmpty()) {
-                    JsonObject eo = serializeCardFull(c);
+                    JsonObject eo = c.isFaceDown() && mayLook(c, viewer) ? serializeFaceDownFull(c, viewer) : serializeCardFull(c);
                     if (c.getOwner() != null && !c.getOwner().equals(viewer)) {
                         eo.addProperty("owner", c.getOwner().getName());
                     }
@@ -213,6 +216,33 @@ public final class StateSerializer {
         po.addProperty("lands_total", totalLands);
         po.addProperty("lands_untapped", untappedLands);
 
+        // The mana the player can make now, from lands and everything else, and for the viewer each source and what it
+        // adds. Pilots counted untapped lands: Haiku passed at 4% of its stops where it could pay for a spell it was
+        // offered, saying it had no mana (Sonnet 2%; 2026-12-19 suites), as with two Talismans' {U}{U} for Narset's Reversal.
+        try {
+            po.addProperty("mana_available", ComputerUtilMana.getAvailableManaEstimate(p, true));
+            if (isViewer) {
+                JsonArray sources = new JsonArray();
+                for (Card c : CardCollection.combine(p.getCardsIn(ZoneType.Battlefield), p.getCardsIn(ZoneType.Command))) {
+                    List<String> adds = new ArrayList<>();
+                    for (SpellAbility ma : c.getManaAbilities()) {
+                        ma.setActivatingPlayer(p);
+                        if (ma.canPlay()) {
+                            adds.add(clip(ma.getDescription().replace("CARDNAME", c.getName()), 140));
+                        }
+                    }
+                    if (!adds.isEmpty()) {
+                        sources.add(c.getName() + ": " + String.join(" / ", adds));
+                    }
+                }
+                if (sources.size() > 0) {
+                    po.add("mana_sources", sources);
+                }
+            }
+        } catch (Exception ignored) {
+            // a mana ability whose check throws outside a payment leaves the estimate out, not the state
+        }
+
         // Graveyard (names for backward compatibility + compact type/mv details, capped to 25 most recent)
         CardCollectionView gy = p.getCardsIn(ZoneType.Graveyard);
         JsonArray gyArr = new JsonArray();
@@ -279,6 +309,23 @@ public final class StateSerializer {
         if (c.isCreature()) {
             o.addProperty("power", c.getNetPower());
             o.addProperty("toughness", c.getNetToughness());
+        }
+        return o;
+    }
+
+    /** A face-down card as a viewer who may look at it knows it: its own name, cost, types and text, not a 2/2's. */
+    static JsonObject serializeFaceDownFull(Card c, Player viewer) {
+        CardState face = c.getState(CardStateName.Original);
+        JsonObject o = new JsonObject();
+        o.addProperty("id", c.getId());
+        o.addProperty("name", knownName(c, viewer));
+        o.addProperty("mana_cost", face.getManaCost() != null ? face.getManaCost().toString() : "");
+        o.addProperty("mana_value", face.getManaCost() != null ? face.getManaCost().getCMC() : 0);
+        o.addProperty("types", face.getType().toString());
+        o.addProperty("oracle_text", clip(face.getOracleText(), 400));
+        if (face.getType().isCreature()) {
+            o.addProperty("power", face.getBasePower());
+            o.addProperty("toughness", face.getBaseToughness());
         }
         return o;
     }
@@ -364,7 +411,7 @@ public final class StateSerializer {
         if (!colors.isEmpty()) {
             o.addProperty("chosen_color", String.join("/", colors));
         }
-        if (c.getClassLevel() > 0) {
+        if (c.isClassCard()) { // Forge gives every card level 1: until 2026-12-19 each permanent was shown "lvl 1"
             o.addProperty("class_level", c.getClassLevel());
         }
         List<String> named = c.getNamedCards();

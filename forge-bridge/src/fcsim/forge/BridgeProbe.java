@@ -40,6 +40,9 @@ import java.util.Map;
  *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand"; then the creatures in
  *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
  *     in order, and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
+ *   - "state": the state as the pilot is shown it;
+ *   - "damage": the first battlefield card attacks the opponent, every creature on their battlefield blocks it, and the
+ *     pilot divides its combat damage. Result: what each blocker (by name) and the player ("player") are assigned.
  * Every result also counts the decisions handed to Forge's AI ("ai_fallbacks").
  */
 final class BridgeProbe {
@@ -306,6 +309,24 @@ final class BridgeProbe {
                     blocks.add(b.getName() + " -> " + combat.getAttackersBlockedBy(b).get(0).getName());
                 }
                 res.add("result", blocks);
+            }
+            case "state" -> res.add("result", StateSerializer.serialize(game, me, 0));
+            case "damage" -> {
+                Card attacker = battlefield.get(0);
+                attacker.setSickness(false);
+                Combat combat = new Combat(me);
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DAMAGE, me);
+                game.getPhaseHandler().setCombat(combat);
+                combat.addAttacker(attacker, them);
+                forge.game.card.CardCollection blockers = new forge.game.card.CardCollection(them.getCreaturesInPlay());
+                for (Card b : blockers) {
+                    combat.addBlocker(attacker, b);
+                }
+                Map<Card, Integer> split = ctrl.assignCombatDamage(attacker, blockers, blockers,
+                        attacker.getNetCombatDamage(), them, false);
+                JsonObject got = new JsonObject();
+                split.forEach((who, n) -> got.addProperty(who == null ? "player" : who.getName(), n));
+                res.add("result", got);
             }
             default -> throw new IllegalArgumentException("unknown probe " + probe);
         }

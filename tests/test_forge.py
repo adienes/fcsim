@@ -19,6 +19,7 @@ from fcsim.forge.agent import (
     build_system_prompt,
     check_answer,
     format_decision_prompt,
+    format_state,
 )
 from fcsim.forge.pod import resolve_llm_seats
 from fcsim.forge.report import aggregate_forge, render_against, render_report, wilson_ci
@@ -997,6 +998,77 @@ def test_bridge_a_combat_forge_refuses_as_a_whole_is_asked_again_with_its_reason
     assert "No more than 1 creature can block this combat." in first["description"]
     assert "was not allowed: No more than 1 creatures can block each combat. Choose again." in again["description"]
     assert len(res["result"]) == 1 and res["result"][0].startswith("Serra Angel -> ") and res["ai_fallbacks"] == 0
+
+def _numbers(*answers):
+    """Answers number questions in turn: the listed option with that number, or the number itself."""
+    queue = list(answers)
+
+    def pick(frame: dict) -> dict:
+        n = queue.pop(0)
+        if frame.get("options"):
+            return {"choices": [next(o["index"] for o in frame["options"] if o["label"] == str(n))], "why": ""}
+        return {"number": n, "why": ""}
+    return pick
+
+
+def test_bridge_trample_damage_goes_past_the_blockers_only_once_each_has_lethal(forge_worker):
+    # Colossal Dreadmaw (6/6 trample) blocked by Grizzly Bears (2/2) and Hill Giant (3/3): at most 1 can go past them, and
+    # then each gets its lethal (CR 702.19c). Until 2026-12-19 the pilot was asked blocker by blocker with the rest to the
+    # player, and an answer that left a blocker short went to Forge's AI (twice in the 2026-12-19 Haiku suite).
+    cmd = {"probe": "damage", "battlefield": ["Colossal Dreadmaw"], "their_battlefield": ["Grizzly Bears", "Hill Giant"]}
+    frames, res = _probe(forge_worker, cmd, _numbers(1))
+    (frame,) = frames
+    assert "How much tramples over to Opponent" in frame["title"] and [o["label"] for o in frame["options"]] == ["0", "1"]
+    assert res["result"] == {"Grizzly Bears": 2, "Hill Giant": 3, "player": 1} and res["ai_fallbacks"] == 0
+    # none past them: the 6 is divided among the blockers as the pilot likes
+    frames, res = _probe(forge_worker, cmd, _numbers(0, 6))
+    assert [o["label"] for o in frames[1]["options"]] == [str(n) for n in range(7)]
+    assert res["result"] == {"Grizzly Bears": 6, "Hill Giant": 0, "player": 0} and res["ai_fallbacks"] == 0
+    # one blocker: it takes what does not go past
+    frames, res = _probe(forge_worker, {**cmd, "their_battlefield": ["Grizzly Bears"]}, _numbers(4))
+    assert [o["label"] for o in frames[0]["options"]] == ["0", "1", "2", "3", "4"]
+    assert res["result"] == {"Grizzly Bears": 2, "player": 4} and res["ai_fallbacks"] == 0
+
+
+def test_bridge_the_state_says_what_mana_each_player_can_make_and_from_what(forge_worker):
+    # Pilots counted untapped lands: Haiku passed at 4% of its stops where it could pay for a spell it was offered, saying
+    # it had no mana (Sonnet 2%; 2026-12-19 suites), as with two Talismans' {U}{U} for Narset's Reversal in pod 1302.
+    # A summoning-sick Llanowar Elves makes no mana yet.
+    _, res = _probe(forge_worker, {"probe": "state", "battlefield": ["Island", "Talisman of Progress", "Sol Ring", "Llanowar Elves"],
+                                   "their_battlefield": ["Forest", "Forest"]})
+    state = res["result"]
+    me, them = state["players"]
+    assert (me["lands_untapped"], me["mana_available"], them["mana_available"]) == (1, 4, 2)
+    assert me["mana_sources"] == ["Island: {T}: Add {U}.",
+                                  "Talisman of Progress: {T}: Add {C}. / {T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you.",
+                                  "Sol Ring: {T}: Add {C}{C}."]
+    assert "mana_sources" not in them  # each player's total is public; the details are the pilot's own
+    text = format_state(state)
+    assert "lands 1/1 untapped | can make 4 mana now" in text and "Mana sources you can use now: Island: {T}: Add {U}.;" in text
+    assert "lvl" not in text  # Forge gives every card class level 1; only a Class shows it
+
+
+def test_bridge_a_face_down_card_the_pilot_may_play_is_offered_once_as_the_card_it_is(forge_worker):
+    # Flameshape, Gandalf, Goblins' Bane's adventure, exiles two cards face down that its caster may play while they control
+    # a Wizard. Until 2026-12-19 the adventure was offered as "Cast Gandalf, Goblins' Bane {1}{R}", each exiled card twice
+    # (Forge grants the permission twice), and the state listed them as nameless 2/2 creatures with no cost.
+    def pick(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        flameshape = [i for i, label in enumerate(labels) if label.startswith("Cast Flameshape")]
+        return {"choices": flameshape or [labels.index("Pass priority (go on to the next step)")], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Gandalf, Party Guest", "Mountain", "Mountain", "Island", "Island"],
+                                        "hand": ["Gandalf, Goblins' Bane"], "library": ["Brainstorm", "Opt", "Island"], "steps": 2}, pick)
+    first, then = frames
+    assert [o["label"] for o in first["options"] if o.get("kind") == "cast"] == [
+        "Cast Gandalf, Goblins' Bane {2}{R}", "Cast Flameshape (Gandalf, Goblins' Bane) {1}{R}"]
+    assert sorted(o["label"] for o in then["options"] if o.get("kind") == "cast") == [
+        "Cast Brainstorm (face down) {U} from exile", "Cast Opt (face down) {U} from exile"]
+    exiled = {c["name"]: c for c in then["state"]["playable_exile"]}
+    assert exiled["Brainstorm (face down)"]["types"] == "Instant" and exiled["Brainstorm (face down)"]["mana_cost"] == "{U}"
+    assert exiled["Opt (face down)"]["oracle_text"].startswith("Scry 1.")
+    assert res["resolved"] == ["Flameshape"] and res["ai_fallbacks"] == 0
+
 
 def test_bridge_a_game_copy_after_a_player_left_keeps_them_out(forge_worker):
     # The states that broke Forge's GameCopier once a player had left a multiplayer game (a third of the search pilot's
