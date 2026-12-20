@@ -26,7 +26,9 @@ import os
 import random
 import re
 import shutil
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from collections.abc import Set as AbstractSet
@@ -224,6 +226,10 @@ class EvolutionConfig:
     check_forge_pool: bool = True
     allow_invalid_base: bool = False  # evolve a base deck that fails validation; mutations then repair what swaps can
     confirm_games: int = 40  # the final best against the base, on games both play and neither was chosen on; 0 for none
+    # Games per opponent pod inside a stage: a stage's games are split into blocks of about this many, each against its
+    # own pod and seeds, every candidate on the same ones; blocks and candidates are played at once, up to `workers`
+    # games. 0 plays a stage's games against one pod, one candidate at a time.
+    pod_games: int = 0
 
     def __post_init__(self) -> None:
         self.base_deck = Path(self.base_deck)
@@ -252,6 +258,8 @@ class EvolutionConfig:
             raise ValueError("stage_games must be a non-empty tuple of positive integers.")
         if self.confirm_games < 0:
             raise ValueError("confirm_games must be >= 0.")
+        if not (0 <= self.pod_games <= 100):
+            raise ValueError("pod_games must be in 0..100.")
         if not (0.0 <= self.borda_weight <= 1.0):
             raise ValueError("borda_weight must be in [0.0, 1.0].")
         if self.pilot not in ("llm", "random"):
@@ -297,6 +305,7 @@ class EvolutionConfig:
             "session_turns": self.session_turns,
             "allow_invalid_base": self.allow_invalid_base,
             "confirm_games": self.confirm_games,
+            "pod_games": self.pod_games,
             "max_calls": self.max_calls,
             "max_cost_usd": self.max_cost_usd,
         }
@@ -309,7 +318,7 @@ _RESUME_KEYS = (
     "base_deck", "opponents", "pool_cards", "population_size", "elites", "swaps_per_mutation", "crossover_rate",
     "stage_games", "target_bracket", "locked_cards", "land_bounds", "preserve_roles", "allow_invalid_base",
     "borda_weight", "seed", "pilot", "llm_seats", "max_rounds", "primers", "latin_square", "session_turns",
-    "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort",
+    "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort", "pod_games",
 )
 _PATH_KEYS = frozenset({"base_deck", "opponents"})
 
@@ -1415,6 +1424,21 @@ def select_pod_opponents(opponents: Sequence[Path], *, generation: int, stage: i
     return [opponents[i] for i in indices[:3]]
 
 
+def stage_blocks(config: "EvolutionConfig", *, generation: int, stage: int, games: int) -> list[tuple[str, int, list[Path], int]]:
+    """`(key, seed, pod, games)` for each block of a stage, the same for every candidate (common random numbers). With
+    `pod_games` 0, or a stage no longer than it, one block against one pod (key ""), as before; otherwise blocks of about
+    `pod_games` games, each against its own pod and seeds, so a stage's verdict is not one pod's."""
+    stage_seed = config.seed + generation * 100_000 + stage * 10_000
+    if config.pod_games <= 0 or games <= config.pod_games:
+        return [("", stage_seed, select_pod_opponents(config.opponents, generation=generation, stage=stage, seed=config.seed),
+                 games)]
+    n_blocks = math.ceil(games / config.pod_games)
+    sizes = [games // n_blocks + (1 if k < games % n_blocks else 0) for k in range(n_blocks)]
+    return [(f"{k}:", stage_seed + k * 100,
+             select_pod_opponents(config.opponents, generation=generation, stage=stage * 1_000 + k + 1, seed=config.seed), n)
+            for k, n in enumerate(sizes)]
+
+
 def _write_json_atomic(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -1475,7 +1499,10 @@ def _build_default_evaluator(
 ) -> Callable[..., dict]:
     """Create the default MTG Forge evaluator backed by `play_forge_batch`."""
 
-    def runner_factory(orig_index: int, seat_name: str):
+    def runner_factory_for(batch_budget: Budget | None):
+        return lambda orig_index, seat_name: runner_factory(orig_index, seat_name, batch_budget)
+
+    def runner_factory(orig_index: int, seat_name: str, batch_budget: Budget | None):
         is_opp = orig_index > 0
         backend = config.opponent_backend if (is_opp and config.opponent_backend) else config.backend
         model = (
@@ -1488,7 +1515,7 @@ def _build_default_evaluator(
             backend,
             model=model,
             effort=effort,
-            budget=budget,
+            budget=batch_budget,
             timeout=max(120, config.timeout),
             persistent=config.stream_json,
             max_turns=config.session_turns,
@@ -1515,8 +1542,9 @@ def _build_default_evaluator(
         eval_out.mkdir(parents=True, exist_ok=True)
 
         needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
-        # What this batch spent, from the shared budget: the summary leaves out the games a limit stopped, which cost too
-        calls_before, cost_before = (budget.calls, budget.cost_usd) if budget is not None else (0, 0.0)
+        # What this batch spent, counted by its own share of the run's budget (batches may be played at once): the summary
+        # leaves out the games a limit stopped, which cost too
+        batch_budget = budget.child() if budget is not None else None
         summary = play_forge_batch(
             [deck_arg, *opponents],
             card_db,
@@ -1524,8 +1552,8 @@ def _build_default_evaluator(
             workers=config.workers,
             seed=seed,
             llm_seats=config.llm_seats,
-            runner_factory=runner_factory if needs_runner else None,
-            budget=budget,
+            runner_factory=runner_factory_for(batch_budget) if needs_runner else None,
+            budget=batch_budget,
             max_rounds=config.max_rounds,
             timeout_seconds=config.timeout,
             watchdog_seconds=config.watchdog,
@@ -1564,9 +1592,9 @@ def _build_default_evaluator(
         return {
             "per_game": per_game,
             "attribution": attribution,
-            "estimated_cost_usd": (budget.cost_usd - cost_before) if budget is not None
+            "estimated_cost_usd": batch_budget.cost_usd if batch_budget is not None
             else float(summary.get("estimated_cost_usd") or 0.0),
-            "llm_calls": (budget.calls - calls_before) if budget is not None else int(summary.get("llm_calls") or 0),
+            "llm_calls": batch_budget.calls if batch_budget is not None else int(summary.get("llm_calls") or 0),
             "batch_dir": str(batch_dir),
             "halted": summary.get("halted"),
         }
@@ -2016,32 +2044,41 @@ def run_evolution(
             _write_json_atomic(state_path, state)
             echo(f"Evolution stopped; run the same command again to resume from here: {'; '.join(reasons)}")
 
+        lock = threading.RLock()
+        stopped = threading.Event()  # a halt: no batch starts after it, and those already playing finish and are kept
+
         def evaluate(cache: dict, key: str, *, candidate: dict, opponents: list[Path], games: int, seed: int,
                      generation: int, stage: int) -> dict | None:
             """One candidate's batch, from the checkpoint if it was played before. None when the run must stop: the
             budget is used up, or the batch came back halted (a subscription limit, the budget). A halted batch is not
             kept, so a resume plays the candidate's whole batch again on the same seeds and pods."""
-            if key in cache:
-                return cache[key]
-            if why := over_budget():
-                halt([why])
-                return None
+            with lock:  # batches may be played at once (`pod_games`): the state and checkpoint are shared
+                if key in cache:
+                    return cache[key]
+                if stopped.is_set():
+                    return None
+                if why := over_budget():
+                    halt([why])
+                    stopped.set()
+                    return None
             res = _normalize_eval_result(
                 eval_fn(candidate=candidate, opponents=opponents, games=games, seed=seed, generation=generation, stage=stage),
                 games,
             )
-            # Spent is spent, whether or not the batch finished
-            state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + res["llm_calls"]
-            state["total_cost_usd"] = round(float(state.get("total_cost_usd", 0.0)) + res["estimated_cost_usd"], 4)
-            if res.get("halted"):
-                halt(list(res["halted"]))
-                return None
-            cache[key] = res
-            state["total_games"] = int(state.get("total_games", 0)) + res["games"] + res["excluded_games"]
-            state["total_excluded_games"] = int(state.get("total_excluded_games", 0)) + res["excluded_games"]
-            state["updated_at"] = datetime.now().isoformat(timespec="seconds")
-            _write_json_atomic(state_path, state)
-            return res
+            with lock:
+                # Spent is spent, whether or not the batch finished
+                state["total_llm_calls"] = int(state.get("total_llm_calls", 0)) + res["llm_calls"]
+                state["total_cost_usd"] = round(float(state.get("total_cost_usd", 0.0)) + res["estimated_cost_usd"], 4)
+                if res.get("halted"):
+                    halt(list(res["halted"]))
+                    stopped.set()
+                    return None
+                cache[key] = res
+                state["total_games"] = int(state.get("total_games", 0)) + res["games"] + res["excluded_games"]
+                state["total_excluded_games"] = int(state.get("total_excluded_games", 0)) + res["excluded_games"]
+                state["updated_at"] = datetime.now().isoformat(timespec="seconds")
+                _write_json_atomic(state_path, state)
+                return res
 
         start_gen = int(state.get("completed_generations", 0))
         if start_gen >= config.generations:
@@ -2114,31 +2151,38 @@ def run_evolution(
 
             for stage_idx, stage_n_games in enumerate(config.stage_games):
                 stage_seed = gen_seed_base + stage_idx * 10_000
-                pod_opponents = select_pod_opponents(
-                    config.opponents,
-                    generation=gen,
-                    stage=stage_idx,
-                    seed=config.seed,
-                )
+                blocks = stage_blocks(config, generation=gen, stage=stage_idx, games=stage_n_games)
+                pod_opponents = blocks[0][2]
                 echo(
                     f"[Gen {gen:02d} Stage {stage_idx + 1}/{len(config.stage_games)}] "
-                    f"Evaluating {len(active_ids)} candidate(s) x {stage_n_games} game(s) (seed={stage_seed})"
+                    f"Evaluating {len(active_ids)} candidate(s) x {stage_n_games} game(s) (seed={stage_seed}"
+                    + (f", {len(blocks)} pods" if len(blocks) > 1 else "") + ")"
                 )
 
-                for cid in active_ids:
-                    norm_res = evaluate(
-                        cached_stage_results,
-                        f"{stage_idx}:{cid}",
-                        candidate=cand_by_id[cid],
-                        opponents=pod_opponents,
-                        games=stage_n_games,
-                        seed=stage_seed,
-                        generation=gen,
-                        stage=stage_idx,
-                    )
-                    if norm_res is None:
-                        return state
+                def play(job: tuple[str, tuple[str, int, list[Path], int]], stage_idx: int = stage_idx) -> dict | None:
+                    cid, (block_key, block_seed, block_pod, block_games) = job
+                    candidate = cand_by_id[cid]
+                    if block_key:
+                        candidate = {**candidate, "eval_dir": str(gen_dir / "evals" / f"stage-{stage_idx}"
+                                                                  / f"pod-{block_key[:-1]}" / cid)}
+                    return evaluate(cached_stage_results, f"{stage_idx}:{block_key}{cid}", candidate=candidate,
+                                    opponents=block_pod, games=block_games, seed=block_seed, generation=gen, stage=stage_idx)
 
+                jobs = [(cid, block) for cid in active_ids for block in blocks]
+                at_once = max(1, config.workers // config.pod_games) if config.pod_games > 0 else 1
+                outcomes: list[dict | None] = []
+                if at_once > 1 and len(jobs) > 1:
+                    with ThreadPoolExecutor(max_workers=min(at_once, len(jobs))) as pool:
+                        outcomes = list(pool.map(play, jobs))
+                else:
+                    for job in jobs:
+                        outcomes.append(play(job))
+                        if outcomes[-1] is None:
+                            break
+                if len(outcomes) < len(jobs) or any(norm_res is None for norm_res in outcomes):
+                    return state
+
+                for (cid, block), norm_res in zip(jobs, outcomes):
                     a = acc[cid]
                     a["games"] += norm_res["games"]
                     a["wins"] += norm_res["wins"]
@@ -2151,7 +2195,8 @@ def run_evolution(
                     a["stages"].append(
                         {
                             "stage": stage_idx,
-                            "seed": stage_seed,
+                            "pod": block[0][:-1] or None,
+                            "seed": block[1],
                             "games": norm_res["games"],
                             "excluded_games": norm_res["excluded_games"],
                             "wins": norm_res["wins"],
@@ -2201,6 +2246,7 @@ def run_evolution(
                         "games_per_candidate": stage_n_games,
                         "seed": stage_seed,
                         "opponents": [str(p) for p in pod_opponents],
+                        **({"pods": [[str(p) for p in block[2]] for block in blocks]} if len(blocks) > 1 else {}),
                         "evaluated": stage_ranking,
                         "advanced": advanced_ids,
                         "pruned": pruned_ids,

@@ -152,6 +152,10 @@ def parsers(commands) -> None:
     evo.add_argument("--confirm-games", type=int, default=40,
                      help="Games the final best and the base deck each play on the same fresh seeds and pods, for a paired "
                      "difference with its standard error; 0 to skip (default 40)")
+    evo.add_argument("--pod-games", type=int, default=0, metavar="N",
+                     help="Split each stage's games into pods of about N games, each against its own opponents and seeds "
+                          "(every candidate on the same ones), and play candidates at once up to --workers games; "
+                          "default 0: a stage is one pod, candidates one at a time")
     evo.add_argument("--crossover-rate", type=float, default=0.4, help="Fraction of non-elite offspring built by package crossover (default 0.4)")
     evo.add_argument("--target-bracket", type=int, default=3, help="WotC Dec 2026 bracket ceiling (1-5, or 0 for none; default 3)")
     evo.add_argument("--lock", action="append", default=[], metavar="CARD", help="Card name that mutations must never cut (repeatable)")
@@ -424,6 +428,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             opponent_model=args.opponent_model,
             opponent_effort=args.opponent_effort,
             wait_for_limit=args.wait_for_limit,
+            pod_games=args.pod_games,
         )
         state = run_evolution(cfg)
         shared.show(args, state, render_evolution_report)

@@ -1082,3 +1082,89 @@ def test_paired_difference_leaves_out_pairs_with_fallbacks():
     sd = math.sqrt((2 * (1 - 0.25) ** 2 + 6 * 0.25**2) / 7)
     assert result["se"] == pytest.approx(sd / math.sqrt(8), abs=1e-6)
     assert result["ci95"][0] < 0 < result["ci95"][1] and "includes zero" in result["verdict"]
+
+
+def test_a_stage_split_into_pods_plays_every_candidate_on_the_same_pods_and_seeds(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, stage_games=(4, 6), pod_games=2)
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                          echo=lambda _: None)
+    stage0 = [c for c in calls if c["stage"] == 0]
+    blocks = {(c["seed"], tuple(c["opponents"])) for c in stage0}
+    assert len(blocks) == 2 and all(c["games"] == 2 for c in stage0)  # two pods of two games, not one pod of four
+    by_cand: dict[str, set] = {}
+    for c in stage0:
+        by_cand.setdefault(c["id"], set()).add((c["seed"], tuple(c["opponents"])))
+    assert all(seen == blocks for seen in by_cand.values())  # every candidate on the same pods and seeds
+    stage1 = [c for c in calls if c["stage"] == 1]
+    assert {c["games"] for c in stage1} == {2} and len({c["seed"] for c in stage1}) == 3
+    assert len({tuple(c["opponents"]) for c in stage0 + stage1}) > 1
+    finalist = next(c for c in state["last_population"] if c["stage_reached"] == 2)
+    assert finalist["games"] == 10 and [s["pod"] for s in finalist["stages"]] == ["0", "1", "0", "1", "2"]
+
+
+def test_candidates_played_at_once_give_the_run_played_one_at_a_time(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+
+    def run(workers: int, where: str) -> tuple[dict, list[dict]]:
+        calls: list[dict] = []
+        config = _small_config(tmp_path, base_path, opponents, pool, locked, out_dir=tmp_path / where, workers=workers,
+                               pod_games=2, stage_games=(4, 6))
+        return run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+                             echo=lambda _: None), calls
+
+    alone, alone_calls = run(1, "alone")
+    together, together_calls = run(8, "together")
+    key = lambda c: (c["generation"], c["stage"], c["id"], c["seed"])
+    assert sorted(map(key, alone_calls)) == sorted(map(key, together_calls))
+    pick = lambda state: [(c["id"], c["games"], c["fitness"]) for c in state["last_population"]]
+    assert pick(alone) == pick(together) and alone["total_games"] == together["total_games"]
+
+
+def test_a_halt_while_batches_play_at_once_keeps_what_finished_and_resumes(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    calls: list[dict] = []
+    honest = _make_deterministic_evaluator(card_scores, calls)
+
+    def limited(**kwargs):
+        if kwargs["candidate"]["id"].endswith("cand-02") and kwargs["stage"] == 0:
+            return {"games": 1, "wins": 0, "win_rate": 0.0, "avg_borda": 0.0, "estimated_cost_usd": 0.1, "llm_calls": 3,
+                    "halted": ["subscription limit reached, resets in about 1h00m"]}
+        return honest(**kwargs)
+
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, workers=8, pod_games=2, generations=1)
+    state = run_evolution(config, evaluator=limited, role_map=role_map, echo=lambda _: None)
+    assert state["halted"] and state["completed_generations"] == 0
+    kept = state["partial_generation"]["stage_results"]
+    assert kept and not any(k.endswith("cand-02") for k in kept)
+    resumed: list[dict] = []
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed), role_map=role_map,
+                          echo=lambda _: None)
+    assert "halted" not in state and state["completed_generations"] == 1
+    finished = {(c["stage"], c["seed"], c["id"]) for c in calls}
+    assert len(finished) == len(kept)  # every batch that finished was kept, the halted one was not
+    assert not finished & {(c["stage"], c["seed"], c["id"]) for c in resumed}  # and none is played again
+    assert any(c["id"].endswith("cand-02") and c["stage"] == 0 for c in resumed)
+
+
+def test_a_resume_must_keep_the_pod_split(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    run_evolution(_small_config(tmp_path, base_path, opponents, pool, locked, generations=1, pod_games=2),
+                  evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+    with pytest.raises(ValueError, match="Cannot resume") as refused:
+        run_evolution(_small_config(tmp_path, base_path, opponents, pool, locked, generations=2, pod_games=3),
+                      evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+    assert "  - pod_games:" in str(refused.value)
+
+
+def test_a_child_budget_counts_its_own_spend_and_the_runs_limit_stops_it():
+    from fcsim.agents import Budget, BudgetExceeded, Reply
+
+    run = Budget(max_calls=3, max_cost_usd=None)
+    a, b = run.child(), run.child()
+    reply = Reply(data={}, text="", cost_usd=0.25, seconds=1.0, tokens={})
+    a.begin(); a.record(reply); b.begin(); b.record(reply); a.begin(); a.record(reply)
+    assert (a.calls, b.calls, run.calls) == (2, 1, 3) and (a.cost_usd, b.cost_usd, run.cost_usd) == (0.5, 0.25, 0.75)
+    with pytest.raises(BudgetExceeded):
+        b.begin()  # the run's limit, though this batch made one call

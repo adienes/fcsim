@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -126,6 +127,11 @@ class Budget:
         for key, value in reply.tokens.items():
             self.tokens[key] = self.tokens.get(key, 0) + value
 
+    def child(self) -> "ChildBudget":
+        """A budget for one batch among several played at once: it counts that batch's own calls and cost, and counts
+        them in this one too, which keeps the limits."""
+        return ChildBudget(parent=self, max_calls=self.max_calls, max_cost_usd=self.max_cost_usd)
+
     def to_dict(self) -> dict:
         return {"calls": self.calls, "max_calls": self.max_calls,
                 "estimated_cost_usd": None if self.unpriced_calls or self.lost_replies else round(self.cost_usd, 4),
@@ -133,6 +139,35 @@ class Budget:
                 "lost_replies": self.lost_replies,
                 "max_cost_usd": self.max_cost_usd, "seconds": round(self.seconds, 1), "tokens": self.tokens}
 
+
+
+_SHARED = threading.Lock()  # the budget batches played at once share
+
+
+@dataclass
+class ChildBudget(Budget):
+    """One batch's share of a run's budget (`Budget.child`). Batches played at once each see what they spent, which a
+    difference of the shared budget before and after would mix up; every call and cost is also counted in the parent,
+    whose limits stop every batch."""
+
+    parent: Budget | None = None
+
+    def check(self) -> None:
+        if self.parent is not None:
+            self.parent.check()
+        super().check()
+
+    def begin(self) -> None:
+        if self.parent is not None:
+            with _SHARED:
+                self.parent.begin()
+        self.calls += 1
+
+    def record(self, reply: "Reply") -> None:
+        if self.parent is not None:
+            with _SHARED:
+                self.parent.record(reply)
+        super().record(reply)
 
 @dataclass
 class Reply:
