@@ -141,6 +141,10 @@ def test_the_best_guess_is_drawn_toward_zero_and_too_few_games_say_nothing():
     assert sum(abs(e["best_guess"]) for e in effects) < 0.6 * sum(abs(e["per_game"]) for e in effects)
     assert slot_effects(_simulated(random.Random(2), 1, [0.0]), 1)[0]["borda"] is None
     assert slot_effects([], 2)[1]["per_game"] is None
+    # a slot that a few games left unseen, all placed alike, is no check on the method (it read as an infinite z)
+    rows = [{**r, "seen": [None if i < 5 else 3], "borda": 0.0 if i < 5 else r["borda"]}
+            for i, r in enumerate(_simulated(random.Random(4), 40, [0.0]))]
+    assert slot_effects(rows, 1)[0]["unseen"] is None and slot_effects(rows, 1)[0]["borda"] is not None
 
 
 def _config(tmp_path: Path, **kw) -> EvolutionConfig:

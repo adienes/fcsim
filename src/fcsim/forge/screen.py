@@ -48,6 +48,7 @@ ARMS = ("a", "b")  # a pair's two games: an assignment, and its complement
 # The own turn a slot was first seen on, in bands: a card first seen late is seen in games the deck survived, old card or
 # new, so the comparison is made within a band. Explained 13% of the outcome's variance over 476 Haiku games.
 _TURN_BANDS = (0, 2, 4, 7)
+_MIN_UNSEEN = 20  # fewer games than this in which a slot went unseen say nothing about the method
 
 
 @dataclass(frozen=True)
@@ -194,9 +195,11 @@ def slot_effects(rows: Sequence[Mapping], n_slots: int) -> list[dict]:
         effect: dict = {"slot": j, "seen": len(seen), "seen_new": sum(r["new"][j] for r in seen), "share_seen": round(share, 4)}
         for key, group, outcome in (("borda", seen, "borda"), ("won", seen, "won"), ("unseen", unseen, "borda")):
             found = _difference([(float(r[outcome]), r["new"][j], _band(r["seen"][j]) if group is seen else 0, r["pair"]) for r in group])
+            if key == "unseen" and len(group) < _MIN_UNSEEN:
+                found = None
             effect[key], effect[f"{key}_se"] = (found[0], found[1]) if found else (None, None)
             if key == "borda":
-                effect["p"] = _two_sided_t_p(found[0] / found[1], found[2] - 1) if found and found[1] > 0 else None
+                effect["p"] = _two_sided_t_p(found[0] / found[1], found[2] - 1) if found and found[1] > 1e-9 else None
         if effect["borda"] is not None:
             effect["per_game"] = share * effect["borda"]
             effect["per_game_se"] = math.sqrt((share * effect["borda_se"]) ** 2 + effect["borda"] ** 2 * share * (1 - share) / len(rows))
@@ -385,7 +388,7 @@ def screen_summary(slots: Sequence[Slot], rows: Sequence[dict], *, planned: int 
     played = [r for r in rows if r["kind"] == "played"]
     clean = [r for r in played if not r["own_fallbacks"]]
     effects = slot_effects(clean, len(slots))
-    checks = [(e["unseen"] / e["unseen_se"]) ** 2 for e in effects if e["unseen_se"]]
+    checks = [(e["unseen"] / e["unseen_se"]) ** 2 for e in effects if e["unseen_se"] and e["unseen_se"] > 1e-9]
     return {
         "slots": [{**effect, "label": slot.label} for slot, effect in zip(slots, effects, strict=True)],
         "games": len(clean), "planned": planned, "pairs": len({r["pair"] for r in clean}),
