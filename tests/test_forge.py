@@ -1719,3 +1719,42 @@ def test_an_errored_game_keeps_the_workers_stack_trace_and_an_out_of_memory_work
     worker.close = lambda: closed.append(True)
     res = worker._converse("game_result", "g", None)
     assert res["stderr_tail"][1] == "\tat forge.game.Game.copy(Game.java:1)" and closed == [True]
+
+
+def test_bridge_the_record_says_which_cards_of_a_library_were_seen(forge_worker):
+    """What `forge screen` compares: a slot counts as seen by what the script looks at, not by what was found or kept."""
+    # Opt: the card it scries to the bottom was seen too
+    _, res = _play(forge_worker, {"battlefield": ["Island"], "hand": ["Opt"], "library": ["Sol Ring", "Mana Crypt", "Island"]},
+                   "Cast Opt", "bottom")
+    assert set(res["tracked"]["card_touched"]) >= {"Sol Ring", "Mana Crypt"} and "Island" not in res["tracked"]["card_touched"]
+    assert "library_searched" not in res["tracked"] and "library_searched_land" not in res["tracked"]
+    # a tutor sees the whole library; Cultivate and a fetchland see its lands
+    lands = ["Plains", "Mountain", "Forest", "Swamp", "Sol Ring"]
+    _, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Swamp", "Swamp"], "hand": ["Demonic Tutor"], "library": lands},
+                    _cast_or_pass("Demonic Tutor"))
+    assert res["tracked"]["library_searched"] == 1 and "library_searched_land" not in res["tracked"]
+    _, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Forest"] * 3, "hand": ["Cultivate"], "library": lands},
+                    _cast_or_pass("Cultivate"))
+    assert res["tracked"]["library_searched_land"] == 1 and "library_searched" not in res["tracked"]
+    assert "Sol Ring" not in res["tracked"]["card_touched"]
+
+
+def test_bridge_a_swapped_card_takes_the_old_ones_place_and_a_real_game_records_what_was_seen(forge_worker):
+    main = [{"name": n, "qty": 1} for n in ("Sol Ring", "Opt", "Ponder", "Brainstorm", "Preordain", "Lightning Bolt", "Counterspell",
+                                            "Demonic Tutor", "Swords to Plowshares", "Cultivate")] + [{"name": "Island", "qty": 40}]
+    swapped = [{**c, "name": "Negate"} if c["name"] == "Counterspell" else c for c in main]
+
+    def seat(name: str, cards: list, **kw) -> dict:
+        return {"name": name, "mode": "ai", "commanders": ["Kenrith, the Returned King"], "main": cards, **kw}
+
+    def play(cards: list, **kw) -> dict:
+        res = forge_worker.run_game(game_id="keys", seed=8, seats=[seat("A", cards, **kw), seat("B", main)], max_rounds=4, include_log=False)
+        return res["stats"]["seats"][0]
+
+    old, new = play(main), play(swapped, main_keys=main)
+    where = old["card_initial_pos"]
+    assert new["card_initial_pos"] == {("Negate" if name == "Counterspell" else name): pos for name, pos in where.items()}
+    assert set(old["opening_hand"]) <= set(old["card_touched"]) and all(old["card_touched"][c] == 0 for c in old["opening_hand"])
+    assert set(old["cards_seen"]) <= set(old["card_touched"]) and max(old["card_touched"].values()) >= 2
+    with pytest.raises(Exception, match="main_keys"):
+        play(swapped, main_keys=main[:-1])

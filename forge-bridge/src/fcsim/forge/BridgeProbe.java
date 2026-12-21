@@ -39,7 +39,7 @@ import java.util.Map;
  *     game makes them, paid for with the mana on the battlefield, triggers and all, the stack resolving after each;
  *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand"; then the creatures in
  *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
- *     in order, and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
+ *     in order, the pilot's seat as a game's record has it ("tracked"), and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
  *   - "state": the state as the pilot is shown it;
  *   - "rounds": turns begin as "turns" lists them, [seat, extra?] each, with a round cap of "max_rounds". Result: the
  *     round after each turn, and whether the cap ended the game;
@@ -219,6 +219,8 @@ final class BridgeProbe {
                 for (Card c : battlefield) {
                     c.setSickness(false);
                 }
+                GameTracker tracker = new GameTracker(game, 1000);
+                game.subscribeToEvents(tracker);
                 int steps = cmd.has("steps") ? cmd.get("steps").getAsInt() : 1;
                 JsonArray played = new JsonArray();
                 JsonArray resolved = new JsonArray();
@@ -270,6 +272,7 @@ final class BridgeProbe {
                     res.addProperty("extra_turns", game.getPhaseHandler().getExtraTurnForPlayer(me));
                     res.addProperty("their_life", them.getLife());
                 }
+                res.add("tracked", tracker.toJson().getAsJsonArray("seats").get(0));
                 res.add("played", played);
                 res.add("resolved", resolved);
                 res.add("zones", zones(me));

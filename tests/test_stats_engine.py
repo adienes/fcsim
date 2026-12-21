@@ -1,4 +1,4 @@
-"""Tests for the Phase 1 Statistical Engine: Plackett-Luce, mSPRT, e-BH, Plackett-Burman, CRN, Branch-at-Draw, and Watchdog."""
+"""Tests for the Phase 1 Statistical Engine: Plackett-Luce, mSPRT, e-BH, CRN, Branch-at-Draw, and Watchdog."""
 
 from __future__ import annotations
 
@@ -24,7 +24,6 @@ from fcsim.forge.counterfact import (
 from fcsim.forge.report import aggregate_forge, load_games, render_against, render_report
 from fcsim.forge.runtime import ForgeError, ForgeTimeoutError, ForgeWorker, forge_dir
 from fcsim.forge.stats import (
-    analyze_plackett_burman,
     borda_scores,
     ebh_reject,
     extract_finish_order,
@@ -33,7 +32,6 @@ from fcsim.forge.stats import (
     latin_square_schedule,
     msprt_paired,
     pl_difference,
-    plackett_burman_design,
     sprt_trinomial,
     stratified_card_attribution,
 )
@@ -518,59 +516,7 @@ def test_counterfactual_ebh_uses_the_e_value_at_the_stopping_time():
 
 
 # ---------------------------------------------------------------------------
-# 4. Plackett-Burman Orthogonal Screening (Student-t & Zero-SE Guard)
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("n_factors,expected_runs", [(7, 8), (11, 12), (15, 16), (19, 20)])
-def test_plackett_burman_orthogonality_and_effect_recovery(n_factors: int, expected_runs: int):
-    swaps = [(f"Out{i}", f"In{i}") for i in range(n_factors)]
-    design = plackett_burman_design(swaps)
-    assert design["n_runs"] == expected_runs
-    mat = [r["all_levels"] for r in design["runs"]]
-    n_cols = len(mat[0])
-    for j in range(n_cols):
-        assert sum(mat[i][j] for i in range(expected_runs)) == 0
-        for k in range(j, n_cols):
-            dot = sum(mat[i][j] * mat[i][k] for i in range(expected_runs))
-            assert dot == (expected_runs if j == k else 0)
-
-    # Noiseless linear response -> Lenth PSE is 0 -> guarded cleanly as insufficient_df!
-    true_effects = [0.0] * n_factors
-    true_effects[0] = 0.16
-    true_effects[2] = -0.10
-    outcomes = [
-        0.25 + sum(0.5 * true_effects[j] * r["levels"][j] for j in range(n_factors))
-        for r in design["runs"]
-    ]
-    analysis = analyze_plackett_burman(design, outcomes)
-    by_idx = {f["index"]: f for f in analysis["factors"]}
-    assert math.isclose(by_idx[0]["effect"], 0.16, abs_tol=1e-6)
-    assert math.isclose(by_idx[2]["effect"], -0.10, abs_tol=1e-6)
-    assert analysis["insufficient_df"] is True
-    assert by_idx[0]["p_value"] is None
-
-    # Replicated noisy outcomes -> Student-t p-value with exact df
-    rng = random.Random(7)
-    fold = plackett_burman_design(swaps[:5], foldover=True)
-    rep_outcomes = [
-        [0.25 + 0.08 * r["levels"][0] + rng.gauss(0.0, 0.02) for _ in range(10)]
-        for r in fold["runs"]
-    ]
-    rep_analysis = analyze_plackett_burman(fold, rep_outcomes)
-    assert rep_analysis["se_method"] == "replicates"
-    assert rep_analysis["df"] == 16 * 9
-    assert rep_analysis["insufficient_df"] is False
-    assert rep_analysis["factors"][0]["index"] == 0
-    assert rep_analysis["factors"][0]["p_value"] < 0.001
-
-    # Duplicate out card is rejected
-    with pytest.raises(ValueError, match="distinct 'out' cards"):
-        plackett_burman_design([("SameCard", "A"), ("SameCard", "B")])
-
-
-# ---------------------------------------------------------------------------
-# 5. 4-Seat Latin-Square (Multiset Counts)
+# 4. 4-Seat Latin-Square (Multiset Counts)
 # ---------------------------------------------------------------------------
 
 

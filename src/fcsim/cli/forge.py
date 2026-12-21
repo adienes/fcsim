@@ -1,4 +1,4 @@
-"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|counterfact`."""
+"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|counterfact`."""
 
 from __future__ import annotations
 
@@ -22,22 +22,76 @@ from ..forge import (
     load_counterfactuals,
     load_pool_file,
     normalize_tags,
+    parse_slots,
     parse_swap_spec,
     play_forge_batch,
     read_deck_combos,
     read_deck_tags,
+    read_screen,
     render_against,
     render_counterfactual_report,
     render_evolution_report,
     render_report,
+    render_screen,
     run_counterfactual_batch,
     run_evolution,
+    run_screen,
     summarize_counterfactuals,
     write_deck_tags,
 )
 from ..workshop.project import deck_argument
 from . import play as play_cli
 from . import shared
+
+
+def _play_options(parser: argparse.ArgumentParser) -> None:
+    """How a tuning run's games are played, whatever it makes of them (`evolve`, `screen`)."""
+    parser.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
+    parser.add_argument("--pilot", choices=["llm", "random"], default="llm", help="Pilot mode ('llm' or 'random')")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel Forge workers (default 4)")
+    parser.add_argument("--max-rounds", type=int, default=15, help="Round cap per game (default 15)")
+    parser.add_argument("--timeout", type=int, default=1800, help="Forge engine timeout per game in seconds (default 1800)")
+    parser.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog per game")
+    parser.add_argument("--primers", action="store_true", default=False, help="Include deck primers (default off: they measured no better than none)")
+    parser.add_argument("--no-primers", dest="primers", action="store_false", help="Disable deck primers")
+    parser.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
+    parser.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
+    parser.add_argument("--session-turns", type=int, default=SESSION_TURNS, help=f"Max decisions per stream-json session (default {SESSION_TURNS})")
+    parser.add_argument("--max-calls", type=int, default=3000,
+                     help="Max LLM calls for the whole run, counted across resumes as --max-cost is (default 3000)")
+    parser.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
+    parser.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
+    parser.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for opponent LLM seats")
+    parser.add_argument("--opponent-model", help="Model for opponent LLM seats")
+    parser.add_argument("--opponent-effort", help="Effort for opponent LLM seats")
+    parser.add_argument("--wait-for-limit", action="store_true", help="Wait for subscription limit reset instead of stopping")
+
+
+def _play_settings(args: argparse.Namespace) -> dict:
+    """`_play_options` and the model options, as `EvolutionConfig` takes them."""
+    budget = shared.budget_of(args)  # --max-cost is SUPPRESSed when not given: the shared default decides
+    return {
+        "pilot": args.pilot, "llm_seats": args.llm, "workers": args.workers, "max_rounds": args.max_rounds,
+        "timeout": args.timeout, "watchdog": args.watchdog, "primers": args.primers, "stream_json": args.stream_json,
+        "session_turns": args.session_turns, "heap_mb": args.heap_mb,
+        "forge_root": Path(args.forge_dir) if args.forge_dir else None,
+        "backend": args.backend, "model": args.model, "effort": args.effort,
+        "max_calls": budget.max_calls, "max_cost_usd": budget.max_cost_usd,
+        "opponent_backend": args.opponent_backend, "opponent_model": args.opponent_model,
+        "opponent_effort": args.opponent_effort, "wait_for_limit": args.wait_for_limit,
+    }
+
+
+def _constraints(args: argparse.Namespace) -> tuple[int | None, tuple[int, int] | None, set[str]]:
+    """The bracket ceiling, the land bounds and the locked cards every list of a tuning run must meet."""
+    land_bounds: tuple[int, int] | None = None
+    if str(args.land_bounds).strip().lower() != "none":
+        low, high = (int(x) for x in args.land_bounds.split(","))
+        land_bounds = (low, high)
+    locked = set(args.lock)
+    if args.lock_file:
+        locked.update(load_pool_file(args.lock_file))
+    return args.target_bracket or None, land_bounds, locked
 
 
 def parsers(commands) -> None:
@@ -173,27 +227,29 @@ def parsers(commands) -> None:
                      "stopping before any game; mutations then repair what swaps can")
     evo.add_argument("--borda-weight", type=float, default=0.6, help="Weight on avg Borda vs win rate in fitness (default 0.6)")
     evo.add_argument("--seed", type=int, default=42, help="Base RNG seed for evolution and CRN pods (default 42)")
-    evo.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
-    evo.add_argument("--pilot", choices=["llm", "random"], default="llm", help="Pilot mode ('llm' or 'random')")
-    evo.add_argument("--workers", type=int, default=4, help="Parallel Forge workers (default 4)")
-    evo.add_argument("--max-rounds", type=int, default=15, help="Round cap per game (default 15)")
-    evo.add_argument("--timeout", type=int, default=1800, help="Forge engine timeout per game in seconds (default 1800)")
-    evo.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog per game")
-    evo.add_argument("--primers", action="store_true", default=False, help="Include deck primers (default off: they measured no better than none)")
-    evo.add_argument("--no-primers", dest="primers", action="store_false", help="Disable deck primers")
-    evo.add_argument("--stream-json", action="store_true", default=True, help="Use persistent stream-json sessions (default on)")
-    evo.add_argument("--no-stream-json", dest="stream_json", action="store_false", help="Disable persistent stream-json sessions")
-    evo.add_argument("--session-turns", type=int, default=SESSION_TURNS, help=f"Max decisions per stream-json session (default {SESSION_TURNS})")
-    evo.add_argument("--max-calls", type=int, default=3000,
-                     help="Max LLM calls for the whole evolution run, counted across resumes as --max-cost is (default 3000)")
-    evo.add_argument("--heap-mb", type=int, default=2048, help="JVM heap MB per Forge worker (default 2048)")
-    evo.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
-    evo.add_argument("--opponent-backend", choices=BACKENDS, help="Backend for opponent LLM seats")
-    evo.add_argument("--opponent-model", help="Model for opponent LLM seats")
-    evo.add_argument("--opponent-effort", help="Effort for opponent LLM seats")
-    evo.add_argument("--wait-for-limit", action="store_true", help="Wait for subscription limit reset instead of stopping")
+    _play_options(evo)
     evo.add_argument("--json", action="store_true", help="Print full evolution state JSON")
     shared.model_options(evo, audited=False, cost_default=10.0, effort_default="low")
+
+    scr = sub.add_parser(
+        "screen",
+        help="Which of many one-for-one swaps help a deck: every game flips a coin for each contested slot, and each swap is measured over the games its slot was seen in",
+    )
+    scr.add_argument("base_deck", nargs="?", help="Decklist or deck project holding every slot's old card (not needed with --report)")
+    scr.add_argument("--slots", metavar="FILE", help="Text file, one slot a line: 'Old Card -> New Card' ('A + B -> C + D' swaps a package whole)")
+    scr.add_argument("--opponents", nargs="+", default=[], help="At least 3 opponent decklists or deck projects; each pair of games takes the next three")
+    scr.add_argument("--out", required=True, help="Directory for the games; the same command again goes on from them, and a larger --games adds to them")
+    scr.add_argument("--games", type=int, default=480, help="Games to play, in pairs that flip every slot (default 480)")
+    scr.add_argument("--dry-run", action="store_true", help="Check every list the slots make and save the design, playing nothing")
+    scr.add_argument("--report", action="store_true", help="Show the effects over the games in --out so far, playing nothing")
+    scr.add_argument("--target-bracket", type=int, default=3, help="WotC Dec 2026 bracket ceiling (1-5, or 0 for none; default 3)")
+    scr.add_argument("--lock", action="append", default=[], metavar="CARD", help="Card no slot may cut (repeatable)")
+    scr.add_argument("--lock-file", help="Text file of cards no slot may cut")
+    scr.add_argument("--land-bounds", default="34,40", help="Allowed land count min,max (default 34,40; 'none' to disable)")
+    scr.add_argument("--seed", type=int, default=42, help="Seed of the coin flips, shuffles and opponents (default 42)")
+    _play_options(scr)
+    scr.add_argument("--json", action="store_true", help="Print the full summary as JSON")
+    shared.model_options(scr, audited=False, cost_default=10.0, effort_default="low")
 
     cf = sub.add_parser(
         "counterfact",
@@ -384,17 +440,7 @@ def _run_forge(args: argparse.Namespace) -> int:
         stage_games = tuple(int(x.strip()) for x in args.stage_games.split(",") if x.strip())
         swaps_parts = [int(x.strip()) for x in args.swaps.split(",") if x.strip()]
         swaps_range = (swaps_parts[0], swaps_parts[0] if len(swaps_parts) == 1 else swaps_parts[1])
-        land_bounds: tuple[int, int] | None
-        if str(args.land_bounds).strip().lower() == "none":
-            land_bounds = None
-        else:
-            lb_parts = [int(x.strip()) for x in args.land_bounds.split(",") if x.strip()]
-            land_bounds = (lb_parts[0], lb_parts[1])
-        locked = set(args.lock)
-        if args.lock_file:
-            locked.update(load_pool_file(args.lock_file))
-        target_bracket = None if args.target_bracket == 0 else args.target_bracket
-        budget = shared.budget_of(args)  # --max-cost is SUPPRESSed when not given: the shared default decides
+        target_bracket, land_bounds, locked = _constraints(args)
         cfg = EvolutionConfig(
             base_deck=Path(args.base_deck),
             pool_cards=pool_cards,
@@ -414,32 +460,32 @@ def _run_forge(args: argparse.Namespace) -> int:
             allow_invalid_base=args.allow_invalid_base,
             borda_weight=args.borda_weight,
             seed=args.seed,
-            pilot=args.pilot,
-            llm_seats=args.llm,
-            workers=args.workers,
-            max_rounds=args.max_rounds,
-            timeout=args.timeout,
-            watchdog=args.watchdog,
-            primers=args.primers,
-            stream_json=args.stream_json,
-            session_turns=args.session_turns,
-            heap_mb=args.heap_mb,
-            forge_root=Path(args.forge_dir) if args.forge_dir else None,
-            backend=args.backend,
-            model=args.model,
-            effort=args.effort,
-            max_calls=budget.max_calls,
-            max_cost_usd=budget.max_cost_usd,
-            opponent_backend=args.opponent_backend,
-            opponent_model=args.opponent_model,
-            opponent_effort=args.opponent_effort,
-            wait_for_limit=args.wait_for_limit,
+            **_play_settings(args),
             pod_games=args.pod_games,
             confirm_against=args.confirm_against,
         )
         state = run_evolution(cfg)
         shared.show(args, state, render_evolution_report)
         print(f"\nSaved evolution run to {cfg.out_dir}")
+        return 0
+
+    if action == "screen":
+        if args.report:
+            shared.show(args, read_screen(args.out), render_screen)
+            return 0
+        if not args.base_deck or not args.slots or not args.opponents:
+            raise ValueError("Give the base deck, --slots FILE and --opponents (or --report, for the games already in --out).")
+        if args.primers:
+            raise ValueError("--primers is not supported here: a slot's list has no primer, and its opponents would have theirs.")
+        target_bracket, land_bounds, locked = _constraints(args)
+        cfg = EvolutionConfig(
+            base_deck=Path(args.base_deck), pool_cards=[], opponents=[Path(p) for p in args.opponents], out_dir=Path(args.out),
+            target_bracket=target_bracket, locked_cards=frozenset(locked), land_bounds=land_bounds, seed=args.seed,
+            **_play_settings(args),
+        )
+        slots = parse_slots(Path(args.slots).read_text(encoding="utf-8"))
+        summary = run_screen(cfg, slots, args.games, dry_run=args.dry_run)
+        shared.show(args, summary, render_screen)
         return 0
 
     if action == "counterfact":

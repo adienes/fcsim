@@ -42,8 +42,8 @@ from .runtime import (
     forge_jar,
     forge_workdir,
 )
+from .screen import Slot, parse_slots, read_screen, render_screen, run_screen
 from .stats import (
-    analyze_plackett_burman,
     borda_scores,
     ebh_reject,
     extract_finish_order,
@@ -51,12 +51,16 @@ from .stats import (
     fit_plackett_luce,
     latin_square_schedule,
     msprt_paired,
-    plackett_burman_design,
     sprt_trinomial,
     stratified_card_attribution,
 )
 
 __all__ = [
+    "Slot",
+    "parse_slots",
+    "read_screen",
+    "render_screen",
+    "run_screen",
     "CANONICAL_TAGS",
     "EvolutionConfig",
     "ForgeError",
@@ -66,7 +70,6 @@ __all__ = [
     "RandomPilot",
     "SeatAgent",
     "aggregate_forge",
-    "analyze_plackett_burman",
     "borda_scores",
     "build_system_prompt",
     "build_tag_registry",
@@ -94,7 +97,6 @@ __all__ = [
     "mutate_deck",
     "normalize_tags",
     "parse_swap_spec",
-    "plackett_burman_design",
     "play_forge_batch",
     "read_deck_combos",
     "read_deck_tags",

@@ -327,7 +327,7 @@ _RESUME_KEYS = (
 _PATH_KEYS = frozenset({"base_deck", "opponents"})
 
 
-def resume_mismatches(saved: dict, current: dict) -> list[str]:
+def resume_mismatches(saved: dict, current: dict, *, keys: Sequence[str] = _RESUME_KEYS) -> list[str]:
     """The settings a resume would change, one line each; a checkpoint written before a key was recorded is not held to it."""
 
     def comparable(key: str, value: Any) -> Any:
@@ -337,7 +337,7 @@ def resume_mismatches(saved: dict, current: dict) -> list[str]:
 
     return [
         f"{key}: {saved[key]!r} when the run began, {current.get(key)!r} now"
-        for key in _RESUME_KEYS
+        for key in keys
         if key in saved and comparable(key, saved[key]) != comparable(key, current.get(key))
     ]
 
@@ -1499,6 +1499,30 @@ def game_records(games: Sequence[dict], deck_name: str) -> list[dict]:
     return sorted(records, key=lambda record: record["game"])
 
 
+def pilot_runners(config: EvolutionConfig, budget: Budget | None) -> Callable[[int, str], Any]:
+    """Makes each seat's model runner as the config says, the deck under test in seat 0 and its opponents after it."""
+
+    def make(orig_index: int, seat_name: str) -> Any:
+        is_opp = orig_index > 0
+        backend = config.opponent_backend if (is_opp and config.opponent_backend) else config.backend
+        model = (
+            config.opponent_model
+            if (is_opp and config.opponent_model)
+            else (config.model if backend == config.backend else None)
+        )
+        return make_runner(
+            backend,
+            model=model,
+            effort=config.opponent_effort if (is_opp and config.opponent_effort) else config.effort,
+            budget=budget,
+            timeout=max(120, config.timeout),
+            persistent=config.stream_json,
+            max_turns=config.session_turns,
+        )
+
+    return make
+
+
 def _build_default_evaluator(
     config: EvolutionConfig,
     card_db: CardDatabase,
@@ -1507,28 +1531,6 @@ def _build_default_evaluator(
     echo: Callable[[str], None],
 ) -> Callable[..., dict]:
     """Create the default MTG Forge evaluator backed by `play_forge_batch`."""
-
-    def runner_factory_for(batch_budget: Budget | None):
-        return lambda orig_index, seat_name: runner_factory(orig_index, seat_name, batch_budget)
-
-    def runner_factory(orig_index: int, seat_name: str, batch_budget: Budget | None):
-        is_opp = orig_index > 0
-        backend = config.opponent_backend if (is_opp and config.opponent_backend) else config.backend
-        model = (
-            config.opponent_model
-            if (is_opp and config.opponent_model)
-            else (config.model if backend == config.backend else None)
-        )
-        effort = config.opponent_effort if (is_opp and config.opponent_effort) else config.effort
-        return make_runner(
-            backend,
-            model=model,
-            effort=effort,
-            budget=batch_budget,
-            timeout=max(120, config.timeout),
-            persistent=config.stream_json,
-            max_turns=config.session_turns,
-        )
 
     def _evaluate(
         *,
@@ -1561,7 +1563,7 @@ def _build_default_evaluator(
             workers=config.workers,
             seed=seed,
             llm_seats=config.llm_seats,
-            runner_factory=runner_factory_for(batch_budget) if needs_runner else None,
+            runner_factory=pilot_runners(config, batch_budget) if needs_runner else None,
             budget=batch_budget,
             max_rounds=config.max_rounds,
             timeout_seconds=config.timeout,

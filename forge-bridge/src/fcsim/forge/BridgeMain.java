@@ -237,6 +237,7 @@ public final class BridgeMain {
         JsonArray seatsJson = cmd.getAsJsonArray("seats");
         List<RegisteredPlayer> players = new ArrayList<>();
         List<List<PaperCard>> seatSlotCards = new ArrayList<>();
+        List<List<PaperCard>> seatKeySlots = new ArrayList<>();
         List<LlmLobbyPlayer> llmLobbies = new ArrayList<>();
         List<String> seatModes = new ArrayList<>();
 
@@ -249,6 +250,17 @@ public final class BridgeMain {
             List<PaperCard> slots = new ArrayList<>();
             Deck deck = buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main"), slots);
             seatSlotCards.add(slots);
+            // "main_keys": for each main-deck slot, the card whose place in the shuffled library it takes (the card it
+            // replaces, in a swapped list), so two lists that differ by swaps are shuffled alike
+            List<PaperCard> keySlots = slots;
+            if (s.has("main_keys")) {
+                keySlots = new ArrayList<>();
+                buildDeck(name, s.getAsJsonArray("commanders"), s.getAsJsonArray("main_keys"), keySlots);
+                if (keySlots.size() != slots.size()) {
+                    throw new IllegalArgumentException("main_keys names " + keySlots.size() + " cards for " + slots.size() + " slots of " + name);
+                }
+            }
+            seatKeySlots.add(keySlots);
             RegisteredPlayer rp = RegisteredPlayer.forCommander(deck);
             rp.setRandomFoil(false);
             Set<AIOption> aiOpts = useSimAi ? EnumSet.of(AIOption.USE_HYBRID_SIMULATION) : Collections.emptySet();
@@ -276,7 +288,7 @@ public final class BridgeMain {
 
         Match match = new Match(rules, players, gameId);
         Game game = match.createGame();
-        CrnShuffler crnShuffler = new CrnShuffler(game, seed, seatSlotCards);
+        CrnShuffler crnShuffler = new CrnShuffler(game, seed, seatSlotCards, seatKeySlots);
         game.subscribeToEvents(crnShuffler);
         GameTracker tracker = new GameTracker(game, maxRounds);
         tracker.setCrnShuffler(crnShuffler);

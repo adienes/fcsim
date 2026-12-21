@@ -16,7 +16,6 @@ import forge.game.GameRules;
 import forge.game.GameStage;
 import forge.game.GameType;
 import forge.game.Match;
-import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardFactory;
@@ -742,55 +741,12 @@ final class CounterfactualRunner {
             CardCollectionView lib = target.getCardsIn(ZoneType.Library);
             if (lib.isEmpty()) return;
 
-            boolean isTutor = false;
-            boolean isLandOnlyTutor = false;
-            int topInspectDepth = 0;
-            String topReason = null;
-            boolean hasComplexSubAbility = false;
-
-            for (SpellAbility sa = rootSa; sa != null; sa = sa.getSubAbility()) {
-                ApiType api = sa.getApi();
-                if (api == null) continue;
-                String origin = sa.getParamOrDefault("Origin", "");
-                boolean originHasLibrary = false;
-                if (!origin.isEmpty()) {
-                    for (String part : origin.split(",")) {
-                        if ("Library".equalsIgnoreCase(part.trim())) {
-                            originHasLibrary = true;
-                            break;
-                        }
-                    }
-                }
-
-                if ((api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll) && originHasLibrary) {
-                    if (!isTargetController && !canSearchOpponentLibrary(sa, target)) {
-                        continue;
-                    }
-                    // Check if EVERY comma-separated ChangeType clause is strictly a land type (fixes fetchlands!)
-                    if (isStrictLandOnlyChangeType(sa.getParamOrDefault("ChangeType", ""))) {
-                        isLandOnlyTutor = true;
-                    } else {
-                        isTutor = true;
-                    }
-                } else if (isTargetController && api == ApiType.Scry) {
-                    topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("ScryNum"), 4));
-                    topReason = "scry";
-                } else if (isTargetController && api == ApiType.Surveil) {
-                    topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("Amount"), 4));
-                    topReason = "surveil";
-                } else if (isTargetController && api == ApiType.Dig) {
-                    topInspectDepth = Math.max(topInspectDepth, parseDepth(sa.getParam("DigNum"), 7));
-                    topReason = "dig";
-                } else if (isTargetController && api == ApiType.Draw) {
-                    int nDraw = parseDepth(sa.getParam("NumCards"), 1);
-                    if (nDraw >= 2 || rootSa.getSubAbility() != null) {
-                        topInspectDepth = Math.max(topInspectDepth, nDraw);
-                        topReason = "draw";
-                    }
-                } else if (sa != rootSa) {
-                    hasComplexSubAbility = true;
-                }
-            }
+            LibraryLook look = LibraryLook.of(rootSa, target);
+            boolean isTutor = look.search();
+            boolean isLandOnlyTutor = look.landSearch();
+            int topInspectDepth = look.topDepth();
+            String topReason = look.topReason();
+            boolean hasComplexSubAbility = look.complexSubAbility();
 
             // If an opponent casts a library-search spell that can search target's library (e.g., Bribery, Praetor's
             // Grasp, Scheming Symmetry targeting us, Collective Voyage), route conservatively to FROM_START.
@@ -855,54 +811,6 @@ final class CounterfactualRunner {
         private static boolean isLandRelevant(SwapSpec sw) {
             return sw.outPaper.getRules().getType().isLand()
                     || sw.inPaper.getRules().getType().isLand();
-        }
-
-        private static final Set<String> LAND_TYPES = Set.of(
-                "land", "plains", "island", "swamp", "mountain", "forest",
-                "desert", "gate", "locus", "cave", "sphere", "town");
-
-        /** True iff an opponent's library-searching ChangeZone sub-ability can search {@code target}'s library. */
-        private static boolean canSearchOpponentLibrary(SpellAbility sa, Player target) {
-            if (sa.usesTargeting()) {
-                if (sa.getTargets() != null && !sa.getTargets().isEmpty()) {
-                    return sa.getTargets().contains(target);
-                }
-                return true;
-            }
-            // In Forge ChangeZone scripts, omitted Defined$ (or Defined$ You) searches only the activating player.
-            String defined = sa.getParamOrDefault("Defined", "").trim().toLowerCase();
-            if (!defined.isEmpty() && !defined.equals("you")) {
-                return true;
-            }
-            String ct = sa.getParamOrDefault("ChangeType", "").toLowerCase();
-            return ct.contains("oppown") || ct.contains("targeted");
-        }
-
-        /** True iff ChangeType is non-empty and EVERY comma-separated alternative is strictly a land type (incl. basic subtypes). */
-        static boolean isStrictLandOnlyChangeType(String changeType) {
-            if (changeType == null || changeType.isBlank()) return false;
-            String[] clauses = changeType.split(",");
-            boolean sawAny = false;
-            for (String raw : clauses) {
-                String c = raw.trim().toLowerCase();
-                if (c.isEmpty()) continue;
-                sawAny = true;
-                boolean hasLandType = false;
-                for (String tok : c.split("\\.")) {
-                    String t = tok.trim();
-                    if (t.isEmpty()) continue;
-                    if (t.equals("nonland") || t.startsWith("!land")) {
-                        return false;
-                    }
-                    if (LAND_TYPES.contains(t)) {
-                        hasLandType = true;
-                    }
-                }
-                if (!hasLandType) {
-                    return false;
-                }
-            }
-            return sawAny;
         }
 
         @Subscribe
@@ -1106,15 +1014,6 @@ final class CounterfactualRunner {
                 savedBranches.putIfAbsent(pf.swap.index, fallbackFromStart(pf, "game ended before next priority boundary"));
             }
             pendingForks.clear();
-        }
-
-        private static int parseDepth(String raw, int fallback) {
-            if (raw == null || raw.isBlank()) return fallback;
-            try {
-                return Math.max(1, Integer.parseInt(raw.trim()));
-            } catch (NumberFormatException ignored) {
-                return fallback;
-            }
         }
     }
 

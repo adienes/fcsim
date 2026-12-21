@@ -8,6 +8,7 @@ import forge.game.GameEndReason;
 import forge.game.GameOutcome;
 import forge.game.GameStage;
 import forge.game.card.Card;
+import forge.game.card.CardCollectionView;
 import forge.game.card.CardView;
 import forge.game.event.GameEventCardChangeZone;
 import forge.game.event.GameEventGameOutcome;
@@ -19,6 +20,7 @@ import forge.game.event.GameEventTurnBegan;
 import forge.game.event.GameEventTurnPhase;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
@@ -69,6 +71,13 @@ public final class GameTracker {
         public final Set<String> cardsSeen = new LinkedHashSet<>();
         public final Set<String> cardsPlayed = new LinkedHashSet<>();
         public final Map<String, Integer> cardFirstSeenRound = new LinkedHashMap<>();
+        /** Each card of this seat's deck that left its library or that someone looked at in it, with the seat's own turn
+         *  count then (0: before play, mulliganed hands too). Unlike {@link #cardsSeen} it holds the cards a scry, dig or
+         *  mulligan showed and put back. */
+        public final Map<String, Integer> cardTouched = new LinkedHashMap<>();
+        /** The seat's own turn count when its library was first searched for any card, and for lands only; -1 for never. */
+        public int librarySearched = -1;
+        public int librarySearchedLand = -1;
         public final Map<String, Integer> castCounts = new LinkedHashMap<>();
         /** One row per turn of this seat: its hand as the turn began, and its hand and board at its first beginning of combat. */
         public final List<JsonObject> turnsLog = new ArrayList<>();
@@ -130,6 +139,9 @@ public final class GameTracker {
             dst.cardsSeen.addAll(src.cardsSeen);
             dst.cardsPlayed.addAll(src.cardsPlayed);
             dst.cardFirstSeenRound.putAll(src.cardFirstSeenRound);
+            dst.cardTouched.putAll(src.cardTouched);
+            dst.librarySearched = src.librarySearched;
+            dst.librarySearchedLand = src.librarySearchedLand;
             dst.castCounts.putAll(src.castCounts);
             for (JsonObject row : src.turnsLog) {
                 dst.turnsLog.add(row.deepCopy());
@@ -293,9 +305,32 @@ public final class GameTracker {
         return out;
     }
 
+    /** The seat's own turn count for the draw-turn records: 0 before play begins, at least 1 after. */
+    private int ownTurn(SeatStats st) {
+        return game.getAge() == GameStage.Play ? Math.max(1, st.turns) : 0;
+    }
+
+    /** Records what the spell or ability just put on the stack shows of each player's library. */
+    private void recordLibraryLooks() {
+        if (game.getAge() != GameStage.Play || game.getStack().isEmpty()) return;
+        SpellAbility sa = game.getStack().peekAbility();
+        if (sa == null) return;
+        for (Player p : game.getPlayers()) {
+            LibraryLook look = LibraryLook.of(sa, p);
+            SeatStats st = statsOf(p.getName());
+            if (look.search() && st.librarySearched < 0) st.librarySearched = ownTurn(st);
+            if (look.landSearch() && st.librarySearchedLand < 0) st.librarySearchedLand = ownTurn(st);
+            CardCollectionView library = p.getCardsIn(ZoneType.Library);
+            for (int i = 0; i < Math.min(look.topDepth(), library.size()); i++) {
+                st.cardTouched.putIfAbsent(library.get(i).getName(), ownTurn(st));
+            }
+        }
+    }
+
     @Subscribe
     public void onSpellAbilityCast(GameEventSpellAbilityCast ev) {
         checkDeadline();
+        recordLibraryLooks();
         if (ev.sa() == null || ev.sa().getHostCard() == null) return;
         CardView host = ev.sa().getHostCard();
         String controller = host.getController() != null ? host.getController().getName() : "";
@@ -348,6 +383,9 @@ public final class GameTracker {
         SeatStats st = statsOf(owner);
         ZoneType toZone = ev.to().zoneType();
         ZoneType fromZone = ev.from() != null ? ev.from().zoneType() : null;
+        if (fromZone == ZoneType.Library) {
+            st.cardTouched.putIfAbsent(card.getName(), ownTurn(st));
+        }
         if (game.getAge() == GameStage.Play) {
             if (toZone == ZoneType.Hand || (toZone == ZoneType.Exile && fromZone == ZoneType.Library)) {
                 st.cardsSeen.add(card.getName());
@@ -484,6 +522,14 @@ public final class GameTracker {
                 firstSeen.addProperty(e.getKey(), e.getValue());
             }
             so.add("card_first_seen_round", firstSeen);
+
+            JsonObject touched = new JsonObject();
+            for (Map.Entry<String, Integer> e : st.cardTouched.entrySet()) {
+                touched.addProperty(e.getKey(), e.getValue());
+            }
+            so.add("card_touched", touched);
+            if (st.librarySearched >= 0) so.addProperty("library_searched", st.librarySearched);
+            if (st.librarySearchedLand >= 0) so.addProperty("library_searched_land", st.librarySearchedLand);
 
             if (crnShuffler != null) {
                 Map<String, Integer> initPos = crnShuffler.getInitialPositions(p.getName());

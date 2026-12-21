@@ -8,7 +8,7 @@ import random
 import secrets
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
@@ -133,6 +133,7 @@ def play_forge_batch(
     out_root: str | Path = "games",
     wait_for_limit: bool = False,
     pilot: str = "llm",
+    library_keys: Mapping[str, str] | None = None,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -147,6 +148,9 @@ def play_forge_batch(
 
     `pilot` says who answers the seats `llm_seats` names: "llm" (a model, through `runner_factory`) or "random" (a seeded
     random choice among the legal options, no model calls).
+
+    `library_keys` names, for cards of the first deck, the card whose place in the shuffled library each takes: the card it
+    replaced, so that a list and its swapped version are shuffled alike on one seed.
     """
     if pilot not in ("llm", "random"):
         raise ValueError(f"Unknown pilot {pilot!r}: 'llm' or 'random'.")
@@ -260,14 +264,10 @@ def play_forge_batch(
         for seat_pos, orig_idx in enumerate(order):
             s = specs[orig_idx]
             is_llm = orig_idx in llm_original_indices
-            seat_payloads.append(
-                {
-                    "name": s["name"],
-                    "mode": seat_mode(is_llm),
-                    "commanders": s["commanders"],
-                    "main": s["main"],
-                }
-            )
+            payload = {"name": s["name"], "mode": seat_mode(is_llm), "commanders": s["commanders"], "main": s["main"]}
+            if library_keys and orig_idx == 0:
+                payload["main_keys"] = [{**card, "name": library_keys.get(card["name"], card["name"])} for card in s["main"]]
+            seat_payloads.append(payload)
             if is_llm and pilot == "random":
                 agents[seat_pos] = RandomPilot(
                     seat_index=seat_pos,
