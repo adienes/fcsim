@@ -53,7 +53,7 @@
 1 Urza's Ruinous Blast
 1 Ral, Monsoon Mage
 1 Raugrin Triome
-1 Relic of Legends
+1 Lulu, Stern Guardian
 1 Roaming Throne
 1 Sacred Foundry
 1 Sakashima the Impostor
@@ -82,7 +82,7 @@
 1 Will of the Jeskai
 1 Wizard's Staff
 1 Wooded Foothills
-1 Apex of Power
+1 Fact or Fiction
 1 Alania, Divergent Storm
 1 Chameleon, Master of Disguise
 1 River's Rebuke
