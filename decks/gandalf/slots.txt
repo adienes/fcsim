@@ -1,0 +1,32 @@
+# Contested slots of v18 (final.txt), for `fcsim forge screen`: v18's card -> the card that would replace it.
+# Each game flips a coin per slot. Not contested: the combos, Gifts Ungiven, Delay, Will of the Jeskai, Mizzix's Mastery,
+# Vraska, the extra turns, and what copies or doubles Gandalf's trigger (Roaming Throne apart).
+
+# v19's two swaps
+Apex of Power -> Fact or Fiction
+Relic of Legends -> Lulu, Stern Guardian
+
+# Card draw
+Lórien Revealed -> Boon of the Wish-Giver       # mana value 5 -> 6, draws four instead of three; each cycles for {1}
+Frantic Search -> Chart a Course                # 3 -> 2, so X=2 casts it
+Brainstorm -> Brainsurge                        # 1 -> 3, one more card
+River's Rebuke -> Recurring Insight             # both 6: one player's board, or a hand of cards twice
+
+# Staying alive, and answers
+Baral's Expertise -> Disrupt Decorum            # 5 -> 4: bounce three, or goad every creature
+Path to Exile -> Aetherize                      # Aetherize is no use off Gandalf's trigger, which is on your own turn
+Get Lost -> Wear // Tear
+Generous Gift -> Great Train Heist              # removal, or one more extra combat
+Swan Song -> Mana Sculpt                        # counter for counter
+
+# Mana
+Azorius Signet -> Negate                        # one rock fewer, one counter more
+Talisman of Creativity -> Big Score
+Land Tax -> Fellwar Stone
+Prismatic Vista -> Sea Gate Restoration         # a fetchland, or a land that is also a draw spell
+
+# Legendary Wizard for legendary Wizard, so X stays the same (Roaming Throne is not one: Kykar adds 2 to X)
+Linvala, Shield of Sea Gate -> Azami, Lady of Scrolls
+Jori En, Ruin Diver -> Venat, Heart of Hydaelyn
+Samut, Tyrant of Naktamun -> Barrin, Tolarian Archmage
+Roaming Throne -> Kykar, Wind's Fury
