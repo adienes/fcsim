@@ -285,6 +285,7 @@ def aggregate_forge(
     *,
     tag_registry: Mapping[str, list[str]] | None = None,
     focus: str | None = None,
+    pool_lists: bool = False,
 ) -> dict:
     """Aggregate win rates, turn lengths, deck metrics, tag analytics, card impact, and LLM/runtime telemetry.
 
@@ -311,7 +312,9 @@ def aggregate_forge(
         keys = {}
         for seat in (g.get("stats") or {}).get("seats") or []:
             list_id, path = _seat_list(seat, batch)
-            key = (str(seat["name"]), _seat_pilot(seat, batch), list_id)
+            # `pool_lists`: the lists of one name are one row (a tuning run's variants), so a card is measured over
+            # every list that ran it
+            key = (str(seat["name"]), _seat_pilot(seat, batch), None if pool_lists else list_id)
             identities.setdefault(key, path)
             keys[str(seat["name"])] = key
         seat_keys.append(keys)
@@ -771,6 +774,8 @@ def _card_table(summary: dict, target: str, base_wr: float) -> list[str]:
             ses.append(best[1])
         strat_s = f"{strat_d * 100:+6.1f}% ±{strat_se * 100:4.1f}" if strat_d is not None and strat_se is not None else "             -"
         pos_s = f"{pos_d * 100:+6.1f}% ±{pos_se * 100:4.1f}" if pos_d is not None and pos_se is not None else "             -"
+        pb_d, pb_se = c.get("pos_itt_borda_delta"), c.get("pos_itt_borda_se")
+        pos_s += f"  {pb_d * 100:+6.1f} ±{pb_se * 100:4.1f}" if pb_d is not None and pb_se is not None else "              -"
         open_wr = c.get("opening_hand_wr")
         open_s = f"{open_wr * 100:5.1f}%" if open_wr is not None else "     -"
         # turns it began in hand, per game it was seen in (games that logged hands only)
@@ -779,6 +784,8 @@ def _card_table(summary: dict, target: str, base_wr: float) -> list[str]:
         rows.append((z, c["seen"], cname, play_pct, strat_s, pos_s, open_s, wr_seen, c["stuck_at_end"], dead, held))
     rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
     games = summary["decks"][target]["games"]
+    # How far the games a card was seen in run above the baseline, on the average card: survival, not any card
+    seen_lift = [c["won_when_seen"] / c["seen"] - base_wr for c in summary["cards"][target].values() if c["seen"] >= 2]
     ses.sort()
     floor = (f"a typical SE here is ±{ses[len(ses) // 2] * 100:.0f} points, so single-card deltas at {games} games are "
              "below the noise floor: read them as leads, not results" if ses else
@@ -787,7 +794,10 @@ def _card_table(summary: dict, target: str, base_wr: float) -> list[str]:
         "",
         f"CARDS FOR {target} (baseline win rate {base_wr * 100:.1f}%, min 2 seen, sorted by delta / SE: posΔ where defined, else stratΔ)",
         f"  Note: {floor}.",
-        "  card                                      seen  play%   stratΔ ±SE      posΔ ±SE        z   openWR  win%|seen  stuck   dead   held",
+        *([f"  win%|seen runs {sum(seen_lift) / len(seen_lift) * 100:+.1f} points off the baseline on the average card: games "
+           "that see more cards last longer, so it measures survival, not the card; posΔ (the card's place in the "
+           "shuffled library, within each table) does not"] if seen_lift else []),
+        "  card                                      seen  play%   stratΔ ±SE      posΔ ±SE   posΔBorda ±SE     z   openWR  win%|seen  stuck   dead   held",
     ]
     for z, seen, cname, play_pct, strat_s, pos_s, open_s, wr_seen, stuck, dead, held in rows:
         lines.append(

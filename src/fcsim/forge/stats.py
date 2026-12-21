@@ -854,7 +854,10 @@ def stratified_card_attribution(
     1. **Randomized Initial Library Position ITT** (when ``card_initial_pos`` is emitted by ``CrnShuffler``):
        compares ``E[Win | initial_pos < early_pos_cutoff] - E[Win | initial_pos >= early_pos_cutoff]``.
        Because initial post-shuffle position is randomized before play begins, this estimand is
-       strictly unconfounded by game length, draw velocity, or elimination timing.
+       strictly unconfounded by game length, draw velocity, or elimination timing. The comparison is made within each
+       table (the same opponents) and pooled by Mantel-Haenszel weights, so games pooled from many tables do not add
+       the tables' differences to the noise; for win and for Borda. Whether the card was seen at all is no exposure to
+       compare on: a seat that lasts longer sees more of its deck, so every card, basic lands too, looks better seen.
     2. **Draw-Turn Stratified Attribution** (when ``card_first_seen_round`` is emitted by ``GameTracker``):
        within each turn stratum ``t = 0..T``, restricts to seats that survived to take turn ``t``
        (``seat_turns >= t``) and had not yet seen card ``c`` prior to turn ``t``, comparing
@@ -905,6 +908,7 @@ def stratified_card_attribution(
             raw_pos = seat.get("card_initial_pos")
             initial_pos = {str(k): int(v) for k, v in raw_pos.items()} if isinstance(raw_pos, dict) else {}
 
+            table = tuple(sorted(str(o.get("name")) for o in stats.get("seats") or [] if o is not seat))
             turns_log = seat.get("turns_log") or []
             held = Counter(str(c) for row in turns_log for c in set(row.get("hand") or []))
             has_log = bool(turns_log)
@@ -923,6 +927,7 @@ def stratified_card_attribution(
                     "has_opening": has_opening,
                     "opening": opening_hand,
                     "initial_pos": initial_pos,
+                    "table": table,
                     "held": held,
                     "has_log": has_log,
                 }
@@ -958,10 +963,9 @@ def stratified_card_attribution(
         non_open_n = 0
         non_open_wins = 0.0
 
-        pos_early_w: list[float] = []
-        pos_late_w: list[float] = []
+        pos_by_table: dict[tuple, tuple[list[int], list[int]]] = {}
 
-        for r in records:
+        for ri, r in enumerate(records):
             in_seen = cname in r["seen"]
             in_played = cname in r["played"]
             if in_seen:
@@ -987,28 +991,29 @@ def stratified_card_attribution(
                     non_open_wins += r["won"]
 
             if cname in r["initial_pos"]:
-                if r["initial_pos"][cname] < early_pos_cutoff:
-                    pos_early_w.append(r["won"])
-                else:
-                    pos_late_w.append(r["won"])
+                early, late = pos_by_table.setdefault(r["table"], ([], []))
+                (early if r["initial_pos"][cname] < early_pos_cutoff else late).append(ri)
 
-        # Randomized initial-position ITT (strictly unconfounded by velocity/survival)
-        pos_itt_delta: float | None = None
-        pos_itt_se: float | None = None
-        if len(pos_early_w) >= 2 and len(pos_late_w) >= 2:
-            n_e = len(pos_early_w)
-            n_l = len(pos_late_w)
-            p_e = sum(pos_early_w) / n_e
-            p_l = sum(pos_late_w) / n_l
-            pos_itt_delta = p_e - p_l
-            ve = sum((x - p_e) ** 2 for x in pos_early_w) / (n_e - 1) / n_e
-            vl = sum((x - p_l) ** 2 for x in pos_late_w) / (n_l - 1) / n_l
-            # The early group is small (a fifth of the games), and when all of its games went the same way its variance
-            # is 0: the pooled variance of both groups sets a floor, as in _mh_cluster_se.
-            both = pos_early_w + pos_late_w
-            mean_all = sum(both) / len(both)
-            pooled = sum((x - mean_all) ** 2 for x in both) / (len(both) - 1)
-            pos_itt_se = max(math.sqrt(ve + vl), math.sqrt(pooled * (1.0 / n_e + 1.0 / n_l)))
+        # Randomized initial-position ITT (strictly unconfounded by velocity/survival), within each table and pooled by
+        # Mantel-Haenszel weights; a table where the card started early in no game, or late in none, says nothing
+        pos_itt_delta = pos_itt_se = pos_borda_delta = pos_borda_se = None
+        pos_strata: list[tuple[float, list[int], list[int], dict[str, float]]] = []
+        pos_w = pos_wr_num = pos_borda_num = 0.0
+        n_early = sum(len(e) for e, _ in pos_by_table.values())
+        n_late = sum(len(lt) for _, lt in pos_by_table.values())
+        for early, late in pos_by_table.values():
+            if not early or not late:
+                continue
+            wt = len(early) * len(late) / (len(early) + len(late))
+            mean = {key: sum(records[i][key] for i in late) / len(late) for key in ("won", "borda")}
+            pos_wr_num += wt * (sum(records[i]["won"] for i in early) / len(early) - mean["won"])
+            pos_borda_num += wt * (sum(records[i]["borda"] for i in early) / len(early) - mean["borda"])
+            pos_w += wt
+            pos_strata.append((wt, early, late, mean))
+        if n_early >= 2 and n_late >= 2 and pos_w > 0.0:
+            pos_itt_delta, pos_borda_delta = pos_wr_num / pos_w, pos_borda_num / pos_w
+            pos_itt_se = _mh_cluster_se(pos_strata, records, "won", pos_itt_delta, pos_w)
+            pos_borda_se = _mh_cluster_se(pos_strata, records, "borda", pos_borda_delta, pos_w)
 
         # Draw-turn stratified attribution with game-level cluster-robust sandwich SE
         w_sum = 0.0
@@ -1076,9 +1081,11 @@ def stratified_card_attribution(
             "opening_hand_wins": int(open_wins),
             "opening_hand_wr": round(open_wr, 4) if open_wr is not None else None,
             "opening_hand_delta": round(open_delta, 4) if open_delta is not None else None,
-            "pos_early_n": len(pos_early_w),
+            "pos_early_n": n_early,
             "pos_itt_wr_delta": round(pos_itt_delta, 4) if pos_itt_delta is not None else None,
             "pos_itt_wr_se": round(pos_itt_se, 4) if pos_itt_se is not None else None,
+            "pos_itt_borda_delta": round(pos_borda_delta, 4) if pos_borda_delta is not None else None,
+            "pos_itt_borda_se": round(pos_borda_se, 4) if pos_borda_se is not None else None,
             "stratified_n": strat_drawn_n,
             "stratified_strata": strata_used,
             "stratified_wr_delta": round(strat_wr_delta, 4) if strat_wr_delta is not None else None,

@@ -129,6 +129,9 @@ def parsers(commands) -> None:
     rep.add_argument("--by-tag", action="store_true", help="Show archetype tags over the opponents' seats (the --deck deck's left out): win rate against each game's expectation, z over games, Holm p")
     rep.add_argument("--against", nargs="+", metavar="PATH", help="Second set of Forge games/batches for A/B comparison")
     rep.add_argument("--json", action="store_true", help="Print full JSON")
+    rep.add_argument("--pool-lists", action="store_true",
+                     help="One row per deck name and pilot, pooling the lists it was played with (a tuning run's "
+                          "variants), so each card is measured over every list that ran it; by default each list is a row")
 
     tg = sub.add_parser("tags", help="Inspect, infer, or update non-disjoint archetype tags in deck.toml")
     tg.add_argument("decks", nargs="+", help="One or more deck projects or decklists")
@@ -342,11 +345,11 @@ def _run_forge(args: argparse.Namespace) -> int:
 
     if action == "report":
         if args.against:
-            a = aggregate_forge(args.paths, focus=args.deck)
-            b = aggregate_forge(args.against, focus=args.deck)
+            a = aggregate_forge(args.paths, focus=args.deck, pool_lists=args.pool_lists)
+            b = aggregate_forge(args.against, focus=args.deck, pool_lists=args.pool_lists)
             shared.show(args, {"a": a, "b": b}, lambda d: render_against(d["a"], d["b"]))
         else:
-            summary = aggregate_forge(args.paths, focus=args.deck)
+            summary = aggregate_forge(args.paths, focus=args.deck, pool_lists=args.pool_lists)
             shared.show(args, summary, lambda s: render_report(s, deck=args.deck, by_tag=args.by_tag))
         return 0
 

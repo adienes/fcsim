@@ -706,6 +706,12 @@ def test_report_keys_seats_by_list_and_pilot_and_leaves_out_broken_games(tmp_pat
     _write_batch(tmp_path / "edited" / "b", seats("decks/gandalf/current.txt"), [listed(1, "Ponder")])
     edited = aggregate_forge([tmp_path / "edited"])
     assert len([n for n in edited["decks"] if n.startswith("Gandalf")]) == 2
+    # pooled, as for a tuning run's variants: one row for the name and pilot, each card measured where it was run
+    pooled = aggregate_forge([tmp_path / "edited"], pool_lists=True)
+    assert [n for n in pooled["decks"] if n.startswith("Gandalf")] == ["Gandalf"]
+    assert pooled["decks"]["Gandalf"]["games"] == 2 and {"Opt", "Ponder"} <= set(pooled["cards"]["Gandalf"])
+    split = aggregate_forge([tmp_path / "all"], pool_lists=True)
+    assert {n for n in split["decks"] if n.startswith("Gandalf")} == {"Gandalf (ai)", "Gandalf (llm)"}  # pilots stay apart
 
 
 def test_against_pairs_games_by_seed_and_seats(tmp_path: Path):
@@ -743,12 +749,14 @@ def test_card_table_shows_ses_sorts_by_signal_and_states_the_noise_floor(tmp_pat
     lines = render_report(summary, deck="hero").splitlines()
     head = next(i for i, line in enumerate(lines) if line.startswith("CARDS FOR Hero"))
     assert "below the noise floor" in lines[head + 1] and "at 40 games" in lines[head + 1]
-    rows = [line for line in lines[head + 3:] if line.startswith("  ")]
+    assert "measures survival, not the card" in lines[head + 2]  # whether a card was seen is no measure of it
+    header = next(i for i in range(head, len(lines)) if lines[i].startswith("  card "))
+    rows = [line for line in lines[header + 1:] if line.startswith("  ")]
     zs = [float(line.split()[-6]) for line in rows]
     assert zs == sorted(zs, reverse=True)
-    assert any(line.count("±") == 2 for line in rows)
+    assert any(line.count("±") == 3 for line in rows)  # stratΔ, posΔ for win and for Borda
     for line in rows:  # every delta shown has its SE beside it
-        assert len(re.findall(r"[+-]\d+\.\d%", line)) == line.count("±")
+        assert len(re.findall(r"[+-]\d+\.\d%? ±", line)) == line.count("±")
 
 
 def test_frame_reader_edge_cases_and_watchdog_kills_wedged_worker(monkeypatch):
@@ -1092,3 +1100,25 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
     rendered = render_counterfactual_report(summary)
     assert "BRANCH-AT-DRAW COUNTERFACTUAL REPORT" in rendered
     assert "e-BH" in rendered
+
+
+def test_the_shuffle_position_effect_compares_games_at_the_same_table():
+    """A card that does nothing, early in the library more often at an easy table than at a hard one: pooled over both
+    tables it looks good; compared within each table it does not."""
+    games = []
+    for t, (opponents, win_p) in enumerate(((("Easy1", "Easy2", "Easy3"), 0.8), (("Hard1", "Hard2", "Hard3"), 0.1))):
+        rng = random.Random(t)
+        for i in range(200):
+            early = rng.random() < (0.6 if t == 0 else 0.1)
+            won = rng.random() < win_p
+            seats = [{"name": "Hero", "turns": 8, "cards_seen": ["X"], "card_initial_pos": {"X": 3 if early else 60}}]
+            seats += [{"name": o, "turns": 8} for o in opponents]
+            games.append({"winner": "Hero" if won else opponents[0], "is_draw": False, "stats": {"seats": seats}})
+    effect = stratified_card_attribution(games, "Hero")["X"]
+    assert abs(effect["pos_itt_wr_delta"]) < 2.5 * effect["pos_itt_wr_se"]
+    assert effect["pos_itt_borda_delta"] is not None and effect["pos_itt_borda_se"] is not None
+    pooled_early = [g for g in games if g["stats"]["seats"][0]["card_initial_pos"]["X"] < 20]
+    pooled_late = [g for g in games if g["stats"]["seats"][0]["card_initial_pos"]["X"] >= 20]
+    pooled = (sum(g["winner"] == "Hero" for g in pooled_early) / len(pooled_early)
+              - sum(g["winner"] == "Hero" for g in pooled_late) / len(pooled_late))
+    assert pooled > 0.3  # what pooling over the tables would have said
