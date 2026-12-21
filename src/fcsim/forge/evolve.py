@@ -226,6 +226,9 @@ class EvolutionConfig:
     check_forge_pool: bool = True
     allow_invalid_base: bool = False  # evolve a base deck that fails validation; mutations then repair what swaps can
     confirm_games: int = 40  # the final best against the base, on games both play and neither was chosen on; 0 for none
+    # The deck the confirmation measures the best against, when not the base: an earlier list, so that a run started from
+    # a revised base still answers whether its result beats the list before the revision. Same commanders as the base.
+    confirm_against: Path | None = None
     # Games per opponent pod inside a stage: a stage's games are split into blocks of about this many, each against its
     # own pod and seeds, every candidate on the same ones; blocks and candidates are played at once, up to `workers`
     # games. 0 plays a stage's games against one pod, one candidate at a time.
@@ -305,6 +308,7 @@ class EvolutionConfig:
             "session_turns": self.session_turns,
             "allow_invalid_base": self.allow_invalid_base,
             "confirm_games": self.confirm_games,
+            "confirm_against": str(self.confirm_against) if self.confirm_against is not None else None,
             "pod_games": self.pod_games,
             "max_calls": self.max_calls,
             "max_cost_usd": self.max_cost_usd,
@@ -1707,7 +1711,8 @@ def _t_critical_95(df: int) -> float:
     return hi
 
 
-def paired_difference(best_games: Sequence[dict], base_games: Sequence[dict], *, borda_weight: float) -> dict:
+def paired_difference(best_games: Sequence[dict], base_games: Sequence[dict], *, borda_weight: float,
+                      against: str = "the base deck") -> dict:
     """The best deck's fitness minus the base's, game by game on the same games (same seed, seats and pod, paired by
     `game`), with its standard error and 95% interval. A pair in which either deck's pilot fell back to Forge's AI is
     left out, as fitness leaves such games out."""
@@ -1733,18 +1738,18 @@ def paired_difference(best_games: Sequence[dict], base_games: Sequence[dict], *,
     distinguishable = ci is not None and (ci[0] > 0.0 or ci[1] < 0.0)
     dropped_note = f"; {dropped} pair(s) left out for AI fallbacks" if dropped else ""
     if ci is None:
-        verdict = f"Too few paired games ({n}) for an interval; the best cannot be told apart from the base{dropped_note}."
+        verdict = f"Too few paired games ({n}) for an interval; the best cannot be told apart from {against}{dropped_note}."
     elif not distinguishable:
-        verdict = (f"Not distinguishable from the base deck: {mean:+.3f} fitness per game, 95% CI {ci[0]:+.3f} to "
+        verdict = (f"Not distinguishable from {against}: {mean:+.3f} fitness per game, 95% CI {ci[0]:+.3f} to "
                    f"{ci[1]:+.3f} includes zero ({n} paired games{dropped_note}).")
     else:
-        verdict = (f"The best deck {'beat' if mean > 0 else 'did worse than'} the base: {mean:+.3f} fitness per game, "
+        verdict = (f"The best deck {'beat' if mean > 0 else 'did worse than'} {against}: {mean:+.3f} fitness per game, "
                    f"95% CI {ci[0]:+.3f} to {ci[1]:+.3f} ({n} paired games{dropped_note}).")
     return {"pairs": n, "dropped_fallback_pairs": dropped, "mean_diff": round(mean, 6) if mean is not None else None,
             "se": round(se, 6) if se is not None else None, "ci95": ci, "distinguishable": distinguishable, "verdict": verdict}
 
 
-def confirmation_summary(results: dict[str, dict], *, borda_weight: float) -> dict:
+def confirmation_summary(results: dict[str, dict], *, borda_weight: float, against: str = "the base deck") -> dict:
     """The confirmation's verdict from its batches, keyed `"<block>:base"` and `"<block>:best"`."""
     blocks = sorted({key.split(":", 1)[0] for key in results}, key=int)
     best = [results[f"{k}:best"] for k in blocks]
@@ -1762,13 +1767,13 @@ def confirmation_summary(results: dict[str, dict], *, borda_weight: float) -> di
     if any(r.get("per_game") is None for r in (*best, *base)):
         diff = totals["best_fitness"] - totals["base_fitness"]
         return {**totals, "pairs": 0, "mean_diff": round(diff, 6), "se": None, "ci95": None, "distinguishable": False,
-                "verdict": f"{diff:+.3f} fitness against the base, but without per-game records there is no standard "
-                           "error: not distinguishable from the base deck on this evidence."}
+                "verdict": f"{diff:+.3f} fitness against {against}, but without per-game records there is no standard "
+                           f"error: not distinguishable from {against} on this evidence."}
 
     def games_of(label: str) -> list[dict]:  # a game is known by its block and its id: same seed, seats and pod
         return [{**record, "game": f"{k}:{record['game']}"} for k in blocks for record in results[f"{k}:{label}"]["per_game"]]
 
-    return {**totals, **paired_difference(games_of("best"), games_of("base"), borda_weight=borda_weight)}
+    return {**totals, **paired_difference(games_of("best"), games_of("base"), borda_weight=borda_weight, against=against)}
 
 
 def _render_best_diff(
@@ -2348,24 +2353,33 @@ def run_evolution(
         best = state.get("best_candidate")
         if best is None or config.confirm_games == 0:
             return state
+        against_main, against_name, against_key = base_main, "the base deck", None
+        if config.confirm_against is not None:
+            against_commanders, against_main, _ = _load_base_deck(Path(config.confirm_against), card_db)
+            if sorted(against_commanders) != sorted(commanders):
+                raise ValueError(f"--confirm-against {config.confirm_against} has commanders {against_commanders}, "
+                                 f"not the base deck's {commanders}.")
+            against_name, against_key = Path(config.confirm_against).name, str(config.confirm_against)
         confirmation = state.get("confirmation") or {}
-        if confirmation.get("best_id") != best["id"] or confirmation.get("games") != config.confirm_games:
-            confirmation = {"best_id": best["id"], "games": config.confirm_games, "results": {}, "summary": None}
+        if (confirmation.get("best_id") != best["id"] or confirmation.get("games") != config.confirm_games
+                or confirmation.get("against") != against_key):
+            confirmation = {"best_id": best["id"], "games": config.confirm_games, "against": against_key, "results": {},
+                            "summary": None}
             state["confirmation"] = confirmation
         if confirmation["summary"] is None:
-            if _deck_signature(best["main"]) == _deck_signature(base_main):
+            if _deck_signature(best["main"]) == _deck_signature(against_main):
                 confirmation["summary"] = {"same_as_base": True, "distinguishable": False,
-                                           "verdict": "The best deck is the base deck: there is nothing to confirm."}
+                                           "verdict": f"The best deck is {against_name}: there is nothing to confirm."}
             else:
                 confirm_dir = out_dir / "confirm"
                 confirm_dir.mkdir(parents=True, exist_ok=True)
                 decks: dict[str, dict] = {}
-                for label, main in (("base", base_main), ("best", best["main"])):
+                for label, main in (("base", against_main), ("best", best["main"])):
                     path = confirm_dir / f"{label}.txt"
                     path.write_text(format_decklist_mtgo(commanders, main), encoding="utf-8")
                     decks[label] = {"id": f"confirm-{label}", "generation": -1, "origin": label,
                                     "commanders": list(commanders), "main": list(main), "deck_path": str(path)}
-                echo(f"[Confirmation] {best['id']} against the base deck, {config.confirm_games} game(s) each on shared seeds")
+                echo(f"[Confirmation] {best['id']} against {against_name}, {config.confirm_games} game(s) each on shared seeds")
                 def confirm(job: tuple[int, tuple[int, list[Path], int], str]) -> dict | None:
                     block, (seed, pod, n_games), label = job
                     return evaluate(confirmation["results"], f"{block}:{label}",
@@ -2385,7 +2399,9 @@ def run_evolution(
                             break
                 if len(outcomes) < len(jobs) or any(res is None for res in outcomes):
                     return state
-                confirmation["summary"] = confirmation_summary(confirmation["results"], borda_weight=config.borda_weight)
+                confirmation["summary"] = {**confirmation_summary(confirmation["results"], borda_weight=config.borda_weight,
+                                                                  against=against_name),
+                                           **({"against": against_key} if against_key else {})}
             state["wall_seconds"] = round(float(state.get("wall_seconds", 0.0)) + (time.monotonic() - t0), 2)
             state["updated_at"] = datetime.now().isoformat(timespec="seconds")
             _write_json_atomic(state_path, state)

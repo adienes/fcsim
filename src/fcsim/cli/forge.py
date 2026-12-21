@@ -152,6 +152,9 @@ def parsers(commands) -> None:
     evo.add_argument("--confirm-games", type=int, default=40,
                      help="Games the final best and the base deck each play on the same fresh seeds and pods, for a paired "
                      "difference with its standard error; 0 to skip (default 40)")
+    evo.add_argument("--confirm-against", type=Path, default=None, metavar="DECK",
+                     help="Confirm the final best against this deck (same commanders) instead of the base: an earlier list, "
+                          "when the run starts from a revised one")
     evo.add_argument("--pod-games", type=int, default=0, metavar="N",
                      help="Split each stage's games into pods of about N games, each against its own opponents and seeds "
                           "(every candidate on the same ones), and play candidates at once up to --workers games; "
@@ -429,6 +432,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             opponent_effort=args.opponent_effort,
             wait_for_limit=args.wait_for_limit,
             pod_games=args.pod_games,
+            confirm_against=args.confirm_against,
         )
         state = run_evolution(cfg)
         shared.show(args, state, render_evolution_report)

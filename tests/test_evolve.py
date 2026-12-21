@@ -1181,3 +1181,27 @@ def test_with_pods_split_the_confirmation_plays_pods_of_that_size_at_once(tmp_pa
     assert len(confirm) == 6 and {c["games"] for c in confirm} == {4}  # three pods of four, each deck on each
     assert {c["id"] for c in confirm} == {"confirm-base", "confirm-best"}
     assert state["confirmation"]["summary"]["games_each"] == 12
+
+
+def test_the_confirmation_can_measure_the_best_against_an_earlier_list(tmp_path: Path):
+    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    earlier_main = list(base_main)
+    swap_out = next(c for c in earlier_main if c not in locked and "Land" not in c and c != "Island")
+    earlier_main[earlier_main.index(swap_out)] = pool[0]
+    earlier = _write_deck_file(tmp_path / "earlier.txt", cmd, earlier_main)
+    calls: list[dict] = []
+    seen: list[list[str]] = []
+    honest = _make_deterministic_evaluator(card_scores, calls)
+
+    def evaluator(**kwargs):
+        if kwargs["generation"] == -1:
+            seen.append(sorted(kwargs["candidate"]["main"]))
+        return honest(**kwargs)
+
+    config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, confirm_games=8,
+                           swaps_per_mutation=(2, 3), confirm_against=earlier)
+    state = run_evolution(config, evaluator=evaluator, role_map=role_map, echo=lambda _: None)
+    summary = state["confirmation"]["summary"]
+    assert sorted(earlier_main) in seen and sorted(base_main) not in seen  # the earlier list played, not the base
+    assert summary["against"] == str(earlier) and "earlier.txt" in summary["verdict"]
+    assert state["confirmation"]["against"] == str(earlier)
