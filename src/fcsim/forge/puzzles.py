@@ -26,7 +26,7 @@ from queue import Queue
 from typing import TypeVar
 
 from fcsim.cards import CardDatabase
-from fcsim.agents import Runner
+from fcsim.agents import Halt, Runner
 from fcsim.forge.agent import (
     RandomPilot,
     SeatAgent,
@@ -422,6 +422,7 @@ class Proof:
     replies: list[str] = field(default_factory=list)  # what the opponents did in the runs, by kind
     unheard: int = 0  # runs in which Forge's AI answered for an opponent, whose own answer it could not carry out
     refutation: list[str] = field(default_factory=list)
+    plan: list[dict] | None = None  # the opponents' answers that refute it
 
 
 def _told(asked: Mapping) -> str:
@@ -431,7 +432,7 @@ def _told(asked: Mapping) -> str:
 
 
 def prove(worker: ForgeWorker, position: Mapping, solver: int, make_line: Callable[[], Callable[[dict], dict]], *,
-          max_runs: int = 600, max_seconds: float = 240.0) -> Proof:
+          max_runs: int = 600, max_seconds: float = 240.0, luck: bool = True) -> Proof:
     """Plays the line against every answer the opponents could give, with their real cards and mana.
 
     First without opposition, with other shuffles: a line that needs a lucky draw is out. Then a search over the opponents'
@@ -439,7 +440,7 @@ def prove(worker: ForgeWorker, position: Mapping, solver: int, make_line: Callab
     has met on this board, each other answer makes a new plan. When no plan is left, every defence has been played, except
     for how Forge taps the opponents' mana, the order of four or more simultaneous triggers of theirs, and a play held back
     through several identical triggers. The line itself never learns: it may be that the solver could still win by another
-    way where this says it does not."""
+    way where this says it does not. Without `luck` the libraries are taken as they lie."""
     proof = Proof(False, "")
     started = time.monotonic()
 
@@ -462,12 +463,13 @@ def prove(worker: ForgeWorker, position: Mapping, solver: int, make_line: Callab
 
         return play(worker, position, solver, answer, defend, **options), defence
 
-    proof.library, proof.why = needs_of_luck(lambda **options: run([], **options)[0])
-    if not proof.library:
-        return proof
+    if luck:
+        proof.library, proof.why = needs_of_luck(lambda **options: run([], **options)[0])
+        if not proof.library:
+            return proof
 
     kinds: Counter[str] = Counter()
-    for seed in range(1, SEARCHES + 1):  # the first as the libraries lie, the others with a shuffle the line may meet
+    for seed in range(1, (SEARCHES if luck else 1) + 1):  # the first as the libraries lie, the others with a shuffle the line may meet
         order = {} if seed == 1 else {"shuffle": "all" if proof.library == "any" else "others"}
         met: set[int] = set()
         plans: list[list[dict]] = [[]]
@@ -483,6 +485,7 @@ def prove(worker: ForgeWorker, position: Mapping, solver: int, make_line: Callab
             proof.unheard += any(why.startswith(f"{a['seat']}: bridge") for why in result["fallback_reasons"] for a in defence.asked)
             if not result["won"]:
                 proof.why = "refuted" if not result.get("error") else f"error: {result['error']}"
+                proof.plan = plan
                 proof.refutation = [_told(a) for a in defence.asked[: len(plan)] if a["reply"] != first_answer(a["frame"])]
                 return proof
             for n in range(len(plan), len(defence.asked)):
@@ -715,14 +718,20 @@ def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[Forge
         pool.put(ForgeWorker(one_core=True))
     lock = threading.Lock()
     count = itertools.count(1)
+    halted: list[str] = []
 
     def one(item: tuple[str, T]) -> None:
+        if halted:
+            return
         key, job = item
         row: dict = {"key": key}
         worker = pool.get()
         started = time.monotonic()
         try:
             row |= work(worker, job)
+        except Halt as exc:  # a budget or a subscription limit: this job is left for the next run
+            halted.append(str(exc))
+            return
         except (ForgeError, ReplayDiverged, ValueError, OSError, KeyError) as exc:
             row["result"] = f"{type(exc).__name__}: {str(exc)[:200]}"
             if isinstance(exc, ForgeError):
@@ -741,6 +750,8 @@ def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[Forge
     finally:
         while not pool.empty():
             pool.get().close()
+    if halted:
+        echo(f"Stopped early: {halted[0]} The same command goes on from here.")
 
 
 def read_journal(journal: Path) -> list[dict]:
@@ -879,20 +890,144 @@ def pilot_of(puzzle: Mapping, runner: Runner) -> SeatAgent:
                      system_prompt=build_system_prompt(puzzle["to_move"], puzzle["commander"] or [], decklist, advice=False))
 
 
-def attempt(worker: ForgeWorker, puzzle: Mapping, runner: Runner) -> dict:
-    """One attempt by a model, a move at a time and none taken back, until it has won or an opponent's turn begins. The
-    opponents do nothing here, so a win is then tried against every defence with the moves it made."""
-    pilot = pilot_of(puzzle, runner)
-    seat, position = pilot.seat_index, puzzle["position"]
-    result = play(worker, position, seat, pilot.decide, Defence(), seed=1, timeout_seconds=600,
-                  show_hands=puzzle["shown"]["hands"], show_library=puzzle["shown"]["library"])
-    row = {"id": puzzle["id"], "won": result["won"], "ended": result["ended"], "moves": len(pilot.history), "fallbacks": pilot.fallbacks,
-           "cost_usd": pilot.cost_usd, "answers": pilot.history, "holds": False}
-    if result["won"]:
-        proof = max((prove(worker, position, seat, lambda letter=letter: Line(pilot.history, to_the_letter=letter)) for letter in (False, True)),
-                    key=lambda p: p.won)
-        row |= {"holds": proof.won, "why": proof.why, "refutation": proof.refutation}
-    return row
+BRANCHES = 8  # defences a model answers in one attempt; one that beats them all and still has a hole is not settled
+
+
+class Moves:
+    """The answers a model has given in a puzzle, each to the board it saw. Asked the same again it says the same, so the
+    game can be gone through again up to where an opponent does something else."""
+
+    def __init__(self) -> None:
+        self.given: dict[tuple[str, int], dict] = {}
+
+    def played(self, fresh: Callable[[dict], tuple[dict, dict | None]], heard: Callable[[dict], None]) -> Callable[[dict], dict]:
+        """One game's answers: what was said to this question before, or else what `fresh` says, with its record if it is to
+        be kept. `heard` is told of each kept answer as it is given, again or for the first time."""
+        asked: Counter[str] = Counter()
+
+        def answer(frame: dict) -> dict:
+            question = board_key(frame["state"], frame["decision"], frame.get("source"), frame.get("title"), [o["label"] for o in frame.get("options") or []])
+            asked[question] += 1  # two like triggers ask the same twice, and may be answered differently
+            key = question, asked[question]
+            record = self.given.get(key)
+            reply = same_answer(frame, record) if record else None
+            if reply is None:
+                reply, record = fresh(frame)
+                if record is None:
+                    return reply
+                self.given[key] = record
+            heard(record)
+            return reply
+
+        return answer
+
+
+def attempt(worker: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runner], *, max_runs: int = 1500, max_seconds: float = 300.0) -> dict:
+    """One attempt by a model, a move at a time and none taken back, until it has won or an opponent's turn begins.
+
+    First the opponents do nothing. A win is then tried against every defence with the moves the model made; where one
+    breaks it, the model plays on from there, by itself and without a memory of the game in which they did nothing (a new
+    conversation: only its plan goes with it, as in any game). It has solved the puzzle when no defence is left."""
+    seat, position = puzzle["position"]["names"].index(puzzle["to_move"]), puzzle["position"]
+    moves = Moves()
+    plan: list[dict] = []
+    row: dict = {"id": puzzle["id"], "solved": None, "why": "", "won_unopposed": False, "branches": 0, "moves": 0, "fallbacks": 0,
+                 "cost_usd": 0.0, "games": []}
+    while True:
+        pilot = pilot_of(puzzle, new_runner())
+        told: list[dict] = []
+
+        def fresh(frame: dict, pilot: SeatAgent = pilot) -> tuple[dict, dict]:
+            reply = pilot.decide(frame)
+            return reply, {"decision": frame["decision"], "fallback": reply["reason"]} if "fallback_ai" in reply else pilot.history[-1]
+
+        def heard(record: dict, pilot: SeatAgent = pilot, told: list[dict] = told) -> None:
+            pilot._keep_plan(record.get("plan"), record.get("round", 0))
+            told.append(record)
+
+        try:
+            result = play(worker, position, seat, moves.played(fresh, heard), Defence(plan), seed=1, timeout_seconds=600,
+                          show_hands=puzzle["shown"]["hands"], show_library=puzzle["shown"]["library"])
+        finally:
+            close = getattr(pilot.runner, "close", None)
+            if callable(close):
+                close()
+        row["moves"] += pilot.calls
+        row["fallbacks"] += pilot.fallbacks
+        row["cost_usd"] = round(row["cost_usd"] + pilot.cost_usd, 6)
+        row["games"].append({"won": result["won"], "ended": result["ended"], "answers": [{k: v for k, v in a.items() if k not in ("options", "groups")} for a in told]})
+        if not result["won"]:
+            row["solved"] = False
+            row["why"] = row["why"] or f"no win: {result['ended']}"
+            return row
+        row["won_unopposed"] = True
+        recorded = [a for a in told if "fallback" not in a]
+        proof = prove(worker, position, seat, lambda recorded=recorded: _Replayed(moves, Line(recorded)), max_runs=max_runs, max_seconds=max_seconds, luck=False)
+        if proof.won:
+            return row | {"solved": True, "why": "beats every defence"}
+        if proof.plan is None or row["branches"] == BRANCHES:
+            return row | {"why": f"not settled: {proof.why}"}
+        plan = proof.plan
+        row["branches"] += 1
+        row["why"] = "lost to: " + "; ".join(proof.refutation)[:400]
+
+
+class _Replayed:
+    """A model's own answers where it gave one to this very board, and its line, followed as far as it goes, where not."""
+
+    def __init__(self, moves: Moves, line: Line) -> None:
+        self.line = line
+        self.used = line.used
+        self._place = {id(a): i for i, a in enumerate(line.answers)}
+        self._answer = moves.played(lambda frame: (line(frame), None), self._heard)
+
+    def _heard(self, record: dict) -> None:
+        if id(record) in self._place:
+            self.used.add(self._place[id(record)])
+
+    def __call__(self, frame: dict) -> dict:
+        return self._answer(frame)
+
+
+def play_library(puzzles: list[dict], out: Path, new_runner: Callable[[], Runner], *, repeat: int = 1, workers: int = 4,
+                 echo: Callable[[str], None] = print) -> list[dict]:
+    """A model's attempts at each puzzle, `repeat` times, written to `out`/attempts.jsonl as they end. The same call again
+    goes on with those that are missing."""
+
+    def work(worker: ForgeWorker, puzzle: dict) -> dict:
+        row = attempt(worker, puzzle, new_runner)
+        said = {True: "SOLVED", False: "missed", None: "unsettled"}[row["solved"]]
+        return row | {"result": f"{puzzle['id']}: {said}, {row['why'][:160]} ({row['moves']} moves asked, ${row['cost_usd']:.2f})"}
+
+    _in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
+    return read_journal(out / "attempts.jsonl")
+
+
+def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:
+    """How a model did: solved of attempted, all told and by what kind of puzzle it was."""
+    kinds = {p["id"]: p["kind"] | {"they_can_answer": p["proof"]["opponents_questions"] > 0} for p in puzzles}
+    rows = [r for r in rows if "solved" in r and r["id"] in kinds]
+
+    def share(some: list[dict]) -> str:
+        settled = [r for r in some if r["solved"] is not None]
+        solved = sum(bool(r["solved"]) for r in settled)
+        return f"{solved}/{len(settled)}" + (f" ({100 * solved / len(settled):.0f}%)" if settled else "")
+
+    def by(name: str, of: Callable[[dict], str]) -> list[str]:
+        groups: dict[str, list[dict]] = {}
+        for r in rows:
+            groups.setdefault(of(kinds[r["id"]]), []).append(r)
+        return [f"  {name} {g}: {share(some)}" for g, some in sorted(groups.items())]
+
+    lines = [f"Solved {share(rows)}; won when nobody resisted: {sum(r['won_unopposed'] for r in rows)}/{len(rows)}; "
+             f"{sum(r['moves'] for r in rows)} moves asked, ${sum(r['cost_usd'] for r in rows):.2f}"]
+    if unsettled := [r["id"] for r in rows if r["solved"] is None]:
+        lines.append(f"Not settled, and not counted: {', '.join(unsettled)}")
+    lines += by("opponents", lambda k: str(k["opponents"]))
+    lines += by("plays", lambda k: "0-1" if k["plays"] < 2 else "2-3" if k["plays"] < 4 else "4-6" if k["plays"] < 7 else "7 or more")
+    lines += by("extra turns", lambda k: "none" if not k["extra_turns"] else "some")
+    lines += by("opponents' answers", lambda k: "matter" if k["they_can_answer"] else "none")
+    return "\n".join(lines)
 
 
 def render_puzzle(puzzle: Mapping, *, solution: bool = False) -> str:

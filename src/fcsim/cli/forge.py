@@ -90,6 +90,15 @@ def _puzzles(args: argparse.Namespace) -> int:
     if args.puzzles_action == "list":
         print(puzzles.render_library(found))
         return 0
+    if args.puzzles_action == "play":
+        rows = puzzles.read_journal(Path(args.out) / "attempts.jsonl")
+        if not args.report:
+            budget = shared.budget_of(args)
+            wanted = [p for p in found if not args.ids or p["id"] in args.ids]
+            rows = puzzles.play_library(wanted, Path(args.out), lambda: make_runner(args.backend, model=args.model, effort=args.effort, budget=budget,
+                                                                                    timeout=1800, persistent=True), repeat=args.repeat, workers=args.workers)
+        print(puzzles.render_attempts(rows, found))
+        return 0
     broken = 0
     with ForgeWorker(one_core=True) as worker:
         for puzzle in found:
@@ -319,7 +328,15 @@ def parsers(commands) -> None:
     shown.add_argument("--solution", action="store_true", help="With the plays that win")
     again = steps.add_parser("check", help="Prove puzzles again, after a change to Forge or the bridge")
     again.add_argument("ids", nargs="*", help="Puzzles by id (default: all)")
-    for step in (make, listed, shown, again):
+    tried = steps.add_parser("play", help="A model plays the library: shown each board and asked for its next move, told nothing of a win")
+    tried.add_argument("ids", nargs="*", help="Puzzles by id (default: all)")
+    tried.add_argument("--out", required=True, help="Directory for the attempts; the same command again goes on from them")
+    tried.add_argument("--repeat", type=int, default=1, help="Attempts at each puzzle (default 1)")
+    tried.add_argument("--report", action="store_true", help="Show the result of the attempts in --out so far, asking nothing")
+    tried.add_argument("--workers", type=int, default=4, help="Attempts at once, a Forge JVM each (default 4)")
+    tried.add_argument("--max-calls", type=int, default=3000, help="Hard limit on model calls in this run (default 3000)")
+    shared.model_options(tried, audited=False, cost_default=10.0)
+    for step in (make, listed, shown, again, tried):
         step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
     cf = sub.add_parser(

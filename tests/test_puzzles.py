@@ -125,12 +125,41 @@ def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker):
             pick = next((int(i) for i, label in options if label.startswith(("Cast Lightning Bolt", "You"))), 0)
             return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
 
-    row = attempt(worker, puzzle, Model())
-    assert row["won"] and row["holds"] and row["moves"] == 2 and row["fallbacks"] == 0
+    row = attempt(worker, puzzle, Model)
+    assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0 and row["branches"] == 0
     assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
     assert "RECENT" not in asked[1], "how the board was set up is not in the log"
     for text in asked:
         assert not HINTS.search(text), HINTS.search(text)
+
+
+def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
+    # A Counterspell for the first Bolt: one with a second Bolt casts it, one that does not see it has lost
+    mine = {"hand": "Lightning Bolt;Shock", "battlefield": "Mountain;Mountain", "library": "Plains"}
+    position = _position(mine, {"life": 2, "hand": "Counterspell", "battlefield": "Island;Island"}) | {"round": 6}
+    puzzle = {"id": "twice", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
+    talks: list[list[str]] = []
+
+    def model(wanted: tuple[str, ...]):
+        class Model:
+            model, effort = "fake", None
+
+            def __init__(self):
+                talks.append([])
+
+            def ask(self, system: str, prompt: str, schema=None):
+                talks[-1].append(prompt)
+                options = re.findall(r"^  \[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
+                pick = next((int(i) for w in wanted for i, label in options if label.startswith(w)), None)
+                pick = next(int(i) for i, label in options if label.startswith("Pass priority")) if pick is None else pick
+                return Reply(text="", data={"choices": [pick], "why": ""}, seconds=0.0, cost_usd=0.01)
+        return Model
+
+    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
+    assert row["solved"] and row["branches"] == 1 and len(row["games"]) == 2 and len(talks) == 2
+    assert row["moves"] == 4 and row["cost_usd"] == pytest.approx(0.04), "what it has answered is not asked, or paid for, again"
+    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt")))
+    assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
 
 
 def test_every_answer_to_a_block_is_tried_once():
