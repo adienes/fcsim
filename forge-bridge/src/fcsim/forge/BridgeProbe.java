@@ -40,6 +40,8 @@ import java.util.Map;
  *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand"; then the creatures in
  *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
  *     in order, the pilot's seat as a game's record has it ("tracked"), and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
+ *   - "respond": the opponent's hand, lands, enters the battlefield on their turn, and the pilot takes priority before each
+ *     trigger resolves; after the first, the opponent casts "their_spell", if one is named. Result: what resolved, in order;
  *   - "state": the state as the pilot is shown it;
  *   - "rounds": turns begin as "turns" lists them, [seat, extra?] each, with a round cap of "max_rounds". Result: the
  *     round after each turn, and whether the cap ended the game;
@@ -316,6 +318,35 @@ final class BridgeProbe {
                 res.add("result", blocks);
             }
             case "state" -> res.add("result", StateSerializer.serialize(game, me, 0));
+            case "respond" -> {
+                game.getPhaseHandler().devModeSet(PhaseType.MAIN1, them);
+                game.getTriggerHandler().resetActiveTriggers();
+                for (Card land : new ArrayList<>(them.getCardsIn(ZoneType.Hand))) {
+                    game.getAction().moveToPlay(land, them, null, forge.game.ability.AbilityKey.newMap());
+                }
+                JsonArray resolved = new JsonArray();
+                boolean cast = !cmd.has("their_spell");
+                while (resolved.size() < 2000) {
+                    game.getTriggerHandler().runWaitingTriggers();
+                    game.getStack().addAllTriggeredAbilitiesToStack();
+                    if (resolved.size() == 1 && !cast) {
+                        cast = true;
+                        Card spell = placeArray(game, them, cmd.getAsJsonArray("their_spell"), ZoneType.Hand).get(0);
+                        SpellAbility sa = spell.getFirstSpellAbility();
+                        sa.setActivatingPlayer(them);
+                        sa.setHostCard(game.getAction().moveToStack(spell, sa));
+                        game.getStack().add(sa);
+                    }
+                    if (game.getStack().isEmpty()) {
+                        break;
+                    }
+                    ctrl.chooseSpellAbilityToPlay();
+                    resolved.add(game.getStack().peek().getSourceCard().getName());
+                    game.getStack().resolveStack();
+                    game.getAction().checkStateEffects(true);
+                }
+                res.add("resolved", resolved);
+            }
             case "rounds" -> {
                 GameTracker tracker = new GameTracker(game, cmd.get("max_rounds").getAsInt());
                 JsonArray rounds = new JsonArray();

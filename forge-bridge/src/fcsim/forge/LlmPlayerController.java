@@ -131,7 +131,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private int passUntilNextMainTurn = -1;
     private PhaseType passUntilTargetMain = null;
     private int passUntilNextMainStackId = -1;
-    private String passedStackSignature = null;
+    /** The stack this seat passed "until it has resolved": what was on it, and the kinds of abilities it has seen there. */
+    private final Set<Integer> passedStackIds = new HashSet<>();
+    private final Set<String> passedStackKinds = new HashSet<>();
     private int actionsTakenThisTurn = 0;
     private int actionsTurnNumber = -1;
     private static final int MAX_ACTIONS_PER_TURN = 40;
@@ -270,12 +272,52 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return turn + "|" + phase + "|" + stackSize + "|" + topId + "|" + handSize + "|" + bfSize + "|" + landsPlayed + "|" + poolMana;
     }
 
-    private String stackSignature() {
-        StringBuilder sb = new StringBuilder();
+    /** What an ability on the stack is to a seat that passed: whose, from what card, and whether it targets this seat. */
+    private String stackKind(SpellAbilityStackInstance si) {
+        Player by = si.getActivatingPlayer();
+        SpellAbility sa = si.getSpellAbility();
+        String what = sa == null ? "" : sa.getTrigger() != null ? sa.getTrigger().toString() : String.valueOf(sa.getDescription());
+        return (by != null ? by.getName() : "") + "|" + (si.getSourceCard() != null ? si.getSourceCard().getName() : "") + "|"
+                + what + "|" + threatensMe(si);
+    }
+
+    private void passStack() {
         for (SpellAbilityStackInstance si : game.getStack()) {
-            sb.append(si.getId()).append(',');
+            passedStackIds.add(si.getId());
+            passedStackKinds.add(stackKind(si));
         }
-        return sb.toString();
+    }
+
+    private void forgetPassedStack() {
+        passedStackIds.clear();
+        passedStackKinds.clear();
+    }
+
+    /**
+     * Whether the seat's "pass until the stack has resolved" still holds: something it passed is on the stack, and all
+     * that came after is more of the same abilities (a trigger of a kind it has seen), not a new spell or a new kind.
+     * Until 2026-12-21 it held only while the stack stayed exactly as it was, so the pilot was asked again after each
+     * item resolved: 11% of all questions in 72 Haiku games, and 416 in one turn of a landfall deck's.
+     */
+    private boolean passingStack() {
+        if (passedStackIds.isEmpty()) {
+            return false;
+        }
+        boolean old = false;
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (passedStackIds.contains(si.getId())) {
+                old = true;
+            } else if (si.isSpell() || !passedStackKinds.contains(stackKind(si))) {
+                forgetPassedStack();
+                return false;
+            }
+        }
+        if (!old) {
+            forgetPassedStack(); // it has resolved
+            return false;
+        }
+        passStack(); // what the passed items put on the stack is part of it
+        return true;
     }
 
     private void syncStateKey() {
@@ -298,7 +340,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             actionsTakenThisTurn = 0;
             passedStateKeys.clear();
             passedTriggerKeys.clear();
-            passedStackSignature = null;
+            forgetPassedStack();
             passUntilNextMain = false;
             passUntilTargetMain = null;
         }
@@ -357,6 +399,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     // are carried out.
 
     static final int MAX_LISTED_NUMBERS = 30;
+    /** The most simultaneous triggers a pilot orders one by one; more are ordered by kind. */
+    static final int MAX_LISTED_TRIGGERS = 20;
     private static final int MAX_LOOP_STEPS = 10;
 
     private static JsonObject option(JsonArray options, String label) {
@@ -633,6 +677,52 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     + c.getNetPower() + "/" + c.getNetToughness() + "|" + c.getType();
         }
         return "#" + c.getId();
+    }
+
+    // ---- Boards of hundreds of creatures alike (Scute Swarm doubles with every land) ----------------------------------
+    //
+    // A combat of more than MAX_LISTED_CREATURES asks for creatures nothing tells apart in batches that act alike, at most
+    // MAX_BATCHES of a kind, so that one can stay home while others attack. Until 2026-12-21 each was a choice of its own:
+    // 1,828 attackers with 5,484 options, and blockers against them with 9,135, in a game that then ran out of memory.
+
+    static final int MAX_LISTED_CREATURES = 40;
+    static final int MAX_BATCHES = 6;
+
+    /** What makes creatures alike in combat: as `sameKey`, but counters and keywords count for what they are. */
+    private static String combatKey(Card c) {
+        if (c.isFaceDown() || c.isAttachedToEntity() || c.hasCardAttachments() || c.getDamage() > 0) {
+            return "#" + c.getId();
+        }
+        return c.getController().getId() + "|" + c.getName() + "|" + c.isTapped() + "|" + c.isToken() + "|" + c.isSick() + "|"
+                + creatureLabel(c) + "|" + StateSerializer.countersOf(c);
+    }
+
+    /** The creatures as the pilot is asked about them: each alone in a combat of ordinary size, else in batches alike. */
+    static List<List<Card>> batches(Collection<Card> creatures, Predicate<Card> alone) {
+        List<List<Card>> out = new ArrayList<>();
+        if (creatures.size() <= MAX_LISTED_CREATURES) {
+            creatures.forEach(c -> out.add(List.of(c)));
+            return out;
+        }
+        for (List<Card> kind : kinds(creatures, alone)) {
+            int n = Math.min(kind.size(), MAX_BATCHES);
+            for (int b = 0; b < n; b++) {
+                out.add(kind.subList(kind.size() * b / n, kind.size() * (b + 1) / n));
+            }
+        }
+        return out;
+    }
+
+    private static List<List<Card>> kinds(Collection<Card> creatures, Predicate<Card> alone) {
+        Map<String, List<Card>> byKey = new LinkedHashMap<>();
+        for (Card c : creatures) {
+            byKey.computeIfAbsent(alone.test(c) ? "#" + c.getId() : combatKey(c), k -> new ArrayList<>()).add(c);
+        }
+        return new ArrayList<>(byKey.values());
+    }
+
+    private static String batchLabel(List<Card> batch) {
+        return creatureLabel(batch.get(0)) + (batch.size() > 1 ? " x" + batch.size() + " (they all do the same)" : "");
     }
 
     /** The objects in groups of interchangeable cards, in the order first met; anything else is a group of its own. */
@@ -1038,7 +1128,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
 
         // 2. Playable non-mana spells and activated abilities
-        CardCollection available = ComputerUtilAbility.getAvailableCards(game, player);
+        CardCollection available = new CardCollection();
+        Map<String, Integer> alike = new HashMap<>();
+        for (Card c : ComputerUtilAbility.getAvailableCards(game, player)) {
+            // ten of a kind are enough to choose plays from: going through 1,800 tokens took minutes at each priority
+            if (!c.isInPlay() || !c.isToken() || alike.merge(sameKey(c), 1, Integer::sum) <= 10) {
+                available.add(c);
+            }
+        }
         List<SpellAbility> raw = ComputerUtilAbility.getSpellAbilities(available, player);
         List<SpellAbility> all = new ArrayList<>();
         for (SpellAbility base : raw) {
@@ -1230,16 +1327,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     private boolean stackThreatensMe() {
         for (SpellAbilityStackInstance si : game.getStack()) {
-            if (si.getActivatingPlayer() != null && !si.getActivatingPlayer().equals(player)) {
-                if (si.getTargetChoices() != null) {
-                    for (Player tp : si.getTargetChoices().getTargetPlayers()) {
-                        if (player.equals(tp)) return true;
-                    }
-                    for (Card tc : si.getTargetChoices().getTargetCards()) {
-                        if (player.equals(tc.getController())) return true;
-                    }
-                }
-            }
+            if (threatensMe(si)) return true;
+        }
+        return false;
+    }
+
+    /** Whether an opponent's spell or ability targets this seat or something it controls. */
+    private boolean threatensMe(SpellAbilityStackInstance si) {
+        if (si.getActivatingPlayer() == null || si.getActivatingPlayer().equals(player) || si.getTargetChoices() == null) {
+            return false;
+        }
+        for (Player tp : si.getTargetChoices().getTargetPlayers()) {
+            if (player.equals(tp)) return true;
+        }
+        for (Card tc : si.getTargetChoices().getTargetCards()) {
+            if (player.equals(tc.getController())) return true;
         }
         return false;
     }
@@ -1501,7 +1603,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             activeLoop.stepIdx = 0;
             activeLoop.remainingIterations--;
         }
-        passedStackSignature = null;
+        forgetPassedStack();
         passedStateKeys.clear();
         return Collections.singletonList(chosen);
     }
@@ -1522,7 +1624,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             // Loop just finished or aborted — refresh state key and wake up LLM cleanly!
             syncStateKey();
             passedStateKeys.remove(lastStateKey);
-            passedStackSignature = null;
+            forgetPassedStack();
         }
 
         // Guard against runaway activation loops on one turn
@@ -1587,8 +1689,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
 
         // Respect stack-pass latch
-        String stackSig = stackSignature();
-        if (!isMyMain && passedStackSignature != null && passedStackSignature.equals(stackSig) && !stackSig.isEmpty()) {
+        if (passingStack()) {
             autoPasses++;
             return null;
         }
@@ -1660,8 +1761,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 int nPlays = options.size();
                 List<String> actions = new ArrayList<>();
                 actionOption(opts, actions, "pass", isMyMain ? "Pass priority (go on to the next step)" : "Pass priority");
-                if (!stackSig.isEmpty()) {
-                    actionOption(opts, actions, "pass_stack", "Pass until the stack has resolved");
+                if (!game.getStack().isEmpty()) {
+                    actionOption(opts, actions, "pass_stack", "Pass until the stack has resolved (you are asked again if a "
+                            + "new spell or another kind of ability goes on it)");
                 }
                 if (isMyTurn && (phase == PhaseType.UPKEEP || phase == PhaseType.DRAW)) {
                     actionOption(opts, actions, "pass_to_main1",
@@ -1708,7 +1810,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     passUntilMyTurn = false;
                     passUntilNextMain = false;
                     passUntilTargetMain = null;
-                    passedStackSignature = null;
+                    forgetPassedStack();
                     failedKeysInState.add(saKey(chosen));
                     if (chosen.isSpell() && chosen.getHostCard() != null) {
                         failedCardIdsInPhase.add(chosen.getHostCard().getId() + ":true");
@@ -1733,7 +1835,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     return null;
                 }
                 if ("pass_stack".equals(action)) {
-                    passedStackSignature = stackSig;
+                    forgetPassedStack();
+                    passStack();
                     passedStateKeys.add(lastStateKey);
                     return null;
                 }
@@ -1748,7 +1851,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                     // Stay in the SAME phase (do NOT return null, which passes priority and empties the pool!)
                     syncStateKey();
-                    passedStackSignature = null;
+                    forgetPassedStack();
                     failedKeysInState.clear();
                     options = collectPlayableOptions();
                     if (options.isEmpty()) {
@@ -2015,13 +2118,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
             AttackConstraints constraints = combat.getAttackConstraints();
             JsonArray groups = new JsonArray();
             JsonArray opts = new JsonArray();
-            List<Card> optAttacker = new ArrayList<>();
+            List<List<Card>> optAttackers = new ArrayList<>();
             List<GameEntity> optDefender = new ArrayList<>();
-            for (Card c : legalAttackers) {
+            List<List<Card>> batches = batches(legalAttackers, c -> {
+                AttackRequirement own = constraints.getRequirements().get(c);
+                return own != null && own.hasRequirement();
+            });
+            for (List<Card> batch : batches) {
+                Card c = batch.get(0);
                 int g = groups.size();
                 JsonObject grp = new JsonObject();
                 grp.addProperty("group", g);
-                grp.addProperty("label", creatureLabel(c));
+                grp.addProperty("label", batchLabel(batch));
                 grp.addProperty("id", c.getId());
                 groups.add(grp);
                 List<GameEntity> choices = new ArrayList<>();
@@ -2051,9 +2159,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         o.addProperty("defender_id", d.getId());
                     }
                     if (cost != null) {
-                        o.addProperty("attack_cost", cost.toSimpleString());
+                        o.addProperty("attack_cost", cost.toSimpleString() + (batch.size() > 1 ? " for each" : ""));
                     }
-                    optAttacker.add(c);
+                    optAttackers.add(batch);
                     optDefender.add(d);
                 }
             }
@@ -2063,7 +2171,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String rules = attackRules(constraints);
             String err = null;
             for (int ask = 0; ask <= COMBAT_REASKS; ask++) {
-                String again = err == null ? null : "Your last answer, " + declared(combat) + ", was not allowed: " + err + " Choose again.";
+                String again = err == null ? null : "Your last answer, " + StateSerializer.clip(declared(combat), 1500)
+                        + ", was not allowed: " + err + " Choose again.";
                 combat.clearAttackers();
                 JsonObject f = frame("", "Declare attackers: one choice for each creature that can attack",
                         joined(rules, again), opts, groups.size(), groups.size());
@@ -2075,7 +2184,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
                 for (int i : picked) {
                     if (optDefender.get(i) != null) {
-                        combat.addAttacker(optAttacker.get(i), optDefender.get(i));
+                        for (Card c : optAttackers.get(i)) {
+                            combat.addAttacker(c, optDefender.get(i));
+                        }
                     }
                 }
                 err = attackError(combat);
@@ -2227,36 +2338,48 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
 
         try {
-            // One group per creature that can block: not blocking, or each attacker it can block.
+            // One group per creature that can block: not blocking, or each attacker it can block. Attackers alike are one
+            // option when there are many, and the blockers that choose it take different ones.
             JsonArray groups = new JsonArray();
             JsonArray opts = new JsonArray();
-            List<Card> optBlocker = new ArrayList<>();
-            List<Card> optAttacker = new ArrayList<>();
-            for (Card b : eligibleBlockers) {
+            List<List<Card>> optBlockers = new ArrayList<>();
+            List<List<Card>> optAttackers = new ArrayList<>();
+            List<List<Card>> attackerKinds = new ArrayList<>();
+            if (incoming.size() <= MAX_LISTED_CREATURES) {
+                incoming.forEach(a -> attackerKinds.add(List.of(a)));
+            } else {
+                for (GameEntity def : combat.getDefendersControlledBy(defender)) {
+                    attackerKinds.addAll(kinds(combat.getAttackersOf(def), a -> combat.isBlocked(a)));
+                }
+            }
+            for (List<Card> batch : batches(eligibleBlockers, b -> false)) {
+                Card b = batch.get(0);
                 int g = groups.size();
                 JsonObject grp = new JsonObject();
                 grp.addProperty("group", g);
-                grp.addProperty("label", creatureLabel(b));
+                grp.addProperty("label", batchLabel(batch));
                 grp.addProperty("id", b.getId());
                 groups.add(grp);
                 option(opts, "Don't block").addProperty("group", g);
-                optBlocker.add(b);
-                optAttacker.add(null);
-                for (Card a : incoming) {
+                optBlockers.add(batch);
+                optAttackers.add(null);
+                for (List<Card> kind : attackerKinds) {
+                    Card a = kind.get(0);
                     if (!CombatUtil.canBlock(a, b, combat)) {
                         continue;
                     }
                     GameEntity target = combat.getDefenderByAttacker(a);
                     String at = target == null ? "" : target.equals(defender) ? " (attacking you)" : " (attacking " + target.getName() + ")";
-                    JsonObject o = option(opts, "Block " + a.getController().getName() + "'s " + creatureLabel(a) + at);
+                    String alike = kind.size() > 1 ? ", one of " + kind.size() + " alike (each blocker takes another)" : "";
+                    JsonObject o = option(opts, "Block " + a.getController().getName() + "'s " + creatureLabel(a) + at + alike);
                     o.addProperty("group", g);
                     o.addProperty("attacker_id", a.getId());
                     int need = CombatUtil.getMinNumBlockersForAttacker(a, defender);
                     if (need > 1) {
                         o.addProperty("blockers_needed", need);
                     }
-                    optBlocker.add(b);
-                    optAttacker.add(a);
+                    optBlockers.add(batch);
+                    optAttackers.add(kind);
                 }
             }
             // As for attackers: the rules across blockers are said up front, and a block Forge refuses ("no more than one
@@ -2275,13 +2398,20 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     return;
                 }
                 List<String> blocks = new ArrayList<>();
+                Map<List<Card>, Integer> taken = new java.util.IdentityHashMap<>(); // blockers so far on each kind of attacker
                 for (int i : picked) {
-                    if (optAttacker.get(i) != null) {
-                        combat.addBlocker(optAttacker.get(i), optBlocker.get(i));
-                        blocks.add(optBlocker.get(i).getName() + " blocks " + optAttacker.get(i).getName());
+                    List<Card> kind = optAttackers.get(i);
+                    if (kind == null) {
+                        continue;
                     }
+                    int need = Math.max(1, CombatUtil.getMinNumBlockersForAttacker(kind.get(0), defender));
+                    for (Card b : optBlockers.get(i)) {
+                        int n = taken.merge(kind, 1, Integer::sum) - 1;
+                        combat.addBlocker(kind.get(n / need % kind.size()), b);
+                    }
+                    blocks.add(batchLabel(optBlockers.get(i)) + " blocks " + kind.get(0).getName());
                 }
-                last = blocks.isEmpty() ? "no blocks" : String.join(", ", blocks);
+                last = blocks.isEmpty() ? "no blocks" : StateSerializer.clip(String.join(", ", blocks), 1500);
                 err = CombatUtil.validateBlocks(combat, defender);
                 if (err == null) {
                     return;
@@ -3059,6 +3189,24 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 o.addProperty("text", StateSerializer.clip(said, 400));
             }
             int n = activePlayerSAs.size();
+            if (n > MAX_LISTED_TRIGGERS) {
+                // by kind: a pilot asked to list 546 triggers of five kinds (2026-12-21) could not finish its answer
+                for (int i = 0; i < groups.size(); i++) {
+                    JsonObject o = opts.get(i).getAsJsonObject();
+                    o.addProperty("label", o.get("label").getAsString() + " x" + groups.get(i).size());
+                }
+                JsonObject byKind = frame("", "Order your simultaneous triggers: list each kind once, the first to resolve first "
+                        + "(all of a kind resolve together)", null, opts, groups.size(), groups.size());
+                byKind.addProperty("ordered", true);
+                List<Integer> picked = choose("choose_cards", byKind);
+                if (picked == null) {
+                    return super.orderSimultaneousSa(activePlayerSAs);
+                }
+                List<SpellAbility> resolveOrder = new ArrayList<>();
+                picked.forEach(i -> resolveOrder.addAll(groups.get(i)));
+                Collections.reverse(resolveOrder);
+                return resolveOrder;
+            }
             JsonObject f = frame("", "Order your simultaneous triggers: list all of them, the first to resolve first", null, opts, n, n);
             f.addProperty("ordered", true);
             List<Integer> picked = choose("choose_cards", withCopies(f, groups));

@@ -218,6 +218,23 @@ def _fmt_perm(p: dict) -> str:
     return f"{p['name']}{suffix}"
 
 
+def _alike(lines: list[str]) -> list[str]:
+    """The lines with each that repeats said once, counted, in the order first met: a board of 1,800 Scute Swarms is one
+    entry, not 1,800."""
+    return [line if n == 1 else f"{line} x{n}" for line, n in Counter(lines).items()]
+
+
+def _runs(lines: list[str]) -> list[tuple[int, int, str]]:
+    """Each run of equal lines as (first place, last place, line), places from 1."""
+    out: list[tuple[int, int, str]] = []
+    for i, line in enumerate(lines, 1):
+        if out and out[-1][2] == line:
+            out[-1] = (out[-1][0], i, line)
+        else:
+            out.append((i, i, line))
+    return out
+
+
 def _short_gy_type(types_str: str) -> str:
     """Compact primary card type label for graveyard entries (empty for lands)."""
     if not types_str or "Land" in types_str:
@@ -282,7 +299,7 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         if not p.get("alive"):
             continue
         if p.get("mana_sources"):
-            lines.append("  Mana sources you can use now: " + "; ".join(p["mana_sources"]))
+            lines.append("  Mana sources you can use now: " + "; ".join(_alike(p["mana_sources"])))
         cmds = p.get("command_zone") or []
         if cmds:
             lines.append(
@@ -294,7 +311,7 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         nonlands = [b for b in bf if "Land" not in b.get("types", "")]
         lands = [b for b in bf if "Land" in b.get("types", "")]
         if nonlands:
-            lines.append("  Board: " + "; ".join(_fmt_perm(b) for b in nonlands))
+            lines.append("  Board: " + "; ".join(_alike([_fmt_perm(b) for b in nonlands])))
         if lands:
             # Summarize lands compactly (untapped vs tapped counts by name)
             untapped_names: dict[str, int] = {}
@@ -354,25 +371,30 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
     stack = state.get("stack") or []
     if stack:
         lines.append("\nSTACK (top first):")
-        for idx, item in enumerate(stack, 1):
+        said_of = []
+        for item in stack:
             tgts = item.get("targets") or []
             tgt_str = f" -> targets: {', '.join(tgts)}" if tgts else ""
             said = item.get("text") or item.get("description") or ""  # a spell: its card's text; an ability: what it does
-            lines.append(f"  {idx}. {item.get('controller')}'s {item.get('source')}: {clean_text(said, item.get('source') or '')}{tgt_str}")
+            said_of.append(f"{item.get('controller')}'s {item.get('source')}: {clean_text(said, item.get('source') or '')}{tgt_str}")
+        lines.extend(f"  {first}. {said}" if first == last else f"  {first}-{last}. ({last - first + 1} alike) {said}"
+                     for first, last, said in _runs(said_of))
 
     combat = state.get("combat") or []
     if combat:
         lines.append("\nCOMBAT:")
+        fights = []
         for atk in combat:
             blks = (f" blocked by {', '.join(atk['blockers'])}" if atk.get("blockers")
                     else " (blocked; its blockers have left combat)" if atk.get("blocked") else " (unblocked)")
-            lines.append(f"  {atk['controller']}'s {atk['attacker']} ({atk['power']}/{atk['toughness']}) -> {atk['defender']}{blks}")
+            fights.append(f"  {atk['controller']}'s {atk['attacker']} ({atk['power']}/{atk['toughness']}) -> {atk['defender']}{blks}")
+        lines.extend(_alike(fights))
 
     log = state.get("recent_log") or []
     if log:
         lines.append("\nRECENT EVENTS:")
-        for entry in log[-30:]:  # since this seat's last question; was 12, mostly step changes and mana taps
-            lines.append(f"  - {clean_text(entry)}")
+        events = _runs([clean_text(entry) for entry in log])[-30:]  # since this seat's last question
+        lines.extend(f"  - {said}" + (f" (x{last - first + 1})" if last > first else "") for first, last, said in events)
 
     return "\n".join(lines)
 

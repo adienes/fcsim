@@ -1758,3 +1758,112 @@ def test_bridge_a_swapped_card_takes_the_old_ones_place_and_a_real_game_records_
     assert set(old["cards_seen"]) <= set(old["card_touched"]) and max(old["card_touched"].values()) >= 2
     with pytest.raises(Exception, match="main_keys"):
         play(swapped, main_keys=main[:-1])
+
+
+# ---- Boards of hundreds: a Scute Swarm board ran a worker out of memory and ended a run of 480 games (2026-12-21) -------------
+
+_CRASHING_JVM = """
+import json, sys
+print(json.dumps({"kind": "ready", "boot_ms": 1}), flush=True)
+for line in sys.stdin:
+    cmd = json.loads(line)
+    if cmd.get("seed") == 1:
+        print(json.dumps({"kind": "error", "code": "worker_error", "message": "OutOfMemoryError: Java heap space"}), flush=True)
+    elif cmd.get("seed") == 2:
+        sys.exit(1)
+    elif cmd.get("seed") == 3:
+        print(json.dumps({"kind": "error", "code": "worker_error", "message": "IllegalArgumentException: Card not found"}), flush=True)
+    elif cmd.get("cmd") == "run_game":
+        print(json.dumps({"kind": "game_result", "game_id": cmd["game_id"], "winner": "A"}), flush=True)
+"""
+
+
+def test_a_worker_that_crashes_loses_its_game_and_plays_the_next(monkeypatch, tmp_path):
+    import subprocess
+    import sys
+
+    from fcsim.forge import runtime
+
+    script = tmp_path / "jvm.py"
+    script.write_text(_CRASHING_JVM)
+    real = subprocess.Popen
+    monkeypatch.setattr(runtime, "forge_dir", lambda root=None: tmp_path)
+    monkeypatch.setattr(runtime, "forge_workdir", lambda root: tmp_path)
+    monkeypatch.setattr(runtime, "forge_jar", lambda root: tmp_path / "forge.jar")
+    monkeypatch.setattr(runtime, "ensure_bridge_compiled", lambda root: tmp_path)
+    monkeypatch.setattr(runtime, "find_java_bin", lambda tool="java": "java")
+    monkeypatch.setattr(runtime.subprocess, "Popen", lambda cmd, **kw: real([sys.executable, str(script)], **kw))
+    seats = [{"name": "A"}, {"name": "B"}]
+    with runtime.ForgeWorker() as worker:
+        for seed, why in ((1, "OutOfMemoryError"), (2, "exited unexpectedly")):
+            lost = worker.run_game(game_id="g", seed=seed, seats=seats)
+            assert why in lost["error"] and lost["win_condition"] == "Crash" and lost["is_draw"] and "winner" not in lost
+            assert worker.run_game(game_id="h", seed=9, seats=seats)["winner"] == "A"  # on a fresh JVM
+        with pytest.raises(runtime.ForgeError, match="Card not found"):  # a fault of the set-up stops the run
+            worker.run_game(game_id="g", seed=3, seats=seats)
+
+
+def test_the_state_says_things_alike_once_with_their_number():
+    swarm = {"name": "Scute Swarm", "types": "Creature — Insect", "power": 1, "toughness": 1, "text": "Landfall"}
+    trigger = {"controller": "B", "source": "Scute Swarm", "description": "create a token"}
+    state = {"viewer": "A", "players": [
+        {"name": "B", "alive": True, "life": 40, "hand_count": 0, "battlefield": [swarm] * 900 + [{**swarm, "tapped": True}] * 2}],
+        "stack": [{"controller": "A", "source": "Opt", "text": "Scry 1."}, *[trigger] * 500],
+        "combat": [{"controller": "B", "attacker": "Scute Swarm", "power": 1, "toughness": 1, "defender": "A", "blockers": []}] * 300,
+        "recent_log": ["B triggered Scute Swarm"] * 50 + ["A cast Opt"]}
+    text = format_state(state)
+    assert "Board: Scute Swarm (1/1) x900; Scute Swarm (1/1; tapped) x2" in text
+    assert "  1. A's Opt: Scry 1.\n  2-501. (500 alike) B's Scute Swarm: create a token" in text
+    assert "B's Scute Swarm (1/1) -> A (unblocked) x300" in text
+    assert "  - B triggered Scute Swarm (x50)\n  - A cast Opt" in text
+
+
+def test_bridge_a_combat_of_hundreds_is_chosen_in_batches(forge_worker):
+    # 60 Bears attack in six batches of ten, with one Elves of its own; an ordinary combat still lists each creature
+    frames, res = _probe(forge_worker, {"probe": "attack", "battlefield": ["Grizzly Bears"] * 60 + ["Llanowar Elves"]},
+                         pick=lambda f: {"choices": [1, 3, 5, 7, 9, 10, 13], "why": "hold ten bears"})
+    (frame,) = frames
+    assert [g["label"] for g in frame["groups"]] == ["Grizzly Bears 2/2 x10 (they all do the same)"] * 6 + ["Llanowar Elves 1/1"]
+    assert res["ai_fallbacks"] == 0 and res["result"].count("Grizzly Bears -> Opponent") == 50 and len(res["result"]) == 51
+    frames, _ = _probe(forge_worker, {"probe": "attack", "battlefield": ["Grizzly Bears"] * 3},
+                       pick=lambda f: {"choices": [0, 2, 4], "why": "none"})
+    assert [g["label"] for g in frames[0]["groups"]] == ["Grizzly Bears 2/2"] * 3
+
+    # blockers of attackers alike take one each; a batch against one attacker blocks it together
+    frames, res = _probe(forge_worker, {"probe": "block", "battlefield": ["Grizzly Bears"] * 3, "attackers": ["Llanowar Elves"] * 60},
+                         pick=lambda f: {"choices": [1, 3, 4], "why": "two of us"})
+    (frame,) = frames
+    assert len(frame["options"]) == 6 and "one of 60 alike (each blocker takes another)" in frame["options"][1]["label"]
+    assert res["ai_fallbacks"] == 0 and res["result"] == ["Grizzly Bears -> Llanowar Elves"] * 2
+    frames, res = _probe(forge_worker, {"probe": "block", "battlefield": ["Grizzly Bears"] * 60, "attackers": ["Colossal Dreadmaw"]},
+                         pick=lambda f: {"choices": [1, 2, 4, 6, 8, 10], "why": "ten of us"})
+    assert res["ai_fallbacks"] == 0 and res["result"] == ["Grizzly Bears -> Colossal Dreadmaw"] * 10
+
+
+def test_bridge_many_triggers_are_ordered_by_kind(forge_worker):
+    # each creature entering triggers 15 Soul Wardens and 15 Impact Tremors
+    frames, res = _probe(forge_worker, {"probe": "play", "hand": ["Llanowar Elves"], "library": ["Forest"], "their_library": ["Forest"],
+                                        "battlefield": ["Forest", *["Soul Warden"] * 15, *["Impact Tremors"] * 15]},
+                         pick=lambda f: {"choices": [1, 0] if f.get("ordered") else [0], "why": "Tremors first"})
+    (order,) = [f for f in frames if f.get("ordered")]
+    assert sorted(o["label"] for o in order["options"]) == ["Impact Tremors (trigger) x15", "Soul Warden (trigger) x15"]
+    assert (order["min"], order["max"]) == (2, 2) and "each kind once" in order["title"]
+    first = order["options"][1]["label"].split(" (")[0]
+    assert res["ai_fallbacks"] == 0 and res["resolved"][1:16] == [first] * 15
+
+
+def test_bridge_a_pass_until_the_stack_has_resolved_holds_until_it_has(forge_worker):
+    def pass_stack(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next(i for i, said in enumerate(labels) if said.startswith("Pass until the stack has resolved"))], "why": "no"}
+
+    # Two lands under four Scute Swarms: eight triggers, one question. Until 2026-12-21 the pilot was asked before each.
+    cmd = {"probe": "respond", "battlefield": ["Mountain"], "hand": ["Lightning Bolt"], "their_battlefield": ["Scute Swarm"] * 4,
+           "their_hand": ["Forest", "Forest"], "their_library": ["Forest"] * 3, "library": ["Forest"]}
+    frames, res = _probe(forge_worker, cmd, pick=pass_stack)
+    assert res["resolved"] == ["Scute Swarm"] * 8 and res["ai_fallbacks"] == 0
+    assert [f["decision"] for f in frames] == ["choose_action"]
+    # a new spell wakes it, and the rest of the stack is passed with it
+    frames, res = _probe(forge_worker, {**cmd, "their_spell": ["Divination"]}, pick=pass_stack)
+    assert len(frames) == 2 and frames[1]["state"]["stack"][0]["source"] == "Divination" == res["resolved"][1]
+    assert len(res["resolved"]) == 9

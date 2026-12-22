@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import selectors
 import shutil
 import subprocess
@@ -28,6 +29,10 @@ class ForgeError(RuntimeError):
 
 class ForgeTimeoutError(ForgeError):
     """Raised when the Forge JVM fails to emit a frame before the wall-clock watchdog deadline."""
+
+
+class ForgeCrashError(ForgeError):
+    """The JVM died in a game, or ran out of memory or stack: the game is lost, and a fresh JVM can play the next."""
 
 
 def find_java_bin(tool: str = "java") -> str:
@@ -306,7 +311,8 @@ class ForgeWorker:
 
         ``watchdog_seconds`` enforces a real wall-clock timeout via ``selectors`` (excluding time
         spent inside ``on_decision``): if the JVM wedges mid-decision, it is killed and respawned
-        cleanly, returning a ``WatchdogTimeout`` draw result.
+        cleanly, returning a ``WatchdogTimeout`` draw result. A JVM that crashes in the game is likewise replaced, and the
+        game returned with its ``error``: one game out of memory ended a run of 480 (2026-12-21).
         """
         self.start()
         t0 = time.monotonic()
@@ -329,8 +335,10 @@ class ForgeWorker:
         )
         try:
             return self._converse("game_result", game_id, on_decision, watchdog_seconds=effective_watchdog)
-        except ForgeTimeoutError as exc:
+        except (ForgeTimeoutError, ForgeCrashError) as exc:
             elapsed_ms = int((time.monotonic() - t0) * 1000)
+            timed_out = isinstance(exc, ForgeTimeoutError)
+            stderr_tail = self._stderr_lines[-60:]
             self.kill()
             # Respawn a clean JVM so this worker can safely run subsequent games in the pool
             try:
@@ -343,14 +351,15 @@ class ForgeWorker:
                 "seed": seed,
                 "elapsed_ms": elapsed_ms,
                 "is_draw": True,
-                "win_condition": "WatchdogTimeout",
-                "watchdog_killed": True,
-                "error": f"Watchdog timeout after {effective_watchdog:.1f}s: {exc}" if effective_watchdog else str(exc),
+                "win_condition": "WatchdogTimeout" if timed_out else "Crash",
+                "watchdog_killed": timed_out,
+                "error": f"Watchdog timeout after {effective_watchdog:.1f}s: {exc}" if timed_out and effective_watchdog else str(exc),
+                "stderr_tail": stderr_tail,
                 "stats": {
                     "rounds": 0,
                     "total_turns": 0,
                     "hit_turn_cap": False,
-                    "timed_out": True,
+                    "timed_out": timed_out,
                     "finish_order": [[s["name"] for s in seats]],
                     "seats": [
                         {
@@ -439,7 +448,7 @@ class ForgeWorker:
             if frame is None:
                 tail = "\n".join(self._stderr_lines[-30:])
                 self.close()
-                raise ForgeError(f"Forge worker exited unexpectedly during {what}.\n{tail}")
+                raise ForgeCrashError(f"Forge worker exited unexpectedly during {what}.\n{tail}")
             kind = frame.get("kind")
             if kind == "decision":
                 t_dec = time.monotonic()
@@ -470,7 +479,11 @@ class ForgeWorker:
                         self.close()
                 return frame
             elif kind == "error":
-                raise ForgeError(f"Forge worker error ({frame.get('code')}): {frame.get('message')}")
+                message = f"Forge worker error ({frame.get('code')}): {frame.get('message')}"
+                if re.search(r"\b(OutOfMemory|StackOverflow)Error\b", message):
+                    time.sleep(0.2)  # the stack trace is on its way to stderr
+                    raise ForgeCrashError(message)
+                raise ForgeError(message)
             else:
                 raise ForgeError(f"Unknown frame from Forge worker: {frame!r}")
 
