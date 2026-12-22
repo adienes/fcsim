@@ -84,3 +84,6 @@
   - v18 with Sonnet 5 of 16 (31%, Borda 56%), with Haiku 4 of 48 (8%, Borda 37%). Sonnet with the other decks 32 of 48 (67%), Haiku with them 22 of 144 (15%). Allowing for the pilot, v18 had 0.42 times the chance of the average opponent (95% CI 0.19-0.92). Against that, with Haiku in every seat the same decks left it at par (43 of 179, 24%, over the versions of the 19-slot screen).
   - Sonnet cast 2.2 spells a turn to Haiku's 1.3 on the same land drops, ended with twice the permanents and took 41% less damage.
   - Three games stopped by a cost cap went on from their recorded answers (forge-llm 6e5df5d); four were moved to another batch and begun again, chosen by number. Without those seven Sonnet won 31 of 57 (54%).
+- 2026-12-22: the 19-slot screen with Haiku 5.5 in every seat stopped at 233 of 480 games, on the owner's decision: Haiku plays too poorly for its answers to be worth the games, and playtests from here use Sonnet. fcsim-evolve/games/evolve/v18-screen-haiku; $119 at list prices.
+  - No swap was told apart from the card it replaces (231 games scored, smallest p 0.091, 1.0 after allowing for 19 slots). Largest differences when the slot was seen, in Borda points: Linvala to Azami -11.2 ± 6.6, Land Tax to Fellwar Stone -10.8 ± 6.7. Neither is evidence for a change.
+  - The deck over all its versions won 53 (23%), Borda 45.8%.
