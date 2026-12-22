@@ -101,6 +101,12 @@ public final class GameTracker {
         new GameTracker(game, 0).currentRound = round;
     }
 
+    /** Lets go of a game that is over. A tracker holds its game, so the map's weak keys alone never free one: a worker that
+     *  plays thousands of positions filled its heap with them. */
+    static void forget(Game game) {
+        BY_GAME.remove(game);
+    }
+
     public GameTracker(Game game, int maxRounds) {
         this.game = game;
         this.maxRounds = maxRounds;

@@ -306,6 +306,8 @@ public final class BridgeMain {
             t.printStackTrace(System.err);
             error = t.getClass().getSimpleName() + ": " + t.getMessage();
         }
+        GameTracker.forget(game);
+        forge.ai.AiCache.clear();
         long elapsedMs = GameTracker.clockMs() - t0;
 
         JsonObject res = new JsonObject();

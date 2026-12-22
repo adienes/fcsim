@@ -1,0 +1,1726 @@
+{
+ "id": "breya-9a7e614f-t28",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 28,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 25,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 84,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 200,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 203,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 204,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 207,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 208,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 191,
+      "name": "Silverbluff Bridge",
+      "types": "Artifact Land",
+      "text": "Silverbluff Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {R}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 192,
+      "name": "Ancient Den",
+      "types": "Artifact Land",
+      "text": "{T}: Add {W}."
+     },
+     {
+      "id": 193,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 194,
+      "name": "Academy Ruins",
+      "types": "Legendary Land",
+      "text": "{T}: Add {C}.\\n{1}{U}, {T}: Put target artifact card from your graveyard on top of your library."
+     },
+     {
+      "id": 195,
+      "name": "Reckless Fireweaver",
+      "types": "Creature - Human Artificer",
+      "text": "Whenever an artifact you control enters, Reckless Fireweaver deals 1 damage to each opponent.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 196,
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you."
+     },
+     {
+      "id": 197,
+      "name": "Mistvault Bridge",
+      "types": "Artifact Land",
+      "text": "Mistvault Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {B}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Breya, Etherium Shaper",
+      "types": "Legendary Artifact Creature - Human",
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 201,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 202,
+      "name": "Mechanized Production",
+      "types": "Enchantment - Aura",
+      "text": "Enchant artifact you control\\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+      "attached_to": "Breya, Etherium Shaper",
+      "attached_to_id": 198
+     },
+     {
+      "id": 205,
+      "name": "Weapons Manufacturing",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\""
+     },
+     {
+      "id": 206,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 9,
+    "mana_sources": [
+     "Silverbluff Bridge: {T}: Add {U} or {R}.",
+     "Ancient Den: {T}: Add {W}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Academy Ruins: {T}: Add {C}.",
+     "Talisman of Progress: {T}: Add {C}. / {T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you.",
+     "Mistvault Bridge: {T}: Add {U} or {B}.",
+     "Plains: {T}: Add {W}.",
+     "Sol Ring: {T}: Add {C}{C}."
+    ],
+    "graveyard": [
+     "Cyclonic Rift"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 1
+   },
+   {
+    "name": "Kuja",
+    "life": 11,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 74,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 307,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "tapped": true,
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 299,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 301,
+      "name": "Graven Cairns",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}.",
+      "tapped": true
+     },
+     {
+      "id": 302,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 304,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 305,
+      "name": "Kuja, Genome Sorcerer",
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4,
+      "sick": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Dark Confidant",
+     "Solphim, Mayhem Dominus",
+     "Bedevil",
+     "Boltwave",
+     "Seething Song",
+     "Gleeful Arsonist",
+     "Demand Answers"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Dark Confidant",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Solphim, Mayhem Dominus",
+      "types": "Legendary Creature - Phyrexian Horror",
+      "mana_value": 4
+     },
+     {
+      "name": "Bedevil",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Boltwave",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Seething Song",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Gleeful Arsonist",
+      "types": "Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Demand Answers",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 7,
+    "exile": [
+     "Mountain",
+     "Dragonskull Summit",
+     "Mountain",
+     "Queen Brahne",
+     "Mind Stone"
+    ],
+    "known_hand": [
+     "Night's Whisper",
+     "Laughing Mad",
+     "Read the Bones",
+     "Chaos Warp",
+     "Black Mage's Rod",
+     "Mizzix's Mastery",
+     "Lindblum, Industrial Regency"
+    ]
+   },
+   {
+    "name": "Maralen",
+    "life": 9,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 85,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Maralen, Fae Ascendant",
+      "mana_cost": "{2}{B}{G}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Elf Faerie Noble",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Flying\\nWhenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.\\nOnce each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 92,
+      "name": "Llanowar Wastes",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {G}. Llanowar Wastes deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Eclipsed Realms",
+      "types": "Land",
+      "text": "As this land enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen type.",
+      "tapped": true,
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Elf"
+     },
+     {
+      "id": 96,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 98,
+      "name": "Imperious Perfect",
+      "types": "Creature - Elf Warrior",
+      "text": "Other Elves you control get +1/+1.\\n{G}, {T}: Create a 1/1 green Elf Warrior creature token.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 99,
+      "name": "Tegwyll, Duke of Splendor",
+      "types": "Legendary Creature - Faerie Noble",
+      "text": "Flying, deathtouch\\nOther Faeries you control get +1/+1.\\nWhenever another Faerie you control dies, you draw a card and you lose 1 life.",
+      "power": 2,
+      "toughness": 3,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Deathtouch"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Beast Whisperer",
+     "Heroic Intervention",
+     "Selfless Safewright",
+     "Leyline of Anticipation",
+     "Lathril, Blade of the Elves",
+     "Fyndhorn Elves"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "Time Sieve",
+    "mana_cost": "{U}{B}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}, Sacrifice five artifacts: Take an extra turn after this one."
+   },
+   {
+    "id": 104,
+    "name": "Counterspell",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell."
+   },
+   {
+    "id": 105,
+    "name": "Nim Deathmantle",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\\nWhenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach Nim Deathmantle to it.\\nEquip {4}"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 11
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Maralen": 9,
+   "Kuja": 11
+  },
+  "won_by": [
+   "combat damage",
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 20,
+  "widest_choice": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "7/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Nim Deathmantle {2}",
+   "Cast Time Sieve {U}{B}",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+  ],
+  "library": "any",
+  "runs": 45,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 11"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Nim Deathmantle {2}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Time Sieve {U}{B}",
+      "kind": "cast",
+      "card_id": 594
+     },
+     {
+      "index": 1,
+      "label": "Cast Nim Deathmantle {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 2,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 1,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Weapons Manufacturing (trigger)",
+     "Reckless Fireweaver (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Reckless Fireweaver (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Weapons Manufacturing (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Time Sieve {U}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Time Sieve {U}{B}",
+      "kind": "cast",
+      "card_id": 594
+     },
+     {
+      "index": 1,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 2,
+      "label": "Activate Nim Deathmantle: Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 555
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 1,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Weapons Manufacturing (trigger)",
+     "Reckless Fireweaver (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Reckless Fireweaver (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Weapons Manufacturing (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 1,
+      "label": "Activate Nim Deathmantle: Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 555
+     },
+     {
+      "index": 2,
+      "label": "Activate Time Sieve: {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "kind": "activate",
+      "card_id": 594
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Kuja, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Maralen, 5 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 25 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Kuja, 7 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     10,
+     10
+    ],
+    "labels": [
+     "Munitions — Artifact (2 copies)",
+     "Munitions — Artifact (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 573,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Ancient Den — Artifact Land",
+      "id": 506,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Arcane Signet {2} — Artifact",
+      "id": 507,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Talisman of Progress {2} — Artifact",
+      "id": 588,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 549,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 201,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter (3 copies)",
+      "id": 807,
+      "mana_value": 0,
+      "copies": 3
+     },
+     {
+      "index": 7,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 571,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token — Artifact Creature - Thopter (2 copies)",
+      "id": 837,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 9,
+      "label": "Nim Deathmantle {2} — Artifact - Equipment",
+      "id": 555,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Munitions — Artifact (2 copies)",
+      "id": 841,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 11,
+      "label": "Time Sieve {U}{B} — Artifact",
+      "id": 594,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Kuja, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Maralen, 5 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 25 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Kuja, 7 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Imperious Perfect 2/2 (Maralen's, Battlefield)",
+      "id": 451,
+      "types": "Creature - Elf Warrior",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Tegwyll, Duke of Splendor 2/3 (Maralen's, Battlefield)",
+      "id": 493,
+      "types": "Legendary Creature - Faerie Noble",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Reckless Fireweaver 1/3 (yours, Battlefield)",
+      "id": 565,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Breya, Etherium Shaper 4/4 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Artifact Creature - Human",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token 1/1 (yours, Battlefield) (3 copies)",
+      "id": 807,
+      "types": "Artifact Creature - Thopter",
+      "copies": 3
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token 1/1 (yours, Battlefield) (2 copies)",
+      "id": 837,
+      "types": "Artifact Creature - Thopter",
+      "copies": 2
+     },
+     {
+      "index": 9,
+      "label": "Kuja, Genome Sorcerer 3/4 (Kuja's, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Wizard Token 0/1 (Kuja's, Battlefield)",
+      "id": 832,
+      "types": "Creature - Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Kuja, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Maralen, 5 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 25 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Kuja, 7 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Imperious Perfect 2/2 (Maralen's, Battlefield)",
+      "id": 451,
+      "types": "Creature - Elf Warrior",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Tegwyll, Duke of Splendor 2/3 (Maralen's, Battlefield)",
+      "id": 493,
+      "types": "Legendary Creature - Faerie Noble",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Reckless Fireweaver 1/3 (yours, Battlefield)",
+      "id": 565,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Breya, Etherium Shaper 4/4 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Artifact Creature - Human",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token 1/1 (yours, Battlefield) (3 copies)",
+      "id": 807,
+      "types": "Artifact Creature - Thopter",
+      "copies": 3
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token 1/1 (yours, Battlefield) (2 copies)",
+      "id": 837,
+      "types": "Artifact Creature - Thopter",
+      "copies": 2
+     },
+     {
+      "index": 9,
+      "label": "Kuja, Genome Sorcerer 3/4 (Kuja's, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Wizard Token 0/1 (Kuja's, Battlefield)",
+      "id": 832,
+      "types": "Creature - Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 1,
+      "label": "Activate Time Sieve: {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "kind": "activate",
+      "card_id": 594
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Maralen, 5 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Maralen, 5 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 25 life",
+      "id": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     8,
+     8
+    ],
+    "labels": [
+     "Thopter Token — Artifact Creature - Thopter (2 copies)",
+     "Thopter Token — Artifact Creature - Thopter (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 573,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Ancient Den — Artifact Land",
+      "id": 506,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Arcane Signet {2} — Artifact",
+      "id": 507,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Talisman of Progress {2} — Artifact",
+      "id": 588,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 549,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 201,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter (3 copies)",
+      "id": 807,
+      "mana_value": 0,
+      "copies": 3
+     },
+     {
+      "index": 7,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 571,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token — Artifact Creature - Thopter (2 copies)",
+      "id": 837,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 9,
+      "label": "Nim Deathmantle {2} — Artifact - Equipment",
+      "id": 555,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Time Sieve {U}{B} — Artifact",
+      "id": 594,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Time Sieve: {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "kind": "activate",
+      "card_id": 594
+     },
+     {
+      "index": 1,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ],
+    "labels": [
+     "Attack Maralen, 2 life, 2 untapped creature(s)",
+     "Attack Maralen, 2 life, 2 untapped creature(s)",
+     "Attack Maralen, 2 life, 2 untapped creature(s)",
+     "Attack Maralen, 2 life, 2 untapped creature(s)",
+     "Attack Maralen, 2 life, 2 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Maralen, 2 life, 2 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Maralen, 2 life, 2 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Maralen, 2 life, 2 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Maralen, 2 life, 2 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Maralen, 2 life, 2 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Reckless Fireweaver 1/3",
+      "id": 565
+     },
+     {
+      "group": 1,
+      "label": "Breya, Etherium Shaper 4/4",
+      "id": 201
+     },
+     {
+      "group": 2,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 807
+     },
+     {
+      "group": 3,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 819
+     },
+     {
+      "group": 4,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 820
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Time Sieve: {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "kind": "activate",
+      "card_id": 594
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 8,
+    "turn": 28,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Time Sieve: {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "kind": "activate",
+      "card_id": 594
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-3/gen-001-cand-03/2026-12-21_030317_forge-gandalf-maralen-kuja-breya_2326",
+  "game": 2,
+  "seed": 112326,
+  "turn": 28,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Maralen",
+   "Breya",
+   "Kuja"
+  ],
+  "board": [
+   "turn=28",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=9",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Beast Whisperer|Set:FDC|Art:1;Heroic Intervention|Set:TRC|Art:1;Selfless Safewright|Set:ECL|Art:1;Leyline of Anticipation|Set:PW26|Art:1;Lathril, Blade of the Elves|Set:FDN|Art:1;Fyndhorn Elves|Set:PF26|Art:1",
+   "p0library=Glen Elendra Guardian|Set:ECL|Art:1;Farseek|Set:PF27|Art:1;Faebloom Trick|Set:FDN|Art:1;Watery Grave|Set:TRK|Art:1;Trystan's Command|Set:ECL|Art:1;Forest|Set:MDD|Art:1;Glen Elendra Archmage|Set:WOC|Art:1;Thranduil, Sindarin Liege|Set:HOB|Art:1;Galadhrim Ambush|Set:LTC|Art:1;Obyra, Dreaming Duelist|Set:WOE|Art:1;Path of Ancestry|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Verdant Catacombs|Set:SPG|Art:1;Lightning Greaves|Set:TRC|Art:1;Island|Set:MDD|Art:1;Kindred Discovery|Set:MSC|Art:1;Arcane Signet|Set:TRC|Art:1;Beast Within|Set:TRC|Art:1;Rhystic Study|Set:WOT|Art:1;Assassin's Trophy|Set:SOC|Art:1;Distant Melody|Set:ECC|Art:1;Oona, Queen of the Fae|Set:WOC|Art:1;Morcant's Loyalist|Set:ECL|Art:1;Voracious Tome-Skimmer|Set:ECL|Art:1;Nature's Lore|Set:TRC|Art:1;Arcane Denial|Set:MSC|Art:1;Maraleaf Pixie|Set:PLST|Art:1;Reclamation Sage|Set:FDN|Art:1;Island|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Priest of Titania|Set:MH3|Art:1;Harmonized Crescendo|Set:ECL|Art:1;Misty Rainforest|Set:SPG|Art:1;Forest|Set:MDD|Art:1;Zagoth Triome|Set:IKO|Art:1;Three Visits|Set:MSC|Art:1;Maskwood Nexus|Set:DRC|Art:1;Elvish Mystic|Set:HOC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Opulent Palace|Set:ECC|Art:1;Vedalken Orrery|Set:2X2|Art:1;Chomping Changeling|Set:ECL|Art:1;Swamp|Set:MDD|Art:1;Hinterland Harbor|Set:TRC|Art:1;Stolen by the Fae|Set:J25|Art:1;Swamp|Set:MDD|Art:1;Glen Elendra's Answer|Set:ECL|Art:1;Llanowar Elves|Set:SLZ|Art:1;Bloom Tender|Set:PF27|Art:1;Formidable Speaker|Set:ECL|Art:1;Alela, Cunning Conqueror|Set:WOC|Art:1;High Fae Trickster|Set:FDN|Art:1;Forest|Set:MDD|Art:1;Spellstutter Sprite|Set:J22|Art:1;Springleaf Parade|Set:ECC|Art:1;Bitterblossom|Set:SPG|Art:1;Elvish Archdruid|Set:HOC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Dreamroot Cascade|Set:SOS|Art:1;Scion of Oona|Set:WOC|Art:1;Command Tower|Set:TRC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Cultivate|Set:TRC|Art:1;Cloud of Faeries|Set:WOC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Spell Stutter|Set:WOE|Art:1;Talion, the Kindly Lord|Set:WOE|Art:1;Elvish Warmaster|Set:LTC|Art:1;Breeding Pool|Set:TRK|Art:1;Polluted Delta|Set:MH3|Art:1;High Perfect Morcant|Set:ECL|Art:1;Island|Set:MDD|Art:1;Bitterbloom Bearer|Set:ECL|Art:1;Champions of the Perfect|Set:ECL|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Counterspell|Set:PF26|Art:1;Faerie Mastermind|Set:SOC|Art:1;Reflections of Littjara|Set:TDC|Art:1;Panharmonicon|Set:DRC|Art:1;Swan Song|Set:EOC|Art:1;Elves of Deep Shadow|Set:PLST|Art:1",
+   "p0graveyard=",
+   "p0battlefield=Llanowar Wastes|Set:SOC|Art:1|Tapped;Drowned Catacomb|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Eclipsed Realms|Set:ECL|Art:1|Tapped|ChosenType:Elf;Swamp|Set:MDD|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Imperious Perfect|Set:FDN|Art:1|SummonSick;Tegwyll, Duke of Splendor|Set:WOC|Art:1|SummonSick",
+   "p0exile=",
+   "p0command=Maralen, Fae Ascendant|Set:ECL|Art:1|IsCommander|Id:100",
+   "p0sideboard=",
+   "p1life=25",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Time Sieve|Set:PLST|Art:1;Counterspell|Set:PF26|Art:1;Nim Deathmantle|Set:2X2|Art:1",
+   "p1library=Foundry Inspector|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Etherium Sculptor|Set:EOC|Art:1;Smothering Tithe|Set:WOT|Art:1;Inventors' Fair|Set:EOS|Art:1;Path to Exile|Set:TRC|Art:1;Wake the Past|Set:EOC|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Swan Song|Set:EOC|Art:1;Godless Shrine|Set:TRK|Art:1;Thoughtcast|Set:TRC|Art:1;Demonic Tutor|Set:CMM|Art:1;Marionette Apprentice|Set:MH3|Art:1;Stridehangar Automaton|Set:DRC|Art:1;Watery Grave|Set:TRK|Art:1;Marionette Master|Set:BRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Emry, Lurker of the Loch|Set:EOC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Talisman of Creativity|Set:TRC|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Mountain|Set:MDD|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1;Flooded Strand|Set:MH3|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Scrap Trawler|Set:MOC|Art:1;Esper Sentinel|Set:H2R|Art:1;Mystic Forge|Set:M3C|Art:1;Ichor Wellspring|Set:FDC|Art:1;Thought Monitor|Set:EOC|Art:1;Polluted Delta|Set:MH3|Art:1;Island|Set:MDD|Art:1;Master Transmuter|Set:FDC|Art:1;Krark-Clan Ironworks|Set:MB2|Art:1;Island|Set:MDD|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Drossforge Bridge|Set:BRC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Organic Extinction|Set:EOC|Art:1;Enthusiastic Mechanaut|Set:EOC|Art:1;Thopter Foundry|Set:MB2|Art:1;Exotic Orchard|Set:TRC|Art:1;Vault of Whispers|Set:J25|Art:1;Sacred Foundry|Set:TRK|Art:1;Rustvale Bridge|Set:EOC|Art:1;Baleful Strix|Set:SLZ|Art:1;Enlightened Tutor|Set:TLE|Art:1;Whir of Invention|Set:SPG|Art:1;Talisman of Dominance|Set:TRC|Art:1;Myr Battlesphere|Set:TDC|Art:1;Sol Ring|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Seat of the Synod|Set:EOC|Art:1;Steam Vents|Set:TRK|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Blood Crypt|Set:TRK|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Dispatch|Set:TRC|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Azorius Signet|Set:FRC|Art:1;Sai, Master Thopterist|Set:DRC|Art:1;Razortide Bridge|Set:EOC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Swords to Plowshares|Set:TRC|Art:1;Goldmire Bridge|Set:MOC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Thopter Spy Network|Set:DRC|Art:1;Spire of Industry|Set:TRC|Art:1;Sword of the Meek|Set:MB2|Art:1;Chromatic Lantern|Set:MBC|Art:1;Great Furnace|Set:AA2|Art:1;Skullclamp|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Unwinding Clock|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Command Tower|Set:TRC|Art:1;Urza, Lord High Artificer|Set:MB2|Art:1;Island|Set:MDD|Art:1;Efficient Construction|Set:CMM|Art:1;Myr Retriever|Set:FDC|Art:1;Fabricate|Set:SPG|Art:1",
+   "p1graveyard=Cyclonic Rift|Set:SOA|Art:1",
+   "p1battlefield=Silverbluff Bridge|Set:EOC|Art:1;Ancient Den|Set:AA2|Art:1;Arcane Signet|Set:TRC|Art:1;Academy Ruins|Set:TRC|Art:1;Reckless Fireweaver|Set:DRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Mistvault Bridge|Set:BRC|Art:1;Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander|Id:201;T:u_1_1_a_thopter_flying;Plains|Set:MDD|Art:1;Mechanized Production|Set:MAR|Art:1|AttachedTo:201;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;Weapons Manufacturing|Set:EOE|Art:1;Sculpting Steel|Set:MOC|Art:1;T:u_1_1_a_thopter_flying|SummonSick;T:u_1_1_a_thopter_flying|SummonSick",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=11",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Night's Whisper|Set:TRC|Art:1;Laughing Mad|Set:FIN|Art:1;Read the Bones|Set:PIO|Art:1;Chaos Warp|Set:MBC|Art:1;Black Mage's Rod|Set:FIN|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Lindblum, Industrial Regency|Set:FIN|Art:1",
+   "p2library=Artist's Talent|Set:BLB|Art:1;Deadly Dispute|Set:MSC|Art:1;Swamp|Set:MDD|Art:1;Thrill of Possibility|Set:TRC|Art:1;Transpose|Set:FIC|Art:1;Mana Geyser|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Coruscation Mage|Set:BLB|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Dualcaster Mage|Set:SPG|Art:1;Luxury Suite|Set:MSC|Art:1;Abrade|Set:TRC|Art:1;Sign in Blood|Set:FDC|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Feed the Swarm|Set:SLZ|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Fiery Inscription|Set:LTR|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Tainted Peak|Set:DSC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Big Score|Set:MSC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Haunted Ridge|Set:FRA|Art:1;Roaming Throne|Set:LCI|Art:1;Path of Ancestry|Set:TRC|Art:1;Firebrand Archer|Set:FDN|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Blasphemous Act|Set:MSC|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Grab the Prize|Set:DSK|Art:1;Lightning Bolt|Set:SLZ|Art:1;Blazemire Verge|Set:DSK|Art:1;Sol Ring|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Ruby Medallion|Set:MH3|Art:1;City on Fire|Set:MOM|Art:1;Rakdos Signet|Set:FRC|Art:1;Light Up the Stage|Set:DSC|Art:1;Mountain|Set:MDD|Art:1;Mysidian Elder|Set:FIN|Art:1;Guttersnipe|Set:SLZ|Art:1;Blood Crypt|Set:TRK|Art:1;Flashback|Set:SOS|Art:1;Dark Ritual|Set:SLZ|Art:1;Terminate|Set:TRC|Art:1;Untimely Malfunction|Set:DSK|Art:1;Circle of Power|Set:FIN|Art:1;Rakdos Charm|Set:EOC|Art:1;Fellwar Stone|Set:MBC|Art:1;Vivi's Persistence|Set:FIC|Art:1;Foreboding Ruins|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Collective Inferno|Set:ECL|Art:1;Unexpected Windfall|Set:PW27|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Wizard's Lightning|Set:DOM|Art:1;Jeska's Will|Set:SOA|Art:1;Vandalblast|Set:SLZ|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Bojuka Bog|Set:SOC|Art:1;Faithless Looting|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1",
+   "p2graveyard=Dark Confidant|Set:FIN|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Bedevil|Set:MSC|Art:1;Boltwave|Set:FDN|Art:1;Seething Song|Set:C21|Art:1;Gleeful Arsonist|Set:DSC|Art:1;Demand Answers|Set:MKM|Art:1",
+   "p2battlefield=Swamp|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Graven Cairns|Set:FIC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander|SummonSick;T:b_0_1_wizard_snipe|Tapped|SummonSick",
+   "p2exile=Mountain|Set:MDD|Art:1|ExiledWith:100;Dragonskull Summit|Set:TRC|Art:1|ExiledWith:100;Mountain|Set:MDD|Art:1|ExiledWith:100;Queen Brahne|Set:FIN|Art:1|ExiledWith:100;Mind Stone|Set:TRC|Art:1|ExiledWith:100",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [
+   {
+    "player": 1,
+    "token": false,
+    "place": 11,
+    "of": "Sol Ring",
+    "except": {
+     "Choices": "Artifact.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any artifact on the battlefield.",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Maralen, Fae Ascendant",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Breya, Etherium Shaper",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 2
+   }
+  ]
+ }
+}

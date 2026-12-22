@@ -445,6 +445,8 @@ final class BridgePuzzle {
             t.printStackTrace(System.err);
             error = t.getClass().getSimpleName() + ": " + t.getMessage();
         }
+        GameTracker.forget(game);
+        forge.ai.AiCache.clear();
         if (error != null) {
             res.addProperty("error", error);
         }

@@ -1659,6 +1659,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (bypassLlm()) {
             return super.chooseSpellAbilityToPlay();
         }
+        // Forge's AI clears what it worked out about the board as it chooses a play, and never chooses one for a pilot's
+        // seat: in a game of pilots alone the cache was kept, stale, and with it every game a worker had played
+        forge.ai.AiCache.clear();
         syncStateKey();
 
         // Execute an active deterministic combo loop before normal priority guards
