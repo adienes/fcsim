@@ -4,8 +4,8 @@ Every game is a different pod (one deck is in all of them, its three opponents a
 makes the comparison fair: over the games the pilot under test gets good decks and bad ones, early turns and late, as
 often as the pilots it plays against, so a pilot no better than theirs wins one game in four. The draw is evened out in
 blocks of four games, in which the pilot under test sits once at each place at the table, and plays the deck that is in
-every pod once. The place matters because pilots attack the player listed first too often; who takes the first turn is
-Forge's own draw.
+every pod once. The place mattered while every pilot saw the same player listed first (until 2026-12-22), whom Haiku attacked
+too often; who takes the first turn is Forge's own draw.
 """
 
 from __future__ import annotations

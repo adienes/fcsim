@@ -24,6 +24,7 @@ import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -32,6 +33,20 @@ import java.util.Map;
  */
 public final class StateSerializer {
     private StateSerializer() {}
+
+    /**
+     * Every player of the game, those who are out included, from this one on in turn order. What a pilot is shown starts
+     * from its own seat: until 2026-12-22 each of the four saw the same player listed first, and Haiku sent 41-54% of its
+     * attacks there with three opponents to choose from.
+     */
+    static List<Player> fromSeat(Game game, Player viewer) {
+        List<Player> players = new ArrayList<>(game.getRegisteredPlayers());
+        if (!game.getTurnOrder().isDefaultDirection()) {
+            Collections.reverse(players);
+        }
+        Collections.rotate(players, -players.indexOf(viewer));
+        return players;
+    }
 
     public static JsonObject serialize(Game game, Player viewer, int lastLogIndex) {
         JsonObject root = new JsonObject();
@@ -52,9 +67,8 @@ public final class StateSerializer {
         root.addProperty("viewer", viewer.getName());
         root.addProperty("is_your_turn", active != null && active.equals(viewer));
 
-        // Players in turn order
         JsonArray playersArr = new JsonArray();
-        for (Player p : game.getRegisteredPlayers()) {
+        for (Player p : fromSeat(game, viewer)) {
             playersArr.add(serializePlayer(p, viewer));
         }
         root.add("players", playersArr);

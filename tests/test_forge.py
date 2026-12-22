@@ -1309,6 +1309,26 @@ def test_bridge_the_state_says_what_mana_each_player_can_make_and_from_what(forg
     assert talisman["text"].startswith("{T}: Add {C}.")  # what a permanent does, for the prompt's card text
 
 
+def test_bridge_a_seat_sees_the_table_from_its_own_place_on(forge_worker):
+    # Every pilot saw the same player listed first, and its creatures first among the targets; in the 64 pods of 2026-12-22
+    # Haiku sent 41-54% of its attacks at that player with three opponents to choose from.
+    table = {"opponents": 3, "seat": 3, "battlefield": ["Mountain", "Grizzly Bears"], "their_battlefield": ["Hill Giant"]}
+    _, res = _probe(forge_worker, {"probe": "state", **table})
+    assert [p["name"] for p in res["result"]["players"]] == ["Probe", "Opponent", "Opponent 2", "Opponent 3"]
+    assert "PLAYERS (from you on, in turn order):\n- Probe (YOU)" in format_state(res["result"])
+
+    def bolt(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next((i for i, label in enumerate(labels) if label.startswith(("Cast", "Opponent 2"))), 0)], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "play", **table, "hand": ["Lightning Bolt"], "steps": 1}, bolt)
+    targets = [o["label"] for f in frames if f["decision"] == "choose_targets" for o in f["options"]]
+    players, creatures = [t for t in targets if t.endswith(" life")], [t for t in targets if not t.endswith(" life")]
+    assert [p.split(",")[0] for p in players] == ["Probe (you)", "Opponent", "Opponent 2", "Opponent 3"]
+    assert [c.split(" (")[0] for c in creatures] == ["Grizzly Bears 2/2", "Hill Giant 3/3"]
+    assert res["ai_fallbacks"] == 0
+
+
 def test_bridge_a_face_down_card_the_pilot_may_play_is_offered_once_as_the_card_it_is(forge_worker):
     # Flameshape, Gandalf, Goblins' Bane's adventure, exiles two cards face down that its caster may play while they control
     # a Wizard. Until 2026-12-19 the adventure was offered as "Cast Gandalf, Goblins' Bane {1}{R}", each exiled card twice

@@ -275,7 +275,7 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: "
         f"{state.get('active_player')}{extra_turn} | YOU: {state.get('viewer')}"
     ]
-    lines.append("\nPLAYERS:")
+    lines.append("\nPLAYERS (from you on, in turn order):")
     for p in state.get("players", []):
         status = "ALIVE" if p.get("alive") else "OUT"
         you = " (YOU)" if p["name"] == state.get("viewer") else ""

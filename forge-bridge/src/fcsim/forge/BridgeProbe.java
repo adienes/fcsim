@@ -71,15 +71,20 @@ final class BridgeProbe {
         }
         LlmLobbyPlayer pilot = new LlmLobbyPlayer("Probe", Collections.emptySet(), protocol, 0);
         List<RegisteredPlayer> players = new ArrayList<>();
-        players.add(new RegisteredPlayer(new Deck()).setPlayer(pilot));
-        players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", null)));
+        // the pilot and one opponent, or "opponents" of them with the pilot at the place "seat"
+        int opponents = cmd.has("opponents") ? cmd.get("opponents").getAsInt() : 1;
+        int seat = cmd.has("seat") ? cmd.get("seat").getAsInt() : 0;
+        for (int i = 1; i <= opponents; i++) {
+            players.add(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi(i == 1 ? "Opponent" : "Opponent " + i, null)));
+        }
+        players.add(seat, new RegisteredPlayer(new Deck()).setPlayer(pilot));
         GameRules rules = new GameRules(GameType.Constructed);
         Game game = new Game(players, rules, new Match(rules, players, "probe"));
-        Player me = game.getPlayers().get(0);
+        Player me = game.getPlayers().get(seat);
         game.setAge(GameStage.Play);
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, me);
 
-        Player them = game.getPlayers().get(1);
+        Player them = game.getPlayers().get((seat + 1) % game.getPlayers().size());
         if (cmd.has("my_life")) me.setLife(cmd.get("my_life").getAsInt(), null);
         if (cmd.has("their_life")) them.setLife(cmd.get("their_life").getAsInt(), null);
         List<Card> battlefield = place(game, me, cmd, "battlefield", ZoneType.Battlefield);

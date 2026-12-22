@@ -82,6 +82,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -725,11 +726,24 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return creatureLabel(batch.get(0)) + (batch.size() > 1 ? " x" + batch.size() + " (they all do the same)" : "");
     }
 
-    /** The objects in groups of interchangeable cards, in the order first met; anything else is a group of its own. */
-    private static <T> List<List<T>> groupSame(Collection<T> items) {
+    /** The same objects with the players, and the cards by who controls them, in turn order from this seat; the rest keep their places. */
+    private <T> List<T> fromHere(Collection<T> items) {
+        List<Player> seats = StateSerializer.fromSeat(game, player);
+        List<T> out = new ArrayList<>(items);
+        for (Class<?> kind : List.of(Player.class, Card.class)) {
+            Iterator<T> next = out.stream().filter(kind::isInstance)
+                    .sorted(Comparator.comparingInt((T o) -> seats.indexOf(o instanceof Card c ? c.getController() : o)))
+                    .toList().iterator();
+            out.replaceAll(o -> kind.isInstance(o) ? next.next() : o);
+        }
+        return out;
+    }
+
+    /** The objects in groups of interchangeable cards, in the order first met from this seat; anything else is a group of its own. */
+    private <T> List<List<T>> groupSame(Collection<T> items) {
         Map<String, List<T>> groups = new LinkedHashMap<>();
         int n = 0;
-        for (T item : items) {
+        for (T item : fromHere(items)) {
             String key = item instanceof Card c ? sameKey(c) : "@" + n;
             groups.computeIfAbsent(key, k -> new ArrayList<>()).add(item);
             n++;
