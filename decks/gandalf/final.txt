@@ -4,7 +4,7 @@
 1 Arid Mesa
 1 Azorius Signet
 1 Balmor, Battlemage Captain
-1 Baral's Expertise
+1 Recurring Insight
 1 Baral, Chief of Compliance
 1 Get Lost
 1 Bloodstained Mire
@@ -53,7 +53,7 @@
 1 Urza's Ruinous Blast
 1 Ral, Monsoon Mage
 1 Raugrin Triome
-1 Relic of Legends
+1 Azami, Lady of Scrolls
 1 Roaming Throne
 1 Sacred Foundry
 1 Sakashima the Impostor
@@ -82,12 +82,12 @@
 1 Will of the Jeskai
 1 Wizard's Staff
 1 Wooded Foothills
-1 Apex of Power
+1 Fact or Fiction
 1 Alania, Divergent Storm
 1 Chameleon, Master of Disguise
 1 River's Rebuke
 1 Gale, Waterdeep Prodigy
 1 Brainstorm
-1 Generous Gift
+1 Boon of the Wish-Giver
 
 1 Gandalf, Party Guest
