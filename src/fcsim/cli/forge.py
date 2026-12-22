@@ -1,4 +1,4 @@
-"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|counterfact`."""
+"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|pilots|counterfact`."""
 
 from __future__ import annotations
 
@@ -27,14 +27,17 @@ from ..forge import (
     play_forge_batch,
     read_deck_combos,
     read_deck_tags,
+    read_pilots,
     read_screen,
     render_against,
     render_counterfactual_report,
     render_evolution_report,
+    render_pilots,
     render_report,
     render_screen,
     run_counterfactual_batch,
     run_evolution,
+    run_pilots,
     run_screen,
     summarize_counterfactuals,
     write_deck_tags,
@@ -45,7 +48,7 @@ from . import shared
 
 
 def _play_options(parser: argparse.ArgumentParser) -> None:
-    """How a tuning run's games are played, whatever it makes of them (`evolve`, `screen`)."""
+    """How a tuning run's games are played, whatever it makes of them (`evolve`, `screen`, `pilots`)."""
     parser.add_argument("--llm", default="all", metavar="SEATS", help="Which seats use an LLM pilot (default 'all')")
     parser.add_argument("--pilot", choices=["llm", "random"], default="llm", help="Pilot mode ('llm' or 'random')")
     parser.add_argument("--workers", type=int, default=4, help="Parallel Forge workers (default 4)")
@@ -250,6 +253,20 @@ def parsers(commands) -> None:
     _play_options(scr)
     scr.add_argument("--json", action="store_true", help="Print the full summary as JSON")
     shared.model_options(scr, audited=False, cost_default=10.0, effort_default="low")
+
+    pil = sub.add_parser(
+        "pilots",
+        help="How much the pilot matters: --model plays one seat a game, drawn at random, and --opponent-model the others",
+    )
+    pil.add_argument("deck", nargs="?", help="Decklist or deck project in every pod, whoever plays it (not needed with --report)")
+    pil.add_argument("--opponents", nargs="+", default=[], help="At least 3 opponent decklists or deck projects; each game takes the next three")
+    pil.add_argument("--out", required=True, help="Directory for the games; the same command again goes on from them, and a larger --games adds to them")
+    pil.add_argument("--games", type=int, default=64, help="Games to play, in blocks of four that seat --model once at each place at the table (default 64)")
+    pil.add_argument("--report", action="store_true", help="Show the result over the games in --out so far, playing nothing")
+    pil.add_argument("--seed", type=int, default=42, help="Seed of the seats, shuffles and opponents (default 42)")
+    _play_options(pil)
+    pil.add_argument("--json", action="store_true", help="Print the full summary as JSON")
+    shared.model_options(pil, audited=False, cost_default=10.0, effort_default="low")
 
     cf = sub.add_parser(
         "counterfact",
@@ -486,6 +503,23 @@ def _run_forge(args: argparse.Namespace) -> int:
         slots = parse_slots(Path(args.slots).read_text(encoding="utf-8"))
         summary = run_screen(cfg, slots, args.games, dry_run=args.dry_run)
         shared.show(args, summary, render_screen)
+        return 0
+
+    if action == "pilots":
+        if args.report:
+            shared.show(args, read_pilots(args.out), render_pilots)
+            return 0
+        if not args.deck or not args.opponents:
+            raise ValueError("Give the deck in every pod and --opponents (or --report, for the games already in --out).")
+        if args.pilot != "llm" or args.llm.strip().lower() != "all":
+            raise ValueError("Every seat is played by a model here: --pilot llm and --llm all.")
+        if not (args.opponent_model or args.opponent_backend or args.opponent_effort):
+            raise ValueError("Say who plays the other seats: --opponent-model (or --opponent-backend, --opponent-effort).")
+        if args.primers:
+            raise ValueError("--primers is not supported here.")
+        cfg = EvolutionConfig(base_deck=Path(args.deck), pool_cards=[], opponents=[Path(p) for p in args.opponents],
+                              out_dir=Path(args.out), seed=args.seed, **_play_settings(args))
+        shared.show(args, run_pilots(cfg, args.games), render_pilots)
         return 0
 
     if action == "counterfact":

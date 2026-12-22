@@ -19,6 +19,7 @@ from .evolve import (
     select_next_generation,
     validate_candidate,
 )
+from .pilots import read_pilots, render_pilots, run_pilots
 from .pod import play_forge_batch, resolve_llm_seats
 from .report import aggregate_forge, load_games, render_against, render_report
 from .tags import (
@@ -61,6 +62,9 @@ __all__ = [
     "read_screen",
     "render_screen",
     "run_screen",
+    "read_pilots",
+    "render_pilots",
+    "run_pilots",
     "CANONICAL_TAGS",
     "EvolutionConfig",
     "ForgeError",

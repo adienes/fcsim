@@ -1499,11 +1499,12 @@ def game_records(games: Sequence[dict], deck_name: str) -> list[dict]:
     return sorted(records, key=lambda record: record["game"])
 
 
-def pilot_runners(config: EvolutionConfig, budget: Budget | None) -> Callable[[int, str], Any]:
-    """Makes each seat's model runner as the config says, the deck under test in seat 0 and its opponents after it."""
+def pilot_runners(config: EvolutionConfig, budget: Budget | None, *, own: int = 0) -> Callable[[int, str], Any]:
+    """Makes each deck's model runner as the config says: `model` plays the deck at place `own` of the pod as given (the
+    deck under test comes first), `opponent_model` the others."""
 
     def make(orig_index: int, seat_name: str) -> Any:
-        is_opp = orig_index > 0
+        is_opp = orig_index != own
         backend = config.opponent_backend if (is_opp and config.opponent_backend) else config.backend
         model = (
             config.opponent_model

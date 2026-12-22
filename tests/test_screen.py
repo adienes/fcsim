@@ -168,7 +168,7 @@ def _player(calls: list, *, cost: float = 1.0, stop_after: int | None = None, br
                           "seats": [seat, {"name": "Foe", "ai_fallbacks": 0}]}}
         if out_dir.name in break_on:
             game["error"] = "engine broke"
-        return {"games": [{"stopped": "limit"} if halted else game], "name": "Boss", "batch_dir": str(out_dir),
+        return {"games": [{"stopped": "limit"} if halted else game], "names": ["Boss", "Foe"], "batch_dir": str(out_dir),
                 "halted": ["limit"] if halted else None, "cost_usd": cost, "llm_calls": 10}
 
     return play

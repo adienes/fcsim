@@ -47,7 +47,7 @@ _MAX_RETRY_AFTER = 900.0  # seconds: past this a header is more likely a mistake
 _BUDGET_LOCK = threading.Lock()
 
 # USD per million tokens as (base input, cache hit, output), from the docs' pricing page, "Model pricing". Cache hits are
-# listed rather than derived: they are 0.025x base input on Fable and Mythos 5.1-5.2, 0.05x on Opus 5.5 and Sonnet 5.5, and
+# listed rather than derived: they are 0.025x base input on Fable and Mythos 5.1-5.2, 0.05x on Opus and Sonnet 5.5-5.6, and
 # 0.1x elsewhere. Cache writes are derived ("Prompt caching": 5-minute writes 1.25x base input, 1-hour writes 2x). Each
 # model maps prompt lengths to rates: a request whose prompt (input, cache reads and cache writes together) is over a key
 # pays that key's rates ("Long context pricing": Haiku 5.5 over 100,000 tokens). Keys are exact model ids, matched after
@@ -59,6 +59,7 @@ _ANTHROPIC_PRICES: dict[str, dict[int, tuple[float, float, float]]] = {
     "claude-mythos-5-1": {0: (10.0, 0.25, 50.0)},
     "claude-fable-5": {0: (10.0, 1.0, 50.0)},
     "claude-mythos-5": {0: (10.0, 1.0, 50.0)},
+    "claude-opus-5-6": {0: (4.0, 0.20, 20.0)},
     "claude-opus-5-5": {0: (4.0, 0.20, 20.0)},
     "claude-opus-5": {0: (5.0, 0.50, 25.0)},
     "claude-opus-4-8": {0: (5.0, 0.50, 25.0)},
@@ -67,6 +68,7 @@ _ANTHROPIC_PRICES: dict[str, dict[int, tuple[float, float, float]]] = {
     "claude-opus-4-5": {0: (5.0, 0.50, 25.0)},
     "claude-opus-4-1": {0: (15.0, 1.50, 75.0)},
     "claude-opus-4": {0: (15.0, 1.50, 75.0)},
+    "claude-sonnet-5-6": {0: (2.0, 0.10, 10.0)},
     "claude-sonnet-5-5": {0: (2.0, 0.10, 10.0)},
     "claude-sonnet-5": {0: (2.0, 0.20, 10.0)},
     "claude-sonnet-4-6": {0: (3.0, 0.30, 15.0)},

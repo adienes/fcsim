@@ -60,6 +60,13 @@ def resolve_llm_seats(spec: str | None, names: list[str]) -> set[int]:
     return chosen
 
 
+def seat_order(seed: int, n: int) -> list[int]:
+    """Who sits where in the game of this seed: the decks, by their place in the pod as given, in turn order."""
+    order = list(range(n))
+    random.Random(f"forge-seating-{seed}").shuffle(order)
+    return order
+
+
 def _load_seat_specs(
     deck_paths: list[str | Path],
     database: CardDatabase,
@@ -221,10 +228,7 @@ def play_forge_batch(
     else:
         for idx in range(games):
             g_seed = base_seed + idx
-            order = list(range(len(specs)))
-            if shuffle_seats:
-                random.Random(f"forge-seating-{g_seed}").shuffle(order)
-            jobs.append((idx + 1, g_seed, order))
+            jobs.append((idx + 1, g_seed, seat_order(g_seed, len(specs)) if shuffle_seats else list(range(len(specs)))))
 
     n_workers = max(1, min(workers, games))
     worker_pool: queue.Queue[ForgeWorker] = queue.Queue()
@@ -359,6 +363,8 @@ def play_forge_batch(
                 "fallbacks": sum(a.fallbacks for a in agents.values()),
                 "by_seat": {
                     a.name: {
+                        "model": getattr(getattr(a, "runner", None), "model", None),
+                        "effort": getattr(getattr(a, "runner", None), "effort", None),
                         "calls": a.calls,
                         "seconds": round(a.seconds, 2),
                         "estimated_cost_usd": None if a.unpriced_calls else round(a.cost_usd, 4),

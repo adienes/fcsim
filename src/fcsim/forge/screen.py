@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from ..agents import Budget
 from ..cards import CardDatabase, normalize_name
@@ -225,26 +226,66 @@ _SAME = ("base_deck", "opponents", "target_bracket", "locked_cards", "land_bound
          "primers", "session_turns", "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort")
 
 
-def _default_player(config: EvolutionConfig, card_db: CardDatabase, budget: Budget) -> Callable[..., dict]:
-    def play(*, deck: Path, takes: dict[str, str], opponents: list[Path], seed: int, out_dir: Path, echo: Callable[[str], None]) -> dict:
-        own = budget.child()  # what this game spent; games are played at once
-        needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
-        summary = play_forge_batch(
-            [deck, *opponents], card_db, games=1, workers=1, seed=seed, llm_seats=config.llm_seats,
-            runner_factory=pilot_runners(config, own) if needs_runner else None, budget=own, max_rounds=config.max_rounds,
-            timeout_seconds=config.timeout, watchdog_seconds=config.watchdog, compact_jsonl=True, forge_root=config.forge_root,
-            heap_mb=config.heap_mb, out_root=out_dir, wait_for_limit=config.wait_for_limit, pilot=config.pilot,
-            library_keys=takes, save_logs=True, echo=echo,
-        )
-        batch = Path(summary["directory"])
-        name = json.loads((batch / "batch.json").read_text(encoding="utf-8"))["seats"][0]["name"]
-        return {"games": load_games([batch]), "name": name, "batch_dir": str(batch), "halted": summary.get("halted"),
-                "cost_usd": own.cost_usd, "llm_calls": own.calls}
+def play_one(config: EvolutionConfig, card_db: CardDatabase, budget: Budget, decks: Sequence[Path], *, seed: int, out_dir: Path,
+             echo: Callable[[str], None], own: int = 0, takes: Mapping[str, str] | None = None) -> dict:
+    """One game of a pod as the config says, `model` playing the deck at place `own`: the game, the decks' names at the
+    table in the order given, and what it cost."""
+    spent = budget.child()  # what this game spent; games are played at once
+    needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
+    summary = play_forge_batch(
+        list(decks), card_db, games=1, workers=1, seed=seed, llm_seats=config.llm_seats,
+        runner_factory=pilot_runners(config, spent, own=own) if needs_runner else None, budget=spent, max_rounds=config.max_rounds,
+        timeout_seconds=config.timeout, watchdog_seconds=config.watchdog, compact_jsonl=True, forge_root=config.forge_root,
+        heap_mb=config.heap_mb, out_root=out_dir, wait_for_limit=config.wait_for_limit, pilot=config.pilot,
+        library_keys=takes, save_logs=True, echo=echo,
+    )
+    batch = Path(summary["directory"])
+    names = [seat["name"] for seat in json.loads((batch / "batch.json").read_text(encoding="utf-8"))["seats"]]
+    return {"games": load_games([batch]), "names": names, "batch_dir": str(batch), "halted": summary.get("halted"),
+            "cost_usd": spent.cost_usd, "llm_calls": spent.calls}
 
-    return play
+
+def play_out(jobs: Sequence, play: Callable[[Any], tuple[dict, list[str] | None]], rows: list[dict], rows_path: Path, *,
+             workers: int) -> list[str]:
+    """Play the jobs, several at once, adding each game's row to `rows` and its file as it ends. `play` gives the row and
+    why the run must stop, if it must (a limit was reached): the games already begun finish, no more are begun, and the
+    reasons are returned."""
+    lock, stopped, halted = threading.Lock(), threading.Event(), []
+
+    def one(job: Any) -> None:
+        if stopped.is_set():
+            return
+        try:
+            row, halt = play(job)
+        except BaseException:
+            stopped.set()  # a fault of the run, not of a game: the others finish, and it is raised
+            raise
+        with lock:
+            rows.append(row)
+            with rows_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            if halt or row["kind"] == "stopped":
+                halted.extend(halt or [])
+                stopped.set()
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for future in as_completed([pool.submit(one, job) for job in jobs]):
+            future.result()
+    return halted
 
 
-def _read_rows(path: Path) -> list[dict]:
+def spent_budget(config: EvolutionConfig, rows: Sequence[Mapping]) -> Budget:
+    """The run's budget with what its games have cost so far already counted."""
+    return Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd, calls=sum(r["llm_calls"] for r in rows),
+                  cost_usd=sum(r["cost_usd"] for r in rows))
+
+
+def game_echo(echo: Callable[[str], None], label: str) -> Callable[[str], None]:
+    """What a run of many games says of one: its result, and a game that is going on long."""
+    return lambda line: echo(f"[{label}] {line.strip()}") if "seed=" in line or "topped" in line else None
+
+
+def read_rows(path: Path) -> list[dict]:
     """The games played so far; a last line cut short by a kill is dropped, and its game played again."""
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
@@ -262,8 +303,9 @@ def _game_row(result: dict, slots: Sequence[Slot], new: Sequence[int], land: Seq
         return {"kind": "stopped"}
     if _errored(game):
         return {"kind": "error", "error": str(game.get("error") or game.get("win_condition"))[:300]}
-    (record,) = game_records([game], result["name"])
-    seat = next(s for s in game["stats"]["seats"] if s["name"] == result["name"])
+    name = result["names"][0]
+    (record,) = game_records([game], name)
+    seat = next(s for s in game["stats"]["seats"] if s["name"] == name)
     return {"kind": "played", "won": record["won"], "borda": record["borda"], "own_fallbacks": record["own_fallbacks"],
             "other_fallbacks": record["other_fallbacks"], "rounds": game["stats"].get("rounds"),
             "opponents": [s["name"] for s in game["stats"]["seats"] if s is not seat],
@@ -325,48 +367,32 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
     if not design_path.is_file():
         _write_json_atomic(design_path, design)
 
-    rows = _read_rows(rows_path)
+    rows = read_rows(rows_path)
     done = {(r["pair"], r["arm"]) for r in rows if r["kind"] != "stopped"}
     todo = [job for job in jobs if job[:2] not in done]
     if dry_run or not todo:
         return screen_summary(slots, rows, planned=len(jobs))
-    budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd, calls=sum(r["llm_calls"] for r in rows),
-                    cost_usd=sum(r["cost_usd"] for r in rows))
     if player is None:
         assert card_db is not None
-        player = _default_player(config, card_db, budget)
+        budget = spent_budget(config, rows)
+
+        def player(*, deck: Path, opponents: list[Path], **game) -> dict:
+            return play_one(config, card_db, budget, [deck, *opponents], **game)
+
     echo(f"Screening {len(slots)} slot(s): {len(todo)} game(s) to play, {len(done)} already played")
 
-    lock, stopped, halted = threading.Lock(), threading.Event(), []
-
-    def one(job: tuple) -> None:
+    def play(job: tuple) -> tuple[dict, list[str] | None]:
         pair, arm, new, main, takes = job
-        if stopped.is_set():
-            return
         where = out_dir / "pairs" / f"{pair:03d}{arm}"
         where.mkdir(parents=True, exist_ok=True)
         deck = where / "deck.txt"
         deck.write_text(format_decklist_mtgo(commanders, main), encoding="utf-8")
-        try:
-            result = player(deck=deck, takes=takes, opponents=pair_opponents(config.opponents, config.seed, pair),
-                            seed=config.seed + pair, out_dir=where,
-                            echo=lambda line: echo(f"[{pair:03d}{arm}] {line.strip()}") if "seed=" in line or "topped" in line else None)
-            row = {"pair": pair, "arm": arm, "new": list(new), "seed": config.seed + pair, **_game_row(result, slots, new, land),
-                   "cost_usd": result["cost_usd"], "llm_calls": result["llm_calls"], "batch_dir": result["batch_dir"]}
-        except BaseException:
-            stopped.set()  # a fault of the run, not of a game: the others finish, and it is raised
-            raise
-        with lock:
-            rows.append(row)
-            with rows_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-            if result["halted"] or row["kind"] == "stopped":
-                halted.extend(result["halted"] or [])
-                stopped.set()
+        result = player(deck=deck, takes=takes, opponents=pair_opponents(config.opponents, config.seed, pair),
+                        seed=config.seed + pair, out_dir=where, echo=game_echo(echo, f"{pair:03d}{arm}"))
+        return {"pair": pair, "arm": arm, "new": list(new), "seed": config.seed + pair, **_game_row(result, slots, new, land),
+                "cost_usd": result["cost_usd"], "llm_calls": result["llm_calls"], "batch_dir": result["batch_dir"]}, result["halted"]
 
-    with ThreadPoolExecutor(max_workers=max(1, config.workers)) as pool:
-        for future in as_completed([pool.submit(one, job) for job in todo]):
-            future.result()
+    halted = play_out(todo, play, rows, rows_path, workers=config.workers)
     summary = screen_summary(slots, rows, planned=len(jobs))
     if halted:
         summary["halted"] = halted
@@ -380,7 +406,7 @@ def read_screen(out_dir: str | Path) -> dict:
     """The summary of the games a screen has played so far, finished or not."""
     out_dir = Path(out_dir)
     design = json.loads((out_dir / "design.json").read_text(encoding="utf-8"))
-    return screen_summary([Slot(tuple(old), tuple(new)) for old, new in design["slots"]], _read_rows(out_dir / "games.jsonl"))
+    return screen_summary([Slot(tuple(old), tuple(new)) for old, new in design["slots"]], read_rows(out_dir / "games.jsonl"))
 
 
 def screen_summary(slots: Sequence[Slot], rows: Sequence[dict], *, planned: int | None = None) -> dict:
