@@ -39,6 +39,9 @@ uv run fcsim forge check decks/gandalf inventory/anhelo.txt # verify every card 
 uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 20 --workers 4 --llm none   # fast pure-Forge-AI bulk sim
 uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 5 --workers 2 --llm gandalf # Forge rules engine + LLM pilot on your seat
 uv run fcsim forge report games/<forge_batch> --deck gandalf # win rates with 95% CIs, avg win round, and card win% delta when seen
+uv run fcsim forge puzzles survey games/<forge_batch>        # endgame puzzles: the board at the start of each game's last turns, and which wins need no luck; no model
+uv run fcsim forge puzzles build                             # prove those wins against every block and play the opponents have, and keep the ones that hold in puzzles/; no model
+uv run fcsim forge puzzles list                              # the library: opponents, plays, how each is won, whether attacking or random play finds it
 ```
 
 Every command has `--help`, which says what each option does and its default. The commands that

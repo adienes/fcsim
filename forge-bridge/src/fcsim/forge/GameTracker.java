@@ -96,6 +96,11 @@ public final class GameTracker {
         return t != null ? t.currentRound : 0;
     }
 
+    /** Says the round of a game that begins in the middle of one (BridgePuzzle); nothing else about it is tracked. */
+    static void beginAt(Game game, int round) {
+        new GameTracker(game, 0).currentRound = round;
+    }
+
     public GameTracker(Game game, int maxRounds) {
         this.game = game;
         this.maxRounds = maxRounds;

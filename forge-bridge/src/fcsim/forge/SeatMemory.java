@@ -32,6 +32,7 @@ final class SeatMemory {
     private final Player viewer;
     private final Set<Integer> seen = new HashSet<>();
     private Game subscribed;
+    private int shown = MAX_SHOWN;
 
     SeatMemory(Player viewer) {
         this.viewer = viewer;
@@ -66,6 +67,11 @@ final class SeatMemory {
                 }
             }
         }
+    }
+
+    /** From now on every known card of a library is shown: a puzzle may turn on the twentieth. */
+    void showAll() {
+        shown = Integer.MAX_VALUE;
     }
 
     void saw(int cardId) {
@@ -142,7 +148,7 @@ final class SeatMemory {
             known.sort(java.util.Comparator.comparingInt(k -> k.has("from_top") ? k.get("from_top").getAsInt() : k.get("from_bottom").getAsInt()));
             if (!known.isEmpty()) {
                 JsonArray arr = new JsonArray();
-                known.stream().limit(MAX_SHOWN).forEach(arr::add);
+                known.stream().limit(shown).forEach(arr::add);
                 po.add("known_library", arr);
             }
             if (p != viewer) {

@@ -257,8 +257,32 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return true;
     }
 
+    /** While a saved position is dealt (BridgePuzzle), what its cards ask as they enter is not the pilot's to answer. */
+    private boolean muted = false;
+
+    void setMuted(boolean muted) { this.muted = muted; }
+
+    /** Hidden cards the seat is told of at the start of a puzzle, known from then on as cards it has seen. */
+    void tell(CardCollectionView cards) {
+        memory.attach(game);
+        memory.saw(cards);
+        memory.showAll();
+    }
+
+    /** What the log says so far is not news to this seat: how a saved position was put back is none of its business. */
+    void skipLog() {
+        lastLogIndex = game.getGameLog().getAllEntries().size();
+    }
+
+    /** The board as this seat is shown it now, with the hidden cards it knows. */
+    JsonObject view() {
+        JsonObject state = StateSerializer.serialize(game, player, Integer.MAX_VALUE);
+        memory.addTo(state, game);
+        return state;
+    }
+
     private boolean bypassLlm() {
-        return game == null || game.isSimulationCopy() || game.isGameOver() || protocol == null;
+        return muted || game == null || game.isSimulationCopy() || game.isGameOver() || protocol == null;
     }
 
     private String currentStateKey() {
@@ -376,6 +400,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         llmCalls++;
         JsonObject resp = protocol.request(req);
+        if (resp != null && resp.has("save")) { // the board as it is now, for a puzzle: the same question comes again with it
+            req.add("saved", BridgePuzzle.save(game));
+            resp = protocol.request(req);
+        }
+        if (resp != null && resp.has("end_game")) { // the caller has what it came for: the game is over, as a draw
+            game.setGameOver(forge.game.GameEndReason.Draw);
+            return null;
+        }
         if (resp == null) {
             fallback("bridge: no reply from the pilot");
             return null;

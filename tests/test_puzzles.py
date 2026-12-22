@@ -1,0 +1,149 @@
+"""Endgame puzzles: a position is a puzzle only with a line that wins it against every defence and without luck."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from fcsim.agents import Reply
+from fcsim.forge.puzzles import BOARD, Line, attempt, differences, first_answer, play, prove, read_puzzle, replies
+
+PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
+
+
+@pytest.fixture(scope="module")
+def worker():
+    from fcsim.forge.runtime import ForgeError, ForgeWorker, find_java_bin, forge_dir
+    try:
+        forge_dir()
+        find_java_bin("javac")
+    except ForgeError as exc:
+        pytest.skip(f"no Forge checkout to play in: {exc}")
+    with ForgeWorker(one_core=True) as forge:
+        yield forge
+
+
+def _position(mine: dict, theirs: dict) -> dict:
+    """Me to move in my first main phase against one opponent; what a side does not say is 20 life and five Plains to draw."""
+    lines = ["turn=9", "activeplayer=p0", "activephase=MAIN1"]
+    for seat, side in enumerate((mine, theirs)):
+        lines += [f"p{seat}{zone}={cards}" for zone, cards in ({"life": 20, "library": ";".join(["Plains"] * 5)} | side).items()]
+    return {"names": ["Me", "You"], "board": lines, "copies": [], "commander_damage": [], "commander_casts": []}
+
+
+def _line(worker, position: dict, wanted: tuple[str, ...]) -> list[dict]:
+    """The answers of a player who takes the first of `wanted` it is offered, attacks with everything, and else passes."""
+    told: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        hits = [i for w in wanted for i, label in enumerate(labels) if label.startswith(w)]
+        attack = frame["decision"] == "declare_attackers"
+        reply = Line._attack(frame) if attack else {"choices": hits[:1]} if hits else first_answer(frame)
+        told.append({**{k: frame.get(k, "") for k in ("decision", "source", "title", "options", "groups")}, "turn": frame["state"]["turn"],
+                     "phase": frame["state"]["phase"], "labels": [labels[i] for i in reply.get("choices", [])], **reply})
+        return reply
+
+    play(worker, position, 0, answer, first_answer, seed=1)
+    return told
+
+
+def _proof(worker, mine: dict, theirs: dict, *wanted: str):
+    position = _position(mine, theirs)
+    line = _line(worker, position, wanted)
+    return prove(worker, position, 0, lambda: Line(line))
+
+
+def test_a_win_the_opponent_could_have_countered_is_no_puzzle(worker):
+    bolt = {"hand": "Lightning Bolt", "battlefield": "Mountain"}
+    assert _proof(worker, bolt, {"life": 3}, "Cast Lightning Bolt", "You").won
+    held = {"life": 3, "hand": "Counterspell", "battlefield": "Island;Island"}
+    refuted = _proof(worker, bolt, held, "Cast Lightning Bolt", "You")
+    assert not refuted.won and refuted.why == "refuted" and "Cast Counterspell" in refuted.refutation[0]
+    tapped = held | {"battlefield": "Island|Tapped;Island"}
+    assert _proof(worker, bolt, tapped, "Cast Lightning Bolt", "You").won, "a Counterspell they cannot pay for is no defence"
+
+
+def test_a_win_the_opponent_could_have_blocked_is_no_puzzle(worker):
+    you = {"life": 3, "battlefield": "Grizzly Bears"}
+    refuted = _proof(worker, {"battlefield": "Hill Giant"}, you)
+    assert not refuted.won and "Block Me's Hill Giant" in refuted.refutation[0]
+    proof = _proof(worker, {"battlefield": "Hill Giant;Hill Giant"}, you)
+    assert proof.won and proof.questions == 1 and proof.library == "any"
+
+
+def test_a_win_that_needs_its_draw_needs_the_library_shown(worker):
+    mine = {"hand": "Opt", "battlefield": "Mountain;Island", "library": "Lightning Bolt;Plains;Plains;Plains;Plains"}
+    proof = _proof(worker, mine, {"life": 3}, "Cast Opt", "Cast Lightning Bolt", "You")
+    assert proof.won and proof.library == "shown"
+    # Ponder's shuffle comes out as it will, and no order of the library helps: the win is luck
+    ponder = {"hand": "Ponder", "battlefield": "Mountain;Island", "library": "Plains;Plains;Plains;Lightning Bolt"}
+    unsure = _proof(worker, ponder, {"life": 3}, "Cast Ponder", "Yes", "Cast Lightning Bolt", "You")
+    assert not unsure.won and unsure.why in ("the line needs luck", "the line does not win here: an opponent's turn began")
+
+
+def test_a_board_comes_back_with_its_tokens_and_copies(worker):
+    # Forge's own state text makes a Treasure that adds no mana and a copy the card it is printed as
+    position = _position({"battlefield": "T:c_a_treasure_sac;Clone;Hill Giant|Counters:P1P1=2;Mountain|Tapped"}, {"battlefield": "Serra Angel"})
+    position["copies"] = [{"player": 0, "token": False, "place": 0, "of": "Serra Angel", "except": {}}]
+    boards: list[dict] = []
+
+    def save(frame: dict) -> dict:
+        if "saved" not in frame:
+            return {"save": True}
+        boards.append(frame["saved"])
+        return {"end_game": True}
+
+    play(worker, position, 0, save, first_answer, seed=1)
+    (saved,) = boards
+    mine = {c["name"]: c for c in saved["views"][0]["players"][0]["battlefield"]}
+    assert "Add one mana" in mine["Treasure Token"]["text"]
+    assert sorted(mine) == ["Hill Giant", "Mountain", "Serra Angel", "Treasure Token"] and mine["Hill Giant"]["power"] == 5
+    assert [(c["place"], c["of"]) for c in saved["copies"]] == [(0, "Serra Angel")]
+    again = play(worker, saved, 0, lambda _: {"end_game": True}, first_answer, seed=1)
+    assert differences(saved["views"], again["views"]) == []
+
+
+HINTS = re.compile(r"puzzle|lethal|winning|win the game|wins? (this|now)|\bsolution|\bsolve|\bforced|before an opponent|scored|benchmark|find the", re.I)
+
+
+def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker):
+    position = _position({"hand": "Lightning Bolt", "battlefield": "Mountain", "library": "Plains;Island"}, {"life": 3, "hand": "Shock"}) | {"round": 6}
+    puzzle = {"id": "bolt", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False},
+              "scored": "won if the game is won before an opponent takes a turn", "proof": {"plays": ["Cast Lightning Bolt {R}"]}}
+    asked: list[str] = []
+
+    class Model:
+        model, effort = "fake", None
+
+        def ask(self, system: str, prompt: str, schema=None):
+            asked.extend([system, prompt])
+            options = re.findall(r"^\s*\[?(\d+)\]?[:.)]? (.*)$", prompt.split("OPTIONS:")[1], re.M)
+            pick = next((int(i) for i, label in options if label.startswith(("Cast Lightning Bolt", "You"))), 0)
+            return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
+
+    row = attempt(worker, puzzle, Model())
+    assert row["won"] and row["holds"] and row["moves"] == 2 and row["fallbacks"] == 0
+    assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
+    assert "RECENT" not in asked[1], "how the board was set up is not in the log"
+    for text in asked:
+        assert not HINTS.search(text), HINTS.search(text)
+
+
+def test_every_answer_to_a_block_is_tried_once():
+    frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Bear"}, {"group": 1, "label": "Elf"}],
+             "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant", "Block Giant")]}
+    assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4]]
+
+
+@pytest.mark.parametrize("path", PUZZLES, ids=lambda p: p.stem)
+def test_a_puzzle_in_the_library_says_what_it_is(path):
+    puzzle = read_puzzle(path)
+    assert puzzle["id"] == path.stem and set(BOARD) <= set(puzzle["position"])
+    assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
+    assert puzzle["proof"]["line"] and puzzle["proof"]["library"] in ("any", "shown")
+    assert puzzle["shown"]["library"] == (puzzle["proof"]["library"] == "shown")
+    assert "Users" not in json.dumps(puzzle), "a path of this machine"

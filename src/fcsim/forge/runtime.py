@@ -156,11 +156,14 @@ class ForgeWorker:
     in sequence with zero JVM startup overhead per game.
     """
 
-    def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048, boot_timeout_seconds: float = 180.0):
+    def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048, boot_timeout_seconds: float = 180.0,
+                 one_core: bool = False, bridge: str | Path | None = None):
+        self.one_core = one_core  # a JVM runs its collector and compiler beside the game, on as many cores as it finds
         self.forge_root = forge_dir(forge_root)
         self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
-        self.build_dir = ensure_bridge_compiled(self.forge_root)
+        # `bridge`: the compiled classes of another version of the bridge, to replay a game played on it
+        self.build_dir = Path(bridge) if bridge else ensure_bridge_compiled(self.forge_root)
         self.heap_mb = heap_mb
         self.boot_timeout_seconds = boot_timeout_seconds
         self.proc: subprocess.Popen[bytes] | None = None
@@ -178,6 +181,7 @@ class ForgeWorker:
         cmd = [
             java,
             f"-Xmx{self.heap_mb}m",
+            *(("-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC") if self.one_core else ()),
             "-Dio.netty.tryReflectionSetAccessible=true",
             "-Dfile.encoding=UTF-8",
             "-cp",
@@ -428,6 +432,12 @@ class ForgeWorker:
         self.start()
         self._send({"cmd": "probe", **cmd})
         return self._converse("probe_result", f"probe {cmd.get('probe')}", on_decision, watchdog_seconds=watchdog_seconds)
+
+    def run_puzzle(self, cmd: dict, on_decision: Callable[[dict], dict], *, watchdog_seconds: float | None = 240.0) -> dict:
+        """Play a saved position (see BridgePuzzle.java): every seat's questions go to `on_decision`."""
+        self.start()
+        self._send({"cmd": "run_puzzle", **cmd})
+        return self._converse("puzzle_result", "puzzle", on_decision, watchdog_seconds=watchdog_seconds)
 
     def _converse(
         self,

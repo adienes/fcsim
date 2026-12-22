@@ -71,6 +71,7 @@ public final class BridgeMain {
                     case "check_cards" -> handleCheckCards(cmd);
                     case "run_game" -> handleRunGame(cmd);
                     case "run_counterfactual" -> protocol.send(CounterfactualRunner.run(cmd, protocol));
+                    case "run_puzzle" -> protocol.send(BridgePuzzle.run(cmd, protocol));
                     case "probe" -> protocol.send(BridgeProbe.run(cmd, protocol));
                     case "quit" -> {
                         JsonObject bye = new JsonObject();

@@ -1,4 +1,4 @@
-"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|pilots|counterfact`."""
+"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|pilots|puzzles|counterfact`."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 from ..agents import BACKENDS, make_runner
 from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
+from ..forge import puzzles
 from ..forge.evolve import classify_deck_bracket
 from ..forge import (
     EvolutionConfig,
@@ -68,6 +69,36 @@ def _play_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--opponent-model", help="Model for opponent LLM seats")
     parser.add_argument("--opponent-effort", help="Effort for opponent LLM seats")
     parser.add_argument("--wait-for-limit", action="store_true", help="Wait for subscription limit reset instead of stopping")
+
+
+def _puzzles(args: argparse.Namespace) -> int:
+    library = Path(getattr(args, "library", "puzzles"))
+    if args.puzzles_action == "survey":
+        puzzles.survey([Path(g) for g in args.games], Path(args.out), limit=args.limit, seed=args.seed, workers=args.workers,
+                       bridge=Path(args.bridge) if args.bridge else None)
+        return 0
+    if args.puzzles_action == "build":
+        rows = puzzles.worth_proving(puzzles.read_journal(Path(args.survey) / "survey.jsonl"))
+        if args.names:
+            rows = [r for r in rows if r["name"] in args.names]
+        puzzles.build(Path(args.survey), library, rows, workers=args.workers, max_seconds=args.max_seconds)
+        return 0
+    if args.puzzles_action == "show":
+        print(puzzles.render_puzzle(puzzles.read_puzzle(library / f"{args.id}.json"), solution=args.solution))
+        return 0
+    found = [puzzles.read_puzzle(p) for p in sorted(library.glob("*.json"))]
+    if args.puzzles_action == "list":
+        print(puzzles.render_library(found))
+        return 0
+    broken = 0
+    with ForgeWorker(one_core=True) as worker:
+        for puzzle in found:
+            if args.ids and puzzle["id"] not in args.ids:
+                continue
+            proof = puzzles.check_puzzle(worker, puzzle)
+            broken += not proof.won
+            print(f"{puzzle['id']}: {proof.why} ({proof.runs} games)" + "".join(f"\n  {r}" for r in proof.refutation))
+    return 1 if broken else 0
 
 
 def _play_settings(args: argparse.Namespace) -> dict:
@@ -267,6 +298,29 @@ def parsers(commands) -> None:
     _play_options(pil)
     pil.add_argument("--json", action="store_true", help="Print the full summary as JSON")
     shared.model_options(pil, audited=False, cost_default=10.0, effort_default="low")
+
+    puz = sub.add_parser("puzzles", help="Endgame puzzles from recorded games: a win to find, proved to hold whatever the opponents do")
+    steps = puz.add_subparsers(dest="puzzles_action", required=True)
+    find = steps.add_parser("survey", help="Save the board at the start of each recorded game's last turns, and say which wins need no luck")
+    find.add_argument("games", nargs="+", help="Directories of recorded games (batches with decisions/ and logs/)")
+    find.add_argument("--out", default="games/puzzles/survey", help="Where the boards go (default games/puzzles/survey); the same command again goes on")
+    find.add_argument("--bridge", help="Compiled classes of the bridge version the games were played on, if it is not the present one")
+    find.add_argument("--limit", type=int, help="Only the first N games of the order --seed draws")
+    find.add_argument("--seed", type=int, default=1, help="Seed of the order the games are taken in (default 1)")
+    make = steps.add_parser("build", help="Prove surveyed wins against every defence, and add each one that holds to the library")
+    make.add_argument("names", nargs="*", help="Surveyed games by name (default: all, those with most opponents and plays first)")
+    make.add_argument("--survey", default="games/puzzles/survey", help="The survey to take them from (default games/puzzles/survey)")
+    make.add_argument("--max-seconds", type=float, default=600.0, help="Give up a proof after this long (default 600)")
+    for step in (find, make):
+        step.add_argument("--workers", type=int, default=4, help="Forge JVMs, a core each (default 4)")
+    listed = steps.add_parser("list", help="The library, the shortest lines first")
+    shown = steps.add_parser("show", help="One puzzle as its player sees it")
+    shown.add_argument("id")
+    shown.add_argument("--solution", action="store_true", help="With the plays that win")
+    again = steps.add_parser("check", help="Prove puzzles again, after a change to Forge or the bridge")
+    again.add_argument("ids", nargs="*", help="Puzzles by id (default: all)")
+    for step in (make, listed, shown, again):
+        step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
     cf = sub.add_parser(
         "counterfact",
@@ -521,6 +575,9 @@ def _run_forge(args: argparse.Namespace) -> int:
                               out_dir=Path(args.out), seed=args.seed, **_play_settings(args))
         shared.show(args, run_pilots(cfg, args.games), render_pilots)
         return 0
+
+    if action == "puzzles":
+        return _puzzles(args)
 
     if action == "counterfact":
         if args.summarize:
