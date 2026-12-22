@@ -229,7 +229,9 @@ _SAME = ("base_deck", "opponents", "target_bracket", "locked_cards", "land_bound
 def play_one(config: EvolutionConfig, card_db: CardDatabase, budget: Budget, decks: Sequence[Path], *, seed: int, out_dir: Path,
              echo: Callable[[str], None], own: int = 0, takes: Mapping[str, str] | None = None) -> dict:
     """One game of a pod as the config says, `model` playing the deck at place `own`: the game, the decks' names at the
-    table in the order given, and what it cost."""
+    table in the order given, and what it cost now. A game broken off in `out_dir` (a limit, the budget, a kill) goes on
+    from its last answer."""
+    past = broken_off(out_dir) if config.pilot == "llm" else None
     spent = budget.child()  # what this game spent; games are played at once
     needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
     summary = play_forge_batch(
@@ -237,12 +239,24 @@ def play_one(config: EvolutionConfig, card_db: CardDatabase, budget: Budget, dec
         runner_factory=pilot_runners(config, spent, own=own) if needs_runner else None, budget=spent, max_rounds=config.max_rounds,
         timeout_seconds=config.timeout, watchdog_seconds=config.watchdog, compact_jsonl=True, forge_root=config.forge_root,
         heap_mb=config.heap_mb, out_root=out_dir, wait_for_limit=config.wait_for_limit, pilot=config.pilot,
-        library_keys=takes, save_logs=True, echo=echo,
+        library_keys=takes, save_logs=True, recorded=past, echo=echo,
     )
     batch = Path(summary["directory"])
+    if past is not None and any(str(game.get("stopped", "")).startswith("RecordMismatch") for game in load_games([batch])):
+        echo(f"seed={seed} cannot go on from its record, so it is played again from the start: {'; '.join(summary.get('halted') or [])}")
+        for log in out_dir.glob("*/decisions/*.jsonl"):
+            log.rename(log.with_suffix(".unusable"))
+        return play_one(config, card_db, budget, decks, seed=seed, out_dir=out_dir, echo=echo, own=own, takes=takes)
     names = [seat["name"] for seat in json.loads((batch / "batch.json").read_text(encoding="utf-8"))["seats"]]
     return {"games": load_games([batch]), "names": names, "batch_dir": str(batch), "halted": summary.get("halted"),
             "cost_usd": spent.cost_usd, "llm_calls": spent.calls}
+
+
+def broken_off(where: Path) -> Path | None:
+    """The decisions log to go on from, for a game that has no result yet: the longest, since each attempt's log begins with
+    the answers it was given from the one before."""
+    logs = [(sum(1 for _ in log.open("rb")), log) for log in where.glob("*/decisions/*.jsonl")]
+    return max(logs)[1] if logs else None
 
 
 def play_out(jobs: Sequence, play: Callable[[Any], tuple[dict, list[str] | None]], rows: list[dict], rows_path: Path, *,

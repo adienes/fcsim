@@ -19,7 +19,7 @@ import random
 import re
 import sys
 import time
-from collections import Counter
+from collections import Counter, deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -564,6 +564,34 @@ class Pilot:
             out(line)
 
 
+class RecordMismatch(Halt):
+    """A game broken off cannot go on from its record: Forge asks another question than it asked then (the bridge, Forge or
+    the deck has changed since)."""
+
+
+def _option_keys(question: dict) -> list[tuple[int, str, int]]:
+    """What tells each option apart whatever its index: its group, its label, and which of those alike it is."""
+    seen: Counter[tuple[int, str]] = Counter()
+    keys = []
+    for option in question.get("options") or []:
+        said = (option.get("group", -1), option["label"])
+        keys.append((*said, seen[said]))
+        seen[said] += 1
+    return keys
+
+
+def recorded_answers(decisions: Path) -> dict[str, deque[dict]]:
+    """Each seat's answers in a game's decisions log, in order; a last line cut short by a kill is dropped."""
+    answers: dict[str, deque[dict]] = {}
+    for line in decisions.read_text(encoding="utf-8").splitlines():
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            break
+        answers.setdefault(record["seat_name"], deque()).append(record)
+    return answers
+
+
 @dataclass(kw_only=True)
 class SeatAgent(Pilot):
     """One LLM-piloted seat: asks its runner, checks the answer against the frame, and asks once more if it broke a rule."""
@@ -581,8 +609,37 @@ class SeatAgent(Pilot):
     # The seat's latest plan, {"text", "round"}: shown with each decision, so a plan outlives the conversation it was made in
     # (until 2026-12-20 the conversation was the only memory, restarted every --session-turns decisions or never kept).
     plan: dict = field(default_factory=dict)
+    # The seat's answers in this same game when it was broken off (`recorded_answers`): given again, at no cost, before the
+    # runner is asked anything. The game is dealt from its seed, so it comes to where it stopped, and goes on from there.
+    recorded: deque[dict] = field(default_factory=deque)
+
+    def _keep_plan(self, said: object, round_: int) -> None:
+        if isinstance(said, str) and said.strip():
+            self.plan = {"text": said.strip()[:PLAN_MAX_CHARS], "round": round_}
+
+    def _repeat(self, frame: dict, past: dict) -> dict:
+        """The recorded answer, if this is the question it answered; its options may come in another order (Forge keeps some
+        in sets). It counts in the seat's calls and cost: they are the whole game's, where the run's budget counts only what
+        is asked now."""
+        now, then = _option_keys(frame), _option_keys(past)
+        if frame.get("decision") != past["decision"] or ("fallback" not in past and (
+                frame.get("title", "") != past["title"] or sorted(now) != sorted(then))):
+            raise RecordMismatch(f"{self.name} was asked {past['decision']} {past.get('title', '')!r} in round {past['round']}, "
+                                 f"and is now asked {frame.get('decision')} {frame.get('title', '')!r}")
+        if "fallback" in past:
+            return self._fallback(frame, past["fallback"])
+        self.calls += 1
+        self.cost_usd += past["cost_usd"] or 0.0
+        self.unpriced_calls += past["cost_usd"] is None
+        self._keep_plan(past.get("plan"), past["round"])
+        data = {k: past[k] for k in ("number", "choices", "why", "plan") if k in past}
+        if now != then:
+            data["choices"] = [now.index(then[i]) for i in data["choices"]]
+        return self._record(frame, data, past["seconds"], past["cost_usd"])
 
     def _decide(self, frame: dict) -> dict:
+        if self.recorded:
+            return self._repeat(frame, self.recorded.popleft())
         decision = frame.get("decision", "")
         if decision not in DECISIONS:
             return self._fallback(frame, f"no such decision {decision!r}")
@@ -613,9 +670,7 @@ class SeatAgent(Pilot):
             cost += reply.estimated_cost_usd or 0.0
             err = err or check_answer(frame, reply.data)
             if err is None:
-                said = reply.data.get("plan")
-                if isinstance(said, str) and said.strip():
-                    self.plan = {"text": said.strip()[:PLAN_MAX_CHARS], "round": (frame.get("state") or {}).get("round", 0)}
+                self._keep_plan(reply.data.get("plan"), (frame.get("state") or {}).get("round", 0))
                 return self._record(frame, reply.data, spent, round(cost, 6))
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")

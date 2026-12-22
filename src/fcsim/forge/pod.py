@@ -8,6 +8,7 @@ import random
 import secrets
 import threading
 import time
+from collections import deque
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -17,7 +18,7 @@ from ..agents import Budget, Halt, LimitReached, Runner
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..play.gamedir import slug
 from ..workshop.project import deck_argument
-from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt
+from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, recorded_answers
 from .report import aggregate_forge, render_report
 from .runtime import ForgeWorker
 from .stats import latin_square_schedule
@@ -141,6 +142,7 @@ def play_forge_batch(
     wait_for_limit: bool = False,
     pilot: str = "llm",
     library_keys: Mapping[str, str] | None = None,
+    recorded: Path | None = None,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Run 1 to N games of a custom Commander pod on MTG Forge with optional LLM-piloted seats.
@@ -158,9 +160,14 @@ def play_forge_batch(
 
     `library_keys` names, for cards of the first deck, the card whose place in the shuffled library each takes: the card it
     replaced, so that a list and its swapped version are shuffled alike on one seed.
+
+    `recorded` is the decisions log of this same game (one game, on its seed) broken off before its end: the models' answers
+    in it are given again, and the game goes on from there.
     """
     if pilot not in ("llm", "random"):
         raise ValueError(f"Unknown pilot {pilot!r}: 'llm' or 'random'.")
+    if recorded is not None and (games != 1 or seed is None or pilot != "llm"):
+        raise ValueError("A recorded game goes on as one game, on its own seed, with models for pilots.")
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
 
@@ -179,6 +186,7 @@ def play_forge_batch(
     if llm_original_indices and pilot == "llm" and runner_factory is None:
         raise ValueError("LLM seats requested but no runner_factory was provided.")
 
+    answers = recorded_answers(recorded) if recorded is not None else {}
     base_seed = seed if seed is not None else secrets.randbelow(2**31)
     include_log = (bool(llm_original_indices) or (games <= 5 and not compact_jsonl)) if save_logs is None else save_logs
 
@@ -293,6 +301,7 @@ def play_forge_batch(
                     echo=safe_echo if games == 1 else None,
                     notify=safe_echo,
                     wait_for_limit=wait_for_limit,
+                    recorded=answers.get(s["name"]) or deque(),
                 )
 
         def handle_decision(frame: dict) -> dict:

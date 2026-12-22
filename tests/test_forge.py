@@ -14,6 +14,7 @@ from fcsim.cli import parser
 from fcsim.forge.agent import (
     DECISIONS,
     RandomPilot,
+    RecordMismatch,
     SeatAgent,
     answer_schema,
     build_system_prompt,
@@ -21,6 +22,7 @@ from fcsim.forge.agent import (
     clean_text,
     format_decision_prompt,
     format_state,
+    recorded_answers,
 )
 from fcsim.forge.pod import resolve_llm_seats
 from fcsim.forge.report import aggregate_forge, render_against, render_report, wilson_ci
@@ -109,6 +111,32 @@ def test_a_spent_budget_stops_the_game_instead_of_handing_it_to_forge(tmp_path: 
         agent.decide(_ATTACK)
     assert (agent.calls, agent.fallbacks) == (2, 0)
     assert len(log_path.read_text(encoding="utf-8").splitlines()) == 2  # no fallback written for the halted decision
+
+
+def test_a_game_broken_off_goes_on_from_its_recorded_answers(tmp_path: Path):
+    def agent(answers: list[dict], log: str, **kw) -> SeatAgent:
+        return SeatAgent(seat_index=0, name="Gandalf", runner=FakeRunner(answers), system_prompt="sys", decisions_log=tmp_path / log, **kw)
+
+    play = _frame("choose_action", ["Play Island", "Pass priority (go on to the next step)"])
+    first = agent([{"choices": [0], "why": "Keep.", "plan": "Ramp, then Gandalf."}, {"choices": [0], "why": "Land."}], "a.jsonl")
+    first.decide(_MULLIGAN), first.decide(play), first.decide({"decision": "no_such"})  # the last one goes to Forge's AI
+    with (tmp_path / "a.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write('{"seat": 0, "seat_na')  # the kill came as a line was written
+    past = recorded_answers(tmp_path / "a.jsonl")["Gandalf"]
+    assert len(past) == 3
+    again = agent([{"number": 7, "why": "All in."}], "b.jsonl", recorded=past)
+    assert again.decide(_MULLIGAN)["choices"] == [0] and again.decide(play)["choices"] == [0]
+    assert again.decide({"decision": "no_such"})["fallback_ai"] and not again.runner.asked  # nothing asked so far
+    assert again.decide(_X)["number"] == 7
+    assert "Ramp, then Gandalf." in again.runner.asked[0]["prompt"]  # the plan outlives the break
+    assert (again.calls, again.fallbacks, again.cost_usd) == (3, 1, pytest.approx(0.03))  # the whole game's
+    a, b = ((tmp_path / name).read_text(encoding="utf-8").splitlines() for name in ("a.jsonl", "b.jsonl"))
+    assert b[:3] == a[:3] and len(b) == 4  # so a second break goes on from the second log
+    turned = _frame("choose_action", ["Pass priority (go on to the next step)", "Play Island"])  # the same options, reordered
+    other = agent([], "d.jsonl", recorded=recorded_answers(tmp_path / "b.jsonl")["Gandalf"])
+    assert other.decide(_MULLIGAN)["choices"] == [0] and other.decide(turned)["choices"] == [1]
+    with pytest.raises(RecordMismatch, match="now asked choose_number"):
+        agent([], "c.jsonl", recorded=recorded_answers(tmp_path / "b.jsonl")["Gandalf"]).decide(_X)
 
 
 def test_engine_text_reads_as_a_player_would_read_it():
@@ -1771,6 +1799,9 @@ for line in sys.stdin:
         print(json.dumps({"kind": "error", "code": "worker_error", "message": "OutOfMemoryError: Java heap space"}), flush=True)
     elif cmd.get("seed") == 2:
         sys.exit(1)
+    elif cmd.get("seed") == 4:
+        print(json.dumps({"kind": "decision", "decision": "choose_action"}), flush=True)
+        sys.exit(1)
     elif cmd.get("seed") == 3:
         print(json.dumps({"kind": "error", "code": "worker_error", "message": "IllegalArgumentException: Card not found"}), flush=True)
     elif cmd.get("cmd") == "run_game":
@@ -1795,8 +1826,12 @@ def test_a_worker_that_crashes_loses_its_game_and_plays_the_next(monkeypatch, tm
     monkeypatch.setattr(runtime.subprocess, "Popen", lambda cmd, **kw: real([sys.executable, str(script)], **kw))
     seats = [{"name": "A"}, {"name": "B"}]
     with runtime.ForgeWorker() as worker:
-        for seed, why in ((1, "OutOfMemoryError"), (2, "exited unexpectedly")):
-            lost = worker.run_game(game_id="g", seed=seed, seats=seats)
+        def think(frame):
+            worker.proc.wait()  # the JVM dies while the pilot thinks
+            return {"choices": [0]}
+
+        for seed, why in ((1, "OutOfMemoryError"), (2, "exited unexpectedly"), (4, "gone before it could be written to")):
+            lost = worker.run_game(game_id="g", seed=seed, seats=seats, on_decision=think)
             assert why in lost["error"] and lost["win_condition"] == "Crash" and lost["is_draw"] and "winner" not in lost
             assert worker.run_game(game_id="h", seed=9, seats=seats)["winner"] == "A"  # on a fresh JVM
         with pytest.raises(runtime.ForgeError, match="Card not found"):  # a fault of the set-up stops the run

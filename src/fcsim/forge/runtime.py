@@ -234,7 +234,7 @@ class ForgeWorker:
             self.proc.stdin.write(payload)
             self.proc.stdin.flush()
         except (BrokenPipeError, OSError) as exc:
-            raise ForgeError(f"Failed writing to Forge worker stdin: {exc}") from exc
+            raise ForgeCrashError(f"Forge worker gone before it could be written to: {exc}") from exc  # it died while a pilot thought
 
     def _read_frame(self, *, deadline: float | None = None) -> dict | None:
         """Read one newline-delimited JSON frame from stdout with optional monotonic watchdog deadline.
