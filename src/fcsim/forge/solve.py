@@ -46,10 +46,12 @@ def answers(frame: Mapping, *, mine: bool) -> list[dict]:
     first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`."""
     most = MOST_REPLIES
     if "number_min" in frame:
-        span = list(range(frame["number_max"], frame["number_min"] - 1, -1))
-        if len(span) > most and not mine:
+        lo, hi = frame["number_min"], frame["number_max"]  # up to 2**31: never written out
+        if hi - lo < most:
+            return [{"number": n} for n in range(hi, lo - 1, -1)]
+        if not mine:
             raise TooWide(frame.get("title", ""))
-        return [{"number": n} for n in span[:most]]
+        return [{"number": n} for n in (*range(hi, hi - most // 2, -1), *range(lo, lo + most // 2))]
     options = frame["options"]
     if frame.get("groups"):
         per: list[list[int]] = []
@@ -75,7 +77,7 @@ def answers(frame: Mapping, *, mine: bool) -> list[dict]:
     if frame.get("ordered") and lo == hi == len(options):
         orders = list(itertools.islice(itertools.permutations(range(len(options))), 7))
         return [{"choices": list(o)} for o in (orders if len(orders) <= 6 else orders[:1])]
-    pool = [i for i, o in enumerate(options) for _ in range(o.get("copies", 1) if frame.get("repeats") else 1)]
+    pool = [i for i, o in enumerate(options) for _ in range(min(hi, o.get("copies", 1)) if frame.get("repeats") else 1)]
     picks: dict[tuple[str, ...], list[int]] = {}
     for n in range(min(hi, len(pool)), lo - 1, -1):
         for pick in itertools.islice(itertools.combinations(pool, n), 4000):

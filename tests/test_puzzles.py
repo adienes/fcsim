@@ -219,3 +219,15 @@ def test_a_mana_ability_that_gives_something_up_is_a_play_of_its_own(worker):
     asked.clear()
     play(worker, _position({"battlefield": "Mountain;Sol Ring;Llanowar Elves"}, {}), 0, answers(), first_answer, seed=1)
     assert not [f for f in asked if f["decision"] == "choose_action"], "mana that costs only a tap is no play, and wakes no one"
+
+
+def test_a_number_without_a_limit_is_not_written_out():
+    # "Choose a number" goes up to 2**31: a list of them all took 100 GB, and the machine with it (2026-12-23)
+    from fcsim.forge.solve import TooWide, answers
+
+    frame = {"decision": "choose_number", "title": "How many", "number_min": 0, "number_max": 2**31 - 1}
+    mine = [r["number"] for r in answers(frame, mine=True)]
+    assert len(mine) == 60 and mine[0] == 2**31 - 1 and {0, 1, 2} <= set(mine)
+    with pytest.raises(TooWide):
+        answers(frame, mine=False)
+    assert [r["number"] for r in answers(frame | {"number_max": 3}, mine=False)] == [3, 2, 1, 0]
