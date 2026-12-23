@@ -1273,6 +1273,30 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 // Skip abilities that throw during speculative legality checks
             }
         }
+        // Mana abilities that cost more than a tap are plays too: what they give up is the point of them (Ashnod's Altar in a
+        // loop, a Food for Gilded Goose under Ygra), and Vivi Ornitier's {0} is mana Forge's payer does not find. Until
+        // 2026-12-23 they were only ever used by that payer, on creatures of its choosing. They wake the pilot by
+        // themselves only on its own turn, or in a puzzle, where every answer of an opponent is to be tried.
+        boolean mine = game.getPhaseHandler().isPlayerTurn(player);
+        if (!results.isEmpty() || mine || offersEveryMana) {
+            Set<String> alikeMana = new HashSet<>();
+            for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                for (SpellAbility ma : c.getManaAbilities()) {
+                    try {
+                        ma.setActivatingPlayer(player);
+                        boolean ownWay = givesUpMore(ma);
+                        if (!ownWay && !(sacrificesItself(ma) && !results.isEmpty()) || failedKeysInState.contains(saKey(ma))
+                                || !ma.canPlay() || !ComputerUtilCost.canPayCost(ma, player, false)
+                                || !alikeMana.add(sameKey(c) + ma.getDescription())) {
+                            continue;
+                        }
+                        results.add(ma);
+                    } catch (Exception ignored) {
+                        // as above
+                    }
+                }
+            }
+        }
         // Plays the pilot cannot tell apart are offered once: two "you may play" permissions on one card (Flameshape's)
         // made two options "Cast Narset's Reversal (face down) {U}{U} from exile" (pod 1302, 2026-12-19 Haiku suite).
         Set<String> shown = new HashSet<>();
@@ -1283,6 +1307,33 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return !shown.add(o.get("card_id").getAsInt() + "|" + o.get("label").getAsString());
         });
         return results;
+    }
+
+    /** In a puzzle every seat is offered its mana abilities whenever it has priority. */
+    private boolean offersEveryMana = false;
+
+    void offerEveryMana() { offersEveryMana = true; }
+
+    /** Whether a mana ability costs something other than a tap, mana, or its own source: another card, life, or nothing at all. */
+    private static boolean givesUpMore(SpellAbility ma) {
+        Cost cost = ma.getPayCosts();
+        if (cost == null || cost.isFree() && !cost.hasTapCost()) {
+            return cost != null; // Vivi Ornitier's {0}
+        }
+        if (cost.hasManaCost()) {
+            return false;
+        }
+        for (forge.game.cost.CostPart part : cost.getCostParts()) {
+            if (part instanceof CostPartWithList && !part.payCostFromSource() && !(part instanceof CostTapType)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean sacrificesItself(SpellAbility ma) {
+        Cost cost = ma.getPayCosts();
+        return cost != null && !cost.hasManaCost() && cost.getCostParts().stream().anyMatch(p -> p instanceof CostSacrifice && p.payCostFromSource());
     }
 
     private static String saKey(SpellAbility sa) {

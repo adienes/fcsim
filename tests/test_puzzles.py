@@ -187,3 +187,35 @@ def test_a_puzzle_in_the_library_says_what_it_is(path):
     assert puzzle["proof"]["line"] and puzzle["proof"]["library"] in ("any", "shown")
     assert puzzle["shown"]["library"] == (puzzle["proof"]["library"] == "shown")
     assert "Users" not in json.dumps(puzzle), "a path of this machine"
+
+
+def test_a_mana_ability_that_gives_something_up_is_a_play_of_its_own(worker):
+    # Sonnet's Ygra won but for the Food it could not feed to Gilded Goose, and Opus could not choose what Ashnod's Altar ate:
+    # the bridge left such abilities to Forge's payer, which used them only to pay, on creatures of its own choice
+    asked: list[dict] = []
+
+    def answers(*wanted: str):
+        left = list(wanted)
+
+        def answer(frame: dict) -> dict:
+            asked.append(frame)
+            labels = [o["label"] for o in frame.get("options") or []]
+            if left and (hits := [i for i, label in enumerate(labels) if label.startswith(left[0])]):
+                left.pop(0)
+                return {"choices": hits[:1]}
+            return first_answer(frame)
+        return answer
+
+    altar = _position({"battlefield": "Ashnod's Altar;Hill Giant;Grizzly Bears;Zulaport Cutthroat"}, {"life": 1})
+    result = play(worker, altar, 0, answers("Activate Ashnod's Altar: Sacrifice a creature: Add {C}{C}", "Grizzly Bears"), first_answer, seed=1)
+    assert result["won"] and result["players"]["You"]["lost"] == "LifeReachedZero", "Cutthroat drains for the creature the pilot chose"
+    assert any(f["decision"] == "choose_cards" and "Sacrifice 1 to pay" in f["title"] for f in asked)
+
+    asked.clear()
+    vivi = _position({"hand": "Lightning Bolt", "battlefield": "Vivi Ornitier|Counters:P1P1=1"}, {"life": 4})
+    result = play(worker, vivi, 0, answers("Activate Vivi Ornitier: {0}: Add", "red", "Cast Lightning Bolt", "You"), first_answer, seed=1)
+    assert result["won"], "Vivi's own mana pays for the Bolt that ends it"
+
+    asked.clear()
+    play(worker, _position({"battlefield": "Mountain;Sol Ring;Llanowar Elves"}, {}), 0, answers(), first_answer, seed=1)
+    assert not [f for f in asked if f["decision"] == "choose_action"], "mana that costs only a tap is no play, and wakes no one"

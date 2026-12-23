@@ -434,7 +434,10 @@ final class BridgePuzzle {
                 if (cmd.has("show_library") && cmd.get("show_library").getAsBoolean()) {
                     pilot.tell(solver.getCardsIn(ZoneType.Library));
                 }
-                lobbies.forEach(lp -> lp.getLastController().setMuted(false));
+                lobbies.forEach(lp -> {
+                    lp.getLastController().setMuted(false);
+                    lp.getLastController().offerEveryMana();
+                });
                 JsonArray views = new JsonArray();
                 lobbies.forEach(lp -> views.add(lp.getLastController().view()));
                 res.add("views", views);
