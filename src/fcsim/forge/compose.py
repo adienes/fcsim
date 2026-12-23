@@ -163,15 +163,17 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
     played = {m[1] for w in says if (m := _PLAYED.match(w))}
     order = [k for k in pages if search.nodes[k].mine and len(search.nodes[k].replies) > 1]
     share: dict[str, float] = {}
-    traps = 0
+    traps = single = 0
     for n, at in enumerate(order[:most]):
         node = search.nodes[at]
         try:
             values = search.settle_all(at, games)
         except (OutOfBudget, TooWide):
             break  # what has been looked at stands
-        share[at] = sum(bool(v) for v in values) / len(values)
-        losing = [i for i, v in enumerate(values) if not v]
+        # one not shown to win or to lose counts half: counted as lost, it made puzzles look harder than they were
+        share[at] = sum(0.5 if v is None else v for v in values) / len(values)
+        losing = [i for i, v in enumerate(values) if v is False]
+        single += len(values) >= 3 and sum(v is not False for v in values) == 1
         if n < looked and losing:
             free = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_runs=len(losing) * 25)
             free.deadline = search.deadline
@@ -201,9 +203,8 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
 
     chance, decisions = down(search.root)
     root = search.nodes[search.root]
-    first = [t is True or isinstance(t, str) and search.nodes[t].value is True for t in root.then] if root.mine else []
-    only = sum(1 for k, s in share.items() if len(search.nodes[k].replies) >= 3 and s <= 1.001 / len(search.nodes[k].replies))
-    return Measure(chance, only, decisions, (sum(first), len(first)), traps, len(pages), sum(1 for k in pages if not search.nodes[k].mine and len(search.nodes[k].replies) > 1),
+    first = [t is not False and (not isinstance(t, str) or search.nodes[t].value is not False) for t in root.then] if root.mine else []
+    return Measure(chance, single, decisions, (sum(first), len(first)), traps, len(pages), sum(1 for k in pages if not search.nodes[k].mine and len(search.nodes[k].replies) > 1),
                    len(played), any(p in set(key) for p in played))
 
 
