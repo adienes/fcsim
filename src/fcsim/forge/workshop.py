@@ -169,6 +169,38 @@ def unknown_cards(design: Mapping, database: CardDatabase, known: frozenset[str]
     return wrong
 
 
+def hinted(design: Mapping) -> frozenset[str]:
+    """The cards its designer says win it: its "line", or those of the position named after the words "winning line"."""
+    if design.get("line"):
+        return frozenset(design["line"])
+    told = re.split(r"winning line", design.get("idea") or "", flags=re.IGNORECASE)[-1]
+    return frozenset(name for side in (design["me"], design["them"]) for zone in ZONES for c in side.get(zone) or () if (name := c.split("|")[0]) in told and name not in FILLER)
+
+
+def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search | None, str]:
+    """A won search of a design, or why there is none. First with few plays, as many as its line has and one or two more: that
+    leaves most of what there is to try out, and a win is a win."""
+    end = time.monotonic() + seconds
+    hints = hinted(design)
+    own = {c.split("|")[0] for zone in ZONES for c in design["me"].get(zone) or ()}
+    few = max(2, len(hints & own))
+    why = ""
+    for plays, share in ((few, 0.35), (few + 2, 0.6), (None, 1.0)):
+        search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share)
+        search.combats, search.hints, search.plays = 400, hints, plays
+        try:
+            if plays == few and scouted(search, seconds / 8) is False:
+                return None, "not won even if the opponent does nothing"
+            if search.solve():
+                return search, ""
+            if plays is None:
+                doubt = ", as far as they were followed" if search.nodes[search.root].doubt else ""
+                return None, f"the opponent can stop every line{doubt}: {' > '.join(search.refuted())}"
+        except (TooWide, OutOfBudget) as exc:
+            why = f"not settled, {type(exc).__name__} {exc}"
+    return None, why
+
+
 def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, echo: Callable[[str], None] = _say) -> None:
     """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong."""
     _end_if_it_grows()
@@ -184,18 +216,15 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         wrong = unknown_cards(design, database, known)
         if wrong:
             return row | {"result": f"{design['name']}: no such card: {', '.join(wrong)}"}
-        search = Search(worker, design["position"], 0, max_seconds=max_seconds)
-        search.combats = 400
+        search, why = proved(worker, design, max_seconds)
+        if search is None:
+            return row | {"result": f"{design['name']}: {why}"}
         try:
-            if scouted(search, max_seconds / 5) is False:
-                return row | {"result": f"{design['name']}: not won even if the opponent does nothing"}
-            if not search.solve():
-                return row | {"result": f"{design['name']}: the opponent can stop every line" + (", as far as they were followed" if search.nodes[search.root].doubt else "")}
             search = shortest(worker, design["position"], "win", max_seconds, search.book())
             search.deadline = time.monotonic() + max_seconds
             found = measure(search, None)
         except (TooWide, OutOfBudget) as exc:
-            return row | {"result": f"{design['name']}: not settled, {type(exc).__name__} {exc}"}
+            return row | {"book": search.book(), "result": f"{design['name']}: won, but not measured, {type(exc).__name__} {exc}"}
         sure = check_book(worker, design["position"], 0, found.book, most=1500, max_seconds=60)
         told = found.told()
         if not sure[0]:
@@ -242,7 +271,7 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
 def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> list[tuple[str, dict]]:
     found = [(row["key"], row["puzzle"]) for journal in composed for row in read_journal(journal) if "puzzle" in row]
     for row in (*read_journal(published), *read_journal(designed)):
-        if "book" in row:
+        if "checked" in row and "book" in row:
             source = {"published": row["name"], "url": row["url"]} if "url" in row else {"designed": row["name"], "by": row["by"]}
             found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "goal": "win", "position": row["position"], "book": row["book"],
                                        "checked": row["checked"][-2:], "source": source}))

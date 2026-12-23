@@ -172,6 +172,7 @@ class Search:
         self.luck: dict[tuple[bool, int], list[int]] = {}  # how often an answer, by what it says, was on the winning side
 
     combats = MOST_COMBATS
+    hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
@@ -246,6 +247,10 @@ class Search:
                 node = self.nodes[key] = Node(mine, slim, replies, tuple(way))
                 if self.root is None:
                     self.root = key
+                if mine and self.hints:
+                    for i, mark in enumerate(node.marks):
+                        if (True, mark) not in self.luck and any(h in node.word(i) for h in self.hints):
+                            self.luck[True, mark] = [6, 6]
             if path:
                 before, i = path[-1]
                 if self.nodes[before].then[i] is None or self.nodes[before].value is None:  # what a settled position rests on stays
@@ -405,6 +410,23 @@ class Search:
                 self.settle(after, games)
         return [self.known(node, i) for i in range(len(node.then))]
 
+    def refuted(self, most: int = 12) -> list[str]:
+        """How the opponents stop what seemed the likeliest way to win, where they can: what was said, passes left out."""
+        words: list[str] = []
+        key: object = self.root
+        seen: set[str] = set()
+        while isinstance(key, str) and key not in seen and len(words) < most:
+            seen.add(key)
+            node = self.nodes[key]
+            tried = [i for i, t in enumerate(node.then) if t is not None and (node.mine or self._numbers(node, i, set())[1] == 0)]
+            if not tried:
+                break
+            i = max(tried, key=lambda i: (self._hope(node, i), -i))
+            if len(node.replies) > 1 and not node.word(i).startswith("Pass"):
+                words.append(("" if node.mine else "THEY: ") + node.word(i)[:70])
+            key = node.then[i]
+        return words
+
     # -- what the solution is like -----------------------------------------------------------------
 
     def book(self) -> list[dict]:
@@ -503,6 +525,7 @@ def scouted(search: Search, seconds: float) -> bool | None:
     """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
     none even so; None: none was found in the time."""
     scout = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_seconds=seconds, **search.options)
+    scout.hints = search.hints
     try:
         found: bool | None = scout.solve()
     except OutOfBudget:
