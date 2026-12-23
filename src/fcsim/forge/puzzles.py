@@ -706,18 +706,23 @@ def look(worker: ForgeWorker, position: dict, line: list[dict], winner: str) -> 
     return row
 
 
+WARMING_UP = 75.0  # seconds in which a new JVM compiles its code beside the game, on up to 0.7 of another core
+
+
 def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[ForgeWorker, T], dict], *, workers: int,
                  echo: Callable[[str], None], hours: float | None = None) -> None:
     """Does `work` on every job, some at once, and writes what it returns to `journal`, a line a job, under the job's key. A
     key with a line there is not done again, so a stopped run goes on. After `hours` no job is begun. A worker is one JVM on
-    one core."""
+    one core, and they start one after another: three warming up at once took five and a half cores (2026-12-23)."""
     end = time.monotonic() + hours * 3600 if hours is not None else math.inf
     journal.parent.mkdir(parents=True, exist_ok=True)
     done = {row["key"] for row in read_journal(journal)}
     jobs = [(key, job) for key, job in jobs if key not in done]
     pool: Queue[ForgeWorker] = Queue()
-    for _ in range(workers):
-        pool.put(ForgeWorker(one_core=True))
+    starts = [threading.Timer(n * WARMING_UP, pool.put, (ForgeWorker(one_core=True),)) for n in range(workers)]
+    for start in starts:
+        start.daemon = True
+        start.start()
     lock = threading.Lock()
     count = itertools.count(1)
     halted: list[str] = []
@@ -750,6 +755,8 @@ def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[Forge
         with ThreadPoolExecutor(workers) as threads:
             list(threads.map(one, jobs))
     finally:
+        for start in starts:
+            start.cancel()
         while not pool.empty():
             pool.get().close()
     if halted:
