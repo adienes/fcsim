@@ -134,6 +134,7 @@ class Search:
         self.luck: dict[tuple[bool, int], list[int]] = {}  # how often an answer, by what it says, was on the winning side
 
     combats = MOST_COMBATS
+    plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
         return answers(frame, mine=mine, combats=self.combats)
@@ -157,9 +158,11 @@ class Search:
         met: set[str] = set()
         stop: list[object] = []
         self.stopped_at = None
+        used = 0  # plays made by the player to move
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
         def answer(frame: dict) -> dict:
+            nonlocal used
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
@@ -171,12 +174,14 @@ class Search:
             if frame["decision"] == "choose_action":
                 since.clear()
             labels = [o["label"] for o in (*(frame.get("groups") or []), *(frame.get("options") or []))]
-            whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since])
+            whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since, *([used] if self.plays is not None else [])])
             key = hashlib.blake2b(whole.encode(), digest_size=12).hexdigest()  # there are thousands a second of these
             node = self.nodes.get(key)
             if node is None:
                 try:
                     replies = self._ways(frame, mine)
+                    if mine and frame["decision"] == "choose_action" and self.plays is not None and used >= self.plays:
+                        replies = replies[-1:]  # to pass is the last of them
                 except TooWide as exc:
                     stop.append(exc)
                     return {"end_game": True}
@@ -215,6 +220,7 @@ class Search:
             path.append((key, i))
             way.append(node.replies[i])
             since.append(node.word(i))
+            used += mine and is_play(node.frame, node.word(i))
             return node.replies[i]
 
         result = self.play(answer, answer)
@@ -376,6 +382,29 @@ class Search:
             node = self.nodes[key]
             todo += [node.then[node.best]] if node.mine else node.then
         return order
+
+
+def is_play(frame: Mapping, word: str) -> bool:
+    return frame["decision"] == "choose_action" and not word.startswith("Pass")
+
+
+def fewest_plays(worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", up_to: int = 8, max_seconds: float = 60.0,
+                 combats: int = MOST_COMBATS) -> tuple[int, Search | None]:
+    """The fewest plays the player to move needs to win against the best defence, and the search that won with them. Where time
+    runs out first, the number no win is as short as, and None.
+
+    The first win a search comes to may be a long way round: a puzzle whose strategy made eleven plays was won with one, the
+    opponent being at 1 life (2026-12-23)."""
+    end = time.monotonic() + max_seconds
+    for n in range(up_to + 1):
+        search = Search(worker, position, solver, goal=goal, max_seconds=max(0.0, end - time.monotonic()))
+        search.plays, search.combats = n, combats
+        try:
+            if search.solve():
+                return n, search
+        except (OutOfBudget, TooWide):
+            return n, None
+    return up_to + 1, None
 
 
 class Unopposed(Search):
