@@ -56,7 +56,7 @@ class Defender:
             left = self.search.nodes[after].proof if isinstance(after, str) else 0.0
             return {False: 0, None: 1, True: 2}[values[i]], -left
 
-        return [(node.words[i], values[i]) for i in sorted(range(len(values)), key=ease)]
+        return [(node.word(i), values[i]) for i in sorted(range(len(values)), key=ease)]
 
 
 def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runner], *, forks: int = FORKS) -> dict:

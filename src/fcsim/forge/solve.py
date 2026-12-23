@@ -41,7 +41,7 @@ def said(frame: Mapping, reply: Mapping) -> str:
     return " / ".join(labels if frame.get("ordered") else sorted(labels))
 
 
-def answers(frame: Mapping, *, mine: bool) -> list[dict]:
+def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[dict]:
     """The different answers to a question, those likeliest to matter first. For the player to move, too many are cut to the
     first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`."""
     most = MOST_REPLIES
@@ -61,9 +61,9 @@ def answers(frame: Mapping, *, mine: bool) -> list[dict]:
                 if o["group"] == g["group"]:
                     seen.setdefault(o["label"], i)
             per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
-        if math.prod(map(len, per)) > MOST_COMBATS and not mine:
+        if math.prod(map(len, per)) > combats and not mine:
             raise TooWide(frame["decision"])
-        ways = itertools.islice(itertools.product(*per), MOST_COMBATS)
+        ways = itertools.islice(itertools.product(*per), combats)
         distinct: dict[str, dict] = {}
         for way in ways:  # creatures that are alike and do alike are one answer
             reply = {"choices": list(way)}
@@ -104,7 +104,11 @@ class Node:
 
     def __post_init__(self) -> None:
         self.then = [None] * len(self.replies)
-        self.words = [said(self.frame, r) for r in self.replies]
+        # what each answer says, by its hash: as text, a thousand ways to block took a megabyte a position
+        self.marks = [hash(said(self.frame, r)) for r in self.replies]
+
+    def word(self, i: int) -> str:
+        return said(self.frame, self.replies[i])
 
     @property
     def value(self) -> bool | None:
@@ -123,10 +127,12 @@ class Search:
         self.root: str | None = None
         self.steer = 2.0  # how much further off an answer counts that has seldom been on the winning side
         self.stopped_at: str | None = None  # the position the last game was broken off in, there being nothing new to learn
-        self.luck: dict[tuple[bool, str], list[int]] = {}  # how often an answer, by what it says, was on the winning side
+        self.luck: dict[tuple[bool, int], list[int]] = {}  # how often an answer, by what it says, was on the winning side
+
+    combats = MOST_COMBATS
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        return answers(frame, mine=mine)
+        return answers(frame, mine=mine, combats=self.combats)
 
     # -- one game ----------------------------------------------------------------------------------
 
@@ -164,7 +170,8 @@ class Search:
                 except TooWide as exc:
                     stop.append(exc)
                     return {"end_game": True}
-                slim = {k: frame[k] for k in ("decision", "source", "title", "options", "groups", "phase", "ordered", "number_min", "number_max") if k in frame}
+                slim = {k: frame[k] for k in ("decision", "source", "title", "groups", "phase", "ordered", "number_min", "number_max") if k in frame}
+                slim["options"] = [{k: o[k] for k in ("label", "group", "action") if k in o} for o in frame.get("options") or []]
                 node = self.nodes[key] = Node(mine, slim, replies, tuple(way))
                 if self.root is None:
                     self.root = key
@@ -176,7 +183,7 @@ class Search:
                 i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
                 if i is None:  # an answer this search would not try, on the way to where it begins
                     node.replies.append(forced[n])
-                    node.words.append(said(node.frame, forced[n]))
+                    node.marks.append(hash(said(node.frame, forced[n])))
                     node.then.append(None)
                     i = len(node.replies) - 1
             elif key in met or node.value is not None:
@@ -193,7 +200,7 @@ class Search:
             met.add(key)
             path.append((key, i))
             way.append(node.replies[i])
-            since.append(node.words[i])
+            since.append(node.word(i))
             return node.replies[i]
 
         result = self.play(answer, answer)
@@ -204,13 +211,13 @@ class Search:
             self.nodes[key].then[i] = bool(result["won"]) and not result.get("error")
             for k, j in path:
                 node = self.nodes[k]
-                tally = self.luck.setdefault((node.mine, node.words[j]), [0, 0])
+                tally = self.luck.setdefault((node.mine, node.marks[j]), [0, 0])
                 tally[0] += result["won"] == node.mine
                 tally[1] += 1
         return path
 
     def _hope(self, node: Node, i: int) -> float:
-        good, tried = self.luck.get((node.mine, node.words[i]), (0, 0))
+        good, tried = self.luck.get((node.mine, node.marks[i]), (0, 0))
         return (good + 1) / (tried + 2)
 
     # -- the search --------------------------------------------------------------------------------
@@ -325,10 +332,10 @@ class Search:
             pages.append(entry)
             if node.mine:
                 i = self._best(node)
-                entry |= {"say": node.words[i], "of": len(node.replies)}
+                entry |= {"say": node.word(i), "of": len(node.replies)}
                 entry["then"] = page(node.then[i])
             else:
-                entry["if"] = {node.words[i]: page(node.then[i]) for i in range(len(node.replies))}
+                entry["if"] = {node.word(i): page(node.then[i]) for i in range(len(node.replies))}
             return here
 
         page(self.root)

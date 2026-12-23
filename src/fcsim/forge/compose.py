@@ -159,7 +159,7 @@ _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: 
 
 def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     pages = search.pages()
-    says = [search.nodes[k].words[search._best(search.nodes[k])] for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
+    says = [search.nodes[k].word(search._best(search.nodes[k])) for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
     played = {m[1] for w in says if (m := _PLAYED.match(w))}
     order = [k for k in pages if search.nodes[k].mine and len(search.nodes[k].replies) > 1]
     share: dict[str, float] = {}
@@ -221,6 +221,7 @@ def solved(worker: ForgeWorker, draft: Draft, seconds: float) -> Solved:
     """The draft solved and measured; raises `OutOfBudget`, `TooWide` or `ValueError` where it is not."""
     position = draft.position()
     search = Search(worker, position, 0, goal=draft.theme.goal, max_seconds=seconds)
+    search.combats = 250  # a board with more ways to block is another kind of puzzle
     if not search.solve():
         raise ValueError("not won")
     search.deadline = time.monotonic() + seconds
