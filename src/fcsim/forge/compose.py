@@ -227,33 +227,6 @@ def solved(worker: ForgeWorker, draft: Draft, seconds: float) -> Solved:
     return Solved(draft, position, search, measure(search, draft.key(), most=12, looked=4, games=40))
 
 
-def tightened(worker: ForgeWorker, draft: Draft, seconds: float) -> Draft | None:
-    """The draft with its theme's number as hard as a win is still found at, or None if it is won at none, or at all."""
-    theme = draft.theme
-    lo, hi = theme.span
-
-    def won(value: int, limit: float, kind: type[Search] = Search) -> bool:
-        try:
-            return kind(worker, draft.turned(value).position(), 0, goal=theme.goal, max_seconds=limit).solve()
-        except OutOfBudget:
-            return False  # one may be there, and the puzzle a little less tight
-
-    easiest, hardest = (lo, hi) if theme.tight in ("life", "library") else (hi, lo)
-    if not won(easiest, seconds / 6, Unopposed):
-        return None
-    a, b = easiest, hardest
-    while abs(a - b) > 1:  # as far as it goes with no one resisting: against them it goes no further
-        mid = (a + b) // 2
-        a, b = (mid, b) if won(mid, seconds / 6, Unopposed) else (a, mid)
-    if not won(easiest, seconds / 3):
-        return None
-    a, b = easiest, b
-    while abs(a - b) > 1:
-        mid = (a + b) // 2
-        a, b = (mid, b) if won(mid, seconds / 2) else (a, mid)
-    return draft.turned(a)
-
-
 def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[str]]) -> Draft:
     """The draft with one thing different: a card more, less or another on either side, a land, or a point of the number."""
     theme = draft.theme
@@ -299,15 +272,21 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     best: Solved | None = None
     why = "no draw was won"
     draws = 0
-    while time.monotonic() < end - minutes * (40 if best is None else 48):  # the best of the draws there is time for
+    lo, hi = theme.span
+    while time.monotonic() < end - minutes * 42:  # many rough draws, the best of them to work on
         try:
-            draft = tightened(worker, draw(theme, rng, identity), seconds / 2)
-            if draft is not None:
-                found = solved(worker, draft, seconds / 2)
-                draws += 1
-                if best is None or found.measure.score > best.measure.score:
-                    best = found
-        except (ValueError, TooWide, OutOfBudget) as exc:
+            draft = draw(theme, rng, identity)
+            for _ in range(3):  # a number at which it is won against no one, at least
+                draft = draft.turned(rng.randint(lo, hi))
+                if Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=0.6).solve():
+                    break
+            else:
+                continue
+            draws += 1
+            found = solved(worker, draft, 2.5)
+            if best is None or found.measure.score > best.measure.score:
+                best = found
+        except (ValueError, KeyError, TooWide, OutOfBudget) as exc:
             why = f"no draw was won: {str(exc)[:60]}"
         except ForgeError:
             worker.kill()

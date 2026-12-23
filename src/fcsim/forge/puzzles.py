@@ -863,6 +863,7 @@ def check_puzzle(worker: ForgeWorker, puzzle: Mapping, *, max_runs: int = 4000, 
                  lambda: Line(how["line"], frozenset(how["dropped"]), how["to_the_letter"]), max_runs=max_runs, max_seconds=max_seconds)
 
 
+HARD = 40  # the measure of a composed puzzle from which it belongs in the suite
 TIERS = {"warm-up": 6, "easy": 12, "medium": 18, "hard": 24}  # how many of each the benchmark set takes
 
 
@@ -871,8 +872,7 @@ def tier(puzzle: Mapping) -> str:
     by how many plays its line needs. How often models solve it says more, once some have."""
     kind = puzzle["kind"]
     if "measure" in puzzle:  # composed: solved outright, so it says itself how much of what one can do loses
-        score = puzzle["measure"]["score"]
-        return "fiendish" if score >= 50 else "hard" if score >= 40 else "medium"
+        return "hard" if puzzle["measure"]["score"] >= HARD else "medium"
     by_chance = int(kind["random_wins_unopposed"].split("/")[0]) / RANDOM_TRIES
     if kind["attack_wins"] == "always" or by_chance >= 0.5:
         return "warm-up"
