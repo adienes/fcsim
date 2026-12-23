@@ -1,0 +1,3900 @@
+{
+ "id": "miirym-7f507428-t31",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Miirym",
+ "commander": [
+  "Miirym, Sentinel Wyrm"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 31,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Miirym",
+  "priority_player": "Miirym",
+  "viewer": "Miirym",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Miirym",
+    "life": 40,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 80,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 305,
+      "name": "Utvara Hellkite",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 306,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 307,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 308,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 309,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 311,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 312,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 313,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 314,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 315,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 316,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 317,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 318,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 319,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 320,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 321,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 322,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 323,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 324,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 292,
+      "name": "Frontier Bivouac",
+      "types": "Land",
+      "text": "Frontier Bivouac enters tapped.\\n{T}: Add {G}, {U}, or {R}."
+     },
+     {
+      "id": 293,
+      "name": "Maelstrom of the Spirit Dragon",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a Dragon spell or an Omen spell.\\n{4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle."
+     },
+     {
+      "id": 294,
+      "name": "Scaled Nurturer",
+      "types": "Creature - Dragon Druid",
+      "text": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life.",
+      "power": 0,
+      "toughness": 2
+     },
+     {
+      "id": 295,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 296,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 297,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 298,
+      "name": "Miirym, Sentinel Wyrm",
+      "types": "Legendary Creature - Dragon Spirit",
+      "text": "Flying, ward {2}\\nWhenever another nontoken Dragon you control enters, create a token that's a copy of it, except the token isn't legendary if that Dragon is legendary.",
+      "is_commander": true,
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Ward:2"
+      ]
+     },
+     {
+      "id": 300,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 301,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 302,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 303,
+      "name": "Carnelian Orb of Dragonkind",
+      "types": "Artifact",
+      "text": "{T}: Add {R}. If that mana is spent on a Dragon creature spell, it gains haste until end of turn."
+     },
+     {
+      "id": 304,
+      "name": "Utvara Hellkite",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 310,
+      "name": "Dracogenesis",
+      "types": "Enchantment",
+      "text": "You may cast Dragon spells without paying their mana costs."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Frontier Bivouac: {T}: Add {G}, {U}, or {R}.",
+     "Maelstrom of the Spirit Dragon: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast a Dragon or Omen spell.",
+     "Scaled Nurturer: {T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Carnelian Orb of Dragonkind: {T}: Add {R}. If that mana is spent on a Dragon creature spell, it gains haste until end of turn."
+    ],
+    "graveyard": [
+     "Rampant Growth",
+     "Dragonlord's Servant"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Dragonlord's Servant",
+      "types": "Creature - Goblin Shaman",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2,
+    "exile": [
+     "Ancient Copper Dragon"
+    ]
+   },
+   {
+    "name": "Vivi Ornitier",
+    "life": 16,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 70,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Miirym, Sentinel Wyrm": 6
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 87,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Riverpyre Verge",
+      "types": "Land",
+      "text": "{T}: Add {R}.\\n{T}: Add {U}. Activate only if you control an Island or a Mountain.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Birgi, God of Storytelling",
+      "types": "Legendary Creature - God",
+      "text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\\nCreatures you control can boast twice during each of your turns rather than once.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 93,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Niv-Mizzet, Visionary",
+      "types": "Legendary Creature - Dragon Wizard",
+      "text": "Flying\\nYou have no maximum hand size.\\nWhenever a source you control deals noncombat damage to an opponent, you draw that many cards.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 6,
+      "sick": true,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 97,
+      "name": "Mystic Remora",
+      "types": "Enchantment",
+      "text": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\\nWhenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}.",
+      "keywords": [
+       "Cumulative upkeep:1"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 99,
+      "name": "Sigil of Sleep",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.",
+      "attached_to": "Niv-Mizzet, Visionary",
+      "attached_to_id": 94,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 100,
+      "name": "Harmonic Prodigy",
+      "types": "Creature - Human Wizard",
+      "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\nIf an ability of a Shaman or another Wizard you control triggers, that ability triggers an additional time.",
+      "power": 1,
+      "toughness": 3,
+      "sick": true,
+      "keywords": [
+       "Prowess"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Ponder",
+     "Consider",
+     "Tandem Lookout",
+     "Brain Freeze",
+     "Frantic Search",
+     "Rite of Flame",
+     "Negate",
+     "Lightning Bolt",
+     "Quicksilver Elemental",
+     "Gamble",
+     "Brainstorm",
+     "Archmage Emeritus"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Consider",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Tandem Lookout",
+      "types": "Creature - Human Scout",
+      "mana_value": 3
+     },
+     {
+      "name": "Brain Freeze",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Frantic Search",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Rite of Flame",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Negate",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Lightning Bolt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Quicksilver Elemental",
+      "types": "Creature - Elemental",
+      "mana_value": 5
+     },
+     {
+      "name": "Gamble",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Brainstorm",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Archmage Emeritus",
+      "types": "Creature - Human Wizard",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 12,
+    "exile": [
+     "Strike It Rich"
+    ],
+    "known_hand": [
+     "Arcane Denial",
+     "Coruscation Mage",
+     "Mountain",
+     "Simian Spirit Guide"
+    ]
+   },
+   {
+    "name": "Atraxa",
+    "life": 18,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 203,
+      "name": "Atraxa, Praetors' Voice",
+      "mana_cost": "{G}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Phyrexian Angel Horror",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Flying, vigilance, deathtouch, lifelink\\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Zagoth Triome",
+      "types": "Land - Swamp Forest Island",
+      "text": "({T}: Add {B}, {G}, or {U}.)\\nZagoth Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Indatha Triome",
+      "types": "Land - Plains Swamp Forest",
+      "text": "({T}: Add {W}, {B}, or {G}.)\\nIndatha Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Spara's Headquarters",
+      "types": "Land - Forest Plains Island",
+      "text": "({T}: Add {G}, {W}, or {U}.)\\nSpara's Headquarters enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Skithiryx, the Blight Dragon",
+      "types": "Legendary Creature - Phyrexian Dragon Skeleton",
+      "text": "Flying\\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\n{B}: Skithiryx, the Blight Dragon gains haste until end of turn.\\n{B}{B}: Regenerate Skithiryx.",
+      "power": 4,
+      "toughness": 4,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Infect"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Windswept Heath",
+     "Tamiyo, Field Researcher",
+     "Tainted Observer"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Windswept Heath",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Tamiyo, Field Researcher",
+      "types": "Legendary Planeswalker - Tamiyo",
+      "mana_value": 4
+     },
+     {
+      "name": "Tainted Observer",
+      "types": "Creature - Phyrexian Bird",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Rhystic Study",
+     "Evolution Sage",
+     "Deepglow Skate",
+     "Everflowing Chalice",
+     "Tezzeret's Gambit",
+     "Arcane Signet",
+     "Ezuri, Stalker of Spheres"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 206,
+    "name": "Ghostly Flicker",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+   },
+   {
+    "id": 207,
+    "name": "Encroaching Dragonstorm",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "When this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\\nWhen a Dragon you control enters, return this enchantment to its owner's hand."
+   },
+   {
+    "id": 208,
+    "name": "Cultivate",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+   },
+   {
+    "id": 209,
+    "name": "Three Visits",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle."
+   }
+  ],
+  "playable_exile": [
+   {
+    "id": 325,
+    "name": "Ancient Copper Dragon",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Creature - Elder Dragon",
+    "oracle_text": "Flying\\nWhenever Ancient Copper Dragon deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
+    "power": 6,
+    "toughness": 5
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Vivi Ornitier": 16,
+   "Atraxa": 18
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 5,
+  "widest_choice": 66,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "20/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 15,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 1"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Cast Encroaching Dragonstorm {3}{G}",
+      "kind": "cast",
+      "card_id": 627
+     },
+     {
+      "index": 2,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 616
+     },
+     {
+      "index": 3,
+      "label": "Cast Three Visits {1}{G}",
+      "kind": "cast",
+      "card_id": 694
+     },
+     {
+      "index": 4,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     0,
+     4,
+     7,
+     10,
+     13,
+     16,
+     19,
+     22,
+     25,
+     28,
+     31,
+     35,
+     38,
+     41,
+     44,
+     47,
+     50,
+     53,
+     56,
+     59,
+     62,
+     65
+    ],
+    "labels": [
+     "Don't attack",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)",
+     "Attack Atraxa, 18 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 5,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 11,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 17,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 1
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 20,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 1
+     },
+     {
+      "index": 21,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 22,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 7,
+      "defender_id": 0
+     },
+     {
+      "index": 23,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 1
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 25,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 8,
+      "defender_id": 0
+     },
+     {
+      "index": 26,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 1
+     },
+     {
+      "index": 27,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 28,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 9,
+      "defender_id": 0
+     },
+     {
+      "index": 29,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 1
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 31,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 10,
+      "defender_id": 0
+     },
+     {
+      "index": 32,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 10,
+      "defender_id": 1
+     },
+     {
+      "index": 33,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 34,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 11,
+      "defender_id": 0
+     },
+     {
+      "index": 35,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 11,
+      "defender_id": 1
+     },
+     {
+      "index": 36,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 37,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 12,
+      "defender_id": 0
+     },
+     {
+      "index": 38,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 12,
+      "defender_id": 1
+     },
+     {
+      "index": 39,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 40,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 13,
+      "defender_id": 0
+     },
+     {
+      "index": 41,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 13,
+      "defender_id": 1
+     },
+     {
+      "index": 42,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 43,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 14,
+      "defender_id": 0
+     },
+     {
+      "index": 44,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 14,
+      "defender_id": 1
+     },
+     {
+      "index": 45,
+      "label": "Don't attack",
+      "group": 15
+     },
+     {
+      "index": 46,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 15,
+      "defender_id": 0
+     },
+     {
+      "index": 47,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 15,
+      "defender_id": 1
+     },
+     {
+      "index": 48,
+      "label": "Don't attack",
+      "group": 16
+     },
+     {
+      "index": 49,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 16,
+      "defender_id": 0
+     },
+     {
+      "index": 50,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 16,
+      "defender_id": 1
+     },
+     {
+      "index": 51,
+      "label": "Don't attack",
+      "group": 17
+     },
+     {
+      "index": 52,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 17,
+      "defender_id": 0
+     },
+     {
+      "index": 53,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 17,
+      "defender_id": 1
+     },
+     {
+      "index": 54,
+      "label": "Don't attack",
+      "group": 18
+     },
+     {
+      "index": 55,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 18,
+      "defender_id": 0
+     },
+     {
+      "index": 56,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 18,
+      "defender_id": 1
+     },
+     {
+      "index": 57,
+      "label": "Don't attack",
+      "group": 19
+     },
+     {
+      "index": 58,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 19,
+      "defender_id": 0
+     },
+     {
+      "index": 59,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 19,
+      "defender_id": 1
+     },
+     {
+      "index": 60,
+      "label": "Don't attack",
+      "group": 20
+     },
+     {
+      "index": 61,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 20,
+      "defender_id": 0
+     },
+     {
+      "index": 62,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 20,
+      "defender_id": 1
+     },
+     {
+      "index": 63,
+      "label": "Don't attack",
+      "group": 21
+     },
+     {
+      "index": 64,
+      "label": "Attack Vivi Ornitier, 16 life, 3 untapped creature(s)",
+      "group": 21,
+      "defender_id": 0
+     },
+     {
+      "index": 65,
+      "label": "Attack Atraxa, 18 life, 1 untapped creature(s)",
+      "group": 21,
+      "defender_id": 1
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Scaled Nurturer 0/2",
+      "id": 680
+     },
+     {
+      "group": 1,
+      "label": "Miirym, Sentinel Wyrm 6/6 [Flying, Ward:2]",
+      "id": 302
+     },
+     {
+      "group": 2,
+      "label": "Utvara Hellkite 6/6 [Flying]",
+      "id": 699
+     },
+     {
+      "group": 3,
+      "label": "Utvara Hellkite 6/6 [Flying]",
+      "id": 804
+     },
+     {
+      "group": 4,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 810
+     },
+     {
+      "group": 5,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 812
+     },
+     {
+      "group": 6,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 814
+     },
+     {
+      "group": 7,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 816
+     },
+     {
+      "group": 8,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 832
+     },
+     {
+      "group": 9,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 834
+     },
+     {
+      "group": 10,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 836
+     },
+     {
+      "group": 11,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 838
+     },
+     {
+      "group": 12,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 840
+     },
+     {
+      "group": 13,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 842
+     },
+     {
+      "group": 14,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 844
+     },
+     {
+      "group": 15,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 846
+     },
+     {
+      "group": 16,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 848
+     },
+     {
+      "group": 17,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 850
+     },
+     {
+      "group": 18,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 852
+     },
+     {
+      "group": 19,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 854
+     },
+     {
+      "group": 20,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 856
+     },
+     {
+      "group": 21,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 858
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Miirym",
+    "round": 9,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ghostly Flicker {2}{U}",
+      "kind": "cast",
+      "card_id": 638
+     },
+     {
+      "index": 1,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 656
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-2/gen-001-cand-05/2026-12-21_014856_forge-gandalf-miirym-atraxa-vivi-ornitie_2226",
+  "game": 4,
+  "seed": 112226,
+  "turn": 31,
+  "lost": []
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Vivi Ornitier",
+   "Atraxa",
+   "Miirym"
+  ],
+  "board": [
+   "turn=31",
+   "activeplayer=p2",
+   "activephase=MAIN1",
+   "p0life=16",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Arcane Denial|Set:MSC|Art:1;Coruscation Mage|Set:BLB|Art:1;Mountain|Set:MDD|Art:1;Simian Spirit Guide|Set:SLZ|Art:1",
+   "p0library=Frostboil Snarl|Set:TRC|Art:1;Izzet Signet|Set:FRC|Art:1;Wizard's Staff|Set:HOB|Art:1;Thundering Falls|Set:MKM|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Opt|Set:TDC|Art:1;Fierce Guardianship|Set:TLE|Art:1;Mystical Tutor|Set:TLE|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Jeska's Will|Set:SOA|Art:1;Mountain|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Fiery Islet|Set:ACR|Art:1;Blasphemous Act|Set:MSC|Art:1;Counterspell|Set:PF26|Art:1;Island|Set:MDD|Art:1;Gitaxian Probe|Set:MB2|Art:1;Thought Vessel|Set:TRC|Art:1;Underworld Breach|Set:PZA|Art:1;Expressive Iteration|Set:MSC|Art:1;Preordain|Set:SOA|Art:1;Serum Visions|Set:OTC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Magic Damper|Set:FIN|Art:1;Training Center|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Ophidian Eye|Set:PLST|Art:1;Pongify|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Stormcarved Coast|Set:SOS|Art:1;Island|Set:MDD|Art:1;Grapeshot|Set:MSC|Art:1;Arcane Signet|Set:TRC|Art:1;Force of Will|Set:SOA|Art:1;Stormcatch Mentor|Set:SOC|Art:1;Chrome Mox|Set:SLZ|Art:1;Hexing Squelcher|Set:ECL|Art:1;Lotus Petal|Set:MB2|Art:1;Island|Set:MDD|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Swan Song|Set:EOC|Art:1;Windfall|Set:SLZ|Art:1;Cascade Bluffs|Set:SOC|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Fellwar Stone|Set:MBC|Art:1;Steam Vents|Set:TRK|Art:1;Sink into Stupor|Set:MH3|Art:1;Force of Negation|Set:TLE|Art:1;Snap|Set:WOC|Art:1;Mountain|Set:MDD|Art:1;Faithless Looting|Set:SOC|Art:1;Flashback|Set:SOS|Art:1;Scalding Tarn|Set:SPG|Art:1;Curiosity|Set:WOT|Art:1;Mox Amber|Set:HOC|Art:1;Mistrise Village|Set:TDM|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Shivan Reef|Set:FRC|Art:1;Island|Set:MDD|Art:1;Rhystic Study|Set:WOT|Art:1;Flusterstorm|Set:SOA|Art:1;Deflecting Swat|Set:TLE|Art:1;Guttersnipe|Set:SLZ|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1",
+   "p0graveyard=Ponder|Set:TRC|Art:1;Consider|Set:TLE|Art:1;Tandem Lookout|Set:PLST|Art:1;Brain Freeze|Set:SOA|Art:1;Frantic Search|Set:TRC|Art:1;Rite of Flame|Set:YECL|Art:1;Negate|Set:TRC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Quicksilver Elemental|Set:SLZ|Art:1;Gamble|Set:TLE|Art:1;Brainstorm|Set:TRC|Art:1;Archmage Emeritus|Set:SOC|Art:1",
+   "p0battlefield=Island|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Riverpyre Verge|Set:DFT|Art:1|Tapped;Birgi, God of Storytelling|Set:KHM|Art:1;Sulfur Falls|Set:TRC|Art:1|Tapped;Niv-Mizzet, Visionary|Set:FDN|Art:1|Id:467|Tapped;Vivi Ornitier|Set:FIN|Art:1|IsCommander|SummonSick|Counters:P1P1=3;Mystic Remora|Set:TLE|Art:1;Island|Set:MDD|Art:1|Tapped;Sigil of Sleep|Set:PLST|Art:1|AttachedTo:467;Harmonic Prodigy|Set:SOC|Art:1|SummonSick",
+   "p0exile=Strike It Rich|Set:H2R|Art:1|Id:491|ExiledWith:491",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=18",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Rhystic Study|Set:WOT|Art:1;Evolution Sage|Set:ECC|Art:1;Deepglow Skate|Set:EOC|Art:1;Everflowing Chalice|Set:TRC|Art:1;Tezzeret's Gambit|Set:EOC|Art:1;Arcane Signet|Set:TRC|Art:1;Ezuri, Stalker of Spheres|Set:ONE|Art:1",
+   "p1library=Skrelv, Defector Mite|Set:ONE|Art:1;Glistening Sphere|Set:ONC|Art:1;Phyresis Outbreak|Set:ONC|Art:1;Nature's Lore|Set:TRC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Sol Ring|Set:TRC|Art:1;Raffine's Tower|Set:SNC|Art:1;Forest|Set:MDD|Art:1;Bloated Contaminator|Set:ONE|Art:1;Plague Stinger|Set:ONC|Art:1;Venerated Rotpriest|Set:ONE|Art:1;Marsh Flats|Set:SPG|Art:1;Temple Garden|Set:TRK|Art:1;Opulent Palace|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Metastatic Evangel|Set:MH3|Art:1;Dreamtide Whale|Set:MH3|Art:1;Contaminant Grafter|Set:ONC|Art:1;Drown in Ichor|Set:ONE|Art:1;Thrummingbird|Set:SLZ|Art:1;Experimental Augury|Set:EOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Voidwing Hybrid|Set:ONE|Art:1;Plains|Set:MDD|Art:1;Cyclonic Rift|Set:SOA|Art:1;Path of Ancestry|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Norn's Decree|Set:ONC|Art:1;Astral Cornucopia|Set:TRC|Art:1;Island|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Ixhel, Scion of Atraxa|Set:ONC|Art:1;Path to Exile|Set:TRC|Art:1;Karn's Bastion|Set:EOC|Art:1;Teferi's Protection|Set:2X2|Art:1;Sandsteppe Citadel|Set:ECC|Art:1;Teferi, Master of Time|Set:M21|Art:1;Swamp|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Innkeeper's Talent|Set:BLB|Art:1;Swamp|Set:MDD|Art:1;Watery Grave|Set:TRK|Art:1;Counterspell|Set:PF26|Art:1;Doubling Season|Set:PZA|Art:1;Vraska's Fall|Set:ONE|Art:1;Cankerbloom|Set:ONE|Art:1;Oko, Thief of Crowns|Set:OTP|Art:1;Vorinclex, Monstrous Raider|Set:KHM|Art:1;Polluted Delta|Set:MH3|Art:1;Island|Set:MDD|Art:1;Tekuthal, Inquiry Dominus|Set:EOC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Ichor Rats|Set:ONC|Art:1;Brokers Ascendancy|Set:SNC|Art:1;Swamp|Set:MDD|Art:1;Misty Rainforest|Set:SPG|Art:1;Contagion Engine|Set:OTP|Art:1;Cultivate|Set:TRC|Art:1;Blightbelly Rat|Set:ONE|Art:1;Birds of Paradise|Set:SLZ|Art:1;Seaside Citadel|Set:TRC|Art:1;Blighted Agent|Set:PLST|Art:1;Hallowed Fountain|Set:TRK|Art:1;Infectious Inquiry|Set:ONE|Art:1;Farseek|Set:PF27|Art:1;Flooded Strand|Set:MH3|Art:1;Plains|Set:MDD|Art:1;Bloom Tender|Set:PF27|Art:1;Ajani, Sleeper Agent|Set:DMU|Art:1;Vraska, Betrayal's Sting|Set:ECC|Art:1;Flux Channeler|Set:CMM|Art:1;Fellwar Stone|Set:MBC|Art:1;Godless Shrine|Set:TRK|Art:1;Smothering Tithe|Set:WOT|Art:1;Inexorable Tide|Set:FIC|Art:1;Lightning Greaves|Set:TRC|Art:1;Unnatural Restoration|Set:ONE|Art:1;Forest|Set:MDD|Art:1;Infectious Bite|Set:ONE|Art:1;Prologue to Phyresis|Set:ONE|Art:1;Breeding Pool|Set:TRK|Art:1",
+   "p1graveyard=Windswept Heath|Set:MH3|Art:1;Tamiyo, Field Researcher|Set:INR|Art:1;Tainted Observer|Set:ONE|Art:1",
+   "p1battlefield=Zagoth Triome|Set:IKO|Art:1|Tapped;Indatha Triome|Set:IKO|Art:1|Tapped;Spara's Headquarters|Set:SNC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Skithiryx, the Blight Dragon|Set:OMB|Art:1|SummonSick",
+   "p1exile=",
+   "p1command=Atraxa, Praetors' Voice|Set:PF26|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=40",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Ghostly Flicker|Set:SLZ|Art:1;Encroaching Dragonstorm|Set:TDM|Art:1;Cultivate|Set:TRC|Art:1;Three Visits|Set:MSC|Art:1",
+   "p2library=Breeding Pool|Set:TRK|Art:1;Elemental Bond|Set:TLE|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Sulfur Falls|Set:TRC|Art:1;Island|Set:MDD|Art:1;Cyclonic Rift|Set:SOA|Art:1;Sarkhan Unbroken|Set:PIO|Art:1;Urza's Incubator|Set:MH3|Art:1;Sarkhan's Triumph|Set:DTK|Art:1;Mountain|Set:MDD|Art:1;Steam Vents|Set:TRK|Art:1;Kindred Discovery|Set:MSC|Art:1;Old Gnawbone|Set:AFR|Art:1;Thunderbreak Regent|Set:TDC|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Rockfall Vale|Set:FRA|Art:1;Shivan Reef|Set:FRC|Art:1;Wrathful Red Dragon|Set:HBG|Art:1;Nature's Lore|Set:TRC|Art:1;Ureni of the Unwritten|Set:TDC|Art:1;Beast Within|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Scourge of Valkas|Set:PF25|Art:1;Lathliss, Dragon Queen|Set:TDC|Art:1;Kodama's Reach|Set:ECC|Art:1;Blasphemous Act|Set:MSC|Art:1;Panharmonicon|Set:DRC|Art:1;Astral Dragon|Set:CLB|Art:1;Mountain|Set:MDD|Art:1;Korlessa, Scale Singer|Set:HBG|Art:1;Negate|Set:TRC|Art:1;Earthquake Dragon|Set:HBG|Art:1;Yavimaya Coast|Set:SOC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Dragonborn Champion|Set:AFC|Art:1;Thrakkus the Butcher|Set:HBG|Art:1;Savage Ventmaw|Set:FDN|Art:1;Sol Ring|Set:TRC|Art:1;Dragon Tempest|Set:TDC|Art:1;Atarka, World Render|Set:TDC|Art:1;Temple of the Dragon Queen|Set:TDC|Art:1;Rootbound Crag|Set:MSC|Art:1;Goldspan Dragon|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Dragon's Hoard|Set:TDC|Art:1;Farseek|Set:PF27|Art:1;Terror of the Peaks|Set:PSPL|Art:1;Garruk's Uprising|Set:ECC|Art:1;Herald's Horn|Set:TRC|Art:1;Lozhan, Dragons' Legacy|Set:HBG|Art:1;Dragonspeaker Shaman|Set:PW25|Art:1;Path of Ancestry|Set:TRC|Art:1;Klauth, Unrivaled Ancient|Set:AFC|Art:1;Sarkhan, Soul Aflame|Set:TDC|Art:1;Temur Battlecrier|Set:TDM|Art:1;Counterspell|Set:PF26|Art:1;Return of the Wildspeaker|Set:ECC|Art:1;Twinflame Tyrant|Set:FDN|Art:1;Spire Garden|Set:TMC|Art:1;Mountain|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Temur Ascendancy|Set:TDC|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Stomping Ground|Set:TRK|Art:1;Arcane Signet|Set:TRC|Art:1;Ancient Silver Dragon|Set:HBG|Art:1;Ganax, Astral Hunter|Set:CLB|Art:1;Cinder Glade|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Jade Orb of Dragonkind|Set:HBG|Art:1;Roaming Throne|Set:LCI|Art:1;Drakuseth, Maw of Flames|Set:FDC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Haven of the Spirit Dragon|Set:TDC|Art:1;Ketria Triome|Set:PLST|Art:1;Forest|Set:MDD|Art:1",
+   "p2graveyard=Rampant Growth|Set:TRC|Art:1;Dragonlord's Servant|Set:TDC|Art:1",
+   "p2battlefield=Frontier Bivouac|Set:ECC|Art:1;Maelstrom of the Spirit Dragon|Set:TDM|Art:1;Scaled Nurturer|Set:HBG|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Miirym, Sentinel Wyrm|Set:HBG|Art:1|IsCommander;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Carnelian Orb of Dragonkind|Set:J25|Art:1;Utvara Hellkite|Set:FDC|Art:1;t:Utvara Hellkite,P:6,T:6,Cost:{6}{R}{R},Color:R,Types:Creature-Dragon,Keywords:Flying,Image:null;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;Dracogenesis|Set:TDM|Art:1;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying",
+   "p2exile=Ancient Copper Dragon|Set:HBG|Art:1|ExiledWith:780",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [
+   {
+    "player": 2,
+    "token": true,
+    "place": 0,
+    "of": "Utvara Hellkite",
+    "except": {
+     "DB": "CopyPermanent",
+     "Defined": "TriggeredCardLKICopy",
+     "NonLegendary": "True"
+    }
+   }
+  ],
+  "commander_damage": [
+   {
+    "owner": 2,
+    "commander": "Miirym, Sentinel Wyrm",
+    "n": 6,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Vivi Ornitier",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Atraxa, Praetors' Voice",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Miirym, Sentinel Wyrm",
+    "n": 1
+   }
+  ]
+ }
+}

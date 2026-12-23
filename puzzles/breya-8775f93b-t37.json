@@ -1,0 +1,1306 @@
+{
+ "id": "breya-8775f93b-t37",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 37,
+  "round": 10,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 23,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 59,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 84,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 85,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 87,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 97,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Construct Token",
+      "types": "Artifact Creature - Construct",
+      "text": "This creature gets +1/+1 for each artifact you control.",
+      "power": 28,
+      "toughness": 28
+     },
+     {
+      "id": 103,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 107,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 109,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 111,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 113,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 114,
+      "name": "Construct Token",
+      "types": "Artifact Creature - Construct",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 74,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 75,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 76,
+      "name": "Sword of the Meek",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+2.\\nEquip {2}\\nWhenever a 1/1 creature you control enters, you may return Sword of the Meek from your graveyard to the battlefield, then attach it to that creature.",
+      "attached_to": "Thought Monitor",
+      "attached_to_id": 92,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 77,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 78,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Mystic Forge",
+      "types": "Artifact",
+      "text": "You may look at the top card of your library any time.\\nYou may cast artifact spells and colorless spells from the top of your library.\\n{T}, Pay 1 life: Exile the top card of your library."
+     },
+     {
+      "id": 80,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 81,
+      "name": "Weapons Manufacturing",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\""
+     },
+     {
+      "id": 82,
+      "name": "Ancient Den",
+      "types": "Artifact Land",
+      "text": "{T}: Add {W}."
+     },
+     {
+      "id": 83,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 86,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Rustvale Bridge",
+      "types": "Artifact Land",
+      "text": "Rustvale Bridge enters tapped.\\nIndestructible\\n{T}: Add {R} or {W}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Smothering Tithe",
+      "types": "Enchantment",
+      "text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+     },
+     {
+      "id": 91,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Thought Monitor",
+      "types": "Artifact Creature - Construct",
+      "text": "Affinity for artifacts\\nFlying\\nWhen Thought Monitor enters, draw two cards.",
+      "power": 3,
+      "toughness": 4,
+      "equipped_by": [
+       "Sword of the Meek"
+      ],
+      "keywords": [
+       "Flying",
+       "Affinity:Artifact"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 94,
+      "name": "Jhoira, Weatherlight Captain",
+      "types": "Legendary Creature - Human Artificer",
+      "text": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 95,
+      "name": "Breya, Etherium Shaper",
+      "types": "Legendary Artifact Creature - Human",
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 99,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}."
+     },
+     {
+      "id": 100,
+      "name": "Jan Jansen, Chaos Crafter",
+      "types": "Legendary Creature - Gnome Artificer",
+      "text": "Haste\\n{T}, Sacrifice an artifact creature: Create two Treasure tokens.\\n{T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Urza, Lord High Artificer",
+      "types": "Legendary Creature - Human Artificer",
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 104,
+      "name": "Nim Deathmantle",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\\nWhenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach Nim Deathmantle to it.\\nEquip {4}",
+      "keywords": [
+       "Equip:4"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Enthusiastic Mechanaut",
+      "types": "Artifact Creature - Goblin Artificer",
+      "text": "Flying\\nArtifact spells you cast cost {1} less to cast.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 108,
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Add {C}{C}."
+     },
+     {
+      "id": 110,
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you."
+     },
+     {
+      "id": 112,
+      "name": "Talisman of Dominance",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {B}. Talisman of Dominance deals 1 damage to you."
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 7,
+    "mana_available": 10,
+    "mana_sources": [
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Ancient Den: {T}: Add {W}.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Rustvale Bridge: {T}: Add {R} or {W}.",
+     "Island: {T}: Add {U}.",
+     "Seat of the Synod: {T}: Add {U}.",
+     "Urza, Lord High Artificer: Tap an untapped artifact you control: Add {U}.",
+     "Ashnod's Altar: Sacrifice a creature: Add {C}{C}.",
+     "Talisman of Creativity: {T}: Add {C}. / {T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+     "Talisman of Dominance: {T}: Add {C}. / {T}: Add {U} or {B}. Talisman of Dominance deals 1 damage to you."
+    ],
+    "graveyard": [
+     "Polluted Delta",
+     "Tezzeret, Master of the Bridge",
+     "Thoughtcast",
+     "Scalding Tarn",
+     "Phyrexian Metamorph",
+     "Solemn Simulacrum",
+     "An Offer You Can't Refuse",
+     "Cyclonic Rift"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Polluted Delta",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Tezzeret, Master of the Bridge",
+      "types": "Legendary Planeswalker - Tezzeret",
+      "mana_value": 6
+     },
+     {
+      "name": "Thoughtcast",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Scalding Tarn",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Phyrexian Metamorph",
+      "types": "Artifact Creature - Phyrexian Shapeshifter",
+      "mana_value": 4
+     },
+     {
+      "name": "Solemn Simulacrum",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 4
+     },
+     {
+      "name": "An Offer You Can't Refuse",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Silverbluff Bridge"
+    ]
+   },
+   {
+    "name": "Cloud",
+    "life": 54,
+    "alive": true,
+    "hand_count": 10,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 216,
+      "name": "Cloud, Ex-SOLDIER",
+      "mana_cost": "{2}{R}{G}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Soldier Mercenary",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Haste\\nWhen Cloud enters, attach up to one target Equipment you control to it.\\nWhenever Cloud attacks, draw a card for each equipped attacking creature you control. Then if Cloud has power 7 or greater, create two Treasure tokens."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 211,
+      "name": "Brushland",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {W}. Brushland deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 212,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 213,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 214,
+      "name": "Slayers' Stronghold",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn.",
+      "tapped": true
+     },
+     {
+      "id": 215,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Summoning Materia",
+     "Hammer of Nazahn",
+     "Aerith, Last Ancient"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Summoning Materia",
+      "types": "Artifact - Equipment",
+      "mana_value": 3
+     },
+     {
+      "name": "Hammer of Nazahn",
+      "types": "Legendary Artifact - Equipment",
+      "mana_value": 4
+     },
+     {
+      "name": "Aerith, Last Ancient",
+      "types": "Legendary Creature - Human Cleric Druid",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Behemoth Sledge",
+     "Chaos Warp",
+     "Red XIII, Proud Warrior",
+     "Vincent, Vengeful Atoner",
+     "Fighter Class",
+     "Colossus Hammer",
+     "Bugenhagen, Wise Elder",
+     "Wrecking Ball Arm",
+     "Tifa, Martial Artist",
+     "Blackblade Reforged"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Wake the Past",
+    "mana_cost": "{5}{R}{W}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "Return all artifact cards from your graveyard to the battlefield. They gain haste until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Path to Exile",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 3,
+    "name": "Swan Song",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying."
+   },
+   {
+    "id": 4,
+    "name": "Plains",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Plains",
+    "oracle_text": "({T}: Add {W}.)"
+   },
+   {
+    "id": 5,
+    "name": "Daretti, Scrap Savant",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Legendary Planeswalker - Daretti",
+    "oracle_text": "[+2]: Discard up to two cards, then draw that many cards.\\n[-2]: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.\\n[-10]: You get an emblem with \"Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.\"\\nDaretti, Scrap Savant can be your commander."
+   },
+   {
+    "id": 6,
+    "name": "Vault of Whispers",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Artifact Land",
+    "oracle_text": "(Vault of Whispers isn't a spell.)\\n{T}: Add {B}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Cloud": 54
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 5,
+  "widest_choice": 30,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Vault of Whispers"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 10,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Vault of Whispers"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Plains",
+      "kind": "play_land",
+      "card_id": 562
+     },
+     {
+      "index": 1,
+      "label": "Play Vault of Whispers",
+      "kind": "play_land",
+      "card_id": 598
+     },
+     {
+      "index": 2,
+      "label": "Cast Wake the Past {5}{R}{W}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 3,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 559
+     },
+     {
+      "index": 4,
+      "label": "Cast Daretti, Scrap Savant {3}{R}",
+      "kind": "cast",
+      "card_id": 516
+     },
+     {
+      "index": 5,
+      "label": "Cast Esper Sentinel {W} from library",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 6,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 7,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 554
+     },
+     {
+      "index": 8,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 9,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice an artifact creature: Create two Treasure tokens.",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 10,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 11,
+      "label": "Activate Urza, Lord High Artificer: {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+      "kind": "activate",
+      "card_id": 597
+     },
+     {
+      "index": 12,
+      "label": "Activate Nim Deathmantle: Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 555
+     },
+     {
+      "index": 13,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 14,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 15,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 16,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 10,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     11
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Wake the Past {5}{R}{W}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 1,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 559
+     },
+     {
+      "index": 2,
+      "label": "Cast Daretti, Scrap Savant {3}{R}",
+      "kind": "cast",
+      "card_id": 516
+     },
+     {
+      "index": 3,
+      "label": "Cast Esper Sentinel {W} from library",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 4,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 5,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 554
+     },
+     {
+      "index": 6,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 7,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice an artifact creature: Create two Treasure tokens.",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 8,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 9,
+      "label": "Activate Urza, Lord High Artificer: {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+      "kind": "activate",
+      "card_id": 597
+     },
+     {
+      "index": 10,
+      "label": "Activate Nim Deathmantle: Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 555
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 10,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29
+    ],
+    "labels": [
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)",
+     "Attack Cloud, 54 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 2
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 2
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 2
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 2
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 2
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 21,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 10,
+      "defender_id": 2
+     },
+     {
+      "index": 22,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 23,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 11,
+      "defender_id": 2
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 25,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 12,
+      "defender_id": 2
+     },
+     {
+      "index": 26,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 27,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 13,
+      "defender_id": 2
+     },
+     {
+      "index": 28,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 29,
+      "label": "Attack Cloud, 54 life, 0 untapped creature(s)",
+      "group": 14,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 812
+     },
+     {
+      "group": 1,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 813
+     },
+     {
+      "group": 2,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 824
+     },
+     {
+      "group": 3,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 825
+     },
+     {
+      "group": 4,
+      "label": "Thought Monitor 3/4 [Flying, Affinity:Artifact]",
+      "id": 592
+     },
+     {
+      "group": 5,
+      "label": "Jhoira, Weatherlight Captain 3/3",
+      "id": 543
+     },
+     {
+      "group": 6,
+      "label": "Breya, Etherium Shaper 4/4",
+      "id": 201
+     },
+     {
+      "group": 7,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 855
+     },
+     {
+      "group": 8,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 856
+     },
+     {
+      "group": 9,
+      "label": "Jan Jansen, Chaos Crafter 3/3 [Haste]",
+      "id": 542
+     },
+     {
+      "group": 10,
+      "label": "Urza, Lord High Artificer 1/4",
+      "id": 597
+     },
+     {
+      "group": 11,
+      "label": "Construct Token 30/30",
+      "id": 879
+     },
+     {
+      "group": 12,
+      "label": "Thopter Token 1/1 [Flying]",
+      "id": 885
+     },
+     {
+      "group": 13,
+      "label": "Enthusiastic Mechanaut 2/2 [Flying]",
+      "id": 524
+     },
+     {
+      "group": 14,
+      "label": "Construct Token 1/1",
+      "id": 903
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 10,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 559
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 554
+     },
+     {
+      "index": 2,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 3,
+      "label": "Activate Urza, Lord High Artificer: {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+      "kind": "activate",
+      "card_id": 597
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 10,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 559
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 554
+     },
+     {
+      "index": 2,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 3,
+      "label": "Activate Urza, Lord High Artificer: {5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+      "kind": "activate",
+      "card_id": 597
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-002/evals/stage-0/pod-1/gen-002-cand-02/2026-12-21_051233_forge-gandalf-breya-cloud-terra_2126",
+  "game": 1,
+  "seed": 202126,
+  "turn": 37,
+  "lost": []
+ },
+ "position": {
+  "round": 10,
+  "names": [
+   "Breya",
+   "Cloud"
+  ],
+  "board": [
+   "turn=37",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=23",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Wake the Past|Set:EOC|Art:1;Path to Exile|Set:TRC|Art:1;Swan Song|Set:EOC|Art:1;Plains|Set:MDD|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Vault of Whispers|Set:J25|Art:1",
+   "p0library=Esper Sentinel|Set:H2R|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Demonic Tutor|Set:CMM|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1;Swamp|Set:MDD|Art:1;Krark-Clan Ironworks|Set:MB2|Art:1;Baleful Strix|Set:SLZ|Art:1;Great Furnace|Set:AA2|Art:1;Goldmire Bridge|Set:MOC|Art:1;Plains|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Etherium Sculptor|Set:EOC|Art:1;Sai, Master Thopterist|Set:DRC|Art:1;Island|Set:MDD|Art:1;Spire of Industry|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Unwinding Clock|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1;Whir of Invention|Set:SPG|Art:1;Master Transmuter|Set:FDC|Art:1;Godless Shrine|Set:TRK|Art:1;Hallowed Fountain|Set:TRK|Art:1;Mechanized Production|Set:MAR|Art:1;Steam Vents|Set:TRK|Art:1;Arcane Signet|Set:TRC|Art:1;Reckless Fireweaver|Set:DRC|Art:1;Time Sieve|Set:PLST|Art:1;Organic Extinction|Set:EOC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Stridehangar Automaton|Set:DRC|Art:1;Mountain|Set:MDD|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Marionette Apprentice|Set:MH3|Art:1;Myr Battlesphere|Set:TDC|Art:1;Drossforge Bridge|Set:BRC|Art:1;Thopter Foundry|Set:MB2|Art:1;Sacred Foundry|Set:TRK|Art:1;Mistvault Bridge|Set:BRC|Art:1;Marionette Master|Set:BRC|Art:1;Azorius Signet|Set:FRC|Art:1;Enlightened Tutor|Set:TLE|Art:1;Fellwar Stone|Set:MBC|Art:1;Ichor Wellspring|Set:FDC|Art:1;Myr Retriever|Set:FDC|Art:1;Skullclamp|Set:TRC|Art:1;Emry, Lurker of the Loch|Set:EOC|Art:1;Foundry Inspector|Set:SLZ|Art:1;Razortide Bridge|Set:EOC|Art:1;Dispatch|Set:TRC|Art:1;Academy Ruins|Set:TRC|Art:1;Fabricate|Set:SPG|Art:1;Inventors' Fair|Set:EOS|Art:1;Thopter Spy Network|Set:DRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Scrap Trawler|Set:MOC|Art:1;Efficient Construction|Set:CMM|Art:1",
+   "p0graveyard=Polluted Delta|Set:MH3|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Thoughtcast|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Cyclonic Rift|Set:SOA|Art:1",
+   "p0battlefield=Watery Grave|Set:TRK|Art:1;Island|Set:MDD|Art:1|Tapped;Sword of the Meek|Set:MB2|Art:1|AttachedTo:592;Blood Crypt|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1|Tapped;Mystic Forge|Set:M3C|Art:1|Id:554;Sculpting Steel|Set:MOC|Art:1|Tapped;Weapons Manufacturing|Set:EOE|Art:1;Ancient Den|Set:AA2|Art:1;Exotic Orchard|Set:TRC|Art:1;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;Mountain|Set:MDD|Art:1|Tapped;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;Rustvale Bridge|Set:EOC|Art:1;Smothering Tithe|Set:WOT|Art:1;Swamp|Set:MDD|Art:1|Tapped;Thought Monitor|Set:EOC|Art:1|Id:592;Island|Set:MDD|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;Seat of the Synod|Set:EOC|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Urza, Lord High Artificer|Set:MB2|Art:1;T:c_0_0_a_construct_total_artifacts;T:u_1_1_a_thopter_flying;Nim Deathmantle|Set:2X2|Art:1;T:munitions;Enthusiastic Mechanaut|Set:EOC|Art:1;T:munitions;Ashnod's Altar|Set:SLZ|Art:1;T:munitions;Talisman of Creativity|Set:TRC|Art:1;T:munitions;Talisman of Dominance|Set:TRC|Art:1;T:munitions;T:c_1_1_a_construct",
+   "p0exile=Silverbluff Bridge|Set:EOC|Art:1|ExiledWith:554",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=54",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Behemoth Sledge|Set:FIC|Art:1;Chaos Warp|Set:MBC|Art:1;Red XIII, Proud Warrior|Set:FIC|Art:1;Vincent, Vengeful Atoner|Set:FIC|Art:1;Fighter Class|Set:SLC|Art:1;Colossus Hammer|Set:FIC|Art:1;Bugenhagen, Wise Elder|Set:FIC|Art:1;Wrecking Ball Arm|Set:FIC|Art:1;Tifa, Martial Artist|Set:FIC|Art:1;Blackblade Reforged|Set:BRR|Art:1",
+   "p1library=Sword of Feast and Famine|Set:AA1|Art:1;Buster Sword|Set:FIN|Art:1;Plains|Set:MDD|Art:1;Rootbound Crag|Set:MSC|Art:1;Yuffie, Materia Hunter|Set:FIC|Art:1;Exotic Orchard|Set:TRC|Art:1;Cinder Glade|Set:MSC|Art:1;Cultivate|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Mossfire Valley|Set:FIC|Art:1;Evolving Wilds|Set:TRC|Art:1;Helitrooper|Set:FIC|Art:1;Path to Exile|Set:TRC|Art:1;Conformer Shuriken|Set:FIC|Art:1;Plains|Set:MDD|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Cid, Freeflier Pilot|Set:FIC|Art:1;Darksteel Plate|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Stoneforge Mystic|Set:SPG|Art:1;Fire-Lit Thicket|Set:FIC|Art:1;Path of Ancestry|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Rugged Prairie|Set:SOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Unfinished Business|Set:FIC|Art:1;Cloud's Limit Break|Set:FIC|Art:1;Furycalm Snarl|Set:TRC|Art:1;Conqueror's Flail|Set:FIC|Art:1;Cloud, Planet's Champion|Set:FIN|Art:1;Hero's Blade|Set:MSC|Art:1;Austere Command|Set:TRC|Art:1;Sephiroth, Fallen Hero|Set:FIC|Art:1;Command Tower|Set:TRC|Art:1;Fortified Village|Set:TRC|Art:1;Sram, Senior Edificer|Set:SOC|Art:1;Barret, Avalanche Leader|Set:FIC|Art:1;Forest|Set:MDD|Art:1;Sigarda's Aid|Set:SIR|Art:1;Puresteel Paladin|Set:FIC|Art:1;Cloud, Midgar Mercenary|Set:FIN|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Champion's Helm|Set:AA1|Art:1;Hero's Heirloom|Set:FIC|Art:1;Arcane Signet|Set:TRC|Art:1;Genji Glove|Set:FIN|Art:1;Steelshaper's Gift|Set:MAR|Art:1;Bastion Protector|Set:MSC|Art:1;Firion, Wild Rose Warrior|Set:FIN|Art:1;Sword of the Animist|Set:FIC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Sunpetal Grove|Set:TRC|Art:1;Dispatch|Set:TRC|Art:1;Scavenger Grounds|Set:MSC|Art:1;Forge Anew|Set:LTR|Art:1;Sunscorched Divide|Set:SOC|Art:1;Spire of Industry|Set:TRC|Art:1;Ultimate Magic: Holy|Set:FIC|Art:1;Professor Hojo|Set:FIC|Art:1;Sungrass Prairie|Set:MSC|Art:1;Vanquish the Horde|Set:TRC|Art:1;Lightning Greaves|Set:TRC|Art:1;Battlefield Forge|Set:TRC|Art:1;Nature's Lore|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Vandalblast|Set:SLZ|Art:1;Danitha Capashen, Paragon|Set:J25|Art:1;Bonders' Enclave|Set:EOS|Art:1;Zack Fair|Set:FIN|Art:1;Akiri, Fearless Voyager|Set:CMM|Art:1;Trailblazer's Boots|Set:FIC|Art:1;Game Trail|Set:FIC|Art:1;Clever Concealment|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Inspiring Statuary|Set:FIC|Art:1;The Reaver Cleaver|Set:HOC|Art:1;Rampant Growth|Set:TRC|Art:1;Canopy Vista|Set:TRC|Art:1;Jungle Shrine|Set:ECC|Art:1",
+   "p1graveyard=Summoning Materia|Set:FIC|Art:1;Hammer of Nazahn|Set:CMM|Art:1;Aerith, Last Ancient|Set:FIC|Art:1",
+   "p1battlefield=Brushland|Set:FIC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Slayers' Stronghold|Set:FIC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped",
+   "p1exile=",
+   "p1command=Cloud, Ex-SOLDIER|Set:FIC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 6,
+    "of": "Sol Ring",
+    "except": {
+     "Choices": "Artifact.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any artifact on the battlefield.",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 3
+   },
+   {
+    "owner": 1,
+    "commander": "Cloud, Ex-SOLDIER",
+    "n": 1
+   }
+  ]
+ }
+}

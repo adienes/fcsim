@@ -1,0 +1,1758 @@
+{
+ "id": "miirym-ea102b36-t26",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Miirym",
+ "commander": [
+  "Miirym, Sentinel Wyrm"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 26,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Miirym",
+  "priority_player": "Miirym",
+  "viewer": "Miirym",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Miirym",
+    "life": 42,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 100,
+      "name": "Terror of the Peaks",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nSpells your opponents cast that target Terror of the Peaks cost an additional 3 life to cast.\\nWhenever another creature you control enters, Terror of the Peaks deals damage equal to that creature's power to any target.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Earthquake Dragon",
+      "types": "Creature - Elemental Dragon",
+      "text": "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.\\nFlying, trample\\n{2}{G}, Sacrifice a land: Return Earthquake Dragon from your graveyard to your hand.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Goldspan Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying, haste\\nWhenever Goldspan Dragon attacks or becomes the target of a spell, create a Treasure token.\\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Trample"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 106,
+      "name": "Beast Token",
+      "types": "Creature - Beast",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Rejuvenating Springs",
+      "types": "Land",
+      "text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 91,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 92,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 93,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 94,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 95,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 96,
+      "name": "Miirym, Sentinel Wyrm",
+      "types": "Legendary Creature - Dragon Spirit",
+      "text": "Flying, ward {2}\\nWhenever another nontoken Dragon you control enters, create a token that's a copy of it, except the token isn't legendary if that Dragon is legendary.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Ward:2",
+       "Trample"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 99,
+      "name": "Terror of the Peaks",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nSpells your opponents cast that target Terror of the Peaks cost an additional 3 life to cast.\\nWhenever another creature you control enters, Terror of the Peaks deals damage equal to that creature's power to any target.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Goldspan Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying, haste\\nWhenever Goldspan Dragon attacks or becomes the target of a spell, create a Treasure token.\\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Trample"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Garruk's Uprising",
+      "types": "Enchantment",
+      "text": "When Garruk's Uprising enters, if you control a creature with power 4 or greater, draw a card.\\nCreatures you control have trample. (They can deal excess combat damage to the player or planeswalker they're attacking.)\\nWhenever a creature you control with power 4 or greater enters, draw a card."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 10,
+    "mana_sources": [
+     "Treasure Token: {T}, Sacrifice this token: Add one mana of any color. / {T}, Sacrifice this artifact: Add two mana of any one color. / {T}, Sacrifice this artifact: Add two mana of any one color.",
+     "Rejuvenating Springs: {T}: Add {G} or {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Sulfur Falls: {T}: Add {U} or {R}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Rampant Growth",
+     "Counterspell",
+     "Earthquake Dragon"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Earthquake Dragon",
+      "types": "Creature - Elemental Dragon",
+      "mana_value": 15
+     }
+    ],
+    "graveyard_count": 3
+   },
+   {
+    "name": "Helga",
+    "life": 31,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 207,
+      "name": "Helga, Skittish Seer",
+      "mana_cost": "{G}{W}{U}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Frog Druid",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga, Skittish Seer.\\n{T}: Add X mana of any one color, where X is Helga, Skittish Seer's power. Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Yavimaya Coast",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 199,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Rejuvenating Springs",
+      "types": "Land",
+      "text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Silverback Elder",
+      "types": "Creature - Ape Shaman",
+      "text": "Whenever you cast a creature spell, choose one —\\n• Destroy target artifact or enchantment.\\n• Look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.\\n• You gain 4 life.",
+      "power": 5,
+      "toughness": 7
+     },
+     {
+      "id": 203,
+      "name": "Sunpetal Grove",
+      "types": "Land",
+      "text": "Sunpetal Grove enters tapped unless you control a Forest or a Plains.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 204,
+      "name": "Chakram Retriever",
+      "types": "Creature - Elemental Dog",
+      "text": "Partner with Chakram Slinger (When this creature enters, target player may put Chakram Slinger into their hand from their library, then shuffle.)\\nWhenever you cast a spell during your turn, untap target creature.",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Partner with:Chakram Slinger"
+      ]
+     },
+     {
+      "id": 205,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 206,
+      "name": "Intruder Alarm",
+      "types": "Enchantment",
+      "text": "Creatures don't untap during their controllers' untap steps.\\nWhenever a creature enters, untap all creatures."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Defiler of Vigor",
+     "Forgotten Ancient",
+     "Swords to Plowshares",
+     "Beast Within"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Defiler of Vigor",
+      "types": "Creature - Phyrexian Wurm",
+      "mana_value": 5
+     },
+     {
+      "name": "Forgotten Ancient",
+      "types": "Creature - Elemental",
+      "mana_value": 4
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Beast Within",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4,
+    "known_hand": [
+     "Canopy Vista",
+     "Hinterland Harbor",
+     "Mystic Snake"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Return of the Wildspeaker",
+    "mana_cost": "{4}{G}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Draw cards equal to the greatest power among non-Human creatures you control.\\n• Non-Human creatures you control get +3/+3 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Utvara Hellkite",
+    "mana_cost": "{6}{R}{R}",
+    "mana_value": 8,
+    "types": "Creature - Dragon",
+    "oracle_text": "Flying\\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 3,
+    "name": "Breeding Pool",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Forest Island",
+    "oracle_text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Helga": 31
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 1,
+  "questions": 13,
+  "widest_choice": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Utvara Hellkite {6}{R}{R}"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   1
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Utvara Hellkite {6}{R}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Breeding Pool",
+      "kind": "play_land",
+      "card_id": 412
+     },
+     {
+      "index": 1,
+      "label": "Cast Return of the Wildspeaker {4}{G}",
+      "kind": "cast",
+      "card_id": 473
+     },
+     {
+      "index": 2,
+      "label": "Cast Utvara Hellkite {6}{R}{R}",
+      "kind": "cast",
+      "card_id": 501
+     },
+     {
+      "index": 3,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "labels": [
+     "Miirym, Sentinel Wyrm (trigger)",
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Garruk's Uprising (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym, Sentinel Wyrm (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Terror of the Peaks (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 2,
+      "label": "Garruk's Uprising (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 31 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 31 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 11,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 12,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 31 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 31 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 11,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 12,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1
+    ],
+    "labels": [
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Garruk's Uprising (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Terror of the Peaks (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Garruk's Uprising (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 31 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 31 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 852,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 11,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 12,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 13,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 31 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 31 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 852,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 11,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 12,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 13,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Mountain"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Breeding Pool",
+      "kind": "play_land",
+      "card_id": 412
+     },
+     {
+      "index": 1,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 464
+     },
+     {
+      "index": 2,
+      "label": "Play Island",
+      "kind": "play_land",
+      "card_id": 449
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 1,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13
+    ],
+    "labels": [
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)",
+     "Attack Helga, 7 life, 3 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 5,
+      "defender_id": 1
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Helga, 7 life, 3 untapped creature(s)",
+      "group": 6,
+      "defender_id": 1
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Miirym, Sentinel Wyrm 6/6 [Flying, Ward:2, Trample]",
+      "id": 100
+     },
+     {
+      "group": 1,
+      "label": "Terror of the Peaks 5/4 [Flying, Trample]",
+      "id": 494
+     },
+     {
+      "group": 2,
+      "label": "Terror of the Peaks 5/4 [Flying, Trample]",
+      "id": 832
+     },
+     {
+      "group": 3,
+      "label": "Earthquake Dragon 10/10 [Flying, Trample]",
+      "id": 837
+     },
+     {
+      "group": 4,
+      "label": "Goldspan Dragon 4/4 [Flying, Haste, Trample]",
+      "id": 441
+     },
+     {
+      "group": 5,
+      "label": "Goldspan Dragon 4/4 [Flying, Haste, Trample]",
+      "id": 839
+     },
+     {
+      "group": 6,
+      "label": "Beast Token 3/3 [Trample]",
+      "id": 849
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Utvara Hellkite (trigger) (12 copies)",
+     "Goldspan Dragon (trigger) (2 copies)",
+     "Goldspan Dragon (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Utvara Hellkite (trigger) (12 copies)",
+      "copies": 12
+     },
+     {
+      "index": 1,
+      "label": "Goldspan Dragon (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1
+    ],
+    "labels": [
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Terror of the Peaks (trigger) (2 copies)",
+     "Garruk's Uprising (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Terror of the Peaks (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Garruk's Uprising (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 7 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 852,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 11,
+      "label": "Dragon Token 6/6 (yours, Battlefield)",
+      "id": 868,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 12,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 13,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 14,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Terror of the Peaks",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Helga, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Miirym (you), 42 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Helga, 7 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Miirym, Sentinel Wyrm 6/6 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Dragon Spirit"
+     },
+     {
+      "index": 3,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 494,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Terror of the Peaks 5/4 (yours, Battlefield)",
+      "id": 832,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 5,
+      "label": "Earthquake Dragon 10/10 (yours, Battlefield)",
+      "id": 837,
+      "types": "Creature - Elemental Dragon"
+     },
+     {
+      "index": 6,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 7,
+      "label": "Goldspan Dragon 4/4 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 8,
+      "label": "Beast Token 3/3 (yours, Battlefield)",
+      "id": 849,
+      "types": "Creature - Beast"
+     },
+     {
+      "index": 9,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 501,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 10,
+      "label": "Utvara Hellkite 6/6 (yours, Battlefield)",
+      "id": 852,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 11,
+      "label": "Dragon Token 6/6 (yours, Battlefield)",
+      "id": 868,
+      "types": "Creature - Dragon"
+     },
+     {
+      "index": 12,
+      "label": "Llanowar Elves 1/1 (Helga's, Battlefield)",
+      "id": 565,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 13,
+      "label": "Silverback Elder 5/7 (Helga's, Battlefield)",
+      "id": 586,
+      "types": "Creature - Ape Shaman"
+     },
+     {
+      "index": 14,
+      "label": "Chakram Retriever 2/4 (Helga's, Battlefield)",
+      "id": 517,
+      "types": "Creature - Elemental Dog"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Miirym",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Earthquake Dragon from graveyard: {2}{G}, Sacrifice a land: Return CARDNAME from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 427
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-002/evals/stage-1/pod-3/gen-002-cand-04/2026-12-21_070533_forge-gandalf-chatterfang-helga-miirym_2326",
+  "game": 4,
+  "seed": 212326,
+  "turn": 26,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Miirym",
+   "Helga"
+  ],
+  "board": [
+   "turn=26",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=42",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Return of the Wildspeaker|Set:ECC|Art:1;Utvara Hellkite|Set:FDC|Art:1;Breeding Pool|Set:TRK|Art:1",
+   "p0library=Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Urza's Incubator|Set:MH3|Art:1;Scourge of Valkas|Set:PF25|Art:1;Mountain|Set:MDD|Art:1;Rootbound Crag|Set:MSC|Art:1;Panharmonicon|Set:DRC|Art:1;Rockfall Vale|Set:FRA|Art:1;Negate|Set:TRC|Art:1;Herald's Horn|Set:TRC|Art:1;Nature's Lore|Set:TRC|Art:1;Haven of the Spirit Dragon|Set:TDC|Art:1;Forest|Set:MDD|Art:1;Dragon's Hoard|Set:TDC|Art:1;Kindred Discovery|Set:MSC|Art:1;Temur Battlecrier|Set:TDM|Art:1;Chaos Warp|Set:MBC|Art:1;Spire Garden|Set:TMC|Art:1;Lathliss, Dragon Queen|Set:TDC|Art:1;Scaled Nurturer|Set:HBG|Art:1;Roaming Throne|Set:LCI|Art:1;Yavimaya Coast|Set:SOC|Art:1;Klauth, Unrivaled Ancient|Set:AFC|Art:1;Steam Vents|Set:TRK|Art:1;Thrakkus the Butcher|Set:HBG|Art:1;Stomping Ground|Set:TRK|Art:1;Island|Set:MDD|Art:1;Ghostly Flicker|Set:SLZ|Art:1;Atarka, World Render|Set:TDC|Art:1;Ganax, Astral Hunter|Set:CLB|Art:1;Mountain|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Ketria Triome|Set:PLST|Art:1;Encroaching Dragonstorm|Set:TDM|Art:1;Maelstrom of the Spirit Dragon|Set:TDM|Art:1;Frontier Bivouac|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Dragonspeaker Shaman|Set:PW25|Art:1;Forest|Set:MDD|Art:1;Drakuseth, Maw of Flames|Set:FDC|Art:1;Island|Set:MDD|Art:1;Three Visits|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Twinflame Tyrant|Set:FDN|Art:1;Savage Ventmaw|Set:FDN|Art:1;Temur Ascendancy|Set:TDC|Art:1;Kodama's Reach|Set:ECC|Art:1;Ancient Copper Dragon|Set:HBG|Art:1;Cultivate|Set:TRC|Art:1;Sarkhan Unbroken|Set:PIO|Art:1;Ureni of the Unwritten|Set:TDC|Art:1;Dracogenesis|Set:TDM|Art:1;Cyclonic Rift|Set:SOA|Art:1;Carnelian Orb of Dragonkind|Set:J25|Art:1;Dragonlord's Servant|Set:TDC|Art:1;Sarkhan, Soul Aflame|Set:TDC|Art:1;Thunderbreak Regent|Set:TDC|Art:1;Exotic Orchard|Set:TRC|Art:1;Korlessa, Scale Singer|Set:HBG|Art:1;Old Gnawbone|Set:AFR|Art:1;Astral Dragon|Set:CLB|Art:1;Wrathful Red Dragon|Set:HBG|Art:1;Blasphemous Act|Set:MSC|Art:1;Farseek|Set:PF27|Art:1;Shivan Reef|Set:FRC|Art:1;Beast Within|Set:TRC|Art:1;Sarkhan's Triumph|Set:DTK|Art:1;Jade Orb of Dragonkind|Set:HBG|Art:1;Elemental Bond|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Dragon Tempest|Set:TDC|Art:1;Lozhan, Dragons' Legacy|Set:HBG|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Ancient Silver Dragon|Set:HBG|Art:1;Cinder Glade|Set:MSC|Art:1;Dragonborn Champion|Set:AFC|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Temple of the Dragon Queen|Set:TDC|Art:1;Heroic Intervention|Set:TRC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Path of Ancestry|Set:TRC|Art:1",
+   "p0graveyard=Rampant Growth|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1;Earthquake Dragon|Set:HBG|Art:1",
+   "p0battlefield=Rejuvenating Springs|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Sulfur Falls|Set:TRC|Art:1;Island|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Miirym, Sentinel Wyrm|Set:HBG|Art:1|IsCommander|Tapped;Mountain|Set:MDD|Art:1;Terror of the Peaks|Set:PSPL|Art:1|Tapped;t:Terror of the Peaks,P:5,T:4,Cost:{3}{R}{R},Color:R,Types:Creature-Dragon,Keywords:Flying-Trample,Image:null|Tapped;t:Earthquake Dragon,P:10,T:10,Cost:{14}{G},Color:G,Types:Creature-Elemental-Dragon,Keywords:Flying-Trample,Image:null;Goldspan Dragon|Set:SOC|Art:1|Tapped;t:Goldspan Dragon,P:4,T:4,Cost:{3}{R}{R},Color:R,Types:Creature-Dragon,Keywords:Flying-Haste-Trample,Image:null|Tapped;T:c_a_treasure_sac;Garruk's Uprising|Set:ECC|Art:1;T:g_3_3_beast",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=31",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Canopy Vista|Set:TRC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Mystic Snake|Set:SPG|Art:1",
+   "p1library=Prairie Stream|Set:TRC|Art:1;Zimone, Paradox Sculptor|Set:FDN|Art:1;Island|Set:MDD|Art:1;Innkeeper's Talent|Set:BLB|Art:1;Kalonian Hydra|Set:BLC|Art:1;Generous Gift|Set:SLZ|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Counterspell|Set:PF26|Art:1;Shore Up|Set:BLB|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Apex Devastator|Set:M3C|Art:1;Breeding Pool|Set:TRK|Art:1;Flooded Strand|Set:MH3|Art:1;Forest|Set:MDD|Art:1;Ghalta, Primal Hunger|Set:FDN|Art:1;Goldvein Hydra|Set:SOC|Art:1;Island|Set:MDD|Art:1;Kiora's Follower|Set:PIO|Art:1;Windswept Heath|Set:MH3|Art:1;Temple Garden|Set:TRK|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Goreclaw, Terror of Qal Sisma|Set:PIO|Art:1;Brokers Ascendancy|Set:SNC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Garruk's Uprising|Set:ECC|Art:1;Reliquary Tower|Set:TRC|Art:1;Beast Whisperer|Set:FDC|Art:1;Noble Hierarch|Set:AA3|Art:1;Branching Evolution|Set:MH3|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Fanatic of Rhonas|Set:MH3|Art:1;Elvish Mystic|Set:HOC|Art:1;Farseek|Set:PF27|Art:1;Delighted Halfling|Set:HOC|Art:1;Path to Exile|Set:TRC|Art:1;Brushland|Set:FIC|Art:1;Thryx, the Sudden Storm|Set:J25|Art:1;Arcane Signet|Set:TRC|Art:1;Inga and Esika|Set:MOM|Art:1;Koma, Cosmos Serpent|Set:MKC|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Railway Brawler|Set:OTJ|Art:1;The Goose Mother|Set:SOC|Art:1;Spara's Headquarters|Set:SNC|Art:1;Avacyn's Pilgrim|Set:PF25|Art:1;Nature's Lore|Set:TRC|Art:1;Surrak and Goreclaw|Set:FDC|Art:1;Hardened Scales|Set:SOC|Art:1;Nulldrifter|Set:MH3|Art:1;Plains|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Island|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Witch Enchanter|Set:MH3|Art:1;Seaside Citadel|Set:TRC|Art:1;Mulldrifter|Set:SLZ|Art:1;Shalai, Voice of Plenty|Set:TDC|Art:1;Three Visits|Set:MSC|Art:1;Chulane, Teller of Tales|Set:MKC|Art:1;Sol Ring|Set:TRC|Art:1;Inspiring Call|Set:TLE|Art:1;Birds of Paradise|Set:SLZ|Art:1;Bountiful Promenade|Set:MSC|Art:1;Craterhoof Behemoth|Set:TDM|Art:1;Forest|Set:MDD|Art:1;Dreamroot Cascade|Set:SOS|Art:1;Saryth, the Viper's Fang|Set:MKC|Art:1;Hydroid Krasis|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Kiora, Behemoth Beckoner|Set:PLST|Art:1;Forest|Set:MDD|Art:1;The Great Henge|Set:CMM|Art:1;Forest|Set:MDD|Art:1;Rampant Growth|Set:TRC|Art:1;Radagast of Rhosgobel|Set:HOB|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Forest|Set:MDD|Art:1",
+   "p1graveyard=Defiler of Vigor|Set:DMU|Art:1;Forgotten Ancient|Set:SOC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Beast Within|Set:TRC|Art:1",
+   "p1battlefield=Yavimaya Coast|Set:SOC|Art:1|Tapped;Llanowar Elves|Set:SLZ|Art:1;Plains|Set:MDD|Art:1|Tapped;Glacial Fortress|Set:TRC|Art:1|Tapped;Rejuvenating Springs|Set:MSC|Art:1|Tapped;Silverback Elder|Set:DMU|Art:1;Sunpetal Grove|Set:TRC|Art:1|Tapped;Chakram Retriever|Set:PLST|Art:1;Forest|Set:MDD|Art:1|Tapped;Intruder Alarm|Set:TLE|Art:1",
+   "p1exile=",
+   "p1command=Helga, Skittish Seer|Set:BLB|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": true,
+    "place": 0,
+    "of": "Terror of the Peaks",
+    "except": {
+     "DB": "CopyPermanent",
+     "Defined": "TriggeredCardLKICopy",
+     "NonLegendary": "True"
+    }
+   },
+   {
+    "player": 0,
+    "token": true,
+    "place": 1,
+    "of": "Earthquake Dragon",
+    "except": {
+     "DB": "CopyPermanent",
+     "Defined": "TriggeredCardLKICopy",
+     "NonLegendary": "True"
+    }
+   },
+   {
+    "player": 0,
+    "token": true,
+    "place": 2,
+    "of": "Goldspan Dragon",
+    "except": {
+     "DB": "CopyPermanent",
+     "Defined": "TriggeredCardLKICopy",
+     "NonLegendary": "True"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Miirym, Sentinel Wyrm",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Helga, Skittish Seer",
+    "n": 1
+   }
+  ]
+ }
+}

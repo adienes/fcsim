@@ -1,0 +1,687 @@
+{
+ "id": "kuja-982a12d4-t29",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kuja",
+ "commander": [
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 29,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Kuja",
+  "priority_player": "Kuja",
+  "viewer": "Kuja",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kuja",
+    "life": 34,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 76,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 204,
+      "name": "Kuja, Genome Sorcerer",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 194,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 198,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 190,
+      "name": "Smoldering Marsh",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nSmoldering Marsh enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 191,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 192,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 193,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 195,
+      "name": "Graven Cairns",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
+     },
+     {
+      "id": 196,
+      "name": "Gandalf, Goblins' Bane",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Whenever you cast a noncreature spell, Gandalf gets +1/+1 until end of turn and deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 3,
+      "equipped_by": [
+       "Lightning Greaves"
+      ],
+      "keywords": [
+       "Haste",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 197,
+      "name": "Firebrand Archer",
+      "types": "Creature - Human Archer",
+      "text": "Whenever you cast a noncreature spell, Firebrand Archer deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 199,
+      "name": "Lindblum, Industrial Regency",
+      "types": "Land - Town",
+      "text": "This land enters tapped.\\n{T}: Add {R}."
+     },
+     {
+      "id": 200,
+      "name": "Fiery Inscription",
+      "types": "Enchantment",
+      "text": "When Fiery Inscription enters, the Ring tempts you.\\nWhenever you cast an instant or sorcery spell, Fiery Inscription deals 2 damage to each opponent."
+     },
+     {
+      "id": 201,
+      "name": "Rakdos Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {B}{R}."
+     },
+     {
+      "id": 202,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "attached_to": "Gandalf, Goblins' Bane",
+      "attached_to_id": 196,
+      "keywords": [
+       "Equip:0"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Smoldering Marsh: {T}: Add {B}. / {T}: Add {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Graven Cairns: {T}: Add {C}. / {B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}.",
+     "Lindblum, Industrial Regency: {T}: Add {R}.",
+     "Rakdos Signet: {1}, {T}: Add {B}{R}."
+    ],
+    "graveyard": [
+     "Deadly Dispute",
+     "Demand Answers",
+     "Unexpected Windfall",
+     "Transpose",
+     "Wizard's Lightning",
+     "Mountain",
+     "Untimely Malfunction"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Deadly Dispute",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Demand Answers",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Unexpected Windfall",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Transpose",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Wizard's Lightning",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Untimely Malfunction",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 7,
+    "exile": [
+     "Faithless Looting"
+    ]
+   },
+   {
+    "name": "Gandalf",
+    "life": 12,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 72,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 85,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 87,
+      "name": "Minamo, School at Water's Edge",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\n{U}, {T}: Untap target legendary permanent.",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Sea Gate, Reborn",
+      "types": "Land",
+      "text": "As Sea Gate, Reborn enters, you may pay 3 life. If you don't, it enters tapped.\\n{T}: Add {U}.",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Venser, Shaper Savant",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you."
+     },
+     {
+      "id": 91,
+      "name": "Land Tax",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle."
+     },
+     {
+      "id": 92,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Wizard's Staff",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)\\nIf an ability of equipped creature triggers, that ability triggers an additional time.\\nEquip Wizard {1}\\nEquip {3}",
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "The Emperor of Palamecia",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 97,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4,
+      "sick": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Preordain",
+     "Baral's Expertise",
+     "Delay",
+     "Gandalf, Goblins' Bane",
+     "Island"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Baral's Expertise",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Delay",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Gandalf, Goblins' Bane",
+      "types": "Legendary Creature - Avatar Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Part the Waterveil",
+     "Get Lost",
+     "Island"
+    ],
+    "known_hand": [
+     "Plaza of Heroes",
+     "Island",
+     "Island",
+     "Misty Rainforest",
+     "Island",
+     "Plains",
+     "Island"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "Feed the Swarm",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value."
+   },
+   {
+    "id": 104,
+    "name": "Blasphemous Act",
+    "mana_cost": "{8}{R}",
+    "mana_value": 9,
+    "types": "Sorcery",
+    "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\\nBlasphemous Act deals 13 damage to each creature."
+   },
+   {
+    "id": 105,
+    "name": "Solphim, Mayhem Dominus",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Phyrexian Horror",
+    "oracle_text": "If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals double that damage to that player or permanent instead.\\n{1}{R/P}{R/P}, Discard two cards: Put an indestructible counter on Solphim, Mayhem Dominus. ({R/P} can be paid with either {R} or 2 life.)",
+    "power": 5,
+    "toughness": 4
+   },
+   {
+    "id": 106,
+    "name": "Boltwave",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Boltwave deals 3 damage to each opponent."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Gandalf": 12
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "widest_choice": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Solphim, Mayhem Dominus {2}{R}{R}",
+   "Cast Boltwave {R}"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Solphim, Mayhem Dominus {2}{R}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Feed the Swarm {1}{B}",
+      "kind": "cast",
+      "card_id": 630
+     },
+     {
+      "index": 1,
+      "label": "Cast Blasphemous Act {8}{R}",
+      "costs_now": "{1}{R}",
+      "kind": "cast",
+      "card_id": 610
+     },
+     {
+      "index": 2,
+      "label": "Cast Solphim, Mayhem Dominus {2}{R}{R}",
+      "kind": "cast",
+      "card_id": 679
+     },
+     {
+      "index": 3,
+      "label": "Cast Boltwave {R}",
+      "kind": "cast",
+      "card_id": 614
+     },
+     {
+      "index": 4,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R} from command",
+      "costs_now": "{4}{B}{R}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 5,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 648
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Boltwave {R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Feed the Swarm {1}{B}",
+      "kind": "cast",
+      "card_id": 630
+     },
+     {
+      "index": 1,
+      "label": "Cast Blasphemous Act {8}{R}",
+      "costs_now": "{R}",
+      "kind": "cast",
+      "card_id": 610
+     },
+     {
+      "index": 2,
+      "label": "Cast Boltwave {R}",
+      "kind": "cast",
+      "card_id": 614
+     },
+     {
+      "index": 3,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 648
+     },
+     {
+      "index": 4,
+      "label": "Activate Solphim, Mayhem Dominus: {1}{R/P}{R/P}, Discard two cards: Put an indestructible counter on CARDNAME. ({R/P} can be paid with either {R} or 2 life.)",
+      "kind": "activate",
+      "card_id": 679
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "Wizard Token (trigger) (2 copies)",
+     "Wizard Token (trigger) (2 copies)",
+     "Gandalf, Goblins' Bane (trigger)",
+     "Firebrand Archer (trigger)",
+     "Fiery Inscription (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Wizard Token (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, Goblins' Bane (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Firebrand Archer (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Fiery Inscription (trigger)",
+      "copies": 1
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-3/gen-001-cand-05/2026-12-21_020914_forge-gandalf-maralen-kuja-breya_2326",
+  "game": 1,
+  "seed": 112326,
+  "turn": 29,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Gandalf",
+   "Kuja"
+  ],
+  "board": [
+   "turn=29",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=12",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Plaza of Heroes|Set:MSC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Misty Rainforest|Set:SPG|Art:1;Island|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1",
+   "p0library=Ashling, Rekindled|Set:ECL|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Spectator Seating|Set:MSC|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Flooded Strand|Set:MH3|Art:1;Cyclonic Rift|Set:SOA|Art:1;Mana Confluence|Set:EOS|Art:1;Savage Beating|Set:MAR|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Surge to Victory|Set:SOC|Art:1;Hallowed Fountain|Set:TRK|Art:1;March of Swirling Mist|Set:NEO|Art:1;Swords to Plowshares|Set:TRC|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Apex of Power|Set:AFC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Flame of Anor|Set:HOC|Art:1;Command Tower|Set:TRC|Art:1;Temporal Manipulation|Set:MB2|Art:1;Polluted Delta|Set:MH3|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Path to Exile|Set:TRC|Art:1;Vivi Ornitier|Set:FIN|Art:1;Time Warp|Set:MSC|Art:1;Marsh Flats|Set:SPG|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Arid Mesa|Set:SPG|Art:1;City of Brass|Set:TMC|Art:1;Sea of Clouds|Set:TRC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Will of the Jeskai|Set:TDC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Sacred Foundry|Set:TRK|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Talisman of Creativity|Set:TRC|Art:1;Relic of Legends|Set:MSC|Art:1;Arcane Signet|Set:TRC|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Training Center|Set:TRC|Art:1;Lórien Revealed|Set:HOC|Art:1;Ancestral Vision|Set:TDC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Fact or Fiction|Set:FRC|Art:1;Wooded Foothills|Set:MH3|Art:1;Scalding Tarn|Set:SPG|Art:1;Comeuppance|Set:MAR|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Steam Vents|Set:TRK|Art:1;Roaming Throne|Set:LCI|Art:1;Brainstorm|Set:TRC|Art:1;Akroma's Will|Set:SOA|Art:1;Narset's Reversal|Set:TDC|Art:1;Swan Song|Set:EOC|Art:1;Ponder|Set:TRC|Art:1;Azorius Signet|Set:FRC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Generous Gift|Set:SLZ|Art:1;Raugrin Triome|Set:IKO|Art:1;Disrupt Decorum|Set:TRC|Art:1;Aetherize|Set:FDN|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Exotic Orchard|Set:TRC|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1",
+   "p0graveyard=Preordain|Set:SOA|Art:1;Baral's Expertise|Set:TDC|Art:1;Delay|Set:TSR|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Island|Set:MDD|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Minamo, School at Water's Edge|Set:PLST|Art:1|Tapped;Sea Gate Restoration|Set:ZNR|Art:1|Tapped|Modal;Venser, Shaper Savant|Set:J25|Art:1;Talisman of Progress|Set:TRC|Art:1;Land Tax|Set:SLZ|Art:1;Island|Set:MDD|Art:1|Tapped;Wizard's Staff|Set:HOB|Art:1;Plains|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;The Emperor of Palamecia|Set:FIN|Art:1|SummonSick;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander|SummonSick",
+   "p0exile=Part the Waterveil|Set:PIO|Art:1|Id:405|ExiledWith:405;Get Lost|Set:PSPL|Art:1|ExiledWith:201;Island|Set:MDD|Art:1|ExiledWith:201",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=34",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=1",
+   "p1speed=0",
+   "p1hand=Feed the Swarm|Set:SLZ|Art:1;Blasphemous Act|Set:MSC|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Boltwave|Set:FDN|Art:1",
+   "p1library=Talisman of Indulgence|Set:TRC|Art:1;Guttersnipe|Set:SLZ|Art:1;Sol Ring|Set:TRC|Art:1;Collective Inferno|Set:ECL|Art:1;Mysidian Elder|Set:FIN|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Terminate|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Sign in Blood|Set:FDC|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Foreboding Ruins|Set:TRC|Art:1;Circle of Power|Set:FIN|Art:1;Thrill of Possibility|Set:TRC|Art:1;Haunted Ridge|Set:FRA|Art:1;Swamp|Set:MDD|Art:1;Gleeful Arsonist|Set:DSC|Art:1;Laughing Mad|Set:FIN|Art:1;Arcane Signet|Set:TRC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Coruscation Mage|Set:BLB|Art:1;Read the Bones|Set:PIO|Art:1;Bojuka Bog|Set:SOC|Art:1;Artist's Talent|Set:BLB|Art:1;Black Mage's Rod|Set:FIN|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Command Tower|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Dualcaster Mage|Set:SPG|Art:1;Swamp|Set:MDD|Art:1;Blazemire Verge|Set:DSK|Art:1;Mana Geyser|Set:SOC|Art:1;City on Fire|Set:MOM|Art:1;Mountain|Set:MDD|Art:1;Grab the Prize|Set:DSK|Art:1;Chaos Warp|Set:MBC|Art:1;Light Up the Stage|Set:DSC|Art:1;Ruby Medallion|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Night's Whisper|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Dark Confidant|Set:FIN|Art:1;Vandalblast|Set:SLZ|Art:1;Rakdos Charm|Set:EOC|Art:1;Path of Ancestry|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Vivi's Persistence|Set:FIC|Art:1;Blood Crypt|Set:TRK|Art:1;Queen Brahne|Set:FIN|Art:1;Mind Stone|Set:TRC|Art:1;Abrade|Set:TRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Seething Song|Set:C21|Art:1;Roaming Throne|Set:LCI|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Tainted Peak|Set:DSC|Art:1;Bedevil|Set:MSC|Art:1;Jeska's Will|Set:SOA|Art:1;Luxury Suite|Set:MSC|Art:1;Flashback|Set:SOS|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Big Score|Set:MSC|Art:1",
+   "p1graveyard=Deadly Dispute|Set:MSC|Art:1;Demand Answers|Set:MKM|Art:1;Unexpected Windfall|Set:PW27|Art:1;Transpose|Set:FIC|Art:1;Wizard's Lightning|Set:DOM|Art:1;Mountain|Set:MDD|Art:1;Untimely Malfunction|Set:DSK|Art:1",
+   "p1battlefield=Smoldering Marsh|Set:TRC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;T:b_0_1_wizard_snipe;Graven Cairns|Set:FIC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1|IsRingBearer|Id:636;Firebrand Archer|Set:FDN|Art:1;T:b_0_1_wizard_snipe;Lindblum, Industrial Regency|Set:FIN|Art:1;Fiery Inscription|Set:LTR|Art:1;Rakdos Signet|Set:FRC|Art:1;Lightning Greaves|Set:TRC|Art:1|AttachedTo:636",
+   "p1exile=Faithless Looting|Set:SOC|Art:1|Id:628|ExiledWith:628",
+   "p1command=Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 1
+   }
+  ]
+ }
+}

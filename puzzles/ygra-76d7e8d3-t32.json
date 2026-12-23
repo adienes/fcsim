@@ -1,0 +1,1155 @@
+{
+ "id": "ygra-76d7e8d3-t32",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Ygra",
+ "commander": [
+  "Ygra, Eater of All"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 32,
+  "round": 10,
+  "phase": "MAIN1",
+  "active_player": "Ygra",
+  "priority_player": "Ygra",
+  "viewer": "Ygra",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Ygra",
+    "life": 66,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 78,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 100,
+      "name": "Food Token",
+      "types": "Artifact - Food",
+      "text": "{2}, {T}, Sacrifice this token: You gain 3 life."
+     },
+     {
+      "id": 87,
+      "name": "Undergrowth Stadium",
+      "types": "Land",
+      "text": "Undergrowth Stadium enters tapped unless you have two or more opponents.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 88,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 89,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 90,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 91,
+      "name": "Deathcap Glade",
+      "types": "Land",
+      "text": "Deathcap Glade enters tapped unless you control two or more other lands.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 92,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 93,
+      "name": "Rogue's Passage",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{4}, {T}: Target creature can't be blocked this turn."
+     },
+     {
+      "id": 94,
+      "name": "Gilded Goose",
+      "types": "Artifact Creature - Bird Food",
+      "text": "Flying\\nWhen Gilded Goose enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\n{1}{G}, {T}: Create a Food token.\\n{T}, Sacrifice a Food: Add one mana of any color.",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 96,
+      "name": "Tireless Provisioner",
+      "types": "Artifact Creature - Elf Scout Food",
+      "text": "Landfall — Whenever a land you control enters, create a Food token or a Treasure token. (Food is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" Treasure is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 97,
+      "name": "Birds of Paradise",
+      "types": "Artifact Creature - Bird Food",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Doubling Season",
+      "types": "Enchantment",
+      "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead."
+     },
+     {
+      "id": 99,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 101,
+      "name": "Ygra, Eater of All",
+      "types": "Legendary Creature - Elemental Cat",
+      "text": "Ward—Sacrifice a Food.\\nOther creatures are Food artifacts in addition to their other types and have \"{2}, {T}, Sacrifice this permanent: You gain 3 life.\"\\nWhenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra, Eater of All.",
+      "is_commander": true,
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Ward:Sac<1/Food>"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 12,
+    "mana_sources": [
+     "Undergrowth Stadium: {T}: Add {B} or {G}.",
+     "Forest: {T}: Add {G}.",
+     "Woodland Cemetery: {T}: Add {B} or {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Deathcap Glade: {T}: Add {B} or {G}.",
+     "Forest: {T}: Add {G}.",
+     "Rogue's Passage: {T}: Add {C}.",
+     "Gilded Goose: {T}, Sacrifice a Food: Add one mana of any color.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Birds of Paradise: {T}: Add one mana of any color.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Many Partings",
+     "Bane of Progress"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Many Partings",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Bane of Progress",
+      "types": "Creature - Elemental",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 2
+   },
+   {
+    "name": "Terra",
+    "life": 27,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 66,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 203,
+      "name": "Terra, Magical Adept",
+      "mana_cost": "{1}{R}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Wizard Warrior",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "When Terra enters, mill five cards. Put up to one enchantment milled this way into your hand.\\nTrance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 199,
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nAs Temple Garden enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Sythis, Harvest's Hand",
+      "types": "Legendary Artifact Enchantment Creature - Nymph Food",
+      "text": "Whenever you cast an enchantment spell, you gain 1 life and draw a card.",
+      "power": 1,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 202,
+      "name": "Jukai Naturalist",
+      "types": "Artifact Enchantment Creature - Human Monk Food",
+      "text": "Lifelink\\nEnchantment spells you cast cost {1} less to cast.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Misty Rainforest",
+     "Island",
+     "Overgrown Tomb",
+     "Bloodstained Mire",
+     "O'aka, Traveling Merchant",
+     "Summon: Knights of Round",
+     "Summon: Shiva",
+     "Summon: Magus Sisters",
+     "Narci, Fable Singer",
+     "Enchantress's Presence",
+     "Mystic Remora",
+     "Sol Ring",
+     "Birds of Paradise",
+     "Power Conduit",
+     "Three Visits",
+     "Hall of Heliod's Generosity",
+     "Garnet, Princess of Alexandria",
+     "Forest",
+     "Summon: Anima",
+     "Windswept Heath",
+     "Swords to Plowshares"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Misty Rainforest",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "O'aka, Traveling Merchant",
+      "types": "Legendary Creature - Human Citizen",
+      "mana_value": 2
+     },
+     {
+      "name": "Summon: Knights of Round",
+      "types": "Enchantment Creature - Saga Knight",
+      "mana_value": 8
+     },
+     {
+      "name": "Summon: Shiva",
+      "types": "Enchantment Creature - Saga Elemental",
+      "mana_value": 5
+     },
+     {
+      "name": "Summon: Magus Sisters",
+      "types": "Enchantment Creature - Saga Faerie",
+      "mana_value": 5
+     },
+     {
+      "name": "Narci, Fable Singer",
+      "types": "Legendary Creature - Human Bard",
+      "mana_value": 4
+     },
+     {
+      "name": "Enchantress's Presence",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Mystic Remora",
+      "types": "Enchantment",
+      "mana_value": 1
+     },
+     {
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "mana_value": 1
+     },
+     {
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "mana_value": 1
+     },
+     {
+      "name": "Power Conduit",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Three Visits",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Hall of Heliod's Generosity",
+      "types": "Legendary Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Garnet, Princess of Alexandria",
+      "types": "Legendary Creature - Human Noble Cleric",
+      "mana_value": 2
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Summon: Anima",
+      "types": "Enchantment Creature - Saga Horror",
+      "mana_value": 6
+     },
+     {
+      "name": "Windswept Heath",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 21,
+    "known_hand": [
+     "Eidolon of Blossoms",
+     "Demonic Tutor",
+     "Yuna, Hope of Spira",
+     "Summon: Primal Odin",
+     "Setessan Champion",
+     "Wild Growth"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pest Infestation",
+    "mana_cost": "{X}{X}{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\""
+   },
+   {
+    "id": 2,
+    "name": "Manglehorn",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Beast",
+    "oracle_text": "When Manglehorn enters, you may destroy target artifact.\\nArtifacts your opponents control enter tapped.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Hazel's Brewmaster",
+    "mana_cost": "{3}{B}",
+    "mana_value": 4,
+    "types": "Creature - Squirrel Warlock",
+    "oracle_text": "Menace\\nWhenever Hazel's Brewmaster enters or attacks, exile up to one target card from a graveyard and create a Food token.\\nFoods you control have all activated abilities of all creature cards exiled with Hazel's Brewmaster.",
+    "power": 3,
+    "toughness": 4
+   },
+   {
+    "id": 4,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   },
+   {
+    "id": 5,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   },
+   {
+    "id": 6,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Terra": 27
+  },
+  "won_by": [
+   "commander damage"
+  ],
+  "plays": 3,
+  "questions": 10,
+  "widest_choice": 16,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Forest",
+   "Cast Pest Infestation {X}{X}{G}",
+   "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life."
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   3
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Forest"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Swamp",
+      "kind": "play_land",
+      "card_id": 586
+     },
+     {
+      "index": 1,
+      "label": "Play Forest",
+      "kind": "play_land",
+      "card_id": 532
+     },
+     {
+      "index": 2,
+      "label": "Play Forest",
+      "kind": "play_land",
+      "card_id": 535
+     },
+     {
+      "index": 3,
+      "label": "Cast Pest Infestation {X}{X}{G}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 4,
+      "label": "Cast Manglehorn {2}{G}",
+      "kind": "cast",
+      "card_id": 552
+     },
+     {
+      "index": 5,
+      "label": "Cast Hazel's Brewmaster {3}{B}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 6,
+      "label": "Activate Rogue's Passage: {4}, {T}: Target creature can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 573
+     },
+     {
+      "index": 7,
+      "label": "Activate Gilded Goose: {1}{G}, {T}: Create a Food Token.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 8,
+      "label": "Activate Ygra, Eater of All (Gilded Goose): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 9,
+      "label": "Activate Ygra, Eater of All (Tireless Provisioner): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 593
+     },
+     {
+      "index": 10,
+      "label": "Activate Ygra, Eater of All (Birds of Paradise): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 510
+     },
+     {
+      "index": 11,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 820
+     },
+     {
+      "index": 12,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 13,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 14,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 15,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Tireless Provisioner",
+    "title": "Choose",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Tireless Provisioner: Food"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Tireless Provisioner: Food"
+     },
+     {
+      "index": 1,
+      "label": "Tireless Provisioner: Treasure"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Pest Infestation {X}{X}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Pest Infestation {X}{X}{G}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 1,
+      "label": "Cast Manglehorn {2}{G}",
+      "kind": "cast",
+      "card_id": 552
+     },
+     {
+      "index": 2,
+      "label": "Cast Hazel's Brewmaster {3}{B}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 3,
+      "label": "Activate Rogue's Passage: {4}, {T}: Target creature can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 573
+     },
+     {
+      "index": 4,
+      "label": "Activate Gilded Goose: {1}{G}, {T}: Create a Food Token.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 5,
+      "label": "Activate Ygra, Eater of All (Gilded Goose): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 6,
+      "label": "Activate Ygra, Eater of All (Tireless Provisioner): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 593
+     },
+     {
+      "index": 7,
+      "label": "Activate Ygra, Eater of All (Birds of Paradise): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 510
+     },
+     {
+      "index": 8,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 820
+     },
+     {
+      "index": 9,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 823
+     },
+     {
+      "index": 10,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 824
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_number",
+    "source": "Pest Infestation",
+    "title": "Choose X",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "3"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "0",
+      "value": 0
+     },
+     {
+      "index": 1,
+      "label": "1",
+      "value": 1
+     },
+     {
+      "index": 2,
+      "label": "2",
+      "value": 2
+     },
+     {
+      "index": 3,
+      "label": "3",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Pest Infestation",
+    "title": "Choose targets",
+    "choices": [
+     6,
+     7,
+     5
+    ],
+    "labels": [
+     "Sythis, Harvest's Hand 1/2 (Terra's, Battlefield)",
+     "Jukai Naturalist 2/2 (Terra's, Battlefield)",
+     "Food Token (yours, Battlefield) (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gilded Goose 0/2 (yours, Battlefield)",
+      "id": 540,
+      "types": "Artifact Creature - Bird Food",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring (yours, Battlefield)",
+      "id": 579,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Tireless Provisioner 3/2 (yours, Battlefield)",
+      "id": 593,
+      "types": "Artifact Creature - Elf Scout Food",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Birds of Paradise 0/1 (yours, Battlefield)",
+      "id": 510,
+      "types": "Artifact Creature - Bird Food",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Doubling Season (yours, Battlefield)",
+      "id": 524,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Food Token (yours, Battlefield) (3 copies)",
+      "id": 820,
+      "types": "Artifact - Food",
+      "copies": 3
+     },
+     {
+      "index": 6,
+      "label": "Sythis, Harvest's Hand 1/2 (Terra's, Battlefield)",
+      "id": 688,
+      "types": "Legendary Artifact Enchantment Creature - Nymph Food",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Jukai Naturalist 2/2 (Terra's, Battlefield)",
+      "id": 637,
+      "types": "Artifact Enchantment Creature - Human Monk Food",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Manglehorn {2}{G}",
+      "kind": "cast",
+      "card_id": 552
+     },
+     {
+      "index": 1,
+      "label": "Cast Hazel's Brewmaster {3}{B}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 2,
+      "label": "Activate Rogue's Passage: {4}, {T}: Target creature can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 573
+     },
+     {
+      "index": 3,
+      "label": "Activate Gilded Goose: {1}{G}, {T}: Create a Food Token.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 4,
+      "label": "Activate Ygra, Eater of All (Gilded Goose): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 5,
+      "label": "Activate Ygra, Eater of All (Tireless Provisioner): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 593
+     },
+     {
+      "index": 6,
+      "label": "Activate Ygra, Eater of All (Birds of Paradise): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 510
+     },
+     {
+      "index": 7,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 823
+     },
+     {
+      "index": 8,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 824
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Manglehorn {2}{G}",
+      "kind": "cast",
+      "card_id": 552
+     },
+     {
+      "index": 1,
+      "label": "Cast Hazel's Brewmaster {3}{B}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 2,
+      "label": "Activate Gilded Goose: {1}{G}, {T}: Create a Food Token.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 3,
+      "label": "Activate Ygra, Eater of All (Gilded Goose): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 540
+     },
+     {
+      "index": 4,
+      "label": "Activate Ygra, Eater of All (Tireless Provisioner): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 593
+     },
+     {
+      "index": 5,
+      "label": "Activate Ygra, Eater of All (Birds of Paradise): {2}, {T}, Sacrifice this permanent: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 510
+     },
+     {
+      "index": 6,
+      "label": "Activate Food Token: {2}, {T}, Sacrifice this token: You gain 3 life.",
+      "kind": "activate",
+      "card_id": 824
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ygra",
+    "round": 10,
+    "turn": 32,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     0,
+     3,
+     4,
+     7
+    ],
+    "labels": [
+     "Don't attack",
+     "Attack Terra, 27 life, 0 untapped creature(s)",
+     "Don't attack",
+     "Attack Terra, 27 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Terra, 27 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Terra, 27 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Terra, 27 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Terra, 27 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Gilded Goose 0/2 [Flying]",
+      "id": 540
+     },
+     {
+      "group": 1,
+      "label": "Tireless Provisioner 3/2",
+      "id": 593
+     },
+     {
+      "group": 2,
+      "label": "Birds of Paradise 0/1 [Flying]",
+      "id": 510
+     },
+     {
+      "group": 3,
+      "label": "Ygra, Eater of All 26/26 [Ward:Sac<1/Food>]",
+      "id": 201
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-pilots/games/sonnet-v20/games20/games/010/2026-12-22_120807_forge-gandalf-queen-marchesa-ygra-terra_7010",
+  "game": 1,
+  "seed": 7010,
+  "turn": 32,
+  "lost": []
+ },
+ "position": {
+  "round": 10,
+  "names": [
+   "Ygra",
+   "Terra"
+  ],
+  "board": [
+   "turn=32",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=66",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Pest Infestation|Set:SOC|Art:1;Manglehorn|Set:PLST|Art:1;Hazel's Brewmaster|Set:BLC|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1",
+   "p0library=Rampant Growth|Set:TRC|Art:1;Honored Dreyleader|Set:BLB|Art:1;Arcane Signet|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Ravenous Squirrel|Set:BLC|Art:1;Experimental Confectioner|Set:WOE|Art:1;Ninja Pizza|Set:TMC|Art:1;Putrefy|Set:ECC|Art:1;Season of Gathering|Set:BLB|Art:1;Llanowar Elves|Set:SLZ|Art:1;Bojuka Bog|Set:SOC|Art:1;Deadly Dispute|Set:MSC|Art:1;Nuka-Cola Vending Machine|Set:PIP|Art:1;Twilight Mire|Set:SOC|Art:1;Collective Resistance|Set:FDC|Art:1;Moldervine Reclamation|Set:SOC|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Swamp|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Camellia, the Seedmiser|Set:BLB|Art:1;Swamp|Set:MDD|Art:1;Temple of Malady|Set:SOC|Art:1;Greta, Sweettooth Scourge|Set:WOE|Art:1;Skullclamp|Set:TRC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Forest|Set:MDD|Art:1;Tainted Wood|Set:DSC|Art:1;Gyome, Master Chef|Set:SOC|Art:1;Golgari Rot Farm|Set:ECC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Llanowar Wastes|Set:SOC|Art:1;Marionette Apprentice|Set:MH3|Art:1;Kodama's Reach|Set:ECC|Art:1;Dark Ritual|Set:SLZ|Art:1;Peregrin Took|Set:LTR|Art:1;Forest|Set:MDD|Art:1;Witch's Oven|Set:PLST|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Viscera Seer|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Blood Artist|Set:SOC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Fade from History|Set:BRO|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;The Shire|Set:HOC|Art:1;Thornvault Forager|Set:BLB|Art:1;Academy Manufactor|Set:BLC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Heaped Harvest|Set:BLB|Art:1;Forest|Set:MDD|Art:1;Toxic Deluge|Set:TRC|Art:1;Trail of Crumbs|Set:J25|Art:1;Cauldron Familiar|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Nature's Claim|Set:SLZ|Art:1;Creeping Corrosion|Set:MBS|Art:1;Viridian Revel|Set:SLD|Art:1;Necroblossom Snarl|Set:SOC|Art:1;Restless Cottage|Set:WOE|Art:1;Swamp|Set:MDD|Art:1;Rapacious Guest|Set:LTC|Art:1;Revitalizing Repast|Set:MH3|Art:1;Scavenger's Talent|Set:BLB|Art:1;Night of the Sweets' Revenge|Set:WOE|Art:1;Savvy Hunter|Set:LTC|Art:1;Lightning Greaves|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Nature's Lore|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Elanor Gardner|Set:LTR|Art:1",
+   "p0graveyard=Many Partings|Set:TLE|Art:1;Bane of Progress|Set:ECC|Art:1",
+   "p0battlefield=Undergrowth Stadium|Set:TMC|Art:1;Forest|Set:MDD|Art:1;Woodland Cemetery|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Deathcap Glade|Set:SOS|Art:1;Forest|Set:MDD|Art:1;Rogue's Passage|Set:TRC|Art:1;Gilded Goose|Set:SOC|Art:1;Sol Ring|Set:TRC|Art:1;Tireless Provisioner|Set:J25|Art:1;Birds of Paradise|Set:SLZ|Art:1;Doubling Season|Set:PZA|Art:1;Forest|Set:MDD|Art:1;T:c_a_food_sac;Ygra, Eater of All|Set:BLB|Art:1|IsCommander",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=27",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Eidolon of Blossoms|Set:WOC|Art:1;Demonic Tutor|Set:CMM|Art:1;Yuna, Hope of Spira|Set:FIN|Art:1;Summon: Primal Odin|Set:FIN|Art:1;Setessan Champion|Set:WOC|Art:1;Wild Growth|Set:SLZ|Art:1",
+   "p1library=Starting Town|Set:FIN|Art:1;Summon: Esper Valigarmanda|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Farseek|Set:PF27|Art:1;Chromatic Lantern|Set:MBC|Art:1;Starfield of Nyx|Set:PIO|Art:1;Plains|Set:MDD|Art:1;Weaver of Harmony|Set:NEO|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Fierce Guardianship|Set:TLE|Art:1;Sanctum Weaver|Set:WOC|Art:1;Summon: Yojimbo|Set:FIC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Exotic Orchard|Set:TRC|Art:1;Summon: Bahamut|Set:FIN|Art:1;Sterling Grove|Set:J21|Art:1;Arid Mesa|Set:SPG|Art:1;Counterspell|Set:PF26|Art:1;Rydia, Summoner of Mist|Set:FIN|Art:1;Tom Bombadil|Set:HOC|Art:1;Forest|Set:MDD|Art:1;Flooded Strand|Set:MH3|Art:1;The Kami War|Set:NEO|Art:1;Mana Confluence|Set:EOS|Art:1;Sevinne's Reclamation|Set:SOC|Art:1;Fellwar Stone|Set:MBC|Art:1;The Eldest Reborn|Set:DSC|Art:1;Mountain|Set:MDD|Art:1;Smothering Tithe|Set:WOT|Art:1;Polluted Delta|Set:MH3|Art:1;The Apprentice's Folly|Set:WOE|Art:1;Clash of the Eikons|Set:FIN|Art:1;Summon: Good King Mog XII|Set:FIC|Art:1;Plains|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Utopia Sprawl|Set:PF26|Art:1;Heroic Intervention|Set:TRC|Art:1;Rhystic Study|Set:WOT|Art:1;Summon: Ixion|Set:FIC|Art:1;Summon: Brynhildr|Set:FIN|Art:1;Esper Origins|Set:FIN|Art:1;Forest|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Path to Exile|Set:TRC|Art:1;City of Brass|Set:TMC|Art:1;Nature's Lore|Set:TRC|Art:1;Marsh Flats|Set:SPG|Art:1;Enlightened Tutor|Set:TLE|Art:1;Moonmist|Set:SIS|Art:1;Summoner's Grimoire|Set:FIN|Art:1;Wooded Foothills|Set:MH3|Art:1;Island|Set:MDD|Art:1;Sacred Foundry|Set:TRK|Art:1;Swan Song|Set:EOC|Art:1;Path of Ancestry|Set:TRC|Art:1;Binding the Old Gods|Set:ECC|Art:1;Joshua, Phoenix's Dominant|Set:FIN|Art:1;Summon: Titan|Set:FIN|Art:1;Nesting Grounds|Set:ECC|Art:1;Summon: Valefor|Set:FIC|Art:1;Summon: Fenrir|Set:FIN|Art:1;Verdant Catacombs|Set:SPG|Art:1;Summon: Kujata|Set:FIC|Art:1",
+   "p1graveyard=Misty Rainforest|Set:SPG|Art:1;Island|Set:MDD|Art:1;Overgrown Tomb|Set:TRK|Art:1;Bloodstained Mire|Set:MH3|Art:1;O'aka, Traveling Merchant|Set:FIC|Art:1;Summon: Knights of Round|Set:FIN|Art:1;Summon: Shiva|Set:FIN|Art:1;Summon: Magus Sisters|Set:FIC|Art:1;Narci, Fable Singer|Set:CMM|Art:1;Enchantress's Presence|Set:WOC|Art:1;Mystic Remora|Set:TLE|Art:1;Sol Ring|Set:TRC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Power Conduit|Set:NCC|Art:1;Three Visits|Set:MSC|Art:1;Hall of Heliod's Generosity|Set:DSC|Art:1;Garnet, Princess of Alexandria|Set:FIN|Art:1;Forest|Set:MDD|Art:1;Summon: Anima|Set:FIN|Art:1;Windswept Heath|Set:MH3|Art:1;Swords to Plowshares|Set:TRC|Art:1",
+   "p1battlefield=Breeding Pool|Set:TRK|Art:1|Tapped;Stomping Ground|Set:TRK|Art:1|Tapped;Temple Garden|Set:TRK|Art:1|Tapped;Godless Shrine|Set:TRK|Art:1|Tapped;Sythis, Harvest's Hand|Set:CMM|Art:1|SummonSick;Jukai Naturalist|Set:WOC|Art:1|SummonSick",
+   "p1exile=",
+   "p1command=Terra, Magical Adept|Set:FIN|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Ygra, Eater of All",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Terra, Magical Adept",
+    "n": 1
+   }
+  ]
+ }
+}

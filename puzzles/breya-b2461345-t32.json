@@ -1,0 +1,4023 @@
+{
+ "id": "breya-b2461345-t32",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 32,
+  "round": 11,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 58,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 208,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 209,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 210,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 211,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 212,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 213,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 214,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 215,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 216,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 217,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 218,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 3,
+      "equipped_by": [
+       "Sword of the Meek"
+      ],
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 220,
+      "name": "Thopter Token",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 192,
+      "name": "Rustvale Bridge",
+      "types": "Artifact Land",
+      "text": "Rustvale Bridge enters tapped.\\nIndestructible\\n{T}: Add {R} or {W}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 193,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 194,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 195,
+      "name": "Breya, Etherium Shaper",
+      "types": "Legendary Artifact Creature - Human",
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 197,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 198,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 199,
+      "name": "Ancient Den",
+      "types": "Artifact Land",
+      "text": "{T}: Add {W}."
+     },
+     {
+      "id": 200,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 201,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 202,
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Add {C}{C}."
+     },
+     {
+      "id": 203,
+      "name": "Darksteel Citadel",
+      "types": "Artifact Land",
+      "text": "Indestructible\\n{T}: Add {C}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 204,
+      "name": "Mistvault Bridge",
+      "types": "Artifact Land",
+      "text": "Mistvault Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {B}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 205,
+      "name": "Thopter Spy Network",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card."
+     },
+     {
+      "id": 206,
+      "name": "Thopter Foundry",
+      "types": "Artifact",
+      "text": "{1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying. You gain 1 life."
+     },
+     {
+      "id": 207,
+      "name": "Silverbluff Bridge",
+      "types": "Artifact Land",
+      "text": "Silverbluff Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {R}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 219,
+      "name": "Sword of the Meek",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+2.\\nEquip {2}\\nWhenever a 1/1 creature you control enters, you may return Sword of the Meek from your graveyard to the battlefield, then attach it to that creature.",
+      "attached_to": "Thopter Token",
+      "attached_to_id": 218,
+      "keywords": [
+       "Equip:2"
+      ]
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 12,
+    "mana_sources": [
+     "Rustvale Bridge: {T}: Add {R} or {W}.",
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Ancient Den: {T}: Add {W}.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Ashnod's Altar: Sacrifice a creature: Add {C}{C}.",
+     "Darksteel Citadel: {T}: Add {C}.",
+     "Mistvault Bridge: {T}: Add {U} or {B}.",
+     "Silverbluff Bridge: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [
+     "Thoughtcast",
+     "Mountain",
+     "Padeem, Consul of Innovation",
+     "Stridehangar Automaton",
+     "Foundry Inspector",
+     "Jhoira, Weatherlight Captain",
+     "Polluted Delta",
+     "Scalding Tarn",
+     "Mechanized Production",
+     "Nim Deathmantle",
+     "Unwinding Clock",
+     "Skullclamp",
+     "Talisman of Progress",
+     "Great Furnace",
+     "Daretti, Scrap Savant",
+     "Ornithopter of Paradise",
+     "Sai, Master Thopterist",
+     "Emry, Lurker of the Loch",
+     "Forensic Gadgeteer",
+     "Organic Extinction",
+     "Thought Monitor",
+     "Marionette Apprentice"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Thoughtcast",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Padeem, Consul of Innovation",
+      "types": "Legendary Creature - Vedalken Artificer",
+      "mana_value": 4
+     },
+     {
+      "name": "Stridehangar Automaton",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 3
+     },
+     {
+      "name": "Foundry Inspector",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 3
+     },
+     {
+      "name": "Jhoira, Weatherlight Captain",
+      "types": "Legendary Creature - Human Artificer",
+      "mana_value": 4
+     },
+     {
+      "name": "Polluted Delta",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Scalding Tarn",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Mechanized Production",
+      "types": "Enchantment - Aura",
+      "mana_value": 4
+     },
+     {
+      "name": "Nim Deathmantle",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Unwinding Clock",
+      "types": "Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     },
+     {
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Great Furnace",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Daretti, Scrap Savant",
+      "types": "Legendary Planeswalker - Daretti",
+      "mana_value": 4
+     },
+     {
+      "name": "Ornithopter of Paradise",
+      "types": "Artifact Creature - Thopter",
+      "mana_value": 2
+     },
+     {
+      "name": "Sai, Master Thopterist",
+      "types": "Legendary Creature - Human Artificer",
+      "mana_value": 3
+     },
+     {
+      "name": "Emry, Lurker of the Loch",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Forensic Gadgeteer",
+      "types": "Creature - Vedalken Artificer Detective",
+      "mana_value": 3
+     },
+     {
+      "name": "Organic Extinction",
+      "types": "Sorcery",
+      "mana_value": 10
+     },
+     {
+      "name": "Thought Monitor",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 7
+     },
+     {
+      "name": "Marionette Apprentice",
+      "types": "Creature - Human Artificer",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 22,
+    "exile": [
+     "Myr Battlesphere"
+    ]
+   },
+   {
+    "name": "Choco",
+    "life": 19,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 58,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Breya, Etherium Shaper": 4
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 94,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 96,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Storm Crow",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 7,
+      "toughness": 8,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 75,
+      "name": "Seaside Citadel",
+      "types": "Land",
+      "text": "Seaside Citadel enters tapped.\\n{T}: Add {G}, {W}, or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 76,
+      "name": "Rejuvenating Springs",
+      "types": "Land",
+      "text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 77,
+      "name": "Spara's Headquarters",
+      "types": "Land - Forest Plains Island",
+      "text": "({T}: Add {G}, {W}, or {U}.)\\nSpara's Headquarters enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 78,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 80,
+      "name": "Black Chocobo",
+      "types": "Creature - Bird",
+      "text": "When this permanent transforms into Black Chocobo, search your library for a land card, put it onto the battlefield tapped, then shuffle.\\nLandfall — Whenever a land you control enters, Birds you control get +1/+0 until end of turn.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 81,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 82,
+      "name": "Beastmaster Ascension",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control attacks, you may put a quest counter on Beastmaster Ascension.\\nAs long as Beastmaster Ascension has seven or more quest counters on it, creatures you control get +5/+5.",
+      "counters": {
+       "Quest": 18
+      }
+     },
+     {
+      "id": 83,
+      "name": "Prairie Stream",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nPrairie Stream enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 84,
+      "name": "Three Tree City",
+      "types": "Legendary Land",
+      "text": "As Three Tree City enters, choose a creature type.\\n{T}: Add {C}.\\n{2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type.",
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Bird"
+     },
+     {
+      "id": 85,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Canopy Vista",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nCanopy Vista enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 87,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Choco, Seeker of Paradise",
+      "types": "Legendary Creature - Bird",
+      "text": "Whenever one or more Birds you control attack, look at that many cards from the top of your library. You may put one of them into your hand. Then put any number of land cards from among them onto the battlefield tapped and the rest into your graveyard.\\nLandfall — Whenever a land you control enters, Choco gets +1/+0 until end of turn.",
+      "is_commander": true,
+      "power": 9,
+      "toughness": 11,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 91,
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nAs Temple Garden enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Murmuration",
+      "types": "Enchantment",
+      "text": "Birds you control get +1/+1 and have vigilance.\\nAt the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow."
+     },
+     {
+      "id": 97,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 98,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 99,
+      "name": "Sazh Katzroy",
+      "types": "Legendary Creature - Human Pilot",
+      "text": "When Sazh Katzroy enters, you may search your library for a Bird or basic land card, reveal it, put it into your hand, then shuffle.\\nWhenever Sazh Katzroy attacks, put a +1/+1 counter on target creature, then double the number of +1/+1 counters on that creature.",
+      "power": 8,
+      "toughness": 8,
+      "sick": true
+     },
+     {
+      "id": 100,
+      "name": "Gwaihir the Windlord",
+      "types": "Legendary Creature - Bird Noble",
+      "text": "This spell costs {2} less to cast as long as you've drawn two or more cards this turn.\\nFlying, vigilance\\nOther Birds you control have vigilance.",
+      "power": 10,
+      "toughness": 10,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 102,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 103,
+      "name": "Kastral, the Windcrested",
+      "types": "Legendary Creature - Bird Scout",
+      "text": "Flying\\nWhenever one or more Birds you control deal combat damage to a player, choose one —\\n• You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.\\n• Put a +1/+1 counter on each Bird you control.\\n• Draw a card.",
+      "power": 10,
+      "toughness": 11,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 18,
+    "lands_untapped": 1,
+    "mana_available": 8,
+    "graveyard": [
+     "Farseek",
+     "Windswept Heath",
+     "Winged Portent",
+     "Flooded Strand",
+     "Nature's Lore",
+     "Ride the Shoopuf",
+     "Rampant Growth",
+     "Three Visits",
+     "Ambrosia Whiteheart",
+     "The Goose Mother",
+     "Sol Ring",
+     "Tawnos, the Toymaker",
+     "Hermes, Overseer of Elpis"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Windswept Heath",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Winged Portent",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Ride the Shoopuf",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Three Visits",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Ambrosia Whiteheart",
+      "types": "Legendary Creature - Bird",
+      "mana_value": 2
+     },
+     {
+      "name": "The Goose Mother",
+      "types": "Legendary Creature - Bird Hydra",
+      "mana_value": 2
+     },
+     {
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "mana_value": 1
+     },
+     {
+      "name": "Tawnos, the Toymaker",
+      "types": "Legendary Creature - Human Artificer",
+      "mana_value": 5
+     },
+     {
+      "name": "Hermes, Overseer of Elpis",
+      "types": "Legendary Creature - Elder Wizard",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 13,
+    "exile": [
+     "Gysahl Greens"
+    ],
+    "known_hand": [
+     "Swan Song",
+     "Counterspell",
+     "Swords to Plowshares"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 109,
+    "name": "Watery Grave",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Swamp",
+    "oracle_text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 110,
+    "name": "Steam Vents",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Mountain",
+    "oracle_text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 111,
+    "name": "Krark-Clan Ironworks",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact",
+    "oracle_text": "Sacrifice an artifact: Add {C}{C}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 16
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Choco": 19
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 18,
+  "questions": 58,
+  "widest_choice": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Watery Grave",
+   "Cast Krark-Clan Ironworks {4}",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Watery Grave"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Watery Grave",
+      "kind": "play_land",
+      "card_id": 699
+     },
+     {
+      "index": 1,
+      "label": "Play Steam Vents",
+      "kind": "play_land",
+      "card_id": 678
+     },
+     {
+      "index": 2,
+      "label": "Cast Krark-Clan Ironworks {4}",
+      "kind": "cast",
+      "card_id": 643
+     },
+     {
+      "index": 3,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 4,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 5,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Watery Grave",
+    "title": "Pay to prevent an effect",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Don't pay"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Pay 2 life"
+     },
+     {
+      "index": 1,
+      "label": "Don't pay"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Krark-Clan Ironworks {4}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Krark-Clan Ironworks {4}",
+      "kind": "cast",
+      "card_id": 643
+     },
+     {
+      "index": 1,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 2,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 3,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     9
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     },
+     {
+      "index": 10,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Sword of the Meek {2} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 19 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 19 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     0,
+     2
+    ],
+    "labels": [
+     "Rustvale Bridge — Artifact Land",
+     "Ancient Den — Artifact Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Rustvale Bridge — Artifact Land",
+      "id": 665,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ancient Den — Artifact Land",
+      "id": 605,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Thopter Token — Artifact Creature - Thopter (11 copies)",
+      "id": 871,
+      "mana_value": 0,
+      "copies": 11
+     },
+     {
+      "index": 10,
+      "label": "Thopter Token — Artifact Creature - Thopter (8 copies)",
+      "id": 905,
+      "mana_value": 0,
+      "copies": 8
+     },
+     {
+      "index": 11,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 16 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 16 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     3,
+     4
+    ],
+    "labels": [
+     "Darksteel Citadel — Artifact Land",
+     "Mistvault Bridge — Artifact Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Darksteel Citadel — Artifact Land",
+      "id": 616,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Mistvault Bridge — Artifact Land",
+      "id": 648,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token — Artifact Creature - Thopter (11 copies)",
+      "id": 871,
+      "mana_value": 0,
+      "copies": 11
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token — Artifact Creature - Thopter (7 copies)",
+      "id": 905,
+      "mana_value": 0,
+      "copies": 7
+     },
+     {
+      "index": 9,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 13 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 13 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     4,
+     5
+    ],
+    "labels": [
+     "Silverbluff Bridge — Artifact Land",
+     "Thopter Token — Artifact Creature - Thopter (11 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Silverbluff Bridge — Artifact Land",
+      "id": 672,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token — Artifact Creature - Thopter (11 copies)",
+      "id": 871,
+      "mana_value": 0,
+      "copies": 11
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter (6 copies)",
+      "id": 905,
+      "mana_value": 0,
+      "copies": 6
+     },
+     {
+      "index": 7,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 10 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 10 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     4,
+     5
+    ],
+    "labels": [
+     "Thopter Token — Artifact Creature - Thopter (10 copies)",
+     "Thopter Token — Artifact Creature - Thopter (5 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Thopter Token — Artifact Creature - Thopter (10 copies)",
+      "id": 873,
+      "mana_value": 0,
+      "copies": 10
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token — Artifact Creature - Thopter (5 copies)",
+      "id": 905,
+      "mana_value": 0,
+      "copies": 5
+     },
+     {
+      "index": 6,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 7 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     4,
+     6
+    ],
+    "labels": [
+     "Thopter Token — Artifact Creature - Thopter (9 copies)",
+     "Thopter Token — Artifact Creature - Thopter (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Thopter Token — Artifact Creature - Thopter (9 copies)",
+      "id": 875,
+      "mana_value": 0,
+      "copies": 9
+     },
+     {
+      "index": 5,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter (3 copies)",
+      "id": 907,
+      "mana_value": 0,
+      "copies": 3
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 4 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 4 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     4,
+     6
+    ],
+    "labels": [
+     "Thopter Token — Artifact Creature - Thopter (8 copies)",
+     "Thopter Token — Artifact Creature - Thopter"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Thopter Token — Artifact Creature - Thopter (8 copies)",
+      "id": 877,
+      "mana_value": 0,
+      "copies": 8
+     },
+     {
+      "index": 5,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 909,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 302
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Choco, 1 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Choco, 1 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Breya (you), 17 life",
+      "id": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 11,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     4,
+     6
+    ],
+    "labels": [
+     "Thopter Token — Artifact Creature - Thopter (7 copies)",
+     "Thopter Token — Artifact Creature - Thopter"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 302,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 675,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 607,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Thopter Token — Artifact Creature - Thopter (7 copies)",
+      "id": 879,
+      "mana_value": 0,
+      "copies": 7
+     },
+     {
+      "index": 5,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 923,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 683,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/101a/2026-12-22_093103_forge-gandalf-choco-tidus-breya_3101",
+  "game": 1,
+  "seed": 3101,
+  "turn": 32,
+  "lost": []
+ },
+ "position": {
+  "round": 11,
+  "names": [
+   "Choco",
+   "Breya"
+  ],
+  "board": [
+   "turn=32",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=19",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Swan Song|Set:EOC|Art:1;Counterspell|Set:PF26|Art:1;Swords to Plowshares|Set:TRC|Art:1",
+   "p0library=Island|Set:MDD|Art:1;Glacial Fortress|Set:TRC|Art:1;Patchwork Banner|Set:MSC|Art:1;Bartz and Boko|Set:FIN|Art:1;Kangee, Sky Warden|Set:SCD|Art:1;Heroic Intervention|Set:TRC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Judge's Familiar|Set:RVR|Art:1;Breeding Pool|Set:TRK|Art:1;Airborne Aid|Set:ONS|Art:1;Soulcatchers' Aerie|Set:PLST|Art:1;Path of Ancestry|Set:TRC|Art:1;Summon: Fat Chocobo|Set:FIN|Art:1;Arcane Signet|Set:TRC|Art:1;Plumecreed Escort|Set:BLB|Art:1;Mockingbird|Set:BLB|Art:1;Forest|Set:MDD|Art:1;Empyrean Eagle|Set:FDN|Art:1;Derevi, Empyrial Tactician|Set:BLC|Art:1;Cultivate|Set:TRC|Art:1;Chocobo Camp|Set:FIC|Art:1;Aven Mindcensor|Set:CLB|Art:1;Misty Rainforest|Set:SPG|Art:1;Forest|Set:MDD|Art:1;Evolving Wilds|Set:TRC|Art:1;Traveling Chocobo|Set:FIN|Art:1;Felidar Retreat|Set:FDN|Art:1;Birds of Paradise|Set:SLZ|Art:1;Kindred Discovery|Set:MSC|Art:1;Watcher of the Spheres|Set:M21|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Herald's Horn|Set:TRC|Art:1;Sazh's Chocobo|Set:FIN|Art:1;Flurry of Wings|Set:ARB|Art:1;Banner of Kinship|Set:FDN|Art:1;Warden of Evos Isle|Set:J25|Art:1;Chocobo Racetrack|Set:FIN|Art:1;Chocobo Kick|Set:FIN|Art:1;Aven Interrupter|Set:OTJ|Art:1;Esior, Wardwing Familiar|Set:CMR|Art:1;Dazzling Denial|Set:BLB|Art:1;Ledger Shredder|Set:SPG|Art:1;Jackdaw Savior|Set:BLB|Art:1;Ishai, Ojutai Dragonspeaker|Set:BLC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Island|Set:MDD|Art:1;Perch Protection|Set:BLC|Art:1;Gilded Goose|Set:SOC|Art:1;Emeria Angel|Set:TDC|Art:1;Exotic Orchard|Set:TRC|Art:1;Summon: Choco/Mog|Set:FIN|Art:1;Healer's Hawk|Set:FDN|Art:1;Plains|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;Sunpetal Grove|Set:TRC|Art:1;Growth Spiral|Set:TRC|Art:1;Plains|Set:MDD|Art:1",
+   "p0graveyard=Farseek|Set:PF27|Art:1;Windswept Heath|Set:MH3|Art:1;Winged Portent|Set:DBL|Art:1;Flooded Strand|Set:MH3|Art:1;Nature's Lore|Set:TRC|Art:1;Ride the Shoopuf|Set:FIN|Art:1;Rampant Growth|Set:TRC|Art:1;Three Visits|Set:MSC|Art:1;Ambrosia Whiteheart|Set:FIN|Art:1;The Goose Mother|Set:SOC|Art:1;Sol Ring|Set:TRC|Art:1;Tawnos, the Toymaker|Set:BRO|Art:1;Hermes, Overseer of Elpis|Set:FIC|Art:1",
+   "p0battlefield=Seaside Citadel|Set:TRC|Art:1|Tapped;Rejuvenating Springs|Set:MSC|Art:1|Tapped;Spara's Headquarters|Set:SNC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Sidequest: Raise a Chocobo|Set:FIN|Art:1|Transformed;Forest|Set:MDD|Art:1|Tapped;Beastmaster Ascension|Set:TLE|Art:1|Counters:QUEST=18;Prairie Stream|Set:TRC|Art:1|Tapped;Three Tree City|Set:BLB|Art:1|ChosenType:Bird;Forest|Set:MDD|Art:1|Tapped;Canopy Vista|Set:TRC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Choco, Seeker of Paradise|Set:FIN|Art:1|IsCommander;Temple Garden|Set:TRK|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Murmuration|Set:BLC|Art:1;T:storm_crow;T:storm_crow;T:storm_crow;Command Tower|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Sazh Katzroy|Set:FIN|Art:1|SummonSick;Gwaihir the Windlord|Set:LTR|Art:1|SummonSick;Island|Set:MDD|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Kastral, the Windcrested|Set:BLB|Art:1|SummonSick;T:storm_crow|SummonSick;T:storm_crow|SummonSick;T:storm_crow|SummonSick",
+   "p0exile=Gysahl Greens|Set:FIN|Art:1|Id:443|ExiledWith:443",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=8",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Watery Grave|Set:TRK|Art:1;Steam Vents|Set:TRK|Art:1;Krark-Clan Ironworks|Set:MB2|Art:1",
+   "p1library=Plains|Set:MDD|Art:1;Drossforge Bridge|Set:BRC|Art:1;Godless Shrine|Set:TRK|Art:1;Baleful Strix|Set:SLZ|Art:1;Swords to Plowshares|Set:TRC|Art:1;Wake the Past|Set:EOC|Art:1;Path to Exile|Set:TRC|Art:1;Smothering Tithe|Set:WOT|Art:1;Vault of Whispers|Set:J25|Art:1;Weapons Manufacturing|Set:EOE|Art:1;Whir of Invention|Set:SPG|Art:1;Razortide Bridge|Set:EOC|Art:1;Master Transmuter|Set:FDC|Art:1;Flooded Strand|Set:MH3|Art:1;Fellwar Stone|Set:MBC|Art:1;Dispatch|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1;Etherium Sculptor|Set:EOC|Art:1;Ichor Wellspring|Set:FDC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Esper Sentinel|Set:H2R|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Marionette Master|Set:BRC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Mystic Forge|Set:M3C|Art:1;Sculpting Steel|Set:MOC|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Myr Retriever|Set:FDC|Art:1;Time Sieve|Set:PLST|Art:1;Talisman of Dominance|Set:TRC|Art:1;Fabricate|Set:SPG|Art:1;Swamp|Set:MDD|Art:1;Cyclonic Rift|Set:SOA|Art:1;Command Tower|Set:TRC|Art:1;Scrap Trawler|Set:MOC|Art:1;Reckless Fireweaver|Set:DRC|Art:1;Island|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Demonic Tutor|Set:CMM|Art:1;Urza, Lord High Artificer|Set:MB2|Art:1;Plains|Set:MDD|Art:1;Inventors' Fair|Set:EOS|Art:1;Goldmire Bridge|Set:MOC|Art:1;Seat of the Synod|Set:EOC|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Swan Song|Set:EOC|Art:1;Blood Crypt|Set:TRK|Art:1;Azorius Signet|Set:FRC|Art:1;Enthusiastic Mechanaut|Set:EOC|Art:1;Efficient Construction|Set:CMM|Art:1;Spire of Industry|Set:TRC|Art:1;Enlightened Tutor|Set:TLE|Art:1;Island|Set:MDD|Art:1;Academy Ruins|Set:TRC|Art:1",
+   "p1graveyard=Thoughtcast|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1;Stridehangar Automaton|Set:DRC|Art:1;Foundry Inspector|Set:SLZ|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Polluted Delta|Set:MH3|Art:1;Scalding Tarn|Set:SPG|Art:1;Mechanized Production|Set:MAR|Art:1;Nim Deathmantle|Set:2X2|Art:1;Unwinding Clock|Set:TRC|Art:1;Skullclamp|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Great Furnace|Set:AA2|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Sai, Master Thopterist|Set:DRC|Art:1;Emry, Lurker of the Loch|Set:EOC|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Organic Extinction|Set:EOC|Art:1;Thought Monitor|Set:EOC|Art:1;Marionette Apprentice|Set:MH3|Art:1",
+   "p1battlefield=Rustvale Bridge|Set:EOC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Swamp|Set:MDD|Art:1;Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Ancient Den|Set:AA2|Art:1;Exotic Orchard|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Darksteel Citadel|Set:FDC|Art:1;Mistvault Bridge|Set:BRC|Art:1;Thopter Spy Network|Set:DRC|Art:1;Thopter Foundry|Set:MB2|Art:1;Silverbluff Bridge|Set:EOC|Art:1;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying;T:u_1_1_a_thopter_flying|Id:897;Sword of the Meek|Set:MB2|Art:1|AttachedTo:897;T:c_1_1_a_thopter_flying|SummonSick",
+   "p1exile=Myr Battlesphere|Set:TDC|Art:1|ExiledWith:563",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Choco, Seeker of Paradise",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Breya, Etherium Shaper",
+    "n": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,878 @@
+{
+ "id": "auntie-ool-9180e845-t36",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Auntie Ool",
+ "commander": [
+  "Auntie Ool, Cursewretch"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 36,
+  "round": 10,
+  "phase": "MAIN1",
+  "active_player": "Auntie Ool",
+  "priority_player": "Auntie Ool",
+  "viewer": "Auntie Ool",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Auntie Ool",
+    "life": 15,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 75,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 204,
+      "name": "Auntie Ool, Cursewretch",
+      "mana_cost": "{1}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warlock",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Ward—Blight 2 (To blight 2, a player puts two -1/-1 counters on a creature they control.)\\nWhenever one or more -1/-1 counters are put on a creature, draw a card if you control that creature. If you don't control it, its controller loses 1 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 189,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 190,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 191,
+      "name": "Festering Thicket",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nThis land enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 192,
+      "name": "Glissa Sunslayer",
+      "types": "Legendary Creature - Phyrexian Zombie Elf",
+      "text": "First strike, deathtouch\\nWhenever Glissa Sunslayer deals combat damage to a player, choose one —\\n• You draw a card and you lose 1 life.\\n• Destroy target enchantment.\\n• Remove up to three counters from target permanent.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "First Strike",
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 193,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 194,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 195,
+      "name": "Sheltered Thicket",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nSheltered Thicket enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 196,
+      "name": "Persistent Constrictor",
+      "types": "Creature - Zombie Snake",
+      "text": "At the beginning of each opponent's upkeep, they lose 1 life and you put a -1/-1 counter on up to one target creature they control.\\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "Persist"
+      ]
+     },
+     {
+      "id": 197,
+      "name": "Ifnir Deadlands",
+      "types": "Land - Desert",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add {B}.\\n{2}{B}{B}, {T}, Sacrifice a Desert: Put two -1/-1 counters on target creature an opponent controls. Activate only as a sorcery."
+     },
+     {
+      "id": 198,
+      "name": "Lasting Tarfire",
+      "types": "Enchantment",
+      "text": "At the beginning of each end step, if you put a counter on a creature this turn, this enchantment deals 2 damage to each opponent."
+     },
+     {
+      "id": 199,
+      "name": "The Scorpion God",
+      "types": "Legendary Creature - God",
+      "text": "Whenever a creature with a -1/-1 counter on it dies, draw a card.\\n{1}{B}{R}: Put a -1/-1 counter on another target creature.\\nWhen The Scorpion God dies, return it to its owner's hand at the beginning of the next end step.",
+      "power": 6,
+      "toughness": 5
+     },
+     {
+      "id": 200,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Woodland Cemetery: {T}: Add {B} or {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Festering Thicket: {T}: Add {B}. / {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Sheltered Thicket: {T}: Add {R}. / {T}: Add {G}.",
+     "Ifnir Deadlands: {T}: Add {C}. / {T}, Pay 1 life: Add {B}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Cathartic Pyre",
+     "Fire Covenant",
+     "Devoted Druid"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cathartic Pyre",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Fire Covenant",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Devoted Druid",
+      "types": "Creature - Elf Druid",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Arcane Signet",
+     "Dread Tiller",
+     "Channeler Initiate"
+    ]
+   },
+   {
+    "name": "Eriette of",
+    "life": 17,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 79,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 85,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 86,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 87,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 88,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 89,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 90,
+      "name": "Eriette of the Charmed Apple",
+      "types": "Legendary Creature - Human Warlock Angel",
+      "text": "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.\\nAt the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "First Strike",
+       "Flying"
+      ],
+      "counters": {
+       "-1/-1": 4
+      }
+     },
+     {
+      "id": 92,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 93,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}."
+     },
+     {
+      "id": 94,
+      "name": "Angelic Destiny",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to its other types.\\nWhen enchanted creature dies, return Angelic Destiny to its owner's hand.",
+      "attached_to": "Eriette of the Charmed Apple",
+      "attached_to_id": 90,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 96,
+      "name": "Ethereal Armor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+      "attached_to": "Eriette of the Charmed Apple",
+      "attached_to_id": 90,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 97,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "graveyard": [
+     "Clawing Torment",
+     "Open the Armory",
+     "Scriv, the Obligator"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Clawing Torment",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     },
+     {
+      "name": "Open the Armory",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Scriv, the Obligator",
+      "types": "Legendary Creature - Inkling Bird",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Kor Spiritdancer",
+     "Reprobation",
+     "Sheltered by Ghosts",
+     "Trespasser's Curse"
+    ],
+    "known_hand": [
+     "Retether",
+     "Orzhov Basilica"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 105,
+    "name": "Necroskitter",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Creature - Elemental",
+    "oracle_text": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\\nWhenever a creature an opponent controls with a -1/-1 counter on it dies, you may return that card to the battlefield under your control.",
+    "power": 1,
+    "toughness": 4
+   },
+   {
+    "id": 106,
+    "name": "Burning Curiosity",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)\\nExile the top two cards of your library. If this spell's additional cost was paid, exile the top three cards instead. Until the end of your next turn, you may play those cards."
+   },
+   {
+    "id": 107,
+    "name": "Canyon Slough",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Swamp Mountain",
+    "oracle_text": "({T}: Add {B} or {R}.)\\nCanyon Slough enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 108,
+    "name": "Aberrant Return",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Put one, two, or three target creature cards from graveyards onto the battlefield under your control. Each of them enters with an additional -1/-1 counter on it."
+   },
+   {
+    "id": 109,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 110,
+    "name": "Grim Affliction",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Eriette of": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "widest_choice": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Mountain",
+   "Cast Auntie Ool, Cursewretch {1}{B}{R}{G} from command",
+   "Activate The Scorpion God: {1}{B}{R}: Put a -1/-1 counter on target creature."
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Mountain"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Canyon Slough",
+      "kind": "play_land",
+      "card_id": 709
+     },
+     {
+      "index": 1,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 756
+     },
+     {
+      "index": 2,
+      "label": "Cast Necroskitter {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 758
+     },
+     {
+      "index": 3,
+      "label": "Cast Burning Curiosity {2}{R}",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 4,
+      "label": "Cast Burning Curiosity with Generic {2}{R}, Blight 1",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 5,
+      "label": "Activate Canyon Slough: Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 709
+     },
+     {
+      "index": 6,
+      "label": "Cast Aberrant Return {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 702
+     },
+     {
+      "index": 7,
+      "label": "Cast Grim Affliction {2}{B}",
+      "kind": "cast",
+      "card_id": 743
+     },
+     {
+      "index": 8,
+      "label": "Cast Auntie Ool, Cursewretch {1}{B}{R}{G} from command",
+      "costs_now": "{3}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 403
+     },
+     {
+      "index": 9,
+      "label": "Activate Ifnir Deadlands: {2}{B}{B}, {T}, Sacrifice a Desert: Put two -1/-1 counters on target creature an opponent controls. Activate only as a sorcery.",
+      "kind": "activate",
+      "card_id": 746
+     },
+     {
+      "index": 10,
+      "label": "Activate The Scorpion God: {1}{B}{R}: Put a -1/-1 counter on target creature.",
+      "kind": "activate",
+      "card_id": 792
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Cast Auntie Ool, Cursewretch {1}{B}{R}{G} from command"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Necroskitter {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 758
+     },
+     {
+      "index": 1,
+      "label": "Cast Burning Curiosity {2}{R}",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 2,
+      "label": "Cast Burning Curiosity with Generic {2}{R}, Blight 1",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 3,
+      "label": "Activate Canyon Slough: Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Aberrant Return {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 702
+     },
+     {
+      "index": 5,
+      "label": "Cast Grim Affliction {2}{B}",
+      "kind": "cast",
+      "card_id": 743
+     },
+     {
+      "index": 6,
+      "label": "Cast Auntie Ool, Cursewretch {1}{B}{R}{G} from command",
+      "costs_now": "{3}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 403
+     },
+     {
+      "index": 7,
+      "label": "Activate Ifnir Deadlands: {2}{B}{B}, {T}, Sacrifice a Desert: Put two -1/-1 counters on target creature an opponent controls. Activate only as a sorcery.",
+      "kind": "activate",
+      "card_id": 746
+     },
+     {
+      "index": 8,
+      "label": "Activate The Scorpion God: {1}{B}{R}: Put a -1/-1 counter on target creature.",
+      "kind": "activate",
+      "card_id": 792
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Activate The Scorpion God: {1}{B}{R}: Put a -1/-1 counter on target creature."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Necroskitter {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 758
+     },
+     {
+      "index": 1,
+      "label": "Cast Burning Curiosity {2}{R}",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 2,
+      "label": "Cast Burning Curiosity with Generic {2}{R}, Blight 1",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 3,
+      "label": "Activate Canyon Slough: Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Grim Affliction {2}{B}",
+      "kind": "cast",
+      "card_id": 743
+     },
+     {
+      "index": 5,
+      "label": "Activate The Scorpion God: {1}{B}{R}: Put a -1/-1 counter on target creature.",
+      "kind": "activate",
+      "card_id": 792
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "The Scorpion God",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Eriette of the Charmed Apple 4/6 (Eriette of's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Eriette of the Charmed Apple 4/6 (Eriette of's, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Human Warlock Angel"
+     },
+     {
+      "index": 1,
+      "label": "Glissa Sunslayer 3/3 (yours, Battlefield)",
+      "id": 740,
+      "types": "Legendary Creature - Phyrexian Zombie Elf"
+     },
+     {
+      "index": 2,
+      "label": "Persistent Constrictor 5/3 (yours, Battlefield)",
+      "id": 768,
+      "types": "Creature - Zombie Snake"
+     },
+     {
+      "index": 3,
+      "label": "Auntie Ool, Cursewretch 4/4 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Goblin Warlock"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "labels": [
+     "Attack Eriette of, 16 life, 0 untapped creature(s)",
+     "Attack Eriette of, 16 life, 0 untapped creature(s)",
+     "Attack Eriette of, 16 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Eriette of, 16 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Eriette of, 16 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Eriette of, 16 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Glissa Sunslayer 3/3 [First Strike, Deathtouch]",
+      "id": 740
+     },
+     {
+      "group": 1,
+      "label": "Persistent Constrictor 5/3 [Persist]",
+      "id": 768
+     },
+     {
+      "group": 2,
+      "label": "The Scorpion God 6/5",
+      "id": 792
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Auntie Ool",
+    "round": 10,
+    "turn": 36,
+    "phase": "COMBAT_FIRST_STRIKE_DAMAGE",
+    "decision": "choose_modes",
+    "source": "Glissa Sunslayer",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "You draw a card and you lose 1 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "You draw a card and you lose 1 life."
+     },
+     {
+      "index": 1,
+      "label": "Destroy target enchantment."
+     },
+     {
+      "index": 2,
+      "label": "Remove up to three counters from target permanent."
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/089b/2026-12-21_223601_forge-gandalf-lathril-auntie-ool-eriette_3089",
+  "game": 1,
+  "seed": 3089,
+  "turn": 36,
+  "lost": []
+ },
+ "position": {
+  "round": 10,
+  "names": [
+   "Eriette of",
+   "Auntie Ool"
+  ],
+  "board": [
+   "turn=36",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=17",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Retether|Set:WOC|Art:1;Orzhov Basilica|Set:DRC|Art:1",
+   "p0library=Arcane Signet|Set:TRC|Art:1;Resurgent Belief|Set:MH2|Art:1;Shattered Sanctum|Set:SOS|Art:1;Starfield Mystic|Set:SOC|Art:1;Ghostly Prison|Set:SOC|Art:1;Fetid Heath|Set:FRC|Art:1;Anguished Unmaking|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1;Danitha Capashen, Paragon|Set:J25|Art:1;Martial Impetus|Set:SOC|Art:1;Songbirds' Blessing|Set:SOC|Art:1;Pearl-Ear, Imperial Advisor|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Timely Ward|Set:DSC|Art:1;Winds of Rath|Set:SOC|Art:1;Bojuka Bog|Set:SOC|Art:1;Godless Shrine|Set:TRK|Art:1;Swamp|Set:MDD|Art:1;Sage's Reverie|Set:SOC|Art:1;Eye of Nidhogg|Set:FIC|Art:1;Greater Auramancy|Set:WOT|Art:1;Isolated Chapel|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Changing Loyalty|Set:SOC|Art:1;Ashiok's Reaper|Set:WOE|Art:1;Angelic Gift|Set:J25|Art:1;Nurgle's Rot|Set:40K|Art:1;Light-Paws, Emperor's Voice|Set:NEO|Art:1;Temple of Silence|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Ghoulish Impetus|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Transcendent Envoy|Set:SOC|Art:1;Sigil of the Empty Throne|Set:DSC|Art:1;Spirit Link|Set:DMR|Art:1;Darksteel Mutation|Set:SOC|Art:1;Archon of Sun's Grace|Set:SOC|Art:1;Orzhov Signet|Set:AA1|Art:1;Swamp|Set:MDD|Art:1;Neva, Stalked by Nightmares|Set:WOE|Art:1;Plains|Set:MDD|Art:1;Coercive Impetus|Set:SOC|Art:1;Vampiric Link|Set:PLST|Art:1;Mesa Enchantress|Set:DSC|Art:1;Killian, Decisive Mentor|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Killian, Ink Duelist|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Hall of Heliod's Generosity|Set:DSC|Art:1;Spirit Mantle|Set:SOC|Art:1;Gift of Immortality|Set:MSC|Art:1;Vault of Champions|Set:TRC|Art:1;Hateful Eidolon|Set:SOC|Art:1;Heliod's Pilgrim|Set:PIO|Art:1;Sphere of Safety|Set:PIO|Art:1;Parasitic Impetus|Set:SOC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Swamp|Set:MDD|Art:1;Minion's Return|Set:THB|Art:1;All That Glitters|Set:SLZ|Art:1;Redemption Arc|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Kaya's Ghostform|Set:PLST|Art:1;Tainted Field|Set:DSC|Art:1;Sol Ring|Set:TRC|Art:1;Sram, Senior Edificer|Set:SOC|Art:1;Not Dead After All|Set:WOE|Art:1;Plains|Set:MDD|Art:1;Shineshadow Snarl|Set:TRC|Art:1;Lord Skitter's Blessing|Set:WOE|Art:1;Plains|Set:MDD|Art:1;Lurrus of the Dream-Den|Set:MUL|Art:1;Ondu Spiritdancer|Set:DSC|Art:1;Caves of Koilos|Set:FRC|Art:1",
+   "p0graveyard=Clawing Torment|Set:NEO|Art:1;Open the Armory|Set:PIO|Art:1;Scriv, the Obligator|Set:SOC|Art:1",
+   "p0battlefield=Swamp|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Eriette of the Charmed Apple|Set:SOC|Art:1|IsCommander|Id:100|Tapped|Counters:M1M1=4;Plains|Set:MDD|Art:1;Reliquary Tower|Set:TRC|Art:1;Angelic Destiny|Set:SOC|Art:1|AttachedTo:100;Plains|Set:MDD|Art:1;Ethereal Armor|Set:DSK|Art:1|AttachedTo:100;Swamp|Set:MDD|Art:1",
+   "p0exile=Kor Spiritdancer|Set:SOC|Art:1|ExiledWith:564;Reprobation|Set:J21|Art:1|ExiledWith:564;Sheltered by Ghosts|Set:SOC|Art:1|ExiledWith:564;Trespasser's Curse|Set:PLST|Art:1|ExiledWith:564",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=15",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Necroskitter|Set:ECC|Art:1;Burning Curiosity|Set:ECL|Art:1;Canyon Slough|Set:TRC|Art:1;Aberrant Return|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Grim Affliction|Set:PLST|Art:1",
+   "p1library=Forest|Set:MDD|Art:1;Dusk Urchins|Set:ECC|Art:1;Black Sun's Zenith|Set:ECC|Art:1;Vraska, Betrayal's Sting|Set:ECC|Art:1;Sol Ring|Set:TRC|Art:1;Dawnhand Dissident|Set:ECL|Art:1;Swamp|Set:MDD|Art:1;Assassin's Trophy|Set:SOC|Art:1;Vernal Fen|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Terminate|Set:TRC|Art:1;Midnight Banshee|Set:ECC|Art:1;Carnifex Demon|Set:ECC|Art:1;Skinrender|Set:ECC|Art:1;Farseek|Set:PF27|Art:1;The Reaper, King No More|Set:ECC|Art:1;Puppeteer Clique|Set:ECC|Art:1;Swamp|Set:MDD|Art:1;Village Pillagers|Set:ECC|Art:1;Golgari Rot Farm|Set:ECC|Art:1;Contagion Engine|Set:OTP|Art:1;Smoldering Marsh|Set:TRC|Art:1;Scuzzback Scrounger|Set:ECL|Art:1;Grave Venerations|Set:ECC|Art:1;Hapatra, Vizier of Poisons|Set:ECC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Night's Whisper|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Nest of Scarabs|Set:AKR|Art:1;Swamp|Set:MDD|Art:1;Nesting Grounds|Set:ECC|Art:1;Cinder Glade|Set:MSC|Art:1;Sinister Gnarlbark|Set:ECC|Art:1;Painful Truths|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Oft-Nabbed Goat|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Dragonskull Summit|Set:TRC|Art:1;Massacre Girl, Known Killer|Set:ECC|Art:1;Evolving Wilds|Set:TRC|Art:1;Everlasting Torment|Set:ECC|Art:1;Rootbound Crag|Set:MSC|Art:1;Path of Ancestry|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Tree of Perdition|Set:ECC|Art:1;Maha, Its Feathers Night|Set:BLB|Art:1;Chain Reaction|Set:TRC|Art:1;Evolution Sage|Set:ECC|Art:1;Savage Lands|Set:MSC|Art:1;Rakdos Carnarium|Set:ECC|Art:1;Grim Poppet|Set:ECC|Art:1;Yawgmoth, Thran Physician|Set:DMR|Art:1;Command Tower|Set:TRC|Art:1;Persist|Set:ECC|Art:1;Wickerbough Elder|Set:ECC|Art:1;Contagion Clasp|Set:ECC|Art:1;Eventide's Shadow|Set:ECC|Art:1;Riveteers Overlook|Set:ECC|Art:1;Putrefy|Set:ECC|Art:1;Infernal Grasp|Set:SOC|Art:1;Obelisk Spider|Set:PLST|Art:1;Darkness Descends|Set:ECL|Art:1;Kulrath Knight|Set:ECC|Art:1;Soul Snuffers|Set:ECC|Art:1;Puca's Covenant|Set:ECC|Art:1;Generous Patron|Set:FIC|Art:1;Exotic Orchard|Set:TRC|Art:1;Incremental Blight|Set:ECC|Art:1;Blood Crypt|Set:TRK|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Flourishing Defenses|Set:ECC|Art:1;Wickersmith's Tools|Set:ECC|Art:1;Blowfly Infestation|Set:YECL|Art:1;Chimil, the Inner Sun|Set:ECC|Art:1",
+   "p1graveyard=Cathartic Pyre|Set:ECC|Art:1;Fire Covenant|Set:ECC|Art:1;Devoted Druid|Set:ECC|Art:1",
+   "p1battlefield=Woodland Cemetery|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Festering Thicket|Set:SOC|Art:1;Glissa Sunslayer|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Sheltered Thicket|Set:ECC|Art:1;Persistent Constrictor|Set:DSC|Art:1;Ifnir Deadlands|Set:ECC|Art:1;Lasting Tarfire|Set:ECL|Art:1;The Scorpion God|Set:ECC|Art:1;Forest|Set:MDD|Art:1",
+   "p1exile=Arcane Signet|Set:TRC|Art:1|ExiledWith:564;Dread Tiller|Set:ECC|Art:1|ExiledWith:564;Channeler Initiate|Set:ECC|Art:1|ExiledWith:564",
+   "p1command=Auntie Ool, Cursewretch|Set:ECC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Eriette of the Charmed Apple",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Auntie Ool, Cursewretch",
+    "n": 1
+   }
+  ]
+ }
+}

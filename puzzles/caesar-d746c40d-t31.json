@@ -1,0 +1,2167 @@
+{
+ "id": "caesar-d746c40d-t31",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Caesar",
+ "commander": [
+  "Caesar, Legion's Emperor"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 31,
+  "round": 10,
+  "phase": "MAIN1",
+  "active_player": "Caesar",
+  "priority_player": "Caesar",
+  "viewer": "Caesar",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Caesar",
+    "life": 13,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 74,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 122,
+      "name": "Caesar, Legion's Emperor",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever you attack, you may sacrifice another creature. When you do, choose two —\\n• Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.\\n• You draw a card and you lose 1 life.\\n• Caesar, Legion's Emperor deals damage equal to the number of creature tokens you control to target opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 89,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 91,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 92,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 93,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 94,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 95,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 96,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 97,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 98,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 99,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 100,
+      "name": "Soldier Token",
+      "types": "Artifact Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 101,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 107,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 108,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 110,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 111,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 116,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 117,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 118,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 119,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "text": "Haste",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 83,
+      "name": "Temple of Triumph",
+      "types": "Land",
+      "text": "Temple of Triumph enters tapped.\\nWhen Temple of Triumph enters, scry 1.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 84,
+      "name": "Temple of Silence",
+      "types": "Land",
+      "text": "Temple of Silence enters tapped.\\nWhen Temple of Silence enters, scry 1.\\n{T}: Add {W} or {B}."
+     },
+     {
+      "id": 85,
+      "name": "Tainted Field",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Activate only if you control a Swamp."
+     },
+     {
+      "id": 86,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 87,
+      "name": "Diamond City",
+      "types": "Land",
+      "text": "Diamond City enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\\n{T}: Add {C}.\\n{T}: Move a shield counter from Diamond City onto target creature. Activate only if two or more creatures entered the battlefield under your control this turn.",
+      "keywords": [
+       "etbCounter:SHIELD:1"
+      ],
+      "counters": {
+       "Shield": 1
+      }
+     },
+     {
+      "id": 88,
+      "name": "Temple of Malice",
+      "types": "Land",
+      "text": "Temple of Malice enters tapped.\\nWhen Temple of Malice enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 103,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 104,
+      "name": "Elas il-Kor, Sadistic Pilgrim",
+      "types": "Legendary Creature - Phyrexian Kor Cleric",
+      "text": "Deathtouch\\nWhenever another creature you control enters, you gain 1 life.\\nWhenever another creature you control dies, each opponent loses 1 life.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Zurgo Stormrender",
+      "types": "Legendary Creature - Orc Warrior",
+      "text": "Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\\nWhenever a creature token you control leaves the battlefield, draw a card if it was attacking. Otherwise, each opponent loses 1 life.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Mobilize:1"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Talisman of Hierarchy",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Talisman of Hierarchy deals 1 damage to you."
+     },
+     {
+      "id": 109,
+      "name": "Bone-Cairn Butcher",
+      "types": "Creature - Demon",
+      "text": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\\nAttacking tokens you control have deathtouch.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Mobilize:2"
+      ]
+     },
+     {
+      "id": 112,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 113,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 114,
+      "name": "Isshin, Two Heavens as One",
+      "types": "Legendary Creature - Human Samurai",
+      "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 115,
+      "name": "Morbid Opportunist",
+      "types": "Creature - Human Rogue",
+      "text": "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 120,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "keywords": [
+       "Equip:0"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Temple of Triumph: {T}: Add {R} or {W}.",
+     "Temple of Silence: {T}: Add {W} or {B}.",
+     "Tainted Field: {T}: Add {C}. / {T}: Add {W} or {B}. Activate only if you control a Swamp.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Diamond City: {T}: Add {C}.",
+     "Temple of Malice: {T}: Add {B} or {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Talisman of Hierarchy: {T}: Add {C}. / {T}: Add {W} or {B}. Talisman of Hierarchy deals 1 damage to you.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Zulaport Cutthroat",
+     "Martial Coup",
+     "Swords to Plowshares",
+     "Fervent Charge"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Zulaport Cutthroat",
+      "types": "Creature - Human Rogue Ally",
+      "mana_value": 2
+     },
+     {
+      "name": "Martial Coup",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Fervent Charge",
+      "types": "Enchantment",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 4,
+    "exile": [
+     "Myrel, Shield of Argive"
+    ]
+   },
+   {
+    "name": "Oloro",
+    "life": 50,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Caesar, Legion's Emperor": 4
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 214,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 215,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 216,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 217,
+      "name": "Authority of the Consuls",
+      "types": "Enchantment",
+      "text": "Creatures your opponents control enter tapped.\\nWhenever a creature an opponent controls enters, you gain 1 life."
+     },
+     {
+      "id": 218,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 219,
+      "name": "Queza, Augur of Agonies",
+      "types": "Legendary Creature - Octopus Advisor",
+      "text": "Whenever you draw a card, target opponent loses 1 life and you gain 1 life.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 220,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 221,
+      "name": "Vito, Thorn of the Dusk Rose",
+      "types": "Legendary Creature - Vampire Cleric",
+      "text": "Whenever you gain life, target opponent loses that much life.\\n{3}{B}{B}: Creatures you control gain lifelink until end of turn.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 222,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 223,
+      "name": "Oloro, Ageless Ascetic",
+      "types": "Legendary Creature - Giant Soldier",
+      "text": "At the beginning of your upkeep, you gain 2 life.\\nWhenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.\\nAt the beginning of your upkeep, if Oloro, Ageless Ascetic is in the command zone, you gain 2 life.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 5,
+      "sick": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Path to Exile",
+     "Dovin's Veto",
+     "Witch of the Moors"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Dovin's Veto",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Witch of the Moors",
+      "types": "Creature - Human Warlock",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Bloodthirsty Conqueror"
+    ],
+    "known_hand": [
+     "Crested Sunmare",
+     "Beacon of Immortality",
+     "Smothering Tithe"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Securitron Squadron",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Artifact Creature - Robot",
+    "oracle_text": "Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)\\nVigilance\\nWhenever a creature token you control enters, put a +1/+1 counter on it.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Isolated Chapel",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Isolated Chapel enters tapped unless you control a Plains or a Swamp.\\n{T}: Add {W} or {B}."
+   },
+   {
+    "id": 3,
+    "name": "Godless Shrine",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Plains Swamp",
+    "oracle_text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 4,
+    "name": "Talisman of Indulgence",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 11
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Oloro": 50
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 1,
+  "questions": 27,
+  "widest_choice": 54,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Caesar, Legion's Emperor {1}{R}{W}{B} from command"
+  ],
+  "library": "any",
+  "runs": 93,
+  "opponents_questions": 27,
+  "opponents_answers": [
+   "confirm: 18",
+   "choose_cards: 9"
+  ],
+  "unheard": 0,
+  "dropped": [
+   0,
+   2
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Isolated Chapel"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Isolated Chapel",
+      "kind": "play_land",
+      "card_id": 443
+     },
+     {
+      "index": 1,
+      "label": "Play Godless Shrine",
+      "kind": "play_land",
+      "card_id": 435
+     },
+     {
+      "index": 2,
+      "label": "Cast Securitron Squadron {1}{W}",
+      "kind": "cast",
+      "card_id": 476
+     },
+     {
+      "index": 3,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 490
+     },
+     {
+      "index": 4,
+      "label": "Cast Caesar, Legion's Emperor {1}{R}{W}{B} from command",
+      "costs_now": "{3}{W}{B}{R}",
+      "kind": "cast",
+      "card_id": 100
+     },
+     {
+      "index": 5,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Caesar, Legion's Emperor {1}{R}{W}{B} from command"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Securitron Squadron {1}{W}",
+      "kind": "cast",
+      "card_id": 476
+     },
+     {
+      "index": 1,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 490
+     },
+     {
+      "index": 2,
+      "label": "Cast Caesar, Legion's Emperor {1}{R}{W}{B} from command",
+      "costs_now": "{3}{W}{B}{R}",
+      "kind": "cast",
+      "card_id": 100
+     },
+     {
+      "index": 3,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Securitron Squadron {1}{W}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Securitron Squadron {1}{W}",
+      "kind": "cast",
+      "card_id": 476
+     },
+     {
+      "index": 1,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 490
+     },
+     {
+      "index": 2,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_number",
+    "source": "Securitron Squadron",
+    "title": "How many times to pay Squad ({3} each)",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "1"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "0",
+      "value": 0
+     },
+     {
+      "index": 1,
+      "label": "1",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (2 copies)",
+     "Securitron Squadron (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 1,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53
+    ],
+    "labels": [
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)",
+     "Attack Oloro, 53 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 21,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 10,
+      "defender_id": 3
+     },
+     {
+      "index": 22,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 23,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 11,
+      "defender_id": 3
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 25,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 12,
+      "defender_id": 3
+     },
+     {
+      "index": 26,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 27,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 13,
+      "defender_id": 3
+     },
+     {
+      "index": 28,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 29,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 14,
+      "defender_id": 3
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 15
+     },
+     {
+      "index": 31,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 15,
+      "defender_id": 3
+     },
+     {
+      "index": 32,
+      "label": "Don't attack",
+      "group": 16
+     },
+     {
+      "index": 33,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 16,
+      "defender_id": 3
+     },
+     {
+      "index": 34,
+      "label": "Don't attack",
+      "group": 17
+     },
+     {
+      "index": 35,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 17,
+      "defender_id": 3
+     },
+     {
+      "index": 36,
+      "label": "Don't attack",
+      "group": 18
+     },
+     {
+      "index": 37,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 18,
+      "defender_id": 3
+     },
+     {
+      "index": 38,
+      "label": "Don't attack",
+      "group": 19
+     },
+     {
+      "index": 39,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 19,
+      "defender_id": 3
+     },
+     {
+      "index": 40,
+      "label": "Don't attack",
+      "group": 20
+     },
+     {
+      "index": 41,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 20,
+      "defender_id": 3
+     },
+     {
+      "index": 42,
+      "label": "Don't attack",
+      "group": 21
+     },
+     {
+      "index": 43,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 21,
+      "defender_id": 3
+     },
+     {
+      "index": 44,
+      "label": "Don't attack",
+      "group": 22
+     },
+     {
+      "index": 45,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 22,
+      "defender_id": 3
+     },
+     {
+      "index": 46,
+      "label": "Don't attack",
+      "group": 23
+     },
+     {
+      "index": 47,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 23,
+      "defender_id": 3
+     },
+     {
+      "index": 48,
+      "label": "Don't attack",
+      "group": 24
+     },
+     {
+      "index": 49,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 24,
+      "defender_id": 3
+     },
+     {
+      "index": 50,
+      "label": "Don't attack",
+      "group": 25
+     },
+     {
+      "index": 51,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 25,
+      "defender_id": 3
+     },
+     {
+      "index": 52,
+      "label": "Don't attack",
+      "group": 26
+     },
+     {
+      "index": 53,
+      "label": "Attack Oloro, 53 life, 1 untapped creature(s)",
+      "group": 26,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 815
+     },
+     {
+      "group": 1,
+      "label": "Soldier Token 1/1",
+      "id": 830
+     },
+     {
+      "group": 2,
+      "label": "Soldier Token 1/1",
+      "id": 831
+     },
+     {
+      "group": 3,
+      "label": "Soldier Token 1/1",
+      "id": 832
+     },
+     {
+      "group": 4,
+      "label": "Soldier Token 1/1",
+      "id": 836
+     },
+     {
+      "group": 5,
+      "label": "Soldier Token 1/1",
+      "id": 837
+     },
+     {
+      "group": 6,
+      "label": "Soldier Token 1/1",
+      "id": 838
+     },
+     {
+      "group": 7,
+      "label": "Soldier Token 1/1",
+      "id": 839
+     },
+     {
+      "group": 8,
+      "label": "Soldier Token 1/1",
+      "id": 840
+     },
+     {
+      "group": 9,
+      "label": "Soldier Token 1/1",
+      "id": 841
+     },
+     {
+      "group": 10,
+      "label": "Soldier Token 1/1",
+      "id": 842
+     },
+     {
+      "group": 11,
+      "label": "Soldier Token 1/1",
+      "id": 843
+     },
+     {
+      "group": 12,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 845
+     },
+     {
+      "group": 13,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 846
+     },
+     {
+      "group": 14,
+      "label": "Elas il-Kor, Sadistic Pilgrim 2/2 [Deathtouch]",
+      "id": 427
+     },
+     {
+      "group": 15,
+      "label": "Zurgo Stormrender 3/3 [Mobilize:1]",
+      "id": 503
+     },
+     {
+      "group": 16,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 854
+     },
+     {
+      "group": 17,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 855
+     },
+     {
+      "group": 18,
+      "label": "Bone-Cairn Butcher 4/4 [Mobilize:2]",
+      "id": 416
+     },
+     {
+      "group": 19,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 863
+     },
+     {
+      "group": 20,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 864
+     },
+     {
+      "group": 21,
+      "label": "Isshin, Two Heavens as One 3/4",
+      "id": 444
+     },
+     {
+      "group": 22,
+      "label": "Morbid Opportunist 1/3",
+      "id": 455
+     },
+     {
+      "group": 23,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 880
+     },
+     {
+      "group": 24,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 881
+     },
+     {
+      "group": 25,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 883
+     },
+     {
+      "group": 26,
+      "label": "Soldier Token 1/1 [Haste]",
+      "id": 884
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "labels": [
+     "Bone-Cairn Butcher (trigger) (2 copies)",
+     "Bone-Cairn Butcher (trigger) (2 copies)",
+     "Zurgo Stormrender (trigger) (2 copies)",
+     "Zurgo Stormrender (trigger) (2 copies)",
+     "Caesar, Legion's Emperor (trigger) (2 copies)",
+     "Caesar, Legion's Emperor (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Caesar, Legion's Emperor (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Zurgo Stormrender (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 2,
+      "label": "Bone-Cairn Butcher (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (4 copies)",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (4 copies)",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (2 copies)",
+     "Securitron Squadron (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (2 copies)",
+     "Securitron Squadron (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "confirm",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Sacrifice 1 to pay: Sacrifice another creature",
+    "choices": [
+     9
+    ],
+    "labels": [
+     "Warrior Token — Creature - Warrior"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Soldier Token — Creature - Soldier (14 copies)",
+      "id": 815,
+      "mana_value": 0,
+      "copies": 14
+     },
+     {
+      "index": 1,
+      "label": "Soldier Token — Artifact Creature - Soldier (8 copies)",
+      "id": 836,
+      "mana_value": 0,
+      "copies": 8
+     },
+     {
+      "index": 2,
+      "label": "Elas il-Kor, Sadistic Pilgrim {W}{B} — Legendary Creature - Phyrexian Kor Cleric",
+      "id": 427,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Zurgo Stormrender {R}{W}{B} — Legendary Creature - Orc Warrior",
+      "id": 503,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Bone-Cairn Butcher {1}{R}{W}{B} — Creature - Demon",
+      "id": 416,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Isshin, Two Heavens as One {R}{W}{B} — Legendary Creature - Human Samurai",
+      "id": 444,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Morbid Opportunist {2}{B} — Creature - Human Rogue",
+      "id": 455,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Securitron Squadron {1}{W} — Artifact Creature - Robot",
+      "id": 476,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Securitron Squadron {1}{W} — Artifact Creature - Robot",
+      "id": 886,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 892,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 893,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 895,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 896,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 898,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 900,
+      "mana_value": 0,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "labels": [
+     "Elas il-Kor, Sadistic Pilgrim (trigger)",
+     "Zurgo Stormrender (trigger)",
+     "Morbid Opportunist (trigger)",
+     "Caesar, Legion's Emperor (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Caesar, Legion's Emperor (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Zurgo Stormrender (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Morbid Opportunist (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_modes",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Choose modes",
+    "choices": [
+     0,
+     2
+    ],
+    "labels": [
+     "Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.",
+     "CARDNAME deals damage equal to the number of creature tokens you control to target opponent."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking."
+     },
+     {
+      "index": 1,
+      "label": "You draw a card and you lose 1 life."
+     },
+     {
+      "index": 2,
+      "label": "CARDNAME deals damage equal to the number of creature tokens you control to target opponent."
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "labels": [
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Securitron Squadron (trigger) (4 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Securitron Squadron (trigger) (4 copies)",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "confirm",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Sacrifice 1 to pay: Sacrifice another creature",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Soldier Token — Creature - Soldier (14 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Soldier Token — Creature - Soldier (14 copies)",
+      "id": 815,
+      "mana_value": 0,
+      "copies": 14
+     },
+     {
+      "index": 1,
+      "label": "Soldier Token — Artifact Creature - Soldier (8 copies)",
+      "id": 836,
+      "mana_value": 0,
+      "copies": 8
+     },
+     {
+      "index": 2,
+      "label": "Elas il-Kor, Sadistic Pilgrim {W}{B} — Legendary Creature - Phyrexian Kor Cleric",
+      "id": 427,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Zurgo Stormrender {R}{W}{B} — Legendary Creature - Orc Warrior",
+      "id": 503,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Bone-Cairn Butcher {1}{R}{W}{B} — Creature - Demon",
+      "id": 416,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Isshin, Two Heavens as One {R}{W}{B} — Legendary Creature - Human Samurai",
+      "id": 444,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Morbid Opportunist {2}{B} — Creature - Human Rogue",
+      "id": 455,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Securitron Squadron {1}{W} — Artifact Creature - Robot",
+      "id": 476,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Securitron Squadron {1}{W} — Artifact Creature - Robot",
+      "id": 886,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 893,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 895,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 896,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 898,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Warrior Token — Creature - Warrior",
+      "id": 900,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Soldier Token — Creature - Soldier",
+      "id": 902,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Soldier Token — Creature - Soldier",
+      "id": 903,
+      "mana_value": 0,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "labels": [
+     "Caesar, Legion's Emperor (trigger)",
+     "Elas il-Kor, Sadistic Pilgrim (trigger)",
+     "Zurgo Stormrender (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Caesar, Legion's Emperor (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Elas il-Kor, Sadistic Pilgrim (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Zurgo Stormrender (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Caesar",
+    "round": 10,
+    "turn": 31,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_modes",
+    "source": "Caesar, Legion's Emperor",
+    "title": "Choose modes",
+    "choices": [
+     2,
+     0
+    ],
+    "labels": [
+     "CARDNAME deals damage equal to the number of creature tokens you control to target opponent.",
+     "Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking."
+     },
+     {
+      "index": 1,
+      "label": "You draw a card and you lose 1 life."
+     },
+     {
+      "index": 2,
+      "label": "CARDNAME deals damage equal to the number of creature tokens you control to target opponent."
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/010b/2026-12-21_161745_forge-gandalf-caesar-oloro-urza_3010",
+  "game": 1,
+  "seed": 3010,
+  "turn": 31,
+  "lost": []
+ },
+ "position": {
+  "round": 10,
+  "names": [
+   "Caesar",
+   "Oloro"
+  ],
+  "board": [
+   "turn=31",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=13",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Securitron Squadron|Set:PIP|Art:1;Isolated Chapel|Set:TRC|Art:1;Godless Shrine|Set:TRK|Art:1;Talisman of Indulgence|Set:TRC|Art:1",
+   "p0library=Secure the Wastes|Set:FRC|Art:1;Kambal, Profiteering Mayor|Set:OTJ|Art:1;Heroic Reinforcements|Set:FDN|Art:1;Mondrak, Glory Dominus|Set:ONE|Art:1;Anim Pakal, Thousandth Moon|Set:LCI|Art:1;Paladin Elizabeth Taggerdy|Set:PIP|Art:1;Plains|Set:MDD|Art:1;Hour of Reckoning|Set:TDC|Art:1;Exotic Orchard|Set:TRC|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Elspeth, Storm Slayer|Set:TDM|Art:1;Dragonskull Summit|Set:TRC|Art:1;Talisman of Conviction|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Evolving Wilds|Set:TRC|Art:1;Bastion of Remembrance|Set:TLE|Art:1;Elder Arthur Maxson|Set:PIP|Art:1;Idol of Oblivion|Set:TDC|Art:1;Blasphemous Act|Set:MSC|Art:1;Voice of Victory|Set:TDM|Art:1;Sacred Foundry|Set:TRK|Art:1;Captain of the Watch|Set:PIP|Art:1;Swamp|Set:MDD|Art:1;Teysa Karlov|Set:CMM|Art:1;Mountain|Set:MDD|Art:1;Wear // Tear|Set:PIO|Art:1;Entrapment Maneuver|Set:PIP|Art:1;Commissar Severina Raine|Set:40K|Art:1;Plains|Set:MDD|Art:1;Clifftop Retreat|Set:TRC|Art:1;V.A.T.S.|Set:PIP|Art:1;Windcrag Siege|Set:FRC|Art:1;Colonel Autumn|Set:PIP|Art:1;Assemble the Legion|Set:PIO|Art:1;Plains|Set:MDD|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Desolate Mire|Set:SOC|Art:1;Impact Tremors|Set:FDN|Art:1;Plains|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Kellogg, Dangerous Mind|Set:PIP|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;General's Enforcer|Set:PIP|Art:1;Adeline, Resplendent Cathar|Set:TDC|Art:1;Mountain|Set:MDD|Art:1;Smoldering Marsh|Set:TRC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Intangible Virtue|Set:INR|Art:1;Path to Exile|Set:TRC|Art:1;Black Market|Set:PIP|Art:1;Powder Ganger|Set:PIP|Art:1;Sol Ring|Set:TRC|Art:1;Nomad Outpost|Set:TRC|Art:1;Battle of Hoover Dam|Set:PIP|Art:1;Skullclamp|Set:TRC|Art:1;Warleader's Call|Set:TRC|Art:1;Anguished Unmaking|Set:TRC|Art:1;Shadowblood Ridge|Set:FIC|Art:1;Impassioned Orator|Set:PIP|Art:1;Keeper of the Accord|Set:PIP|Art:1;Craig Boone, Novac Guard|Set:PIP|Art:1;Tainted Peak|Set:DSC|Art:1;Path of Ancestry|Set:TRC|Art:1;MacCready, Lamplight Mayor|Set:PIP|Art:1;Windbrisk Heights|Set:TDC|Art:1;Mountain|Set:MDD|Art:1;Lethal Scheme|Set:MSC|Art:1;Deadly Dispute|Set:MSC|Art:1;Horn of Gondor|Set:LTR|Art:1;Loyal Apprentice|Set:TDC|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Anointed Procession|Set:PLST|Art:1",
+   "p0graveyard=Zulaport Cutthroat|Set:SOC|Art:1;Martial Coup|Set:FRC|Art:1;Swords to Plowshares|Set:TRC|Art:1|Id:485;Fervent Charge|Set:PIP|Art:1",
+   "p0battlefield=Temple of Triumph|Set:SOC|Art:1;Temple of Silence|Set:SOC|Art:1;Tainted Field|Set:DSC|Art:1;Arcane Signet|Set:TRC|Art:1;Diamond City|Set:PIP|Art:1|Counters:SHIELD=1;Temple of Malice|Set:TRC|Art:1;T:rw_1_1_soldier_haste;T:w_1_1_soldier;T:w_1_1_soldier;T:w_1_1_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:c_1_1_a_soldier;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;Swamp|Set:MDD|Art:1;Elas il-Kor, Sadistic Pilgrim|Set:DMU|Art:1;Zurgo Stormrender|Set:TDC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;Bone-Cairn Butcher|Set:TDM|Art:1;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;Blood Crypt|Set:TRK|Art:1;Swamp|Set:MDD|Art:1;Isshin, Two Heavens as One|Set:NEO|Art:1;Morbid Opportunist|Set:SOC|Art:1;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;T:rw_1_1_soldier_haste;Lightning Greaves|Set:TRC|Art:1",
+   "p0exile=Myrel, Shield of Argive|Set:BRO|Art:1|ExiledWith:756",
+   "p0command=Caesar, Legion's Emperor|Set:PIP|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=50",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Crested Sunmare|Set:PLST|Art:1;Beacon of Immortality|Set:PLST|Art:1;Smothering Tithe|Set:WOT|Art:1",
+   "p1library=Swords to Plowshares|Set:TRC|Art:1;Teferi's Protection|Set:2X2|Art:1;Niv-Mizzet, Ghost Counsel|Set:FRC|Art:1;Arcane Sanctum|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Godless Shrine|Set:TRK|Art:1;Swamp|Set:MDD|Art:1;Orzhov Signet|Set:AA1|Art:1;Demonic Tutor|Set:CMM|Art:1;Esper Sentinel|Set:H2R|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1;Farewell|Set:FIC|Art:1;The Wind Crystal|Set:FIN|Art:1;Void Rend|Set:FIC|Art:1;Archangel of Thune|Set:PIO|Art:1;Drogskol Reaver|Set:FDN|Art:1;Soul's Attendant|Set:LTC|Art:1;Karlov of the Ghost Council|Set:RVR|Art:1;Negate|Set:TRC|Art:1;Exsanguinate|Set:FIC|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Reliquary Tower|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Isolated Chapel|Set:TRC|Art:1;Test of Endurance|Set:DMR|Art:1;Propaganda|Set:MSC|Art:1;Felidar Sovereign|Set:J25|Art:1;Well of Lost Dreams|Set:LTC|Art:1;Exemplar of Light|Set:FDN|Art:1;Blind Obedience|Set:RVR|Art:1;Command Tower|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Sheoldred, the Apocalypse|Set:DMU|Art:1;Marauding Blight-Priest|Set:FDN|Art:1;Counterspell|Set:PF26|Art:1;Toxic Deluge|Set:TRC|Art:1;Kambal, Consul of Allocation|Set:2X2|Art:1;Marsh Flats|Set:SPG|Art:1;Caves of Koilos|Set:FRC|Art:1;Voice of the Blessed|Set:INR|Art:1;Supreme Verdict|Set:TRC|Art:1;Soul Warden|Set:SPG|Art:1;Talisman of Dominance|Set:TRC|Art:1;Ghostly Prison|Set:SOC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Anguished Unmaking|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Exquisite Blood|Set:LCC|Art:1;Glacial Fortress|Set:TRC|Art:1;Bojuka Bog|Set:SOC|Art:1;Mana Drain|Set:OTP|Art:1;Phyrexian Arena|Set:FDC|Art:1;Prairie Stream|Set:TRC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Vault of Champions|Set:TRC|Art:1;Serra Ascendant|Set:PLST|Art:1;Sea of Clouds|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Fumigate|Set:EOC|Art:1;Damn|Set:AA2|Art:1;Aetherflux Reservoir|Set:BRR|Art:1;Rhox Faithmender|Set:TDC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Plains|Set:MDD|Art:1;Ajani, Strength of the Pride|Set:J22|Art:1;Raffine's Tower|Set:SNC|Art:1;Morphic Pool|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Drowned Catacomb|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Bolas's Citadel|Set:MB2|Art:1;Enduring Tenacity|Set:DSK|Art:1;Polluted Delta|Set:MH3|Art:1;Sanguine Bond|Set:WOT|Art:1;Swamp|Set:MDD|Art:1;Rhystic Study|Set:WOT|Art:1;Exotic Orchard|Set:TRC|Art:1;Cleric Class|Set:AFR|Art:1;Arcane Signet|Set:TRC|Art:1;Ajani's Pridemate|Set:FDN|Art:1;Swamp|Set:MDD|Art:1;Alhammarret's Archive|Set:SLC|Art:1",
+   "p1graveyard=Path to Exile|Set:TRC|Art:1|Id:756;Dovin's Veto|Set:P30A|Art:1;Witch of the Moors|Set:SOC|Art:1",
+   "p1battlefield=Watery Grave|Set:TRK|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Authority of the Consuls|Set:FIC|Art:1;Swamp|Set:MDD|Art:1|Tapped;Queza, Augur of Agonies|Set:SNC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Vito, Thorn of the Dusk Rose|Set:SLZ|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Oloro, Ageless Ascetic|Set:PLST|Art:1|IsCommander|SummonSick",
+   "p1exile=Bloodthirsty Conqueror|Set:FDN|Art:1|ExiledWith:485",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 0,
+    "commander": "Caesar, Legion's Emperor",
+    "n": 4,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Caesar, Legion's Emperor",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Oloro, Ageless Ascetic",
+    "n": 1
+   }
+  ]
+ }
+}

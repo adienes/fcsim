@@ -958,7 +958,7 @@ class Moves:
         return answer
 
 
-def attempt(worker: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runner], *, max_runs: int = 1500, max_seconds: float = 300.0) -> dict:
+def attempt(worker: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runner], *, max_runs: int = 5000, max_seconds: float = 900.0) -> dict:
     """One attempt by a model, a move at a time and none taken back, until it has won or an opponent's turn begins.
 
     First the opponents do nothing. A win is then tried against every defence with the moves the model made; where one

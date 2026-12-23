@@ -1,0 +1,2375 @@
+{
+ "id": "betor-e347118d-t36",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Betor",
+ "commander": [
+  "Betor, Ancestor's Voice"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 36,
+  "round": 10,
+  "phase": "MAIN1",
+  "active_player": "Betor",
+  "priority_player": "Betor",
+  "viewer": "Betor",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Betor",
+    "life": 3,
+    "alive": true,
+    "hand_count": 22,
+    "library_count": 48,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 183,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 184,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 185,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 186,
+      "name": "Canopy Vista",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nCanopy Vista enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 187,
+      "name": "Betor, Ancestor's Voice",
+      "types": "Legendary Creature - Spirit Dragon",
+      "text": "Flying, lifelink\\nAt the beginning of your end step, put a number of +1/+1 counters on up to one other target creature you control equal to the amount of life you gained this turn. Return up to one target creature card with mana value less than or equal to the amount of life you lost this turn from your graveyard to the battlefield.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 189,
+      "name": "Vault of the Archangel",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn."
+     },
+     {
+      "id": 190,
+      "name": "Moseo, Vein's New Dean",
+      "types": "Legendary Creature - Bird Skeleton Warlock",
+      "text": "Flying\\nWhen Moseo enters, create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"\\nInfusion — At the beginning of your end step, if you gained life this turn, return up to one target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 191,
+      "name": "Indatha Triome",
+      "types": "Land - Plains Swamp Forest",
+      "text": "({T}: Add {W}, {B}, or {G}.)\\nIndatha Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 192,
+      "name": "Llanowar Wastes",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {G}. Llanowar Wastes deals 1 damage to you."
+     },
+     {
+      "id": 193,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 194,
+      "name": "Sandsteppe Citadel",
+      "types": "Land",
+      "text": "Sandsteppe Citadel enters tapped.\\n{T}: Add {W}, {B}, or {G}."
+     },
+     {
+      "id": 195,
+      "name": "Niv-Mizzet, Ghost Counsel",
+      "types": "Legendary Creature - Spirit Dragon",
+      "text": "Flying\\nWhenever you gain life, you may pay that much life. If you do, draw that many cards.\\n{T}: Each opponent loses 1 life and you gain 1 life.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 6
+      }
+     },
+     {
+      "id": 196,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 197,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 198,
+      "name": "Vilis, Broker of Blood",
+      "types": "Legendary Creature - Demon",
+      "text": "Flying\\n{B}, Pay 2 life: Target creature gets -1/-1 until end of turn.\\nWhenever you lose life, draw that many cards. (Damage causes loss of life.)",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Talisman of Resilience",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {G}. Talisman of Resilience deals 1 damage to you."
+     },
+     {
+      "id": 200,
+      "name": "Soul Warden",
+      "types": "Creature - Human Cleric",
+      "text": "Whenever another creature enters, you gain 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 201,
+      "name": "Heliod, Sun-Crowned",
+      "types": "Legendary Enchantment Creature - God",
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Indestructible"
+      ]
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 12,
+    "mana_sources": [
+     "Woodland Cemetery: {T}: Add {B} or {G}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Canopy Vista: {T}: Add {W}. / {T}: Add {G}.",
+     "Vault of the Archangel: {T}: Add {C}.",
+     "Indatha Triome: {T}: Add {W}. / {T}: Add {B}. / {T}: Add {G}.",
+     "Llanowar Wastes: {T}: Add {C}. / {T}: Add {B} or {G}. Llanowar Wastes deals 1 damage to you.",
+     "Birds of Paradise: {T}: Add one mana of any color.",
+     "Sandsteppe Citadel: {T}: Add {W}, {B}, or {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Command Tower: {T}: Add one mana of any color in your commander's color identity.",
+     "Talisman of Resilience: {T}: Add {C}. / {T}: Add {B} or {G}. Talisman of Resilience deals 1 damage to you."
+    ],
+    "graveyard": [
+     "Farseek",
+     "Windswept Heath",
+     "Lunar Convocation",
+     "Forest",
+     "Kami of Whispered Hopes",
+     "Sakura-Tribe Elder",
+     "Godless Shrine",
+     "Path to Exile"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Windswept Heath",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Lunar Convocation",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "types": "Creature - Spirit",
+      "mana_value": 3
+     },
+     {
+      "name": "Sakura-Tribe Elder",
+      "types": "Creature - Snake Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Darkstar Augur",
+     "Scheming Silvertongue",
+     "Envoy of the Ancestors",
+     "Essence Warden"
+    ]
+   },
+   {
+    "name": "Kuja",
+    "life": 32,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 70,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 101,
+      "name": "Kuja, Genome Sorcerer",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 94,
+      "name": "Coruscation Mage",
+      "types": "Creature - Otter Wizard",
+      "text": "Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\\nWhenever you cast a noncreature spell, this creature deals 1 damage to each opponent.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Offspring:2"
+      ]
+     },
+     {
+      "id": 83,
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}.",
+      "tapped": true
+     },
+     {
+      "id": 84,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 85,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Queen Brahne",
+      "types": "Legendary Creature - Human Noble",
+      "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\nWhenever Queen Brahne attacks, create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Prowess"
+      ]
+     },
+     {
+      "id": 87,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 89,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Mysidian Elder",
+      "types": "Creature - Human Wizard",
+      "text": "When this creature enters, create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 92,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Coruscation Mage",
+      "types": "Creature - Otter Wizard",
+      "text": "Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\\nWhenever you cast a noncreature spell, this creature deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Offspring:2"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Collective Inferno",
+      "types": "Enchantment",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nAs this enchantment enters, choose a creature type.\\nDouble all damage that sources you control of the chosen type would deal.",
+      "keywords": [
+       "Convoke",
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Wizard"
+     },
+     {
+      "id": 96,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Fiery Inscription",
+      "types": "Enchantment",
+      "text": "When Fiery Inscription enters, the Ring tempts you.\\nWhenever you cast an instant or sorcery spell, Fiery Inscription deals 2 damage to each opponent."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Abrade",
+     "Rakdos Charm",
+     "Lindblum, Industrial Regency",
+     "Unexpected Windfall",
+     "Read the Bones",
+     "Seething Song",
+     "Sol Ring",
+     "Transpose",
+     "Vandalblast",
+     "Wizard's Lightning",
+     "Storm-Kiln Artist",
+     "Tainted Peak"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Abrade",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Rakdos Charm",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Lindblum, Industrial Regency",
+      "types": "Land - Town",
+      "mana_value": 0
+     },
+     {
+      "name": "Unexpected Windfall",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Read the Bones",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Seething Song",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "mana_value": 1
+     },
+     {
+      "name": "Transpose",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Vandalblast",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Wizard's Lightning",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Storm-Kiln Artist",
+      "types": "Creature - Dwarf Shaman",
+      "mana_value": 4
+     },
+     {
+      "name": "Tainted Peak",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 12,
+    "exile": [
+     "Ruby Medallion",
+     "Fandaniel, Telophoroi Ascian",
+     "Faithless Looting"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 105,
+    "name": "Phyrexian Arena",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of your upkeep, you draw a card and you lose 1 life."
+   },
+   {
+    "id": 106,
+    "name": "Cultivate",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+   },
+   {
+    "id": 107,
+    "name": "Bitter Triumph",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, discard a card or pay 3 life.\\nDestroy target creature or planeswalker."
+   },
+   {
+    "id": 108,
+    "name": "Enduring Tenacity",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Enchantment Creature - Snake Glimmer",
+    "oracle_text": "Whenever you gain life, target opponent loses that much life.\\nWhen Enduring Tenacity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)",
+    "power": 4,
+    "toughness": 3
+   },
+   {
+    "id": 109,
+    "name": "Sylvan Library",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library."
+   },
+   {
+    "id": 110,
+    "name": "Rodolf Duskbringer",
+    "mana_cost": "{5}{B}",
+    "mana_value": 6,
+    "types": "Legendary Creature - Vampire Angel",
+    "oracle_text": "Flying, deathtouch, lifelink\\nWhenever you gain life, Rodolf Duskbringer gains indestructible until end of turn.\\nAt the beginning of your end step, you may pay {1}{W/B}. When you do, return target creature with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 111,
+    "name": "Bolas's Citadel",
+    "mana_cost": "{3}{B}{B}{B}",
+    "mana_value": 6,
+    "types": "Legendary Artifact",
+    "oracle_text": "You may look at the top card of your library any time.\\nYou may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.\\n{T}, Sacrifice ten nonland permanents: Each opponent loses 10 life."
+   },
+   {
+    "id": 112,
+    "name": "Caves of Koilos",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Caves of Koilos deals 1 damage to you."
+   },
+   {
+    "id": 113,
+    "name": "Talisman of Unity",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {G} or {W}. Talisman of Unity deals 1 damage to you."
+   },
+   {
+    "id": 114,
+    "name": "Bojuka Bog",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}."
+   },
+   {
+    "id": 115,
+    "name": "Fell the Profane",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature or planeswalker.",
+    "faces": [
+     {
+      "name": "Fell the Profane",
+      "mana_cost": "{2}{B}{B}",
+      "types": "Instant",
+      "oracle_text": "Destroy target creature or planeswalker."
+     },
+     {
+      "name": "Fell Mire",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "As Fell Mire enters, you may pay 3 life. If you don't, it enters tapped.\\n{T}: Add {B}."
+     }
+    ]
+   },
+   {
+    "id": 116,
+    "name": "Isolated Chapel",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Isolated Chapel enters tapped unless you control a Plains or a Swamp.\\n{T}: Add {W} or {B}."
+   },
+   {
+    "id": 117,
+    "name": "Black Market Connections",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of your first main phase, choose one or more —\\n• Sell Contraband — Create a Treasure token. You lose 1 life.\\n• Buy Information — Draw a card. You lose 2 life.\\n• Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life."
+   },
+   {
+    "id": 118,
+    "name": "Nature's Lore",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle."
+   },
+   {
+    "id": 119,
+    "name": "Soul's Attendant",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "Whenever another creature enters, you may gain 1 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 120,
+    "name": "Rhox Faithmender",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Creature - Rhino Monk",
+    "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\\nIf you would gain life, you gain twice that much life instead.",
+    "power": 1,
+    "toughness": 5
+   },
+   {
+    "id": 121,
+    "name": "Plains",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Plains",
+    "oracle_text": "({T}: Add {W}.)"
+   },
+   {
+    "id": 122,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   },
+   {
+    "id": 123,
+    "name": "Arcane Signet",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add one mana of any color in your commander's color identity."
+   },
+   {
+    "id": 124,
+    "name": "Haywire Mite",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact Creature - Insect",
+    "oracle_text": "When Haywire Mite dies, you gain 2 life.\\n{G}, Sacrifice Haywire Mite: Exile target noncreature artifact or noncreature enchantment.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 125,
+    "name": "Reanimate",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to its mana value."
+   },
+   {
+    "id": 126,
+    "name": "Archangel of Thune",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Creature - Angel",
+    "oracle_text": "Flying\\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\\nWhenever you gain life, put a +1/+1 counter on each creature you control.",
+    "power": 3,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Kuja": 32
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 18,
+  "widest_choice": 32,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Isolated Chapel",
+   "Cast Archangel of Thune {3}{W}{W}",
+   "Cast Haywire Mite {1}",
+   "Activate Haywire Mite: {G}, Sacrifice CARDNAME: Exile target noncreature artifact or noncreature enchantment."
+  ],
+  "library": "any",
+  "runs": 57,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 15"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Play Isolated Chapel"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Caves of Koilos",
+      "kind": "play_land",
+      "card_id": 717
+     },
+     {
+      "index": 1,
+      "label": "Play Bojuka Bog",
+      "kind": "play_land",
+      "card_id": 712
+     },
+     {
+      "index": 2,
+      "label": "Play Fell Mire (Fell the Profane)",
+      "kind": "play_land",
+      "card_id": 736
+     },
+     {
+      "index": 3,
+      "label": "Play Isolated Chapel",
+      "kind": "play_land",
+      "card_id": 747
+     },
+     {
+      "index": 4,
+      "label": "Play Plains",
+      "kind": "play_land",
+      "card_id": 765
+     },
+     {
+      "index": 5,
+      "label": "Play Swamp",
+      "kind": "play_land",
+      "card_id": 783
+     },
+     {
+      "index": 6,
+      "label": "Cast Phyrexian Arena {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 7,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 721
+     },
+     {
+      "index": 8,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 9,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 10,
+      "label": "Cast Enduring Tenacity {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 729
+     },
+     {
+      "index": 11,
+      "label": "Cast Sylvan Library {1}{G}",
+      "kind": "cast",
+      "card_id": 787
+     },
+     {
+      "index": 12,
+      "label": "Cast Rodolf Duskbringer {5}{B}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 13,
+      "label": "Cast Bolas's Citadel {3}{B}{B}{B}",
+      "kind": "cast",
+      "card_id": 713
+     },
+     {
+      "index": 14,
+      "label": "Cast Talisman of Unity {2}",
+      "kind": "cast",
+      "card_id": 790
+     },
+     {
+      "index": 15,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 16,
+      "label": "Cast Black Market Connections {2}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 17,
+      "label": "Cast Nature's Lore {1}{G}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 18,
+      "label": "Cast Soul's Attendant {W}",
+      "kind": "cast",
+      "card_id": 777
+     },
+     {
+      "index": 19,
+      "label": "Cast Rhox Faithmender {3}{W}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 20,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 21,
+      "label": "Cast Haywire Mite {1}",
+      "kind": "cast",
+      "card_id": 742
+     },
+     {
+      "index": 22,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 23,
+      "label": "Cast Archangel of Thune {3}{W}{W}",
+      "kind": "cast",
+      "card_id": 704
+     },
+     {
+      "index": 24,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 25,
+      "label": "Activate Niv-Mizzet, Ghost Counsel: {T}: Each opponent loses 1 life and you gain 1 life.",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 26,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 27,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 28,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 29,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 30,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 31,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     17
+    ],
+    "labels": [
+     "Cast Archangel of Thune {3}{W}{W}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Phyrexian Arena {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 721
+     },
+     {
+      "index": 2,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 3,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Enduring Tenacity {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 729
+     },
+     {
+      "index": 5,
+      "label": "Cast Sylvan Library {1}{G}",
+      "kind": "cast",
+      "card_id": 787
+     },
+     {
+      "index": 6,
+      "label": "Cast Rodolf Duskbringer {5}{B}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 7,
+      "label": "Cast Bolas's Citadel {3}{B}{B}{B}",
+      "kind": "cast",
+      "card_id": 713
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Unity {2}",
+      "kind": "cast",
+      "card_id": 790
+     },
+     {
+      "index": 9,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 10,
+      "label": "Cast Black Market Connections {2}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 11,
+      "label": "Cast Nature's Lore {1}{G}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 12,
+      "label": "Cast Soul's Attendant {W}",
+      "kind": "cast",
+      "card_id": 777
+     },
+     {
+      "index": 13,
+      "label": "Cast Rhox Faithmender {3}{W}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 14,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 15,
+      "label": "Cast Haywire Mite {1}",
+      "kind": "cast",
+      "card_id": 742
+     },
+     {
+      "index": 16,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 17,
+      "label": "Cast Archangel of Thune {3}{W}{W}",
+      "kind": "cast",
+      "card_id": 704
+     },
+     {
+      "index": 18,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 19,
+      "label": "Activate Niv-Mizzet, Ghost Counsel: {T}: Each opponent loses 1 life and you gain 1 life.",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 20,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 21,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 22,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 23,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 24,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 25,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Archangel of Thune (trigger)",
+     "Heliod, Sun-Crowned (trigger)",
+     "Niv-Mizzet, Ghost Counsel (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Niv-Mizzet, Ghost Counsel (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Heliod, Sun-Crowned (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Archangel of Thune (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Heliod, Sun-Crowned",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Moseo, Vein's New Dean 2/1 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Betor, Ancestor's Voice 4/6 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 1,
+      "label": "Moseo, Vein's New Dean 2/1 (yours, Battlefield)",
+      "id": 755,
+      "types": "Legendary Creature - Bird Skeleton Warlock"
+     },
+     {
+      "index": 2,
+      "label": "Birds of Paradise 0/1 (yours, Battlefield)",
+      "id": 708,
+      "types": "Creature - Bird"
+     },
+     {
+      "index": 3,
+      "label": "Niv-Mizzet, Ghost Counsel 10/10 (yours, Battlefield)",
+      "id": 757,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Vilis, Broker of Blood 8/8 (yours, Battlefield)",
+      "id": 797,
+      "types": "Legendary Creature - Demon"
+     },
+     {
+      "index": 5,
+      "label": "Soul Warden 1/1 (yours, Battlefield)",
+      "id": 776,
+      "types": "Creature - Human Cleric"
+     },
+     {
+      "index": 6,
+      "label": "Heliod, Sun-Crowned 5/5 (yours, Battlefield)",
+      "id": 743,
+      "types": "Legendary Enchantment Creature - God"
+     },
+     {
+      "index": 7,
+      "label": "Archangel of Thune 3/4 (yours, Battlefield)",
+      "id": 704,
+      "types": "Creature - Angel"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Niv-Mizzet, Ghost Counsel",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     15
+    ],
+    "labels": [
+     "Cast Haywire Mite {1}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Phyrexian Arena {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 721
+     },
+     {
+      "index": 2,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 3,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Enduring Tenacity {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 729
+     },
+     {
+      "index": 5,
+      "label": "Cast Sylvan Library {1}{G}",
+      "kind": "cast",
+      "card_id": 787
+     },
+     {
+      "index": 6,
+      "label": "Cast Rodolf Duskbringer {5}{B}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 7,
+      "label": "Cast Bolas's Citadel {3}{B}{B}{B}",
+      "kind": "cast",
+      "card_id": 713
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Unity {2}",
+      "kind": "cast",
+      "card_id": 790
+     },
+     {
+      "index": 9,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 10,
+      "label": "Cast Black Market Connections {2}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 11,
+      "label": "Cast Nature's Lore {1}{G}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 12,
+      "label": "Cast Soul's Attendant {W}",
+      "kind": "cast",
+      "card_id": 777
+     },
+     {
+      "index": 13,
+      "label": "Cast Rhox Faithmender {3}{W}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 14,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 15,
+      "label": "Cast Haywire Mite {1}",
+      "kind": "cast",
+      "card_id": 742
+     },
+     {
+      "index": 16,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 17,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 18,
+      "label": "Activate Niv-Mizzet, Ghost Counsel: {T}: Each opponent loses 1 life and you gain 1 life.",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 19,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 20,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 21,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 22,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 23,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 24,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Archangel of Thune (trigger)",
+     "Heliod, Sun-Crowned (trigger)",
+     "Niv-Mizzet, Ghost Counsel (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Niv-Mizzet, Ghost Counsel (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Heliod, Sun-Crowned (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Archangel of Thune (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Heliod, Sun-Crowned",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Moseo, Vein's New Dean 4/3 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Betor, Ancestor's Voice 5/7 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 1,
+      "label": "Moseo, Vein's New Dean 4/3 (yours, Battlefield)",
+      "id": 755,
+      "types": "Legendary Creature - Bird Skeleton Warlock"
+     },
+     {
+      "index": 2,
+      "label": "Birds of Paradise 1/2 (yours, Battlefield)",
+      "id": 708,
+      "types": "Creature - Bird"
+     },
+     {
+      "index": 3,
+      "label": "Niv-Mizzet, Ghost Counsel 11/11 (yours, Battlefield)",
+      "id": 757,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Vilis, Broker of Blood 9/9 (yours, Battlefield)",
+      "id": 797,
+      "types": "Legendary Creature - Demon"
+     },
+     {
+      "index": 5,
+      "label": "Soul Warden 2/2 (yours, Battlefield)",
+      "id": 776,
+      "types": "Creature - Human Cleric"
+     },
+     {
+      "index": 6,
+      "label": "Heliod, Sun-Crowned 6/6 (yours, Battlefield)",
+      "id": 743,
+      "types": "Legendary Enchantment Creature - God"
+     },
+     {
+      "index": 7,
+      "label": "Archangel of Thune 4/5 (yours, Battlefield)",
+      "id": 704,
+      "types": "Creature - Angel"
+     },
+     {
+      "index": 8,
+      "label": "Haywire Mite 1/1 (yours, Battlefield)",
+      "id": 742,
+      "types": "Artifact Creature - Insect"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Niv-Mizzet, Ghost Counsel",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     20
+    ],
+    "labels": [
+     "Activate Haywire Mite: {G}, Sacrifice CARDNAME: Exile target noncreature artifact or noncreature enchantment."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Phyrexian Arena {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 721
+     },
+     {
+      "index": 2,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 3,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Enduring Tenacity {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 729
+     },
+     {
+      "index": 5,
+      "label": "Cast Sylvan Library {1}{G}",
+      "kind": "cast",
+      "card_id": 787
+     },
+     {
+      "index": 6,
+      "label": "Cast Rodolf Duskbringer {5}{B}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 7,
+      "label": "Cast Bolas's Citadel {3}{B}{B}{B}",
+      "kind": "cast",
+      "card_id": 713
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Unity {2}",
+      "kind": "cast",
+      "card_id": 790
+     },
+     {
+      "index": 9,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 10,
+      "label": "Cast Black Market Connections {2}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 11,
+      "label": "Cast Nature's Lore {1}{G}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 12,
+      "label": "Cast Soul's Attendant {W}",
+      "kind": "cast",
+      "card_id": 777
+     },
+     {
+      "index": 13,
+      "label": "Cast Rhox Faithmender {3}{W}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 14,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 15,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 16,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 17,
+      "label": "Activate Niv-Mizzet, Ghost Counsel: {T}: Each opponent loses 1 life and you gain 1 life.",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 18,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 19,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 20,
+      "label": "Activate Haywire Mite: {G}, Sacrifice CARDNAME: Exile target noncreature artifact or noncreature enchantment.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 21,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 22,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 23,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 24,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Haywire Mite",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Collective Inferno (Kuja's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Collective Inferno (Kuja's, Battlefield)",
+      "id": 618,
+      "types": "Enchantment"
+     },
+     {
+      "index": 1,
+      "label": "Fiery Inscription (Kuja's, Battlefield)",
+      "id": 632,
+      "types": "Enchantment"
+     },
+     {
+      "index": 2,
+      "label": "Talisman of Resilience (yours, Battlefield)",
+      "id": 789,
+      "types": "Artifact"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Archangel of Thune (trigger)",
+     "Heliod, Sun-Crowned (trigger)",
+     "Niv-Mizzet, Ghost Counsel (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Niv-Mizzet, Ghost Counsel (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Heliod, Sun-Crowned (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Archangel of Thune (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Heliod, Sun-Crowned",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Betor, Ancestor's Voice 6/8 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Betor, Ancestor's Voice 6/8 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 1,
+      "label": "Moseo, Vein's New Dean 6/5 (yours, Battlefield)",
+      "id": 755,
+      "types": "Legendary Creature - Bird Skeleton Warlock"
+     },
+     {
+      "index": 2,
+      "label": "Birds of Paradise 2/3 (yours, Battlefield)",
+      "id": 708,
+      "types": "Creature - Bird"
+     },
+     {
+      "index": 3,
+      "label": "Niv-Mizzet, Ghost Counsel 12/12 (yours, Battlefield)",
+      "id": 757,
+      "types": "Legendary Creature - Spirit Dragon"
+     },
+     {
+      "index": 4,
+      "label": "Vilis, Broker of Blood 10/10 (yours, Battlefield)",
+      "id": 797,
+      "types": "Legendary Creature - Demon"
+     },
+     {
+      "index": 5,
+      "label": "Soul Warden 3/3 (yours, Battlefield)",
+      "id": 776,
+      "types": "Creature - Human Cleric"
+     },
+     {
+      "index": 6,
+      "label": "Heliod, Sun-Crowned 7/7 (yours, Battlefield)",
+      "id": 743,
+      "types": "Legendary Enchantment Creature - God"
+     },
+     {
+      "index": 7,
+      "label": "Archangel of Thune 5/6 (yours, Battlefield)",
+      "id": 704,
+      "types": "Creature - Angel"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Niv-Mizzet, Ghost Counsel",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     20
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Phyrexian Arena {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 721
+     },
+     {
+      "index": 2,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 3,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 4,
+      "label": "Cast Enduring Tenacity {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 729
+     },
+     {
+      "index": 5,
+      "label": "Cast Sylvan Library {1}{G}",
+      "kind": "cast",
+      "card_id": 787
+     },
+     {
+      "index": 6,
+      "label": "Cast Rodolf Duskbringer {5}{B}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 7,
+      "label": "Cast Bolas's Citadel {3}{B}{B}{B}",
+      "kind": "cast",
+      "card_id": 713
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Unity {2}",
+      "kind": "cast",
+      "card_id": 790
+     },
+     {
+      "index": 9,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 10,
+      "label": "Cast Black Market Connections {2}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 11,
+      "label": "Cast Nature's Lore {1}{G}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 12,
+      "label": "Cast Soul's Attendant {W}",
+      "kind": "cast",
+      "card_id": 777
+     },
+     {
+      "index": 13,
+      "label": "Cast Rhox Faithmender {3}{W}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 14,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 15,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 16,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 17,
+      "label": "Activate Niv-Mizzet, Ghost Counsel: {T}: Each opponent loses 1 life and you gain 1 life.",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 18,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 19,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 20,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 21,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 22,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 23,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     10,
+     13
+    ],
+    "labels": [
+     "Attack Kuja, 32 life, 4 untapped creature(s)",
+     "Attack Kuja, 32 life, 4 untapped creature(s)",
+     "Attack Kuja, 32 life, 4 untapped creature(s)",
+     "Attack Kuja, 32 life, 4 untapped creature(s)",
+     "Attack Kuja, 32 life, 4 untapped creature(s)",
+     "Don't attack",
+     "Attack Kuja, 32 life, 4 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 5,
+      "defender_id": 2
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Kuja, 32 life, 4 untapped creature(s)",
+      "group": 6,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Betor, Ancestor's Voice 8/10 [Flying, Lifelink]",
+      "id": 403
+     },
+     {
+      "group": 1,
+      "label": "Moseo, Vein's New Dean 7/6 [Flying]",
+      "id": 755
+     },
+     {
+      "group": 2,
+      "label": "Birds of Paradise 3/4 [Flying]",
+      "id": 708
+     },
+     {
+      "group": 3,
+      "label": "Niv-Mizzet, Ghost Counsel 13/13 [Flying]",
+      "id": 757
+     },
+     {
+      "group": 4,
+      "label": "Vilis, Broker of Blood 11/11 [Flying]",
+      "id": 797
+     },
+     {
+      "group": 5,
+      "label": "Soul Warden 4/4",
+      "id": 776
+     },
+     {
+      "group": 6,
+      "label": "Heliod, Sun-Crowned 8/8 [Indestructible]",
+      "id": 743
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 1,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 2,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 3,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 4,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 5,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 6,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Betor",
+    "round": 10,
+    "turn": 36,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Bitter Triumph {1}{B}, Pay 3 life",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 1,
+      "label": "Cast Bitter Triumph {1}{B}, Discard a card",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 2,
+      "label": "Cast Fell the Profane {2}{B}{B}",
+      "kind": "cast",
+      "card_id": 736
+     },
+     {
+      "index": 3,
+      "label": "Activate Vault of the Archangel: {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 795
+     },
+     {
+      "index": 4,
+      "label": "Activate Vilis, Broker of Blood: {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.",
+      "kind": "activate",
+      "card_id": 797
+     },
+     {
+      "index": 5,
+      "label": "Activate Heliod, Sun-Crowned: {1}{W}: Another target creature gains lifelink until end of turn.",
+      "kind": "activate",
+      "card_id": 743
+     },
+     {
+      "index": 6,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-4/gen-001-cand-01/2026-12-21_035514_forge-gandalf-betor-ms-bumbleflower-kuja_2426",
+  "game": 3,
+  "seed": 112426,
+  "turn": 36,
+  "lost": []
+ },
+ "position": {
+  "round": 10,
+  "names": [
+   "Kuja",
+   "Betor"
+  ],
+  "board": [
+   "turn=36",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=32",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=1",
+   "p0speed=0",
+   "p0hand=",
+   "p0library=Swamp|Set:MDD|Art:1;Demand Answers|Set:MKM|Art:1;City on Fire|Set:MOM|Art:1;Dualcaster Mage|Set:SPG|Art:1;Mountain|Set:MDD|Art:1;Circle of Power|Set:FIN|Art:1;Terminate|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Night's Whisper|Set:TRC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Fellwar Stone|Set:MBC|Art:1;Light Up the Stage|Set:DSC|Art:1;Vivi's Persistence|Set:FIC|Art:1;Black Mage's Rod|Set:FIN|Art:1;Mind Stone|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Feed the Swarm|Set:SLZ|Art:1;Blazemire Verge|Set:DSK|Art:1;Luxury Suite|Set:MSC|Art:1;Firebrand Archer|Set:FDN|Art:1;Big Score|Set:MSC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Path of Ancestry|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Foreboding Ruins|Set:TRC|Art:1;Graven Cairns|Set:FIC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Gleeful Arsonist|Set:DSC|Art:1;Untimely Malfunction|Set:DSK|Art:1;Boltwave|Set:FDN|Art:1;Arcane Signet|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Lightning Greaves|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Dragonskull Summit|Set:TRC|Art:1;Mana Geyser|Set:SOC|Art:1;Deadly Dispute|Set:MSC|Art:1;Guttersnipe|Set:SLZ|Art:1;Rakdos Signet|Set:FRC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Sulfurous Springs|Set:FRC|Art:1;Thrill of Possibility|Set:TRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Roaming Throne|Set:LCI|Art:1;Grab the Prize|Set:DSK|Art:1;Smoldering Marsh|Set:TRC|Art:1;Bedevil|Set:MSC|Art:1;Sign in Blood|Set:FDC|Art:1;Laughing Mad|Set:FIN|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Dark Confidant|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Flashback|Set:SOS|Art:1;Blasphemous Act|Set:MSC|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Haunted Ridge|Set:FRA|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Artist's Talent|Set:BLB|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Jeska's Will|Set:SOA|Art:1;Mountain|Set:MDD|Art:1",
+   "p0graveyard=Abrade|Set:TRC|Art:1;Rakdos Charm|Set:EOC|Art:1;Lindblum, Industrial Regency|Set:FIN|Art:1;Unexpected Windfall|Set:PW27|Art:1;Read the Bones|Set:PIO|Art:1;Seething Song|Set:C21|Art:1;Sol Ring|Set:TRC|Art:1;Transpose|Set:FIC|Art:1;Vandalblast|Set:SLZ|Art:1;Wizard's Lightning|Set:DOM|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Tainted Peak|Set:DSC|Art:1",
+   "p0battlefield=Bojuka Bog|Set:SOC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Queen Brahne|Set:FIN|Art:1;Swamp|Set:MDD|Art:1|Tapped;Blood Crypt|Set:TRK|Art:1;Mountain|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Mysidian Elder|Set:FIN|Art:1;Swamp|Set:MDD|Art:1|Tapped;Coruscation Mage|Set:BLB|Art:1;t:Coruscation Mage,P:1,T:1,Cost:{1}{R},Color:R,Types:Creature-Otter-Wizard,Keywords:Offspring:2,Image:offspring_coruscation_mage%7CBLB%7C17;Collective Inferno|Set:ECL|Art:1|ChosenType:Wizard;Mountain|Set:MDD|Art:1|Tapped;Fiery Inscription|Set:LTR|Art:1",
+   "p0exile=Ruby Medallion|Set:MH3|Art:1|ExiledWith:564;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1|ExiledWith:576;Faithless Looting|Set:SOC|Art:1|Id:628|ExiledWith:628",
+   "p0command=Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=3",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Phyrexian Arena|Set:FDC|Art:1;Cultivate|Set:TRC|Art:1;Bitter Triumph|Set:TRC|Art:1;Enduring Tenacity|Set:DSK|Art:1;Sylvan Library|Set:SPG|Art:1;Rodolf Duskbringer|Set:J25|Art:1;Bolas's Citadel|Set:MB2|Art:1;Caves of Koilos|Set:FRC|Art:1;Talisman of Unity|Set:AA1|Art:1;Bojuka Bog|Set:SOC|Art:1;Fell the Profane|Set:MH3|Art:1;Isolated Chapel|Set:TRC|Art:1;Black Market Connections|Set:MSC|Art:1;Nature's Lore|Set:TRC|Art:1;Soul's Attendant|Set:LTC|Art:1;Rhox Faithmender|Set:TDC|Art:1;Plains|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Haywire Mite|Set:SOC|Art:1;Reanimate|Set:MAR|Art:1;Archangel of Thune|Set:PIO|Art:1",
+   "p1library=Swamp|Set:MDD|Art:1;Authority of the Consuls|Set:FIC|Art:1;Exotic Orchard|Set:TRC|Art:1;Doom Whisperer|Set:MKC|Art:1;Dark Confidant|Set:FIN|Art:1;Dragonlord Dromoka|Set:TDC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Lathiel, the Bounteous Dawn|Set:MUL|Art:1;Kutzil, Malamet Exemplar|Set:LCI|Art:1;Overgrown Tomb|Set:TRK|Art:1;Overgrown Farmland|Set:FRA|Art:1;Ripples of Undeath|Set:MH3|Art:1;Sunpetal Grove|Set:TRC|Art:1;Celestine, the Living Saint|Set:40K|Art:1;Swords to Plowshares|Set:TRC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Kwia Vigorbloom|Set:FRA|Art:1;Forest|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Selfless Spirit|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Buried Alive|Set:MH3|Art:1;Infernal Grasp|Set:SOC|Art:1;Feed the Swarm|Set:SLZ|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Priest of Fell Rites|Set:FIC|Art:1;Forest|Set:MDD|Art:1;Temple Garden|Set:TRK|Art:1;Toxic Deluge|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Disciple of Freyalise|Set:MH3|Art:1;Brushland|Set:FIC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Assassin's Trophy|Set:SOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Exemplar of Light|Set:FDN|Art:1;Staff of Compleation|Set:TDC|Art:1;Anguished Unmaking|Set:TRC|Art:1;Vito, Thorn of the Dusk Rose|Set:SLZ|Art:1;Eerie Ultimatum|Set:SPG|Art:1;Bloodthirsty Conqueror|Set:FDN|Art:1;Marsh Flats|Set:SPG|Art:1;Swamp|Set:MDD|Art:1;Beledros Witherbloom|Set:SOC|Art:1;Sol Ring|Set:TRC|Art:1;Terrasymbiosis|Set:EOE|Art:1;Children of Korlis|Set:TSR|Art:1",
+   "p1graveyard=Farseek|Set:PF27|Art:1;Windswept Heath|Set:MH3|Art:1;Lunar Convocation|Set:BLB|Art:1;Forest|Set:MDD|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Godless Shrine|Set:TRK|Art:1;Path to Exile|Set:TRC|Art:1",
+   "p1battlefield=Woodland Cemetery|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Canopy Vista|Set:TRC|Art:1;Betor, Ancestor's Voice|Set:TDC|Art:1|IsCommander|Counters:P1P1=1;Vault of the Archangel|Set:TDC|Art:1;Moseo, Vein's New Dean|Set:SOS|Art:1;Indatha Triome|Set:IKO|Art:1;Llanowar Wastes|Set:SOC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Sandsteppe Citadel|Set:ECC|Art:1;Niv-Mizzet, Ghost Counsel|Set:FRC|Art:1|Counters:P1P1=6;Swamp|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Vilis, Broker of Blood|Set:J25|Art:1;Talisman of Resilience|Set:SOC|Art:1;Soul Warden|Set:SPG|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1",
+   "p1exile=Darkstar Augur|Set:BLB|Art:1|ExiledWith:564;Scheming Silvertongue|Set:SOS|Art:1|ExiledWith:564;Envoy of the Ancestors|Set:MH3|Art:1|ExiledWith:564;Essence Warden|Set:LTC|Art:1|ExiledWith:564",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": true,
+    "place": 0,
+    "of": "Coruscation Mage",
+    "except": {
+     "SetToughness": "1",
+     "DB": "CopyPermanent",
+     "Defined": "TriggeredCardLKICopy",
+     "SetPower": "1"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Betor, Ancestor's Voice",
+    "n": 1
+   }
+  ]
+ }
+}
