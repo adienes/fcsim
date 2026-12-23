@@ -59,7 +59,7 @@ public final class BridgeProtocol {
 
     /**
      * Send a decision request to Python and block until the matching response arrives.
-     * Returns null if EOF or protocol error (caller falls back to Forge AI).
+     * Returns null on a protocol error (caller falls back to Forge AI); at the end of the input there is no one left to play for.
      */
     public synchronized JsonObject request(JsonObject payload) {
         int reqId = nextId.getAndIncrement();
@@ -69,8 +69,8 @@ public final class BridgeProtocol {
         send(payload);
         try {
             JsonObject resp = readLine();
-            if (resp == null) {
-                return null;
+            if (resp == null) { // whoever was asking is gone: a worker played on with no one to answer, at a full core
+                Runtime.getRuntime().halt(0);
             }
             return resp;
         } catch (Exception e) {
