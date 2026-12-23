@@ -434,10 +434,33 @@ class ForgeWorker:
         return self._converse("probe_result", f"probe {cmd.get('probe')}", on_decision, watchdog_seconds=watchdog_seconds)
 
     def run_puzzle(self, cmd: dict, on_decision: Callable[[dict], dict], *, watchdog_seconds: float | None = 240.0) -> dict:
-        """Play a saved position (see BridgePuzzle.java): every seat's questions go to `on_decision`."""
+        """Play a saved position (see BridgePuzzle.java): every seat's questions go to `on_decision`. What it raises ends the
+        game and is raised here. In a whole game Forge's AI answers instead, so that the game goes on; in a puzzle that would
+        be an answer no one gave, in a proof or in a model's attempt."""
+        failed: list[Exception] = []
+        broken_off = False
+
+        def answer(frame: dict) -> dict:
+            nonlocal broken_off
+            if not failed:
+                try:
+                    reply = on_decision(frame)
+                    broken_off |= "end_game" in reply
+                    return reply
+                except Halt:
+                    raise
+                except Exception as exc:  # noqa: BLE001 - raised again below, once the worker is ready for the next game
+                    failed.append(exc)
+            return {"end_game": True}
+
         self.start()
         self._send({"cmd": "run_puzzle", **cmd})
-        return self._converse("puzzle_result", "puzzle", on_decision, watchdog_seconds=watchdog_seconds)
+        result = self._converse("puzzle_result", "puzzle", answer, watchdog_seconds=watchdog_seconds)
+        if failed:
+            raise failed[0]
+        if broken_off:  # Forge may have called it a win on the way out
+            result |= {"won": False, "ended": "broken off"}
+        return result
 
     def _converse(
         self,

@@ -734,7 +734,7 @@ def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[Forge
         except Halt as exc:  # a budget or a subscription limit: this job is left for the next run
             halted.append(str(exc))
             return
-        except (ForgeError, ReplayDiverged, ValueError, OSError, KeyError) as exc:
+        except Exception as exc:  # noqa: BLE001 - one job's failure is written down, and the others go on
             row["result"] = f"{type(exc).__name__}: {str(exc)[:200]}"
             if isinstance(exc, ForgeError):
                 worker.kill()  # the next job boots a fresh one

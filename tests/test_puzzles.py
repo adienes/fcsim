@@ -278,3 +278,15 @@ def test_a_puzzle_is_as_hard_as_one_way_through_it():
     assert hardest_way(split, looked)["forks"] == 1 and hardest_way(split, looked)["plays"] == 3
     assert score_of(way | {"bits": 0.0}) == 0, "nearly every way to play it wins: however long, not hard"
     assert score_of(way | {"bits": 8.0}) < score_of(hardest_way(split, looked) | {"bits": 8.0})
+
+
+def test_an_error_in_an_answer_is_not_covered_by_forges_ai(worker):
+    position = _position({"hand": "Lightning Bolt", "battlefield": "Mountain"}, {"life": 3})
+
+    def broken(frame: dict) -> dict:
+        raise IndexError("a bug in whoever answers")
+
+    with pytest.raises(IndexError, match="a bug in whoever answers"):
+        play(worker, position, 0, broken, first_answer, seed=1)
+    ended = play(worker, position, 0, lambda _: {"end_game": True}, first_answer, seed=1)
+    assert not ended.get("error") and not ended["won"], "the worker is ready for the next game"

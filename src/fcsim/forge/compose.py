@@ -412,7 +412,7 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
     return {
         "id": f"{slug}-{hashlib.sha1(json.dumps(position).encode()).hexdigest()[:5]}",
         "scored": "won if the game is won before an opponent takes a turn" if goal == "win" else "won if the player to move is alive when its next turn begins",
-        "goal": goal, "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
+        "goal": goal, "to_move": names[0], "commander": [made["commander"]] if made["commander"] else [], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
         "kind": {"opponents": len(names) - 1, "their_life": {p["name"]: p["life"] for p in view["players"] if p["name"] != names[0]},
                  "won_by": ["living through their turn"] if goal == "survive" else how_won(lean, names[0]),
                  "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],

@@ -194,6 +194,8 @@ class Search:
             if n < len(forced):
                 i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
                 if i is None:  # an answer this search would not try, on the way to where it begins
+                    if any(c >= len(frame.get("options") or []) for c in forced[n].get("choices", ())):
+                        raise ValueError(f"the game went another way than before: asked {frame['decision']} {frame.get('source', '')}")
                     node.replies.append(forced[n])
                     node.marks.append(hash(said(node.frame, forced[n])))
                     node.then.append(None)
@@ -462,7 +464,10 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
             follow.heard(frame, ways[i])
             return ways[i]
 
-        result = search.play(follow.solver, other)
+        try:
+            result = search.play(follow.solver, other)
+        except TooWide as exc:
+            return False, f"more answers than can be tried: {exc}", games
         games += 1
         if not result["won"]:
             return False, follow.lost_its_place or f"lost to {plan}: {result.get('error') or result['ended']}", games
