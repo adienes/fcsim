@@ -201,7 +201,11 @@ def gather(composed: Path, published: Path, out: Path, *, workers: int = 3, echo
 
 
 def write_suite(chosen: list[dict], library: Path) -> None:
-    """Puts the puzzles into the library, and their names into its suite.txt."""
+    """Puts the puzzles into the library, and their names into its suite.txt, in the place of those an earlier gathering chose."""
+    names = {p["id"] for p in chosen}
+    for path in library.glob("*.json"):
+        if path.stem not in names and "book" in json.loads(path.read_text(encoding="utf-8"))["proof"]:
+            path.unlink()
     for puzzle in chosen:
         (library / f"{puzzle['id']}.json").write_text(json.dumps(puzzle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (library / "suite.txt").write_text("".join(f"{p['id']}\n" for p in sorted(chosen, key=lambda p: p["id"])), encoding="utf-8")
+    (library / "suite.txt").write_text("".join(f"{name}\n" for name in sorted(names)), encoding="utf-8")
