@@ -271,7 +271,8 @@ def test_a_puzzle_is_as_hard_as_one_way_through_it():
             *({"ask": ask, "say": "Cast Rupture {2}{R}", "of": 2, "then": 5} for _ in range(3)), {"ask": target, "say": "Hill Giant", "of": 2, "then": -1}]
     looked = {0: (3, 1, 0), 2: (2, 1, 1), 3: (2, 1, 1), 4: (2, 1, 1), 5: (2, 1, 1)}
     way = hardest_way(wide, looked)
-    assert way == {"decisions": 3, "losing": 3, "trapped": 2, "plays": 2, "forks": 0}
+    assert way == {"bits": 2.6, "decisions": 3, "losing": 3, "trapped": 2, "plays": 2, "forks": 0}
+    assert hardest_way(wide, {0: (3, 0, 0)})["bits"] == 0, "what is not shown to lose does not count"
     # what to do depends on which spell they answer with
     split = [wide[0], wide[1], {"ask": ask, "say": "Cast Dispel {U}", "of": 2, "then": 4}, wide[3], wide[4], wide[5]]
     assert hardest_way(split, looked)["forks"] == 1 and hardest_way(split, looked)["plays"] == 3

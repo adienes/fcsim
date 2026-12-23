@@ -133,14 +133,25 @@ def identities(database: CardDatabase, names: list[str]) -> dict[str, frozenset[
     return found
 
 
-def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[str, int]:
+def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[str, float]:
     """What the solver has to get right on the hardest way through a strategy, and in how many places its next play depends on
     what the opponents answered. `looked` has, by page, how many answers there are, how many of them were shown to lose, and
     how many of those would win if no one resisted.
 
+    `bits` is how unlikely plays drawn at random are to win against the best defence, in coin flips, taking every answer not
+    shown to lose for one that wins: what the search did not get to the end of is no sign of a hard puzzle.
+
     One way through, since that is what a player faces: added up over all branches, a puzzle of two plays that an opponent can
     answer in ten ways came out harder than a counter war (2026-12-23)."""
     known: dict[int, tuple[int, int, int, int]] = {-1: (0, 0, 0, 0)}
+    chance: dict[int, float] = {-1: 1.0}
+
+    def wins(at: int) -> float:
+        if at not in chance:
+            page = book[at]
+            of, lose, _ = looked.get(at, (1, 0, 0))
+            chance[at] = wins(page["then"]) * (1 - lose / of) if "say" in page else min(map(wins, page["if"].values()))
+        return chance[at]
 
     def down(at: int) -> tuple[int, int, int, int]:
         if at not in known:
@@ -160,7 +171,7 @@ def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[s
 
     decisions, losing, trapped, plays = down(0)
     forks = sum(len({next_play(then) for then in page["if"].values()}) > 1 for page in book if "if" in page)
-    return {"decisions": decisions, "losing": losing, "trapped": trapped, "plays": plays, "forks": forks}
+    return {"bits": round(-math.log2(max(wins(0), 1e-9)), 1), "decisions": decisions, "losing": losing, "trapped": trapped, "plays": plays, "forks": forks}
 
 
 def score_of(measure: Mapping) -> float:
@@ -174,15 +185,14 @@ def score_of(measure: Mapping) -> float:
 class Measure:
     """How hard a solved position is."""
 
-    bits: float  # that legal plays drawn at random win against the best defence, as a number of coin flips
-    way: dict[str, int]  # see `hardest_way`
+    way: dict[str, float]  # see `hardest_way`
     first: tuple[int, int]  # first moves not shown to lose, of how many
     on_theme: bool
     book: list[dict]
     looked: dict[int, tuple[int, int, int]]
 
     def told(self) -> dict:
-        found = {"bits": round(self.bits, 1), **self.way, "first": list(self.first), "pages": len(self.book)}
+        found = {**self.way, "first": list(self.first), "pages": len(self.book)}
         return {"score": score_of(found), **found}
 
     @property
@@ -200,7 +210,6 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
     pages = search.pages()
     mine = [k for k in pages if search.nodes[k].mine]
     played = {m[1] for k in mine if search.nodes[k].frame["decision"] == "choose_action" and (m := _PLAYED.match(search.nodes[k].word(search.nodes[k].best)))}
-    share: dict[str, float] = {}
     seen: dict[int, tuple[int, int, int]] = {}
     for n, at in enumerate([k for k in mine if len(search.nodes[k].replies) > 1][:most]):
         node = search.nodes[at]
@@ -208,8 +217,6 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
             values = search.settle_all(at, games)
         except (OutOfBudget, TooWide):
             break  # what has been looked at stands
-        # one not shown to win or to lose counts half: counted as lost, it made puzzles look harder than they were
-        share[at] = sum(0.5 if v is None else v for v in values) / len(values)
         losing = [i for i, v in enumerate(values) if v is False]
         traps = 0
         if n < looked and losing:
@@ -221,22 +228,9 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
             except (OutOfBudget, TooWide):
                 pass
         seen[search.places[at]] = (len(values), len(losing), traps)
-    worst: dict[str, float] = {}
-
-    def down(key: str | bool | None) -> float:
-        if not isinstance(key, str):
-            return 1.0
-        if key not in worst:
-            node = search.nodes[key]
-            if node.mine:
-                worst[key] = down(node.then[node.best]) * share.get(key, 0.5 if len(node.replies) > 1 else 1.0)
-            else:
-                worst[key] = min(down(t) for t in node.then)
-        return worst[key]
-
     root = search.nodes[search.root]
     first = [t is not False and (not isinstance(t, str) or search.nodes[t].value is not False) for t in root.then] if root.mine else []
-    return Measure(-math.log2(max(down(search.root), 1e-9)), hardest_way(book, seen), (sum(first), len(first)), key is None or bool(played & set(key)), book, seen)
+    return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or bool(played & set(key)), book, seen)
 
 
 @dataclass

@@ -162,7 +162,7 @@ def rated(row: Mapping) -> dict:
     """A measured row's measure by the score of today: what it was made from is in the journal, so a better score needs no
     more games."""
     m = row["measure"]
-    told = {"bits": m["bits"], **hardest_way(m["book"], {int(k): v for k, v in m["looked"].items()}), "first": m["first"], "pages": m["pages"]}
+    told = {**hardest_way(m["book"], {int(k): v for k, v in m["looked"].items()}), "first": m["first"], "pages": m["pages"]}
     return {"score": score_of(told), **told}
 
 

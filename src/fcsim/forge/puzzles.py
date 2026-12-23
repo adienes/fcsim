@@ -865,7 +865,7 @@ def check_puzzle(worker: ForgeWorker, puzzle: Mapping, *, max_runs: int = 4000, 
                  lambda: Line(how["line"], frozenset(how["dropped"]), how["to_the_letter"]), max_runs=max_runs, max_seconds=max_seconds)
 
 
-HARD = 40  # the measure of a composed puzzle from which it belongs in the suite
+HARD = 30  # the measure from which a puzzle belongs in the suite, see `compose.score_of`
 TIERS = {"warm-up": 6, "easy": 12, "medium": 18, "hard": 24}  # how many of each the benchmark set takes
 
 
