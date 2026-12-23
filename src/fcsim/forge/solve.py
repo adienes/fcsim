@@ -9,10 +9,12 @@ about. It also says how hard the puzzle is: in how many positions only one play 
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
 import random
+import sys
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -20,6 +22,7 @@ from dataclasses import dataclass, field
 from fcsim.forge.runtime import ForgeWorker
 
 MOST_COMBATS = 1500  # ways to block that are tried
+MOST_QUESTIONS = 200  # in one game; a win further off than that is not looked for
 MOST_REPLIES = 60  # answers tried to one question; more of the opponents', and the position cannot be proved
 
 
@@ -143,7 +146,7 @@ class Search:
         cmd = {"state": self.position, "solver": self.solver, "goal": self.goal, "seed": 1, "timeout_seconds": 20, "show_hands": True, **self.options, **options}
         if lean:
             cmd["lean"] = True
-        return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame))
+        return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame), watchdog_seconds=30)
 
     def _game(self, forced: tuple[dict, ...]) -> list[tuple[str, int]]:
         """One game: the forced answers, then at each question the answer that has done best so far, to the end or to a
@@ -158,11 +161,17 @@ class Search:
         def answer(frame: dict) -> dict:
             if stop:
                 return {"end_game": True}
+            if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
+                before, i = path[-1]
+                self.nodes[before].then[i] = False
+                stop.append("too long")
+                return {"end_game": True}
             mine = frame["seat"] == self.solver
             if frame["decision"] == "choose_action":
                 since.clear()
             labels = [o["label"] for o in (*(frame.get("groups") or []), *(frame.get("options") or []))]
-            key = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since])
+            whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since])
+            key = hashlib.blake2b(whole.encode(), digest_size=12).hexdigest()  # there are thousands a second of these
             node = self.nodes.get(key)
             if node is None:
                 try:
@@ -171,7 +180,8 @@ class Search:
                     stop.append(exc)
                     return {"end_game": True}
                 slim = {k: frame[k] for k in ("decision", "source", "title", "groups", "phase", "ordered", "number_min", "number_max") if k in frame}
-                slim["options"] = [{k: o[k] for k in ("label", "group", "action") if k in o} for o in frame.get("options") or []]
+                # the same few labels come back in every position: one copy of each is kept
+                slim["options"] = [{k: sys.intern(o[k]) if isinstance(o[k], str) else o[k] for k in ("label", "group", "action") if k in o} for o in frame.get("options") or []]
                 node = self.nodes[key] = Node(mine, slim, replies, tuple(way))
                 if self.root is None:
                     self.root = key
