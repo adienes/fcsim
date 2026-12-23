@@ -384,14 +384,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
         req.addProperty("seat", seatIndex);
         req.addProperty("seat_name", player.getName());
         req.addProperty("decision", decisionType);
-        memory.attach(game);
-        memory.observe(game);
-        memory.observeOptions(game, extra);
-        JsonObject state = StateSerializer.serialize(game, player, lastLogIndex);
-        memory.addTo(state, game);
-        req.add("state", state);
-        if (state.has("log_size")) {
-            lastLogIndex = state.get("log_size").getAsInt();
+        if (lean) {
+            List<String> tried = new ArrayList<>(failedKeysInState);
+            Collections.sort(tried);
+            req.addProperty("key", PositionKey.of(game) + "|" + tried);
+            req.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
+        } else {
+            memory.attach(game);
+            memory.observe(game);
+            memory.observeOptions(game, extra);
+            JsonObject state = StateSerializer.serialize(game, player, lastLogIndex);
+            memory.addTo(state, game);
+            req.add("state", state);
+            if (state.has("log_size")) {
+                lastLogIndex = state.get("log_size").getAsInt();
+            }
         }
         if (extra != null) {
             for (Map.Entry<String, JsonElement> e : extra.entrySet()) {
@@ -871,7 +878,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } else {
             o = option(opts, "Activate " + name + from + ": " + desc);
         }
-        o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : "activate");
+        o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : sa.isManaAbility() ? "mana" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
     }
 
@@ -1285,7 +1292,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     try {
                         ma.setActivatingPlayer(player);
                         boolean ownWay = givesUpMore(ma);
-                        if (!ownWay && !(sacrificesItself(ma) && !results.isEmpty()) || failedKeysInState.contains(saKey(ma))
+                        boolean byHand = tapsByHand && mine && !results.isEmpty() && ma.getPayCosts() != null
+                                && ma.getPayCosts().hasOnlySpecificCostType(CostTap.class);
+                        if (!ownWay && !byHand && !(sacrificesItself(ma) && !results.isEmpty()) || failedKeysInState.contains(saKey(ma))
                                 || !ma.canPlay() || !ComputerUtilCost.canPayCost(ma, player, false)
                                 || !alikeMana.add(sameKey(c) + ma.getDescription())) {
                             continue;
@@ -1313,6 +1322,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private boolean offersEveryMana = false;
 
     void offerEveryMana() { offersEveryMana = true; }
+
+    /** For a search of a puzzle: questions come with a key of the whole position in place of what a pilot would be shown. */
+    private boolean lean = false;
+
+    void setLean(boolean lean) { this.lean = lean; }
+
+    /** In a puzzle its solver may tap a land for its mana, to say itself what pays for what: Forge's payer cannot know what
+     *  the pilot means to cast next. */
+    private boolean tapsByHand = false;
+
+    void tapByHand() { tapsByHand = true; }
 
     /** Whether a mana ability costs something other than a tap, mana, or its own source: another card, life, or nothing at all. */
     private static boolean givesUpMore(SpellAbility ma) {
@@ -1803,7 +1823,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         + (phase != null ? phase.name() : "") + "|"
                         + topSi.getSourceCard().getName() + "|"
                         + StateSerializer.clip(topSi.getStackDescription(), 80);
-                if (passedTriggerKeys.contains(topTriggerKey)) {
+                if (passedTriggerKeys.contains(topTriggerKey) && !offersEveryMana) {
                     autoPasses++;
                     return null;
                 }

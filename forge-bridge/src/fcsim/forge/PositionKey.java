@@ -1,0 +1,126 @@
+package fcsim.forge;
+
+import com.google.common.collect.Multiset;
+import forge.game.Game;
+import forge.game.card.Card;
+import forge.game.card.CounterType;
+import forge.game.combat.Combat;
+import forge.game.keyword.KeywordInterface;
+import forge.game.phase.PhaseHandler;
+import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
+import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.zone.ZoneType;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * A key of a whole position, hidden cards included, for a search that comes to the same position by several ways: equal
+ * for equal positions, whatever the order things came about in and whatever ids the cards have. It leaves out what the
+ * board does not show, such as a delayed trigger, so what a search concludes from it is played out before it is believed.
+ */
+final class PositionKey {
+    private PositionKey() {}
+
+    static String of(Game game) {
+        StringBuilder all = new StringBuilder(2048);
+        PhaseHandler ph = game.getPhaseHandler();
+        all.append(ph.getPhase()).append('|').append(ph.getPlayerTurn()).append('|').append(ph.getPriorityPlayer()).append('|');
+        List<String> cast = new ArrayList<>();
+        game.getStack().getSpellsCastThisTurn().forEach(c -> cast.add(c.getName()));
+        Collections.sort(cast);
+        all.append(cast);
+        for (Player p : game.getRegisteredPlayers()) {
+            all.append("\n").append(p.getName()).append(p.hasLost()).append(p.getLife()).append(p.getCounters())
+                    .append(p.getLandsPlayedThisTurn()).append('m');
+            for (byte color : new byte[] {1, 2, 4, 8, 16, 32}) {
+                all.append(p.getManaPool().getAmountOfColor(color)).append(',');
+            }
+            all.append(p.getNumDrawnThisTurn()).append('t').append(ph.getExtraTurnForPlayer(p));
+            for (Map.Entry<Card, Integer> e : p.getCommanderDamage()) {
+                all.append(e.getKey().getName()).append(e.getValue());
+            }
+            for (ZoneType z : new ZoneType[] {ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile, ZoneType.Command}) {
+                List<String> names = new ArrayList<>();
+                for (Card c : p.getCardsIn(z)) {
+                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() : "") + counters(c) + (c.isFaceDown() ? "?" : ""));
+                }
+                Collections.sort(names);
+                all.append(z).append(names);
+            }
+            all.append("library");
+            p.getCardsIn(ZoneType.Library).forEach(c -> all.append(c.getName()).append(';'));
+            List<String> board = new ArrayList<>();
+            for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
+                board.add(permanent(c));
+            }
+            Collections.sort(board);
+            all.append(board);
+        }
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            all.append("\n^").append(si.getSourceCard()== null ? "" : si.getSourceCard().getName()).append(si.getActivatingPlayer())
+                    .append(plain(si.getStackDescription()));
+            for (SpellAbility sa = si.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
+                all.append(sa.getXManaCostPaid());
+                if (sa.usesTargeting()) {
+                    sa.getTargets().forEach(t -> all.append(t instanceof Card c ? c.getController() + permanent(c) : plain(String.valueOf(t))));
+                }
+            }
+        }
+        Combat combat = ph.getCombat();
+        if (combat != null) {
+            List<String> fights = new ArrayList<>();
+            for (Card a : combat.getAttackers()) {
+                List<String> by = new ArrayList<>();
+                combat.getBlockers(a).forEach(b -> by.add(permanent(b)));
+                Collections.sort(by);
+                fights.add(permanent(a) + ">" + plain(String.valueOf(combat.getDefenderByAttacker(a))) + combat.isBlocked(a) + by);
+            }
+            Collections.sort(fights);
+            all.append("\n!").append(fights);
+        }
+        return java.util.UUID.nameUUIDFromBytes(all.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+    }
+
+    private static String permanent(Card c) {
+        StringBuilder s = new StringBuilder(c.getName());
+        s.append(c.isTapped() ? "T" : "").append(c.isSick() ? "S" : "").append(c.getOwner());
+        if (c.isCreature()) {
+            s.append(c.getNetPower()).append('/').append(c.getNetToughness()).append('d').append(c.getDamage());
+        }
+        s.append(counters(c)).append(c.getType());
+        List<String> words = new ArrayList<>();
+        for (KeywordInterface k : c.getKeywords()) {
+            words.add(k.getOriginal());
+        }
+        Collections.sort(words);
+        s.append(words);
+        if (c.getEntityAttachedTo() != null) {
+            s.append("on").append(c.getEntityAttachedTo() instanceof Card on ? on.getController() : "").append(c.getEntityAttachedTo().getName());
+        }
+        for (SpellAbility sa : c.getSpellAbilities()) { // once a turn, a loyalty ability
+            if (sa.getActivationsThisTurn() > 0) {
+                s.append('a').append(sa.getActivationsThisTurn());
+            }
+        }
+        s.append(c.getChosenType()).append(c.getChosenColors()).append(c.isPhasedOut() ? "P" : "");
+        c.getImprintedCards().forEach(i -> s.append(i.getName()));
+        return s.toString();
+    }
+
+    private static String counters(Card c) {
+        StringBuilder s = new StringBuilder();
+        for (Multiset.Entry<CounterType> e : c.getCounters().entrySet()) {
+            s.append(e.getElement().getName()).append(e.getCount());
+        }
+        return s.toString();
+    }
+
+    /** Without card ids, which differ between two ways to the same position. */
+    private static String plain(String text) {
+        return text == null ? "" : text.replaceAll("\\(\\d+\\)", "");
+    }
+}

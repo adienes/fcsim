@@ -1,0 +1,405 @@
+"""A puzzle solved by search: every play of the player to move against every answer of the opponents, to the end.
+
+A recorded line proves a win only where nothing the opponents do changes what comes next. A win that branches (a threat for
+the first counterspell, another for the second) needs a strategy: what to play after each answer. `Search` finds one, or
+shows there is none, by playing the position over and over in Forge, each time from the start, and remembering what it
+learned of every position it met. What it found is a `Book`: the winning play in each position the opponents can bring
+about. It also says how hard the puzzle is: in how many positions only one play wins, and what the others lose to.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import random
+import time
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+
+from fcsim.forge.runtime import ForgeWorker
+
+MOST_REPLIES = 60  # answers tried to one question; more of the opponents', and the position cannot be proved
+
+
+class TooWide(RuntimeError):
+    """An opponent has more answers to a question than are tried."""
+
+
+class OutOfBudget(RuntimeError):
+    """The search was stopped before it was done."""
+
+
+def said(frame: Mapping, reply: Mapping) -> str:
+    """An answer by what it says, the same whatever the options' order."""
+    if "number" in reply:
+        return str(reply["number"])
+    if frame.get("groups"):
+        return " / ".join(sorted(f"{g['label']}: {frame['options'][i]['label']}" for g, i in zip(frame["groups"], reply["choices"])))
+    labels = [frame["options"][i]["label"] for i in reply["choices"]]
+    return " / ".join(labels if frame.get("ordered") else sorted(labels))
+
+
+def answers(frame: Mapping, *, mine: bool) -> list[dict]:
+    """The different answers to a question, those likeliest to matter first. For the player to move, too many are cut to the
+    first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`."""
+    most = MOST_REPLIES
+    if "number_min" in frame:
+        span = list(range(frame["number_max"], frame["number_min"] - 1, -1))
+        if len(span) > most and not mine:
+            raise TooWide(frame.get("title", ""))
+        return [{"number": n} for n in span[:most]]
+    options = frame["options"]
+    if frame.get("groups"):
+        per: list[list[int]] = []
+        for g in frame["groups"]:
+            seen: dict[str, int] = {}
+            for i, o in enumerate(options):
+                if o["group"] == g["group"]:
+                    seen.setdefault(o["label"], i)
+            per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
+        if math.prod(map(len, per)) > most and not mine:
+            raise TooWide(frame["decision"])
+        ways = itertools.islice(itertools.product(*per), most * 4)
+        distinct: dict[str, dict] = {}
+        for way in ways:  # creatures that are alike and do alike are one answer
+            reply = {"choices": list(way)}
+            distinct.setdefault(json.dumps(sorted((g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way))), reply)
+        return list(distinct.values())[: most if mine else None]
+    if frame["decision"] == "choose_action":
+        plays = [i for i, o in enumerate(options) if "action" not in o]
+        done = next(i for i, o in enumerate(options) if o.get("action") == "pass")
+        return [{"choices": [i]} for i in (*plays, done)]
+    lo, hi = int(frame.get("min", 1)), int(frame.get("max", 1))
+    if frame.get("ordered") and lo == hi == len(options):
+        orders = list(itertools.islice(itertools.permutations(range(len(options))), 7))
+        return [{"choices": list(o)} for o in (orders if len(orders) <= 6 else orders[:1])]
+    pool = [i for i, o in enumerate(options) for _ in range(o.get("copies", 1) if frame.get("repeats") else 1)]
+    picks: dict[tuple[str, ...], list[int]] = {}
+    for n in range(min(hi, len(pool)), lo - 1, -1):
+        for pick in itertools.islice(itertools.combinations(pool, n), 4000):
+            picks.setdefault(tuple(sorted(options[i]["label"] for i in pick)), list(pick))
+    if len(picks) > most and not mine:
+        raise TooWide(frame.get("title", ""))
+    return [{"choices": p} for p in list(picks.values())[:most]]
+
+
+@dataclass
+class Node:
+    """A question in a position: whose it is, what can be said, where each answer leads, and how far it is from settled.
+
+    `proof` and `disproof` are the numbers of proof-number search: the fewest positions still to be won, or lost, before this
+    one is known to be. 0 and infinite are settled."""
+
+    mine: bool
+    frame: dict
+    replies: list[dict]
+    way: tuple[dict, ...]  # the answers that lead here from the start
+    then: list[str | bool | None] = field(default_factory=list)  # the next question's key, or how the game ended
+    proof: float = 1.0
+    disproof: float = 1.0
+
+    def __post_init__(self) -> None:
+        self.then = [None] * len(self.replies)
+        self.words = [said(self.frame, r) for r in self.replies]
+
+    @property
+    def value(self) -> bool | None:
+        """Whether the player to move wins from here, once that is known."""
+        return True if self.proof == 0 else False if self.disproof == 0 else None
+
+
+class Search:
+    def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", max_runs: int = 40_000,
+                 max_seconds: float = 600.0) -> None:
+        self.worker, self.position, self.solver, self.goal = worker, position, solver, goal
+        self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
+        self.nodes: dict[str, Node] = {}
+        self.runs = 0
+        self.root: str | None = None
+        self.luck: dict[tuple[bool, str], list[int]] = {}  # how often an answer, by what it says, was on the winning side
+
+    def _ways(self, frame: dict, mine: bool) -> list[dict]:
+        return answers(frame, mine=mine)
+
+    # -- one game ----------------------------------------------------------------------------------
+
+    def play(self, solver: Callable[[dict], dict], others: Callable[[dict], dict], *, lean: bool = True, **options: object) -> dict:
+        self.runs += 1
+        if self.runs > self.max_runs or time.monotonic() > self.deadline:
+            raise OutOfBudget(f"{self.runs - 1} games")
+        cmd = {"state": self.position, "solver": self.solver, "goal": self.goal, "seed": 1, "timeout_seconds": 20, "show_hands": True, **options}
+        if lean:
+            cmd["lean"] = True
+        return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame))
+
+    def _game(self, forced: tuple[dict, ...]) -> list[tuple[str, int]]:
+        """One game: the forced answers, then at each question the answer that has done best so far, to the end or to a
+        position that is settled. Every new position on the way is added; returns the path."""
+        path: list[tuple[str, int]] = []
+        way: list[dict] = []
+        met: set[str] = set()
+        stop: list[object] = []
+        since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
+
+        def answer(frame: dict) -> dict:
+            if stop:
+                return {"end_game": True}
+            mine = frame["seat"] == self.solver
+            if frame["decision"] == "choose_action":
+                since.clear()
+            labels = [o["label"] for o in (*(frame.get("groups") or []), *(frame.get("options") or []))]
+            key = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since])
+            node = self.nodes.get(key)
+            if node is None:
+                try:
+                    replies = self._ways(frame, mine)
+                except TooWide as exc:
+                    stop.append(exc)
+                    return {"end_game": True}
+                slim = {k: frame[k] for k in ("decision", "source", "title", "options", "groups", "phase", "ordered", "number_min", "number_max") if k in frame}
+                node = self.nodes[key] = Node(mine, slim, replies, tuple(way))
+                if self.root is None:
+                    self.root = key
+            if path:
+                before, i = path[-1]
+                self.nodes[before].then[i] = key if key not in met else False  # round in a circle, nothing is won
+            n = len(way)
+            if n < len(forced):
+                i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
+                if i is None:  # an answer this search would not try, on the way to where it begins
+                    node.replies.append(forced[n])
+                    node.words.append(said(node.frame, forced[n]))
+                    node.then.append(None)
+                    i = len(node.replies) - 1
+            elif key in met or node.value is not None:
+                stop.append(key)
+                return {"end_game": True}
+            else:
+                fresh = [i for i, t in enumerate(node.then) if t is None]
+                if not fresh:
+                    stop.append(key)
+                    return {"end_game": True}
+                i = max(fresh, key=lambda i: (self._hope(node, i), -i))
+            met.add(key)
+            path.append((key, i))
+            way.append(node.replies[i])
+            since.append(node.words[i])
+            return node.replies[i]
+
+        result = self.play(answer, answer)
+        if stop and isinstance(stop[0], Exception):
+            raise stop[0]
+        if not stop and path:
+            key, i = path[-1]
+            self.nodes[key].then[i] = bool(result["won"]) and not result.get("error")
+            for k, j in path:
+                node = self.nodes[k]
+                tally = self.luck.setdefault((node.mine, node.words[j]), [0, 0])
+                tally[0] += result["won"] == node.mine
+                tally[1] += 1
+        return path
+
+    def _hope(self, node: Node, i: int) -> float:
+        good, tried = self.luck.get((node.mine, node.words[i]), (0, 0))
+        return (good + 1) / (tried + 2)
+
+    # -- the search --------------------------------------------------------------------------------
+
+    def _numbers(self, then: str | bool | None, above: set[str]) -> tuple[float, float]:
+        if then is None:
+            return 1.0, 1.0
+        if isinstance(then, bool):
+            return (0.0, math.inf) if then else (math.inf, 0.0)
+        if then in above:
+            return math.inf, 0.0
+        node = self.nodes[then]
+        return node.proof, node.disproof
+
+    def _weigh(self, key: str, above: set[str] = frozenset()) -> None:
+        node = self.nodes[key]
+        if node.value is not None:
+            return
+        pairs = [self._numbers(t, above) for t in node.then]
+        if node.mine:
+            node.proof, node.disproof = min(p for p, _ in pairs), sum(d for _, d in pairs)
+        else:
+            node.proof, node.disproof = sum(p for p, _ in pairs), min(d for _, d in pairs)
+
+    def settle(self, start: str, games: int | None = None) -> bool | None:
+        """Works on the position until it is known whether the player to move wins it, or `games` have been played."""
+        top = self.nodes[start]
+        begun = self.runs
+        idle = 0  # turns of this loop since the last game: positions that lead back to each other can keep it going round
+        while top.value is None and (games is None or self.runs - begun < games):
+            idle += 1
+            if idle > 100 or time.monotonic() > self.deadline:
+                if games is None:
+                    raise OutOfBudget("going round in circles" if idle > 100 else f"{self.runs} games")
+                break
+            walk: list[tuple[str, int]] = []
+            above: set[str] = set()
+            key = start
+            while True:  # down to the position nearest to settling this one
+                node = self.nodes[key]
+                self._weigh(key, above)
+                if node.value is not None:
+                    break
+                above.add(key)
+                pairs = [self._numbers(t, above) for t in node.then]
+                which = 0 if node.mine else 1
+                open_ = [i for i, pair in enumerate(pairs) if 0 < pair[which] < math.inf]
+                if not open_:
+                    break
+                i = min(open_, key=lambda i: (pairs[i][which], -self._hope(node, i), i))
+                walk.append((key, i))
+                after = node.then[i]
+                if not isinstance(after, str):
+                    break
+                key = after
+            if walk and self.nodes[walk[-1][0]].then[walk[-1][1]] is None:
+                idle = 0
+                path = self._game((*top.way, *(self.nodes[k].replies[i] for k, i in walk)))
+                for k, _ in reversed(path[len(top.way):]):
+                    self._weigh(k)
+            for k, _ in reversed(walk):
+                self._weigh(k)
+            if not walk:
+                break
+        return top.value
+
+    def solve(self) -> bool:
+        """Whether the player to move can win whatever the opponents do."""
+        if self.root is None:
+            for k, _ in reversed(self._game(())):
+                self._weigh(k)
+        return bool(self.root and self.settle(self.root))
+
+    def settle_all(self, key: str, games: int = 120) -> list[bool | None]:
+        """What every answer in this position leads to; None where `games` did not show it."""
+        node = self.nodes[key]
+        for i, reply in enumerate(node.replies):
+            if node.then[i] is None:
+                for k, _ in reversed(self._game((*node.way, reply))[len(node.way):]):
+                    self._weigh(k)
+            after = node.then[i]
+            if isinstance(after, str) and self.nodes[after].value is None:
+                self.settle(after, games)
+        return [t if isinstance(t, bool) or t is None else self.nodes[t].value for t in node.then]
+
+    # -- what the solution is like -----------------------------------------------------------------
+
+    def _best(self, node: Node) -> int:
+        """The answer the strategy gives: one that is known to win."""
+        return next(i for i, t in enumerate(node.then) if t is True or isinstance(t, str) and self.nodes[t].value)
+
+    def book(self) -> list[dict]:
+        """The winning strategy: a list of positions, the first the start. In one of the solver's, "say" is what wins and
+        "then" the place in the list of what follows; in an opponent's, "if" gives that for each of their answers. -1 is won."""
+        places: dict[str, int] = {}
+        pages: list[dict] = []
+
+        def page(key: str | bool | None) -> int:
+            if key is True:
+                return -1
+            if not isinstance(key, str):
+                raise ValueError("the strategy has a hole")
+            if key in places:
+                return places[key]
+            places[key] = here = len(pages)
+            node = self.nodes[key]
+            entry: dict = {"ask": [node.frame["decision"], node.frame.get("source", ""), node.frame.get("title", ""), node.frame.get("phase", "")]}
+            pages.append(entry)
+            if node.mine:
+                i = self._best(node)
+                entry |= {"say": node.words[i], "of": len(node.replies)}
+                entry["then"] = page(node.then[i])
+            else:
+                entry["if"] = {node.words[i]: page(node.then[i]) for i in range(len(node.replies))}
+            return here
+
+        page(self.root)
+        return pages
+
+    def pages(self) -> list[str]:
+        """The keys of the positions the winning strategy can come to."""
+        order: list[str] = []
+        todo: list[str | bool | None] = [self.root]
+        seen: set[str] = set()
+        while todo:
+            key = todo.pop()
+            if not isinstance(key, str) or key in seen:
+                continue
+            seen.add(key)
+            order.append(key)
+            node = self.nodes[key]
+            todo += [node.then[self._best(node)]] if node.mine else node.then
+        return order
+
+
+class Follower:
+    """Plays a book: says what it says for the solver, and turns the page by what the opponents answer."""
+
+    def __init__(self, book: list[dict]) -> None:
+        self.book = book
+        self.at = 0
+        self.lost_its_place = ""
+
+    def _page(self, frame: Mapping) -> dict | None:
+        if self.at < 0 or self.lost_its_place:
+            return None
+        page = self.book[self.at]
+        if [frame["decision"], frame.get("source", ""), frame.get("title", "")] != page["ask"][:3]:
+            self.lost_its_place = f"page {self.at} is {page['ask']}, asked {frame['decision']} {frame.get('source', '')} {frame.get('title', '')}"
+            return None
+        return page
+
+    def solver(self, frame: dict) -> dict:
+        page = self._page(frame)
+        for reply in answers(frame, mine=True):
+            if page and said(frame, reply) == page["say"]:
+                self.at = page["then"]
+                return reply
+        self.lost_its_place = self.lost_its_place or f"page {self.at}: {page and page['say']} is not offered, but {[said(frame, r) for r in answers(frame, mine=True)][:4]}"
+        return answers(frame, mine=True)[-1]
+
+    def heard(self, frame: dict, reply: dict) -> None:
+        page = self._page(frame)
+        if page:
+            word = said(frame, reply)
+            if word in page["if"]:
+                self.at = page["if"][word]
+            else:
+                self.lost_its_place = f"page {self.at}: no answer to {word}"
+
+
+def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, goal: str = "win", most: int = 3000,
+               max_seconds: float = 600.0) -> tuple[bool, str, int]:
+    """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
+    many drawn at random: (whether it always won, why not, the games played)."""
+    search = Search(worker, position, solver, goal=goal, max_runs=most + 1, max_seconds=max_seconds)
+    todo: list[tuple[int, ...]] = [()]
+    games = 0
+    rng = random.Random(1)
+    whole = True
+    while todo and games < most:
+        plan = todo.pop(rng.randrange(len(todo)) if len(todo) > most else -1)
+        follow = Follower(book)
+        asked: list[int] = []
+
+        def other(frame: dict, plan: tuple[int, ...] = plan, follow: Follower = follow, asked: list[int] = asked) -> dict:
+            ways = answers(frame, mine=False)
+            n = len(asked)
+            i = plan[n] if n < len(plan) else 0
+            asked.append(len(ways))
+            follow.heard(frame, ways[i])
+            return ways[i]
+
+        result = search.play(follow.solver, other)
+        games += 1
+        if not result["won"]:
+            return False, follow.lost_its_place or f"lost to {plan}: {result.get('error') or result['ended']}", games
+        for n in range(len(plan), len(asked)):
+            todo += [(*plan, *([0] * (n - len(plan))), i) for i in range(1, asked[n])]
+    whole = not todo
+    return True, "every defence loses" if whole else f"{games} defences lose, of more", games
