@@ -1,0 +1,52 @@
+"""Puzzles somebody thought up: how they are read, checked for made-up cards, and handed on to be sharpened."""
+
+import json
+
+import pytest
+
+from fcsim.cards import CardDatabase
+from fcsim.forge import workshop
+from fcsim.forge.compose import changed
+from fcsim.forge.themes import Theme
+
+DESIGN = {"name": "small", "idea": "Shock does nothing. The winning line: cast Fling, and Shock stays in hand.",
+          "me": {"life": 5, "battlefield": ["Mountain", "Mountain", "Grizzly Bears|Tapped"], "hand": ["Fling", "Duress"], "library": []},
+          "them": {"life": 2, "battlefield": ["Island"], "hand": ["Dispel"], "poison": 3}}
+
+
+@pytest.fixture
+def design(tmp_path):
+    path = tmp_path / "somebody.json"
+    path.write_text(json.dumps([DESIGN]), encoding="utf-8")
+    return workshop.read_designs(path)[0]
+
+
+def test_a_design_becomes_a_position(design):
+    board = design["position"]["board"]
+    assert "p1life=2" in board and "p1counters=POISON=3" in board and "p0battlefield=Mountain;Mountain;Grizzly Bears|Tapped" in board
+    assert any(line.startswith("p0library=Plains") for line in board)  # an empty library would lose to a draw
+
+
+def test_cards_that_do_not_exist_are_named():
+    known = frozenset({"Fling", "Duress", "Mountain", "Island", "Dispel"})
+    assert workshop.unknown_cards(DESIGN, CardDatabase(), known) == ["Grizzly Bears"]  # Forge has no script for it, here
+    wrong = {**DESIGN, "me": {**DESIGN["me"], "hand": ["Flinging Things"]}}
+    assert "Flinging Things" in workshop.unknown_cards(wrong, CardDatabase(), known | {"Grizzly Bears"})
+
+
+def test_the_hint_is_the_line_or_what_is_named_after_it(design):
+    assert workshop.hinted(design) == {"Fling"}
+    assert workshop.hinted({**design, "line": ["Duress"]}) == {"Duress"}
+
+
+def test_sharpening_keeps_what_was_designed(design):
+    import random
+    colors = {"Fling": frozenset("R"), "Duress": frozenset("B"), "Shock": frozenset("R"), "Opt": frozenset("U"), "Hill Giant": frozenset("R")}
+    kind = Theme("designed", "WUBRG", (("hand", 1, 1, ("Shock",)),), (("hand", 1, 1, ("Opt",)), ("battlefield", 1, 1, ("Hill Giant",))))
+    draft = workshop.as_draft(design, kind, colors)
+    assert draft.position()["board"].count("p1life=2") == 1 and draft.lands == 2 and draft.poison == 3
+    rng = random.Random(1)
+    for _ in range(200):
+        draft = changed(draft, rng, colors)
+        board = "\n".join(draft.position()["board"])
+        assert all(name in board for name in ("Fling", "Duress", "Grizzly Bears|Tapped", "Dispel"))

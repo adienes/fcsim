@@ -202,17 +202,22 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
 
 
 def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, echo: Callable[[str], None] = _say) -> None:
-    """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong."""
+    """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong.
+    One that was not settled is tried again where there is more time than there was."""
     _end_if_it_grows()
     database, known = CardDatabase(), themes.playable(forge_dir())
     jobs = []
+    before = {row["key"]: row for row in read_journal(journal)}
     for path in files:
         for design in read_designs(path):
             design["by"] = path.stem
-            jobs.append((f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}", design))
+            key = f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}"
+            if "not settled" in before.get(key, {}).get("result", "") and before[key].get("allowed", 0) < max_seconds:
+                key += f", {max_seconds:.0f}s"  # there is more time for it now
+            jobs.append((key, design))
 
     def work(worker: ForgeWorker, design: dict) -> dict:
-        row = {k: design.get(k) for k in ("name", "by", "idea", "position")} | {"design": design}
+        row = {k: design.get(k) for k in ("name", "by", "idea", "position")} | {"design": design, "allowed": max_seconds}
         wrong = unknown_cards(design, database, known)
         if wrong:
             return row | {"result": f"{design['name']}: no such card: {', '.join(wrong)}"}
@@ -253,7 +258,8 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
     """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
     _end_if_it_grows()
     (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
-    rows = [r for r in read_journal(designed) if "no such card" not in r["result"] and r.get("design") and (not only or any(o in r["key"] for o in only))]
+    latest = {r["key"].split(", ")[0]: r for r in read_journal(designed)}
+    rows = [r | {"key": key} for key, r in latest.items() if "no such card" not in r["result"] and r.get("design") and (not only or any(o in key for o in only))]
 
     def work(worker: ForgeWorker, job: tuple[dict, str]) -> dict:
         design, seed = job
