@@ -383,7 +383,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         List<String> tried = new ArrayList<>(); // by name: a card's id tells which way the position was come to
         failedKeysInState.forEach(k -> tried.add(k.replaceFirst("^\\d+::", "")));
         Collections.sort(tried);
-        return PositionKey.of(game) + "|" + tried;
+        // of two permanents with one name, whose ability is it that asks
+        return PositionKey.of(game) + "|" + tried + (casting == null ? "" : PositionKey.permanent(casting));
     }
 
     private JsonObject askLlm(String decisionType, JsonObject extra) {
@@ -394,6 +395,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (lean) {
             req.addProperty("key", positionKey());
             req.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
+            if (undone) {
+                req.addProperty("undone", true);
+                undone = false;
+            }
         } else {
             memory.attach(game);
             memory.observe(game);
@@ -427,6 +432,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (resp.has("fallback_ai") && resp.get("fallback_ai").getAsBoolean()) {
             fallback(null);
             return null;
+        }
+        if (replay != null) {
+            replay.answered(resp.toString());
         }
         return resp;
     }
@@ -1167,7 +1175,81 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     private List<SpellAbility> collectPlayableOptions(boolean ignoreFailedPhase) {
+        List<PuzzleReplay.Play> known = replay == null ? null : replay.next();
+        List<SpellAbility> again = known == null ? null : playableAgain(known);
+        if (again != null) {
+            return again;
+        }
+        Map<SpellAbility, PuzzleReplay.Play> told = new java.util.IdentityHashMap<>();
+        List<SpellAbility> found = workOutPlayableOptions(ignoreFailedPhase, told);
+        if (replay != null && known == null) {
+            replay.found(found.stream().map(told::get).toList());
+        }
+        return found;
+    }
+
+    /** What earlier games of the same puzzle found out, null outside of a search. */
+    private PuzzleReplay replay = null;
+
+    void replays(PuzzleReplay earlier) { replay = earlier; }
+
+    /** The plays an earlier game with the same answers had here, or null if one of them is not to be found. */
+    private List<SpellAbility> playableAgain(List<PuzzleReplay.Play> known) {
+        List<SpellAbility> again = new ArrayList<>();
+        Map<Integer, Card> cards = new HashMap<>();
+        if (!known.isEmpty()) {
+            ComputerUtilAbility.getAvailableCards(game, player).forEach(c -> cards.put(c.getId(), c));
+        }
+        Map<String, List<SpellAbility>> by = new HashMap<>();
+        for (PuzzleReplay.Play play : known) {
+            Card c = cards.get(play.card());
+            if (c == null) {
+                return null;
+            }
+            List<SpellAbility> all = by.computeIfAbsent(play.kind() + ":" + c.getId(), k -> switch (play.kind()) {
+                case LAND -> c.getAllPossibleAbilities(player, true).stream().filter(SpellAbility::isLandAbility).toList();
+                case SPELL -> waysToPlay(ComputerUtilAbility.getSpellAbilities(new CardCollection(c), player));
+                case MANA -> new ArrayList<>(c.getManaAbilities());
+            });
+            int nth = 0;
+            SpellAbility it = null;
+            for (SpellAbility sa : all) {
+                if (sa != null && saKey(sa).equals(play.key()) && nth++ == play.nth()) {
+                    it = sa;
+                    break;
+                }
+            }
+            if (it == null) {
+                return null;
+            }
+            it.setActivatingPlayer(player);
+            again.add(it);
+        }
+        return again;
+    }
+
+    /** Each spell or ability with every way to pay for it. */
+    private List<SpellAbility> waysToPlay(List<SpellAbility> raw) {
+        List<SpellAbility> all = new ArrayList<>();
+        for (SpellAbility base : raw) {
+            base.setActivatingPlayer(player);
+            for (SpellAbility form : GameActionUtil.getAdditionalCostSpell(base)) {
+                List<SpellAbility> ways = new ArrayList<>();
+                ways.add(form);
+                ways.addAll(GameActionUtil.getAlternativeCosts(form, player, false));
+                for (SpellAbility way : ways) {
+                    way.setActivatingPlayer(player);
+                    all.addAll(castVariants(way));
+                }
+            }
+        }
+        return all;
+    }
+
+    /** `told`: for each of the results, how to find it again. */
+    private List<SpellAbility> workOutPlayableOptions(boolean ignoreFailedPhase, Map<SpellAbility, PuzzleReplay.Play> told) {
         List<SpellAbility> results = new ArrayList<>();
+        Map<String, Integer> met = new HashMap<>();
         Set<String> seen = new HashSet<>();
 
         // 1. Playable lands (including MDFC land backs when legal)
@@ -1177,6 +1259,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 for (SpellAbility sa : land.getAllPossibleAbilities(player, true)) {
                     if (sa.isLandAbility()) {
                         sa.setActivatingPlayer(player);
+                        told.put(sa, new PuzzleReplay.Play(land.getId(), PuzzleReplay.Kind.LAND, saKey(sa), met.merge("land " + saKey(sa), 1, Integer::sum) - 1));
                         if (sa.canPlay()) {
                             String key = saKey(sa);
                             if (!failedKeysInState.contains(key) && seen.add(key)) {
@@ -1198,20 +1281,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         }
         List<SpellAbility> raw = ComputerUtilAbility.getSpellAbilities(available, player);
-        List<SpellAbility> all = new ArrayList<>();
-        for (SpellAbility base : raw) {
-            base.setActivatingPlayer(player);
-            for (SpellAbility form : GameActionUtil.getAdditionalCostSpell(base)) {
-                List<SpellAbility> ways = new ArrayList<>();
-                ways.add(form);
-                ways.addAll(GameActionUtil.getAlternativeCosts(form, player, false));
-                for (SpellAbility way : ways) {
-                    way.setActivatingPlayer(player);
-                    all.addAll(castVariants(way));
-                }
-            }
-        }
+        List<SpellAbility> all = waysToPlay(raw);
         for (SpellAbility sa : all) {
+            if (sa != null && sa.getHostCard() != null) {
+                String key = saKey(sa);
+                told.put(sa, new PuzzleReplay.Play(sa.getHostCard().getId(), PuzzleReplay.Kind.SPELL, key, met.merge("spell " + key, 1, Integer::sum) - 1));
+            }
             if (sa == null || sa.isManaAbility() || sa.isLandAbility()) {
                 continue;
             }
@@ -1299,6 +1374,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 for (SpellAbility ma : c.getManaAbilities()) {
                     try {
                         ma.setActivatingPlayer(player);
+                        told.put(ma, new PuzzleReplay.Play(c.getId(), PuzzleReplay.Kind.MANA, saKey(ma), met.merge("mana " + saKey(ma), 1, Integer::sum) - 1));
                         boolean ownWay = givesUpMore(ma);
                         boolean byHand = tapsByHand && mine && !results.isEmpty() && ma.getPayCosts() != null
                                 && ma.getPayCosts().hasOnlySpecificCostType(CostTap.class);
@@ -2037,7 +2113,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         casting = sa.getHostCard();
         try {
-            playWithRollback(sa, this::aimChain);
+            if (!playWithRollback(sa, this::aimChain)) {
+                undone = true;
+            }
         } finally {
             casting = null;
         }
@@ -2049,6 +2127,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * then, and not when Forge works out whether a play could be paid for.
      */
     private Card casting;
+
+    /** In a search: a play could not be made after all and was taken back, since the last question. */
+    static boolean undone;
 
     /** Delve: which cards of the graveyard pay for generic mana, and how many (the rest is paid with mana). */
     @Override

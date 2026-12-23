@@ -203,6 +203,7 @@ final class BridgePuzzle {
                 String zone = "p" + o.get("player").getAsInt() + "battlefield=";
                 lines.replaceAll(l -> l.startsWith(zone) ? zone + sustained(l.substring(zone.length()), o) : l);
             }
+            lines.replaceAll(Loader::printed);
             parse(lines);
         }
 
@@ -222,6 +223,28 @@ final class BridgePuzzle {
                 }
             }
             return String.join(";", written);
+        }
+
+        /** Which printing Forge takes for a card, as "|Set:..|Art:..": it goes through all of them each time it is only told the name. */
+        private static final Map<String, String> PRINTINGS = new java.util.concurrent.ConcurrentHashMap<>();
+
+        private static String printed(String line) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(p\\d(?:battlefield|hand|graveyard|library|exile|command)=)(.+)").matcher(line);
+            if (!m.matches()) {
+                return line;
+            }
+            String[] written = m.group(2).split(";");
+            for (int i = 0; i < written.length; i++) {
+                int bar = modifiersFrom(written[i]);
+                String name = written[i].substring(0, bar);
+                if (!written[i].contains("|Set:") && !name.startsWith("t:") && !name.startsWith("T:")) {
+                    written[i] = name + PRINTINGS.computeIfAbsent(name, n -> {
+                        forge.item.PaperCard card = StaticData.instance().getCommonCards().getCard(n);
+                        return card == null ? "" : "|Set:" + card.getEdition() + "|Art:" + card.getArtIndex();
+                    }) + written[i].substring(bar);
+                }
+            }
+            return m.group(1) + String.join(";", written);
         }
 
         private static final java.util.regex.Pattern COUNTERS = java.util.regex.Pattern.compile("\\|Counters:([^|]*)");
@@ -438,6 +461,9 @@ final class BridgePuzzle {
         game.subscribeToEvents(referee);
         lobbies.forEach(lp -> lp.getLastController().setMuted(true)); // what is asked while the cards are put back
 
+        PuzzleReplay earlier = cmd.has("lean") && cmd.get("lean").getAsBoolean() && !cmd.has("no_replay") ? PuzzleReplay.of(cmd.toString()) : null;
+
+        LlmPlayerController.undone = false;
         JsonObject res = new JsonObject();
         res.addProperty("kind", "puzzle_result");
         String error = null;
@@ -469,6 +495,7 @@ final class BridgePuzzle {
                     lp.getLastController().setMuted(false);
                     lp.getLastController().offerEveryMana();
                     lp.getLastController().setLean(cmd.has("lean") && cmd.get("lean").getAsBoolean());
+                    lp.getLastController().replays(earlier);
                 });
                 if (cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {
                     pilot.tapByHand();

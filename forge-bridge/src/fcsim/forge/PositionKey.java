@@ -28,7 +28,8 @@ final class PositionKey {
     static String of(Game game) {
         StringBuilder all = new StringBuilder(2048);
         PhaseHandler ph = game.getPhaseHandler();
-        all.append(ph.getPhase()).append('|').append(ph.getPlayerTurn()).append('|').append(ph.getPriorityPlayer()).append('|');
+        all.append(ph.getPhase()).append('|').append(ph.getPlayerTurn()).append('|').append(ph.getPriorityPlayer()).append('|')
+                .append(passesLast(ph)).append('|');
         List<String> cast = new ArrayList<>();
         game.getStack().getSpellsCastThisTurn().forEach(c -> cast.add(c.getName()));
         Collections.sort(cast);
@@ -39,6 +40,8 @@ final class PositionKey {
             for (byte color : new byte[] {1, 2, 4, 8, 16, 32}) {
                 all.append(p.getManaPool().getAmountOfColor(color)).append(',');
             }
+            all.append(p.getLifeGainedThisTurn()).append(',').append(p.getLifeLostThisTurn()).append(',').append(p.getSacrificedThisTurn().size())
+                    .append(',').append(p.getDiscardedThisTurn().size()).append(',');
             all.append(p.getNumDrawnThisTurn()).append('t').append(ph.getExtraTurnForPlayer(p));
             for (Map.Entry<Card, Integer> e : p.getCommanderDamage()) {
                 all.append(e.getKey().getName()).append(e.getValue());
@@ -46,7 +49,7 @@ final class PositionKey {
             for (ZoneType z : new ZoneType[] {ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile, ZoneType.Command}) {
                 List<String> names = new ArrayList<>();
                 for (Card c : p.getCardsIn(z)) {
-                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() : "") + counters(c) + (c.isFaceDown() ? "?" : ""));
+                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() + remembered(c) : "") + counters(c) + (c.isFaceDown() ? "?" : ""));
                 }
                 Collections.sort(names);
                 all.append(z).append(names);
@@ -66,7 +69,7 @@ final class PositionKey {
             for (SpellAbility sa = si.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
                 all.append(sa.getXManaCostPaid());
                 if (sa.usesTargeting()) {
-                    sa.getTargets().forEach(t -> all.append(t instanceof Card c ? c.getController() + permanent(c) : plain(String.valueOf(t))));
+                    sa.getTargets().forEach(t -> all.append(t instanceof Card c ? c.getController() + permanent(c) : onStack(game, t)));
                 }
             }
         }
@@ -85,8 +88,48 @@ final class PositionKey {
         return java.util.UUID.nameUUIDFromBytes(all.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
     }
 
-    private static String permanent(Card c) {
+    private static final java.lang.reflect.Field FIRST = first();
+
+    private static java.lang.reflect.Field first() {
+        try {
+            java.lang.reflect.Field f = PhaseHandler.class.getDeclaredField("pFirstPriority");
+            f.setAccessible(true);
+            return f;
+        } catch (NoSuchFieldException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** The player whose turn to pass ends the round of passing: with the same stack and the same player asked, a pass can
+     *  resolve the top of it or only hand priority on. */
+    private static Object passesLast(PhaseHandler ph) {
+        try {
+            return FIRST.get(ph);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** What an effect or a permanent has been told to remember: what it acts on later. */
+    private static String remembered(Card c) {
+        List<String> all = new ArrayList<>();
+        for (Object o : c.getRemembered()) {
+            all.add(o instanceof Card r ? r.getController() + r.getName() : plain(String.valueOf(o)));
+        }
+        Collections.sort(all);
+        return all.isEmpty() ? "" : all.toString();
+    }
+
+    static String permanent(Card c) {
         StringBuilder s = new StringBuilder(c.getName());
+        s.append(c.isToken() ? "#" : "").append(remembered(c));
+        for (Object chosen : new Object[] {c.getChosenMode(), c.getChosenNumber(), c.getChosenPlayer(), c.getNamedCard(), c.isMonstrous() ? "M" : "",
+                c.isRingBearer() ? "R" : "", c.isGoaded() ? "G" : "", c.getShieldCount() > 0 ? "s" + c.getShieldCount() : "", c.getClassLevel() > 1 ? "l" + c.getClassLevel() : ""}) {
+            if (chosen != null && !"".equals(chosen)) {
+                s.append(chosen).append('~');
+            }
+        }
+        c.getChosenCards().forEach(o -> s.append(o.getName()).append('~'));
         s.append(c.isTapped() ? "T" : "").append(c.isSick() ? "S" : "").append(c.getOwner());
         if (c.isCreature()) {
             s.append(c.getNetPower()).append('/').append(c.getNetToughness()).append('d').append(c.getDamage());
@@ -117,6 +160,18 @@ final class PositionKey {
             s.append(e.getElement().getName()).append(e.getCount());
         }
         return s.toString();
+    }
+
+    /** A spell that is aimed at, by its place: both players may have a Lightning Bolt on the stack. */
+    private static String onStack(Game game, Object target) {
+        int place = 0;
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (si.getSpellAbility() == target) {
+                return "^" + place;
+            }
+            place++;
+        }
+        return plain(String.valueOf(target));
     }
 
     /** Without card ids, which differ between two ways to the same position. */

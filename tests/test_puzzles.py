@@ -378,3 +378,19 @@ def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
     assert [n.doubt for n in search.nodes.values()] == [True, False, True, False], "one sure way to lose is enough for an opponent, and the player to move needs all"
     assert [search.known(search.nodes["top"], i) for i in range(3)] == [None, False, False]
 
+
+def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> None:
+    from fcsim.forge.solve import OutOfBudget, Search
+
+    mine = {"hand": "Fling;Giant Growth;Lightning Bolt", "battlefield": "Mountain;Mountain;Forest;Mountain;Grizzly Bears;Mogg Fanatic", "library": "Plains;Plains"}
+    theirs = {"hand": "Counterspell;Lightning Bolt", "battlefield": "Island;Island;Mountain;Grizzly Bears", "library": "Forest;Forest;Forest", "life": 9}
+    position = _position(mine, theirs) | {"round": 6}
+    met = []
+    for options in ({"no_replay": True}, {}):
+        search = Search(worker, position, 0, max_runs=300, **options)
+        with pytest.raises(OutOfBudget):
+            search.solve()
+        met.append([(k, n.then, n.replies, n.frame) for k, n in search.nodes.items()])
+    assert met[0] == met[1]
+    assert len(met[0]) > 500
+
