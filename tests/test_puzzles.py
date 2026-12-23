@@ -231,3 +231,22 @@ def test_a_number_without_a_limit_is_not_written_out():
     with pytest.raises(TooWide):
         answers(frame, mine=False)
     assert [r["number"] for r in answers(frame | {"number_max": 3}, mine=False)] == [3, 2, 1, 0]
+
+
+def test_a_cost_is_paid_with_ones_own_cards(worker):
+    # Fury's evoke exiles a red card from your hand: the opponents' were on offer too, and one paid for the best of the first
+    # composed puzzles
+    asked: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        asked.append(frame)
+        fury = next((i for i, o in enumerate(frame.get("options") or []) if o["label"].startswith("Cast Fury {0}")), None)
+        return {"choices": [fury]} if fury is not None else first_answer(frame)
+
+    theirs = {"hand": "Abrade;Shock", "battlefield": "Grizzly Bears"}
+    play(worker, _position({"hand": "Fury;Lightning Bolt;Incinerate", "battlefield": "Plains"}, theirs), 0, answer, first_answer, seed=1)
+    (exiled,) = [[o["label"].split(" {")[0] for o in f["options"]] for f in asked if f["decision"] == "choose_cards" and f["title"].startswith("Exile 1 to pay")]
+    assert sorted(exiled) == ["Incinerate", "Lightning Bolt"]
+    asked.clear()
+    play(worker, _position({"hand": "Fury", "battlefield": "Plains"}, theirs), 0, answer, first_answer, seed=1)
+    assert not any("Cast Fury {0}" in o["label"] for f in asked for o in f.get("options") or []), "with no red card of one's own it cannot be paid"

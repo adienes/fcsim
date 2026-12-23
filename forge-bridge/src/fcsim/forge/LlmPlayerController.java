@@ -4040,7 +4040,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if ("All".equals(part.getType()) || part.getType().contains("FromTop")) {
                 return super.visit(part);
             }
-            CardCollectionView pool = CardLists.filter(pool(part, part.getFrom(), true), CardPredicates.canExiledBy(ability, isEffect()));
+            // from the payer's own zones, unless the cost says anyone's: until 2026-12-23 Fury's evoke could exile a red card
+            // from an opponent's hand, and Force of Will showed the pilot what blue cards the others held
+            CardCollectionView pool = CardLists.filter(pool(part, part.getFrom(), part.zoneRestriction != 1),
+                    CardPredicates.canExiledBy(ability, isEffect()));
             return pilotPays(part, super.visit(part), pool, "Exile");
         }
 
