@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from fcsim.forge.runtime import ForgeWorker
 
+MOST_COMBATS = 1500  # ways to block that are tried
 MOST_REPLIES = 60  # answers tried to one question; more of the opponents', and the position cannot be proved
 
 
@@ -58,16 +59,16 @@ def answers(frame: Mapping, *, mine: bool) -> list[dict]:
                 if o["group"] == g["group"]:
                     seen.setdefault(o["label"], i)
             per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
-        if math.prod(map(len, per)) > most and not mine:
+        if math.prod(map(len, per)) > MOST_COMBATS and not mine:
             raise TooWide(frame["decision"])
-        ways = itertools.islice(itertools.product(*per), most * 4)
+        ways = itertools.islice(itertools.product(*per), MOST_COMBATS)
         distinct: dict[str, dict] = {}
         for way in ways:  # creatures that are alike and do alike are one answer
             reply = {"choices": list(way)}
             distinct.setdefault(json.dumps(sorted((g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way))), reply)
         return list(distinct.values())[: most if mine else None]
     if frame["decision"] == "choose_action":
-        plays = [i for i, o in enumerate(options) if "action" not in o]
+        plays = [i for i, o in enumerate(options) if "action" not in o and not o.get("by_hand")]
         done = next(i for i, o in enumerate(options) if o.get("action") == "pass")
         return [{"choices": [i]} for i in (*plays, done)]
     lo, hi = int(frame.get("min", 1)), int(frame.get("max", 1))
@@ -111,12 +112,15 @@ class Node:
 
 class Search:
     def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", max_runs: int = 40_000,
-                 max_seconds: float = 600.0) -> None:
+                 max_seconds: float = 600.0, **options: object) -> None:
+        self.options = options  # of every game, beside the goal: `seed`, `tap_by_hand`
         self.worker, self.position, self.solver, self.goal = worker, position, solver, goal
         self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
         self.nodes: dict[str, Node] = {}
         self.runs = 0
         self.root: str | None = None
+        self.steer = 2.0  # how much further off an answer counts that has seldom been on the winning side
+        self.stopped_at: str | None = None  # the position the last game was broken off in, there being nothing new to learn
         self.luck: dict[tuple[bool, str], list[int]] = {}  # how often an answer, by what it says, was on the winning side
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
@@ -128,7 +132,7 @@ class Search:
         self.runs += 1
         if self.runs > self.max_runs or time.monotonic() > self.deadline:
             raise OutOfBudget(f"{self.runs - 1} games")
-        cmd = {"state": self.position, "solver": self.solver, "goal": self.goal, "seed": 1, "timeout_seconds": 20, "show_hands": True, **options}
+        cmd = {"state": self.position, "solver": self.solver, "goal": self.goal, "seed": 1, "timeout_seconds": 20, "show_hands": True, **self.options, **options}
         if lean:
             cmd["lean"] = True
         return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame))
@@ -140,6 +144,7 @@ class Search:
         way: list[dict] = []
         met: set[str] = set()
         stop: list[object] = []
+        self.stopped_at = None
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
         def answer(frame: dict) -> dict:
@@ -174,11 +179,13 @@ class Search:
                     i = len(node.replies) - 1
             elif key in met or node.value is not None:
                 stop.append(key)
+                self.stopped_at = key
                 return {"end_game": True}
             else:
                 fresh = [i for i, t in enumerate(node.then) if t is None]
                 if not fresh:
                     stop.append(key)
+                    self.stopped_at = key
                     return {"end_game": True}
                 i = max(fresh, key=lambda i: (self._hope(node, i), -i))
             met.add(key)
@@ -206,21 +213,25 @@ class Search:
 
     # -- the search --------------------------------------------------------------------------------
 
-    def _numbers(self, then: str | bool | None, above: set[str]) -> tuple[float, float]:
+    def _numbers(self, node: Node, i: int, above: set[str]) -> tuple[float, float]:
+        then, mine = node.then[i], node.mine
         if then is None:
-            return 1.0, 1.0
+            hope = self._hope(node, i)
+            # not looked at yet: the further from settled, the seldomer such an answer has been on the winning side
+            far = 1.0 + self.steer * (1.0 - hope)
+            return (far, 1.0) if mine else (1.0, far)
         if isinstance(then, bool):
             return (0.0, math.inf) if then else (math.inf, 0.0)
         if then in above:
             return math.inf, 0.0
-        node = self.nodes[then]
-        return node.proof, node.disproof
+        after = self.nodes[then]
+        return after.proof, after.disproof
 
     def _weigh(self, key: str, above: set[str] = frozenset()) -> None:
         node = self.nodes[key]
         if node.value is not None:
             return
-        pairs = [self._numbers(t, above) for t in node.then]
+        pairs = [self._numbers(node, i, above) for i in range(len(node.then))]
         if node.mine:
             node.proof, node.disproof = min(p for p, _ in pairs), sum(d for _, d in pairs)
         else:
@@ -246,7 +257,7 @@ class Search:
                 if node.value is not None:
                     break
                 above.add(key)
-                pairs = [self._numbers(t, above) for t in node.then]
+                pairs = [self._numbers(node, i, above) for i in range(len(node.then))]
                 which = 0 if node.mine else 1
                 open_ = [i for i, pair in enumerate(pairs) if 0 < pair[which] < math.inf]
                 if not open_:
@@ -337,6 +348,36 @@ class Search:
         return order
 
 
+class Unopposed(Search):
+    """The same search with opponents who only ever pass, do not block, and take the last thing they may."""
+
+    def _ways(self, frame: dict, mine: bool) -> list[dict]:
+        ways = super()._ways(frame, mine)
+        return ways if mine else ways[-1:]
+
+    def wins_after(self, way: tuple[dict, ...], games: int) -> bool:
+        """Whether the player to move wins once these answers have been given, found in at most `games`."""
+        path = self._game(way)
+        for k, _ in reversed(path[len(way):]):
+            self._weigh(k)
+        if len(path) <= len(way):
+            last = self.nodes[path[-1][0]].then[path[-1][1]] if path else False
+            return last is True
+        return bool(self.settle(path[len(way)][0], games))
+
+
+def scouted(search: Search, seconds: float) -> bool | None:
+    """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
+    none even so; None: none was found in the time."""
+    scout = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_seconds=seconds, **search.options)
+    try:
+        found: bool | None = scout.solve()
+    except OutOfBudget:
+        found = None
+    search.luck.update({k: list(v) for k, v in scout.luck.items() if k[0]})
+    return found
+
+
 class Follower:
     """Plays a book: says what it says for the solver, and turns the page by what the opponents answer."""
 
@@ -374,10 +415,10 @@ class Follower:
 
 
 def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, goal: str = "win", most: int = 3000,
-               max_seconds: float = 600.0) -> tuple[bool, str, int]:
+               max_seconds: float = 600.0, seed: int = 1) -> tuple[bool, str, int]:
     """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
     many drawn at random: (whether it always won, why not, the games played)."""
-    search = Search(worker, position, solver, goal=goal, max_runs=most + 1, max_seconds=max_seconds)
+    search = Search(worker, position, solver, goal=goal, max_runs=most + 1, max_seconds=max_seconds, seed=seed)
     todo: list[tuple[int, ...]] = [()]
     games = 0
     rng = random.Random(1)

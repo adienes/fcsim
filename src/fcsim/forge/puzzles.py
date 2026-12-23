@@ -870,6 +870,9 @@ def tier(puzzle: Mapping) -> str:
     """How hard a puzzle looks before any model has tried it: by how often random play finds the win with no one resisting, and
     by how many plays its line needs. How often models solve it says more, once some have."""
     kind = puzzle["kind"]
+    if "measure" in puzzle:  # composed: solved outright, so it says itself how much of what one can do loses
+        score = puzzle["measure"]["score"]
+        return "fiendish" if score >= 50 else "hard" if score >= 40 else "medium"
     by_chance = int(kind["random_wins_unopposed"].split("/")[0]) / RANDOM_TRIES
     if kind["attack_wins"] == "always" or by_chance >= 0.5:
         return "warm-up"

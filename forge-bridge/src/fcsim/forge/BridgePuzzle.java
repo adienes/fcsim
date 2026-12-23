@@ -454,7 +454,7 @@ final class BridgePuzzle {
                     lp.getLastController().offerEveryMana();
                     lp.getLastController().setLean(cmd.has("lean") && cmd.get("lean").getAsBoolean());
                 });
-                if (!cmd.has("lean") && cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {
+                if (cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {
                     pilot.tapByHand();
                 }
                 if (!cmd.has("lean")) {

@@ -401,7 +401,7 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
 
 # Option keys the renderer does not print as facts: the label says it, or it is for code (ids, groups, kinds).
 _NOT_FACTS = frozenset({"index", "label", "text", "group", "id", "card_id", "defender_id", "attacker_id", "action", "kind",
-                        "decline", "value", "copies"})
+                        "decline", "value", "copies", "by_hand"})
 
 
 def _fmt_fact(key: str, value: object) -> str:

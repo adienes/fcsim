@@ -7,6 +7,8 @@ into. Turning one number up (the opponent's life, say) to the last value that is
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import random
 import re
@@ -16,7 +18,7 @@ from dataclasses import dataclass, field, replace
 
 from fcsim.cards import CardDatabase
 from fcsim.forge.runtime import ForgeError, ForgeWorker
-from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book
+from fcsim.forge.solve import Follower, OutOfBudget, Search, TooWide, Unopposed, answers, check_book, said
 from fcsim.forge.themes import JUNK, Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
@@ -164,7 +166,10 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
     traps = 0
     for n, at in enumerate(order[:most]):
         node = search.nodes[at]
-        values = search.settle_all(at, games)
+        try:
+            values = search.settle_all(at, games)
+        except (OutOfBudget, TooWide):
+            break  # what has been looked at stands
         share[at] = sum(bool(v) for v in values) / len(values)
         losing = [i for i, v in enumerate(values) if not v]
         if n < looked and losing:
@@ -173,7 +178,7 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
             try:
                 for i in losing:
                     traps += free.wins_after((*node.way, node.replies[i]), 24)
-            except OutOfBudget:
+            except (OutOfBudget, TooWide):
                 pass
     worst: dict[str, float] = {}
     longest: dict[str, int] = {}
@@ -195,28 +200,11 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
         return worst[key], longest[key]
 
     chance, decisions = down(search.root)
-    first = [bool(v) for v in search.settle_all(search.root, games)] if search.nodes[search.root].mine else []
+    root = search.nodes[search.root]
+    first = [t is True or isinstance(t, str) and search.nodes[t].value is True for t in root.then] if root.mine else []
     only = sum(1 for k, s in share.items() if len(search.nodes[k].replies) >= 3 and s <= 1.001 / len(search.nodes[k].replies))
     return Measure(chance, only, decisions, (sum(first), len(first)), traps, len(pages), sum(1 for k in pages if not search.nodes[k].mine and len(search.nodes[k].replies) > 1),
                    len(played), any(p in set(key) for p in played))
-
-
-class Unopposed(Search):
-    """The same search with opponents who only ever pass, do not block, and take the first card they may."""
-
-    def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        ways = super()._ways(frame, mine)
-        return ways if mine else ways[-1:]
-
-    def wins_after(self, way: tuple[dict, ...], games: int) -> bool:
-        """Whether the player to move wins once these answers have been given, found in at most `games`."""
-        path = self._game(way)
-        for k, _ in reversed(path[len(way):]):
-            self._weigh(k)
-        if len(path) <= len(way):
-            last = self.nodes[path[-1][0]].then[path[-1][1]] if path else False
-            return last is True
-        return bool(self.settle(path[len(way)][0], games))
 
 
 @dataclass
@@ -310,11 +298,15 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     end = time.monotonic() + minutes * 60
     best: Solved | None = None
     why = "no draw was won"
-    while best is None and time.monotonic() < end - minutes * 30:
+    draws = 0
+    while time.monotonic() < end - minutes * (40 if best is None else 48):  # the best of the draws there is time for
         try:
-            draft = tightened(worker, draw(theme, rng, identity), seconds)
+            draft = tightened(worker, draw(theme, rng, identity), seconds / 2)
             if draft is not None:
-                best = solved(worker, draft, seconds)
+                found = solved(worker, draft, seconds / 2)
+                draws += 1
+                if best is None or found.measure.score > best.measure.score:
+                    best = found
         except (ValueError, TooWide, OutOfBudget) as exc:
             why = f"no draw was won: {str(exc)[:60]}"
         except ForgeError:
@@ -325,7 +317,12 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     while time.monotonic() < end and best.measure.score < enough:
         tries += 1
         try:
-            other = solved(worker, changed(best.draft, rng, identity), seconds)
+            draft = changed(best.draft, rng, identity)
+            if rng.random() < 0.3:
+                draft = changed(draft, rng, identity)
+            if not Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=1.0).solve():
+                continue  # not to be won even against no one
+            other = solved(worker, draft, seconds)
         except (ValueError, TooWide, OutOfBudget, KeyError):
             continue
         except ForgeError:
@@ -342,7 +339,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     except OutOfBudget:
         pass  # the quicker measure stands
     m = best.measure
-    note = f"{began:.0f} to {m.score:.0f} in {kept} of {tries} changes"
+    note = f"best of {draws} draws {began:.0f}, to {m.score:.0f} in {kept} of {tries} changes"
     book = best.search.book()
     try:
         sure, how, games = check_book(worker, best.position, 0, book, goal=theme.goal, most=1500, max_seconds=30)
@@ -353,3 +350,69 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     return {"theme": theme.name, "seed": seed, "commander": best.draft.commander, "goal": theme.goal, "position": best.position, "book": book,
             "measure": {"score": round(m.score, 1), "bits": round(m.bits, 1), "only": m.only, "decisions": m.decisions, "first": list(m.first), "traps": m.traps,
                         "pages": m.pages, "their_choices": m.their_choices, "used": m.used}, "checked": [how, games]}, note
+
+
+# --- Into the library -----------------------------------------------------------------------------
+
+
+def played_cards(book: list[dict]) -> set[str]:
+    """The cards a strategy plays, on either side: what a puzzle is made of, for telling two apart."""
+    words = [p["say"] for p in book if "say" in p and p["ask"][0] == "choose_action"] + [w for p in book if p["ask"][0] == "choose_action" for w in p.get("if", ())]
+    return {m[1] for w in words if (m := _PLAYED.match(w))}
+
+
+def alike(one: Mapping, other: Mapping) -> float:
+    """How much two puzzles have in common, 0 to 1: the cards their solutions play."""
+    a, b = set(one["proof"]["cards"]), set(other["proof"]["cards"])
+    return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
+    """A composed position as a puzzle of the library, or why it is not one: its strategy has to win every game with other
+    shuffles too, and to have something in it."""
+    position, book, goal = made["position"], made["book"], made["goal"]
+    games = 0
+    for seed, most in ((1, 1500), (2, 80), (3, 80)):
+        try:
+            sure, why, n = check_book(worker, position, 0, book, goal=goal, most=most, max_seconds=60, seed=seed)
+        except OutOfBudget:
+            return None, "too deep to check"
+        games += n
+        if not sure:
+            return None, ("needs luck: " if seed > 1 else "") + why[:160]
+    from fcsim.forge.puzzles import how_won, naive_wins
+
+    follow = Follower(book)
+    line: list[tuple[str, str]] = []
+
+    def mine(frame: dict) -> dict:
+        reply = follow.solver(frame)
+        if frame["decision"] in ("choose_action", "declare_attackers"):
+            line.append((frame["phase"], said(frame, reply)))
+        return reply
+
+    def theirs(frame: dict) -> dict:
+        reply = answers(frame, mine=False)[0]  # they do something wherever they can
+        follow.heard(frame, reply)
+        return reply
+
+    lean = Search(worker, position, 0, goal=goal).play(mine, theirs)
+    shown = worker.run_puzzle({"state": position, "solver": 0, "goal": goal, "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})
+    if not lean["won"] or "views" not in shown:
+        return None, f"does not play through: {lean.get('error') or shown.get('error') or follow.lost_its_place}"
+    names = position["names"]
+    view = shown["views"][0]
+    naive = naive_wins(worker, position, 0, goal=goal)
+    cards = sorted(played_cards(book))
+    slug = re.sub(r"[^a-z]+", "-", made["theme"].lower()).strip("-")
+    return {
+        "id": f"{slug}-{hashlib.sha1(json.dumps(position).encode()).hexdigest()[:5]}",
+        "scored": "won if the game is won before an opponent takes a turn" if goal == "win" else "won if the player to move is alive when its next turn begins",
+        "goal": goal, "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
+        "kind": {"opponents": len(names) - 1, "their_life": {p["name"]: p["life"] for p in view["players"] if p["name"] != names[0]},
+                 "won_by": ["living through their turn"] if goal == "survive" else how_won(lean, names[0]),
+                 "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
+                 "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
+        "measure": made["measure"],
+        "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": made["measure"]["their_choices"], "whole": made["checked"][0] == "every defence loses"},
+        "source": {"composed": made["theme"], "seed": made["seed"]}, "position": position}, "admitted"

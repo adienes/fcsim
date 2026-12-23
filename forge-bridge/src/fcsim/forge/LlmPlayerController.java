@@ -379,15 +379,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    private String positionKey() {
+        List<String> tried = new ArrayList<>(failedKeysInState);
+        Collections.sort(tried);
+        return PositionKey.of(game) + "|" + tried;
+    }
+
     private JsonObject askLlm(String decisionType, JsonObject extra) {
         JsonObject req = new JsonObject();
         req.addProperty("seat", seatIndex);
         req.addProperty("seat_name", player.getName());
         req.addProperty("decision", decisionType);
         if (lean) {
-            List<String> tried = new ArrayList<>(failedKeysInState);
-            Collections.sort(tried);
-            req.addProperty("key", PositionKey.of(game) + "|" + tried);
+            req.addProperty("key", positionKey());
             req.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
         } else {
             memory.attach(game);
@@ -880,6 +884,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : sa.isManaAbility() ? "mana" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
+        if (sa.isManaAbility() && sa.getPayCosts() != null && sa.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
+            o.addProperty("by_hand", true); // a land tapped for its mana: a search leaves these to Forge's payer
+        }
     }
 
     /** The mana value of a cost still to pay. */
