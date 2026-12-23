@@ -1869,7 +1869,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 autoPasses++;
                 return null;
             }
-            if (phase == PhaseType.UPKEEP && !hasPreDrawLibraryPlay(options)) {
+            // with no card left to draw, this is the last the seat gets to do
+            if (phase == PhaseType.UPKEEP && !hasPreDrawLibraryPlay(options) && !player.getCardsIn(ZoneType.Library).isEmpty()) {
                 autoPasses++;
                 return null;
             }
@@ -3411,23 +3412,26 @@ public final class LlmPlayerController extends PlayerControllerAi {
             CostPartMana cpm = sa.getPayCosts().getCostMana();
             if (cpm != null && cpm.getAmountOfX() > 0) {
                 minX = Math.max(0, cpm.getXMin());
-                int leftover = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+                // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
+                // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
+                int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+                int helpers = 0;
                 // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
                 if (host != null && host.hasKeyword("Improvise")) {
                     for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
                         if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                            leftover++;
+                            helpers++;
                         }
                     }
                 }
                 if (host != null && host.hasKeyword("Convoke")) {
                     for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
                         if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                            leftover++;
+                            helpers++;
                         }
                     }
                 }
-                maxX = Math.max(minX, leftover / cpm.getAmountOfX());
+                maxX = Math.max(minX, byMana + helpers / cpm.getAmountOfX());
             } else {
                 Integer nonManaMax = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
                 if (nonManaMax != null) {

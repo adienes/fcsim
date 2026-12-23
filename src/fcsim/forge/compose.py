@@ -174,7 +174,7 @@ def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[s
 
     decisions, losing, trapped, plays = down(0)
     forks = sum(len({next_play(then) for then in page["if"].values()}) > 1 for page in book if "if" in page)
-    return {"bits": round(-math.log2(max(wins(0), 1e-9)), 1), "decisions": decisions, "losing": losing, "trapped": trapped, "plays": plays, "forks": forks}
+    return {"bits": round(math.log2(1 / max(wins(0), 1e-9)), 1), "decisions": decisions, "losing": losing, "trapped": trapped, "plays": plays, "forks": forks}
 
 
 def score_of(measure: Mapping) -> float:
@@ -414,7 +414,7 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
     slug = re.sub(r"[^a-z]+", "-", made["theme"].lower()).strip("-")
     return {
         "id": f"{slug}-{hashlib.sha1(json.dumps(position).encode()).hexdigest()[:5]}",
-        "scored": "won if the game is won before an opponent takes a turn" if goal == "win" else "won if the player to move is alive when its next turn begins",
+        "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library" if goal == "win" else "won if the player to move is alive when its next turn begins",
         "goal": goal, "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
         "kind": {"opponents": len(names) - 1, "their_life": {p["name"]: p["life"] for p in view["players"] if p["name"] != names[0]},
                  "won_by": ["living through their turn"] if goal == "survive" else how_won(lean, names[0]),

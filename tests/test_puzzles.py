@@ -304,3 +304,34 @@ def test_a_published_puzzle_is_set_up_like_the_others(tmp_path):
     assert position["names"][0] == "Mizzix of the Izmagnus" and "You" not in position["names"], "a commander in the colours of the cards, tokens aside"
     assert board["p0command"] == "Mizzix of the Izmagnus|IsCommander" and [c["n"] for c in position["commander_casts"]] == [4, 4]
     assert board["p0library"] and board["p1library"], "an empty library would lose to a draw the puzzle says nothing of"
+
+
+def test_a_player_without_a_library_is_beaten_at_its_draw(worker):
+    from fcsim.forge.solve import Search
+
+    def won(mine: dict, theirs: dict) -> bool:
+        return Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=20).solve()
+
+    mine = {"hand": "Tome Scour", "battlefield": "Island", "library": "Plains;Plains"}
+    assert won(mine, {"library": "Forest;Forest;Forest"})
+    assert not won(mine, {"library": "Forest;Forest;Forest;Forest;Forest;Forest"}), "a card is left to draw"
+    burn = {"library": "Forest;Forest;Forest", "hand": "Lightning Bolt", "battlefield": "Mountain|Tapped"}
+    assert not won(mine | {"life": 3}, burn), "it untaps, and has its upkeep to answer in"
+    with pytest.raises(ValueError, match="cannot be dealt"):
+        Search(worker, _position(mine, {}), 0, max_seconds=20).solve()
+
+
+def test_x_can_be_as_much_as_there_is_mana_for_however_many_xs_the_cost_has(worker):
+    def largest(lands: int, spell: str) -> int:
+        asked: list[dict] = []
+
+        def answer(frame: dict) -> dict:
+            asked.append(frame)
+            cast = next((i for i, o in enumerate(frame.get("options") or []) if o["label"].startswith("Cast")), None)
+            return {"choices": [cast]} if cast is not None else {"end_game": True}
+
+        play(worker, _position({"hand": spell, "battlefield": ";".join(["Mountain"] * lands)}, {}), 0, answer, first_answer, seed=1)
+        return max((int(o["label"]) for f in asked if f["decision"] == "choose_number" for o in f["options"]), default=0)
+
+    assert [largest(n, "Crackle with Power") for n in (4, 5, 8)] == [0, 1, 2]
+    assert largest(5, "Fireball") == 4 and largest(6, "Walking Ballista") == 3

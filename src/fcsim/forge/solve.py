@@ -220,6 +220,8 @@ class Search:
         result = self.play(answer, answer)
         if stop and isinstance(stop[0], Exception):
             raise stop[0]
+        if self.root is None and result.get("error"):
+            raise ValueError(f"the position cannot be dealt: {result['error']}")
         if not stop and path:
             key, i = path[-1]
             self.nodes[key].then[i] = bool(result["won"]) and not result.get("error")

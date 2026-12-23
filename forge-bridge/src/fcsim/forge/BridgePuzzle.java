@@ -24,11 +24,13 @@ import forge.game.event.GameEventPlayerDamaged;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventShuffle;
 import forge.game.event.GameEventTurnBegan;
+import forge.game.event.GameEventTurnPhase;
 import forge.game.player.Player;
 import forge.game.player.PlayerOutcome;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.PlayerZone;
+import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
 import forge.item.IPaperCard;
 import forge.util.MyRandom;
@@ -320,6 +322,8 @@ final class BridgePuzzle {
         private int shuffles;
         private int extraTurns;
         private boolean live;
+        /** The opponent whose turn it is has no card left to draw: it gets as far as its draw, which loses it the game. */
+        private boolean drawing;
         /** The solver has to live to its next turn, not to win before anyone else's. */
         private final boolean survive;
         private boolean survived;
@@ -350,10 +354,22 @@ final class BridgePuzzle {
                     survived = !solver.hasLost();
                     stop("the solver's turn began");
                 }
-            } else if (now != solver) {
-                stop("an opponent's turn began");
-            } else {
+            } else if (now == solver) {
                 extraTurns++;
+            } else if (now.getCardsIn(ZoneType.Library).isEmpty()) {
+                drawing = true; // until 2026-12-23 it stopped here, and a player who had emptied the library had not won
+            } else {
+                stop("an opponent's turn began");
+            }
+        }
+
+        @Subscribe
+        public void onPhase(GameEventTurnPhase ev) {
+            if (live && drawing && ev.phase() == PhaseType.MAIN1) {
+                drawing = false;
+                if (game.getPhaseHandler().getPlayerTurn() != solver) {
+                    stop("an opponent lived through its draw");
+                }
             }
         }
 
@@ -387,7 +403,7 @@ final class BridgePuzzle {
     /**
      * Plays a saved position. "state": what {@link #save} wrote (its "views" are not read); "solver": the seat to move, by
      * place in "names"; "seed": the shuffles and coin flips from here on. "shuffle": "all" libraries are shuffled first, by
-     * the seed, or those of the "others". "goal": "win" before an opponent's turn begins, or "survive" to the solver's
+     * the seed, or those of the "others". "goal": "win" before an opponent's turn begins, or at its draw from an empty library, or "survive" to the solver's
      * next turn. "lean": questions carry a key of the position instead of the board, for a search. "tap_by_hand": the
      * solver may tap its lands for mana one by one. "show_hands", "show_library": the solver is told the opponents' hands and the order of its own library.
      */
