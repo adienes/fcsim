@@ -160,7 +160,7 @@ _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: 
 
 def measure(search: Search, key: list[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     pages = search.pages()
-    says = [search.nodes[k].word(search._best(search.nodes[k])) for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
+    says = [search.nodes[k].word(search.nodes[k].best) for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
     played = {m[1] for w in says if (m := _PLAYED.match(w))}
     order = [k for k in pages if search.nodes[k].mine and len(search.nodes[k].replies) > 1]
     share: dict[str, float] = {}
@@ -198,7 +198,7 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
         worst[key], longest[key] = 1.0, 0  # a circle adds nothing
         node = search.nodes[key]
         if node.mine:
-            c, n = down(node.then[search._best(node)])
+            c, n = down(node.then[node.best])
             choice = len(node.replies) > 1
             worst[key], longest[key] = c * share.get(key, 1.0 if not choice else 0.5), n + choice
         else:

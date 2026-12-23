@@ -42,6 +42,10 @@ def _end_if_it_grows(limit_gb: float = LIMIT_GB) -> None:
     threading.Thread(target=watch, daemon=True).start()
 
 
+def _say(text: str) -> None:
+    print(text, flush=True)  # these runs are watched through a file
+
+
 # --- Composing ------------------------------------------------------------------------------------
 
 
@@ -58,7 +62,7 @@ def identities() -> dict[str, frozenset[str]]:
 
 
 def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 4, tag: str = "r", only: Iterable[str] = (),
-                 echo: Callable[[str], None] = print) -> None:
+                 echo: Callable[[str], None] = _say) -> None:
     """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
     _end_if_it_grows()
     known = identities()
@@ -102,7 +106,7 @@ def read_published(path: Path) -> tuple[dict, dict]:
     return about, {"names": ["You", "Opponent"], "round": 6, "board": board, "copies": [], "commander_damage": [], "commander_casts": []}
 
 
-def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 4, echo: Callable[[str], None] = print) -> None:
+def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 4, echo: Callable[[str], None] = _say) -> None:
     """Solves the one-turn wins among the puzzles that come with Forge, which are published without their solutions."""
     _end_if_it_grows()
     files = []
@@ -154,10 +158,10 @@ def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> di
     book = search.book()
     return {"score": round(m.score, 1), "bits": round(m.bits, 1), "only": m.only, "decisions": m.decisions, "first": list(m.first), "traps": m.traps,
             "pages": m.pages, "their_choices": m.their_choices, "used": m.used, "book": book,
-            "looked": {str(search.places[k]): list(v) for k, v in m.looked.items()}}
+            "looked": {str(search.places[k]): list(v) for k, v in m.looked.items() if k in search.places}}
 
 
-def gather(composed: Path, published: Path, journal: Path, *, workers: int = 4, echo: Callable[[str], None] = print) -> list[dict]:
+def gather(composed: Path, published: Path, journal: Path, *, workers: int = 4, echo: Callable[[str], None] = _say) -> list[dict]:
     """Measures and checks every solved position not looked at before; returns those hard enough, no two alike, hardest first."""
     _end_if_it_grows()
 

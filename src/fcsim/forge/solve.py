@@ -104,6 +104,7 @@ class Node:
     then: list[str | bool | None] = field(default_factory=list)  # the next question's key, or how the game ended
     proof: float = 1.0
     disproof: float = 1.0
+    best: int = -1  # the answer first known to win: what it leads to was won before this was, so a strategy of these comes to an end
 
     def __post_init__(self) -> None:
         self.then = [None] * len(self.replies)
@@ -187,7 +188,8 @@ class Search:
                     self.root = key
             if path:
                 before, i = path[-1]
-                self.nodes[before].then[i] = key if key not in met else False  # round in a circle, nothing is won
+                if self.nodes[before].then[i] is None or self.nodes[before].value is None:  # what a settled position rests on stays
+                    self.nodes[before].then[i] = key if key not in met else False  # round in a circle, nothing is won
             n = len(way)
             if n < len(forced):
                 i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
@@ -259,6 +261,8 @@ class Search:
         pairs = [self._numbers(node, i, above) for i in range(len(node.then))]
         if node.mine:
             node.proof, node.disproof = min(p for p, _ in pairs), sum(d for _, d in pairs)
+            if node.proof == 0:
+                node.best = next(i for i, (p, _) in enumerate(pairs) if p == 0)
         else:
             node.proof, node.disproof = sum(p for p, _ in pairs), min(d for _, d in pairs)
 
@@ -325,10 +329,6 @@ class Search:
 
     # -- what the solution is like -----------------------------------------------------------------
 
-    def _best(self, node: Node) -> int:
-        """The answer the strategy gives: one that is known to win."""
-        return next(i for i, t in enumerate(node.then) if t is True or isinstance(t, str) and self.nodes[t].value)
-
     def book(self) -> list[dict]:
         """The winning strategy: a list of positions, the first the start. In one of the solver's, "say" is what wins and
         "then" the place in the list of what follows; in an opponent's, "if" gives that for each of their answers. -1 is won."""
@@ -347,7 +347,7 @@ class Search:
             entry: dict = {"ask": [node.frame["decision"], node.frame.get("source", ""), node.frame.get("title", ""), node.frame.get("phase", "")]}
             pages.append(entry)
             if node.mine:
-                i = self._best(node)
+                i = node.best
                 entry |= {"say": node.word(i), "of": len(node.replies)}
                 entry["then"] = page(node.then[i])
             else:
@@ -370,7 +370,7 @@ class Search:
             seen.add(key)
             order.append(key)
             node = self.nodes[key]
-            todo += [node.then[self._best(node)]] if node.mine else node.then
+            todo += [node.then[node.best]] if node.mine else node.then
         return order
 
 
