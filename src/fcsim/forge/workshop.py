@@ -7,6 +7,7 @@ shuffles, and none kept that plays mostly the cards another one does.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -15,11 +16,12 @@ import subprocess
 import threading
 import time
 from collections.abc import Callable, Iterable, Mapping
+from dataclasses import replace
 from pathlib import Path
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
-from fcsim.forge.compose import COMMANDERS, FILLER, OPPONENTS, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
+from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
 from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
@@ -134,15 +136,116 @@ def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int =
     _in_parallel([(path.stem, path) for path in files], journal, work, workers=workers, echo=echo)
 
 
+# --- Designed -------------------------------------------------------------------------------------
+
+ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
+
+
+def read_designs(path: Path) -> list[dict]:
+    """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
+    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison"."""
+    designs = json.loads(path.read_text(encoding="utf-8"))
+    for design in designs:
+        board = ["activeplayer=p0", "activephase=MAIN1"]
+        for seat, side in enumerate((design["me"], design["them"])):
+            board.append(f"p{seat}life={side.get('life', 20)}")
+            if side.get("poison"):
+                board.append(f"p{seat}counters=POISON={side['poison']}")
+            for zone in ZONES:
+                cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" else [])
+                board.append(f"p{seat}{zone}={';'.join(cards)}")
+        design["position"] = seated(board)
+    return designs
+
+
+def unknown_cards(design: Mapping, database: CardDatabase, known: frozenset[str]) -> list[str]:
+    """What it names that is no card legal in Commander, or none that Forge can play."""
+    wrong = []
+    for side in (design["me"], design["them"]):
+        for name in dict.fromkeys(c.split("|")[0] for zone in ZONES for c in side.get(zone) or []):
+            card = None if name.startswith(("t:", "T:")) else database.find(name)
+            if not name.startswith(("t:", "T:")) and (card is None or card.legality != "legal" or card.front.name not in known):
+                wrong.append(name)
+    return wrong
+
+
+def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, echo: Callable[[str], None] = _say) -> None:
+    """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong."""
+    _end_if_it_grows()
+    database, known = CardDatabase(), themes.playable(forge_dir())
+    jobs = []
+    for path in files:
+        for design in read_designs(path):
+            design["by"] = path.stem
+            jobs.append((f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}", design))
+
+    def work(worker: ForgeWorker, design: dict) -> dict:
+        row = {k: design.get(k) for k in ("name", "by", "idea", "position")} | {"design": design}
+        wrong = unknown_cards(design, database, known)
+        if wrong:
+            return row | {"result": f"{design['name']}: no such card: {', '.join(wrong)}"}
+        search = Search(worker, design["position"], 0, max_seconds=max_seconds)
+        search.combats = 400
+        try:
+            if scouted(search, max_seconds / 5) is False:
+                return row | {"result": f"{design['name']}: not won even if the opponent does nothing"}
+            if not search.solve():
+                return row | {"result": f"{design['name']}: the opponent can stop every line" + (", as far as they were followed" if search.nodes[search.root].doubt else "")}
+            search = shortest(worker, design["position"], "win", max_seconds, search.book())
+            search.deadline = time.monotonic() + max_seconds
+            found = measure(search, None)
+        except (TooWide, OutOfBudget) as exc:
+            return row | {"result": f"{design['name']}: not settled, {type(exc).__name__} {exc}"}
+        sure = check_book(worker, design["position"], 0, found.book, most=1500, max_seconds=60)
+        told = found.told()
+        if not sure[0]:
+            return row | {"result": f"{design['name']}: the strategy fails, {sure[1]}"}
+        return row | {"book": found.book, "checked": sure[1:], "measure": told,
+                      "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, {told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
+
+    _in_parallel(jobs, journal, work, workers=workers, echo=echo)
+
+
+def as_draft(design: Mapping, kind: themes.Theme, colors: Mapping[str, frozenset[str]]) -> Draft:
+    """A design as what the composer changes: its basic lands as a pattern of colours, all else of it kept."""
+    letters = {name: letter for letter, name in BASICS.items()}
+    mine = {zone: list(design["me"].get(zone) or []) for zone in ZONES}
+    theirs = {zone: list(design["them"].get(zone) or []) for zone in ZONES if zone != "library"}
+    pattern = "".join(letters[c] for c in mine["battlefield"] if c in letters)
+    mine["battlefield"] = [c for c in mine["battlefield"] if c not in letters]
+    own = [c for zone in ("hand", "battlefield") for c in mine[zone]]
+    fixed = frozenset(c for side in (mine, theirs) for cards in side.values() for c in cards)
+    names = [c["commander"] for c in design["position"]["commander_casts"]]
+    return Draft(replace(kind, name=design["name"], mine=(("hand", 0, 0, tuple(own)), *kind.mine)), pattern or "W", names[0], mine, [theirs],
+                 [design["me"].get("life", 20), design["them"].get("life", 20)], len(pattern), names, 6, poison=design["them"].get("poison", 0), fixed=fixed)
+
+
+def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int = 2, workers: int = 1, only: Iterable[str] = (), echo: Callable[[str], None] = _say) -> None:
+    """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
+    _end_if_it_grows()
+    (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
+    rows = [r for r in read_journal(designed) if "no such card" not in r["result"] and r.get("design") and (not only or any(o in r["key"] for o in only))]
+
+    def work(worker: ForgeWorker, job: tuple[dict, str]) -> dict:
+        design, seed = job
+        draft = as_draft(design, kind, colors)
+        made, why = compose(worker, draft.theme, seed, colors, junk, minutes=minutes, design=draft)
+        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
+        return {"theme": design["name"], "seed": seed, "why": why, "result": f"{design['name']} {seed}: {said}"} | ({"puzzle": made} if made else {})
+
+    _in_parallel([(f"{r['key']} s{n}", (r["design"], f"s{n}")) for n in range(times) for r in rows], journal, work, workers=workers, echo=echo)
+
+
 # --- Gathering ------------------------------------------------------------------------------------
 
 
-def _candidates(composed: Path, published: Path) -> list[tuple[str, dict]]:
-    found = [(row["key"], row["puzzle"]) for row in read_journal(composed) if "puzzle" in row]
-    for row in read_journal(published):
+def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> list[tuple[str, dict]]:
+    found = [(row["key"], row["puzzle"]) for journal in composed for row in read_journal(journal) if "puzzle" in row]
+    for row in (*read_journal(published), *read_journal(designed)):
         if "book" in row:
+            source = {"published": row["name"], "url": row["url"]} if "url" in row else {"designed": row["name"], "by": row["by"]}
             found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "goal": "win", "position": row["position"], "book": row["book"],
-                                       "checked": row["checked"][1:], "source": {"published": row["name"], "url": row["url"]}}))
+                                       "checked": row["checked"][-2:], "source": source}))
     return found
 
 
@@ -163,7 +266,7 @@ def rated(row: Mapping) -> dict:
     return {"score": score_of(told), **told}
 
 
-def gather(composed: Path, published: Path, out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
+def gather(composed: Iterable[Path], published: Path, designed: Path, out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
     """Measures every solved position not measured before (`out`/measured.jsonl), checks those hard enough with other shuffles
     (`out`/admitted.jsonl), and returns the ones that hold, no two alike, hardest first."""
     _end_if_it_grows()
@@ -182,7 +285,7 @@ def gather(composed: Path, published: Path, out: Path, *, workers: int = 3, echo
             puzzle["source"] = made.get("source") or puzzle["source"]
         return {"result": f"{made['theme']} {made['seed']}: {made['measure']['score']:.0f}, {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
-    found = dict(_candidates(composed, published))
+    found = dict(_candidates(composed, published, designed))
     _in_parallel(list(found.items()), out / "measured.jsonl", look, workers=workers, echo=echo)
     ratings = {row["key"]: rated(row) for row in read_journal(out / "measured.jsonl") if "measure" in row}
     books = {row["key"]: row["measure"]["book"] for row in read_journal(out / "measured.jsonl") if "measure" in row}

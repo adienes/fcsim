@@ -8,6 +8,7 @@ that, or that it is not.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import cached_property
 from pathlib import Path
@@ -212,6 +213,11 @@ THEMES = [
 ]
 
 
+# What a position somebody designed may be given besides: things to be misled by, and more for them to answer with.
+DESIGNED = Theme("designed", "WUBRG", (("hand", 1, 1, ANY_SPELL), ("hand", 1, 1, TRICKS), ("battlefield", 1, 1, ANY_PERMANENT)),
+                 (("hand", 1, 1, TRICKS), ("hand", 1, 1, either(REMOVAL, SOFT_COUNTERS, FOGS)), ("battlefield", 1, 1, BLOCKERS), ("battlefield", 1, 1, either(LOCKS, OUTLETS))))
+
+
 def playable(forge: Path) -> frozenset[str]:
     """The names of the cards Forge has a script for."""
     names = set()
@@ -223,7 +229,7 @@ def playable(forge: Path) -> frozenset[str]:
     return frozenset(names)
 
 
-def stocked(database: CardDatabase, forge: Path) -> tuple[list[Theme], tuple[str, ...], dict[str, frozenset[str]]]:
+def stocked(database: CardDatabase, forge: Path, kinds: Sequence[Theme] = THEMES) -> tuple[list[Theme], tuple[str, ...], dict[str, frozenset[str]]]:
     """The themes with the cards their queries find, what else may lie about on a battlefield, and every card's colours."""
     known = playable(forge)
     found: dict[str, tuple[str, ...]] = {}
@@ -246,5 +252,5 @@ def stocked(database: CardDatabase, forge: Path) -> tuple[list[Theme], tuple[str
     def side(slots: tuple) -> tuple:
         return tuple((zone, lo, hi, cards(query, zone)) for zone, lo, hi, query in slots)
 
-    themes = [replace(t, mine=side(t.mine), theirs=side(t.theirs)) for t in THEMES]
+    themes = [replace(t, mine=side(t.mine), theirs=side(t.theirs)) for t in kinds]
     return themes, cards(JUNK, "battlefield"), colors

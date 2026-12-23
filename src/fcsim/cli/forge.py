@@ -89,8 +89,14 @@ def _puzzles(args: argparse.Namespace) -> int:
     if args.puzzles_action == "published":
         workshop.prove_published(Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
         return 0
+    if args.puzzles_action == "design":
+        workshop.prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
+        return 0
+    if args.puzzles_action == "sharpen":
+        workshop.sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, only=args.names)
+        return 0
     if args.puzzles_action == "gather":
-        chosen = workshop.gather(Path(args.composed), Path(args.published), Path(args.out), workers=args.workers)
+        chosen = workshop.gather([Path(c) for c in args.composed], Path(args.published), Path(args.designed), Path(args.out), workers=args.workers)
         print(f"{len(chosen)} puzzles, no two alike")
         if not args.dry_run:
             workshop.write_suite(chosen, library)
@@ -353,14 +359,24 @@ def parsers(commands) -> None:
     comp.add_argument("--tag", default="r", help="Names the seeds: another tag gives other puzzles (default r)")
     publ = steps.add_parser("published", help="Solve the puzzles that come with Forge, whose solutions are not given")
     publ.add_argument("--max-seconds", type=float, default=240.0, help="Give one up after this long (default 240)")
+    desi = steps.add_parser("design", help="Say of positions somebody thought up whether each is won against every defence, how, and how hard it is")
+    desi.add_argument("files", nargs="+", help='JSON lists of {"name", "idea", "me", "them"}, each side with "life" and its zones as lists of cards')
+    desi.add_argument("--max-seconds", type=float, default=60.0, help="Give one up after this long (default 60)")
+    shar = steps.add_parser("sharpen", help="Make proved designs harder: decoys, more answers, a land or some life more or less, as compose does to what it draws")
+    shar.add_argument("names", nargs="*", help="Designs by part of their name (default: all)")
+    shar.add_argument("--minutes", type=float, default=8.0, help="Time for each (default 8)")
+    shar.add_argument("--times", type=int, default=2, help="How often each, with other changes (default 2)")
+    shar.add_argument("--journal", default="games/puzzles/composed/sharpened.jsonl", help="Where the results go")
     gath = steps.add_parser("gather", help="Measure all that was composed and solved the same way, and make the suite of the hard ones, no two alike")
     gath.add_argument("--dry-run", action="store_true", help="Write no puzzles")
-    for step in (comp, gath):
-        step.add_argument("--composed" if step is gath else "--journal", default="games/puzzles/composed/composed.jsonl", help="Journal of the composed positions")
+    comp.add_argument("--journal", default="games/puzzles/composed/composed.jsonl", help="Journal of the composed positions")
+    gath.add_argument("--composed", nargs="+", default=["games/puzzles/composed/composed.jsonl", "games/puzzles/composed/sharpened.jsonl"], help="Journals of the composed positions")
     for step in (publ, gath):
         step.add_argument("--published" if step is gath else "--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
+    for step in (desi, shar, gath):
+        step.add_argument("--designed" if step is not desi else "--journal", default="games/puzzles/designed.jsonl", help="Journal of the designed ones")
     gath.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was measured and checked")
-    for step in (find, make, comp, publ, gath):
+    for step in (find, make, comp, publ, desi, shar, gath):
         step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core and a third each (default 3)")
     listed = steps.add_parser("list", help="The library, the shortest lines first")
     shown = steps.add_parser("show", help="One puzzle as its player sees it")

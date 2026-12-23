@@ -57,6 +57,7 @@ class Draft:
     poison: int = 0
     their_library: int = 12
     extra: dict = field(default_factory=dict)
+    fixed: frozenset[str] = frozenset()  # what it is made of and does not lose
 
     def key(self) -> frozenset[str]:
         """The cards the puzzle is about."""
@@ -325,14 +326,14 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
     lands, tapped = draft.lands, None
     if what in ("my card", "their card"):
         side, slots = (mine, theme.mine) if what == "my card" else (rng.choice(theirs), theme.theirs)
-        zone, _, _, pool = rng.choice(slots)
+        zone, _, _, pool = rng.choice([slot for slot in slots if slot[2]])
         within = set(draft.colors) if what == "my card" else set("WUBRG")
         fits = [c for c in rng.sample(pool, min(60, len(pool))) if c not in used and identity[c.split("|")[0]] <= within]
-        old = [c for c in side.get(zone, []) if c not in BASICS.values()]
+        old = [c for c in side.get(zone, []) if c not in BASICS.values() and c not in draft.fixed]
         how = rng.choice(("add", "add", "swap", "swap", "drop"))
         if how != "add" and old:
             side[zone].remove(rng.choice(old))
-        if how != "drop" and fits:
+        if how != "drop" and fits and len(side.get(zone, [])) < 7:
             side.setdefault(zone, []).append(rng.choice(fits))
     elif what == "my land":
         lands = max(1, min(9, lands + rng.choice((-1, 1))))
@@ -351,9 +352,9 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
 
 
 def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], junk: Sequence[str] = (), *, seconds: float = 2.0, minutes: float = 3.0,
-            enough: float = 44.0) -> tuple[dict | None, str]:
+            enough: float = 44.0, design: Draft | None = None) -> tuple[dict | None, str]:
     """A puzzle of a theme, or why this seed gave none: a won draw, then changed for `minutes`, each change kept that leaves
-    it won and no easier."""
+    it won and no easier. With a `design` it is that one that is changed, in place of draws."""
     rng = random.Random(seed)
     end = time.monotonic() + minutes * 60
     lo, hi = theme.span
@@ -380,9 +381,18 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
             worker.kill()
         return None
 
+    if design:
+        draws, seconds = 1, seconds * 3  # deeper than what is drawn
+        while best is None and time.monotonic() < end:  # as designed, or against less life
+            best = attempt(design, seconds * 4)
+            if best is None and design.number == 1:
+                return None, why.replace("no draw was won", "not won")
+            design = design.turned(design.number * 2 // 3)
+        began = best.measure.score if best else 0.0
+
     while time.monotonic() < end and (best is None or best.measure.score < enough):
         # some rough draws, then the best of them worked on until it gets no harder; then, if it is not hard, others
-        for _ in range(12):
+        for _ in range(0 if design else 12):
             if time.monotonic() > end:
                 break
             draws += 1
@@ -398,7 +408,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         if best is None:
             continue
         here, idle = best, 0
-        while idle < PATIENCE and time.monotonic() < end and here.measure.score < enough:
+        while (idle < PATIENCE or design) and time.monotonic() < end and here.measure.score < enough:
             tries += 1
             draft = changed(here.draft, rng, identity)
             if rng.random() < 0.3:
