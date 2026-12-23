@@ -59,7 +59,7 @@ def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: 
 
     def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
         theme, seed = job
-        made, why = compose(worker, theme, seed, known, seconds=8, minutes=minutes)
+        made, why = compose(worker, theme, seed, known, minutes=minutes)
         said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
         return {"theme": theme.name, "seed": seed, "why": why, "result": f"{theme.name} {seed}: {said}"} | ({"puzzle": made} if made else {})
 

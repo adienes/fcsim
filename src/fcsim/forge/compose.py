@@ -38,6 +38,7 @@ FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 COMBATS = 250  # ways to block; a board with more is another kind of puzzle
 SPARE = list(dict.fromkeys(card for theme in THEMES for zone, _, _, pool in theme.mine if zone == "hand" for card in pool))
 TIGHTER = {"life": 1, "library": 1, "poison": -1, "lands": -1, "my life": -1}  # the way a theme's number is turned to make winning harder
+PATIENCE = 30  # changes without a harder puzzle, and a draft is left
 WORTH_KEEPING = 30  # the score below which a composed puzzle is not written down
 
 
@@ -217,13 +218,18 @@ class Measure:
 _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
 
 
+def on_theme(search: Search, key: list[str]) -> bool:
+    """Whether the strategy plays one of these cards."""
+    nodes = [search.nodes[k] for k in search.pages()]
+    return any(n.mine and n.frame["decision"] == "choose_action" and (m := _PLAYED.match(n.word(n.best))) and m[1] in key for n in nodes)
+
+
 def measure(search: Search, key: list[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     """Looks into every answer on the way of a won search's strategy. `key`: cards one of which the solver has to play for the
     puzzle to be on its theme."""
     book = search.book()
     pages = search.pages()
     mine = [k for k in pages if search.nodes[k].mine]
-    played = {m[1] for k in mine if search.nodes[k].frame["decision"] == "choose_action" and (m := _PLAYED.match(search.nodes[k].word(search.nodes[k].best)))}
     seen: dict[int, tuple[int, int, int]] = {}
     for n, at in enumerate([k for k in mine if len(search.nodes[k].replies) > 1][:most]):
         node = search.nodes[at]
@@ -244,7 +250,7 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
         seen[search.places[at]] = (len(values), len(losing), traps)
     root = search.nodes[search.root]
     first = [search.known(root, i) is not False for i in range(len(root.then))] if root.mine else []
-    return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or bool(played & set(key)), book, seen)
+    return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or on_theme(search, key), book, seen)
 
 
 @dataclass
@@ -271,30 +277,37 @@ def shortest(worker: ForgeWorker, position: Mapping, goal: str, seconds: float, 
     return search
 
 
-def solved(worker: ForgeWorker, draft: Draft, seconds: float) -> Solved:
-    """The draft solved and measured; raises `OutOfBudget`, `TooWide` or `ValueError` where it is not."""
-    position = draft.position()
-    search = shortest(worker, position, draft.theme.goal, seconds)
-    search.deadline = time.monotonic() + seconds
-    return Solved(draft, position, search, measure(search, draft.key(), most=12, looked=8, games=40))
+def won(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None = None) -> Search:
+    """The won search of a draft; raises where it is not won, or not in the time. `like`: the search of a draft much like it,
+    which knows what tends to win here."""
+    search = Search(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=seconds)
+    search.combats = COMBATS
+    if like:
+        search.luck = {k: list(v) for k, v in like.luck.items()}
+    if not search.solve():
+        raise ValueError("not won")
+    return search
 
 
-def tightened(worker: ForgeWorker, found: Solved, seconds: float, end: float) -> Solved:
-    """The hardest of the same cards with the theme's number turned as far as they still win: what is left over is what makes a
-    short cut."""
-    best = found
-    step = 4 if found.draft.theme.tight in ("life", "library") else 2
-    way = TIGHTER[found.draft.theme.tight]
-    while step and time.monotonic() < end:
-        draft = found.draft.turned(found.draft.number + way * step)
+def solved(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None = None) -> Solved:
+    """The draft won, its number then turned as far as that stays so, and measured: what is left over is what makes a short
+    cut. Raises where it is not won in `seconds`. The measure is a quick one."""
+    if not Unopposed(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=0.7).solve():
+        raise ValueError("not won")  # not even against no one
+    search = won(worker, draft, seconds, like)
+    way, step = TIGHTER[draft.theme.tight], 4 if like is None and draft.theme.tight in ("life", "library") else 1
+    while step:
+        tighter = draft.turned(draft.number + way * step)
         try:
-            if draft.number == found.draft.number or not Unopposed(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=1.0).solve():
-                raise ValueError("not won")
-            found = solved(worker, draft, seconds)
-            best = max(best, found, key=lambda s: s.measure.score)
+            if tighter.number == draft.number:
+                break
+            draft, search = tighter, won(worker, tighter, 0.8, search)
         except (ValueError, KeyError, TooWide, OutOfBudget):
             step //= 2
-    return best
+    if not on_theme(search, draft.key()):
+        raise ValueError("its own cards idle")
+    search.deadline = time.monotonic() + 2.5
+    return Solved(draft, search.position, search, measure(search, draft.key(), most=10, looked=10, games=20))
 
 
 def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[str]]) -> Draft:
@@ -332,62 +345,82 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
     return new
 
 
-def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], *, seconds: float = 12.0, minutes: float = 3.0,
-            enough: float = 60.0) -> tuple[dict | None, str]:
+def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], *, seconds: float = 2.0, minutes: float = 3.0,
+            enough: float = 44.0) -> tuple[dict | None, str]:
     """A puzzle of a theme, or why this seed gave none: a won draw, then changed for `minutes`, each change kept that leaves
     it won and no easier."""
     rng = random.Random(seed)
     end = time.monotonic() + minutes * 60
-    best: Solved | None = None
-    why = "no draw was won"
-    draws = 0
     lo, hi = theme.span
-    while time.monotonic() < end - minutes * 42:  # many rough draws, the best of them to work on
+    draws = tries = kept = 0
+    why = "no draw was won"
+    best: Solved | None = None
+    began = 0.0
+
+    def a_draw() -> Draft | None:
+        draft = draw(theme, rng, identity)
+        for _ in range(3):  # a number at which it is won against no one, at least
+            draft = draft.turned(rng.randint(lo, hi))
+            if Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=0.5).solve():
+                return draft
+        return None
+
+    def attempt(draft: Draft | None, limit: float, like: Search | None = None) -> Solved | None:
+        nonlocal why
         try:
-            draft = draw(theme, rng, identity)
-            for _ in range(3):  # a number at which it is won against no one, at least
-                draft = draft.turned(rng.randint(lo, hi))
-                if Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=0.6).solve():
-                    break
-            else:
-                continue
-            draws += 1
-            found = tightened(worker, solved(worker, draft, 2.5), 2.5, end - minutes * 42)
-            if best is None or found.measure.score > best.measure.score:
-                best = found
+            return solved(worker, draft, limit, like) if draft else None
         except (ValueError, KeyError, TooWide, OutOfBudget) as exc:
             why = f"no draw was won: {str(exc)[:60]}"
         except ForgeError:
             worker.kill()
-    if best is None:
-        return None, why
-    began, tries, kept = best.measure.score, 0, 0
-    while time.monotonic() < end and best.measure.score < enough:
-        tries += 1
-        try:
-            draft = changed(best.draft, rng, identity)
+        return None
+
+    while time.monotonic() < end and (best is None or best.measure.score < enough):
+        # some rough draws, then the best of them worked on until it gets no harder; then, if it is not hard, others
+        for _ in range(12):
+            if time.monotonic() > end:
+                break
+            draws += 1
+            try:
+                found = attempt(a_draw(), seconds / 2)
+            except (ValueError, KeyError, TooWide, OutOfBudget):
+                continue
+            except ForgeError:
+                worker.kill()
+                continue
+            if found and (best is None or found.measure.score > best.measure.score):
+                best, began = found, found.measure.score
+        if best is None:
+            continue
+        here, idle = best, 0
+        while idle < PATIENCE and time.monotonic() < end and here.measure.score < enough:
+            tries += 1
+            draft = changed(here.draft, rng, identity)
             if rng.random() < 0.3:
                 draft = changed(draft, rng, identity)
-            if not Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=1.0).solve():
-                continue  # not to be won even against no one
-            other = solved(worker, draft, seconds)
-        except (ValueError, TooWide, OutOfBudget, KeyError):
-            continue
-        except ForgeError:
-            worker.kill()
-            continue
-        if other.measure.score >= best.measure.score - 3:  # nearly as good may be better once it is tight
-            other = tightened(worker, other, seconds, end)
-        if other.measure.score >= best.measure.score:
-            kept += other.measure.score > best.measure.score
-            best = other
+            other = attempt(draft, seconds, here.search)
+            idle += 1
+            if other and other.measure.score >= here.measure.score:
+                if other.measure.score > here.measure.score:
+                    kept, idle = kept + 1, 0
+                here = other
+        if here.measure.score > best.measure.score:
+            best = here
+        if best.measure.score >= WORTH_KEEPING:
+            break
+        best = None if time.monotonic() < end - minutes * 20 else best  # begin again with others while there is time to
+    if best is None:
+        return None, why
     if not best.measure.on_theme or best.measure.score < WORTH_KEEPING:
         return None, f"dull: {best.measure.score:.0f} after {tries} changes" + ("" if best.measure.on_theme else ", its own cards idle")
-    best.search.deadline = time.monotonic() + 60
-    try:
+    try:  # by the shortest win there is, and with every answer looked into
+        best.search = shortest(worker, best.position, theme.goal, 40, best.search.book())
+        best.search.deadline = time.monotonic() + 60
         best.measure = measure(best.search, best.draft.key())
-    except OutOfBudget:
-        pass  # the quicker measure stands
+    except (OutOfBudget, TooWide, ValueError) as exc:
+        return None, f"not measured: {type(exc).__name__} {str(exc)[:60]}"
+    if not best.measure.on_theme or best.measure.score < WORTH_KEEPING:
+        return None, f"{best.measure.score:.0f} at a closer look, after {tries} changes"
     note = f"best of {draws} draws {began:.0f}, to {best.measure.score:.0f} in {kept} of {tries} changes"
     book = best.search.book()
     try:
