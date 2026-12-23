@@ -1,0 +1,1902 @@
+{
+ "id": "gandalf-fcba5579-t45",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 45,
+  "round": 12,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 31,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 48,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 189,
+      "name": "Spectator Seating",
+      "types": "Land",
+      "text": "Spectator Seating enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 190,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 191,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 192,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 193,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 194,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 195,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 196,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 197,
+      "name": "Mystic Sanctuary",
+      "types": "Land - Island",
+      "text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+     },
+     {
+      "id": 198,
+      "name": "Venser, Shaper Savant",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Chameleon, Master of Disguise",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Land Tax",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle."
+     },
+     {
+      "id": 201,
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Bloodstained Mire: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 202,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 203,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 204,
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you."
+     },
+     {
+      "id": 205,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 206,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 207,
+      "name": "Jace, Telepath Unbound",
+      "types": "Legendary Planeswalker - Jace",
+      "text": "[+1]: Up to one target creature gets -2/-0 until your next turn.\\n[-3]: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.\\n[-9]: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 208,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "power": 7,
+      "toughness": 10,
+      "equipped_by": [
+       "Wizard's Staff"
+      ],
+      "keywords": [
+       "Prowess"
+      ],
+      "counters": {
+       "+1/+1": 7
+      }
+     },
+     {
+      "id": 209,
+      "name": "Wizard's Staff",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)\\nIf an ability of equipped creature triggers, that ability triggers an additional time.\\nEquip Wizard {1}\\nEquip {3}",
+      "attached_to": "Vivi Ornitier",
+      "attached_to_id": 208,
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 210,
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\\n{T}: Add one mana of any color among legendary permanents you control.\\n{3}, {T}, Exile Plaza of Heroes: Target legendary creature gains hexproof and indestructible until end of turn."
+     },
+     {
+      "id": 211,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 14,
+    "lands_untapped": 14,
+    "mana_available": 23,
+    "mana_sources": [
+     "Spectator Seating: {T}: Add {R} or {W}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "City of Brass: {T}: Add one mana of any color.",
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}.",
+     "Training Center: {T}: Add {U} or {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Mystic Sanctuary: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Talisman of Creativity: {T}: Add {C}. / {T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Vivi Ornitier: {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each t…",
+     "Plaza of Heroes: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast a legendary spell. / {T}: Add one mana of any color among legendary permanents you control."
+    ],
+    "graveyard": [
+     "Arid Mesa",
+     "Island",
+     "Lórien Revealed",
+     "Plains",
+     "Fact or Fiction",
+     "Ancestral Vision",
+     "Get Lost",
+     "Narset's Reversal",
+     "Samut, Tyrant of Naktamun",
+     "Kitsa, Otterball Elite",
+     "Kaza, Roil Chaser",
+     "Vraska, Soul of Stone",
+     "Gandalf, Goblins' Bane",
+     "Command Tower",
+     "Ponder",
+     "Sea Gate Restoration",
+     "Generous Gift",
+     "Ashling, Rekindled",
+     "Swords to Plowshares",
+     "Talrand, Sky Summoner",
+     "Gifts Ungiven",
+     "Island",
+     "Surge to Victory"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Arid Mesa",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Fact or Fiction",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Ancestral Vision",
+      "types": "Sorcery",
+      "mana_value": 0
+     },
+     {
+      "name": "Get Lost",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Narset's Reversal",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Samut, Tyrant of Naktamun",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Kitsa, Otterball Elite",
+      "types": "Legendary Creature - Otter Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Kaza, Roil Chaser",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Gandalf, Goblins' Bane",
+      "types": "Legendary Creature - Avatar Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Command Tower",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Sea Gate Restoration",
+      "types": "Sorcery",
+      "mana_value": 7
+     },
+     {
+      "name": "Generous Gift",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Ashling, Rekindled",
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "mana_value": 2
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Talrand, Sky Summoner",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Gifts Ungiven",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Surge to Victory",
+      "types": "Sorcery",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 23,
+    "exile": [
+     "Part the Waterveil",
+     "Karn's Temporal Sundering",
+     "Cyclonic Rift",
+     "Time Warp"
+    ]
+   },
+   {
+    "name": "Henzie \"Toolbox\" Torre",
+    "life": 6,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 77,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Gandalf, Party Guest": 9
+    },
+    "command_zone": [
+     {
+      "id": 317,
+      "name": "Henzie \"Toolbox\" Torre",
+      "mana_cost": "{B}{R}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Devil Rogue",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost. (You may choose to cast that spell for its blitz cost. If you do, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)\\nBlitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 306,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 307,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 308,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 309,
+      "name": "Spire Garden",
+      "types": "Land",
+      "text": "Spire Garden enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 310,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 311,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 312,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 313,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 314,
+      "name": "Smoldering Marsh",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nSmoldering Marsh enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 315,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 316,
+      "name": "Greater Good",
+      "types": "Enchantment",
+      "text": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Farseek",
+     "Nature's Lore",
+     "Deadly Rollick",
+     "Terminate",
+     "Verdant Catacombs",
+     "Bloodstained Mire",
+     "Noxious Gearhulk"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Deadly Rollick",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Terminate",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Verdant Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Noxious Gearhulk",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 7,
+    "known_hand": [
+     "Disciple of Bolas",
+     "Archpriest of Shadows",
+     "Treeshaker Chimera",
+     "Riveteers Ascendancy"
+    ]
+   },
+   {
+    "name": "Flubs",
+    "life": 27,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 69,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 113,
+      "name": "Flubs, the Fool",
+      "mana_cost": "{G}{U}{R}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Frog Scout",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "You may play an additional land on each of your turns.\\nWhenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 99,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 100,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 101,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 102,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 103,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 104,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 105,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 106,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 107,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 108,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 109,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 110,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 111,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 85,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 87,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 89,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Dreamroot Cascade",
+      "types": "Land",
+      "text": "Dreamroot Cascade enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 94,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Rejuvenating Springs",
+      "types": "Land",
+      "text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 98,
+      "name": "Avenger of Zendikar",
+      "types": "Creature - Elemental",
+      "text": "When Avenger of Zendikar enters, create a 0/1 green Plant creature token for each land you control.\\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+      "power": 5,
+      "toughness": 5,
+      "sick": true
+     },
+     {
+      "id": 112,
+      "name": "Tireless Provisioner",
+      "types": "Creature - Elf Scout",
+      "text": "Landfall — Whenever a land you control enters, create a Food token or a Treasure token. (Food is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" Treasure is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": 3,
+      "toughness": 2,
+      "sick": true
+     }
+    ],
+    "lands_total": 13,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Misty Rainforest",
+     "Wayward Swordtooth",
+     "Ramunap Excavator",
+     "Growth Spiral",
+     "Birds of Paradise",
+     "Dryad of the Ilysian Grove",
+     "Tatyova, Benthic Druid",
+     "Lotus Cobra",
+     "Mountain",
+     "Omnath, Locus of Rage",
+     "Island",
+     "Wild Growth",
+     "Mox Amber",
+     "Underworld Breach",
+     "Frantic Search"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Misty Rainforest",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Wayward Swordtooth",
+      "types": "Creature - Dinosaur",
+      "mana_value": 3
+     },
+     {
+      "name": "Ramunap Excavator",
+      "types": "Creature - Snake Cleric",
+      "mana_value": 3
+     },
+     {
+      "name": "Growth Spiral",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "mana_value": 1
+     },
+     {
+      "name": "Dryad of the Ilysian Grove",
+      "types": "Enchantment Creature - Nymph Dryad",
+      "mana_value": 3
+     },
+     {
+      "name": "Tatyova, Benthic Druid",
+      "types": "Legendary Creature - Merfolk Druid",
+      "mana_value": 5
+     },
+     {
+      "name": "Lotus Cobra",
+      "types": "Creature - Snake",
+      "mana_value": 2
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Omnath, Locus of Rage",
+      "types": "Legendary Creature - Elemental",
+      "mana_value": 7
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Wild Growth",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     },
+     {
+      "name": "Mox Amber",
+      "types": "Legendary Artifact",
+      "mana_value": 0
+     },
+     {
+      "name": "Underworld Breach",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Frantic Search",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 15
+   }
+  ],
+  "hand": [
+   {
+    "id": 116,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   },
+   {
+    "id": 117,
+    "name": "Akroma's Will",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Choose one. If you control a commander as you cast this spell, you may choose both.\\n• Creatures you control gain flying, vigilance, and double strike until end of turn.\\n• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 21
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Flubs": 27,
+   "Henzie \"Toolbox\" Torre": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 10,
+  "widest_choice": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   0,
+   1
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Island"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Island",
+      "kind": "play_land",
+      "card_id": 633
+     },
+     {
+      "index": 1,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 637
+     },
+     {
+      "index": 2,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 3,
+      "label": "Activate Jace, Telepath Unbound: +1: Up to one target creature gets -2/-0 until your next turn.",
+      "kind": "activate",
+      "card_id": 636
+     },
+     {
+      "index": 4,
+      "label": "Activate Jace, Telepath Unbound: -3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.",
+      "kind": "activate",
+      "card_id": 636
+     },
+     {
+      "index": 5,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 6,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 7,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Activate Jace, Telepath Unbound: +1: Up to one target creature gets -2/-0 until your next turn."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 637
+     },
+     {
+      "index": 1,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 2,
+      "label": "Activate Jace, Telepath Unbound: +1: Up to one target creature gets -2/-0 until your next turn.",
+      "kind": "activate",
+      "card_id": 636
+     },
+     {
+      "index": 3,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 4,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 5,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Jace, Telepath Unbound",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Avenger of Zendikar 5/5 (Flubs's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Avenger of Zendikar 5/5 (Flubs's, Battlefield)",
+      "id": 408,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Plant Token 0/1 (Flubs's, Battlefield) (13 copies)",
+      "id": 844,
+      "types": "Creature - Plant",
+      "copies": 13
+     },
+     {
+      "index": 2,
+      "label": "Tireless Provisioner 3/2 (Flubs's, Battlefield)",
+      "id": 494,
+      "types": "Creature - Elf Scout",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Venser, Shaper Savant 2/2 (yours, Battlefield)",
+      "id": 688,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Chameleon, Master of Disguise 2/2 (yours, Battlefield)",
+      "id": 697,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vivi Ornitier 7/10 (yours, Battlefield)",
+      "id": 690,
+      "types": "Legendary Creature - Wizard",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 637
+     },
+     {
+      "index": 1,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 3,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 693
+     },
+     {
+      "index": 4,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 637
+     },
+     {
+      "index": 1,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 2,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Gandalf, Party Guest",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Akroma's Will without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Akroma's Will without paying its mana cost",
+      "id": 637,
+      "mana_value": 4,
+      "max_mana_value": 8,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_modes",
+    "source": "Akroma's Will",
+    "title": "Choose modes",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Creatures you control gain flying, vigilance, and double strike until end of turn.",
+     "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Creatures you control gain flying, vigilance, and double strike until end of turn."
+     },
+     {
+      "index": 1,
+      "label": "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Vivi Ornitier (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     4,
+     8,
+     11
+    ],
+    "labels": [
+     "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+     "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+     "Attack Flubs, 25 life, 15 untapped creature(s)",
+     "Attack Flubs, 25 life, 15 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Attack Flubs, 25 life, 15 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 5,
+      "label": "Attack Flubs, 25 life, 15 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Attack Flubs, 25 life, 15 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Henzie \"Toolbox\" Torre, 4 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 11,
+      "label": "Attack Flubs, 25 life, 15 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Venser, Shaper Savant 2/2 [Flash, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 688
+     },
+     {
+      "group": 1,
+      "label": "Chameleon, Master of Disguise 2/2 [Flash, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 697
+     },
+     {
+      "group": 2,
+      "label": "Vivi Ornitier 11/14 [Flying, Vigilance, Double Strike, Lifelink, Indestructible]",
+      "id": 690
+     },
+     {
+      "group": 3,
+      "label": "Gandalf, Party Guest 3/4 [Flying, Vigilance, Double Strike, Lifelink, Indestructible]",
+      "id": 302
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Gandalf",
+    "round": 12,
+    "turn": 45,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Bloodstained Mire: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 612
+     },
+     {
+      "index": 1,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 657
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-0/gen-001-cand-05/2026-12-21_014856_forge-gandalf-flubs-henzie-toolbox-torre_2026",
+  "game": 2,
+  "seed": 112026,
+  "turn": 45,
+  "lost": [
+   "Gandalf: Sea Gate Restoration (621)'s Effect: You have no maximum hand size for the rest of the game."
+  ]
+ },
+ "position": {
+  "round": 12,
+  "names": [
+   "Flubs",
+   "Gandalf",
+   "Henzie \"Toolbox\" Torre"
+  ],
+  "board": [
+   "turn=45",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=27",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=",
+   "p0library=Anger|Set:SLZ|Art:1;Song of Creation|Set:IKO|Art:1;Azusa, Lost but Seeking|Set:CMM|Art:1;Eruth, Tormented Prophet|Set:DBL|Art:1;Farseek|Set:PF27|Art:1;Arcane Signet|Set:TRC|Art:1;Conduit of Worlds|Set:MSC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Grapeshot|Set:MSC|Art:1;Breeding Pool|Set:TRK|Art:1;Frontier Bivouac|Set:ECC|Art:1;Pongify|Set:TRC|Art:1;Jeska's Will|Set:SOA|Art:1;Crop Rotation|Set:SOA|Art:1;Chaos Warp|Set:MBC|Art:1;Cultivate|Set:TRC|Art:1;Wooded Foothills|Set:MH3|Art:1;Noxious Revival|Set:MB2|Art:1;Wonder|Set:TDC|Art:1;Nature's Lore|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Mishra's Bauble|Set:MB2|Art:1;Containment Construct|Set:SOC|Art:1;Cinder Glade|Set:MSC|Art:1;Faithless Looting|Set:SOC|Art:1;Brain Freeze|Set:SOA|Art:1;Ornithopter|Set:SLZ|Art:1;Strike It Rich|Set:H2R|Art:1;Abundance|Set:CMM|Art:1;Sensei's Divining Top|Set:SLZ|Art:1;Yavimaya Coast|Set:SOC|Art:1;Sol Ring|Set:TRC|Art:1;Oracle of Mul Daya|Set:EOC|Art:1;Three Visits|Set:MSC|Art:1;Icetill Explorer|Set:EOE|Art:1;Explore|Set:PF26|Art:1;Summer Bloom|Set:2X2|Art:1;Rampaging Baloths|Set:EOC|Art:1;Mina and Denn, Wildborn|Set:PLST|Art:1;Evolving Wilds|Set:TRC|Art:1;Tormod's Crypt|Set:MB2|Art:1;Birgi, God of Storytelling|Set:KHM|Art:1;Courser of Kruphix|Set:CMM|Art:1;Steam Vents|Set:TRK|Art:1;Crucible of Worlds|Set:NAC|Art:1;Case of the Locked Hothouse|Set:MKM|Art:1;Rampant Growth|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Valakut Exploration|Set:ZNR|Art:1;Life from the Loam|Set:SLZ|Art:1;Rograkh, Son of Rohgahh|Set:CMR|Art:1;Loot, Exuberant Explorer|Set:FDC|Art:1;Exploration|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Zuran Orb|Set:MH2|Art:1;Ketria Triome|Set:PLST|Art:1;Fabled Passage|Set:TRC|Art:1;Island|Set:MDD|Art:1;Bountiful Landscape|Set:TDC|Art:1;Mountain|Set:MDD|Art:1;Rootbound Crag|Set:MSC|Art:1;Druid Class|Set:AFR|Art:1;Scalding Tarn|Set:SPG|Art:1;Scute Swarm|Set:TRC|Art:1;Six|Set:MH3|Art:1;Lotus Petal|Set:MB2|Art:1;Command Tower|Set:TRC|Art:1",
+   "p0graveyard=Misty Rainforest|Set:SPG|Art:1;Wayward Swordtooth|Set:LCC|Art:1;Ramunap Excavator|Set:M3C|Art:1;Growth Spiral|Set:TRC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Dryad of the Ilysian Grove|Set:M3C|Art:1;Tatyova, Benthic Druid|Set:FDN|Art:1;Lotus Cobra|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Omnath, Locus of Rage|Set:ECC|Art:1;Island|Set:MDD|Art:1;Wild Growth|Set:SLZ|Art:1;Mox Amber|Set:HOC|Art:1;Underworld Breach|Set:PZA|Art:1;Frantic Search|Set:TRC|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Sulfur Falls|Set:TRC|Art:1;Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Dreamroot Cascade|Set:SOS|Art:1|Tapped;Exotic Orchard|Set:TRC|Art:1|Tapped;Stomping Ground|Set:TRK|Art:1;Island|Set:MDD|Art:1|Tapped;Rejuvenating Springs|Set:MSC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Avenger of Zendikar|Set:ECC|Art:1|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;T:g_0_1_plant|SummonSick;Tireless Provisioner|Set:J25|Art:1|SummonSick",
+   "p0exile=",
+   "p0command=Flubs, the Fool|Set:BLC|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=31",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Island|Set:MDD|Art:1;Akroma's Will|Set:SOA|Art:1",
+   "p1library=Baral, Chief of Compliance|Set:MUL|Art:1;Flooded Strand|Set:MH3|Art:1;Comeuppance|Set:MAR|Art:1;Aetherize|Set:FDN|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Mana Confluence|Set:EOS|Art:1;Roaming Throne|Set:LCI|Art:1;Baral's Expertise|Set:TDC|Art:1;Relic of Legends|Set:MSC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Apex of Power|Set:AFC|Art:1;Preordain|Set:SOA|Art:1;Delay|Set:TSR|Art:1;Will of the Jeskai|Set:TDC|Art:1;Temporal Manipulation|Set:MB2|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Raugrin Triome|Set:IKO|Art:1;Wooded Foothills|Set:MH3|Art:1;Brainstorm|Set:TRC|Art:1;Flame of Anor|Set:HOC|Art:1;Arcane Signet|Set:TRC|Art:1;Polluted Delta|Set:MH3|Art:1;Disrupt Decorum|Set:TRC|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Scalding Tarn|Set:SPG|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Marsh Flats|Set:SPG|Art:1;Path to Exile|Set:TRC|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Steam Vents|Set:TRK|Art:1;Misty Rainforest|Set:SPG|Art:1;Talisman of Progress|Set:TRC|Art:1;Island|Set:MDD|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;March of Swirling Mist|Set:NEO|Art:1;Swan Song|Set:EOC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Savage Beating|Set:MAR|Art:1;Azorius Signet|Set:FRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Sea of Clouds|Set:TRC|Art:1",
+   "p1graveyard=Arid Mesa|Set:SPG|Art:1;Island|Set:MDD|Art:1;Lórien Revealed|Set:HOC|Art:1;Plains|Set:MDD|Art:1;Fact or Fiction|Set:FRC|Art:1;Ancestral Vision|Set:TDC|Art:1;Get Lost|Set:PSPL|Art:1;Narset's Reversal|Set:TDC|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Command Tower|Set:TRC|Art:1;Ponder|Set:TRC|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Generous Gift|Set:SLZ|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Swords to Plowshares|Set:TRC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Island|Set:MDD|Art:1;Surge to Victory|Set:SOC|Art:1|Id:679",
+   "p1battlefield=Spectator Seating|Set:MSC|Art:1;Sol Ring|Set:TRC|Art:1;City of Brass|Set:TMC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Training Center|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Land Tax|Set:SLZ|Art:1;Bloodstained Mire|Set:MH3|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Talisman of Creativity|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1|Transformed|Counters:LOYALTY=3;Vivi Ornitier|Set:FIN|Art:1|Id:690|Counters:P1P1=7;Wizard's Staff|Set:HOB|Art:1|AttachedTo:690;Plaza of Heroes|Set:MSC|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander",
+   "p1exile=Part the Waterveil|Set:PIO|Art:1|Id:603|ExiledWith:603;Karn's Temporal Sundering|Set:DOM|Art:1|Id:639|ExiledWith:639;Cyclonic Rift|Set:SOA|Art:1|ExiledWith:841;Time Warp|Set:MSC|Art:1|ExiledWith:679",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=6",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Disciple of Bolas|Set:TDC|Art:1;Archpriest of Shadows|Set:MOM|Art:1;Treeshaker Chimera|Set:NCC|Art:1;Riveteers Ascendancy|Set:SNC|Art:1",
+   "p2library=Birds of Paradise|Set:SLZ|Art:1;Industrial Advancement|Set:NCC|Art:1;Malakir Rebirth|Set:ZNR|Art:1;Swamp|Set:MDD|Art:1;Junji, the Midnight Sky|Set:TDC|Art:1;Woodfall Primus|Set:LTC|Art:1;Bringer of the Last Gift|Set:LCI|Art:1;Rampant Growth|Set:TRC|Art:1;Savage Lands|Set:MSC|Art:1;Ancient Brass Dragon|Set:HBG|Art:1;Evolutionary Leap|Set:NCC|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Atsushi, the Blazing Sky|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Victimize|Set:TDC|Art:1;Forest|Set:MDD|Art:1;Delighted Halfling|Set:HOC|Art:1;Archon of Cruelty|Set:FRC|Art:1;Mountain|Set:MDD|Art:1;Twilight Mire|Set:SOC|Art:1;Stomping Ground|Set:TRK|Art:1;Massacre Wurm|Set:FDN|Art:1;Forest|Set:MDD|Art:1;Primeval Herald|Set:J25|Art:1;Phyrexian Delver|Set:MOC|Art:1;Garruk's Uprising|Set:ECC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Druid of Purification|Set:DRC|Art:1;Forest|Set:MDD|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Blood Crypt|Set:TRK|Art:1;Chainer, Nightmare Adept|Set:J21|Art:1;Bane of Progress|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Roxanne, Starfall Savant|Set:OTJ|Art:1;Sulfurous Springs|Set:FRC|Art:1;Mikaeus, the Unhallowed|Set:CMM|Art:1;Dragonskull Summit|Set:TRC|Art:1;Ravenous Chupacabra|Set:MKC|Art:1;Karplusan Forest|Set:EOC|Art:1;Honest Rutstein|Set:OTJ|Art:1;Etali, Primal Conqueror|Set:MOM|Art:1;Command Tower|Set:TRC|Art:1;Timeless Witness|Set:TDC|Art:1;Swamp|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Llanowar Elves|Set:SLZ|Art:1;Birthing Ritual|Set:MH3|Art:1;Ilharg, the Raze-Boar|Set:RVR|Art:1;Swamp|Set:MDD|Art:1;Living Death|Set:TDC|Art:1;Kokusho, the Evening Star|Set:PLST|Art:1;Goreclaw, Terror of Qal Sisma|Set:PIO|Art:1;Cinder Glade|Set:MSC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Ziatora, the Incinerator|Set:M3C|Art:1;Forest|Set:MDD|Art:1;Luxury Suite|Set:MSC|Art:1;Skullclamp|Set:TRC|Art:1;Rampant Rejuvenator|Set:FIC|Art:1;Beast Within|Set:TRC|Art:1;Wooded Foothills|Set:MH3|Art:1;Arcane Signet|Set:TRC|Art:1;Birthing Pod|Set:SLC|Art:1;Protean Hulk|Set:RVR|Art:1;Blasphemous Act|Set:MSC|Art:1;Life's Legacy|Set:NCC|Art:1;Reanimate|Set:MAR|Art:1;Llanowar Wastes|Set:SOC|Art:1;Giant Adephage|Set:DSC|Art:1;Kogla, the Titan Ape|Set:IKO|Art:1;Etali, Primal Storm|Set:FDN|Art:1;Seedguide Ash|Set:PLST|Art:1;Ojer Kaslem, Deepest Growth|Set:LCI|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1",
+   "p2graveyard=Farseek|Set:PF27|Art:1;Nature's Lore|Set:TRC|Art:1;Deadly Rollick|Set:TLE|Art:1;Terminate|Set:TRC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Bloodstained Mire|Set:MH3|Art:1;Noxious Gearhulk|Set:TDC|Art:1",
+   "p2battlefield=Overgrown Tomb|Set:TRK|Art:1|Tapped;Woodland Cemetery|Set:SOC|Art:1|Tapped;Ziatora's Proving Ground|Set:SNC|Art:1|Tapped;Spire Garden|Set:TMC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Exotic Orchard|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Smoldering Marsh|Set:TRC|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Greater Good|Set:MSC|Art:1",
+   "p2exile=",
+   "p2command=Henzie \"Toolbox\" Torre|Set:NCC|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [
+   {
+    "player": 1,
+    "token": false,
+    "place": 10,
+    "of": "Venser, Shaper Savant",
+    "except": {
+     "NewName": "Chameleon, Master of Disguise",
+     "Choices": "Creature.YouCtrl+Other",
+     "SpellDescription": "You may have NICKNAME enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 9,
+    "to": 2
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Flubs, the Fool",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 5
+   },
+   {
+    "owner": 2,
+    "commander": "Henzie \"Toolbox\" Torre",
+    "n": 2
+   }
+  ]
+ }
+}

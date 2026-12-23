@@ -1,0 +1,1902 @@
+{
+ "id": "breya-d0700619-t33",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 33,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 13,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 76,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 86,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 87,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 88,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 89,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 90,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 91,
+      "name": "Krark-Clan Ironworks",
+      "types": "Artifact",
+      "text": "Sacrifice an artifact: Add {C}{C}."
+     },
+     {
+      "id": 92,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 93,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 95,
+      "name": "Tezzeret, Master of the Bridge",
+      "types": "Legendary Planeswalker - Tezzeret",
+      "text": "Creature and planeswalker spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)\\n[+2]: Tezzeret, Master of the Bridge deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.\\n[-3]: Return target artifact card from your graveyard to your hand.\\n[-8]: Exile the top ten cards of your library. Put all artifac…",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 96,
+      "name": "Reckless Fireweaver",
+      "types": "Creature - Human Artificer",
+      "text": "Whenever an artifact you control enters, Reckless Fireweaver deals 1 damage to each opponent.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 97,
+      "name": "Weapons Manufacturing",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\""
+     },
+     {
+      "id": 98,
+      "name": "Vault of Whispers",
+      "types": "Artifact Land",
+      "text": "(Vault of Whispers isn't a spell.)\\n{T}: Add {B}."
+     },
+     {
+      "id": 99,
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Add {C}{C}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Swamp: {T}: Add {B}.",
+     "Krark-Clan Ironworks: Sacrifice an artifact: Add {C}{C}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Vault of Whispers: {T}: Add {B}.",
+     "Ashnod's Altar: Sacrifice a creature: Add {C}{C}."
+    ],
+    "graveyard": [
+     "Polluted Delta",
+     "Thoughtcast",
+     "Mystic Forge",
+     "Counterspell",
+     "Skullclamp",
+     "Myr Battlesphere",
+     "Sword of the Meek"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Polluted Delta",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Thoughtcast",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Mystic Forge",
+      "types": "Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     },
+     {
+      "name": "Myr Battlesphere",
+      "types": "Artifact Creature - Myr Construct",
+      "mana_value": 7
+     },
+     {
+      "name": "Sword of the Meek",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 7
+   },
+   {
+    "name": "Cloud",
+    "life": 36,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 202,
+      "name": "Cloud, Ex-SOLDIER",
+      "mana_cost": "{2}{R}{G}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Soldier Mercenary",
+      "is_commander": true,
+      "times_cast": 0,
+      "text": "Haste\\nWhen Cloud enters, attach up to one target Equipment you control to it.\\nWhenever Cloud attacks, draw a card for each equipped attacking creature you control. Then if Cloud has power 7 or greater, create two Treasure tokens."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 195,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Brushland",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {W}. Brushland deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Hammer of Nazahn",
+      "types": "Legendary Artifact - Equipment",
+      "text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\\nEquipped creature gets +2/+0 and has indestructible.\\nEquip {4}",
+      "keywords": [
+       "Equip:4"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Fighter Class",
+      "types": "Enchantment - Class",
+      "text": "(Gain the next level as a sorcery to add its ability.)\\nWhen Fighter Class enters, search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\\n{1}{R}{W}: Level 2\\nEquip abilities you activate cost {2} less to activate.\\n{3}{R}{W}: Level 3\\nWhenever a creature you control attacks, up to one target creature blocks it this combat if able.",
+      "class_level": 1
+     },
+     {
+      "id": 200,
+      "name": "Bugenhagen, Wise Elder",
+      "types": "Legendary Creature - Human Shaman",
+      "text": "Reach\\nAt the beginning of your upkeep, if you control a creature with power 7 or greater, draw a card.\\n{T}: Add one mana of any color.",
+      "power": 11,
+      "toughness": 13,
+      "sick": true,
+      "equipped_by": [
+       "Colossus Hammer"
+      ],
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 201,
+      "name": "Colossus Hammer",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +10/+10 and loses flying.\\nEquip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Bugenhagen, Wise Elder",
+      "attached_to_id": 200,
+      "keywords": [
+       "Equip:8"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Sword of Feast and Famine",
+     "Cloud, Planet's Champion",
+     "Darksteel Plate"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Sword of Feast and Famine",
+      "types": "Artifact - Equipment",
+      "mana_value": 3
+     },
+     {
+      "name": "Cloud, Planet's Champion",
+      "types": "Legendary Creature - Human Soldier Mercenary",
+      "mana_value": 5
+     },
+     {
+      "name": "Darksteel Plate",
+      "types": "Artifact - Equipment",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Behemoth Sledge",
+     "Chaos Warp",
+     "Red XIII, Proud Warrior",
+     "Lightning Greaves",
+     "Aerith, Last Ancient",
+     "Vincent, Vengeful Atoner",
+     "Wrecking Ball Arm"
+    ]
+   },
+   {
+    "name": "Terra",
+    "life": 13,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 54,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 305,
+      "name": "Terra, Magical Adept",
+      "mana_cost": "{1}{R}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Wizard Warrior",
+      "is_commander": true,
+      "times_cast": 3,
+      "text": "When Terra enters, mill five cards. Put up to one enchantment milled this way into your hand.\\nTrance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 303,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 289,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 290,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 291,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 292,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 293,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 294,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 295,
+      "name": "Sanctum Weaver",
+      "types": "Enchantment Creature - Dryad",
+      "text": "{T}: Add X mana of any one color, where X is the number of enchantments you control.",
+      "power": 0,
+      "toughness": 2
+     },
+     {
+      "id": 296,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 298,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 299,
+      "name": "Summoner's Grimoire",
+      "types": "Artifact - Book Equipment",
+      "text": "Job select\\nEquipped creature is a Shaman in addition to its other types and has \"Whenever this creature attacks, you may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking.\"\\nAbraxas — Equip {3}",
+      "keywords": [
+       "Job select",
+       "Equip:3:Flavor Abraxas"
+      ]
+     },
+     {
+      "id": 300,
+      "name": "Summon: Yojimbo",
+      "types": "Enchantment Creature - Saga Samurai",
+      "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\\nI — Exile target artifact, enchantment, or tapped creature an opponent controls.\\nII, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.\\nIV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or g…",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Vigilance"
+      ],
+      "counters": {
+       "Lore": 2
+      }
+     },
+     {
+      "id": 301,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 302,
+      "name": "Nesting Grounds",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Move a counter from target permanent you control onto another target permanent. Activate only as a sorcery."
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 5,
+    "mana_available": 8,
+    "graveyard": [
+     "Utopia Sprawl",
+     "Summon: Anima",
+     "Cultivate",
+     "Heroic Intervention",
+     "Summon: Esper Valigarmanda",
+     "Path to Exile",
+     "Three Visits",
+     "Enlightened Tutor",
+     "Setessan Champion",
+     "Tom Bombadil",
+     "Flooded Strand",
+     "Power Conduit",
+     "Summon: Kujata",
+     "The Kami War",
+     "Verdant Catacombs",
+     "Swan Song",
+     "Fierce Guardianship",
+     "Temple Garden",
+     "Marsh Flats",
+     "City of Brass",
+     "Overgrown Tomb",
+     "Chromatic Lantern",
+     "Joshua, Phoenix's Dominant",
+     "Summon: Magus Sisters",
+     "Jukai Naturalist"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Utopia Sprawl",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     },
+     {
+      "name": "Summon: Anima",
+      "types": "Enchantment Creature - Saga Horror",
+      "mana_value": 6
+     },
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Heroic Intervention",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Summon: Esper Valigarmanda",
+      "types": "Enchantment Creature - Saga Drake",
+      "mana_value": 4
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Three Visits",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Enlightened Tutor",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Setessan Champion",
+      "types": "Creature - Human Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "Tom Bombadil",
+      "types": "Legendary Creature - God Bard",
+      "mana_value": 5
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Power Conduit",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Summon: Kujata",
+      "types": "Enchantment Creature - Saga Ox",
+      "mana_value": 6
+     },
+     {
+      "name": "The Kami War",
+      "types": "Enchantment - Saga",
+      "mana_value": 6
+     },
+     {
+      "name": "Verdant Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Swan Song",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Fierce Guardianship",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "City of Brass",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Chromatic Lantern",
+      "types": "Artifact",
+      "mana_value": 3
+     },
+     {
+      "name": "Joshua, Phoenix's Dominant",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Summon: Magus Sisters",
+      "types": "Enchantment Creature - Saga Faerie",
+      "mana_value": 5
+     },
+     {
+      "name": "Jukai Naturalist",
+      "types": "Enchantment Creature - Human Monk",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 27,
+    "exile": [
+     "Summon: Titan"
+    ],
+    "known_hand": [
+     "Moonmist",
+     "Bloodstained Mire",
+     "Mana Confluence"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swan Song",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying."
+   },
+   {
+    "id": 2,
+    "name": "Marionette Master",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Creature - Human Artificer",
+    "oracle_text": "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to Marionette Master's power.",
+    "power": 1,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Cloud": 36,
+   "Terra": 13
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 6,
+  "questions": 24,
+  "widest_choice": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+   "Activate Tezzeret, Master of the Bridge: +2: CARDNAME deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.",
+   "Cast Marionette Master {4}{B}{B}",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+   "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+  ],
+  "library": "any",
+  "runs": 30,
+  "opponents_questions": 6,
+  "opponents_answers": [
+   "choose_action: 6"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 546
+     },
+     {
+      "index": 1,
+      "label": "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+      "costs_now": "{2}{W}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 2,
+      "label": "Activate Tezzeret, Master of the Bridge: +2: CARDNAME deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.",
+      "kind": "activate",
+      "card_id": 589
+     },
+     {
+      "index": 3,
+      "label": "Activate Tezzeret, Master of the Bridge: -3: Return target artifact card from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 589
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Breya, Etherium Shaper (trigger)",
+     "Weapons Manufacturing (trigger)",
+     "Reckless Fireweaver (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Reckless Fireweaver (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Weapons Manufacturing (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Breya, Etherium Shaper (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Sword of the Meek (trigger) (2 copies)",
+     "Sword of the Meek (trigger) (2 copies)",
+     "Reckless Fireweaver (trigger) (2 copies)",
+     "Reckless Fireweaver (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Sword of the Meek (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Reckless Fireweaver (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Reckless Fireweaver (trigger)",
+     "Weapons Manufacturing (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Reckless Fireweaver (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Weapons Manufacturing (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Sword of the Meek",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Tezzeret, Master of the Bridge: +2: CARDNAME deals X damage to each opponent, where X is the number of artifacts you control. You gain X life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 546
+     },
+     {
+      "index": 1,
+      "label": "Activate Tezzeret, Master of the Bridge: +2: CARDNAME deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.",
+      "kind": "activate",
+      "card_id": 589
+     },
+     {
+      "index": 2,
+      "label": "Activate Tezzeret, Master of the Bridge: -3: Return target artifact card from your graveyard to your hand.",
+      "kind": "activate",
+      "card_id": 589
+     },
+     {
+      "index": 3,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 4,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Marionette Master {4}{B}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 546
+     },
+     {
+      "index": 1,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 2,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Marionette Master",
+    "title": "Pay to prevent an effect",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Don't pay"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Put three +1/+1 counters on CARDNAME"
+     },
+     {
+      "index": 1,
+      "label": "Don't pay"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 1,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cloud, 17 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 23 life",
+      "id": 1
+     },
+     {
+      "index": 1,
+      "label": "Cloud, 17 life",
+      "id": 2
+     },
+     {
+      "index": 2,
+      "label": "Tezzeret, Master of the Bridge (yours, Battlefield)",
+      "id": 589,
+      "types": "Legendary Planeswalker - Tezzeret"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     8,
+     8
+    ],
+    "labels": [
+     "Munitions — Artifact (2 copies)",
+     "Munitions — Artifact (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 576,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 544,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Vault of Whispers — Artifact Land",
+      "id": 598,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 508,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 201,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 841,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 842,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 584,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Munitions — Artifact (2 copies)",
+      "id": 845,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 9,
+      "label": "Servo Token — Artifact Creature - Servo (3 copies)",
+      "id": 850,
+      "mana_value": 0,
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Marionette Master (trigger) (2 copies)",
+     "Marionette Master (trigger) (2 copies)",
+     "Munitions (trigger) (2 copies)",
+     "Munitions (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Marionette Master (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Munitions (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cloud, 17 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 23 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Cloud, 17 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Tezzeret, Master of the Bridge (yours, Battlefield)",
+      "id": 589,
+      "types": "Legendary Planeswalker - Tezzeret",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Reckless Fireweaver 1/3 (yours, Battlefield)",
+      "id": 565,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Breya, Etherium Shaper 4/4 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Artifact Creature - Human",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token 2/3 (yours, Battlefield)",
+      "id": 841,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token 1/1 (yours, Battlefield)",
+      "id": 842,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Marionette Master 1/3 (yours, Battlefield)",
+      "id": 546,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Servo Token 1/1 (yours, Battlefield) (3 copies)",
+      "id": 850,
+      "types": "Artifact Creature - Servo",
+      "copies": 3
+     },
+     {
+      "index": 9,
+      "label": "Bugenhagen, Wise Elder 11/13 (Cloud's, Battlefield)",
+      "id": 614,
+      "types": "Legendary Creature - Human Shaman",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cloud, 17 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 23 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Cloud, 17 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Tezzeret, Master of the Bridge (yours, Battlefield)",
+      "id": 589,
+      "types": "Legendary Planeswalker - Tezzeret",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Reckless Fireweaver 1/3 (yours, Battlefield)",
+      "id": 565,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Breya, Etherium Shaper 4/4 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Artifact Creature - Human",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token 2/3 (yours, Battlefield)",
+      "id": 841,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token 1/1 (yours, Battlefield)",
+      "id": 842,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Marionette Master 1/3 (yours, Battlefield)",
+      "id": 546,
+      "types": "Creature - Human Artificer",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Servo Token 1/1 (yours, Battlefield) (3 copies)",
+      "id": 850,
+      "types": "Artifact Creature - Servo",
+      "copies": 3
+     },
+     {
+      "index": 9,
+      "label": "Bugenhagen, Wise Elder 11/13 (Cloud's, Battlefield)",
+      "id": 614,
+      "types": "Legendary Creature - Human Shaman",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 1,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cloud, 8 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 23 life",
+      "id": 1
+     },
+     {
+      "index": 1,
+      "label": "Cloud, 8 life",
+      "id": 2
+     },
+     {
+      "index": 2,
+      "label": "Tezzeret, Master of the Bridge (yours, Battlefield)",
+      "id": 589,
+      "types": "Legendary Planeswalker - Tezzeret"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     8,
+     8
+    ],
+    "labels": [
+     "Servo Token — Artifact Creature - Servo (3 copies)",
+     "Servo Token — Artifact Creature - Servo (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 576,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 544,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Vault of Whispers — Artifact Land",
+      "id": 598,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 508,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 201,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 841,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 842,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 584,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Servo Token — Artifact Creature - Servo (3 copies)",
+      "id": 850,
+      "mana_value": 0,
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+      "kind": "activate",
+      "card_id": 201
+     },
+     {
+      "index": 1,
+      "label": "Activate Sword of the Meek: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 584
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "NICKNAME deals 3 damage to target player or planeswalker."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "NICKNAME deals 3 damage to target player or planeswalker."
+     },
+     {
+      "index": 1,
+      "label": "Target creature gets -4/-4 until end of turn."
+     },
+     {
+      "index": 2,
+      "label": "You gain 5 life."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Breya, Etherium Shaper",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cloud, 3 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 23 life",
+      "id": 1
+     },
+     {
+      "index": 1,
+      "label": "Cloud, 3 life",
+      "id": 2
+     },
+     {
+      "index": 2,
+      "label": "Tezzeret, Master of the Bridge (yours, Battlefield)",
+      "id": 589,
+      "types": "Legendary Planeswalker - Tezzeret"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Breya",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Breya, Etherium Shaper",
+    "title": "Sacrifice 2 to pay: Sacrifice two artifacts",
+    "choices": [
+     0,
+     8
+    ],
+    "labels": [
+     "Sol Ring {1} — Artifact",
+     "Servo Token — Artifact Creature - Servo"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Sol Ring {1} — Artifact",
+      "id": 576,
+      "mana_value": 1
+     },
+     {
+      "index": 1,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 544,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Vault of Whispers — Artifact Land",
+      "id": 598,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Ashnod's Altar {3} — Artifact",
+      "id": 508,
+      "mana_value": 3
+     },
+     {
+      "index": 4,
+      "label": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human",
+      "id": 201,
+      "mana_value": 4
+     },
+     {
+      "index": 5,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 841,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Thopter Token — Artifact Creature - Thopter",
+      "id": 842,
+      "mana_value": 0
+     },
+     {
+      "index": 7,
+      "label": "Sword of the Meek {2} — Artifact - Equipment",
+      "id": 584,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "Servo Token — Artifact Creature - Servo",
+      "id": 852,
+      "mana_value": 0
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-002/evals/stage-0/pod-1/gen-002-cand-00/2026-12-21_043831_forge-gandalf-breya-cloud-terra_2126",
+  "game": 1,
+  "seed": 202126,
+  "turn": 33,
+  "lost": [
+   "Terra: Summon: Yojimbo (782)'s Effect: Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
+   "Terra: Summon: Yojimbo (832)'s Effect: Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
+   "Terra: Summon: Yojimbo (832)'s Effect: Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures."
+  ]
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Breya",
+   "Cloud",
+   "Terra"
+  ],
+  "board": [
+   "turn=33",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=13",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Swan Song|Set:EOC|Art:1;Marionette Master|Set:BRC|Art:1",
+   "p0library=Spire of Industry|Set:TRC|Art:1;Unwinding Clock|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Nim Deathmantle|Set:2X2|Art:1;Talisman of Dominance|Set:TRC|Art:1;Organic Extinction|Set:EOC|Art:1;Talisman of Progress|Set:TRC|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Fabricate|Set:SPG|Art:1;Goldmire Bridge|Set:MOC|Art:1;Academy Ruins|Set:TRC|Art:1;Azorius Signet|Set:FRC|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Mountain|Set:MDD|Art:1;Ichor Wellspring|Set:FDC|Art:1;Baleful Strix|Set:SLZ|Art:1;Scrap Trawler|Set:MOC|Art:1;Arcane Signet|Set:TRC|Art:1;Mechanized Production|Set:MAR|Art:1;Thought Monitor|Set:EOC|Art:1;Etherium Sculptor|Set:EOC|Art:1;Demonic Tutor|Set:CMM|Art:1;Cyclonic Rift|Set:SOA|Art:1;Drossforge Bridge|Set:BRC|Art:1;Rustvale Bridge|Set:EOC|Art:1;Dispatch|Set:TRC|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Enlightened Tutor|Set:TLE|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Scalding Tarn|Set:SPG|Art:1;Master Transmuter|Set:FDC|Art:1;Flooded Strand|Set:MH3|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Stridehangar Automaton|Set:DRC|Art:1;Thopter Spy Network|Set:DRC|Art:1;Sculpting Steel|Set:MOC|Art:1;Ancient Den|Set:AA2|Art:1;Marionette Apprentice|Set:MH3|Art:1;Foundry Inspector|Set:SLZ|Art:1;Emry, Lurker of the Loch|Set:EOC|Art:1;Razortide Bridge|Set:EOC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Island|Set:MDD|Art:1;Great Furnace|Set:AA2|Art:1;Seat of the Synod|Set:EOC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Myr Retriever|Set:FDC|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Whir of Invention|Set:SPG|Art:1;Plains|Set:MDD|Art:1;Wake the Past|Set:EOC|Art:1;Time Sieve|Set:PLST|Art:1;Sai, Master Thopterist|Set:DRC|Art:1;Mistvault Bridge|Set:BRC|Art:1;Smothering Tithe|Set:WOT|Art:1;Godless Shrine|Set:TRK|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Efficient Construction|Set:CMM|Art:1;Enthusiastic Mechanaut|Set:EOC|Art:1;Silverbluff Bridge|Set:EOC|Art:1;Urza, Lord High Artificer|Set:MB2|Art:1;Chromatic Lantern|Set:MBC|Art:1;Thopter Foundry|Set:MB2|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Path to Exile|Set:TRC|Art:1;Island|Set:MDD|Art:1;Esper Sentinel|Set:H2R|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Blood Crypt|Set:TRK|Art:1;Inventors' Fair|Set:EOS|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1",
+   "p0graveyard=Polluted Delta|Set:MH3|Art:1;Thoughtcast|Set:TRC|Art:1;Mystic Forge|Set:M3C|Art:1;Counterspell|Set:PF26|Art:1;Skullclamp|Set:TRC|Art:1;Myr Battlesphere|Set:TDC|Art:1;Sword of the Meek|Set:MB2|Art:1",
+   "p0battlefield=Watery Grave|Set:TRK|Art:1;Island|Set:MDD|Art:1;Hallowed Fountain|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Krark-Clan Ironworks|Set:MB2|Art:1;Steam Vents|Set:TRK|Art:1;Sacred Foundry|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1|Counters:LOYALTY=4;Reckless Fireweaver|Set:DRC|Art:1;Weapons Manufacturing|Set:EOE|Art:1;Vault of Whispers|Set:J25|Art:1;Ashnod's Altar|Set:SLZ|Art:1",
+   "p0exile=",
+   "p0command=Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=36",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Behemoth Sledge|Set:FIC|Art:1;Chaos Warp|Set:MBC|Art:1;Red XIII, Proud Warrior|Set:FIC|Art:1;Lightning Greaves|Set:TRC|Art:1;Aerith, Last Ancient|Set:FIC|Art:1;Vincent, Vengeful Atoner|Set:FIC|Art:1;Wrecking Ball Arm|Set:FIC|Art:1",
+   "p1library=Cloud's Limit Break|Set:FIC|Art:1;Yuffie, Materia Hunter|Set:FIC|Art:1;The Reaver Cleaver|Set:HOC|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Conformer Shuriken|Set:FIC|Art:1;Spire of Industry|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Vandalblast|Set:SLZ|Art:1;Ultimate Magic: Holy|Set:FIC|Art:1;Austere Command|Set:TRC|Art:1;Buster Sword|Set:FIN|Art:1;Plains|Set:MDD|Art:1;Summoning Materia|Set:FIC|Art:1;Nature's Lore|Set:TRC|Art:1;Slayers' Stronghold|Set:FIC|Art:1;Command Tower|Set:TRC|Art:1;Evolving Wilds|Set:TRC|Art:1;Tifa, Martial Artist|Set:FIC|Art:1;Sword of the Animist|Set:FIC|Art:1;Sunpetal Grove|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Genji Glove|Set:FIN|Art:1;Blackblade Reforged|Set:BRR|Art:1;Hero's Heirloom|Set:FIC|Art:1;Steelshaper's Gift|Set:MAR|Art:1;Plains|Set:MDD|Art:1;Sungrass Prairie|Set:MSC|Art:1;Unfinished Business|Set:FIC|Art:1;Bastion Protector|Set:MSC|Art:1;Canopy Vista|Set:TRC|Art:1;Forge Anew|Set:LTR|Art:1;Game Trail|Set:FIC|Art:1;Arcane Signet|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Fortified Village|Set:TRC|Art:1;Rugged Prairie|Set:SOC|Art:1;Danitha Capashen, Paragon|Set:J25|Art:1;Sol Ring|Set:TRC|Art:1;Cloud, Midgar Mercenary|Set:FIN|Art:1;Cid, Freeflier Pilot|Set:FIC|Art:1;Sigarda's Aid|Set:SIR|Art:1;Clever Concealment|Set:MSC|Art:1;Furycalm Snarl|Set:TRC|Art:1;Trailblazer's Boots|Set:FIC|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Helitrooper|Set:FIC|Art:1;Professor Hojo|Set:FIC|Art:1;Sephiroth, Fallen Hero|Set:FIC|Art:1;Exotic Orchard|Set:TRC|Art:1;Hero's Blade|Set:MSC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Battlefield Forge|Set:TRC|Art:1;Akiri, Fearless Voyager|Set:CMM|Art:1;Scavenger Grounds|Set:MSC|Art:1;Path to Exile|Set:TRC|Art:1;Inspiring Statuary|Set:FIC|Art:1;Conqueror's Flail|Set:FIC|Art:1;Zack Fair|Set:FIN|Art:1;Firion, Wild Rose Warrior|Set:FIN|Art:1;Barret, Avalanche Leader|Set:FIC|Art:1;Sunscorched Divide|Set:SOC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Vanquish the Horde|Set:TRC|Art:1;Cinder Glade|Set:MSC|Art:1;Sram, Senior Edificer|Set:SOC|Art:1;Rampant Growth|Set:TRC|Art:1;Path of Ancestry|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Champion's Helm|Set:AA1|Art:1;Rootbound Crag|Set:MSC|Art:1;Bonders' Enclave|Set:EOS|Art:1;Dispatch|Set:TRC|Art:1;Stoneforge Mystic|Set:SPG|Art:1;Mossfire Valley|Set:FIC|Art:1;Cultivate|Set:TRC|Art:1;Jungle Shrine|Set:ECC|Art:1;Fire-Lit Thicket|Set:FIC|Art:1;Puresteel Paladin|Set:FIC|Art:1",
+   "p1graveyard=Sword of Feast and Famine|Set:AA1|Art:1;Cloud, Planet's Champion|Set:FIN|Art:1;Darksteel Plate|Set:TRC|Art:1",
+   "p1battlefield=Forest|Set:MDD|Art:1|Tapped;Brushland|Set:FIC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Hammer of Nazahn|Set:CMM|Art:1;Fighter Class|Set:SLC|Art:1;Bugenhagen, Wise Elder|Set:FIC|Art:1|Id:614|SummonSick;Colossus Hammer|Set:FIC|Art:1|AttachedTo:614",
+   "p1exile=",
+   "p1command=Cloud, Ex-SOLDIER|Set:FIC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=13",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Moonmist|Set:SIS|Art:1;Bloodstained Mire|Set:MH3|Art:1;Mana Confluence|Set:EOS|Art:1",
+   "p2library=Narci, Fable Singer|Set:CMM|Art:1;Sevinne's Reclamation|Set:SOC|Art:1;Starting Town|Set:FIN|Art:1;Summon: Ixion|Set:FIC|Art:1;Weaver of Harmony|Set:NEO|Art:1;Mystic Remora|Set:TLE|Art:1;Clash of the Eikons|Set:FIN|Art:1;Garnet, Princess of Alexandria|Set:FIN|Art:1;Demonic Tutor|Set:CMM|Art:1;Scalding Tarn|Set:SPG|Art:1;Yuna, Hope of Spira|Set:FIN|Art:1;Nature's Lore|Set:TRC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Misty Rainforest|Set:SPG|Art:1;Summon: Bahamut|Set:FIN|Art:1;Hall of Heliod's Generosity|Set:DSC|Art:1;The Eldest Reborn|Set:DSC|Art:1;Summon: Shiva|Set:FIN|Art:1;Smothering Tithe|Set:WOT|Art:1;Path of Ancestry|Set:TRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Windswept Heath|Set:MH3|Art:1;Esper Origins|Set:FIN|Art:1;Sterling Grove|Set:J21|Art:1;Arid Mesa|Set:SPG|Art:1;Counterspell|Set:PF26|Art:1;Fellwar Stone|Set:MBC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Summon: Good King Mog XII|Set:FIC|Art:1;The Apprentice's Folly|Set:WOE|Art:1;Forest|Set:MDD|Art:1;Eidolon of Blossoms|Set:WOC|Art:1;Sythis, Harvest's Hand|Set:CMM|Art:1;Summon: Fenrir|Set:FIN|Art:1;Sol Ring|Set:TRC|Art:1;Wild Growth|Set:SLZ|Art:1;Rhystic Study|Set:WOT|Art:1;Forest|Set:MDD|Art:1;Summon: Knights of Round|Set:FIN|Art:1;Starfield of Nyx|Set:PIO|Art:1;Enchantress's Presence|Set:WOC|Art:1;Summon: Brynhildr|Set:FIN|Art:1;Breeding Pool|Set:TRK|Art:1;Swords to Plowshares|Set:TRC|Art:1;Polluted Delta|Set:MH3|Art:1;Summon: Valefor|Set:FIC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Summon: Primal Odin|Set:FIN|Art:1;Wooded Foothills|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Binding the Old Gods|Set:ECC|Art:1;Arcane Signet|Set:TRC|Art:1;Rydia, Summoner of Mist|Set:FIN|Art:1;Godless Shrine|Set:TRK|Art:1",
+   "p2graveyard=Farseek|Set:PF27|Art:1;O'aka, Traveling Merchant|Set:FIC|Art:1;Utopia Sprawl|Set:PF26|Art:1;Summon: Anima|Set:FIN|Art:1;Cultivate|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Summon: Esper Valigarmanda|Set:FIC|Art:1;Path to Exile|Set:TRC|Art:1;Three Visits|Set:MSC|Art:1;Enlightened Tutor|Set:TLE|Art:1;Setessan Champion|Set:WOC|Art:1;Tom Bombadil|Set:HOC|Art:1;Flooded Strand|Set:MH3|Art:1;Power Conduit|Set:NCC|Art:1;Summon: Kujata|Set:FIC|Art:1;The Kami War|Set:NEO|Art:1;Verdant Catacombs|Set:SPG|Art:1;Swan Song|Set:EOC|Art:1;Fierce Guardianship|Set:TLE|Art:1;Temple Garden|Set:TRK|Art:1;Marsh Flats|Set:SPG|Art:1;City of Brass|Set:TMC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Chromatic Lantern|Set:MBC|Art:1;Joshua, Phoenix's Dominant|Set:FIN|Art:1;Summon: Magus Sisters|Set:FIC|Art:1;Jukai Naturalist|Set:WOC|Art:1",
+   "p2battlefield=Command Tower|Set:TRC|Art:1;Island|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Stomping Ground|Set:TRK|Art:1;Exotic Orchard|Set:TRC|Art:1|Tapped;Sanctum Weaver|Set:WOC|Art:1;Swamp|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1|Tapped;Summoner's Grimoire|Set:FIN|Art:1;Summon: Yojimbo|Set:FIC|Art:1|Id:782|Counters:LORE=2;Plains|Set:MDD|Art:1;Nesting Grounds|Set:ECC|Art:1;T:c_a_treasure_sac",
+   "p2exile=Summon: Titan|Set:FIN|Art:1|ExiledWith:782",
+   "p2command=Terra, Magical Adept|Set:FIN|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Terra, Magical Adept",
+    "n": 3
+   }
+  ]
+ }
+}

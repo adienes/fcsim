@@ -1,0 +1,2814 @@
+{
+ "id": "hearthhull-3f7e5874-t41",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Hearthhull",
+ "commander": [
+  "Hearthhull, the Worldseed"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 41,
+  "round": 11,
+  "phase": "MAIN1",
+  "active_player": "Hearthhull",
+  "priority_player": "Hearthhull",
+  "viewer": "Hearthhull",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Hearthhull",
+    "life": 48,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 60,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 212,
+      "name": "Hearthhull, the Worldseed",
+      "mana_cost": "{1}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Artifact - Spacecraft",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\\nSTATION 2+\\n{1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.\\nSTATION 8+\\nFlying, vigilance, haste\\nWhenever you sacrifice a land, each opponent loses 2 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 193,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 194,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 195,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 196,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 197,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 198,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 199,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 201,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 203,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 176,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 177,
+      "name": "Cinder Glade",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nCinder Glade enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 178,
+      "name": "Smoldering Marsh",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nSmoldering Marsh enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 179,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 180,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 181,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 182,
+      "name": "Vernal Fen",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nThis land enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 183,
+      "name": "Eumidian Hatchery",
+      "types": "Land",
+      "text": "{T}, Pay 1 life: Add {B}. Put a hatchling counter on this land.\\nWhen this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying.",
+      "counters": {
+       "Hatchling": 2
+      }
+     },
+     {
+      "id": 184,
+      "name": "Sylvan Safekeeper",
+      "types": "Creature - Human Wizard",
+      "text": "Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 185,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 186,
+      "name": "Tannuk, Memorial Ensign",
+      "types": "Legendary Creature - Kavu Pilot",
+      "text": "Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 187,
+      "name": "Escape Tunnel",
+      "types": "Land",
+      "text": "{T}, Sacrifice Escape Tunnel: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\\n{T}, Sacrifice Escape Tunnel: Target creature with power 2 or less can't be blocked this turn."
+     },
+     {
+      "id": 188,
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}."
+     },
+     {
+      "id": 189,
+      "name": "Wooded Foothills",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Wooded Foothills: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 190,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 191,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 192,
+      "name": "Dakmor Salvage",
+      "types": "Land",
+      "text": "Dakmor Salvage enters tapped.\\n{T}: Add {B}.\\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+      "keywords": [
+       "Dredge:2"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 202,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 17,
+    "lands_untapped": 17,
+    "mana_available": 15,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Cinder Glade: {T}: Add {R}. / {T}: Add {G}.",
+     "Smoldering Marsh: {T}: Add {B}. / {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Vernal Fen: {T}: Add {B}. / {T}: Add {G}.",
+     "Eumidian Hatchery: {T}, Pay 1 life: Add {B}. Put a hatchling counter on this land.",
+     "Swamp: {T}: Add {B}.",
+     "Bojuka Bog: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Dakmor Salvage: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Scouring Swarm",
+     "Evendo Brushrazer",
+     "The Gitrog Monster",
+     "Soul of Windgrace",
+     "Night's Whisper",
+     "Aftermath Analyst",
+     "Cabaretti Courtyard",
+     "Maestros Theater"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Scouring Swarm",
+      "types": "Creature - Insect",
+      "mana_value": 3
+     },
+     {
+      "name": "Evendo Brushrazer",
+      "types": "Creature - Insect Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "The Gitrog Monster",
+      "types": "Legendary Creature - Frog Horror",
+      "mana_value": 5
+     },
+     {
+      "name": "Soul of Windgrace",
+      "types": "Legendary Creature - Cat Avatar",
+      "mana_value": 4
+     },
+     {
+      "name": "Night's Whisper",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Aftermath Analyst",
+      "types": "Creature - Elf Detective",
+      "mana_value": 2
+     },
+     {
+      "name": "Cabaretti Courtyard",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Maestros Theater",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Nature's Lore",
+     "Skyshroud Claim",
+     "Horizon Explorer",
+     "Twilight Mire",
+     "Tireless Provisioner",
+     "Valakut Exploration",
+     "Rampaging Baloths",
+     "Omnath, Locus of Rage"
+    ],
+    "known_library": [
+     {
+      "name": "Szarel, Genesis Shepherd",
+      "from_top": 1
+     },
+     {
+      "name": "Braids, Arisen Nightmare",
+      "from_bottom": 1
+     },
+     {
+      "name": "Spelunking",
+      "from_top": 2
+     },
+     {
+      "name": "Juri, Master of the Revue",
+      "from_bottom": 2
+     },
+     {
+      "name": "Cultivate",
+      "from_top": 3
+     },
+     {
+      "name": "Blasphemous Act",
+      "from_bottom": 3
+     },
+     {
+      "name": "Swamp",
+      "from_top": 4
+     },
+     {
+      "name": "Terramorphic Expanse",
+      "from_bottom": 4
+     },
+     {
+      "name": "Exploration",
+      "from_top": 5
+     },
+     {
+      "name": "Sheltered Thicket",
+      "from_bottom": 5
+     },
+     {
+      "name": "Azusa, Lost but Seeking",
+      "from_top": 6
+     },
+     {
+      "name": "Ramunap Excavator",
+      "from_bottom": 6
+     },
+     {
+      "name": "Baloth Prime",
+      "from_top": 7
+     },
+     {
+      "name": "Pest Infestation",
+      "from_bottom": 7
+     },
+     {
+      "name": "Farseek",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Canyon Slough",
+      "from_top": 9
+     },
+     {
+      "name": "Tear Asunder",
+      "from_bottom": 9
+     },
+     {
+      "name": "Mayhem Devil",
+      "from_top": 10
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 10
+     },
+     {
+      "name": "Forest",
+      "from_top": 11
+     },
+     {
+      "name": "Icetill Explorer",
+      "from_bottom": 11
+     },
+     {
+      "name": "Sulfurous Springs",
+      "from_top": 12
+     },
+     {
+      "name": "Titania, Protector of Argoth",
+      "from_bottom": 12
+     },
+     {
+      "name": "Evolving Wilds",
+      "from_top": 13
+     },
+     {
+      "name": "Mazirek, Kraul Death Priest",
+      "from_bottom": 13
+     },
+     {
+      "name": "Fabled Passage",
+      "from_top": 14
+     },
+     {
+      "name": "Riveteers Overlook",
+      "from_bottom": 14
+     },
+     {
+      "name": "Roiling Regrowth",
+      "from_top": 15
+     },
+     {
+      "name": "Augur of Autumn",
+      "from_bottom": 15
+     },
+     {
+      "name": "Stomping Ground",
+      "from_top": 16
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 16
+     },
+     {
+      "name": "Oracle of Mul Daya",
+      "from_top": 17
+     },
+     {
+      "name": "Command Tower",
+      "from_bottom": 17
+     },
+     {
+      "name": "Mountain Valley",
+      "from_top": 18
+     },
+     {
+      "name": "Putrefy",
+      "from_bottom": 18
+     },
+     {
+      "name": "Karplusan Forest",
+      "from_top": 19
+     },
+     {
+      "name": "Korvold, Fae-Cursed King",
+      "from_bottom": 19
+     },
+     {
+      "name": "Llanowar Wastes",
+      "from_top": 20
+     },
+     {
+      "name": "Springbloom Druid",
+      "from_bottom": 20
+     },
+     {
+      "name": "Beast Within",
+      "from_top": 21
+     },
+     {
+      "name": "Scute Swarm",
+      "from_bottom": 21
+     },
+     {
+      "name": "Planetary Annihilation",
+      "from_top": 22
+     },
+     {
+      "name": "Sol Ring",
+      "from_bottom": 22
+     },
+     {
+      "name": "Myriad Landscape",
+      "from_top": 23
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 23
+     },
+     {
+      "name": "Harrow",
+      "from_top": 24
+     },
+     {
+      "name": "Arcane Signet",
+      "from_bottom": 24
+     },
+     {
+      "name": "Crop Rotation",
+      "from_top": 25
+     },
+     {
+      "name": "God-Eternal Bontu",
+      "from_bottom": 25
+     },
+     {
+      "name": "Zuran Orb",
+      "from_top": 26
+     },
+     {
+      "name": "Walk-In Closet // Forgotten Cellar",
+      "from_bottom": 26
+     },
+     {
+      "name": "Infernal Grasp",
+      "from_top": 27
+     },
+     {
+      "name": "Scapeshift",
+      "from_bottom": 27
+     },
+     {
+      "name": "Lotus Cobra",
+      "from_top": 28
+     },
+     {
+      "name": "Worldsoul's Rage",
+      "from_bottom": 28
+     },
+     {
+      "name": "Exploration Broodship",
+      "from_top": 29
+     },
+     {
+      "name": "Splendid Reclamation",
+      "from_bottom": 29
+     },
+     {
+      "name": "Rakdos Charm",
+      "from_top": 30
+     },
+     {
+      "name": "Overgrown Tomb",
+      "from_bottom": 30
+     }
+    ]
+   },
+   {
+    "name": "Urtet",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 76,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Hearthhull, the Worldseed": 6
+    },
+    "command_zone": [
+     {
+      "id": 321,
+      "name": "Urtet, Remnant of Memnarch",
+      "mana_cost": "{3}",
+      "mana_value": 3,
+      "types": "Legendary Artifact Creature - Myr",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever you cast a Myr spell, create a 1/1 colorless Myr artifact creature token.\\nAt the beginning of combat on your turn, untap each Myr you control.\\n{W}{U}{B}{R}{G}, {T}: Put three +1/+1 counters on each Myr you control. Activate only during your turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 305,
+      "name": "Myr Token",
+      "types": "Artifact Creature - Myr",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 306,
+      "name": "Myr Token",
+      "types": "Artifact Creature - Myr",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 307,
+      "name": "Myr Token",
+      "types": "Artifact Creature - Myr",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 308,
+      "name": "Myr Token",
+      "types": "Artifact Creature - Myr",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 311,
+      "name": "Myr Token",
+      "types": "Artifact Creature - Myr",
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 313,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 314,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 297,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}.",
+      "tapped": true
+     },
+     {
+      "id": 298,
+      "name": "Mistvault Bridge",
+      "types": "Artifact Land",
+      "text": "Mistvault Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {B}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 299,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 301,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 302,
+      "name": "Goldmire Bridge",
+      "types": "Artifact Land",
+      "text": "Goldmire Bridge enters tapped.\\nIndestructible\\n{T}: Add {W} or {B}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 303,
+      "name": "Tanglepool Bridge",
+      "types": "Artifact Land",
+      "text": "Tanglepool Bridge enters tapped.\\nIndestructible\\n{T}: Add {G} or {U}.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 304,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 309,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 310,
+      "name": "Chromatic Lantern",
+      "types": "Artifact",
+      "text": "Lands you control have \"{T}: Add one mana of any color.\"\\n{T}: Add one mana of any color.",
+      "tapped": true
+     },
+     {
+      "id": 312,
+      "name": "Darksteel Myr",
+      "types": "Artifact Creature - Myr",
+      "text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+      "power": 0,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "graveyard": [
+     "All Is Dust"
+    ],
+    "graveyard_details": [
+     {
+      "name": "All Is Dust",
+      "types": "Kindred Sorcery - Eldrazi",
+      "mana_value": 7
+     }
+    ],
+    "graveyard_count": 1,
+    "exile": [
+     "Steel Overseer",
+     "Sol Ring",
+     "Myr Propagator",
+     "Myr Welder",
+     "Gold Myr",
+     "Myr Battlesphere"
+    ],
+    "known_hand": [
+     "Myr Turbine",
+     "Vanquisher's Banner",
+     "Skullclamp",
+     "Myr Matrix",
+     "Vault of Whispers"
+    ]
+   },
+   {
+    "name": "Gandalf",
+    "life": 23,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 61,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 76,
+      "name": "Sea of Clouds",
+      "types": "Land",
+      "text": "Sea of Clouds enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 77,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 78,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 80,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 82,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 83,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 84,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 85,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Samut, Tyrant of Naktamun",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 87,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Baral, Chief of Compliance",
+     "Jori En, Ruin Diver",
+     "Balmor, Battlemage Captain",
+     "Marsh Flats",
+     "Flame of Anor",
+     "Cyclonic Rift",
+     "Gifts Ungiven",
+     "Path to Exile",
+     "Will of the Jeskai"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Baral, Chief of Compliance",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Jori En, Ruin Diver",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Balmor, Battlemage Captain",
+      "types": "Legendary Creature - Bird Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Flame of Anor",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Gifts Ungiven",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Will of the Jeskai",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 9,
+    "exile": [
+     "Karn's Temporal Sundering",
+     "Land Tax",
+     "Urza's Ruinous Blast",
+     "Mizzix's Mastery",
+     "Brainstorm",
+     "Swords to Plowshares",
+     "Baral's Expertise",
+     "Get Lost",
+     "a face-down card",
+     "a face-down card",
+     "Gandalf, Goblins' Bane"
+    ],
+    "known_hand": [
+     "Jace, Vryn's Prodigy",
+     "Mana Confluence",
+     "Command Tower",
+     "Vraska, Soul of Stone",
+     "Gale, Waterdeep Prodigy"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 104,
+    "name": "Moraug, Fury of Akoum",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Legendary Creature - Minotaur Warrior",
+    "oracle_text": "Each creature you control gets +1/+0 for each time it has attacked this turn.\\nLandfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 105,
+    "name": "Conduit of Worlds",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Artifact",
+    "oracle_text": "You may play lands from your graveyard.\\n{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery."
+   },
+   {
+    "id": 106,
+    "name": "Famished Worldsire",
+    "mana_cost": "{5}{G}{G}{G}",
+    "mana_value": 8,
+    "types": "Creature - Leviathan",
+    "oracle_text": "Ward {3}\\nDevour land 3 (As this creature enters, you may sacrifice any number of lands. It enters with three times that many +1/+1 counters on it.)\\nWhen this creature enters, look at the top X cards of your library, where X is this creature's power. Put any number of land cards from among them onto the battlefield tapped, then shuffle.",
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 107,
+    "name": "Festering Thicket",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Swamp Forest",
+    "oracle_text": "({T}: Add {B} or {G}.)\\nThis land enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 16
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Gandalf": 23,
+   "Urtet": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 17,
+  "widest_choice": 33,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "11/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Moraug, Fury of Akoum {4}{R}{R}",
+   "Cast Famished Worldsire {5}{G}{G}{G}"
+  ],
+  "library": "shown",
+  "runs": 420,
+  "opponents_questions": 4,
+  "opponents_answers": [
+   "declare_blockers: 135"
+  ],
+  "unheard": 0,
+  "dropped": [
+   1
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Moraug, Fury of Akoum {4}{R}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Festering Thicket",
+      "kind": "play_land",
+      "card_id": 629
+     },
+     {
+      "index": 1,
+      "label": "Cast Moraug, Fury of Akoum {4}{R}{R}",
+      "kind": "cast",
+      "card_id": 650
+     },
+     {
+      "index": 2,
+      "label": "Cast Conduit of Worlds {2}{G}{G}",
+      "kind": "cast",
+      "card_id": 616
+     },
+     {
+      "index": 3,
+      "label": "Cast Famished Worldsire {5}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 627
+     },
+     {
+      "index": 4,
+      "label": "Activate Festering Thicket: Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 629
+     },
+     {
+      "index": 5,
+      "label": "Cast Hearthhull, the Worldseed {1}{B}{R}{G} from command",
+      "costs_now": "{5}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 6,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 7,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 8,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 9,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Festering Thicket"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Festering Thicket",
+      "kind": "play_land",
+      "card_id": 629
+     },
+     {
+      "index": 1,
+      "label": "Cast Conduit of Worlds {2}{G}{G}",
+      "kind": "cast",
+      "card_id": 616
+     },
+     {
+      "index": 2,
+      "label": "Cast Famished Worldsire {5}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 627
+     },
+     {
+      "index": 3,
+      "label": "Activate Festering Thicket: Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 629
+     },
+     {
+      "index": 4,
+      "label": "Cast Hearthhull, the Worldseed {1}{B}{R}{G} from command",
+      "costs_now": "{5}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 5,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 6,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 7,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 8,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Tannuk, Memorial Ensign (trigger)",
+     "Moraug, Fury of Akoum (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Tannuk, Memorial Ensign (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Moraug, Fury of Akoum (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Conduit of Worlds {2}{G}{G}",
+      "kind": "cast",
+      "card_id": 616
+     },
+     {
+      "index": 1,
+      "label": "Cast Famished Worldsire {5}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 627
+     },
+     {
+      "index": 2,
+      "label": "Cast Hearthhull, the Worldseed {1}{B}{R}{G} from command",
+      "costs_now": "{5}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 3,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 4,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 5,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 6,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 3,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     0,
+     3,
+     7,
+     10,
+     13,
+     16,
+     19,
+     22,
+     25,
+     27,
+     30
+    ],
+    "labels": [
+     "Don't attack",
+     "Don't attack",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Attack Urtet, 4 life, 6 untapped creature(s)",
+     "Don't attack",
+     "Don't attack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 5,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 11,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 17,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 21,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 22,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 23,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 7,
+      "defender_id": 0
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 25,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 26,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 8,
+      "defender_id": 0
+     },
+     {
+      "index": 27,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 28,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     },
+     {
+      "index": 29,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 9,
+      "defender_id": 0
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 31,
+      "label": "Attack Urtet, 4 life, 6 untapped creature(s)",
+      "group": 10,
+      "defender_id": 3
+     },
+     {
+      "index": 32,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 10,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Sylvan Safekeeper 1/1",
+      "id": 687
+     },
+     {
+      "group": 1,
+      "label": "Tannuk, Memorial Ensign 2/4",
+      "id": 689
+     },
+     {
+      "group": 2,
+      "label": "Elemental Token 5/5",
+      "id": 848
+     },
+     {
+      "group": 3,
+      "label": "Elemental Token 5/5",
+      "id": 850
+     },
+     {
+      "group": 4,
+      "label": "Elemental Token 5/5",
+      "id": 852
+     },
+     {
+      "group": 5,
+      "label": "Elemental Token 5/5",
+      "id": 854
+     },
+     {
+      "group": 6,
+      "label": "Elemental Token 5/5",
+      "id": 856
+     },
+     {
+      "group": 7,
+      "label": "Elemental Token 5/5",
+      "id": 858
+     },
+     {
+      "group": 8,
+      "label": "Elemental Token 5/5",
+      "id": 860
+     },
+     {
+      "group": 9,
+      "label": "Elemental Token 5/5",
+      "id": 863
+     },
+     {
+      "group": 10,
+      "label": "Elemental Token 5/5",
+      "id": 866
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 3,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 3,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "labels": [
+     "Attack Gandalf, 22 life, 2 untapped creature(s)",
+     "Attack Gandalf, 22 life, 2 untapped creature(s)",
+     "Attack Gandalf, 22 life, 2 untapped creature(s)",
+     "Attack Gandalf, 22 life, 2 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Gandalf, 22 life, 2 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Sylvan Safekeeper 1/1",
+      "id": 687
+     },
+     {
+      "group": 1,
+      "label": "Tannuk, Memorial Ensign 2/4",
+      "id": 689
+     },
+     {
+      "group": 2,
+      "label": "Elemental Token 5/5",
+      "id": 863
+     },
+     {
+      "group": 3,
+      "label": "Elemental Token 5/5",
+      "id": 866
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 3,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "kind": "activate",
+      "card_id": 687
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 3,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Famished Worldsire {5}{G}{G}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Conduit of Worlds {2}{G}{G}",
+      "kind": "cast",
+      "card_id": 616
+     },
+     {
+      "index": 1,
+      "label": "Cast Famished Worldsire {5}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 627
+     },
+     {
+      "index": 2,
+      "label": "Cast Hearthhull, the Worldseed {1}{B}{R}{G} from command",
+      "costs_now": "{5}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 3,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 4,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a third spell is cast this turn)",
+      "action": "pass_until_my_turn"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "confirm",
+    "source": "Famished Worldsire",
+    "title": "Yes or no",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes"
+     },
+     {
+      "index": 1,
+      "label": "No"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_cards",
+    "source": "Famished Worldsire",
+    "title": "Sacrifice 0 to 18 another land",
+    "choices": [
+     5,
+     6,
+     8,
+     10
+    ],
+    "labels": [
+     "Eumidian Hatchery — Land",
+     "Swamp — Basic Land - Swamp (2 copies)",
+     "Bojuka Bog — Land",
+     "Dakmor Salvage — Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Mountain — Basic Land - Mountain (3 copies)",
+      "id": 651,
+      "mana_value": 0,
+      "copies": 3
+     },
+     {
+      "index": 1,
+      "label": "Cinder Glade — Land - Mountain Forest",
+      "id": 614,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Smoldering Marsh — Land - Swamp Mountain",
+      "id": 674,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Forest — Basic Land - Forest (4 copies)",
+      "id": 630,
+      "mana_value": 0,
+      "copies": 4
+     },
+     {
+      "index": 4,
+      "label": "Vernal Fen — Land - Swamp Forest",
+      "id": 697,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Eumidian Hatchery — Land",
+      "id": 621,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Swamp — Basic Land - Swamp (2 copies)",
+      "id": 682,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 7,
+      "label": "Escape Tunnel — Land",
+      "id": 620,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Bojuka Bog — Land",
+      "id": 610,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Wooded Foothills — Land",
+      "id": 699,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Dakmor Salvage — Land",
+      "id": 619,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Festering Thicket — Land - Swamp Forest",
+      "id": 629,
+      "mana_value": 0,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Eumidian Hatchery (trigger)",
+     "Famished Worldsire (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Eumidian Hatchery (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Famished Worldsire (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_cards",
+    "source": "Famished Worldsire",
+    "title": "Choose card(s) to put into battlefield",
+    "choices": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "Swamp — Basic Land - Swamp",
+     "Canyon Slough — Land - Swamp Mountain",
+     "Forest — Basic Land - Forest",
+     "Sulfurous Springs — Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Swamp — Basic Land - Swamp",
+      "id": 685,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Canyon Slough — Land - Swamp Mountain",
+      "id": 613,
+      "mana_value": 0
+     },
+     {
+      "index": 2,
+      "label": "Forest — Basic Land - Forest",
+      "id": 635,
+      "mana_value": 0
+     },
+     {
+      "index": 3,
+      "label": "Sulfurous Springs — Land",
+      "id": 681,
+      "mana_value": 0
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "labels": [
+     "Tannuk, Memorial Ensign (trigger) (4 copies)",
+     "Tannuk, Memorial Ensign (trigger) (4 copies)",
+     "Tannuk, Memorial Ensign (trigger) (4 copies)",
+     "Tannuk, Memorial Ensign (trigger) (4 copies)",
+     "Moraug, Fury of Akoum (trigger) (4 copies)",
+     "Moraug, Fury of Akoum (trigger) (4 copies)",
+     "Moraug, Fury of Akoum (trigger) (4 copies)",
+     "Moraug, Fury of Akoum (trigger) (4 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Tannuk, Memorial Ensign (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 1,
+      "label": "Moraug, Fury of Akoum (trigger) (4 copies)",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "confirm",
+    "source": "Dakmor Salvage",
+    "title": "Apply this replacement effect?",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes"
+     },
+     {
+      "index": 1,
+      "label": "No"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "MAIN2",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a third spell is cast this turn)",
+      "action": "pass_until_my_turn"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19
+    ],
+    "labels": [
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)",
+     "Attack Gandalf, 9 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 0
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 0
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Gandalf, 9 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Tannuk, Memorial Ensign 3/4",
+      "id": 689
+     },
+     {
+      "group": 1,
+      "label": "Elemental Token 6/5",
+      "id": 848
+     },
+     {
+      "group": 2,
+      "label": "Elemental Token 6/5",
+      "id": 850
+     },
+     {
+      "group": 3,
+      "label": "Elemental Token 6/5",
+      "id": 852
+     },
+     {
+      "group": 4,
+      "label": "Elemental Token 6/5",
+      "id": 854
+     },
+     {
+      "group": 5,
+      "label": "Elemental Token 6/5",
+      "id": 856
+     },
+     {
+      "group": 6,
+      "label": "Elemental Token 6/5",
+      "id": 858
+     },
+     {
+      "group": 7,
+      "label": "Elemental Token 6/5",
+      "id": 860
+     },
+     {
+      "group": 8,
+      "label": "Elemental Token 6/5",
+      "id": 863
+     },
+     {
+      "group": 9,
+      "label": "Elemental Token 6/5",
+      "id": 866
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Hearthhull",
+    "round": 11,
+    "turn": 41,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 1,
+      "label": "Activate Escape Tunnel: {T}, Sacrifice CARDNAME: Target creature with power 2 or less can't be blocked this turn.",
+      "kind": "activate",
+      "card_id": 620
+     },
+     {
+      "index": 2,
+      "label": "Activate Wooded Foothills: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 699
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-pilots/games/pilots/part-b/games/029/2026-12-22_073751_forge-gandalf-urtet-hearthhull-animar_5029",
+  "game": 1,
+  "seed": 5029,
+  "turn": 41,
+  "lost": [
+   "Gandalf: Flameshape (424)'s Effect: For as long as those cards remain exiled, you may play them if you control a Wizard.",
+   "Gandalf: Flameshape (424)'s Adventure: You may cast EFFECTSOURCE.",
+   "Gandalf: exile: [\"Karn's Temporal Sundering\", 'Land Tax', \"Urza's Ruinous Blast\", \"Mizzix's Mastery\", 'Brainstorm', 'Swords to Plowshares', \"Baral's Expertise\", 'Get Lost', \"Minamo, School at Water's Edge (face down)\", 'Misty Rainforest (face down)', \"Gandalf, Goblins' Bane\"] -> [\"Karn's Temporal Sundering\", 'Land Tax', \"Urza's Ruinous Blast\", \"Mizzix's Mastery\", 'Brainstorm', 'Swords to Plowshares', \"Baral's Expertise\", 'Get Lost', 'a face-down card', 'a face-down card', \"Gandalf, Goblins' Bane\"]"
+  ]
+ },
+ "position": {
+  "round": 11,
+  "names": [
+   "Gandalf",
+   "Hearthhull",
+   "Urtet"
+  ],
+  "board": [
+   "turn=41",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=23",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Jace, Vryn's Prodigy|Set:PIO|Art:1;Mana Confluence|Set:EOS|Art:1;Command Tower|Set:TRC|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1",
+   "p0library=Otawara, Soaring City|Set:NEO|Art:1;Ponder|Set:TRC|Art:1;Part the Waterveil|Set:PIO|Art:1;Flooded Strand|Set:MH3|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Island|Set:MDD|Art:1;Frantic Search|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Vivi Ornitier|Set:FIN|Art:1;Delay|Set:TSR|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Sacred Foundry|Set:TRK|Art:1;Bloodstained Mire|Set:MH3|Art:1;River's Rebuke|Set:FDN|Art:1;Relic of Legends|Set:MSC|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Time Warp|Set:MSC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Akroma's Will|Set:SOA|Art:1;Arid Mesa|Set:SPG|Art:1;Raugrin Triome|Set:IKO|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;City of Brass|Set:TMC|Art:1;Azorius Signet|Set:FRC|Art:1;Island|Set:MDD|Art:1;Wizard's Staff|Set:HOB|Art:1;Island|Set:MDD|Art:1;Temporal Manipulation|Set:MB2|Art:1;Prismatic Vista|Set:SPG|Art:1;Narset's Reversal|Set:TDC|Art:1;Polluted Delta|Set:MH3|Art:1;Generous Gift|Set:SLZ|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Surge to Victory|Set:SOC|Art:1;Lórien Revealed|Set:HOC|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Apex of Power|Set:AFC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Spectator Seating|Set:MSC|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Wooded Foothills|Set:MH3|Art:1;Savage Beating|Set:MAR|Art:1;Training Center|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Steam Vents|Set:TRK|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Ancestral Vision|Set:TDC|Art:1;Plaza of Heroes|Set:MSC|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Swan Song|Set:EOC|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Expressive Iteration|Set:MSC|Art:1;Roaming Throne|Set:LCI|Art:1",
+   "p0graveyard=Baral, Chief of Compliance|Set:MUL|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Marsh Flats|Set:SPG|Art:1;Flame of Anor|Set:HOC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Gifts Ungiven|Set:2X2|Art:1;Path to Exile|Set:TRC|Art:1|Id:477;Will of the Jeskai|Set:TDC|Art:1",
+   "p0battlefield=Sea of Clouds|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Hallowed Fountain|Set:TRK|Art:1|Tapped;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Plains|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Island|Set:MDD|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Exotic Orchard|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped",
+   "p0exile=Karn's Temporal Sundering|Set:DOM|Art:1|Id:441|ExiledWith:441;Land Tax|Set:SLZ|Art:1|ExiledWith:465;Urza's Ruinous Blast|Set:CMM|Art:1|Id:465|ExiledWith:451;Mizzix's Mastery|Set:OTC|Art:1|Id:451|ExiledWith:451;Brainstorm|Set:TRC|Art:1|Id:502|ExiledWith:502;Swords to Plowshares|Set:TRC|Art:1|Id:483|ExiledWith:483;Baral's Expertise|Set:TDC|Art:1|Id:411|ExiledWith:411;Get Lost|Set:PSPL|Art:1|Id:413|ExiledWith:413;Minamo, School at Water's Edge|Set:PLST|Art:1|Id:449|ExiledWith:424|FaceDown;Misty Rainforest|Set:SPG|Art:1|Id:450|ExiledWith:424|FaceDown;Gandalf, Goblins' Bane|Set:HOB|Art:1|Id:424|ExiledWith:424|OnAdventure",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=48",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Moraug, Fury of Akoum|Set:EOC|Art:1;Conduit of Worlds|Set:MSC|Art:1;Famished Worldsire|Set:EOE|Art:1;Festering Thicket|Set:SOC|Art:1",
+   "p1library=Szarel, Genesis Shepherd|Set:EOC|Art:1;Spelunking|Set:LCI|Art:1;Cultivate|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Exploration|Set:TRC|Art:1;Azusa, Lost but Seeking|Set:CMM|Art:1;Baloth Prime|Set:EOC|Art:1;Farseek|Set:PF27|Art:1;Canyon Slough|Set:TRC|Art:1;Mayhem Devil|Set:EOC|Art:1;Forest|Set:MDD|Art:1;Sulfurous Springs|Set:FRC|Art:1;Evolving Wilds|Set:TRC|Art:1;Fabled Passage|Set:TRC|Art:1;Roiling Regrowth|Set:EOC|Art:1;Stomping Ground|Set:TRK|Art:1;Oracle of Mul Daya|Set:EOC|Art:1;Mountain Valley|Set:EOC|Art:1;Karplusan Forest|Set:EOC|Art:1;Llanowar Wastes|Set:SOC|Art:1;Beast Within|Set:TRC|Art:1;Planetary Annihilation|Set:EOC|Art:1;Myriad Landscape|Set:EOC|Art:1;Harrow|Set:EOC|Art:1;Crop Rotation|Set:SOA|Art:1;Zuran Orb|Set:MH2|Art:1;Infernal Grasp|Set:SOC|Art:1;Lotus Cobra|Set:TRC|Art:1;Exploration Broodship|Set:EOC|Art:1;Rakdos Charm|Set:EOC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Splendid Reclamation|Set:EOC|Art:1;Worldsoul's Rage|Set:EOC|Art:1;Scapeshift|Set:SPG|Art:1;Walk-In Closet // Forgotten Cellar|Set:DSK|Art:1;God-Eternal Bontu|Set:EOC|Art:1;Arcane Signet|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Scute Swarm|Set:TRC|Art:1;Springbloom Druid|Set:SOC|Art:1;Korvold, Fae-Cursed King|Set:EOC|Art:1;Putrefy|Set:ECC|Art:1;Command Tower|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Augur of Autumn|Set:TRC|Art:1;Riveteers Overlook|Set:ECC|Art:1;Mazirek, Kraul Death Priest|Set:SOC|Art:1;Titania, Protector of Argoth|Set:EOC|Art:1;Icetill Explorer|Set:EOE|Art:1;Swamp|Set:MDD|Art:1;Tear Asunder|Set:EOC|Art:1;Swamp|Set:MDD|Art:1;Pest Infestation|Set:SOC|Art:1;Ramunap Excavator|Set:M3C|Art:1;Sheltered Thicket|Set:ECC|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Blasphemous Act|Set:MSC|Art:1;Juri, Master of the Revue|Set:EOC|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1",
+   "p1graveyard=Scouring Swarm|Set:EOC|Art:1;Evendo Brushrazer|Set:EOC|Art:1|Id:622;The Gitrog Monster|Set:EOC|Art:1;Soul of Windgrace|Set:EOC|Art:1;Night's Whisper|Set:TRC|Art:1;Aftermath Analyst|Set:EOC|Art:1;Cabaretti Courtyard|Set:EOC|Art:1;Maestros Theater|Set:EOC|Art:1",
+   "p1battlefield=Mountain|Set:MDD|Art:1;Cinder Glade|Set:MSC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Vernal Fen|Set:SOC|Art:1;Eumidian Hatchery|Set:EOC|Art:1|Counters:HATCHLING=2;Sylvan Safekeeper|Set:MH3|Art:1;Swamp|Set:MDD|Art:1;Tannuk, Memorial Ensign|Set:EOE|Art:1;Escape Tunnel|Set:TMT|Art:1;Bojuka Bog|Set:SOC|Art:1;Wooded Foothills|Set:MH3|Art:1;Forest|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Dakmor Salvage|Set:EOC|Art:1;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;Forest|Set:MDD|Art:1;T:rg_5_5_elemental;Mountain|Set:MDD|Art:1;T:rg_5_5_elemental",
+   "p1exile=Nature's Lore|Set:TRC|Art:1|ExiledWith:622;Skyshroud Claim|Set:EOC|Art:1|ExiledWith:622;Horizon Explorer|Set:EOC|Art:1|ExiledWith:622;Twilight Mire|Set:SOC|Art:1|ExiledWith:622;Tireless Provisioner|Set:J25|Art:1|ExiledWith:465;Valakut Exploration|Set:ZNR|Art:1|ExiledWith:465;Rampaging Baloths|Set:EOC|Art:1|ExiledWith:483;Omnath, Locus of Rage|Set:ECC|Art:1|ExiledWith:483",
+   "p1command=Hearthhull, the Worldseed|Set:EOC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=5",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Myr Turbine|Set:MBS|Art:1;Vanquisher's Banner|Set:FDC|Art:1;Skullclamp|Set:TRC|Art:1;Myr Matrix|Set:DST|Art:1;Vault of Whispers|Set:J25|Art:1",
+   "p2library=Exotic Orchard|Set:TRC|Art:1;Shimmer Myr|Set:FDC|Art:1;Genesis Chamber|Set:BBD|Art:1;Leaden Myr|Set:SOM|Art:1;Mechanized Production|Set:MAR|Art:1;Ichorclaw Myr|Set:ONC|Art:1;Inventors' Fair|Set:EOS|Art:1;Tree of Tales|Set:AA2|Art:1;Swamp|Set:MDD|Art:1;Myr Superion|Set:NPH|Art:1;Copper Myr|Set:SOM|Art:1;Urza's Incubator|Set:MH3|Art:1;Master's Call|Set:MBS|Art:1;Cryptolith Rite|Set:INR|Art:1;Lodestone Myr|Set:MM2|Art:1;Thoughtcast|Set:TRC|Art:1;Distant Melody|Set:ECC|Art:1;Wake the Past|Set:EOC|Art:1;Iron Myr|Set:PLST|Art:1;Myr Convert|Set:ONE|Art:1;Tempered Steel|Set:TRC|Art:1;Razortide Bridge|Set:EOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Forsaken Monument|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1;Brudiclad, Telchor Engineer|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Mystic Forge|Set:M3C|Art:1;Reliquary Tower|Set:TRC|Art:1;Silver Myr|Set:FDC|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Unwinding Clock|Set:TRC|Art:1;Silverbluff Bridge|Set:EOC|Art:1;Knighted Myr|Set:CMM|Art:1;Arcane Signet|Set:TRC|Art:1;Buried Ruin|Set:EOC|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Alibou, Ancient Witness|Set:OMB|Art:1;Slagwoods Bridge|Set:DRC|Art:1;Myr Retriever|Set:FDC|Art:1;Myrsmith|Set:CMM|Art:1;Organic Extinction|Set:EOC|Art:1;Rustvale Bridge|Set:EOC|Art:1;Darksteel Forge|Set:2XM|Art:1;Foundry Inspector|Set:SLZ|Art:1;Myr Reservoir|Set:SOM|Art:1;Myr Galvanizer|Set:SOM|Art:1;Hovermyr|Set:NPH|Art:1;Drossforge Bridge|Set:BRC|Art:1;Darkmoss Bridge|Set:DSC|Art:1;Dispatch|Set:TRC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Path of Ancestry|Set:TRC|Art:1;Kindred Discovery|Set:MSC|Art:1;Plague Myr|Set:ONC|Art:1;Alloy Myr|Set:PLST|Art:1;Etherium Sculptor|Set:EOC|Art:1;Path to Exile|Set:TRC|Art:1;Spire of Industry|Set:TRC|Art:1;Perilous Myr|Set:CMR|Art:1;Swamp|Set:MDD|Art:1;Mirrodin Besieged|Set:PLST|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Myr Enforcer|Set:J25|Art:1;Great Furnace|Set:AA2|Art:1;Clock of Omens|Set:PLST|Art:1;Swords to Plowshares|Set:TRC|Art:1;Myr Kinsmith|Set:ONE|Art:1;Frogmyr Enforcer|Set:MH3|Art:1;Ancient Den|Set:AA2|Art:1;Lux Artillery|Set:EOC|Art:1;Myr Sire|Set:CMM|Art:1;Thornglint Bridge|Set:HA6|Art:1;Palladium Myr|Set:PW25|Art:1",
+   "p2graveyard=All Is Dust|Set:FDC|Art:1",
+   "p2battlefield=Seat of the Synod|Set:EOC|Art:1|Tapped;Mistvault Bridge|Set:BRC|Art:1;Forest|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Goldmire Bridge|Set:MOC|Art:1;Tanglepool Bridge|Set:DRC|Art:1;Command Tower|Set:TRC|Art:1;T:c_1_1_a_myr|Counters:P1P1=3;T:c_1_1_a_myr|Counters:P1P1=3;T:c_1_1_a_myr|Counters:P1P1=3;T:c_1_1_a_myr|Counters:P1P1=3;Plains|Set:MDD|Art:1;Chromatic Lantern|Set:MBC|Art:1|Tapped;T:c_1_1_a_myr|SummonSick;Darksteel Myr|Set:SOM|Art:1|SummonSick;T:c_a_map_sac_explore;T:c_a_map_sac_explore",
+   "p2exile=Steel Overseer|Set:EOC|Art:1|ExiledWith:764;Sol Ring|Set:TRC|Art:1|ExiledWith:465;Myr Propagator|Set:SOM|Art:1|ExiledWith:465;Myr Welder|Set:MBS|Art:1|Id:764|ExiledWith:465;Gold Myr|Set:NEC|Art:1|ExiledWith:465;Myr Battlesphere|Set:TDC|Art:1|ExiledWith:477",
+   "p2command=Urtet, Remnant of Memnarch|Set:ONC|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Hearthhull, the Worldseed",
+    "n": 6,
+    "to": 2
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Hearthhull, the Worldseed",
+    "n": 2
+   },
+   {
+    "owner": 2,
+    "commander": "Urtet, Remnant of Memnarch",
+    "n": 1
+   }
+  ]
+ }
+}

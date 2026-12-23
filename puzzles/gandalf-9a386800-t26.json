@@ -1,0 +1,3687 @@
+{
+ "id": "gandalf-9a386800-t26",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 26,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 31,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 62,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 99,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 100,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 107,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 108,
+      "name": "Vivi Ornitier",
+      "types": "Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 85,
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\\n{T}: Add one mana of any color among legendary permanents you control.\\n{3}, {T}, Exile Plaza of Heroes: Target legendary creature gains hexproof and indestructible until end of turn."
+     },
+     {
+      "id": 86,
+      "name": "Ashling, Rimebound",
+      "types": "Legendary Creature - Elemental Wizard",
+      "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.\\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 87,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 88,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 90,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 91,
+      "name": "Veyran, Voice of Duality",
+      "types": "Legendary Creature - Efreet Wizard",
+      "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran, Voice of Duality gets +1/+1 until end of turn.\\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 92,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 93,
+      "name": "Sakashima the Impostor",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 94,
+      "name": "Raff, Weatherlight Stalwart",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 95,
+      "name": "Mana Confluence",
+      "types": "Land",
+      "text": "{T}, Pay 1 life: Add one mana of any color."
+     },
+     {
+      "id": 96,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "power": 10,
+      "toughness": 13,
+      "counters": {
+       "+1/+1": 10
+      }
+     },
+     {
+      "id": 97,
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "text": "Artifact creatures you control have vigilance.\\nWhenever you cast a noncreature spell, create a 1/1 colorless Sculpture Treasure artifact creature token with “{T}, Sacrifice this token: Add one mana of any color.”",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 98,
+      "name": "Prismatic Vista",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Prismatic Vista: Search your library for a basic land card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 101,
+      "name": "Balmor, Battlemage Captain",
+      "types": "Legendary Creature - Bird Wizard",
+      "text": "Flying\\nWhenever you cast an instant or sorcery spell, creatures you control get +1/+0 and gain trample until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 26,
+    "mana_sources": [
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Vivi Ornitier: {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each t…",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Plaza of Heroes: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast a legendary spell. / {T}: Add one mana of any color among legendary permanents you control.",
+     "Otawara, Soaring City: {T}: Add {U}.",
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}.",
+     "City of Brass: {T}: Add one mana of any color.",
+     "Mana Confluence: {T}, Pay 1 life: Add one mana of any color.",
+     "Vivi Ornitier: {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each t…"
+    ],
+    "graveyard": [
+     "Kykar, Wind's Fury",
+     "Flame of Anor",
+     "Temporal Manipulation",
+     "Gale, Waterdeep Prodigy",
+     "Get Lost",
+     "Fact or Fiction",
+     "Harmonic Prodigy",
+     "Cyclonic Rift",
+     "Ponder",
+     "Delay",
+     "Urza's Ruinous Blast",
+     "Arid Mesa",
+     "Big Score",
+     "Gifts Ungiven",
+     "Irenicus's Vile Duplication"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Kykar, Wind's Fury",
+      "types": "Legendary Creature - Bird Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Flame of Anor",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Temporal Manipulation",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Gale, Waterdeep Prodigy",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Get Lost",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Fact or Fiction",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Harmonic Prodigy",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Delay",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Urza's Ruinous Blast",
+      "types": "Legendary Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Arid Mesa",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Big Score",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Gifts Ungiven",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Irenicus's Vile Duplication",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 15,
+    "exile": [
+     "Sol Ring",
+     "Part the Waterveil"
+    ],
+    "mana_pool": "2U (total 2)",
+    "known_library": [
+     {
+      "name": "Expressive Iteration",
+      "from_top": 1
+     },
+     {
+      "name": "Arcane Signet",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swords to Plowshares",
+      "from_top": 2
+     },
+     {
+      "name": "Bloodstained Mire",
+      "from_bottom": 2
+     },
+     {
+      "name": "Generous Gift",
+      "from_top": 3
+     },
+     {
+      "name": "Swan Song",
+      "from_bottom": 3
+     },
+     {
+      "name": "Surge to Victory",
+      "from_top": 4
+     },
+     {
+      "name": "Brainstorm",
+      "from_bottom": 4
+     },
+     {
+      "name": "Narset's Reversal",
+      "from_top": 5
+     },
+     {
+      "name": "Fellwar Stone",
+      "from_bottom": 5
+     },
+     {
+      "name": "The Emperor of Palamecia",
+      "from_top": 6
+     },
+     {
+      "name": "Island",
+      "from_bottom": 6
+     },
+     {
+      "name": "Mountain",
+      "from_top": 7
+     },
+     {
+      "name": "Sacred Foundry",
+      "from_bottom": 7
+     },
+     {
+      "name": "Wizard's Staff",
+      "from_top": 8
+     },
+     {
+      "name": "Gogo, Master of Mimicry",
+      "from_bottom": 8
+     },
+     {
+      "name": "Training Center",
+      "from_top": 9
+     },
+     {
+      "name": "Kitsa, Otterball Elite",
+      "from_bottom": 9
+     },
+     {
+      "name": "Baral, Chief of Compliance",
+      "from_top": 10
+     },
+     {
+      "name": "Island",
+      "from_bottom": 10
+     },
+     {
+      "name": "Jori En, Ruin Diver",
+      "from_top": 11
+     },
+     {
+      "name": "Aetherize",
+      "from_bottom": 11
+     },
+     {
+      "name": "Akroma's Will",
+      "from_top": 12
+     },
+     {
+      "name": "Azorius Signet",
+      "from_bottom": 12
+     },
+     {
+      "name": "Samut, Tyrant of Naktamun",
+      "from_top": 13
+     },
+     {
+      "name": "Exotic Orchard",
+      "from_bottom": 13
+     },
+     {
+      "name": "Raugrin Triome",
+      "from_top": 14
+     },
+     {
+      "name": "Alania, Divergent Storm",
+      "from_bottom": 14
+     },
+     {
+      "name": "Island",
+      "from_top": 15
+     },
+     {
+      "name": "Flooded Strand",
+      "from_bottom": 15
+     },
+     {
+      "name": "Time Warp",
+      "from_top": 16
+     },
+     {
+      "name": "Minamo, School at Water's Edge",
+      "from_bottom": 16
+     },
+     {
+      "name": "Plains",
+      "from_top": 17
+     },
+     {
+      "name": "Lulu, Stern Guardian",
+      "from_bottom": 17
+     },
+     {
+      "name": "Plains",
+      "from_top": 18
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 18
+     },
+     {
+      "name": "Savage Beating",
+      "from_top": 19
+     },
+     {
+      "name": "Linvala, Shield of Sea Gate",
+      "from_bottom": 19
+     },
+     {
+      "name": "Mizzix's Mastery",
+      "from_top": 20
+     },
+     {
+      "name": "Will of the Jeskai",
+      "from_bottom": 20
+     },
+     {
+      "name": "Misty Rainforest",
+      "from_top": 21
+     },
+     {
+      "name": "Boon of the Wish-Giver",
+      "from_bottom": 21
+     },
+     {
+      "name": "Talisman of Progress",
+      "from_top": 22
+     },
+     {
+      "name": "Karn's Temporal Sundering",
+      "from_bottom": 22
+     },
+     {
+      "name": "Chameleon, Master of Disguise",
+      "from_top": 23
+     },
+     {
+      "name": "Ancestral Vision",
+      "from_bottom": 23
+     },
+     {
+      "name": "Preordain",
+      "from_top": 24
+     },
+     {
+      "name": "Ral, Monsoon Mage",
+      "from_bottom": 24
+     },
+     {
+      "name": "Island",
+      "from_top": 25
+     },
+     {
+      "name": "Spectator Seating",
+      "from_bottom": 25
+     },
+     {
+      "name": "Talrand, Sky Summoner",
+      "from_top": 26
+     },
+     {
+      "name": "Polluted Delta",
+      "from_bottom": 26
+     },
+     {
+      "name": "Gandalf, Goblins' Bane",
+      "from_top": 27
+     },
+     {
+      "name": "Island",
+      "from_bottom": 27
+     },
+     {
+      "name": "Command Tower",
+      "from_top": 28
+     },
+     {
+      "name": "Island",
+      "from_bottom": 28
+     },
+     {
+      "name": "Kaza, Roil Chaser",
+      "from_top": 29
+     },
+     {
+      "name": "Marsh Flats",
+      "from_bottom": 29
+     },
+     {
+      "name": "Sea of Clouds",
+      "from_top": 30
+     },
+     {
+      "name": "Venser, Shaper Savant",
+      "from_bottom": 30
+     },
+     {
+      "name": "Frantic Search",
+      "from_top": 31
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_bottom": 31
+     }
+    ]
+   },
+   {
+    "name": "Urtet",
+    "life": 24,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 86,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Gandalf, Party Guest": 3
+    },
+    "command_zone": [
+     {
+      "id": 211,
+      "name": "Urtet, Remnant of Memnarch",
+      "mana_cost": "{3}",
+      "mana_value": 3,
+      "types": "Legendary Artifact Creature - Myr",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Whenever you cast a Myr spell, create a 1/1 colorless Myr artifact creature token.\\nAt the beginning of combat on your turn, untap each Myr you control.\\n{W}{U}{B}{R}{G}, {T}: Put three +1/+1 counters on each Myr you control. Activate only during your turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 203,
+      "name": "Darkmoss Bridge",
+      "types": "Artifact Land",
+      "text": "Darkmoss Bridge enters tapped.\\nIndestructible\\n{T}: Add {B} or {G}.",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 204,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 205,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 206,
+      "name": "Razortide Bridge",
+      "types": "Artifact Land",
+      "text": "Razortide Bridge enters tapped.\\nIndestructible\\n{T}: Add {W} or {U}.",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 207,
+      "name": "Tree of Tales",
+      "types": "Artifact Land",
+      "text": "(Tree of Tales isn't a spell.)\\n{T}: Add {G}.",
+      "tapped": true
+     },
+     {
+      "id": 208,
+      "name": "Alibou, Ancient Witness",
+      "types": "Legendary Artifact Creature - Golem",
+      "text": "Other artifact creatures you control have haste.\\nWhenever one or more artifact creatures you control attack, Alibou, Ancient Witness deals X damage to any target and you scry X, where X is the number of tapped artifacts you control.",
+      "power": 4,
+      "toughness": 5,
+      "sick": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Myr Sire",
+     "Darksteel Myr"
+    ],
+    "known_hand": [
+     "Lux Artillery",
+     "Heroic Intervention",
+     "Myr Turbine",
+     "Hovermyr",
+     "Cryptolith Rite"
+    ]
+   },
+   {
+    "name": "Bello",
+    "life": 7,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 307,
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "text": "Path of Ancestry enters tapped.\\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "tapped": true
+     },
+     {
+      "id": 308,
+      "name": "Mossfire Valley",
+      "types": "Land",
+      "text": "{1}, {T}: Add {R}{G}."
+     },
+     {
+      "id": 309,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 310,
+      "name": "Esika's Chariot",
+      "types": "Legendary Artifact - Vehicle",
+      "text": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.\\nWhenever Esika's Chariot attacks, create a token that's a copy of target token you control.\\nCrew 4",
+      "tapped": true,
+      "keywords": [
+       "Crew:4"
+      ]
+     },
+     {
+      "id": 311,
+      "name": "Bello, Bard of the Brambles",
+      "types": "Legendary Creature - Raccoon Bard",
+      "text": "During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and \"Whenever this creature deals combat damage to a player, draw a card.\"",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 313,
+      "name": "Wooded Ridgeline",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nWooded Ridgeline enters tapped.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 1,
+    "mana_available": 0,
+    "graveyard": [
+     "Explore",
+     "Sunbird's Invocation",
+     "Nature's Lore"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Explore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Sunbird's Invocation",
+      "types": "Enchantment",
+      "mana_value": 6
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Arcane Signet"
+    ],
+    "known_hand": [
+     "Path of Discovery",
+     "Case of the Locked Hothouse",
+     "Thickest in the Thicket",
+     "Bootleggers' Stash",
+     "Big Score",
+     "Berserkers' Onslaught",
+     "Guardian Project"
+    ]
+   },
+   {
+    "name": "Anhelo",
+    "life": 26,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Urtet, Remnant of Memnarch": 2
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 403,
+      "name": "Xander's Lounge",
+      "types": "Land - Island Swamp Mountain",
+      "text": "({T}: Add {U}, {B}, or {R}.)\\nXander's Lounge enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 404,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 405,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 406,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 407,
+      "name": "Anhelo, the Painter",
+      "types": "Legendary Creature - Vampire Assassin",
+      "text": "Deathtouch\\nThe first instant or sorcery spell you cast each turn has casualty 2. (As you cast that spell, you may sacrifice a creature with power 2 or greater. When you do, copy the spell and you may choose new targets for the copy.)",
+      "is_commander": true,
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 409,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 410,
+      "name": "Shipwreck Marsh",
+      "types": "Land",
+      "text": "Shipwreck Marsh enters tapped unless you control two or more other lands.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Dig Through Time",
+     "An Offer You Can't Refuse"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Dig Through Time",
+      "types": "Instant",
+      "mana_value": 8
+     },
+     {
+      "name": "An Offer You Can't Refuse",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 2,
+    "exile": [
+     "Thunderclap Drake",
+     "Abstract Paintmage",
+     "Talisman of Indulgence",
+     "Brainstorm",
+     "Cabal Ritual",
+     "Lagomos, Hand of Hatred"
+    ],
+    "known_hand": [
+     "Timeline Culler",
+     "Black Market Connections"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mystic Sanctuary",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island",
+    "oracle_text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+   },
+   {
+    "id": 2,
+    "name": "Wooded Foothills",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Pay 1 life, Sacrifice Wooded Foothills: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle."
+   },
+   {
+    "id": 3,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   },
+   {
+    "id": 4,
+    "name": "Jace, Vryn's Prodigy",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, Vryn's Prodigy, then return him to the battlefield transformed under his owner's control.",
+    "faces": [
+     {
+      "name": "Jace, Vryn's Prodigy",
+      "mana_cost": "{1}{U}",
+      "types": "Legendary Creature - Human Wizard",
+      "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, Vryn's Prodigy, then return him to the battlefield transformed under his owner's control."
+     },
+     {
+      "name": "Jace, Telepath Unbound",
+      "mana_cost": "no cost",
+      "types": "Legendary Planeswalker - Jace",
+      "oracle_text": "[+1]: Up to one target creature gets -2/-0 until your next turn.\\n[-3]: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.\\n[-9]: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\""
+     }
+    ],
+    "power": 0,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Recurring Insight",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Draw cards equal to the number of cards in target opponent's hand.\\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)"
+   },
+   {
+    "id": 6,
+    "name": "Disrupt Decorum",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 20
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Urtet": 24,
+   "Bello": 7,
+   "Anhelo": 26
+  },
+  "won_by": [
+   "damage from spells and abilities",
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 49,
+  "widest_choice": 36,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "10/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "shown",
+  "runs": 34,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 7"
+  ],
+  "unheard": 0,
+  "dropped": [
+   0,
+   1,
+   2
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Play Island"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Mystic Sanctuary",
+      "kind": "play_land",
+      "card_id": 454
+     },
+     {
+      "index": 1,
+      "label": "Play Wooded Foothills",
+      "kind": "play_land",
+      "card_id": 496
+     },
+     {
+      "index": 2,
+      "label": "Play Island",
+      "kind": "play_land",
+      "card_id": 432
+     },
+     {
+      "index": 3,
+      "label": "Cast Jace, Vryn's Prodigy {1}{U}",
+      "kind": "cast",
+      "card_id": 438
+     },
+     {
+      "index": 4,
+      "label": "Cast Recurring Insight {4}{U}{U}",
+      "kind": "cast",
+      "card_id": 500
+     },
+     {
+      "index": 5,
+      "label": "Cast Disrupt Decorum {2}{R}{R}",
+      "kind": "cast",
+      "card_id": 411
+     },
+     {
+      "index": 6,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 459
+     },
+     {
+      "index": 7,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 8,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 9,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Recurring Insight {4}{U}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Jace, Vryn's Prodigy {1}{U}",
+      "kind": "cast",
+      "card_id": 438
+     },
+     {
+      "index": 1,
+      "label": "Cast Recurring Insight {4}{U}{U}",
+      "kind": "cast",
+      "card_id": 500
+     },
+     {
+      "index": 2,
+      "label": "Cast Disrupt Decorum {2}{R}{R}",
+      "kind": "cast",
+      "card_id": 411
+     },
+     {
+      "index": 3,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 459
+     },
+     {
+      "index": 4,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 5,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 6,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Recurring Insight",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Bello, 7 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Urtet, 24 life",
+      "id": 1
+     },
+     {
+      "index": 1,
+      "label": "Bello, 7 life",
+      "id": 2
+     },
+     {
+      "index": 2,
+      "label": "Anhelo, 26 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4
+    ],
+    "labels": [
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 2,
+      "label": "Vraska, Soul of Stone (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 3,
+      "label": "Balmor, Battlemage Captain (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 4,
+      "label": "Veyran, Voice of Duality (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     7,
+     0
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (8 copies)",
+     "Ashling, Rimebound — Legendary Creature - Elemental Wizard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Ashling, Rimebound — Legendary Creature - Elemental Wizard",
+      "id": 420,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (8 copies)",
+      "id": 825,
+      "mana_value": 0,
+      "copies": 8
+     },
+     {
+      "index": 8,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Vivi Ornitier {1}{U}{R} — Creature - Wizard",
+      "id": 854,
+      "mana_value": 3,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     6,
+     8
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (7 copies)",
+     "Vivi Ornitier {1}{U}{R} — Creature - Wizard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (7 copies)",
+      "id": 827,
+      "mana_value": 0,
+      "copies": 7
+     },
+     {
+      "index": 7,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Vivi Ornitier {1}{U}{R} — Creature - Wizard",
+      "id": 854,
+      "mana_value": 3,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Expressive Iteration {U}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Jace, Vryn's Prodigy {1}{U}",
+      "kind": "cast",
+      "card_id": 438
+     },
+     {
+      "index": 1,
+      "label": "Cast Disrupt Decorum {2}{R}{R}",
+      "kind": "cast",
+      "card_id": 411
+     },
+     {
+      "index": 2,
+      "label": "Cast Expressive Iteration {U}{R}",
+      "kind": "cast",
+      "card_id": 419
+     },
+     {
+      "index": 3,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 4,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 5,
+      "label": "Cast Surge to Victory {4}{R}{R}",
+      "kind": "cast",
+      "card_id": 481
+     },
+     {
+      "index": 6,
+      "label": "Cast The Emperor of Palamecia {U}{R}",
+      "kind": "cast",
+      "card_id": 407
+     },
+     {
+      "index": 7,
+      "label": "Cast Wizard's Staff {1}{U}",
+      "kind": "cast",
+      "card_id": 495
+     },
+     {
+      "index": 8,
+      "label": "Activate Plaza of Heroes: {3}, {T}, Exile CARDNAME: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "kind": "activate",
+      "card_id": 459
+     },
+     {
+      "index": 9,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 10,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 11,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 12,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 13,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 14,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 15,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     0
+    ],
+    "labels": [
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "City of Brass (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "City of Brass (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 2,
+      "label": "Vivi Ornitier (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 3,
+      "label": "Vraska, Soul of Stone (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 4,
+      "label": "Balmor, Battlemage Captain (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 5,
+      "label": "Veyran, Voice of Duality (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Cast Narset's Reversal {U}{U}",
+      "kind": "cast",
+      "card_id": 455
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 4,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 5,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 6,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     8,
+     7
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (6 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (6 copies)",
+      "id": 835,
+      "mana_value": 0,
+      "copies": 6
+     },
+     {
+      "index": 8,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+      "id": 858,
+      "mana_value": 0,
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Expressive Iteration",
+    "title": "Choose card(s) to put into hand",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Akroma's Will {3}{W} — Instant"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Jori En, Ruin Diver {1}{U}{R} — Legendary Creature - Merfolk Wizard",
+      "id": 440,
+      "mana_value": 3
+     },
+     {
+      "index": 1,
+      "label": "Akroma's Will {3}{W} — Instant",
+      "id": 439,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Samut, Tyrant of Naktamun {1}{U} — Legendary Creature - Human Wizard",
+      "id": 472,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Expressive Iteration",
+    "title": "Choose card(s) to put on the bottom of Gandalf library",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Samut, Tyrant of Naktamun {1}{U} — Legendary Creature - Human Wizard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Samut, Tyrant of Naktamun {1}{U} — Legendary Creature - Human Wizard",
+      "id": 472,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Jori En, Ruin Diver {1}{U}{R} — Legendary Creature - Merfolk Wizard",
+      "id": 440,
+      "mana_value": 3
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     13
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Jace, Vryn's Prodigy {1}{U}",
+      "kind": "cast",
+      "card_id": 438
+     },
+     {
+      "index": 1,
+      "label": "Cast Disrupt Decorum {2}{R}{R}",
+      "kind": "cast",
+      "card_id": 411
+     },
+     {
+      "index": 2,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 3,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 4,
+      "label": "Cast Surge to Victory {4}{R}{R}",
+      "kind": "cast",
+      "card_id": 481
+     },
+     {
+      "index": 5,
+      "label": "Cast The Emperor of Palamecia {U}{R}",
+      "kind": "cast",
+      "card_id": 407
+     },
+     {
+      "index": 6,
+      "label": "Cast Wizard's Staff {1}{U}",
+      "kind": "cast",
+      "card_id": 495
+     },
+     {
+      "index": 7,
+      "label": "Cast Baral, Chief of Compliance {1}{U}",
+      "kind": "cast",
+      "card_id": 412
+     },
+     {
+      "index": 8,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 439
+     },
+     {
+      "index": 9,
+      "label": "Cast Jori En, Ruin Diver {1}{U}{R} from exile",
+      "kind": "cast",
+      "card_id": 440
+     },
+     {
+      "index": 10,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 11,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 12,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 13,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 14,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 15,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Cast Akroma's Will {3}{W}",
+      "kind": "cast",
+      "card_id": 439
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 4,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 5,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 6,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Sakashima the Impostor",
+    "title": "Select a card to play",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Cast Akroma's Will without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Disrupt Decorum without paying its mana cost",
+      "id": 411,
+      "mana_value": 4,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Cast Swords to Plowshares without paying its mana cost",
+      "id": 483,
+      "mana_value": 1,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 2,
+      "label": "Cast Generous Gift without paying its mana cost",
+      "id": 503,
+      "mana_value": 3,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 3,
+      "label": "Cast Surge to Victory without paying its mana cost",
+      "id": 481,
+      "mana_value": 6,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 4,
+      "label": "Cast Akroma's Will without paying its mana cost",
+      "id": 439,
+      "mana_value": 4,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 5,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_modes",
+    "source": "Akroma's Will",
+    "title": "Choose modes",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Creatures you control gain flying, vigilance, and double strike until end of turn.",
+     "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Creatures you control gain flying, vigilance, and double strike until end of turn."
+     },
+     {
+      "index": 1,
+      "label": "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     3,
+     3,
+     4,
+     4,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    "labels": [
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 2,
+      "label": "Vraska, Soul of Stone (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 3,
+      "label": "Balmor, Battlemage Captain (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 4,
+      "label": "Veyran, Voice of Duality (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Cast Narset's Reversal {U}{U}",
+      "kind": "cast",
+      "card_id": 455
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 4,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 5,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 6,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     8,
+     9
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure",
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (5 copies)",
+      "id": 837,
+      "mana_value": 0,
+      "copies": 5
+     },
+     {
+      "index": 8,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure",
+      "id": 860,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+      "id": 864,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 10,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+      "id": 871,
+      "mana_value": 0,
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     8,
+     9
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure",
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (5 copies)",
+      "id": 837,
+      "mana_value": 0,
+      "copies": 5
+     },
+     {
+      "index": 8,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure",
+      "id": 866,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+      "id": 871,
+      "mana_value": 0,
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Cast Surge to Victory without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Disrupt Decorum without paying its mana cost",
+      "id": 411,
+      "mana_value": 4,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Cast Swords to Plowshares without paying its mana cost",
+      "id": 483,
+      "mana_value": 1,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 2,
+      "label": "Cast Generous Gift without paying its mana cost",
+      "id": 503,
+      "mana_value": 3,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 3,
+      "label": "Cast Surge to Victory without paying its mana cost",
+      "id": 481,
+      "mana_value": 6,
+      "max_mana_value": 16,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 4,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Surge to Victory",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Temporal Manipulation (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Flame of Anor (yours, Graveyard)",
+      "id": 421,
+      "types": "Instant"
+     },
+     {
+      "index": 1,
+      "label": "Temporal Manipulation (yours, Graveyard)",
+      "id": 487,
+      "types": "Sorcery"
+     },
+     {
+      "index": 2,
+      "label": "Get Lost (yours, Graveyard)",
+      "id": 413,
+      "types": "Instant"
+     },
+     {
+      "index": 3,
+      "label": "Fact or Fiction (yours, Graveyard)",
+      "id": 497,
+      "types": "Instant"
+     },
+     {
+      "index": 4,
+      "label": "Cyclonic Rift (yours, Graveyard)",
+      "id": 417,
+      "types": "Instant"
+     },
+     {
+      "index": 5,
+      "label": "Ponder (yours, Graveyard)",
+      "id": 461,
+      "types": "Sorcery"
+     },
+     {
+      "index": 6,
+      "label": "Delay (yours, Graveyard)",
+      "id": 475,
+      "types": "Instant"
+     },
+     {
+      "index": 7,
+      "label": "Urza's Ruinous Blast (yours, Graveyard)",
+      "id": 465,
+      "types": "Legendary Sorcery"
+     },
+     {
+      "index": 8,
+      "label": "Big Score (yours, Graveyard)",
+      "id": 484,
+      "types": "Instant"
+     },
+     {
+      "index": 9,
+      "label": "Gifts Ungiven (yours, Graveyard)",
+      "id": 425,
+      "types": "Instant"
+     },
+     {
+      "index": 10,
+      "label": "Irenicus's Vile Duplication (yours, Graveyard)",
+      "id": 429,
+      "types": "Sorcery"
+     },
+     {
+      "index": 11,
+      "label": "Expressive Iteration (yours, Graveyard)",
+      "id": 419,
+      "types": "Sorcery"
+     },
+     {
+      "index": 12,
+      "label": "Akroma's Will (yours, Graveyard)",
+      "id": 439,
+      "types": "Instant"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     0,
+     0
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vivi Ornitier (trigger) (4 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Vraska, Soul of Stone (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Balmor, Battlemage Captain (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Veyran, Voice of Duality (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 2,
+      "label": "Vraska, Soul of Stone (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 3,
+      "label": "Balmor, Battlemage Captain (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 4,
+      "label": "Veyran, Voice of Duality (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     8
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Cast Narset's Reversal {U}{U}",
+      "kind": "cast",
+      "card_id": 455
+     },
+     {
+      "index": 3,
+      "label": "Activate Raugrin Triome: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 467
+     },
+     {
+      "index": 4,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 5,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 464
+     },
+     {
+      "index": 6,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 7,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     7,
+     8
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (5 copies)",
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (5 copies)",
+      "id": 837,
+      "mana_value": 0,
+      "copies": 5
+     },
+     {
+      "index": 8,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (3 copies)",
+      "id": 873,
+      "mana_value": 0,
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Tap 2 to pay: Tap two untapped creatures you control",
+    "choices": [
+     7,
+     8
+    ],
+    "labels": [
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (4 copies)",
+     "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 100,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality {1}{U}{R} — Legendary Creature - Efreet Wizard",
+      "id": 491,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sakashima the Impostor {1}{U}{R}{W} — Legendary Creature - Avatar Wizard",
+      "id": 471,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Raff, Weatherlight Stalwart {W}{U} — Legendary Creature - Human Wizard",
+      "id": 464,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vivi Ornitier {1}{U}{R} — Legendary Creature - Wizard",
+      "id": 492,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Vraska, Soul of Stone {U}{R}{W} — Legendary Creature - Gorgon Wizard",
+      "id": 493,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Balmor, Battlemage Captain {U}{R} — Legendary Creature - Bird Wizard",
+      "id": 410,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (4 copies)",
+      "id": 844,
+      "mana_value": 0,
+      "copies": 4
+     },
+     {
+      "index": 8,
+      "label": "Sculpture Treasure Token — Artifact Creature - Sculpture Treasure (2 copies)",
+      "id": 877,
+      "mana_value": 0,
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     2,
+     4,
+     7,
+     11,
+     13,
+     17,
+     19,
+     22,
+     26,
+     29
+    ],
+    "labels": [
+     "Attack Anhelo, 10 life, 1 untapped creature(s)",
+     "Attack Urtet, 8 life, 1 untapped creature(s)",
+     "Attack Urtet, 8 life, 1 untapped creature(s)",
+     "Attack Anhelo, 10 life, 1 untapped creature(s)",
+     "Attack Urtet, 8 life, 1 untapped creature(s)",
+     "Attack Anhelo, 10 life, 1 untapped creature(s)",
+     "Attack Urtet, 8 life, 1 untapped creature(s)",
+     "Attack Urtet, 8 life, 1 untapped creature(s)",
+     "Attack Anhelo, 10 life, 1 untapped creature(s)",
+     "Attack Anhelo, 10 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 2,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 5,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 8,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 11,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 14,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 1
+     },
+     {
+      "index": 17,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 1
+     },
+     {
+      "index": 20,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 21,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 22,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 1
+     },
+     {
+      "index": 23,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 25,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 1
+     },
+     {
+      "index": 26,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 27,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 28,
+      "label": "Attack Urtet, 8 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 1
+     },
+     {
+      "index": 29,
+      "label": "Attack Anhelo, 10 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Gandalf, Party Guest 16/4 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 100
+     },
+     {
+      "group": 1,
+      "label": "Veyran, Voice of Duality 23/10 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 491
+     },
+     {
+      "group": 2,
+      "label": "Sakashima the Impostor 16/4 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 471
+     },
+     {
+      "group": 3,
+      "label": "Raff, Weatherlight Stalwart 14/3 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 464
+     },
+     {
+      "group": 4,
+      "label": "Vivi Ornitier 31/21 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 492
+     },
+     {
+      "group": 5,
+      "label": "Vraska, Soul of Stone 16/3 [Trample, Flying, Vigilance, Double Strike, Lifelink]",
+      "id": 493
+     },
+     {
+      "group": 6,
+      "label": "Balmor, Battlemage Captain 14/3 [Flying, Trample, Vigilance, Double Strike, Lifelink]",
+      "id": 410
+     },
+     {
+      "group": 7,
+      "label": "Sculpture Treasure Token 14/1 [Vigilance, Trample, Flying, Double Strike, Lifelink]",
+      "id": 846
+     },
+     {
+      "group": 8,
+      "label": "Sculpture Treasure Token 14/1 [Vigilance, Trample, Flying, Double Strike, Lifelink]",
+      "id": 850
+     },
+     {
+      "group": 9,
+      "label": "Sculpture Treasure Token 14/1 [Vigilance, Trample, Flying, Double Strike, Lifelink]",
+      "id": 852
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Activate Raugrin Triome: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 467
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 4,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 5,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 483
+     },
+     {
+      "index": 1,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 503
+     },
+     {
+      "index": 2,
+      "label": "Activate Raugrin Triome: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 467
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 471
+     },
+     {
+      "index": 4,
+      "label": "Activate Prismatic Vista: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 463
+     },
+     {
+      "index": 5,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/065b/2026-12-21_211234_forge-gandalf-anhelo-urtet-bello_3065",
+  "game": 1,
+  "seed": 3065,
+  "turn": 26,
+  "lost": []
+ },
+ "position": {
+  "round": 6,
+  "names": [
+   "Gandalf",
+   "Urtet",
+   "Bello",
+   "Anhelo"
+  ],
+  "board": [
+   "turn=26",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=31",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0manapool=U U",
+   "p0hand=Mystic Sanctuary|Set:SOC|Art:1;Wooded Foothills|Set:MH3|Art:1;Island|Set:MDD|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Recurring Insight|Set:MSC|Art:1;Disrupt Decorum|Set:TRC|Art:1",
+   "p0library=Expressive Iteration|Set:MSC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1;Surge to Victory|Set:SOC|Art:1;Narset's Reversal|Set:TDC|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Wizard's Staff|Set:HOB|Art:1;Training Center|Set:TRC|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Akroma's Will|Set:SOA|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Raugrin Triome|Set:IKO|Art:1;Island|Set:MDD|Art:1;Time Warp|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Savage Beating|Set:MAR|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Misty Rainforest|Set:SPG|Art:1;Talisman of Progress|Set:TRC|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Preordain|Set:SOA|Art:1;Island|Set:MDD|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Command Tower|Set:TRC|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Sea of Clouds|Set:TRC|Art:1;Frantic Search|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Marsh Flats|Set:SPG|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Polluted Delta|Set:MH3|Art:1;Spectator Seating|Set:MSC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Ancestral Vision|Set:TDC|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Boon of the Wish-Giver|Set:LTC|Art:1;Will of the Jeskai|Set:TDC|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Mountain|Set:MDD|Art:1;Lulu, Stern Guardian|Set:FIC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Flooded Strand|Set:MH3|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Exotic Orchard|Set:TRC|Art:1;Azorius Signet|Set:FRC|Art:1;Aetherize|Set:FDN|Art:1;Island|Set:MDD|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Sacred Foundry|Set:TRK|Art:1;Island|Set:MDD|Art:1;Fellwar Stone|Set:MBC|Art:1;Brainstorm|Set:TRC|Art:1;Swan Song|Set:EOC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Arcane Signet|Set:TRC|Art:1",
+   "p0graveyard=Kykar, Wind's Fury|Set:BLC|Art:1;Flame of Anor|Set:HOC|Art:1;Temporal Manipulation|Set:MB2|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Get Lost|Set:PSPL|Art:1;Fact or Fiction|Set:FRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Ponder|Set:TRC|Art:1;Delay|Set:TSR|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1|Id:465;Arid Mesa|Set:SPG|Art:1;Big Score|Set:MSC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1",
+   "p0battlefield=Steam Vents|Set:TRK|Art:1;Plaza of Heroes|Set:MSC|Art:1;Ashling, Rekindled|Set:ECL|Art:1|Transformed;Otawara, Soaring City|Set:NEO|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Hallowed Fountain|Set:TRK|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;City of Brass|Set:TMC|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Mana Confluence|Set:EOS|Art:1;Vivi Ornitier|Set:FIN|Art:1|Counters:P1P1=10;Vraska, Soul of Stone|Set:FRA|Art:1;Prismatic Vista|Set:SPG|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Balmor, Battlemage Captain|Set:FDN|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;t:Vivi Ornitier,P:0,T:3,Cost:{1}{U}{R},Color:UR,Types:Creature-Wizard,Keywords:Flying,Image:null",
+   "p0exile=Sol Ring|Set:TRC|Art:1|ExiledWith:465;Part the Waterveil|Set:PIO|Art:1|Id:405|ExiledWith:405",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=24",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Lux Artillery|Set:EOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Myr Turbine|Set:MBS|Art:1;Hovermyr|Set:NPH|Art:1;Cryptolith Rite|Set:INR|Art:1",
+   "p1library=Myr Battlesphere|Set:TDC|Art:1;Path to Exile|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Perilous Myr|Set:CMR|Art:1;Seat of the Synod|Set:EOC|Art:1;Counterspell|Set:PF26|Art:1;Tanglepool Bridge|Set:DRC|Art:1;Myr Reservoir|Set:SOM|Art:1;Reliquary Tower|Set:TRC|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Vanquisher's Banner|Set:FDC|Art:1;Lodestone Myr|Set:MM2|Art:1;Rustvale Bridge|Set:EOC|Art:1;Clock of Omens|Set:PLST|Art:1;Inventors' Fair|Set:EOS|Art:1;Palladium Myr|Set:PW25|Art:1;Iron Myr|Set:PLST|Art:1;Command Tower|Set:TRC|Art:1;Alloy Myr|Set:PLST|Art:1;Silverbluff Bridge|Set:EOC|Art:1;Great Furnace|Set:AA2|Art:1;Forsaken Monument|Set:TRC|Art:1;Path of Ancestry|Set:TRC|Art:1;Buried Ruin|Set:EOC|Art:1;Myr Welder|Set:MBS|Art:1;Sol Ring|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Island|Set:MDD|Art:1;Myrsmith|Set:CMM|Art:1;All Is Dust|Set:FDC|Art:1;Dispatch|Set:TRC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Arcane Signet|Set:TRC|Art:1;Goldmire Bridge|Set:MOC|Art:1;Spire of Industry|Set:TRC|Art:1;Genesis Chamber|Set:BBD|Art:1;Mirrodin Besieged|Set:PLST|Art:1;Mechanized Production|Set:MAR|Art:1;Gold Myr|Set:NEC|Art:1;Ancient Den|Set:AA2|Art:1;Etherium Sculptor|Set:EOC|Art:1;Knighted Myr|Set:CMM|Art:1;Vault of Whispers|Set:J25|Art:1;Thoughtcast|Set:TRC|Art:1;Organic Extinction|Set:EOC|Art:1;Leaden Myr|Set:SOM|Art:1;Myr Matrix|Set:DST|Art:1;Unwinding Clock|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Myr Galvanizer|Set:SOM|Art:1;Copper Myr|Set:SOM|Art:1;Skullclamp|Set:TRC|Art:1;Foundry Inspector|Set:SLZ|Art:1;Wake the Past|Set:EOC|Art:1;Myr Convert|Set:ONE|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Urza's Incubator|Set:MH3|Art:1;Distant Melody|Set:ECC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Drossforge Bridge|Set:BRC|Art:1;Plains|Set:MDD|Art:1;Master's Call|Set:MBS|Art:1;Mountain|Set:MDD|Art:1;Thornglint Bridge|Set:HA6|Art:1;Darksteel Forge|Set:2XM|Art:1;Forest|Set:MDD|Art:1;Frogmyr Enforcer|Set:MH3|Art:1;Ichorclaw Myr|Set:ONC|Art:1;Shimmer Myr|Set:FDC|Art:1;Myr Propagator|Set:SOM|Art:1;Kindred Discovery|Set:MSC|Art:1;Myr Enforcer|Set:J25|Art:1;Myr Retriever|Set:FDC|Art:1;Brudiclad, Telchor Engineer|Set:SOC|Art:1;Mistvault Bridge|Set:BRC|Art:1;Island|Set:MDD|Art:1;Myr Superion|Set:NPH|Art:1;Myr Kinsmith|Set:ONE|Art:1;Slagwoods Bridge|Set:DRC|Art:1;Mystic Forge|Set:M3C|Art:1;Swords to Plowshares|Set:TRC|Art:1;Silver Myr|Set:FDC|Art:1;Steel Overseer|Set:EOC|Art:1;Plague Myr|Set:ONC|Art:1;Tempered Steel|Set:TRC|Art:1",
+   "p1graveyard=",
+   "p1battlefield=Darkmoss Bridge|Set:DSC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Razortide Bridge|Set:EOC|Art:1|Tapped;Tree of Tales|Set:AA2|Art:1|Tapped;Alibou, Ancient Witness|Set:OMB|Art:1|SummonSick",
+   "p1exile=Myr Sire|Set:CMM|Art:1|ExiledWith:465;Darksteel Myr|Set:SOM|Art:1|ExiledWith:465",
+   "p1command=Urtet, Remnant of Memnarch|Set:ONC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=7",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Path of Discovery|Set:MSC|Art:1;Case of the Locked Hothouse|Set:MKM|Art:1;Thickest in the Thicket|Set:FDC|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Big Score|Set:MSC|Art:1;Berserkers' Onslaught|Set:BLC|Art:1;Guardian Project|Set:TRC|Art:1",
+   "p2library=Karplusan Forest|Set:EOC|Art:1;Forest|Set:MDD|Art:1;Sheltered Thicket|Set:ECC|Art:1;Blasphemous Act|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Cinder Glade|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Llanowar Elves|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Raging Ravine|Set:ECC|Art:1;Kodama of the East Tree|Set:BLC|Art:1;Stomping Ground|Set:TRK|Art:1;Unnatural Growth|Set:MAR|Art:1;Mountain|Set:MDD|Art:1;Warstorm Surge|Set:TLE|Art:1;Copperline Gorge|Set:BLC|Art:1;Rampant Growth|Set:TRC|Art:1;Rootbound Crag|Set:MSC|Art:1;Wildsear, Scouring Maw|Set:BLC|Art:1;Fanatic of Rhonas|Set:MH3|Art:1;Gruul War Chant|Set:PLST|Art:1;Goblin Anarchomancer|Set:J21|Art:1;Glorious Sunrise|Set:DBL|Art:1;Abrade|Set:TRC|Art:1;Primeval Bounty|Set:J25|Art:1;Nature's Will|Set:WOT|Art:1;Forest|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Chimil, the Inner Sun|Set:ECC|Art:1;Fiery Emancipation|Set:MAR|Art:1;Forest|Set:MDD|Art:1;Fellwar Stone|Set:MBC|Art:1;Mind Stone|Set:TRC|Art:1;Gruul Signet|Set:AA1|Art:1;Temple of Abandon|Set:TDC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Reliquary Tower|Set:TRC|Art:1;Asceticism|Set:LTC|Art:1;Thran Dynamo|Set:BLC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Nylea, God of the Hunt|Set:PIO|Art:1;Cultivate|Set:TRC|Art:1;Mosswort Bridge|Set:TRC|Art:1;Wandertale Mentor|Set:BLB|Art:1;Mountain|Set:MDD|Art:1;Gratuitous Violence|Set:FDN|Art:1;Gruul Turf|Set:ECC|Art:1;Thought Vessel|Set:TRC|Art:1;Sanctum Weaver|Set:WOC|Art:1;Greater Good|Set:MSC|Art:1;Lotus Cobra|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Hedron Archive|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Pyreswipe Hawk|Set:BLC|Art:1;Goreclaw, Terror of Qal Sisma|Set:PIO|Art:1;Forest|Set:MDD|Art:1;Rolling Hamsphere|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Starstorm|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Decimate|Set:FIC|Art:1;Eidolon of Blossoms|Set:WOC|Art:1;Mountain|Set:MDD|Art:1;Game Trail|Set:FIC|Art:1;Ghalta, Primal Hunger|Set:FDN|Art:1;Beast Within|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Garruk's Packleader|Set:FDC|Art:1;Molten Echoes|Set:VOC|Art:1;Farseek|Set:PF27|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Garruk's Uprising|Set:ECC|Art:1;Gilded Lotus|Set:MSC|Art:1;Heroic Intervention|Set:TRC|Art:1;Trailtracker Scout|Set:BLC|Art:1;Talisman of Impulse|Set:AA1|Art:1",
+   "p2graveyard=Explore|Set:PF26|Art:1;Sunbird's Invocation|Set:BLC|Art:1;Nature's Lore|Set:TRC|Art:1",
+   "p2battlefield=Path of Ancestry|Set:TRC|Art:1|Tapped;Mossfire Valley|Set:FIC|Art:1;Forest|Set:MDD|Art:1|Tapped;Esika's Chariot|Set:BLC|Art:1|Tapped;Bello, Bard of the Brambles|Set:BLC|Art:1|IsCommander;Wooded Ridgeline|Set:FIC|Art:1|Tapped",
+   "p2exile=Arcane Signet|Set:TRC|Art:1|ExiledWith:465",
+   "p2command=",
+   "p2sideboard=",
+   "p3life=26",
+   "p3landsplayed=0",
+   "p3numringtemptedyou=0",
+   "p3speed=0",
+   "p3hand=Timeline Culler|Set:EOE|Art:1;Black Market Connections|Set:MSC|Art:1",
+   "p3library=Mana Geyser|Set:SOC|Art:1;Cut // Ribbons|Set:PLST|Art:1;Sunken Hollow|Set:TRC|Art:1;Toxic Deluge|Set:TRC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Big Score|Set:MSC|Art:1;Preordain|Set:SOA|Art:1;Bloodghast|Set:SOC|Art:1;Unexpected Windfall|Set:PW27|Art:1;Thrill of Possibility|Set:TRC|Art:1;Crumbling Necropolis|Set:MSC|Art:1;Mystic Remora|Set:TLE|Art:1;Spell Swindle|Set:MOC|Art:1;Jadar, Ghoulcaller of Nephalia|Set:SOC|Art:1;Island|Set:MDD|Art:1;Sinister Concierge|Set:NCC|Art:1;Seize the Spoils|Set:SOS|Art:1;Demand Answers|Set:MKM|Art:1;Treasure Cruise|Set:SOC|Art:1;Snapcaster Mage|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Inspired Tinkering|Set:CLB|Art:1;Channeled Force|Set:IKO|Art:1;Mountain|Set:MDD|Art:1;Frantic Search|Set:TRC|Art:1;Ponder|Set:TRC|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Orcish Bowmasters|Set:HOC|Art:1;Tragic Slip|Set:SLZ|Art:1;Bloodstained Mire|Set:MH3|Art:1;Rapturous Moment|Set:SOS|Art:1;Cormela, Glamour Thief|Set:SNC|Art:1;Arcane Signet|Set:TRC|Art:1;Snap|Set:WOC|Art:1;Counterspell|Set:PF26|Art:1;Goblin Electromancer|Set:TDC|Art:1;Mana Drain|Set:OTP|Art:1;Diabolic Intent|Set:LTC|Art:1;Island|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Morphic Pool|Set:TRC|Art:1;Tainted Pact|Set:SLC|Art:1;Torment of Hailfire|Set:PLST|Art:1;Island|Set:MDD|Art:1;Training Center|Set:TRC|Art:1;Startle|Set:DBL|Art:1;Ghoulish Procession|Set:INR|Art:1;Island|Set:MDD|Art:1;Talisman of Dominance|Set:TRC|Art:1;Soul Shatter|Set:SCD|Art:1;Riveteers Requisitioner|Set:SNC|Art:1;Sink into Stupor|Set:MH3|Art:1;Scalding Tarn|Set:SPG|Art:1;Demonic Tutor|Set:CMM|Art:1;Island|Set:MDD|Art:1;The One Ring|Set:HOC|Art:1;Waterlogged Teachings|Set:MH3|Art:1;Arcane Denial|Set:MSC|Art:1;Polluted Delta|Set:MH3|Art:1;Expressive Iteration|Set:MSC|Art:1;Foreboding Ruins|Set:TRC|Art:1;Crackle with Power|Set:SOA|Art:1;Resonating Lute|Set:SOS|Art:1;Choked Estuary|Set:TRC|Art:1;Forsaken Miner|Set:OTJ|Art:1;Swan Song|Set:EOC|Art:1;Watery Grave|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Mishra's Bauble|Set:MB2|Art:1;Swamp|Set:MDD|Art:1;Kess, Dissident Mage|Set:NCC|Art:1;Sol Ring|Set:TRC|Art:1;Unwind|Set:DOM|Art:1;Command Tower|Set:TRC|Art:1;Reflecting Pool|Set:FRC|Art:1;Cryptic Pursuit|Set:NCC|Art:1;Dark Petition|Set:PIO|Art:1;Shivan Reef|Set:FRC|Art:1;Deadly Dispute|Set:MSC|Art:1;Lórien Revealed|Set:HOC|Art:1",
+   "p3graveyard=Dig Through Time|Set:SLZ|Art:1|Id:730;An Offer You Can't Refuse|Set:SLZ|Art:1",
+   "p3battlefield=Xander's Lounge|Set:SNC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Blood Crypt|Set:TRK|Art:1|Tapped;Steam Vents|Set:TRK|Art:1|Tapped;Anhelo, the Painter|Set:NCC|Art:1|IsCommander;Swamp|Set:MDD|Art:1|Tapped;Shipwreck Marsh|Set:FRA|Art:1|Tapped",
+   "p3exile=Thunderclap Drake|Set:SOC|Art:1|ExiledWith:465;Abstract Paintmage|Set:SOS|Art:1|ExiledWith:465;Talisman of Indulgence|Set:TRC|Art:1|ExiledWith:465;Brainstorm|Set:TRC|Art:1|ExiledWith:730;Cabal Ritual|Set:MB2|Art:1|ExiledWith:730;Lagomos, Hand of Hatred|Set:DMU|Art:1|ExiledWith:730",
+   "p3command=",
+   "p3sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 8,
+    "of": "Gandalf, Party Guest",
+    "except": {
+     "AddTypes": "Legendary",
+     "AddSVars": "TrigReturnSak",
+     "Choices": "Creature.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return this creature to its owner's hand at the beginning of the next end step.\"",
+     "NewName": "Sakashima the Impostor",
+     "AddAbilities": "ReturnSakashima",
+     "DB": "Clone"
+    }
+   },
+   {
+    "player": 0,
+    "token": true,
+    "place": 8,
+    "of": "Vivi Ornitier",
+    "except": {
+     "ValidTgts": "Creature.YouCtrl",
+     "TgtPrompt": "Select target creature you control",
+     "SP": "CopyPermanent",
+     "SpellDescription": "Create a token that's a copy of target creature you control, except the token has flying and isn't legendary.",
+     "AddKeywords": "Flying",
+     "NonLegendary": "True"
+    }
+   }
+  ],
+  "commander_damage": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 3,
+    "to": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Urtet, Remnant of Memnarch",
+    "n": 2,
+    "to": 3
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Urtet, Remnant of Memnarch",
+    "n": 2
+   },
+   {
+    "owner": 2,
+    "commander": "Bello, Bard of the Brambles",
+    "n": 1
+   },
+   {
+    "owner": 3,
+    "commander": "Anhelo, the Painter",
+    "n": 1
+   }
+  ]
+ }
+}

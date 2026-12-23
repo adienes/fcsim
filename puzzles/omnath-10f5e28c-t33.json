@@ -1,0 +1,2553 @@
+{
+ "id": "omnath-10f5e28c-t33",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Omnath",
+ "commander": [
+  "Omnath, Locus of Creation"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 33,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Omnath",
+  "priority_player": "Omnath",
+  "viewer": "Omnath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Omnath",
+    "life": 41,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 53,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 2,
+    "command_zone": [
+     {
+      "id": 333,
+      "name": "Omnath, Locus of Creation",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elemental",
+      "is_commander": true,
+      "times_cast": 3,
+      "text": "When Omnath, Locus of Creation enters, draw a card.\\nLandfall — Whenever a land you control enters, you gain 4 life if this is the first time this ability has resolved this turn. If it's the second time, add {R}{G}{W}{U}. If it's the third time, Omnath deals 4 damage to each opponent and each planeswalker you don't control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 305,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 306,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 307,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 308,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 309,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 310,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 311,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 312,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 313,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 314,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 316,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 317,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 318,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 319,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 320,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 321,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 322,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 323,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 324,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 325,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 326,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 327,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 329,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 331,
+      "name": "Elemental Token",
+      "types": "Creature - Elemental",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 291,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 292,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 293,
+      "name": "Nissa, Resurgent Animist",
+      "types": "Legendary Creature Land - Elf Scout Forest",
+      "text": "Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 294,
+      "name": "Omnath, Locus of Rage",
+      "types": "Legendary Creature Land - Elemental Forest",
+      "text": "Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.\\nWhenever Omnath, Locus of Rage or another Elemental you control dies, Omnath deals 3 damage to any target.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 295,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 296,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 297,
+      "name": "Arid Mesa",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Arid Mesa: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 298,
+      "name": "Evolving Wilds",
+      "types": "Land",
+      "text": "{T}, Sacrifice Evolving Wilds: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+     },
+     {
+      "id": 299,
+      "name": "Fabled Passage",
+      "types": "Land",
+      "text": "{T}, Sacrifice Fabled Passage: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land."
+     },
+     {
+      "id": 300,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 301,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 302,
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nAs Temple Garden enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 303,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 304,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 315,
+      "name": "Avenger of Zendikar",
+      "types": "Creature Land - Elemental Forest",
+      "text": "When Avenger of Zendikar enters, create a 0/1 green Plant creature token for each land you control.\\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 328,
+      "name": "Ashaya, Soul of the Wild",
+      "types": "Legendary Creature Land - Elemental Forest",
+      "text": "Ashaya, Soul of the Wild's power and toughness are each equal to the number of lands you control.\\nNontoken creatures you control are Forest lands in addition to their other types. (They're still affected by summoning sickness.)",
+      "power": 17,
+      "toughness": 17
+     },
+     {
+      "id": 330,
+      "name": "Oracle of Mul Daya",
+      "types": "Creature Land - Elf Shaman Forest",
+      "text": "You may play an additional land on each of your turns.\\nPlay with the top card of your library revealed.\\nYou may play lands from the top of your library.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 17,
+    "lands_untapped": 17,
+    "mana_available": 14,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Nissa, Resurgent Animist: {T}: Add {G}.",
+     "Omnath, Locus of Rage: {T}: Add {G}.",
+     "Command Tower: {T}: Add one mana of any color in your commander's color identity.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Temple Garden: {T}: Add {W}. / {T}: Add {G}.",
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Avenger of Zendikar: {T}: Add {G}.",
+     "Ashaya, Soul of the Wild: {T}: Add {G}.",
+     "Oracle of Mul Daya: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Nature's Lore",
+     "Wooded Foothills",
+     "Terramorphic Expanse",
+     "Rampant Growth",
+     "Flooded Strand",
+     "Rhystic Study",
+     "Sakura-Tribe Elder",
+     "Explore",
+     "Felidar Retreat",
+     "Moraug, Fury of Akoum",
+     "Risen Reef",
+     "Mina and Denn, Wildborn",
+     "Spara's Headquarters",
+     "Mountain",
+     "Breeding Pool",
+     "Ketria Triome",
+     "Hallowed Fountain",
+     "Plains",
+     "Forest",
+     "Simic Growth Chamber",
+     "Field of the Dead",
+     "Island",
+     "Scapeshift"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Wooded Foothills",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Terramorphic Expanse",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Rhystic Study",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Sakura-Tribe Elder",
+      "types": "Creature - Snake Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Explore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Felidar Retreat",
+      "types": "Enchantment",
+      "mana_value": 4
+     },
+     {
+      "name": "Moraug, Fury of Akoum",
+      "types": "Legendary Creature - Minotaur Warrior",
+      "mana_value": 6
+     },
+     {
+      "name": "Risen Reef",
+      "types": "Creature - Elemental",
+      "mana_value": 3
+     },
+     {
+      "name": "Mina and Denn, Wildborn",
+      "types": "Legendary Creature - Elf Ally",
+      "mana_value": 4
+     },
+     {
+      "name": "Spara's Headquarters",
+      "types": "Land - Forest Plains Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Ketria Triome",
+      "types": "Land - Forest Island Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Simic Growth Chamber",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Field of the Dead",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Scapeshift",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 23,
+    "exile": [
+     "Birds of Paradise"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Three Visits",
+      "from_bottom": 1
+     },
+     {
+      "name": "Splendid Reclamation",
+      "from_top": 2
+     },
+     {
+      "name": "Kodama of the East Tree",
+      "from_bottom": 2
+     },
+     {
+      "name": "Growth Spiral",
+      "from_top": 3
+     },
+     {
+      "name": "Crucible of Worlds",
+      "from_bottom": 3
+     },
+     {
+      "name": "Forest",
+      "from_top": 4
+     },
+     {
+      "name": "Scute Swarm",
+      "from_bottom": 4
+     },
+     {
+      "name": "Beast Within",
+      "from_top": 5
+     },
+     {
+      "name": "Island",
+      "from_bottom": 5
+     },
+     {
+      "name": "Forest",
+      "from_top": 6
+     },
+     {
+      "name": "Farseek",
+      "from_bottom": 6
+     },
+     {
+      "name": "Path to Exile",
+      "from_top": 7
+     },
+     {
+      "name": "Skyshroud Claim",
+      "from_bottom": 7
+     },
+     {
+      "name": "Aesi, Tyrant of Gyre Strait",
+      "from_top": 8
+     },
+     {
+      "name": "Tireless Provisioner",
+      "from_bottom": 8
+     },
+     {
+      "name": "Cultivate",
+      "from_top": 9
+     },
+     {
+      "name": "Windswept Heath",
+      "from_bottom": 9
+     },
+     {
+      "name": "Heroic Intervention",
+      "from_top": 10
+     },
+     {
+      "name": "Tannuk, Memorial Ensign",
+      "from_bottom": 10
+     },
+     {
+      "name": "Harrow",
+      "from_top": 11
+     },
+     {
+      "name": "Tatyova, Benthic Druid",
+      "from_bottom": 11
+     },
+     {
+      "name": "Exploration",
+      "from_top": 12
+     },
+     {
+      "name": "Omnath, Locus of the Roil",
+      "from_bottom": 12
+     },
+     {
+      "name": "Wrenn and Seven",
+      "from_top": 13
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 13
+     },
+     {
+      "name": "Kodama's Reach",
+      "from_top": 14
+     },
+     {
+      "name": "Icetill Explorer",
+      "from_bottom": 14
+     },
+     {
+      "name": "Misty Rainforest",
+      "from_top": 15
+     },
+     {
+      "name": "Selesnya Sanctuary",
+      "from_bottom": 15
+     },
+     {
+      "name": "Plains",
+      "from_top": 16
+     },
+     {
+      "name": "Sol Ring",
+      "from_bottom": 16
+     },
+     {
+      "name": "Chromatic Lantern",
+      "from_top": 17
+     },
+     {
+      "name": "Lotus Cobra",
+      "from_bottom": 17
+     },
+     {
+      "name": "Ancient Greenwarden",
+      "from_top": 18
+     },
+     {
+      "name": "Spelunking",
+      "from_bottom": 18
+     },
+     {
+      "name": "Mossborn Hydra",
+      "from_top": 19
+     },
+     {
+      "name": "Dryad of the Ilysian Grove",
+      "from_bottom": 19
+     },
+     {
+      "name": "Valakut Exploration",
+      "from_top": 20
+     },
+     {
+      "name": "Azusa, Lost but Seeking",
+      "from_bottom": 20
+     },
+     {
+      "name": "Counterspell",
+      "from_top": 21
+     },
+     {
+      "name": "Conduit of Worlds",
+      "from_bottom": 21
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_top": 22
+     },
+     {
+      "name": "Ramunap Excavator",
+      "from_bottom": 22
+     },
+     {
+      "name": "Forest",
+      "from_top": 23
+     },
+     {
+      "name": "Loot, Exuberant Explorer",
+      "from_bottom": 23
+     },
+     {
+      "name": "Entish Restoration",
+      "from_top": 24
+     },
+     {
+      "name": "Roiling Regrowth",
+      "from_bottom": 24
+     },
+     {
+      "name": "Island",
+      "from_top": 25
+     },
+     {
+      "name": "Crop Rotation",
+      "from_bottom": 25
+     },
+     {
+      "name": "Arcane Signet",
+      "from_top": 26
+     },
+     {
+      "name": "Gruul Turf",
+      "from_bottom": 26
+     },
+     {
+      "name": "Elesh Norn, Mother of Machines",
+      "from_top": 27
+     }
+    ]
+   },
+   {
+    "name": "Bello",
+    "life": 12,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 77,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Rin and Seri, Inseparable": 4
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 87,
+      "name": "Sheltered Thicket",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nSheltered Thicket enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Mossfire Valley",
+      "types": "Land",
+      "text": "{1}, {T}: Add {R}{G}."
+     },
+     {
+      "id": 92,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Bello, Bard of the Brambles",
+      "types": "Legendary Creature - Raccoon Bard",
+      "text": "During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and \"Whenever this creature deals combat damage to a player, draw a card.\"",
+      "tapped": true,
+      "is_commander": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Nylea, God of the Hunt",
+      "types": "Legendary Enchantment",
+      "text": "Indestructible\\nAs long as your devotion to green is less than five, Nylea isn't a creature. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\\nOther creatures you control have trample.\\n{3}{G}: Target creature gets +2/+2 until end of turn.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 97,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 98,
+      "name": "Talisman of Impulse",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {R} or {G}. Talisman of Impulse deals 1 damage to you."
+     },
+     {
+      "id": 99,
+      "name": "Pyreswipe Hawk",
+      "types": "Creature - Elemental Bird",
+      "text": "Flying, haste\\nWhenever Pyreswipe Hawk attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.\\nWhenever you expend 6, gain control of up to one target artifact for as long as you control Pyreswipe Hawk. (You expend 6 as you spend your sixth total mana to cast spells during a turn.)",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 1,
+    "mana_available": 2,
+    "graveyard": [
+     "Gratuitous Violence",
+     "Molten Echoes",
+     "Sunbird's Invocation",
+     "Fellwar Stone"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Gratuitous Violence",
+      "types": "Enchantment",
+      "mana_value": 5
+     },
+     {
+      "name": "Molten Echoes",
+      "types": "Enchantment",
+      "mana_value": 4
+     },
+     {
+      "name": "Sunbird's Invocation",
+      "types": "Enchantment",
+      "mana_value": 6
+     },
+     {
+      "name": "Fellwar Stone",
+      "types": "Artifact",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 4,
+    "exile": [
+     "Goblin Anarchomancer",
+     "Thickest in the Thicket"
+    ],
+    "known_hand": [
+     "Guardian Project",
+     "Mountain",
+     "Gruul War Chant",
+     "Forest",
+     "Beast Within"
+    ]
+   },
+   {
+    "name": "Rin and Seri",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 207,
+      "name": "Rin and Seri, Inseparable",
+      "mana_cost": "{1}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dog Cat",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Whenever you cast a Dog spell, create a 1/1 green Cat creature token.\\nWhenever you cast a Cat spell, create a 1/1 white Dog creature token.\\n{R}{G}{W}, {T}: Rin and Seri, Inseparable deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 199,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 200,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 201,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 202,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 203,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 191,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 192,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 193,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 194,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Canopy Vista",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nCanopy Vista enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 204,
+      "name": "Animal Sanctuary",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{2}, {T}: Put a +1/+1 counter on target Bird, Cat, Dog, Goat, Ox, or Snake."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Swords to Plowshares",
+     "Spirited Companion",
+     "Nature's Lore",
+     "Jinnie Fay, Jetmir's Second"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Spirited Companion",
+      "types": "Enchantment Creature - Dog",
+      "mana_value": 2
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Jinnie Fay, Jetmir's Second",
+      "types": "Legendary Creature - Elf Druid",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4,
+    "exile": [
+     "Loyal Warhound",
+     "Lightning Greaves"
+    ],
+    "known_hand": [
+     "Doubling Season",
+     "Impact Tremors",
+     "Vanquisher's Banner"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 210,
+    "name": "Roil Elemental",
+    "mana_cost": "{3}{U}{U}{U}",
+    "mana_value": 6,
+    "types": "Creature - Elemental",
+    "oracle_text": "Flying\\nLandfall — Whenever a land you control enters, you may gain control of target creature for as long as you control Roil Elemental.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 211,
+    "name": "Zendikar's Roil",
+    "mana_cost": "{3}{G}{G}",
+    "mana_value": 5,
+    "types": "Enchantment",
+    "oracle_text": "Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token."
+   },
+   {
+    "id": 212,
+    "name": "Swords to Plowshares",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. Its controller gains life equal to its power."
+   },
+   {
+    "id": 213,
+    "name": "Retreat to Coralhelm",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Landfall — Whenever a land you control enters, choose one —\\n• You may tap or untap target creature.\\n• Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+   },
+   {
+    "id": 214,
+    "name": "Rampaging Baloths",
+    "mana_cost": "{4}{G}{G}",
+    "mana_value": 6,
+    "types": "Creature - Beast",
+    "oracle_text": "Trample\\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token.",
+    "power": 6,
+    "toughness": 6
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 16
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Bello": 12,
+   "Rin and Seri": 4
+  },
+  "won_by": [
+   "combat damage",
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 17,
+  "widest_choice": 54,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "20/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Omnath, Locus of Creation {R}{G}{W}{U} from command",
+   "Play Plains",
+   "Activate Evolving Wilds: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+  ],
+  "library": "shown",
+  "runs": 13,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Cast Omnath, Locus of Creation {R}{G}{W}{U} from command"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Plains from library",
+      "kind": "play_land",
+      "card_id": 765
+     },
+     {
+      "index": 1,
+      "label": "Cast Roil Elemental {3}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 773
+     },
+     {
+      "index": 2,
+      "label": "Cast Zendikar's Roil {3}{G}{G}",
+      "kind": "cast",
+      "card_id": 800
+     },
+     {
+      "index": 3,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 4,
+      "label": "Cast Retreat to Coralhelm {2}{U}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 5,
+      "label": "Cast Rampaging Baloths {4}{G}{G}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 6,
+      "label": "Cast Omnath, Locus of Creation {R}{G}{W}{U} from command",
+      "costs_now": "{6}{W}{U}{R}{G}",
+      "kind": "cast",
+      "card_id": 403
+     },
+     {
+      "index": 7,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 8,
+      "label": "Activate Evolving Wilds: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 722
+     },
+     {
+      "index": 9,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     3,
+     2,
+     1,
+     0,
+     4
+    ],
+    "labels": [
+     "Omnath, Locus of Creation (trigger)",
+     "Avenger of Zendikar (trigger)",
+     "Omnath, Locus of Rage (trigger)",
+     "Nissa, Resurgent Animist (trigger)",
+     "Omnath, Locus of Creation (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Nissa, Resurgent Animist (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Omnath, Locus of Rage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Avenger of Zendikar (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Omnath, Locus of Creation (trigger)"
+     },
+     {
+      "index": 4,
+      "label": "Omnath, Locus of Creation (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Avenger of Zendikar",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "Nissa, Resurgent Animist",
+    "title": "Select Mana to Produce",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "green"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "white"
+     },
+     {
+      "index": 1,
+      "label": "blue"
+     },
+     {
+      "index": 2,
+      "label": "black"
+     },
+     {
+      "index": 3,
+      "label": "red"
+     },
+     {
+      "index": 4,
+      "label": "green"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Plains"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Plains",
+      "kind": "play_land",
+      "card_id": 765
+     },
+     {
+      "index": 1,
+      "label": "Cast Zendikar's Roil {3}{G}{G}",
+      "kind": "cast",
+      "card_id": 800
+     },
+     {
+      "index": 2,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 3,
+      "label": "Cast Retreat to Coralhelm {2}{U}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 4,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 5,
+      "label": "Activate Evolving Wilds: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 722
+     },
+     {
+      "index": 6,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "labels": [
+     "Omnath, Locus of Rage (trigger)",
+     "Avenger of Zendikar (trigger)",
+     "Nissa, Resurgent Animist (trigger)",
+     "Omnath, Locus of Creation (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Nissa, Resurgent Animist (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Omnath, Locus of Rage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Avenger of Zendikar (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Omnath, Locus of Creation (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Avenger of Zendikar",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "Nissa, Resurgent Animist",
+    "title": "Select Mana to Produce",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "green"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "white"
+     },
+     {
+      "index": 1,
+      "label": "blue"
+     },
+     {
+      "index": 2,
+      "label": "black"
+     },
+     {
+      "index": 3,
+      "label": "red"
+     },
+     {
+      "index": 4,
+      "label": "green"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Activate Evolving Wilds: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Zendikar's Roil {3}{G}{G}",
+      "kind": "cast",
+      "card_id": 800
+     },
+     {
+      "index": 1,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 2,
+      "label": "Cast Retreat to Coralhelm {2}{U}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 3,
+      "label": "Cast Rampaging Baloths {4}{G}{G}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 4,
+      "label": "Cast Ancient Greenwarden {4}{G}{G}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 5,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 6,
+      "label": "Activate Evolving Wilds: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "kind": "activate",
+      "card_id": 722
+     },
+     {
+      "index": 7,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Evolving Wilds",
+    "title": "Select a card from your library",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Island — Basic Land - Island (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Forest — Basic Land - Forest (3 copies)",
+      "id": 733,
+      "mana_value": 0,
+      "copies": 3
+     },
+     {
+      "index": 1,
+      "label": "Island — Basic Land - Island (2 copies)",
+      "id": 744,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 2,
+      "label": "Mountain — Basic Land - Mountain",
+      "id": 757,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Plains — Basic Land - Plains",
+      "id": 764,
+      "mana_value": 0,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "labels": [
+     "Omnath, Locus of Rage (trigger)",
+     "Avenger of Zendikar (trigger)",
+     "Nissa, Resurgent Animist (trigger)",
+     "Omnath, Locus of Creation (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Nissa, Resurgent Animist (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Omnath, Locus of Rage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Avenger of Zendikar (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Omnath, Locus of Creation (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Avenger of Zendikar",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "Nissa, Resurgent Animist",
+    "title": "Select Mana to Produce",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "green"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "white"
+     },
+     {
+      "index": 1,
+      "label": "blue"
+     },
+     {
+      "index": 2,
+      "label": "black"
+     },
+     {
+      "index": 3,
+      "label": "red"
+     },
+     {
+      "index": 4,
+      "label": "green"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Zendikar's Roil {3}{G}{G}",
+      "kind": "cast",
+      "card_id": 800
+     },
+     {
+      "index": 1,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 2,
+      "label": "Cast Retreat to Coralhelm {2}{U}",
+      "kind": "cast",
+      "card_id": 770
+     },
+     {
+      "index": 3,
+      "label": "Cast Rampaging Baloths {4}{G}{G}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 4,
+      "label": "Cast Ancient Greenwarden {4}{G}{G}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 5,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 6,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53
+    ],
+    "labels": [
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)",
+     "Attack Bello, 8 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 0
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 0
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 0
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 21,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 10,
+      "defender_id": 0
+     },
+     {
+      "index": 22,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 23,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 11,
+      "defender_id": 0
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 25,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 12,
+      "defender_id": 0
+     },
+     {
+      "index": 26,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 27,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 13,
+      "defender_id": 0
+     },
+     {
+      "index": 28,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 29,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 14,
+      "defender_id": 0
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 15
+     },
+     {
+      "index": 31,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 15,
+      "defender_id": 0
+     },
+     {
+      "index": 32,
+      "label": "Don't attack",
+      "group": 16
+     },
+     {
+      "index": 33,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 16,
+      "defender_id": 0
+     },
+     {
+      "index": 34,
+      "label": "Don't attack",
+      "group": 17
+     },
+     {
+      "index": 35,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 17,
+      "defender_id": 0
+     },
+     {
+      "index": 36,
+      "label": "Don't attack",
+      "group": 18
+     },
+     {
+      "index": 37,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 18,
+      "defender_id": 0
+     },
+     {
+      "index": 38,
+      "label": "Don't attack",
+      "group": 19
+     },
+     {
+      "index": 39,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 19,
+      "defender_id": 0
+     },
+     {
+      "index": 40,
+      "label": "Don't attack",
+      "group": 20
+     },
+     {
+      "index": 41,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 20,
+      "defender_id": 0
+     },
+     {
+      "index": 42,
+      "label": "Don't attack",
+      "group": 21
+     },
+     {
+      "index": 43,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 21,
+      "defender_id": 0
+     },
+     {
+      "index": 44,
+      "label": "Don't attack",
+      "group": 22
+     },
+     {
+      "index": 45,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 22,
+      "defender_id": 0
+     },
+     {
+      "index": 46,
+      "label": "Don't attack",
+      "group": 23
+     },
+     {
+      "index": 47,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 23,
+      "defender_id": 0
+     },
+     {
+      "index": 48,
+      "label": "Don't attack",
+      "group": 24
+     },
+     {
+      "index": 49,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 24,
+      "defender_id": 0
+     },
+     {
+      "index": 50,
+      "label": "Don't attack",
+      "group": 25
+     },
+     {
+      "index": 51,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 25,
+      "defender_id": 0
+     },
+     {
+      "index": 52,
+      "label": "Don't attack",
+      "group": 26
+     },
+     {
+      "index": 53,
+      "label": "Attack Bello, 8 life, 0 untapped creature(s)",
+      "group": 26,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Omnath, Locus of Rage 5/5",
+      "id": 760
+     },
+     {
+      "group": 1,
+      "label": "Elemental Token 5/5",
+      "id": 828
+     },
+     {
+      "group": 2,
+      "label": "Elemental Token 5/5",
+      "id": 830
+     },
+     {
+      "group": 3,
+      "label": "Elemental Token 5/5",
+      "id": 832
+     },
+     {
+      "group": 4,
+      "label": "Elemental Token 5/5",
+      "id": 834
+     },
+     {
+      "group": 5,
+      "label": "Elemental Token 5/5",
+      "id": 836
+     },
+     {
+      "group": 6,
+      "label": "Elemental Token 5/5",
+      "id": 838
+     },
+     {
+      "group": 7,
+      "label": "Elemental Token 5/5",
+      "id": 840
+     },
+     {
+      "group": 8,
+      "label": "Elemental Token 5/5",
+      "id": 842
+     },
+     {
+      "group": 9,
+      "label": "Elemental Token 5/5",
+      "id": 844
+     },
+     {
+      "group": 10,
+      "label": "Elemental Token 5/5",
+      "id": 846
+     },
+     {
+      "group": 11,
+      "label": "Avenger of Zendikar 5/5",
+      "id": 707
+     },
+     {
+      "group": 12,
+      "label": "Plant Token 5/6",
+      "id": 849
+     },
+     {
+      "group": 13,
+      "label": "Plant Token 5/6",
+      "id": 850
+     },
+     {
+      "group": 14,
+      "label": "Plant Token 5/6",
+      "id": 851
+     },
+     {
+      "group": 15,
+      "label": "Plant Token 5/6",
+      "id": 852
+     },
+     {
+      "group": 16,
+      "label": "Plant Token 5/6",
+      "id": 853
+     },
+     {
+      "group": 17,
+      "label": "Plant Token 5/6",
+      "id": 854
+     },
+     {
+      "group": 18,
+      "label": "Plant Token 5/6",
+      "id": 855
+     },
+     {
+      "group": 19,
+      "label": "Plant Token 5/6",
+      "id": 856
+     },
+     {
+      "group": 20,
+      "label": "Plant Token 5/6",
+      "id": 857
+     },
+     {
+      "group": 21,
+      "label": "Plant Token 5/6",
+      "id": 858
+     },
+     {
+      "group": 22,
+      "label": "Plant Token 5/6",
+      "id": 859
+     },
+     {
+      "group": 23,
+      "label": "Plant Token 5/6",
+      "id": 860
+     },
+     {
+      "group": 24,
+      "label": "Ashaya, Soul of the Wild 19/19",
+      "id": 706
+     },
+     {
+      "group": 25,
+      "label": "Elemental Token 5/5",
+      "id": 863
+     },
+     {
+      "group": 26,
+      "label": "Elemental Token 5/5",
+      "id": 866
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 1,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 2,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Omnath",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swords to Plowshares {W}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 1,
+      "label": "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 705
+     },
+     {
+      "index": 2,
+      "label": "Activate Fabled Passage: {T}, Sacrifice CARDNAME: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+      "kind": "activate",
+      "card_id": 726
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-000/evals/stage-1/pod-1/gen-000-cand-05/2026-12-20_212410_forge-gandalf-bello-omnath-rin-and-seri_2126",
+  "game": 2,
+  "seed": 12126,
+  "turn": 33,
+  "lost": []
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Bello",
+   "Rin and Seri",
+   "Omnath"
+  ],
+  "board": [
+   "turn=33",
+   "activeplayer=p2",
+   "activephase=MAIN1",
+   "p0life=12",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Guardian Project|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Gruul War Chant|Set:PLST|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1",
+   "p0library=Rootbound Crag|Set:MSC|Art:1;Sol Ring|Set:TRC|Art:1;Eidolon of Blossoms|Set:WOC|Art:1;Garruk's Uprising|Set:ECC|Art:1;Stomping Ground|Set:TRK|Art:1;Unnatural Growth|Set:MAR|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Gruul Signet|Set:AA1|Art:1;Rolling Hamsphere|Set:BLC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Nature's Will|Set:WOT|Art:1;Forest|Set:MDD|Art:1;Thought Vessel|Set:TRC|Art:1;Raging Ravine|Set:ECC|Art:1;Goreclaw, Terror of Qal Sisma|Set:PIO|Art:1;Llanowar Elves|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Glorious Sunrise|Set:DBL|Art:1;Mountain|Set:MDD|Art:1;Wandertale Mentor|Set:BLB|Art:1;Primeval Bounty|Set:J25|Art:1;Abrade|Set:TRC|Art:1;Lightning Greaves|Set:TRC|Art:1;Rampant Growth|Set:TRC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Ghalta, Primal Hunger|Set:FDN|Art:1;Cinder Glade|Set:MSC|Art:1;Mosswort Bridge|Set:TRC|Art:1;Berserkers' Onslaught|Set:BLC|Art:1;Wildsear, Scouring Maw|Set:BLC|Art:1;Wooded Ridgeline|Set:FIC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Chimil, the Inner Sun|Set:ECC|Art:1;Gruul Turf|Set:ECC|Art:1;Esika's Chariot|Set:BLC|Art:1;Copperline Gorge|Set:BLC|Art:1;Explore|Set:PF26|Art:1;Mind Stone|Set:TRC|Art:1;Karplusan Forest|Set:EOC|Art:1;Garruk's Packleader|Set:FDC|Art:1;Hedron Archive|Set:TRC|Art:1;Trailtracker Scout|Set:BLC|Art:1;Sanctum Weaver|Set:WOC|Art:1;Mountain|Set:MDD|Art:1;Blasphemous Act|Set:MSC|Art:1;Fanatic of Rhonas|Set:MH3|Art:1;Game Trail|Set:FIC|Art:1;Big Score|Set:MSC|Art:1;Cultivate|Set:TRC|Art:1;Greater Good|Set:MSC|Art:1;Chaos Warp|Set:MBC|Art:1;Nature's Lore|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Farseek|Set:PF27|Art:1;Thran Dynamo|Set:BLC|Art:1;Temple of Abandon|Set:TDC|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Path of Ancestry|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Fiery Emancipation|Set:MAR|Art:1;Asceticism|Set:LTC|Art:1;Path of Discovery|Set:MSC|Art:1;Decimate|Set:FIC|Art:1;Warstorm Surge|Set:TLE|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Lotus Cobra|Set:TRC|Art:1;Gilded Lotus|Set:MSC|Art:1;Starstorm|Set:BLC|Art:1;Case of the Locked Hothouse|Set:MKM|Art:1;Kodama of the East Tree|Set:BLC|Art:1;Heroic Intervention|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1",
+   "p0graveyard=Gratuitous Violence|Set:FDN|Art:1;Molten Echoes|Set:VOC|Art:1;Sunbird's Invocation|Set:BLC|Art:1;Fellwar Stone|Set:MBC|Art:1",
+   "p0battlefield=Sheltered Thicket|Set:ECC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Command Tower|Set:TRC|Art:1|Tapped;Mossfire Valley|Set:FIC|Art:1;Exotic Orchard|Set:TRC|Art:1|Tapped;Bello, Bard of the Brambles|Set:BLC|Art:1|IsCommander|Tapped;Forest|Set:MDD|Art:1|Tapped;Nylea, God of the Hunt|Set:PIO|Art:1;Reliquary Tower|Set:TRC|Art:1|Tapped;Talisman of Impulse|Set:AA1|Art:1;Pyreswipe Hawk|Set:BLC|Art:1|Tapped",
+   "p0exile=Goblin Anarchomancer|Set:J21|Art:1|ExiledWith:663;Thickest in the Thicket|Set:FDC|Art:1|ExiledWith:663",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=4",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Doubling Season|Set:PZA|Art:1;Impact Tremors|Set:FDN|Art:1;Vanquisher's Banner|Set:FDC|Art:1",
+   "p1library=Cinder Glade|Set:MSC|Art:1;Taurean Mauler|Set:TDC|Art:1;Stomping Ground|Set:TRK|Art:1;Cathars' Crusade|Set:INR|Art:1;Kaheera, the Orphanguard|Set:MUL|Art:1;Mountain|Set:MDD|Art:1;Sacred Foundry|Set:TRK|Art:1;Arahbo, the First Fang|Set:FDN|Art:1;Herald's Horn|Set:TRC|Art:1;Temple Garden|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Akroma's Will|Set:SOA|Art:1;Skullclamp|Set:TRC|Art:1;Warleader's Call|Set:TRC|Art:1;Hungry Lynx|Set:PLST|Art:1;Jetmir's Garden|Set:SNC|Art:1;Heroic Intervention|Set:TRC|Art:1;Mirror Entity|Set:OTC|Art:1;Qasali Slingers|Set:PLST|Art:1;Maskwood Nexus|Set:DRC|Art:1;Forest|Set:MDD|Art:1;Jungle Shrine|Set:ECC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Jazal Goldmane|Set:FDN|Art:1;Prowling Serpopard|Set:J22|Art:1;Farseek|Set:PF27|Art:1;Kutzil, Malamet Exemplar|Set:LCI|Art:1;Felidar Retreat|Set:FDN|Art:1;Beastmaster Ascension|Set:TLE|Art:1;Keeper of Fables|Set:PLST|Art:1;Second Harvest|Set:INR|Art:1;Patchwork Banner|Set:MSC|Art:1;Ajani, the Greathearted|Set:PLST|Art:1;Rootbound Crag|Set:MSC|Art:1;Sunpetal Grove|Set:TRC|Art:1;Shamanic Revelation|Set:SOA|Art:1;Forest|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;King of the Pride|Set:J25|Art:1;Mountain|Set:MDD|Art:1;Regal Caracal|Set:FDN|Art:1;Plains|Set:MDD|Art:1;Anointed Procession|Set:PLST|Art:1;Rampant Growth|Set:TRC|Art:1;Cultivate|Set:TRC|Art:1;Prava of the Steel Legion|Set:ONC|Art:1;Feline Sovereign|Set:PLST|Art:1;Bountiful Promenade|Set:MSC|Art:1;Realmwalker|Set:ECC|Art:1;Leonin Warleader|Set:J22|Art:1;Command Tower|Set:TRC|Art:1;Jetmir, Nexus of Revels|Set:SNC|Art:1;Whitemane Lion|Set:DMR|Art:1;Phelia, Exuberant Shepherd|Set:MH3|Art:1;Three Visits|Set:MSC|Art:1;Beast Within|Set:TRC|Art:1;Helpful Hunter|Set:FDN|Art:1;Enduring Courage|Set:DSK|Art:1;Crib Swap|Set:ECL|Art:1;Arcane Signet|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Pack Leader|Set:PLST|Art:1;White Sun's Zenith|Set:SLZ|Art:1;Plains|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Kodama's Reach|Set:ECC|Art:1;Parallel Lives|Set:MAR|Art:1;Ocelot Pride|Set:MH3|Art:1;Mirri, Weatherlight Duelist|Set:MB2|Art:1;Brimaz, King of Oreskos|Set:J25|Art:1;Overgrown Farmland|Set:FRA|Art:1;Marisi, Breaker of the Coil|Set:PLST|Art:1;Ajani, Nacatl Pariah|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Path of Ancestry|Set:TRC|Art:1;Selfless Savior|Set:M21|Art:1;Gavony Township|Set:MOC|Art:1;Pride Sovereign|Set:AKR|Art:1;Evolving Wilds|Set:TRC|Art:1",
+   "p1graveyard=Swords to Plowshares|Set:TRC|Art:1;Spirited Companion|Set:J25|Art:1;Nature's Lore|Set:TRC|Art:1;Jinnie Fay, Jetmir's Second|Set:SNC|Art:1",
+   "p1battlefield=Exotic Orchard|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Canopy Vista|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;T:w_2_2_cat|SummonSick;T:w_2_2_cat|SummonSick;T:w_2_2_cat|SummonSick;T:w_2_2_cat|SummonSick;T:w_2_2_cat|SummonSick;Animal Sanctuary|Set:PLST|Art:1",
+   "p1exile=Loyal Warhound|Set:BLC|Art:1|ExiledWith:663;Lightning Greaves|Set:TRC|Art:1|ExiledWith:663",
+   "p1command=Rin and Seri, Inseparable|Set:M21|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=41",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Roil Elemental|Set:SLD|Art:1;Zendikar's Roil|Set:J22|Art:1;Swords to Plowshares|Set:TRC|Art:1;Retreat to Coralhelm|Set:DSC|Art:1;Rampaging Baloths|Set:EOC|Art:1",
+   "p2library=Plains|Set:MDD|Art:1;Splendid Reclamation|Set:EOC|Art:1;Growth Spiral|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;Aesi, Tyrant of Gyre Strait|Set:DSC|Art:1;Cultivate|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Harrow|Set:EOC|Art:1;Exploration|Set:TRC|Art:1;Wrenn and Seven|Set:INR|Art:1;Kodama's Reach|Set:ECC|Art:1;Misty Rainforest|Set:SPG|Art:1;Plains|Set:MDD|Art:1;Chromatic Lantern|Set:MBC|Art:1;Ancient Greenwarden|Set:TRC|Art:1;Mossborn Hydra|Set:FDN|Art:1;Valakut Exploration|Set:ZNR|Art:1;Counterspell|Set:PF26|Art:1;Scalding Tarn|Set:SPG|Art:1;Forest|Set:MDD|Art:1;Entish Restoration|Set:LTR|Art:1;Island|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Elesh Norn, Mother of Machines|Set:ONE|Art:1;Gruul Turf|Set:ECC|Art:1;Crop Rotation|Set:SOA|Art:1;Roiling Regrowth|Set:EOC|Art:1;Loot, Exuberant Explorer|Set:FDC|Art:1;Ramunap Excavator|Set:M3C|Art:1;Conduit of Worlds|Set:MSC|Art:1;Azusa, Lost but Seeking|Set:CMM|Art:1;Dryad of the Ilysian Grove|Set:M3C|Art:1;Spelunking|Set:LCI|Art:1;Lotus Cobra|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Selesnya Sanctuary|Set:CLU|Art:1;Icetill Explorer|Set:EOE|Art:1;Mountain|Set:MDD|Art:1;Omnath, Locus of the Roil|Set:ECC|Art:1;Tatyova, Benthic Druid|Set:FDN|Art:1;Tannuk, Memorial Ensign|Set:EOE|Art:1;Windswept Heath|Set:MH3|Art:1;Tireless Provisioner|Set:J25|Art:1;Skyshroud Claim|Set:EOC|Art:1;Farseek|Set:PF27|Art:1;Island|Set:MDD|Art:1;Scute Swarm|Set:TRC|Art:1;Crucible of Worlds|Set:NAC|Art:1;Kodama of the East Tree|Set:BLC|Art:1;Three Visits|Set:MSC|Art:1",
+   "p2graveyard=Nature's Lore|Set:TRC|Art:1;Wooded Foothills|Set:MH3|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Rampant Growth|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Rhystic Study|Set:WOT|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Explore|Set:PF26|Art:1;Felidar Retreat|Set:FDN|Art:1;Moraug, Fury of Akoum|Set:EOC|Art:1;Risen Reef|Set:ECC|Art:1;Mina and Denn, Wildborn|Set:PLST|Art:1;Spara's Headquarters|Set:SNC|Art:1;Mountain|Set:MDD|Art:1;Breeding Pool|Set:TRK|Art:1;Ketria Triome|Set:PLST|Art:1;Hallowed Fountain|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Simic Growth Chamber|Set:DSC|Art:1;Field of the Dead|Set:SPG|Art:1;Island|Set:MDD|Art:1;Scapeshift|Set:SPG|Art:1",
+   "p2battlefield=Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Nissa, Resurgent Animist|Set:MAT|Art:1;Omnath, Locus of Rage|Set:ECC|Art:1;Command Tower|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Arid Mesa|Set:SPG|Art:1;Evolving Wilds|Set:TRC|Art:1;Fabled Passage|Set:TRC|Art:1;Stomping Ground|Set:TRK|Art:1;Steam Vents|Set:TRK|Art:1;Temple Garden|Set:TRK|Art:1;Sacred Foundry|Set:TRK|Art:1;Forest|Set:MDD|Art:1;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;T:rg_5_5_elemental;Avenger of Zendikar|Set:ECC|Art:1;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;T:g_0_1_plant|Counters:P1P1=2;Ashaya, Soul of the Wild|Set:DSC|Art:1;T:rg_5_5_elemental;Oracle of Mul Daya|Set:EOC|Art:1;T:rg_5_5_elemental",
+   "p2exile=Birds of Paradise|Set:SLZ|Art:1|ExiledWith:663",
+   "p2command=Omnath, Locus of Creation|Set:SCH|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Rin and Seri, Inseparable",
+    "n": 4,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Bello, Bard of the Brambles",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Rin and Seri, Inseparable",
+    "n": 2
+   },
+   {
+    "owner": 2,
+    "commander": "Omnath, Locus of Creation",
+    "n": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,3252 @@
+{
+ "id": "gandalf-90d62b39-t29",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 29,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 101,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 21,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 84,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 89,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 96,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 107,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 108,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 109,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 110,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 111,
+      "name": "Gandalf, Party Guest",
+      "types": "Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 112,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 113,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 114,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 116,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 117,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 118,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 119,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 120,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 121,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 122,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 123,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 124,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 125,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 126,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 127,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 128,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 129,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 130,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 71,
+      "name": "Sea of Clouds",
+      "types": "Land",
+      "text": "Sea of Clouds enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 72,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 73,
+      "name": "Raff, Weatherlight Stalwart",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 74,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 75,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 76,
+      "name": "Veyran, Voice of Duality",
+      "types": "Legendary Creature - Efreet Wizard",
+      "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran, Voice of Duality gets +1/+1 until end of turn.\\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 77,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 78,
+      "name": "Baral, Chief of Compliance",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 79,
+      "name": "Minamo, School at Water's Edge",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\n{U}, {T}: Untap target legendary permanent."
+     },
+     {
+      "id": 80,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 82,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 83,
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "text": "Artifact creatures you control have vigilance.\\nWhenever you cast a noncreature spell, create a 1/1 colorless Sculpture Treasure artifact creature token with “{T}, Sacrifice this token: Add one mana of any color.”",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 85,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 86,
+      "name": "Chameleon, Master of Disguise",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 87,
+      "name": "Jori En, Ruin Diver",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Whenever you cast your second spell each turn, draw a card.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 90,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 91,
+      "name": "Samut, Tyrant of Naktamun",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 93,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 97,
+      "name": "Alania, Divergent Storm",
+      "types": "Legendary Creature - Otter Wizard",
+      "text": "Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 100,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 101,
+      "name": "Roaming Throne",
+      "types": "Artifact Creature - Golem Wizard",
+      "text": "Ward {2}\\nAs Roaming Throne enters, choose a creature type.\\nRoaming Throne is the chosen type in addition to its other types.\\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Ward:2",
+       "ETBReplacement:Other:ChooseCT",
+       "Vigilance"
+      ],
+      "chosen_type": "Wizard"
+     },
+     {
+      "id": 115,
+      "name": "Mystic Sanctuary",
+      "types": "Land - Island",
+      "text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+     },
+     {
+      "id": 131,
+      "name": "Kaza, Roil Chaser",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flying, haste\\n{T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 132,
+      "name": "The Emperor of Palamecia",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 11,
+    "mana_available": 50,
+    "mana_sources": [
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sea of Clouds: {T}: Add {W} or {U}.",
+     "Island: {T}: Add {U}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Training Center: {T}: Add {U} or {R}.",
+     "Minamo, School at Water's Edge: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Plains: {T}: Add {W}.",
+     "Mystic Sanctuary: {T}: Add {U}.",
+     "The Emperor of Palamecia: {T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell."
+    ],
+    "graveyard": [
+     "Prismatic Vista",
+     "Talisman of Progress",
+     "Marsh Flats",
+     "Command Tower",
+     "Island",
+     "Ral, Monsoon Mage",
+     "Ponder",
+     "Will of the Jeskai",
+     "Swords to Plowshares",
+     "Redirect Lightning",
+     "Urza's Ruinous Blast",
+     "Swan Song",
+     "Arid Mesa",
+     "Bloodstained Mire",
+     "City of Brass",
+     "Spectator Seating",
+     "Talisman of Creativity",
+     "Island",
+     "Otawara, Soaring City",
+     "Raugrin Triome",
+     "Comeuppance",
+     "Gale, Waterdeep Prodigy",
+     "Plaza of Heroes",
+     "Wizard's Staff",
+     "Land Tax"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Prismatic Vista",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Command Tower",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Ral, Monsoon Mage",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Will of the Jeskai",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Redirect Lightning",
+      "types": "Instant - Lesson",
+      "mana_value": 1
+     },
+     {
+      "name": "Urza's Ruinous Blast",
+      "types": "Legendary Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Swan Song",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Arid Mesa",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "City of Brass",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Spectator Seating",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Comeuppance",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Gale, Waterdeep Prodigy",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Wizard's Staff",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Land Tax",
+      "types": "Enchantment",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 41,
+    "exile": [
+     "Path to Exile",
+     "Time Warp",
+     "Mizzix's Mastery",
+     "Part the Waterveil",
+     "Temporal Manipulation",
+     "Lórien Revealed"
+    ]
+   },
+   {
+    "name": "Wilhelt",
+    "life": 45,
+    "alive": true,
+    "hand_count": 9,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 241,
+      "name": "Wilhelt, the Rotcleaver",
+      "mana_cost": "{2}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Zombie Warrior",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)\\nAt the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 238,
+      "name": "Elephant Token",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3,
+      "sick": true
+     },
+     {
+      "id": 239,
+      "name": "Elephant Token",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3,
+      "sick": true
+     },
+     {
+      "id": 234,
+      "name": "Sunken Hollow",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nSunken Hollow enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 235,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 236,
+      "name": "Shipwreck Marsh",
+      "types": "Land",
+      "text": "Shipwreck Marsh enters tapped unless you control two or more other lands.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 237,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Zombie Master",
+     "Tomb Tyrant",
+     "Skullclamp"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Zombie Master",
+      "types": "Creature - Zombie",
+      "mana_value": 3
+     },
+     {
+      "name": "Tomb Tyrant",
+      "types": "Creature - Zombie Noble",
+      "mana_value": 4
+     },
+     {
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Death Baron"
+    ],
+    "known_hand": [
+     "Reanimate",
+     "Victimize",
+     "Noxious Ghoul",
+     "Hordewing Skaab",
+     "Relentless Dead",
+     "Fleshbag Marauder",
+     "Army of the Damned",
+     "Liliana, Death's Majesty",
+     "Swamp"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Delay",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)"
+   },
+   {
+    "id": 2,
+    "name": "Venser, Shaper Savant",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Linvala, Shield of Sea Gate",
+    "mana_cost": "{1}{W}{U}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Angel Wizard",
+    "oracle_text": "Flying\\nAt the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.\\nSacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Aetherize",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Return all attacking creatures to their owner's hand."
+   },
+   {
+    "id": 5,
+    "name": "Talrand, Sky Summoner",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Merfolk Wizard",
+    "oracle_text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 6,
+    "name": "Sakashima the Impostor",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Human Rogue",
+    "oracle_text": "You may have Sakashima the Impostor enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return this creature to its owner's hand at the beginning of the next end step.\"",
+    "power": 3,
+    "toughness": 1
+   },
+   {
+    "id": 7,
+    "name": "Karn's Temporal Sundering",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Legendary Sorcery",
+    "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nTarget player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering."
+   },
+   {
+    "id": 8,
+    "name": "Plains",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Plains",
+    "oracle_text": "({T}: Add {W}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wilhelt": 45
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 21,
+  "widest_choice": 38,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "11/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 48,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 12"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     9
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Plains",
+      "kind": "play_land",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 2,
+      "label": "Cast Linvala, Shield of Sea Gate {1}{W}{U}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 3,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 4,
+      "label": "Cast Talrand, Sky Summoner {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 585
+     },
+     {
+      "index": 5,
+      "label": "Cast Sakashima the Impostor {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 570
+     },
+     {
+      "index": 6,
+      "label": "Cast Karn's Temporal Sundering {4}{U}{U}",
+      "costs_now": "{3}{U}{U}",
+      "kind": "cast",
+      "card_id": 540
+     },
+     {
+      "index": 7,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 8,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Karn's Temporal Sundering without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Cast Karn's Temporal Sundering without paying its mana cost",
+      "id": 540,
+      "mana_value": 6,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 2,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Karn's Temporal Sundering",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Gandalf (you), 101 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf (you), 101 life",
+      "id": 1
+     },
+     {
+      "index": 1,
+      "label": "Wilhelt, 45 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Karn's Temporal Sundering",
+    "title": "Choose targets",
+    "choices": [
+     15
+    ],
+    "labels": [
+     "Elephant Token 3/3 (Wilhelt's, Battlefield) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart 1/3 (yours, Battlefield)",
+      "id": 563,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Veyran, Voice of Duality 2/2 (yours, Battlefield)",
+      "id": 590,
+      "types": "Legendary Creature - Efreet Wizard",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Baral, Chief of Compliance 1/3 (yours, Battlefield)",
+      "id": 511,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Vraska, Soul of Stone 3/3 (yours, Battlefield)",
+      "id": 592,
+      "types": "Legendary Creature - Gorgon Wizard",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Sculpture Treasure Token 1/1 (yours, Battlefield) (36 copies)",
+      "id": 807,
+      "types": "Artifact Creature - Sculpture Treasure",
+      "copies": 36
+     },
+     {
+      "index": 6,
+      "label": "Chameleon, Master of Disguise 3/4 (yours, Battlefield)",
+      "id": 598,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Jori En, Ruin Diver 2/3 (yours, Battlefield)",
+      "id": 539,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Samut, Tyrant of Naktamun 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Sol Ring (yours, Battlefield)",
+      "id": 577,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Alania, Divergent Storm 3/5 (yours, Battlefield)",
+      "id": 597,
+      "types": "Legendary Creature - Otter Wizard",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Roaming Throne 4/4 (yours, Battlefield)",
+      "id": 568,
+      "types": "Artifact Creature - Golem Wizard",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 891,
+      "types": "Creature - Avatar Wizard",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Kaza, Roil Chaser 1/2 (yours, Battlefield)",
+      "id": 541,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "The Emperor of Palamecia 2/2 (yours, Battlefield)",
+      "id": 506,
+      "types": "Legendary Creature - Human Noble Wizard",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Elephant Token 3/3 (Wilhelt's, Battlefield) (2 copies)",
+      "id": 861,
+      "types": "Creature - Elephant",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     0,
+     0,
+     0
+    ],
+    "labels": [
+     "Vraska, Soul of Stone (trigger) (3 copies)",
+     "Vraska, Soul of Stone (trigger) (3 copies)",
+     "Vraska, Soul of Stone (trigger) (3 copies)",
+     "Alania, Divergent Storm (trigger) (3 copies)",
+     "Alania, Divergent Storm (trigger) (3 copies)",
+     "Alania, Divergent Storm (trigger) (3 copies)",
+     "Veyran, Voice of Duality (trigger) (3 copies)",
+     "Veyran, Voice of Duality (trigger) (3 copies)",
+     "Veyran, Voice of Duality (trigger) (3 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (3 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (3 copies)",
+     "Raff, Weatherlight Stalwart (trigger) (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger) (3 copies)",
+      "copies": 3
+     },
+     {
+      "index": 1,
+      "label": "Vraska, Soul of Stone (trigger) (3 copies)",
+      "copies": 3
+     },
+     {
+      "index": 2,
+      "label": "Alania, Divergent Storm (trigger) (3 copies)",
+      "copies": 3
+     },
+     {
+      "index": 3,
+      "label": "Veyran, Voice of Duality (trigger) (3 copies)",
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Alania, Divergent Storm",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Alania, Divergent Storm",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Alania, Divergent Storm",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Chameleon, Master of Disguise",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Chameleon, Master of Disguise",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Kaza, Roil Chaser: {T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+      "kind": "activate",
+      "card_id": 541
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Aetherize without paying its mana cost",
+      "id": 521,
+      "mana_value": 4,
+      "max_mana_value": 22,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     65,
+     67,
+     69,
+     71,
+     73,
+     75,
+     77,
+     79,
+     81,
+     83,
+     85,
+     87,
+     89,
+     91,
+     93,
+     95,
+     97
+    ],
+    "labels": [
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+     "Attack Wilhelt, 45 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 21,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 10,
+      "defender_id": 3
+     },
+     {
+      "index": 22,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 23,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 11,
+      "defender_id": 3
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 25,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 12,
+      "defender_id": 3
+     },
+     {
+      "index": 26,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 27,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 13,
+      "defender_id": 3
+     },
+     {
+      "index": 28,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 29,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 14,
+      "defender_id": 3
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 15
+     },
+     {
+      "index": 31,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 15,
+      "defender_id": 3
+     },
+     {
+      "index": 32,
+      "label": "Don't attack",
+      "group": 16
+     },
+     {
+      "index": 33,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 16,
+      "defender_id": 3
+     },
+     {
+      "index": 34,
+      "label": "Don't attack",
+      "group": 17
+     },
+     {
+      "index": 35,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 17,
+      "defender_id": 3
+     },
+     {
+      "index": 36,
+      "label": "Don't attack",
+      "group": 18
+     },
+     {
+      "index": 37,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 18,
+      "defender_id": 3
+     },
+     {
+      "index": 38,
+      "label": "Don't attack",
+      "group": 19
+     },
+     {
+      "index": 39,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 19,
+      "defender_id": 3
+     },
+     {
+      "index": 40,
+      "label": "Don't attack",
+      "group": 20
+     },
+     {
+      "index": 41,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 20,
+      "defender_id": 3
+     },
+     {
+      "index": 42,
+      "label": "Don't attack",
+      "group": 21
+     },
+     {
+      "index": 43,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 21,
+      "defender_id": 3
+     },
+     {
+      "index": 44,
+      "label": "Don't attack",
+      "group": 22
+     },
+     {
+      "index": 45,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 22,
+      "defender_id": 3
+     },
+     {
+      "index": 46,
+      "label": "Don't attack",
+      "group": 23
+     },
+     {
+      "index": 47,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 23,
+      "defender_id": 3
+     },
+     {
+      "index": 48,
+      "label": "Don't attack",
+      "group": 24
+     },
+     {
+      "index": 49,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 24,
+      "defender_id": 3
+     },
+     {
+      "index": 50,
+      "label": "Don't attack",
+      "group": 25
+     },
+     {
+      "index": 51,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 25,
+      "defender_id": 3
+     },
+     {
+      "index": 52,
+      "label": "Don't attack",
+      "group": 26
+     },
+     {
+      "index": 53,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 26,
+      "defender_id": 3
+     },
+     {
+      "index": 54,
+      "label": "Don't attack",
+      "group": 27
+     },
+     {
+      "index": 55,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 27,
+      "defender_id": 3
+     },
+     {
+      "index": 56,
+      "label": "Don't attack",
+      "group": 28
+     },
+     {
+      "index": 57,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 28,
+      "defender_id": 3
+     },
+     {
+      "index": 58,
+      "label": "Don't attack",
+      "group": 29
+     },
+     {
+      "index": 59,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 29,
+      "defender_id": 3
+     },
+     {
+      "index": 60,
+      "label": "Don't attack",
+      "group": 30
+     },
+     {
+      "index": 61,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 30,
+      "defender_id": 3
+     },
+     {
+      "index": 62,
+      "label": "Don't attack",
+      "group": 31
+     },
+     {
+      "index": 63,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 31,
+      "defender_id": 3
+     },
+     {
+      "index": 64,
+      "label": "Don't attack",
+      "group": 32
+     },
+     {
+      "index": 65,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 32,
+      "defender_id": 3
+     },
+     {
+      "index": 66,
+      "label": "Don't attack",
+      "group": 33
+     },
+     {
+      "index": 67,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 33,
+      "defender_id": 3
+     },
+     {
+      "index": 68,
+      "label": "Don't attack",
+      "group": 34
+     },
+     {
+      "index": 69,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 34,
+      "defender_id": 3
+     },
+     {
+      "index": 70,
+      "label": "Don't attack",
+      "group": 35
+     },
+     {
+      "index": 71,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 35,
+      "defender_id": 3
+     },
+     {
+      "index": 72,
+      "label": "Don't attack",
+      "group": 36
+     },
+     {
+      "index": 73,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 36,
+      "defender_id": 3
+     },
+     {
+      "index": 74,
+      "label": "Don't attack",
+      "group": 37
+     },
+     {
+      "index": 75,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 37,
+      "defender_id": 3
+     },
+     {
+      "index": 76,
+      "label": "Don't attack",
+      "group": 38
+     },
+     {
+      "index": 77,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 38,
+      "defender_id": 3
+     },
+     {
+      "index": 78,
+      "label": "Don't attack",
+      "group": 39
+     },
+     {
+      "index": 79,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 39,
+      "defender_id": 3
+     },
+     {
+      "index": 80,
+      "label": "Don't attack",
+      "group": 40
+     },
+     {
+      "index": 81,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 40,
+      "defender_id": 3
+     },
+     {
+      "index": 82,
+      "label": "Don't attack",
+      "group": 41
+     },
+     {
+      "index": 83,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 41,
+      "defender_id": 3
+     },
+     {
+      "index": 84,
+      "label": "Don't attack",
+      "group": 42
+     },
+     {
+      "index": 85,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 42,
+      "defender_id": 3
+     },
+     {
+      "index": 86,
+      "label": "Don't attack",
+      "group": 43
+     },
+     {
+      "index": 87,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 43,
+      "defender_id": 3
+     },
+     {
+      "index": 88,
+      "label": "Don't attack",
+      "group": 44
+     },
+     {
+      "index": 89,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 44,
+      "defender_id": 3
+     },
+     {
+      "index": 90,
+      "label": "Don't attack",
+      "group": 45
+     },
+     {
+      "index": 91,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 45,
+      "defender_id": 3
+     },
+     {
+      "index": 92,
+      "label": "Don't attack",
+      "group": 46
+     },
+     {
+      "index": 93,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 46,
+      "defender_id": 3
+     },
+     {
+      "index": 94,
+      "label": "Don't attack",
+      "group": 47
+     },
+     {
+      "index": 95,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 47,
+      "defender_id": 3
+     },
+     {
+      "index": 96,
+      "label": "Don't attack",
+      "group": 48
+     },
+     {
+      "index": 97,
+      "label": "Attack Wilhelt, 45 life, 1 untapped creature(s)",
+      "group": 48,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Raff, Weatherlight Stalwart 1/3",
+      "id": 563
+     },
+     {
+      "group": 1,
+      "label": "Veyran, Voice of Duality 5/5",
+      "id": 590
+     },
+     {
+      "group": 2,
+      "label": "Baral, Chief of Compliance 1/3",
+      "id": 511
+     },
+     {
+      "group": 3,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 201
+     },
+     {
+      "group": 4,
+      "label": "Vraska, Soul of Stone 3/3",
+      "id": 592
+     },
+     {
+      "group": 5,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 807
+     },
+     {
+      "group": 6,
+      "label": "Chameleon, Master of Disguise 3/4",
+      "id": 598
+     },
+     {
+      "group": 7,
+      "label": "Jori En, Ruin Diver 2/3",
+      "id": 539
+     },
+     {
+      "group": 8,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 813
+     },
+     {
+      "group": 9,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 815
+     },
+     {
+      "group": 10,
+      "label": "Samut, Tyrant of Naktamun 2/1",
+      "id": 571
+     },
+     {
+      "group": 11,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 824
+     },
+     {
+      "group": 12,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 828
+     },
+     {
+      "group": 13,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 830
+     },
+     {
+      "group": 14,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 834
+     },
+     {
+      "group": 15,
+      "label": "Alania, Divergent Storm 3/5",
+      "id": 597
+     },
+     {
+      "group": 16,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 842
+     },
+     {
+      "group": 17,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 844
+     },
+     {
+      "group": 18,
+      "label": "Roaming Throne 4/4 [Ward:2, ETBReplacement:Other:ChooseCT, Vigilance]",
+      "id": 568
+     },
+     {
+      "group": 19,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 852
+     },
+     {
+      "group": 20,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 854
+     },
+     {
+      "group": 21,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 856
+     },
+     {
+      "group": 22,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 876
+     },
+     {
+      "group": 23,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 878
+     },
+     {
+      "group": 24,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 880
+     },
+     {
+      "group": 25,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 885
+     },
+     {
+      "group": 26,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 887
+     },
+     {
+      "group": 27,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 889
+     },
+     {
+      "group": 28,
+      "label": "Gandalf, Party Guest 3/4 [Flying]",
+      "id": 891
+     },
+     {
+      "group": 29,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 896
+     },
+     {
+      "group": 30,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 898
+     },
+     {
+      "group": 31,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 900
+     },
+     {
+      "group": 32,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 905
+     },
+     {
+      "group": 33,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 907
+     },
+     {
+      "group": 34,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 909
+     },
+     {
+      "group": 35,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 914
+     },
+     {
+      "group": 36,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 916
+     },
+     {
+      "group": 37,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 918
+     },
+     {
+      "group": 38,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 923
+     },
+     {
+      "group": 39,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 925
+     },
+     {
+      "group": 40,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 927
+     },
+     {
+      "group": 41,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 932
+     },
+     {
+      "group": 42,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 934
+     },
+     {
+      "group": 43,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 936
+     },
+     {
+      "group": 44,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 941
+     },
+     {
+      "group": 45,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 943
+     },
+     {
+      "group": 46,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 945
+     },
+     {
+      "group": 47,
+      "label": "Kaza, Roil Chaser 1/2 [Flying, Haste]",
+      "id": 541
+     },
+     {
+      "group": 48,
+      "label": "The Emperor of Palamecia 2/2",
+      "id": 506
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 548
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 7,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Venser, Shaper Savant {2}{U}{U}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 1,
+      "label": "Cast Aetherize {3}{U}",
+      "costs_now": "{2}{U}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 548
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-000/evals/stage-1/pod-5/gen-000-cand-02/2026-12-20_210221_forge-gandalf-wilhelt-isshin-oloro_2526",
+  "game": 3,
+  "seed": 12526,
+  "turn": 29,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Gandalf",
+   "Wilhelt"
+  ],
+  "board": [
+   "turn=29",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=101",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Delay|Set:TSR|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Aetherize|Set:FDN|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Plains|Set:MDD|Art:1",
+   "p0library=March of Swirling Mist|Set:NEO|Art:1;Frantic Search|Set:TRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Exotic Orchard|Set:TRC|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Relic of Legends|Set:MSC|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Apex of Power|Set:AFC|Art:1;Preordain|Set:SOA|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Savage Beating|Set:MAR|Art:1;Mana Confluence|Set:EOS|Art:1;Island|Set:MDD|Art:1;Wooded Foothills|Set:MH3|Art:1;Arcane Signet|Set:TRC|Art:1;Surge to Victory|Set:SOC|Art:1;Narset's Reversal|Set:TDC|Art:1;Get Lost|Set:PSPL|Art:1;Gifts Ungiven|Set:2X2|Art:1;Vivi Ornitier|Set:FIN|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1",
+   "p0graveyard=Brainstorm|Set:TRC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Polluted Delta|Set:MH3|Art:1;Misty Rainforest|Set:SPG|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Cyclonic Rift|Set:SOA|Art:1;Baral's Expertise|Set:TDC|Art:1;Ancestral Vision|Set:TDC|Art:1;Akroma's Will|Set:SOA|Art:1;Generous Gift|Set:SLZ|Art:1;Flame of Anor|Set:HOC|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Scalding Tarn|Set:SPG|Art:1;Mountain|Set:MDD|Art:1;Azorius Signet|Set:FRC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Prismatic Vista|Set:SPG|Art:1;Talisman of Progress|Set:TRC|Art:1;Marsh Flats|Set:SPG|Art:1;Command Tower|Set:TRC|Art:1;Island|Set:MDD|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Ponder|Set:TRC|Art:1;Will of the Jeskai|Set:TDC|Art:1;Swords to Plowshares|Set:TRC|Art:1|Id:582;Redirect Lightning|Set:TLA|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Swan Song|Set:EOC|Art:1;Arid Mesa|Set:SPG|Art:1;Bloodstained Mire|Set:MH3|Art:1;City of Brass|Set:TMC|Art:1;Spectator Seating|Set:MSC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Island|Set:MDD|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Raugrin Triome|Set:IKO|Art:1;Comeuppance|Set:MAR|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Plaza of Heroes|Set:MSC|Art:1;Wizard's Staff|Set:HOB|Art:1;Land Tax|Set:SLZ|Art:1",
+   "p0battlefield=Sea of Clouds|Set:TRC|Art:1;Island|Set:MDD|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Steam Vents|Set:TRK|Art:1;Island|Set:MDD|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Training Center|Set:TRC|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Mountain|Set:MDD|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;T:c_1_1_a_sculpture_treasure;Island|Set:MDD|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Island|Set:MDD|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;T:c_1_1_a_sculpture_treasure;Sol Ring|Set:TRC|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Alania, Divergent Storm|Set:BLB|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Plains|Set:MDD|Art:1;Roaming Throne|Set:LCI|Art:1|ChosenType:Wizard;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;t:Gandalf, Party Guest,P:3,T:4,Cost:{1}{U}{R}{W},Color:URW,Types:Creature-Avatar-Wizard,Keywords:Flying,Image:null;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Mystic Sanctuary|Set:SOC|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Kaza, Roil Chaser|Set:OTC|Art:1;The Emperor of Palamecia|Set:FIN|Art:1",
+   "p0exile=Path to Exile|Set:TRC|Art:1|ExiledWith:802;Time Warp|Set:MSC|Art:1|ExiledWith:550;Mizzix's Mastery|Set:OTC|Art:1|Id:550|ExiledWith:550;Part the Waterveil|Set:PIO|Art:1|Id:504|ExiledWith:504;Temporal Manipulation|Set:MB2|Art:1|Id:586|ExiledWith:586;Lórien Revealed|Set:HOC|Art:1|Id:545|ExiledWith:545",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=45",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Reanimate|Set:MAR|Art:1;Victimize|Set:TDC|Art:1;Noxious Ghoul|Set:FDC|Art:1;Hordewing Skaab|Set:MIC|Art:1;Relentless Dead|Set:SIR|Art:1;Fleshbag Marauder|Set:DRC|Art:1;Army of the Damned|Set:J25|Art:1;Liliana, Death's Majesty|Set:DRC|Art:1;Swamp|Set:MDD|Art:1",
+   "p1library=Path of Ancestry|Set:TRC|Art:1;Mikaeus, the Unhallowed|Set:CMM|Art:1;Cyclonic Rift|Set:SOA|Art:1;Talisman of Dominance|Set:TRC|Art:1;Open the Graves|Set:FDC|Art:1;Dark Ritual|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Midnight Reaper|Set:DRC|Art:1;Poppet Stitcher|Set:DBL|Art:1;Endless Ranks of the Dead|Set:FDC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Accursed Marauder|Set:MH3|Art:1;Swamp|Set:MDD|Art:1;Crowded Crypt|Set:DRC|Art:1;Swamp|Set:MDD|Art:1;Headless Rider|Set:FDC|Art:1;Swamp|Set:MDD|Art:1;Dreadhorde Invasion|Set:FRC|Art:1;Feed the Swarm|Set:SLZ|Art:1;Underground River|Set:TRC|Art:1;Liliana's Mastery|Set:FDC|Art:1;Unholy Grotto|Set:DRC|Art:1;Gray Merchant of Asphodel|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Gisa and Geralf|Set:INR|Art:1;Lord of the Accursed|Set:DRC|Art:1;Watery Grave|Set:TRK|Art:1;Zombie Apocalypse|Set:SCD|Art:1;Swamp|Set:MDD|Art:1;Tainted Isle|Set:DSC|Art:1;Entomb|Set:TLE|Art:1;Lazotep Plating|Set:SCD|Art:1;Swamp|Set:MDD|Art:1;Dimir Signet|Set:FRC|Art:1;Darkwater Catacombs|Set:FIC|Art:1;Island|Set:MDD|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Go for the Throat|Set:SLZ|Art:1;Grave Pact|Set:WOT|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Diregraf Colossus|Set:FDC|Art:1;Island|Set:MDD|Art:1;Drowned Catacomb|Set:TRC|Art:1;Champion of the Perished|Set:FDC|Art:1;Negate|Set:TRC|Art:1;The Scarab God|Set:DRC|Art:1;Undead Warchief|Set:FDC|Art:1;Phyrexian Altar|Set:SLC|Art:1;Necroduality|Set:INR|Art:1;Command Tower|Set:TRC|Art:1;Rooftop Storm|Set:INR|Art:1;Island|Set:MDD|Art:1;Vengeful Dead|Set:FDC|Art:1;Swamp|Set:MDD|Art:1;Cryptbreaker|Set:DRC|Art:1;Swamp|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Choked Estuary|Set:TRC|Art:1;Gravecrawler|Set:TDC|Art:1;Empty the Laboratory|Set:MIC|Art:1;Counterspell|Set:PF26|Art:1;Diregraf Captain|Set:SIS|Art:1;Cemetery Reaper|Set:DRC|Art:1;Arcane Signet|Set:TRC|Art:1;Commander's Sphere|Set:TRC|Art:1;Unclaimed Territory|Set:MSC|Art:1;Bojuka Bog|Set:SOC|Art:1;Dimir Aqueduct|Set:DSC|Art:1;Lord of the Undead|Set:FDC|Art:1;Temple of Deceit|Set:DRC|Art:1;Swamp|Set:MDD|Art:1;Undead Augur|Set:DRC|Art:1;Plague Belcher|Set:DRC|Art:1;Toxic Deluge|Set:TRC|Art:1;Distant Melody|Set:ECC|Art:1;Carrion Feeder|Set:FDC|Art:1;Zul Ashur, Lich Lord|Set:FDC|Art:1;Cleaver Skaab|Set:MIC|Art:1;Gleaming Overseer|Set:DRC|Art:1",
+   "p1graveyard=Zombie Master|Set:DRC|Art:1;Tomb Tyrant|Set:MIC|Art:1;Skullclamp|Set:TRC|Art:1",
+   "p1battlefield=Sunken Hollow|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Shipwreck Marsh|Set:FRA|Art:1|Tapped;Island|Set:MDD|Art:1;T:g_3_3_elephant|SummonSick;T:g_3_3_elephant|SummonSick",
+   "p1exile=Death Baron|Set:FDC|Art:1|ExiledWith:582",
+   "p1command=Wilhelt, the Rotcleaver|Set:MIC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 13,
+    "of": "Gandalf, Party Guest",
+    "except": {
+     "NewName": "Chameleon, Master of Disguise",
+     "Choices": "Creature.YouCtrl+Other",
+     "SpellDescription": "You may have NICKNAME enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.",
+     "DB": "Clone"
+    }
+   },
+   {
+    "player": 0,
+    "token": true,
+    "place": 18,
+    "of": "Gandalf, Party Guest",
+    "except": {
+     "SpellDescription": "Create a token that's a copy of target creature you control, except the token has flying and isn't legendary.",
+     "NonLegendary": "True",
+     "ValidTgts": "Creature.YouCtrl",
+     "TgtPrompt": "Select target creature you control",
+     "SP": "CopyPermanent",
+     "AddKeywords": "Flying",
+     "WithoutManaCost": "True"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Wilhelt, the Rotcleaver",
+    "n": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,671 @@
+{
+ "id": "atraxa-9c292f2b-t29",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Atraxa",
+ "commander": [
+  "Atraxa, Praetors' Voice"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 29,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Atraxa",
+  "priority_player": "Atraxa",
+  "viewer": "Atraxa",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Atraxa",
+    "life": 27,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Poison": 2
+    },
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Atraxa, Praetors' Voice",
+      "mana_cost": "{G}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Phyrexian Angel Horror",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Flying, vigilance, deathtouch, lifelink\\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 93,
+      "name": "Opulent Palace",
+      "types": "Land",
+      "text": "Opulent Palace enters tapped.\\n{T}: Add {B}, {G}, or {U}."
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 95,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "attached_to": "Birds of Paradise",
+      "attached_to_id": 99,
+      "keywords": [
+       "Equip:0"
+      ]
+     },
+     {
+      "id": 96,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 97,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 98,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 99,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "equipped_by": [
+       "Lightning Greaves"
+      ],
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Shroud"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Opulent Palace: {T}: Add {B}, {G}, or {U}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Godless Shrine: {T}: Add {W}. / {T}: Add {B}.",
+     "Birds of Paradise: {T}: Add one mana of any color."
+    ],
+    "graveyard": [
+     "Marsh Flats",
+     "Thrummingbird",
+     "Unnatural Restoration",
+     "Dreamtide Whale",
+     "Phyresis Outbreak"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Thrummingbird",
+      "types": "Creature - Phyrexian Bird Horror",
+      "mana_value": 2
+     },
+     {
+      "name": "Unnatural Restoration",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Dreamtide Whale",
+      "types": "Creature - Whale",
+      "mana_value": 3
+     },
+     {
+      "name": "Phyresis Outbreak",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 5
+   },
+   {
+    "name": "Korvold",
+    "life": 35,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Poison": 9
+    },
+    "command_zone": [
+     {
+      "id": 202,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 193,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 194,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "The Reaver Cleaver",
+      "types": "Legendary Artifact - Equipment",
+      "text": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"\\nEquip {3}",
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 196,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 199,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Mountain",
+     "Reanimate",
+     "Birds of Paradise",
+     "Chatterfang, Squirrel General",
+     "Cultivate",
+     "Zulaport Cutthroat",
+     "Goblin Bombardment"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Reanimate",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "mana_value": 1
+     },
+     {
+      "name": "Chatterfang, Squirrel General",
+      "types": "Legendary Creature - Squirrel Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Zulaport Cutthroat",
+      "types": "Creature - Human Rogue Ally",
+      "mana_value": 2
+     },
+     {
+      "name": "Goblin Bombardment",
+      "types": "Enchantment",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 7,
+    "known_hand": [
+     "Revel in Riches",
+     "Forest"
+    ]
+   },
+   {
+    "name": "Maralen",
+    "life": 32,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Poison": 9
+    },
+    "command_zone": [
+     {
+      "id": 304,
+      "name": "Maralen, Fae Ascendant",
+      "mana_cost": "{2}{B}{G}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Elf Faerie Noble",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Flying\\nWhenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.\\nOnce each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 295,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 296,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Zagoth Triome",
+      "types": "Land - Swamp Forest Island",
+      "text": "({T}: Add {B}, {G}, or {U}.)\\nZagoth Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 298,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 299,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 301,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 302,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Rhystic Study",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Farseek",
+     "Trystan's Command",
+     "Glen Elendra Archmage",
+     "Reclamation Sage"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Trystan's Command",
+      "types": "Kindred Sorcery - Elf",
+      "mana_value": 6
+     },
+     {
+      "name": "Glen Elendra Archmage",
+      "types": "Creature - Faerie Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Reclamation Sage",
+      "types": "Creature - Elf Shaman",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4,
+    "known_hand": [
+     "Lightning Greaves",
+     "Spell Stutter",
+     "Distant Melody"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chromatic Lantern",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact",
+    "oracle_text": "Lands you control have \"{T}: Add one mana of any color.\"\\n{T}: Add one mana of any color."
+   },
+   {
+    "id": 2,
+    "name": "Glistening Sphere",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact",
+    "oracle_text": "Glistening Sphere enters tapped.\\nWhen Glistening Sphere enters, proliferate.\\n{T}: Add one mana of any color.\\nCorrupted — {T}: Add three mana of any one color. Activate only if an opponent has three or more poison counters."
+   },
+   {
+    "id": 3,
+    "name": "Ichor Rats",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Creature - Phyrexian Rat",
+    "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\nWhen Ichor Rats enters, each player gets a poison counter.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Voidwing Hybrid",
+    "mana_cost": "{U}{B}",
+    "mana_value": 2,
+    "types": "Creature - Phyrexian Bat",
+    "oracle_text": "Flying\\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\\nWhen you proliferate, return Voidwing Hybrid from your graveyard to your hand.",
+    "power": 2,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 16
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Korvold": 35,
+   "Maralen": 32
+  },
+  "won_by": [
+   "poison"
+  ],
+  "plays": 1,
+  "questions": 2,
+  "widest_choice": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "8/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Ichor Rats {1}{B}{B}"
+  ],
+  "library": "any",
+  "runs": 18,
+  "opponents_questions": 2,
+  "opponents_answers": [
+   "choose_action: 2"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Atraxa",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Ichor Rats {1}{B}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Chromatic Lantern {3}",
+      "kind": "cast",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Cast Glistening Sphere {3}",
+      "kind": "cast",
+      "card_id": 539
+     },
+     {
+      "index": 2,
+      "label": "Cast Ichor Rats {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 543
+     },
+     {
+      "index": 3,
+      "label": "Cast Voidwing Hybrid {U}{B}",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 4,
+      "label": "Cast Atraxa, Praetors' Voice {G}{W}{U}{B} from command",
+      "costs_now": "{2}{W}{U}{B}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Atraxa",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Rhystic Study",
+    "title": "Pay to prevent an effect",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Pay {1}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Pay {1}"
+     },
+     {
+      "index": 1,
+      "label": "Don't pay"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/confirm/evals/pod-4/best/2026-12-21_112549_forge-gandalf-atraxa-korvold-maralen_6026",
+  "game": 1,
+  "seed": 50006026,
+  "turn": 29,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Atraxa",
+   "Korvold",
+   "Maralen"
+  ],
+  "board": [
+   "turn=29",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=27",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0counters=POISON=2",
+   "p0hand=Chromatic Lantern|Set:MBC|Art:1;Glistening Sphere|Set:ONC|Art:1;Ichor Rats|Set:ONC|Art:1;Voidwing Hybrid|Set:ONE|Art:1",
+   "p0library=Norn's Decree|Set:ONC|Art:1;Command Tower|Set:TRC|Art:1;Everflowing Chalice|Set:TRC|Art:1;Teferi's Protection|Set:2X2|Art:1;Innkeeper's Talent|Set:BLB|Art:1;Exotic Orchard|Set:TRC|Art:1;Watery Grave|Set:TRK|Art:1;Seaside Citadel|Set:TRC|Art:1;Tamiyo, Field Researcher|Set:INR|Art:1;Breeding Pool|Set:TRK|Art:1;Teferi, Master of Time|Set:M21|Art:1;Contagion Engine|Set:OTP|Art:1;Plains|Set:MDD|Art:1;Vraska, Betrayal's Sting|Set:ECC|Art:1;Ixhel, Scion of Atraxa|Set:ONC|Art:1;Forest|Set:MDD|Art:1;Vraska's Fall|Set:ONE|Art:1;Experimental Augury|Set:EOC|Art:1;Plague Stinger|Set:ONC|Art:1;Farseek|Set:PF27|Art:1;Counterspell|Set:PF26|Art:1;Spara's Headquarters|Set:SNC|Art:1;Inexorable Tide|Set:FIC|Art:1;Venerated Rotpriest|Set:ONE|Art:1;Skithiryx, the Blight Dragon|Set:OMB|Art:1;Skrelv, Defector Mite|Set:ONE|Art:1;Blighted Agent|Set:PLST|Art:1;Bloom Tender|Set:PF27|Art:1;Heroic Intervention|Set:TRC|Art:1;Ajani, Sleeper Agent|Set:DMU|Art:1;Forest|Set:MDD|Art:1;Metastatic Evangel|Set:MH3|Art:1;Raffine's Tower|Set:SNC|Art:1;Tekuthal, Inquiry Dominus|Set:EOC|Art:1;Bloated Contaminator|Set:ONE|Art:1;Hallowed Fountain|Set:TRK|Art:1;Astral Cornucopia|Set:TRC|Art:1;Brokers Ascendancy|Set:SNC|Art:1;Rhystic Study|Set:WOT|Art:1;Forest|Set:MDD|Art:1;Vorinclex, Monstrous Raider|Set:KHM|Art:1;Tainted Observer|Set:ONE|Art:1;Path to Exile|Set:TRC|Art:1;Deepglow Skate|Set:EOC|Art:1;Prologue to Phyresis|Set:ONE|Art:1;Nature's Lore|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Forest|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Blightbelly Rat|Set:ONE|Art:1;Cankerbloom|Set:ONE|Art:1;Infectious Inquiry|Set:ONE|Art:1;Contaminant Grafter|Set:ONC|Art:1;Flux Channeler|Set:CMM|Art:1;Polluted Delta|Set:MH3|Art:1;Island|Set:MDD|Art:1;Drown in Ichor|Set:ONE|Art:1;Sandsteppe Citadel|Set:ECC|Art:1;Temple Garden|Set:TRK|Art:1;Misty Rainforest|Set:SPG|Art:1;Indatha Triome|Set:IKO|Art:1;Oko, Thief of Crowns|Set:OTP|Art:1;Karn's Bastion|Set:EOC|Art:1;Sol Ring|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Ezuri, Stalker of Spheres|Set:ONE|Art:1;Smothering Tithe|Set:WOT|Art:1;Swamp|Set:MDD|Art:1;Verdant Catacombs|Set:SPG|Art:1;Overgrown Tomb|Set:TRK|Art:1;Cyclonic Rift|Set:SOA|Art:1;Path of Ancestry|Set:TRC|Art:1;Island|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Infectious Bite|Set:ONE|Art:1;Windswept Heath|Set:MH3|Art:1;Evolution Sage|Set:ECC|Art:1;Flooded Strand|Set:MH3|Art:1;Tezzeret's Gambit|Set:EOC|Art:1;Doubling Season|Set:PZA|Art:1;Zagoth Triome|Set:IKO|Art:1",
+   "p0graveyard=Marsh Flats|Set:SPG|Art:1;Thrummingbird|Set:SLZ|Art:1;Unnatural Restoration|Set:ONE|Art:1;Dreamtide Whale|Set:MH3|Art:1;Phyresis Outbreak|Set:ONC|Art:1",
+   "p0battlefield=Opulent Palace|Set:ECC|Art:1;Plains|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1|AttachedTo:507;Island|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Godless Shrine|Set:TRK|Art:1;Birds of Paradise|Set:SLZ|Art:1|Id:507",
+   "p0exile=",
+   "p0command=Atraxa, Praetors' Voice|Set:PF26|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=35",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1counters=POISON=9",
+   "p1hand=Revel in Riches|Set:PLST|Art:1;Forest|Set:MDD|Art:1",
+   "p1library=Victimize|Set:TDC|Art:1;Crop Rotation|Set:SOA|Art:1;Old Gnawbone|Set:AFR|Art:1;Heroic Intervention|Set:TRC|Art:1;Lotus Petal|Set:MB2|Art:1;Swamp|Set:MDD|Art:1;Wooded Foothills|Set:MH3|Art:1;Juri, Master of the Revue|Set:EOC|Art:1;Forest|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Cinder Glade|Set:MSC|Art:1;Nature's Lore|Set:TRC|Art:1;Viscera Seer|Set:SOC|Art:1;Springbloom Druid|Set:SOC|Art:1;Goldspan Dragon|Set:SOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Eternal Witness|Set:AA2|Art:1;Forest|Set:MDD|Art:1;Ruthless Technomancer|Set:J25|Art:1;Ziatora, the Incinerator|Set:M3C|Art:1;Black Market Connections|Set:MSC|Art:1;Tireless Provisioner|Set:J25|Art:1;Demonic Tutor|Set:CMM|Art:1;Phyrexian Tower|Set:MH3|Art:1;Bojuka Bog|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Fabled Passage|Set:TRC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Abrupt Decay|Set:MB2|Art:1;Awakening Zone|Set:SOC|Art:1;Savage Lands|Set:MSC|Art:1;Deadly Dispute|Set:MSC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Ragavan, Nimble Pilferer|Set:H2R|Art:1;Warren Soultrader|Set:MH3|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Mazirek, Kraul Death Priest|Set:SOC|Art:1;Stomping Ground|Set:TRK|Art:1;Beast Within|Set:TRC|Art:1;Farseek|Set:PF27|Art:1;Doubling Season|Set:PZA|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Academy Manufactor|Set:BLC|Art:1;Blood Crypt|Set:TRK|Art:1;Blasphemous Act|Set:MSC|Art:1;Reassembling Skeleton|Set:TDC|Art:1;Blood Artist|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Smoldering Marsh|Set:TRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Evolving Wilds|Set:TRC|Art:1;Mahadi, Emporium Master|Set:CLB|Art:1;Culling Ritual|Set:SOC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Bloodstained Mire|Set:MH3|Art:1;Harrow|Set:EOC|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Phyrexian Altar|Set:SLC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Mayhem Devil|Set:EOC|Art:1;Deflecting Swat|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Boseiju, Who Endures|Set:NEO|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Xorn|Set:AFR|Art:1;Impulsive Pilferer|Set:OTC|Art:1;Delighted Halfling|Set:HOC|Art:1;Command Tower|Set:TRC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Vampiric Tutor|Set:SOA|Art:1;Diabolic Intent|Set:LTC|Art:1",
+   "p1graveyard=Mountain|Set:MDD|Art:1;Reanimate|Set:MAR|Art:1;Birds of Paradise|Set:SLZ|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Cultivate|Set:TRC|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Goblin Bombardment|Set:MAR|Art:1",
+   "p1battlefield=Ziatora's Proving Ground|Set:SNC|Art:1|Tapped;Woodland Cemetery|Set:SOC|Art:1|Tapped;The Reaver Cleaver|Set:HOC|Art:1;Mountain|Set:MDD|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Overgrown Tomb|Set:TRK|Art:1|Tapped;Dragonskull Summit|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped",
+   "p1exile=",
+   "p1command=Korvold, Fae-Cursed King|Set:EOC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=32",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2counters=POISON=9",
+   "p2hand=Lightning Greaves|Set:TRC|Art:1;Spell Stutter|Set:WOE|Art:1;Distant Melody|Set:ECC|Art:1",
+   "p2library=Reflections of Littjara|Set:TDC|Art:1;Path of Ancestry|Set:TRC|Art:1;Maraleaf Pixie|Set:PLST|Art:1;Misty Rainforest|Set:SPG|Art:1;Glen Elendra's Answer|Set:ECL|Art:1;Forest|Set:MDD|Art:1;High Perfect Morcant|Set:ECL|Art:1;Arcane Denial|Set:MSC|Art:1;Elvish Mystic|Set:HOC|Art:1;Morcant's Loyalist|Set:ECL|Art:1;Llanowar Elves|Set:SLZ|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Obyra, Dreaming Duelist|Set:WOE|Art:1;Tegwyll, Duke of Splendor|Set:WOC|Art:1;Swamp|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Faebloom Trick|Set:FDN|Art:1;Beast Whisperer|Set:FDC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Champions of the Perfect|Set:ECL|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Galadhrim Ambush|Set:LTC|Art:1;Island|Set:MDD|Art:1;Harmonized Crescendo|Set:ECL|Art:1;Maskwood Nexus|Set:DRC|Art:1;Cloud of Faeries|Set:WOC|Art:1;Vedalken Orrery|Set:2X2|Art:1;Nature's Lore|Set:TRC|Art:1;Elvish Archdruid|Set:HOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Llanowar Wastes|Set:SOC|Art:1;Priest of Titania|Set:MH3|Art:1;Leyline of Anticipation|Set:PW26|Art:1;Alela, Cunning Conqueror|Set:WOC|Art:1;Thranduil, Sindarin Liege|Set:HOB|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Overgrown Tomb|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Talion, the Kindly Lord|Set:WOE|Art:1;Cultivate|Set:TRC|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Voracious Tome-Skimmer|Set:ECL|Art:1;Swamp|Set:MDD|Art:1;Panharmonicon|Set:DRC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Stolen by the Fae|Set:J25|Art:1;Bitterblossom|Set:SPG|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Lathril, Blade of the Elves|Set:FDN|Art:1;Faerie Mastermind|Set:SOC|Art:1;Elvish Warmaster|Set:LTC|Art:1;Oona, Queen of the Fae|Set:WOC|Art:1;Island|Set:MDD|Art:1;Chomping Changeling|Set:ECL|Art:1;Command Tower|Set:TRC|Art:1;Fyndhorn Elves|Set:PF26|Art:1;Opulent Palace|Set:ECC|Art:1;Three Visits|Set:MSC|Art:1;Kindred Discovery|Set:MSC|Art:1;Watery Grave|Set:TRK|Art:1;Dreamroot Cascade|Set:SOS|Art:1;Scion of Oona|Set:WOC|Art:1;Spellstutter Sprite|Set:J22|Art:1;Eclipsed Realms|Set:ECL|Art:1;Breeding Pool|Set:TRK|Art:1;Imperious Perfect|Set:FDN|Art:1;Bitterbloom Bearer|Set:ECL|Art:1;Polluted Delta|Set:MH3|Art:1;Formidable Speaker|Set:ECL|Art:1;Counterspell|Set:PF26|Art:1;Bloom Tender|Set:PF27|Art:1;Hinterland Harbor|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Springleaf Parade|Set:ECC|Art:1;Glen Elendra Guardian|Set:ECL|Art:1;Assassin's Trophy|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Swan Song|Set:EOC|Art:1;Selfless Safewright|Set:ECL|Art:1;High Fae Trickster|Set:FDN|Art:1;Forest|Set:MDD|Art:1",
+   "p2graveyard=Farseek|Set:PF27|Art:1;Trystan's Command|Set:ECL|Art:1;Glen Elendra Archmage|Set:WOC|Art:1;Reclamation Sage|Set:FDN|Art:1",
+   "p2battlefield=Drowned Catacomb|Set:TRC|Art:1;Forest|Set:MDD|Art:1|Tapped;Zagoth Triome|Set:IKO|Art:1;Island|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Rhystic Study|Set:WOT|Art:1",
+   "p2exile=",
+   "p2command=Maralen, Fae Ascendant|Set:ECL|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Atraxa, Praetors' Voice",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 2
+   },
+   {
+    "owner": 2,
+    "commander": "Maralen, Fae Ascendant",
+    "n": 2
+   }
+  ]
+ }
+}

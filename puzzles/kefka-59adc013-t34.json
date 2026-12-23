@@ -1,0 +1,2484 @@
+{
+ "id": "kefka-59adc013-t34",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kefka",
+ "commander": [
+  "Kefka, Court Mage // Kefka, Ruler of Ruin"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 34,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Kefka",
+  "priority_player": "Kefka",
+  "viewer": "Kefka",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kefka",
+    "life": 32,
+    "alive": true,
+    "hand_count": 28,
+    "library_count": 34,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 305,
+      "name": "Kefka, Court Mage",
+      "mana_cost": "{2}{U}{B}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each card type among cards discarded this way.\\n{8}: Each opponent sacrifices a permanent of their choice. Transform Kefka. Activate only as a sorcery."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 301,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 289,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 290,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 291,
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you."
+     },
+     {
+      "id": 292,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 293,
+      "name": "Rhystic Study",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+     },
+     {
+      "id": 294,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 295,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 296,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}."
+     },
+     {
+      "id": 297,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 298,
+      "name": "Sulfurous Springs",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you."
+     },
+     {
+      "id": 299,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 300,
+      "name": "Monument to Endurance",
+      "types": "Artifact",
+      "text": "Whenever you discard a card, choose one that hasn't been chosen this turn —\\n• Draw a card.\\n• Create a Treasure token.\\n• Each opponent loses 3 life."
+     },
+     {
+      "id": 302,
+      "name": "Dimir Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {U}{B}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 13,
+    "mana_sources": [
+     "Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Training Center: {T}: Add {U} or {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Talisman of Creativity: {T}: Add {C}. / {T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Reliquary Tower: {T}: Add {C}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Sulfurous Springs: {T}: Add {C}. / {T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Dimir Signet: {1}, {T}: Add {U}{B}."
+    ],
+    "graveyard": [
+     "Fellwar Stone",
+     "Cabal Ritual",
+     "Thought Vessel",
+     "Ghostly Flicker",
+     "Swan Song",
+     "Anger",
+     "Fierce Guardianship",
+     "Polluted Delta",
+     "Thassa's Oracle",
+     "Deflecting Swat",
+     "Cyclonic Rift",
+     "Dark Ritual",
+     "Vampiric Tutor",
+     "Island",
+     "Mountain",
+     "Vivi Ornitier",
+     "Orcish Bowmasters",
+     "Steam Vents",
+     "Sulfur Falls",
+     "Sheoldred, the Apocalypse",
+     "Dauthi Voidwalker",
+     "Ragavan, Nimble Pilferer"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Fellwar Stone",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Cabal Ritual",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Thought Vessel",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Ghostly Flicker",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Swan Song",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Anger",
+      "types": "Creature - Incarnation",
+      "mana_value": 4
+     },
+     {
+      "name": "Fierce Guardianship",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Polluted Delta",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Thassa's Oracle",
+      "types": "Creature - Merfolk Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Deflecting Swat",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Dark Ritual",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Vampiric Tutor",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Orcish Bowmasters",
+      "types": "Creature - Orc Archer",
+      "mana_value": 2
+     },
+     {
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Sheoldred, the Apocalypse",
+      "types": "Legendary Creature - Phyrexian Praetor",
+      "mana_value": 4
+     },
+     {
+      "name": "Dauthi Voidwalker",
+      "types": "Creature - Dauthi Rogue",
+      "mana_value": 2
+     },
+     {
+      "name": "Ragavan, Nimble Pilferer",
+      "types": "Legendary Creature - Monkey Pirate",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 22,
+    "exile": [
+     "Simian Spirit Guide",
+     "Faithless Looting"
+    ],
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Bloodstained Mire",
+      "from_bottom": 1
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_top": 2
+     },
+     {
+      "name": "Liliana's Caress",
+      "from_bottom": 2
+     },
+     {
+      "name": "Force of Will",
+      "from_top": 3
+     },
+     {
+      "name": "Counterspell",
+      "from_bottom": 3
+     },
+     {
+      "name": "Lightning Greaves",
+      "from_top": 4
+     },
+     {
+      "name": "Windfall",
+      "from_bottom": 4
+     },
+     {
+      "name": "Niv-Mizzet, Parun",
+      "from_top": 5
+     },
+     {
+      "name": "Deadly Rollick",
+      "from_bottom": 5
+     },
+     {
+      "name": "Demonic Tutor",
+      "from_top": 6
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Arcane Signet",
+      "from_bottom": 7
+     },
+     {
+      "name": "Gamble",
+      "from_top": 8
+     },
+     {
+      "name": "Blood Crypt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Watery Grave",
+      "from_top": 9
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 9
+     },
+     {
+      "name": "Animate Dead",
+      "from_top": 10
+     },
+     {
+      "name": "Lotus Petal",
+      "from_bottom": 10
+     },
+     {
+      "name": "Arcane Denial",
+      "from_top": 11
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 11
+     },
+     {
+      "name": "Chaos Warp",
+      "from_top": 12
+     },
+     {
+      "name": "Toxic Deluge",
+      "from_bottom": 12
+     },
+     {
+      "name": "Command Tower",
+      "from_top": 13
+     },
+     {
+      "name": "Tergrid, God of Fright",
+      "from_bottom": 13
+     },
+     {
+      "name": "Island",
+      "from_top": 14
+     },
+     {
+      "name": "Vandalblast",
+      "from_bottom": 14
+     },
+     {
+      "name": "Swamp",
+      "from_top": 15
+     },
+     {
+      "name": "Black Waltz No. 3",
+      "from_bottom": 15
+     },
+     {
+      "name": "Hexing Squelcher",
+      "from_top": 16
+     },
+     {
+      "name": "Shivan Reef",
+      "from_bottom": 16
+     },
+     {
+      "name": "Essence Flux",
+      "from_top": 17
+     },
+     {
+      "name": "Luxury Suite",
+      "from_bottom": 17
+     }
+    ]
+   },
+   {
+    "name": "Queen Marchesa",
+    "life": 38,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 75,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Queen Marchesa",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Assassin",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Deathtouch, haste\\nWhen Queen Marchesa enters, you become the monarch.\\nAt the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 90,
+      "name": "Vault of Champions",
+      "types": "Land",
+      "text": "Vault of Champions enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Sulfurous Springs",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Nomad Outpost",
+      "types": "Land",
+      "text": "Nomad Outpost enters tapped.\\n{T}: Add {R}, {W}, or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Curse of Opulence",
+     "Esper Sentinel",
+     "Deflecting Palm",
+     "Swamp",
+     "Chaos Warp",
+     "Promise of Loyalty",
+     "Cut a Deal",
+     "Comeuppance",
+     "Skullclamp"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Curse of Opulence",
+      "types": "Enchantment - Aura Curse",
+      "mana_value": 1
+     },
+     {
+      "name": "Esper Sentinel",
+      "types": "Artifact Creature - Human Soldier",
+      "mana_value": 1
+     },
+     {
+      "name": "Deflecting Palm",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Chaos Warp",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Promise of Loyalty",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Cut a Deal",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Comeuppance",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 9,
+    "exile": [
+     "Kardur, Doomscourge (void 1)",
+     "Kambal, Consul of Allocation (void 1)"
+    ],
+    "known_hand": [
+     "Ghostly Prison",
+     "Teferi's Protection",
+     "Champions of Minas Tirith",
+     "Anguished Unmaking",
+     "Generous Gift"
+    ]
+   },
+   {
+    "name": "Korvold",
+    "life": 1,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 202,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 196,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 199,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Bojuka Bog",
+     "Swiftfoot Boots",
+     "Tireless Provisioner",
+     "Lightning Greaves",
+     "Ignoble Hierarch",
+     "Swamp"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Swiftfoot Boots",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Tireless Provisioner",
+      "types": "Creature - Elf Scout",
+      "mana_value": 3
+     },
+     {
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Ignoble Hierarch",
+      "types": "Creature - Goblin Shaman",
+      "mana_value": 1
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 6,
+    "exile": [
+     "Mayhem Devil (void 1)",
+     "Blasphemous Act (void 1)"
+    ],
+    "known_hand": [
+     "Revel in Riches",
+     "Ziatora, the Incinerator",
+     "Xorn",
+     "Black Market Connections",
+     "Eternal Witness"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 205,
+    "name": "Otawara, Soaring City",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Legendary Land",
+    "oracle_text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+   },
+   {
+    "id": 206,
+    "name": "Talisman of Dominance",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {U} or {B}. Talisman of Dominance deals 1 damage to you."
+   },
+   {
+    "id": 207,
+    "name": "Harmonic Prodigy",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\nIf an ability of a Shaman or another Wizard you control triggers, that ability triggers an additional time.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 208,
+    "name": "Underworld Breach",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\\nAt the beginning of the end step, sacrifice Underworld Breach."
+   },
+   {
+    "id": 209,
+    "name": "Feed the Swarm",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value."
+   },
+   {
+    "id": 210,
+    "name": "Mystical Tutor",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top."
+   },
+   {
+    "id": 211,
+    "name": "Reanimate",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to its mana value."
+   },
+   {
+    "id": 212,
+    "name": "Displacer Kitten",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Cat Beast",
+    "oracle_text": "Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return it to the battlefield under its owner's control.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 213,
+    "name": "Nightscape Familiar",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Zombie",
+    "oracle_text": "Blue spells and red spells you cast cost {1} less to cast.\\n{1}{B}: Regenerate Nightscape Familiar.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 214,
+    "name": "Rise of the Dark Realms",
+    "mana_cost": "{7}{B}{B}",
+    "mana_value": 9,
+    "types": "Sorcery",
+    "oracle_text": "Put all creature cards from all graveyards onto the battlefield under your control."
+   },
+   {
+    "id": 215,
+    "name": "Talisman of Indulgence",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+   },
+   {
+    "id": 216,
+    "name": "Xander's Lounge",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Swamp Mountain",
+    "oracle_text": "({T}: Add {U}, {B}, or {R}.)\\nXander's Lounge enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 217,
+    "name": "Kuja, Genome Sorcerer",
+    "mana_cost": "{2}{B}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Human Mutant Wizard",
+    "oracle_text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja.",
+    "faces": [
+     {
+      "name": "Kuja, Genome Sorcerer",
+      "mana_cost": "{2}{B}{R}",
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "oracle_text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja."
+     },
+     {
+      "name": "Trance Kuja, Fate Defied",
+      "mana_cost": "no cost",
+      "types": "Legendary Creature - Avatar Wizard",
+      "oracle_text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead."
+     }
+    ],
+    "power": 3,
+    "toughness": 4
+   },
+   {
+    "id": 218,
+    "name": "Sunken Hollow",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Swamp",
+    "oracle_text": "({T}: Add {U} or {B}.)\\nSunken Hollow enters tapped unless you control two or more basic lands."
+   },
+   {
+    "id": 219,
+    "name": "Crumbling Necropolis",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Crumbling Necropolis enters tapped.\\n{T}: Add {U}, {B}, or {R}."
+   },
+   {
+    "id": 220,
+    "name": "Tinybones, Bauble Burglar",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Skeleton Rogue",
+    "oracle_text": "Whenever an opponent discards a card, exile it from their graveyard with a stash counter on it.\\nDuring your turn, you may play cards you don't own with stash counters on them from exile, and mana of any type can be spent to cast those spells.\\n{3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 221,
+    "name": "Blasphemous Act",
+    "mana_cost": "{8}{R}",
+    "mana_value": 9,
+    "types": "Sorcery",
+    "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\\nBlasphemous Act deals 13 damage to each creature."
+   },
+   {
+    "id": 222,
+    "name": "Dragonskull Summit",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+   },
+   {
+    "id": 223,
+    "name": "Underground River",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {U} or {B}. Underground River deals 1 damage to you."
+   },
+   {
+    "id": 224,
+    "name": "Geth's Grimoire",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact - Book",
+    "oracle_text": "Whenever an opponent discards a card, you may draw a card."
+   },
+   {
+    "id": 225,
+    "name": "Waste Not",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.\\nWhenever an opponent discards a land card, add {B}{B}.\\nWhenever an opponent discards a noncreature, nonland card, draw a card."
+   },
+   {
+    "id": 226,
+    "name": "Mystic Remora",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Enchantment",
+    "oracle_text": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\\nWhenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}."
+   },
+   {
+    "id": 227,
+    "name": "Bone Miser",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Creature - Zombie Wizard",
+    "oracle_text": "Whenever you discard a creature card, create a 2/2 black Zombie creature token.\\nWhenever you discard a land card, add {B}{B}.\\nWhenever you discard a noncreature, nonland card, draw a card.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 228,
+    "name": "Kefka, Dancing Mad",
+    "mana_cost": "{5}{B}{R}",
+    "mana_value": 7,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "During your turn, Kefka has indestructible.\\nAt the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 229,
+    "name": "An Offer You Can't Refuse",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 230,
+    "name": "Morphic Pool",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Morphic Pool enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {B}."
+   },
+   {
+    "id": 231,
+    "name": "Saw in Half",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their base power is half that creature's power and their base toughness is half that creature's toughness. Round up each time."
+   },
+   {
+    "id": 232,
+    "name": "Psychosis Crawler",
+    "mana_cost": "{5}",
+    "mana_value": 5,
+    "types": "Artifact Creature - Phyrexian Horror",
+    "oracle_text": "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.\\nWhenever you draw a card, each opponent loses 1 life.",
+    "power": 28,
+    "toughness": 28
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Queen Marchesa": 38,
+   "Korvold": 1
+  },
+  "won_by": [
+   "combat damage",
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 15,
+  "widest_choice": 32,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Kefka, Court Mage {2}{U}{B}{R} from command",
+   "Play Mountain",
+   "Cast Psychosis Crawler {5}"
+  ],
+  "library": "shown",
+  "runs": 55,
+  "opponents_questions": 4,
+  "opponents_answers": [
+   "choose_cards: 14"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     27
+    ],
+    "labels": [
+     "Cast Kefka, Court Mage {2}{U}{B}{R} from command"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Otawara, Soaring City",
+      "kind": "play_land",
+      "card_id": 760
+     },
+     {
+      "index": 1,
+      "label": "Play Xander's Lounge",
+      "kind": "play_land",
+      "card_id": 800
+     },
+     {
+      "index": 2,
+      "label": "Play Sunken Hollow",
+      "kind": "play_land",
+      "card_id": 777
+     },
+     {
+      "index": 3,
+      "label": "Play Crumbling Necropolis",
+      "kind": "play_land",
+      "card_id": 716
+     },
+     {
+      "index": 4,
+      "label": "Play Dragonskull Summit",
+      "kind": "play_land",
+      "card_id": 725
+     },
+     {
+      "index": 5,
+      "label": "Play Underground River",
+      "kind": "play_land",
+      "card_id": 792
+     },
+     {
+      "index": 6,
+      "label": "Play Morphic Pool",
+      "kind": "play_land",
+      "card_id": 750
+     },
+     {
+      "index": 7,
+      "label": "Activate Otawara, Soaring City: Channel — {3}{U}, Discard CARDNAME: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "kind": "activate",
+      "card_id": 760
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Dominance {2}",
+      "kind": "cast",
+      "card_id": 784
+     },
+     {
+      "index": 9,
+      "label": "Cast Harmonic Prodigy {1}{R}",
+      "kind": "cast",
+      "card_id": 737
+     },
+     {
+      "index": 10,
+      "label": "Cast Underworld Breach {1}{R}",
+      "kind": "cast",
+      "card_id": 793
+     },
+     {
+      "index": 11,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 12,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 764
+     },
+     {
+      "index": 13,
+      "label": "Cast Displacer Kitten {3}{U}",
+      "kind": "cast",
+      "card_id": 724
+     },
+     {
+      "index": 14,
+      "label": "Cast Nightscape Familiar {1}{B}",
+      "kind": "cast",
+      "card_id": 757
+     },
+     {
+      "index": 15,
+      "label": "Cast Rise of the Dark Realms {7}{B}{B}",
+      "kind": "cast",
+      "card_id": 767
+     },
+     {
+      "index": 16,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 785
+     },
+     {
+      "index": 17,
+      "label": "Activate Xander's Lounge: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 800
+     },
+     {
+      "index": 18,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 19,
+      "label": "Cast Tinybones, Bauble Burglar {1}{B}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 20,
+      "label": "Cast Blasphemous Act {8}{R}",
+      "kind": "cast",
+      "card_id": 708
+     },
+     {
+      "index": 21,
+      "label": "Cast Geth's Grimoire {4}",
+      "kind": "cast",
+      "card_id": 735
+     },
+     {
+      "index": 22,
+      "label": "Cast Waste Not {1}{B}",
+      "kind": "cast",
+      "card_id": 797
+     },
+     {
+      "index": 23,
+      "label": "Cast Mystic Remora {U}",
+      "kind": "cast",
+      "card_id": 755
+     },
+     {
+      "index": 24,
+      "label": "Cast Bone Miser {4}{B}",
+      "kind": "cast",
+      "card_id": 711
+     },
+     {
+      "index": 25,
+      "label": "Cast Kefka, Dancing Mad {5}{B}{R}",
+      "kind": "cast",
+      "card_id": 743
+     },
+     {
+      "index": 26,
+      "label": "Cast Psychosis Crawler {5}",
+      "kind": "cast",
+      "card_id": 762
+     },
+     {
+      "index": 27,
+      "label": "Cast Kefka, Court Mage {2}{U}{B}{R} from command",
+      "costs_now": "{4}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 403
+     },
+     {
+      "index": 28,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 29,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 30,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 31,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Kefka, Court Mage",
+    "title": "Choose 1 card(s) to discard",
+    "choices": [
+     25
+    ],
+    "labels": [
+     "Morphic Pool — Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Otawara, Soaring City — Legendary Land",
+      "id": 760,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 784,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Harmonic Prodigy {1}{R} — Creature - Human Wizard",
+      "id": 737,
+      "mana_value": 2
+     },
+     {
+      "index": 3,
+      "label": "Underworld Breach {1}{R} — Enchantment",
+      "id": 793,
+      "mana_value": 2
+     },
+     {
+      "index": 4,
+      "label": "Feed the Swarm {1}{B} — Sorcery",
+      "id": 730,
+      "mana_value": 2
+     },
+     {
+      "index": 5,
+      "label": "Mystical Tutor {U} — Instant",
+      "id": 756,
+      "mana_value": 1
+     },
+     {
+      "index": 6,
+      "label": "Reanimate {B} — Sorcery",
+      "id": 764,
+      "mana_value": 1
+     },
+     {
+      "index": 7,
+      "label": "Displacer Kitten {3}{U} — Creature - Cat Beast",
+      "id": 724,
+      "mana_value": 4
+     },
+     {
+      "index": 8,
+      "label": "Nightscape Familiar {1}{B} — Creature - Zombie",
+      "id": 757,
+      "mana_value": 2
+     },
+     {
+      "index": 9,
+      "label": "Rise of the Dark Realms {7}{B}{B} — Sorcery",
+      "id": 767,
+      "mana_value": 9
+     },
+     {
+      "index": 10,
+      "label": "Talisman of Indulgence {2} — Artifact",
+      "id": 785,
+      "mana_value": 2
+     },
+     {
+      "index": 11,
+      "label": "Xander's Lounge — Land - Island Swamp Mountain",
+      "id": 800,
+      "mana_value": 0
+     },
+     {
+      "index": 12,
+      "label": "Kuja, Genome Sorcerer {2}{B}{R} — Legendary Creature - Human Mutant Wizard",
+      "id": 744,
+      "mana_value": 4
+     },
+     {
+      "index": 13,
+      "label": "Sunken Hollow — Land - Island Swamp",
+      "id": 777,
+      "mana_value": 0
+     },
+     {
+      "index": 14,
+      "label": "Crumbling Necropolis — Land",
+      "id": 716,
+      "mana_value": 0
+     },
+     {
+      "index": 15,
+      "label": "Tinybones, Bauble Burglar {1}{B} — Legendary Creature - Skeleton Rogue",
+      "id": 789,
+      "mana_value": 2
+     },
+     {
+      "index": 16,
+      "label": "Blasphemous Act {8}{R} — Sorcery",
+      "id": 708,
+      "mana_value": 9
+     },
+     {
+      "index": 17,
+      "label": "Dragonskull Summit — Land",
+      "id": 725,
+      "mana_value": 0
+     },
+     {
+      "index": 18,
+      "label": "Underground River — Land",
+      "id": 792,
+      "mana_value": 0
+     },
+     {
+      "index": 19,
+      "label": "Geth's Grimoire {4} — Artifact - Book",
+      "id": 735,
+      "mana_value": 4
+     },
+     {
+      "index": 20,
+      "label": "Waste Not {1}{B} — Enchantment",
+      "id": 797,
+      "mana_value": 2
+     },
+     {
+      "index": 21,
+      "label": "Mystic Remora {U} — Enchantment",
+      "id": 755,
+      "mana_value": 1
+     },
+     {
+      "index": 22,
+      "label": "Bone Miser {4}{B} — Creature - Zombie Wizard",
+      "id": 711,
+      "mana_value": 5
+     },
+     {
+      "index": 23,
+      "label": "Kefka, Dancing Mad {5}{B}{R} — Legendary Creature - Human Wizard",
+      "id": 743,
+      "mana_value": 7
+     },
+     {
+      "index": 24,
+      "label": "An Offer You Can't Refuse {U} — Instant",
+      "id": 702,
+      "mana_value": 1
+     },
+     {
+      "index": 25,
+      "label": "Morphic Pool — Land",
+      "id": 750,
+      "mana_value": 0
+     },
+     {
+      "index": 26,
+      "label": "Saw in Half {2}{B} — Instant",
+      "id": 768,
+      "mana_value": 3
+     },
+     {
+      "index": 27,
+      "label": "Psychosis Crawler {5} — Artifact Creature - Phyrexian Horror",
+      "id": 762,
+      "mana_value": 5
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Monument to Endurance",
+    "title": "Choose modes",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Each opponent loses 3 life."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Draw a card."
+     },
+     {
+      "index": 1,
+      "label": "Create a Treasure token."
+     },
+     {
+      "index": 2,
+      "label": "Each opponent loses 3 life."
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Play Mountain"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Otawara, Soaring City",
+      "kind": "play_land",
+      "card_id": 760
+     },
+     {
+      "index": 1,
+      "label": "Play Xander's Lounge",
+      "kind": "play_land",
+      "card_id": 800
+     },
+     {
+      "index": 2,
+      "label": "Play Sunken Hollow",
+      "kind": "play_land",
+      "card_id": 777
+     },
+     {
+      "index": 3,
+      "label": "Play Crumbling Necropolis",
+      "kind": "play_land",
+      "card_id": 716
+     },
+     {
+      "index": 4,
+      "label": "Play Dragonskull Summit",
+      "kind": "play_land",
+      "card_id": 725
+     },
+     {
+      "index": 5,
+      "label": "Play Underground River",
+      "kind": "play_land",
+      "card_id": 792
+     },
+     {
+      "index": 6,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 754
+     },
+     {
+      "index": 7,
+      "label": "Play Scalding Tarn",
+      "kind": "play_land",
+      "card_id": 769
+     },
+     {
+      "index": 8,
+      "label": "Activate Otawara, Soaring City: Channel — {3}{U}, Discard CARDNAME: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "kind": "activate",
+      "card_id": 760
+     },
+     {
+      "index": 9,
+      "label": "Cast Talisman of Dominance {2}",
+      "kind": "cast",
+      "card_id": 784
+     },
+     {
+      "index": 10,
+      "label": "Cast Harmonic Prodigy {1}{R}",
+      "kind": "cast",
+      "card_id": 737
+     },
+     {
+      "index": 11,
+      "label": "Cast Underworld Breach {1}{R}",
+      "kind": "cast",
+      "card_id": 793
+     },
+     {
+      "index": 12,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 13,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 764
+     },
+     {
+      "index": 14,
+      "label": "Cast Displacer Kitten {3}{U}",
+      "kind": "cast",
+      "card_id": 724
+     },
+     {
+      "index": 15,
+      "label": "Cast Nightscape Familiar {1}{B}",
+      "kind": "cast",
+      "card_id": 757
+     },
+     {
+      "index": 16,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 785
+     },
+     {
+      "index": 17,
+      "label": "Activate Xander's Lounge: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 800
+     },
+     {
+      "index": 18,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 19,
+      "label": "Cast Tinybones, Bauble Burglar {1}{B}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 20,
+      "label": "Cast Geth's Grimoire {4}",
+      "kind": "cast",
+      "card_id": 735
+     },
+     {
+      "index": 21,
+      "label": "Cast Waste Not {1}{B}",
+      "kind": "cast",
+      "card_id": 797
+     },
+     {
+      "index": 22,
+      "label": "Cast Mystic Remora {U}",
+      "kind": "cast",
+      "card_id": 755
+     },
+     {
+      "index": 23,
+      "label": "Cast Bone Miser {4}{B}",
+      "kind": "cast",
+      "card_id": 711
+     },
+     {
+      "index": 24,
+      "label": "Cast Saw in Half {2}{B}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 25,
+      "label": "Cast Psychosis Crawler {5}",
+      "kind": "cast",
+      "card_id": 762
+     },
+     {
+      "index": 26,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 27,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 28,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 29,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     18
+    ],
+    "labels": [
+     "Cast Psychosis Crawler {5}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Otawara, Soaring City: Channel — {3}{U}, Discard CARDNAME: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "kind": "activate",
+      "card_id": 760
+     },
+     {
+      "index": 1,
+      "label": "Cast Talisman of Dominance {2}",
+      "kind": "cast",
+      "card_id": 784
+     },
+     {
+      "index": 2,
+      "label": "Cast Harmonic Prodigy {1}{R}",
+      "kind": "cast",
+      "card_id": 737
+     },
+     {
+      "index": 3,
+      "label": "Cast Underworld Breach {1}{R}",
+      "kind": "cast",
+      "card_id": 793
+     },
+     {
+      "index": 4,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 5,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 764
+     },
+     {
+      "index": 6,
+      "label": "Cast Displacer Kitten {3}{U}",
+      "kind": "cast",
+      "card_id": 724
+     },
+     {
+      "index": 7,
+      "label": "Cast Nightscape Familiar {1}{B}",
+      "kind": "cast",
+      "card_id": 757
+     },
+     {
+      "index": 8,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 785
+     },
+     {
+      "index": 9,
+      "label": "Activate Xander's Lounge: Cycling {3} ({3}, Discard this card: Draw a card.)",
+      "kind": "activate",
+      "card_id": 800
+     },
+     {
+      "index": 10,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 11,
+      "label": "Cast Tinybones, Bauble Burglar {1}{B}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 12,
+      "label": "Cast Geth's Grimoire {4}",
+      "kind": "cast",
+      "card_id": 735
+     },
+     {
+      "index": 13,
+      "label": "Cast Waste Not {1}{B}",
+      "kind": "cast",
+      "card_id": 797
+     },
+     {
+      "index": 14,
+      "label": "Cast Mystic Remora {U}",
+      "kind": "cast",
+      "card_id": 755
+     },
+     {
+      "index": 15,
+      "label": "Cast Bone Miser {4}{B}",
+      "kind": "cast",
+      "card_id": 711
+     },
+     {
+      "index": 16,
+      "label": "Cast Kefka, Dancing Mad {5}{B}{R}",
+      "kind": "cast",
+      "card_id": 743
+     },
+     {
+      "index": 17,
+      "label": "Cast Saw in Half {2}{B}",
+      "kind": "cast",
+      "card_id": 768
+     },
+     {
+      "index": 18,
+      "label": "Cast Psychosis Crawler {5}",
+      "kind": "cast",
+      "card_id": 762
+     },
+     {
+      "index": 19,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 20,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 21,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 22,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     8
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Talisman of Dominance {2}",
+      "kind": "cast",
+      "card_id": 784
+     },
+     {
+      "index": 1,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 2,
+      "label": "Cast Reanimate {B}",
+      "kind": "cast",
+      "card_id": 764
+     },
+     {
+      "index": 3,
+      "label": "Cast Nightscape Familiar {1}{B}",
+      "kind": "cast",
+      "card_id": 757
+     },
+     {
+      "index": 4,
+      "label": "Cast Talisman of Indulgence {2}",
+      "kind": "cast",
+      "card_id": 785
+     },
+     {
+      "index": 5,
+      "label": "Cast Tinybones, Bauble Burglar {1}{B}",
+      "kind": "cast",
+      "card_id": 789
+     },
+     {
+      "index": 6,
+      "label": "Cast Waste Not {1}{B}",
+      "kind": "cast",
+      "card_id": 797
+     },
+     {
+      "index": 7,
+      "label": "Cast Mystic Remora {U}",
+      "kind": "cast",
+      "card_id": 755
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Attack Queen Marchesa, 35 life, 0 untapped creature(s)",
+     "Attack Queen Marchesa, 35 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Attack Queen Marchesa, 35 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Queen Marchesa, 35 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Kefka, Court Mage 4/5 [Haste]",
+      "id": 403
+     },
+     {
+      "group": 1,
+      "label": "Psychosis Crawler 27/27 [Haste]",
+      "id": 762
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "Kefka, Court Mage",
+    "title": "Choose 1 card(s) to discard",
+    "choices": [
+     26
+    ],
+    "labels": [
+     "Scalding Tarn — Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Otawara, Soaring City — Legendary Land",
+      "id": 760,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 784,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Harmonic Prodigy {1}{R} — Creature - Human Wizard",
+      "id": 737,
+      "mana_value": 2
+     },
+     {
+      "index": 3,
+      "label": "Underworld Breach {1}{R} — Enchantment",
+      "id": 793,
+      "mana_value": 2
+     },
+     {
+      "index": 4,
+      "label": "Feed the Swarm {1}{B} — Sorcery",
+      "id": 730,
+      "mana_value": 2
+     },
+     {
+      "index": 5,
+      "label": "Mystical Tutor {U} — Instant",
+      "id": 756,
+      "mana_value": 1
+     },
+     {
+      "index": 6,
+      "label": "Reanimate {B} — Sorcery",
+      "id": 764,
+      "mana_value": 1
+     },
+     {
+      "index": 7,
+      "label": "Displacer Kitten {3}{U} — Creature - Cat Beast",
+      "id": 724,
+      "mana_value": 4
+     },
+     {
+      "index": 8,
+      "label": "Nightscape Familiar {1}{B} — Creature - Zombie",
+      "id": 757,
+      "mana_value": 2
+     },
+     {
+      "index": 9,
+      "label": "Rise of the Dark Realms {7}{B}{B} — Sorcery",
+      "id": 767,
+      "mana_value": 9
+     },
+     {
+      "index": 10,
+      "label": "Talisman of Indulgence {2} — Artifact",
+      "id": 785,
+      "mana_value": 2
+     },
+     {
+      "index": 11,
+      "label": "Xander's Lounge — Land - Island Swamp Mountain",
+      "id": 800,
+      "mana_value": 0
+     },
+     {
+      "index": 12,
+      "label": "Kuja, Genome Sorcerer {2}{B}{R} — Legendary Creature - Human Mutant Wizard",
+      "id": 744,
+      "mana_value": 4
+     },
+     {
+      "index": 13,
+      "label": "Sunken Hollow — Land - Island Swamp",
+      "id": 777,
+      "mana_value": 0
+     },
+     {
+      "index": 14,
+      "label": "Crumbling Necropolis — Land",
+      "id": 716,
+      "mana_value": 0
+     },
+     {
+      "index": 15,
+      "label": "Tinybones, Bauble Burglar {1}{B} — Legendary Creature - Skeleton Rogue",
+      "id": 789,
+      "mana_value": 2
+     },
+     {
+      "index": 16,
+      "label": "Blasphemous Act {8}{R} — Sorcery",
+      "id": 708,
+      "mana_value": 9
+     },
+     {
+      "index": 17,
+      "label": "Dragonskull Summit — Land",
+      "id": 725,
+      "mana_value": 0
+     },
+     {
+      "index": 18,
+      "label": "Underground River — Land",
+      "id": 792,
+      "mana_value": 0
+     },
+     {
+      "index": 19,
+      "label": "Geth's Grimoire {4} — Artifact - Book",
+      "id": 735,
+      "mana_value": 4
+     },
+     {
+      "index": 20,
+      "label": "Waste Not {1}{B} — Enchantment",
+      "id": 797,
+      "mana_value": 2
+     },
+     {
+      "index": 21,
+      "label": "Mystic Remora {U} — Enchantment",
+      "id": 755,
+      "mana_value": 1
+     },
+     {
+      "index": 22,
+      "label": "Bone Miser {4}{B} — Creature - Zombie Wizard",
+      "id": 711,
+      "mana_value": 5
+     },
+     {
+      "index": 23,
+      "label": "Kefka, Dancing Mad {5}{B}{R} — Legendary Creature - Human Wizard",
+      "id": 743,
+      "mana_value": 7
+     },
+     {
+      "index": 24,
+      "label": "An Offer You Can't Refuse {U} — Instant",
+      "id": 702,
+      "mana_value": 1
+     },
+     {
+      "index": 25,
+      "label": "Saw in Half {2}{B} — Instant",
+      "id": 768,
+      "mana_value": 3
+     },
+     {
+      "index": 26,
+      "label": "Scalding Tarn — Land",
+      "id": 769,
+      "mana_value": 0
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Monument to Endurance (trigger)",
+     "Psychosis Crawler (trigger) (2 copies)",
+     "Psychosis Crawler (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Monument to Endurance (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Psychosis Crawler (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_modes",
+    "source": "Monument to Endurance",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Draw a card."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Draw a card."
+     },
+     {
+      "index": 1,
+      "label": "Create a Treasure token."
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kefka",
+    "round": 9,
+    "turn": 34,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Mystical Tutor {U}",
+      "kind": "cast",
+      "card_id": 756
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-0/pod-0/gen-001-cand-04/2026-12-21_003947_forge-gandalf-queen-marchesa-kefka-korvo_2026",
+  "game": 2,
+  "seed": 102026,
+  "turn": 34,
+  "lost": [
+   "Queen Marchesa: Kardur, Doomscourge (451)'s Effect: Creatures your opponents control attack each combat if able and attack a player other than you if able. Creatures your opponents control attack each combat if able and attack a player other than you if able."
+  ]
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Queen Marchesa",
+   "Korvold",
+   "Kefka"
+  ],
+  "board": [
+   "turn=34",
+   "activeplayer=p2",
+   "activephase=MAIN1",
+   "p0life=38",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Ghostly Prison|Set:SOC|Art:1;Teferi's Protection|Set:2X2|Art:1;Champions of Minas Tirith|Set:LTC|Art:1;Anguished Unmaking|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1",
+   "p0library=Isolated Chapel|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Luxury Suite|Set:MSC|Art:1;Caves of Koilos|Set:FRC|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Court of Ambition|Set:CMR|Art:1;Exotic Orchard|Set:TRC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Skyline Despot|Set:FDC|Art:1;Emberwilde Captain|Set:CMR|Art:1;Swamp|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Elspeth, Sun's Champion|Set:FRC|Art:1;Rakdos Charm|Set:EOC|Art:1;Selfless Squire|Set:MKC|Art:1;Windborn Muse|Set:MKC|Art:1;Xantcha, Sleeper Agent|Set:MB2|Art:1;Swamp|Set:MDD|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Spectator Seating|Set:MSC|Art:1;Blasphemous Act|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Karazikar, the Eye Tyrant|Set:AFC|Art:1;Savai Triome|Set:IKO|Art:1;Bojuka Bog|Set:SOC|Art:1;Inkshield|Set:SOC|Art:1;Talisman of Conviction|Set:TRC|Art:1;Court of Grace|Set:FDC|Art:1;Crackling Doom|Set:FIC|Art:1;Kazuul, Tyrant of the Cliffs|Set:SLZ|Art:1;Disrupt Decorum|Set:TRC|Art:1;Damn|Set:AA2|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Brash Taunter|Set:DSC|Art:1;Boros Signet|Set:AA1|Art:1;Michiko Konda, Truth Seeker|Set:J22|Art:1;Rakdos Signet|Set:FRC|Art:1;Marchesa's Decree|Set:FDC|Art:1;Arcane Signet|Set:TRC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Royal Assassin|Set:ACR|Art:1;Fellwar Stone|Set:MBC|Art:1;Marsh Flats|Set:SPG|Art:1;Sacred Foundry|Set:TRK|Art:1;Take the Bait|Set:MKC|Art:1;Breena, the Demagogue|Set:SOC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Taunt from the Rampart|Set:MSC|Art:1;Court of Ire|Set:LTC|Art:1;Path to Exile|Set:TRC|Art:1;Boros Charm|Set:FDN|Art:1;Gisela, Blade of Goldnight|Set:MKC|Art:1;Duelist's Heritage|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Reliquary Tower|Set:TRC|Art:1;Teysa, Envoy of Ghosts|Set:C21|Art:1;Orzhov Signet|Set:AA1|Art:1;Mountain|Set:MDD|Art:1;Blind Obedience|Set:RVR|Art:1;Loran of the Third Path|Set:BLC|Art:1;Swamp|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Court of Embereth|Set:WOC|Art:1;Smothering Tithe|Set:WOT|Art:1;Plains|Set:MDD|Art:1;Nelly Borca, Impulsive Accuser|Set:MKC|Art:1;Arid Mesa|Set:SPG|Art:1;Archon of Coronation|Set:NCC|Art:1;Alexios, Deimos of Kosmos|Set:ACR|Art:1;Plains|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Battlefield Forge|Set:TRC|Art:1",
+   "p0graveyard=Curse of Opulence|Set:TDC|Art:1;Esper Sentinel|Set:H2R|Art:1;Deflecting Palm|Set:SOA|Art:1;Swamp|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Promise of Loyalty|Set:TRC|Art:1;Cut a Deal|Set:MSC|Art:1;Comeuppance|Set:MAR|Art:1;Skullclamp|Set:TRC|Art:1",
+   "p0battlefield=Vault of Champions|Set:TRC|Art:1|Tapped;Godless Shrine|Set:TRK|Art:1|Tapped;Sulfurous Springs|Set:FRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Nomad Outpost|Set:TRC|Art:1|Tapped;Blood Crypt|Set:TRK|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped",
+   "p0exile=Kardur, Doomscourge|Set:DSC|Art:1|ExiledWith:719|Counters:VOID=1;Kambal, Consul of Allocation|Set:2X2|Art:1|ExiledWith:719|Counters:VOID=1",
+   "p0command=Queen Marchesa|Set:OTC|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=1",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Revel in Riches|Set:PLST|Art:1;Ziatora, the Incinerator|Set:M3C|Art:1;Xorn|Set:AFR|Art:1;Black Market Connections|Set:MSC|Art:1;Eternal Witness|Set:AA2|Art:1",
+   "p1library=Forest|Set:MDD|Art:1;Ziatora's Proving Ground|Set:SNC|Art:1;Swamp|Set:MDD|Art:1;Farseek|Set:PF27|Art:1;Phyrexian Altar|Set:SLC|Art:1;Deflecting Swat|Set:TLE|Art:1;Ragavan, Nimble Pilferer|Set:H2R|Art:1;Sol Ring|Set:TRC|Art:1;The Reaver Cleaver|Set:HOC|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Goblin Bombardment|Set:MAR|Art:1;Boseiju, Who Endures|Set:NEO|Art:1;Dark Ritual|Set:SLZ|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Demonic Tutor|Set:CMM|Art:1;Warren Soultrader|Set:MH3|Art:1;Heroic Intervention|Set:TRC|Art:1;Doubling Season|Set:PZA|Art:1;Exotic Orchard|Set:TRC|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Awakening Zone|Set:SOC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Impulsive Pilferer|Set:OTC|Art:1;Command Tower|Set:TRC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Harrow|Set:EOC|Art:1;Cultivate|Set:TRC|Art:1;Delighted Halfling|Set:HOC|Art:1;Forest|Set:MDD|Art:1;Stomping Ground|Set:TRK|Art:1;Blood Crypt|Set:TRK|Art:1;Blood Artist|Set:SOC|Art:1;Reliquary Tower|Set:TRC|Art:1;Evolving Wilds|Set:TRC|Art:1;Springbloom Druid|Set:SOC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Ruthless Technomancer|Set:J25|Art:1;Diabolic Intent|Set:LTC|Art:1;Abrupt Decay|Set:MB2|Art:1;Mountain|Set:MDD|Art:1;Woodland Cemetery|Set:SOC|Art:1;Cinder Glade|Set:MSC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Crop Rotation|Set:SOA|Art:1;Vampiric Tutor|Set:SOA|Art:1;Old Gnawbone|Set:AFR|Art:1;Goldspan Dragon|Set:SOC|Art:1;Beast Within|Set:TRC|Art:1;Lotus Petal|Set:MB2|Art:1;Mazirek, Kraul Death Priest|Set:SOC|Art:1;Viscera Seer|Set:SOC|Art:1;Reanimate|Set:MAR|Art:1;Nature's Lore|Set:TRC|Art:1;Victimize|Set:TDC|Art:1;Savage Lands|Set:MSC|Art:1;Academy Manufactor|Set:BLC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Culling Ritual|Set:SOC|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Juri, Master of the Revue|Set:EOC|Art:1;Reassembling Skeleton|Set:TDC|Art:1;Arcane Signet|Set:TRC|Art:1;Phyrexian Tower|Set:MH3|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Wooded Foothills|Set:MH3|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Swamp|Set:MDD|Art:1;Dragonskull Summit|Set:TRC|Art:1;Deadly Dispute|Set:MSC|Art:1;Fabled Passage|Set:TRC|Art:1;Mahadi, Emporium Master|Set:CLB|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Forest|Set:MDD|Art:1",
+   "p1graveyard=Bojuka Bog|Set:SOC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Tireless Provisioner|Set:J25|Art:1;Lightning Greaves|Set:TRC|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Swamp|Set:MDD|Art:1",
+   "p1battlefield=Mountain|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped",
+   "p1exile=Mayhem Devil|Set:EOC|Art:1|ExiledWith:719|Counters:VOID=1;Blasphemous Act|Set:MSC|Art:1|ExiledWith:719|Counters:VOID=1",
+   "p1command=Korvold, Fae-Cursed King|Set:EOC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=32",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Otawara, Soaring City|Set:NEO|Art:1;Talisman of Dominance|Set:TRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Underworld Breach|Set:PZA|Art:1;Feed the Swarm|Set:SLZ|Art:1;Mystical Tutor|Set:TLE|Art:1;Reanimate|Set:MAR|Art:1;Displacer Kitten|Set:MB2|Art:1;Nightscape Familiar|Set:DMR|Art:1;Rise of the Dark Realms|Set:FIC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Xander's Lounge|Set:SNC|Art:1;Kuja, Genome Sorcerer|Set:FIN|Art:1;Sunken Hollow|Set:TRC|Art:1;Crumbling Necropolis|Set:MSC|Art:1;Tinybones, Bauble Burglar|Set:FDN|Art:1;Blasphemous Act|Set:MSC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Underground River|Set:TRC|Art:1;Geth's Grimoire|Set:PLST|Art:1;Waste Not|Set:TMC|Art:1;Mystic Remora|Set:TLE|Art:1;Bone Miser|Set:SPG|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Morphic Pool|Set:TRC|Art:1;Saw in Half|Set:MAR|Art:1;Psychosis Crawler|Set:FDC|Art:1",
+   "p2library=Mountain|Set:MDD|Art:1;Scalding Tarn|Set:SPG|Art:1;Force of Will|Set:SOA|Art:1;Lightning Greaves|Set:TRC|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Demonic Tutor|Set:CMM|Art:1;Island|Set:MDD|Art:1;Gamble|Set:TLE|Art:1;Watery Grave|Set:TRK|Art:1;Animate Dead|Set:SLZ|Art:1;Arcane Denial|Set:MSC|Art:1;Chaos Warp|Set:MBC|Art:1;Command Tower|Set:TRC|Art:1;Island|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Hexing Squelcher|Set:ECL|Art:1;Essence Flux|Set:INR|Art:1;Luxury Suite|Set:MSC|Art:1;Shivan Reef|Set:FRC|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Vandalblast|Set:SLZ|Art:1;Tergrid, God of Fright|Set:KHM|Art:1;Toxic Deluge|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Lotus Petal|Set:MB2|Art:1;Mountain|Set:MDD|Art:1;Blood Crypt|Set:TRK|Art:1;Arcane Signet|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Deadly Rollick|Set:TLE|Art:1;Windfall|Set:SLZ|Art:1;Counterspell|Set:PF26|Art:1;Liliana's Caress|Set:PLST|Art:1;Bloodstained Mire|Set:MH3|Art:1",
+   "p2graveyard=Fellwar Stone|Set:MBC|Art:1;Cabal Ritual|Set:MB2|Art:1;Thought Vessel|Set:TRC|Art:1;Ghostly Flicker|Set:SLZ|Art:1;Swan Song|Set:EOC|Art:1;Anger|Set:SLZ|Art:1;Fierce Guardianship|Set:TLE|Art:1;Polluted Delta|Set:MH3|Art:1;Thassa's Oracle|Set:MB2|Art:1;Deflecting Swat|Set:TLE|Art:1;Cyclonic Rift|Set:SOA|Art:1;Dark Ritual|Set:SLZ|Art:1;Vampiric Tutor|Set:SOA|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Vivi Ornitier|Set:FIN|Art:1;Orcish Bowmasters|Set:HOC|Art:1;Steam Vents|Set:TRK|Art:1;Sulfur Falls|Set:TRC|Art:1;Sheoldred, the Apocalypse|Set:DMU|Art:1;Dauthi Voidwalker|Set:AA3|Art:1|Id:719;Ragavan, Nimble Pilferer|Set:H2R|Art:1",
+   "p2battlefield=Training Center|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Talisman of Creativity|Set:TRC|Art:1;Drowned Catacomb|Set:TRC|Art:1;Rhystic Study|Set:WOT|Art:1;Swamp|Set:MDD|Art:1;Island|Set:MDD|Art:1;Reliquary Tower|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Monument to Endurance|Set:DFT|Art:1;T:c_a_treasure_sac;Dimir Signet|Set:FRC|Art:1",
+   "p2exile=Simian Spirit Guide|Set:SLZ|Art:1|Id:772|ExiledWith:772;Faithless Looting|Set:SOC|Art:1|Id:729|ExiledWith:729",
+   "p2command=Kefka, Court Mage|Set:FIN|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Queen Marchesa",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Kefka, Court Mage",
+    "n": 1
+   }
+  ]
+ }
+}
