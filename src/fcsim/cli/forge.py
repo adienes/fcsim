@@ -8,7 +8,7 @@ from pathlib import Path
 from ..agents import BACKENDS, make_runner
 from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
-from ..forge import puzzles, workshop
+from ..forge import judge, puzzles, workshop
 from ..forge.evolve import classify_deck_bracket
 from ..forge import (
     EvolutionConfig,
@@ -90,7 +90,7 @@ def _puzzles(args: argparse.Namespace) -> int:
         workshop.prove_published(Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
         return 0
     if args.puzzles_action == "gather":
-        chosen = workshop.gather(Path(args.composed), Path(args.published), Path(args.journal), workers=args.workers)
+        chosen = workshop.gather(Path(args.composed), Path(args.published), Path(args.out), workers=args.workers)
         print(f"{len(chosen)} puzzles, no two alike")
         if not args.dry_run:
             workshop.write_suite(chosen, library)
@@ -116,8 +116,13 @@ def _puzzles(args: argparse.Namespace) -> int:
         if not args.report:
             budget = shared.budget_of(args)
             wanted = [p for p in found if not args.ids or p["id"] in args.ids]
-            rows = puzzles.play_library(wanted, Path(args.out), lambda: make_runner(args.backend, model=args.model, effort=args.effort, budget=budget,
-                                                                                    timeout=1800, persistent=True), repeat=args.repeat, workers=args.workers)
+
+            def runner():
+                return make_runner(args.backend, model=args.model, effort=args.effort, budget=budget, timeout=1800, persistent=True)
+
+            for play, some in ((judge.play_set, [p for p in wanted if "book" in p["proof"]]), (puzzles.play_library, [p for p in wanted if "book" not in p["proof"]])):
+                if some:
+                    rows = play(some, Path(args.out), runner, repeat=args.repeat, workers=args.workers)
         print(puzzles.render_attempts(rows, found))
         return 0
     broken = 0
@@ -354,7 +359,7 @@ def parsers(commands) -> None:
         step.add_argument("--composed" if step is gath else "--journal", default="games/puzzles/composed/composed.jsonl", help="Journal of the composed positions")
     for step in (publ, gath):
         step.add_argument("--published" if step is gath else "--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
-    gath.add_argument("--journal", default="games/puzzles/gathered.jsonl", help="Journal of what was measured")
+    gath.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was measured and checked")
     for step in (find, make, comp, publ, gath):
         step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core and a third each (default 3)")
     listed = steps.add_parser("list", help="The library, the shortest lines first")
@@ -370,7 +375,7 @@ def parsers(commands) -> None:
     tried.add_argument("--out", required=True, help="Directory for the attempts; the same command again goes on from them")
     tried.add_argument("--repeat", type=int, default=1, help="Attempts at each puzzle (default 1)")
     tried.add_argument("--report", action="store_true", help="Show the result of the attempts in --out so far, asking nothing")
-    tried.add_argument("--workers", type=int, default=4, help="Attempts at once, a Forge JVM each (default 4)")
+    tried.add_argument("--workers", type=int, default=3, help="Attempts at once (default 3)")
     tried.add_argument("--max-calls", type=int, default=3000, help="Hard limit on model calls in this run (default 3000)")
     shared.model_options(tried, audited=False, cost_default=10.0)
     for step in (listed, tried):

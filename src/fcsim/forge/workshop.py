@@ -19,7 +19,7 @@ from pathlib import Path
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
-from fcsim.forge.compose import admit, alike, compose, measure
+from fcsim.forge.compose import admit, alike, compose, hardest_way, measure, score_of
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
 from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
@@ -61,7 +61,7 @@ def identities() -> dict[str, frozenset[str]]:
     return found
 
 
-def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 4, tag: str = "r", only: Iterable[str] = (),
+def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 3, tag: str = "r", only: Iterable[str] = (),
                  echo: Callable[[str], None] = _say) -> None:
     """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
     _end_if_it_grows()
@@ -106,7 +106,7 @@ def read_published(path: Path) -> tuple[dict, dict]:
     return about, {"names": ["You", "Opponent"], "round": 6, "board": board, "copies": [], "commander_damage": [], "commander_casts": []}
 
 
-def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 4, echo: Callable[[str], None] = _say) -> None:
+def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = _say) -> None:
     """Solves the one-turn wins among the puzzles that come with Forge, which are published without their solutions."""
     _end_if_it_grows()
     files = []
@@ -155,33 +155,44 @@ def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> di
         raise ValueError("not won")
     search.deadline = time.monotonic() + seconds
     m = measure(search, None)
-    book = search.book()
-    return {"score": round(m.score, 1), "bits": round(m.bits, 1), "only": m.only, "decisions": m.decisions, "first": list(m.first), "traps": m.traps,
-            "pages": m.pages, "their_choices": m.their_choices, "used": m.used, "book": book,
-            "looked": {str(search.places[k]): list(v) for k, v in m.looked.items() if k in search.places}}
+    return m.told() | {"book": m.book, "looked": m.looked}
 
 
-def gather(composed: Path, published: Path, journal: Path, *, workers: int = 4, echo: Callable[[str], None] = _say) -> list[dict]:
-    """Measures and checks every solved position not looked at before; returns those hard enough, no two alike, hardest first."""
+def rated(row: Mapping) -> dict:
+    """A measured row's measure by the score of today: what it was made from is in the journal, so a better score needs no
+    more games."""
+    m = row["measure"]
+    told = {"bits": m["bits"], **hardest_way(m["book"], {int(k): v for k, v in m["looked"].items()}), "first": m["first"], "pages": m["pages"]}
+    return {"score": score_of(told), **told}
+
+
+def gather(composed: Path, published: Path, out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
+    """Measures every solved position not measured before (`out`/measured.jsonl), checks those hard enough with other shuffles
+    (`out`/admitted.jsonl), and returns the ones that hold, no two alike, hardest first."""
     _end_if_it_grows()
 
-    def work(worker: ForgeWorker, made: dict) -> dict:
+    def look(worker: ForgeWorker, made: dict) -> dict:
+        name = f"{made['theme']} {made['seed']}"
         try:
-            hard = measured(worker, made)
+            found = measured(worker, made)
         except (OutOfBudget, TooWide) as exc:
-            return {"result": f"{made['theme']} {made['seed']}: not measured, {type(exc).__name__} {exc}"}
-        row: dict = {"measure": hard}
-        said = f"{hard['score']:.0f}"
-        if hard["score"] >= HARD:
-            puzzle, why = admit(worker, made | {"measure": hard})
-            said += f", {why}"
-            if puzzle:
-                row["puzzle"] = puzzle | {"source": made.get("source") or puzzle["source"]}
-        return row | {"result": f"{made['theme']} {made['seed']}: {said}"}
+            return {"result": f"{name}: not measured, {type(exc).__name__} {exc}"}
+        return {"measure": found, "result": f"{name}: {found['score']:.0f}"}
 
-    _in_parallel(_candidates(composed, published), journal, work, workers=workers, echo=echo)
+    def check(worker: ForgeWorker, made: dict) -> dict:
+        puzzle, why = admit(worker, made)
+        if puzzle:
+            puzzle["source"] = made.get("source") or puzzle["source"]
+        return {"result": f"{made['theme']} {made['seed']}: {made['measure']['score']:.0f}, {why}"} | ({"puzzle": puzzle} if puzzle else {})
+
+    found = dict(_candidates(composed, published))
+    _in_parallel(list(found.items()), out / "measured.jsonl", look, workers=workers, echo=echo)
+    ratings = {row["key"]: rated(row) for row in read_journal(out / "measured.jsonl") if "measure" in row}
+    hard = [(key, made | {"measure": ratings[key]}) for key, made in found.items() if key in ratings and ratings[key]["score"] >= HARD]
+    _in_parallel(hard, out / "admitted.jsonl", check, workers=workers, echo=echo)
+    puzzles = [row["puzzle"] | {"measure": ratings[row["key"]]} for row in read_journal(out / "admitted.jsonl") if "puzzle" in row and ratings[row["key"]]["score"] >= HARD]
     chosen: list[dict] = []
-    for puzzle in sorted((row["puzzle"] for row in read_journal(journal) if "puzzle" in row), key=lambda p: -p["measure"]["score"]):
+    for puzzle in sorted(puzzles, key=lambda p: -p["measure"]["score"]):
         if all(alike(puzzle, other) <= ALIKE for other in chosen):
             chosen.append(puzzle)
     return chosen

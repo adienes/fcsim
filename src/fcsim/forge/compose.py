@@ -13,7 +13,7 @@ import math
 import random
 import re
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
 from fcsim.cards import CardDatabase
@@ -32,6 +32,9 @@ COMMANDERS = {  # by colour identity: someone the solver's cards could belong to
 OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss", "Azusa, Lost but Seeking", "Urza, Lord High Artificer", "Yuriko, the Tiger's Shadow",
              "Edgar Markov", "Lathril, Blade of the Elves", "Sisay, Weatherlight Captain", "Tymna the Weaver", "Zur the Enchanter", "Prosper, Tome-Bound", "Chulane, Teller of Tales"]
 FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
+
+
+WORTH_KEEPING = 30  # the score below which a composed puzzle is not written down
 
 
 @dataclass
@@ -130,43 +133,76 @@ def identities(database: CardDatabase, names: list[str]) -> dict[str, frozenset[
     return found
 
 
+def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[str, int]:
+    """What the solver has to get right on the hardest way through a strategy, and in how many places its next play depends on
+    what the opponents answered. `looked` has, by page, how many answers there are, how many of them were shown to lose, and
+    how many of those would win if no one resisted.
+
+    One way through, since that is what a player faces: added up over all branches, a puzzle of two plays that an opponent can
+    answer in ten ways came out harder than a counter war (2026-12-23)."""
+    known: dict[int, tuple[int, int, int, int]] = {-1: (0, 0, 0, 0)}
+
+    def down(at: int) -> tuple[int, int, int, int]:
+        if at not in known:
+            page = book[at]
+            if "say" in page:
+                _, lose, trap = looked.get(at, (0, 0, 0))
+                play = page["ask"][0] == "choose_action" and not page["say"].startswith("Pass")
+                known[at] = tuple(a + b for a, b in zip(down(page["then"]), (page["of"] > 1, lose > 0, trap > 0, play)))
+            else:
+                known[at] = max((down(then) for then in page["if"].values()), key=lambda w: (w[0] / 2 + w[1] + w[2], w))
+        return known[at]
+
+    def next_play(at: int) -> str:
+        while at >= 0 and ("if" in book[at] or book[at]["of"] == 1 or book[at]["say"].startswith("Pass")):
+            at = book[at]["then"] if "say" in book[at] else min(book[at]["if"].values())
+        return book[at]["say"] if at >= 0 else "won"
+
+    decisions, losing, trapped, plays = down(0)
+    forks = sum(len({next_play(then) for then in page["if"].values()}) > 1 for page in book if "if" in page)
+    return {"decisions": decisions, "losing": losing, "trapped": trapped, "plays": plays, "forks": forks}
+
+
+def score_of(measure: Mapping) -> float:
+    """How hard a puzzle looks before anyone has tried it: how unlikely random play is to win it, and, as far as that is
+    unlikely, how much there is to see on the way."""
+    see = min(measure["decisions"], 14) / 2 + 1.5 * min(measure["losing"], 8) + 3 * min(measure["trapped"], 5) + 1.5 * min(measure["plays"], 8) + 2 * min(measure["forks"], 5)
+    return round(min(measure["bits"], 20) + min(1.0, measure["bits"] / 5) * see, 1)
+
+
 @dataclass
 class Measure:
-    """How hard a solved position is, before anyone has tried it."""
+    """How hard a solved position is."""
 
-    chance: float  # that legal plays drawn at random win, against the best defence
-    only: int  # positions of the solution where one answer of three or more wins
-    decisions: int  # the solver's questions with more than one answer, on the longest way through
-    first: tuple[int, int]  # first moves that win, of how many
-    traps: int  # answers on the way that would win against opponents who do nothing more, and lose to these
-    pages: int
-    their_choices: int
-    used: int  # different cards of the solver's that the solution plays
+    bits: float  # that legal plays drawn at random win against the best defence, as a number of coin flips
+    way: dict[str, int]  # see `hardest_way`
+    first: tuple[int, int]  # first moves not shown to lose, of how many
     on_theme: bool
-    looked: dict[str, tuple[int, int, int]] = field(default_factory=dict)  # by position: answers, those shown to lose, those of them that are traps
+    book: list[dict]
+    looked: dict[int, tuple[int, int, int]]
 
-    @property
-    def bits(self) -> float:
-        return -math.log2(max(self.chance, 1e-9))
+    def told(self) -> dict:
+        found = {"bits": round(self.bits, 1), **self.way, "first": list(self.first), "pages": len(self.book)}
+        return {"score": score_of(found), **found}
 
     @property
     def score(self) -> float:
-        return min(self.bits, 24) + 2.5 * min(self.traps, 8) + 2 * min(self.only, 6) + min(self.decisions, 14) + min(self.their_choices, 16) / 2 \
-            + 2 * min(self.used, 6) - (0 if self.on_theme else 20)
+        return score_of(self.told()) - (0 if self.on_theme else 20)
 
 
 _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
 
 
 def measure(search: Search, key: list[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
+    """Looks into every answer on the way of a won search's strategy. `key`: cards one of which the solver has to play for the
+    puzzle to be on its theme."""
+    book = search.book()
     pages = search.pages()
-    says = [search.nodes[k].word(search.nodes[k].best) for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
-    played = {m[1] for w in says if (m := _PLAYED.match(w))}
-    order = [k for k in pages if search.nodes[k].mine and len(search.nodes[k].replies) > 1]
+    mine = [k for k in pages if search.nodes[k].mine]
+    played = {m[1] for k in mine if search.nodes[k].frame["decision"] == "choose_action" and (m := _PLAYED.match(search.nodes[k].word(search.nodes[k].best)))}
     share: dict[str, float] = {}
-    seen: dict[str, tuple[int, int, int]] = {}
-    traps = single = 0
-    for n, at in enumerate(order[:most]):
+    seen: dict[int, tuple[int, int, int]] = {}
+    for n, at in enumerate([k for k in mine if len(search.nodes[k].replies) > 1][:most]):
         node = search.nodes[at]
         try:
             values = search.settle_all(at, games)
@@ -175,42 +211,32 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
         # one not shown to win or to lose counts half: counted as lost, it made puzzles look harder than they were
         share[at] = sum(0.5 if v is None else v for v in values) / len(values)
         losing = [i for i, v in enumerate(values) if v is False]
-        single += len(values) >= 3 and sum(v is not False for v in values) == 1
-        sprung = 0
+        traps = 0
         if n < looked and losing:
             free = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_runs=len(losing) * 25)
             free.deadline = search.deadline
             try:
                 for i in losing:
-                    sprung += free.wins_after((*node.way, node.replies[i]), 24)
+                    traps += free.wins_after((*node.way, node.replies[i]), 24)
             except (OutOfBudget, TooWide):
                 pass
-        traps += sprung
-        seen[at] = (len(values), len(losing), sprung)
+        seen[search.places[at]] = (len(values), len(losing), traps)
     worst: dict[str, float] = {}
-    longest: dict[str, int] = {}
 
-    def down(key: str | bool | None) -> tuple[float, int]:
+    def down(key: str | bool | None) -> float:
         if not isinstance(key, str):
-            return 1.0, 0
-        if key in worst:
-            return worst[key], longest[key]
-        worst[key], longest[key] = 1.0, 0  # a circle adds nothing
-        node = search.nodes[key]
-        if node.mine:
-            c, n = down(node.then[node.best])
-            choice = len(node.replies) > 1
-            worst[key], longest[key] = c * share.get(key, 1.0 if not choice else 0.5), n + choice
-        else:
-            ends = [down(t) for t in node.then]
-            worst[key], longest[key] = min(c for c, _ in ends), max(n for _, n in ends)
-        return worst[key], longest[key]
+            return 1.0
+        if key not in worst:
+            node = search.nodes[key]
+            if node.mine:
+                worst[key] = down(node.then[node.best]) * share.get(key, 0.5 if len(node.replies) > 1 else 1.0)
+            else:
+                worst[key] = min(down(t) for t in node.then)
+        return worst[key]
 
-    chance, decisions = down(search.root)
     root = search.nodes[search.root]
     first = [t is not False and (not isinstance(t, str) or search.nodes[t].value is not False) for t in root.then] if root.mine else []
-    return Measure(chance, single, decisions, (sum(first), len(first)), traps, len(pages), sum(1 for k in pages if not search.nodes[k].mine and len(search.nodes[k].replies) > 1),
-                   len(played), key is None or any(p in set(key) for p in played), seen)
+    return Measure(-math.log2(max(down(search.root), 1e-9)), hardest_way(book, seen), (sum(first), len(first)), key is None or bool(played & set(key)), book, seen)
 
 
 @dataclass
@@ -271,7 +297,7 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
 
 
 def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], *, seconds: float = 12.0, minutes: float = 3.0,
-            enough: float = 55.0) -> tuple[dict | None, str]:
+            enough: float = 60.0) -> tuple[dict | None, str]:
     """A puzzle of a theme, or why this seed gave none: a won draw, then changed for `minutes`, each change kept that leaves
     it won and no easier."""
     rng = random.Random(seed)
@@ -317,15 +343,14 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         if other.measure.score >= best.measure.score:
             kept += other.measure.score > best.measure.score
             best = other
-    if not best.measure.on_theme or best.measure.score < 30:
+    if not best.measure.on_theme or best.measure.score < WORTH_KEEPING:
         return None, f"dull: {best.measure.score:.0f} after {tries} changes" + ("" if best.measure.on_theme else ", its own cards idle")
     best.search.deadline = time.monotonic() + 60
     try:
         best.measure = measure(best.search, best.draft.key())
     except OutOfBudget:
         pass  # the quicker measure stands
-    m = best.measure
-    note = f"best of {draws} draws {began:.0f}, to {m.score:.0f} in {kept} of {tries} changes"
+    note = f"best of {draws} draws {began:.0f}, to {best.measure.score:.0f} in {kept} of {tries} changes"
     book = best.search.book()
     try:
         sure, how, games = check_book(worker, best.position, 0, book, goal=theme.goal, most=1500, max_seconds=30)
@@ -334,8 +359,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     if not sure:
         return None, f"the book fails: {how[:160]} ({note})"
     return {"theme": theme.name, "seed": seed, "commander": best.draft.commander, "goal": theme.goal, "position": best.position, "book": book,
-            "measure": {"score": round(m.score, 1), "bits": round(m.bits, 1), "only": m.only, "decisions": m.decisions, "first": list(m.first), "traps": m.traps,
-                        "pages": m.pages, "their_choices": m.their_choices, "used": m.used}, "checked": [how, games]}, note
+            "measure": best.measure.told(), "checked": [how, games]}, note
 
 
 # --- Into the library -----------------------------------------------------------------------------
@@ -400,5 +424,5 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
                  "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
                  "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
         "measure": made["measure"],
-        "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": made["measure"]["their_choices"], "whole": made["checked"][0] == "every defence loses"},
+        "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": sum(len(p.get("if", ())) > 1 for p in book), "whole": made["checked"][0] == "every defence loses"},
         "source": {"composed": made["theme"], "seed": made["seed"]}, "position": position}, "admitted"

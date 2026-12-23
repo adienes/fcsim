@@ -1060,7 +1060,7 @@ def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:
             groups.setdefault(of(kinds[r["id"]]), []).append(r)
         return [f"  {name} {g}: {share(some)}" for g, some in sorted(groups.items())]
 
-    lines = [f"Solved {share(rows)}; won when nobody resisted: {sum(r['won_unopposed'] for r in rows)}/{len(rows)}; "
+    lines = [f"Solved {share(rows)}; won when nobody resisted: {sum(r.get('won_unopposed', r['solved']) for r in rows)}/{len(rows)}; "
              f"{sum(r['moves'] for r in rows)} moves asked, ${sum(r['cost_usd'] for r in rows):.2f}"]
     if unsettled := [r["id"] for r in rows if r["solved"] is None]:
         lines.append(f"Not settled, and not counted: {', '.join(unsettled)}")
@@ -1072,11 +1072,51 @@ def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def render_book(book: list[dict]) -> list[str]:
+    """A strategy to be read: what the solver does, and under each answer the opponents have, what it does then. A place come
+    to twice is written out once."""
+    lines: list[str] = []
+    numbered: dict[int, int] = {}
+
+    def walk(at: int, depth: int) -> None:
+        pad = "  " * depth
+        while at >= 0:
+            if at in numbered:
+                lines.append(f"{pad}and on as from ({numbered[at]})")
+                return
+            page = book[at]
+            decision, source, _, phase = page["ask"]
+            if "say" in page:
+                passes = decision == "choose_action" and page["say"].startswith("Pass")
+                if page["of"] > 1 and not passes:
+                    numbered[at] = len(numbered) + 1
+                    lines.append(f"{pad}({numbered[at]}) {phase.lower().replace('_', ' ')}: " + (f"{source}: " if source and decision != "choose_action" else "") + page["say"])
+                at = page["then"]
+                continue
+            after: dict[int, list[str]] = {}
+            for word, then in page["if"].items():
+                after.setdefault(then, []).append(word)
+            if len(after) == 1:
+                at = next(iter(after))
+                continue
+            for then, words in sorted(after.items(), key=lambda x: x[1][0].startswith("Pass")):
+                lines.append(f"{pad}they: {' | '.join(words[:3])}" + (f" and {len(words) - 3} more" if len(words) > 3 else ""))
+                walk(then, depth + 1)
+            return
+        lines.append(f"{pad}won")
+
+    walk(0, 0)
+    return lines
+
+
 def render_puzzle(puzzle: Mapping, *, solution: bool = False) -> str:
     """A puzzle as its player is shown it, and with `solution` the plays that win and how they were proved."""
     lines = [format_state(puzzle["view"], card_texts(puzzle["view"]))]
     if solution:
         proof = puzzle["proof"]
+        if "book" in proof:
+            how = f"Checked in {proof['runs']} games: " + ("every defence loses." if proof["whole"] else "as many defences, drawn at random, lose.")
+            return "\n".join([*lines, "", f"{puzzle['id']}, {puzzle['scored']}. A WAY TO WIN:", *render_book(proof["book"]), how])
         lines += ["", f"{puzzle['id']}, {puzzle['scored']}. THE LINE:", *(f"{n}. {play}" for n, play in enumerate(proof["plays"], 1)),
                   f"Proved in {proof['runs']} games, against every answer to the {proof['opponents_questions']} questions the opponents are asked."]
     return "\n".join(lines)

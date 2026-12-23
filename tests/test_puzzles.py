@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge.puzzles import BOARD, Line, attempt, choose_set, differences, first_answer, play, prove, read_puzzle, replies, tier
+from fcsim.forge.puzzles import BOARD, Line, attempt, choose_set, differences, first_answer, play, prove, read_puzzle, render_book, replies, tier
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 
@@ -184,7 +184,8 @@ def test_a_puzzle_in_the_library_says_what_it_is(path):
     puzzle = read_puzzle(path)
     assert puzzle["id"] == path.stem and set(BOARD) <= set(puzzle["position"])
     assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
-    assert puzzle["proof"]["line"] and puzzle["proof"]["library"] in ("any", "shown")
+    assert puzzle["proof"].get("line") or puzzle["proof"].get("book")
+    assert puzzle["proof"]["library"] in ("any", "shown")
     assert puzzle["shown"]["library"] == (puzzle["proof"]["library"] == "shown")
     assert "Users" not in json.dumps(puzzle), "a path of this machine"
 
@@ -250,3 +251,29 @@ def test_a_cost_is_paid_with_ones_own_cards(worker):
     asked.clear()
     play(worker, _position({"hand": "Fury", "battlefield": "Plains"}, theirs), 0, answer, first_answer, seed=1)
     assert not any("Cast Fury {0}" in o["label"] for f in asked for o in f.get("options") or []), "with no red card of one's own it cannot be paid"
+
+
+def test_a_strategy_is_written_out_with_what_it_does_against_each_answer():
+    ask = ["choose_action", "", "", "MAIN1"]
+    book = [{"ask": ask, "say": "Cast Shock {R}", "of": 3, "then": 1}, {"ask": ask, "if": {"Cast Negate {1}{U}": 2, "Pass priority": 3}},
+            {"ask": ask, "say": "Cast Dispel {U}", "of": 2, "then": 3}, {"ask": ask, "say": "Pass priority", "of": 2, "then": 4},
+            {"ask": ["choose_cards", "Fling", "", "MAIN1"], "say": "Hill Giant", "of": 2, "then": -1}]
+    assert render_book(book) == ["(1) main1: Cast Shock {R}", "they: Cast Negate {1}{U}", "  (2) main1: Cast Dispel {U}", "  (3) main1: Fling: Hill Giant", "  won",
+                                 "they: Pass priority", "  and on as from (3)"]
+
+
+def test_a_puzzle_is_as_hard_as_one_way_through_it():
+    from fcsim.forge.compose import hardest_way, score_of
+
+    ask, target = ["choose_action", "", "", "MAIN1"], ["choose_cards", "Rupture", "", "MAIN1"]
+    # two plays, and three answers to the first that change nothing: the same trap on each branch is one trap
+    wide = [{"ask": ask, "say": "Cast Hijack {1}{R}{R}", "of": 3, "then": 1}, {"ask": ask, "if": {"Cast Shock {R}": 2, "Cast Opt {U}": 3, "Pass priority": 4}},
+            *({"ask": ask, "say": "Cast Rupture {2}{R}", "of": 2, "then": 5} for _ in range(3)), {"ask": target, "say": "Hill Giant", "of": 2, "then": -1}]
+    looked = {0: (3, 1, 0), 2: (2, 1, 1), 3: (2, 1, 1), 4: (2, 1, 1), 5: (2, 1, 1)}
+    way = hardest_way(wide, looked)
+    assert way == {"decisions": 3, "losing": 3, "trapped": 2, "plays": 2, "forks": 0}
+    # what to do depends on which spell they answer with
+    split = [wide[0], wide[1], {"ask": ask, "say": "Cast Dispel {U}", "of": 2, "then": 4}, wide[3], wide[4], wide[5]]
+    assert hardest_way(split, looked)["forks"] == 1 and hardest_way(split, looked)["plays"] == 3
+    assert score_of(way | {"bits": 0.0}) == 0, "nearly every way to play it wins: however long, not hard"
+    assert score_of(way | {"bits": 8.0}) < score_of(hardest_way(split, looked) | {"bits": 8.0})
