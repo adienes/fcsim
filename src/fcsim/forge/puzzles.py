@@ -707,9 +707,11 @@ def look(worker: ForgeWorker, position: dict, line: list[dict], winner: str) -> 
 
 
 def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[ForgeWorker, T], dict], *, workers: int,
-                 echo: Callable[[str], None]) -> None:
+                 echo: Callable[[str], None], hours: float | None = None) -> None:
     """Does `work` on every job, some at once, and writes what it returns to `journal`, a line a job, under the job's key. A
-    key with a line there is not done again, so a stopped run goes on. A worker is one JVM on one core."""
+    key with a line there is not done again, so a stopped run goes on. After `hours` no job is begun. A worker is one JVM on
+    one core."""
+    end = time.monotonic() + hours * 3600 if hours is not None else math.inf
     journal.parent.mkdir(parents=True, exist_ok=True)
     done = {row["key"] for row in read_journal(journal)}
     jobs = [(key, job) for key, job in jobs if key not in done]
@@ -721,7 +723,7 @@ def _in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[Forge
     halted: list[str] = []
 
     def one(item: tuple[str, T]) -> None:
-        if halted:
+        if halted or time.monotonic() > end:
             return
         key, job = item
         row: dict = {"key": key}

@@ -226,6 +226,12 @@ class Search:
                 tally[1] += 1
         return path
 
+    def steered(self, book: list[dict]) -> None:
+        """Has the search try first what a strategy says."""
+        for page in book:
+            if "say" in page:
+                self.luck[True, hash(page["say"])] = [50, 50]
+
     def _hope(self, node: Node, i: int) -> float:
         good, tried = self.luck.get((node.mine, node.marks[i]), (0, 0))
         return (good + 1) / (tried + 2)
@@ -349,6 +355,7 @@ class Search:
             return here
 
         page(self.root)
+        self.places = places
         return pages
 
     def pages(self) -> list[str]:

@@ -143,6 +143,7 @@ class Measure:
     their_choices: int
     used: int  # different cards of the solver's that the solution plays
     on_theme: bool
+    looked: dict[str, tuple[int, int, int]] = field(default_factory=dict)  # by position: answers, those shown to lose, those of them that are traps
 
     @property
     def bits(self) -> float:
@@ -157,12 +158,13 @@ class Measure:
 _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
 
 
-def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, games: int = 120) -> Measure:
+def measure(search: Search, key: list[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     pages = search.pages()
     says = [search.nodes[k].word(search._best(search.nodes[k])) for k in pages if search.nodes[k].mine and search.nodes[k].frame["decision"] == "choose_action"]
     played = {m[1] for w in says if (m := _PLAYED.match(w))}
     order = [k for k in pages if search.nodes[k].mine and len(search.nodes[k].replies) > 1]
     share: dict[str, float] = {}
+    seen: dict[str, tuple[int, int, int]] = {}
     traps = single = 0
     for n, at in enumerate(order[:most]):
         node = search.nodes[at]
@@ -174,14 +176,17 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
         share[at] = sum(0.5 if v is None else v for v in values) / len(values)
         losing = [i for i, v in enumerate(values) if v is False]
         single += len(values) >= 3 and sum(v is not False for v in values) == 1
+        sprung = 0
         if n < looked and losing:
             free = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_runs=len(losing) * 25)
             free.deadline = search.deadline
             try:
                 for i in losing:
-                    traps += free.wins_after((*node.way, node.replies[i]), 24)
+                    sprung += free.wins_after((*node.way, node.replies[i]), 24)
             except (OutOfBudget, TooWide):
                 pass
+        traps += sprung
+        seen[at] = (len(values), len(losing), sprung)
     worst: dict[str, float] = {}
     longest: dict[str, int] = {}
 
@@ -205,7 +210,7 @@ def measure(search: Search, key: list[str], most: int = 40, looked: int = 8, gam
     root = search.nodes[search.root]
     first = [t is not False and (not isinstance(t, str) or search.nodes[t].value is not False) for t in root.then] if root.mine else []
     return Measure(chance, single, decisions, (sum(first), len(first)), traps, len(pages), sum(1 for k in pages if not search.nodes[k].mine and len(search.nodes[k].replies) > 1),
-                   len(played), any(p in set(key) for p in played))
+                   len(played), key is None or any(p in set(key) for p in played), seen)
 
 
 @dataclass

@@ -1,0 +1,190 @@
+"""The long runs that fill the suite: composing puzzles theme by theme, proving published ones, and gathering what they find.
+
+`compose_many` and `prove_published` write a journal, a line a position tried, and go on from it when started again.
+`gather` puts every solved position to the same test: the difficulty measured the same way, the strategy checked with other
+shuffles, and none kept that plays mostly the cards another one does.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import subprocess
+import threading
+import time
+from collections.abc import Callable, Iterable, Mapping
+from pathlib import Path
+
+from fcsim.cards import CardDatabase
+from fcsim.forge import themes
+from fcsim.forge.compose import admit, alike, compose, measure
+from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
+from fcsim.forge.runtime import ForgeWorker, forge_dir
+from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
+
+ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
+LIMIT_GB = 5.0
+
+
+def _end_if_it_grows(limit_gb: float = LIMIT_GB) -> None:
+    """Ends this program should it grow past what it has any use for: twice a bug here has taken the machine's memory."""
+
+    def watch() -> None:
+        while True:
+            kb = int(subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True, check=False).stdout or 0)
+            if kb > limit_gb * 2**20:
+                print(f"STOPPED: {kb / 2**20:.1f} GB in use. The same command goes on from here.", flush=True)
+                os._exit(9)
+            time.sleep(3)
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
+# --- Composing ------------------------------------------------------------------------------------
+
+
+def identities() -> dict[str, frozenset[str]]:
+    """The colour identity of every card a theme may draw."""
+    database = CardDatabase()
+    found: dict[str, frozenset[str]] = {}
+    for theme in themes.THEMES:
+        for _, _, _, pool in (*theme.mine, *theme.theirs):
+            for name in (card.split("|")[0] for card in pool):
+                if name not in found and (card := database.get(name)) is not None:
+                    found[name] = frozenset(card.color_identity)
+    return found
+
+
+def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 4, tag: str = "r", only: Iterable[str] = (),
+                 echo: Callable[[str], None] = print) -> None:
+    """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
+    _end_if_it_grows()
+    known = identities()
+    wanted = [t for t in themes.THEMES if not only or any(o in t.name for o in only)]
+
+    def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
+        theme, seed = job
+        made, why = compose(worker, theme, seed, known, seconds=8, minutes=minutes)
+        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
+        return {"theme": theme.name, "seed": seed, "why": why, "result": f"{theme.name} {seed}: {said}"} | ({"puzzle": made} if made else {})
+
+    jobs = [(f"{t.name} {tag}{n}", (t, f"{tag}{n}")) for n in range(500) for t in wanted]
+    _in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
+
+
+# --- Published ------------------------------------------------------------------------------------
+
+
+def read_published(path: Path) -> tuple[dict, dict]:
+    """One of the puzzles that come with Forge: what its file says about it, and its position."""
+    text = path.read_text(encoding="utf-8", errors="replace").replace("\r", "")
+    head, state = text.split("[state]", 1)
+    about = {k: v.strip() for k, v in re.findall(r"^(\w+):(.*)$", head, re.MULTILINE)}
+    board: list[str] = []
+    for line in map(str.strip, state.splitlines()):
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = re.sub(r"^ai", "p1", re.sub(r"^human", "p0", key.lower()))
+        if key == "activeplayer":
+            value = {"human": "p0", "ai": "p1"}.get(value.strip().lower(), value)
+        board.append(f"{key}={value}")
+    for key, value in (("activephase", "MAIN1"), ("activeplayer", "p0")):
+        if not any(line.startswith(key) for line in board):
+            board.insert(0, f"{key}={value}")
+    for seat in (0, 1):  # "assume any card you could draw is irrelevant": with none there, whoever draws would lose
+        library = f"p{seat}library"
+        empty = not any(line.startswith(library) and line.split("=", 1)[1] for line in board)
+        if empty and not (seat == 0 and re.search(r"(zero|no) (more )?cards (left )?in your library", about.get("Description", ""), re.IGNORECASE)):
+            board = [line for line in board if not line.startswith(library)] + [f"{library}=" + ";".join(["Gigantosaurus"] * 30)]
+    return about, {"names": ["You", "Opponent"], "round": 6, "board": board, "copies": [], "commander_damage": [], "commander_casts": []}
+
+
+def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 4, echo: Callable[[str], None] = print) -> None:
+    """Solves the one-turn wins among the puzzles that come with Forge, which are published without their solutions."""
+    _end_if_it_grows()
+    files = []
+    for path in sorted((forge_dir() / "forge-gui/res/puzzle").glob("*.pzl")):
+        about, _ = read_published(path)
+        if about.get("Goal") == "Win" and about.get("Turns") == "1" and "HumanControl" not in about:
+            files.append(path)
+    random.Random(11).shuffle(files)
+
+    def work(worker: ForgeWorker, path: Path) -> dict:
+        about, position = read_published(path)
+        search = Search(worker, position, 0, max_seconds=max_seconds)
+        row: dict = {"name": path.stem, "difficulty": about.get("Difficulty", ""), "description": about.get("Description", ""), "url": about.get("URL", ""), "won": None}
+        try:
+            row["won"] = scouted(search, max_seconds / 4) is not False and search.solve()
+            if row["won"]:
+                book = search.book()
+                row["checked"] = check_book(worker, position, 0, book, most=1500, max_seconds=60)
+                if row["checked"][0]:
+                    row |= {"book": book, "position": position}
+        except (TooWide, OutOfBudget) as exc:
+            row["why"] = f"{type(exc).__name__}: {str(exc)[:120]}"
+        return row | {"result": f"{path.stem} {row['difficulty']}: {row['won']} {row.get('why', '')} ({search.runs} games)"}
+
+    _in_parallel([(path.stem, path) for path in files], journal, work, workers=workers, echo=echo)
+
+
+# --- Gathering ------------------------------------------------------------------------------------
+
+
+def _candidates(composed: Path, published: Path) -> list[tuple[str, dict]]:
+    found = [(row["key"], row["puzzle"]) for row in read_journal(composed) if "puzzle" in row]
+    for row in read_journal(published):
+        if "book" in row:
+            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": "", "goal": "win", "position": row["position"], "book": row["book"],
+                                       "checked": row["checked"][1:], "source": {"published": row["name"], "url": row["url"]}}))
+    return found
+
+
+def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> dict:
+    """How hard a solved position is, by the same means whoever found it: solved again along its strategy, then every answer
+    on the way looked into."""
+    search = Search(worker, made["position"], 0, goal=made["goal"], max_seconds=seconds)
+    search.steered(made["book"])
+    if not search.solve():
+        raise ValueError("not won")
+    search.deadline = time.monotonic() + seconds
+    m = measure(search, None)
+    book = search.book()
+    return {"score": round(m.score, 1), "bits": round(m.bits, 1), "only": m.only, "decisions": m.decisions, "first": list(m.first), "traps": m.traps,
+            "pages": m.pages, "their_choices": m.their_choices, "used": m.used, "book": book,
+            "looked": {str(search.places[k]): list(v) for k, v in m.looked.items()}}
+
+
+def gather(composed: Path, published: Path, journal: Path, *, workers: int = 4, echo: Callable[[str], None] = print) -> list[dict]:
+    """Measures and checks every solved position not looked at before; returns those hard enough, no two alike, hardest first."""
+    _end_if_it_grows()
+
+    def work(worker: ForgeWorker, made: dict) -> dict:
+        try:
+            hard = measured(worker, made)
+        except (OutOfBudget, TooWide) as exc:
+            return {"result": f"{made['theme']} {made['seed']}: not measured, {type(exc).__name__} {exc}"}
+        row: dict = {"measure": hard}
+        said = f"{hard['score']:.0f}"
+        if hard["score"] >= HARD:
+            puzzle, why = admit(worker, made | {"measure": hard})
+            said += f", {why}"
+            if puzzle:
+                row["puzzle"] = puzzle | {"source": made.get("source") or puzzle["source"]}
+        return row | {"result": f"{made['theme']} {made['seed']}: {said}"}
+
+    _in_parallel(_candidates(composed, published), journal, work, workers=workers, echo=echo)
+    chosen: list[dict] = []
+    for puzzle in sorted((row["puzzle"] for row in read_journal(journal) if "puzzle" in row), key=lambda p: -p["measure"]["score"]):
+        if all(alike(puzzle, other) <= ALIKE for other in chosen):
+            chosen.append(puzzle)
+    return chosen
+
+
+def write_suite(chosen: list[dict], library: Path) -> None:
+    """Puts the puzzles into the library, and their names into its suite.txt."""
+    for puzzle in chosen:
+        (library / f"{puzzle['id']}.json").write_text(json.dumps(puzzle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (library / "suite.txt").write_text("".join(f"{p['id']}\n" for p in sorted(chosen, key=lambda p: p["id"])), encoding="utf-8")

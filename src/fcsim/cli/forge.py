@@ -8,7 +8,7 @@ from pathlib import Path
 from ..agents import BACKENDS, make_runner
 from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
-from ..forge import puzzles
+from ..forge import puzzles, workshop
 from ..forge.evolve import classify_deck_bracket
 from ..forge import (
     EvolutionConfig,
@@ -82,6 +82,18 @@ def _puzzles(args: argparse.Namespace) -> int:
         if args.names:
             rows = [r for r in rows if r["name"] in args.names]
         puzzles.build(Path(args.survey), library, rows, workers=args.workers, max_seconds=args.max_seconds)
+        return 0
+    if args.puzzles_action == "compose":
+        workshop.compose_many(Path(args.journal), hours=args.hours, minutes=args.minutes, workers=args.workers, tag=args.tag, only=args.themes)
+        return 0
+    if args.puzzles_action == "published":
+        workshop.prove_published(Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
+        return 0
+    if args.puzzles_action == "gather":
+        chosen = workshop.gather(Path(args.composed), Path(args.published), Path(args.journal), workers=args.workers)
+        print(f"{len(chosen)} puzzles, no two alike")
+        if not args.dry_run:
+            workshop.write_suite(chosen, library)
         return 0
     if args.puzzles_action == "show":
         print(puzzles.render_puzzle(puzzles.read_puzzle(library / f"{args.id}.json"), solution=args.solution))
@@ -329,8 +341,22 @@ def parsers(commands) -> None:
     make.add_argument("names", nargs="*", help="Surveyed games by name (default: all, those with most opponents and plays first)")
     make.add_argument("--survey", default="games/puzzles/survey", help="The survey to take them from (default games/puzzles/survey)")
     make.add_argument("--max-seconds", type=float, default=600.0, help="Give up a proof after this long (default 600)")
-    for step in (find, make):
-        step.add_argument("--workers", type=int, default=4, help="Forge JVMs, a core each (default 4)")
+    comp = steps.add_parser("compose", help="Make puzzles: positions drawn to a theme, solved against every defence, and changed until most ways to play them lose")
+    comp.add_argument("themes", nargs="*", help="Themes by part of their name (default: all)")
+    comp.add_argument("--hours", type=float, default=1.0, help="Begin no more after this long (default 1)")
+    comp.add_argument("--minutes", type=float, default=5.0, help="Time for each (default 5)")
+    comp.add_argument("--tag", default="r", help="Names the seeds: another tag gives other puzzles (default r)")
+    publ = steps.add_parser("published", help="Solve the puzzles that come with Forge, whose solutions are not given")
+    publ.add_argument("--max-seconds", type=float, default=240.0, help="Give one up after this long (default 240)")
+    gath = steps.add_parser("gather", help="Measure all that was composed and solved the same way, and make the suite of the hard ones, no two alike")
+    gath.add_argument("--dry-run", action="store_true", help="Write no puzzles")
+    for step in (comp, gath):
+        step.add_argument("--composed" if step is gath else "--journal", default="games/puzzles/composed/composed.jsonl", help="Journal of the composed positions")
+    for step in (publ, gath):
+        step.add_argument("--published" if step is gath else "--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
+    gath.add_argument("--journal", default="games/puzzles/gathered.jsonl", help="Journal of what was measured")
+    for step in (find, make, comp, publ, gath):
+        step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core and a third each (default 3)")
     listed = steps.add_parser("list", help="The library, the shortest lines first")
     shown = steps.add_parser("show", help="One puzzle as its player sees it")
     shown.add_argument("id")
@@ -349,7 +375,7 @@ def parsers(commands) -> None:
     shared.model_options(tried, audited=False, cost_default=10.0)
     for step in (listed, tried):
         step.add_argument("--set", dest="named", help="Only the puzzles named in this file of the library, e.g. core")
-    for step in (make, listed, shown, core, again, tried):
+    for step in (make, listed, shown, core, again, tried, gath):
         step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
     cf = sub.add_parser(
