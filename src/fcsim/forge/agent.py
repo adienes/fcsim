@@ -159,7 +159,7 @@ def clean_text(text: str, name: str = "") -> str:
     nothing when it says only whose turn it is or that the card itself moved. Until 2026-12-19 all of it was shown raw."""
     text = text.replace("\\n", " ").replace("\n", " ")
     if name:
-        text = text.replace("CARDNAME", name)
+        text = text.replace("CARDNAME", name).replace("NICKNAME", name.split(",")[0])
     m = _ENGINE_TAG.search(text)
     if m:
         said = _TAGS_SAID.get(m.group(1))
@@ -409,7 +409,15 @@ def _fmt_fact(key: str, value: object) -> str:
     return f"{key.replace('_', ' ')} {shown}"
 
 
+# The card an option plays: "Cast Flame of Anor {1}{U}{R}", "Activate Breya, Etherium Shaper: {2}, Sacrifice ...",
+# "Activate Reassembling Skeleton from graveyard: ...".
+_PLAYS = re.compile(r"(?:Cast|Activate|Play) (.+?)(?=: | \{| from | with | \(|$)")
+
+
 def _fmt_option(o: dict, name: str = "") -> str:
+    # among plays each option has its own card: until 2026-12-22 a Breya's ability read "NICKNAME deals 3 damage"
+    if not name and (played := _PLAYS.match(o["label"])):
+        name = played[1]
     line = f"  [{o['index']}] {clean_text(o['label'], name)}"
     facts = [_fmt_fact(k, v) for k, v in o.items() if k not in _NOT_FACTS and v is not None and v != ""]
     if facts:

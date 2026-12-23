@@ -1922,3 +1922,15 @@ def test_bridge_a_pass_until_the_stack_has_resolved_holds_until_it_has(forge_wor
     frames, res = _probe(forge_worker, {**cmd, "their_spell": ["Divination"]}, pick=pass_stack)
     assert len(frames) == 2 and frames[1]["state"]["stack"][0]["source"] == "Divination" == res["resolved"][1]
     assert len(res["resolved"]) == 9
+
+
+def test_a_play_names_its_card_in_its_own_text():
+    # Forge writes a card's name in its text as CARDNAME, and a legend's short name as NICKNAME; among the plays of a turn,
+    # which come from no one card, both were shown as they are
+    options = [{"index": 0, "label": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one \n NICKNAME deals 3 damage to target player."},
+               {"index": 1, "label": "Cast Flame of Anor {1}{U}{R}", "text": "CARDNAME deals 5 damage to target creature."},
+               {"index": 2, "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped."},
+               {"index": 3, "label": "Pass priority"}]
+    shown = format_decision_prompt({"decision": "choose_action", "title": "Your main phase", "options": options, "min": 1, "max": 1, "state": {}})
+    assert "Breya deals 3 damage" in shown and "Flame of Anor deals 5 damage" in shown and "Return Reassembling Skeleton from your" in shown
+    assert "NICKNAME" not in shown and "CARDNAME" not in shown

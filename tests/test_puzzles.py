@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge.puzzles import BOARD, Line, attempt, differences, first_answer, play, prove, read_puzzle, replies
+from fcsim.forge.puzzles import BOARD, Line, attempt, choose_set, differences, first_answer, play, prove, read_puzzle, replies, tier
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 
@@ -160,6 +160,17 @@ def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
     assert row["moves"] == 4 and row["cost_usd"] == pytest.approx(0.04), "what it has answered is not asked, or paid for, again"
     row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt")))
     assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
+
+
+def test_a_benchmark_set_is_spread_over_decks_and_tiers():
+    def puzzle(n: int, deck: str, plays: int, random_wins: int) -> dict:
+        kind = {"random_wins_unopposed": f"{random_wins}/20", "attack_wins": "no", "plays": plays, "opponents": 2, "won_by": ["combat damage"], "extra_turns": 0}
+        return {"id": f"{deck}-{n}", "to_move": deck, "kind": kind, "proof": {"opponents_questions": 0}}
+
+    library = [puzzle(n, "Gandalf", 7, 0) for n in range(9)] + [puzzle(1, "Kefka", 3, 0), puzzle(1, "Breya", 4, 1), puzzle(1, "Oloro", 1, 0), puzzle(1, "Tidus", 5, 12)]
+    assert [tier(p) for p in library[-4:]] == ["hard", "hard", "medium", "warm-up"]
+    chosen = [p["to_move"] for p in choose_set(library, {"hard": 4, "medium": 2, "warm-up": 1})]
+    assert sorted(chosen) == ["Breya", "Gandalf", "Gandalf", "Kefka", "Oloro", "Tidus"], "one of each deck before a second"
 
 
 def test_every_answer_to_a_block_is_tried_once():

@@ -863,12 +863,48 @@ def check_puzzle(worker: ForgeWorker, puzzle: Mapping, *, max_runs: int = 4000, 
                  lambda: Line(how["line"], frozenset(how["dropped"]), how["to_the_letter"]), max_runs=max_runs, max_seconds=max_seconds)
 
 
+TIERS = {"warm-up": 6, "easy": 12, "medium": 18, "hard": 24}  # how many of each the benchmark set takes
+
+
+def tier(puzzle: Mapping) -> str:
+    """How hard a puzzle looks before any model has tried it: by how often random play finds the win with no one resisting, and
+    by how many plays its line needs. How often models solve it says more, once some have."""
+    kind = puzzle["kind"]
+    by_chance = int(kind["random_wins_unopposed"].split("/")[0]) / RANDOM_TRIES
+    if kind["attack_wins"] == "always" or by_chance >= 0.5:
+        return "warm-up"
+    if by_chance > 0.1:
+        return "easy"
+    return "hard" if kind["plays"] >= 3 else "medium"
+
+
+def choose_set(puzzles: list[dict], sizes: Mapping[str, int] = TIERS) -> list[dict]:
+    """A benchmark set as varied as the library allows: tier by tier, always the puzzle least like those chosen already, in
+    its winner's deck first, then in how it is won, how many opponents there are, and whether they can answer."""
+    chosen: list[dict] = []
+    seen: Counter[tuple[str, object]] = Counter()
+
+    def traits(p: Mapping) -> list[tuple[str, object, float]]:
+        k = p["kind"]
+        return [("deck", p["to_move"], 4.0), ("won", tuple(k["won_by"]), 1.0), ("opponents", k["opponents"], 0.5), ("plays", k["plays"], 0.5),
+                ("answers", p["proof"]["opponents_questions"] > 0, 0.25), ("extra turns", k["extra_turns"] > 0, 0.25)]
+
+    for name in ("hard", "medium", "easy", "warm-up"):
+        left = sorted((p for p in puzzles if tier(p) == name), key=lambda p: p["id"])
+        for _ in range(min(sizes.get(name, 0), len(left))):
+            best = min(left, key=lambda p: sum(weight * seen[what, value] for what, value, weight in traits(p)))
+            left.remove(best)
+            chosen.append(best)
+            seen.update((what, value) for what, value, _ in traits(best))
+    return chosen
+
+
 def render_library(puzzles: list[dict]) -> str:
     """The library as a table, the shortest lines first."""
-    rows = [("puzzle", "foes", "plays", "extra turns", "won by", "library", "attacking wins", "random wins")]
+    rows = [("puzzle", "tier", "foes", "plays", "extra turns", "won by", "library", "attacking wins", "random wins")]
     for p in sorted(puzzles, key=lambda p: (p["kind"]["plays"], p["kind"]["opponents"], p["id"])):
         k = p["kind"]
-        rows.append((p["id"], str(k["opponents"]), str(k["plays"]), str(k["extra_turns"]), ", ".join(k["won_by"]),
+        rows.append((p["id"], tier(p), str(k["opponents"]), str(k["plays"]), str(k["extra_turns"]), ", ".join(k["won_by"]),
                      "shown" if p["shown"]["library"] else "any order", k["attack_wins"], k["random_wins_unopposed"]))
     widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
     return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(row, widths)).rstrip() for row in rows)
@@ -1005,7 +1041,7 @@ def play_library(puzzles: list[dict], out: Path, new_runner: Callable[[], Runner
 
 def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:
     """How a model did: solved of attempted, all told and by what kind of puzzle it was."""
-    kinds = {p["id"]: p["kind"] | {"they_can_answer": p["proof"]["opponents_questions"] > 0} for p in puzzles}
+    kinds = {p["id"]: p["kind"] | {"tier": tier(p), "they_can_answer": p["proof"]["opponents_questions"] > 0} for p in puzzles}
     rows = [r for r in rows if "solved" in r and r["id"] in kinds]
 
     def share(some: list[dict]) -> str:
@@ -1023,6 +1059,7 @@ def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:
              f"{sum(r['moves'] for r in rows)} moves asked, ${sum(r['cost_usd'] for r in rows):.2f}"]
     if unsettled := [r["id"] for r in rows if r["solved"] is None]:
         lines.append(f"Not settled, and not counted: {', '.join(unsettled)}")
+    lines += by("tier", lambda k: k["tier"])
     lines += by("opponents", lambda k: str(k["opponents"]))
     lines += by("plays", lambda k: "0-1" if k["plays"] < 2 else "2-3" if k["plays"] < 4 else "4-6" if k["plays"] < 7 else "7 or more")
     lines += by("extra turns", lambda k: "none" if not k["extra_turns"] else "some")

@@ -87,6 +87,15 @@ def _puzzles(args: argparse.Namespace) -> int:
         print(puzzles.render_puzzle(puzzles.read_puzzle(library / f"{args.id}.json"), solution=args.solution))
         return 0
     found = [puzzles.read_puzzle(p) for p in sorted(library.glob("*.json"))]
+    if getattr(args, "named", None):
+        names = (library / f"{args.named}.txt").read_text(encoding="utf-8").split()
+        found = [p for p in found if p["id"] in names]
+    if args.puzzles_action == "choose":
+        chosen = puzzles.choose_set(found)
+        print(puzzles.render_library(chosen))
+        if not args.dry_run:
+            (library / "core.txt").write_text("".join(f"{p['id']}\n" for p in chosen), encoding="utf-8")
+        return 0
     if args.puzzles_action == "list":
         print(puzzles.render_library(found))
         return 0
@@ -326,6 +335,8 @@ def parsers(commands) -> None:
     shown = steps.add_parser("show", help="One puzzle as its player sees it")
     shown.add_argument("id")
     shown.add_argument("--solution", action="store_true", help="With the plays that win")
+    core = steps.add_parser("choose", help="Pick a varied benchmark set from the library, and write it to core.txt there")
+    core.add_argument("--dry-run", action="store_true", help="Show the set without writing it")
     again = steps.add_parser("check", help="Prove puzzles again, after a change to Forge or the bridge")
     again.add_argument("ids", nargs="*", help="Puzzles by id (default: all)")
     tried = steps.add_parser("play", help="A model plays the library: shown each board and asked for its next move, told nothing of a win")
@@ -336,7 +347,9 @@ def parsers(commands) -> None:
     tried.add_argument("--workers", type=int, default=4, help="Attempts at once, a Forge JVM each (default 4)")
     tried.add_argument("--max-calls", type=int, default=3000, help="Hard limit on model calls in this run (default 3000)")
     shared.model_options(tried, audited=False, cost_default=10.0)
-    for step in (make, listed, shown, again, tried):
+    for step in (listed, tried):
+        step.add_argument("--set", dest="named", help="Only the puzzles named in this file of the library, e.g. core")
+    for step in (make, listed, shown, core, again, tried):
         step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
     cf = sub.add_parser(
