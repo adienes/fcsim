@@ -13,14 +13,14 @@ import math
 import random
 import re
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
 from fcsim.cards import CardDatabase
 from fcsim.cards.database import CardsError
 from fcsim.forge.runtime import ForgeError, ForgeWorker
 from fcsim.forge.solve import Follower, OutOfBudget, Search, TooWide, Unopposed, answers, check_book, fewest_plays, said
-from fcsim.forge.themes import JUNK, THEMES, Theme
+from fcsim.forge.themes import Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
 COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone
@@ -36,7 +36,6 @@ FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 
 
 COMBATS = 250  # ways to block; a board with more is another kind of puzzle
-SPARE = list(dict.fromkeys(card for theme in THEMES for zone, _, _, pool in theme.mine if zone == "hand" for card in pool))
 TIGHTER = {"life": 1, "library": 1, "poison": -1, "lands": -1, "my life": -1}  # the way a theme's number is turned to make winning harder
 PATIENCE = 30  # changes without a harder puzzle, and a draft is left
 WORTH_KEEPING = 30  # the score below which a composed puzzle is not written down
@@ -59,9 +58,9 @@ class Draft:
     their_library: int = 12
     extra: dict = field(default_factory=dict)
 
-    def key(self) -> list[str]:
+    def key(self) -> frozenset[str]:
         """The cards the puzzle is about."""
-        return [c.split("|")[0] for c in self.theme.mine[self.theme.key][3]]
+        return self.theme.about
 
     def turned(self, value: int) -> Draft:
         """This draft with its theme's number at `value`."""
@@ -99,17 +98,22 @@ class Draft:
                 "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(self.names)]}
 
 
-def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]]) -> Draft:
+def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]], junk: Sequence[str] = ()) -> Draft:
     """A position at random from a theme, its solver's cards all in one commander's colours."""
     core = rng.sample(theme.colors, 2)
     colors = "".join(c for c in "WUBRG" if c in {*core, *rng.sample("WUBRG", rng.choice((0, 1, 1, 2)))})
     mine: dict[str, list[str]] = {}
     used: set[str] = set()
 
-    def pick(pool: list[str], n: int, within: str | None) -> list[str]:
-        fits = [c for c in dict.fromkeys(pool) if c not in used and (within is None or identity.get(c.split("|")[0], frozenset("?")) <= set(within))]
-        got = rng.sample(fits, min(n, len(fits)))
-        used.update(got)
+    def pick(pool: Sequence[str], n: int, within: str) -> list[str]:
+        got: list[str] = []
+        for _ in range(400):  # thousands to choose from: drawing until one fits is quicker than sorting out all that do
+            if len(got) == n:
+                break
+            c = rng.choice(pool)
+            if c not in used and identity[c.split("|")[0]] <= set(within):
+                got.append(c)
+                used.add(c)
         return got
 
     for zone, lo, hi, pool in theme.mine:
@@ -117,7 +121,8 @@ def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]
         if len(got) < lo:
             raise ValueError("no such cards in these colours")
         mine[zone] = mine.get(zone, []) + got
-    mine["hand"] = mine.get("hand", []) + pick(SPARE, rng.randint(1, 3), colors)
+    for _ in range(rng.randint(1, 3)):  # to use, or to be misled by
+        mine["hand"] = mine.get("hand", []) + pick(rng.choice([pool for zone, _, _, pool in theme.mine if zone != "battlefield"] or [junk]), 1, colors)
     foes = rng.sample(OPPONENTS, rng.randint(*theme.opponents))
     theirs = []
     for _ in foes:
@@ -129,7 +134,7 @@ def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]
         lands = rng.randint(*theme.their_lands)
         side["battlefield"] = [BASICS[c] for c, _ in zip(sorted(held) * lands, range(lands))] + side.get("battlefield", [])
         if rng.random() < 0.6:
-            side["battlefield"] += pick(JUNK, 1, None)
+            side["battlefield"] += [f"{c}|Tapped" for c in pick(junk, 1, own)]
         theirs.append(side)
     return Draft(theme, colors, COMMANDERS[colors], mine, theirs, [rng.randint(4, 24), *(rng.randint(5, 20) for _ in foes)], rng.randint(*theme.lands),
                  [COMMANDERS[colors], *foes], rng.randint(5, 10))
@@ -218,13 +223,13 @@ class Measure:
 _PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
 
 
-def on_theme(search: Search, key: list[str]) -> bool:
+def on_theme(search: Search, key: Collection[str]) -> bool:
     """Whether the strategy plays one of these cards."""
     nodes = [search.nodes[k] for k in search.pages()]
     return any(n.mine and n.frame["decision"] == "choose_action" and (m := _PLAYED.match(n.word(n.best))) and m[1] in key for n in nodes)
 
 
-def measure(search: Search, key: list[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
+def measure(search: Search, key: Collection[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     """Looks into every answer on the way of a won search's strategy. `key`: cards one of which the solver has to play for the
     puzzle to be on its theme."""
     book = search.book()
@@ -322,8 +327,8 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
         side, slots = (mine, theme.mine) if what == "my card" else (rng.choice(theirs), theme.theirs)
         zone, _, _, pool = rng.choice(slots)
         within = set(draft.colors) if what == "my card" else set("WUBRG")
-        fits = [c for c in dict.fromkeys(pool) if c not in used and identity.get(c.split("|")[0], frozenset("?")) <= within]
-        old = [c for c in side.get(zone, []) if c in pool or c in JUNK]
+        fits = [c for c in rng.sample(pool, min(60, len(pool))) if c not in used and identity[c.split("|")[0]] <= within]
+        old = [c for c in side.get(zone, []) if c not in BASICS.values()]
         how = rng.choice(("add", "add", "swap", "swap", "drop"))
         if how != "add" and old:
             side[zone].remove(rng.choice(old))
@@ -345,7 +350,7 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
     return new
 
 
-def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], *, seconds: float = 2.0, minutes: float = 3.0,
+def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str, frozenset[str]], junk: Sequence[str] = (), *, seconds: float = 2.0, minutes: float = 3.0,
             enough: float = 44.0) -> tuple[dict | None, str]:
     """A puzzle of a theme, or why this seed gave none: a won draw, then changed for `minutes`, each change kept that leaves
     it won and no easier."""
@@ -358,7 +363,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     began = 0.0
 
     def a_draw() -> Draft | None:
-        draft = draw(theme, rng, identity)
+        draft = draw(theme, rng, identity, junk)
         for _ in range(3):  # a number at which it is won against no one, at least
             draft = draft.turned(rng.randint(lo, hi))
             if Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=0.5).solve():

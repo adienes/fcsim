@@ -53,13 +53,12 @@ def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: 
                  echo: Callable[[str], None] = _say) -> None:
     """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
     _end_if_it_grows()
-    pools = [pool for theme in themes.THEMES for _, _, _, pool in (*theme.mine, *theme.theirs)]
-    known = identities(CardDatabase(), sorted({card.split("|")[0] for pool in pools for card in pool}))
-    wanted = [t for t in themes.THEMES if not only or any(o in t.name for o in only)]
+    stock, junk, known = themes.stocked(CardDatabase(), forge_dir())
+    wanted = [t for t in stock if not only or any(o in t.name for o in only)]
 
     def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
         theme, seed = job
-        made, why = compose(worker, theme, seed, known, minutes=minutes)
+        made, why = compose(worker, theme, seed, known, junk, minutes=minutes)
         said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
         return {"theme": theme.name, "seed": seed, "why": why, "result": f"{theme.name} {seed}: {said}"} | ({"puzzle": made} if made else {})
 
