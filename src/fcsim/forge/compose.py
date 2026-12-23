@@ -243,7 +243,7 @@ def measure(search: Search, key: list[str] | None, most: int = 40, looked: int =
                 pass
         seen[search.places[at]] = (len(values), len(losing), traps)
     root = search.nodes[search.root]
-    first = [t is not False and (not isinstance(t, str) or search.nodes[t].value is not False) for t in root.then] if root.mine else []
+    first = [search.known(root, i) is not False for i in range(len(root.then))] if root.mine else []
     return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or bool(played & set(key)), book, seen)
 
 

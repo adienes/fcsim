@@ -64,13 +64,15 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[
                 if o["group"] == g["group"]:
                     seen.setdefault(o["label"], i)
             per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
-        if math.prod(map(len, per)) > combats and not mine:
+        if math.prod(map(len, per)) > 12 * combats and not mine:
             raise TooWide(frame["decision"])
-        ways = itertools.islice(itertools.product(*per), combats)
+        ways = itertools.islice(itertools.product(*per), combats if mine else None)
         distinct: dict[str, dict] = {}
         for way in ways:  # creatures that are alike and do alike are one answer
             reply = {"choices": list(way)}
             distinct.setdefault(json.dumps(sorted((g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way))), reply)
+            if len(distinct) > combats:
+                raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]
     if frame["decision"] == "choose_action":
         plays = [i for i, o in enumerate(options) if "action" not in o and not o.get("by_hand")]
@@ -90,6 +92,40 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[
     return [{"choices": p} for p in list(picks.values())[:most]]
 
 
+class Sorted:
+    """A question with its options, and its groups, in an order of their own, and the way back to the order it was asked in.
+
+    Forge lists cards as they came to where they are, so two ways to one position offer the same things in another order: an
+    answer kept as the third option was another answer when the position was come to the other way (2026-12-23)."""
+
+    def __init__(self, frame: Mapping) -> None:
+        options, groups = frame.get("options") or [], frame.get("groups") or []
+        self.groups = sorted(range(len(groups)), key=lambda i: groups[i]["label"])
+        place = {groups[i]["group"]: n for n, i in enumerate(self.groups)}
+        self.order = sorted(range(len(options)), key=lambda i: (place.get(options[i].get("group"), -1), options[i]["label"]))
+        self.back = {i: n for n, i in enumerate(self.order)}
+        self.asis = self.order == list(range(len(options))) and self.groups == list(range(len(groups)))
+        self.frame = frame if self.asis else {**frame, "options": [options[i] for i in self.order]} | ({"groups": [groups[i] for i in self.groups]} if groups else {})
+
+    def kept(self, reply: dict) -> dict:
+        """An answer to the question as asked, as one to it sorted."""
+        if self.asis or "choices" not in reply:
+            return reply
+        chosen = reply["choices"]
+        if self.groups:  # one for each group
+            chosen = [chosen[i] for i in self.groups]
+        return {**reply, "choices": [self.back[c] for c in chosen]}
+
+    def given(self, reply: dict) -> dict:
+        """An answer to the sorted question, as one to it as asked."""
+        if self.asis or "choices" not in reply:
+            return reply
+        chosen = [self.order[c] for c in reply["choices"]]
+        if self.groups:
+            chosen = [c for _, c in sorted(zip(self.groups, chosen))]
+        return {**reply, "choices": chosen}
+
+
 @dataclass
 class Node:
     """A question in a position: whose it is, what can be said, where each answer leads, and how far it is from settled.
@@ -104,6 +140,8 @@ class Node:
     then: list[str | bool | None] = field(default_factory=list)  # the next question's key, or how the game ended
     proof: float = 1.0
     disproof: float = 1.0
+    unsure: set[int] = field(default_factory=set)  # answers taken for lost without having been followed to the end
+    doubt: bool = False  # lost, but only as far as such answers are
     best: int = -1  # the answer first known to win: what it leads to was won before this was, so a strategy of these comes to an end
 
     def __post_init__(self) -> None:
@@ -161,29 +199,39 @@ class Search:
         used = 0  # plays made by the player to move
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
+        def give_up(why: str) -> None:  # no win is shown this way, and no loss
+            before, i = path[-1]
+            if self.nodes[before].then[i] is None:
+                self.nodes[before].then[i] = False
+                self.nodes[before].unsure.add(i)
+            stop.append(why)
+
         def answer(frame: dict) -> dict:
             nonlocal used
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
-                before, i = path[-1]
-                self.nodes[before].then[i] = False
-                stop.append("too long")
+                give_up("too long")
                 return {"end_game": True}
             mine = frame["seat"] == self.solver
             if frame["decision"] == "choose_action":
                 since.clear()
+            as_asked, asked = frame, Sorted(frame)
+            frame = asked.frame
             labels = [o["label"] for o in (*(frame.get("groups") or []), *(frame.get("options") or []))]
             whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since, *([used] if self.plays is not None else [])])
             key = hashlib.blake2b(whole.encode(), digest_size=12).hexdigest()  # there are thousands a second of these
             node = self.nodes.get(key)
             if node is None:
                 try:
-                    replies = self._ways(frame, mine)
+                    replies = [asked.kept(r) for r in self._ways(as_asked, mine)]
                     if mine and frame["decision"] == "choose_action" and self.plays is not None and used >= self.plays:
                         replies = replies[-1:]  # to pass is the last of them
                 except TooWide as exc:
-                    stop.append(exc)
+                    if not path:
+                        stop.append(exc)
+                    else:
+                        give_up("too wide")
                     return {"end_game": True}
                 slim = {k: frame[k] for k in ("decision", "source", "title", "groups", "phase", "ordered", "number_min", "number_max") if k in frame}
                 # the same few labels come back in every position: one copy of each is kept
@@ -221,7 +269,7 @@ class Search:
             way.append(node.replies[i])
             since.append(node.word(i))
             used += mine and is_play(node.frame, node.word(i))
-            return node.replies[i]
+            return asked.given(node.replies[i])
 
         result = self.play(answer, answer)
         if stop and isinstance(stop[0], Exception):
@@ -275,6 +323,19 @@ class Search:
                 node.best = next(i for i, (p, _) in enumerate(pairs) if p == 0)
         else:
             node.proof, node.disproof = sum(p for p, _ in pairs), min(d for _, d in pairs)
+        if node.disproof == 0:
+            lost = [self._doubted(node, i) for i, (_, d) in enumerate(pairs) if d == 0]
+            node.doubt = any(lost) if node.mine else all(lost)
+
+    def _doubted(self, node: Node, i: int) -> bool:
+        then = node.then[i]
+        return self.nodes[then].doubt if isinstance(then, str) else i in node.unsure
+
+    def known(self, node: Node, i: int) -> bool | None:
+        """Whether this answer wins, where that has been shown."""
+        then = node.then[i]
+        value = self.nodes[then].value if isinstance(then, str) else then
+        return None if value is False and self._doubted(node, i) else value
 
     def settle(self, start: str, games: int | None = None) -> bool | None:
         """Works on the position until it is known whether the player to move wins it, or `games` have been played."""
@@ -335,7 +396,7 @@ class Search:
             after = node.then[i]
             if isinstance(after, str) and self.nodes[after].value is None:
                 self.settle(after, games)
-        return [t if isinstance(t, bool) or t is None else self.nodes[t].value for t in node.then]
+        return [self.known(node, i) for i in range(len(node.then))]
 
     # -- what the solution is like -----------------------------------------------------------------
 
@@ -411,8 +472,14 @@ class Unopposed(Search):
     """The same search with opponents who only ever pass, do not block, and take the last thing they may."""
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        ways = super()._ways(frame, mine)
-        return ways if mine else ways[-1:]
+        if mine:
+            return super()._ways(frame, mine)
+        if frame.get("groups"):  # the first thing each creature may do is to stay out of it
+            first: dict[int, int] = {}
+            for i, o in enumerate(frame["options"]):
+                first.setdefault(o["group"], i)
+            return [{"choices": [first[g["group"]] for g in frame["groups"]]}]
+        return answers(frame, mine=True)[-1:]
 
     def wins_after(self, way: tuple[dict, ...], games: int) -> bool:
         """Whether the player to move wins once these answers have been given, found in at most `games`."""

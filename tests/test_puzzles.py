@@ -335,3 +335,46 @@ def test_x_can_be_as_much_as_there_is_mana_for_however_many_xs_the_cost_has(work
 
     assert [largest(n, "Crackle with Power") for n in (4, 5, 8)] == [0, 1, 2]
     assert largest(5, "Fireball") == 4 and largest(6, "Walking Ballista") == 3
+
+
+def test_an_answer_is_the_same_in_whatever_order_a_question_lists_its_options() -> None:
+    import itertools
+
+    from fcsim.forge.solve import Sorted, said
+
+    options = [{"label": x} for x in ("Opt", "Bear", "Ape", "Bear")]
+    kept = {}
+    for order in itertools.permutations(options):
+        frame = {"decision": "choose_targets", "options": list(order)}
+        asked = Sorted(frame)
+        for i, o in enumerate(order):
+            reply = asked.kept({"choices": [i]})
+            assert kept.setdefault((o["label"], reply["choices"][0]), said(asked.frame, reply)) == o["label"]
+            assert asked.given(reply) == {"choices": [i]}
+    assert sorted(kept) == [("Ape", 0), ("Bear", 1), ("Bear", 2), ("Opt", 3)]
+
+    frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Wolf"}, {"group": 1, "label": "Ape"}],
+             "options": [{"group": 0, "label": "Don't block"}, {"group": 0, "label": "Block X"}, {"group": 1, "label": "Don't block"}, {"group": 1, "label": "Block X"}]}
+    asked = Sorted(frame)
+    for reply in ({"choices": [0, 3]}, {"choices": [1, 2]}, {"choices": [1, 3]}):
+        assert said(asked.frame, asked.kept(reply)) == said(frame, reply)
+        assert asked.given(asked.kept(reply)) == reply
+
+
+def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
+    from fcsim.forge.solve import Node, Search
+
+    def node(mine: bool, then: list) -> Node:
+        made = Node(mine, {"decision": "choose_targets", "options": [{"label": str(i)} for i in range(len(then))]}, [{"choices": [i]} for i in range(len(then))], ())
+        made.then = then
+        return made
+
+    search = Search(None, {}, 0)
+    search.nodes = {"wide": node(False, [False, True]), "lost": node(False, [False, True]), "top": node(True, ["wide", "lost", False]), "both": node(False, ["wide", "lost"])}
+    search.nodes["wide"].unsure.add(0)
+    for key in search.nodes:
+        search._weigh(key)
+    assert [n.value for n in search.nodes.values()] == [False] * 4
+    assert [n.doubt for n in search.nodes.values()] == [True, False, True, False], "one sure way to lose is enough for an opponent, and the player to move needs all"
+    assert [search.known(search.nodes["top"], i) for i in range(3)] == [None, False, False]
+

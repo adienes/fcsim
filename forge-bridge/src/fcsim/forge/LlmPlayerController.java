@@ -380,7 +380,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     private String positionKey() {
-        List<String> tried = new ArrayList<>(failedKeysInState);
+        List<String> tried = new ArrayList<>(); // by name: a card's id tells which way the position was come to
+        failedKeysInState.forEach(k -> tried.add(k.replaceFirst("^\\d+::", "")));
         Collections.sort(tried);
         return PositionKey.of(game) + "|" + tried;
     }
