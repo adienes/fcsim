@@ -290,3 +290,17 @@ def test_an_error_in_an_answer_is_not_covered_by_forges_ai(worker):
         play(worker, position, 0, broken, first_answer, seed=1)
     ended = play(worker, position, 0, lambda _: {"end_game": True}, first_answer, seed=1)
     assert not ended.get("error") and not ended["won"], "the worker is ready for the next game"
+
+
+def test_a_published_puzzle_is_set_up_like_the_others(tmp_path):
+    from fcsim.forge.workshop import read_published
+
+    path = tmp_path / "PS_X1.pzl"
+    path.write_text("[metadata]\nName:X\nGoal:Win\nTurns:1\nDifficulty:Hard\nDescription:Win this turn.\n[state]\nhumanlife=3\nailife=6\n"
+                    "humanhand=Lightning Bolt;Counterspell\nhumanbattlefield=Island;Mountain;T:1_1_soldier\naibattlefield=Grizzly Bears\n")
+    about, position = read_published(path)
+    board = dict(line.split("=", 1) for line in position["board"])
+    assert about["Difficulty"] == "Hard" and board["activeplayer"] == "p0" and board["p0life"] == "3" and board["p1battlefield"] == "Grizzly Bears"
+    assert position["names"][0] == "Mizzix of the Izmagnus" and "You" not in position["names"], "a commander in the colours of the cards, tokens aside"
+    assert board["p0command"] == "Mizzix of the Izmagnus|IsCommander" and [c["n"] for c in position["commander_casts"]] == [4, 4]
+    assert board["p0library"] and board["p1library"], "an empty library would lose to a draw the puzzle says nothing of"

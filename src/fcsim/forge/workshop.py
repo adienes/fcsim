@@ -19,7 +19,7 @@ from pathlib import Path
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
-from fcsim.forge.compose import admit, alike, compose, hardest_way, measure, score_of
+from fcsim.forge.compose import COMMANDERS, FILLER, OPPONENTS, admit, alike, compose, hardest_way, identities, measure, score_of
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
 from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
@@ -49,23 +49,12 @@ def _say(text: str) -> None:
 # --- Composing ------------------------------------------------------------------------------------
 
 
-def identities() -> dict[str, frozenset[str]]:
-    """The colour identity of every card a theme may draw."""
-    database = CardDatabase()
-    found: dict[str, frozenset[str]] = {}
-    for theme in themes.THEMES:
-        for _, _, _, pool in (*theme.mine, *theme.theirs):
-            for name in (card.split("|")[0] for card in pool):
-                if name not in found and (card := database.get(name)) is not None:
-                    found[name] = frozenset(card.color_identity)
-    return found
-
-
 def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 3, tag: str = "r", only: Iterable[str] = (),
                  echo: Callable[[str], None] = _say) -> None:
     """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
     _end_if_it_grows()
-    known = identities()
+    pools = [pool for theme in themes.THEMES for _, _, _, pool in (*theme.mine, *theme.theirs)]
+    known = identities(CardDatabase(), sorted({card.split("|")[0] for pool in pools for card in pool}))
     wanted = [t for t in themes.THEMES if not only or any(o in t.name for o in only)]
 
     def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
@@ -98,12 +87,24 @@ def read_published(path: Path) -> tuple[dict, dict]:
     for key, value in (("activephase", "MAIN1"), ("activeplayer", "p0")):
         if not any(line.startswith(key) for line in board):
             board.insert(0, f"{key}={value}")
-    for seat in (0, 1):  # "assume any card you could draw is irrelevant": with none there, whoever draws would lose
+    for seat, filler in enumerate((FILLER, FILLER * 2)):  # "assume any card you could draw is irrelevant": with none there, whoever draws would lose
         library = f"p{seat}library"
         empty = not any(line.startswith(library) and line.split("=", 1)[1] for line in board)
         if empty and not (seat == 0 and re.search(r"(zero|no) (more )?cards (left )?in your library", about.get("Description", ""), re.IGNORECASE)):
-            board = [line for line in board if not line.startswith(library)] + [f"{library}=" + ";".join(["Gigantosaurus"] * 30)]
-    return about, {"names": ["You", "Opponent"], "round": 6, "board": board, "copies": [], "commander_damage": [], "commander_casts": []}
+            board = [line for line in board if not line.startswith(library)] + [f"{library}=" + ";".join(filler)]
+    return about, seated(board)
+
+
+def seated(board: list[str]) -> dict:
+    """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
+    to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt."""
+    cards = [card.split("|")[0] for line in board if re.match(r"p0(hand|battlefield|graveyard|library|exile)=", line) for card in line.split("=", 1)[1].split(";")]
+    colors = frozenset().union(*identities(CardDatabase(), sorted(set(cards) - set(FILLER))).values())
+    mine = COMMANDERS[min((c for c in COMMANDERS if colors <= set(c)), key=len)]
+    theirs = OPPONENTS[sum(map(ord, "".join(board))) % len(OPPONENTS)]
+    names = [mine, theirs]
+    return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": [],
+            "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]}
 
 
 def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = _say) -> None:
@@ -141,7 +142,7 @@ def _candidates(composed: Path, published: Path) -> list[tuple[str, dict]]:
     found = [(row["key"], row["puzzle"]) for row in read_journal(composed) if "puzzle" in row]
     for row in read_journal(published):
         if "book" in row:
-            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": "", "goal": "win", "position": row["position"], "book": row["book"],
+            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "goal": "win", "position": row["position"], "book": row["book"],
                                        "checked": row["checked"][1:], "source": {"published": row["name"], "url": row["url"]}}))
     return found
 
@@ -188,7 +189,8 @@ def gather(composed: Path, published: Path, out: Path, *, workers: int = 3, echo
     found = dict(_candidates(composed, published))
     _in_parallel(list(found.items()), out / "measured.jsonl", look, workers=workers, echo=echo)
     ratings = {row["key"]: rated(row) for row in read_journal(out / "measured.jsonl") if "measure" in row}
-    hard = [(key, made | {"measure": ratings[key]}) for key, made in found.items() if key in ratings and ratings[key]["score"] >= HARD]
+    books = {row["key"]: row["measure"]["book"] for row in read_journal(out / "measured.jsonl") if "measure" in row}
+    hard = [(key, made | {"measure": ratings[key], "book": books[key]}) for key, made in found.items() if key in ratings and ratings[key]["score"] >= HARD]
     _in_parallel(hard, out / "admitted.jsonl", check, workers=workers, echo=echo)
     puzzles = [row["puzzle"] | {"measure": ratings[row["key"]]} for row in read_journal(out / "admitted.jsonl") if "puzzle" in row and ratings[row["key"]]["score"] >= HARD]
     chosen: list[dict] = []
