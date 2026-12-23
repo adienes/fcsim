@@ -19,8 +19,8 @@ from dataclasses import dataclass, field, replace
 from fcsim.cards import CardDatabase
 from fcsim.cards.database import CardsError
 from fcsim.forge.runtime import ForgeError, ForgeWorker
-from fcsim.forge.solve import Follower, OutOfBudget, Search, TooWide, Unopposed, answers, check_book, said
-from fcsim.forge.themes import JUNK, Theme
+from fcsim.forge.solve import Follower, OutOfBudget, Search, TooWide, Unopposed, answers, check_book, fewest_plays, said
+from fcsim.forge.themes import JUNK, THEMES, Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
 COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone
@@ -35,6 +35,9 @@ OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss",
 FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 
 
+COMBATS = 250  # ways to block; a board with more is another kind of puzzle
+SPARE = list(dict.fromkeys(card for theme in THEMES for zone, _, _, pool in theme.mine if zone == "hand" for card in pool))
+TIGHTER = {"life": 1, "library": 1, "poison": -1, "lands": -1, "my life": -1}  # the way a theme's number is turned to make winning harder
 WORTH_KEEPING = 30  # the score below which a composed puzzle is not written down
 
 
@@ -62,12 +65,17 @@ class Draft:
     def turned(self, value: int) -> Draft:
         """This draft with its theme's number at `value`."""
         what = self.theme.tight
+        value = max(1 if what != "poison" else 0, value)
         if what == "life":
             top = max(self.life[1:])
             return replace(self, life=[self.life[0], *(max(1, round(value * n / top)) for n in self.life[1:])])
         if what == "my life":
             return replace(self, life=[value, *self.life[1:]])
         return replace(self, **{{"poison": "poison", "library": "their_library", "lands": "lands"}[what]: value})
+
+    @property
+    def number(self) -> int:
+        return {"life": max(self.life[1:]), "my life": self.life[0], "poison": self.poison, "library": self.their_library, "lands": self.lands}[self.theme.tight]
 
     def position(self) -> dict:
         survive = self.theme.goal == "survive"
@@ -108,6 +116,7 @@ def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]
         if len(got) < lo:
             raise ValueError("no such cards in these colours")
         mine[zone] = mine.get(zone, []) + got
+    mine["hand"] = mine.get("hand", []) + pick(SPARE, rng.randint(1, 3), colors)
     foes = rng.sample(OPPONENTS, rng.randint(*theme.opponents))
     theirs = []
     for _ in foes:
@@ -179,9 +188,11 @@ def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[s
 
 def score_of(measure: Mapping) -> float:
     """How hard a puzzle looks before anyone has tried it: how unlikely random play is to win it, and, as far as that is
-    unlikely, how much there is to see on the way."""
-    see = min(measure["decisions"], 14) / 2 + 1.5 * min(measure["losing"], 8) + 3 * min(measure["trapped"], 5) + 1.5 * min(measure["plays"], 8) + 2 * min(measure["forks"], 5)
-    return round(min(measure["bits"], 20) + min(1.0, measure["bits"] / 5) * see, 1)
+    unlikely, what there is to go wrong on the way. Most of all the answers that would win if no one resisted: of the first 17
+    puzzles Opus 5.6 missed two and Haiku 5.5 twelve, and those had more of them. How many plays and decisions a win takes
+    told nothing (2026-12-23), so it does not count."""
+    see = 1.5 * min(measure["losing"], 8) + 4 * min(measure["trapped"], 6) + 2 * min(measure["forks"], 5)
+    return round(min(measure["bits"], 16) / 2 + min(1.0, measure["bits"] / 5) * see, 1)
 
 
 @dataclass
@@ -246,15 +257,44 @@ class Solved:
     measure: Measure
 
 
+def shortest(worker: ForgeWorker, position: Mapping, goal: str, seconds: float, book: list[dict] | None = None) -> Search:
+    """A won search along the shortest win found in half the time, else along `book` or its own; raises where it is not won.
+
+    A search's first win may be a long way round, and what there is to see on it is not what a player has to see."""
+    _, quick = fewest_plays(worker, position, 0, goal=goal, up_to=4, max_seconds=seconds / 2, combats=COMBATS)
+    search = Search(worker, position, 0, goal=goal, max_seconds=seconds)
+    search.combats = COMBATS
+    if quick or book:
+        search.steered(quick.book() if quick else book)
+    if not search.solve():
+        raise ValueError("not won")
+    return search
+
+
 def solved(worker: ForgeWorker, draft: Draft, seconds: float) -> Solved:
     """The draft solved and measured; raises `OutOfBudget`, `TooWide` or `ValueError` where it is not."""
     position = draft.position()
-    search = Search(worker, position, 0, goal=draft.theme.goal, max_seconds=seconds)
-    search.combats = 250  # a board with more ways to block is another kind of puzzle
-    if not search.solve():
-        raise ValueError("not won")
+    search = shortest(worker, position, draft.theme.goal, seconds)
     search.deadline = time.monotonic() + seconds
-    return Solved(draft, position, search, measure(search, draft.key(), most=12, looked=4, games=40))
+    return Solved(draft, position, search, measure(search, draft.key(), most=12, looked=8, games=40))
+
+
+def tightened(worker: ForgeWorker, found: Solved, seconds: float, end: float) -> Solved:
+    """The hardest of the same cards with the theme's number turned as far as they still win: what is left over is what makes a
+    short cut."""
+    best = found
+    step = 4 if found.draft.theme.tight in ("life", "library") else 2
+    way = TIGHTER[found.draft.theme.tight]
+    while step and time.monotonic() < end:
+        draft = found.draft.turned(found.draft.number + way * step)
+        try:
+            if draft.number == found.draft.number or not Unopposed(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=1.0).solve():
+                raise ValueError("not won")
+            found = solved(worker, draft, seconds)
+            best = max(best, found, key=lambda s: s.measure.score)
+        except (ValueError, KeyError, TooWide, OutOfBudget):
+            step //= 2
+    return best
 
 
 def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[str]]) -> Draft:
@@ -288,8 +328,7 @@ def changed(draft: Draft, rng: random.Random, identity: Mapping[str, frozenset[s
             side["battlefield"].insert(0, rng.choice(tapped))
     new = replace(draft, mine=mine, theirs=theirs, lands=lands)
     if what == "number":
-        now = {"life": max(draft.life[1:]), "my life": draft.life[0], "poison": draft.poison, "library": draft.their_library, "lands": draft.lands}[theme.tight]
-        new = new.turned(max(theme.span[0], min(theme.span[1], now + rng.choice((-2, -1, 1, 1, 2)))))
+        new = new.turned(draft.number + rng.choice((-2, -1, 1, 1, 2)))
     return new
 
 
@@ -313,7 +352,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
             else:
                 continue
             draws += 1
-            found = solved(worker, draft, 2.5)
+            found = tightened(worker, solved(worker, draft, 2.5), 2.5, end - minutes * 42)
             if best is None or found.measure.score > best.measure.score:
                 best = found
         except (ValueError, KeyError, TooWide, OutOfBudget) as exc:
@@ -337,6 +376,8 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         except ForgeError:
             worker.kill()
             continue
+        if other.measure.score >= best.measure.score - 3:  # nearly as good may be better once it is tight
+            other = tightened(worker, other, seconds, end)
         if other.measure.score >= best.measure.score:
             kept += other.measure.score > best.measure.score
             best = other

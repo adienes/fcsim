@@ -19,7 +19,7 @@ from pathlib import Path
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
-from fcsim.forge.compose import COMMANDERS, FILLER, OPPONENTS, admit, alike, compose, hardest_way, identities, measure, score_of
+from fcsim.forge.compose import COMMANDERS, FILLER, OPPONENTS, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
 from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
@@ -148,12 +148,9 @@ def _candidates(composed: Path, published: Path) -> list[tuple[str, dict]]:
 
 
 def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> dict:
-    """How hard a solved position is, by the same means whoever found it: solved again along its strategy, then every answer
+    """How hard a solved position is, by the same means whoever found it: solved again along its shortest win, then every answer
     on the way looked into."""
-    search = Search(worker, made["position"], 0, goal=made["goal"], max_seconds=seconds)
-    search.steered(made["book"])
-    if not search.solve():
-        raise ValueError("not won")
+    search = shortest(worker, made["position"], made["goal"], seconds, made["book"])
     search.deadline = time.monotonic() + seconds
     m = measure(search, None)
     return m.told() | {"book": m.book, "looked": m.looked}
