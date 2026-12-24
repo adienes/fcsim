@@ -11,6 +11,8 @@ import forge.game.phase.PhaseHandler;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
+import forge.game.trigger.Trigger;
+import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
@@ -34,7 +36,11 @@ final class PositionKey {
         List<String> cast = new ArrayList<>();
         game.getStack().getSpellsCastThisTurn().forEach(c -> cast.add(c.getName()));
         Collections.sort(cast);
-        all.append(cast).append(toCome(game));
+        List<String> left = new ArrayList<>();
+        game.getLeftBattlefieldThisTurn().forEach(c -> left.add(c.getName()));
+        Collections.sort(left);
+        all.append(cast).append(left).append(toCome(game));
+        boolean first = firstTargets(game);
         for (Player p : game.getRegisteredPlayers()) {
             all.append("\n").append(p.getName()).append(p.hasLost()).append(p.getLife()).append(p.getCounters())
                     .append(p.getLandsPlayedThisTurn()).append('m');
@@ -44,13 +50,14 @@ final class PositionKey {
             all.append(p.getLifeGainedThisTurn()).append(',').append(p.getLifeLostThisTurn()).append(',').append(p.getSacrificedThisTurn().size())
                     .append(',').append(p.getDiscardedThisTurn().size()).append(',');
             all.append(p.getNumDrawnThisTurn()).append('t').append(ph.getExtraTurnForPlayer(p));
+            all.append(turn(p));
             for (Map.Entry<Card, Integer> e : p.getCommanderDamage()) {
                 all.append(e.getKey().getName()).append(e.getValue());
             }
             for (ZoneType z : new ZoneType[] {ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile, ZoneType.Command}) {
                 List<String> names = new ArrayList<>();
                 for (Card c : p.getCardsIn(z)) {
-                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() + remembered(c) : "") + counters(c) + (c.isFaceDown() ? "?" : ""));
+                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() + remembered(c) : "") + counters(c) + (c.isFaceDown() ? "?" : "") + given(c));
                 }
                 Collections.sort(names);
                 all.append(z).append(names);
@@ -59,7 +66,7 @@ final class PositionKey {
             p.getCardsIn(ZoneType.Library).forEach(c -> all.append(c.getName()).append(';'));
             List<String> board = new ArrayList<>();
             for (Card c : p.getCardsIn(ZoneType.Battlefield)) {
-                board.add(permanent(c));
+                board.add(permanent(c) + (first && c.hasBecomeTargetThisTurn() ? "^" : ""));
             }
             Collections.sort(board);
             all.append(board);
@@ -146,6 +153,49 @@ final class PositionKey {
         }
     }
 
+    /** Whether anything on the table asks if a creature has been a target before this turn, as Kira does. A key that always said so
+     *  would keep apart what a countered spell had been aimed at. */
+    private static boolean firstTargets(Game game) {
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            for (Trigger t : c.getTriggers()) {
+                if (t.getMode() == TriggerType.BecomesTarget && t.hasParam("FirstTime")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** What a player has done this turn that cards ask about and the table need not show. */
+    private static String turn(Player p) {
+        List<String> attacked = new ArrayList<>();
+        p.getCreaturesAttackedThisTurn().forEach(c -> attacked.add(c.getName()));
+        Collections.sort(attacked);
+        int[] counts = {p.getLifeGainedTimesThisTurn(), p.getNumTokenCreatedThisTurn(), p.getScryThisTurn(), p.getSurveilThisTurn(), p.getInvestigateNumThisTurn(),
+                p.getNumExploredThisTurn(), p.getNumForetoldThisTurn(), p.getVenturedThisTurn(), p.getCommittedCrimeThisTurn(), p.getExpentThisTurn(),
+                p.getNumFlipsThisTurn(), p.getNumRollsThisTurn(), p.hasBeenDealtCombatDamageSinceLastTurn() ? 1 : 0};
+        return attacked + java.util.Arrays.toString(counts);
+    }
+
+    /** What a card has that is not its own, as from Feign Death or Snapcaster Mage: a position did not say which card had it (2026-12-24). */
+    private static String given(Card c) {
+        List<String> all = new ArrayList<>();
+        for (KeywordInterface k : c.getKeywords()) {
+            if (!k.isIntrinsic()) {
+                all.add(k.getOriginal());
+            }
+        }
+        for (Iterable<? extends CardTraitBase> traits : List.of(c.getTriggers(), c.getStaticAbilities(), c.getReplacementEffects(), c.getSpellAbilities())) {
+            traits.forEach(t -> {
+                if (!t.isIntrinsic() && !(t instanceof SpellAbility sa && sa.isLandAbility())) {
+                    all.add(plain(String.valueOf(t)));
+                }
+            });
+        }
+        Collections.sort(all);
+        return all.isEmpty() ? "" : all.toString();
+    }
+
     /** What was paid for it beside mana: Birthing Pod looks at the creature that was sacrificed, Fling at its power. Until
      *  2026-12-24 this, how damage is divided and what set a trigger off were left out, and a search went on in the wrong game. */
     private static String paid(SpellAbility sa) {
@@ -207,15 +257,8 @@ final class PositionKey {
             words.add(k.getOriginal());
         }
         c.getHiddenExtrinsicKeywords().forEach(words::add); // "can't block this turn": until 2026-12-23 whichever creature it was said of
-        for (Iterable<? extends CardTraitBase> all : List.of(c.getTriggers(), c.getStaticAbilities(), c.getReplacementEffects(), c.getSpellAbilities())) {
-            all.forEach(t -> {
-                if (!t.isIntrinsic() && !(t instanceof SpellAbility sa && sa.isLandAbility())) {
-                    words.add(plain(String.valueOf(t))); // given to it by something, as Feign Death does: whichever creature it was, until 2026-12-24
-                }
-            });
-        }
         Collections.sort(words);
-        s.append(words).append(c.getColor());
+        s.append(words).append(given(c)).append(c.getColor());
         if (c.getEntityAttachedTo() != null) {
             s.append("on").append(c.getEntityAttachedTo() instanceof Card on ? on.getController() : "").append(c.getEntityAttachedTo().getName());
         }
@@ -224,6 +267,12 @@ final class PositionKey {
                 s.append('a').append(sa.getActivationsThisTurn());
             }
         }
+        for (Trigger t : c.getTriggers()) { // once a turn, once a game
+            if ((t.hasParam("ActivationLimit") || t.hasParam("GameActivationLimit") || t.hasParam("ResolvedLimit")) && t.getOverridingAbility() != null) {
+                s.append('t').append(t.getActivationsThisTurn()).append(t.getActivationsThisGame()).append(c.getAbilityResolvedThisTurn(t.getOverridingAbility()));
+            }
+        }
+        s.append(c.hasDealtDamageToOpponentThisTurn() ? "D" : "").append(c.getExertedThisTurn() > 0 ? "E" : "");
         s.append(c.getChosenType()).append(c.getChosenColors()).append(c.isPhasedOut() ? "P" : "");
         c.getImprintedCards().forEach(i -> s.append(i.getName()));
         if (c.getCastSA() != null) {

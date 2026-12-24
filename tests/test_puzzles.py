@@ -562,7 +562,11 @@ def test_a_game_ended_at_a_payment_ends(worker) -> None:
     ({"battlefield": "Ashnod's Altar;Forest;Fireblade Charger;Grizzly Bears", "hand": "Giant Growth"},  # asked where the damage goes that Charger does as it dies
      ["Cast Giant", "Fireblade", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"], ["Cast Giant", "Grizzly", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"]),
     ({"battlefield": "Swamp;Trained Armodon;Grizzly Bears", "hand": "Feign Death"},  # who has been given the trigger
-     ["Cast Feign", "Trained", "Pass priority"], ["Cast Feign", "Grizzly", "Pass priority"])])
+     ["Cast Feign", "Trained", "Pass priority"], ["Cast Feign", "Grizzly", "Pass priority"]),
+    ({"battlefield": "Island;Kira, Great Glass-Spinner;Grizzly Bears", "hand": "Triton Tactics"},  # who has been a target this turn
+     ["Cast Triton", "Kira", "Pass priority"], ["Cast Triton", "Grizzly", "Pass priority"]),
+    ({"battlefield": "Island;Island;Island", "hand": "Snapcaster Mage", "graveyard": "Opt;Consider"},  # which card has flashback
+     ["Cast Snapcaster", "Pass priority", "Opt", "Pass priority"], ["Cast Snapcaster", "Pass priority", "Consider", "Pass priority"])])
 def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
     # How damage is divided, what was sacrificed as a cost, what a creature died with, an ability it was given: two positions
     # had one key, and the search went on in the wrong one (2026-12-24)
