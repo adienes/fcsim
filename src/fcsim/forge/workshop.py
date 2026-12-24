@@ -212,7 +212,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         for design in read_designs(path):
             design["by"] = path.stem
             key = f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}"
-            if "not settled" in before.get(key, {}).get("result", "") and before[key].get("allowed", 0) < max_seconds:
+            if (row := before.get(key)) and ("name" not in row or "not settled" in row["result"] and row.get("allowed", 0) < max_seconds):  # an error, or too little time
                 key += f", {max_seconds:.0f}s"  # there is more time for it now
             jobs.append((key, design))
 
