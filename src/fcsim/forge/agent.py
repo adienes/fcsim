@@ -313,7 +313,8 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
                 "  Command zone: " + "; ".join(f"{c['name']} ({c.get('mana_cost', '')}, cast {c.get('times_cast', 0)}x)" for c in cmds)
             )
         if p.get("effects"):
-            lines.append("  Effects: " + "; ".join(clean_text(e) for e in p["effects"]))
+            # an emblem speaks to its owner: "you win the game" at the opponent's upkeep was taken in by neither of two models (2026-12-24)
+            lines.append("  Effects: " + "; ".join(re.sub("^Emblem: ", f'Emblem owned by {p["name"]} ("you" is {p["name"]}): ', clean_text(e)) for e in p["effects"]))
         bf = p.get("battlefield") or []
         nonlands = [b for b in bf if "Land" not in b.get("types", "")]
         lands = [b for b in bf if "Land" in b.get("types", "")]

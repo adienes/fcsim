@@ -75,3 +75,12 @@ def test_the_players_keep_their_names_where_the_table_asks_for_it(tmp_path):
         return workshop.read_designs(path)[0]["position"]["names"]
 
     assert named(commanders=["Edgar Markov", "Talrand, Sky Summoner"]) == ["Edgar Markov", "Talrand"] != named()
+
+
+def test_a_line_names_the_only_creatures_that_attack():
+    """Which ones can attack changes with what the opponent does, and an attack is one answer for all of them."""
+    script = workshop.Script(["only Memnite + Bear Cub attack"], ["Edgar Markov", "Talrand"])
+    both = "Memnite 1/1: Attack Talrand, 9 life, 0 untapped creature(s) / Bear Cub 2/2: Attack Talrand, 9 life, 0 untapped creature(s)"
+    assert script.fits(both + " / Hill Giant 3/3: Don't attack") and script.fits("Memnite 1/1: Attack Talrand, 9 life, 0 untapped creature(s)")
+    assert not script.fits(both.replace("Bear Cub 2/2: Attack Talrand, 9 life, 0 untapped creature(s)", "Bear Cub 2/2: Don't attack")) and not script.fits("Pass priority")
+    assert not script.fits(both + " / Hill Giant 3/3: Attack Talrand, 9 life, 0 untapped creature(s)")

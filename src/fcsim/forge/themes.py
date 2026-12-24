@@ -98,6 +98,12 @@ COUNTED = either(r"t:creature mv<=6 o:/(power|toughness)( and toughness)?( are e
 MEASURED = either(spells(r"o:/(damage|life|gets? \+x\/\+[x0]).* (equal to|where x is) (the|its|that|your|half|twice)/ mv<=5"), spells(r"o:/(damage|life|\+\d\/\+\d).* for each (card|creature|land|artifact|permanent|swamp|mountain|forest|other)/ mv<=5"))
 MOVERS = either(spells(r"o:/you mill|mills? (two|three|four|five) cards|discard (a|two|your)|create (two|three)|sacrifice (a|two|any)|draws? (two|three|seven)|exile .* graveyard/ mv<=3"),
                 r"o:/(sacrifice|discard) (a|another|two|this|your)[^.]*:/ mv<=3 -t:land")
+# what does something to every creature, and what makes one of them an exception: a land that is a creature for the turn keeps its size
+# whatever it becomes a copy of. A strong model that knows the rule planned on "whichever is not blocked" twice (2026-12-24)
+ALL_ALIKE = either(spells(r"o:/(each|all|any number of target|other) creatures?.* becomes? (a )?cop(y|ies)/ mv<=6"), r"o:/creatures you control (have|become|each have|with).*base power and toughness/ mv<=6 -t:land",
+                   spells(r"o:/(creatures you control|attacking creatures|all creatures|each creature you control) (get|gain|have|gets|gains) / mv<=6"), r"o:/creatures you control (get|gain) .* until end of turn/ mv<=5 -t:land")
+BUT_ONE = either(r"t:land o:/becomes? an? .*\d\/\d.* creature/", r"t:creature kw:/morph|megamorph|disguise|manifest|cloak/ mv<=5", r"t:vehicle mv<=4", permanents(r"o:/(has|have|with|becomes? .*) base power and toughness \d\/\d/ mv<=4"), permanents(r"o:/switch .*power and toughness/ mv<=4"))
+MAKE_ONE = either(spells(r"o:/base power and toughness \d\/\d/ mv<=4"), spells(r"o:/switch .*power and toughness/ mv<=4"), spells(r"o:/(land|artifact|enchantment)s?.* becomes? .*\d\/\d .*creature/ mv<=4"))
 ANY_SPELL = spells("mv<=7")
 ANY_CREATURE = r"t:creature mv<=7"
 ANY_PERMANENT = either(ANY_CREATURE, r"t:artifact mv<=6", r"t:enchantment mv<=6", r"t:planeswalker mv<=6")
@@ -158,6 +164,8 @@ THEMES = [
           (("battlefield", 1, 2, BLOCKERS), ("hand", 0, 2, TRICKS)), (2, 5), "WR", (0, 2)),
     Theme("every number moves", "BRG", (("battlefield", 1, 2, COUNTED), ("hand", 1, 2, MEASURED), ("hand", 1, 2, MOVERS), ("battlefield", 1, 2, either(OUTLETS, MOVERS, ATTACKERS)), ("graveyard", 2, 5, ANYTHING)),
           (("battlefield", 1, 2, BLOCKERS), ("graveyard", 0, 3, ANYTHING), ("hand", 0, 1, either(TRICKS, REMOVAL))), (3, 6), "WUB", (1, 2), span=(4, 40)),
+    Theme("all but one", "GWUR", (("hand", 1, 2, ALL_ALIKE), ("battlefield", 1, 2, BUT_ONE), ("battlefield", 2, 3, ATTACKERS), ("hand", 0, 1, either(MAKE_ONE, PUMP))),
+          (("battlefield", 2, 3, either(BLOCKERS, FATTIES)), ("hand", 0, 1, TRICKS)), (5, 8), "WUG", (0, 2), span=(3, 40)),
     Theme("borrow and give back", "BR", (("hand", 1, 2, STEAL), ("battlefield", 1, 2, either(OUTLETS, ATTACKERS)), ("hand", 1, 1, either(FLING, COMBATS, PUMP))),
           (("battlefield", 2, 3, either(FATTIES, BLOCKERS)), ("hand", 0, 1, TRICKS)), (4, 7), "WU", (0, 2)),
     Theme("tricks in combat", "RWG", (("hand", 2, 3, PUMP), ("battlefield", 2, 3, ATTACKERS)),

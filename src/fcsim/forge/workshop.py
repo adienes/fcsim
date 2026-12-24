@@ -213,7 +213,12 @@ class Script:
 
     def __init__(self, items: list[str], names: list[str]) -> None:
         self.whose = re.compile(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, names))})'s ")
-        self.todo = [((m := self.WHEN.match(item)) and m.group(1) or "", [self.plain(p) for p in (item[m.end():] if m else item).split(" + ")]) for item in items]
+        self.todo = [((m := self.WHEN.match(item)) and m.group(1) or "", self.parts(item[m.end():] if m else item)) for item in items]
+
+    def parts(self, item: str) -> list[str] | frozenset[str]:
+        """What an answer has to hold; or, for an attack, the only creatures to send."""
+        only = re.match("only (.*) attacks?$", item)
+        return frozenset(self.plain(n) for n in only[1].split(" + ")) if only else [self.plain(p) for p in item.split(" + ")]
 
     def plain(self, text: str) -> str:
         """Without a creature's keywords and whose it is, unless these are asked for."""
@@ -228,6 +233,9 @@ class Script:
                 "after combat": not busy and frame.get("phase") == "MAIN2"}.get(when, False)
 
     def fits(self, word: str) -> bool:
+        if isinstance(self.todo[0][1], frozenset):
+            each = [one.partition(": ") for one in self.plain(word).split(" / ")]
+            return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(tuple(self.todo[0][1])) for who, _, does in each)
         life = re.search(r", -?\d+ life$", word)
         return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else self.plain(word))
                    for part in self.todo[0][1])
@@ -248,6 +256,8 @@ class Script:
 
 class Line:
     """A line of a design with what the opponent does in it: "play" and "they"."""
+
+    proved = True  # taken to be right until it is refuted, as a strategy found before is
 
     def __init__(self, line: Mapping, names: list[str]) -> None:
         self.side = {True: Script(line["play"], names), False: Script(line.get("they") or [], names)}
@@ -271,7 +281,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
     several things are chosen at once; "opponent" and "me" are the players as targets. Before an item, "then" waits until the
     stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
-    blocks" and "after combat" for those moments. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
+    blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
     from the others. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
