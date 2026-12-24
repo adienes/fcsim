@@ -180,6 +180,8 @@ class ForgeWorker:
         self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
         # `bridge`: the compiled classes of another version of the bridge, to replay a game played on it
+        # (FCSIM_BRIDGE does the same for a whole command: a changed bridge is tried without rebuilding the one games are running on)
+        bridge = bridge or os.environ.get("FCSIM_BRIDGE")
         self.build_dir = Path(bridge) if bridge else ensure_bridge_compiled(self.forge_root)
         self.heap_mb = heap_mb
         self.boot_timeout_seconds = boot_timeout_seconds

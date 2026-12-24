@@ -90,10 +90,10 @@ def _puzzles(args: argparse.Namespace) -> int:
         workshop.prove_published(Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
         return 0
     if args.puzzles_action == "design":
-        workshop.prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
+        workshop.prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers, hours=args.hours)
         return 0
     if args.puzzles_action == "sharpen":
-        workshop.sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, only=args.names)
+        workshop.sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, hours=args.hours, only=args.names)
         return 0
     if args.puzzles_action == "gather":
         chosen = workshop.gather([Path(c) for c in args.composed], Path(args.published), Path(args.designed), Path(args.out), workers=args.workers)
@@ -373,6 +373,8 @@ def parsers(commands) -> None:
     gath.add_argument("--composed", nargs="+", default=["games/puzzles/composed/composed.jsonl", "games/puzzles/composed/sharpened.jsonl"], help="Journals of the composed positions")
     for step in (publ, gath):
         step.add_argument("--published" if step is gath else "--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
+    for step in (desi, shar):
+        step.add_argument("--hours", type=float, help="Begin no more after this long (default: until all are done)")
     for step in (desi, shar, gath):
         step.add_argument("--designed" if step is not desi else "--journal", default="games/puzzles/designed.jsonl", help="Journal of the designed ones")
     gath.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was measured and checked")

@@ -201,7 +201,7 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     return None, why
 
 
-def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, echo: Callable[[str], None] = _say) -> None:
+def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, hours: float | None = None, echo: Callable[[str], None] = _say) -> None:
     """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong.
     One that was not settled is tried again where there is more time than there was."""
     _end_if_it_grows()
@@ -237,7 +237,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         return row | {"book": found.book, "checked": sure[1:], "measure": told,
                       "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, {told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
 
-    _in_parallel(jobs, journal, work, workers=workers, echo=echo)
+    _in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
 
 
 def as_draft(design: Mapping, kind: themes.Theme, colors: Mapping[str, frozenset[str]]) -> Draft:
@@ -254,7 +254,7 @@ def as_draft(design: Mapping, kind: themes.Theme, colors: Mapping[str, frozenset
                  [design["me"].get("life", 20), design["them"].get("life", 20)], len(pattern), names, 6, poison=design["them"].get("poison", 0), fixed=fixed)
 
 
-def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int = 2, workers: int = 1, only: Iterable[str] = (), echo: Callable[[str], None] = _say) -> None:
+def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int = 2, workers: int = 1, hours: float | None = None, only: Iterable[str] = (), echo: Callable[[str], None] = _say) -> None:
     """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
     _end_if_it_grows()
     (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
@@ -268,7 +268,7 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
         said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
         return {"theme": design["name"], "seed": seed, "why": why, "result": f"{design['name']} {seed}: {said}"} | ({"puzzle": made} if made else {})
 
-    _in_parallel([(f"{r['key']} s{n}", (r["design"], f"s{n}")) for n in range(times) for r in rows], journal, work, workers=workers, echo=echo)
+    _in_parallel([(f"{r['key']} s{n}", (r["design"], f"s{n}")) for n in range(times) for r in rows], journal, work, workers=workers, echo=echo, hours=hours)
 
 
 # --- Gathering ------------------------------------------------------------------------------------
