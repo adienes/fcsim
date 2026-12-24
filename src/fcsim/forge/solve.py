@@ -19,7 +19,7 @@ import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
-from fcsim.forge.runtime import ForgeWorker
+from fcsim.forge.runtime import ForgeWorker, in_order
 
 MOST_COMBATS = 1500  # ways to block that are tried
 MOST_QUESTIONS = 200  # in one game; a win further off than that is not looked for
@@ -302,7 +302,7 @@ class Search:
         """Has the search try first what a strategy says."""
         for page in book:
             if "say" in page:
-                self.luck[True, hash(page["say"])] = [50, 50]
+                self.luck[True, hash(in_order(page["say"]))] = [50, 50]
 
     def _hope(self, node: Node, i: int) -> float:
         good, tried = self.luck.get((node.mine, node.marks[i]), (0, 0))
@@ -538,7 +538,8 @@ class Follower:
     """Plays a book: says what it says for the solver, and turns the page by what the opponents answer."""
 
     def __init__(self, book: list[dict]) -> None:
-        self.book = book
+        # one written down before 2026-12-23 may have the keywords of a creature in another order
+        self.book = [page | {k: in_order(page[k]) if k == "say" else {in_order(w): t for w, t in page[k].items()} for k in ("say", "if") if k in page} for page in book]
         self.at = 0
         self.lost_its_place = ""
 

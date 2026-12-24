@@ -149,6 +149,23 @@ def ensure_bridge_compiled(forge_root: Path | None = None, *, force: bool = Fals
     return build_dir
 
 
+_KEYWORDS = re.compile(r"\[([^\[\]]*, [^\[\]]*)\]")
+
+
+def in_order(words: str) -> str:
+    """A label with its keywords in alphabetical order."""
+    return _KEYWORDS.sub(lambda m: f"[{', '.join(sorted(m[1].split(', ')))}]", words) if "[" in words else words
+
+
+def keywords_in_order(frame: dict) -> dict:
+    """The question with every creature's keywords in alphabetical order. Forge lists them as they were gained, so a creature
+    given haste and then double strike read otherwise than one given them the other way round, and a proof that had seen
+    only the one did not know the other (2026-12-23)."""
+    for thing in (*(frame.get("options") or ()), *(frame.get("groups") or ())):
+        thing["label"] = in_order(thing["label"])
+    return frame
+
+
 class ForgeWorker:
     """A persistent headless Forge JVM process communicating via newline-delimited JSON-RPC.
 
@@ -444,7 +461,7 @@ class ForgeWorker:
             nonlocal broken_off
             if not failed:
                 try:
-                    reply = on_decision(frame)
+                    reply = on_decision(keywords_in_order(frame))
                     broken_off |= "end_game" in reply
                     return reply
                 except Halt:

@@ -50,3 +50,10 @@ def test_sharpening_keeps_what_was_designed(design):
         draft = changed(draft, rng, colors)
         board = "\n".join(draft.position()["board"])
         assert all(name in board for name in ("Fling", "Duress", "Grizzly Bears|Tapped", "Dispel"))
+
+
+def test_a_creature_reads_the_same_however_it_came_by_its_keywords():
+    from fcsim.forge.runtime import keywords_in_order
+    one, other = ({"options": [{"label": f"Nivix Cyclops 7/4 [{words}]: Attack Prosper, 10 life"}, {"label": "Pass"}]} for words in ("Haste, Defender, Trample", "Trample, Defender, Haste"))
+    assert keywords_in_order(one) == keywords_in_order(other)
+    assert one["options"][0]["label"] == "Nivix Cyclops 7/4 [Defender, Haste, Trample]: Attack Prosper, 10 life"
