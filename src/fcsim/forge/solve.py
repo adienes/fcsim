@@ -386,19 +386,27 @@ class Search:
 
     def _numbers(self, node: Node, i: int, above: set[str]) -> tuple[float, float]:
         then, mine = node.then[i], node.mine
-        if node.shown and i not in node.shown and not isinstance(then, bool):
-            return OUT_OF_THE_WAY, 1.0
-        if then is None:
-            hope = self._hope(node, i)
-            # not looked at yet: the further from settled, the seldomer such an answer has been on the winning side
-            far = 1.0 + self.steer * (1.0 - hope)
-            return (far, 1.0) if mine else (1.0, far)
         if isinstance(then, bool):
             return (0.0, math.inf) if then else (math.inf, 0.0)
-        if then in above:
-            return math.inf, 0.0
-        after = self.nodes[then]
-        return after.proof, after.disproof
+        if then is not None:
+            if then in above:
+                return math.inf, 0.0
+            after = self.nodes[then]
+            if after.value is not None:
+                return after.proof, after.disproof
+        if node.shown and i not in node.shown and any(self._open(node, j) for j in node.shown):
+            return OUT_OF_THE_WAY, 1.0
+        if then is not None:
+            return after.proof, after.disproof
+        hope = self._hope(node, i)
+        # not looked at yet: the further from settled, the seldomer such an answer has been on the winning side
+        far = 1.0 + self.steer * (1.0 - hope)
+        return (far, 1.0) if mine else (1.0, far)
+
+    def _open(self, node: Node, i: int) -> bool:
+        """Whether this answer is not refuted yet."""
+        then = node.then[i]
+        return then is not False and not (isinstance(then, str) and self.nodes[then].value is False)
 
     def _weigh(self, key: str, above: set[str] = frozenset()) -> None:
         node = self.nodes[key]

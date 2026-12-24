@@ -961,3 +961,17 @@ def test_a_creature_turned_face_down_in_plain_view_keeps_its_name(worker, tmp_pa
     assert any("Activate Skirk Marauder (face down): Morph {2}{R}" in label for _, labels in asked for label in labels), asked[-1][1]
     attack = json.dumps(asked[-1][0])
     assert all(f"{name} (face down) 2/2" in attack for name in ("Skirk Marauder", "Battering Craghorn")), attack[:1500]
+
+
+def test_a_line_that_is_refuted_gives_way_to_the_other_plays(worker, tmp_path):
+    """The line trades with the Hero after blocks, but it need not block, and whoever bands divides the trampling damage. Shock
+    first is a win, known to be one, and was passed over for a line known to be none (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    design = {"name": "bands", "idea": "", "loose": True, "play": ["Colossal Dreadmaw 6/6: Attack", "after blocks Cast Shock", "Benalish Hero"],
+              "me": {"life": 4, "battlefield": ["Colossal Dreadmaw", "Mountain", "Forest"], "hand": ["Shock"], "library": ["Forest"]},
+              "them": {"life": 5, "battlefield": ["Benalish Hero"], "hand": []}}
+    path = tmp_path / "design.json"
+    path.write_text(json.dumps([design]))
+    search, why = workshop.proved(worker, workshop.read_designs(path)[0], 60)
+    assert search, why
