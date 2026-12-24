@@ -209,7 +209,7 @@ final class PositionKey {
         c.getHiddenExtrinsicKeywords().forEach(words::add); // "can't block this turn": until 2026-12-23 whichever creature it was said of
         for (Iterable<? extends CardTraitBase> all : List.of(c.getTriggers(), c.getStaticAbilities(), c.getReplacementEffects(), c.getSpellAbilities())) {
             all.forEach(t -> {
-                if (!t.isIntrinsic()) {
+                if (!t.isIntrinsic() && !(t instanceof SpellAbility sa && sa.isLandAbility())) {
                     words.add(plain(String.valueOf(t))); // given to it by something, as Feign Death does: whichever creature it was, until 2026-12-24
                 }
             });

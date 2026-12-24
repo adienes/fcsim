@@ -605,3 +605,24 @@ def test_floating_mana_is_spent_where_the_hand_needs_it_least(worker, hand: str,
     position = _position({"battlefield": "Azorius Chancery", "hand": f"Sol Ring;{hand}"}, {"life": 20, "battlefield": "Grizzly Bears"}) | {"round": 6}
     worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
     assert after == [left]
+
+
+def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None:
+    # The second game takes its options from the first and tries no payment. Trying one had marked Ancient Tomb as worse than
+    # another land, so the second game tapped it, for 2 life (2026-12-24)
+    position = _position({"battlefield": "Ancient Tomb;Izzet Boilerworks", "hand": "Mind Stone"}, {"life": 20, "battlefield": "Grizzly Bears"}) | {"round": 6}
+
+    def game() -> str:
+        todo, after = ["Cast Mind Stone"], []
+
+        def answer(frame: dict) -> dict:
+            if not todo:
+                after.append(frame["key"])
+                return {"end_game": True}
+            want = todo.pop(0)
+            return {"choices": [next(i for i, o in enumerate(frame["options"]) if o["label"].startswith(want))]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert game() == game()
