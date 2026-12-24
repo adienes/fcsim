@@ -294,7 +294,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         int bfSize = game.getCardsIn(ZoneType.Battlefield).size();
         int landsPlayed = player.getLandsPlayedThisTurn();
         int poolMana = player.getManaPool().totalMana();
-        return turn + "|" + phase + "|" + stackSize + "|" + topId + "|" + handSize + "|" + bfSize + "|" + landsPlayed + "|" + poolMana;
+        // What has happened since: a seat that passed was not asked again after an opponent's Giant Growth had resolved, nor in
+        // a second combat, since hands and battlefield were as large as before (2026-12-23)
+        int happened = game.getStack().getSpellsCastThisTurn().size() + game.getStack().getAbilityActivatedThisTurn().size();
+        return turn + "|" + phase + "|" + stackSize + "|" + topId + "|" + handSize + "|" + bfSize + "|" + landsPlayed + "|" + poolMana
+                + "|" + happened + "|" + game.getPhaseHandler().getNumCombat();
     }
 
     /** What an ability on the stack is to a seat that passed: whose, from what card, and whether it targets this seat. */

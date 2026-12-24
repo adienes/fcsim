@@ -33,7 +33,7 @@ final class PositionKey {
         List<String> cast = new ArrayList<>();
         game.getStack().getSpellsCastThisTurn().forEach(c -> cast.add(c.getName()));
         Collections.sort(cast);
-        all.append(cast);
+        all.append(cast).append(toCome(game));
         for (Player p : game.getRegisteredPlayers()) {
             all.append("\n").append(p.getName()).append(p.hasLost()).append(p.getLife()).append(p.getCounters())
                     .append(p.getLandsPlayedThisTurn()).append('m');
@@ -88,16 +88,49 @@ final class PositionKey {
         return java.util.UUID.nameUUIDFromBytes(all.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
     }
 
-    private static final java.lang.reflect.Field FIRST = first();
+    private static final java.lang.reflect.Field FIRST = hidden(PhaseHandler.class, "pFirstPriority");
+    private static final java.lang.reflect.Field PHASES = hidden(PhaseHandler.class, "extraPhases");
+    private static final java.lang.reflect.Field DELAYED = hidden(forge.game.trigger.TriggerHandler.class, "delayedTriggers");
 
-    private static java.lang.reflect.Field first() {
+    private static java.lang.reflect.Field hidden(Class<?> of, String name) {
         try {
-            java.lang.reflect.Field f = PhaseHandler.class.getDeclaredField("pFirstPriority");
+            java.lang.reflect.Field f = of.getDeclaredField(name);
             f.setAccessible(true);
             return f;
         } catch (NoSuchFieldException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** What is still to happen that no card on the table shows: more combats this turn, and what waits for a later step. Two
+     *  ways to one board, one with a combat to come and one without, were taken for the same position (2026-12-23). */
+    private static String toCome(Game game) {
+        List<String> all = new ArrayList<>();
+        try {
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) PHASES.get(game.getPhaseHandler())).entrySet()) {
+                for (Object extra : (List<?>) e.getValue()) {
+                    all.add("after " + e.getKey() + " " + ((forge.game.phase.ExtraPhase) extra).getPhase() + waiting(((forge.game.phase.ExtraPhase) extra).getDelayedTriggers()));
+                }
+            }
+            all.add(waiting((List<?>) DELAYED.get(game.getTriggerHandler())));
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+        Collections.sort(all);
+        return all.toString();
+    }
+
+    private static String waiting(List<?> triggers) {
+        List<String> all = new ArrayList<>();
+        for (Object o : triggers) {
+            forge.game.trigger.Trigger t = (forge.game.trigger.Trigger) o;
+            List<String> about = new ArrayList<>();
+            t.getTriggerRemembered().forEach(r -> about.add(r instanceof Card c ? c.getController() + c.getName() : plain(String.valueOf(r))));
+            Collections.sort(about);
+            all.add(t.getHostCard().getName() + t.getMode() + t.getParam("Phase") + about);
+        }
+        Collections.sort(all);
+        return all.toString();
     }
 
     /** The player whose turn to pass ends the round of passing: with the same stack and the same player asked, a pass can

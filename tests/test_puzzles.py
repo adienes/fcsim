@@ -394,3 +394,23 @@ def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> Non
     assert met[0] == met[1]
     assert len(met[0]) > 500
 
+
+
+def test_who_passed_is_asked_again_once_something_has_happened(worker) -> None:
+    # A pass was remembered by the size of hands, stack and battlefield, so whoever passed on the way to combat was not asked
+    # again after the opponent's Giant Growth had resolved, and could not answer it (2026-12-23)
+    asked: list[int] = []
+
+    def mine(frame: dict) -> dict:
+        if frame["decision"] == "choose_action" and frame["state"]["phase"] == "MAIN1":
+            asked.append(len(frame["state"].get("stack") or []))
+        return first_answer(frame)
+
+    def theirs(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        wanted = [i for i, label in enumerate(labels) if label.startswith(("Cast Giant Growth", "Grizzly Bears"))]
+        return {"choices": wanted[:1]} if wanted and frame["decision"] in ("choose_action", "choose_targets") else first_answer(frame)
+
+    position = _position({"hand": "Shock", "battlefield": "Mountain"}, {"hand": "Giant Growth", "battlefield": "Forest;Grizzly Bears"})
+    play(worker, position, 0, mine, theirs, seed=1)
+    assert asked == [0, 1, 0]  # before the Giant Growth, in answer to it, and after it
