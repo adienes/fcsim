@@ -1,6 +1,7 @@
 package fcsim.forge;
 
 import com.google.common.collect.Multiset;
+import forge.game.CardTraitBase;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.card.CounterType;
@@ -158,11 +159,11 @@ final class PositionKey {
     }
 
     /** What set a trigger off, as far as it is a card, a player or a number. */
-    private static String setOff(SpellAbility sa) {
+    static String setOff(SpellAbility sa) {
         List<String> all = new ArrayList<>();
         sa.getTriggeringObjects().forEach((k, o) -> {
             if (o instanceof Card c) {
-                all.add(k + permanent(c));
+                all.add(k + permanent(c, false));
             } else if (o instanceof Player || o instanceof Number || o instanceof String) {
                 all.add(k + plain(String.valueOf(o)));
             }
@@ -182,6 +183,11 @@ final class PositionKey {
     }
 
     static String permanent(Card c) {
+        return permanent(c, true);
+    }
+
+    /** `now`: whether it is tapped or has just come, which is nothing to a trigger that it set off, and often is over by then. */
+    private static String permanent(Card c, boolean now) {
         StringBuilder s = new StringBuilder(c.getName());
         s.append(c.isToken() ? "#" : "").append(remembered(c));
         for (Object chosen : new Object[] {c.getChosenMode(), c.getChosenNumber(), c.getChosenPlayer(), c.getNamedCard(), c.isMonstrous() ? "M" : "",
@@ -191,7 +197,7 @@ final class PositionKey {
             }
         }
         c.getChosenCards().forEach(o -> s.append(o.getName()).append('~'));
-        s.append(c.isTapped() ? "T" : "").append(c.isSick() ? "S" : "").append(c.getOwner());
+        s.append(now && c.isTapped() ? "T" : "").append(now && c.isSick() ? "S" : "").append(c.getOwner());
         if (c.isCreature()) {
             s.append(c.getNetPower()).append('/').append(c.getNetToughness()).append('d').append(c.getDamage());
         }
@@ -201,6 +207,13 @@ final class PositionKey {
             words.add(k.getOriginal());
         }
         c.getHiddenExtrinsicKeywords().forEach(words::add); // "can't block this turn": until 2026-12-23 whichever creature it was said of
+        for (Iterable<? extends CardTraitBase> all : List.of(c.getTriggers(), c.getStaticAbilities(), c.getReplacementEffects(), c.getSpellAbilities())) {
+            all.forEach(t -> {
+                if (!t.isIntrinsic()) {
+                    words.add(plain(String.valueOf(t))); // given to it by something, as Feign Death does: whichever creature it was, until 2026-12-24
+                }
+            });
+        }
         Collections.sort(words);
         s.append(words).append(c.getColor());
         if (c.getEntityAttachedTo() != null) {

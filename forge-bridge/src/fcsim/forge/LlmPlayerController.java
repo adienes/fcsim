@@ -390,7 +390,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         failedKeysInState.forEach(k -> tried.add(k.replaceFirst("^\\d+::", "")));
         Collections.sort(tried);
         // of two permanents with one name, whose ability is it that asks
-        return PositionKey.of(game) + "|" + tried + (casting == null ? "" : PositionKey.permanent(casting));
+        StringBuilder triggers = new StringBuilder(); // they are not on the stack yet: until 2026-12-24 a creature died with the power of another game
+        waiting.forEach(sa -> triggers.append(sourceName(sa)).append(PositionKey.setOff(sa)));
+        return PositionKey.of(game) + "|" + tried + (casting == null ? "" : PositionKey.permanent(casting)) + (triggers.isEmpty() ? "" : java.util.UUID.nameUUIDFromBytes(triggers.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
 
     private JsonObject askLlm(String decisionType, JsonObject extra) {
@@ -3514,6 +3516,20 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** The engine's trailing note on a trigger's text of what set it off: "[Card: ...]", "[Attacker: ...]". */
     private static final java.util.regex.Pattern ENGINE_TAG =
             java.util.regex.Pattern.compile("\\s*\\[[A-Z][A-Za-z ]*: .*\\]\\s*$", java.util.regex.Pattern.DOTALL);
+
+    /** The triggers on their way to the stack, while they are ordered and given targets. */
+    private List<SpellAbility> waiting = List.of();
+
+    @Override
+    public void orderAndPlaySimultaneousSa(List<SpellAbility> activePlayerSAs) {
+        List<SpellAbility> before = waiting;
+        waiting = List.copyOf(activePlayerSAs);
+        try {
+            super.orderAndPlaySimultaneousSa(activePlayerSAs);
+        } finally {
+            waiting = before;
+        }
+    }
 
     @Override
     public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {

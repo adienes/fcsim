@@ -558,10 +558,14 @@ def test_a_game_ended_at_a_payment_ends(worker) -> None:
 @pytest.mark.parametrize("mine, one, other", [
     ({"battlefield": ";".join(["Mountain"] * 6), "hand": "Inferno Titan"}, ["Cast Inferno", ("You", "Wall"), "1"], ["Cast Inferno", ("You", "Wall"), "2"]),
     ({"battlefield": "Ashnod's Altar;Birthing Pod;Forest;Trained Armodon;Grizzly Bears"},
-     ["Activate Ashnod", "Trained Armodon", "Activate Birthing"], ["Activate Ashnod", "Grizzly Bears", "Activate Birthing"])])
-def test_what_the_stack_remembers_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
-    # How damage is divided and what was sacrificed as a cost: two positions had one key, and the search went on in the wrong
-    # one (2026-12-24)
+     ["Activate Ashnod", "Trained Armodon", "Activate Birthing"], ["Activate Ashnod", "Grizzly Bears", "Activate Birthing"]),
+    ({"battlefield": "Ashnod's Altar;Forest;Fireblade Charger;Grizzly Bears", "hand": "Giant Growth"},  # asked where the damage goes that Charger does as it dies
+     ["Cast Giant", "Fireblade", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"], ["Cast Giant", "Grizzly", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"]),
+    ({"battlefield": "Swamp;Trained Armodon;Grizzly Bears", "hand": "Feign Death"},  # who has been given the trigger
+     ["Cast Feign", "Trained", "Pass priority"], ["Cast Feign", "Grizzly", "Pass priority"])])
+def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
+    # How damage is divided, what was sacrificed as a cost, what a creature died with, an ability it was given: two positions
+    # had one key, and the search went on in the wrong one (2026-12-24)
     position = _position(mine, {"life": 20, "battlefield": "Island;Island;Island;Wall of Omens", "hand": "Disallow"}) | {"round": 6}
 
     def key(steps: list) -> str:
