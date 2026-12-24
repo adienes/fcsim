@@ -1,5 +1,6 @@
 package fcsim.forge;
 
+import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -29,6 +30,7 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
 import forge.game.card.CounterType;
+import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.combat.AttackConstraints;
 import forge.game.combat.AttackRequirement;
@@ -4145,6 +4147,39 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseNumber(list): " + e);
         }
         return super.chooseNumber(sa, title, values, targetedPlayer);
+    }
+
+    /** Of floating mana that would pay equally well, the colour that the hand and the permanents ask for least; Forge's AI takes
+     *  the first in the pool, and trying whether a spell can be paid for changes that order, so that the same plays left blue
+     *  in one game and white in another (2026-12-24). A spell being paid for counts as in hand, as it does when it is tried. */
+    @Override
+    public Mana chooseManaFromPool(List<Mana> choices) {
+        List<SpellAbility> uses = new ArrayList<>();
+        player.getCardsIn(List.of(ZoneType.Hand, ZoneType.Stack, ZoneType.Command)).forEach(c -> c.getSpellAbilities().forEach(uses::add));
+        player.getCardsIn(ZoneType.Battlefield).forEach(c -> c.getNonManaAbilities().forEach(uses::add));
+        return Collections.min(choices, Comparator.comparingInt((Mana m) -> asked(uses, m.getColor()))
+                .thenComparingInt(m -> -player.getManaPool().getAmountOfColor(m.getColor()))
+                .thenComparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName()));
+    }
+
+    /** How many symbols of a colour these cost. */
+    private static int asked(List<SpellAbility> uses, byte color) {
+        int n = 0;
+        for (SpellAbility sa : uses) {
+            if (sa.getPayCosts() != null && sa.getPayCosts().hasManaCost()) {
+                for (ManaCostShard s : sa.getPayCosts().getTotalMana()) {
+                    n += (s.getColorMask() & color) != 0 ? 1 : 0;
+                }
+            }
+        }
+        return n;
+    }
+
+    /** Nothing is paid once the game is over: a sacrifice does nothing then, and Forge's AI went on sacrificing the same
+     *  creature for mana for ever, the game having been ended at the question whether to pay for Mana Leak (2026-12-24). */
+    @Override
+    public boolean payManaCost(ManaCost toPay, CostPartMana costPartMana, SpellAbility sa, String prompt, ManaConversionMatrix matrix, boolean effect) {
+        return !game.isGameOver() && super.payManaCost(toPay, costPartMana, sa, prompt, matrix, effect);
     }
 
     @Override

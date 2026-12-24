@@ -536,3 +536,68 @@ def test_two_triggers_of_one_card_are_told_apart(worker) -> None:
 
     worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20}, answer)
     assert len(orders[0]) == 2
+
+
+def test_a_game_ended_at_a_payment_ends(worker) -> None:
+    # Forge's AI went on paying in the finished game: a sacrifice did nothing any more, so there was always one more (2026-12-24)
+    position = _position({"battlefield": "Mountain;Blood Pet;Blood Pet;Blood Pet", "hand": "Lightning Bolt"},
+                         {"life": 3, "battlefield": "Island;Island", "hand": "Mana Leak"}) | {"round": 6}
+    asked = []
+
+    def answer(frame: dict) -> dict:
+        asked.append(f"{frame['decision']} {frame.get('source', '')}")
+        if asked[-1] == "confirm Mana Leak":
+            return {"end_game": True}
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(("Cast", "Pass priority")) or ", 3 life" in x)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer, watchdog_seconds=10)
+    assert asked[-1] == "confirm Mana Leak"
+
+
+@pytest.mark.parametrize("mine, one, other", [
+    ({"battlefield": ";".join(["Mountain"] * 6), "hand": "Inferno Titan"}, ["Cast Inferno", ("You", "Wall"), "1"], ["Cast Inferno", ("You", "Wall"), "2"]),
+    ({"battlefield": "Ashnod's Altar;Birthing Pod;Forest;Trained Armodon;Grizzly Bears"},
+     ["Activate Ashnod", "Trained Armodon", "Activate Birthing"], ["Activate Ashnod", "Grizzly Bears", "Activate Birthing"])])
+def test_what_the_stack_remembers_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
+    # How damage is divided and what was sacrificed as a cost: two positions had one key, and the search went on in the wrong
+    # one (2026-12-24)
+    position = _position(mine, {"life": 20, "battlefield": "Island;Island;Island;Wall of Omens", "hand": "Disallow"}) | {"round": 6}
+
+    def key(steps: list) -> str:
+        todo, after = list(steps), []
+
+        def answer(frame: dict) -> dict:
+            labels = [o["label"] for o in frame.get("options", [])]
+            if not todo:
+                after.append(frame["key"])
+                return {"end_game": True}
+            want = (todo[0],) if isinstance(todo[0], str) else todo[0]
+            if frame["decision"] == "choose_action" and not any(x.startswith(want) for x in labels):
+                return {"choices": [next(i for i, x in enumerate(labels) if x.startswith("Pass priority"))]}
+            todo.pop(0)
+            return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(w)) for w in want]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert key(one) == key(one) != key(other)
+
+
+@pytest.mark.parametrize("hand, left", [("Opt;Brainstorm;Swords to Plowshares", {"Opt", "Brainstorm"}), ("Opt;Path to Exile;Swords to Plowshares", {"Path to Exile", "Swords to Plowshares"})])
+def test_floating_mana_is_spent_where_the_hand_needs_it_least(worker, hand: str, left: set) -> None:
+    # The first mana in the pool was spent, and which one is first depends on what was tried before: the same plays left blue
+    # in one game and white in another (2026-12-24)
+    todo, after = ["Tap your untapped mana sources", "Cast Sol Ring"], []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if not todo:
+            after.append({x.removeprefix("Cast ").split(" {")[0] for x in labels if x.startswith("Cast ")})
+            return {"end_game": True}
+        want = todo.pop(0)
+        return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(want))]}
+
+    position = _position({"battlefield": "Azorius Chancery", "hand": f"Sol Ring;{hand}"}, {"life": 20, "battlefield": "Grizzly Bears"}) | {"round": 6}
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+    assert after == [left]

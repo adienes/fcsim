@@ -67,9 +67,11 @@ final class PositionKey {
             all.append("\n^").append(si.getSourceCard()== null ? "" : si.getSourceCard().getName()).append(si.getActivatingPlayer())
                     .append(plain(si.getStackDescription()));
             for (SpellAbility sa = si.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
-                all.append(sa.getXManaCostPaid());
+                SpellAbility part = sa;
+                all.append(sa.getXManaCostPaid()).append(paid(sa)).append(setOff(sa));
                 if (sa.usesTargeting()) {
-                    sa.getTargets().forEach(t -> all.append(t instanceof Card c ? c.getController() + permanent(c) : onStack(game, t)));
+                    sa.getTargets().forEach(t -> all.append(t instanceof Card c ? c.getController() + permanent(c) : onStack(game, t))
+                            .append(part.isDividedAsYouChoose() ? "=" + part.getDividedValue(t) : ""));
                 }
             }
         }
@@ -143,6 +145,32 @@ final class PositionKey {
         }
     }
 
+    /** What was paid for it beside mana: Birthing Pod looks at the creature that was sacrificed, Fling at its power. Until
+     *  2026-12-24 this, how damage is divided and what set a trigger off were left out, and a search went on in the wrong game. */
+    private static String paid(SpellAbility sa) {
+        List<String> all = new ArrayList<>();
+        sa.getOptionalCosts().forEach(o -> all.add(String.valueOf(o)));
+        if (sa.getPaidHash() != null) {
+            sa.getPaidHash().cellSet().forEach(e -> e.getValue().forEach(c -> all.add(e.getRowKey() + permanent(c))));
+        }
+        Collections.sort(all);
+        return all.isEmpty() ? "" : all.toString();
+    }
+
+    /** What set a trigger off, as far as it is a card, a player or a number. */
+    private static String setOff(SpellAbility sa) {
+        List<String> all = new ArrayList<>();
+        sa.getTriggeringObjects().forEach((k, o) -> {
+            if (o instanceof Card c) {
+                all.add(k + permanent(c));
+            } else if (o instanceof Player || o instanceof Number || o instanceof String) {
+                all.add(k + plain(String.valueOf(o)));
+            }
+        });
+        Collections.sort(all);
+        return all.isEmpty() ? "" : all.toString();
+    }
+
     /** What an effect or a permanent has been told to remember: what it acts on later. */
     private static String remembered(Card c) {
         List<String> all = new ArrayList<>();
@@ -185,6 +213,9 @@ final class PositionKey {
         }
         s.append(c.getChosenType()).append(c.getChosenColors()).append(c.isPhasedOut() ? "P" : "");
         c.getImprintedCards().forEach(i -> s.append(i.getName()));
+        if (c.getCastSA() != null) {
+            c.getCastSA().getOptionalCosts().forEach(s::append); // kicked: its enter trigger is still to come
+        }
         return s.toString();
     }
 
