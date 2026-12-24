@@ -92,6 +92,12 @@ GO_WIDE = r"o:/(creatures|tokens|other .*s) you control (get|have|gain)|for each
 LANDFALL = r"o:/landfall|whenever a land .*enters|lands you control|play .*additional land/ mv<=6 -t:land"
 COLORLESS = r"id=c -t:land mv<=7"
 MULTICOLOR = r"o:/./ mv<=6 -t:land is:commander"
+# sizes that are counted, what makes something of a size, and what moves the counts: every play changes what the next is worth
+COUNTED = either(r"t:creature mv<=6 o:/(power|toughness)( and toughness)?( are each| is| are)? equal to (the|your|twice|1 plus)/", r"t:creature mv<=5 o:/this creature gets? \+\d\/\+\d for each/", r"t:equipment mv<=4 o:/gets? \+\d\/\+\d for each/",
+                 r"t:enchantment mv<=4 o:/gets? \+\d\/\+\d for each|\+x\/\+x, where x is/")
+MEASURED = either(spells(r"o:/(damage|life|gets? \+x\/\+[x0]).* (equal to|where x is) (the|its|that|your|half|twice)/ mv<=5"), spells(r"o:/(damage|life|\+\d\/\+\d).* for each (card|creature|land|artifact|permanent|swamp|mountain|forest|other)/ mv<=5"))
+MOVERS = either(spells(r"o:/you mill|mills? (two|three|four|five) cards|discard (a|two|your)|create (two|three)|sacrifice (a|two|any)|draws? (two|three|seven)|exile .* graveyard/ mv<=3"),
+                r"o:/(sacrifice|discard) (a|another|two|this|your)[^.]*:/ mv<=3 -t:land")
 ANY_SPELL = spells("mv<=7")
 ANY_CREATURE = r"t:creature mv<=7"
 ANY_PERMANENT = either(ANY_CREATURE, r"t:artifact mv<=6", r"t:enchantment mv<=6", r"t:planeswalker mv<=6")
@@ -150,6 +156,8 @@ THEMES = [
           (("battlefield", 1, 3, either(BLOCKERS, FATTIES)), ("hand", 1, 2, TRICKS)), (3, 6), "WU", (1, 2)),
     Theme("death by sacrifice", "BRW", (("battlefield", 1, 1, OUTLETS), ("battlefield", 1, 2, DEATH_PAYOFFS), ("battlefield", 2, 4, FODDER), ("hand", 1, 2, either(FODDER, REANIMATE, FLING))),
           (("battlefield", 1, 2, BLOCKERS), ("hand", 0, 2, TRICKS)), (2, 5), "WR", (0, 2)),
+    Theme("every number moves", "BRG", (("battlefield", 1, 2, COUNTED), ("hand", 1, 2, MEASURED), ("hand", 1, 2, MOVERS), ("battlefield", 1, 2, either(OUTLETS, MOVERS, ATTACKERS)), ("graveyard", 2, 5, ANYTHING)),
+          (("battlefield", 1, 2, BLOCKERS), ("graveyard", 0, 3, ANYTHING), ("hand", 0, 1, either(TRICKS, REMOVAL))), (3, 6), "WUB", (1, 2), span=(4, 40)),
     Theme("borrow and give back", "BR", (("hand", 1, 2, STEAL), ("battlefield", 1, 2, either(OUTLETS, ATTACKERS)), ("hand", 1, 1, either(FLING, COMBATS, PUMP))),
           (("battlefield", 2, 3, either(FATTIES, BLOCKERS)), ("hand", 0, 1, TRICKS)), (4, 7), "WU", (0, 2)),
     Theme("tricks in combat", "RWG", (("hand", 2, 3, PUMP), ("battlefield", 2, 3, ATTACKERS)),

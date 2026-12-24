@@ -227,6 +227,7 @@ class Search:
     hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
     lines: list[Callable[[], object]] = []  # `workshop.Line`s, or `Along`s, that win: how to go on when the opponents interrupt one
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
+    doings: int | None = None  # the most the opponents may do, each a play or a creature that blocks: what wins against one is not always won
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
         ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies)
@@ -255,6 +256,7 @@ class Search:
         stop: list[object] = []
         self.stopped_at = None
         used = 0  # plays made by the player to move
+        done = 0  # what the opponents did
         lines = [new() for new in self.lines]
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
@@ -266,7 +268,7 @@ class Search:
             stop.append(why)
 
         def answer(frame: dict) -> dict:
-            nonlocal used
+            nonlocal used, done
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
@@ -285,12 +287,14 @@ class Search:
             as_asked, asked = frame, Sorted(frame)
             frame = asked.frame
             labels = [o["label"] for o in (*(frame.get("groups") or []), *(frame.get("options") or []))]
-            whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since, *([used] if self.plays is not None else [])])
+            whole = json.dumps([frame["key"], frame["seat"], frame["decision"], frame.get("source"), frame.get("title"), labels, since, *([used] if self.plays is not None else []), *([self.doings - done] if self.doings is not None else [])])
             key = hashlib.blake2b(whole.encode(), digest_size=12).hexdigest()  # there are thousands a second of these
             node = self.nodes.get(key)
             if node is None:
                 try:
                     replies = [asked.kept(r) for r in self._ways(as_asked, mine)]
+                    if not mine and self.doings is not None:
+                        replies = [r for r in replies if done + doing(frame, said(frame, r)) <= self.doings] or replies[-1:]
                     if mine and frame["decision"] == "choose_action" and self.plays is not None and used >= self.plays:
                         replies = replies[-1:]  # to pass is the last of them
                 except TooWide as exc:
@@ -348,6 +352,7 @@ class Search:
             way.append(node.replies[i])
             since.append(node.word(i))
             used += mine and is_play(node.frame, node.word(i))
+            done += 0 if mine else doing(node.frame, node.word(i))
             return asked.given(node.replies[i])
 
         result = self.play(answer, answer)
@@ -614,6 +619,13 @@ class Unopposed(Search):
 def idle(words: Collection[str]) -> str:
     """Of an opponent's answers, the one that does nothing."""
     return next((w for w in words if w.startswith("Pass")), None) or next((w for w in words if all("Don't block" in one for one in w.split(" / "))), None) or next(iter(words))
+
+
+def doing(frame: Mapping, word: str) -> int:
+    """How much an opponent does with an answer: a play is one thing, and each creature that blocks."""
+    if frame["decision"] == "choose_action":
+        return not word.startswith("Pass")
+    return sum("Don't block" not in one for one in word.split(" / ")) if frame["decision"] == "declare_blockers" else 0
 
 
 class Along:

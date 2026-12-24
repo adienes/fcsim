@@ -1033,3 +1033,14 @@ def test_a_worker_that_hangs_is_replaced(worker, tmp_path):
     assert stuck.poll() is not None
     began = time.monotonic()
     assert search.solve() and time.monotonic() - began < 30
+
+
+def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
+    """Two attackers against two blockers win if only one may block: how many answers a wrong move takes to be beaten."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Horned Turtle", "Yoked Ox"]})
+    for most, won in ((0, True), (1, True), (2, False), (None, False)):
+        search = Search(worker, position, 0, max_seconds=60)
+        search.doings = most
+        assert search.solve() is won, most
