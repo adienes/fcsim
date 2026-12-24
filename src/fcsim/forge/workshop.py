@@ -113,14 +113,15 @@ def with_clock(position: Mapping) -> dict:
     return {**position, "clock": 1}
 
 
-def seated(board: list[str]) -> dict:
+def seated(board: list[str], names: list[str] | None = None) -> dict:
     """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
-    to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt."""
+    to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt. `names`: the commanders
+    of the table this one is made from, or else a strategy for it says nothing that is said here."""
     cards = [card.split("|")[0] for line in board if re.match(r"p0(hand|battlefield|graveyard|library|exile)=", line) for card in line.split("=", 1)[1].split(";")]
     colors = frozenset().union(*identities(CardDatabase(), sorted(set(cards) - set(FILLER))).values())
     mine = COMMANDERS[min((c for c in COMMANDERS if colors <= set(c)), key=len)]
     theirs = OPPONENTS[sum(map(ord, "".join(board))) % len(OPPONENTS)]
-    names = [mine, theirs]
+    names = names or [mine, theirs]
     return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": [],
             "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]}
 
@@ -161,7 +162,8 @@ ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
     zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "tap_by_hand": the win needs lands tapped for mana that
-    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over."""
+    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over.
+    "commanders": those of the position it is made from, where a strategy for that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
         board = ["activeplayer=p0", f"activephase={design.get('phase', 'MAIN1')}"]
@@ -172,7 +174,7 @@ def read_designs(path: Path) -> list[dict]:
             for zone in ZONES:
                 cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
-        design["position"] = seated(board) | ({"tap_by_hand": True} if design.get("tap_by_hand") else {})
+        design["position"] = seated(board, design.get("commanders")) | ({"tap_by_hand": True} if design.get("tap_by_hand") else {})
     return designs
 
 

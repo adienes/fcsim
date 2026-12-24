@@ -65,3 +65,13 @@ def test_a_design_once_settled_stays_settled(tmp_path):
     (tmp_path / "j.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     found = workshop.verdicts(tmp_path / "j.jsonl")
     assert found["a/x, y 1"]["result"] == "x: 47, won" and found["a/y 1"]["result"] == "ForgeError"
+
+
+def test_the_players_keep_their_names_where_the_table_asks_for_it(tmp_path):
+    """They go by the cards and are said in every other option, so one card more made a stored strategy useless (2026-12-24)."""
+    def named(**more) -> list[str]:
+        path = tmp_path / "table.json"
+        path.write_text(json.dumps([{**DESIGN, "them": {**DESIGN["them"], "life": 7}, **more}]), encoding="utf-8")
+        return workshop.read_designs(path)[0]["position"]["names"]
+
+    assert named(commanders=["Edgar Markov", "Talrand, Sky Summoner"]) == ["Edgar Markov", "Talrand"] != named()
