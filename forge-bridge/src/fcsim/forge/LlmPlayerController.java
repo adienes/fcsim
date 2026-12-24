@@ -1024,6 +1024,15 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    /** Plays to choose from. Abilities of permanents that share a name are told apart by what else is true of these: an animated
+     * Mutavault read like the one beside it until 2026-12-24, and a search tried only the first. */
+    private static void playOptions(JsonArray opts, List<SpellAbility> plays, Player viewer) {
+        for (SpellAbility sa : plays) {
+            playOption(opts, sa, viewer);
+        }
+        tellApart(opts, plays.stream().map(SpellAbility::getHostCard).toList());
+    }
+
     /** The mana value of a cost still to pay. */
     private static int manaValueOf(ManaCostBeingPaid due) {
         return due.isPaid() ? 0 : due.getConvertedManaCost();
@@ -2108,9 +2117,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         try {
             for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
                 JsonArray opts = new JsonArray();
-                for (SpellAbility sa : options) {
-                    playOption(opts, sa, player);
-                }
+                playOptions(opts, options, player);
                 int nPlays = options.size();
                 List<String> actions = new ArrayList<>();
                 actionOption(opts, actions, "pass", isMyMain ? "Pass priority (go on to the next step)" : "Pass priority");
@@ -2398,9 +2405,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
      */
     private List<SpellAbility> startLoop(List<SpellAbility> options) {
         JsonArray opts = new JsonArray();
-        for (SpellAbility sa : options) {
-            playOption(opts, sa, player);
-        }
+        playOptions(opts, options, player);
         JsonObject f = frame("", "The steps of one pass through the loop, in order", null, opts, 1, MAX_LOOP_STEPS);
         f.addProperty("ordered", true);
         f.addProperty("repeats", true);
@@ -3156,9 +3161,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         try {
             JsonArray opts = new JsonArray();
-            for (SpellAbility sa : abilities) {
-                playOption(opts, sa, player);
-            }
+            playOptions(opts, abilities, player);
             List<Integer> picked = choose("choose_entity", frame(hostCard != null ? hostCard.getName() : "",
                     "Choose how to play this card", null, opts, 1, 1));
             if (picked != null) {

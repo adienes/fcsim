@@ -206,7 +206,32 @@ final class BridgePuzzle {
                 lines.replaceAll(l -> l.startsWith(zone) ? zone + sustained(l.substring(zone.length()), o) : l);
             }
             lines.replaceAll(Loader::printed);
+            lines.replaceAll(l -> LIFE.matcher(l).matches() ? l.replaceFirst("=(0|-\\d+)$", "=1") : l);
             parse(lines);
+        }
+
+        private static final java.util.regex.Pattern LIFE = java.util.regex.Pattern.compile("p(\\d)life=(-?\\d+)");
+
+        /**
+         * The life totals, with nobody gaining or losing anything: Forge deals them as a loss from 20, and until 2026-12-24 every
+         * player had lost life this turn when a puzzle began. While the board is laid out, nobody is at 0.
+         */
+        private void lives(List<Player> players, boolean layingOut) {
+            for (JsonElement l : saved.getAsJsonArray("board")) {
+                java.util.regex.Matcher m = LIFE.matcher(l.getAsString());
+                if (m.matches()) {
+                    Player p = players.get(Integer.parseInt(m.group(1)));
+                    int life = Integer.parseInt(m.group(2)), began = p.getStartingLife();
+                    p.setStartingLife(layingOut ? Math.max(1, life) : life);
+                    try {
+                        java.lang.reflect.Field starting = Player.class.getDeclaredField("startingLife");
+                        starting.setAccessible(true);
+                        starting.setInt(p, began);
+                    } catch (ReflectiveOperationException e) {
+                        throw new IllegalStateException(e);
+                    }
+                }
+            }
         }
 
         /**
@@ -258,8 +283,9 @@ final class BridgePuzzle {
 
         @Override
         protected void applyGameOnThread(Game game) {
-            super.applyGameOnThread(game);
             List<Player> players = new ArrayList<>(game.getPlayers());
+            lives(players, true);
+            super.applyGameOnThread(game);
             for (Player p : players) { // Forge takes both from the opening hand, which is none here
                 p.setStartingHandSize(7);
                 p.setMaxHandSize(7);
@@ -269,12 +295,7 @@ final class BridgePuzzle {
                 copy(players, e.getAsJsonObject());
             }
             game.getAction().checkStateEffects(true);
-            for (JsonElement l : saved.getAsJsonArray("board")) { // a land that entered for 2 life as it was put back
-                java.util.regex.Matcher m = java.util.regex.Pattern.compile("p(\\d)life=(\\d+)").matcher(l.getAsString());
-                if (m.matches()) {
-                    players.get(Integer.parseInt(m.group(1))).setLife(Integer.parseInt(m.group(2)), null);
-                }
-            }
+            lives(players, false); // a land that entered for 2 life as it was put back
             for (JsonElement e : saved.getAsJsonArray("commander_casts")) {
                 JsonObject o = e.getAsJsonObject();
                 Card c = commander(players, o);

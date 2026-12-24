@@ -206,7 +206,8 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
     several things are chosen at once; "opponent" and "me" are the players as targets. "then Cast Fling" waits until the stack is
-    empty, "after combat Cast Fling" for the second main phase. What no item speaks of is passed, not paid, or answered with
+    empty, "after combat Cast Fling" for the second main phase; "still a land. [Land" is the Mutavault that is no creature yet,
+    as the option tells it from the others. What no item speaks of is passed, not paid, or answered with
     the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
@@ -221,7 +222,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         return not (item.startswith(("then ", "after combat ")) and busy) and (not item.startswith("after combat ") or frame.get("phase") == "MAIN2")
 
     given = {side: list(said) for side, said in items.items()}
-    todo = {side: [[plain(part.strip()) for part in re.sub("^(then|after combat) ", "", item).split(" + ")] for item in said] for side, said in items.items()}
+    todo = {side: [[part.strip().lower() if "[" in part else plain(part.strip()) for part in re.sub("^(then|after combat) ", "", item).split(" + ")] for item in said] for side, said in items.items()}
     words: list[str] = []
     told: list[str] = []
     way: list[dict] = []
@@ -230,7 +231,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
 
     def fits(word: str, parts: list[str]) -> bool:
         life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in plain(word) for part in parts)
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else plain(word)) for part in parts)
 
     def answer(frame: dict) -> dict:
         asked, mine = Sorted(frame), frame["seat"] == 0

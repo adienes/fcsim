@@ -780,6 +780,23 @@ def test_yurlok_is_offered_though_his_mana_costs_mana(worker, tmp_path):
     assert ended["won"], offered
 
 
+def test_nobody_has_lost_life_when_the_position_begins(worker, tmp_path):
+    """Forge deals a life total by a loss of the difference from 20: spectacle was on before anything had happened, and
+    Transcendence saw 20 life and a loss of 23 (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    skewer = position_of(tmp_path, {"battlefield": ["Mountain"], "hand": ["Skewer the Critics"]}, {"life": 3})
+    assert not Search(worker, skewer, 0, max_seconds=30).solve(), "for {R} only once the opponent has lost life"
+    seen = []
+
+    def answer(frame):
+        seen.append((frame["title"], [p["life"] for p in frame["state"]["players"]]))
+        return first_answer(frame) if len(seen) < 2 else {"end_game": True}
+
+    worker.run_puzzle({"state": position_of(tmp_path, {"life": -3, "battlefield": ["Transcendence", "Mountain"], "hand": ["Shock"]}, {"life": 15}), "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert seen[0] == ("Your main phase, the stack is empty: choose a play or pass", [-3, 15]), seen
+
+
 def test_the_target_itself_can_be_sacrificed_to_the_ability(worker, tmp_path):
     """Slobad's only artifact is his target and his price, and the Archer sees it die (2026-12-24)."""
     seen = []
@@ -893,3 +910,21 @@ def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch
         with ForgeWorker(one_core=True) as helper:
             row = judge.attempt(Told(), helper, puzzle, lambda: None)
         assert row["solved"] is not passes, row["why"]
+
+
+def test_two_mutavaults_are_two_plays(worker, tmp_path):
+    """One is a creature already and one is not, and both abilities read the same: the search animated the same one for ever, and
+    who solves the puzzle could not tell which was which (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Plains", "Plains"]}, {"life": 4})
+    offered = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame.get("options") or [] if o["label"].startswith("Activate Mutavault: {1}")]
+        offered.append(labels)
+        return {"choices": [0]} if len(offered) == 1 else first_answer(frame) if len(offered) < 4 else {"end_game": True}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert len(set(offered[0])) == 1 and any(len(set(labels)) == 2 for labels in offered[1:]), offered
+    assert Search(worker, position, 0, max_seconds=60).solve()
