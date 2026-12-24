@@ -632,10 +632,10 @@ def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None
     assert game() == game()
 
 
-def position_of(tmp_path, me: dict, them: dict) -> dict:
+def position_of(tmp_path, me: dict, them: dict, phase: str = "MAIN1") -> dict:
     from fcsim.forge import workshop
 
-    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them}]), encoding="utf-8")
+    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them, "phase": phase}]), encoding="utf-8")
     return workshop.read_designs(tmp_path / "it.json")[0]["position"]
 
 
@@ -754,6 +754,20 @@ def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
     search, why = workshop.proved(worker, design, 30)
     assert search and search.runs < 40, why
+
+
+def test_the_target_itself_can_be_sacrificed_to_the_ability(worker, tmp_path):
+    """Slobad's only artifact is his target and his price, and the Archer sees it die (2026-12-24)."""
+    seen = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        seen.append((frame["title"], labels))
+        wanted = next((i for i, label in enumerate(labels) if label.startswith("Activate Slobad")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"battlefield": ["Slobad, Goblin Tinkerer", "Triskelion|Counters:P1P1=1", "Poison-Tip Archer"]}, {"life": 1}, "MAIN2")  # before combat the AI did not mind
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)["won"], seen
 
 
 def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):

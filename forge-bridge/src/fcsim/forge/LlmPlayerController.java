@@ -4349,7 +4349,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 CardCollectionView all = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
                 return PaymentDecision.card(all);
             }
-            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), false), "Sacrifice");
+            PaymentDecision ai = super.visit(part);
+            if (ai == null && !part.payCostFromSource()) {
+                // the AI does not give up what the ability is aimed at: Slobad's last artifact could not be sacrificed to Slobad
+                // with itself as the target (2026-12-24)
+                CardCollectionView can = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
+                int n = part.getAbilityAmount(ability);
+                if (n > 0 && can.size() >= n) {
+                    ai = PaymentDecision.card(can.subList(0, n));
+                }
+            }
+            return pilotPays(part, ai, pool(part, List.of(ZoneType.Battlefield), false), "Sacrifice");
         }
 
         @Override
