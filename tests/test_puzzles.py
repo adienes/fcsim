@@ -414,3 +414,21 @@ def test_who_passed_is_asked_again_once_something_has_happened(worker) -> None:
     position = _position({"hand": "Shock", "battlefield": "Mountain"}, {"hand": "Giant Growth", "battlefield": "Forest;Grizzly Bears"})
     play(worker, position, 0, mine, theirs, seed=1)
     assert asked == [0, 1, 0]  # before the Giant Growth, in answer to it, and after it
+
+
+def test_a_second_combat_is_asked_about_like_the_first(worker) -> None:
+    # As above, in an extra combat that was arranged before the first, so that no hand is smaller by then (2026-12-23)
+    asked: list[int] = []
+
+    def mine(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        if frame["decision"] == "declare_attackers":
+            return Line._attack(frame)
+        if frame["decision"] == "choose_action" and frame["state"]["phase"] == "COMBAT_DECLARE_ATTACKERS":
+            asked.append(frame["state"]["turn"])
+        wanted = [i for i, label in enumerate(labels) if label.startswith("Cast World at War")]
+        return {"choices": wanted} if wanted and frame["state"]["phase"] == "MAIN1" else first_answer(frame)
+
+    position = _position({"hand": "World at War;Shock", "battlefield": ";".join(["Mountain"] * 6 + ["Hill Giant"])}, {"life": 20})
+    play(worker, position, 0, mine, first_answer, seed=1)
+    assert asked == [9, 9]
