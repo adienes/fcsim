@@ -225,7 +225,7 @@ class Search:
     combats = MOST_COMBATS
     replies = MOST_REPLIES
     hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
-    scripts: list[Callable[[], object]] = []  # `workshop.Script`s of lines that win: how to go on when the opponents interrupt one
+    lines: list[Callable[[], object]] = []  # `workshop.Line`s that win: how to go on when the opponents interrupt one
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
@@ -255,8 +255,7 @@ class Search:
         stop: list[object] = []
         self.stopped_at = None
         used = 0  # plays made by the player to move
-        script = self.scripts[self.runs % len(self.scripts)]() if self.scripts else None
-        theirs = False  # whether an opponent has made a play
+        lines = [new() for new in self.lines]
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
         def give_up(why: str) -> None:  # no win is shown this way, and no loss
@@ -267,7 +266,7 @@ class Search:
             stop.append(why)
 
         def answer(frame: dict) -> dict:
-            nonlocal used, theirs
+            nonlocal used
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
@@ -335,11 +334,10 @@ class Search:
                     self.stopped_at = key
                     return {"end_game": True}
                 i = max(fresh, key=lambda i: (self._hope(node, i), -i))
-                if script and mine and len(fresh) == len(node.then):
-                    i = script.says(frame, [node.word(i) for i in range(len(node.replies))], theirs)
-            if script and mine:
-                script.hears(frame, node.word(i), theirs)
-            theirs = theirs or not mine and is_play(node.frame, node.word(i))
+                if lines and mine and len(fresh) == len(node.then):
+                    i = max(lines, key=lambda line: line.fit(frame)).says(frame, [node.word(i) for i in range(len(node.replies))])
+            for line in lines:
+                line.hears(frame, node.word(i), mine)
             met.add(key)
             path.append((key, i))
             way.append(node.replies[i])
@@ -355,7 +353,7 @@ class Search:
         if not stop and path:
             key, i = path[-1]
             self.nodes[key].then[i] = won = bool(result["won"]) and not result.get("error")
-            if won and script:  # the line went on to a win, so that is what to look into first here
+            if won and lines:  # the line went on to a win, so that is what to look into first here
                 for k, j in path[len(forced):]:
                     if self.nodes[k].mine and not self.nodes[k].shown:
                         self.nodes[k].shown.add(j)

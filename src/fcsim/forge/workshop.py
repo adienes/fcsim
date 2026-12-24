@@ -206,7 +206,8 @@ class Rehearsal(NamedTuple):
 class Script:
     """The plays of one side in a line, one after the other: which of the things that can be said is the next of them."""
 
-    WHEN = re.compile("^(then|after combat|in answer|to theirs) ")
+    heard = 0
+    WHEN = re.compile("^(then|after blocks|after combat|in answer|to theirs) ")
 
     def __init__(self, items: list[str], names: list[str]) -> None:
         self.whose = re.compile(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, names))})'s ")
@@ -221,7 +222,8 @@ class Script:
         """`theirs`: the other side has done what the line has it do."""
         when = self.todo[0][0] if self.todo else None
         busy = any(o["label"].startswith("Pass until the stack") for o in frame.get("options") or [])
-        return {"": True, "then": not busy, "in answer": busy, "to theirs": theirs, "after combat": not busy and frame.get("phase") == "MAIN2"}.get(when, False)
+        return {"": True, "then": not busy, "in answer": busy, "to theirs": theirs, "after blocks": frame.get("phase") == "COMBAT_DECLARE_BLOCKERS",
+                "after combat": not busy and frame.get("phase") == "MAIN2"}.get(when, False)
 
     def fits(self, word: str) -> bool:
         life = re.search(r", -?\d+ life$", word)
@@ -232,6 +234,7 @@ class Script:
         """What has been said for this side, by the line or not."""
         if self.due(frame, theirs) and self.fits(word):
             self.todo.pop(0)
+            self.heard += 1
 
     def says(self, frame: Mapping, words: list[str], theirs: bool) -> int:
         """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, or the first."""
@@ -241,18 +244,36 @@ class Script:
         return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay"), 0)
 
 
+class Line:
+    """A line of a design with what the opponent does in it: "play" and "they"."""
+
+    def __init__(self, line: Mapping, names: list[str]) -> None:
+        self.side = {True: Script(line["play"], names), False: Script(line.get("they") or [], names)}
+
+    def hears(self, frame: Mapping, word: str, mine: bool) -> None:
+        self.side[mine].hears(frame, word, not self.side[not mine].todo)
+
+    def says(self, frame: Mapping, words: list[str], mine: bool = True) -> int:
+        return self.side[mine].says(frame, words, not self.side[not mine].todo)
+
+    def speaks(self, frame: Mapping, mine: bool = True) -> bool:
+        return self.side[mine].due(frame, not self.side[not mine].todo)
+
+    def fit(self, frame: Mapping) -> tuple[int, bool]:
+        """How well it goes with what has been said so far, and whether it has something to say now."""
+        return sum(s.heard for s in self.side.values()), self.speaks(frame)
+
+
 def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
     several things are chosen at once; "opponent" and "me" are the players as targets. Before an item, "then" waits until the
-    stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, and "after
-    combat" for the second main phase. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
+    stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
+    blocks" and "after combat" for those moments. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
     from the others. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
-    line = line or design
-    names = design["position"]["names"]
-    side = {True: Script(line["play"], names), False: Script(line.get("they") or [], names)}
+    line = Line(line or design, design["position"]["names"])
     words: list[str] = []
     told: list[str] = []
     way: list[dict] = []
@@ -266,12 +287,11 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         except TooWide:
             ways = search._ways(frame, mine)
         says = [said(frame, w) for w in ways]
-        done = not side[not mine].todo
-        at = side[mine].says(frame, says, done)
-        if not mine and not (side[False].due(frame, done) and side[False].fits(says[at])):
+        at = line.says(frame, says, mine)
+        if not mine and not (line.speaks(frame, False) and line.side[False].fits(says[at])):
             quiet = search._ways(frame, False)[0]
             at = next((i for i, w in enumerate(ways) if w == quiet), len(ways) - 1)
-        side[mine].hears(frame, says[at], done)
+        line.hears(frame, says[at], mine)
         if mine:
             words.append(says[at])
         if len(ways) > 1:
@@ -280,7 +300,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         return ways[at]
 
     result = search.play(answer, answer)
-    left = side[True].todo or side[False].todo
+    left = line.side[True].todo or line.side[False].todo
     return Rehearsal(bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], " + ".join(left[0][1]) if left else "", tuple(way))
 
 
@@ -303,7 +323,7 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
         search.combats, search.hints, search.plays = 400, hints, plays
         search.steered([{"say": word} for line in lines for word in line.words])
         try:
-            search.scripts = [partial(Script, line["play"], design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]
+            search.lines = [partial(Line, line, design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]
             for line in lines:
                 if line.won:
                     search.shown(line.way)
