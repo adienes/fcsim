@@ -14,13 +14,14 @@ from fcsim.agents import Runner
 from fcsim.forge.agent import SeatAgent
 from fcsim.forge.puzzles import _board, _in_parallel, pilot_of, read_journal
 from fcsim.forge.runtime import ForgeWorker
-from fcsim.forge.solve import Node, OutOfBudget, Search, TooWide, said
+from fcsim.forge.solve import Node, OutOfBudget, Search, Sorted, TooWide, said
 
 FORKS = 4  # other defences a win is tried against, the hardest first
 
 
 class Defender:
-    """The opponents' answers, by a search that is told every answer as it is given."""
+    """The opponents' answers, by a search that is told every answer as it is given: to the question in the search's own order
+    (`Sorted`), not in the one it was asked in. Until 2026-12-24 it was told the latter, and searched another game."""
 
     def __init__(self, worker: ForgeWorker, puzzle: Mapping, *, games: int = 400, seconds: float = 60.0) -> None:
         self.search = Search(worker, _board(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]), goal=puzzle.get("goal", "win"),
@@ -35,13 +36,17 @@ class Defender:
         return path[len(way)][0] if len(path) > len(way) else self.search.stopped_at
 
     def ranked(self, way: tuple[dict, ...], frame: Mapping) -> list[tuple[str, bool | None]]:
-        """What the opponent can answer here, the hardest to meet first, each with whether the model still wins after it."""
+        """What the opponent can answer to this question (sorted), the hardest to meet first, each with whether the model still
+        wins after it. None when the search ran out of time."""
         self.search.deadline = time.monotonic() + self.seconds
         try:
             key = self._key(way)
             if key is None:
                 return []
             node: Node = self.search.nodes[key]
+            asked, found = ([f["decision"], [o["label"] for o in f.get("options") or []]] for f in (frame, node.frame))
+            if asked != found:
+                raise ValueError(f"the opponents' search is in another game: asked {asked}, it is at {found}"[:600])
             if self.search.settle(key, self.games) is False:
                 values = [t if isinstance(t, bool) or t is None else self.search.nodes[t].value for t in node.then]
             else:
@@ -84,6 +89,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
         others: list[tuple[str, ...]] = []
 
         def answer(frame: dict) -> dict:
+            asked = Sorted(frame)
             if frame["seat"] == seat:
                 past = given.get(tuple(words))
                 if past is None:
@@ -103,22 +109,25 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
                     return {"fallback_ai": True}
                 reply = past["reply"]
             else:
-                ways = defender.search._ways(frame, False)
-                by_word = {said(frame, w): w for w in ways}
+                ways = [asked.kept(w) for w in defender.search._ways(frame, False)]
+                by_word = {said(asked.frame, w): w for w in ways}
                 n = len(theirs)
                 if n < len(plan):
                     word = plan[n]
                 elif len(ways) == 1:
                     word = next(iter(by_word))
                 else:
-                    ranked = [r for r in defender.ranked(tuple(way), frame) if r[0] in by_word]
+                    ranked = [r for r in defender.ranked(tuple(way), asked.frame) if r[0] in by_word]
                     word = ranked[0][0] if ranked else next(iter(by_word))
                     if ranked and ranked[0][1] is False and not turning:
                         turning.append(last_play[0])
                     others.extend((*theirs, w) for w, _ in ranked[1:])
-                reply = by_word.get(word) or ways[-1]
+                kept = by_word.get(word) or ways[-1]
                 theirs.append(word)
-            way.append(reply)
+                way.append(kept)
+                words.append(said(asked.frame, kept))
+                return asked.given(kept)
+            way.append(asked.kept(reply))
             words.append(said(frame, reply))
             return reply
 

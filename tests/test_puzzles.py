@@ -626,3 +626,57 @@ def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None
         return after[0]
 
     assert game() == game()
+
+
+def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):
+    """The search keeps the options of a question in an order of its own. It was told the answers in the order Forge asks in,
+    and defended in another game: it broke off, or let a losing line through (2026-12-24)."""
+    from fcsim.forge import judge, workshop
+    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.solve import Follower
+
+    design = {"name": "ring", "idea": "", "me": {"life": 5, "battlefield": ["Plains", "Plains", "Plains", "Plains", "Swamp", "Swamp", "Mahamoti Djinn"],
+                                               "hand": ["Oblivion Ring", "Erase", "Infernal Grasp"]},
+              "them": {"life": 5, "battlefield": ["Island", "Plains", "Peacekeeper", "Ghostly Prison"], "hand": ["Turn Aside", "Demystify"]}}
+    (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
+    design, = workshop.read_designs(tmp_path / "it.json")
+    search, why = workshop.proved(worker, design, 40)
+    assert search, why
+    now: dict = {}
+
+    class Told:  # the strategy has to hear what the opponents answer
+        def run_puzzle(self, cmd, answer, **more):
+            now["at"] = Follower(search.book())
+
+            def both(frame):
+                mine = frame["seat"] == 0
+                if mine:
+                    now["says"] = now["at"].solver(frame)
+                reply = answer(frame)
+                if not mine:
+                    now["at"].heard(frame, reply)
+                return reply
+
+            return worker.run_puzzle(cmd, both, **more)
+
+    class Pilot:
+        runner, calls, fallbacks, cost_usd = None, 0, 0, 0.0
+
+        def __init__(self, passes):
+            self.passes, self.history = passes, []
+
+        def _keep_plan(self, *_):
+            pass
+
+        def decide(self, frame):
+            pick = next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)
+            reply = {"choices": [pick]} if self.passes else dict(now["says"])
+            self.history.append({"decision": frame["decision"], "labels": []})
+            return reply
+
+    puzzle = {"id": "ring", "to_move": design["position"]["names"][0], "position": design["position"], "shown": {"hands": True, "library": True}}
+    for passes in (False, True):
+        monkeypatch.setattr(judge, "pilot_of", lambda *_, passes=passes: Pilot(passes))
+        with ForgeWorker(one_core=True) as helper:
+            row = judge.attempt(Told(), helper, puzzle, lambda: None)
+        assert row["solved"] is not passes, row["why"]

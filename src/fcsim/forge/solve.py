@@ -219,7 +219,7 @@ class Search:
             mine = frame["seat"] == self.solver
             if frame["decision"] == "choose_action":
                 since.clear()
-            if frame.get("undone") and path:
+            if frame.get("undone") and path and len(way) >= len(forced):  # what is forced was so in the game it is taken from
                 # the last play was taken back (Fling, at the creature sacrificed to it): no one is better off for having tried,
                 # and Forge does not forget it quite, so the game that follows is not the one it looks like
                 before, i = path[-1]
