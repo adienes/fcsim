@@ -82,7 +82,8 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[
     if frame.get("ordered") and lo == hi == len(options):
         orders = list(itertools.islice(itertools.permutations(range(len(options))), 7))
         return [{"choices": list(o)} for o in (orders if len(orders) <= 6 else orders[:1])]
-    pool = [i for i, o in enumerate(options) for _ in range(min(hi, o.get("copies", 1)) if frame.get("repeats") else 1)]
+    once = 1 if any("copies" in o for o in options) else hi  # one mode of Fiery Confluence, three times
+    pool = [i for i, o in enumerate(options) for _ in range(min(hi, o.get("copies", once)) if frame.get("repeats") else 1)]
     picks: dict[tuple[str, ...], list[int]] = {}
     for n in range(min(hi, len(pool)), lo - 1, -1):
         for pick in itertools.islice(itertools.combinations(pool, n), 4000):
