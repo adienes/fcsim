@@ -78,6 +78,11 @@ final class SeatMemory {
         seen.add(cardId);
     }
 
+    /** Whether this seat has seen the card, wherever it is now. */
+    boolean knows(Card c) {
+        return seen.contains(c.getId());
+    }
+
     /** What the seat sees now: its hand, and every face-up card in a public zone. */
     void observe(Game game) {
         saw(viewer.getCardsIn(ZoneType.Hand));

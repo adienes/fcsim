@@ -432,3 +432,12 @@ def test_a_second_combat_is_asked_about_like_the_first(worker) -> None:
     position = _position({"hand": "World at War;Shock", "battlefield": ";".join(["Mountain"] * 6 + ["Hill Giant"])}, {"life": 20})
     play(worker, position, 0, mine, first_answer, seed=1)
     assert asked == [9, 9]
+
+
+def test_a_card_in_a_hand_the_solver_is_shown_can_be_named(worker) -> None:
+    from fcsim.forge.solve import Search
+
+    # Cabal Therapy, then the Dragon, then Cabal Therapy again for the Dragon: the opponent's Counterspell was no name on offer (2026-12-23)
+    mine = {"hand": "Cabal Therapy;Kokusho, the Evening Star", "battlefield": ";".join(["Swamp"] * 7)}
+    theirs = {"life": 5, "hand": "Counterspell;Swords to Plowshares", "battlefield": "Island;Island;Plains"}
+    assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=60).solve()

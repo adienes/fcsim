@@ -63,8 +63,9 @@ def answer_schema(frame: dict) -> dict:
                      "minItems": lo, "maxItems": hi}
     if not frame.get("repeats"):
         choices["uniqueItems"] = True
+    name = {"name": {"type": "string", "maxLength": 150}} if any(o.get("write") for o in frame.get("options") or []) else {}
     return {"type": "object", "additionalProperties": False, "required": ["choices", "why"],
-            "properties": {"choices": choices, "why": _WHY, "plan": _PLAN}}
+            "properties": {"choices": choices, **name, "why": _WHY, "plan": _PLAN}}
 
 
 def check_answer(frame: dict, data: object) -> str | None:
@@ -91,6 +92,8 @@ def check_answer(frame: dict, data: object) -> str | None:
         copies = options[c].get("copies")
         if copies is not None and times > copies:
             return f"option {c} was chosen {times} times and has {copies} copies"
+        if options[c].get("write") and not str(data.get("name") or "").strip():
+            return f"option {c} needs the card's name in `name`"
     if frame.get("groups"):
         per_group = Counter(options[c].get("group") for c in choices)
         for g in range(len(frame["groups"])):
@@ -108,7 +111,8 @@ def chosen_labels(frame: dict, data: dict) -> list[str]:
     if is_number_frame(frame):
         return [str(data.get("number"))]
     options = frame.get("options") or []
-    return [options[c]["label"] for c in data.get("choices") or [] if isinstance(c, int) and 0 <= c < len(options)]
+    return [f"Another card: {data.get('name')}" if options[c].get("write") else options[c]["label"]
+            for c in data.get("choices") or [] if isinstance(c, int) and 0 <= c < len(options)]
 
 
 PRIMER_MAX_CHARS = 12000
@@ -401,7 +405,7 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
 
 # Option keys the renderer does not print as facts: the label says it, or it is for code (ids, groups, kinds).
 _NOT_FACTS = frozenset({"index", "label", "text", "group", "id", "card_id", "defender_id", "attacker_id", "action", "kind",
-                        "decline", "value", "copies", "by_hand"})
+                        "decline", "value", "copies", "by_hand", "write"})
 
 
 def _fmt_fact(key: str, value: object) -> str:
@@ -520,7 +524,7 @@ class Pilot:
             "decision": frame.get("decision", ""),
             "source": frame.get("source", ""),
             "title": frame.get("title", ""),
-            **({"number": data.get("number")} if is_number_frame(frame) else {"choices": data.get("choices")}),
+            **({"number": data.get("number")} if is_number_frame(frame) else {"choices": data.get("choices"), **({"name": data["name"]} if data.get("name") else {})}),
             "labels": chosen_labels(frame, data),
             "why": str(data.get("why", "")),
             **({"plan": str(data["plan"])} if data.get("plan") else {}),
@@ -640,7 +644,7 @@ class SeatAgent(Pilot):
         self.cost_usd += past["cost_usd"] or 0.0
         self.unpriced_calls += past["cost_usd"] is None
         self._keep_plan(past.get("plan"), past["round"])
-        data = {k: past[k] for k in ("number", "choices", "why", "plan") if k in past}
+        data = {k: past[k] for k in ("number", "choices", "name", "why", "plan") if k in past}
         if now != then:
             data["choices"] = [now.index(then[i]) for i in data["choices"]]
         return self._record(frame, data, past["seconds"], past["cost_usd"])
@@ -720,7 +724,7 @@ class RandomPilot(Pilot):
     def answer(self, frame: dict) -> dict:
         if is_number_frame(frame):
             return {"number": self.rng.randint(frame["number_min"], frame["number_max"]), "why": "random"}
-        options = frame.get("options") or []
+        options = [o for o in frame.get("options") or [] if not o.get("write")]  # no name of its own to write
         if frame.get("groups"):
             by_group: dict[int, list[int]] = {}
             for o in options:

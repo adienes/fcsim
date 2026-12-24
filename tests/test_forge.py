@@ -550,6 +550,13 @@ def test_cli_parses_forge_subcommands():
     assert a3.deck == "gandalf"
 
 
+def test_an_option_to_write_a_name_needs_the_name():
+    frame = {"decision": "choose_entity", "options": [{"index": 0, "label": "Shock"}, {"index": 1, "label": "Another card", "write": True}], "min": 1, "max": 1}
+    assert "name" in answer_schema(frame)["properties"] and "name" not in answer_schema({**frame, "options": frame["options"][:1]})["properties"]
+    assert check_answer(frame, {"choices": [1], "why": ""}) == "option 1 needs the card's name in `name`"
+    assert check_answer(frame, {"choices": [1], "name": "Opt", "why": ""}) is None and check_answer(frame, {"choices": [0], "why": ""}) is None
+
+
 def test_format_choose_number_and_type_entity():
     # A range too wide to list is asked as a bounded number; a short one comes as options like any other choice.
     num_prompt = format_decision_prompt(_X)
@@ -899,13 +906,16 @@ def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(
 
 
 def _script(*steps):
-    """A pilot that answers in turn: a string picks the first option whose label has it, a list gives the indices."""
+    """A pilot that answers in turn: a string picks the first option whose label has it, a list gives the indices, a dict is
+    the answer."""
     queue = list(steps)
 
     def pick(frame: dict) -> dict:
         want = queue.pop(0) if queue else None
         if isinstance(want, list):
             return {"choices": want, "why": "probe"}
+        if isinstance(want, dict):
+            return {**want, "why": "probe"}
         options = frame.get("options") or []
         for o in options:
             if isinstance(want, str) and want in o["label"]:
@@ -1044,8 +1054,18 @@ def test_bridge_the_pilot_names_a_card_it_has_seen(forge_worker):
                                        "their_battlefield": ["Sol Ring", "Grim Monolith", "Island"]},
                         "Cast Pithing Needle", "Grim Monolith")
     names = [o["label"] for o in frames[1]["options"]]
-    assert {"Grim Monolith", "Sol Ring"} <= set(names) and names[-1] == "Another name (Forge's AI names one)"
+    assert {"Grim Monolith", "Sol Ring"} <= set(names) and names[-1] == "Another card, its name written in `name`"
     assert "Pithing Needle (naming Grim Monolith)" in res["zones"]["battlefield"]
+
+
+def test_bridge_the_pilot_names_a_card_it_was_shown_or_any_other(forge_worker):
+    """2026-12-23: Cabal Therapy could not name the Counterspell in a hand the pilot had looked at, and any name of a card
+    not in view was Forge's AI's to choose."""
+    frames, res = _play(forge_worker, {"battlefield": ["Swamp"] * 2, "hand": ["Duress", "Cabal Therapy"], "their_hand": ["Counterspell", "Negate"], "steps": 2},
+                        "Cast Duress", "Negate", "Cast Cabal Therapy", "Opponent", "Counterspell")
+    assert sorted(res["their_zones"]["graveyard"]) == ["Counterspell", "Negate"]
+    unseen, res = _play(forge_worker, {"battlefield": ["Plains"], "hand": ["Pithing Needle"]}, "Cast Pithing Needle", {"choices": [2], "name": "sensei's divining top"})
+    assert unseen[1]["options"][2]["write"] and "Pithing Needle (naming Sensei's Divining Top)" in res["zones"]["battlefield"]
 
 
 @pytest.mark.parametrize("order", [[0, 1], [1, 0]])

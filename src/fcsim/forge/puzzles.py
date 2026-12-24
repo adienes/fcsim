@@ -101,7 +101,7 @@ def same_answer(frame: Mapping, past: Mapping) -> dict | None:
     now, then = _option_keys(frame), _option_keys(past)
     if any(then[i] not in now for i in past["choices"]):
         return None
-    return {"choices": [now.index(then[i]) for i in past["choices"]], "why": "recorded"}
+    return {"choices": [now.index(then[i]) for i in past["choices"]], **({"name": past["name"]} if past.get("name") else {}), "why": "recorded"}
 
 
 def save_positions(worker: ForgeWorker, ending: Ending, seats: list[dict]) -> list[tuple[dict, list[dict]]]:

@@ -509,6 +509,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /** The pilot's choices, checked against the frame's own rules; null when there are none to carry out (counted). */
+    /** The card name that came with the last answer, for the option that says to write one. */
+    private String written = "";
+
     private List<Integer> choose(String kind, JsonObject f) {
         bounded(f);
         JsonObject resp = askLlm(kind, f);
@@ -524,6 +527,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         for (JsonElement el : resp.getAsJsonArray("choices")) {
             out.add(el.getAsInt());
         }
+        written = resp.has("name") && resp.get("name").isJsonPrimitive() ? resp.get("name").getAsString().trim() : "";
         llmAnswers++;
         return out;
     }
@@ -3140,8 +3144,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * A card name to choose (Pithing Needle, Demonic Consultation, Meddling Mage): the pilot picks among the names that
-     * fit of the cards it has seen, its own and those in public zones; "another name" leaves it to Forge's AI (counted).
+     * A card name to choose (Pithing Needle, Demonic Consultation, Meddling Mage, Cabal Therapy): the pilot picks among the
+     * names that fit of the cards it has seen, its own, those in public zones and hidden ones it was shown, or writes any
+     * other card's name. Until 2026-12-23 no card seen in a hand was offered, and "another name" was Forge's AI's to choose.
+     * The puzzle solver may name what any card in the game is called, for either side.
      */
     @Override
     public String chooseCardName(SpellAbility sa, Predicate<ICardFace> cpp, String valid, String message) {
@@ -3150,9 +3156,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         try {
             Map<String, ICardFace> seen = new TreeMap<>();
+            memory.attach(game);
+            memory.observe(game);
             for (Card c : game.getCardsInGame()) {
                 ZoneType z = c.getZone() != null ? c.getZone().getZoneType() : null;
-                boolean known = player.equals(c.getOwner()) || (z != null && !z.isHidden() && !(z == ZoneType.Exile && c.isFaceDown()));
+                boolean known = lean || player.equals(c.getOwner()) || memory.knows(c) || (z != null && !z.isHidden() && !(z == ZoneType.Exile && c.isFaceDown()));
                 if (!known || c.isToken() || c.getRules() == null) {
                     continue;
                 }
@@ -3162,17 +3170,27 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                 }
             }
-            if (!seen.isEmpty()) {
+            if (!seen.isEmpty() || !lean) {
                 List<String> names = new ArrayList<>(seen.keySet());
                 JsonArray opts = new JsonArray();
                 for (String n : names) {
                     option(opts, n);
                 }
-                option(opts, "Another name (Forge's AI names one)").addProperty("other", true);
+                if (!lean) {
+                    option(opts, "Another card, its name written in `name`").addProperty("write", true);
+                }
                 List<Integer> picked = choose("choose_entity", frame(sourceName(sa), message != null && !message.isEmpty()
                         ? StateSerializer.clip(message, 200) : "Name a card", spellText(sa), opts, 1, 1));
                 if (picked != null && picked.get(0) < names.size()) {
                     return names.get(picked.get(0));
+                }
+                if (picked != null) {
+                    ICardFace face = written.isEmpty() ? null : forge.StaticData.instance().getCommonCards().getFaceByName(written.split(" // ")[0].trim());
+                    if (face != null && (cpp == null || cpp.test(face))) {
+                        return face.getName();
+                    }
+                    fallback("name: " + (face == null ? "no card is called " : "this may not be named: ") + written);
+                    return super.chooseCardName(sa, cpp, valid, message);
                 }
             }
         } catch (Exception e) {
@@ -3180,7 +3198,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseCardName: " + e);
             return super.chooseCardName(sa, cpp, valid, message);
         }
-        fallback("name: Forge's AI names a card no card in view has");
+        fallback("name: Forge's AI names a card");
         return super.chooseCardName(sa, cpp, valid, message);
     }
 

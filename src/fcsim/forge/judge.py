@@ -91,7 +91,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
                     if "fallback_ai" in reply:
                         past = {"fallback": reply.get("reason", "")}
                     else:
-                        past = {**pilot.history[-1], "reply": {k: reply[k] for k in ("choices", "number") if k in reply}}
+                        past = {**pilot.history[-1], "reply": {k: reply[k] for k in ("choices", "number", "name") if k in reply}}
                     given[tuple(words)] = past
                 else:
                     pilot._keep_plan(past.get("plan"), past.get("round", 0))
