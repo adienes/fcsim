@@ -404,6 +404,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         req.addProperty("seat", seatIndex);
         req.addProperty("seat_name", player.getName());
         req.addProperty("decision", decisionType);
+        StateSerializer.watch(game);
         if (lean) {
             req.addProperty("key", positionKey());
             req.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
@@ -680,8 +681,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /** A creature in combat: name, power/toughness and keywords. */
-    private static String creatureLabel(Card c) {
-        return c.getName() + ptText(c) + keywordsText(c);
+    private String creatureLabel(Card c) {
+        return StateSerializer.knownName(c, player) + ptText(c) + keywordsText(c);
     }
 
     private String entityLabel(GameEntity ge) {
@@ -691,7 +692,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (ge instanceof Card c) {
             String ctrl = c.getController() != null ? (c.getController().equals(player) ? "yours" : c.getController().getName() + "'s") : "";
             String zone = c.getZone() != null ? c.getZone().getZoneType().name() : "";
-            return c.getName() + ptText(c) + " (" + ctrl + ", " + zone + ")";
+            return StateSerializer.knownName(c, player) + ptText(c) + " (" + ctrl + ", " + zone + ")";
         }
         return ge.getName();
     }
@@ -714,9 +715,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /** A card to choose: name, mana cost and types; its text when the list is short enough to read. */
-    private static void cardOption(JsonArray opts, Card c, boolean withText) {
+    private void cardOption(JsonArray opts, Card c, boolean withText) {
         String cost = c.getManaCost() != null && !c.getManaCost().isNoCost() ? " " + c.getManaCost() : "";
-        JsonObject o = option(opts, c.getName() + cost + " — " + c.getType());
+        JsonObject o = option(opts, StateSerializer.knownName(c, player) + cost + " — " + c.getType());
         o.addProperty("id", c.getId());
         o.addProperty("mana_value", c.getCMC());
         if (withText) {
@@ -872,7 +873,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return "#" + c.getId();
         }
         return c.getController().getId() + "|" + c.getName() + "|" + c.isTapped() + "|" + c.isToken() + "|" + c.isSick() + "|"
-                + creatureLabel(c) + "|" + StateSerializer.countersOf(c);
+                + ptText(c) + keywordsText(c) + "|" + StateSerializer.countersOf(c);
     }
 
     /** The creatures as the pilot is asked about them: each alone in a combat of ordinary size, else in batches alike. */
@@ -899,7 +900,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return new ArrayList<>(byKey.values());
     }
 
-    private static String batchLabel(List<Card> batch) {
+    private String batchLabel(List<Card> batch) {
         return creatureLabel(batch.get(0)) + (batch.size() > 1 ? " x" + batch.size() + " (they all do the same)" : "");
     }
 
@@ -2791,7 +2792,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         int n = taken.merge(kind, 1, Integer::sum) - 1;
                         combat.addBlocker(kind.get(n / need % kind.size()), b);
                     }
-                    blocks.add(batchLabel(optBlockers.get(i)) + " blocks " + kind.get(0).getName());
+                    blocks.add(batchLabel(optBlockers.get(i)) + " blocks " + StateSerializer.knownName(kind.get(0), player));
                 }
                 last = blocks.isEmpty() ? "no blocks" : StateSerializer.clip(String.join(", ", blocks), 1500);
                 err = CombatUtil.validateBlocks(combat, defender);

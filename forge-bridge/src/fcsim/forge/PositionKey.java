@@ -57,7 +57,7 @@ final class PositionKey {
             for (ZoneType z : new ZoneType[] {ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile, ZoneType.Command}) {
                 List<String> names = new ArrayList<>();
                 for (Card c : p.getCardsIn(z)) {
-                    names.add(c.getName() + (c.isImmutable() ? c.getOracleText() + remembered(c) : "") + counters(c) + (c.isFaceDown() ? "?" : "") + given(c));
+                    names.add(name(c) + (c.isImmutable() ? c.getOracleText() + remembered(c) : "") + counters(c) + (c.isFaceDown() ? "?" : "") + given(c));
                 }
                 Collections.sort(names);
                 all.append(z).append(names);
@@ -232,13 +232,18 @@ final class PositionKey {
         return all.isEmpty() ? "" : all.toString();
     }
 
+    /** A card's name, also face down: until 2026-12-24 any two face-down creatures were the same one. */
+    private static String name(Card c) {
+        return c.isFaceDown() ? "?" + c.getName(c.getState(forge.card.CardStateName.Original)) : c.getName();
+    }
+
     static String permanent(Card c) {
         return permanent(c, true);
     }
 
     /** `now`: whether it is tapped or has just come, which is nothing to a trigger that it set off, and often is over by then. */
     private static String permanent(Card c, boolean now) {
-        StringBuilder s = new StringBuilder(c.getName());
+        StringBuilder s = new StringBuilder(name(c));
         s.append(c.isToken() ? "#" : "").append(remembered(c));
         for (Object chosen : new Object[] {c.getChosenMode(), c.getChosenNumber(), c.getChosenPlayer(), c.getNamedCard(), c.isMonstrous() ? "M" : "",
                 c.isRingBearer() ? "R" : "", c.isGoaded() ? "G" : "", c.getShieldCount() > 0 ? "s" + c.getShieldCount() : "", c.getClassLevel() > 1 ? "l" + c.getClassLevel() : ""}) {

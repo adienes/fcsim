@@ -943,3 +943,21 @@ def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
     search, why = workshop.proved(worker, workshop.read_designs(tmp_path / "it.json")[0], 60)
     assert search and len(search.nodes) < 1000, why
+
+
+def test_a_creature_turned_face_down_in_plain_view_keeps_its_name(worker, tmp_path):
+    """After Ixidron every creature was " 2/2", one's own too, and to the search any two of them were the same (2026-12-24)."""
+    lands = ["Island"] * 4 + ["Mountain"] * 4
+    position = position_of(tmp_path, {"battlefield": ["Skirk Marauder", "Battering Craghorn", *lands], "hand": ["Ixidron"]}, {"life": 20, "battlefield": ["Exalted Angel", "Giant Spider"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame.get("options") or []]
+        asked.append((frame, labels))
+        cast = next((i for i, label in enumerate(labels) if label.startswith("Cast Ixidron")), None)
+        return {"end_game": True} if frame["decision"] == "declare_attackers" else {"choices": [cast]} if cast is not None else first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert any("Activate Skirk Marauder (face down): Morph {2}{R}" in label for _, labels in asked for label in labels), asked[-1][1]
+    attack = json.dumps(asked[-1][0])
+    assert all(f"{name} (face down) 2/2" in attack for name in ("Skirk Marauder", "Battering Craghorn")), attack[:1500]

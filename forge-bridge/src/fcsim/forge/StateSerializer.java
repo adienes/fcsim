@@ -25,8 +25,10 @@ import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Serializes the Forge Game state from a specific seat's perspective (respecting hidden info).
@@ -253,7 +255,7 @@ public final class StateSerializer {
                 totalLands++;
                 if (!c.isTapped()) untappedLands++;
             }
-            bfArr.add(serializePermanent(c));
+            bfArr.add(serializePermanent(c, viewer));
         }
         po.add("battlefield", bfArr);
         po.addProperty("lands_total", totalLands);
@@ -441,14 +443,16 @@ public final class StateSerializer {
     /** As much of a card's text as is shown: at 400 the last ability of a long card was cut off. */
     static final int CARD_TEXT = 900;
 
-    public static JsonObject serializePermanent(Card c) {
+    public static JsonObject serializePermanent(Card c, Player viewer) {
         JsonObject o = new JsonObject();
         o.addProperty("id", c.getId());
-        o.addProperty("name", c.getName());
+        o.addProperty("name", knownName(c, viewer));
         o.addProperty("types", c.getType().toString());
         if (!c.isFaceDown() && !c.getOracleText().isEmpty()) {
             // what it does: the prompt shows it once a conversation (agent.py); until 2026-12-19 a permanent was its name
             o.addProperty("text", clip(c.getOracleText(), CARD_TEXT));
+        } else if (c.isFaceDown() && known(c, viewer)) {
+            o.addProperty("text", "Face down, a 2/2 without abilities. Face up: " + clip(c.getState(CardStateName.Original).getOracleText(), CARD_TEXT));
         }
         if (c.isTapped()) o.addProperty("tapped", true);
         if (c.isCommander()) o.addProperty("is_commander", true);
@@ -539,7 +543,29 @@ public final class StateSerializer {
 
     /** Whether a player may look at a face-down card: one that Forge lets them look at, or one they may play. */
     static boolean mayLook(Card c, Player viewer) {
-        return viewer != null && (c.mayPlayerLook(viewer) || !c.mayPlay(viewer).isEmpty());
+        return viewer != null && (c.mayPlayerLook(viewer) || !c.mayPlay(viewer).isEmpty()
+                || viewer.equals(c.getController()) && (c.isInZone(ZoneType.Battlefield) || c.isInZone(ZoneType.Stack)));
+    }
+
+    /** The permanents of each game that all have seen face up where they are, by the turn they came: what is turned face
+     *  down later (Ixidron, Backslide) is no secret. Until 2026-12-24 it was " 2/2" to everybody, its controller too. */
+    private static final Map<Game, Map<Integer, Integer>> SEEN = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /** To be told of at every decision, whoever makes it. */
+    static void watch(Game game) {
+        Map<Integer, Integer> before = SEEN.getOrDefault(game, Map.of());
+        Map<Integer, Integer> now = new HashMap<>();
+        for (Card c : game.getCardsIn(ZoneType.Battlefield)) {
+            if (!c.isFaceDown() || Integer.valueOf(c.getTurnInZone()).equals(before.get(c.getId()))) {
+                now.put(c.getId(), c.getTurnInZone());
+            }
+        }
+        SEEN.put(game, now);
+    }
+
+    /** Whether a viewer knows what a card is. */
+    static boolean known(Card c, Player viewer) {
+        return !c.isFaceDown() || mayLook(c, viewer) || c.isInZone(ZoneType.Battlefield) && SEEN.getOrDefault(c.getGame(), Map.of()).containsKey(c.getId());
     }
 
     /** A card's name as the viewer knows it. Forge names a face-down card's state "", so until 2026-12-19 a hideaway or
@@ -549,7 +575,7 @@ public final class StateSerializer {
             return c.getName();
         }
         String name = c.getName(c.getState(CardStateName.Original));
-        return mayLook(c, viewer) && name != null && !name.isEmpty() ? name + " (face down)" : "a face-down card";
+        return known(c, viewer) && name != null && !name.isEmpty() ? name + " (face down)" : "a face-down card";
     }
 
     public static String clip(String s, int max) {
