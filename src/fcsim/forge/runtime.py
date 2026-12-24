@@ -496,7 +496,11 @@ class ForgeWorker:
             else None
         )
         while True:
-            frame = self._read_frame(deadline=deadline)
+            try:
+                frame = self._read_frame(deadline=deadline)
+            except ForgeTimeoutError:
+                self.kill()  # it is still at the game that hangs, and would leave the next one waiting as long (2026-12-24)
+                raise
             if frame is None:
                 tail = "\n".join(self._stderr_lines[-30:])
                 self.close()

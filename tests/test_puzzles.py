@@ -1015,3 +1015,21 @@ def test_a_land_whose_ability_waits_on_the_stack_is_told_from_the_one_beside_it(
     position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Island", "Island"]}, {"life": 20})
     Search(worker, position, 0).play(me, lambda frame: answers(frame, mine=False)[-1])
     assert len(offers[1]) == 2 and sum("its ability is on the stack" in label for label in offers[1]) == 1, offers[:2]
+
+
+def test_a_worker_that_hangs_is_replaced(worker, tmp_path):
+    """It was left at the game it hung on, and every later game waited for it until its own time was up (2026-12-24)."""
+    import time
+
+    from fcsim.forge.runtime import ForgeTimeoutError
+    from fcsim.forge.solve import Search, answers
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Mountain"], "hand": ["Shock"]}, {"life": 2})
+    search = Search(worker, position, 0, max_seconds=60)
+    search.play(lambda frame: answers(frame, mine=True)[-1], lambda frame: answers(frame, mine=False)[-1])
+    stuck = worker.proc
+    with pytest.raises(ForgeTimeoutError):
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20}, lambda frame: {"choices": [0]}, watchdog_seconds=0.000001)
+    assert stuck.poll() is not None
+    began = time.monotonic()
+    assert search.solve() and time.monotonic() - began < 30
