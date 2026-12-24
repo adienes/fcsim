@@ -1507,7 +1507,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         boolean ownWay = givesUpMore(ma);
                         boolean byHand = tapsByHand && mine && !results.isEmpty() && ma.getPayCosts() != null
                                 && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife); // Mana Confluence too
-                        if (!ownWay && !byHand && !(sacrificesItself(ma) && !results.isEmpty()) || failedKeysInState.contains(saKey(ma))
+                        // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
+                        // worth more in the graveyard (2026-12-24)
+                        if (!ownWay && !byHand && !(sacrificesItself(ma) && (offersEveryMana || !results.isEmpty())) || failedKeysInState.contains(saKey(ma))
                                 || !ma.canPlay() || !ComputerUtilCost.canPayCost(ma, player, false)
                                 || !alikeMana.add(sameKey(c) + ma.getDescription())) {
                             continue;

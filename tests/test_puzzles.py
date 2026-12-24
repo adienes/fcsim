@@ -770,6 +770,18 @@ def test_the_target_itself_can_be_sacrificed_to_the_ability(worker, tmp_path):
     assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)["won"], seen
 
 
+def test_an_artifact_can_be_sacrificed_for_mana_that_nothing_needs(worker, tmp_path):
+    """Heart of Ramos adds mana I cannot use, and Disciple of the Vault sees it go. With nothing else to do I was not asked
+    (2026-12-24)."""
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        wanted = next((i for i, label in enumerate(labels) if "Heart of Ramos: Sacrifice" in label or "1 life" in label or label.startswith("Yes")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"battlefield": ["Heart of Ramos", "Disciple of the Vault"]}, {"life": 1}, "MAIN2")
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, answer)["won"]
+
+
 def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):
     """Nothing said that the solver had to win now, and one planned to win next turn: sensible, and a miss (2026-12-24)."""
     from fcsim.forge import workshop
