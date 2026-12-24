@@ -39,6 +39,7 @@ from fcsim.forge.agent import (
 )
 from fcsim.forge.pod import _load_seat_specs
 from fcsim.forge.runtime import ForgeError, ForgeWorker
+from fcsim.forge.solve import as_done
 
 
 T = TypeVar("T")
@@ -381,7 +382,8 @@ def replies(frame: Mapping) -> list[dict] | None:
             ways = [w + [i] for w in ways for i in seen.values()]
             if len(ways) > REPLIES * 8:
                 return None
-        return [{"choices": w} for w in ways]
+        done = {as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], w)]): w for w in reversed(ways)}
+        return [{"choices": w} for w in sorted(done.values())]
     if frame["decision"] == "choose_action":
         plays = [i for i, o in enumerate(options) if "action" not in o]
         return [{"choices": [i]} for i in (*plays, next(i for i, o in enumerate(options) if o.get("action") == "pass"))]

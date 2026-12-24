@@ -176,8 +176,8 @@ def test_a_benchmark_set_is_spread_over_decks_and_tiers():
 
 def test_every_answer_to_a_block_is_tried_once():
     frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Bear"}, {"group": 1, "label": "Elf"}],
-             "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant", "Block Giant")]}
-    assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4]]
+             "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant #1", "Block Giant #2")]}
+    assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4], [1, 5]], "either giant, but both on one is another block than one on each"
 
 
 @pytest.mark.parametrize("path", PUZZLES, ids=lambda p: p.stem)
@@ -754,6 +754,30 @@ def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
     search, why = workshop.proved(worker, design, 30)
     assert search and search.runs < 40, why
+
+
+def test_blocking_each_of_two_alike_is_not_blocking_one_twice(worker, tmp_path):
+    """Two Bear Cubs read the same, so of the ways to block them with two Walls only "both on one" was tried, and a position was
+    proved won that one Wall for each defends (2026-12-24, "The Floor Gives Way")."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Wall of Stone", "Wall of Air"]})
+    assert not Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_yurlok_is_offered_though_his_mana_costs_mana(worker, tmp_path):
+    """His mana burns whoever cannot spend it, so it is a play; mana abilities that cost mana were only Forge's payer's (2026-12-24)."""
+    offered = []
+    position = position_of(tmp_path, {"battlefield": ["Yurlok of Scorch Thrash", "Swamp"], "hand": ["Shock"]}, {"life": 3})
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        offered.append(labels)
+        wanted = next((i for i, label in enumerate(labels) if label.startswith("Activate Yurlok")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    ended = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, lambda f: answer(f) if f["seat"] == 0 else first_answer(f))
+    assert ended["won"], offered
 
 
 def test_the_target_itself_can_be_sacrificed_to_the_ability(worker, tmp_path):

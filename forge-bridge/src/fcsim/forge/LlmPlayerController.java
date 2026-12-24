@@ -780,6 +780,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         c.getAttachedCards().forEach(a -> with.add(a.getName()));
         Collections.sort(with);
         with.forEach(a -> out.add("with " + a));
+        // of two creatures alike, the one a spell on the stack is aimed at is another matter to aim at (2026-12-24)
+        for (SpellAbilityStackInstance on : c.getGame().getStack()) {
+            for (SpellAbility sa = on.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
+                if (sa.usesTargeting() && sa.getTargets() != null && sa.getTargets().contains(c)) {
+                    out.add("targeted by " + on.getSourceCard().getName());
+                }
+            }
+        }
         return out;
     }
 
@@ -1506,7 +1514,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         told.put(ma, new PuzzleReplay.Play(c.getId(), PuzzleReplay.Kind.MANA, saKey(ma), met.merge("mana " + saKey(ma), 1, Integer::sum) - 1));
                         boolean ownWay = givesUpMore(ma);
                         boolean byHand = tapsByHand && mine && !results.isEmpty() && ma.getPayCosts() != null
-                                && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife); // Mana Confluence too
+                                // Mana Confluence too, and Yurlok's {1}, {T}, which gives every player mana
+                                && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife || p instanceof CostPartMana);
                         // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
                         // worth more in the graveyard (2026-12-24)
                         if (!ownWay && !byHand && !(sacrificesItself(ma) && (offersEveryMana || !results.isEmpty())) || failedKeysInState.contains(saKey(ma))
@@ -1554,9 +1563,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         Cost cost = ma.getPayCosts();
         if (cost == null || cost.isFree() && !cost.hasTapCost()) {
             return cost != null; // Vivi Ornitier's {0}
-        }
-        if (cost.hasManaCost()) {
-            return false;
         }
         for (forge.game.cost.CostPart part : cost.getCostParts()) {
             if (part instanceof CostPartWithList && !part.payCostFromSource() && !(part instanceof CostTapType)) {
@@ -2707,6 +2713,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             }
             List<String> eachKind = apart(attackerKinds.stream().map(k -> creatureLabel(k.get(0))).toList(), firsts(attackerKinds), null);
+            // Attackers nothing tells apart get a number: two blockers on one of them is another defence than one on each. Until
+            // 2026-12-24 both read the same, and a search that tries every defence tried only the first.
+            Map<String, Integer> times = new HashMap<>(), nth = new HashMap<>();
+            List<String> names = new ArrayList<>();
+            for (int k = 0; k < attackerKinds.size(); k++) {
+                Card a = attackerKinds.get(k).get(0);
+                names.add(a.getController().getName() + "'s " + creatureLabel(a) + eachKind.get(k));
+                times.merge(names.get(k), 1, Integer::sum);
+            }
+            for (int k = 0; k < names.size(); k++) {
+                String name = names.get(k);
+                if (times.get(name) > 1) {
+                    names.set(k, name + " #" + nth.merge(name, 1, Integer::sum));
+                }
+            }
             for (List<Card> batch : batches(eligibleBlockers, b -> false)) {
                 Card b = batch.get(0);
                 int g = groups.size();
@@ -2726,7 +2747,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     GameEntity target = combat.getDefenderByAttacker(a);
                     String at = target == null ? "" : target.equals(defender) ? " (attacking you)" : " (attacking " + target.getName() + ")";
                     String alike = kind.size() > 1 ? ", one of " + kind.size() + " alike (each blocker takes another)" : "";
-                    JsonObject o = option(opts, "Block " + a.getController().getName() + "'s " + creatureLabel(a) + eachKind.get(attackerKinds.indexOf(kind)) + at + alike);
+                    JsonObject o = option(opts, "Block " + names.get(attackerKinds.indexOf(kind)) + at + alike);
                     o.addProperty("group", g);
                     o.addProperty("attacker_id", a.getId());
                     int need = CombatUtil.getMinNumBlockersForAttacker(a, defender);

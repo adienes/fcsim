@@ -14,6 +14,7 @@ import itertools
 import json
 import math
 import random
+import re
 import sys
 import time
 from collections.abc import Callable, Iterator, Mapping
@@ -32,6 +33,9 @@ class TooWide(RuntimeError):
 
 class OutOfBudget(RuntimeError):
     """The search was stopped before it was done."""
+
+
+NUMBERED = re.compile(r" #\d+(?= \(attacking|,|$)")  # as the bridge tells attackers apart that read the same
 
 
 def said(frame: Mapping, reply: Mapping) -> str:
@@ -78,6 +82,15 @@ def spread(ways: list[list[int]], most: int) -> list[list[int]]:
     return [way for way in ways if tuple(way) in chosen]
 
 
+def as_done(did: list[tuple[str, str]]) -> str:
+    """An attack or a block as what tells it from others. Of attackers that read the same, which the bridge numbers ("Block Bear
+    Cub 2/2 #2"), it does not matter which one is blocked, but it does whether two blockers share one."""
+    on: dict[str, list[str]] = {}
+    for who, what in did:
+        on.setdefault(what if NUMBERED.search(what) else f"{who}: {what}", []).append(who)
+    return json.dumps(sorted((NUMBERED.sub("", what), sorted(who)) for what, who in on.items()))
+
+
 def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False, most: int = MOST_REPLIES) -> list[dict]:
     """The different answers to a question, those likeliest to matter first. For the player to move, too many are thinned out (a
     win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`. `by_hand`: also lands
@@ -103,8 +116,7 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
         ways = itertools.islice(itertools.product(*per), combats if mine else None)
         distinct: dict[str, dict] = {}
         for way in ways:  # creatures that are alike and do alike are one answer
-            reply = {"choices": list(way)}
-            distinct.setdefault(json.dumps(sorted((g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way))), reply)
+            distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way)]), {"choices": list(way)})
             if len(distinct) > combats:
                 raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]

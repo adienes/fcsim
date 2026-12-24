@@ -205,8 +205,9 @@ class Rehearsal(NamedTuple):
 def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
-    several things are chosen at once; "opponent" and "me" are the players as targets. What no item speaks of is passed, or
-    answered with the first there is.
+    several things are chosen at once; "opponent" and "me" are the players as targets. "then Cast Fling" waits until the stack is
+    empty, "after combat Cast Fling" for the second main phase. What no item speaks of is passed, not paid, or answered with
+    the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
     line = line or design
@@ -215,7 +216,12 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     def plain(text: str) -> str:  # without a creature's keywords and whose it is
         return re.sub(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, design['position']['names']))})'s ", "", text).lower()
 
-    todo = {side: [[plain(part.strip()) for part in item.split(" + ")] for item in given] for side, given in items.items()}
+    def due(frame: Mapping, item: str) -> bool:
+        busy = any(o["label"].startswith("Pass until the stack") for o in frame.get("options") or [])
+        return not (item.startswith(("then ", "after combat ")) and busy) and (not item.startswith("after combat ") or frame.get("phase") == "MAIN2")
+
+    given = {side: list(said) for side, said in items.items()}
+    todo = {side: [[plain(part.strip()) for part in re.sub("^(then|after combat) ", "", item).split(" + ")] for item in said] for side, said in items.items()}
     words: list[str] = []
     told: list[str] = []
     way: list[dict] = []
@@ -233,16 +239,17 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         except TooWide:
             ways = search._ways(frame, mine)
         says = [said(frame, w) for w in ways]
-        at = next((i for i, word in enumerate(says) if todo[mine] and fits(word, todo[mine][0])), None)
+        at = next((i for i, word in enumerate(says) if fits(word, todo[mine][0])), None) if todo[mine] and due(frame, given[mine][0]) else None
         if at is not None:
             todo[mine].pop(0)
+            given[mine].pop(0)
         elif not mine:
             quiet = search._ways(frame, False)[0]
             at = next((i for i, w in enumerate(ways) if w == quiet), len(ways) - 1)
         elif frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(says) if word.startswith("Pass"))
         else:
-            at = 0
+            at = next((i for i, word in enumerate(says) if word == "Don't pay"), 0)
         if mine:
             words.append(says[at])
         if len(ways) > 1:

@@ -47,7 +47,8 @@ class Defender:
             node: Node = self.search.nodes[key]
             asked, found = ([f["decision"], [o["label"] for o in f.get("options") or []]] for f in (frame, node.frame))
             if asked != found:
-                raise ValueError(f"the opponents' search is in another game: asked {asked}, it is at {found}"[:600])
+                only = [[label for label in a[1] if label not in b[1]] for a, b in ((asked, found), (found, asked))]
+                raise ValueError(f"the opponents' search is in another game: asked {asked[0]} with {only[0]} besides, it is at {found[0]} with {only[1]} besides; {len(way)} answers in"[:900])
             if self.search.settle(key, self.games) is False:
                 values = [t if isinstance(t, bool) or t is None else self.search.nodes[t].value for t in node.then]
             else:
