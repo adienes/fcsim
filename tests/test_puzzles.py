@@ -1044,3 +1044,13 @@ def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
         search = Search(worker, position, 0, max_seconds=60)
         search.doings = most
         assert search.solve() is won, most
+
+
+def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
+    """Hidetsugu's Second Rite kills at exactly 10 life, unless Adarkar Wastes brings its owner to 9 first. Lands were only
+    tapped to pay for something, so that answer was never tried (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": ["Mountain"] * 4, "hand": ["Hidetsugu's Second Rite"]}
+    for land, won in (("Plains", True), ("Adarkar Wastes", False), ("City of Brass", False), ("Mana Confluence", False), ("Adarkar Wastes|Tapped", True)):
+        assert Search(worker, position_of(tmp_path, mine, {"life": 10, "battlefield": [land]}), 0, max_seconds=60).solve() is won, land

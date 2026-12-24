@@ -1023,7 +1023,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : sa.isManaAbility() ? "mana" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
-        if (sa.isManaAbility() && sa.getPayCosts() != null && sa.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
+        if (sa.isManaAbility() && sa.getPayCosts() != null && sa.getPayCosts().hasOnlySpecificCostType(CostTap.class) && !doesMore(sa)) {
             o.addProperty("by_hand", true); // a land tapped for its mana: a search leaves these to Forge's payer
         }
     }
@@ -1531,7 +1531,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                 && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife || p instanceof CostPartMana);
                         // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
                         // worth more in the graveyard (2026-12-24)
-                        if (!ownWay && !byHand && !(sacrificesItself(ma) && (offersEveryMana || !results.isEmpty())) || failedKeysInState.contains(saKey(ma))
+                        // and a land that hurts or feeds someone when it is tapped: at exactly 10 life an opponent's Adarkar
+                        // Wastes is an answer to Hidetsugu's Second Rite (2026-12-24)
+                        boolean forItself = offersEveryMana && doesMore(ma);
+                        if (!ownWay && !byHand && !forItself && !(sacrificesItself(ma) && (offersEveryMana || !results.isEmpty())) || failedKeysInState.contains(saKey(ma))
                                 || !ma.canPlay() || !ComputerUtilCost.canPayCost(ma, player, false)
                                 || !alikeMana.add(sameKey(c) + ma.getDescription())) {
                             continue;
@@ -1583,6 +1586,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         }
         return false;
+    }
+
+    /** Whether tapping it for its mana does something else besides. */
+    private static boolean doesMore(SpellAbility ma) {
+        Cost cost = ma.getPayCosts();
+        return ma.getSubAbility() != null || cost != null && cost.getCostParts().stream().anyMatch(p -> p instanceof CostPayLife)
+                || ma.getHostCard().getTriggers().stream().anyMatch(t -> t.getMode() == forge.game.trigger.TriggerType.Taps || t.getMode() == forge.game.trigger.TriggerType.TapsForMana);
     }
 
     private static boolean sacrificesItself(SpellAbility ma) {
