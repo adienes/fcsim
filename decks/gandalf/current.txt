@@ -23,7 +23,7 @@
 1 Hallowed Fountain
 1 Harmonic Prodigy
 1 Irenicus's Vile Duplication
-7 Island
+8 Island
 1 Swan Song
 1 Jace, Vryn's Prodigy
 1 Akroma's Will
@@ -39,11 +39,12 @@
 1 Minamo, School at Water's Edge
 1 Misty Rainforest
 1 Mizzix's Mastery
-2 Mountain
+1 Mountain
+1 Cascade Bluffs
 1 Mystic Sanctuary
-1 Narset's Reversal
+1 Full Throttle
 1 Otawara, Soaring City
-2 Plains
+1 Plains
 1 Plaza of Heroes
 1 Polluted Delta
 1 Ponder
@@ -64,14 +65,14 @@
 1 Sea of Clouds
 1 Path to Exile
 1 Sol Ring
-1 Spectator Seating
+1 Sink into Stupor
 1 Steam Vents
 1 Surge to Victory
 1 Ancestral Vision
 1 Swords to Plowshares
 1 Talisman of Creativity
 1 Talisman of Progress
-1 Talrand, Sky Summoner
+1 Kykar, Wind's Fury
 1 Temporal Manipulation
 1 Time Warp
 1 Training Center
@@ -86,8 +87,8 @@
 1 Alania, Divergent Storm
 1 Chameleon, Master of Disguise
 1 River's Rebuke
-1 Gale, Waterdeep Prodigy
+1 World at War
 1 Brainstorm
-1 Boon of the Wish-Giver
+1 Wheel of Fate
 
 1 Gandalf, Party Guest
