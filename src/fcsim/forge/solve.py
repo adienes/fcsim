@@ -16,7 +16,7 @@ import math
 import random
 import sys
 import time
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 
 from fcsim.forge.runtime import ForgeWorker, in_order
@@ -44,11 +44,44 @@ def said(frame: Mapping, reply: Mapping) -> str:
     return " / ".join(labels if frame.get("ordered") else sorted(labels))
 
 
-def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False) -> list[dict]:
-    """The different answers to a question, those likeliest to matter first. For the player to move, too many are cut to the
-    first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`. `by_hand`: also lands
+def picks(options: list[dict], room: list[int], n: int) -> Iterator[list[int]]:
+    """The different ways to choose `n` of the options, each up to `room` times and those that say the same being one: the
+    first options before the others."""
+    alike: dict[str, list[int]] = {}
+    for i, o in enumerate(options):
+        alike.setdefault(o["label"], []).extend([i] * room[i])
+    kinds = list(alike.values())
+    after = [sum(map(len, kinds[k:])) for k in range(len(kinds) + 1)]
+
+    def rest(k: int, n: int) -> Iterator[list[int]]:
+        if n == 0:
+            yield []
+        elif n <= after[k]:
+            for some in range(min(n, len(kinds[k])), -1, -1):
+                for more in rest(k + 1, n - some):
+                    yield kinds[k][:some] + more
+
+    return rest(0, n)
+
+
+def spread(ways: list[list[int]], most: int) -> list[list[int]]:
+    """At most `most` of them, of every number of cards: the first and the last, and evenly between."""
+    sizes: dict[int, list[list[int]]] = {}
+    for way in ways:
+        sizes.setdefault(len(way), []).append(way)
+    left, kept = most, []
+    for k, some in enumerate(sorted(sizes.values(), key=len)):  # what the small ones do not need goes to the others
+        n = max(1, min(len(some), left // (len(sizes) - k)))
+        left -= n
+        kept += some if n == len(some) else [some[round(i * (len(some) - 1) / max(1, n - 1))] for i in range(n)]
+    chosen = {tuple(way) for way in kept}
+    return [way for way in ways if tuple(way) in chosen]
+
+
+def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False, most: int = MOST_REPLIES) -> list[dict]:
+    """The different answers to a question, those likeliest to matter first. For the player to move, too many are thinned out (a
+    win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`. `by_hand`: also lands
     tapped for their mana with nothing to pay yet, which are otherwise left to Forge's payer."""
-    most = MOST_REPLIES
     if "number_min" in frame:
         lo, hi = frame["number_min"], frame["number_max"]  # up to 2**31: never written out
         if hi - lo < most:
@@ -84,14 +117,14 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
         orders = list(itertools.islice(itertools.permutations(range(len(options))), 7))
         return [{"choices": list(o)} for o in (orders if len(orders) <= 6 else orders[:1])]
     once = 1 if any("copies" in o for o in options) else hi  # one mode of Fiery Confluence, three times
-    pool = [i for i, o in enumerate(options) for _ in range(min(hi, o.get("copies", once)) if frame.get("repeats") else 1)]
-    picks: dict[tuple[str, ...], list[int]] = {}
-    for n in range(min(hi, len(pool)), lo - 1, -1):
-        for pick in itertools.islice(itertools.combinations(pool, n), 4000):
-            picks.setdefault(tuple(sorted(options[i]["label"] for i in pick)), list(pick))
-    if len(picks) > most and not mine:
-        raise TooWide(frame.get("title", ""))
-    return [{"choices": p} for p in list(picks.values())[:most]]
+    room = [min(hi, o.get("copies", once)) if frame.get("repeats") else 1 for o in options]
+    ways = [way for n in range(min(hi, sum(room)), lo - 1, -1) for way in itertools.islice(picks(options, room, n), 20_000)]
+    if len(ways) > most:
+        if not mine:
+            raise TooWide(frame.get("title", ""))
+        # until 2026-12-24 these were the first ones, so of eight mana no more than six could be red, and no one discarded nothing
+        ways = spread(ways, most)
+    return [{"choices": way} for way in ways]
 
 
 class Sorted:
@@ -176,11 +209,12 @@ class Search:
         self.luck: dict[tuple[bool, int], list[int]] = {}  # how often an answer, by what it says, was on the winning side
 
     combats = MOST_COMBATS
+    replies = MOST_REPLIES
     hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        return answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine)
+        return answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies)
 
     # -- one game ----------------------------------------------------------------------------------
 
@@ -564,7 +598,7 @@ class Follower:
 
     def solver(self, frame: dict) -> dict:
         page = self._page(frame)
-        for reply in answers(frame, mine=True, by_hand=True):
+        for reply in answers(frame, mine=True, by_hand=True, most=100_000):  # what it says may not be among the first
             if page and said(frame, reply) == page["say"]:
                 self.at = page["then"]
                 return reply

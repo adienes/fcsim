@@ -782,6 +782,22 @@ def test_an_artifact_can_be_sacrificed_for_mana_that_nothing_needs(worker, tmp_p
     assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, answer)["won"]
 
 
+def test_every_number_of_cards_and_every_extreme_is_among_the_ways_to_choose():
+    """Of 21 mana all of it can be red, and of twelve cards none need be discarded. The first sixty ways were tried, which had
+    neither, and a published puzzle (PS_FIN3) could not be won (2026-12-24)."""
+    from fcsim.forge.solve import MOST_REPLIES, answers, said
+
+    colors = {"decision": "choose_entity", "options": [{"label": c} for c in ("white", "blue", "black", "red", "green")], "min": 21, "max": 21, "repeats": True}
+    ways = [said(colors, a) for a in answers(colors, mine=True)]
+    assert len(ways) == len(set(ways)) == MOST_REPLIES and " / ".join(["white"] * 21) in ways and " / ".join(["green"] * 21) in ways
+    two = colors | {"options": [{"label": c} for c in ("blue", "red")]}
+    assert len(answers(two, mine=True)) == 22  # few enough to try them all
+    cards = {"decision": "choose_cards", "options": [{"label": f"card {n}"} for n in range(12)], "min": 0, "max": 2}
+    sizes = [len(a["choices"]) for a in answers(cards, mine=True)]
+    assert sizes == sorted(sizes, reverse=True) and len(sizes) == MOST_REPLIES and sizes.count(0) == 1 and sizes.count(1) == 12
+    assert len(answers(cards, mine=True, most=1000)) == 66 + 12 + 1
+
+
 def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):
     """Nothing said that the solver had to win now, and one planned to win next turn: sensible, and a miss (2026-12-24)."""
     from fcsim.forge import workshop

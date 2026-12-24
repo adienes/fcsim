@@ -220,6 +220,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     told: list[str] = []
     way: list[dict] = []
     search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30)
+    search.replies = 100_000  # all there is to choose from, since a line says which
 
     def fits(word: str, parts: list[str]) -> bool:
         life = re.search(r", -?\d+ life$", word)
