@@ -783,6 +783,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         with.forEach(a -> out.add("with " + a));
         // of two creatures alike, the one a spell on the stack is aimed at is another matter to aim at (2026-12-24)
         for (SpellAbilityStackInstance on : c.getGame().getStack()) {
+            if (on.getSourceCard() == c && on.getSpellAbility().isActivatedAbility()) {
+                out.add("its ability is on the stack"); // a Mutavault about to come alive read like the one beside it (2026-12-24)
+            }
             for (SpellAbility sa = on.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
                 if (sa.usesTargeting() && sa.getTargets() != null && sa.getTargets().contains(c)) {
                     out.add("targeted by " + on.getSourceCard().getName());

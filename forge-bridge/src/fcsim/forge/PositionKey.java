@@ -72,7 +72,8 @@ final class PositionKey {
             all.append(board);
         }
         for (SpellAbilityStackInstance si : game.getStack()) {
-            all.append("\n^").append(si.getSourceCard()== null ? "" : si.getSourceCard().getName()).append(si.getActivatingPlayer())
+            Card from = si.getSourceCard(); // in play it matters which: of two lands alike, the one about to be a creature
+            all.append("\n^").append(from == null ? "" : from.isInPlay() ? from.getController() + permanent(from) : from.getName()).append(si.getActivatingPlayer())
                     .append(plain(si.getStackDescription()));
             for (SpellAbility sa = si.getSpellAbility(); sa != null; sa = sa.getSubAbility()) {
                 SpellAbility part = sa;

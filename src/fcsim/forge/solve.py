@@ -17,7 +17,7 @@ import random
 import re
 import sys
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping
 from dataclasses import dataclass, field
 
 from fcsim.forge.runtime import ForgeWorker, in_order
@@ -225,7 +225,7 @@ class Search:
     combats = MOST_COMBATS
     replies = MOST_REPLIES
     hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
-    lines: list[Callable[[], object]] = []  # `workshop.Line`s that win: how to go on when the opponents interrupt one
+    lines: list[Callable[[], object]] = []  # `workshop.Line`s, or `Along`s, that win: how to go on when the opponents interrupt one
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
@@ -335,7 +335,12 @@ class Search:
                     return {"end_game": True}
                 i = max(fresh, key=lambda i: (self._hope(node, i), -i))
                 if lines and mine and len(fresh) == len(node.then):
-                    i = max(lines, key=lambda line: line.fit(frame)).says(frame, [node.word(i) for i in range(len(node.replies))])
+                    best = max(lines, key=lambda line: line.fit(frame))
+                    told = best.says(frame, [node.word(i) for i in range(len(node.replies))])
+                    if told is not None:
+                        i = told
+                        if getattr(best, "proved", False):  # whether or not this game gets to its end: it may come to a known position
+                            node.shown.add(i)
             for line in lines:
                 line.hears(frame, node.word(i), mine)
             met.add(key)
@@ -604,6 +609,40 @@ class Unopposed(Search):
             last = self.nodes[path[-1][0]].then[path[-1][1]] if path else False
             return last is True
         return bool(self.settle(path[len(way)][0], games))
+
+
+def idle(words: Collection[str]) -> str:
+    """Of an opponent's answers, the one that does nothing."""
+    return next((w for w in words if w.startswith("Pass")), None) or next((w for w in words if all("Don't block" in one for one in w.split(" / "))), None) or next(iter(words))
+
+
+class Along:
+    """A strategy found before as a search's line: also in a position that has changed since, where it goes on with its plan as far
+    as it can when the opponent does what it has no answer to."""
+
+    def __init__(self, book: list[dict]) -> None:
+        self.book, self.at, self.heard, self.left = book, 0, 0, False
+        self.proved = True  # nothing has been said yet that the strategy has no answer to
+
+    def hears(self, frame: Mapping, word: str, mine: bool) -> None:
+        if self.left or not 0 <= self.at < len(self.book):
+            return
+        page = self.book[self.at]
+        if mine != ("say" in page):
+            return  # a question the strategy does not know
+        if mine and word != page["say"]:
+            self.left = page["ask"][0] == frame["decision"]  # another way than the strategy's
+            return
+        self.heard += 1
+        self.proved = self.proved and (mine or word in page["if"])
+        self.at = page["then"] if mine else page["if"].get(word, page["if"][idle(page["if"])])
+
+    def says(self, frame: Mapping, words: list[str]) -> int | None:
+        page = self.book[self.at] if not self.left and 0 <= self.at < len(self.book) else {}
+        return words.index(page["say"]) if page.get("say") in words else None
+
+    def fit(self, frame: Mapping) -> tuple[int, bool]:
+        return self.heard, not self.left
 
 
 def scouted(search: Search, seconds: float) -> bool | None:

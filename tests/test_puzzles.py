@@ -975,3 +975,43 @@ def test_a_line_that_is_refuted_gives_way_to_the_other_plays(worker, tmp_path):
     path.write_text(json.dumps([design]))
     search, why = workshop.proved(worker, workshop.read_designs(path)[0], 60)
     assert search, why
+
+
+def test_a_strategy_is_followed_again_on_a_board_that_has_changed(worker, tmp_path):
+    """A stored strategy was only a hint which words to try, and a proof of a hundred positions was not found again in half a
+    minute (2026-12-24). It is followed now, also where the opponent has been given a card it knows nothing of."""
+    from fcsim.forge import workshop
+    from fcsim.forge.solve import Along, Search
+
+    swans = {"battlefield": ["Coat of Arms", "Mutavault", "Horned Turtle", "Yoked Ox", *["Island"] * 3, *["Plains"] * 4], "hand": ["Mirrorweave"], "life": 4, "library": ["Island"]}
+    theirs = {"battlefield": ["Barbtooth Wurm", "Giant Spider"], "life": 10}
+    line = {"play": ["Activate Mutavault: {1}", "then Cast Mirrorweave", "Mutavault", "then still a land. [Land", "then still a land. [Land", "Mutavault 4/4: Attack"]}
+    position = position_of(tmp_path, swans, theirs)
+    first = Search(worker, position, 0, max_seconds=60)
+    first.lines = [lambda: workshop.Line(line, position["names"])]
+    assert first.solve()
+    for life in (10, 9):  # as it was, and changed
+        again = Search(worker, position_of(tmp_path, swans, theirs | {"life": life}), 0, max_seconds=20)
+        again.lines = [lambda: Along(first.book())]
+        assert again.solve()
+        assert again.runs <= first.runs + 5, (again.runs, first.runs)
+
+
+def test_a_land_whose_ability_waits_on_the_stack_is_told_from_the_one_beside_it(worker, tmp_path):
+    """Two Mutavaults, one of them about to come alive: to activate that one again does nothing, but both offers read alike, so
+    a stored strategy took the wrong one and a player had to guess (2026-12-24)."""
+    from fcsim.forge.solve import Search, answers
+
+    offers: list[list[str]] = []
+
+    def me(frame):
+        lands = [i for i, o in enumerate(frame.get("options") or []) if "Mutavault" in o["label"]]
+        if frame["decision"] == "choose_action" and lands:
+            offers.append([frame["options"][i]["label"] for i in lands])
+            if len(offers) == 1:
+                return {"choices": [lands[0]]}
+        return answers(frame, mine=True)[-1]
+
+    position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Island", "Island"]}, {"life": 20})
+    Search(worker, position, 0).play(me, lambda frame: answers(frame, mine=False)[-1])
+    assert len(offers[1]) == 2 and sum("its ability is on the stack" in label for label in offers[1]) == 1, offers[:2]
