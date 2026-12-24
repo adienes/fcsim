@@ -763,8 +763,9 @@ def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):
     position = workshop.with_clock(position_of(tmp_path, {"life": 5}, {"life": 5, "battlefield": ["Island"]}))
     assert workshop.with_clock(position) == position
     view = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, lambda _: {"end_game": True})["views"][0]
-    reactor = next(c for p in view["players"] for c in p["battlefield"] if c["name"] == "Darksteel Reactor")
-    assert "19" in json.dumps(reactor) and "you win the game" in json.dumps(view)
+    assert ["At the beginning of your upkeep, you win the game." in json.dumps(p.get("effects", "")) for p in view["players"]] == [False, True]
+    told = worker.run_puzzle({"state": position, "solver": 1, "goal": "win", "seed": 1}, lambda frame: {"choices": [next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]})
+    assert told["won"], told
 
 
 def test_a_published_puzzle_reads_as_a_design(worker):

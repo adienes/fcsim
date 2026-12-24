@@ -105,16 +105,11 @@ def published_design(name: str) -> dict:
     return {"name": name, "idea": about.get("Description", ""), "url": about.get("URL", ""), "me": me, "them": them, "position": position}
 
 
-CLOCK = "Darksteel Reactor|Counters:CHARGE=19"  # its owner wins at the next upkeep, and it cannot be destroyed
-
-
 def with_clock(position: Mapping) -> dict:
-    """The position with a visible reason to win now: the opponent will have won when their next turn begins. No one is told
-    that there is a win to find; without this, a player who meant to win a turn later played well and was counted as failing."""
-    if any(CLOCK in line for line in position["board"]):
-        return dict(position)
-    board = [line + (";" if line.split("=", 1)[1] else "") + CLOCK if line.startswith("p1battlefield=") else line for line in position["board"]]
-    return {**position, "board": board if board != position["board"] else [*board, f"p1battlefield={CLOCK}"]}
+    """The position with a visible reason to win now: the opponent has an emblem that wins them the game when their next turn
+    begins. No one is told that there is a win to find; without this, a player who meant to win a turn later played well and was
+    counted as failing."""
+    return {**position, "clock": 1}
 
 
 def seated(board: list[str]) -> dict:
@@ -165,10 +160,10 @@ ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
     zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "tap_by_hand": the win needs lands tapped for mana that
-    floats, which a search otherwise does not try. "loose": "play" is only where to look first."""
+    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
-        board = ["activeplayer=p0", "activephase=MAIN1"]
+        board = ["activeplayer=p0", f"activephase={design.get('phase', 'MAIN1')}"]
         for seat, side in enumerate((design["me"], design["them"])):
             board.append(f"p{seat}life={side.get('life', 20)}")
             if side.get("poison"):

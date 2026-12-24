@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import forge.ImageKeys;
 import forge.StaticData;
+import forge.card.GamePieceType;
 import forge.deck.Deck;
 import forge.game.CardTraitBase;
 import forge.game.Game;
@@ -29,6 +30,7 @@ import forge.game.player.Player;
 import forge.game.player.PlayerOutcome;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.SpellAbility;
+import forge.game.trigger.TriggerHandler;
 import forge.game.zone.PlayerZone;
 import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
@@ -287,6 +289,26 @@ final class BridgePuzzle {
                     players.get(o.get("to").getAsInt()).addCommanderDamage(c, o.get("n").getAsInt());
                 }
             }
+            if (saved.has("clock")) {
+                clock(game, players.get(saved.get("clock").getAsInt()));
+            }
+        }
+
+        /**
+         * A visible reason why there is no other turn: this player has an emblem that wins them the game at their upkeep. It was
+         * a Darksteel Reactor on their side, and a solver stole that (2026-12-24); an emblem is in nobody's reach.
+         */
+        private static void clock(Game game, Player owner) {
+            Card emblem = new Card(game.nextCardId(), game);
+            emblem.setName("Emblem");
+            emblem.setEmblem(true);
+            emblem.setOwner(owner);
+            emblem.setGamePieceType(GamePieceType.EFFECT);
+            String text = "At the beginning of your upkeep, you win the game.";
+            emblem.setSVar("Win", "DB$ WinsGame | Defined$ You");
+            emblem.addTrigger(TriggerHandler.parseTrigger("Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ Win | TriggerDescription$ " + text, emblem, true));
+            emblem.setOracleText(text);
+            game.getAction().moveToCommand(emblem, null);
         }
 
         /** Makes a permanent the copy it was: the copied card's own characteristics, with the exceptions of what copied it. */

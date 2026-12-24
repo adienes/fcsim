@@ -225,7 +225,7 @@ public final class StateSerializer {
             if (c.isImmutable()) {
                 // an effect: one a card made (Surge to Victory's, an emblem) is shown with its text; the game's own rules
                 // effects ("Commander Effect", made by no card) are not: until 2026-12-19 every command zone listed one
-                if (c.getEffectSource() != null) {
+                if (c.getEffectSource() != null || c.isEmblem()) {
                     effects.add(c.getName() + ": " + clip(c.getOracleText().isEmpty() ? String.join(" ", abilityTexts(c)) : c.getOracleText(), 400));
                 }
                 continue;
