@@ -167,6 +167,7 @@ class Search:
         self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
         self.nodes: dict[str, Node] = {}
         self.runs = 0
+        self.strays = 0  # games that came to other positions than the same answers had led to: a key leaves something out, or Forge chose by chance
         self.root: str | None = None
         self.steer = 2.0  # how much further off an answer counts that has seldom been on the winning side
         self.stopped_at: str | None = None  # the position the last game was broken off in, there being nothing new to learn
@@ -384,6 +385,7 @@ class Search:
             if walk and self.nodes[walk[-1][0]].then[walk[-1][1]] is None:
                 idle = 0
                 path = self._game((*top.way, *(self.nodes[k].replies[i] for k, i in walk)))
+                self.strays += any(k != came for (k, _), (came, _) in zip(walk, path[len(top.way):]))
                 for k, _ in reversed(path[len(top.way):]):
                     self._weigh(k)
             for k, _ in reversed(walk):

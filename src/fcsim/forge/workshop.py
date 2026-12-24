@@ -198,6 +198,9 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
                 return None, f"the opponent can stop every line{doubt}: {' > '.join(search.refuted())}"
         except (TooWide, OutOfBudget) as exc:
             why = f"not settled, {type(exc).__name__} {exc}"
+        finally:
+            if search.strays:
+                design["strays"] = design.get("strays", 0) + search.strays  # goes into the journal: `conflate.py` names the positions
     return None, why
 
 
