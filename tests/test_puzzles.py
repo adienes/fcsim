@@ -150,14 +150,15 @@ def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
             def ask(self, system: str, prompt: str, schema=None):
                 talks[-1].append(prompt)
                 options = re.findall(r"^  \[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
-                pick = next((int(i) for w in wanted for i, label in options if label.startswith(w)), None)
+                now = [w for w in wanted if not w.startswith("Cast") or "the stack is empty" in prompt]
+                pick = next((int(i) for w in now for i, label in options if label.startswith(w)), None)
                 pick = next(int(i) for i, label in options if label.startswith("Pass priority")) if pick is None else pick
                 return Reply(text="", data={"choices": [pick], "why": ""}, seconds=0.0, cost_usd=0.01)
         return Model
 
     row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
     assert row["solved"] and row["branches"] == 1 and len(row["games"]) == 2 and len(talks) == 2
-    assert row["moves"] == 4 and row["cost_usd"] == pytest.approx(0.04), "what it has answered is not asked, or paid for, again"
+    assert row["moves"] == 6 and row["cost_usd"] == pytest.approx(0.06), "what it has answered is not asked, or paid for, again"
     row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt")))
     assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
 
@@ -452,3 +453,86 @@ def test_a_defence_without_a_legal_target_is_none(worker) -> None:
     search = Search(worker, position, 0, max_seconds=30)
     assert search.solve()
     assert check_book(worker, position, 0, search.book())[:2] == (True, "every defence loses")
+
+
+def test_one_mode_may_be_chosen_more_than_once() -> None:
+    from fcsim.forge.solve import answers
+
+    modes = {"decision": "choose_modes", "min": 3, "max": 3, "repeats": True, "options": [{"label": "1 to each creature"}, {"label": "2 to each opponent"}]}
+    assert sorted(sorted(a["choices"]) for a in answers(modes, mine=True)) == [[0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1]]
+    alike = {"decision": "choose_targets", "min": 2, "max": 2, "repeats": True, "options": [{"label": "Plains", "copies": 2}, {"label": "Island"}]}
+    assert sorted(sorted(a["choices"]) for a in answers(alike, mine=True)) == [[0, 0], [0, 1]]
+
+
+@pytest.mark.parametrize("mine, life", [
+    ({"hand": "Blasphemous Act;Galvanic Blast", "battlefield": ";".join(["Llanowar Elves"] + ["Mountain"] * 8), "life": 10}, 12),
+    ({"hand": "Lightning Storm;Mountain;Mountain", "battlefield": "Mountain;Mountain;Mountain"}, 7)])
+def test_ones_own_spell_can_be_answered(worker, mine: dict, life: int) -> None:
+    # After its own spell the seat to move was not asked again before it resolved, unless it had something to aim at the stack:
+    # the Elves could not die in answer to Blasphemous Act, nor a land be discarded to Lightning Storm (2026-12-23)
+    from fcsim.forge.solve import Search
+
+    theirs = {"life": life, "battlefield": "Repercussion;Wall of Omens"}
+    assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=40).solve()
+
+
+def test_a_blocked_and_an_unblocked_twin_are_two_targets(worker) -> None:
+    # They were "2 copies" of one target, and removal hit whichever came first (2026-12-23)
+    position = _position({"battlefield": "Trained Armodon;Trained Armodon"}, {"life": 3, "battlefield": "Wall of Omens;Swamp;Swamp", "hand": "Cast Down"}) | {"round": 6}
+    aimed = []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_targets":
+            aimed.extend(labels)
+        wanted = {"declare_attackers": "Attack", "declare_blockers": "Block", "choose_action": "Cast" if frame["phase"] == "COMBAT_DECLARE_BLOCKERS" else "Pass"}.get(frame["decision"], "")
+        if frame.get("groups"):
+            return {"choices": [next(i for i, o in enumerate(frame["options"]) if o["group"] == g["group"] and o["label"].startswith(wanted)) for g in frame["groups"]]}
+        return {"choices": [next((i for i, x in enumerate(labels) if x.startswith(wanted)), len(labels) - 1)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+    armodons = [x for x in aimed if "Trained Armodon" in x]
+    assert len(armodons) == 2 and "unblocked" in " ".join(armodons) and "blocked by Wall of Omens" in " ".join(armodons)
+
+
+def test_who_cannot_block_is_part_of_a_position(worker) -> None:
+    # "Can't block this turn" is a hidden keyword in Forge: whichever creature it was said of, the positions had one key (2026-12-23)
+    position = _position({"battlefield": "Trained Armodon", "hand": "Smoldering Spires"}, {"life": 3, "battlefield": "Wall of Omens"}) | {"round": 6}
+
+    def key(target: str) -> str:
+        after = []
+
+        def answer(frame: dict) -> dict:
+            labels = [o["label"] for o in frame["options"]]
+            if after:
+                return {"end_game": True}
+            if frame["decision"] == "choose_targets":
+                answer.aimed = True
+                return {"choices": [next(i for i, x in enumerate(labels) if target in x)]}
+            if getattr(answer, "aimed", False):
+                after.append(frame["key"])
+                return {"end_game": True}
+            return {"choices": [next((i for i, x in enumerate(labels) if x.startswith("Play Smoldering")), len(labels) - 1)]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert key("Wall of Omens") == key("Wall of Omens") != key("Trained Armodon")
+
+
+def test_two_triggers_of_one_card_are_told_apart(worker) -> None:
+    # Both of Phlage's read "Phlage, Titan of Fire's Fury (trigger)", so a strategy had one page for either order (2026-12-23)
+    from fcsim.forge.solve import answers, said
+
+    position = _position({"battlefield": "Plateau;Plateau;Plateau", "hand": "Phlage, Titan of Fire's Fury"}, {"life": 20}) | {"round": 6}
+    orders = []
+
+    def answer(frame: dict) -> dict:
+        if frame.get("ordered"):
+            orders.append({said(frame, r) for r in answers(frame, mine=True)})
+            return {"end_game": True}
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next((i for i, x in enumerate(labels) if x.startswith("Cast Phlage")), len(labels) - 1)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20}, answer)
+    assert len(orders[0]) == 2

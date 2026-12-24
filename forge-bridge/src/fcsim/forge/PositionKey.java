@@ -172,8 +172,9 @@ final class PositionKey {
         for (KeywordInterface k : c.getKeywords()) {
             words.add(k.getOriginal());
         }
+        c.getHiddenExtrinsicKeywords().forEach(words::add); // "can't block this turn": until 2026-12-23 whichever creature it was said of
         Collections.sort(words);
-        s.append(words);
+        s.append(words).append(c.getColor());
         if (c.getEntityAttachedTo() != null) {
             s.append("on").append(c.getEntityAttachedTo() instanceof Card on ? on.getController() : "").append(c.getEntityAttachedTo().getName());
         }

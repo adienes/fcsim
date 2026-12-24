@@ -1049,6 +1049,16 @@ def test_bridge_the_pilot_chooses_what_pays_a_cost(forge_worker):
     assert res["zones"]["graveyard"] == ["Llanowar Elves"] and res["zones"]["library"][0] == "Sol Ring"
 
 
+def test_bridge_the_pilot_delves_from_its_whole_graveyard(forge_worker):
+    """2026-12-23: Forge's AI took the cards it would delve out of the list, and the pilot was offered what was left: one card
+    of six, too few to cast Become Immense at all."""
+    grave = ["Llanowar Elves", "Elvish Mystic", "Mind Stone", "Pacifism", "Divination", "Opt"]
+    frames, res = _play(forge_worker, {"battlefield": ["Forest", "Grizzly Bears"], "hand": ["Become Immense"], "graveyard": grave},
+                        "Cast Become Immense", [0, 1, 2, 3, 4])
+    assert [o["label"].split(" {")[0] for o in frames[1]["options"]] == grave
+    assert res["zones"]["graveyard"] == ["Opt", "Become Immense"]
+
+
 def test_bridge_the_pilot_names_a_card_it_has_seen(forge_worker):
     frames, res = _play(forge_worker, {"battlefield": ["Plains"], "hand": ["Pithing Needle"],
                                        "their_battlefield": ["Sol Ring", "Grim Monolith", "Island"]},
