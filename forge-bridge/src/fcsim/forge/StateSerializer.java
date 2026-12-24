@@ -113,7 +113,7 @@ public final class StateSerializer {
             item.addProperty("description", clip(si.getStackDescription(), 260));
             if (si.isSpell() && src != null && !src.isFaceDown()) {
                 // a permanent spell's description is its name: the text is what a player deciding to respond needs
-                item.addProperty("text", clip(src.getOracleText(), 400));
+                item.addProperty("text", clip(src.getOracleText(), CARD_TEXT));
             }
             TargetChoices tc = si.getTargetChoices();
             if (tc != null && !tc.isEmpty()) {
@@ -232,7 +232,7 @@ public final class StateSerializer {
             }
             JsonObject co = serializeCardBrief(c);
             co.addProperty("times_cast", p.getCommanderCast(c));
-            co.addProperty("text", clip(c.getOracleText(), 400));
+            co.addProperty("text", clip(c.getOracleText(), CARD_TEXT));
             cmdArr.add(co);
         }
         po.add("command_zone", cmdArr);
@@ -349,7 +349,7 @@ public final class StateSerializer {
 
     public static JsonObject serializeCardFull(Card c) {
         JsonObject o = serializeCardBrief(c);
-        o.addProperty("oracle_text", clip(c.getOracleText(), 400));
+        o.addProperty("oracle_text", clip(c.getOracleText(), CARD_TEXT));
         // A card with more than one face: each with its own cost and text. Until 2026-12-19 a split card showed its halves'
         // costs added up (Dusk // Dawn "{5}{W}{W}{W}{W}") and an adventure card only its creature (no Flameshape).
         List<CardStateName> parts = new ArrayList<>();
@@ -372,7 +372,7 @@ public final class StateSerializer {
                 String cost = face.getManaCost() != null ? face.getManaCost().toString() : "";
                 fo.addProperty("mana_cost", cost);
                 fo.addProperty("types", face.getType().toString());
-                fo.addProperty("oracle_text", clip(face.getOracleText(), 400));
+                fo.addProperty("oracle_text", clip(face.getOracleText(), CARD_TEXT));
                 faces.add(fo);
                 costs.add(cost);
             }
@@ -417,7 +417,7 @@ public final class StateSerializer {
         o.addProperty("mana_cost", face.getManaCost() != null ? face.getManaCost().toString() : "");
         o.addProperty("mana_value", face.getManaCost() != null ? face.getManaCost().getCMC() : 0);
         o.addProperty("types", face.getType().toString());
-        o.addProperty("oracle_text", clip(face.getOracleText(), 400));
+        o.addProperty("oracle_text", clip(face.getOracleText(), CARD_TEXT));
         if (face.getType().isCreature()) {
             o.addProperty("power", face.getBasePower());
             o.addProperty("toughness", face.getBaseToughness());
@@ -438,6 +438,9 @@ public final class StateSerializer {
         return o;
     }
 
+    /** As much of a card's text as is shown: at 400 the last ability of a long card was cut off. */
+    static final int CARD_TEXT = 900;
+
     public static JsonObject serializePermanent(Card c) {
         JsonObject o = new JsonObject();
         o.addProperty("id", c.getId());
@@ -445,7 +448,7 @@ public final class StateSerializer {
         o.addProperty("types", c.getType().toString());
         if (!c.isFaceDown() && !c.getOracleText().isEmpty()) {
             // what it does: the prompt shows it once a conversation (agent.py); until 2026-12-19 a permanent was its name
-            o.addProperty("text", clip(c.getOracleText(), 400));
+            o.addProperty("text", clip(c.getOracleText(), CARD_TEXT));
         }
         if (c.isTapped()) o.addProperty("tapped", true);
         if (c.isCommander()) o.addProperty("is_commander", true);

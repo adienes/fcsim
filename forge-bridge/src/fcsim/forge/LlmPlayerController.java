@@ -29,6 +29,7 @@ import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
+import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
@@ -42,6 +43,7 @@ import forge.game.combat.GlobalAttackRestrictions;
 import forge.game.cost.Cost;
 import forge.game.cost.CostDecisionMakerBase;
 import forge.game.cost.CostDiscard;
+import forge.game.cost.CostEnlist;
 import forge.game.cost.CostExile;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
@@ -75,6 +77,7 @@ import forge.game.zone.ZoneType;
 import forge.util.ITriggerEvent;
 import forge.util.collect.FCollectionView;
 import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 
 import forge.game.staticability.StaticAbilityBlockRestrict;
 
@@ -118,6 +121,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Casts from an effect that the bridge did not make, by reason: the pilot chose a spell it could not cast, often one it would have had to pay for. */
     private final Map<String, Integer> droppedCasts = new LinkedHashMap<>();
     private int autoPasses = 0;
+    private int stackUsedAtBegin = -1; // the turn in whose beginning of combat this seat saw something on the stack
 
     // Anti-loop & smart auto-pass state
     private String lastStateKey = "";
@@ -1960,6 +1964,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             forgetPassedStack();
         }
 
+        if (game.getPhaseHandler().getPhase() == PhaseType.COMBAT_BEGIN && !game.getStack().isEmpty()) {
+            stackUsedAtBegin = game.getPhaseHandler().getTurn();
+        }
+
         // Guard against runaway activation loops on one turn
         if (actionsTakenThisTurn >= MAX_ACTIONS_PER_TURN) {
             autoPasses++;
@@ -2081,7 +2089,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 autoPasses++;
                 return null;
             }
-            if (phase == PhaseType.COMBAT_BEGIN && !hasCrewPlay(options)) {
+            // where something was done in this step the seat may answer to what came of it: Peacekeeper was brought back here,
+            // and it was not asked again before attackers (2026-12-24)
+            if (phase == PhaseType.COMBAT_BEGIN && !hasCrewPlay(options) && stackUsedAtBegin != game.getPhaseHandler().getTurn()) {
                 autoPasses++;
                 return null;
             }
@@ -4334,7 +4344,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         @Override
         public PaymentDecision visit(CostSacrifice part) {
+            if ("All".equals(part.getAmount())) {
+                // the AI never wants to, so Kaervek's Spite and Soulblast were offered and could not be paid for (2026-12-24)
+                CardCollectionView all = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
+                return PaymentDecision.card(all);
+            }
             return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), false), "Sacrifice");
+        }
+
+        @Override
+        public PaymentDecision visit(CostEnlist part) {
+            return pilotPays(part, super.visit(part), CostEnlist.getCardsForEnlisting(player), "Tap");
         }
 
         @Override
@@ -4668,6 +4688,123 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseColorAllowColorless: " + e);
         }
         return super.chooseColorAllowColorless(message, card, colors);
+    }
+
+    // ---- Choices Forge's AI made in silence until 2026-12-24 -------------------------------------------------------
+
+    private interface Asked<T> {
+        T ask() throws Exception;
+    }
+
+    /** The pilot's answer to `ask`, or null (Forge's AI answers) when there is none; what goes wrong is counted. */
+    private <T> T asked(String what, Asked<T> ask) {
+        if (bypassLlm() || inLoop(what)) {
+            return null;
+        }
+        try {
+            return ask.ask();
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] " + what + " fallback: " + e);
+            fallback("bridge: " + what + ": " + e);
+            return null;
+        }
+    }
+
+    /** Distorting Lens, Iona, Painter's Servant: every "choose a color" of an effect. */
+    @Override
+    public ColorSet chooseColors(String message, SpellAbility sa, int min, int max, ColorSet options) {
+        List<MagicColor.Color> list = new ArrayList<>();
+        for (MagicColor.Color c : options) list.add(c);
+        ColorSet chosen = list.size() <= min ? null : asked("chooseColors", () -> {
+            JsonArray opts = new JsonArray();
+            for (MagicColor.Color c : list) {
+                option(opts, c.getName());
+            }
+            List<Integer> picked = choose("choose_entity", frame(sourceName(sa), max == 1 ? "Choose a color" : StateSerializer.clip(message, 200),
+                    spellText(sa), opts, min, Math.min(max, list.size())));
+            return picked == null ? null : ColorSet.fromNames(picked.stream().map(i -> list.get(i).getName()).toList());
+        });
+        return chosen != null ? chosen : super.chooseColors(message, sa, min, max, options);
+    }
+
+    @Override
+    public String chooseKeywordForPump(List<String> options, SpellAbility sa, String prompt, Card tgtCard) {
+        Integer i = options.size() < 2 ? null : asked("chooseKeywordForPump", () ->
+                chooseLabel(sourceName(sa), "Choose the ability " + (tgtCard != null ? tgtCard.getName() + " " : "") + "gains", options, false));
+        return i != null ? options.get(i) : super.chooseKeywordForPump(options, sa, prompt, tgtCard);
+    }
+
+    /** "Discard two cards unless you discard an artifact card." */
+    @Override
+    public CardCollectionView chooseCardsToDiscardUnlessType(int num, CardCollectionView hand, String[] types, SpellAbility sa) {
+        List<Card> fits = CardLists.filter(hand, CardPredicates.restriction(types, sa.getActivatingPlayer(), sa.getHostCard(), sa));
+        List<Card> chosen = asked("chooseCardsToDiscardUnlessType", () -> {
+            Boolean one = fits.isEmpty() || hand.size() < 2 ? Boolean.valueOf(!fits.isEmpty()) : chooseYesNo(sourceName(sa), "Choose what to discard", spellText(sa),
+                    "Discard one card: " + String.join(" or ", types).toLowerCase(), "Discard " + num + " cards");
+            return one == null ? null : one ? pickCards(sourceName(sa), "Choose the card to discard", spellText(sa), fits, 1, 1, false)
+                    : pickCards(sourceName(sa), "Choose " + num + " cards to discard", spellText(sa), new ArrayList<>(hand), Math.min(num, hand.size()), num, false);
+        });
+        return chosen != null ? new CardCollection(chosen) : super.chooseCardsToDiscardUnlessType(num, hand, types, sa);
+    }
+
+    /** One card of each kind ("a creature card and a land card") from the cards looked at. */
+    @Override
+    public CardCollection chooseCardsForEffectMultiple(Map<String, CardCollection> kinds, SpellAbility sa, String title, boolean optional) {
+        CardCollection chosen = asked("chooseCardsForEffectMultiple", () -> {
+            CardCollection all = new CardCollection();
+            for (Map.Entry<String, CardCollection> kind : new TreeMap<>(kinds).entrySet()) {
+                List<Card> cards = new ArrayList<>(kind.getValue());
+                cards.removeAll(all);
+                List<Card> one = cards.isEmpty() ? cards : pickCards(sourceName(sa), "Choose a card: " + kind.getKey().replace('.', ' ').toLowerCase(),
+                        spellText(sa), cards, optional ? 0 : 1, 1, false);
+                if (one == null) {
+                    return null;
+                }
+                all.addAll(one);
+            }
+            return all;
+        });
+        return chosen != null ? chosen : super.chooseCardsForEffectMultiple(kinds, sa, title, optional);
+    }
+
+    @Override
+    public List<Card> exertAttackers(List<Card> attackers) {
+        List<Card> chosen = asked("exertAttackers", () -> pickCards("", "Choose the attackers to exert, if any",
+                "An exerted creature won't untap during your next untap step.", attackers, 0, attackers.size(), false));
+        return chosen != null ? chosen : super.exertAttackers(attackers);
+    }
+
+    @Override
+    public List<Card> enlistAttackers(List<Card> attackers) {
+        int most = Math.min(attackers.size(), CostEnlist.getCardsForEnlisting(player).size());
+        List<Card> chosen = most == 0 ? List.of() : asked("enlistAttackers", () -> pickCards("", "Choose the attackers that enlist, if any",
+                "As it attacks, tap a nonattacking creature you control without summoning sickness; the attacker gets that creature's power added until end of turn.",
+                attackers, 0, most, false));
+        return chosen != null ? chosen : super.enlistAttackers(attackers);
+    }
+
+    /** The room of a dungeon to go on to, or the dungeon. */
+    @Override
+    public ICardFace chooseSingleCardFace(SpellAbility sa, List<ICardFace> faces, String message) {
+        Integer i = faces.size() < 2 ? null : asked("chooseSingleCardFace", () -> chooseLabel(sourceName(sa), StateSerializer.clip(message, 200),
+                faces.stream().map(f -> f.getName() + (f.getOracleText() == null || f.getOracleText().isEmpty() ? "" : ": " + StateSerializer.clip(f.getOracleText(), 400))).toList(), false));
+        return i != null ? faces.get(i) : super.chooseSingleCardFace(sa, faces, message);
+    }
+
+    /** Which door of a Room to unlock or to lock. */
+    @Override
+    public CardState chooseSingleCardState(SpellAbility sa, List<CardState> states, String message, Map<String, Object> params) {
+        Integer i = states.size() < 2 ? null : asked("chooseSingleCardState", () ->
+                chooseLabel(sourceName(sa), message, states.stream().map(CardState::getName).toList(), false));
+        return i != null ? states.get(i) : super.chooseSingleCardState(sa, states, message, params);
+    }
+
+    /** Which of a spell's targets Spellskite and the like take over. */
+    @Override
+    public Pair<SpellAbilityStackInstance, GameObject> chooseTarget(SpellAbility sa, List<Pair<SpellAbilityStackInstance, GameObject>> all) {
+        Integer i = all.size() < 2 ? null : asked("chooseTarget", () -> chooseLabel(sourceName(sa), "Choose the target to change",
+                all.stream().map(p -> sourceName(p.getKey().getSpellAbility()) + " targeting " + (p.getValue() instanceof Player who ? playerLabel(who) : String.valueOf(p.getValue()))).toList(), false));
+        return i != null ? all.get(i) : super.chooseTarget(sa, all);
     }
 
     @Override

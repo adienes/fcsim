@@ -632,6 +632,101 @@ def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None
     assert game() == game()
 
 
+def position_of(tmp_path, me: dict, them: dict) -> dict:
+    from fcsim.forge import workshop
+
+    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them}]), encoding="utf-8")
+    return workshop.read_designs(tmp_path / "it.json")[0]["position"]
+
+
+def test_what_the_known_cards_do_can_be_read(worker, tmp_path):
+    """A puzzle shows the opponent's hand, the library and the graveyards. They were names, so an odd card could not be read
+    before it was cast; and at 400 characters the end of a long one was missing (2026-12-24)."""
+    from fcsim.forge.agent import card_texts
+
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Plains", "Peacekeeper"], "hand": ["Erase"], "graveyard": ["Sorrow's Path"], "library": ["Fire // Ice"]},
+                           {"life": 5, "battlefield": ["Island"], "hand": ["Turn Aside"], "graveyard": ["Balduvian Warlord"]})
+    views = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})["views"]
+    texts = card_texts(views[0])
+    assert texts["Turn Aside"] == "{U} [Instant] Counter target spell that targets a permanent you control."
+    assert "remove both of them from combat" in texts["Sorrow's Path"] and "3/2]" in texts["Balduvian Warlord"]
+    assert "Fire {1}{R}" in texts["Fire // Ice"] and "Draw a card" in texts["Fire // Ice"]
+    assert "Erase" not in texts and "Plains" not in texts  # the hand is shown with its text elsewhere
+
+
+def test_a_player_is_asked_again_after_something_was_done_at_the_beginning_of_combat(worker, tmp_path):
+    """Destroying the Oblivion Ring there brings Peacekeeper back, and the player whose turn it is may still answer that
+    before attackers are declared: they were not asked (2026-12-24)."""
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Plains", "Plains", "Plains", "Swamp", "Swamp", "Mahamoti Djinn"], "hand": ["Oblivion Ring", "Infernal Grasp"]},
+                           {"life": 5, "battlefield": ["Plains", "Peacekeeper"], "hand": ["Demystify"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        phase = frame.get("phase") or frame["state"]["phase"]
+        passes = next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)
+        if frame["seat"] == 0 and frame["decision"] == "choose_action":
+            asked.append((phase, len(frame["state"].get("stack") or [])))
+        want = "Oblivion Ring" if frame["seat"] == 0 and phase == "MAIN1" else "Demystify" if phase == "COMBAT_BEGIN" and frame["seat"] == 1 else None
+        if frame["decision"] == "choose_action":
+            return {"choices": [next((i for i, label in enumerate(labels) if want and want in label), passes)]}
+        return {"choices": [next((i for i, label in enumerate(labels) if ("Peacekeeper" if frame["seat"] == 0 else "Ring") in label), 0)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "show_hands": True}, answer)
+    assert ("COMBAT_BEGIN", 1) in asked and ("COMBAT_BEGIN", 0) in asked[asked.index(("COMBAT_BEGIN", 1)):]
+
+
+def test_the_choices_an_effect_asks_for_are_the_players(worker, tmp_path):
+    """A colour, a keyword, which attackers to exert, what to discard: Forge's AI chose them in silence until 2026-12-24."""
+    me = {"battlefield": ["Distorting Lens", "Glorybringer", "Grizzly Bears", *["Island"] * 5, "Golem Artisan"], "hand": ["Thirst for Knowledge", "Shock", "Ornithopter"],
+          "library": ["Mountain"] * 9}
+    asked = {}
+
+    def play(want):
+        def answer(frame):
+            labels = [o["label"] for o in frame["options"]]
+            asked.setdefault(frame["title"], labels)
+            found = next((i for w in want for i, label in enumerate(labels) if w in label), None)
+            if found is not None and frame["decision"] == "choose_action":
+                want.remove(next(w for w in want if w in labels[found]))
+            if frame.get("groups"):
+                return {"choices": [max((i for i, o in enumerate(frame["options"]) if o["group"] == g["group"]), key=lambda i: labels[i].startswith("Attack")) for g in frame["groups"]]}
+            if found is None and frame["decision"] == "choose_action":
+                found = next(i for i, o in enumerate(frame["options"]) if o.get("action") == "pass")
+            return {"choices": [found or 0] if frame.get("min", 1) or found is not None else []}
+
+        worker.run_puzzle({"state": position_of(tmp_path, me, {"battlefield": ["Wall of Air"]}), "solver": 0, "goal": "win", "seed": 1}, answer)
+
+    play(["Activate Distorting Lens", "Grizzly Bears", "black", "Activate Golem Artisan: {2}: Target artifact creature gains", "Haste"])
+    play(["Cast Thirst for Knowledge", "Discard one card"])
+    assert asked["Choose a color"] == ["white", "blue", "black", "red", "green"]
+    assert asked["Choose the ability Golem Artisan gains"] == ["Flying", "Trample", "Haste"]
+    assert any("Glorybringer" in label for label in asked["Choose the attackers to exert, if any"])
+    assert asked["Choose what to discard"][1] == "Discard 2 cards"
+
+
+def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
+    """Worldgorger Dragon exiles the lands whose mana still floats and gives them back untapped; Kaervek's Spite takes every
+    permanent and the hand. Lands tapped with nothing to pay were no part of a search, and a cost of all permanents was offered
+    and could not be paid (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    design = {"name": "dragon", "idea": "", "tap_by_hand": True,
+              "me": {"life": 3, "battlefield": ["Swamp"] * 4 + ["Mountain"] * 2 + ["Mogg Fanatic"], "hand": ["Shallow Grave", "Fling", "Kaervek's Spite", "Fiery Temper"],
+                     "graveyard": ["Worldgorger Dragon"]}, "them": {"life": 15, "battlefield": ["Wall of Air"]},
+              "play": ["Activate Swamp", "Activate Swamp", "Cast Shallow Grave", "Pass", *["Activate Swamp"] * 2, *["Activate Mountain"] * 2, "Pass", "Cast Fling", "opponent", "Pass",
+                       *["Activate Mountain"] * 2, *["Activate Swamp"] * 3, "Cast Kaervek's Spite", "opponent", "Cast Fiery Temper, paying R", "opponent"]}
+
+    def rehearse(**changes):
+        (tmp_path / "it.json").write_text(json.dumps([design | changes]), encoding="utf-8")
+        return workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0])
+
+    won, _, told, missed = rehearse()
+    assert won and not missed, told
+    won, _, told, missed = rehearse(tap_by_hand=False)
+    assert not won and missed == "activate swamp"
+
+
 def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):
     """The search keeps the options of a question in an order of its own. It was told the answers in the order Forge asks in,
     and defended in another game: it broke off, or let a losing line through (2026-12-24)."""

@@ -69,10 +69,13 @@ final class SeatMemory {
         }
     }
 
-    /** From now on every known card of a library is shown: a puzzle may turn on the twentieth. */
+    /** From now on every known card of a library is shown, and what the cards in the graveyards do: a puzzle may turn on any. */
     void showAll() {
         shown = Integer.MAX_VALUE;
+        graveyards = true;
     }
+
+    private boolean graveyards = false;
 
     void saw(int cardId) {
         seen.add(cardId);
@@ -123,11 +126,31 @@ final class SeatMemory {
         }
     }
 
-    /** Adds to each player in the state the hidden cards of theirs this seat knows: "known_library", "known_hand". */
+    private static void read(JsonObject texts, Card c) {
+        if (!c.isFaceDown() && !c.isBasicLand() && !texts.has(c.getName())) {
+            JsonObject o = StateSerializer.serializeCardFull(c);
+            List<String> faces = new ArrayList<>();
+            if (o.has("faces")) {
+                o.getAsJsonArray("faces").forEach(f -> faces.add(f.getAsJsonObject().get("name").getAsString() + " " + read(f.getAsJsonObject())));
+            }
+            texts.addProperty(c.getName(), faces.isEmpty() ? read(o) : String.join(" // ", faces));
+        }
+    }
+
+    private static String read(JsonObject card) {
+        String cost = card.has("mana_cost") ? card.get("mana_cost").getAsString() : "";
+        String size = card.has("power") ? " " + card.get("power").getAsString() + "/" + card.get("toughness").getAsString() : "";
+        return (cost.isEmpty() || cost.equals("no cost") ? "" : cost + " ") + "[" + card.get("types").getAsString() + size + "] "
+                + (card.has("oracle_text") ? card.get("oracle_text").getAsString() : "");
+    }
+
+    /** Adds to each player in the state the hidden cards of theirs this seat knows: "known_library", "known_hand"; and to the
+     *  state what those cards do, "known_texts": until 2026-12-24 a card shown was a name, and an odd one could not be read. */
     void addTo(JsonObject state, Game game) {
         if (!state.has("players")) {
             return;
         }
+        JsonObject texts = new JsonObject();
         for (JsonElement e : state.getAsJsonArray("players")) {
             JsonObject po = e.getAsJsonObject();
             Player p = game.getPlayers().stream().filter(x -> x.getName().equals(po.get("name").getAsString())).findFirst().orElse(null);
@@ -154,6 +177,8 @@ final class SeatMemory {
             if (!known.isEmpty()) {
                 JsonArray arr = new JsonArray();
                 known.stream().limit(shown).forEach(arr::add);
+                List<String> named = known.stream().limit(shown).map(k -> k.get("name").getAsString()).toList();
+                library.stream().filter(c -> seen.contains(c.getId()) && named.contains(c.getName())).forEach(c -> read(texts, c));
                 po.add("known_library", arr);
             }
             if (p != viewer) {
@@ -161,12 +186,19 @@ final class SeatMemory {
                 for (Card c : p.getCardsIn(ZoneType.Hand)) {
                     if (seen.contains(c.getId())) {
                         hand.add(c.getName());
+                        read(texts, c);
                     }
                 }
                 if (hand.size() > 0) {
                     po.add("known_hand", hand);
                 }
             }
+            if (graveyards) {
+                p.getCardsIn(ZoneType.Graveyard).forEach(c -> read(texts, c));
+            }
+        }
+        if (texts.size() > 0) {
+            state.add("known_texts", texts);
         }
     }
 }

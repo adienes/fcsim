@@ -44,9 +44,10 @@ def said(frame: Mapping, reply: Mapping) -> str:
     return " / ".join(labels if frame.get("ordered") else sorted(labels))
 
 
-def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[dict]:
+def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False) -> list[dict]:
     """The different answers to a question, those likeliest to matter first. For the player to move, too many are cut to the
-    first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`."""
+    first (a win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`. `by_hand`: also lands
+    tapped for their mana with nothing to pay yet, which are otherwise left to Forge's payer."""
     most = MOST_REPLIES
     if "number_min" in frame:
         lo, hi = frame["number_min"], frame["number_max"]  # up to 2**31: never written out
@@ -75,7 +76,7 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS) -> list[
                 raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]
     if frame["decision"] == "choose_action":
-        plays = [i for i, o in enumerate(options) if "action" not in o and not o.get("by_hand")]
+        plays = [i for i, o in enumerate(options) if "action" not in o and (by_hand or not o.get("by_hand"))]
         done = next(i for i, o in enumerate(options) if o.get("action") == "pass")
         return [{"choices": [i]} for i in (*plays, done)]
     lo, hi = int(frame.get("min", 1)), int(frame.get("max", 1))
@@ -162,7 +163,8 @@ class Node:
 class Search:
     def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", max_runs: int = 40_000,
                  max_seconds: float = 600.0, **options: object) -> None:
-        self.options = options  # of every game, beside the goal: `seed`, `tap_by_hand`
+        self.by_hand = bool(position.get("tap_by_hand"))  # a position whose win needs mana that floats says so
+        self.options = options | ({"tap_by_hand": True} if self.by_hand else {})  # of every game, beside the goal: `seed`, `tap_by_hand`
         self.worker, self.position, self.solver, self.goal = worker, position, solver, goal
         self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
         self.nodes: dict[str, Node] = {}
@@ -178,7 +180,7 @@ class Search:
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        return answers(frame, mine=mine, combats=self.combats)
+        return answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine)
 
     # -- one game ----------------------------------------------------------------------------------
 
@@ -557,7 +559,7 @@ class Follower:
 
     def solver(self, frame: dict) -> dict:
         page = self._page(frame)
-        for reply in answers(frame, mine=True):
+        for reply in answers(frame, mine=True, by_hand=True):
             if page and said(frame, reply) == page["say"]:
                 self.at = page["then"]
                 return reply

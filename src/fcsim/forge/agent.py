@@ -175,8 +175,8 @@ def clean_text(text: str, name: str = "") -> str:
 
 
 def card_texts(state: dict) -> dict[str, str]:
-    """What the cards on the table do, by name: every permanent's and commander's text, but for basic lands and the cards
-    in the viewer's hand, which the prompt shows anyway. Until 2026-12-19 the pilot saw permanents by name only, and
+    """What the cards on the table do, by name: every permanent's and commander's text, and that of the hidden cards the viewer
+    knows, but for basic lands and the cards in the viewer's hand, which the prompt shows anyway. Until 2026-12-19 the pilot saw permanents by name only, and
     cards newer than its training were names it could not read."""
     in_hand = {c.get("name") for c in state.get("hand") or []}
     out: dict[str, str] = {}
@@ -185,6 +185,9 @@ def card_texts(state: dict) -> dict[str, str]:
             name, text = c.get("name") or "", c.get("text") or ""
             if name and text and name not in in_hand and "Basic" not in (c.get("types") or "") and name not in out:
                 out[name] = clean_text(text, name)
+    for name, text in (state.get("known_texts") or {}).items():
+        if name not in in_hand and name not in out:
+            out[name] = clean_text(text, name)
     return out
 
 

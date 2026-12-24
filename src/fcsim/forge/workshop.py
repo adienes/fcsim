@@ -24,7 +24,7 @@ from fcsim.forge import themes
 from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
-from fcsim.forge.solve import OutOfBudget, Search, TooWide, check_book, scouted
+from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, check_book, said, scouted
 
 ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
 LIMIT_GB = 5.0
@@ -143,7 +143,8 @@ ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
-    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison"."""
+    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, as `rehearsed` reads it. "tap_by_hand": the win needs lands tapped for mana that
+    floats, which a search otherwise does not try. "loose": "play" is only where to look first."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
         board = ["activeplayer=p0", "activephase=MAIN1"]
@@ -154,7 +155,7 @@ def read_designs(path: Path) -> list[dict]:
             for zone in ZONES:
                 cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
-        design["position"] = seated(board)
+        design["position"] = seated(board) | ({"tap_by_hand": True} if design.get("tap_by_hand") else {})
     return designs
 
 
@@ -177,6 +178,42 @@ def hinted(design: Mapping) -> frozenset[str]:
     return frozenset(name for side in (design["me"], design["them"]) for zone in ZONES for c in side.get(zone) or () if (name := c.split("|")[0]) in told and name not in FILLER)
 
 
+def rehearsed(worker: ForgeWorker, design: Mapping) -> tuple[bool, list[str], list[str], str]:
+    """Plays a design's own "play" out against an opponent who does nothing: (whether it won, what was said, the game told
+    question by question, the first item that was never offered). Each item is part of an option's text, "+" between the parts
+    where several things are chosen at once; "opponent" and "me" are the players as targets. What the items do not speak of is passed, or answered with the first there is.
+
+    A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
+    todo = [[part.strip().lower() for part in item.split(" + ")] for item in design["play"]]
+
+    def fits(word: str) -> bool:
+        life = re.search(r", -?\d+ life$", word)
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in word.lower() for part in todo[0])
+
+    words: list[str] = []
+    told: list[str] = []
+    search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30)
+
+    def mine(frame: dict) -> dict:
+        ways = search._ways(frame, True)
+        says = [said(frame, way) for way in ways]
+        at = next((i for i, word in enumerate(says) if todo and fits(word)), None)
+        if at is not None:
+            todo.pop(0)
+        elif frame["decision"] == "choose_action":
+            at = next(i for i, word in enumerate(says) if word.startswith("Pass"))
+        else:
+            at = 0
+        words.append(says[at])
+        if len(ways) > 1:
+            told.append(f"{frame.get('phase', '')}, {frame.get('title') or frame['decision']}: {says[at]}" + (f" (of: {'; '.join(says[:8])})" if len(says) < 9 else ""))
+        return ways[at]
+
+    result = search.play(mine, lambda frame: search._ways(frame, False)[0])
+    missed = " + ".join(todo[0]) if todo else ""
+    return bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], missed
+
+
 def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search | None, str]:
     """A won search of a design, or why there is none. First with few plays, as many as its line has and one or two more: that
     leaves most of what there is to try out, and a win is a win."""
@@ -185,11 +222,19 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     own = {c.split("|")[0] for zone in ZONES for c in design["me"].get(zone) or ()}
     few = max(2, len(hints & own))
     why = ""
+    line: list[dict] = []
+    if design.get("play"):
+        won, words, told, missed = rehearsed(worker, design)
+        if not won and not design.get("loose"):
+            return None, "the line given does not win even if the opponent does nothing" + (f" (never offered: {missed!r})" if missed else "") + ": " + " | ".join(told[-6:])
+        line = [{"say": word} for word in words]
+        few = sum(word.startswith(("Cast", "Activate", "Play")) for word in words)
     for plays, share in ((few, 0.35), (few + 2, 0.6), (None, 1.0)):
         search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share)
         search.combats, search.hints, search.plays = 400, hints, plays
+        search.steered(line)
         try:
-            if plays == few and scouted(search, seconds / 8) is False:
+            if plays == few and not line and scouted(search, seconds / 8) is False:
                 return None, "not won even if the opponent does nothing"
             if search.solve():
                 return search, ""

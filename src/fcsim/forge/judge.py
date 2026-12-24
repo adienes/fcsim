@@ -26,6 +26,7 @@ class Defender:
     def __init__(self, worker: ForgeWorker, puzzle: Mapping, *, games: int = 400, seconds: float = 60.0) -> None:
         self.search = Search(worker, _board(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]), goal=puzzle.get("goal", "win"),
                              max_runs=10**9, max_seconds=10**9, tap_by_hand=True)
+        self.search.by_hand = bool(puzzle["position"].get("tap_by_hand"))
         self.games, self.seconds = games, seconds
 
     def _key(self, way: tuple[dict, ...]) -> str | None:
