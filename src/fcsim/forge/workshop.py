@@ -201,18 +201,33 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     return None, why
 
 
+def verdicts(journal: Path) -> dict[str, dict]:
+    """The row that counts for each design: the last that settled it, or the last there is. Tried again with less time, a design
+    that had been won read "not settled" (2026-12-23)."""
+    found: dict[str, dict] = {}
+    for row in read_journal(journal):
+        key = re.sub(r", \d+s$", "", row["key"])  # tried again, it has the time it was given after it
+        if key not in found or _settled(row) or not _settled(found[key]):
+            found[key] = row
+    return found
+
+
+def _settled(row: Mapping) -> bool:
+    return "name" in row and "not settled" not in row["result"]
+
+
 def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, hours: float | None = None, echo: Callable[[str], None] = _say) -> None:
     """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong.
     One that was not settled is tried again where there is more time than there was."""
     _end_if_it_grows()
     database, known = CardDatabase(), themes.playable(forge_dir())
     jobs = []
-    before = {row["key"]: row for row in read_journal(journal)}
+    before = verdicts(journal)
     for path in files:
         for design in read_designs(path):
             design["by"] = path.stem
             key = f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}"
-            if (row := before.get(key)) and ("name" not in row or "not settled" in row["result"] and row.get("allowed", 0) < max_seconds):  # an error, or too little time
+            if (row := before.get(key)) and not _settled(row) and row.get("allowed", 0) < max_seconds:  # an error, or too little time
                 key += f", {max_seconds:.0f}s"  # there is more time for it now
             jobs.append((key, design))
 
@@ -230,11 +245,12 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
             found = measure(search, None)
         except (TooWide, OutOfBudget) as exc:
             return row | {"book": search.book(), "result": f"{design['name']}: won, but not measured, {type(exc).__name__} {exc}"}
-        sure = check_book(worker, design["position"], 0, found.book, most=1500, max_seconds=60)
+        void: set[str] = set()
+        sure = check_book(worker, design["position"], 0, found.book, most=1500, max_seconds=60, taken_back=void)
         told = found.told()
         if not sure[0]:
             return row | {"result": f"{design['name']}: the strategy fails, {sure[1]}"}
-        return row | {"book": found.book, "checked": sure[1:], "measure": told,
+        return row | {"book": found.book, "checked": sure[1:], "taken_back": sorted(void)[:40], "measure": told,
                       "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, {told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
 
     _in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
@@ -258,8 +274,7 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
     """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
     _end_if_it_grows()
     (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
-    latest = {r["key"].split(", ")[0]: r for r in read_journal(designed)}
-    rows = [r | {"key": key} for key, r in latest.items() if "no such card" not in r["result"] and r.get("design") and (not only or any(o in key for o in only))]
+    rows = [r | {"key": key} for key, r in verdicts(designed).items() if "no such card" not in r["result"] and r.get("design") and (not only or any(o in key for o in only))]
 
     def work(worker: ForgeWorker, job: tuple[dict, str]) -> dict:
         design, seed = job
@@ -276,7 +291,7 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
 
 def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> list[tuple[str, dict]]:
     found = [(row["key"], row["puzzle"]) for journal in composed for row in read_journal(journal) if "puzzle" in row]
-    for row in (*read_journal(published), *read_journal(designed)):
+    for row in (*read_journal(published), *verdicts(designed).values()):
         if "checked" in row and "book" in row:
             source = {"published": row["name"], "url": row["url"]} if "url" in row else {"designed": row["name"], "by": row["by"]}
             found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "goal": "win", "position": row["position"], "book": row["book"],

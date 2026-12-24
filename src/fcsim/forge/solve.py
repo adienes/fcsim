@@ -572,9 +572,10 @@ class Follower:
 
 
 def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, goal: str = "win", most: int = 3000,
-               max_seconds: float = 600.0, seed: int = 1) -> tuple[bool, str, int]:
+               max_seconds: float = 600.0, seed: int = 1, taken_back: set[str] | None = None) -> tuple[bool, str, int]:
     """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
-    many drawn at random: (whether it always won, why not, the games played)."""
+    many drawn at random: (whether it always won, why not, the games played). `taken_back` gets the opponents' plays that Forge
+    took back, each with what was said before it, to be looked over: a legal one would be a defence nobody tried."""
     search = Search(worker, position, solver, goal=goal, max_runs=most + 1, max_seconds=max_seconds, seed=seed)
     todo: list[tuple[int, ...]] = [()]
     games = 0
@@ -584,21 +585,40 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
         plan = todo.pop(rng.randrange(len(todo)) if len(todo) > most else -1)
         follow = Follower(book)
         asked: list[int] = []
+        told: list[str] = []
+        void: list[bool] = []  # the opponent's last play was taken back, having no legal target: there is no such defence
 
-        def other(frame: dict, plan: tuple[int, ...] = plan, follow: Follower = follow, asked: list[int] = asked) -> dict:
+        def over(frame: dict, told: list[str] = told, void: list[bool] = void) -> bool:
+            if frame.get("undone") and not void:
+                void.append(True)
+                if taken_back is not None:
+                    taken_back.add(" > ".join(told[-6:]))
+            return bool(void)
+
+        def mine(frame: dict, follow: Follower = follow, told: list[str] = told, over: Callable = over) -> dict:
+            if over(frame):
+                return {"end_game": True}
+            reply = follow.solver(frame)
+            told.append(said(frame, reply))
+            return reply
+
+        def other(frame: dict, plan: tuple[int, ...] = plan, follow: Follower = follow, asked: list[int] = asked, told: list[str] = told, over: Callable = over) -> dict:
+            if over(frame):
+                return {"end_game": True}
             ways = answers(frame, mine=False)
             n = len(asked)
             i = plan[n] if n < len(plan) else 0
             asked.append(len(ways))
             follow.heard(frame, ways[i])
+            told.append("THEY: " + said(frame, ways[i]))
             return ways[i]
 
         try:
-            result = search.play(follow.solver, other)
+            result = search.play(mine, other)
         except TooWide as exc:
             return False, f"more answers than can be tried: {exc}", games
         games += 1
-        if not result["won"]:
+        if not result["won"] and not void:
             return False, follow.lost_its_place or f"lost to {plan}: {result.get('error') or result['ended']}", games
         for n in range(len(plan), len(asked)):
             todo += [(*plan, *([0] * (n - len(plan))), i) for i in range(1, asked[n])]

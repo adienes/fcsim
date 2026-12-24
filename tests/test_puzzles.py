@@ -441,3 +441,14 @@ def test_a_card_in_a_hand_the_solver_is_shown_can_be_named(worker) -> None:
     mine = {"hand": "Cabal Therapy;Kokusho, the Evening Star", "battlefield": ";".join(["Swamp"] * 7)}
     theirs = {"life": 5, "hand": "Counterspell;Swords to Plowshares", "battlefield": "Island;Island;Plains"}
     assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=60).solve()
+
+
+def test_a_defence_without_a_legal_target_is_none(worker) -> None:
+    # Forge offers a modal spell whatever there is to aim it at, and takes it back; the strategy that rightly made nothing of it
+    # was said to fail against it (2026-12-23)
+    from fcsim.forge.solve import Search, check_book
+
+    position = _position({"hand": "Vines of Vastwood", "battlefield": "Forest;Grizzly Bears"}, {"life": 2, "hand": "Blue Elemental Blast", "battlefield": "Island"}) | {"round": 6}
+    search = Search(worker, position, 0, max_seconds=30)
+    assert search.solve()
+    assert check_book(worker, position, 0, search.book())[:2] == (True, "every defence loses")

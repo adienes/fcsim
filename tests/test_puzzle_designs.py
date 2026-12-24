@@ -57,3 +57,11 @@ def test_a_creature_reads_the_same_however_it_came_by_its_keywords():
     one, other = ({"options": [{"label": f"Nivix Cyclops 7/4 [{words}]: Attack Prosper, 10 life"}, {"label": "Pass"}]} for words in ("Haste, Defender, Trample", "Trample, Defender, Haste"))
     assert keywords_in_order(one) == keywords_in_order(other)
     assert one["options"][0]["label"] == "Nivix Cyclops 7/4 [Defender, Haste, Trample]: Attack Prosper, 10 life"
+
+
+def test_a_design_once_settled_stays_settled(tmp_path):
+    rows = [{"key": "a/x, y 1", "name": "x", "result": "x: not settled"}, {"key": "a/x, y 1, 240s", "name": "x", "result": "x: 47, won"},
+            {"key": "a/x, y 1, 80s", "name": "x", "result": "x: not settled"}, {"key": "a/y 1", "result": "ForgeError"}]
+    (tmp_path / "j.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    found = workshop.verdicts(tmp_path / "j.jsonl")
+    assert found["a/x, y 1"]["result"] == "x: 47, won" and found["a/y 1"]["result"] == "ForgeError"
