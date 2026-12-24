@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -658,6 +659,37 @@ def test_stream_json_helpers_and_mock_session(tmp_path: Path):
     p = parser()
     parsed = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--stream-json", "--session-turns", "15"])
     assert parsed.stream_json is True and parsed.session_turns == 15
+
+
+@pytest.mark.parametrize("times", [2, 99])
+def test_a_session_that_cannot_reach_its_server_waits_and_then_stops_the_game(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, times: int) -> None:
+    # The machine woke, `agy` said it was not logged in, and Forge's AI made four of a pilot's decisions (2026-12-24)
+    from fcsim.agents import stream
+    from fcsim.agents.runner import Halt
+
+    count = tmp_path / "count"
+    count.write_text("0")
+    agy = tmp_path / "agy"
+    agy.write_text(f"""#!{sys.executable}
+import json, pathlib, sys
+count = pathlib.Path({str(count)!r}); n = int(count.read_text()); count.write_text(str(n + 1))
+if n < {times}:
+    sys.exit("Error: authentication required. Run 'agy' to log in, then retry." if n % 2 else 'error: invalid model selection (--model "gemini-helium-medium")')
+print(json.dumps({{"event": "init"}}), flush=True)
+for _ in sys.stdin:
+    print(json.dumps({{"event": "result", "result": {{"status": "SUCCESS", "response": json.dumps({{"choice": 1}})}}}}), flush=True)
+""")
+    agy.chmod(0o755)
+    waited: list[float] = []
+    monkeypatch.setattr(stream.time, "sleep", waited.append)
+    schema = {"type": "object", "properties": {"choice": {"type": "integer"}}, "required": ["choice"]}
+    with stream.PersistentStreamRunner("agy", budget=Budget(max_calls=20, max_cost_usd=None), executable=str(agy)) as runner:
+        if times == 2:
+            assert runner.ask("system", "prompt", schema=schema).data == {"choice": 1} and waited == [30, 90]
+        else:
+            with pytest.raises(Halt, match="authentication required"):
+                runner.ask("system", "prompt", schema=schema)
+            assert waited == [30, 90, 180]
 
 
 def test_forge_dir_strict_fork_no_fallbacks(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

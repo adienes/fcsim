@@ -46,6 +46,9 @@ AUDIT_EFFORT = "medium"  # never left to the CLI's default, which drifted: see `
 
 _TRANSIENT = re.compile(r"\b(429|500|502|503|504|529)\b|overloaded|server-side issue|internal server error|try again in a moment"
                         r"|resource.?exhausted|rate.?limit|did not answer within", re.I)  # a hung call too: a sixth game stopped on an audit that never came back
+# what `agy` says while it cannot reach its server, as in the first seconds after the machine wakes: four decisions of a game
+# went to Forge's AI that way (2026-12-24). It says the same when it is not logged in, or of a model that does not exist
+_NOT_REACHED = re.compile(r"authentication required|invalid model selection", re.I)
 _PAUSES = (30, 90, 180)  # seconds before each of three more attempts at a call that failed on the server's side
 
 
@@ -55,6 +58,11 @@ def transient(message: str) -> bool:
     answer in form. Two games in one evening stopped on such errors, one of them at round 8 of a game that had gone well; a
     player at a table would have waited a minute. Antigravity's quota comes as a 429 too, with the hours until it resets."""
     return bool(_TRANSIENT.search(message)) and "session limit" not in message.lower() and seconds_until_reset(message) is None
+
+
+def not_reached(message: str) -> bool:
+    """Whether the CLI could not start a session at all: worth waiting for, and if it goes on, nothing will be answered."""
+    return bool(_NOT_REACHED.search(message))
 
 
 class RunnerError(RuntimeError):

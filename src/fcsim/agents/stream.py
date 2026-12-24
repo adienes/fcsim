@@ -20,7 +20,7 @@ import time
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import _PAUSES, _QUIET, DEFAULT_MODEL, Budget, Reply, RunnerError, transient
+from .runner import _PAUSES, _QUIET, DEFAULT_MODEL, Budget, Halt, Reply, RunnerError, not_reached, transient
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.S | re.I)
 
@@ -462,9 +462,12 @@ class PersistentStreamRunner:
             try:
                 return self._ask_once(system, prompt, schema=schema)
             except RunnerError as error:
-                if pause is None or not transient(str(error)):
+                away = not_reached(str(error))
+                if pause is None and away:
+                    raise Halt(str(error)) from error
+                if pause is None or not (away or transient(str(error))):
                     raise
-                time.sleep(min(pause, 30))
+                time.sleep(pause if away else min(pause, 30))
         raise AssertionError("unreachable")  # pragma: no cover
 
     def _ask_once(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
