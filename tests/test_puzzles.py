@@ -928,3 +928,18 @@ def test_two_mutavaults_are_two_plays(worker, tmp_path):
     worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)
     assert len(set(offered[0])) == 1 and any(len(set(labels)) == 2 for labels in offered[1:]), offered
     assert Search(worker, position, 0, max_seconds=60).solve()
+
+
+def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_path):
+    """They can Shock themselves or me at any of a dozen moments and it changes little, but the search began anew after each: 2,800
+    games did not settle this. With the design's line gone on with it takes under two hundred positions (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    line = ["Activate City of Brass", "Activate Mountain", "Activate Ancient Tomb", "then Cast Char", "me", "then Activate Island", "Activate Shivan Reef: {T}: Add {C}",
+            "then Cast Donate", "opponent", "Transcendence", "then Cast Swords", "Barbtooth", "then Activate Prodigal", "opponent"]
+    design = {"name": "life", "idea": "", "loose": True, "tap_by_hand": True, "play": line,
+              "me": {"life": -3, "battlefield": ["Transcendence", "Ancient Tomb", "Shivan Reef", "City of Brass", "Plains", "Mountain", "Island", "Prodigal Pyromancer"], "hand": ["Donate", "Swords to Plowshares", "Char"], "library": ["Island"]},
+              "them": {"life": 15, "battlefield": ["Barbtooth Wurm", "Hill Giant", "Mountain"], "hand": ["Shock"]}}
+    (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
+    search, why = workshop.proved(worker, workshop.read_designs(tmp_path / "it.json")[0], 60)
+    assert search and len(search.nodes) < 1000, why

@@ -24,6 +24,7 @@ from fcsim.forge.runtime import ForgeWorker, in_order
 
 MOST_COMBATS = 1500  # ways to block that are tried
 MOST_QUESTIONS = 200  # in one game; a win further off than that is not looked for
+OUT_OF_THE_WAY = 1e6  # how far from won a play looks beside one that is known to win if nobody resists
 MOST_REPLIES = 60  # answers tried to one question; more of the opponents', and the position cannot be proved
 
 
@@ -189,6 +190,7 @@ class Node:
     disproof: float = 1.0
     unsure: set[int] = field(default_factory=set)  # answers taken for lost without having been followed to the end
     doubt: bool = False  # lost, but only as far as such answers are
+    shown: set[int] = field(default_factory=set)  # my answers in a game that is known to be won
     best: int = -1  # the answer first known to win: what it leads to was won before this was, so a strategy of these comes to an end
 
     def __post_init__(self) -> None:
@@ -223,10 +225,15 @@ class Search:
     combats = MOST_COMBATS
     replies = MOST_REPLIES
     hints: frozenset[str] = frozenset()  # cards said to be part of a win: what names one is tried first
+    scripts: list[Callable[[], object]] = []  # `workshop.Script`s of lines that win: how to go on when the opponents interrupt one
     plays: int | None = None  # the most plays the player to move may make: spells, abilities and lands; attacks are free
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        return answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies)
+        ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies)
+        if mine and self.plays is not None and frame.get("ordered") and frame.get("min") == len(frame["options"]):
+            # the order of my own triggers seldom matters, and each doubled all that came after it: at first only what a line says
+            ways = [w for i, w in enumerate(ways) if i == 0 or (True, hash(said(frame, w))) in self.luck]
+        return ways
 
     # -- one game ----------------------------------------------------------------------------------
 
@@ -248,6 +255,8 @@ class Search:
         stop: list[object] = []
         self.stopped_at = None
         used = 0  # plays made by the player to move
+        script = self.scripts[self.runs % len(self.scripts)]() if self.scripts else None
+        theirs = False  # whether an opponent has made a play
         since: list[str] = []  # what was said since the last play: an X or a mode is not on the board until the spell is cast
 
         def give_up(why: str) -> None:  # no win is shown this way, and no loss
@@ -258,7 +267,7 @@ class Search:
             stop.append(why)
 
         def answer(frame: dict) -> dict:
-            nonlocal used
+            nonlocal used, theirs
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
@@ -326,6 +335,11 @@ class Search:
                     self.stopped_at = key
                     return {"end_game": True}
                 i = max(fresh, key=lambda i: (self._hope(node, i), -i))
+                if script and mine and len(fresh) == len(node.then):
+                    i = script.says(frame, [node.word(i) for i in range(len(node.replies))], theirs)
+            if script and mine:
+                script.hears(frame, node.word(i), theirs)
+            theirs = theirs or not mine and is_play(node.frame, node.word(i))
             met.add(key)
             path.append((key, i))
             way.append(node.replies[i])
@@ -340,7 +354,11 @@ class Search:
             raise ValueError(f"the position cannot be dealt: {result['error']}")
         if not stop and path:
             key, i = path[-1]
-            self.nodes[key].then[i] = bool(result["won"]) and not result.get("error")
+            self.nodes[key].then[i] = won = bool(result["won"]) and not result.get("error")
+            if won and script:  # the line went on to a win, so that is what to look into first here
+                for k, j in path[len(forced):]:
+                    if self.nodes[k].mine and not self.nodes[k].shown:
+                        self.nodes[k].shown.add(j)
             for k, j in path:
                 node = self.nodes[k]
                 tally = self.luck.setdefault((node.mine, node.marks[j]), [0, 0])
@@ -355,8 +373,11 @@ class Search:
                 self.luck[True, hash(in_order(page["say"]))] = [50, 50]
 
     def shown(self, way: tuple[dict, ...]) -> None:
-        """Has the search begin with a game that is known to be won."""
-        for k, _ in reversed(self._game(way)):
+        """Has the search begin with a game that is known to be won, and look for no other play in its positions until that one
+        is refuted: with five things that might win as well it took a little of each (2026-12-24)."""
+        for k, i in reversed(self._game(way)):
+            if self.nodes[k].mine:
+                self.nodes[k].shown.add(i)
             self._weigh(k)
 
     def _hope(self, node: Node, i: int) -> float:
@@ -367,6 +388,8 @@ class Search:
 
     def _numbers(self, node: Node, i: int, above: set[str]) -> tuple[float, float]:
         then, mine = node.then[i], node.mine
+        if node.shown and i not in node.shown and not isinstance(then, bool):
+            return OUT_OF_THE_WAY, 1.0
         if then is None:
             hope = self._hope(node, i)
             # not looked at yet: the further from settled, the seldomer such an answer has been on the winning side

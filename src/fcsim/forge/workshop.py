@@ -17,6 +17,7 @@ import threading
 import time
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 from typing import NamedTuple
 
@@ -202,36 +203,61 @@ class Rehearsal(NamedTuple):
     way: tuple[dict, ...]  # every answer, as a search takes them
 
 
+class Script:
+    """The plays of one side in a line, one after the other: which of the things that can be said is the next of them."""
+
+    WHEN = re.compile("^(then|after combat|in answer|to theirs) ")
+
+    def __init__(self, items: list[str], names: list[str]) -> None:
+        self.whose = re.compile(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, names))})'s ")
+        self.todo = [((m := self.WHEN.match(item)) and m.group(1) or "", [self.plain(p) for p in (item[m.end():] if m else item).split(" + ")]) for item in items]
+
+    def plain(self, text: str) -> str:
+        """Without a creature's keywords and whose it is, unless these are asked for."""
+        text = text.strip()
+        return (text if re.search(r"(?<!\]) \[[^\]]*$", text) else self.whose.sub("", text)).lower()
+
+    def due(self, frame: Mapping, theirs: bool) -> bool:
+        """`theirs`: the other side has done what the line has it do."""
+        when = self.todo[0][0] if self.todo else None
+        busy = any(o["label"].startswith("Pass until the stack") for o in frame.get("options") or [])
+        return {"": True, "then": not busy, "in answer": busy, "to theirs": theirs, "after combat": not busy and frame.get("phase") == "MAIN2"}.get(when, False)
+
+    def fits(self, word: str) -> bool:
+        life = re.search(r", -?\d+ life$", word)
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else self.plain(word))
+                   for part in self.todo[0][1])
+
+    def hears(self, frame: Mapping, word: str, theirs: bool) -> None:
+        """What has been said for this side, by the line or not."""
+        if self.due(frame, theirs) and self.fits(word):
+            self.todo.pop(0)
+
+    def says(self, frame: Mapping, words: list[str], theirs: bool) -> int:
+        """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, or the first."""
+        at = next((i for i, word in enumerate(words) if self.fits(word)), None) if self.due(frame, theirs) else None
+        if at is None and frame["decision"] == "choose_action":
+            at = next(i for i, word in enumerate(words) if word.startswith("Pass"))
+        return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay"), 0)
+
+
 def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
-    several things are chosen at once; "opponent" and "me" are the players as targets. "then Cast Fling" waits until the stack is
-    empty, "after combat Cast Fling" for the second main phase; "still a land. [Land" is the Mutavault that is no creature yet,
-    as the option tells it from the others. What no item speaks of is passed, not paid, or answered with
-    the first there is.
+    several things are chosen at once; "opponent" and "me" are the players as targets. Before an item, "then" waits until the
+    stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, and "after
+    combat" for the second main phase. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
+    from the others. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
     line = line or design
-    items = {True: line["play"], False: line.get("they") or []}
-
-    def plain(text: str) -> str:  # without a creature's keywords and whose it is
-        return re.sub(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, design['position']['names']))})'s ", "", text).lower()
-
-    def due(frame: Mapping, item: str) -> bool:
-        busy = any(o["label"].startswith("Pass until the stack") for o in frame.get("options") or [])
-        return not (item.startswith(("then ", "after combat ")) and busy) and (not item.startswith("after combat ") or frame.get("phase") == "MAIN2")
-
-    given = {side: list(said) for side, said in items.items()}
-    todo = {side: [[part.strip().lower() if "[" in part else plain(part.strip()) for part in re.sub("^(then|after combat) ", "", item).split(" + ")] for item in said] for side, said in items.items()}
+    names = design["position"]["names"]
+    side = {True: Script(line["play"], names), False: Script(line.get("they") or [], names)}
     words: list[str] = []
     told: list[str] = []
     way: list[dict] = []
     search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30)
     search.replies = 100_000  # all there is to choose from, since a line says which
-
-    def fits(word: str, parts: list[str]) -> bool:
-        life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else plain(word)) for part in parts)
 
     def answer(frame: dict) -> dict:
         asked, mine = Sorted(frame), frame["seat"] == 0
@@ -240,17 +266,12 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         except TooWide:
             ways = search._ways(frame, mine)
         says = [said(frame, w) for w in ways]
-        at = next((i for i, word in enumerate(says) if fits(word, todo[mine][0])), None) if todo[mine] and due(frame, given[mine][0]) else None
-        if at is not None:
-            todo[mine].pop(0)
-            given[mine].pop(0)
-        elif not mine:
+        done = not side[not mine].todo
+        at = side[mine].says(frame, says, done)
+        if not mine and not (side[False].due(frame, done) and side[False].fits(says[at])):
             quiet = search._ways(frame, False)[0]
             at = next((i for i, w in enumerate(ways) if w == quiet), len(ways) - 1)
-        elif frame["decision"] == "choose_action":
-            at = next(i for i, word in enumerate(says) if word.startswith("Pass"))
-        else:
-            at = next((i for i, word in enumerate(says) if word == "Don't pay"), 0)
+        side[mine].hears(frame, says[at], done)
         if mine:
             words.append(says[at])
         if len(ways) > 1:
@@ -259,8 +280,8 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
         return ways[at]
 
     result = search.play(answer, answer)
-    left = todo[True] or todo[False]
-    return Rehearsal(bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], " + ".join(left[0]) if left else "", tuple(way))
+    left = side[True].todo or side[False].todo
+    return Rehearsal(bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], " + ".join(left[0][1]) if left else "", tuple(way))
 
 
 def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search | None, str]:
@@ -282,6 +303,7 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
         search.combats, search.hints, search.plays = 400, hints, plays
         search.steered([{"say": word} for line in lines for word in line.words])
         try:
+            search.scripts = [partial(Script, line["play"], design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]
             for line in lines:
                 if line.won:
                     search.shown(line.way)
