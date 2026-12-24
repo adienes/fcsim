@@ -308,6 +308,11 @@ class Search:
             if "say" in page:
                 self.luck[True, hash(in_order(page["say"]))] = [50, 50]
 
+    def shown(self, way: tuple[dict, ...]) -> None:
+        """Has the search begin with a game that is known to be won."""
+        for k, _ in reversed(self._game(way)):
+            self._weigh(k)
+
     def _hope(self, node: Node, i: int) -> float:
         good, tried = self.luck.get((node.mine, node.marks[i]), (0, 0))
         return (good + 1) / (tried + 2)

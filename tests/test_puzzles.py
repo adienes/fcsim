@@ -705,6 +705,20 @@ def test_the_choices_an_effect_asks_for_are_the_players(worker, tmp_path):
     assert asked["Choose what to discard"][1] == "Discard 2 cards"
 
 
+def test_a_land_that_costs_life_can_be_tapped_by_hand(worker, tmp_path):
+    """Its price may be what it is tapped for: a player at an even life total dies to Heartless Hidetsugu under Furnace of Rath."""
+    seen = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        seen.append(labels)
+        wanted = next((i for i, label in enumerate(labels) if "Mana Confluence" in label or "Heartless" in label and "Mana Confluence" not in str(labels)), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"life": 8, "battlefield": ["Mana Confluence", "Heartless Hidetsugu", "Furnace of Rath"]}, {"life": 16})
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, answer)["won"], seen
+
+
 def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
     """Worldgorger Dragon exiles the lands whose mana still floats and gives them back untapped; Kaervek's Spite takes every
     permanent and the hand. Lands tapped with nothing to pay were no part of a search, and a cost of all permanents was offered
@@ -721,10 +735,43 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
         (tmp_path / "it.json").write_text(json.dumps([design | changes]), encoding="utf-8")
         return workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0])
 
-    won, _, told, missed = rehearse()
-    assert won and not missed, told
-    won, _, told, missed = rehearse(tap_by_hand=False)
-    assert not won and missed == "activate swamp"
+    whole = rehearse()
+    assert whole.won and not whole.missed, whole.told
+    without = rehearse(tap_by_hand=False)
+    assert not without.won and without.missed == "activate swamp"
+
+
+def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
+    """The line against a passive opponent, and the answer to one who does something; the search begins with both games (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    (tmp_path / "it.json").write_text(json.dumps([{
+        "name": "two ways", "idea": "", "me": {"life": 5, "battlefield": ["Hill Giant", "Raging Goblin", "Mountain"], "hand": ["Shock"]}, "them": {"life": 3, "battlefield": ["Wall of Air"]},
+        "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack"],
+        "answers": [{"they": ["Wall of Air 1/5: Block Hill Giant"], "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack", "Cast Shock", "opponent"]}]}]), encoding="utf-8")
+    design = workshop.read_designs(tmp_path / "it.json")[0]
+    blocked = workshop.rehearsed(worker, design, design["answers"][0])
+    assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
+    search, why = workshop.proved(worker, design, 30)
+    assert search and search.runs < 40, why
+
+
+def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):
+    """Nothing said that the solver had to win now, and one planned to win next turn: sensible, and a miss (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    position = workshop.with_clock(position_of(tmp_path, {"life": 5}, {"life": 5, "battlefield": ["Island"]}))
+    assert workshop.with_clock(position) == position
+    view = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, lambda _: {"end_game": True})["views"][0]
+    reactor = next(c for p in view["players"] for c in p["battlefield"] if c["name"] == "Darksteel Reactor")
+    assert "19" in json.dumps(reactor) and "you win the game" in json.dumps(view)
+
+
+def test_a_published_puzzle_reads_as_a_design(worker):
+    from fcsim.forge import workshop
+
+    design = workshop.published_design("PS_2XM1")
+    assert design["them"]["life"] == 14 and "Necrotic Ooze" in design["me"]["battlefield"] and "p0life=20" in design["position"]["board"]
 
 
 def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):

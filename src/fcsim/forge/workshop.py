@@ -18,13 +18,14 @@ import time
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from pathlib import Path
+from typing import NamedTuple
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
 from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
 from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir
-from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, check_book, said, scouted
+from fcsim.forge.solve import OutOfBudget, Search, Sorted, TooWide, Unopposed, check_book, said, scouted
 
 ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
 LIMIT_GB = 5.0
@@ -96,6 +97,26 @@ def read_published(path: Path) -> tuple[dict, dict]:
     return about, seated(board)
 
 
+def published_design(name: str) -> dict:
+    """One of the puzzles that come with Forge, in the form `read_designs` gives."""
+    about, position = read_published(forge_dir() / "forge-gui/res/puzzle" / f"{name}.pzl")
+    zones = {key: value for key, value in (line.split("=", 1) for line in position["board"])}
+    me, them = ({zone: value.split(";") for zone in ZONES if (value := zones.get(f"p{seat}{zone}"))} | {"life": int(zones.get(f"p{seat}life", 20))} for seat in (0, 1))
+    return {"name": name, "idea": about.get("Description", ""), "url": about.get("URL", ""), "me": me, "them": them, "position": position}
+
+
+CLOCK = "Darksteel Reactor|Counters:CHARGE=19"  # its owner wins at the next upkeep, and it cannot be destroyed
+
+
+def with_clock(position: Mapping) -> dict:
+    """The position with a visible reason to win now: the opponent will have won when their next turn begins. No one is told
+    that there is a win to find; without this, a player who meant to win a turn later played well and was counted as failing."""
+    if any(CLOCK in line for line in position["board"]):
+        return dict(position)
+    board = [line + (";" if line.split("=", 1)[1] else "") + CLOCK if line.startswith("p1battlefield=") else line for line in position["board"]]
+    return {**position, "board": board if board != position["board"] else [*board, f"p1battlefield={CLOCK}"]}
+
+
 def seated(board: list[str]) -> dict:
     """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
     to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt."""
@@ -143,7 +164,7 @@ ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
-    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, as `rehearsed` reads it. "tap_by_hand": the win needs lands tapped for mana that
+    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "tap_by_hand": the win needs lands tapped for mana that
     floats, which a search otherwise does not try. "loose": "play" is only where to look first."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
@@ -178,40 +199,64 @@ def hinted(design: Mapping) -> frozenset[str]:
     return frozenset(name for side in (design["me"], design["them"]) for zone in ZONES for c in side.get(zone) or () if (name := c.split("|")[0]) in told and name not in FILLER)
 
 
-def rehearsed(worker: ForgeWorker, design: Mapping) -> tuple[bool, list[str], list[str], str]:
-    """Plays a design's own "play" out against an opponent who does nothing: (whether it won, what was said, the game told
-    question by question, the first item that was never offered). Each item is part of an option's text, "+" between the parts
-    where several things are chosen at once; "opponent" and "me" are the players as targets. What the items do not speak of is passed, or answered with the first there is.
+class Rehearsal(NamedTuple):
+    won: bool
+    words: list[str]  # what was said by the player to move
+    told: list[str]  # the game, question by question
+    missed: str  # the first item that was never offered
+    way: tuple[dict, ...]  # every answer, as a search takes them
+
+
+def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
+    """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
+    "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
+    several things are chosen at once; "opponent" and "me" are the players as targets. What no item speaks of is passed, or
+    answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
-    todo = [[part.strip().lower() for part in item.split(" + ")] for item in design["play"]]
+    line = line or design
+    items = {True: line["play"], False: line.get("they") or []}
 
-    def fits(word: str) -> bool:
-        life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in word.lower() for part in todo[0])
+    def plain(text: str) -> str:  # without a creature's keywords and whose it is
+        return re.sub(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, design['position']['names']))})'s ", "", text).lower()
 
+    todo = {side: [[plain(part.strip()) for part in item.split(" + ")] for item in given] for side, given in items.items()}
     words: list[str] = []
     told: list[str] = []
+    way: list[dict] = []
     search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30)
 
-    def mine(frame: dict) -> dict:
-        ways = search._ways(frame, True)
-        says = [said(frame, way) for way in ways]
-        at = next((i for i, word in enumerate(says) if todo and fits(word)), None)
+    def fits(word: str, parts: list[str]) -> bool:
+        life = re.search(r", -?\d+ life$", word)
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in plain(word) for part in parts)
+
+    def answer(frame: dict) -> dict:
+        asked, mine = Sorted(frame), frame["seat"] == 0
+        try:
+            ways = Search._ways(search, frame, mine)
+        except TooWide:
+            ways = search._ways(frame, mine)
+        says = [said(frame, w) for w in ways]
+        at = next((i for i, word in enumerate(says) if todo[mine] and fits(word, todo[mine][0])), None)
         if at is not None:
-            todo.pop(0)
+            todo[mine].pop(0)
+        elif not mine:
+            quiet = search._ways(frame, False)[0]
+            at = next((i for i, w in enumerate(ways) if w == quiet), len(ways) - 1)
         elif frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(says) if word.startswith("Pass"))
         else:
             at = 0
-        words.append(says[at])
+        if mine:
+            words.append(says[at])
         if len(ways) > 1:
-            told.append(f"{frame.get('phase', '')}, {frame.get('title') or frame['decision']}: {says[at]}" + (f" (of: {'; '.join(says[:8])})" if len(says) < 9 else ""))
+            told.append(("" if mine else "THEY, ") + f"{frame.get('phase', '')}, {frame.get('title') or frame['decision']}: {says[at]}" + f" (of: {'; '.join(dict.fromkeys(o['label'][:110] for o in frame.get('options') or []))[:2400]})")
+        way.append(asked.kept(ways[at]))
         return ways[at]
 
-    result = search.play(mine, lambda frame: search._ways(frame, False)[0])
-    missed = " + ".join(todo[0]) if todo else ""
-    return bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], missed
+    result = search.play(answer, answer)
+    left = todo[True] or todo[False]
+    return Rehearsal(bool(result["won"]), words, [*told, f"ended: {result.get('error') or result['ended']}"], " + ".join(left[0]) if left else "", tuple(way))
 
 
 def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search | None, str]:
@@ -222,19 +267,21 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     own = {c.split("|")[0] for zone in ZONES for c in design["me"].get(zone) or ()}
     few = max(2, len(hints & own))
     why = ""
-    line: list[dict] = []
+    lines: list[Rehearsal] = []
     if design.get("play"):
-        won, words, told, missed = rehearsed(worker, design)
-        if not won and not design.get("loose"):
-            return None, "the line given does not win even if the opponent does nothing" + (f" (never offered: {missed!r})" if missed else "") + ": " + " | ".join(told[-6:])
-        line = [{"say": word} for word in words]
-        few = sum(word.startswith(("Cast", "Activate", "Play")) for word in words)
+        lines = [rehearsed(worker, design), *(rehearsed(worker, design, line) for line in design.get("answers") or [])]
+        if not lines[0].won and not design.get("loose"):
+            return None, "the line given does not win even if the opponent does nothing" + (f" (never offered: {lines[0].missed!r})" if lines[0].missed else "") + ": " + " | ".join(lines[0].told[-6:])
+        few = max(sum(word.startswith(("Cast", "Activate", "Play")) for word in line.words) for line in lines)
     for plays, share in ((few, 0.35), (few + 2, 0.6), (None, 1.0)):
         search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share)
         search.combats, search.hints, search.plays = 400, hints, plays
-        search.steered(line)
+        search.steered([{"say": word} for line in lines for word in line.words])
         try:
-            if plays == few and not line and scouted(search, seconds / 8) is False:
+            for line in lines:
+                if line.won:
+                    search.shown(line.way)
+            if plays == few and not lines and scouted(search, seconds / 8) is False:
                 return None, "not won even if the opponent does nothing"
             if search.solve():
                 return search, ""
