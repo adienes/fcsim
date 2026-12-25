@@ -1554,6 +1554,42 @@ def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
     assert "starting_life" not in usual
 
 
+def test_what_mana_may_be_spent_as_is_asked_of_this_payment(worker, tmp_path):
+    """Agatha's Soul Cauldron lets mana of any color pay for abilities of creatures only. Whether the pilot was asked what of
+    the floating mana pays was decided by what the payment before had allowed (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": ["Agatha's Soul Cauldron", "Fauna Shaman", "Forest", "Swamp", "Forest", "Swamp"],
+                                      "hand": ["Llanowar Elves", "Grizzly Bears", "Hill Giant"], "library": ["Ornithopter"] * 3},
+                           {"life": 20, "battlefield": []})
+
+    forest, swamp, shaman, elves = "Activate Forest", "Activate Swamp", "Activate Fauna Shaman", "Cast Llanowar Elves"
+
+    def asked(order: list[str]) -> list[str]:
+        seen, todo = [], list(order)
+
+        def answer(frame):
+            words = [str(o["label"]) for o in frame["options"]]
+            if any("keep {" in w for w in words):
+                seen.append(frame["source"])
+                return {"choices": [next((i for i, w in enumerate(words) if "keep {G}" in w), 0)]}
+            hit = [i for i, w in enumerate(words) if todo and w.startswith(todo[0])]
+            if hit and frame["decision"] != "choose_cards":
+                todo.pop(0)
+                return {"choices": hit[:1]}
+            discard = [i for i, w in enumerate(words) if w.startswith("Hill Giant")]
+            if discard:
+                return {"choices": discard}
+            return first_answer(frame) if todo or frame["decision"] == "choose_cards" else {"end_game": True}
+
+        res = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True}, answer)
+        assert not todo and not res.get("error"), (todo, res)
+        return seen
+
+    assert asked([forest, swamp, shaman]) == ["Fauna Shaman"], "either colour pays for a creature's ability"
+    assert asked([forest, swamp, elves]) == [], "only green pays for a spell"
+    assert asked([forest, swamp, shaman, swamp, elves]) == ["Fauna Shaman"], "the last payment decides nothing"
+    assert asked([forest, swamp, elves, forest, shaman]) == ["Fauna Shaman"], "nor the other way round"
+
+
 def test_a_choice_of_all_there_is_is_made(worker, tmp_path):
     """"Choose both": with as many modes as have to be chosen Forge's AI was asked, which chose none, and Go Nuts! with
     teamwork resolved without a word (2026-12-25)."""

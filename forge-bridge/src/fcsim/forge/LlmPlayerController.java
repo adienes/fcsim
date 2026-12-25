@@ -4653,7 +4653,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // worked out once: that taps what convokes, and done for the question and again for the payment it tapped more (2026-12-25)
         ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect);
         Map<Byte, Integer> before = stays;
-        stays = staysOf(toPay, due, sa);
+        stays = staysOf(toPay, due, sa, effect);
         try {
             return ComputerUtilMana.payManaCost(due, sa, player, effect);
         } finally {
@@ -4686,7 +4686,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * colours. Until 2026-12-24 a rule of thumb always decided, and with blue, green and red floating a generic mana took the
      * red one that Grapeshot was to be cast with.
      */
-    private Map<Byte, Integer> staysOf(ManaCost toPay, ManaCostBeingPaid due, SpellAbility sa) {
+    private Map<Byte, Integer> staysOf(ManaCost toPay, ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
         forge.game.mana.ManaPool pool = player.getManaPool();
         if (bypassLlm() || pool.totalMana() < 2) {
             return null;
@@ -4705,6 +4705,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (shards.size() >= pool.totalMana()) {
             return null; // all of it goes
         }
+        // what the pool's colours could be spent as in the last payment decided until 2026-12-25 whether there was a question
+        ComputerUtilMana.applyManaConversions(sa, player, effect);
         Set<Map<Byte, Integer>> left = new java.util.LinkedHashSet<>(List.of(floats));
         for (ManaCostShard shard : shards) {
             Set<Map<Byte, Integer>> then = new java.util.LinkedHashSet<>();
