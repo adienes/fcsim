@@ -1,0 +1,1723 @@
+{
+ "id": "gandalf-3662b4fa-t37",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 37,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 74,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 35,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Hope Estheim": 4
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 182,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 183,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 184,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 185,
+      "name": "Sea of Clouds",
+      "types": "Land",
+      "text": "Sea of Clouds enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 186,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 187,
+      "name": "Mystic Sanctuary",
+      "types": "Land - Island",
+      "text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+     },
+     {
+      "id": 188,
+      "name": "Raff, Weatherlight Stalwart",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 189,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 191,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 192,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 193,
+      "name": "Linvala, Shield of Sea Gate",
+      "types": "Legendary Creature - Angel Wizard",
+      "text": "Flying\\nAt the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.\\nSacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 194,
+      "name": "Sakashima the Impostor",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 195,
+      "name": "Gandalf, Goblins' Bane",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Whenever you cast a noncreature spell, Gandalf gets +1/+1 until end of turn and deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 196,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 197,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 198,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "power": 1,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 199,
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {W}{U}."
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 12,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Otawara, Soaring City: {T}: Add {U}.",
+     "City of Brass: {T}: Add one mana of any color.",
+     "Sea of Clouds: {T}: Add {W} or {U}.",
+     "Island: {T}: Add {U}.",
+     "Mystic Sanctuary: {T}: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Vivi Ornitier: {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each t…",
+     "Azorius Signet: {1}, {T}: Add {W}{U}."
+    ],
+    "graveyard": [
+     "Comeuppance",
+     "Raugrin Triome",
+     "Wooded Foothills",
+     "Lórien Revealed",
+     "Jori En, Ruin Diver",
+     "Cyclonic Rift",
+     "Hallowed Fountain",
+     "Kaza, Roil Chaser",
+     "Path to Exile",
+     "Talisman of Progress",
+     "Spectator Seating",
+     "Flame of Anor",
+     "Island",
+     "Roaming Throne",
+     "Aetherize",
+     "Ancestral Vision",
+     "Training Center",
+     "Exotic Orchard",
+     "Flooded Strand",
+     "Surge to Victory",
+     "Savage Beating",
+     "Will of the Jeskai",
+     "Marsh Flats",
+     "Generous Gift",
+     "Fact or Fiction"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Comeuppance",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Wooded Foothills",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Jori En, Ruin Diver",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Kaza, Roil Chaser",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Spectator Seating",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Flame of Anor",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Roaming Throne",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 4
+     },
+     {
+      "name": "Aetherize",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Ancestral Vision",
+      "types": "Sorcery",
+      "mana_value": 0
+     },
+     {
+      "name": "Training Center",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Surge to Victory",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Savage Beating",
+      "types": "Instant",
+      "mana_value": 5
+     },
+     {
+      "name": "Will of the Jeskai",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Generous Gift",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Fact or Fiction",
+      "types": "Instant",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 39,
+    "exile": [
+     "Part the Waterveil",
+     "Karn's Temporal Sundering",
+     "Akroma's Will",
+     "Ponder"
+    ]
+   },
+   {
+    "name": "Hope Estheim",
+    "life": 27,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Gandalf, Party Guest": 10
+    },
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Hope Estheim",
+      "mana_cost": "{W}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Lifelink\\nAt the beginning of your end step, each opponent mills X cards, where X is the amount of life you gained this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 94,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 95,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Prairie Stream",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nPrairie Stream enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 98,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "An Offer You Can't Refuse",
+     "Flooded Strand",
+     "Fractured Sanity",
+     "Blind Obedience",
+     "Restoration Magic",
+     "Daxos, Blessed by the Sun",
+     "Suture Priest",
+     "Guide of Souls"
+    ],
+    "graveyard_details": [
+     {
+      "name": "An Offer You Can't Refuse",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Fractured Sanity",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Blind Obedience",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Restoration Magic",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Daxos, Blessed by the Sun",
+      "types": "Legendary Enchantment Creature - Demigod",
+      "mana_value": 2
+     },
+     {
+      "name": "Suture Priest",
+      "types": "Creature - Phyrexian Cleric",
+      "mana_value": 2
+     },
+     {
+      "name": "Guide of Souls",
+      "types": "Creature - Human Cleric",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Exemplar of Light"
+    ],
+    "known_hand": [
+     "Beacon of Immortality",
+     "Y'shtola Rhul",
+     "Propaganda",
+     "Pristine Talisman"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "March of Swirling Mist",
+    "mana_cost": "{X}{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, you may exile any number of blue cards from your hand. This spell costs {2} less to cast for each card exiled this way.\\nUp to X target creatures phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)"
+   },
+   {
+    "id": 104,
+    "name": "Arid Mesa",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Pay 1 life, Sacrifice Arid Mesa: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
+   },
+   {
+    "id": 105,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 106,
+    "name": "Urza's Ruinous Blast",
+    "mana_cost": "{4}{W}",
+    "mana_value": 5,
+    "types": "Legendary Sorcery",
+    "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nExile all nonland permanents that aren't legendary."
+   },
+   {
+    "id": 107,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Hope Estheim": 27
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 18,
+  "widest_choice": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn."
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   0,
+   1
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Play Island"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Arid Mesa",
+      "kind": "play_land",
+      "card_id": 705
+     },
+     {
+      "index": 1,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 749
+     },
+     {
+      "index": 2,
+      "label": "Play Island",
+      "kind": "play_land",
+      "card_id": 732
+     },
+     {
+      "index": 3,
+      "label": "Cast March of Swirling Mist {X}{U}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 4,
+      "label": "Cast Urza's Ruinous Blast {4}{W}",
+      "kind": "cast",
+      "card_id": 762
+     },
+     {
+      "index": 5,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 6,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 7,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Urza's Ruinous Blast {4}{W}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast March of Swirling Mist {X}{U}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 1,
+      "label": "Cast Urza's Ruinous Blast {4}{W}",
+      "kind": "cast",
+      "card_id": 762
+     },
+     {
+      "index": 2,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 3,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 4,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     2,
+     0
+    ],
+    "labels": [
+     "Gandalf, Goblins' Bane (trigger)",
+     "Vivi Ornitier (trigger)",
+     "Raff, Weatherlight Stalwart (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, Goblins' Bane (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Vivi Ornitier (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast March of Swirling Mist {X}{U}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 1,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 2,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast March of Swirling Mist {X}{U}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 1,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 2,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Sakashima the Impostor",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast March of Swirling Mist without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast March of Swirling Mist without paying its mana cost",
+      "id": 716,
+      "mana_value": 1,
+      "max_mana_value": 12,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "March of Swirling Mist",
+    "title": "Choose targets",
+    "choices": [],
+    "labels": [],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart 1/3 (yours, Battlefield)",
+      "id": 761,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 2,
+      "label": "Linvala, Shield of Sea Gate 3/3 (yours, Battlefield)",
+      "id": 742,
+      "types": "Legendary Creature - Angel Wizard"
+     },
+     {
+      "index": 3,
+      "label": "Sakashima the Impostor 3/4 (yours, Battlefield)",
+      "id": 768,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 4,
+      "label": "Gandalf, Goblins' Bane 3/4 (yours, Battlefield)",
+      "id": 721,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Vivi Ornitier 2/5 (yours, Battlefield)",
+      "id": 789,
+      "types": "Legendary Creature - Wizard"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger)",
+     "Gandalf, Goblins' Bane (trigger)",
+     "Raff, Weatherlight Stalwart (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raff, Weatherlight Stalwart (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, Goblins' Bane (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Vivi Ornitier (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Raff, Weatherlight Stalwart",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ],
+    "labels": [
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+     "Attack Hope Estheim, 23 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Hope Estheim, 23 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Raff, Weatherlight Stalwart 1/3",
+      "id": 761
+     },
+     {
+      "group": 1,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 403
+     },
+     {
+      "group": 2,
+      "label": "Linvala, Shield of Sea Gate 3/3 [Flying]",
+      "id": 742
+     },
+     {
+      "group": 3,
+      "label": "Sakashima the Impostor 3/4",
+      "id": 768
+     },
+     {
+      "group": 4,
+      "label": "Gandalf, Goblins' Bane 4/5",
+      "id": 721
+     },
+     {
+      "group": 5,
+      "label": "Vivi Ornitier 3/6",
+      "id": 789
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Raff, Weatherlight Stalwart: {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "kind": "activate",
+      "card_id": 761
+     },
+     {
+      "index": 1,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 768
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 37,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Linvala, Shield of Sea Gate: Sacrifice NICKNAME: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+      "kind": "activate",
+      "card_id": 742
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-0/pod-1/gen-001-cand-05/2026-12-21_011035_forge-gandalf-ygra-tom-bombadil-hope-est_2126",
+  "game": 4,
+  "seed": 102126,
+  "turn": 37,
+  "lost": []
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Hope Estheim",
+   "Gandalf"
+  ],
+  "board": [
+   "turn=37",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=27",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Beacon of Immortality|Set:PLST|Art:1;Y'shtola Rhul|Set:FIN|Art:1;Propaganda|Set:MSC|Art:1;Pristine Talisman|Set:LTC|Art:1",
+   "p0library=Swiftfoot Boots|Set:TRC|Art:1;Deserted Beach|Set:FRA|Art:1;Aetherflux Reservoir|Set:BRR|Art:1;Felidar Sovereign|Set:J25|Art:1;Adarkar Wastes|Set:EOC|Art:1;Gold-Forged Thopteryx|Set:MAT|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Bruvac the Grandiloquent|Set:RVR|Art:1;Heliod's Intervention|Set:OTC|Art:1;Reliquary Tower|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Radiant Fountain|Set:FDC|Art:1;Talisman of Progress|Set:TRC|Art:1;Supreme Verdict|Set:TRC|Art:1;Path to Exile|Set:TRC|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1;Rhox Faithmender|Set:TDC|Art:1;Riverchurn Monument|Set:DFT|Art:1;Cleric Class|Set:AFR|Art:1;Plains|Set:MDD|Art:1;Absorb|Set:DMR|Art:1;Boon Reflection|Set:PLST|Art:1;Tranquil Cove|Set:TDM|Art:1;Riot Control|Set:BLC|Art:1;Sol Ring|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Kwain, Itinerant Meddler|Set:BLC|Art:1;Serra Ascendant|Set:PLST|Art:1;The Wind Crystal|Set:FIN|Art:1;The Water Crystal|Set:FIN|Art:1;Swords to Plowshares|Set:TRC|Art:1;Island|Set:MDD|Art:1;Port Town|Set:TRC|Art:1;Fumigate|Set:EOC|Art:1;Azorius Signet|Set:FRC|Art:1;Will, Scion of Peace|Set:WOE|Art:1;Soul Warden|Set:SPG|Art:1;Adventurer's Inn|Set:FIN|Art:1;Authority of the Consuls|Set:FIC|Art:1;Arcane Denial|Set:MSC|Art:1;Haliya, Guided by Light|Set:EOE|Art:1;Well of Lost Dreams|Set:LTC|Art:1;Jidoor, Aristocratic Capital|Set:FIN|Art:1;Congregate|Set:DMR|Art:1;Island|Set:MDD|Art:1;Aerith Gainsborough|Set:FIN|Art:1;Space-Time Anomaly|Set:EOE|Art:1;Plains|Set:MDD|Art:1;Floodfarm Verge|Set:DSK|Art:1;Dovin's Veto|Set:P30A|Art:1;Soul's Attendant|Set:LTC|Art:1;Sphinx's Revelation|Set:RVR|Art:1;Leyline of Hope|Set:DSK|Art:1;Tasha's Hideous Laughter|Set:AFR|Art:1;Command Tower|Set:TRC|Art:1;Drogskol Reaver|Set:FDN|Art:1;Rhystic Study|Set:WOT|Art:1;Counterspell|Set:PF26|Art:1;Arcane Signet|Set:TRC|Art:1;Island|Set:MDD|Art:1;Ghostly Prison|Set:SOC|Art:1;Alhammarret's Archive|Set:SLC|Art:1;Ruin Crab|Set:HBG|Art:1;Island|Set:MDD|Art:1;Maddening Cacophony|Set:ZNR|Art:1;Plains|Set:MDD|Art:1;Sea of Clouds|Set:TRC|Art:1;Ajani, Strength of the Pride|Set:J22|Art:1;Angel of Vitality|Set:FDC|Art:1;Island|Set:MDD|Art:1;Plains|Set:MDD|Art:1;War Report|Set:NPH|Art:1;Glacial Fortress|Set:TRC|Art:1;The Gaffer|Set:HOC|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Plains|Set:MDD|Art:1",
+   "p0graveyard=An Offer You Can't Refuse|Set:SLZ|Art:1;Flooded Strand|Set:MH3|Art:1;Fractured Sanity|Set:CLB|Art:1;Blind Obedience|Set:RVR|Art:1;Restoration Magic|Set:FIN|Art:1;Daxos, Blessed by the Sun|Set:MUL|Art:1;Suture Priest|Set:MOC|Art:1;Guide of Souls|Set:MH3|Art:1",
+   "p0battlefield=Hallowed Fountain|Set:TRK|Art:1;Plains|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Prairie Stream|Set:TRC|Art:1;Plains|Set:MDD|Art:1|Tapped",
+   "p0exile=Exemplar of Light|Set:FDN|Art:1|ExiledWith:780",
+   "p0command=Hope Estheim|Set:FIN|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=74",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=March of Swirling Mist|Set:NEO|Art:1;Arid Mesa|Set:SPG|Art:1;Mountain|Set:MDD|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Island|Set:MDD|Art:1",
+   "p1library=Disrupt Decorum|Set:TRC|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Relic of Legends|Set:MSC|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Brainstorm|Set:TRC|Art:1;Mana Confluence|Set:EOS|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Swan Song|Set:EOC|Art:1;Baral's Expertise|Set:TDC|Art:1;Narset's Reversal|Set:TDC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Temporal Manipulation|Set:MB2|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Scalding Tarn|Set:SPG|Art:1;Mountain|Set:MDD|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Sacred Foundry|Set:TRK|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Steam Vents|Set:TRK|Art:1;Command Tower|Set:TRC|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Get Lost|Set:PSPL|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Land Tax|Set:SLZ|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Gifts Ungiven|Set:2X2|Art:1;Plaza of Heroes|Set:MSC|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1",
+   "p1graveyard=Wizard's Staff|Set:HOB|Art:1;Sol Ring|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1|Id:780;Bloodstained Mire|Set:MH3|Art:1;Misty Rainforest|Set:SPG|Art:1;Arcane Signet|Set:TRC|Art:1;Apex of Power|Set:AFC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Island|Set:MDD|Art:1;Delay|Set:TSR|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Time Warp|Set:MSC|Art:1;Polluted Delta|Set:MH3|Art:1;Comeuppance|Set:MAR|Art:1;Raugrin Triome|Set:IKO|Art:1;Wooded Foothills|Set:MH3|Art:1;Lórien Revealed|Set:HOC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Cyclonic Rift|Set:SOA|Art:1;Hallowed Fountain|Set:TRK|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Path to Exile|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Spectator Seating|Set:MSC|Art:1;Flame of Anor|Set:HOC|Art:1;Island|Set:MDD|Art:1;Roaming Throne|Set:LCI|Art:1;Aetherize|Set:FDN|Art:1;Ancestral Vision|Set:TDC|Art:1;Training Center|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Surge to Victory|Set:SOC|Art:1|Id:778;Savage Beating|Set:MAR|Art:1;Will of the Jeskai|Set:TDC|Art:1;Marsh Flats|Set:SPG|Art:1;Generous Gift|Set:SLZ|Art:1;Fact or Fiction|Set:FRC|Art:1",
+   "p1battlefield=Island|Set:MDD|Art:1;Otawara, Soaring City|Set:NEO|Art:1;City of Brass|Set:TMC|Art:1;Sea of Clouds|Set:TRC|Art:1;Island|Set:MDD|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Island|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Vivi Ornitier|Set:FIN|Art:1|Counters:P1P1=1;Azorius Signet|Set:FRC|Art:1",
+   "p1exile=Part the Waterveil|Set:PIO|Art:1|Id:702|ExiledWith:702;Karn's Temporal Sundering|Set:DOM|Art:1|ExiledWith:778;Akroma's Will|Set:SOA|Art:1|Id:736|ExiledWith:736;Ponder|Set:TRC|Art:1|Id:758|ExiledWith:758",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 1,
+    "token": false,
+    "place": 11,
+    "of": "Gandalf, Party Guest",
+    "except": {
+     "AddTypes": "Legendary",
+     "AddSVars": "TrigReturnSak",
+     "Choices": "Creature.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return this creature to its owner's hand at the beginning of the next end step.\"",
+     "NewName": "Sakashima the Impostor",
+     "AddAbilities": "ReturnSakashima",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 10,
+    "to": 0
+   },
+   {
+    "owner": 0,
+    "commander": "Hope Estheim",
+    "n": 4,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Hope Estheim",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 2
+   }
+  ]
+ }
+}

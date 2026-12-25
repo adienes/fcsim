@@ -1,0 +1,1198 @@
+{
+ "id": "kuja-44d0ebf0-t30",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kuja",
+ "commander": [
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 30,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Kuja",
+  "priority_player": "Kuja",
+  "viewer": "Kuja",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kuja",
+    "life": 22,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 74,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Pantlaza, Sun-Favored": 4
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 315,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 317,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 321,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 306,
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}."
+     },
+     {
+      "id": 307,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 308,
+      "name": "Smoldering Marsh",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nSmoldering Marsh enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 309,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 310,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 311,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 312,
+      "name": "Trance Kuja, Fate Defied",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6
+     },
+     {
+      "id": 314,
+      "name": "Firebrand Archer",
+      "types": "Creature - Human Archer",
+      "text": "Whenever you cast a noncreature spell, Firebrand Archer deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 316,
+      "name": "Gleeful Arsonist",
+      "types": "Creature - Human Wizard",
+      "text": "Whenever an opponent casts a noncreature spell, Gleeful Arsonist deals damage equal to its power to that player.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 318,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 319,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+     },
+     {
+      "id": 320,
+      "name": "Mind Stone",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{1}, {T}, Sacrifice Mind Stone: Draw a card."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 10,
+    "mana_sources": [
+     "Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Bojuka Bog: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Smoldering Marsh: {T}: Add {B}. / {T}: Add {R}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Mountain: {T}: Add {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Talisman of Indulgence: {T}: Add {C}. / {T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you.",
+     "Mind Stone: {T}: Add {C}."
+    ],
+    "graveyard": [
+     "Blasphemous Act",
+     "Dark Confidant",
+     "Sign in Blood",
+     "Swiftfoot Boots",
+     "Vandalblast",
+     "Faithless Looting",
+     "Big Score",
+     "Unexpected Windfall",
+     "Laughing Mad",
+     "Thrill of Possibility",
+     "Dualcaster Mage"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Blasphemous Act",
+      "types": "Sorcery",
+      "mana_value": 9
+     },
+     {
+      "name": "Dark Confidant",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Sign in Blood",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Swiftfoot Boots",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Vandalblast",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Faithless Looting",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Big Score",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Unexpected Windfall",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Laughing Mad",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Thrill of Possibility",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Dualcaster Mage",
+      "types": "Creature - Human Wizard",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 11
+   },
+   {
+    "name": "Lathril",
+    "life": 16,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 101,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 102,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 104,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 105,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 106,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 107,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 108,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 109,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 110,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 111,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 112,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 113,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 114,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 93,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Deathcap Glade",
+      "types": "Land",
+      "text": "Deathcap Glade enters tapped unless you control two or more other lands.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 96,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 98,
+      "name": "Lathril, Blade of the Elves",
+      "types": "Legendary Creature - Elf Noble",
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.",
+      "is_commander": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 100,
+      "name": "Poison-Tip Archer",
+      "types": "Creature - Elf Archer",
+      "text": "Reach (This creature can block creatures with flying.)\\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\\nWhenever another creature dies, each opponent loses 1 life.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Reach",
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Cultivate",
+     "Vitalize",
+     "Elven Ambush"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Vitalize",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Elven Ambush",
+      "types": "Instant",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Heroic Intervention",
+     "Elderfang Venom",
+     "Putrefy",
+     "Elven Chorus",
+     "Doubling Season",
+     "Lightning Greaves"
+    ]
+   },
+   {
+    "name": "Pantlaza",
+    "life": 9,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 78,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Lathril, Blade of the Elves": 2
+    },
+    "command_zone": [
+     {
+      "id": 215,
+      "name": "Pantlaza, Sun-Favored",
+      "mana_cost": "{2}{R}{G}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dinosaur",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever Pantlaza, Sun-Favored or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each turn. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 204,
+      "name": "Furycalm Snarl",
+      "types": "Land",
+      "text": "As Furycalm Snarl enters, you may reveal a Mountain or Plains card from your hand. If you don't, Furycalm Snarl enters tapped.\\n{T}: Add {R} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 205,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 206,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 207,
+      "name": "Kessig Wolf Run",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{X}{R}{G}, {T}: Target creature gets +X/+0 and gains trample until end of turn.",
+      "tapped": true
+     },
+     {
+      "id": 208,
+      "name": "Curious Altisaur",
+      "types": "Creature - Dinosaur",
+      "text": "Vigilance, reach\\nWhenever a Dinosaur you control deals combat damage to a player, draw a card.",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Vigilance",
+       "Reach"
+      ]
+     },
+     {
+      "id": 209,
+      "name": "Kinjalli's Sunwing",
+      "types": "Creature - Dinosaur",
+      "text": "Flying\\nCreatures your opponents control enter tapped.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 210,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 211,
+      "name": "Runic Armasaur",
+      "types": "Creature - Dinosaur",
+      "text": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+      "power": 2,
+      "toughness": 5
+     },
+     {
+      "id": 212,
+      "name": "Unclaimed Territory",
+      "types": "Land",
+      "text": "As Unclaimed Territory enters, choose a creature type.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.",
+      "tapped": true,
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Dinosaur"
+     },
+     {
+      "id": 213,
+      "name": "Regal Behemoth",
+      "types": "Creature - Dinosaur",
+      "text": "Trample\\nWhen Regal Behemoth enters, you become the monarch.\\nWhenever you tap a land for mana while you're the monarch, add an additional one mana of any color.",
+      "power": 5,
+      "toughness": 5,
+      "sick": true,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Otepec Huntmaster",
+     "Hulking Raptor",
+     "From the Rubble"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Otepec Huntmaster",
+      "types": "Creature - Human Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Hulking Raptor",
+      "types": "Creature - Dinosaur",
+      "mana_value": 4
+     },
+     {
+      "name": "From the Rubble",
+      "types": "Enchantment",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Hunting Velociraptor"
+    ],
+    "known_hand": [
+     "The Skullspore Nexus",
+     "Wayward Swordtooth",
+     "Elemental Bond",
+     "Atzocan Seer",
+     "Vaultborn Tyrant",
+     "Zetalpa, Primal Dawn",
+     "Thrashing Brontodon"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 218,
+    "name": "Deadly Dispute",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 219,
+    "name": "Harmonic Prodigy",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\nIf an ability of a Shaman or another Wizard you control triggers, that ability triggers an additional time.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 220,
+    "name": "Lightning Greaves",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Lathril": 16,
+   "Pantlaza": 9
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "widest_choice": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "14/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Harmonic Prodigy {1}{R}",
+   "Cast Lightning Greaves {2}",
+   "Cast Deadly Dispute {1}{B}, Sacrifice an artifact or creature"
+  ],
+  "library": "any",
+  "runs": 33,
+  "opponents_questions": 7,
+  "opponents_answers": [
+   "choose_action: 7"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Harmonic Prodigy {1}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Deadly Dispute {1}{B}, Sacrifice an artifact or creature",
+      "kind": "cast",
+      "card_id": 723
+     },
+     {
+      "index": 1,
+      "label": "Cast Harmonic Prodigy {1}{R}",
+      "kind": "cast",
+      "card_id": 740
+     },
+     {
+      "index": 2,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 747
+     },
+     {
+      "index": 3,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 727
+     },
+     {
+      "index": 4,
+      "label": "Cast Laughing Mad {3}{R}, Discard a card from graveyard",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 5,
+      "label": "Activate Mind Stone: {1}, {T}, Sacrifice CARDNAME: Draw a card.",
+      "kind": "activate",
+      "card_id": 751
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Lightning Greaves {2}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Deadly Dispute {1}{B}, Sacrifice an artifact or creature",
+      "kind": "cast",
+      "card_id": 723
+     },
+     {
+      "index": 1,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 747
+     },
+     {
+      "index": 2,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 727
+     },
+     {
+      "index": 3,
+      "label": "Cast Laughing Mad {3}{R}, Discard a card from graveyard",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 4,
+      "label": "Activate Mind Stone: {1}, {T}, Sacrifice CARDNAME: Draw a card.",
+      "kind": "activate",
+      "card_id": 751
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "labels": [
+     "Firebrand Archer (trigger)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Harmonic Prodigy (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Firebrand Archer (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Wizard Token (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 2,
+      "label": "Harmonic Prodigy (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Deadly Dispute {1}{B}, Sacrifice an artifact or creature"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Deadly Dispute {1}{B}, Sacrifice an artifact or creature",
+      "kind": "cast",
+      "card_id": 723
+     },
+     {
+      "index": 1,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 727
+     },
+     {
+      "index": 2,
+      "label": "Cast Laughing Mad {3}{R}, Discard a card from graveyard",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 3,
+      "label": "Activate Mind Stone: {1}, {T}, Sacrifice CARDNAME: Draw a card.",
+      "kind": "activate",
+      "card_id": 751
+     },
+     {
+      "index": 4,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 747
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Deadly Dispute",
+    "title": "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Gleeful Arsonist {2}{R} — Creature - Human Wizard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Arcane Signet {2} — Artifact",
+      "id": 703,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Trance Kuja, Fate Defied — Legendary Creature - Avatar Wizard",
+      "id": 403,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Firebrand Archer {1}{R} — Creature - Human Archer",
+      "id": 732,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Wizard Token — Creature - Wizard (2 copies)",
+      "id": 811,
+      "mana_value": 0,
+      "copies": 2
+     },
+     {
+      "index": 4,
+      "label": "Gleeful Arsonist {2}{R} — Creature - Human Wizard",
+      "id": 736,
+      "mana_value": 3,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Talisman of Indulgence {2} — Artifact",
+      "id": 792,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Mind Stone {2} — Artifact",
+      "id": 751,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Treasure Token — Artifact - Treasure",
+      "id": 828,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Harmonic Prodigy {1}{R} — Creature - Human Wizard",
+      "id": 740,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Lightning Greaves {2} — Artifact - Equipment",
+      "id": 747,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "labels": [
+     "Gleeful Arsonist (trigger) (2 copies)",
+     "Gleeful Arsonist (trigger) (2 copies)",
+     "Firebrand Archer (trigger)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Wizard Token (trigger) (4 copies)",
+     "Harmonic Prodigy (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gleeful Arsonist (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Firebrand Archer (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Wizard Token (trigger) (4 copies)",
+      "copies": 4
+     },
+     {
+      "index": 3,
+      "label": "Harmonic Prodigy (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Kuja",
+    "round": 8,
+    "turn": 30,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Mind Stone: {1}, {T}, Sacrifice CARDNAME: Draw a card.",
+      "kind": "activate",
+      "card_id": 751
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/confirm/evals/pod-9/best/2026-12-21_125353_forge-gandalf-lathril-kuja-pantlaza_1026",
+  "game": 2,
+  "seed": 50011026,
+  "turn": 30,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Lathril",
+   "Pantlaza",
+   "Kuja"
+  ],
+  "board": [
+   "turn=30",
+   "activeplayer=p2",
+   "activephase=MAIN1",
+   "p0life=16",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Heroic Intervention|Set:TRC|Art:1;Elderfang Venom|Set:KHC|Art:1;Putrefy|Set:ECC|Art:1;Elven Chorus|Set:HOC|Art:1;Doubling Season|Set:PZA|Art:1;Lightning Greaves|Set:TRC|Art:1",
+   "p0library=Jungle Hollow|Set:TDM|Art:1;Wirewood Channeler|Set:KHC|Art:1;Prowess of the Fair|Set:KHC|Art:1;Galadhrim Ambush|Set:LTC|Art:1;Elvish Promenade|Set:KHC|Art:1;Elvish Archdruid|Set:HOC|Art:1;Forest|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Growing Rites of Itlimoc|Set:LCI|Art:1;Llanowar Wastes|Set:SOC|Art:1;Finale of Devastation|Set:CMM|Art:1;Elvish Mystic|Set:HOC|Art:1;Golgari Charm|Set:EA3|Art:1;Swamp|Set:MDD|Art:1;Imperious Perfect|Set:FDN|Art:1;Path of Ancestry|Set:TRC|Art:1;Priest of Titania|Set:MH3|Art:1;Beast Whisperer|Set:FDC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Necroblossom Snarl|Set:SOC|Art:1;Canopy Tactician|Set:KHM|Art:1;Craterhoof Behemoth|Set:TDM|Art:1;High Perfect Morcant|Set:ECL|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Yavimaya, Cradle of Growth|Set:AA3|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Reclamation Sage|Set:FDN|Art:1;Elvish Harbinger|Set:LTC|Art:1;Wolverine Riders|Set:J22|Art:1;Swamp|Set:MDD|Art:1;Skemfar Shadowsage|Set:J25|Art:1;Shaman of the Pack|Set:EA2|Art:1;Forest|Set:MDD|Art:1;Skullclamp|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Rogue's Passage|Set:TRC|Art:1;Fyndhorn Elves|Set:PF26|Art:1;Champions of the Perfect|Set:ECL|Art:1;Marwyn, the Nurturer|Set:J25|Art:1;Morcant's Loyalist|Set:ECL|Art:1;Casualties of War|Set:SOC|Art:1;Kindred Dominance|Set:MSC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Timberwatch Elf|Set:KHC|Art:1;Circle of Dreams Druid|Set:AFR|Art:1;Dwynen, Gilt-Leaf Daen|Set:FDN|Art:1;Harvest Season|Set:SCD|Art:1;Crown of Skemfar|Set:KHC|Art:1;Command Tower|Set:TRC|Art:1;Banner of Kinship|Set:FDN|Art:1;Ezuri, Renegade Leader|Set:PLST|Art:1;Pact of the Serpent|Set:LCC|Art:1;Forest|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Tyvar Kell|Set:J25|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Wirewood Lodge|Set:PLST|Art:1;Forest|Set:MDD|Art:1;Leaf-Crowned Visionary|Set:J25|Art:1;Ruthless Winnower|Set:KHC|Art:1;Staff of Domination|Set:BRR|Art:1;Lys Alana Huntmaster|Set:J22|Art:1;Abomination of Llanowar|Set:HA4|Art:1;Sol Ring|Set:TRC|Art:1;Moldervine Reclamation|Set:SOC|Art:1;Elvish Warmaster|Set:LTC|Art:1;Forest|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Immaculate Magistrate|Set:GN3|Art:1;Shamanic Revelation|Set:SOA|Art:1;Gilt-Leaf Palace|Set:PLST|Art:1;Forest|Set:MDD|Art:1;Golgari Rot Farm|Set:ECC|Art:1;Llanowar Elves|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Dionus, Elvish Archdruid|Set:J25|Art:1;Realmwalker|Set:ECC|Art:1;Arcane Signet|Set:TRC|Art:1;Elvish Champion|Set:PLST|Art:1",
+   "p0graveyard=Cultivate|Set:TRC|Art:1;Vitalize|Set:6ED|Art:1;Elven Ambush|Set:GN3|Art:1",
+   "p0battlefield=Forest|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Deathcap Glade|Set:SOS|Art:1;Swamp|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1;Lathril, Blade of the Elves|Set:FDN|Art:1|IsCommander;Poison-Tip Archer|Set:BLC|Art:1;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;Swamp|Set:MDD|Art:1|Tapped;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick;T:g_1_1_elf_warrior|Tapped|SummonSick",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=9",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=The Skullspore Nexus|Set:LCI|Art:1;Wayward Swordtooth|Set:LCC|Art:1;Elemental Bond|Set:TLE|Art:1;Atzocan Seer|Set:LCC|Art:1;Vaultborn Tyrant|Set:BIG|Art:1;Zetalpa, Primal Dawn|Set:TDC|Art:1;Thrashing Brontodon|Set:FDC|Art:1",
+   "p1library=Marauding Raptor|Set:LCC|Art:1;Gishath, Sun's Avatar|Set:LCI|Art:1;Plains|Set:MDD|Art:1;Temple Garden|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Farseek|Set:PF27|Art:1;Path to Exile|Set:TRC|Art:1;Scion of Calamity|Set:LCC|Art:1;Trumpeting Carnosaur|Set:LCI|Art:1;Canopy Vista|Set:TRC|Art:1;Rogue's Passage|Set:TRC|Art:1;Apex Altisaur|Set:LCC|Art:1;Regisaur Alpha|Set:LCC|Art:1;Generous Gift|Set:SLZ|Art:1;Game Trail|Set:FIC|Art:1;Jetmir's Garden|Set:SNC|Art:1;Plains|Set:MDD|Art:1;Wakening Sun's Avatar|Set:LCC|Art:1;Forest|Set:MDD|Art:1;Topiary Stomper|Set:J25|Art:1;Mountain|Set:MDD|Art:1;Welcome to . . .|Set:REX|Art:1;Urza's Incubator|Set:MH3|Art:1;Bronzebeak Foragers|Set:LCC|Art:1;Nature's Lore|Set:TRC|Art:1;Ephemerate|Set:MAR|Art:1;Return of the Wildspeaker|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Thunderherd Migration|Set:LCC|Art:1;Evolving Wilds|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Fortified Village|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Path of Ancestry|Set:TRC|Art:1;Secluded Courtyard|Set:MSC|Art:1;Ghalta and Mavren|Set:MOM|Art:1;Chandra's Ignition|Set:FDC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Earthshaker Dreadmaw|Set:LCI|Art:1;Garruk's Uprising|Set:ECC|Art:1;Bonehoard Dracosaur|Set:LCI|Art:1;Quartzwood Crasher|Set:LCC|Art:1;Zacama, Primal Calamity|Set:LCC|Art:1;Verdant Sun's Avatar|Set:FDC|Art:1;Sunfrill Imitator|Set:LCC|Art:1;Arcane Signet|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Akroma's Will|Set:SOA|Art:1;Ripjaw Raptor|Set:FDC|Art:1;Cultivate|Set:TRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Etali, Primal Conqueror|Set:MOM|Art:1;Swords to Plowshares|Set:TRC|Art:1;Savage Order|Set:REX|Art:1;Rishkar's Expertise|Set:PW25|Art:1;Plains|Set:MDD|Art:1;Rampant Growth|Set:TRC|Art:1;Cavern of Souls|Set:LCI|Art:1;Temple Altisaur|Set:LCC|Art:1;The Great Henge|Set:CMM|Art:1;Cinder Glade|Set:MSC|Art:1;Heroic Intervention|Set:TRC|Art:1;Wrathful Raptors|Set:LCC|Art:1;Jungle Shrine|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Ghalta, Primal Hunger|Set:FDN|Art:1;Monster Manual|Set:HBG|Art:1;Forest|Set:MDD|Art:1;Stomping Ground|Set:TRK|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Descendants' Path|Set:TLE|Art:1;Mosswort Bridge|Set:TRC|Art:1;Ghalta, Stampede Tyrant|Set:LCI|Art:1;Etali, Primal Storm|Set:FDN|Art:1",
+   "p1graveyard=Otepec Huntmaster|Set:LCC|Art:1;Hulking Raptor|Set:FDC|Art:1;From the Rubble|Set:LCC|Art:1",
+   "p1battlefield=Furycalm Snarl|Set:TRC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Kessig Wolf Run|Set:TDC|Art:1|Tapped;Curious Altisaur|Set:FDC|Art:1;Kinjalli's Sunwing|Set:LCC|Art:1|Tapped;Command Tower|Set:TRC|Art:1|Tapped;Runic Armasaur|Set:LCC|Art:1;Unclaimed Territory|Set:MSC|Art:1|Tapped|ChosenType:Dinosaur;Regal Behemoth|Set:LCC|Art:1|SummonSick",
+   "p1exile=Hunting Velociraptor|Set:REX|Art:1|ExiledWith:675",
+   "p1command=Pantlaza, Sun-Favored|Set:LCC|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=22",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Deadly Dispute|Set:MSC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Lightning Greaves|Set:TRC|Art:1",
+   "p2library=Jeska's Will|Set:SOA|Art:1;Blood Crypt|Set:TRK|Art:1;Abrade|Set:TRC|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Foreboding Ruins|Set:TRC|Art:1;Ruby Medallion|Set:MH3|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Path of Ancestry|Set:TRC|Art:1;Queen Brahne|Set:FIN|Art:1;Rakdos Signet|Set:FRC|Art:1;Grab the Prize|Set:DSK|Art:1;Mountain|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Black Mage's Rod|Set:FIN|Art:1;Swamp|Set:MDD|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Swamp|Set:MDD|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Collective Inferno|Set:ECL|Art:1;Swamp|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;City on Fire|Set:MOM|Art:1;Seething Song|Set:C21|Art:1;Boltwave|Set:FDN|Art:1;Flashback|Set:SOS|Art:1;Feed the Swarm|Set:SLZ|Art:1;Roaming Throne|Set:LCI|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Vivi's Persistence|Set:FIC|Art:1;Wizard's Lightning|Set:DOM|Art:1;Tainted Peak|Set:DSC|Art:1;Chaos Warp|Set:MBC|Art:1;Dark Ritual|Set:SLZ|Art:1;Lindblum, Industrial Regency|Set:FIN|Art:1;Demand Answers|Set:MKM|Art:1;Mountain|Set:MDD|Art:1;Lightning Bolt|Set:SLZ|Art:1;Blazemire Verge|Set:DSK|Art:1;Mana Geyser|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Read the Bones|Set:PIO|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Fiery Inscription|Set:LTR|Art:1;Fellwar Stone|Set:MBC|Art:1;Mountain|Set:MDD|Art:1;Untimely Malfunction|Set:DSK|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Light Up the Stage|Set:DSC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Bedevil|Set:MSC|Art:1;Terminate|Set:TRC|Art:1;Coruscation Mage|Set:BLB|Art:1;Guttersnipe|Set:SLZ|Art:1;Night's Whisper|Set:TRC|Art:1;Luxury Suite|Set:MSC|Art:1;Swamp|Set:MDD|Art:1;Circle of Power|Set:FIN|Art:1;Sulfurous Springs|Set:FRC|Art:1;Mountain|Set:MDD|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Graven Cairns|Set:FIC|Art:1;Transpose|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Haunted Ridge|Set:FRA|Art:1;Rakdos Charm|Set:EOC|Art:1;Mysidian Elder|Set:FIN|Art:1;Artist's Talent|Set:BLB|Art:1",
+   "p2graveyard=Blasphemous Act|Set:MSC|Art:1;Dark Confidant|Set:FIN|Art:1;Sign in Blood|Set:FDC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Vandalblast|Set:SLZ|Art:1;Faithless Looting|Set:SOC|Art:1;Big Score|Set:MSC|Art:1;Unexpected Windfall|Set:PW27|Art:1;Laughing Mad|Set:FIN|Art:1;Thrill of Possibility|Set:TRC|Art:1;Dualcaster Mage|Set:SPG|Art:1",
+   "p2battlefield=Bojuka Bog|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Smoldering Marsh|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Dragonskull Summit|Set:TRC|Art:1;Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander|Transformed;Firebrand Archer|Set:FDN|Art:1;T:b_0_1_wizard_snipe;Gleeful Arsonist|Set:DSC|Art:1;T:b_0_1_wizard_snipe;Mountain|Set:MDD|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Mind Stone|Set:TRC|Art:1;T:c_a_treasure_sac",
+   "p2exile=",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 0,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 2,
+    "to": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Pantlaza, Sun-Favored",
+    "n": 4,
+    "to": 2
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Pantlaza, Sun-Favored",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 1
+   }
+  ]
+ }
+}

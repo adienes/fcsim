@@ -1,0 +1,1996 @@
+{
+ "id": "korvold-62e74331-t37",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 37,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 28,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 55,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Queen Marchesa": 3
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 203,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 190,
+      "name": "Savage Lands",
+      "types": "Land",
+      "text": "Savage Lands enters tapped.\\n{T}: Add {B}, {R}, or {G}."
+     },
+     {
+      "id": 191,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 192,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 193,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 194,
+      "name": "Cinder Glade",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nCinder Glade enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 195,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}."
+     },
+     {
+      "id": 196,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 197,
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Add {C}{C}."
+     },
+     {
+      "id": 198,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "attached_to": "Blood Artist",
+      "attached_to_id": 201,
+      "keywords": [
+       "Equip:0"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Phyrexian Tower",
+      "types": "Legendary Land",
+      "text": "{T}: Add {C}.\\n{T}, Sacrifice a creature: Add {B}{B}."
+     },
+     {
+      "id": 201,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1,
+      "equipped_by": [
+       "Lightning Greaves"
+      ],
+      "keywords": [
+       "Haste",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 202,
+      "name": "Pitiless Plunderer",
+      "types": "Creature - Human Pirate",
+      "text": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 204,
+      "name": "Warren Soultrader",
+      "types": "Creature - Zombie Goblin Wizard",
+      "text": "Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 10,
+    "mana_sources": [
+     "Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Savage Lands: {T}: Add {B}, {R}, or {G}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Cinder Glade: {T}: Add {R}. / {T}: Add {G}.",
+     "Reliquary Tower: {T}: Add {C}.",
+     "Swamp: {T}: Add {B}.",
+     "Ashnod's Altar: Sacrifice a creature: Add {C}{C}.",
+     "Ziatora's Proving Ground: {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Phyrexian Tower: {T}: Add {C}. / {T}, Sacrifice a creature: Add {B}{B}."
+    ],
+    "graveyard": [
+     "Sakura-Tribe Elder",
+     "Tireless Provisioner",
+     "Ziatora, the Incinerator",
+     "Forest",
+     "Juri, Master of the Revue",
+     "Nature's Lore",
+     "Swamp",
+     "Arcane Signet",
+     "Exotic Orchard",
+     "Overgrown Tomb",
+     "Black Market Connections",
+     "Swamp",
+     "Rhythm of the Wild",
+     "Bloodstained Mire",
+     "Bojuka Bog",
+     "Ragavan, Nimble Pilferer",
+     "Ruthless Technomancer",
+     "Braids, Arisen Nightmare",
+     "Beast Within",
+     "Reanimate",
+     "Delighted Halfling",
+     "Farseek",
+     "Reassembling Skeleton"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Sakura-Tribe Elder",
+      "types": "Creature - Snake Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Tireless Provisioner",
+      "types": "Creature - Elf Scout",
+      "mana_value": 3
+     },
+     {
+      "name": "Ziatora, the Incinerator",
+      "types": "Legendary Creature - Demon Dragon",
+      "mana_value": 6
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Juri, Master of the Revue",
+      "types": "Legendary Creature - Human Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Black Market Connections",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Rhythm of the Wild",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Ragavan, Nimble Pilferer",
+      "types": "Legendary Creature - Monkey Pirate",
+      "mana_value": 1
+     },
+     {
+      "name": "Ruthless Technomancer",
+      "types": "Creature - Human Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Braids, Arisen Nightmare",
+      "types": "Legendary Creature - Nightmare",
+      "mana_value": 3
+     },
+     {
+      "name": "Beast Within",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Reanimate",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Delighted Halfling",
+      "types": "Creature - Halfling Citizen",
+      "mana_value": 1
+     },
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Reassembling Skeleton",
+      "types": "Creature - Skeleton Warrior",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 23
+   },
+   {
+    "name": "Oloro",
+    "life": 38,
+    "alive": true,
+    "hand_count": 12,
+    "library_count": 62,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 306,
+      "name": "Oloro, Ageless Ascetic",
+      "mana_cost": "{3}{W}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Giant Soldier",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "At the beginning of your upkeep, you gain 2 life.\\nWhenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.\\nAt the beginning of your upkeep, if Oloro, Ageless Ascetic is in the command zone, you gain 2 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 302,
+      "name": "Gold Token",
+      "types": "Artifact - Gold",
+      "text": "Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 295,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 296,
+      "name": "Raffine's Tower",
+      "types": "Land - Plains Island Swamp",
+      "text": "({T}: Add {W}, {U}, or {B}.)\\nRaffine's Tower enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 297,
+      "name": "Isolated Chapel",
+      "types": "Land",
+      "text": "Isolated Chapel enters tapped unless you control a Plains or a Swamp.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 298,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 299,
+      "name": "Talisman of Hierarchy",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Talisman of Hierarchy deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Rhystic Study",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+     },
+     {
+      "id": 301,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Vault of Champions",
+      "types": "Land",
+      "text": "Vault of Champions enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 304,
+      "name": "Marauding Blight-Priest",
+      "types": "Creature - Vampire Cleric",
+      "text": "Whenever you gain life, each opponent loses 1 life.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 305,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Marsh Flats",
+     "Void Rend",
+     "Aetherflux Reservoir",
+     "The Wind Crystal",
+     "Exquisite Blood",
+     "Island",
+     "Island",
+     "Propaganda",
+     "Sanguine Bond",
+     "Enduring Tenacity",
+     "Talisman of Dominance",
+     "Cyclonic Rift",
+     "Smothering Tithe",
+     "Orzhov Signet",
+     "Anguished Unmaking"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Void Rend",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Aetherflux Reservoir",
+      "types": "Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "The Wind Crystal",
+      "types": "Legendary Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "Exquisite Blood",
+      "types": "Enchantment",
+      "mana_value": 5
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Propaganda",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Sanguine Bond",
+      "types": "Enchantment",
+      "mana_value": 5
+     },
+     {
+      "name": "Enduring Tenacity",
+      "types": "Enchantment Creature - Snake Glimmer",
+      "mana_value": 4
+     },
+     {
+      "name": "Talisman of Dominance",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Smothering Tithe",
+      "types": "Enchantment",
+      "mana_value": 4
+     },
+     {
+      "name": "Orzhov Signet",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Anguished Unmaking",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 15,
+    "known_hand": [
+     "Heliod, Sun-Crowned",
+     "Phyrexian Arena",
+     "Queza, Augur of Agonies",
+     "Witch of the Moors",
+     "Bojuka Bog",
+     "Karlov of the Ghost Council",
+     "Polluted Delta",
+     "Vito, Thorn of the Dusk Rose",
+     "Rhox Faithmender",
+     "Ghostly Prison",
+     "Plains",
+     "Demonic Tutor"
+    ]
+   },
+   {
+    "name": "Queen Marchesa",
+    "life": 29,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 72,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 408,
+      "name": "Queen Marchesa",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Assassin",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Deathtouch, haste\\nWhen Queen Marchesa enters, you become the monarch.\\nAt the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 395,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 396,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 397,
+      "name": "Talisman of Hierarchy",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Talisman of Hierarchy deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 398,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 399,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 400,
+      "name": "Marchesa's Decree",
+      "types": "Enchantment",
+      "text": "When Marchesa's Decree enters, you become the monarch.\\nWhenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life."
+     },
+     {
+      "id": 401,
+      "name": "Curse of Opulence",
+      "types": "Enchantment - Aura Curse",
+      "text": "Enchant player\\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+      "attached_to": "Queen Marchesa",
+      "attached_to_id": 3,
+      "keywords": [
+       "Enchant:Player"
+      ]
+     },
+     {
+      "id": 402,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 403,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 404,
+      "name": "Caves of Koilos",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Caves of Koilos deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 405,
+      "name": "Teysa, Envoy of Ghosts",
+      "types": "Legendary Creature - Human Advisor",
+      "text": "Vigilance, protection from creatures\\nWhenever a creature deals combat damage to you, destroy that creature. Create a 1/1 white and black Spirit creature token with flying.",
+      "power": 4,
+      "toughness": 4,
+      "sick": true,
+      "keywords": [
+       "Vigilance",
+       "Protection:Creature"
+      ]
+     },
+     {
+      "id": 406,
+      "name": "Kambal, Consul of Allocation",
+      "types": "Legendary Creature - Human Advisor",
+      "text": "Whenever an opponent casts a noncreature spell, that player loses 2 life and you gain 2 life.",
+      "power": 2,
+      "toughness": 3,
+      "sick": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Duelist's Heritage",
+     "Esper Sentinel",
+     "Marsh Flats",
+     "Swords to Plowshares",
+     "Deflecting Palm",
+     "Generous Gift",
+     "Blasphemous Act",
+     "Court of Ire"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Duelist's Heritage",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Esper Sentinel",
+      "types": "Artifact Creature - Human Soldier",
+      "mana_value": 1
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Deflecting Palm",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Generous Gift",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Blasphemous Act",
+      "types": "Sorcery",
+      "mana_value": 9
+     },
+     {
+      "name": "Court of Ire",
+      "types": "Enchantment",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Command Tower"
+    ],
+    "known_hand": [
+     "Teferi's Protection",
+     "Fellwar Stone",
+     "Take the Bait",
+     "Cut a Deal",
+     "Champions of Minas Tirith",
+     "Rakdos Charm"
+    ]
+   },
+   {
+    "name": "Gandalf",
+    "life": 34,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 75,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 88,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {W}{U}.",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "text": "({T}: Add {U}, {R}, or {W}.)\\nRaugrin Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "The Emperor of Palamecia",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 94,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Ashling, Rimebound",
+      "types": "Legendary Creature - Elemental Wizard",
+      "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.\\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 96,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4,
+      "sick": true
+     },
+     {
+      "id": 98,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Preordain",
+     "Bloodstained Mire",
+     "Talisman of Creativity",
+     "Get Lost",
+     "Harmonic Prodigy",
+     "Talrand, Sky Summoner",
+     "Chameleon, Master of Disguise",
+     "Lórien Revealed"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Get Lost",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Harmonic Prodigy",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Talrand, Sky Summoner",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Chameleon, Master of Disguise",
+      "types": "Legendary Creature - Human Shapeshifter Villain",
+      "mana_value": 4
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 8,
+    "exile": [
+     "Baral's Expertise",
+     "Karn's Temporal Sundering",
+     "Jace, Vryn's Prodigy"
+    ],
+    "known_hand": [
+     "Expressive Iteration",
+     "Ral, Monsoon Mage",
+     "Gogo, Master of Mimicry",
+     "Wizard's Staff"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "Phyrexian Altar",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact",
+    "oracle_text": "Sacrifice a creature: Add one mana of any color."
+   },
+   {
+    "id": 104,
+    "name": "Bootleggers' Stash",
+    "mana_cost": "{5}{G}",
+    "mana_value": 6,
+    "types": "Artifact",
+    "oracle_text": "Lands you control have \"{T}: Create a Treasure token.\""
+   },
+   {
+    "id": 105,
+    "name": "Korvold, Fae-Cursed King",
+    "mana_cost": "{2}{B}{R}{G}",
+    "mana_value": 5,
+    "types": "Legendary Creature - Dragon Noble",
+    "is_commander": true,
+    "oracle_text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 107,
+    "name": "Blood Crypt",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Swamp Mountain",
+    "oracle_text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 108,
+    "name": "Terramorphic Expanse",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Sacrifice Terramorphic Expanse: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 109,
+    "name": "Awakening Zone",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of your upkeep, you may create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this creature: Add {C}.\""
+   },
+   {
+    "id": 110,
+    "name": "Xorn",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Elemental",
+    "oracle_text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 111,
+    "name": "Professional Face-Breaker",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "Menace\\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\\nSacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
+    "power": 2,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 17
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Gandalf": 34,
+   "Oloro": 38,
+   "Queen Marchesa": 29
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 5,
+  "questions": 14,
+  "widest_choice": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+   "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+   "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+   "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     8
+    ],
+    "labels": [
+     "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     9
+    ],
+    "labels": [
+     "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 9,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Warren Soultrader",
+    "title": "Sacrifice 1 to pay: Sacrifice another creature",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Reassembling Skeleton {1}{B} — Creature - Skeleton Warrior"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Blood Artist {1}{B} — Creature - Vampire",
+      "id": 514,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Pitiless Plunderer {3}{B} — Creature - Human Pirate",
+      "id": 567,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Reassembling Skeleton {1}{B} — Creature - Skeleton Warrior",
+      "id": 571,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Pitiless Plunderer (trigger)",
+     "Blood Artist (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Blood Artist (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Pitiless Plunderer (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Blood Artist",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Oloro, 38 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, 34 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Korvold (you), 27 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Oloro, 38 life",
+      "id": 2
+     },
+     {
+      "index": 3,
+      "label": "Queen Marchesa, 29 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     14
+    ],
+    "labels": [
+     "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_loop",
+    "source": "",
+    "title": "The steps of one pass through the loop, in order",
+    "choices": [
+     8,
+     10
+    ],
+    "labels": [
+     "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+     "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_number",
+    "source": "",
+    "title": "How many times to run the loop",
+    "number": 37,
+    "labels": [
+     "37"
+    ],
+    "range": [
+     1,
+     100
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     13
+    ],
+    "labels": [
+     "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_loop",
+    "source": "",
+    "title": "The steps of one pass through the loop, in order",
+    "choices": [
+     8,
+     10
+    ],
+    "labels": [
+     "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+     "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_number",
+    "source": "",
+    "title": "How many times to run the loop",
+    "number": 34,
+    "labels": [
+     "34"
+    ],
+    "range": [
+     1,
+     100
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     13
+    ],
+    "labels": [
+     "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_loop",
+    "source": "",
+    "title": "The steps of one pass through the loop, in order",
+    "choices": [
+     8,
+     10
+    ],
+    "labels": [
+     "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+     "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Blood Crypt",
+      "kind": "play_land",
+      "card_id": 515
+     },
+     {
+      "index": 1,
+      "label": "Play Terramorphic Expanse",
+      "kind": "play_land",
+      "card_id": 588
+     },
+     {
+      "index": 2,
+      "label": "Cast Phyrexian Altar {3}",
+      "kind": "cast",
+      "card_id": 565
+     },
+     {
+      "index": 3,
+      "label": "Cast Bootleggers' Stash {5}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 4,
+      "label": "Cast Korvold, Fae-Cursed King {2}{B}{R}{G}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 5,
+      "label": "Cast Awakening Zone {2}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 6,
+      "label": "Cast Xorn {2}{R}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 7,
+      "label": "Cast Professional Face-Breaker {2}{R}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 8,
+      "label": "Activate Reassembling Skeleton from graveyard: {1}{B}: Return CARDNAME from your graveyard to the battlefield tapped.",
+      "kind": "activate",
+      "card_id": 571
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 552
+     },
+     {
+      "index": 10,
+      "label": "Activate Warren Soultrader: Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "kind": "activate",
+      "card_id": 596
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Korvold",
+    "round": 9,
+    "turn": 37,
+    "phase": "MAIN1",
+    "decision": "choose_number",
+    "source": "",
+    "title": "How many times to run the loop",
+    "number": 29,
+    "labels": [
+     "29"
+    ],
+    "range": [
+     1,
+     100
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-pilots/games/pilots/part-b/games/030/2026-12-22_073751_forge-gandalf-korvold-queen-marchesa-olo_5030",
+  "game": 1,
+  "seed": 5030,
+  "turn": 37,
+  "lost": []
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Gandalf",
+   "Korvold",
+   "Oloro",
+   "Queen Marchesa"
+  ],
+  "board": [
+   "turn=37",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=34",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Expressive Iteration|Set:MSC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Wizard's Staff|Set:HOB|Art:1",
+   "p0library=Raff, Weatherlight Stalwart|Set:MUL|Art:1;Ponder|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Surge to Victory|Set:SOC|Art:1;Flame of Anor|Set:HOC|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Arcane Signet|Set:TRC|Art:1;Path to Exile|Set:TRC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Will of the Jeskai|Set:TDC|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Temporal Manipulation|Set:MB2|Art:1;Cyclonic Rift|Set:SOA|Art:1;Narset's Reversal|Set:TDC|Art:1;Swan Song|Set:EOC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Land Tax|Set:SLZ|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Vivi Ornitier|Set:FIN|Art:1;Frantic Search|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Polluted Delta|Set:MH3|Art:1;Wooded Foothills|Set:MH3|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Steam Vents|Set:TRK|Art:1;Gifts Ungiven|Set:2X2|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Roaming Throne|Set:LCI|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Venser, Shaper Savant|Set:J25|Art:1;River's Rebuke|Set:FDN|Art:1;Island|Set:MDD|Art:1;Mana Confluence|Set:EOS|Art:1;Training Center|Set:TRC|Art:1;Arid Mesa|Set:SPG|Art:1;Brainstorm|Set:TRC|Art:1;Time Warp|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;City of Brass|Set:TMC|Art:1;Sea of Clouds|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Command Tower|Set:TRC|Art:1;Ancestral Vision|Set:TDC|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Scalding Tarn|Set:SPG|Art:1;Delay|Set:TSR|Art:1;Island|Set:MDD|Art:1;Relic of Legends|Set:MSC|Art:1;Spectator Seating|Set:MSC|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Generous Gift|Set:SLZ|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Talisman of Progress|Set:TRC|Art:1;Part the Waterveil|Set:PIO|Art:1;Marsh Flats|Set:SPG|Art:1;Savage Beating|Set:MAR|Art:1;Plaza of Heroes|Set:MSC|Art:1;Misty Rainforest|Set:SPG|Art:1;Apex of Power|Set:AFC|Art:1;Island|Set:MDD|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Prismatic Vista|Set:SPG|Art:1;Swords to Plowshares|Set:TRC|Art:1;Akroma's Will|Set:SOA|Art:1;Sakashima the Impostor|Set:PLST|Art:1",
+   "p0graveyard=Preordain|Set:SOA|Art:1;Bloodstained Mire|Set:MH3|Art:1;Talisman of Creativity|Set:TRC|Art:1;Get Lost|Set:PSPL|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Lórien Revealed|Set:HOC|Art:1",
+   "p0battlefield=Sacred Foundry|Set:TRK|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Azorius Signet|Set:FRC|Art:1|Tapped;Raugrin Triome|Set:IKO|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;The Emperor of Palamecia|Set:FIN|Art:1|Tapped|Counters:P1P1=1;Island|Set:MDD|Art:1|Tapped;Ashling, Rekindled|Set:ECL|Art:1|Tapped|Transformed;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander|SummonSick;Island|Set:MDD|Art:1",
+   "p0exile=Baral's Expertise|Set:TDC|Art:1|ExiledWith:869;Karn's Temporal Sundering|Set:DOM|Art:1|Id:441|ExiledWith:441;Jace, Vryn's Prodigy|Set:PIO|Art:1|ExiledWith:607",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=28",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Phyrexian Altar|Set:SLC|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Korvold, Fae-Cursed King|Set:EOC|Art:1|IsCommander;Blood Crypt|Set:TRK|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Awakening Zone|Set:SOC|Art:1;Xorn|Set:AFR|Art:1;Professional Face-Breaker|Set:TRC|Art:1",
+   "p1library=Swiftfoot Boots|Set:TRC|Art:1;Eternal Witness|Set:AA2|Art:1;Stomping Ground|Set:TRK|Art:1;Doubling Season|Set:PZA|Art:1;Mountain|Set:MDD|Art:1;Academy Manufactor|Set:BLC|Art:1;Impulsive Pilferer|Set:OTC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Old Gnawbone|Set:AFR|Art:1;Diabolic Intent|Set:LTC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Mazirek, Kraul Death Priest|Set:SOC|Art:1;Crop Rotation|Set:SOA|Art:1;Dark Ritual|Set:SLZ|Art:1;Heroic Intervention|Set:TRC|Art:1;Victimize|Set:TDC|Art:1;Deflecting Swat|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Blasphemous Act|Set:MSC|Art:1;Goldspan Dragon|Set:SOC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Harrow|Set:EOC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mayhem Devil|Set:EOC|Art:1;Evolving Wilds|Set:TRC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Boseiju, Who Endures|Set:NEO|Art:1;Sol Ring|Set:TRC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Lotus Petal|Set:MB2|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Dragonskull Summit|Set:TRC|Art:1;Fabled Passage|Set:TRC|Art:1;Viscera Seer|Set:SOC|Art:1;Abrupt Decay|Set:MB2|Art:1;Vampiric Tutor|Set:SOA|Art:1;Swamp|Set:MDD|Art:1;Demonic Tutor|Set:CMM|Art:1;Mahadi, Emporium Master|Set:CLB|Art:1;Wooded Foothills|Set:MH3|Art:1;Culling Ritual|Set:SOC|Art:1;Cultivate|Set:TRC|Art:1;Revel in Riches|Set:PLST|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Springbloom Druid|Set:SOC|Art:1;Goblin Bombardment|Set:MAR|Art:1;The Reaver Cleaver|Set:HOC|Art:1;Deadly Dispute|Set:MSC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Command Tower|Set:TRC|Art:1",
+   "p1graveyard=Sakura-Tribe Elder|Set:SOC|Art:1;Tireless Provisioner|Set:J25|Art:1;Ziatora, the Incinerator|Set:M3C|Art:1;Forest|Set:MDD|Art:1;Juri, Master of the Revue|Set:EOC|Art:1;Nature's Lore|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Black Market Connections|Set:MSC|Art:1;Swamp|Set:MDD|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Bloodstained Mire|Set:MH3|Art:1;Bojuka Bog|Set:SOC|Art:1;Ragavan, Nimble Pilferer|Set:H2R|Art:1|Id:569;Ruthless Technomancer|Set:J25|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Beast Within|Set:TRC|Art:1;Reanimate|Set:MAR|Art:1;Delighted Halfling|Set:HOC|Art:1;Farseek|Set:PF27|Art:1;Reassembling Skeleton|Set:TDC|Art:1",
+   "p1battlefield=Savage Lands|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Cinder Glade|Set:MSC|Art:1;Reliquary Tower|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Lightning Greaves|Set:TRC|Art:1|AttachedTo:514;Ziatora's Proving Ground|Set:SNC|Art:1;Phyrexian Tower|Set:MH3|Art:1;Blood Artist|Set:SOC|Art:1|Id:514;Pitiless Plunderer|Set:FIC|Art:1;T:c_a_treasure_sac;Warren Soultrader|Set:MH3|Art:1",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=38",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Heliod, Sun-Crowned|Set:CMM|Art:1;Phyrexian Arena|Set:FDC|Art:1;Queza, Augur of Agonies|Set:SNC|Art:1;Witch of the Moors|Set:SOC|Art:1;Bojuka Bog|Set:SOC|Art:1;Karlov of the Ghost Council|Set:RVR|Art:1;Polluted Delta|Set:MH3|Art:1;Vito, Thorn of the Dusk Rose|Set:SLZ|Art:1;Rhox Faithmender|Set:TDC|Art:1;Ghostly Prison|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Demonic Tutor|Set:CMM|Art:1",
+   "p2library=Soul Warden|Set:SPG|Art:1;Plains|Set:MDD|Art:1;Bloodthirsty Conqueror|Set:FDN|Art:1;Reliquary Tower|Set:TRC|Art:1;Soul's Attendant|Set:LTC|Art:1;Swamp|Set:MDD|Art:1;Mana Drain|Set:OTP|Art:1;Plains|Set:MDD|Art:1;Flooded Strand|Set:MH3|Art:1;Arcane Signet|Set:TRC|Art:1;Alhammarret's Archive|Set:SLC|Art:1;Farewell|Set:FIC|Art:1;Morphic Pool|Set:TRC|Art:1;Caves of Koilos|Set:FRC|Art:1;Negate|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Serra Ascendant|Set:PLST|Art:1;Sheoldred, the Apocalypse|Set:DMU|Art:1;Hallowed Fountain|Set:TRK|Art:1;Authority of the Consuls|Set:FIC|Art:1;Island|Set:MDD|Art:1;Beacon of Immortality|Set:PLST|Art:1;Ajani's Pridemate|Set:FDN|Art:1;Test of Endurance|Set:DMR|Art:1;Exotic Orchard|Set:TRC|Art:1;Blind Obedience|Set:RVR|Art:1;Watery Grave|Set:TRK|Art:1;Talisman of Progress|Set:TRC|Art:1;Well of Lost Dreams|Set:LTC|Art:1;Damn|Set:AA2|Art:1;Counterspell|Set:PF26|Art:1;Felidar Sovereign|Set:J25|Art:1;Swords to Plowshares|Set:TRC|Art:1;Kambal, Consul of Allocation|Set:2X2|Art:1;Voice of the Blessed|Set:INR|Art:1;Dovin's Veto|Set:P30A|Art:1;Path to Exile|Set:TRC|Art:1;Godless Shrine|Set:TRK|Art:1;Cleric Class|Set:AFR|Art:1;Crested Sunmare|Set:PLST|Art:1;Fumigate|Set:EOC|Art:1;Sol Ring|Set:TRC|Art:1;Archangel of Thune|Set:PIO|Art:1;Toxic Deluge|Set:TRC|Art:1;Bolas's Citadel|Set:MB2|Art:1;Island|Set:MDD|Art:1;Sea of Clouds|Set:TRC|Art:1;Arcane Sanctum|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Drogskol Reaver|Set:FDN|Art:1;Ajani, Strength of the Pride|Set:J22|Art:1;Swamp|Set:MDD|Art:1;Exsanguinate|Set:FIC|Art:1;Supreme Verdict|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Prairie Stream|Set:TRC|Art:1;Exemplar of Light|Set:FDN|Art:1;Esper Sentinel|Set:H2R|Art:1;Plains|Set:MDD|Art:1;Teferi's Protection|Set:2X2|Art:1;Niv-Mizzet, Ghost Counsel|Set:FRC|Art:1",
+   "p2graveyard=Marsh Flats|Set:SPG|Art:1;Void Rend|Set:FIC|Art:1;Aetherflux Reservoir|Set:BRR|Art:1;The Wind Crystal|Set:FIN|Art:1;Exquisite Blood|Set:LCC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Propaganda|Set:MSC|Art:1;Sanguine Bond|Set:WOT|Art:1;Enduring Tenacity|Set:DSK|Art:1;Talisman of Dominance|Set:TRC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Smothering Tithe|Set:WOT|Art:1;Orzhov Signet|Set:AA1|Art:1;Anguished Unmaking|Set:TRC|Art:1|Id:607",
+   "p2battlefield=Drowned Catacomb|Set:TRC|Art:1|Tapped;Raffine's Tower|Set:SNC|Art:1|Tapped;Isolated Chapel|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Talisman of Hierarchy|Set:TRC|Art:1|Tapped;Rhystic Study|Set:WOT|Art:1;Glacial Fortress|Set:TRC|Art:1|Tapped;T:c_a_gold_sac;Vault of Champions|Set:TRC|Art:1|Tapped;Marauding Blight-Priest|Set:FDN|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped",
+   "p2exile=",
+   "p2command=Oloro, Ageless Ascetic|Set:PLST|Art:1|IsCommander",
+   "p2sideboard=",
+   "p3life=29",
+   "p3landsplayed=0",
+   "p3numringtemptedyou=0",
+   "p3speed=0",
+   "p3hand=Teferi's Protection|Set:2X2|Art:1;Fellwar Stone|Set:MBC|Art:1;Take the Bait|Set:MKC|Art:1;Cut a Deal|Set:MSC|Art:1;Champions of Minas Tirith|Set:LTC|Art:1;Rakdos Charm|Set:EOC|Art:1",
+   "p3library=Swamp|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Battlefield Forge|Set:TRC|Art:1;Ghostly Prison|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Nomad Outpost|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Gisela, Blade of Goldnight|Set:MKC|Art:1;Talisman of Conviction|Set:TRC|Art:1;Isolated Chapel|Set:TRC|Art:1;Sacred Foundry|Set:TRK|Art:1;Godless Shrine|Set:TRK|Art:1;Michiko Konda, Truth Seeker|Set:J22|Art:1;Loran of the Third Path|Set:BLC|Art:1;Kardur, Doomscourge|Set:DSC|Art:1;Arid Mesa|Set:SPG|Art:1;Orzhov Signet|Set:AA1|Art:1;Windborn Muse|Set:MKC|Art:1;Plains|Set:MDD|Art:1;Disrupt Decorum|Set:TRC|Art:1;Promise of Loyalty|Set:TRC|Art:1;Emberwilde Captain|Set:CMR|Art:1;Xantcha, Sleeper Agent|Set:MB2|Art:1;Selfless Squire|Set:MKC|Art:1;Karazikar, the Eye Tyrant|Set:AFC|Art:1;Archon of Coronation|Set:NCC|Art:1;Inkshield|Set:SOC|Art:1;Vault of Champions|Set:TRC|Art:1;Boros Charm|Set:FDN|Art:1;Anguished Unmaking|Set:TRC|Art:1;Court of Embereth|Set:WOC|Art:1;Plains|Set:MDD|Art:1;Skyline Despot|Set:FDC|Art:1;Luxury Suite|Set:MSC|Art:1;Boros Signet|Set:AA1|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Court of Grace|Set:FDC|Art:1;Mountain|Set:MDD|Art:1;Rakdos Signet|Set:FRC|Art:1;Elspeth, Sun's Champion|Set:FRC|Art:1;Skullclamp|Set:TRC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Swamp|Set:MDD|Art:1;Damn|Set:AA2|Art:1;Comeuppance|Set:MAR|Art:1;Breena, the Demagogue|Set:SOC|Art:1;Nelly Borca, Impulsive Accuser|Set:MKC|Art:1;Swamp|Set:MDD|Art:1;Blood Crypt|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Taunt from the Rampart|Set:MSC|Art:1;Kazuul, Tyrant of the Cliffs|Set:SLZ|Art:1;Savai Triome|Set:IKO|Art:1;Dragonskull Summit|Set:TRC|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Brash Taunter|Set:DSC|Art:1;Chaos Warp|Set:MBC|Art:1;Mountain|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Clifftop Retreat|Set:TRC|Art:1;Blind Obedience|Set:RVR|Art:1;Smothering Tithe|Set:WOT|Art:1;Court of Ambition|Set:CMR|Art:1;Path to Exile|Set:TRC|Art:1;Crackling Doom|Set:FIC|Art:1;Royal Assassin|Set:ACR|Art:1;Spectator Seating|Set:MSC|Art:1;Sol Ring|Set:TRC|Art:1;Alexios, Deimos of Kosmos|Set:ACR|Art:1;Bojuka Bog|Set:SOC|Art:1",
+   "p3graveyard=Duelist's Heritage|Set:TRC|Art:1;Esper Sentinel|Set:H2R|Art:1;Marsh Flats|Set:SPG|Art:1;Swords to Plowshares|Set:TRC|Art:1;Deflecting Palm|Set:SOA|Art:1;Generous Gift|Set:SLZ|Art:1;Blasphemous Act|Set:MSC|Art:1;Court of Ire|Set:LTC|Art:1",
+   "p3battlefield=Swamp|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Talisman of Hierarchy|Set:TRC|Art:1|Tapped;Exotic Orchard|Set:TRC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Marchesa's Decree|Set:FDC|Art:1;Curse of Opulence|Set:TDC|Art:1|EnchantingPlayer:P3;Plains|Set:MDD|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Caves of Koilos|Set:FRC|Art:1|Tapped;Teysa, Envoy of Ghosts|Set:C21|Art:1|SummonSick;Kambal, Consul of Allocation|Set:2X2|Art:1|SummonSick",
+   "p3exile=Command Tower|Set:TRC|Art:1|ExiledWith:569",
+   "p3command=Queen Marchesa|Set:OTC|Art:1|IsCommander",
+   "p3sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 3,
+    "commander": "Queen Marchesa",
+    "n": 3,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 3
+   },
+   {
+    "owner": 1,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Oloro, Ageless Ascetic",
+    "n": 1
+   },
+   {
+    "owner": 3,
+    "commander": "Queen Marchesa",
+    "n": 2
+   }
+  ]
+ }
+}

@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sqlite3
+import threading
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -75,18 +76,22 @@ class CardDatabase:
         self.path = Path(path) if path else default_data_dir() / "scryfall" / "cards.sqlite"
         if not self.path.is_file():
             raise CardsError(f"No card database at {self.path}. Run `fcsim cards update` first.")
-        # Read-only, and looked up from the tool server's thread as well as the driver's, never at once.
+        # Read-only, and looked up from several threads (the tool server's, the driver's, batches played at once): one
+        # connection must not run two statements at once, so every use holds the lock.
         self._db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, check_same_thread=False)
+        self._lock = threading.RLock()
         self._cache: dict[str, Card | None] = {}
         self._norms: list[str] | None = None
         self._names: frozenset[str] | None = None
         self._all: list[Card] | None = None
 
     def close(self) -> None:
-        self._db.close()
+        with self._lock:
+            self._db.close()
 
     def info(self) -> dict:
-        meta = dict(self._db.execute("SELECT key, value FROM meta"))
+        with self._lock:
+            meta = dict(self._db.execute("SELECT key, value FROM meta"))
         built = datetime.fromisoformat(meta["built_at"])
         return {"path": str(self.path), "cards": int(meta["cards"]), "source": meta["source"],
                 "scryfall_updated_at": meta["updated_at"], "built_at": meta["built_at"],
@@ -95,26 +100,29 @@ class CardDatabase:
     def find(self, name: str) -> Card | None:
         """The card with this name, or with a face of this name; None when there is none."""
         norm = normalize_name(name)
-        if norm not in self._cache:
-            row = self._db.execute(
-                "SELECT data FROM names JOIN cards USING (oracle_id) WHERE norm = ? ORDER BY rank LIMIT 1",
-                (norm,)).fetchone()
-            self._cache[norm] = Card.from_dict(json.loads(row[0])) if row else None
-        return self._cache[norm]
+        with self._lock:
+            if norm not in self._cache:
+                row = self._db.execute(
+                    "SELECT data FROM names JOIN cards USING (oracle_id) WHERE norm = ? ORDER BY rank LIMIT 1",
+                    (norm,)).fetchone()
+                self._cache[norm] = Card.from_dict(json.loads(row[0])) if row else None
+            return self._cache[norm]
 
     def all_cards(self) -> list[Card]:
         """Every card in the database, parsed once for as long as this database is open: a search reads them all,
         and whoever makes one search makes several."""
-        if self._all is None:
-            self._all = [Card.from_dict(json.loads(raw)) for (raw,) in self._db.execute("SELECT data FROM cards")]
-        return self._all
+        with self._lock:
+            if self._all is None:
+                self._all = [Card.from_dict(json.loads(raw)) for (raw,) in self._db.execute("SELECT data FROM cards")]
+            return self._all
 
     def names(self) -> frozenset[str]:
         """Every card name and face name in the database, as printed: what a text can be searched for."""
-        if self._names is None:
-            faces = (face["name"] for (raw,) in self._db.execute("SELECT data FROM cards WHERE data LIKE '% // %'") for face in json.loads(raw)["faces"])
-            self._names = frozenset([name for (name,) in self._db.execute("SELECT name FROM cards")] + list(faces))
-        return self._names
+        with self._lock:
+            if self._names is None:
+                faces = (face["name"] for (raw,) in self._db.execute("SELECT data FROM cards WHERE data LIKE '% // %'") for face in json.loads(raw)["faces"])
+                self._names = frozenset([name for (name,) in self._db.execute("SELECT name FROM cards")] + list(faces))
+            return self._names
 
     def get(self, name: str) -> Card:
         card = self.find(name)
@@ -129,35 +137,38 @@ class CardDatabase:
         unfamiliar name is asked of Scryfall once and remembered beside the database. A name close
         to a real card's is left alone: that is a typo to report, not an alias to guess."""
         path = self.path.with_name("aliases.json")
-        known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        norm = normalize_name(name)
-        if norm not in known and online and not self.suggest(name):
-            try:
-                request = urllib.request.Request(NAMED_URL + urllib.parse.quote(name), headers=_HEADERS)
-                with urllib.request.urlopen(request, timeout=20) as response:
-                    known[norm] = json.load(response).get("name")
-            except urllib.error.HTTPError as error:
-                if error.code != 404:
+        with self._lock:  # one reader-writer of the file at a time
+            known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            norm = normalize_name(name)
+            if norm not in known and online and not self.suggest(name):
+                try:
+                    request = urllib.request.Request(NAMED_URL + urllib.parse.quote(name), headers=_HEADERS)
+                    with urllib.request.urlopen(request, timeout=20) as response:
+                        known[norm] = json.load(response).get("name")
+                except urllib.error.HTTPError as error:
+                    if error.code != 404:
+                        return None
+                    known[norm] = None  # Scryfall does not know it either; do not ask again
+                except (OSError, ValueError):
                     return None
-                known[norm] = None  # Scryfall does not know it either; do not ask again
-            except (OSError, ValueError):
-                return None
-            path.write_text(json.dumps(known, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        return self.find(known[norm]) if known.get(norm) else None
+                path.write_text(json.dumps(known, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+            return self.find(known[norm]) if known.get(norm) else None
 
     def rulings(self, card: Card) -> list[dict]:
         """Official rulings for a card, oldest first. Empty if the database predates rulings."""
         try:
-            rows = self._db.execute("SELECT published_at, comment FROM rulings WHERE oracle_id = ? "
-                                    "ORDER BY published_at, rowid", (card.oracle_id,)).fetchall()
+            with self._lock:
+                rows = self._db.execute("SELECT published_at, comment FROM rulings WHERE oracle_id = ? "
+                                        "ORDER BY published_at, rowid", (card.oracle_id,)).fetchall()
         except sqlite3.OperationalError:
             return []
         return [{"date": date, "text": text} for date, text in rows]
 
     def suggest(self, name: str, limit: int = 3) -> list[str]:
         """Real card names close to a misspelled one."""
-        if self._norms is None:
-            self._norms = [row[0] for row in self._db.execute("SELECT DISTINCT norm FROM names WHERE rank < 2")]
+        with self._lock:
+            if self._norms is None:
+                self._norms = [row[0] for row in self._db.execute("SELECT DISTINCT norm FROM names WHERE rank < 2")]
         close = difflib.get_close_matches(normalize_name(name), self._norms, n=limit, cutoff=0.75)
         return [card.name for norm in close if (card := self.find(norm))]
 

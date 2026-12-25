@@ -2,3 +2,4 @@ schema = 1
 id = "betor-ancestors-voice"
 name = "betor-ancestors-voice"
 commanders = ["Betor, Ancestor's Voice"]
+tags = ["counters", "lifegain", "midrange", "reanimator"]

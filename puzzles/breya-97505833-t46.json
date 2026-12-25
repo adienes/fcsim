@@ -1,0 +1,1998 @@
+{
+ "id": "breya-97505833-t46",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 46,
+  "round": 13,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 38,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 60,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 104,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 91,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 92,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 95,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 99,
+      "name": "Munitions",
+      "types": "Artifact",
+      "text": "When this token leaves the battlefield, it deals 2 damage to any target."
+     },
+     {
+      "id": 81,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 82,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 83,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 84,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 85,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 86,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 87,
+      "name": "Weapons Manufacturing",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\""
+     },
+     {
+      "id": 88,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 89,
+      "name": "Jan Jansen, Chaos Crafter",
+      "types": "Legendary Creature - Gnome Artificer",
+      "text": "Haste\\n{T}, Sacrifice an artifact creature: Create two Treasure tokens.\\n{T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/-1.\\nWhenever equipped creature dies, draw two cards.\\nEquip {1}",
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 94,
+      "name": "Thopter Foundry",
+      "types": "Artifact",
+      "text": "{1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying. You gain 1 life."
+     },
+     {
+      "id": 96,
+      "name": "Krark-Clan Ironworks",
+      "types": "Artifact",
+      "text": "Sacrifice an artifact: Add {C}{C}."
+     },
+     {
+      "id": 97,
+      "name": "Mystic Forge",
+      "types": "Artifact",
+      "text": "You may look at the top card of your library any time.\\nYou may cast artifact spells and colorless spells from the top of your library.\\n{T}, Pay 1 life: Exile the top card of your library."
+     },
+     {
+      "id": 98,
+      "name": "Mystic Forge",
+      "types": "Artifact",
+      "text": "You may look at the top card of your library any time.\\nYou may cast artifact spells and colorless spells from the top of your library.\\n{T}, Pay 1 life: Exile the top card of your library."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Command Tower: {T}: Add one mana of any color in your commander's color identity.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Krark-Clan Ironworks: Sacrifice an artifact: Add {C}{C}."
+    ],
+    "graveyard": [
+     "Demonic Tutor",
+     "Sai, Master Thopterist",
+     "Counterspell",
+     "Scrap Trawler",
+     "Solemn Simulacrum",
+     "Ornithopter of Paradise",
+     "Drossforge Bridge",
+     "Goldmire Bridge",
+     "Etherium Sculptor",
+     "Ashnod's Altar",
+     "Time Sieve",
+     "Silverbluff Bridge"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Demonic Tutor",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Sai, Master Thopterist",
+      "types": "Legendary Creature - Human Artificer",
+      "mana_value": 3
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Scrap Trawler",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 3
+     },
+     {
+      "name": "Solemn Simulacrum",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 4
+     },
+     {
+      "name": "Ornithopter of Paradise",
+      "types": "Artifact Creature - Thopter",
+      "mana_value": 2
+     },
+     {
+      "name": "Drossforge Bridge",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Goldmire Bridge",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Etherium Sculptor",
+      "types": "Artifact Creature - Vedalken Artificer",
+      "mana_value": 2
+     },
+     {
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "mana_value": 3
+     },
+     {
+      "name": "Time Sieve",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Silverbluff Bridge",
+      "types": "Artifact Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 12,
+    "exile": [
+     "Stridehangar Automaton",
+     "Esper Sentinel",
+     "Chromatic Lantern",
+     "Emry, Lurker of the Loch"
+    ]
+   },
+   {
+    "name": "Gandalf",
+    "life": 16,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 69,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 206,
+      "name": "Gandalf, Party Guest",
+      "mana_cost": "{1}{U}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Avatar Wizard",
+      "is_commander": true,
+      "times_cast": 3,
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 193,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 194,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 196,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 198,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 199,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\\n{T}: Add one mana of any color among legendary permanents you control.\\n{3}, {T}, Exile Plaza of Heroes: Target legendary creature gains hexproof and indestructible until end of turn."
+     },
+     {
+      "id": 202,
+      "name": "Mystic Sanctuary",
+      "types": "Land - Island",
+      "text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library.",
+      "tapped": true
+     },
+     {
+      "id": 203,
+      "name": "Ral, Monsoon Mage",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever you cast an instant or sorcery spell during your turn, flip a coin. If you lose the flip, Ral, Monsoon Mage deals 1 damage to you. If you win the flip, you may exile Ral. If you do, return him to the battlefield transformed under his owner's control.",
+      "power": 1,
+      "toughness": 3,
+      "sick": true
+     },
+     {
+      "id": 204,
+      "name": "Talrand, Sky Summoner",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [
+     "Disrupt Decorum",
+     "Preordain",
+     "Ashling, Rekindled",
+     "Urza's Ruinous Blast",
+     "Generous Gift",
+     "Vivi Ornitier",
+     "Lórien Revealed",
+     "Fact or Fiction",
+     "Venser, Shaper Savant",
+     "Cyclonic Rift",
+     "Ancestral Vision"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Disrupt Decorum",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Ashling, Rekindled",
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "mana_value": 2
+     },
+     {
+      "name": "Urza's Ruinous Blast",
+      "types": "Legendary Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Generous Gift",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Fact or Fiction",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Venser, Shaper Savant",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Ancestral Vision",
+      "types": "Sorcery",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 11,
+    "exile": [
+     "Talisman of Progress"
+    ],
+    "known_hand": [
+     "Comeuppance",
+     "Azorius Signet",
+     "Baral's Expertise",
+     "Wizard's Staff",
+     "Part the Waterveil",
+     "Time Warp"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Dispatch",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Tap target creature.\\nMetalcraft — If you control three or more artifacts, exile that creature."
+   },
+   {
+    "id": 2,
+    "name": "Smothering Tithe",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 3,
+    "name": "Jhoira, Weatherlight Captain",
+    "mana_cost": "{2}{U}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Human Artificer",
+    "oracle_text": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Inventors' Fair",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Legendary Land",
+    "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\\n{T}: Add {C}.\\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts."
+   },
+   {
+    "id": 5,
+    "name": "Great Furnace",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Artifact Land",
+    "oracle_text": "{T}: Add {R}."
+   },
+   {
+    "id": 6,
+    "name": "Whir of Invention",
+    "mana_cost": "{X}{U}{U}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle."
+   },
+   {
+    "id": 7,
+    "name": "Marionette Master",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Creature - Human Artificer",
+    "oracle_text": "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to Marionette Master's power.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 8,
+    "name": "Godless Shrine",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Plains Swamp",
+    "oracle_text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Gandalf": 16
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 8,
+  "questions": 15,
+  "widest_choice": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Great Furnace",
+   "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+   "Cast Talisman of Dominance {2} from library",
+   "Cast Marionette Master {4}{B}{B}",
+   "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+   "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+  ],
+  "library": "any",
+  "runs": 124,
+  "opponents_questions": 20,
+  "opponents_answers": [
+   "choose_action: 20",
+   "choose_targets: 20"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Great Furnace"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Inventors' Fair",
+      "kind": "play_land",
+      "card_id": 637
+     },
+     {
+      "index": 1,
+      "label": "Play Great Furnace",
+      "kind": "play_land",
+      "card_id": 634
+     },
+     {
+      "index": 2,
+      "label": "Play Godless Shrine",
+      "kind": "play_land",
+      "card_id": 632
+     },
+     {
+      "index": 3,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 4,
+      "label": "Cast Smothering Tithe {3}{W}",
+      "kind": "cast",
+      "card_id": 674
+     },
+     {
+      "index": 5,
+      "label": "Cast Jhoira, Weatherlight Captain {2}{U}{R}",
+      "kind": "cast",
+      "card_id": 642
+     },
+     {
+      "index": 6,
+      "label": "Cast Whir of Invention {X}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 701
+     },
+     {
+      "index": 7,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 8,
+      "label": "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+      "costs_now": "{8}{W}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 9,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 641
+     },
+     {
+      "index": 10,
+      "label": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 673
+     },
+     {
+      "index": 11,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 12,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 653
+     },
+     {
+      "index": 13,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 14,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 15,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 16,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 17,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     9
+    ],
+    "labels": [
+     "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Cast Smothering Tithe {3}{W}",
+      "kind": "cast",
+      "card_id": 674
+     },
+     {
+      "index": 2,
+      "label": "Cast Jhoira, Weatherlight Captain {2}{U}{R}",
+      "kind": "cast",
+      "card_id": 642
+     },
+     {
+      "index": 3,
+      "label": "Cast Whir of Invention {X}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 701
+     },
+     {
+      "index": 4,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 5,
+      "label": "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+      "costs_now": "{8}{W}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 6,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 641
+     },
+     {
+      "index": 7,
+      "label": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 673
+     },
+     {
+      "index": 8,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 9,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 653
+     },
+     {
+      "index": 10,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Cast Talisman of Dominance {2} from library"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Cast Smothering Tithe {3}{W}",
+      "kind": "cast",
+      "card_id": 674
+     },
+     {
+      "index": 2,
+      "label": "Cast Jhoira, Weatherlight Captain {2}{U}{R}",
+      "kind": "cast",
+      "card_id": 642
+     },
+     {
+      "index": 3,
+      "label": "Cast Whir of Invention {X}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 701
+     },
+     {
+      "index": 4,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 5,
+      "label": "Cast Talisman of Dominance {2} from library",
+      "kind": "cast",
+      "card_id": 686
+     },
+     {
+      "index": 6,
+      "label": "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+      "costs_now": "{8}{W}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 7,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 641
+     },
+     {
+      "index": 8,
+      "label": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 673
+     },
+     {
+      "index": 9,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 10,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Cast Marionette Master {4}{B}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Cast Smothering Tithe {3}{W}",
+      "kind": "cast",
+      "card_id": 674
+     },
+     {
+      "index": 2,
+      "label": "Cast Jhoira, Weatherlight Captain {2}{U}{R}",
+      "kind": "cast",
+      "card_id": 642
+     },
+     {
+      "index": 3,
+      "label": "Cast Whir of Invention {X}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 701
+     },
+     {
+      "index": 4,
+      "label": "Cast Marionette Master {4}{B}{B}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 5,
+      "label": "Cast Breya, Etherium Shaper {W}{U}{B}{R} from command",
+      "costs_now": "{8}{W}{U}{B}{R}",
+      "kind": "cast",
+      "card_id": 302
+     },
+     {
+      "index": 6,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 641
+     },
+     {
+      "index": 7,
+      "label": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 673
+     },
+     {
+      "index": 8,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 9,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Marionette Master",
+    "title": "Pay to prevent an effect",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Put three +1/+1 counters on CARDNAME"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Put three +1/+1 counters on CARDNAME"
+     },
+     {
+      "index": 1,
+      "label": "Don't pay"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Cast Smothering Tithe {3}{W}",
+      "kind": "cast",
+      "card_id": 674
+     },
+     {
+      "index": 2,
+      "label": "Cast Jhoira, Weatherlight Captain {2}{U}{R}",
+      "kind": "cast",
+      "card_id": 642
+     },
+     {
+      "index": 3,
+      "label": "Activate Jan Jansen, Chaos Crafter: {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+      "kind": "activate",
+      "card_id": 641
+     },
+     {
+      "index": 4,
+      "label": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 673
+     },
+     {
+      "index": 5,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 6,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Jan Jansen, Chaos Crafter",
+    "title": "Sacrifice 1 to pay: Sacrifice a noncreature artifact",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Munitions — Artifact (6 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Skullclamp {1} — Artifact - Equipment",
+      "id": 673,
+      "mana_value": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Munitions — Artifact (6 copies)",
+      "id": 859,
+      "mana_value": 0,
+      "copies": 6
+     },
+     {
+      "index": 2,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 653,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 670,
+      "mana_value": 4,
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Great Furnace — Artifact Land",
+      "id": 634,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 686,
+      "mana_value": 2,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Marionette Master (trigger)",
+     "Munitions (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Marionette Master (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Munitions (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Gandalf, 16 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 37 life",
+      "id": 2
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, 16 life",
+      "id": 3
+     },
+     {
+      "index": 2,
+      "label": "Jan Jansen, Chaos Crafter 3/3 (yours, Battlefield)",
+      "id": 641,
+      "types": "Legendary Creature - Gnome Artificer"
+     },
+     {
+      "index": 3,
+      "label": "Marionette Master 4/6 (yours, Battlefield)",
+      "id": 645,
+      "types": "Creature - Human Artificer"
+     },
+     {
+      "index": 4,
+      "label": "Ral, Monsoon Mage 1/3 (Gandalf's, Battlefield)",
+      "id": 763,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Talrand, Sky Summoner 2/2 (Gandalf's, Battlefield)",
+      "id": 783,
+      "types": "Legendary Creature - Merfolk Wizard"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Great Furnace — Artifact Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Skullclamp {1} — Artifact - Equipment",
+      "id": 673,
+      "mana_value": 1
+     },
+     {
+      "index": 1,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 3,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 653,
+      "mana_value": 4
+     },
+     {
+      "index": 4,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 670,
+      "mana_value": 4
+     },
+     {
+      "index": 5,
+      "label": "Great Furnace — Artifact Land",
+      "id": 634,
+      "mana_value": 0
+     },
+     {
+      "index": 6,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 686,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Dispatch {W}",
+      "kind": "cast",
+      "card_id": 618
+     },
+     {
+      "index": 1,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 2,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Skullclamp {1} — Artifact - Equipment"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Skullclamp {1} — Artifact - Equipment",
+      "id": 673,
+      "mana_value": 1
+     },
+     {
+      "index": 1,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 3,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 653,
+      "mana_value": 4
+     },
+     {
+      "index": 4,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 670,
+      "mana_value": 4
+     },
+     {
+      "index": 5,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 686,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Thopter Foundry",
+    "title": "Sacrifice 1 to pay: Sacrifice a nontoken artifact",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Talisman of Dominance {2} — Artifact"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Thopter Foundry {W/B}{U} — Artifact",
+      "id": 689,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Krark-Clan Ironworks {4} — Artifact",
+      "id": 643,
+      "mana_value": 4
+     },
+     {
+      "index": 2,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 653,
+      "mana_value": 4
+     },
+     {
+      "index": 3,
+      "label": "Mystic Forge {4} — Artifact",
+      "id": 670,
+      "mana_value": 4
+     },
+     {
+      "index": 4,
+      "label": "Talisman of Dominance {2} — Artifact",
+      "id": 686,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     0,
+     1
+    ],
+    "labels": [
+     "Marionette Master (trigger) (2 copies)",
+     "Marionette Master (trigger) (2 copies)",
+     "Munitions (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Marionette Master (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 1,
+      "label": "Munitions (trigger)",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Munitions",
+    "title": "Choose targets",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Talrand, Sky Summoner 2/2 (Gandalf's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Breya (you), 37 life",
+      "id": 2
+     },
+     {
+      "index": 1,
+      "label": "Gandalf, 12 life",
+      "id": 3
+     },
+     {
+      "index": 2,
+      "label": "Jan Jansen, Chaos Crafter 3/3 (yours, Battlefield)",
+      "id": 641,
+      "types": "Legendary Creature - Gnome Artificer"
+     },
+     {
+      "index": 3,
+      "label": "Marionette Master 4/6 (yours, Battlefield)",
+      "id": 645,
+      "types": "Creature - Human Artificer"
+     },
+     {
+      "index": 4,
+      "label": "Ral, Monsoon Mage 1/3 (Gandalf's, Battlefield)",
+      "id": 763,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Talrand, Sky Summoner 2/2 (Gandalf's, Battlefield)",
+      "id": 783,
+      "types": "Legendary Creature - Merfolk Wizard"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Breya",
+    "round": 13,
+    "turn": 46,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Thopter Foundry: {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying.",
+      "kind": "activate",
+      "card_id": 689
+     },
+     {
+      "index": 1,
+      "label": "Activate Mystic Forge: {T}, Pay 1 life: Exile the top card of your library.",
+      "kind": "activate",
+      "card_id": 670
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-002/evals/stage-0/pod-1/gen-002-cand-02/2026-12-21_051233_forge-gandalf-breya-cloud-terra_2126",
+  "game": 4,
+  "seed": 202126,
+  "turn": 46,
+  "lost": []
+ },
+ "position": {
+  "round": 13,
+  "names": [
+   "Breya",
+   "Gandalf"
+  ],
+  "board": [
+   "turn=46",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=38",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Dispatch|Set:TRC|Art:1;Smothering Tithe|Set:WOT|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Inventors' Fair|Set:EOS|Art:1;Great Furnace|Set:AA2|Art:1;Whir of Invention|Set:SPG|Art:1;Marionette Master|Set:BRC|Art:1;Godless Shrine|Set:TRK|Art:1",
+   "p0library=Swan Song|Set:EOC|Art:1;Talisman of Dominance|Set:TRC|Art:1;Watery Grave|Set:TRK|Art:1;Ancient Den|Set:AA2|Art:1;Academy Ruins|Set:TRC|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Fellwar Stone|Set:MBC|Art:1;Foundry Inspector|Set:SLZ|Art:1;Talisman of Progress|Set:TRC|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Mountain|Set:MDD|Art:1;Thought Monitor|Set:EOC|Art:1;Rustvale Bridge|Set:EOC|Art:1;Ichor Wellspring|Set:FDC|Art:1;Mountain|Set:MDD|Art:1;Enthusiastic Mechanaut|Set:EOC|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Wake the Past|Set:EOC|Art:1;Darksteel Citadel|Set:FDC|Art:1;Sol Ring|Set:TRC|Art:1;Spire of Industry|Set:TRC|Art:1;Myr Battlesphere|Set:TDC|Art:1;Island|Set:MDD|Art:1;Thopter Spy Network|Set:DRC|Art:1;Reckless Fireweaver|Set:DRC|Art:1;Baleful Strix|Set:SLZ|Art:1;Fabricate|Set:SPG|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Scalding Tarn|Set:SPG|Art:1;Swords to Plowshares|Set:TRC|Art:1;Sword of the Meek|Set:MB2|Art:1;Unwinding Clock|Set:TRC|Art:1;Vault of Whispers|Set:J25|Art:1;Thoughtcast|Set:TRC|Art:1;Master Transmuter|Set:FDC|Art:1;Swamp|Set:MDD|Art:1;Efficient Construction|Set:CMM|Art:1;Path to Exile|Set:TRC|Art:1;Marionette Apprentice|Set:MH3|Art:1;Organic Extinction|Set:EOC|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1;Plains|Set:MDD|Art:1;Nim Deathmantle|Set:2X2|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Flooded Strand|Set:MH3|Art:1;Enlightened Tutor|Set:TLE|Art:1;Myr Retriever|Set:FDC|Art:1;Azorius Signet|Set:FRC|Art:1;Urza, Lord High Artificer|Set:MB2|Art:1;Seat of the Synod|Set:EOC|Art:1;Mechanized Production|Set:MAR|Art:1;Hallowed Fountain|Set:TRK|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Mistvault Bridge|Set:BRC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Polluted Delta|Set:MH3|Art:1;Razortide Bridge|Set:EOC|Art:1",
+   "p0graveyard=Demonic Tutor|Set:CMM|Art:1;Sai, Master Thopterist|Set:DRC|Art:1;Counterspell|Set:PF26|Art:1;Scrap Trawler|Set:MOC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Drossforge Bridge|Set:BRC|Art:1;Goldmire Bridge|Set:MOC|Art:1;Etherium Sculptor|Set:EOC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Time Sieve|Set:PLST|Art:1;Silverbluff Bridge|Set:EOC|Art:1",
+   "p0battlefield=Blood Crypt|Set:TRK|Art:1;Sacred Foundry|Set:TRK|Art:1;Island|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Steam Vents|Set:TRK|Art:1;Command Tower|Set:TRC|Art:1;Weapons Manufacturing|Set:EOE|Art:1;Plains|Set:MDD|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Skullclamp|Set:TRC|Art:1;T:munitions;T:munitions;Island|Set:MDD|Art:1;Thopter Foundry|Set:MB2|Art:1;T:munitions;Krark-Clan Ironworks|Set:MB2|Art:1;Mystic Forge|Set:M3C|Art:1|Id:653;Sculpting Steel|Set:MOC|Art:1;T:munitions",
+   "p0exile=Stridehangar Automaton|Set:DRC|Art:1|ExiledWith:762;Esper Sentinel|Set:H2R|Art:1|ExiledWith:762;Chromatic Lantern|Set:MBC|Art:1|ExiledWith:653;Emry, Lurker of the Loch|Set:EOC|Art:1|ExiledWith:653",
+   "p0command=Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=16",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Comeuppance|Set:MAR|Art:1;Azorius Signet|Set:FRC|Art:1;Baral's Expertise|Set:TDC|Art:1;Wizard's Staff|Set:HOB|Art:1;Part the Waterveil|Set:PIO|Art:1;Time Warp|Set:MSC|Art:1",
+   "p1library=Boon of the Wish-Giver|Set:LTC|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Lulu, Stern Guardian|Set:FIC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Great Train Heist|Set:OTJ|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Delay|Set:TSR|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Swan Song|Set:EOC|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Akroma's Will|Set:SOA|Art:1;Will of the Jeskai|Set:TDC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;City of Brass|Set:TMC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Relic of Legends|Set:MSC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Steam Vents|Set:TRK|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Mountain|Set:MDD|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Mountain|Set:MDD|Art:1;Polluted Delta|Set:MH3|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Surge to Victory|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Narset's Reversal|Set:TDC|Art:1;Spectator Seating|Set:MSC|Art:1;Exotic Orchard|Set:TRC|Art:1;Arid Mesa|Set:SPG|Art:1;Gifts Ungiven|Set:2X2|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Wooded Foothills|Set:MH3|Art:1;Negate|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Island|Set:MDD|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Talisman of Creativity|Set:TRC|Art:1;Wear // Tear|Set:PIO|Art:1;Misty Rainforest|Set:SPG|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Aetherize|Set:FDN|Art:1;Sea of Clouds|Set:TRC|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Ponder|Set:TRC|Art:1;Island|Set:MDD|Art:1;Flame of Anor|Set:HOC|Art:1;River's Rebuke|Set:FDN|Art:1;Savage Beating|Set:MAR|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Bloodstained Mire|Set:MH3|Art:1;Brainsurge|Set:FRC|Art:1;Raugrin Triome|Set:IKO|Art:1;Temporal Manipulation|Set:MB2|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Mana Confluence|Set:EOS|Art:1;Island|Set:MDD|Art:1;Expressive Iteration|Set:MSC|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Land Tax|Set:SLZ|Art:1;Sol Ring|Set:TRC|Art:1;Marsh Flats|Set:SPG|Art:1;Scalding Tarn|Set:SPG|Art:1",
+   "p1graveyard=Disrupt Decorum|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1|Id:762;Generous Gift|Set:SLZ|Art:1;Vivi Ornitier|Set:FIN|Art:1;Lórien Revealed|Set:HOC|Art:1;Fact or Fiction|Set:FRC|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Cyclonic Rift|Set:SOA|Art:1;Ancestral Vision|Set:TDC|Art:1",
+   "p1battlefield=Training Center|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Sacred Foundry|Set:TRK|Art:1;Plains|Set:MDD|Art:1|Tapped;Hallowed Fountain|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Otawara, Soaring City|Set:NEO|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Plaza of Heroes|Set:MSC|Art:1;Mystic Sanctuary|Set:SOC|Art:1|Tapped;Ral, Monsoon Mage|Set:MH3|Art:1|SummonSick;Talrand, Sky Summoner|Set:OTC|Art:1|SummonSick",
+   "p1exile=Talisman of Progress|Set:TRC|Art:1|ExiledWith:762",
+   "p1command=Gandalf, Party Guest|Set:HOC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 14,
+    "of": "Mystic Forge",
+    "except": {
+     "Choices": "Artifact.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any artifact on the battlefield.",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 3
+   }
+  ]
+ }
+}

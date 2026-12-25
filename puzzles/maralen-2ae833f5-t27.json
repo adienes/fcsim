@@ -1,0 +1,1146 @@
+{
+ "id": "maralen-2ae833f5-t27",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Maralen",
+ "commander": [
+  "Maralen, Fae Ascendant"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 27,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Maralen",
+  "priority_player": "Maralen",
+  "viewer": "Maralen",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Maralen",
+    "life": 3,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 80,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Trance Kuja, Fate Defied": 5
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 199,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 201,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 202,
+      "name": "Construct Token",
+      "types": "Artifact Creature - Construct",
+      "text": "This creature gets +1/+1 for each artifact you control.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 208,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 191,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 192,
+      "name": "Eclipsed Realms",
+      "types": "Land",
+      "text": "As this land enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen type.",
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Elf"
+     },
+     {
+      "id": 193,
+      "name": "Bloom Tender",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: For each color among permanents you control, add one mana of that color.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 194,
+      "name": "Exotic Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+     },
+     {
+      "id": 195,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 196,
+      "name": "Elvish Warmaster",
+      "types": "Creature - Elf Warrior",
+      "text": "Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token. This ability triggers only once each turn.\\n{5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 197,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 198,
+      "name": "High Perfect Morcant",
+      "types": "Legendary Creature - Elf Noble",
+      "text": "Whenever High Perfect Morcant or another Elf you control enters, each opponent blights 1. (They each put a -1/-1 counter on a creature they control.)\\nTap three untapped Elves you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 200,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 203,
+      "name": "Faerie Mastermind",
+      "types": "Creature - Faerie Rogue",
+      "text": "Flash\\nFlying\\nWhenever an opponent draws their second card each turn, you draw a card.\\n{3}{U}: Each player draws a card.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 204,
+      "name": "Panharmonicon",
+      "types": "Artifact",
+      "text": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     },
+     {
+      "id": 205,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 206,
+      "name": "Maralen, Fae Ascendant",
+      "types": "Legendary Creature - Elf Faerie Noble",
+      "text": "Flying\\nWhenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.\\nOnce each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 209,
+      "name": "Fandaniel, Telophoroi Ascian",
+      "types": "Legendary Creature - Elder Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, surveil 1.\\nAt the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard.",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 210,
+      "name": "Dreamroot Cascade",
+      "types": "Land",
+      "text": "Dreamroot Cascade enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {U}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 9,
+    "mana_sources": [
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Eclipsed Realms: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen ty…",
+     "Bloom Tender: {T}: For each color among permanents you control, add one mana of that color.",
+     "Exotic Orchard: {T}: Add one mana of any color that a land an opponent controls could produce.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}.",
+     "Island: {T}: Add {U}.",
+     "Dreamroot Cascade: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [
+     "Three Visits"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Three Visits",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 1
+   },
+   {
+    "name": "Kuja",
+    "life": 30,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 68,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 89,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 94,
+      "name": "Hero Token",
+      "types": "Creature - Hero Wizard",
+      "power": 2,
+      "toughness": 1,
+      "sick": true,
+      "equipped_by": [
+       "Black Mage's Rod"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "tapped": true,
+      "power": 0,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 76,
+      "name": "Lindblum, Industrial Regency",
+      "types": "Land - Town",
+      "text": "This land enters tapped.\\n{T}: Add {R}.",
+      "tapped": true
+     },
+     {
+      "id": 77,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 78,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Blazemire Verge",
+      "types": "Land",
+      "text": "{T}: Add {B}.\\n{T}: Add {R}. Activate only if you control a Swamp or a Mountain.",
+      "tapped": true
+     },
+     {
+      "id": 80,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 81,
+      "name": "Dark Confidant",
+      "types": "Creature - Human Wizard",
+      "text": "At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 82,
+      "name": "Graven Cairns",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
+     },
+     {
+      "id": 83,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "attached_to": "Trance Kuja, Fate Defied",
+      "attached_to_id": 90,
+      "keywords": [
+       "Equip:0"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 85,
+      "name": "Rakdos Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {B}{R}."
+     },
+     {
+      "id": 86,
+      "name": "Gleeful Arsonist",
+      "types": "Creature - Human Wizard",
+      "text": "Whenever an opponent casts a noncreature spell, Gleeful Arsonist deals damage equal to its power to that player.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Undying"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 87,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Storm-Kiln Artist",
+      "types": "Creature - Dwarf Shaman",
+      "text": "Storm-Kiln Artist gets +1/+0 for each artifact you control.\\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token.",
+      "tapped": true,
+      "power": 7,
+      "toughness": 2
+     },
+     {
+      "id": 90,
+      "name": "Trance Kuja, Fate Defied",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6,
+      "equipped_by": [
+       "Lightning Greaves"
+      ],
+      "keywords": [
+       "Haste",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Tainted Peak",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Activate only if you control a Swamp."
+     },
+     {
+      "id": 93,
+      "name": "Black Mage's Rod",
+      "types": "Artifact - Equipment",
+      "text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\\nEquipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types.\\nEquip {3}",
+      "attached_to": "Hero Token",
+      "attached_to_id": 94,
+      "keywords": [
+       "Job select",
+       "Equip:3"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 2,
+    "mana_available": 4,
+    "graveyard": [
+     "Ruby Medallion",
+     "Blasphemous Act",
+     "Lightning Bolt",
+     "Chaos Warp",
+     "Mountain",
+     "Mountain",
+     "Jeska's Will"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ruby Medallion",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Blasphemous Act",
+      "types": "Sorcery",
+      "mana_value": 9
+     },
+     {
+      "name": "Lightning Bolt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Chaos Warp",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Jeska's Will",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 7,
+    "exile": [
+     "Fellwar Stone",
+     "Mysidian Elder",
+     "Collective Inferno",
+     "Swamp",
+     "Circle of Power",
+     "Haunted Ridge",
+     "Mountain",
+     "Faithless Looting"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 105,
+    "name": "Farseek",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 106,
+    "name": "Assassin's Trophy",
+    "mana_cost": "{B}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target permanent an opponent controls. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
+   },
+   {
+    "id": 107,
+    "name": "Heroic Intervention",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn."
+   },
+   {
+    "id": 108,
+    "name": "Verdant Catacombs",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Pay 1 life, Sacrifice Verdant Catacombs: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle."
+   },
+   {
+    "id": 109,
+    "name": "Reflections of Littjara",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Enchantment",
+    "oracle_text": "As Reflections of Littjara enters, choose a creature type.\\nWhenever you cast a spell of the chosen type, copy that spell. (A copy of a permanent spell becomes a token.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 11
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Kuja": 30
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 3,
+  "widest_choice": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn."
+  ],
+  "library": "any",
+  "runs": 30,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "declare_blockers: 6"
+  ],
+  "unheard": 0,
+  "dropped": [
+   0,
+   1
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Verdant Catacombs"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Verdant Catacombs",
+      "kind": "play_land",
+      "card_id": 697
+     },
+     {
+      "index": 1,
+      "label": "Cast Farseek {1}{G}",
+      "kind": "cast",
+      "card_id": 631
+     },
+     {
+      "index": 2,
+      "label": "Cast Assassin's Trophy {B}{G}",
+      "kind": "cast",
+      "card_id": 607
+     },
+     {
+      "index": 3,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 4,
+      "label": "Cast Reflections of Littjara {4}{U}",
+      "kind": "cast",
+      "card_id": 675
+     },
+     {
+      "index": 5,
+      "label": "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.",
+      "kind": "activate",
+      "card_id": 627
+     },
+     {
+      "index": 6,
+      "label": "Activate High Perfect Morcant: Tap three untapped Elfs you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "kind": "activate",
+      "card_id": 647
+     },
+     {
+      "index": 7,
+      "label": "Activate Faerie Mastermind: {3}{U}: Each player draws a card.",
+      "kind": "activate",
+      "card_id": 630
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Activate Verdant Catacombs: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Farseek {1}{G}",
+      "kind": "cast",
+      "card_id": 631
+     },
+     {
+      "index": 1,
+      "label": "Cast Assassin's Trophy {B}{G}",
+      "kind": "cast",
+      "card_id": 607
+     },
+     {
+      "index": 2,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 3,
+      "label": "Cast Reflections of Littjara {4}{U}",
+      "kind": "cast",
+      "card_id": 675
+     },
+     {
+      "index": 4,
+      "label": "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.",
+      "kind": "activate",
+      "card_id": 627
+     },
+     {
+      "index": 5,
+      "label": "Activate High Perfect Morcant: Tap three untapped Elfs you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "kind": "activate",
+      "card_id": 647
+     },
+     {
+      "index": 6,
+      "label": "Activate Faerie Mastermind: {3}{U}: Each player draws a card.",
+      "kind": "activate",
+      "card_id": 630
+     },
+     {
+      "index": 7,
+      "label": "Activate Verdant Catacombs: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 697
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Verdant Catacombs",
+    "title": "Select a card from your library",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Forest — Basic Land - Forest (6 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Forest — Basic Land - Forest (6 copies)",
+      "id": 632,
+      "mana_value": 0,
+      "copies": 6
+     },
+     {
+      "index": 1,
+      "label": "Overgrown Tomb — Land - Swamp Forest",
+      "id": 669,
+      "mana_value": 0,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Swamp — Basic Land - Swamp (4 copies)",
+      "id": 685,
+      "mana_value": 0,
+      "copies": 4
+     },
+     {
+      "index": 3,
+      "label": "Zagoth Triome — Land - Swamp Forest Island",
+      "id": 701,
+      "mana_value": 0,
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Farseek {1}{G}",
+      "kind": "cast",
+      "card_id": 631
+     },
+     {
+      "index": 1,
+      "label": "Cast Assassin's Trophy {B}{G}",
+      "kind": "cast",
+      "card_id": 607
+     },
+     {
+      "index": 2,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 3,
+      "label": "Cast Reflections of Littjara {4}{U}",
+      "kind": "cast",
+      "card_id": 675
+     },
+     {
+      "index": 4,
+      "label": "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.",
+      "kind": "activate",
+      "card_id": 627
+     },
+     {
+      "index": 5,
+      "label": "Activate High Perfect Morcant: Tap three untapped Elfs you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "kind": "activate",
+      "card_id": 647
+     },
+     {
+      "index": 6,
+      "label": "Activate Faerie Mastermind: {3}{U}: Each player draws a card.",
+      "kind": "activate",
+      "card_id": 630
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19
+    ],
+    "labels": [
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)",
+     "Attack Kuja, 30 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 5,
+      "defender_id": 1
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 1
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 1
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 1
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Kuja, 30 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 1
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Bloom Tender 1/1",
+      "id": 612
+     },
+     {
+      "group": 1,
+      "label": "Elvish Warmaster 2/2",
+      "id": 627
+     },
+     {
+      "group": 2,
+      "label": "High Perfect Morcant 4/4",
+      "id": 647
+     },
+     {
+      "group": 3,
+      "label": "Elf Warrior Token 1/1",
+      "id": 811
+     },
+     {
+      "group": 4,
+      "label": "Elf Warrior Token 1/1",
+      "id": 825
+     },
+     {
+      "group": 5,
+      "label": "Construct Token 2/2",
+      "id": 828
+     },
+     {
+      "group": 6,
+      "label": "Faerie Mastermind 2/1 [Flash, Flying]",
+      "id": 630
+     },
+     {
+      "group": 7,
+      "label": "Maralen, Fae Ascendant 4/5 [Flying]",
+      "id": 302
+     },
+     {
+      "group": 8,
+      "label": "Elf Warrior Token 1/1",
+      "id": 842
+     },
+     {
+      "group": 9,
+      "label": "Fandaniel, Telophoroi Ascian 4/5",
+      "id": 530
+     }
+    ]
+   },
+   {
+    "seat": 2,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 27,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Assassin's Trophy {B}{G}",
+      "kind": "cast",
+      "card_id": 607
+     },
+     {
+      "index": 1,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 645
+     },
+     {
+      "index": 2,
+      "label": "Activate Elvish Warmaster: {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.",
+      "kind": "activate",
+      "card_id": 627
+     },
+     {
+      "index": 3,
+      "label": "Activate Faerie Mastermind: {3}{U}: Each player draws a card.",
+      "kind": "activate",
+      "card_id": 630
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-3/gen-001-cand-01/2026-12-21_035324_forge-gandalf-maralen-kuja-breya_2326",
+  "game": 4,
+  "seed": 112326,
+  "turn": 27,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Kuja",
+   "Maralen"
+  ],
+  "board": [
+   "turn=27",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=30",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=",
+   "p0library=Wizard's Lightning|Set:DOM|Art:1;Abrade|Set:TRC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Deadly Dispute|Set:MSC|Art:1;Roaming Throne|Set:LCI|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Mana Geyser|Set:SOC|Art:1;Coruscation Mage|Set:BLB|Art:1;Luxury Suite|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Laughing Mad|Set:FIN|Art:1;Foreboding Ruins|Set:TRC|Art:1;City on Fire|Set:MOM|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Fiery Inscription|Set:LTR|Art:1;Untimely Malfunction|Set:DSK|Art:1;Sol Ring|Set:TRC|Art:1;Vandalblast|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Bedevil|Set:MSC|Art:1;Feed the Swarm|Set:SLZ|Art:1;Blood Crypt|Set:TRK|Art:1;Demand Answers|Set:MKM|Art:1;Vivi's Persistence|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Flashback|Set:SOS|Art:1;Mind Stone|Set:TRC|Art:1;Light Up the Stage|Set:DSC|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Night's Whisper|Set:TRC|Art:1;Artist's Talent|Set:BLB|Art:1;Thrill of Possibility|Set:TRC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Rakdos Charm|Set:EOC|Art:1;Mountain|Set:MDD|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Read the Bones|Set:PIO|Art:1;Grab the Prize|Set:DSK|Art:1;Transpose|Set:FIC|Art:1;Unexpected Windfall|Set:PW27|Art:1;Swamp|Set:MDD|Art:1;Seething Song|Set:C21|Art:1;Queen Brahne|Set:FIN|Art:1;Boltwave|Set:FDN|Art:1;Swamp|Set:MDD|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Terminate|Set:TRC|Art:1;Path of Ancestry|Set:TRC|Art:1;Dualcaster Mage|Set:SPG|Art:1;Firebrand Archer|Set:FDN|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Guttersnipe|Set:SLZ|Art:1;Command Tower|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Sign in Blood|Set:FDC|Art:1;Big Score|Set:MSC|Art:1;Bojuka Bog|Set:SOC|Art:1",
+   "p0graveyard=Ruby Medallion|Set:MH3|Art:1;Blasphemous Act|Set:MSC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Chaos Warp|Set:MBC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Jeska's Will|Set:SOA|Art:1",
+   "p0battlefield=Lindblum, Industrial Regency|Set:FIN|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Arcane Signet|Set:TRC|Art:1|Tapped;Blazemire Verge|Set:DSK|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Dark Confidant|Set:FIN|Art:1|Tapped;Graven Cairns|Set:FIC|Art:1;Lightning Greaves|Set:TRC|Art:1|AttachedTo:201;Mountain|Set:MDD|Art:1|Tapped;Rakdos Signet|Set:FRC|Art:1;Gleeful Arsonist|Set:DSC|Art:1|Tapped|Counters:P1P1=1;Swamp|Set:MDD|Art:1|Tapped;Storm-Kiln Artist|Set:SOC|Art:1|Tapped;T:c_a_treasure_sac;Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander|Id:201|Tapped|Transformed;Tainted Peak|Set:DSC|Art:1;Black Mage's Rod|Set:FIN|Art:1|AttachedTo:848;T:c_1_1_hero|Id:848|SummonSick;T:b_0_1_wizard_snipe|Tapped|SummonSick",
+   "p0exile=Fellwar Stone|Set:MBC|Art:1|ExiledWith:302;Mysidian Elder|Set:FIN|Art:1|ExiledWith:302;Collective Inferno|Set:ECL|Art:1|ExiledWith:302;Swamp|Set:MDD|Art:1|ExiledWith:302;Circle of Power|Set:FIN|Art:1|ExiledWith:302;Haunted Ridge|Set:FRA|Art:1|ExiledWith:302;Mountain|Set:MDD|Art:1|ExiledWith:302;Faithless Looting|Set:SOC|Art:1|Id:529|ExiledWith:529",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=3",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Farseek|Set:PF27|Art:1;Assassin's Trophy|Set:SOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Verdant Catacombs|Set:SPG|Art:1;Reflections of Littjara|Set:TDC|Art:1",
+   "p1library=Swan Song|Set:EOC|Art:1;Morcant's Loyalist|Set:ECL|Art:1;Llanowar Elves|Set:SLZ|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Alela, Cunning Conqueror|Set:WOC|Art:1;Vedalken Orrery|Set:2X2|Art:1;Glen Elendra's Answer|Set:ECL|Art:1;Island|Set:MDD|Art:1;Llanowar Wastes|Set:SOC|Art:1;Talion, the Kindly Lord|Set:WOE|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Leyline of Anticipation|Set:PW26|Art:1;Island|Set:MDD|Art:1;Harmonized Crescendo|Set:ECL|Art:1;Distant Melody|Set:ECC|Art:1;Counterspell|Set:PF26|Art:1;Rhystic Study|Set:WOT|Art:1;Maskwood Nexus|Set:DRC|Art:1;Obyra, Dreaming Duelist|Set:WOE|Art:1;Elvish Mystic|Set:HOC|Art:1;Nature's Lore|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Maraleaf Pixie|Set:PLST|Art:1;Command Tower|Set:TRC|Art:1;Zagoth Triome|Set:IKO|Art:1;Island|Set:MDD|Art:1;Arcane Denial|Set:MSC|Art:1;Galadhrim Ambush|Set:LTC|Art:1;Voracious Tome-Skimmer|Set:ECL|Art:1;Springleaf Parade|Set:ECC|Art:1;Misty Rainforest|Set:SPG|Art:1;Swamp|Set:MDD|Art:1;Spell Stutter|Set:WOE|Art:1;Trystan's Command|Set:ECL|Art:1;Forest|Set:MDD|Art:1;Glen Elendra Guardian|Set:ECL|Art:1;Stolen by the Fae|Set:J25|Art:1;Path of Ancestry|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Selfless Safewright|Set:ECL|Art:1;Tegwyll, Duke of Splendor|Set:WOC|Art:1;Elvish Archdruid|Set:HOC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Chomping Changeling|Set:ECL|Art:1;Arcane Signet|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Champions of the Perfect|Set:ECL|Art:1;Spellstutter Sprite|Set:J22|Art:1;Imperious Perfect|Set:FDN|Art:1;Opulent Palace|Set:ECC|Art:1;High Fae Trickster|Set:FDN|Art:1;Faebloom Trick|Set:FDN|Art:1;Bitterblossom|Set:SPG|Art:1;Formidable Speaker|Set:ECL|Art:1;Priest of Titania|Set:MH3|Art:1;Drowned Catacomb|Set:TRC|Art:1;Reclamation Sage|Set:FDN|Art:1;Polluted Delta|Set:MH3|Art:1;Overgrown Tomb|Set:TRK|Art:1;Bitterbloom Bearer|Set:ECL|Art:1;Lathril, Blade of the Elves|Set:FDN|Art:1;Forest|Set:MDD|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Sol Ring|Set:TRC|Art:1;Beast Whisperer|Set:FDC|Art:1;Beast Within|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Oona, Queen of the Fae|Set:WOC|Art:1;Lightning Greaves|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Cloud of Faeries|Set:WOC|Art:1;Fyndhorn Elves|Set:PF26|Art:1;Scion of Oona|Set:WOC|Art:1;Glen Elendra Archmage|Set:WOC|Art:1;Kindred Discovery|Set:MSC|Art:1;Thranduil, Sindarin Liege|Set:HOB|Art:1;Woodland Cemetery|Set:SOC|Art:1;Swamp|Set:MDD|Art:1",
+   "p1graveyard=Three Visits|Set:MSC|Art:1",
+   "p1battlefield=Watery Grave|Set:TRK|Art:1;Eclipsed Realms|Set:ECL|Art:1|ChosenType:Elf;Bloom Tender|Set:PF27|Art:1;Exotic Orchard|Set:TRC|Art:1;Breeding Pool|Set:TRK|Art:1;Elvish Warmaster|Set:LTC|Art:1;Island|Set:MDD|Art:1;High Perfect Morcant|Set:ECL|Art:1;T:g_1_1_elf_warrior;Hinterland Harbor|Set:TRC|Art:1;T:g_1_1_elf_warrior;T:c_0_0_a_construct_total_artifacts;Faerie Mastermind|Set:SOC|Art:1;Panharmonicon|Set:DRC|Art:1;Island|Set:MDD|Art:1;Maralen, Fae Ascendant|Set:ECL|Art:1|IsCommander|Id:302;T:g_1_1_elf_warrior;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1|Owner:P0;Dreamroot Cascade|Set:SOS|Art:1",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 0,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 5,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Maralen, Fae Ascendant",
+    "n": 2
+   }
+  ]
+ }
+}

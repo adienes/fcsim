@@ -2,3 +2,4 @@ schema = 1
 id = "fire-lord-azula"
 name = "fire-lord-azula"
 commanders = ["Fire Lord Azula"]
+tags = ["aggro", "burn", "combo", "spellslinger"]

@@ -3,5 +3,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 dist/
-/data/
+/data
 /games/
+/forge-bridge/build/
+/forge-bridge/builds/

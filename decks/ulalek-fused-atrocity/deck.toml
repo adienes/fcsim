@@ -2,3 +2,4 @@ schema = 1
 id = "ulalek-fused-atrocity"
 name = "ulalek-fused-atrocity"
 commanders = ["Ulalek, Fused Atrocity"]
+tags = ["big-mana", "tribal"]

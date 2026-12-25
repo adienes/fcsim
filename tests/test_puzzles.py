@@ -1,0 +1,1163 @@
+"""Endgame puzzles: a position is a puzzle only with a line that wins it against every defence and without luck."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from fcsim.agents import Reply
+from fcsim.forge.puzzles import BOARD, Line, attempt, choose_set, differences, first_answer, play, prove, read_puzzle, render_book, replies, tier
+
+PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
+
+
+@pytest.fixture(scope="module")
+def worker():
+    from fcsim.forge.runtime import ForgeError, ForgeWorker, find_java_bin, forge_dir
+    try:
+        forge_dir()
+        find_java_bin("javac")
+    except ForgeError as exc:
+        pytest.skip(f"no Forge checkout to play in: {exc}")
+    with ForgeWorker(one_core=True) as forge:
+        yield forge
+
+
+def _position(mine: dict, theirs: dict) -> dict:
+    """Me to move in my first main phase against one opponent; what a side does not say is 20 life and five Plains to draw."""
+    lines = ["turn=9", "activeplayer=p0", "activephase=MAIN1"]
+    for seat, side in enumerate((mine, theirs)):
+        lines += [f"p{seat}{zone}={cards}" for zone, cards in ({"life": 20, "library": ";".join(["Plains"] * 5)} | side).items()]
+    return {"names": ["Me", "You"], "board": lines, "copies": [], "commander_damage": [], "commander_casts": []}
+
+
+def _line(worker, position: dict, wanted: tuple[str, ...]) -> list[dict]:
+    """The answers of a player who takes the first of `wanted` it is offered, attacks with everything, and else passes."""
+    told: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        hits = [i for w in wanted for i, label in enumerate(labels) if label.startswith(w)]
+        attack = frame["decision"] == "declare_attackers"
+        reply = Line._attack(frame) if attack else {"choices": hits[:1]} if hits else first_answer(frame)
+        told.append({**{k: frame.get(k, "") for k in ("decision", "source", "title", "options", "groups")}, "turn": frame["state"]["turn"],
+                     "phase": frame["state"]["phase"], "labels": [labels[i] for i in reply.get("choices", [])], **reply})
+        return reply
+
+    play(worker, position, 0, answer, first_answer, seed=1)
+    return told
+
+
+def _proof(worker, mine: dict, theirs: dict, *wanted: str):
+    position = _position(mine, theirs)
+    line = _line(worker, position, wanted)
+    return prove(worker, position, 0, lambda: Line(line))
+
+
+def test_a_win_the_opponent_could_have_countered_is_no_puzzle(worker):
+    bolt = {"hand": "Lightning Bolt", "battlefield": "Mountain"}
+    assert _proof(worker, bolt, {"life": 3}, "Cast Lightning Bolt", "You").won
+    held = {"life": 3, "hand": "Counterspell", "battlefield": "Island;Island"}
+    refuted = _proof(worker, bolt, held, "Cast Lightning Bolt", "You")
+    assert not refuted.won and refuted.why == "refuted" and "Cast Counterspell" in refuted.refutation[0]
+    tapped = held | {"battlefield": "Island|Tapped;Island"}
+    assert _proof(worker, bolt, tapped, "Cast Lightning Bolt", "You").won, "a Counterspell they cannot pay for is no defence"
+
+
+def test_a_win_the_opponent_could_have_blocked_is_no_puzzle(worker):
+    you = {"life": 3, "battlefield": "Grizzly Bears"}
+    refuted = _proof(worker, {"battlefield": "Hill Giant"}, you)
+    assert not refuted.won and "Block Me's Hill Giant" in refuted.refutation[0]
+    proof = _proof(worker, {"battlefield": "Hill Giant;Hill Giant"}, you)
+    assert proof.won and proof.questions == 1 and proof.library == "any"
+
+
+def test_a_win_that_needs_its_draw_needs_the_library_shown(worker):
+    mine = {"hand": "Opt", "battlefield": "Mountain;Island", "library": "Lightning Bolt;Plains;Plains;Plains;Plains"}
+    proof = _proof(worker, mine, {"life": 3}, "Cast Opt", "Cast Lightning Bolt", "You")
+    assert proof.won and proof.library == "shown"
+    # Ponder's shuffle comes out as it will, and no order of the library helps: the win is luck
+    ponder = {"hand": "Ponder", "battlefield": "Mountain;Island", "library": "Plains;Plains;Plains;Lightning Bolt"}
+    unsure = _proof(worker, ponder, {"life": 3}, "Cast Ponder", "Yes", "Cast Lightning Bolt", "You")
+    assert not unsure.won and unsure.why in ("the line needs luck", "the line does not win here: an opponent's turn began")
+
+
+def test_a_board_comes_back_with_its_tokens_and_copies(worker):
+    # Forge's own state text makes a Treasure that adds no mana and a copy the card it is printed as
+    position = _position({"battlefield": "T:c_a_treasure_sac;Clone;Hill Giant|Counters:P1P1=2;Mountain|Tapped"}, {"battlefield": "Serra Angel"})
+    position["copies"] = [{"player": 0, "token": False, "place": 0, "of": "Serra Angel", "except": {}}]
+    boards: list[dict] = []
+
+    def save(frame: dict) -> dict:
+        if "saved" not in frame:
+            return {"save": True}
+        boards.append(frame["saved"])
+        return {"end_game": True}
+
+    play(worker, position, 0, save, first_answer, seed=1)
+    (saved,) = boards
+    mine = {c["name"]: c for c in saved["views"][0]["players"][0]["battlefield"]}
+    assert "Add one mana" in mine["Treasure Token"]["text"]
+    assert sorted(mine) == ["Hill Giant", "Mountain", "Serra Angel", "Treasure Token"] and mine["Hill Giant"]["power"] == 5
+    assert [(c["place"], c["of"]) for c in saved["copies"]] == [(0, "Serra Angel")]
+    again = play(worker, saved, 0, lambda _: {"end_game": True}, first_answer, seed=1)
+    assert differences(saved["views"], again["views"]) == []
+
+
+HINTS = re.compile(r"puzzle|lethal|winning|win the game|wins? (this|now)|\bsolution|\bsolve|\bforced|before an opponent|scored|benchmark|find the", re.I)
+
+
+def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker):
+    position = _position({"hand": "Lightning Bolt", "battlefield": "Mountain", "library": "Plains;Island"}, {"life": 3, "hand": "Shock"}) | {"round": 6}
+    puzzle = {"id": "bolt", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False},
+              "scored": "won if the game is won before an opponent takes a turn", "proof": {"plays": ["Cast Lightning Bolt {R}"]}}
+    asked: list[str] = []
+
+    class Model:
+        model, effort = "fake", None
+
+        def ask(self, system: str, prompt: str, schema=None):
+            asked.extend([system, prompt])
+            options = re.findall(r"^\s*\[?(\d+)\]?[:.)]? (.*)$", prompt.split("OPTIONS:")[1], re.M)
+            pick = next((int(i) for i, label in options if label.startswith(("Cast Lightning Bolt", "You"))), 0)
+            return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
+
+    row = attempt(worker, puzzle, Model)
+    assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0 and row["branches"] == 0
+    assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
+    assert "RECENT" not in asked[1], "how the board was set up is not in the log"
+    for text in asked:
+        assert not HINTS.search(text), HINTS.search(text)
+
+
+def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
+    # A Counterspell for the first Bolt: one with a second Bolt casts it, one that does not see it has lost
+    mine = {"hand": "Lightning Bolt;Shock", "battlefield": "Mountain;Mountain", "library": "Plains"}
+    position = _position(mine, {"life": 2, "hand": "Counterspell", "battlefield": "Island;Island"}) | {"round": 6}
+    puzzle = {"id": "twice", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
+    talks: list[list[str]] = []
+
+    def model(wanted: tuple[str, ...]):
+        class Model:
+            model, effort = "fake", None
+
+            def __init__(self):
+                talks.append([])
+
+            def ask(self, system: str, prompt: str, schema=None):
+                talks[-1].append(prompt)
+                options = re.findall(r"^  \[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
+                now = [w for w in wanted if not w.startswith("Cast") or "the stack is empty" in prompt]
+                pick = next((int(i) for w in now for i, label in options if label.startswith(w)), None)
+                pick = next(int(i) for i, label in options if label.startswith("Pass priority")) if pick is None else pick
+                return Reply(text="", data={"choices": [pick], "why": ""}, seconds=0.0, cost_usd=0.01)
+        return Model
+
+    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
+    assert row["solved"] and row["branches"] == 1 and len(row["games"]) == 2 and len(talks) == 2
+    assert row["moves"] == 6 and row["cost_usd"] == pytest.approx(0.06), "what it has answered is not asked, or paid for, again"
+    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt")))
+    assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
+
+
+def test_a_model_has_the_turns_a_position_leaves(worker):
+    """A win at the opponent's upkeep was stopped at the beginning of that turn, and scored as a miss (2026-12-24)."""
+    class Waits:
+        model, effort = "fake", None
+
+        def ask(self, system: str, prompt: str, schema=None):
+            options = re.findall(r"^  \[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
+            return Reply(text="", data={"choices": [next((int(i) for i, label in options if label.startswith("Pass priority")), 0)], "why": ""}, seconds=0.0, cost_usd=0.01)
+
+    position = _position({"battlefield": "Forest"}, {"life": 1, "battlefield": "Juzám Djinn|Tapped"}) | {"round": 6}
+    puzzle = {"id": "djinn", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
+    assert attempt(worker, puzzle, Waits)["solved"] is False
+    assert attempt(worker, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
+
+
+def test_a_benchmark_set_is_spread_over_decks_and_tiers():
+    def puzzle(n: int, deck: str, plays: int, random_wins: int) -> dict:
+        kind = {"random_wins_unopposed": f"{random_wins}/20", "attack_wins": "no", "plays": plays, "opponents": 2, "won_by": ["combat damage"], "extra_turns": 0}
+        return {"id": f"{deck}-{n}", "to_move": deck, "kind": kind, "proof": {"opponents_questions": 0}}
+
+    library = [puzzle(n, "Gandalf", 7, 0) for n in range(9)] + [puzzle(1, "Kefka", 3, 0), puzzle(1, "Breya", 4, 1), puzzle(1, "Oloro", 1, 0), puzzle(1, "Tidus", 5, 12)]
+    assert [tier(p) for p in library[-4:]] == ["hard", "hard", "medium", "warm-up"]
+    chosen = [p["to_move"] for p in choose_set(library, {"hard": 4, "medium": 2, "warm-up": 1})]
+    assert sorted(chosen) == ["Breya", "Gandalf", "Gandalf", "Kefka", "Oloro", "Tidus"], "one of each deck before a second"
+
+
+def test_every_answer_to_a_block_is_tried_once():
+    frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Bear"}, {"group": 1, "label": "Elf"}],
+             "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant #1", "Block Giant #2")]}
+    assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4], [1, 5]], "either giant, but both on one is another block than one on each"
+
+
+@pytest.mark.parametrize("path", PUZZLES, ids=lambda p: p.stem)
+def test_a_puzzle_in_the_library_says_what_it_is(path):
+    puzzle = read_puzzle(path)
+    # "turns" is there only where the solver has more than one
+    assert puzzle["id"] == path.stem and set(BOARD) - {"turns"} <= set(puzzle["position"])
+    assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
+    assert puzzle["proof"].get("line") or puzzle["proof"].get("book")
+    assert puzzle["proof"]["library"] in ("any", "shown")
+    assert puzzle["shown"]["library"] == (puzzle["proof"]["library"] == "shown")
+    assert "Users" not in json.dumps(puzzle), "a path of this machine"
+
+
+def test_a_mana_ability_that_gives_something_up_is_a_play_of_its_own(worker):
+    # Sonnet's Ygra won but for the Food it could not feed to Gilded Goose, and Opus could not choose what Ashnod's Altar ate:
+    # the bridge left such abilities to Forge's payer, which used them only to pay, on creatures of its own choice
+    asked: list[dict] = []
+
+    def answers(*wanted: str):
+        left = list(wanted)
+
+        def answer(frame: dict) -> dict:
+            asked.append(frame)
+            labels = [o["label"] for o in frame.get("options") or []]
+            if left and (hits := [i for i, label in enumerate(labels) if label.startswith(left[0])]):
+                left.pop(0)
+                return {"choices": hits[:1]}
+            return first_answer(frame)
+        return answer
+
+    altar = _position({"battlefield": "Ashnod's Altar;Hill Giant;Grizzly Bears;Zulaport Cutthroat"}, {"life": 1})
+    result = play(worker, altar, 0, answers("Activate Ashnod's Altar: Sacrifice a creature: Add {C}{C}", "Grizzly Bears"), first_answer, seed=1)
+    assert result["won"] and result["players"]["You"]["lost"] == "LifeReachedZero", "Cutthroat drains for the creature the pilot chose"
+    assert any(f["decision"] == "choose_cards" and "Sacrifice 1 to pay" in f["title"] for f in asked)
+
+    asked.clear()
+    vivi = _position({"hand": "Lightning Bolt", "battlefield": "Vivi Ornitier|Counters:P1P1=1"}, {"life": 4})
+    result = play(worker, vivi, 0, answers("Activate Vivi Ornitier: {0}: Add", "red", "Cast Lightning Bolt", "You"), first_answer, seed=1)
+    assert result["won"], "Vivi's own mana pays for the Bolt that ends it"
+
+    asked.clear()
+    play(worker, _position({"battlefield": "Mountain;Sol Ring;Llanowar Elves"}, {}), 0, answers(), first_answer, seed=1)
+    assert not [f for f in asked if f["decision"] == "choose_action"], "mana that costs only a tap is no play, and wakes no one"
+
+
+def test_a_number_without_a_limit_is_not_written_out():
+    # "Choose a number" goes up to 2**31: a list of them all took 100 GB, and the machine with it (2026-12-23)
+    from fcsim.forge.solve import TooWide, answers
+
+    frame = {"decision": "choose_number", "title": "How many", "number_min": 0, "number_max": 2**31 - 1}
+    mine = [r["number"] for r in answers(frame, mine=True)]
+    assert len(mine) == 60 and mine[0] == 2**31 - 1 and {0, 1, 2} <= set(mine)
+    with pytest.raises(TooWide):
+        answers(frame, mine=False)
+    assert [r["number"] for r in answers(frame | {"number_max": 3}, mine=False)] == [3, 2, 1, 0]
+
+
+def test_a_cost_is_paid_with_ones_own_cards(worker):
+    # Fury's evoke exiles a red card from your hand: the opponents' were on offer too, and one paid for the best of the first
+    # composed puzzles
+    asked: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        asked.append(frame)
+        fury = next((i for i, o in enumerate(frame.get("options") or []) if o["label"].startswith("Cast Fury {0}")), None)
+        return {"choices": [fury]} if fury is not None else first_answer(frame)
+
+    theirs = {"hand": "Abrade;Shock", "battlefield": "Grizzly Bears"}
+    play(worker, _position({"hand": "Fury;Lightning Bolt;Incinerate", "battlefield": "Plains"}, theirs), 0, answer, first_answer, seed=1)
+    (exiled,) = [[o["label"].split(" {")[0] for o in f["options"]] for f in asked if f["decision"] == "choose_cards" and f["title"].startswith("Exile 1 to pay")]
+    assert sorted(exiled) == ["Incinerate", "Lightning Bolt"]
+    asked.clear()
+    play(worker, _position({"hand": "Fury", "battlefield": "Plains"}, theirs), 0, answer, first_answer, seed=1)
+    assert not any("Cast Fury {0}" in o["label"] for f in asked for o in f.get("options") or []), "with no red card of one's own it cannot be paid"
+
+
+def test_a_strategy_is_written_out_with_what_it_does_against_each_answer():
+    ask = ["choose_action", "", "", "MAIN1"]
+    book = [{"ask": ask, "say": "Cast Shock {R}", "of": 3, "then": 1}, {"ask": ask, "if": {"Cast Negate {1}{U}": 2, "Pass priority": 3}},
+            {"ask": ask, "say": "Cast Dispel {U}", "of": 2, "then": 3}, {"ask": ask, "say": "Pass priority", "of": 2, "then": 4},
+            {"ask": ["choose_cards", "Fling", "", "MAIN1"], "say": "Hill Giant", "of": 2, "then": -1}]
+    assert render_book(book) == ["(1) main1: Cast Shock {R}", "they: Cast Negate {1}{U}", "  (2) main1: Cast Dispel {U}", "  (3) main1: Fling: Hill Giant", "  won",
+                                 "they: Pass priority", "  and on as from (3)"]
+
+
+def test_a_puzzle_is_as_hard_as_one_way_through_it():
+    from fcsim.forge.compose import hardest_way, score_of
+
+    ask, target = ["choose_action", "", "", "MAIN1"], ["choose_cards", "Rupture", "", "MAIN1"]
+    # two plays, and three answers to the first that change nothing: the same trap on each branch is one trap
+    wide = [{"ask": ask, "say": "Cast Hijack {1}{R}{R}", "of": 3, "then": 1}, {"ask": ask, "if": {"Cast Shock {R}": 2, "Cast Opt {U}": 3, "Pass priority": 4}},
+            *({"ask": ask, "say": "Cast Rupture {2}{R}", "of": 2, "then": 5} for _ in range(3)), {"ask": target, "say": "Hill Giant", "of": 2, "then": -1}]
+    looked = {0: (3, 1, 0), 2: (2, 1, 1), 3: (2, 1, 1), 4: (2, 1, 1), 5: (2, 1, 1)}
+    way = hardest_way(wide, looked)
+    assert way == {"bits": 2.6, "decisions": 3, "losing": 3, "trapped": 2, "plays": 2, "forks": 0}
+    assert hardest_way(wide, {0: (3, 0, 0)})["bits"] == 0, "what is not shown to lose does not count"
+    # what to do depends on which spell they answer with
+    split = [wide[0], wide[1], {"ask": ask, "say": "Cast Dispel {U}", "of": 2, "then": 4}, wide[3], wide[4], wide[5]]
+    assert hardest_way(split, looked)["forks"] == 1 and hardest_way(split, looked)["plays"] == 3
+    assert score_of(way | {"bits": 0.0}) == 0, "nearly every way to play it wins: however long, not hard"
+    assert score_of(way | {"bits": 8.0}) < score_of(hardest_way(split, looked) | {"bits": 8.0})
+
+
+def test_an_error_in_an_answer_is_not_covered_by_forges_ai(worker):
+    position = _position({"hand": "Lightning Bolt", "battlefield": "Mountain"}, {"life": 3})
+
+    def broken(frame: dict) -> dict:
+        raise IndexError("a bug in whoever answers")
+
+    with pytest.raises(IndexError, match="a bug in whoever answers"):
+        play(worker, position, 0, broken, first_answer, seed=1)
+    ended = play(worker, position, 0, lambda _: {"end_game": True}, first_answer, seed=1)
+    assert not ended.get("error") and not ended["won"], "the worker is ready for the next game"
+
+
+def test_a_published_puzzle_is_set_up_like_the_others(tmp_path):
+    from fcsim.forge.workshop import read_published
+
+    path = tmp_path / "PS_X1.pzl"
+    path.write_text("[metadata]\nName:X\nGoal:Win\nTurns:1\nDifficulty:Hard\nDescription:Win this turn.\n[state]\nhumanlife=3\nailife=6\n"
+                    "humanhand=Lightning Bolt;Counterspell\nhumanbattlefield=Island;Mountain;T:1_1_soldier\naibattlefield=Grizzly Bears\n")
+    about, position = read_published(path)
+    board = dict(line.split("=", 1) for line in position["board"])
+    assert about["Difficulty"] == "Hard" and board["activeplayer"] == "p0" and board["p0life"] == "3" and board["p1battlefield"] == "Grizzly Bears"
+    assert position["names"][0] == "Mizzix of the Izmagnus" and "You" not in position["names"], "a commander in the colours of the cards, tokens aside"
+    assert board["p0command"] == "Mizzix of the Izmagnus|IsCommander" and [c["n"] for c in position["commander_casts"]] == [4, 4]
+    assert board["p0library"] and board["p1library"], "an empty library would lose to a draw the puzzle says nothing of"
+
+
+def test_a_player_without_a_library_is_beaten_at_its_draw(worker):
+    from fcsim.forge.solve import Search
+
+    def won(mine: dict, theirs: dict) -> bool:
+        return Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=20).solve()
+
+    mine = {"hand": "Tome Scour", "battlefield": "Island", "library": "Plains;Plains"}
+    assert won(mine, {"library": "Forest;Forest;Forest"})
+    assert not won(mine, {"library": "Forest;Forest;Forest;Forest;Forest;Forest"}), "a card is left to draw"
+    burn = {"library": "Forest;Forest;Forest", "hand": "Lightning Bolt", "battlefield": "Mountain|Tapped"}
+    assert not won(mine | {"life": 3}, burn), "it untaps, and has its upkeep to answer in"
+    with pytest.raises(ValueError, match="cannot be dealt"):
+        Search(worker, _position(mine, {}), 0, max_seconds=20).solve()
+
+
+def test_x_can_be_as_much_as_there_is_mana_for_however_many_xs_the_cost_has(worker):
+    def largest(lands: int, spell: str) -> int:
+        asked: list[dict] = []
+
+        def answer(frame: dict) -> dict:
+            asked.append(frame)
+            cast = next((i for i, o in enumerate(frame.get("options") or []) if o["label"].startswith("Cast")), None)
+            return {"choices": [cast]} if cast is not None else {"end_game": True}
+
+        play(worker, _position({"hand": spell, "battlefield": ";".join(["Mountain"] * lands)}, {}), 0, answer, first_answer, seed=1)
+        return max((int(o["label"]) for f in asked if f["decision"] == "choose_number" for o in f["options"]), default=0)
+
+    assert [largest(n, "Crackle with Power") for n in (4, 5, 8)] == [0, 1, 2]
+    assert largest(5, "Fireball") == 4 and largest(6, "Walking Ballista") == 3
+
+
+def test_an_answer_is_the_same_in_whatever_order_a_question_lists_its_options() -> None:
+    import itertools
+
+    from fcsim.forge.solve import Sorted, said
+
+    options = [{"label": x} for x in ("Opt", "Bear", "Ape", "Bear")]
+    kept = {}
+    for order in itertools.permutations(options):
+        frame = {"decision": "choose_targets", "options": list(order)}
+        asked = Sorted(frame)
+        for i, o in enumerate(order):
+            reply = asked.kept({"choices": [i]})
+            assert kept.setdefault((o["label"], reply["choices"][0]), said(asked.frame, reply)) == o["label"]
+            assert asked.given(reply) == {"choices": [i]}
+    assert sorted(kept) == [("Ape", 0), ("Bear", 1), ("Bear", 2), ("Opt", 3)]
+
+    frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Wolf"}, {"group": 1, "label": "Ape"}],
+             "options": [{"group": 0, "label": "Don't block"}, {"group": 0, "label": "Block X"}, {"group": 1, "label": "Don't block"}, {"group": 1, "label": "Block X"}]}
+    asked = Sorted(frame)
+    for reply in ({"choices": [0, 3]}, {"choices": [1, 2]}, {"choices": [1, 3]}):
+        assert said(asked.frame, asked.kept(reply)) == said(frame, reply)
+        assert asked.given(asked.kept(reply)) == reply
+
+
+def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
+    from fcsim.forge.solve import Node, Search
+
+    def node(mine: bool, then: list) -> Node:
+        made = Node(mine, {"decision": "choose_targets", "options": [{"label": str(i)} for i in range(len(then))]}, [{"choices": [i]} for i in range(len(then))], ())
+        made.then = then
+        return made
+
+    search = Search(None, {}, 0)
+    search.nodes = {"wide": node(False, [False, True]), "lost": node(False, [False, True]), "top": node(True, ["wide", "lost", False]), "both": node(False, ["wide", "lost"])}
+    search.nodes["wide"].unsure.add(0)
+    for key in search.nodes:
+        search._weigh(key)
+    assert [n.value for n in search.nodes.values()] == [False] * 4
+    assert [n.doubt for n in search.nodes.values()] == [True, False, True, False], "one sure way to lose is enough for an opponent, and the player to move needs all"
+    assert [search.known(search.nodes["top"], i) for i in range(3)] == [None, False, False]
+
+
+def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> None:
+    from fcsim.forge.solve import OutOfBudget, Search
+
+    mine = {"hand": "Fling;Giant Growth;Lightning Bolt", "battlefield": "Mountain;Mountain;Forest;Mountain;Grizzly Bears;Mogg Fanatic", "library": "Plains;Plains"}
+    theirs = {"hand": "Counterspell;Lightning Bolt", "battlefield": "Island;Island;Mountain;Grizzly Bears", "library": "Forest;Forest;Forest", "life": 9}
+    position = _position(mine, theirs) | {"round": 6}
+    met = []
+    for options in ({"no_replay": True}, {}):
+        search = Search(worker, position, 0, max_runs=300, **options)
+        with pytest.raises(OutOfBudget):
+            search.solve()
+        met.append([(k, n.then, n.replies, n.frame) for k, n in search.nodes.items()])
+    assert met[0] == met[1]
+    assert len(met[0]) > 500
+
+
+
+def test_who_passed_is_asked_again_once_something_has_happened(worker) -> None:
+    # A pass was remembered by the size of hands, stack and battlefield, so whoever passed on the way to combat was not asked
+    # again after the opponent's Giant Growth had resolved, and could not answer it (2026-12-23)
+    asked: list[int] = []
+
+    def mine(frame: dict) -> dict:
+        if frame["decision"] == "choose_action" and frame["state"]["phase"] == "MAIN1":
+            asked.append(len(frame["state"].get("stack") or []))
+        return first_answer(frame)
+
+    def theirs(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        wanted = [i for i, label in enumerate(labels) if label.startswith(("Cast Giant Growth", "Grizzly Bears"))]
+        return {"choices": wanted[:1]} if wanted and frame["decision"] in ("choose_action", "choose_targets") else first_answer(frame)
+
+    position = _position({"hand": "Shock", "battlefield": "Mountain"}, {"hand": "Giant Growth", "battlefield": "Forest;Grizzly Bears"})
+    play(worker, position, 0, mine, theirs, seed=1)
+    assert asked == [0, 1, 0]  # before the Giant Growth, in answer to it, and after it
+
+
+def test_a_second_combat_is_asked_about_like_the_first(worker) -> None:
+    # As above, in an extra combat that was arranged before the first, so that no hand is smaller by then (2026-12-23)
+    asked: list[int] = []
+
+    def mine(frame: dict) -> dict:
+        labels = [o["label"] for o in frame.get("options") or []]
+        if frame["decision"] == "declare_attackers":
+            return Line._attack(frame)
+        if frame["decision"] == "choose_action" and frame["state"]["phase"] == "COMBAT_DECLARE_ATTACKERS":
+            asked.append(frame["state"]["turn"])
+        wanted = [i for i, label in enumerate(labels) if label.startswith("Cast World at War")]
+        return {"choices": wanted} if wanted and frame["state"]["phase"] == "MAIN1" else first_answer(frame)
+
+    position = _position({"hand": "World at War;Shock", "battlefield": ";".join(["Mountain"] * 6 + ["Hill Giant"])}, {"life": 20})
+    play(worker, position, 0, mine, first_answer, seed=1)
+    assert asked == [9, 9]
+
+
+def test_a_card_in_a_hand_the_solver_is_shown_can_be_named(worker) -> None:
+    from fcsim.forge.solve import Search
+
+    # Cabal Therapy, then the Dragon, then Cabal Therapy again for the Dragon: the opponent's Counterspell was no name on offer (2026-12-23)
+    mine = {"hand": "Cabal Therapy;Kokusho, the Evening Star", "battlefield": ";".join(["Swamp"] * 7)}
+    theirs = {"life": 5, "hand": "Counterspell;Swords to Plowshares", "battlefield": "Island;Island;Plains"}
+    assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=60).solve()
+
+
+def test_a_defence_without_a_legal_target_is_none(worker) -> None:
+    # Forge offers a modal spell whatever there is to aim it at, and takes it back; the strategy that rightly made nothing of it
+    # was said to fail against it (2026-12-23)
+    from fcsim.forge.solve import Search, check_book
+
+    position = _position({"hand": "Vines of Vastwood", "battlefield": "Forest;Grizzly Bears"}, {"life": 2, "hand": "Blue Elemental Blast", "battlefield": "Island"}) | {"round": 6}
+    search = Search(worker, position, 0, max_seconds=30)
+    assert search.solve()
+    assert check_book(worker, position, 0, search.book())[:2] == (True, "every defence loses")
+
+
+def test_one_mode_may_be_chosen_more_than_once() -> None:
+    from fcsim.forge.solve import answers
+
+    modes = {"decision": "choose_modes", "min": 3, "max": 3, "repeats": True, "options": [{"label": "1 to each creature"}, {"label": "2 to each opponent"}]}
+    assert sorted(sorted(a["choices"]) for a in answers(modes, mine=True)) == [[0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1]]
+    alike = {"decision": "choose_targets", "min": 2, "max": 2, "repeats": True, "options": [{"label": "Plains", "copies": 2}, {"label": "Island"}]}
+    assert sorted(sorted(a["choices"]) for a in answers(alike, mine=True)) == [[0, 0], [0, 1]]
+
+
+@pytest.mark.parametrize("mine, life", [
+    ({"hand": "Blasphemous Act;Galvanic Blast", "battlefield": ";".join(["Llanowar Elves"] + ["Mountain"] * 8), "life": 10}, 12),
+    ({"hand": "Lightning Storm;Mountain;Mountain", "battlefield": "Mountain;Mountain;Mountain"}, 7)])
+def test_ones_own_spell_can_be_answered(worker, mine: dict, life: int) -> None:
+    # After its own spell the seat to move was not asked again before it resolved, unless it had something to aim at the stack:
+    # the Elves could not die in answer to Blasphemous Act, nor a land be discarded to Lightning Storm (2026-12-23)
+    from fcsim.forge.solve import Search
+
+    theirs = {"life": life, "battlefield": "Repercussion;Wall of Omens"}
+    assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=40).solve()
+
+
+def test_a_blocked_and_an_unblocked_twin_are_two_targets(worker) -> None:
+    # They were "2 copies" of one target, and removal hit whichever came first (2026-12-23)
+    position = _position({"battlefield": "Trained Armodon;Trained Armodon"}, {"life": 3, "battlefield": "Wall of Omens;Swamp;Swamp", "hand": "Cast Down"}) | {"round": 6}
+    aimed = []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_targets":
+            aimed.extend(labels)
+        wanted = {"declare_attackers": "Attack", "declare_blockers": "Block", "choose_action": "Cast" if frame["phase"] == "COMBAT_DECLARE_BLOCKERS" else "Pass"}.get(frame["decision"], "")
+        if frame.get("groups"):
+            return {"choices": [next(i for i, o in enumerate(frame["options"]) if o["group"] == g["group"] and o["label"].startswith(wanted)) for g in frame["groups"]]}
+        return {"choices": [next((i for i, x in enumerate(labels) if x.startswith(wanted)), len(labels) - 1)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+    armodons = [x for x in aimed if "Trained Armodon" in x]
+    assert len(armodons) == 2 and "unblocked" in " ".join(armodons) and "blocked by Wall of Omens" in " ".join(armodons)
+
+
+def test_who_cannot_block_is_part_of_a_position(worker) -> None:
+    # "Can't block this turn" is a hidden keyword in Forge: whichever creature it was said of, the positions had one key (2026-12-23)
+    position = _position({"battlefield": "Trained Armodon", "hand": "Smoldering Spires"}, {"life": 3, "battlefield": "Wall of Omens"}) | {"round": 6}
+
+    def key(target: str) -> str:
+        after = []
+
+        def answer(frame: dict) -> dict:
+            labels = [o["label"] for o in frame["options"]]
+            if after:
+                return {"end_game": True}
+            if frame["decision"] == "choose_targets":
+                answer.aimed = True
+                return {"choices": [next(i for i, x in enumerate(labels) if target in x)]}
+            if getattr(answer, "aimed", False):
+                after.append(frame["key"])
+                return {"end_game": True}
+            return {"choices": [next((i for i, x in enumerate(labels) if x.startswith("Play Smoldering")), len(labels) - 1)]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert key("Wall of Omens") == key("Wall of Omens") != key("Trained Armodon")
+
+
+def test_two_triggers_of_one_card_are_told_apart(worker) -> None:
+    # Both of Phlage's read "Phlage, Titan of Fire's Fury (trigger)", so a strategy had one page for either order (2026-12-23)
+    from fcsim.forge.solve import answers, said
+
+    position = _position({"battlefield": "Plateau;Plateau;Plateau", "hand": "Phlage, Titan of Fire's Fury"}, {"life": 20}) | {"round": 6}
+    orders = []
+
+    def answer(frame: dict) -> dict:
+        if frame.get("ordered"):
+            orders.append({said(frame, r) for r in answers(frame, mine=True)})
+            return {"end_game": True}
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next((i for i, x in enumerate(labels) if x.startswith("Cast Phlage")), len(labels) - 1)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20}, answer)
+    assert len(orders[0]) == 2
+
+
+def test_a_game_ended_at_a_payment_ends(worker) -> None:
+    # Forge's AI went on paying in the finished game: a sacrifice did nothing any more, so there was always one more (2026-12-24)
+    position = _position({"battlefield": "Mountain;Blood Pet;Blood Pet;Blood Pet", "hand": "Lightning Bolt"},
+                         {"life": 3, "battlefield": "Island;Island", "hand": "Mana Leak"}) | {"round": 6}
+    asked = []
+
+    def answer(frame: dict) -> dict:
+        asked.append(f"{frame['decision']} {frame.get('source', '')}")
+        if asked[-1] == "confirm Mana Leak":
+            return {"end_game": True}
+        labels = [o["label"] for o in frame["options"]]
+        return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(("Cast", "Pass priority")) or ", 3 life" in x)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer, watchdog_seconds=10)
+    assert asked[-1] == "confirm Mana Leak"
+
+
+@pytest.mark.parametrize("mine, one, other", [
+    ({"battlefield": ";".join(["Mountain"] * 6), "hand": "Inferno Titan"}, ["Cast Inferno", ("You", "Wall"), "1"], ["Cast Inferno", ("You", "Wall"), "2"]),
+    ({"battlefield": "Ashnod's Altar;Birthing Pod;Forest;Trained Armodon;Grizzly Bears"},
+     ["Activate Ashnod", "Trained Armodon", "Activate Birthing"], ["Activate Ashnod", "Grizzly Bears", "Activate Birthing"]),
+    ({"battlefield": "Ashnod's Altar;Forest;Fireblade Charger;Grizzly Bears", "hand": "Giant Growth"},  # asked where the damage goes that Charger does as it dies
+     ["Cast Giant", "Fireblade", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"], ["Cast Giant", "Grizzly", "Pass priority", "Activate Ashnod", "Grizzly", "Activate Ashnod"]),
+    ({"battlefield": "Swamp;Trained Armodon;Grizzly Bears", "hand": "Feign Death"},  # who has been given the trigger
+     ["Cast Feign", "Trained", "Pass priority"], ["Cast Feign", "Grizzly", "Pass priority"]),
+    ({"battlefield": "Island;Kira, Great Glass-Spinner;Grizzly Bears", "hand": "Triton Tactics"},  # who has been a target this turn
+     ["Cast Triton", "Kira", "Pass priority"], ["Cast Triton", "Grizzly", "Pass priority"]),
+    ({"battlefield": "Island;Island;Island", "hand": "Snapcaster Mage", "graveyard": "Opt;Consider"},  # which card has flashback
+     ["Cast Snapcaster", "Pass priority", "Opt", "Pass priority"], ["Cast Snapcaster", "Pass priority", "Consider", "Pass priority"])])
+def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
+    # How damage is divided, what was sacrificed as a cost, what a creature died with, an ability it was given: two positions
+    # had one key, and the search went on in the wrong one (2026-12-24)
+    position = _position(mine, {"life": 20, "battlefield": "Island;Island;Island;Wall of Omens", "hand": "Disallow"}) | {"round": 6}
+
+    def key(steps: list) -> str:
+        todo, after = list(steps), []
+
+        def answer(frame: dict) -> dict:
+            labels = [o["label"] for o in frame.get("options", [])]
+            if not todo:
+                after.append(frame["key"])
+                return {"end_game": True}
+            want = (todo[0],) if isinstance(todo[0], str) else todo[0]
+            if frame["decision"] == "choose_action" and not any(x.startswith(want) for x in labels):
+                return {"choices": [next(i for i, x in enumerate(labels) if x.startswith("Pass priority"))]}
+            todo.pop(0)
+            return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(w)) for w in want]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert key(one) == key(one) != key(other)
+
+
+@pytest.mark.parametrize("hand, left", [("Opt;Brainstorm;Swords to Plowshares", {"Opt", "Brainstorm"}), ("Opt;Path to Exile;Swords to Plowshares", {"Path to Exile", "Swords to Plowshares"})])
+def test_floating_mana_is_spent_where_the_hand_needs_it_least(worker, hand: str, left: set) -> None:
+    # The first mana in the pool was spent, and which one is first depends on what was tried before: the same plays left blue
+    # in one game and white in another (2026-12-24)
+    todo, after = ["Tap your untapped mana sources", "Cast Sol Ring"], []
+
+    def answer(frame: dict) -> dict:
+        labels = [o["label"] for o in frame["options"]]
+        if not todo:
+            after.append({x.removeprefix("Cast ").split(" {")[0] for x in labels if x.startswith("Cast ")})
+            return {"end_game": True}
+        want = todo.pop(0)
+        return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(want))]}
+
+    position = _position({"battlefield": "Azorius Chancery", "hand": f"Sol Ring;{hand}"}, {"life": 20, "battlefield": "Grizzly Bears"}) | {"round": 6}
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+    assert after == [left]
+
+
+def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None:
+    # The second game takes its options from the first and tries no payment. Trying one had marked Ancient Tomb as worse than
+    # another land, so the second game tapped it, for 2 life (2026-12-24)
+    position = _position({"battlefield": "Ancient Tomb;Izzet Boilerworks", "hand": "Mind Stone"}, {"life": 20, "battlefield": "Grizzly Bears"}) | {"round": 6}
+
+    def game() -> str:
+        todo, after = ["Cast Mind Stone"], []
+
+        def answer(frame: dict) -> dict:
+            if not todo:
+                after.append(frame["key"])
+                return {"end_game": True}
+            want = todo.pop(0)
+            return {"choices": [next(i for i, o in enumerate(frame["options"]) if o["label"].startswith(want))]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    assert game() == game()
+
+
+def position_of(tmp_path, me: dict, them: dict, phase: str = "MAIN1") -> dict:
+    from fcsim.forge import workshop
+
+    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them, "phase": phase}]), encoding="utf-8")
+    return workshop.read_designs(tmp_path / "it.json")[0]["position"]
+
+
+def test_what_the_known_cards_do_can_be_read(worker, tmp_path):
+    """A puzzle shows the opponent's hand, the library and the graveyards. They were names, so an odd card could not be read
+    before it was cast; and at 400 characters the end of a long one was missing (2026-12-24)."""
+    from fcsim.forge.agent import card_texts
+
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Plains", "Peacekeeper"], "hand": ["Erase"], "graveyard": ["Sorrow's Path"], "library": ["Fire // Ice"]},
+                           {"life": 5, "battlefield": ["Island"], "hand": ["Turn Aside"], "graveyard": ["Balduvian Warlord"]})
+    views = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})["views"]
+    texts = card_texts(views[0])
+    assert texts["Turn Aside"] == "{U} [Instant] Counter target spell that targets a permanent you control."
+    assert "remove both of them from combat" in texts["Sorrow's Path"] and "3/2]" in texts["Balduvian Warlord"]
+    assert "Fire {1}{R}" in texts["Fire // Ice"] and "Draw a card" in texts["Fire // Ice"]
+    assert "Erase" not in texts and "Plains" not in texts  # the hand is shown with its text elsewhere
+
+
+def test_a_player_is_asked_again_after_something_was_done_at_the_beginning_of_combat(worker, tmp_path):
+    """Destroying the Oblivion Ring there brings Peacekeeper back, and the player whose turn it is may still answer that
+    before attackers are declared: they were not asked (2026-12-24)."""
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Plains", "Plains", "Plains", "Swamp", "Swamp", "Mahamoti Djinn"], "hand": ["Oblivion Ring", "Infernal Grasp"]},
+                           {"life": 5, "battlefield": ["Plains", "Peacekeeper"], "hand": ["Demystify"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        phase = frame.get("phase") or frame["state"]["phase"]
+        passes = next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)
+        if frame["seat"] == 0 and frame["decision"] == "choose_action":
+            asked.append((phase, len(frame["state"].get("stack") or [])))
+        want = "Oblivion Ring" if frame["seat"] == 0 and phase == "MAIN1" else "Demystify" if phase == "COMBAT_BEGIN" and frame["seat"] == 1 else None
+        if frame["decision"] == "choose_action":
+            return {"choices": [next((i for i, label in enumerate(labels) if want and want in label), passes)]}
+        return {"choices": [next((i for i, label in enumerate(labels) if ("Peacekeeper" if frame["seat"] == 0 else "Ring") in label), 0)]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "show_hands": True}, answer)
+    assert ("COMBAT_BEGIN", 1) in asked and ("COMBAT_BEGIN", 0) in asked[asked.index(("COMBAT_BEGIN", 1)):]
+
+
+def test_the_choices_an_effect_asks_for_are_the_players(worker, tmp_path):
+    """A colour, a keyword, which attackers to exert, what to discard: Forge's AI chose them in silence until 2026-12-24."""
+    me = {"battlefield": ["Distorting Lens", "Glorybringer", "Grizzly Bears", *["Island"] * 5, "Golem Artisan"], "hand": ["Thirst for Knowledge", "Shock", "Ornithopter"],
+          "library": ["Mountain"] * 9}
+    asked = {}
+
+    def play(want):
+        def answer(frame):
+            labels = [o["label"] for o in frame["options"]]
+            asked.setdefault(frame["title"], labels)
+            found = next((i for w in want for i, label in enumerate(labels) if w in label), None)
+            if found is not None and frame["decision"] == "choose_action":
+                want.remove(next(w for w in want if w in labels[found]))
+            if frame.get("groups"):
+                return {"choices": [max((i for i, o in enumerate(frame["options"]) if o["group"] == g["group"]), key=lambda i: labels[i].startswith("Attack")) for g in frame["groups"]]}
+            if found is None and frame["decision"] == "choose_action":
+                found = next(i for i, o in enumerate(frame["options"]) if o.get("action") == "pass")
+            return {"choices": [found or 0] if frame.get("min", 1) or found is not None else []}
+
+        worker.run_puzzle({"state": position_of(tmp_path, me, {"battlefield": ["Wall of Air"]}), "solver": 0, "goal": "win", "seed": 1}, answer)
+
+    play(["Activate Distorting Lens", "Grizzly Bears", "black", "Activate Golem Artisan: {2}: Target artifact creature gains", "Haste"])
+    play(["Cast Thirst for Knowledge", "Discard one card"])
+    assert asked["Choose a color"] == ["white", "blue", "black", "red", "green"]
+    assert asked["Choose the ability Golem Artisan gains"] == ["Flying", "Trample", "Haste"]
+    assert any("Glorybringer" in label for label in asked["Choose the attackers to exert, if any"])
+    assert asked["Choose what to discard"][1] == "Discard 2 cards"
+
+
+def test_a_land_that_costs_life_can_be_tapped_by_hand(worker, tmp_path):
+    """Its price may be what it is tapped for: a player at an even life total dies to Heartless Hidetsugu under Furnace of Rath."""
+    seen = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        seen.append(labels)
+        wanted = next((i for i, label in enumerate(labels) if "Mana Confluence" in label or "Heartless" in label and "Mana Confluence" not in str(labels)), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"life": 8, "battlefield": ["Mana Confluence", "Heartless Hidetsugu", "Furnace of Rath"]}, {"life": 16})
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, answer)["won"], seen
+
+
+def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
+    """Worldgorger Dragon exiles the lands whose mana still floats and gives them back untapped; Kaervek's Spite takes every
+    permanent and the hand. Lands tapped with nothing to pay were no part of a search, and a cost of all permanents was offered
+    and could not be paid (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    design = {"name": "dragon", "idea": "", "tap_by_hand": True,
+              "me": {"life": 3, "battlefield": ["Swamp"] * 4 + ["Mountain"] * 2 + ["Mogg Fanatic"], "hand": ["Shallow Grave", "Fling", "Kaervek's Spite", "Fiery Temper"],
+                     "graveyard": ["Worldgorger Dragon"]}, "them": {"life": 15, "battlefield": ["Wall of Air"]},
+              "play": ["Activate Swamp", "Activate Swamp", "Cast Shallow Grave", "Pass", *["Activate Swamp"] * 2, *["Activate Mountain"] * 2, "Pass", "Cast Fling", "opponent", "Pass",
+                       *["Activate Mountain"] * 2, *["Activate Swamp"] * 3, "Cast Kaervek's Spite", "opponent", "Cast Fiery Temper, paying R", "opponent"]}
+
+    def rehearse(**changes):
+        (tmp_path / "it.json").write_text(json.dumps([design | changes]), encoding="utf-8")
+        return workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0])
+
+    whole = rehearse()
+    assert whole.won and not whole.missed, whole.told
+    without = rehearse(tap_by_hand=False)
+    assert not without.won and without.missed == "activate swamp"
+
+
+def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
+    """The line against a passive opponent, and the answer to one who does something; the search begins with both games (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    (tmp_path / "it.json").write_text(json.dumps([{
+        "name": "two ways", "idea": "", "me": {"life": 5, "battlefield": ["Hill Giant", "Raging Goblin", "Mountain"], "hand": ["Shock"]}, "them": {"life": 3, "battlefield": ["Wall of Air"]},
+        "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack"],
+        "answers": [{"they": ["Wall of Air 1/5: Block Hill Giant"], "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack", "Cast Shock", "opponent"]}]}]), encoding="utf-8")
+    design = workshop.read_designs(tmp_path / "it.json")[0]
+    blocked = workshop.rehearsed(worker, design, design["answers"][0])
+    assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
+    search, why = workshop.proved(worker, design, 30)
+    assert search and search.runs < 40, why
+
+
+def test_blocking_each_of_two_alike_is_not_blocking_one_twice(worker, tmp_path):
+    """Two Bear Cubs read the same, so of the ways to block them with two Walls only "both on one" was tried, and a position was
+    proved won that one Wall for each defends (2026-12-24, "The Floor Gives Way")."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Wall of Stone", "Wall of Air"]})
+    assert not Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_yurlok_is_offered_though_his_mana_costs_mana(worker, tmp_path):
+    """His mana burns whoever cannot spend it, so it is a play; mana abilities that cost mana were only Forge's payer's (2026-12-24)."""
+    offered = []
+    position = position_of(tmp_path, {"battlefield": ["Yurlok of Scorch Thrash", "Swamp"], "hand": ["Shock"]}, {"life": 3})
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        offered.append(labels)
+        wanted = next((i for i, label in enumerate(labels) if label.startswith("Activate Yurlok")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    ended = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, lambda f: answer(f) if f["seat"] == 0 else first_answer(f))
+    assert ended["won"], offered
+
+
+def test_nobody_has_lost_life_when_the_position_begins(worker, tmp_path):
+    """Forge deals a life total by a loss of the difference from 20: spectacle was on before anything had happened, and
+    Transcendence saw 20 life and a loss of 23 (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    skewer = position_of(tmp_path, {"battlefield": ["Mountain"], "hand": ["Skewer the Critics"]}, {"life": 3})
+    assert not Search(worker, skewer, 0, max_seconds=30).solve(), "for {R} only once the opponent has lost life"
+    seen = []
+
+    def answer(frame):
+        seen.append((frame["title"], [p["life"] for p in frame["state"]["players"]]))
+        return first_answer(frame) if len(seen) < 2 else {"end_game": True}
+
+    worker.run_puzzle({"state": position_of(tmp_path, {"life": -3, "battlefield": ["Transcendence", "Mountain"], "hand": ["Shock"]}, {"life": 15}), "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert seen[0] == ("Your main phase, the stack is empty: choose a play or pass", [-3, 15]), seen
+
+
+def test_the_target_itself_can_be_sacrificed_to_the_ability(worker, tmp_path):
+    """Slobad's only artifact is his target and his price, and the Archer sees it die (2026-12-24)."""
+    seen = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        seen.append((frame["title"], labels))
+        wanted = next((i for i, label in enumerate(labels) if label.startswith("Activate Slobad")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"battlefield": ["Slobad, Goblin Tinkerer", "Triskelion|Counters:P1P1=1", "Poison-Tip Archer"]}, {"life": 1}, "MAIN2")  # before combat the AI did not mind
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)["won"], seen
+
+
+def test_an_artifact_can_be_sacrificed_for_mana_that_nothing_needs(worker, tmp_path):
+    """Heart of Ramos adds mana I cannot use, and Disciple of the Vault sees it go. With nothing else to do I was not asked
+    (2026-12-24)."""
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        wanted = next((i for i, label in enumerate(labels) if "Heart of Ramos: Sacrifice" in label or "1 life" in label or label.startswith("Yes")), None)
+        return {"choices": [wanted if wanted is not None else next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
+
+    position = position_of(tmp_path, {"battlefield": ["Heart of Ramos", "Disciple of the Vault"]}, {"life": 1}, "MAIN2")
+    assert worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "tap_by_hand": True}, answer)["won"]
+
+
+def test_every_number_of_cards_and_every_extreme_is_among_the_ways_to_choose():
+    """Of 21 mana all of it can be red, and of twelve cards none need be discarded. The first sixty ways were tried, which had
+    neither, and a published puzzle (PS_FIN3) could not be won (2026-12-24)."""
+    from fcsim.forge.solve import MOST_REPLIES, answers, said
+
+    colors = {"decision": "choose_entity", "options": [{"label": c} for c in ("white", "blue", "black", "red", "green")], "min": 21, "max": 21, "repeats": True}
+    ways = [said(colors, a) for a in answers(colors, mine=True)]
+    assert len(ways) == len(set(ways)) == MOST_REPLIES and " / ".join(["white"] * 21) in ways and " / ".join(["green"] * 21) in ways
+    two = colors | {"options": [{"label": c} for c in ("blue", "red")]}
+    assert len(answers(two, mine=True)) == 22  # few enough to try them all
+    cards = {"decision": "choose_cards", "options": [{"label": f"card {n}"} for n in range(12)], "min": 0, "max": 2}
+    sizes = [len(a["choices"]) for a in answers(cards, mine=True)]
+    assert sizes == sorted(sizes, reverse=True) and len(sizes) == MOST_REPLIES and sizes.count(0) == 1 and sizes.count(1) == 12
+    assert len(answers(cards, mine=True, most=1000)) == 66 + 12 + 1
+
+
+def test_a_published_puzzle_reads_as_a_design(worker):
+    from fcsim.forge import workshop
+
+    design = workshop.published_design("PS_2XM1")
+    assert design["them"]["life"] == 14 and "Necrotic Ooze" in design["me"]["battlefield"] and "p0life=20" in design["position"]["board"]
+
+
+def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):
+    """The search keeps the options of a question in an order of its own. It was told the answers in the order Forge asks in,
+    and defended in another game: it broke off, or let a losing line through (2026-12-24)."""
+    from fcsim.forge import judge, workshop
+    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.solve import Follower
+
+    design = {"name": "ring", "idea": "", "me": {"life": 5, "battlefield": ["Plains", "Plains", "Plains", "Plains", "Swamp", "Swamp", "Mahamoti Djinn"],
+                                               "hand": ["Oblivion Ring", "Erase", "Infernal Grasp"]},
+              "them": {"life": 5, "battlefield": ["Island", "Plains", "Peacekeeper", "Ghostly Prison"], "hand": ["Turn Aside", "Demystify"]}}
+    (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
+    design, = workshop.read_designs(tmp_path / "it.json")
+    search, why = workshop.proved(worker, design, 40)
+    assert search, why
+    now: dict = {}
+
+    class Told:  # the strategy has to hear what the opponents answer
+        def run_puzzle(self, cmd, answer, **more):
+            now["at"] = Follower(search.book())
+
+            def both(frame):
+                mine = frame["seat"] == 0
+                if mine:
+                    now["says"] = now["at"].solver(frame)
+                reply = answer(frame)
+                if not mine:
+                    now["at"].heard(frame, reply)
+                return reply
+
+            return worker.run_puzzle(cmd, both, **more)
+
+    class Pilot:
+        runner, calls, fallbacks, cost_usd = None, 0, 0, 0.0
+
+        def __init__(self, passes):
+            self.passes, self.history = passes, []
+
+        def _keep_plan(self, *_):
+            pass
+
+        def decide(self, frame):
+            pick = next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)
+            reply = {"choices": [pick]} if self.passes else dict(now["says"])
+            self.history.append({"decision": frame["decision"], "labels": []})
+            return reply
+
+    puzzle = {"id": "ring", "to_move": design["position"]["names"][0], "position": design["position"], "shown": {"hands": True, "library": True}}
+    for passes in (False, True):
+        monkeypatch.setattr(judge, "pilot_of", lambda *_, passes=passes: Pilot(passes))
+        with ForgeWorker(one_core=True) as helper:
+            row = judge.attempt(Told(), helper, puzzle, lambda: None)
+        assert row["solved"] is not passes, row["why"]
+
+
+def test_two_mutavaults_are_two_plays(worker, tmp_path):
+    """One is a creature already and one is not, and both abilities read the same: the search animated the same one for ever, and
+    who solves the puzzle could not tell which was which (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Plains", "Plains"]}, {"life": 4})
+    offered = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame.get("options") or [] if o["label"].startswith("Activate Mutavault: {1}")]
+        offered.append(labels)
+        return {"choices": [0]} if len(offered) == 1 else first_answer(frame) if len(offered) < 4 else {"end_game": True}
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert len(set(offered[0])) == 1 and any(len(set(labels)) == 2 for labels in offered[1:]), offered
+    assert Search(worker, position, 0, max_seconds=60).solve()
+
+
+def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_path):
+    """They can Shock themselves or me at any of a dozen moments and it changes little, but the search began anew after each: 2,800
+    games did not settle this. With the design's line gone on with it takes under two hundred positions (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    line = ["Activate City of Brass", "Activate Mountain", "Activate Ancient Tomb", "then Cast Char", "me", "then Activate Island", "Activate Shivan Reef: {T}: Add {C}",
+            "then Cast Donate", "opponent", "Transcendence", "then Cast Swords", "Barbtooth", "then Activate Prodigal", "opponent"]
+    design = {"name": "life", "idea": "", "loose": True, "tap_by_hand": True, "play": line,
+              "me": {"life": -3, "battlefield": ["Transcendence", "Ancient Tomb", "Shivan Reef", "City of Brass", "Plains", "Mountain", "Island", "Prodigal Pyromancer"], "hand": ["Donate", "Swords to Plowshares", "Char"], "library": ["Island"]},
+              "them": {"life": 15, "battlefield": ["Barbtooth Wurm", "Hill Giant", "Mountain"], "hand": ["Shock"]}}
+    (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
+    search, why = workshop.proved(worker, workshop.read_designs(tmp_path / "it.json")[0], 60)
+    assert search and len(search.nodes) < 1000, why
+
+
+def test_a_creature_turned_face_down_in_plain_view_keeps_its_name(worker, tmp_path):
+    """After Ixidron every creature was " 2/2", one's own too, and to the search any two of them were the same (2026-12-24)."""
+    lands = ["Island"] * 4 + ["Mountain"] * 4
+    position = position_of(tmp_path, {"battlefield": ["Skirk Marauder", "Battering Craghorn", *lands], "hand": ["Ixidron"]}, {"life": 20, "battlefield": ["Exalted Angel", "Giant Spider"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame.get("options") or []]
+        asked.append((frame, labels))
+        cast = next((i for i, label in enumerate(labels) if label.startswith("Cast Ixidron")), None)
+        return {"end_game": True} if frame["decision"] == "declare_attackers" else {"choices": [cast]} if cast is not None else first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, answer)
+    assert any("Activate Skirk Marauder (face down): Morph {2}{R}" in label for _, labels in asked for label in labels), asked[-1][1]
+    attack = json.dumps(asked[-1][0])
+    assert all(f"{name} (face down) 2/2" in attack for name in ("Skirk Marauder", "Battering Craghorn")), attack[:1500]
+
+
+def test_a_line_that_is_refuted_gives_way_to_the_other_plays(worker, tmp_path):
+    """The line trades with the Hero after blocks, but it need not block, and whoever bands divides the trampling damage. Shock
+    first is a win, known to be one, and was passed over for a line known to be none (2026-12-24)."""
+    from fcsim.forge import workshop
+
+    design = {"name": "bands", "idea": "", "loose": True, "play": ["Colossal Dreadmaw 6/6: Attack", "after blocks Cast Shock", "Benalish Hero"],
+              "me": {"life": 4, "battlefield": ["Colossal Dreadmaw", "Mountain", "Forest"], "hand": ["Shock"], "library": ["Forest"]},
+              "them": {"life": 5, "battlefield": ["Benalish Hero"], "hand": []}}
+    path = tmp_path / "design.json"
+    path.write_text(json.dumps([design]))
+    search, why = workshop.proved(worker, workshop.read_designs(path)[0], 60)
+    assert search, why
+
+
+def test_a_strategy_is_followed_again_on_a_board_that_has_changed(worker, tmp_path):
+    """A stored strategy was only a hint which words to try, and a proof of a hundred positions was not found again in half a
+    minute (2026-12-24). It is followed now, also where the opponent has been given a card it knows nothing of."""
+    from fcsim.forge import workshop
+    from fcsim.forge.solve import Along, Search
+
+    swans = {"battlefield": ["Coat of Arms", "Mutavault", "Horned Turtle", "Yoked Ox", *["Island"] * 3, *["Plains"] * 4], "hand": ["Mirrorweave"], "life": 4, "library": ["Island"]}
+    theirs = {"battlefield": ["Barbtooth Wurm", "Giant Spider"], "life": 10}
+    line = {"play": ["Activate Mutavault: {1}", "then Cast Mirrorweave", "Mutavault", "then still a land. [Land", "then still a land. [Land", "Mutavault 4/4: Attack"]}
+    position = position_of(tmp_path, swans, theirs)
+    first = Search(worker, position, 0, max_seconds=60)
+    first.lines = [lambda: workshop.Line(line, position["names"])]
+    assert first.solve()
+    for life in (10, 9):  # as it was, and changed
+        again = Search(worker, position_of(tmp_path, swans, theirs | {"life": life}), 0, max_seconds=20)
+        again.lines = [lambda: Along(first.book())]
+        assert again.solve()
+        assert again.runs <= first.runs + 5, (again.runs, first.runs)
+
+
+def test_a_land_whose_ability_waits_on_the_stack_is_told_from_the_one_beside_it(worker, tmp_path):
+    """Two Mutavaults, one of them about to come alive: to activate that one again does nothing, but both offers read alike, so
+    a stored strategy took the wrong one and a player had to guess (2026-12-24)."""
+    from fcsim.forge.solve import Search, answers
+
+    offers: list[list[str]] = []
+
+    def me(frame):
+        lands = [i for i, o in enumerate(frame.get("options") or []) if "Mutavault" in o["label"]]
+        if frame["decision"] == "choose_action" and lands:
+            offers.append([frame["options"][i]["label"] for i in lands])
+            if len(offers) == 1:
+                return {"choices": [lands[0]]}
+        return answers(frame, mine=True)[-1]
+
+    position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Island", "Island"]}, {"life": 20})
+    Search(worker, position, 0).play(me, lambda frame: answers(frame, mine=False)[-1])
+    assert len(offers[1]) == 2 and sum("its ability is on the stack" in label for label in offers[1]) == 1, offers[:2]
+
+
+def test_a_worker_that_hangs_is_replaced(worker, tmp_path):
+    """It was left at the game it hung on, and every later game waited for it until its own time was up (2026-12-24)."""
+    import time
+
+    from fcsim.forge.runtime import ForgeTimeoutError
+    from fcsim.forge.solve import Search, answers
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Mountain"], "hand": ["Shock"]}, {"life": 2})
+    search = Search(worker, position, 0, max_seconds=60)
+    search.play(lambda frame: answers(frame, mine=True)[-1], lambda frame: answers(frame, mine=False)[-1])
+    stuck = worker.proc
+    with pytest.raises(ForgeTimeoutError):
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "timeout_seconds": 20}, lambda frame: {"choices": [0]}, watchdog_seconds=0.000001)
+    assert stuck.poll() is not None
+    began = time.monotonic()
+    assert search.solve() and time.monotonic() - began < 30
+
+
+def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
+    """Two attackers against two blockers win if only one may block: how many answers a wrong move takes to be beaten."""
+    from fcsim.forge.solve import Search
+
+    position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Horned Turtle", "Yoked Ox"]})
+    for most, won in ((0, True), (1, True), (2, False), (None, False)):
+        search = Search(worker, position, 0, max_seconds=60)
+        search.doings = most
+        assert search.solve() is won, most
+
+
+def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
+    """Hidetsugu's Second Rite kills at exactly 10 life, unless Adarkar Wastes brings its owner to 9 first. Lands were only
+    tapped to pay for something, so that answer was never tried (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": ["Mountain"] * 4, "hand": ["Hidetsugu's Second Rite"]}
+    for land, won in (("Plains", True), ("Adarkar Wastes", False), ("City of Brass", False), ("Mana Confluence", False), ("Adarkar Wastes|Tapped", True)):
+        assert Search(worker, position_of(tmp_path, mine, {"life": 10, "battlefield": [land]}), 0, max_seconds=60).solve() is won, land
+
+
+def test_a_price_is_told_as_what_it_comes_to(worker, tmp_path):
+    """Killing Wave asked to "Pay Y life" for the creatures one keeps (2026-12-24)."""
+    from fcsim.forge.workshop import rehearsed
+
+    position = position_of(tmp_path, {"life": 9, "battlefield": ["Swamp"] * 3 + ["Hill Giant", "Horned Turtle"], "hand": ["Killing Wave"]}, {"battlefield": ["Yoked Ox"]})
+    game = rehearsed(worker, {"position": position, "play": ["Cast Killing Wave", "2", "only Hill Giant + Horned Turtle", "Pay"]})
+    assert any("Pay 4 life" in t for t in game.told) and not any("Y life" in t for t in game.told), game.told
+
+
+def test_a_search_may_ask_to_be_told_the_board(worker, tmp_path):
+    """A strategy found on paper goes by what is on the table; the search itself needs only the key of a position."""
+    land = {"library": ["Forest"] * 4}
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, "battlefield": ["Hill Giant"], **land})
+    for told in (True, False):
+        asked = []
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "lean": True, "with_board": told}, lambda f: asked.append(f) or {"end_game": True})
+        assert ("board" in asked[0]) is told
+        if told:
+            mine, theirs = asked[0]["board"]["sides"]
+            assert (mine["life"], mine["creatures"], theirs["life"], theirs["creatures"]) == (5, ["Grizzly Bears"], 4, ["Hill Giant"])
+
+
+def test_what_is_forbidden_is_not_offered(worker, tmp_path):
+    """Rule of Law let a second spell be cast, and Meddling Mage and Pithing Needle stopped nothing: the bridge asked whether
+    a play could be made and not whether anything forbids it (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    burn, pinger = {"battlefield": ["Mountain"] * 2, "hand": ["Shock", "Lava Spike"]}, {"battlefield": ["Prodigal Pyromancer"]}
+    for mine, life, theirs, won in (
+            (burn, 5, "Grizzly Bears", True), (burn, 5, "Rule of Law", False), (burn, 5, "Meddling Mage|NamedCard:Shock", False),
+            (burn, 3, "Meddling Mage|NamedCard:Shock", True), (pinger, 1, "Grizzly Bears", True),
+            (pinger, 1, "Pithing Needle|NamedCard:Prodigal Pyromancer", False), (pinger, 1, "Cursed Totem", False),
+            # an even mana value can't be cast, and which one it is depends on X
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 2, "Void Winnower", True),
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 3, "Void Winnower", False),
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 3, "Gaddock Teeg", False)):
+        assert Search(worker, position_of(tmp_path, mine, {"life": life, "battlefield": [theirs, "Horned Turtle"]}), 0, max_seconds=60).solve() is won, (theirs, life)
+
+
+def test_flash_that_depends_on_the_target_is_not_for_every_target(worker, tmp_path):
+    """Timely Ward has flash if it targets a commander. It was offered at instant speed and then aimed at anything (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for hound, won in (("Isamaru, Hound of Konda", False), ("Isamaru, Hound of Konda|IsCommander", True)):
+        mine = {"battlefield": ["Plains"] * 3 + [hound], "hand": ["Timely Ward"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 2, "battlefield": ["Mountain"], "hand": ["Shock"]}), 0, max_seconds=60).solve() is won, hound
+
+
+def test_what_is_destroyed_together_is_destroyed_at_once(worker, tmp_path):
+    """Umbra Mystic, taken with Control Magic, gives what is on its side umbra armor. As Day of Judgment destroyed Control
+    Magic in its place, the Mystic went home and saved the opponent's Bears from the same sweep, and a printed solution lost
+    (Perplexing Chimera 36, 2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": ["Plains"] * 4 + ["Goblin Piker|Id:1", "Holy Strength|AttachedTo:1", "Control Magic|AttachedTo:5"], "hand": ["Day of Judgment"]}
+    for bears, won in (("Grizzly Bears|Id:3", True), ("Darksteel Myr|Id:3", False)):
+        theirs = {"life": 2, "battlefield": [bears, "Holy Strength|AttachedTo:3", "Umbra Mystic|Id:5|Tapped"]}
+        assert Search(worker, position_of(tmp_path, mine, theirs), 0, max_seconds=60).solve() is won, bears
+
+
+def test_a_bestowed_card_on_a_creature_is_no_creature(worker, tmp_path):
+    """Set up on a creature, Hypnotic Siren came in beside it as one more flier (Perplexing Chimera 39, 2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    # nor is the creature it took summoning sick, unless the board says so
+    for life, giant, won in ((4, "Hill Giant|Id:3", True), (5, "Hill Giant|Id:3", False), (4, "Hill Giant|Id:3|SummonSick", False)):
+        theirs = {"life": life, "battlefield": [giant, "Yoked Ox"]}
+        assert Search(worker, position_of(tmp_path, {"battlefield": ["Hypnotic Siren|AttachedTo:3"]}, theirs), 0, max_seconds=60).solve() is won, (life, giant)
+
+
+def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
+    """Calciform Pools' "Remove X storage counters" was never offered, so what it had stored was lost (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for stored, won in ((1, False), (3, True)):
+        mine = {"battlefield": [f"Calciform Pools|Counters:STORAGE={stored}", "Island"], "hand": ["Psionic Blast"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 4}), 0, max_seconds=60).solve() is won, stored
+
+
+def test_an_ability_without_a_tap_gives_mana_again_and_again(worker, tmp_path):
+    """Workhorse's counters are a mana each. Forge's payer counts one, and the ability was not a play of its own (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for counters, won in ((1, False), (2, True)):
+        mine = {"battlefield": [f"Workhorse|Counters:P1P1={counters}|SummonSick", "Island"], "hand": ["Psionic Blast"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 4}), 0, max_seconds=60).solve() is won, counters
+
+
+def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
+    """The opponent takes the turns in between. No one is told how many there are (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    land = {"library": ["Forest"] * 4}
+    bear = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, **land})
+    walled = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, "battlefield": ["Forest"] * 2, "library": ["Grizzly Bears"] + ["Forest"] * 3})
+    for position, turns, won in ((bear, 1, False), (bear, 2, True), (walled, 2, False)):  # it draws a creature that blocks
+        assert Search(worker, position | {"turns": turns}, 0, max_seconds=60).solve() is won
+    shown = []
+    worker.run_puzzle({"state": bear | {"turns": 2}, "solver": 0, "goal": "win", "seed": 1, "show_hands": True, "show_library": True},
+                      lambda f: shown.append(f["state"]) or {"end_game": True})
+    assert len(shown[0]["players"][1]["known_library"]) == 4 and not any(p.get("effects") for p in shown[0]["players"])

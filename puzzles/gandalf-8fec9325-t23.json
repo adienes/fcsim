@@ -1,0 +1,2285 @@
+{
+ "id": "gandalf-8fec9325-t23",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 23,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 35,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 66,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 96,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Sculpture Treasure Token",
+      "types": "Artifact Creature - Sculpture Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 106,
+      "name": "Ape Token",
+      "types": "Creature - Ape",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 85,
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "text": "({T}: Add {U}, {R}, or {W}.)\\nRaugrin Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 86,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 87,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 88,
+      "name": "Talisman of Creativity",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you."
+     },
+     {
+      "id": 89,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 90,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 91,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 92,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 94,
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "text": "Artifact creatures you control have vigilance.\\nWhenever you cast a noncreature spell, create a 1/1 colorless Sculpture Treasure artifact creature token with “{T}, Sacrifice this token: Add one mana of any color.”",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 95,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 97,
+      "name": "Baral, Chief of Compliance",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 100,
+      "name": "Wizard's Staff",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)\\nIf an ability of equipped creature triggers, that ability triggers an additional time.\\nEquip Wizard {1}\\nEquip {3}",
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 105,
+      "name": "Venser, Shaper Savant",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flash"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 16,
+    "mana_sources": [
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Sculpture Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+     "Raugrin Triome: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Talisman of Creativity: {T}: Add {C}. / {T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+     "Plains: {T}: Add {W}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Island: {T}: Add {U}.",
+     "Training Center: {T}: Add {U} or {R}.",
+     "Sol Ring: {T}: Add {C}{C}."
+    ],
+    "graveyard": [
+     "Scalding Tarn",
+     "Preordain",
+     "Akroma's Will",
+     "Plaza of Heroes",
+     "Flooded Strand",
+     "Hallowed Fountain",
+     "Mana Confluence",
+     "Arid Mesa",
+     "Frantic Search",
+     "Expressive Iteration",
+     "Jace, Vryn's Prodigy",
+     "Part the Waterveil",
+     "Time Warp",
+     "Gifts Ungiven",
+     "Baral's Expertise",
+     "Vivi Ornitier"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Scalding Tarn",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Akroma's Will",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Mana Confluence",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Arid Mesa",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Frantic Search",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Expressive Iteration",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Jace, Vryn's Prodigy",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Part the Waterveil",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Time Warp",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Gifts Ungiven",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Baral's Expertise",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 16,
+    "exile": [
+     "Temporal Manipulation",
+     "Flame of Anor"
+    ]
+   },
+   {
+    "name": "Vivi Ornitier",
+    "life": 26,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 209,
+      "name": "Vivi Ornitier",
+      "mana_cost": "{1}{U}{R}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 203,
+      "name": "Stormcarved Coast",
+      "types": "Land",
+      "text": "Stormcarved Coast enters tapped unless you control two or more other lands.\\n{T}: Add {U} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 204,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 205,
+      "name": "Frostboil Snarl",
+      "types": "Land",
+      "text": "As Frostboil Snarl enters, you may reveal an Island or Mountain card from your hand. If you don't, Frostboil Snarl enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 206,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 207,
+      "name": "Fellwar Stone",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 208,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Force of Negation",
+     "Consider",
+     "Opt",
+     "Counterspell",
+     "Pongify",
+     "Preordain",
+     "Brainstorm"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Force of Negation",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Consider",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Pongify",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Brainstorm",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 7,
+    "known_hand": [
+     "Niv-Mizzet, Visionary",
+     "Negate",
+     "Sink into Stupor",
+     "Hexing Squelcher"
+    ]
+   },
+   {
+    "name": "Baylen",
+    "life": 19,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 85,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 311,
+      "name": "Baylen, the Haymaker",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Rabbit Warrior",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Tap two untapped tokens you control: Add one mana of any color.\\nTap three untapped tokens you control: Draw a card.\\nTap four untapped tokens you control: Put three +1/+1 counters on Baylen, the Haymaker. It gains trample until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 307,
+      "name": "Cinder Glade",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nCinder Glade enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 308,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 309,
+      "name": "Jungle Shrine",
+      "types": "Land",
+      "text": "Jungle Shrine enters tapped.\\n{T}: Add {R}, {G}, or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 310,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Rampant Growth",
+     "Second Harvest",
+     "Impact Tremors"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Second Harvest",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Impact Tremors",
+      "types": "Enchantment",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Beast Within",
+     "For the Common Good",
+     "Jacked Rabbit",
+     "Jetmir, Nexus of Revels",
+     "Mondrak, Glory Dominus",
+     "Hare Apparent",
+     "Artifact Mutation"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Path to Exile",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 2,
+    "name": "Gale, Waterdeep Prodigy",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\\nChoose a Background (You can have a Background as a second commander.)",
+    "power": 1,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 13
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Vivi Ornitier": 26,
+   "Baylen": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 23,
+  "widest_choice": 30,
+  "extra_turns": 2,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Gale, Waterdeep Prodigy {2}{U}",
+   "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   2,
+   3
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Gale, Waterdeep Prodigy {2}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 477
+     },
+     {
+      "index": 1,
+      "label": "Cast Gale, Waterdeep Prodigy {2}{U}",
+      "kind": "cast",
+      "card_id": 501
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 3,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 477
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Wizard's Staff",
+    "title": "Choose targets",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Gale, Waterdeep Prodigy 1/3 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 1,
+      "label": "Vraska, Soul of Stone 3/3 (yours, Battlefield)",
+      "id": 493,
+      "types": "Legendary Creature - Gorgon Wizard"
+     },
+     {
+      "index": 2,
+      "label": "Baral, Chief of Compliance 1/3 (yours, Battlefield)",
+      "id": 412,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 3,
+      "label": "Venser, Shaper Savant 2/2 (yours, Battlefield)",
+      "id": 490,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 4,
+      "label": "Gale, Waterdeep Prodigy 1/3 (yours, Battlefield)",
+      "id": 501,
+      "types": "Legendary Creature - Human Wizard"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 477
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 477
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Gandalf, Party Guest",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Path to Exile without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile without paying its mana cost",
+      "id": 477,
+      "mana_value": 1,
+      "max_mana_value": 10,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Path to Exile",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Sculpture Treasure Token 1/1 (yours, Battlefield) (6 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Vraska, Soul of Stone 3/3 (yours, Battlefield)",
+      "id": 493,
+      "types": "Legendary Creature - Gorgon Wizard",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Sculpture Treasure Token 1/1 (yours, Battlefield) (6 copies)",
+      "id": 818,
+      "types": "Artifact Creature - Sculpture Treasure",
+      "copies": 6
+     },
+     {
+      "index": 3,
+      "label": "Baral, Chief of Compliance 1/3 (yours, Battlefield)",
+      "id": 412,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Venser, Shaper Savant 2/2 (yours, Battlefield)",
+      "id": 490,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Ape Token 3/3 (yours, Battlefield)",
+      "id": 840,
+      "types": "Creature - Ape",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Gale, Waterdeep Prodigy 1/3 (yours, Battlefield)",
+      "id": 501,
+      "types": "Legendary Creature - Human Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "labels": [
+     "Vraska, Soul of Stone (trigger)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Vraska, Soul of Stone (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+      "copies": 2
+     },
+     {
+      "index": 2,
+      "label": "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Choose targets",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Time Warp (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Preordain (yours, Graveyard)",
+      "id": 462,
+      "types": "Sorcery"
+     },
+     {
+      "index": 1,
+      "label": "Expressive Iteration (yours, Graveyard)",
+      "id": 419,
+      "types": "Sorcery"
+     },
+     {
+      "index": 2,
+      "label": "Part the Waterveil (yours, Graveyard)",
+      "id": 405,
+      "types": "Sorcery"
+     },
+     {
+      "index": 3,
+      "label": "Time Warp (yours, Graveyard)",
+      "id": 488,
+      "types": "Sorcery"
+     },
+     {
+      "index": 4,
+      "label": "Baral's Expertise (yours, Graveyard)",
+      "id": 411,
+      "types": "Sorcery"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Part the Waterveil (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Preordain (yours, Graveyard)",
+      "id": 462,
+      "types": "Sorcery"
+     },
+     {
+      "index": 1,
+      "label": "Expressive Iteration (yours, Graveyard)",
+      "id": 419,
+      "types": "Sorcery"
+     },
+     {
+      "index": 2,
+      "label": "Part the Waterveil (yours, Graveyard)",
+      "id": 405,
+      "types": "Sorcery"
+     },
+     {
+      "index": 3,
+      "label": "Time Warp (yours, Graveyard)",
+      "id": 488,
+      "types": "Sorcery"
+     },
+     {
+      "index": 4,
+      "label": "Baral's Expertise (yours, Graveyard)",
+      "id": 411,
+      "types": "Sorcery"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Part the Waterveil, paying its mana cost {4}{U}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Part the Waterveil, paying its mana cost {4}{U}{U}",
+      "id": 405,
+      "mana_value": 6,
+      "free": false,
+      "legal_now": true,
+      "costs_now": "{3}{U}{U}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Part the Waterveil",
+    "title": "Choose how to play this card",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Part the Waterveil {6}{U}{U}{U} from graveyard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Part the Waterveil {4}{U}{U} from graveyard",
+      "costs_now": "{3}{U}{U}",
+      "kind": "cast",
+      "card_id": 405
+     },
+     {
+      "index": 1,
+      "label": "Cast Part the Waterveil {6}{U}{U}{U} from graveyard",
+      "costs_now": "{5}{U}{U}{U}",
+      "kind": "cast",
+      "card_id": 405
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Part the Waterveil",
+    "title": "Choose targets",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Plains (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Raugrin Triome (yours, Battlefield)",
+      "id": 467,
+      "types": "Land - Island Mountain Plains"
+     },
+     {
+      "index": 1,
+      "label": "Island (yours, Battlefield)",
+      "id": 435,
+      "types": "Basic Land - Island"
+     },
+     {
+      "index": 2,
+      "label": "Mountain (yours, Battlefield)",
+      "id": 452,
+      "types": "Basic Land - Mountain"
+     },
+     {
+      "index": 3,
+      "label": "Plains (yours, Battlefield)",
+      "id": 457,
+      "types": "Basic Land - Plains"
+     },
+     {
+      "index": 4,
+      "label": "Island (yours, Battlefield)",
+      "id": 430,
+      "types": "Basic Land - Island"
+     },
+     {
+      "index": 5,
+      "label": "Training Center (yours, Battlefield)",
+      "id": 489,
+      "types": "Land"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Vraska, Soul of Stone (trigger)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Vraska, Soul of Stone (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Time Warp, paying its mana cost {3}{U}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Time Warp, paying its mana cost {3}{U}{U}",
+      "id": 488,
+      "mana_value": 5,
+      "free": false,
+      "legal_now": true,
+      "costs_now": "{2}{U}{U}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Time Warp",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Gandalf (you), 35 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Gandalf (you), 35 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier, 26 life",
+      "id": 1
+     },
+     {
+      "index": 2,
+      "label": "Baylen, 19 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     1
+    ],
+    "labels": [
+     "Vraska, Soul of Stone (trigger)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+     "Gale, Waterdeep Prodigy (trigger) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Vraska, Soul of Stone (trigger)",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Gale, Waterdeep Prodigy (trigger) (2 copies)",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     5,
+     7,
+     11,
+     13
+    ],
+    "labels": [
+     "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+     "Attack Baylen, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+     "Attack Baylen, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 2,
+      "label": "Attack Baylen, 19 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 5,
+      "label": "Attack Baylen, 19 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 8,
+      "label": "Attack Baylen, 19 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 11,
+      "label": "Attack Baylen, 19 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Vivi Ornitier, 26 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 14,
+      "label": "Attack Baylen, 19 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 100
+     },
+     {
+      "group": 1,
+      "label": "Vraska, Soul of Stone 3/3",
+      "id": 493
+     },
+     {
+      "group": 2,
+      "label": "Baral, Chief of Compliance 1/3",
+      "id": 412
+     },
+     {
+      "group": 3,
+      "label": "Venser, Shaper Savant 2/2 [Flash]",
+      "id": 490
+     },
+     {
+      "group": 4,
+      "label": "Ape Token 3/3",
+      "id": 840
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play City of Brass"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play City of Brass",
+      "kind": "play_land",
+      "card_id": 415
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 24,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     4,
+     7,
+     10,
+     13,
+     16,
+     19,
+     22,
+     25,
+     28
+    ],
+    "labels": [
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 1
+     },
+     {
+      "index": 2,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 1
+     },
+     {
+      "index": 5,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 1
+     },
+     {
+      "index": 8,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 1
+     },
+     {
+      "index": 11,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 1
+     },
+     {
+      "index": 14,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 1
+     },
+     {
+      "index": 17,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 1
+     },
+     {
+      "index": 20,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 21,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 22,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 1
+     },
+     {
+      "index": 23,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 25,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 1
+     },
+     {
+      "index": 26,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 27,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 28,
+      "label": "Attack Vivi Ornitier, 19 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 1
+     },
+     {
+      "index": 29,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Plains 6/6 [Haste]",
+      "id": 457
+     },
+     {
+      "group": 1,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 100
+     },
+     {
+      "group": 2,
+      "label": "Vraska, Soul of Stone 3/3",
+      "id": 493
+     },
+     {
+      "group": 3,
+      "label": "Baral, Chief of Compliance 1/3",
+      "id": 412
+     },
+     {
+      "group": 4,
+      "label": "Venser, Shaper Savant 2/2 [Flash]",
+      "id": 490
+     },
+     {
+      "group": 5,
+      "label": "Ape Token 3/3",
+      "id": 840
+     },
+     {
+      "group": 6,
+      "label": "Gale, Waterdeep Prodigy 1/3 [Choose a Background, Prowess]",
+      "id": 501
+     },
+     {
+      "group": 7,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 844
+     },
+     {
+      "group": 8,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 848
+     },
+     {
+      "group": 9,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 852
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 24,
+    "phase": "MAIN2",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a third spell is cast this turn)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a third spell is cast this turn)",
+      "action": "pass_until_my_turn"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 25,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Gogo, Master of Mimicry {2}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Gogo, Master of Mimicry {2}{U}",
+      "kind": "cast",
+      "card_id": 426
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 25,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Wizard's Staff: Equip Wizard you control {1} ({1}: Attach to target Wizard you control you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 1,
+      "label": "Activate Wizard's Staff: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 495
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 25,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19
+    ],
+    "labels": [
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)",
+     "Attack Baylen, 14 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack Baylen, 14 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Plains 6/6 [Haste]",
+      "id": 457
+     },
+     {
+      "group": 1,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 100
+     },
+     {
+      "group": 2,
+      "label": "Vraska, Soul of Stone 3/3",
+      "id": 493
+     },
+     {
+      "group": 3,
+      "label": "Baral, Chief of Compliance 1/3",
+      "id": 412
+     },
+     {
+      "group": 4,
+      "label": "Venser, Shaper Savant 2/2 [Flash]",
+      "id": 490
+     },
+     {
+      "group": 5,
+      "label": "Ape Token 3/3",
+      "id": 840
+     },
+     {
+      "group": 6,
+      "label": "Gale, Waterdeep Prodigy 1/3 [Choose a Background, Prowess]",
+      "id": 501
+     },
+     {
+      "group": 7,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 844
+     },
+     {
+      "group": 8,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 848
+     },
+     {
+      "group": 9,
+      "label": "Sculpture Treasure Token 1/1 [Vigilance]",
+      "id": 852
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/confirm/evals/pod-1/base/2026-12-21_101753_forge-gandalf-vivi-ornitier-zhulodok-bay_3026",
+  "game": 1,
+  "seed": 50003026,
+  "turn": 23,
+  "lost": []
+ },
+ "position": {
+  "round": 6,
+  "names": [
+   "Gandalf",
+   "Vivi Ornitier",
+   "Baylen"
+  ],
+  "board": [
+   "turn=23",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=35",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Path to Exile|Set:TRC|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1",
+   "p0library=City of Brass|Set:TMC|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Azorius Signet|Set:FRC|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Mountain|Set:MDD|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Island|Set:MDD|Art:1;Surge to Victory|Set:SOC|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Get Lost|Set:PSPL|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Delay|Set:TSR|Art:1;Island|Set:MDD|Art:1;Spectator Seating|Set:MSC|Art:1;Marsh Flats|Set:SPG|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Polluted Delta|Set:MH3|Art:1;Sacred Foundry|Set:TRK|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Savage Beating|Set:MAR|Art:1;Island|Set:MDD|Art:1;Misty Rainforest|Set:SPG|Art:1;Bloodstained Mire|Set:MH3|Art:1;Command Tower|Set:TRC|Art:1;Sea of Clouds|Set:TRC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Brainstorm|Set:TRC|Art:1;Ponder|Set:TRC|Art:1;Land Tax|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Relic of Legends|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Swan Song|Set:EOC|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Will of the Jeskai|Set:TDC|Art:1;River's Rebuke|Set:FDN|Art:1;Wooded Foothills|Set:MH3|Art:1;Apex of Power|Set:AFC|Art:1;Generous Gift|Set:SLZ|Art:1;Steam Vents|Set:TRK|Art:1;Narset's Reversal|Set:TDC|Art:1;Ancestral Vision|Set:TDC|Art:1;Prismatic Vista|Set:SPG|Art:1;Swords to Plowshares|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Lórien Revealed|Set:HOC|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Roaming Throne|Set:LCI|Art:1;Island|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1",
+   "p0graveyard=Scalding Tarn|Set:SPG|Art:1;Preordain|Set:SOA|Art:1;Akroma's Will|Set:SOA|Art:1;Plaza of Heroes|Set:MSC|Art:1;Flooded Strand|Set:MH3|Art:1;Hallowed Fountain|Set:TRK|Art:1;Mana Confluence|Set:EOS|Art:1;Arid Mesa|Set:SPG|Art:1;Frantic Search|Set:TRC|Art:1;Expressive Iteration|Set:MSC|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Part the Waterveil|Set:PIO|Art:1;Time Warp|Set:MSC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Baral's Expertise|Set:TDC|Art:1;Vivi Ornitier|Set:FIN|Art:1",
+   "p0battlefield=Raugrin Triome|Set:IKO|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Talisman of Creativity|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Island|Set:MDD|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Vraska, Soul of Stone|Set:FRA|Art:1;Training Center|Set:TRC|Art:1;T:c_1_1_a_sculpture_treasure;Baral, Chief of Compliance|Set:MUL|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Wizard's Staff|Set:HOB|Art:1;T:c_1_1_a_sculpture_treasure;T:c_1_1_a_sculpture_treasure;Sol Ring|Set:TRC|Art:1;T:c_1_1_a_sculpture_treasure;Venser, Shaper Savant|Set:J25|Art:1;T:g_3_3_ape",
+   "p0exile=Temporal Manipulation|Set:MB2|Art:1|ExiledWith:806;Flame of Anor|Set:HOC|Art:1|ExiledWith:821",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=26",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Niv-Mizzet, Visionary|Set:FDN|Art:1;Negate|Set:TRC|Art:1;Sink into Stupor|Set:MH3|Art:1;Hexing Squelcher|Set:ECL|Art:1",
+   "p1library=Sigil of Sleep|Set:PLST|Art:1;Grapeshot|Set:MSC|Art:1;Mystical Tutor|Set:TLE|Art:1;Blasphemous Act|Set:MSC|Art:1;Brain Freeze|Set:SOA|Art:1;Scalding Tarn|Set:SPG|Art:1;Cascade Bluffs|Set:SOC|Art:1;Mystic Remora|Set:TLE|Art:1;Strike It Rich|Set:H2R|Art:1;Arcane Signet|Set:TRC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Curiosity|Set:WOT|Art:1;Simian Spirit Guide|Set:SLZ|Art:1;Thought Vessel|Set:TRC|Art:1;Lotus Petal|Set:MB2|Art:1;Shivan Reef|Set:FRC|Art:1;Chrome Mox|Set:SLZ|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Gamble|Set:TLE|Art:1;Sol Ring|Set:TRC|Art:1;Guttersnipe|Set:SLZ|Art:1;Birgi, God of Storytelling|Set:KHM|Art:1;Jeska's Will|Set:SOA|Art:1;Island|Set:MDD|Art:1;Snap|Set:WOC|Art:1;Island|Set:MDD|Art:1;Riverpyre Verge|Set:DFT|Art:1;Archmage Emeritus|Set:SOC|Art:1;Flusterstorm|Set:SOA|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Steam Vents|Set:TRK|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Mox Amber|Set:HOC|Art:1;Gitaxian Probe|Set:MB2|Art:1;Talisman of Creativity|Set:TRC|Art:1;Izzet Signet|Set:FRC|Art:1;Expressive Iteration|Set:MSC|Art:1;Ponder|Set:TRC|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Rhystic Study|Set:WOT|Art:1;Mountain|Set:MDD|Art:1;Wizard's Staff|Set:HOB|Art:1;Mistrise Village|Set:TDM|Art:1;Faithless Looting|Set:SOC|Art:1;Thundering Falls|Set:MKM|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Command Tower|Set:TRC|Art:1;Windfall|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Rite of Flame|Set:YECL|Art:1;Swan Song|Set:EOC|Art:1;Stormcatch Mentor|Set:SOC|Art:1;Fiery Islet|Set:ACR|Art:1;Training Center|Set:TRC|Art:1;Reliquary Tower|Set:TRC|Art:1;Underworld Breach|Set:PZA|Art:1;Island|Set:MDD|Art:1;Frantic Search|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Magic Damper|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Ophidian Eye|Set:PLST|Art:1;Lightning Bolt|Set:SLZ|Art:1;Deflecting Swat|Set:TLE|Art:1;Island|Set:MDD|Art:1;Coruscation Mage|Set:BLB|Art:1;Island|Set:MDD|Art:1;Force of Will|Set:SOA|Art:1;Fierce Guardianship|Set:TLE|Art:1;Quicksilver Elemental|Set:SLZ|Art:1;Tandem Lookout|Set:PLST|Art:1;Arcane Denial|Set:MSC|Art:1;Island|Set:MDD|Art:1;Serum Visions|Set:OTC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Flashback|Set:SOS|Art:1",
+   "p1graveyard=Force of Negation|Set:TLE|Art:1;Consider|Set:TLE|Art:1;Opt|Set:TDC|Art:1;Counterspell|Set:PF26|Art:1;Pongify|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Brainstorm|Set:TRC|Art:1",
+   "p1battlefield=Stormcarved Coast|Set:SOS|Art:1|Tapped;Sulfur Falls|Set:TRC|Art:1|Tapped;Frostboil Snarl|Set:TRC|Art:1;Mountain|Set:MDD|Art:1|Tapped;Fellwar Stone|Set:MBC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped",
+   "p1exile=",
+   "p1command=Vivi Ornitier|Set:FIN|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=19",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Beast Within|Set:TRC|Art:1;For the Common Good|Set:BLB|Art:1;Jacked Rabbit|Set:BLC|Art:1;Jetmir, Nexus of Revels|Set:SNC|Art:1;Mondrak, Glory Dominus|Set:ONE|Art:1;Hare Apparent|Set:FDN|Art:1;Artifact Mutation|Set:NCC|Art:1",
+   "p2library=Dazzling Theater // Prop Room|Set:DSK|Art:1;Cultivate|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Hare Apparent|Set:FDN|Art:1;Arid Mesa|Set:SPG|Art:1;Sol Ring|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1;Sunpetal Grove|Set:TRC|Art:1;Secure the Wastes|Set:FRC|Art:1;Battlefield Forge|Set:TRC|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1;Caretaker's Talent|Set:BLB|Art:1;Halo Fountain|Set:SNC|Art:1;Jetmir's Garden|Set:SNC|Art:1;Forest|Set:MDD|Art:1;Hare Apparent|Set:FDN|Art:1;Farseek|Set:PF27|Art:1;March of the Multitudes|Set:SCD|Art:1;Warleader's Call|Set:TRC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Idol of Oblivion|Set:TDC|Art:1;Skullclamp|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Bountiful Promenade|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Heroic Intervention|Set:TRC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Rootbound Crag|Set:MSC|Art:1;Hop to It|Set:SOA|Art:1;Windswept Heath|Set:MH3|Art:1;Rosie Cotton of South Lane|Set:LTR|Art:1;Elspeth, Storm Slayer|Set:TDM|Art:1;Hare Apparent|Set:FDN|Art:1;Spire Garden|Set:TMC|Art:1;Hare Apparent|Set:FDN|Art:1;Mountain|Set:MDD|Art:1;Grand Crescendo|Set:TRC|Art:1;Stomping Ground|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Temple Garden|Set:TRK|Art:1;Dawn's Truce|Set:BLB|Art:1;Farmer Cotton|Set:LTC|Art:1;Parallel Lives|Set:MAR|Art:1;Plains|Set:MDD|Art:1;Hare Apparent|Set:FDN|Art:1;Aura Mutation|Set:SCD|Art:1;Path to Exile|Set:TRC|Art:1;Hare Apparent|Set:FDN|Art:1;Exotic Orchard|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1;Swords to Plowshares|Set:TRC|Art:1;Anointed Procession|Set:PLST|Art:1;Hare Apparent|Set:FDN|Art:1;Wooded Foothills|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Doubling Season|Set:PZA|Art:1;Hare Apparent|Set:FDN|Art:1;Smothering Tithe|Set:WOT|Art:1;Peregrin Took|Set:LTR|Art:1;Sacred Foundry|Set:TRK|Art:1;Nature's Lore|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Lightning Greaves|Set:TRC|Art:1;Three Visits|Set:MSC|Art:1;Season of the Burrow|Set:BLB|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1;Spectator Seating|Set:MSC|Art:1;Canopy Vista|Set:TRC|Art:1;Finneas, Ace Archer|Set:BLB|Art:1;Plains|Set:MDD|Art:1;Cadira, Caller of the Small|Set:CLB|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1;Hare Apparent|Set:FDN|Art:1",
+   "p2graveyard=Rampant Growth|Set:TRC|Art:1;Second Harvest|Set:INR|Art:1;Impact Tremors|Set:FDN|Art:1",
+   "p2battlefield=Cinder Glade|Set:MSC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Jungle Shrine|Set:ECC|Art:1|Tapped;Arcane Signet|Set:TRC|Art:1",
+   "p2exile=",
+   "p2command=Baylen, the Haymaker|Set:BLB|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Vivi Ornitier",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Baylen, the Haymaker",
+    "n": 1
+   }
+  ]
+ }
+}

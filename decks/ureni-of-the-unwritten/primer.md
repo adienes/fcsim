@@ -1,0 +1,12 @@
+## Gameplan
+
+A Temur Big-Mana Dragons deck built around **Ureni of the Unwritten** (`{4}{G}{U}{R}`).
+
+- **Mulligans:** Keep 3–4 lands with green mana plus 1–2 early ramp spells or Dragon cost reducers (`Sol Ring`, `Nature's Lore`, `Farseek`, `Cultivate`, `Kodama's Reach`, `Encroaching Dragonstorm`, `Dragonlord's Servant`, `Dragonspeaker Shaman`, `Urza's Incubator`, `Sarkhan, Soul Aflame`). Mulligan hands with fewer than 3 lands without cheap ramp, no green mana, or only 6+ MV Dragons.
+- **Core engine:** Ramp hard turns 1–4 and land a haste/draw enchantment (`Temur Ascendancy`, `Rhythm of the Wild`, `Dragon Tempest`, `Garruk's Uprising`, `Elemental Bond`) before casting **Ureni of the Unwritten**. Every time Ureni enters OR attacks, you look at the top 8 cards and put a Dragon directly onto the battlefield for free — so giving Ureni haste immediately yields **two** free Dragons on the turn it drops. `Hellkite Courser` cheats Ureni from the command zone with haste for two instant triggers!
+- **Mana acceleration & cheating:** Leverage `Temur Battlecrier`, `Frontier Siege`, `Goldspan Dragon`, `Old Gnawbone`, `Savage Ventmaw`, and `Ganax, Astral Hunter` to explode into multiple Dragons per turn. `Dracogenesis` makes every Dragon in hand free, while `Smuggler's Surprise` and `Selvala's Stampede` bypass mana costs and counterspells.
+- **Win conditions & synergies:**
+  1. **ETB burn:** `Terror of the Peaks`, `Scourge of Valkas`, and `Dragon Tempest` turn every Dragon drop (and `Miirym, Sentinel Wyrm` nonlegendary copies) into massive direct damage — amplified by `Twinflame Tyrant`.
+  2. **Overwhelming air force:** Swarm tokens with `Lathliss, Dragon Queen` and `Utvara Hellkite`, double Dragon damage with `Atarka, World Render` (14 flying trample commander damage from Ureni alone), or take extra combats with `Scourge of the Throne`.
+  3. **Utility Dragons:** Use `Ureni, the Song Unending` and `Dragonlord Atarka` to sweep opposing boards, `Marang River Regent` and `Hammerhead Tyrant` to bounce blockers/combo pieces, and `Thundermane Dragon` to chain Dragons off the top of your library.
+- **Interaction & threat assessment:** Answers are lean (`Counterspell`, `Beast Within`, `Chaos Warp`, `Rapid Hybridization`, `Reality Shift`, `Spit Flame`, `Blasphemous Act`) — save `Counterspell` and `Heroic Intervention` to protect Ureni or stop an opponent's winning combo/board wipe. Do NOT tap out for a slow draw spell when a lethal combo or infect player is threatening to untap and win.

@@ -2,3 +2,4 @@ schema = 1
 id = "kaalia-of-the-vast"
 name = "kaalia-of-the-vast"
 commanders = ["Kaalia of the Vast"]
+tags = ["aggro", "battlecruiser", "tribal"]

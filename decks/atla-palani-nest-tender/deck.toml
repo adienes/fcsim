@@ -2,3 +2,4 @@ schema = 1
 id = "atla-palani-nest-tender"
 name = "atla-palani-nest-tender"
 commanders = ["Atla Palani, Nest Tender"]
+tags = ["battlecruiser", "big-mana", "tribal"]

@@ -1,0 +1,2223 @@
+{
+ "id": "gandalf-c7537ef5-t23",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 23,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 29,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 59,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 185,
+      "name": "Mana Confluence",
+      "types": "Land",
+      "text": "{T}, Pay 1 life: Add one mana of any color."
+     },
+     {
+      "id": 186,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 187,
+      "name": "Kitsa, Otterball Elite",
+      "types": "Legendary Creature - Otter Wizard",
+      "text": "Vigilance\\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\n{T}: Draw a card, then discard a card.\\n{2}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if Kitsa's power is 3 or greater.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Vigilance",
+       "Prowess"
+      ]
+     },
+     {
+      "id": 188,
+      "name": "Spectator Seating",
+      "types": "Land",
+      "text": "Spectator Seating enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 189,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "power": 12,
+      "toughness": 15,
+      "counters": {
+       "+1/+1": 12
+      }
+     },
+     {
+      "id": 190,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 191,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 193,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 194,
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "text": "({T}: Add {U}, {R}, or {W}.)\\nRaugrin Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 195,
+      "name": "Gale, Waterdeep Prodigy",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\\nChoose a Background (You can have a Background as a second commander.)",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Choose a Background"
+      ]
+     },
+     {
+      "id": 196,
+      "name": "The One Ring",
+      "types": "Legendary Artifact",
+      "text": "Indestructible\\nWhen The One Ring enters, if you cast it, you gain protection from everything until your next turn.\\nAt the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.\\n{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
+      "keywords": [
+       "Indestructible"
+      ],
+      "counters": {
+       "Burden": 4
+      }
+     },
+     {
+      "id": 197,
+      "name": "Smuggler's Copter",
+      "types": "Artifact - Vehicle",
+      "text": "Flying\\nWhenever Smuggler's Copter attacks or blocks, you may draw a card. If you do, discard a card.\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Flying",
+       "Crew:1"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 199,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 200,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 22,
+    "mana_sources": [
+     "Mana Confluence: {T}, Pay 1 life: Add one mana of any color.",
+     "Otawara, Soaring City: {T}: Add {U}.",
+     "Spectator Seating: {T}: Add {R} or {W}.",
+     "Vivi Ornitier: {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each t…",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Raugrin Triome: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {R}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Island: {T}: Add {U}.",
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Harmonic Prodigy",
+     "Talrand, Sky Summoner",
+     "Disrupt Decorum",
+     "Time Warp",
+     "Fact or Fiction",
+     "Gifts Ungiven",
+     "Get Lost",
+     "Temporal Manipulation",
+     "Path to Exile",
+     "Will of the Jeskai",
+     "Ponder",
+     "Preordain",
+     "Urza's Ruinous Blast",
+     "Wooded Foothills",
+     "Sacred Foundry",
+     "Azorius Signet"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Harmonic Prodigy",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Talrand, Sky Summoner",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Disrupt Decorum",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Time Warp",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Fact or Fiction",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Gifts Ungiven",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Get Lost",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Temporal Manipulation",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Will of the Jeskai",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Urza's Ruinous Blast",
+      "types": "Legendary Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Wooded Foothills",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 16,
+    "exile": [
+     "Part the Waterveil",
+     "Sakashima the Impostor",
+     "Swords to Plowshares",
+     "Cyclonic Rift"
+    ]
+   },
+   {
+    "name": "Magda",
+    "life": 27,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 98,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 88,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Great Furnace",
+      "types": "Artifact Land",
+      "text": "{T}: Add {R}.",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Survivors' Encampment",
+      "types": "Land - Desert",
+      "text": "{T}: Add {C}.\\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Magda, Brazen Outlaw",
+      "types": "Legendary Creature - Dwarf Berserker",
+      "text": "Other Dwarves you control get +1/+0.\\nWhenever a Dwarf you control becomes tapped, create a Treasure token.\\nSacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
+      "is_commander": true,
+      "power": 2,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 97,
+      "name": "Firdoch Core",
+      "types": "Kindred Artifact - Shapeshifter (All)",
+      "text": "Changeling (This card is every creature type.)\\n{T}: Add one mana of any color.\\n{4}: This artifact becomes a 4/4 artifact creature until end of turn.",
+      "tapped": true,
+      "keywords": [
+       "Changeling"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Dwarven Armorer",
+      "types": "Creature - Dwarf",
+      "text": "{R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.",
+      "power": 1,
+      "toughness": 2,
+      "sick": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Mountain",
+     "Dwarven Trader",
+     "Sticky Fingers"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Dwarven Trader",
+      "types": "Creature - Dwarf",
+      "mana_value": 1
+     },
+     {
+      "name": "Sticky Fingers",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 3,
+    "exile": [
+     "Hellkite Tyrant"
+    ],
+    "known_hand": [
+     "Portal to Phyrexia",
+     "Return the Favor",
+     "Mountain"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 102,
+    "name": "Baral, Chief of Compliance",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 103,
+    "name": "The Emperor of Palamecia",
+    "mana_cost": "{U}{R}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Human Noble Wizard",
+    "oracle_text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.",
+    "faces": [
+     {
+      "name": "The Emperor of Palamecia",
+      "mana_cost": "{U}{R}",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "oracle_text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it."
+     },
+     {
+      "name": "The Lord Master of Hell",
+      "mana_cost": "no cost",
+      "types": "Legendary Creature - Demon Noble Wizard",
+      "oracle_text": "Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each opponent, where X is the number of noncreature, nonland cards in your graveyard."
+     }
+    ],
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 104,
+    "name": "Arcane Signet",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add one mana of any color in your commander's color identity."
+   },
+   {
+    "id": 105,
+    "name": "Generous Gift",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token."
+   },
+   {
+    "id": 106,
+    "name": "Raff, Weatherlight Stalwart",
+    "mana_cost": "{W}{U}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 107,
+    "name": "Expressive Iteration",
+    "mana_cost": "{U}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn."
+   },
+   {
+    "id": 108,
+    "name": "Karn's Temporal Sundering",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Legendary Sorcery",
+    "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nTarget player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering."
+   },
+   {
+    "id": 109,
+    "name": "Marsh Flats",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Pay 1 life, Sacrifice Marsh Flats: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Magda": 27
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 37,
+  "widest_choice": 19,
+  "extra_turns": 1,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Karn's Temporal Sundering {4}{U}{U}"
+  ],
+  "library": "any",
+  "runs": 15,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "confirm: 1"
+  ],
+  "unheard": 0,
+  "dropped": [
+   1,
+   2,
+   3
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Cast Karn's Temporal Sundering {4}{U}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Marsh Flats",
+      "kind": "play_land",
+      "card_id": 745
+     },
+     {
+      "index": 1,
+      "label": "Cast Baral, Chief of Compliance {1}{U}",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 2,
+      "label": "Cast The Emperor of Palamecia {U}{R}",
+      "kind": "cast",
+      "card_id": 704
+     },
+     {
+      "index": 3,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 4,
+      "label": "Cast Generous Gift {2}{W}",
+      "kind": "cast",
+      "card_id": 800
+     },
+     {
+      "index": 5,
+      "label": "Cast Raff, Weatherlight Stalwart {W}{U}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 6,
+      "label": "Cast Expressive Iteration {U}{R}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 7,
+      "label": "Cast Karn's Temporal Sundering {4}{U}{U}",
+      "kind": "cast",
+      "card_id": 738
+     },
+     {
+      "index": 8,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 9,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 10,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Karn's Temporal Sundering",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Gandalf (you), 29 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Magda, 27 life",
+      "id": 2
+     },
+     {
+      "index": 1,
+      "label": "Gandalf (you), 29 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Karn's Temporal Sundering",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Magda, Brazen Outlaw 2/1 (Magda's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Magda, Brazen Outlaw 2/1 (Magda's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Dwarf Berserker"
+     },
+     {
+      "index": 1,
+      "label": "Firdoch Core (Magda's, Battlefield)",
+      "id": 628,
+      "types": "Kindred Artifact - Shapeshifter (All)"
+     },
+     {
+      "index": 2,
+      "label": "Treasure Token (Magda's, Battlefield)",
+      "id": 846,
+      "types": "Artifact - Treasure"
+     },
+     {
+      "index": 3,
+      "label": "Dwarven Armorer 1/2 (Magda's, Battlefield)",
+      "id": 620,
+      "types": "Creature - Dwarf"
+     },
+     {
+      "index": 4,
+      "label": "Kitsa, Otterball Elite 1/3 (yours, Battlefield)",
+      "id": 740,
+      "types": "Legendary Creature - Otter Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Vivi Ornitier 12/15 (yours, Battlefield)",
+      "id": 789,
+      "types": "Legendary Creature - Wizard"
+     },
+     {
+      "index": 6,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 7,
+      "label": "Gale, Waterdeep Prodigy 1/3 (yours, Battlefield)",
+      "id": 798,
+      "types": "Legendary Creature - Human Wizard"
+     },
+     {
+      "index": 8,
+      "label": "The One Ring (yours, Battlefield)",
+      "id": 690,
+      "types": "Legendary Artifact"
+     },
+     {
+      "index": 9,
+      "label": "Smuggler's Copter (yours, Battlefield)",
+      "id": 683,
+      "types": "Artifact - Vehicle"
+     },
+     {
+      "index": 10,
+      "label": "Sol Ring (yours, Battlefield)",
+      "id": 775,
+      "types": "Artifact"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0,
+     2
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger)",
+     "Kitsa, Otterball Elite (trigger)",
+     "Gale, Waterdeep Prodigy (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Kitsa, Otterball Elite (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Gale, Waterdeep Prodigy (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Get Lost (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Fact or Fiction (yours, Graveyard)",
+      "id": 726,
+      "types": "Instant"
+     },
+     {
+      "index": 1,
+      "label": "Gifts Ungiven (yours, Graveyard)",
+      "id": 722,
+      "types": "Instant"
+     },
+     {
+      "index": 2,
+      "label": "Get Lost (yours, Graveyard)",
+      "id": 710,
+      "types": "Instant"
+     },
+     {
+      "index": 3,
+      "label": "Path to Exile (yours, Graveyard)",
+      "id": 774,
+      "types": "Instant"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Get Lost, paying its mana cost {1}{W}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Get Lost, paying its mana cost {1}{W}",
+      "id": 710,
+      "mana_value": 2,
+      "free": false,
+      "legal_now": true,
+      "costs_now": "{1}{W}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Get Lost",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Dwarven Armorer 1/2 (Magda's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Magda, Brazen Outlaw 2/1 (Magda's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Dwarf Berserker"
+     },
+     {
+      "index": 1,
+      "label": "Dwarven Armorer 1/2 (Magda's, Battlefield)",
+      "id": 620,
+      "types": "Creature - Dwarf"
+     },
+     {
+      "index": 2,
+      "label": "Kitsa, Otterball Elite 2/4 (yours, Battlefield)",
+      "id": 740,
+      "types": "Legendary Creature - Otter Wizard"
+     },
+     {
+      "index": 3,
+      "label": "Vivi Ornitier 13/16 (yours, Battlefield)",
+      "id": 789,
+      "types": "Legendary Creature - Wizard"
+     },
+     {
+      "index": 4,
+      "label": "Gandalf, Party Guest 3/4 (yours, Battlefield)",
+      "id": 403,
+      "types": "Legendary Creature - Avatar Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Gale, Waterdeep Prodigy 1/3 (yours, Battlefield)",
+      "id": 798,
+      "types": "Legendary Creature - Human Wizard"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger)",
+     "Kitsa, Otterball Elite (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Kitsa, Otterball Elite (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate Kitsa, Otterball Elite: {2}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if NICKNAME's power is 3 or greater.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 2,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 3,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate Kitsa, Otterball Elite: {2}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if NICKNAME's power is 3 or greater.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 2,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 3,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Baral, Chief of Compliance {1}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Marsh Flats",
+      "kind": "play_land",
+      "card_id": 745
+     },
+     {
+      "index": 1,
+      "label": "Cast Baral, Chief of Compliance {1}{U}",
+      "kind": "cast",
+      "card_id": 709
+     },
+     {
+      "index": 2,
+      "label": "Cast The Emperor of Palamecia {U}{R}",
+      "kind": "cast",
+      "card_id": 704
+     },
+     {
+      "index": 3,
+      "label": "Cast Arcane Signet {2}",
+      "kind": "cast",
+      "card_id": 703
+     },
+     {
+      "index": 4,
+      "label": "Cast Raff, Weatherlight Stalwart {W}{U}",
+      "kind": "cast",
+      "card_id": 761
+     },
+     {
+      "index": 5,
+      "label": "Cast Expressive Iteration {U}{R}",
+      "kind": "cast",
+      "card_id": 716
+     },
+     {
+      "index": 6,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 7,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 8,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Marsh Flats"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Marsh Flats",
+      "kind": "play_land",
+      "card_id": 745
+     },
+     {
+      "index": 1,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 2,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 3,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Expressive Iteration without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Generous Gift without paying its mana cost",
+      "id": 800,
+      "mana_value": 3,
+      "max_mana_value": 10,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Cast Expressive Iteration without paying its mana cost",
+      "id": 716,
+      "mana_value": 2,
+      "max_mana_value": 10,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 2,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0,
+     2
+    ],
+    "labels": [
+     "Vivi Ornitier (trigger)",
+     "Kitsa, Otterball Elite (trigger)",
+     "Gale, Waterdeep Prodigy (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Kitsa, Otterball Elite (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Vivi Ornitier (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Gale, Waterdeep Prodigy (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Fact or Fiction (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Fact or Fiction (yours, Graveyard)",
+      "id": 726,
+      "types": "Instant"
+     },
+     {
+      "index": 1,
+      "label": "Gifts Ungiven (yours, Graveyard)",
+      "id": 722,
+      "types": "Instant"
+     },
+     {
+      "index": 2,
+      "label": "Path to Exile (yours, Graveyard)",
+      "id": 774,
+      "types": "Instant"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "confirm",
+    "source": "Gale, Waterdeep Prodigy",
+    "title": "Cast the card this effect offers, or decline",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Decline: cast nothing"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Fact or Fiction, paying its mana cost {3}{U}",
+      "id": 726,
+      "mana_value": 4,
+      "free": false,
+      "legal_now": true,
+      "costs_now": "{2}{U}",
+      "payable_now": false
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Expressive Iteration",
+    "title": "Choose card(s) to put into hand",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Delay {1}{U} — Instant"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Delay {1}{U} — Instant",
+      "id": 772,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Baral's Expertise {3}{U}{U} — Sorcery",
+      "id": 708,
+      "mana_value": 5
+     },
+     {
+      "index": 2,
+      "label": "Island — Basic Land - Island",
+      "id": 733,
+      "mana_value": 0
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_cards",
+    "source": "Expressive Iteration",
+    "title": "Choose card(s) to put on the bottom of Gandalf library",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Island — Basic Land - Island"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Island — Basic Land - Island",
+      "id": 733,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Baral's Expertise {3}{U}{U} — Sorcery",
+      "id": 708,
+      "mana_value": 5
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ],
+    "labels": [
+     "Attack Magda, 24 life, 0 untapped creature(s)",
+     "Attack Magda, 24 life, 0 untapped creature(s)",
+     "Attack Magda, 24 life, 0 untapped creature(s)",
+     "Attack Magda, 24 life, 0 untapped creature(s)",
+     "Attack Magda, 24 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Magda, 24 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Magda, 24 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Magda, 24 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Magda, 24 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Magda, 24 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Kitsa, Otterball Elite 4/6 [Vigilance, Prowess]",
+      "id": 740
+     },
+     {
+      "group": 1,
+      "label": "Vivi Ornitier 15/18",
+      "id": 789
+     },
+     {
+      "group": 2,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 403
+     },
+     {
+      "group": 3,
+      "label": "Gale, Waterdeep Prodigy 1/3 [Choose a Background]",
+      "id": 798
+     },
+     {
+      "group": 4,
+      "label": "Smuggler's Copter 3/3 [Flying, Crew:1]",
+      "id": 683
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "confirm",
+    "source": "Smuggler's Copter",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Gandalf",
+    "round": 6,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+      "kind": "activate",
+      "card_id": 740
+     },
+     {
+      "index": 1,
+      "label": "Activate The One Ring: {T}: Put a burden counter on CARDNAME, then draw a card for each burden counter on CARDNAME.",
+      "kind": "activate",
+      "card_id": 690
+     },
+     {
+      "index": 2,
+      "label": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+      "kind": "activate",
+      "card_id": 683
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 745
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-000/evals/stage-1/pod-3/gen-000-cand-05/2026-12-20_214335_forge-gandalf-magda-avatar-aang-aang-ara_2326",
+  "game": 4,
+  "seed": 12326,
+  "turn": 23,
+  "lost": []
+ },
+ "position": {
+  "round": 6,
+  "names": [
+   "Magda",
+   "Gandalf"
+  ],
+  "board": [
+   "turn=23",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=27",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Portal to Phyrexia|Set:BRO|Art:1;Return the Favor|Set:SOA|Art:1;Mountain|Set:MDD|Art:1",
+   "p0library=Blood Moon|Set:WOT|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Holdout Settlement|Set:SCD|Art:1;Mountain|Set:MDD|Art:1;Treasure Vault|Set:HOC|Art:1;Urza's Saga|Set:MB2|Art:1;Maskwood Nexus|Set:DRC|Art:1;Sculpting Steel|Set:MOC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Roaming Throne|Set:LCI|Art:1;Mountain|Set:MDD|Art:1;Liquimetal Torque|Set:BRC|Art:1;Lotus Petal|Set:MB2|Art:1;Volatile Fault|Set:M3C|Art:1;Mountain|Set:MDD|Art:1;Dwarven Mine|Set:PLST|Art:1;Chaos Warp|Set:MBC|Art:1;Unlicensed Hearse|Set:OTP|Art:1;Bloodfire Dwarf|Set:APC|Art:1;Cursed Mirror|Set:FRC|Art:1;Mountain|Set:MDD|Art:1;Blasphemous Act|Set:MSC|Art:1;Lifecraft Engine|Set:DFT|Art:1;Springleaf Drum|Set:ECL|Art:1;Abrade|Set:TRC|Art:1;Liberated Dwarf|Set:JUD|Art:1;Dwarven Scorcher|Set:JUD|Art:1;Bottle-Cap Blast|Set:PIP|Art:1;Mountain|Set:MDD|Art:1;Flywheel Racer|Set:MOM|Art:1;Mutavault|Set:EOS|Art:1;Goldspan Dragon|Set:SOC|Art:1;Glóin, Dwarf Emissary|Set:LTR|Art:1;Deflecting Swat|Set:TLE|Art:1;Battered Golem|Set:5DN|Art:1;Xorn|Set:AFR|Art:1;Magda, the Hoardmaster|Set:OTJ|Art:1;Axgard Cavalry|Set:FDN|Art:1;Seize the Spoils|Set:SOS|Art:1;Dwarven Grunt|Set:PLST|Art:1;Mountain|Set:MDD|Art:1;Untimely Malfunction|Set:DSK|Art:1;God-Pharaoh's Statue|Set:PLST|Art:1;Sundering Eruption|Set:MH3|Art:1;Mox Opal|Set:AA2|Art:1;Vandalblast|Set:SLZ|Art:1;Plundering Barbarian|Set:AFR|Art:1;Jeska's Will|Set:SOA|Art:1;Mountain|Set:MDD|Art:1;Universal Automaton|Set:J22|Art:1;Three Tree Mascot|Set:FDN|Art:1;Vault Robber|Set:J22|Art:1;Clock of Omens|Set:PLST|Art:1;Gimli of the Glittering Caves|Set:LTC|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Simian Spirit Guide|Set:SLZ|Art:1;Barkform Harvester|Set:BLB|Art:1;Dwarven Mauler|Set:HOB|Art:1;Dwarven Bloodboiler|Set:PLST|Art:1;Cavern of Souls|Set:LCI|Art:1;Metallic Mimic|Set:MSC|Art:1;Arcane Signet|Set:TRC|Art:1;Galvanic Blast|Set:SPG|Art:1;Red Elemental Blast|Set:30A|Art:1;Adaptive Automaton|Set:FDN|Art:1;Óin the Brave|Set:HOB|Art:1;High-Speed Hoverbike|Set:NEO|Art:1;Mountain|Set:MDD|Art:1;Mines of Moria|Set:LTR|Art:1;Lightning Bolt|Set:SLZ|Art:1;Spark Mage|Set:ODY|Art:1;Pyroblast|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Academy Manufactor|Set:BLC|Art:1;Mountain|Set:MDD|Art:1;Enslaved Dwarf|Set:TOR|Art:1;Mountain|Set:MDD|Art:1;Clown Car|Set:SLZ|Art:1",
+   "p0graveyard=Mountain|Set:MDD|Art:1;Dwarven Trader|Set:HML|Art:1;Sticky Fingers|Set:PIP|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Great Furnace|Set:AA2|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Survivors' Encampment|Set:PLST|Art:1|Tapped;Magda, Brazen Outlaw|Set:KHM|Art:1|IsCommander|SummonSick;Firdoch Core|Set:ECL|Art:1|Tapped;T:c_a_treasure_sac;Dwarven Armorer|Set:FEM|Art:1|SummonSick",
+   "p0exile=Hellkite Tyrant|Set:FIC|Art:1|ExiledWith:780",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=29",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Baral, Chief of Compliance|Set:MUL|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Arcane Signet|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Expressive Iteration|Set:MSC|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Marsh Flats|Set:SPG|Art:1",
+   "p1library=Delay|Set:TSR|Art:1;Baral's Expertise|Set:TDC|Art:1;Island|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Talisman of Creativity|Set:TRC|Art:1;Flame of Anor|Set:HOC|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Land Tax|Set:SLZ|Art:1;Talisman of Progress|Set:TRC|Art:1;Surge to Victory|Set:SOC|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Mountain|Set:MDD|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Sea of Clouds|Set:TRC|Art:1;Savage Beating|Set:MAR|Art:1;Plains|Set:MDD|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Training Center|Set:TRC|Art:1;Flooded Strand|Set:MH3|Art:1;Lórien Revealed|Set:HOC|Art:1;Wizard's Staff|Set:HOB|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Polluted Delta|Set:MH3|Art:1;Exotic Orchard|Set:TRC|Art:1;City of Brass|Set:TMC|Art:1;Apex of Power|Set:AFC|Art:1;Island|Set:MDD|Art:1;Steam Vents|Set:TRK|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Island|Set:MDD|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Swan Song|Set:EOC|Art:1;River's Rebuke|Set:FDN|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Plaza of Heroes|Set:MSC|Art:1;Akroma's Will|Set:SOA|Art:1;Relic of Legends|Set:MSC|Art:1;Narset's Reversal|Set:TDC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Scalding Tarn|Set:SPG|Art:1;Comeuppance|Set:MAR|Art:1;Arid Mesa|Set:SPG|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Island|Set:MDD|Art:1;Ancestral Vision|Set:TDC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Brainstorm|Set:TRC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Command Tower|Set:TRC|Art:1;Misty Rainforest|Set:SPG|Art:1",
+   "p1graveyard=Harmonic Prodigy|Set:SOC|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Disrupt Decorum|Set:TRC|Art:1;Time Warp|Set:MSC|Art:1;Fact or Fiction|Set:FRC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Get Lost|Set:PSPL|Art:1;Temporal Manipulation|Set:MB2|Art:1;Path to Exile|Set:TRC|Art:1;Will of the Jeskai|Set:TDC|Art:1;Ponder|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Wooded Foothills|Set:MH3|Art:1;Sacred Foundry|Set:TRK|Art:1;Azorius Signet|Set:FRC|Art:1",
+   "p1battlefield=Mana Confluence|Set:EOS|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Spectator Seating|Set:MSC|Art:1;Vivi Ornitier|Set:FIN|Art:1|Counters:P1P1=12;Island|Set:MDD|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Island|Set:MDD|Art:1;Raugrin Triome|Set:IKO|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;The One Ring|Set:HOC|Art:1|Owner:P0|Counters:BURDEN=4;Smuggler's Copter|Set:NEC|Art:1|Owner:P0;Sol Ring|Set:TRC|Art:1;Island|Set:MDD|Art:1;Hallowed Fountain|Set:TRK|Art:1",
+   "p1exile=Part the Waterveil|Set:PIO|Art:1|Id:702|ExiledWith:702;Sakashima the Impostor|Set:PLST|Art:1|ExiledWith:494;Swords to Plowshares|Set:TRC|Art:1|Id:780|ExiledWith:839;Cyclonic Rift|Set:SOA|Art:1|ExiledWith:843",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Magda, Brazen Outlaw",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   }
+  ]
+ }
+}

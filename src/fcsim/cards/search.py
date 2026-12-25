@@ -100,9 +100,8 @@ def _term(text: str):
     return (lambda card: not test(card)) if negate else test
 
 
-def search(query: str, database: CardDatabase | None = None, *, limit: int = 25) -> dict:
-    """Cards matching a Scryfall-style query, most played in Commander first unless the query orders them otherwise."""
-    database = database or CardDatabase()
+def matching(query: str, database: CardDatabase) -> list[Card]:
+    """Every card matching a Scryfall-style query, most played in Commander first unless the query orders them otherwise."""
     # A term is key, operator and a value that may be a /regex with spaces/ or a "quoted phrase"; or a bare word or phrase.
     # No grouping with parentheses: `or` splits the whole query.
     words = [word.replace('"', "") for word in _WORDS.findall(query)]
@@ -130,6 +129,13 @@ def search(query: str, database: CardDatabase | None = None, *, limit: int = 25)
     key = {"edhrec": lambda c: c.edhrec_rank if c.edhrec_rank is not None else 10 ** 9, "usd": lambda c: c.price_usd if c.price_usd is not None else 10 ** 9,
            "mv": lambda c: c.mana_value, "cmc": lambda c: c.mana_value, "name": lambda c: c.name}[order]
     found.sort(key=lambda c: (key(c), c.name), reverse=descending)
+    return found
+
+
+def search(query: str, database: CardDatabase | None = None, *, limit: int = 25) -> dict:
+    """The first cards matching a Scryfall-style query, with what is worth showing of each."""
+    database = database or CardDatabase()
+    found = matching(query, database)
     return {"query": query, "total": len(found), "card_data": database.info().get("scryfall_updated_at", ""),
             "cards": [{"name": c.name, "mana_cost": c.mana_cost, "mana_value": c.mana_value, "type_line": " // ".join(f.type_line for f in c.faces),
                        "text": c.text, "color_identity": "".join(c.color_identity), "edhrec_rank": c.edhrec_rank, "price_usd": c.price_usd,

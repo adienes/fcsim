@@ -2,3 +2,4 @@ schema = 1
 id = "kefka-court-mage"
 name = "kefka-court-mage"
 commanders = ["Kefka, Court Mage // Kefka, Ruler of Ruin"]
+tags = ["blink", "combo", "control", "spellslinger"]

@@ -1,0 +1,1330 @@
+{
+ "id": "gandalf-f296a77e-t32",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 32,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 6,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 65,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 77,
+      "name": "Spectator Seating",
+      "types": "Land",
+      "text": "Spectator Seating enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 78,
+      "name": "Training Center",
+      "types": "Land",
+      "text": "Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 79,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 80,
+      "name": "Mystic Sanctuary",
+      "types": "Land - Island",
+      "text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+     },
+     {
+      "id": 81,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 82,
+      "name": "Minamo, School at Water's Edge",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\n{U}, {T}: Untap target legendary permanent."
+     },
+     {
+      "id": 83,
+      "name": "Veyran, Voice of Duality",
+      "types": "Legendary Creature - Efreet Wizard",
+      "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran, Voice of Duality gets +1/+1 until end of turn.\\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 84,
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {W}{U}."
+     },
+     {
+      "id": 85,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 87,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 88,
+      "name": "Gogo, Master of Mimicry",
+      "types": "Legendary Creature - Wizard",
+      "text": "{X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 89,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 90,
+      "name": "Sakashima the Impostor",
+      "types": "Legendary Creature - Elemental Avatar",
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 91,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 92,
+      "name": "Venat, Heart of Hydaelyn",
+      "types": "Legendary Creature - Elder Wizard",
+      "text": "Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.\\nHero's Sundering — {7}, {T}: Exile target nonland permanent. Transform Venat. Activate only as a sorcery.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 93,
+      "name": "Marsh Flats",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Marsh Flats: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 10,
+    "mana_sources": [
+     "Spectator Seating: {T}: Add {R} or {W}.",
+     "Training Center: {T}: Add {U} or {R}.",
+     "Island: {T}: Add {U}.",
+     "Mystic Sanctuary: {T}: Add {U}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Minamo, School at Water's Edge: {T}: Add {U}.",
+     "Azorius Signet: {1}, {T}: Add {W}{U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Preordain",
+     "Swords to Plowshares",
+     "Sea Gate Restoration",
+     "Balmor, Battlemage Captain",
+     "Baral's Expertise"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Preordain",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Sea Gate Restoration",
+      "types": "Sorcery",
+      "mana_value": 7
+     },
+     {
+      "name": "Balmor, Battlemage Captain",
+      "types": "Legendary Creature - Bird Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Baral's Expertise",
+      "types": "Sorcery",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Path to Exile",
+     "Chameleon, Master of Disguise (stash 1)",
+     "Savage Beating (stash 1)",
+     "Expressive Iteration",
+     "Karn's Temporal Sundering",
+     "Vraska, Soul of Stone",
+     "Time Warp",
+     "Mizzix's Mastery"
+    ]
+   },
+   {
+    "name": "Ashling",
+    "life": 11,
+    "alive": true,
+    "hand_count": 10,
+    "library_count": 70,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 210,
+      "name": "Ashling, the Limitless",
+      "mana_cost": "{2}{R}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Elemental permanent spells you cast from your hand have evoke {4}. (If you cast a spell for its evoke cost, it's sacrificed when it enters.)\\nWhenever you sacrifice a nontoken Elemental, create a token that's a copy of it. The token gains haste until end of turn. At the beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 198,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 199,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 200,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 201,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 202,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 203,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 204,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 188,
+      "name": "Opulent Palace",
+      "types": "Land",
+      "text": "Opulent Palace enters tapped.\\n{T}: Add {B}, {G}, or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 189,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 190,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 191,
+      "name": "Sodden Verdure",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nThis land enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 192,
+      "name": "Abundant Countryside",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell.\\n{6}, {T}: Create a 1/1 colorless Shapeshifter creature token with changeling. (It's every creature type.)",
+      "tapped": true
+     },
+     {
+      "id": 193,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 194,
+      "name": "Secluded Courtyard",
+      "types": "Land",
+      "text": "As Secluded Courtyard enters, choose a creature type.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature or creature card of the chosen type.",
+      "tapped": true,
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Elemental"
+     },
+     {
+      "id": 195,
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "text": "Path of Ancestry enters tapped.\\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Avenger of Zendikar",
+      "types": "Creature - Elemental",
+      "text": "When Avenger of Zendikar enters, create a 0/1 green Plant creature token for each land you control.\\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 205,
+      "name": "Frontier Bivouac",
+      "types": "Land",
+      "text": "Frontier Bivouac enters tapped.\\n{T}: Add {G}, {U}, or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 206,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 207,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Farseek",
+     "Cultivate",
+     "Ingot Chewer",
+     "Path to Exile",
+     "Mass of Mysteries"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Ingot Chewer",
+      "types": "Creature - Elemental",
+      "mana_value": 5
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Mass of Mysteries",
+      "types": "Legendary Creature - Elemental",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Vernal Sovereign (stash 1)",
+     "Fertile Ground (stash 1)"
+    ],
+    "known_hand": [
+     "Belonging",
+     "Chromatic Lantern",
+     "Swords to Plowshares",
+     "Overgrown Tomb",
+     "Fellwar Stone",
+     "Forest",
+     "Forest",
+     "Muldrotha, the Gravetide",
+     "Foundation Breaker",
+     "Animar, Soul of Elements"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mana Confluence",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}, Pay 1 life: Add one mana of any color."
+   },
+   {
+    "id": 2,
+    "name": "Wear // Tear",
+    "mana_cost": "{1}{R} // {W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "(Wear) Destroy target artifact.\\nFuse (You may cast one or both halves of this card from your hand.)\n\n(Tear) Destroy target enchantment.\\nFuse (You may cast one or both halves of this card from your hand.)",
+    "faces": [
+     {
+      "name": "Wear",
+      "mana_cost": "{1}{R}",
+      "types": "Instant",
+      "oracle_text": "Destroy target artifact.\\nFuse (You may cast one or both halves of this card from your hand.)"
+     },
+     {
+      "name": "Tear",
+      "mana_cost": "{W}",
+      "types": "Instant",
+      "oracle_text": "Destroy target enchantment.\\nFuse (You may cast one or both halves of this card from your hand.)"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Linvala, Shield of Sea Gate",
+    "mana_cost": "{1}{W}{U}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Angel Wizard",
+    "oracle_text": "Flying\\nAt the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.\\nSacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Kykar, Wind's Fury",
+    "mana_cost": "{1}{U}{R}{W}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Bird Wizard",
+    "oracle_text": "Flying\\nWhenever you cast a noncreature spell, create a 1/1 white Spirit creature token with flying.\\nSacrifice a Spirit: Add {R}.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Gale, Waterdeep Prodigy",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\\nChoose a Background (You can have a Background as a second commander.)",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 6,
+    "name": "Delay",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Ashling": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 10,
+  "widest_choice": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "always",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "8/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 159,
+  "opponents_questions": 14,
+  "opponents_answers": [
+   "choose_targets: 42",
+   "choose_action: 7"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Mana Confluence",
+      "kind": "play_land",
+      "card_id": 546
+     },
+     {
+      "index": 1,
+      "label": "Cast Wear (Wear // Tear) {1}{R}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 2,
+      "label": "Cast Wear // Tear {1}{W}{R}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 3,
+      "label": "Cast Linvala, Shield of Sea Gate {1}{W}{U}",
+      "kind": "cast",
+      "card_id": 544
+     },
+     {
+      "index": 4,
+      "label": "Cast Kykar, Wind's Fury {1}{U}{R}{W}",
+      "kind": "cast",
+      "card_id": 568
+     },
+     {
+      "index": 5,
+      "label": "Cast Gale, Waterdeep Prodigy {2}{U}",
+      "kind": "cast",
+      "card_id": 600
+     },
+     {
+      "index": 6,
+      "label": "Cast Balmor, Battlemage Captain {U}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 7,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 8,
+      "label": "Activate Venat, Heart of Hydaelyn: Hero's Sundering — {7}, {T}: Exile target nonland permanent. Transform NICKNAME. Activate only as a sorcery.",
+      "kind": "activate",
+      "card_id": 539
+     },
+     {
+      "index": 9,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Wear (Wear // Tear) {1}{R}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 1,
+      "label": "Cast Wear // Tear {1}{W}{R}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 2,
+      "label": "Activate Gogo, Master of Mimicry: {X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+      "kind": "activate",
+      "card_id": 525
+     },
+     {
+      "index": 3,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 4,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 5,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Gandalf, Party Guest",
+    "title": "Select a card to play",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Wear // Tear without paying its mana cost"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Wear // Tear without paying its mana cost",
+      "id": 512,
+      "mana_value": 3,
+      "max_mana_value": 8,
+      "free": true,
+      "legal_now": true,
+      "costs_now": "{0}",
+      "payable_now": true
+     },
+     {
+      "index": 1,
+      "label": "Decline: cast nothing",
+      "decline": true
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_entity",
+    "source": "Wear // Tear",
+    "title": "Choose how to play this card",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Wear (Wear // Tear) {1}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Wear (Wear // Tear) {1}{R}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 1,
+      "label": "Cast Tear (Wear // Tear) {W}",
+      "kind": "cast",
+      "card_id": 512
+     },
+     {
+      "index": 2,
+      "label": "Cast Wear // Tear {1}{W}{R}",
+      "kind": "cast",
+      "card_id": 512
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_targets",
+    "source": "Wear // Tear",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Sol Ring (Ashling's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Arcane Signet (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact"
+     },
+     {
+      "index": 1,
+      "label": "Azorius Signet (yours, Battlefield)",
+      "id": 508,
+      "types": "Artifact"
+     },
+     {
+      "index": 2,
+      "label": "Sol Ring (Ashling's, Battlefield)",
+      "id": 686,
+      "types": "Artifact"
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Ashling's, Battlefield)",
+      "id": 606,
+      "types": "Artifact"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Delay {1}{U}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 1,
+      "label": "Activate Gogo, Master of Mimicry: {X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+      "kind": "activate",
+      "card_id": 525
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Delay {1}{U}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 1,
+      "label": "Activate Gogo, Master of Mimicry: {X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+      "kind": "activate",
+      "card_id": 525
+     },
+     {
+      "index": 2,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 3,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 4,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Delay {1}{U}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 1,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 2,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ],
+    "labels": [
+     "Attack Ashling, 11 life, 0 untapped creature(s)",
+     "Attack Ashling, 11 life, 0 untapped creature(s)",
+     "Attack Ashling, 11 life, 0 untapped creature(s)",
+     "Attack Ashling, 11 life, 0 untapped creature(s)",
+     "Attack Ashling, 11 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Ashling, 11 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Ashling, 11 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Ashling, 11 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Ashling, 11 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Ashling, 11 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Veyran, Voice of Duality 4/4",
+      "id": 590
+     },
+     {
+      "group": 1,
+      "label": "Gandalf, Party Guest 3/4",
+      "id": 201
+     },
+     {
+      "group": 2,
+      "label": "Gogo, Master of Mimicry 2/4",
+      "id": 525
+     },
+     {
+      "group": 3,
+      "label": "Sakashima the Impostor 6/6",
+      "id": 570
+     },
+     {
+      "group": 4,
+      "label": "Venat, Heart of Hydaelyn 3/3",
+      "id": 539
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 548
+     },
+     {
+      "index": 1,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 2,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Gandalf",
+    "round": 8,
+    "turn": 32,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 548
+     },
+     {
+      "index": 1,
+      "label": "Activate Sakashima the Impostor: {2}{U}{U}: Return CARDNAME to its owner's hand at the beginning of the next end step.",
+      "kind": "activate",
+      "card_id": 570
+     },
+     {
+      "index": 2,
+      "label": "Activate Marsh Flats: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 547
+     },
+     {
+      "index": 3,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/023b/2026-12-21_170307_forge-gandalf-kefka-ashling-nekusar_3023",
+  "game": 1,
+  "seed": 3023,
+  "turn": 32,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Gandalf",
+   "Ashling"
+  ],
+  "board": [
+   "turn=32",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Mana Confluence|Set:EOS|Art:1;Wear // Tear|Set:PIO|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Kykar, Wind's Fury|Set:BLC|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Delay|Set:TSR|Art:1",
+   "p0library=Island|Set:MDD|Art:1;Mana Sculpt|Set:SOS|Art:1;Barrin, Tolarian Archmage|Set:J22|Art:1;Generous Gift|Set:SLZ|Art:1;Sea of Clouds|Set:TRC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Island|Set:MDD|Art:1;Ancestral Vision|Set:TDC|Art:1;Fact or Fiction|Set:FRC|Art:1;Relic of Legends|Set:MSC|Art:1;Akroma's Will|Set:SOA|Art:1;Talisman of Creativity|Set:TRC|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Will of the Jeskai|Set:TDC|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Mountain|Set:MDD|Art:1;Wooded Foothills|Set:MH3|Art:1;Cyclonic Rift|Set:SOA|Art:1;Command Tower|Set:TRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Plaza of Heroes|Set:MSC|Art:1;Boon of the Wish-Giver|Set:LTC|Art:1;Raugrin Triome|Set:IKO|Art:1;Flooded Strand|Set:MH3|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Gifts Ungiven|Set:2X2|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Sol Ring|Set:TRC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Chart a Course|Set:FDN|Art:1;Island|Set:MDD|Art:1;Temporal Manipulation|Set:MB2|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Vivi Ornitier|Set:FIN|Art:1;Surge to Victory|Set:SOC|Art:1;Scalding Tarn|Set:SPG|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Flame of Anor|Set:HOC|Art:1;Mountain|Set:MDD|Art:1;Arid Mesa|Set:SPG|Art:1;Plains|Set:MDD|Art:1;Brainstorm|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Sacred Foundry|Set:TRK|Art:1;Polluted Delta|Set:MH3|Art:1;River's Rebuke|Set:FDN|Art:1;Talisman of Progress|Set:TRC|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Narset's Reversal|Set:TDC|Art:1;Island|Set:MDD|Art:1;Ponder|Set:TRC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Part the Waterveil|Set:PIO|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Wizard's Staff|Set:HOB|Art:1;Plains|Set:MDD|Art:1;City of Brass|Set:TMC|Art:1;Fellwar Stone|Set:MBC|Art:1;Misty Rainforest|Set:SPG|Art:1",
+   "p0graveyard=Preordain|Set:SOA|Art:1;Swords to Plowshares|Set:TRC|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Baral's Expertise|Set:TDC|Art:1",
+   "p0battlefield=Spectator Seating|Set:MSC|Art:1;Training Center|Set:TRC|Art:1;Island|Set:MDD|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Arcane Signet|Set:TRC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Azorius Signet|Set:FRC|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Island|Set:MDD|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Island|Set:MDD|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Steam Vents|Set:TRK|Art:1;Venat, Heart of Hydaelyn|Set:FIN|Art:1;Marsh Flats|Set:SPG|Art:1",
+   "p0exile=Path to Exile|Set:TRC|Art:1|ExiledWith:518;Chameleon, Master of Disguise|Set:MSC|Art:1|ExiledWith:789|Counters:STASH=1;Savage Beating|Set:MAR|Art:1|ExiledWith:789|Counters:STASH=1;Expressive Iteration|Set:MSC|Art:1|Id:518|ExiledWith:412;Karn's Temporal Sundering|Set:DOM|Art:1|Id:540|ExiledWith:540;Vraska, Soul of Stone|Set:FRA|Art:1;Time Warp|Set:MSC|Art:1|ExiledWith:550;Mizzix's Mastery|Set:OTC|Art:1|Id:550|ExiledWith:550",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=11",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Belonging|Set:ECC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Fellwar Stone|Set:MBC|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Muldrotha, the Gravetide|Set:ECC|Art:1;Foundation Breaker|Set:ECC|Art:1;Animar, Soul of Elements|Set:2X2|Art:1",
+   "p1library=Breeding Pool|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Timeless Lotus|Set:ECC|Art:1;Rain-Slicked Copse|Set:TRC|Art:1;Haunting Voyage|Set:ECC|Art:1;Steam Vents|Set:TRK|Art:1;Stomping Ground|Set:TRK|Art:1;Kindred Summons|Set:ECC|Art:1;Incandescent Soulstoke|Set:ECC|Art:1;Temple Garden|Set:TRK|Art:1;Urza's Incubator|Set:MH3|Art:1;Sandsteppe Citadel|Set:ECC|Art:1;Lamentation|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Hallowed Fountain|Set:TRK|Art:1;Command Tower|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Jubilation|Set:ECC|Art:1;Kodama's Reach|Set:ECC|Art:1;Garruk's Uprising|Set:ECC|Art:1;Titan of Industry|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Panharmonicon|Set:DRC|Art:1;Fury|Set:ECC|Art:1;Yarok, the Desecrated|Set:ECC|Art:1;Blasphemous Act|Set:MSC|Art:1;Eclipsed Flamekin|Set:ECL|Art:1;Flamebraider|Set:ECL|Art:1;Blood Crypt|Set:TRK|Art:1;Maelstrom Wanderer|Set:ECC|Art:1;Reality Shift|Set:TRC|Art:1;Risen Reef|Set:ECC|Art:1;Ancient Ziggurat|Set:ECC|Art:1;Impulsivity|Set:ECC|Art:1;Jegantha, the Wellspring|Set:ECC|Art:1;Omnath, Locus of the Roil|Set:ECC|Art:1;Subterfuge|Set:ECC|Art:1;Primal Beyond|Set:ECC|Art:1;Twinflame Travelers|Set:ECL|Art:1;Unclaimed Territory|Set:MSC|Art:1;Cream of the Crop|Set:ECC|Art:1;Descendants' Fury|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Greater Good|Set:MSC|Art:1;Savage Lands|Set:MSC|Art:1;Seaside Citadel|Set:TRC|Art:1;Smokebraider|Set:ECC|Art:1;Shriekmaw|Set:ECC|Art:1;Faeburrow Elder|Set:ECC|Art:1;Flamekin Harbinger|Set:PLST|Art:1;Ashling's Command|Set:ECL|Art:1;Endurance|Set:ECC|Art:1;Springleaf Parade|Set:ECC|Art:1;Distant Melody|Set:ECC|Art:1;Sunderflock|Set:ECL|Art:1;Elemental Bond|Set:TLE|Art:1;Mulldrifter|Set:SLZ|Art:1;Champion of the Path|Set:ECL|Art:1;Forest|Set:MDD|Art:1;Jungle Shrine|Set:ECC|Art:1;Omnath, Locus of Rage|Set:ECC|Art:1;Horde of Notions|Set:ECC|Art:1;Return of the Wildspeaker|Set:ECC|Art:1;Flamekin Village|Set:ECC|Art:1;Opal Palace|Set:SOC|Art:1;Greenwarden of Murasa|Set:ECC|Art:1;Cavalier of Thorns|Set:ECC|Art:1;Realmwalker|Set:ECC|Art:1",
+   "p1graveyard=Farseek|Set:PF27|Art:1;Cultivate|Set:TRC|Art:1;Ingot Chewer|Set:ECC|Art:1;Path to Exile|Set:TRC|Art:1;Mass of Mysteries|Set:ECC|Art:1",
+   "p1battlefield=Opulent Palace|Set:ECC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Sodden Verdure|Set:TRC|Art:1|Tapped;Abundant Countryside|Set:ECC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Secluded Courtyard|Set:MSC|Art:1|Tapped|ChosenType:Elemental;Path of Ancestry|Set:TRC|Art:1|Tapped;Avenger of Zendikar|Set:ECC|Art:1|Tapped;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;T:g_0_1_plant|Tapped|Counters:P1P1=1;Frontier Bivouac|Set:ECC|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Arcane Signet|Set:TRC|Art:1",
+   "p1exile=Vernal Sovereign|Set:ECC|Art:1|ExiledWith:789|Counters:STASH=1;Fertile Ground|Set:ECC|Art:1|ExiledWith:789|Counters:STASH=1",
+   "p1command=Ashling, the Limitless|Set:ECC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 12,
+    "of": "Muldrotha, the Gravetide",
+    "except": {
+     "AddTypes": "Legendary",
+     "AddSVars": "TrigReturnSak",
+     "Choices": "Creature.Other",
+     "SpellDescription": "You may have CARDNAME enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return this creature to its owner's hand at the beginning of the next end step.\"",
+     "NewName": "Sakashima the Impostor",
+     "AddAbilities": "ReturnSakashima",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Ashling, the Limitless",
+    "n": 1
+   }
+  ]
+ }
+}

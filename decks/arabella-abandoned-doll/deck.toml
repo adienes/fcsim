@@ -2,3 +2,4 @@ schema = 1
 id = "arabella-abandoned-doll"
 name = "arabella-abandoned-doll"
 commanders = ["Arabella, Abandoned Doll"]
+tags = ["aggro", "burn", "go-wide", "tokens"]

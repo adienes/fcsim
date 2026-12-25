@@ -1,0 +1,1667 @@
+{
+ "id": "ashling-477cf2af-t20",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Ashling",
+ "commander": [
+  "Ashling, the Limitless"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 20,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Ashling",
+  "priority_player": "Ashling",
+  "viewer": "Ashling",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Ashling",
+    "life": 15,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 85,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Isshin, Two Heavens as One": 7
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 90,
+      "name": "Sandsteppe Citadel",
+      "types": "Land",
+      "text": "Sandsteppe Citadel enters tapped.\\n{T}: Add {W}, {B}, or {G}."
+     },
+     {
+      "id": 91,
+      "name": "Primal Beyond",
+      "types": "Land",
+      "text": "As Primal Beyond enters, you may reveal an Elemental card from your hand. If you don't, Primal Beyond enters tapped.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast an Elemental spell or activate an ability of an Elemental."
+     },
+     {
+      "id": 92,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 93,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 94,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 95,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 96,
+      "name": "Champion of the Path",
+      "types": "Creature - Elemental Sorcerer",
+      "text": "As an additional cost to cast this spell, behold an Elemental and exile it. (Exile an Elemental you control or an Elemental card from your hand.)\\nWhenever another Elemental you control enters, it deals damage equal to its power to each opponent.\\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.",
+      "power": 7,
+      "toughness": 3
+     },
+     {
+      "id": 97,
+      "name": "Ashling, the Limitless",
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "text": "Elemental permanent spells you cast from your hand have evoke {4}. (If you cast a spell for its evoke cost, it's sacrificed when it enters.)\\nWhenever you sacrifice a nontoken Elemental, create a token that's a copy of it. The token gains haste until end of turn. At the beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}.",
+      "is_commander": true,
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 99,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Sandsteppe Citadel: {T}: Add {W}, {B}, or {G}.",
+     "Primal Beyond: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast an Elemental spell or activate an ability of an Elemental.",
+     "Forest: {T}: Add {G}.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Endurance"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Endurance",
+      "types": "Creature - Elemental Incarnation",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 1,
+    "exile": [
+     "Yarok, the Desecrated",
+     "Flamebraider"
+    ],
+    "known_library": [
+     {
+      "name": "Cavalier of Thorns",
+      "from_top": 1
+     },
+     {
+      "name": "Flamekin Harbinger",
+      "from_bottom": 1
+     },
+     {
+      "name": "Cream of the Crop",
+      "from_top": 2
+     },
+     {
+      "name": "Command Tower",
+      "from_bottom": 2
+     },
+     {
+      "name": "Shriekmaw",
+      "from_top": 3
+     },
+     {
+      "name": "Breeding Pool",
+      "from_bottom": 3
+     },
+     {
+      "name": "Kodama's Reach",
+      "from_top": 4
+     },
+     {
+      "name": "Impulsivity",
+      "from_bottom": 4
+     },
+     {
+      "name": "Cultivate",
+      "from_top": 5
+     },
+     {
+      "name": "Greater Good",
+      "from_bottom": 5
+     },
+     {
+      "name": "Swamp",
+      "from_top": 6
+     },
+     {
+      "name": "Hallowed Fountain",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Return of the Wildspeaker",
+      "from_bottom": 7
+     },
+     {
+      "name": "Foundation Breaker",
+      "from_top": 8
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 8
+     },
+     {
+      "name": "Abundant Countryside",
+      "from_top": 9
+     },
+     {
+      "name": "Chromatic Lantern",
+      "from_bottom": 9
+     },
+     {
+      "name": "Arcane Signet",
+      "from_top": 10
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 10
+     },
+     {
+      "name": "Farseek",
+      "from_top": 11
+     },
+     {
+      "name": "Elemental Bond",
+      "from_bottom": 11
+     },
+     {
+      "name": "Forest",
+      "from_top": 12
+     },
+     {
+      "name": "Path of Ancestry",
+      "from_bottom": 12
+     },
+     {
+      "name": "Fertile Ground",
+      "from_top": 13
+     },
+     {
+      "name": "Panharmonicon",
+      "from_bottom": 13
+     },
+     {
+      "name": "Omnath, Locus of Rage",
+      "from_top": 14
+     },
+     {
+      "name": "Vernal Sovereign",
+      "from_bottom": 14
+     },
+     {
+      "name": "Unclaimed Territory",
+      "from_top": 15
+     },
+     {
+      "name": "Path to Exile",
+      "from_bottom": 15
+     },
+     {
+      "name": "Plains",
+      "from_top": 16
+     },
+     {
+      "name": "Risen Reef",
+      "from_bottom": 16
+     },
+     {
+      "name": "Sodden Verdure",
+      "from_top": 17
+     },
+     {
+      "name": "Subterfuge",
+      "from_bottom": 17
+     },
+     {
+      "name": "Forest",
+      "from_top": 18
+     },
+     {
+      "name": "Animar, Soul of Elements",
+      "from_bottom": 18
+     },
+     {
+      "name": "Opulent Palace",
+      "from_top": 19
+     },
+     {
+      "name": "Garruk's Uprising",
+      "from_bottom": 19
+     },
+     {
+      "name": "Seaside Citadel",
+      "from_top": 20
+     },
+     {
+      "name": "Blood Crypt",
+      "from_bottom": 20
+     },
+     {
+      "name": "Springleaf Parade",
+      "from_top": 21
+     },
+     {
+      "name": "Haunting Voyage",
+      "from_bottom": 21
+     },
+     {
+      "name": "Muldrotha, the Gravetide",
+      "from_top": 22
+     },
+     {
+      "name": "Twinflame Travelers",
+      "from_bottom": 22
+     },
+     {
+      "name": "Swords to Plowshares",
+      "from_top": 23
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 23
+     },
+     {
+      "name": "Eclipsed Flamekin",
+      "from_top": 24
+     },
+     {
+      "name": "Smokebraider",
+      "from_bottom": 24
+     },
+     {
+      "name": "Descendants' Fury",
+      "from_top": 25
+     },
+     {
+      "name": "Exotic Orchard",
+      "from_bottom": 25
+     },
+     {
+      "name": "Urza's Incubator",
+      "from_top": 26
+     },
+     {
+      "name": "Maelstrom Wanderer",
+      "from_bottom": 26
+     },
+     {
+      "name": "Mass of Mysteries",
+      "from_top": 27
+     },
+     {
+      "name": "Omnath, Locus of the Roil",
+      "from_bottom": 27
+     },
+     {
+      "name": "Steam Vents",
+      "from_top": 28
+     },
+     {
+      "name": "Savage Lands",
+      "from_bottom": 28
+     },
+     {
+      "name": "Fellwar Stone",
+      "from_top": 29
+     },
+     {
+      "name": "Kindred Summons",
+      "from_bottom": 29
+     },
+     {
+      "name": "Greenwarden of Murasa",
+      "from_top": 30
+     },
+     {
+      "name": "Sunderflock",
+      "from_bottom": 30
+     },
+     {
+      "name": "Timeless Lotus",
+      "from_top": 31
+     },
+     {
+      "name": "Horde of Notions",
+      "from_bottom": 31
+     },
+     {
+      "name": "Mountain",
+      "from_top": 32
+     },
+     {
+      "name": "Jegantha, the Wellspring",
+      "from_bottom": 32
+     },
+     {
+      "name": "Jungle Shrine",
+      "from_top": 33
+     },
+     {
+      "name": "Rain-Slicked Copse",
+      "from_bottom": 33
+     },
+     {
+      "name": "Faeburrow Elder",
+      "from_top": 34
+     },
+     {
+      "name": "Fury",
+      "from_bottom": 34
+     },
+     {
+      "name": "Flamekin Village",
+      "from_top": 35
+     },
+     {
+      "name": "Avenger of Zendikar",
+      "from_bottom": 35
+     },
+     {
+      "name": "Ancient Ziggurat",
+      "from_top": 36
+     },
+     {
+      "name": "Realmwalker",
+      "from_bottom": 36
+     },
+     {
+      "name": "Belonging",
+      "from_top": 37
+     },
+     {
+      "name": "Reality Shift",
+      "from_bottom": 37
+     },
+     {
+      "name": "Lamentation",
+      "from_top": 38
+     },
+     {
+      "name": "Blasphemous Act",
+      "from_bottom": 38
+     },
+     {
+      "name": "Ingot Chewer",
+      "from_top": 39
+     },
+     {
+      "name": "Jubilation",
+      "from_bottom": 39
+     },
+     {
+      "name": "Titan of Industry",
+      "from_top": 40
+     },
+     {
+      "name": "Incandescent Soulstoke",
+      "from_bottom": 40
+     },
+     {
+      "name": "Ashling's Command",
+      "from_top": 41
+     },
+     {
+      "name": "Overgrown Tomb",
+      "from_bottom": 41
+     },
+     {
+      "name": "Temple Garden",
+      "from_top": 42
+     },
+     {
+      "name": "Distant Melody",
+      "from_bottom": 42
+     },
+     {
+      "name": "Frontier Bivouac",
+      "from_top": 43
+     }
+    ]
+   },
+   {
+    "name": "Isshin",
+    "life": 26,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 87,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 201,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 202,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 203,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 204,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 208,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 209,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 210,
+      "name": "Human Token",
+      "types": "Creature - Human",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 193,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 194,
+      "name": "Vault of Champions",
+      "types": "Land",
+      "text": "Vault of Champions enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Voice of Victory",
+      "types": "Creature - Human Bard",
+      "text": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\\nYour opponents can't cast spells during your turn.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Mobilize:2"
+      ]
+     },
+     {
+      "id": 196,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Hanweir Garrison",
+      "types": "Creature - Human Soldier",
+      "text": "Whenever Hanweir Garrison attacks, create two 1/1 red Human creature tokens that are tapped and attacking.\\n(Melds with Hanweir Battlements.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 198,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 199,
+      "name": "Isshin, Two Heavens as One",
+      "types": "Legendary Creature - Human Samurai",
+      "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 205,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 206,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 207,
+      "name": "Fervent Charge",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control attacks, it gets +2/+2 until end of turn."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Boros Charm",
+     "Blasphemous Act",
+     "Rising of the Day"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Opal Palace",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add {C}.\\n{1}, {T}: Add one mana of any color in your commander's color identity. If you spend this mana to cast your commander, it enters with a number of additional +1/+1 counters on it equal to the number of times it's been cast from the command zone this game."
+   },
+   {
+    "id": 2,
+    "name": "Secluded Courtyard",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "As Secluded Courtyard enters, choose a creature type.\\n{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature or creature card of the chosen type."
+   },
+   {
+    "id": 3,
+    "name": "Mulldrifter",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Creature - Elemental",
+    "oracle_text": "Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Isshin": 26
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 13,
+  "widest_choice": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Mulldrifter {2}{U}",
+   "Play Secluded Courtyard",
+   "Cast Cavalier of Thorns {4}"
+  ],
+  "library": "shown",
+  "runs": 13,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   3
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Cast Mulldrifter {2}{U}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Opal Palace",
+      "kind": "play_land",
+      "card_id": 567
+     },
+     {
+      "index": 1,
+      "label": "Play Secluded Courtyard",
+      "kind": "play_land",
+      "card_id": 583
+     },
+     {
+      "index": 2,
+      "label": "Cast Mulldrifter {4}{U}",
+      "kind": "cast",
+      "card_id": 564
+     },
+     {
+      "index": 3,
+      "label": "Cast Mulldrifter {2}{U}",
+      "kind": "cast",
+      "card_id": 564
+     },
+     {
+      "index": 4,
+      "label": "Cast Mulldrifter {4}",
+      "kind": "cast",
+      "card_id": 564
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0,
+     2
+    ],
+    "labels": [
+     "Mulldrifter (trigger)",
+     "Champion of the Path (trigger)",
+     "Mulldrifter (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Mulldrifter (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Mulldrifter (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Mulldrifter (trigger)",
+     "Champion of the Path (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Mulldrifter (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Secluded Courtyard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Opal Palace",
+      "kind": "play_land",
+      "card_id": 567
+     },
+     {
+      "index": 1,
+      "label": "Play Secluded Courtyard",
+      "kind": "play_land",
+      "card_id": 583
+     },
+     {
+      "index": 2,
+      "label": "Cast Cavalier of Thorns {2}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 3,
+      "label": "Cast Cavalier of Thorns {4}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 4,
+      "label": "Cast Cream of the Crop {1}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 5,
+      "label": "Cast Shriekmaw {4}{B}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 6,
+      "label": "Cast Shriekmaw {1}{B}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 7,
+      "label": "Cast Shriekmaw {4}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 8,
+      "label": "Cast Kodama's Reach {2}{G}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "Secluded Courtyard",
+    "title": "Choose a Creature",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Elemental"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Elemental"
+     },
+     {
+      "index": 1,
+      "label": "Sorcerer"
+     },
+     {
+      "index": 2,
+      "label": "Knight"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Cavalier of Thorns {4}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Cavalier of Thorns {2}{G}{G}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 1,
+      "label": "Cast Cavalier of Thorns {4}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 2,
+      "label": "Cast Cream of the Crop {1}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 3,
+      "label": "Cast Shriekmaw {4}{B}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 4,
+      "label": "Cast Shriekmaw {1}{B}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 5,
+      "label": "Cast Shriekmaw {4}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 6,
+      "label": "Cast Kodama's Reach {2}{G}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "labels": [
+     "Champion of the Path (trigger)",
+     "Cavalier of Thorns (trigger)",
+     "Cavalier of Thorns (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Cavalier of Thorns (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Cavalier of Thorns (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Cavalier of Thorns",
+    "title": "Choose card(s) to put into battlefield",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Abundant Countryside — Land"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Swamp — Basic Land - Swamp",
+      "id": 593,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Island — Basic Land - Island",
+      "id": 552,
+      "mana_value": 0
+     },
+     {
+      "index": 2,
+      "label": "Abundant Countryside — Land",
+      "id": 504,
+      "mana_value": 0
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Ashling, the Limitless (trigger)",
+     "Cavalier of Thorns (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Ashling, the Limitless (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Cavalier of Thorns (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Cavalier of Thorns",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Mulldrifter 2/2 (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Endurance 3/4 (yours, Graveyard)",
+      "id": 524,
+      "types": "Creature - Elemental Incarnation"
+     },
+     {
+      "index": 1,
+      "label": "Mulldrifter 2/2 (yours, Graveyard)",
+      "id": 564,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 2,
+      "label": "Cultivate (yours, Graveyard)",
+      "id": 519,
+      "types": "Sorcery"
+     },
+     {
+      "index": 3,
+      "label": "Swamp (yours, Graveyard)",
+      "id": 593,
+      "types": "Basic Land - Swamp"
+     },
+     {
+      "index": 4,
+      "label": "Island (yours, Graveyard)",
+      "id": 552,
+      "types": "Basic Land - Island"
+     },
+     {
+      "index": 5,
+      "label": "Foundation Breaker 2/2 (yours, Graveyard)",
+      "id": 539,
+      "types": "Creature - Elemental"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Champion of the Path (trigger)",
+     "Cavalier of Thorns (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Cavalier of Thorns (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Cavalier of Thorns",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Shriekmaw {1}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Cream of the Crop {1}{G}",
+      "kind": "cast",
+      "card_id": 518
+     },
+     {
+      "index": 1,
+      "label": "Cast Shriekmaw {1}{B}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 2,
+      "label": "Cast Shriekmaw {4}",
+      "kind": "cast",
+      "card_id": 584
+     },
+     {
+      "index": 3,
+      "label": "Cast Kodama's Reach {2}{G}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "labels": [
+     "Champion of the Path (trigger)",
+     "Shriekmaw (trigger)",
+     "Shriekmaw (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Shriekmaw (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Shriekmaw (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Shriekmaw",
+    "title": "Choose targets",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Hanweir Garrison 2/3 (Isshin's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path 7/3 (yours, Battlefield)",
+      "id": 515,
+      "types": "Creature - Elemental Sorcerer",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Ashling, the Limitless 2/3 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 842,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Cavalier of Thorns 5/6 (yours, Battlefield)",
+      "id": 844,
+      "types": "Creature - Elemental Knight",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Voice of Victory 1/3 (Isshin's, Battlefield)",
+      "id": 698,
+      "types": "Creature - Human Bard",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Hanweir Garrison 2/3 (Isshin's, Battlefield)",
+      "id": 642,
+      "types": "Creature - Human Soldier",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Human Token 1/1 (Isshin's, Battlefield) (4 copies)",
+      "id": 818,
+      "types": "Creature - Human",
+      "copies": 4
+     },
+     {
+      "index": 7,
+      "label": "Human Token 1/1 (Isshin's, Battlefield) (3 copies)",
+      "id": 837,
+      "types": "Creature - Human",
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Champion of the Path (trigger)",
+     "Shriekmaw (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Shriekmaw (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Shriekmaw",
+    "title": "Choose targets",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Voice of Victory 1/3 (Isshin's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Champion of the Path 7/3 (yours, Battlefield)",
+      "id": 515,
+      "types": "Creature - Elemental Sorcerer",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Ashling, the Limitless 2/3 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental Sorcerer",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 842,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Cavalier of Thorns 5/6 (yours, Battlefield)",
+      "id": 844,
+      "types": "Creature - Elemental Knight",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Voice of Victory 1/3 (Isshin's, Battlefield)",
+      "id": 698,
+      "types": "Creature - Human Bard",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Human Token 1/1 (Isshin's, Battlefield) (4 copies)",
+      "id": 818,
+      "types": "Creature - Human",
+      "copies": 4
+     },
+     {
+      "index": 6,
+      "label": "Human Token 1/1 (Isshin's, Battlefield) (3 copies)",
+      "id": 837,
+      "types": "Creature - Human",
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Ashling",
+    "round": 6,
+    "turn": 20,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ],
+    "labels": [
+     "Attack Isshin, 6 life, 0 untapped creature(s)",
+     "Attack Isshin, 6 life, 0 untapped creature(s)",
+     "Attack Isshin, 6 life, 0 untapped creature(s)",
+     "Attack Isshin, 6 life, 0 untapped creature(s)",
+     "Attack Isshin, 6 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Isshin, 6 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Isshin, 6 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Isshin, 6 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Isshin, 6 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Isshin, 6 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Champion of the Path 7/3",
+      "id": 515
+     },
+     {
+      "group": 1,
+      "label": "Ashling, the Limitless 2/3",
+      "id": 201
+     },
+     {
+      "group": 2,
+      "label": "Mulldrifter 2/2 [Flying, Evoke:2 U, Haste]",
+      "id": 842
+     },
+     {
+      "group": 3,
+      "label": "Cavalier of Thorns 5/6 [Reach, Haste]",
+      "id": 844
+     },
+     {
+      "group": 4,
+      "label": "Shriekmaw 3/2 [Fear, Evoke:1 B, Haste]",
+      "id": 846
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-pilots/games/sonnet-v20/games20/games/000/2026-12-22_120807_forge-gandalf-isshin-teval-ashling_7000",
+  "game": 1,
+  "seed": 7000,
+  "turn": 20,
+  "lost": [
+   "Ashling: Flameshape (424)'s Effect: For as long as those cards remain exiled, you may play them if you control a Wizard."
+  ]
+ },
+ "position": {
+  "round": 6,
+  "names": [
+   "Ashling",
+   "Isshin"
+  ],
+  "board": [
+   "turn=20",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=15",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Opal Palace|Set:SOC|Art:1;Secluded Courtyard|Set:MSC|Art:1;Mulldrifter|Set:SLZ|Art:1",
+   "p0library=Cavalier of Thorns|Set:ECC|Art:1;Cream of the Crop|Set:ECC|Art:1;Shriekmaw|Set:ECC|Art:1;Kodama's Reach|Set:ECC|Art:1;Cultivate|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Island|Set:MDD|Art:1;Foundation Breaker|Set:ECC|Art:1;Abundant Countryside|Set:ECC|Art:1;Arcane Signet|Set:TRC|Art:1;Farseek|Set:PF27|Art:1;Forest|Set:MDD|Art:1;Fertile Ground|Set:ECC|Art:1;Omnath, Locus of Rage|Set:ECC|Art:1;Unclaimed Territory|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Sodden Verdure|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Opulent Palace|Set:ECC|Art:1;Seaside Citadel|Set:TRC|Art:1;Springleaf Parade|Set:ECC|Art:1;Muldrotha, the Gravetide|Set:ECC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Eclipsed Flamekin|Set:ECL|Art:1;Descendants' Fury|Set:ECC|Art:1;Urza's Incubator|Set:MH3|Art:1;Mass of Mysteries|Set:ECC|Art:1;Steam Vents|Set:TRK|Art:1;Fellwar Stone|Set:MBC|Art:1;Greenwarden of Murasa|Set:ECC|Art:1;Timeless Lotus|Set:ECC|Art:1;Mountain|Set:MDD|Art:1;Jungle Shrine|Set:ECC|Art:1;Faeburrow Elder|Set:ECC|Art:1;Flamekin Village|Set:ECC|Art:1;Ancient Ziggurat|Set:ECC|Art:1;Belonging|Set:ECC|Art:1;Lamentation|Set:ECC|Art:1;Ingot Chewer|Set:ECC|Art:1;Titan of Industry|Set:ECC|Art:1;Ashling's Command|Set:ECL|Art:1;Temple Garden|Set:TRK|Art:1;Frontier Bivouac|Set:ECC|Art:1;Distant Melody|Set:ECC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Incandescent Soulstoke|Set:ECC|Art:1;Jubilation|Set:ECC|Art:1;Blasphemous Act|Set:MSC|Art:1;Reality Shift|Set:TRC|Art:1;Realmwalker|Set:ECC|Art:1;Avenger of Zendikar|Set:ECC|Art:1;Fury|Set:ECC|Art:1;Rain-Slicked Copse|Set:TRC|Art:1;Jegantha, the Wellspring|Set:ECC|Art:1;Horde of Notions|Set:ECC|Art:1;Sunderflock|Set:ECL|Art:1;Kindred Summons|Set:ECC|Art:1;Savage Lands|Set:MSC|Art:1;Omnath, Locus of the Roil|Set:ECC|Art:1;Maelstrom Wanderer|Set:ECC|Art:1;Exotic Orchard|Set:TRC|Art:1;Smokebraider|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Twinflame Travelers|Set:ECL|Art:1;Haunting Voyage|Set:ECC|Art:1;Blood Crypt|Set:TRK|Art:1;Garruk's Uprising|Set:ECC|Art:1;Animar, Soul of Elements|Set:2X2|Art:1;Subterfuge|Set:ECC|Art:1;Risen Reef|Set:ECC|Art:1;Path to Exile|Set:TRC|Art:1;Vernal Sovereign|Set:ECC|Art:1;Panharmonicon|Set:DRC|Art:1;Path of Ancestry|Set:TRC|Art:1;Elemental Bond|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Chromatic Lantern|Set:MBC|Art:1;Forest|Set:MDD|Art:1;Return of the Wildspeaker|Set:ECC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Greater Good|Set:MSC|Art:1;Impulsivity|Set:ECC|Art:1;Breeding Pool|Set:TRK|Art:1;Command Tower|Set:TRC|Art:1;Flamekin Harbinger|Set:PLST|Art:1",
+   "p0graveyard=Endurance|Set:ECC|Art:1",
+   "p0battlefield=Sandsteppe Citadel|Set:ECC|Art:1;Primal Beyond|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Champion of the Path|Set:ECL|Art:1|Id:515;Ashling, the Limitless|Set:ECC|Art:1|IsCommander;Stomping Ground|Set:TRK|Art:1",
+   "p0exile=Yarok, the Desecrated|Set:ECC|Art:1|ExiledWith:477;Flamebraider|Set:ECL|Art:1|ExiledWith:515",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=26",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Boros Charm|Set:FDN|Art:1;Blasphemous Act|Set:MSC|Art:1;Rising of the Day|Set:LTR|Art:1",
+   "p1library=Path to Exile|Set:TRC|Art:1;Skullclamp|Set:TRC|Art:1;Ingris Stingerquill|Set:FRA|Art:1;Anim Pakal, Thousandth Moon|Set:LCI|Art:1;Sun Titan|Set:TRC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Within Range|Set:TDC|Art:1;Sundown Pass|Set:SOS|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Godless Shrine|Set:TRK|Art:1;Talisman of Conviction|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Caesar, Legion's Emperor|Set:PIP|Art:1;Path of Ancestry|Set:TRC|Art:1;Akroma's Will|Set:SOA|Art:1;Zurgo Stormrender|Set:TDC|Art:1;Nomad Outpost|Set:TRC|Art:1;Boros Signet|Set:AA1|Art:1;Breena, the Demagogue|Set:SOC|Art:1;Ainok Strike Leader|Set:TDC|Art:1;Dolmen Gate|Set:SPG|Art:1;Curse of Opulence|Set:TDC|Art:1;Arcane Signet|Set:TRC|Art:1;Hero of Bladehold|Set:TDC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Orzhov Signet|Set:AA1|Art:1;Chaos Warp|Set:MBC|Art:1;Windcrag Siege|Set:FRC|Art:1;Audacious Thief|Set:J25|Art:1;Commissar Severina Raine|Set:40K|Art:1;Mishra, Claimed by Gix|Set:BRO|Art:1;Karlach, Fury of Avernus|Set:CLB|Art:1;Goldspan Dragon|Set:SOC|Art:1;Sword of the Animist|Set:FIC|Art:1;Alesha, Who Laughs at Fate|Set:FDN|Art:1;Generous Gift|Set:SLZ|Art:1;Vandalblast|Set:SLZ|Art:1;Isolated Chapel|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Farewell|Set:FIC|Art:1;Battlefield Forge|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Otharri, Suns' Glory|Set:ONC|Art:1;Kellogg, Dangerous Mind|Set:PIP|Art:1;Mountain|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Arid Mesa|Set:SPG|Art:1;Flawless Maneuver|Set:FRC|Art:1;Shattered Sanctum|Set:SOS|Art:1;Myrel, Shield of Argive|Set:BRO|Art:1;Sol Ring|Set:TRC|Art:1;Etali, Primal Storm|Set:FDN|Art:1;Aurelia, the Law Above|Set:MKM|Art:1;Swamp|Set:MDD|Art:1;Mardu Ascendancy|Set:KTK|Art:1;Damn|Set:AA2|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Firebender Ascension|Set:TLA|Art:1;Krenko, Tin Street Kingpin|Set:J25|Art:1;Adeline, Resplendent Cathar|Set:TDC|Art:1;Mountain|Set:MDD|Art:1;Iroas, God of Victory|Set:PIO|Art:1;Captain Lannery Storm|Set:OTC|Art:1;Savai Triome|Set:IKO|Art:1;Plains|Set:MDD|Art:1;Spectator Seating|Set:MSC|Art:1;Luxury Suite|Set:MSC|Art:1;Aurelia, the Warleader|Set:FDN|Art:1;Despark|Set:FRC|Art:1;Plains|Set:MDD|Art:1;Smoldering Marsh|Set:TRC|Art:1;Caves of Koilos|Set:FRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Mardu Siegebreaker|Set:TDM|Art:1;Skyknight Vanguard|Set:PLST|Art:1;Anguished Unmaking|Set:TRC|Art:1;Blood Crypt|Set:TRK|Art:1;Clifftop Retreat|Set:TRC|Art:1;Exotic Orchard|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Brutal Hordechief|Set:C16|Art:1;Lightning Greaves|Set:TRC|Art:1;Reconnaissance|Set:ACR|Art:1;Swamp|Set:MDD|Art:1",
+   "p1graveyard=",
+   "p1battlefield=Sacred Foundry|Set:TRK|Art:1|Tapped;Vault of Champions|Set:TRC|Art:1|Tapped;Voice of Victory|Set:TDM|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Hanweir Garrison|Set:INR|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Isshin, Two Heavens as One|Set:NEO|Art:1|IsCommander|Tapped;T:r_1_1_human|Tapped;T:r_1_1_human|Tapped;T:r_1_1_human|Tapped;T:r_1_1_human|Tapped;Plains|Set:MDD|Art:1|Tapped;Talisman of Indulgence|Set:TRC|Art:1|Tapped;Fervent Charge|Set:PIP|Art:1;T:r_1_1_human|Tapped|SummonSick;T:r_1_1_human|Tapped|SummonSick;T:r_1_1_human|Tapped|SummonSick",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Isshin, Two Heavens as One",
+    "n": 7,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Ashling, the Limitless",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Isshin, Two Heavens as One",
+    "n": 1
+   }
+  ]
+ }
+}

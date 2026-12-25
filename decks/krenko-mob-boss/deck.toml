@@ -1,0 +1,5 @@
+schema = 1
+id = "krenko-mob-boss"
+name = "krenko-mob-boss"
+commanders = ["Krenko, Mob Boss"]
+tags = ["aggro", "go-wide", "tokens", "tribal"]

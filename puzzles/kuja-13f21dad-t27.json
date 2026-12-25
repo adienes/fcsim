@@ -1,0 +1,1259 @@
+{
+ "id": "kuja-13f21dad-t27",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kuja",
+ "commander": [
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 27,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Kuja",
+  "priority_player": "Kuja",
+  "viewer": "Kuja",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kuja",
+    "life": 31,
+    "alive": true,
+    "hand_count": 9,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 207,
+      "name": "Kuja, Genome Sorcerer",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Mutant Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "At the beginning of your end step, create a tapped 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\" Then if you control four or more Wizards, transform Kuja."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 198,
+      "name": "Rabbit Token",
+      "types": "Creature - Rabbit",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 201,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 203,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 195,
+      "name": "Lindblum, Industrial Regency",
+      "types": "Land - Town",
+      "text": "This land enters tapped.\\n{T}: Add {R}."
+     },
+     {
+      "id": 196,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 197,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+     },
+     {
+      "id": 199,
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}."
+     },
+     {
+      "id": 200,
+      "name": "Gleeful Arsonist",
+      "types": "Creature - Human Wizard",
+      "text": "Whenever an opponent casts a noncreature spell, Gleeful Arsonist deals damage equal to its power to that player.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 202,
+      "name": "Collective Inferno",
+      "types": "Enchantment",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nAs this enchantment enters, choose a creature type.\\nDouble all damage that sources you control of the chosen type would deal.",
+      "keywords": [
+       "Convoke",
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Wizard"
+     },
+     {
+      "id": 204,
+      "name": "Blazemire Verge",
+      "types": "Land",
+      "text": "{T}: Add {B}.\\n{T}: Add {R}. Activate only if you control a Swamp or a Mountain."
+     },
+     {
+      "id": 205,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 206,
+      "name": "City on Fire",
+      "types": "Enchantment",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nIf a source you control would deal damage to a permanent or player, it deals triple that damage instead.",
+      "keywords": [
+       "Convoke"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Lindblum, Industrial Regency: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Talisman of Indulgence: {T}: Add {C}. / {T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you.",
+     "Bojuka Bog: {T}: Add {B}.",
+     "Blazemire Verge: {T}: Add {B}. / {T}: Add {R}. Activate only if you control a Swamp or a Mountain.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Ms. Bumbleflower",
+    "life": 28,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 79,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 299,
+      "name": "Rabbit Token",
+      "types": "Creature - Rabbit",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 300,
+      "name": "Rabbit Token",
+      "types": "Creature - Rabbit",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 301,
+      "name": "Rabbit Token",
+      "types": "Creature - Rabbit",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 302,
+      "name": "Rabbit Token",
+      "types": "Creature - Rabbit",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 308,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 295,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 296,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Swiftfoot Boots",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has hexproof and haste.\\nEquip {1}",
+      "attached_to": "Ms. Bumbleflower",
+      "attached_to_id": 304,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 298,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Canopy Vista",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nCanopy Vista enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 304,
+      "name": "Ms. Bumbleflower",
+      "types": "Legendary Creature - Rabbit Citizen",
+      "text": "Vigilance\\nWhenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 8,
+      "equipped_by": [
+       "Swiftfoot Boots"
+      ],
+      "keywords": [
+       "Vigilance",
+       "Haste",
+       "Hexproof"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 306,
+      "name": "Yavimaya Coast",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you."
+     },
+     {
+      "id": 307,
+      "name": "Jolrael, Mwonvuli Recluse",
+      "types": "Legendary Creature - Human Druid",
+      "text": "Whenever you draw your second card each turn, create a 2/2 green Cat creature token.\\n{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards in your hand.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 309,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 310,
+      "name": "Prairie Stream",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nPrairie Stream enters tapped unless you control two or more basic lands."
+     },
+     {
+      "id": 311,
+      "name": "Body of Knowledge",
+      "types": "Creature - Avatar",
+      "text": "Body of Knowledge's power and toughness are each equal to the number of cards in your hand.\\nYou have no maximum hand size.\\nWhenever Body of Knowledge is dealt damage, draw that many cards.",
+      "tapped": true,
+      "power": 7,
+      "toughness": 7,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 312,
+      "name": "Tamiyo, Field Researcher",
+      "types": "Legendary Planeswalker - Tamiyo",
+      "text": "[+1]: Choose up to two target creatures. Until your next turn, whenever either of those creatures deals combat damage, you draw a card.\\n[-2]: Tap up to two target nonland permanents. They don't untap during their controller's next untap step.\\n[-7]: Draw three cards. You get an emblem with \"You may cast spells from your hand without paying their mana costs.\"",
+      "counters": {
+       "Loyalty": 2
+      }
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 2,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Tempt with Bunnies",
+     "Island",
+     "Wedding Ring"
+    ],
+    "known_hand": [
+     "Farseek",
+     "Promise of Loyalty",
+     "Arcane Signet",
+     "Selvala, Explorer Returned",
+     "Kutzil, Malamet Exemplar",
+     "Forest"
+    ]
+   },
+   {
+    "name": "Betor",
+    "life": 12,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 82,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Ms. Bumbleflower": 3
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 93,
+      "name": "Elephant Token",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 95,
+      "name": "Elephant Token",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 88,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "tapped": true,
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 91,
+      "name": "Sunpetal Grove",
+      "types": "Land",
+      "text": "Sunpetal Grove enters tapped unless you control a Forest or a Plains.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Overgrown Farmland",
+      "types": "Land",
+      "text": "Overgrown Farmland enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Dragonlord Dromoka",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "This spell can't be countered.\\nFlying, lifelink\\nYour opponents can't cast spells during your turn.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 7,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Niv-Mizzet, Ghost Counsel",
+      "types": "Legendary Creature - Spirit Dragon",
+      "text": "Flying\\nWhenever you gain life, you may pay that much life. If you do, draw that many cards.\\n{T}: Each opponent loses 1 life and you gain 1 life.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 100,
+      "name": "Authority of the Consuls",
+      "types": "Enchantment",
+      "text": "Creatures your opponents control enter tapped.\\nWhenever a creature an opponent controls enters, you gain 1 life."
+     },
+     {
+      "id": 101,
+      "name": "Betor, Ancestor's Voice",
+      "types": "Legendary Creature - Spirit Dragon",
+      "text": "Flying, lifelink\\nAt the beginning of your end step, put a number of +1/+1 counters on up to one other target creature you control equal to the amount of life you gained this turn. Return up to one target creature card with mana value less than or equal to the amount of life you lost this turn from your graveyard to the battlefield.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 5,
+      "sick": true,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Priest of Fell Rites",
+      "types": "Creature - Human Warlock",
+      "text": "{T}, Pay 3 life, Sacrifice Priest of Fell Rites: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.\\nUnearth {3}{W}{B} ({3}{W}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Unearth:3 W B"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Path to Exile"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 1,
+    "known_hand": [
+     "Brushland",
+     "Terrasymbiosis",
+     "Phyrexian Arena",
+     "Temple Garden"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 105,
+    "name": "Flashback",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 106,
+    "name": "Lightning Greaves",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}"
+   },
+   {
+    "id": 107,
+    "name": "Thrill of Possibility",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, discard a card.\\nDraw two cards."
+   },
+   {
+    "id": 108,
+    "name": "Cornered by Black Mages",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target opponent sacrifices a creature of their choice.\\nCreate a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\""
+   },
+   {
+    "id": 109,
+    "name": "Wizard's Lightning",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "This spell costs {2} less to cast if you control a Wizard.\\nWizard's Lightning deals 3 damage to any target."
+   },
+   {
+    "id": 110,
+    "name": "Black Mage's Rod",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\\nEquipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types.\\nEquip {3}"
+   },
+   {
+    "id": 111,
+    "name": "Roaming Throne",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact Creature - Golem",
+    "oracle_text": "Ward {2}\\nAs Roaming Throne enters, choose a creature type.\\nRoaming Throne is the chosen type in addition to its other types.\\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 112,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 113,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 20
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Betor": 12,
+   "Ms. Bumbleflower": 28
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 6,
+  "widest_choice": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "12/20"
+ },
+ "proof": {
+  "plays": [
+   "Play Mountain",
+   "Cast Wizard's Lightning {2}{R}",
+   "Cast Flashback {R}",
+   "Cast Wizard's Lightning {2}{R} from graveyard"
+  ],
+  "library": "any",
+  "runs": 48,
+  "opponents_questions": 13,
+  "opponents_answers": [
+   "choose_entity: 13"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Mountain"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 561
+     },
+     {
+      "index": 1,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 563
+     },
+     {
+      "index": 2,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 549
+     },
+     {
+      "index": 3,
+      "label": "Cast Thrill of Possibility {1}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 4,
+      "label": "Cast Cornered by Black Mages {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 5,
+      "label": "Cast Wizard's Lightning {2}{R}",
+      "costs_now": "{R}",
+      "kind": "cast",
+      "card_id": 602
+     },
+     {
+      "index": 6,
+      "label": "Cast Black Mage's Rod {1}{B}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 7,
+      "label": "Cast Roaming Throne {4}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 8,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R} from command",
+      "costs_now": "{4}{B}{R}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Cast Wizard's Lightning {2}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 549
+     },
+     {
+      "index": 1,
+      "label": "Cast Thrill of Possibility {1}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 2,
+      "label": "Cast Cornered by Black Mages {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 3,
+      "label": "Cast Wizard's Lightning {2}{R}",
+      "costs_now": "{R}",
+      "kind": "cast",
+      "card_id": 602
+     },
+     {
+      "index": 4,
+      "label": "Cast Black Mage's Rod {1}{B}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 5,
+      "label": "Cast Roaming Throne {4}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 6,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R} from command",
+      "costs_now": "{4}{B}{R}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Wizard's Lightning",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Betor, 12 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Betor, 12 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Kuja (you), 31 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Ms. Bumbleflower, 28 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Birds of Paradise 0/1 (Betor's, Battlefield)",
+      "id": 411,
+      "types": "Creature - Bird",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Elephant Token 3/3 (Betor's, Battlefield) (2 copies)",
+      "id": 831,
+      "types": "Creature - Elephant",
+      "copies": 2
+     },
+     {
+      "index": 5,
+      "label": "Dragonlord Dromoka 5/7 (Betor's, Battlefield)",
+      "id": 429,
+      "types": "Legendary Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Niv-Mizzet, Ghost Counsel 4/4 (Betor's, Battlefield)",
+      "id": 460,
+      "types": "Legendary Creature - Spirit Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Betor, Ancestor's Voice 3/5 (Betor's, Battlefield)",
+      "id": 100,
+      "types": "Legendary Creature - Spirit Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Priest of Fell Rites 2/2 (Betor's, Battlefield)",
+      "id": 469,
+      "types": "Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Rabbit Token 1/1 (yours, Battlefield)",
+      "id": 813,
+      "types": "Creature - Rabbit",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Gleeful Arsonist 1/2 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Wizard Token 0/1 (yours, Battlefield) (2 copies)",
+      "id": 824,
+      "types": "Creature - Wizard",
+      "copies": 2
+     },
+     {
+      "index": 12,
+      "label": "Rabbit Token 1/1 (Ms. Bumbleflower's, Battlefield) (4 copies)",
+      "id": 809,
+      "types": "Creature - Rabbit",
+      "copies": 4
+     },
+     {
+      "index": 13,
+      "label": "Jolrael, Mwonvuli Recluse 1/2 (Ms. Bumbleflower's, Battlefield)",
+      "id": 745,
+      "types": "Legendary Creature - Human Druid",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Cat Token 2/2 (Ms. Bumbleflower's, Battlefield)",
+      "id": 835,
+      "types": "Creature - Cat",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Birds of Paradise 0/1 (Ms. Bumbleflower's, Battlefield)",
+      "id": 706,
+      "types": "Creature - Bird",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Body of Knowledge 7/7 (Ms. Bumbleflower's, Battlefield)",
+      "id": 707,
+      "types": "Creature - Avatar",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Tamiyo, Field Researcher (Ms. Bumbleflower's, Battlefield)",
+      "id": 787,
+      "types": "Legendary Planeswalker - Tamiyo",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Flashback {R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Flashback {R}",
+      "kind": "cast",
+      "card_id": 535
+     },
+     {
+      "index": 1,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 549
+     },
+     {
+      "index": 2,
+      "label": "Cast Thrill of Possibility {1}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 3,
+      "label": "Cast Cornered by Black Mages {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 4,
+      "label": "Cast Black Mage's Rod {1}{B}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 5,
+      "label": "Cast Roaming Throne {4}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 6,
+      "label": "Cast Kuja, Genome Sorcerer {2}{B}{R} from command",
+      "costs_now": "{4}{B}{R}",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Cast Wizard's Lightning {2}{R} from graveyard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 549
+     },
+     {
+      "index": 1,
+      "label": "Cast Thrill of Possibility {1}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 2,
+      "label": "Cast Cornered by Black Mages {1}{B}{B}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 3,
+      "label": "Cast Black Mage's Rod {1}{B}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 4,
+      "label": "Cast Roaming Throne {4}",
+      "kind": "cast",
+      "card_id": 574
+     },
+     {
+      "index": 5,
+      "label": "Cast Wizard's Lightning {2}{R} from graveyard",
+      "costs_now": "{R}",
+      "kind": "cast",
+      "card_id": 602
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 27,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Wizard's Lightning",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Ms. Bumbleflower, 4 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Kuja (you), 31 life",
+      "id": 1,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Ms. Bumbleflower, 4 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Rabbit Token 1/1 (yours, Battlefield)",
+      "id": 813,
+      "types": "Creature - Rabbit",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Gleeful Arsonist 1/2 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Human Wizard",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Wizard Token 0/1 (yours, Battlefield) (2 copies)",
+      "id": 824,
+      "types": "Creature - Wizard",
+      "copies": 2
+     },
+     {
+      "index": 5,
+      "label": "Rabbit Token 1/1 (Ms. Bumbleflower's, Battlefield) (4 copies)",
+      "id": 809,
+      "types": "Creature - Rabbit",
+      "copies": 4
+     },
+     {
+      "index": 6,
+      "label": "Jolrael, Mwonvuli Recluse 1/2 (Ms. Bumbleflower's, Battlefield)",
+      "id": 745,
+      "types": "Legendary Creature - Human Druid",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Cat Token 2/2 (Ms. Bumbleflower's, Battlefield)",
+      "id": 835,
+      "types": "Creature - Cat",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Birds of Paradise 0/1 (Ms. Bumbleflower's, Battlefield)",
+      "id": 706,
+      "types": "Creature - Bird",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Body of Knowledge 7/7 (Ms. Bumbleflower's, Battlefield)",
+      "id": 707,
+      "types": "Creature - Avatar",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Tamiyo, Field Researcher (Ms. Bumbleflower's, Battlefield)",
+      "id": 787,
+      "types": "Legendary Planeswalker - Tamiyo",
+      "copies": 1
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-001/evals/stage-1/pod-4/gen-001-cand-05/2026-12-21_021823_forge-gandalf-betor-ms-bumbleflower-kuja_2426",
+  "game": 2,
+  "seed": 112426,
+  "turn": 27,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Betor",
+   "Kuja",
+   "Ms. Bumbleflower"
+  ],
+  "board": [
+   "turn=27",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=12",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Brushland|Set:FIC|Art:1;Terrasymbiosis|Set:EOE|Art:1;Phyrexian Arena|Set:FDC|Art:1;Temple Garden|Set:TRK|Art:1",
+   "p0library=Exemplar of Light|Set:FDN|Art:1;Overgrown Tomb|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Isolated Chapel|Set:TRC|Art:1;Staff of Compleation|Set:TDC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Cultivate|Set:TRC|Art:1;Essence Warden|Set:LTC|Art:1;Swamp|Set:MDD|Art:1;Heroic Intervention|Set:TRC|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1;Moseo, Vein's New Dean|Set:SOS|Art:1;Windswept Heath|Set:MH3|Art:1;Soul's Attendant|Set:LTC|Art:1;Elves of Deep Shadow|Set:PLST|Art:1;Swamp|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Buried Alive|Set:MH3|Art:1;Talisman of Resilience|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Eerie Ultimatum|Set:SPG|Art:1;Black Market Connections|Set:MSC|Art:1;Dark Confidant|Set:FIN|Art:1;Vito, Thorn of the Dusk Rose|Set:SLZ|Art:1;Indatha Triome|Set:IKO|Art:1;Feed the Swarm|Set:SLZ|Art:1;Envoy of the Ancestors|Set:MH3|Art:1;Verdant Catacombs|Set:SPG|Art:1;Canopy Vista|Set:TRC|Art:1;Toxic Deluge|Set:TRC|Art:1;Doom Whisperer|Set:MKC|Art:1;Vilis, Broker of Blood|Set:J25|Art:1;Vault of the Archangel|Set:TDC|Art:1;Haywire Mite|Set:SOC|Art:1;Soul Warden|Set:SPG|Art:1;Rhox Faithmender|Set:TDC|Art:1;Lunar Convocation|Set:BLB|Art:1;Kwia Vigorbloom|Set:FRA|Art:1;Enduring Tenacity|Set:DSK|Art:1;Nature's Lore|Set:TRC|Art:1;Beledros Witherbloom|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Anguished Unmaking|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Archangel of Thune|Set:PIO|Art:1;Rodolf Duskbringer|Set:J25|Art:1;Llanowar Wastes|Set:SOC|Art:1;Scheming Silvertongue|Set:SOS|Art:1;Exotic Orchard|Set:TRC|Art:1;Bloodthirsty Conqueror|Set:FDN|Art:1;Talisman of Unity|Set:AA1|Art:1;Woodland Cemetery|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Bitter Triumph|Set:TRC|Art:1;Reanimate|Set:MAR|Art:1;Swords to Plowshares|Set:TRC|Art:1;Sandsteppe Citadel|Set:ECC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Caves of Koilos|Set:FRC|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Darkstar Augur|Set:BLB|Art:1;Plains|Set:MDD|Art:1;Marsh Flats|Set:SPG|Art:1;Forest|Set:MDD|Art:1;Sylvan Library|Set:SPG|Art:1;Farseek|Set:PF27|Art:1;Disciple of Freyalise|Set:MH3|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Lathiel, the Bounteous Dawn|Set:MUL|Art:1;Command Tower|Set:TRC|Art:1;Ripples of Undeath|Set:MH3|Art:1;Bolas's Citadel|Set:MB2|Art:1;Children of Korlis|Set:TSR|Art:1;Celestine, the Living Saint|Set:40K|Art:1;Bojuka Bog|Set:SOC|Art:1;Fell the Profane|Set:MH3|Art:1;Selfless Spirit|Set:SOC|Art:1;Kutzil, Malamet Exemplar|Set:LCI|Art:1;Infernal Grasp|Set:SOC|Art:1",
+   "p0graveyard=Path to Exile|Set:TRC|Art:1",
+   "p0battlefield=Godless Shrine|Set:TRK|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Birds of Paradise|Set:SLZ|Art:1|Tapped;Sunpetal Grove|Set:TRC|Art:1|Tapped;Overgrown Farmland|Set:FRA|Art:1|Tapped;T:g_3_3_elephant;Swamp|Set:MDD|Art:1|Tapped;T:g_3_3_elephant;Swamp|Set:MDD|Art:1|Tapped;Dragonlord Dromoka|Set:TDC|Art:1|Tapped;Niv-Mizzet, Ghost Counsel|Set:FRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Authority of the Consuls|Set:FIC|Art:1;Betor, Ancestor's Voice|Set:TDC|Art:1|IsCommander|SummonSick;Priest of Fell Rites|Set:FIC|Art:1|SummonSick",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=31",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Flashback|Set:SOS|Art:1;Lightning Greaves|Set:TRC|Art:1;Thrill of Possibility|Set:TRC|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Wizard's Lightning|Set:DOM|Art:1;Black Mage's Rod|Set:FIN|Art:1;Roaming Throne|Set:LCI|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1",
+   "p1library=Mountain|Set:MDD|Art:1;Coruscation Mage|Set:BLB|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Guttersnipe|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Rakdos Charm|Set:EOC|Art:1;Mind Stone|Set:TRC|Art:1;Untimely Malfunction|Set:DSK|Art:1;Read the Bones|Set:PIO|Art:1;Abrade|Set:TRC|Art:1;Terminate|Set:TRC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Fiery Inscription|Set:LTR|Art:1;Big Score|Set:MSC|Art:1;Demand Answers|Set:MKM|Art:1;Transpose|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Night's Whisper|Set:TRC|Art:1;Seething Song|Set:C21|Art:1;Blood Crypt|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Queen Brahne|Set:FIN|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Vandalblast|Set:SLZ|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Sol Ring|Set:TRC|Art:1;Laughing Mad|Set:FIN|Art:1;Fellwar Stone|Set:MBC|Art:1;Mana Geyser|Set:SOC|Art:1;Haunted Ridge|Set:FRA|Art:1;Firebrand Archer|Set:FDN|Art:1;Foreboding Ruins|Set:TRC|Art:1;Graven Cairns|Set:FIC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Tainted Peak|Set:DSC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Circle of Power|Set:FIN|Art:1;Sign in Blood|Set:FDC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Feed the Swarm|Set:SLZ|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Swamp|Set:MDD|Art:1;Ruby Medallion|Set:MH3|Art:1;Dark Ritual|Set:SLZ|Art:1;Bedevil|Set:MSC|Art:1;Blasphemous Act|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Deadly Dispute|Set:MSC|Art:1;Jeska's Will|Set:SOA|Art:1;Swamp|Set:MDD|Art:1;Unexpected Windfall|Set:PW27|Art:1;Dualcaster Mage|Set:SPG|Art:1;Grab the Prize|Set:DSK|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Path of Ancestry|Set:TRC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Light Up the Stage|Set:DSC|Art:1;Vivi's Persistence|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Faithless Looting|Set:SOC|Art:1;Dark Confidant|Set:FIN|Art:1;Luxury Suite|Set:MSC|Art:1;Boltwave|Set:FDN|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Rakdos Signet|Set:FRC|Art:1;Artist's Talent|Set:BLB|Art:1;Mysidian Elder|Set:FIN|Art:1",
+   "p1graveyard=",
+   "p1battlefield=Lindblum, Industrial Regency|Set:FIN|Art:1;Swamp|Set:MDD|Art:1;Talisman of Indulgence|Set:TRC|Art:1;T:w_1_1_rabbit;Bojuka Bog|Set:SOC|Art:1|Id:514;Gleeful Arsonist|Set:DSC|Art:1;T:b_0_1_wizard_snipe;Collective Inferno|Set:ECL|Art:1|ChosenType:Wizard;T:b_0_1_wizard_snipe;Blazemire Verge|Set:DSK|Art:1;Mountain|Set:MDD|Art:1;City on Fire|Set:MOM|Art:1",
+   "p1exile=",
+   "p1command=Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=28",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Farseek|Set:PF27|Art:1;Promise of Loyalty|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Selvala, Explorer Returned|Set:BLC|Art:1;Kutzil, Malamet Exemplar|Set:LCI|Art:1;Forest|Set:MDD|Art:1",
+   "p2library=Secret Rendezvous|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Heroic Intervention|Set:TRC|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Sungrass Prairie|Set:MSC|Art:1;Chasm Skulker|Set:FIC|Art:1;Hallowed Fountain|Set:TRK|Art:1;Propaganda|Set:MSC|Art:1;Kwain, Itinerant Meddler|Set:BLC|Art:1;Kalonian Hydra|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Hardened Scales|Set:SOC|Art:1;Faeburrow Elder|Set:ECC|Art:1;Seachrome Coast|Set:BLC|Art:1;Overflowing Basin|Set:SOC|Art:1;Temple Garden|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Dawn's Truce|Set:BLB|Art:1;Twenty-Toed Toad|Set:BLC|Art:1;Counterspell|Set:PF26|Art:1;Thought Vessel|Set:TRC|Art:1;Sunscorch Regent|Set:FIC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Skycloud Expanse|Set:TRC|Art:1;Seaside Citadel|Set:TRC|Art:1;Island|Set:MDD|Art:1;Psychosis Crawler|Set:FDC|Art:1;Sunpetal Grove|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Incubation Druid|Set:FIC|Art:1;Gleaming Splendor|Set:HOB|Art:1;Wizard Class|Set:BLC|Art:1;Perplexing Test|Set:SOC|Art:1;Path to Exile|Set:TRC|Art:1;Long River's Pull|Set:BLB|Art:1;Tempt with Discovery|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Brushland|Set:FIC|Art:1;Faerie Mastermind|Set:SOC|Art:1;Smothering Tithe|Set:WOT|Art:1;Evolution Witness|Set:MH3|Art:1;Illusionist's Gambit|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Spore Frog|Set:BLC|Art:1;Triskaidekaphile|Set:BLC|Art:1;Razorverge Thicket|Set:MSC|Art:1;Breeding Pool|Set:TRK|Art:1;Communal Brewing|Set:BLC|Art:1;Rishkar, Peema Renegade|Set:J25|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Reliquary Tower|Set:TRC|Art:1;Glacial Fortress|Set:TRC|Art:1;Wear Down|Set:BLB|Art:1;Tataru Taru|Set:FIC|Art:1;Forgotten Ancient|Set:SOC|Art:1;Gluntch, the Bestower|Set:CLB|Art:1;Rites of Flourishing|Set:TLE|Art:1;Perch Protection|Set:BLC|Art:1;Temple of Mystery|Set:TRC|Art:1;Mind Stone|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Adarkar Wastes|Set:EOC|Art:1;Tenuous Truce|Set:BLC|Art:1;Riot Control|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Plains|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Frantic Search|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Simic Ascendancy|Set:BLC|Art:1;Managorger Hydra|Set:FDC|Art:1;Loran of the Third Path|Set:BLC|Art:1;Peerless Recycling|Set:BLB|Art:1;Flooded Grove|Set:SOC|Art:1;Arcane Denial|Set:MSC|Art:1",
+   "p2graveyard=",
+   "p2battlefield=Island|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Swiftfoot Boots|Set:TRC|Art:1|AttachedTo:403;Island|Set:MDD|Art:1|Tapped;T:w_1_1_rabbit|Tapped;T:w_1_1_rabbit|Tapped;T:w_1_1_rabbit|Tapped;T:w_1_1_rabbit|Tapped;Canopy Vista|Set:TRC|Art:1|Tapped;Ms. Bumbleflower|Set:BLC|Art:1|IsCommander|Id:403|Counters:P1P1=3;Yavimaya Coast|Set:SOC|Art:1;Jolrael, Mwonvuli Recluse|Set:BLC|Art:1|Tapped;T:g_2_2_cat|Tapped;Birds of Paradise|Set:SLZ|Art:1;Prairie Stream|Set:TRC|Art:1;Body of Knowledge|Set:DSC|Art:1|Tapped|Counters:P1P1=1;Tamiyo, Field Researcher|Set:INR|Art:1|Counters:LOYALTY=2",
+   "p2exile=Tempt with Bunnies|Set:BLC|Art:1|ExiledWith:514;Island|Set:MDD|Art:1|ExiledWith:514;Wedding Ring|Set:MAR|Art:1|ExiledWith:514",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 2,
+    "commander": "Ms. Bumbleflower",
+    "n": 3,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Betor, Ancestor's Voice",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Ms. Bumbleflower",
+    "n": 1
+   }
+  ]
+ }
+}

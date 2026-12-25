@@ -1,0 +1,2236 @@
+{
+ "id": "terra-ce0a7ddc-t23",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Terra",
+ "commander": [
+  "Terra, Herald of Hope"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 23,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Terra",
+  "priority_player": "Terra",
+  "viewer": "Terra",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Terra",
+    "life": 29,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 71,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 202,
+      "name": "Terra, Herald of Hope",
+      "mana_cost": "{R}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Wizard Warrior",
+      "is_commander": true,
+      "times_cast": 0,
+      "text": "Trance — At the beginning of combat on your turn, mill two cards. Terra gains flying until end of turn.\\nWhenever Terra deals combat damage to a player, you may pay {2}. When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 189,
+      "name": "Sulfurous Springs",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you."
+     },
+     {
+      "id": 190,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 191,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 192,
+      "name": "Solemn Simulacrum",
+      "types": "Artifact Creature - Golem",
+      "text": "When Solemn Simulacrum enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\\nWhen Solemn Simulacrum dies, you may draw a card.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 193,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 194,
+      "name": "Rugged Prairie",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}."
+     },
+     {
+      "id": 195,
+      "name": "High Market",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Sacrifice a creature: You gain 1 life."
+     },
+     {
+      "id": 196,
+      "name": "Morbid Opportunist",
+      "types": "Creature - Human Rogue",
+      "text": "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 197,
+      "name": "Meteor Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "When Meteor Golem enters, destroy target nonland permanent an opponent controls.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 199,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "keywords": [
+       "Equip:0"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Ripples of Undeath",
+      "types": "Enchantment",
+      "text": "At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you do, put a card from among those cards into your hand."
+     },
+     {
+      "id": 201,
+      "name": "Locke, Treasure Hunter",
+      "types": "Legendary Creature - Human Rogue",
+      "text": "Locke can't be blocked by creatures with greater power.\\nMug — Whenever Locke attacks, each player mills a card. If a land card was milled this way, create a Treasure token. Until end of turn, you may cast a spell from among those cards.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 8,
+    "mana_sources": [
+     "Sulfurous Springs: {T}: Add {C}. / {T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Plains: {T}: Add {W}.",
+     "Rugged Prairie: {T}: Add {C}. / {R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.",
+     "High Market: {T}: Add {C}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Anger",
+     "Faithless Looting",
+     "Sun Titan",
+     "Alesha, Who Laughs at Fate",
+     "Joshua, Phoenix's Dominant",
+     "Gogo, Mysterious Mime",
+     "Big Score",
+     "Plains"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Anger",
+      "types": "Creature - Incarnation",
+      "mana_value": 4
+     },
+     {
+      "name": "Faithless Looting",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Sun Titan",
+      "types": "Creature - Giant",
+      "mana_value": 6
+     },
+     {
+      "name": "Alesha, Who Laughs at Fate",
+      "types": "Legendary Creature - Human Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "Joshua, Phoenix's Dominant",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Gogo, Mysterious Mime",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Big Score",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 8
+   },
+   {
+    "name": "Arabella",
+    "life": 34,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 84,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 90,
+      "name": "Sundown Pass",
+      "types": "Land",
+      "text": "Sundown Pass enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Spectator Seating",
+      "types": "Land",
+      "text": "Spectator Seating enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Arabella, Abandoned Doll",
+      "types": "Legendary Artifact Creature - Toy",
+      "text": "Whenever Arabella, Abandoned Doll attacks, it deals X damage to each opponent and you gain X life, where X is the number of creatures you control with power 2 or less.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Subira, Tulzidi Caravanner",
+      "types": "Legendary Creature - Human Shaman",
+      "text": "Haste\\n{1}: Another target creature with power 2 or less can't be blocked this turn.\\n{1}{R}, {T}, Discard your hand: Until end of turn, whenever a creature you control with power 2 or less deals combat damage to a player, draw a card.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 96,
+      "name": "Access Tunnel",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+      "tapped": true
+     },
+     {
+      "id": 97,
+      "name": "Dolmen Gate",
+      "types": "Artifact",
+      "text": "Prevent all combat damage that would be dealt to attacking creatures you control."
+     },
+     {
+      "id": 98,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 99,
+      "name": "Tocasia's Welcome",
+      "types": "Enchantment",
+      "text": "Whenever one or more creatures you control with mana value 3 or less enter, draw a card. This ability triggers only once each turn."
+     },
+     {
+      "id": 100,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 101,
+      "name": "Elspeth, Sun's Champion",
+      "types": "Legendary Planeswalker - Elspeth",
+      "text": "[+1]: Create three 1/1 white Soldier creature tokens.\\n[-3]: Destroy all creatures with power 4 or greater.\\n[-7]: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
+      "counters": {
+       "Loyalty": 1
+      }
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Exotic Orchard",
+     "Mountain",
+     "Plains",
+     "Battlefield Forge",
+     "Boros Garrison"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "Kefka, Dancing Mad",
+    "mana_cost": "{5}{B}{R}",
+    "mana_value": 7,
+    "types": "Legendary Creature - Human Wizard",
+    "oracle_text": "During your turn, Kefka has indestructible.\\nAt the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 104,
+    "name": "Priest of Fell Rites",
+    "mana_cost": "{W}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Warlock",
+    "oracle_text": "{T}, Pay 3 life, Sacrifice Priest of Fell Rites: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.\\nUnearth {3}{W}{B} ({3}{W}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 105,
+    "name": "Plains",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Plains",
+    "oracle_text": "({T}: Add {W}.)"
+   },
+   {
+    "id": 106,
+    "name": "Buried Alive",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for up to three creature cards, put them into your graveyard, then shuffle."
+   },
+   {
+    "id": 107,
+    "name": "Swiftfoot Boots",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature has hexproof and haste.\\nEquip {1}"
+   },
+   {
+    "id": 108,
+    "name": "The Warring Triad",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Legendary Artifact Creature - God",
+    "oracle_text": "Flying, trample, haste\\nAs long as there are fewer than eight cards in your graveyard, The Warring Triad isn't a creature.\\n{T}, Mill a card: Target player adds one mana of any color.",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 109,
+    "name": "Path to Exile",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Arabella": 34
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 18,
+  "widest_choice": 24,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Buried Alive {2}{B}",
+   "Cast Priest of Fell Rites {W}{B}",
+   "Activate Priest of Fell Rites: {T}, Pay 3 life, Sacrifice CARDNAME: Return target creature card from your graveyard to the battlefield.",
+   "Cast The Warring Triad {3}"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   0
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Play Plains"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Plains",
+      "kind": "play_land",
+      "card_id": 561
+     },
+     {
+      "index": 1,
+      "label": "Cast Kefka, Dancing Mad {5}{B}{R}",
+      "kind": "cast",
+      "card_id": 539
+     },
+     {
+      "index": 2,
+      "label": "Cast Priest of Fell Rites {W}{B}",
+      "kind": "cast",
+      "card_id": 563
+     },
+     {
+      "index": 3,
+      "label": "Cast Buried Alive {2}{B}",
+      "kind": "cast",
+      "card_id": 516
+     },
+     {
+      "index": 4,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 5,
+      "label": "Cast The Warring Triad {3}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 6,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 7,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 8,
+      "label": "Cast Terra, Herald of Hope {R}{W}{B} from command",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 9,
+      "label": "Activate High Market: {T}, Sacrifice a creature: You gain 1 life.",
+      "kind": "activate",
+      "card_id": 535
+     },
+     {
+      "index": 10,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 11,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 12,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 13,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 14,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Buried Alive {2}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Kefka, Dancing Mad {5}{B}{R}",
+      "kind": "cast",
+      "card_id": 539
+     },
+     {
+      "index": 1,
+      "label": "Cast Priest of Fell Rites {W}{B}",
+      "kind": "cast",
+      "card_id": 563
+     },
+     {
+      "index": 2,
+      "label": "Cast Buried Alive {2}{B}",
+      "kind": "cast",
+      "card_id": 516
+     },
+     {
+      "index": 3,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 4,
+      "label": "Cast The Warring Triad {3}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 5,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 6,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 7,
+      "label": "Cast Terra, Herald of Hope {R}{W}{B} from command",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 8,
+      "label": "Activate High Market: {T}, Sacrifice a creature: You gain 1 life.",
+      "kind": "activate",
+      "card_id": 535
+     },
+     {
+      "index": 9,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Buried Alive",
+    "title": "Select a card from your library (1 / 3)",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Aurelia, the Warleader {2}{R}{R}{W}{W} — Legendary Creature - Angel"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Accursed Marauder {1}{B} — Creature - Zombie Warrior",
+      "id": 504,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Aurelia, the Warleader {2}{R}{R}{W}{W} — Legendary Creature - Angel",
+      "id": 509,
+      "mana_value": 6
+     },
+     {
+      "index": 2,
+      "label": "Banon, the Returners' Leader {R}{W} — Legendary Creature - Human Cleric Rebel",
+      "id": 510,
+      "mana_value": 2
+     },
+     {
+      "index": 3,
+      "label": "Braids, Arisen Nightmare {1}{B}{B} — Legendary Creature - Nightmare",
+      "id": 515,
+      "mana_value": 3
+     },
+     {
+      "index": 4,
+      "label": "Celes, Rune Knight {1}{R}{W}{B} — Legendary Creature - Human Wizard Knight",
+      "id": 517,
+      "mana_value": 4
+     },
+     {
+      "index": 5,
+      "label": "Cyan, Vengeful Samurai {6}{W} — Legendary Creature - Human Samurai",
+      "id": 521,
+      "mana_value": 7
+     },
+     {
+      "index": 6,
+      "label": "Fear of Missing Out {1}{R} — Enchantment Creature - Nightmare",
+      "id": 526,
+      "mana_value": 2
+     },
+     {
+      "index": 7,
+      "label": "Gau, Feral Youth {1}{R} — Legendary Creature - Human Berserker",
+      "id": 530,
+      "mana_value": 2
+     },
+     {
+      "index": 8,
+      "label": "General Leo Cristophe {4}{W} — Legendary Creature - Human Soldier",
+      "id": 531,
+      "mana_value": 5
+     },
+     {
+      "index": 9,
+      "label": "Karmic Guide {3}{W}{W} — Creature - Angel Spirit",
+      "id": 538,
+      "mana_value": 5
+     },
+     {
+      "index": 10,
+      "label": "Loran of the Third Path {2}{W} — Legendary Creature - Human Artificer",
+      "id": 544,
+      "mana_value": 3
+     },
+     {
+      "index": 11,
+      "label": "Luminous Broodmoth {2}{W}{W} — Creature - Insect",
+      "id": 545,
+      "mana_value": 4
+     },
+     {
+      "index": 12,
+      "label": "Millikin {2} — Artifact Creature - Construct",
+      "id": 547,
+      "mana_value": 2
+     },
+     {
+      "index": 13,
+      "label": "Mog, Moogle Warrior {1}{R}{W} — Legendary Creature - Moogle Warrior",
+      "id": 549,
+      "mana_value": 3
+     },
+     {
+      "index": 14,
+      "label": "Pitiless Plunderer {3}{B} — Creature - Human Pirate",
+      "id": 558,
+      "mana_value": 4
+     },
+     {
+      "index": 15,
+      "label": "Selfless Spirit {1}{W} — Creature - Spirit Cleric",
+      "id": 572,
+      "mana_value": 2
+     },
+     {
+      "index": 16,
+      "label": "Shadow, Mysterious Assassin {2}{B} — Legendary Creature - Human Assassin",
+      "id": 573,
+      "mana_value": 3
+     },
+     {
+      "index": 17,
+      "label": "Siegfried, Famed Swordsman {3}{B} — Legendary Creature - Human Warrior Rogue",
+      "id": 576,
+      "mana_value": 4
+     },
+     {
+      "index": 18,
+      "label": "Sister Hospitaller {4}{W}{B} — Creature - Human Cleric",
+      "id": 577,
+      "mana_value": 6
+     },
+     {
+      "index": 19,
+      "label": "Squall, SeeD Mercenary {2}{W}{B} — Legendary Creature - Human Knight Mercenary",
+      "id": 581,
+      "mana_value": 4
+     },
+     {
+      "index": 20,
+      "label": "Stitcher's Supplier {B} — Creature - Zombie",
+      "id": 583,
+      "mana_value": 1
+     },
+     {
+      "index": 21,
+      "label": "Summon: Esper Valigarmanda {3}{R} — Enchantment Creature - Saga Drake",
+      "id": 585,
+      "mana_value": 4
+     },
+     {
+      "index": 22,
+      "label": "Summon: Knights of Round {6}{W}{W} — Enchantment Creature - Saga Knight",
+      "id": 586,
+      "mana_value": 8
+     },
+     {
+      "index": 23,
+      "label": "Twilight Diviner {2}{B} — Creature - Elf Cleric",
+      "id": 601,
+      "mana_value": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Buried Alive",
+    "title": "Select a card from your library (2 / 3)",
+    "choices": [
+     8
+    ],
+    "labels": [
+     "Karmic Guide {3}{W}{W} — Creature - Angel Spirit"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Accursed Marauder {1}{B} — Creature - Zombie Warrior",
+      "id": 504,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Banon, the Returners' Leader {R}{W} — Legendary Creature - Human Cleric Rebel",
+      "id": 510,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Braids, Arisen Nightmare {1}{B}{B} — Legendary Creature - Nightmare",
+      "id": 515,
+      "mana_value": 3
+     },
+     {
+      "index": 3,
+      "label": "Celes, Rune Knight {1}{R}{W}{B} — Legendary Creature - Human Wizard Knight",
+      "id": 517,
+      "mana_value": 4
+     },
+     {
+      "index": 4,
+      "label": "Cyan, Vengeful Samurai {6}{W} — Legendary Creature - Human Samurai",
+      "id": 521,
+      "mana_value": 7
+     },
+     {
+      "index": 5,
+      "label": "Fear of Missing Out {1}{R} — Enchantment Creature - Nightmare",
+      "id": 526,
+      "mana_value": 2
+     },
+     {
+      "index": 6,
+      "label": "Gau, Feral Youth {1}{R} — Legendary Creature - Human Berserker",
+      "id": 530,
+      "mana_value": 2
+     },
+     {
+      "index": 7,
+      "label": "General Leo Cristophe {4}{W} — Legendary Creature - Human Soldier",
+      "id": 531,
+      "mana_value": 5
+     },
+     {
+      "index": 8,
+      "label": "Karmic Guide {3}{W}{W} — Creature - Angel Spirit",
+      "id": 538,
+      "mana_value": 5
+     },
+     {
+      "index": 9,
+      "label": "Loran of the Third Path {2}{W} — Legendary Creature - Human Artificer",
+      "id": 544,
+      "mana_value": 3
+     },
+     {
+      "index": 10,
+      "label": "Luminous Broodmoth {2}{W}{W} — Creature - Insect",
+      "id": 545,
+      "mana_value": 4
+     },
+     {
+      "index": 11,
+      "label": "Millikin {2} — Artifact Creature - Construct",
+      "id": 547,
+      "mana_value": 2
+     },
+     {
+      "index": 12,
+      "label": "Mog, Moogle Warrior {1}{R}{W} — Legendary Creature - Moogle Warrior",
+      "id": 549,
+      "mana_value": 3
+     },
+     {
+      "index": 13,
+      "label": "Pitiless Plunderer {3}{B} — Creature - Human Pirate",
+      "id": 558,
+      "mana_value": 4
+     },
+     {
+      "index": 14,
+      "label": "Selfless Spirit {1}{W} — Creature - Spirit Cleric",
+      "id": 572,
+      "mana_value": 2
+     },
+     {
+      "index": 15,
+      "label": "Shadow, Mysterious Assassin {2}{B} — Legendary Creature - Human Assassin",
+      "id": 573,
+      "mana_value": 3
+     },
+     {
+      "index": 16,
+      "label": "Siegfried, Famed Swordsman {3}{B} — Legendary Creature - Human Warrior Rogue",
+      "id": 576,
+      "mana_value": 4
+     },
+     {
+      "index": 17,
+      "label": "Sister Hospitaller {4}{W}{B} — Creature - Human Cleric",
+      "id": 577,
+      "mana_value": 6
+     },
+     {
+      "index": 18,
+      "label": "Squall, SeeD Mercenary {2}{W}{B} — Legendary Creature - Human Knight Mercenary",
+      "id": 581,
+      "mana_value": 4
+     },
+     {
+      "index": 19,
+      "label": "Stitcher's Supplier {B} — Creature - Zombie",
+      "id": 583,
+      "mana_value": 1
+     },
+     {
+      "index": 20,
+      "label": "Summon: Esper Valigarmanda {3}{R} — Enchantment Creature - Saga Drake",
+      "id": 585,
+      "mana_value": 4
+     },
+     {
+      "index": 21,
+      "label": "Summon: Knights of Round {6}{W}{W} — Enchantment Creature - Saga Knight",
+      "id": 586,
+      "mana_value": 8
+     },
+     {
+      "index": 22,
+      "label": "Twilight Diviner {2}{B} — Creature - Elf Cleric",
+      "id": 601,
+      "mana_value": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Buried Alive",
+    "title": "Select a card from your library (3 / 3)",
+    "choices": [],
+    "labels": [],
+    "options": [
+     {
+      "index": 0,
+      "label": "Accursed Marauder {1}{B} — Creature - Zombie Warrior",
+      "id": 504,
+      "mana_value": 2
+     },
+     {
+      "index": 1,
+      "label": "Banon, the Returners' Leader {R}{W} — Legendary Creature - Human Cleric Rebel",
+      "id": 510,
+      "mana_value": 2
+     },
+     {
+      "index": 2,
+      "label": "Braids, Arisen Nightmare {1}{B}{B} — Legendary Creature - Nightmare",
+      "id": 515,
+      "mana_value": 3
+     },
+     {
+      "index": 3,
+      "label": "Celes, Rune Knight {1}{R}{W}{B} — Legendary Creature - Human Wizard Knight",
+      "id": 517,
+      "mana_value": 4
+     },
+     {
+      "index": 4,
+      "label": "Cyan, Vengeful Samurai {6}{W} — Legendary Creature - Human Samurai",
+      "id": 521,
+      "mana_value": 7
+     },
+     {
+      "index": 5,
+      "label": "Fear of Missing Out {1}{R} — Enchantment Creature - Nightmare",
+      "id": 526,
+      "mana_value": 2
+     },
+     {
+      "index": 6,
+      "label": "Gau, Feral Youth {1}{R} — Legendary Creature - Human Berserker",
+      "id": 530,
+      "mana_value": 2
+     },
+     {
+      "index": 7,
+      "label": "General Leo Cristophe {4}{W} — Legendary Creature - Human Soldier",
+      "id": 531,
+      "mana_value": 5
+     },
+     {
+      "index": 8,
+      "label": "Loran of the Third Path {2}{W} — Legendary Creature - Human Artificer",
+      "id": 544,
+      "mana_value": 3
+     },
+     {
+      "index": 9,
+      "label": "Luminous Broodmoth {2}{W}{W} — Creature - Insect",
+      "id": 545,
+      "mana_value": 4
+     },
+     {
+      "index": 10,
+      "label": "Millikin {2} — Artifact Creature - Construct",
+      "id": 547,
+      "mana_value": 2
+     },
+     {
+      "index": 11,
+      "label": "Mog, Moogle Warrior {1}{R}{W} — Legendary Creature - Moogle Warrior",
+      "id": 549,
+      "mana_value": 3
+     },
+     {
+      "index": 12,
+      "label": "Pitiless Plunderer {3}{B} — Creature - Human Pirate",
+      "id": 558,
+      "mana_value": 4
+     },
+     {
+      "index": 13,
+      "label": "Selfless Spirit {1}{W} — Creature - Spirit Cleric",
+      "id": 572,
+      "mana_value": 2
+     },
+     {
+      "index": 14,
+      "label": "Shadow, Mysterious Assassin {2}{B} — Legendary Creature - Human Assassin",
+      "id": 573,
+      "mana_value": 3
+     },
+     {
+      "index": 15,
+      "label": "Siegfried, Famed Swordsman {3}{B} — Legendary Creature - Human Warrior Rogue",
+      "id": 576,
+      "mana_value": 4
+     },
+     {
+      "index": 16,
+      "label": "Sister Hospitaller {4}{W}{B} — Creature - Human Cleric",
+      "id": 577,
+      "mana_value": 6
+     },
+     {
+      "index": 17,
+      "label": "Squall, SeeD Mercenary {2}{W}{B} — Legendary Creature - Human Knight Mercenary",
+      "id": 581,
+      "mana_value": 4
+     },
+     {
+      "index": 18,
+      "label": "Stitcher's Supplier {B} — Creature - Zombie",
+      "id": 583,
+      "mana_value": 1
+     },
+     {
+      "index": 19,
+      "label": "Summon: Esper Valigarmanda {3}{R} — Enchantment Creature - Saga Drake",
+      "id": 585,
+      "mana_value": 4
+     },
+     {
+      "index": 20,
+      "label": "Summon: Knights of Round {6}{W}{W} — Enchantment Creature - Saga Knight",
+      "id": 586,
+      "mana_value": 8
+     },
+     {
+      "index": 21,
+      "label": "Twilight Diviner {2}{B} — Creature - Elf Cleric",
+      "id": 601,
+      "mana_value": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Priest of Fell Rites {W}{B}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Priest of Fell Rites {W}{B}",
+      "kind": "cast",
+      "card_id": 563
+     },
+     {
+      "index": 1,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 2,
+      "label": "Cast The Warring Triad {3}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 3,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 4,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 5,
+      "label": "Cast Terra, Herald of Hope {R}{W}{B} from command",
+      "kind": "cast",
+      "card_id": 201
+     },
+     {
+      "index": 6,
+      "label": "Activate High Market: {T}, Sacrifice a creature: You gain 1 life.",
+      "kind": "activate",
+      "card_id": 535
+     },
+     {
+      "index": 7,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Activate Priest of Fell Rites: {T}, Pay 3 life, Sacrifice CARDNAME: Return target creature card from your graveyard to the battlefield."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 1,
+      "label": "Cast The Warring Triad {3}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 2,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 3,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 4,
+      "label": "Activate High Market: {T}, Sacrifice a creature: You gain 1 life.",
+      "kind": "activate",
+      "card_id": 535
+     },
+     {
+      "index": 5,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 6,
+      "label": "Activate Priest of Fell Rites: {T}, Pay 3 life, Sacrifice CARDNAME: Return target creature card from your graveyard to the battlefield.",
+      "kind": "activate",
+      "card_id": 563
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Priest of Fell Rites",
+    "title": "Choose targets",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Karmic Guide 2/2 (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Anger 2/2 (yours, Graveyard)",
+      "id": 506,
+      "types": "Creature - Incarnation"
+     },
+     {
+      "index": 1,
+      "label": "Sun Titan 6/6 (yours, Graveyard)",
+      "id": 587,
+      "types": "Creature - Giant"
+     },
+     {
+      "index": 2,
+      "label": "Alesha, Who Laughs at Fate 2/2 (yours, Graveyard)",
+      "id": 505,
+      "types": "Legendary Creature - Human Warrior"
+     },
+     {
+      "index": 3,
+      "label": "Joshua, Phoenix's Dominant 3/4 (yours, Graveyard)",
+      "id": 537,
+      "types": "Legendary Creature - Human Noble Wizard"
+     },
+     {
+      "index": 4,
+      "label": "Gogo, Mysterious Mime 2/2 (yours, Graveyard)",
+      "id": 533,
+      "types": "Legendary Creature - Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Aurelia, the Warleader 3/4 (yours, Graveyard)",
+      "id": 509,
+      "types": "Legendary Creature - Angel"
+     },
+     {
+      "index": 6,
+      "label": "Karmic Guide 2/2 (yours, Graveyard)",
+      "id": 538,
+      "types": "Creature - Angel Spirit"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Karmic Guide",
+    "title": "Choose targets",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Aurelia, the Warleader 3/4 (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Anger 2/2 (yours, Graveyard)",
+      "id": 506,
+      "types": "Creature - Incarnation"
+     },
+     {
+      "index": 1,
+      "label": "Sun Titan 6/6 (yours, Graveyard)",
+      "id": 587,
+      "types": "Creature - Giant"
+     },
+     {
+      "index": 2,
+      "label": "Alesha, Who Laughs at Fate 2/2 (yours, Graveyard)",
+      "id": 505,
+      "types": "Legendary Creature - Human Warrior"
+     },
+     {
+      "index": 3,
+      "label": "Joshua, Phoenix's Dominant 3/4 (yours, Graveyard)",
+      "id": 537,
+      "types": "Legendary Creature - Human Noble Wizard"
+     },
+     {
+      "index": 4,
+      "label": "Gogo, Mysterious Mime 2/2 (yours, Graveyard)",
+      "id": 533,
+      "types": "Legendary Creature - Wizard"
+     },
+     {
+      "index": 5,
+      "label": "Aurelia, the Warleader 3/4 (yours, Graveyard)",
+      "id": 509,
+      "types": "Legendary Creature - Angel"
+     },
+     {
+      "index": 6,
+      "label": "Priest of Fell Rites 2/2 (yours, Graveyard)",
+      "id": 563,
+      "types": "Creature - Human Warlock"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast The Warring Triad {3}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 1,
+      "label": "Cast The Warring Triad {3}",
+      "kind": "cast",
+      "card_id": 599
+     },
+     {
+      "index": 2,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 3,
+      "label": "Cast Faithless Looting {2}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 525
+     },
+     {
+      "index": 4,
+      "label": "Activate High Market: {T}, Sacrifice a creature: You gain 1 life.",
+      "kind": "activate",
+      "card_id": 535
+     },
+     {
+      "index": 5,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 542
+     },
+     {
+      "index": 1,
+      "label": "Activate The Warring Triad: {T}, Mill 1 card: Target player adds one mana of any color.",
+      "kind": "activate",
+      "card_id": 599
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     4,
+     7,
+     10,
+     13,
+     16,
+     19
+    ],
+    "labels": [
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)",
+     "Attack Arabella, 34 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 0,
+      "defender_id": 426
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 5,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 1,
+      "defender_id": 426
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 2,
+      "defender_id": 426
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 11,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 3,
+      "defender_id": 426
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 4,
+      "defender_id": 426
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 17,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 5,
+      "defender_id": 426
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Arabella, 34 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 20,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 6,
+      "defender_id": 426
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Solemn Simulacrum 2/2 [Haste]",
+      "id": 580
+     },
+     {
+      "group": 1,
+      "label": "Morbid Opportunist 1/3 [Haste]",
+      "id": 550
+     },
+     {
+      "group": 2,
+      "label": "Meteor Golem 3/3 [Haste]",
+      "id": 546
+     },
+     {
+      "group": 3,
+      "label": "Locke, Treasure Hunter 2/3 [Haste]",
+      "id": 543
+     },
+     {
+      "group": 4,
+      "label": "Karmic Guide 2/2 [Flying, Protection from black, Echo:3 W W, Haste]",
+      "id": 538
+     },
+     {
+      "group": 5,
+      "label": "Aurelia, the Warleader 3/4 [Flying, Vigilance, Haste]",
+      "id": 509
+     },
+     {
+      "group": 6,
+      "label": "The Warring Triad 5/5 [Flying, Trample, Haste]",
+      "id": 599
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Aurelia, the Warleader (trigger)",
+     "Locke, Treasure Hunter (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Locke, Treasure Hunter (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Aurelia, the Warleader (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate The Warring Triad: {T}, Mill 1 card: Target player adds one mana of any color.",
+      "kind": "activate",
+      "card_id": 599
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Activate The Warring Triad: {T}, Mill 1 card: Target player adds one mana of any color.",
+      "kind": "activate",
+      "card_id": 599
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Activate The Warring Triad: {T}, Mill 1 card: Target player adds one mana of any color.",
+      "kind": "activate",
+      "card_id": 599
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     4,
+     7,
+     10,
+     13,
+     16,
+     19
+    ],
+    "labels": [
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)",
+     "Attack Arabella, 16 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 0,
+      "defender_id": 426
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 5,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 1,
+      "defender_id": 426
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 2,
+      "defender_id": 426
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 11,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 3,
+      "defender_id": 426
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 4,
+      "defender_id": 426
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 17,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 5,
+      "defender_id": 426
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Arabella, 16 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 20,
+      "label": "Attack Elspeth, Sun's Champion (Arabella's planeswalker, 1 loyalty)",
+      "group": 6,
+      "defender_id": 426
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Solemn Simulacrum 2/2 [Haste]",
+      "id": 580
+     },
+     {
+      "group": 1,
+      "label": "Morbid Opportunist 1/3 [Haste]",
+      "id": 550
+     },
+     {
+      "group": 2,
+      "label": "Meteor Golem 3/3 [Haste]",
+      "id": 546
+     },
+     {
+      "group": 3,
+      "label": "Locke, Treasure Hunter 2/3 [Haste]",
+      "id": 543
+     },
+     {
+      "group": 4,
+      "label": "Karmic Guide 2/2 [Flying, Protection from black, Echo:3 W W, Haste]",
+      "id": 538
+     },
+     {
+      "group": 5,
+      "label": "Aurelia, the Warleader 3/4 [Flying, Vigilance, Haste]",
+      "id": 509
+     },
+     {
+      "group": 6,
+      "label": "The Warring Triad 5/5 [Flying, Trample, Haste]",
+      "id": 599
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Terra",
+    "round": 7,
+    "turn": 23,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Path to Exile {W}",
+      "kind": "cast",
+      "card_id": 557
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-pilots/games/sonnet-v20/games20/games/007/2026-12-22_120807_forge-gandalf-nekusar-arabella-terra_7007",
+  "game": 1,
+  "seed": 7007,
+  "turn": 23,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Arabella",
+   "Terra"
+  ],
+  "board": [
+   "turn=23",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=34",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Exotic Orchard|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Battlefield Forge|Set:TRC|Art:1;Boros Garrison|Set:CLU|Art:1",
+   "p0library=Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Anointed Procession|Set:PLST|Art:1;Mountain|Set:MDD|Art:1;Siege-Gang Lieutenant|Set:M3C|Art:1;Flawless Maneuver|Set:FRC|Art:1;Rugged Prairie|Set:SOC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Esper Sentinel|Set:H2R|Art:1;Selfless Spirit|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Agate Instigator|Set:BLC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Splitskin Doll|Set:DSK|Art:1;Enduring Innocence|Set:DSK|Art:1;Generous Gift|Set:SLZ|Art:1;Adeline, Resplendent Cathar|Set:TDC|Art:1;Fell the Mighty|Set:OTP|Art:1;Sacred Foundry|Set:TRK|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Chaos Warp|Set:MBC|Art:1;Path to Exile|Set:TRC|Art:1;Lightning Greaves|Set:TRC|Art:1;Gold Myr|Set:NEC|Art:1;Plains|Set:MDD|Art:1;The Jolly Balloon Man|Set:SLZ|Art:1;Hordeling Outburst|Set:ONC|Art:1;Windcrag Siege|Set:FRC|Art:1;Mentor of the Meek|Set:HOC|Art:1;Boros Signet|Set:AA1|Art:1;Plains|Set:MDD|Art:1;Dusk // Dawn|Set:DRC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Ocelot Pride|Set:MH3|Art:1;Talisman of Conviction|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Assemble the Legion|Set:PIO|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Voice of Victory|Set:TDM|Art:1;Song of Totentanz|Set:WOE|Art:1;Krenko, Mob Boss|Set:FDN|Art:1;Delney, Streetwise Lookout|Set:MKM|Art:1;Boros Charm|Set:FDN|Art:1;Plains|Set:MDD|Art:1;Iron Myr|Set:PLST|Art:1;Dragon Fodder|Set:FDN|Art:1;Jacked Rabbit|Set:BLC|Art:1;Raise the Past|Set:FDN|Art:1;Sol Ring|Set:TRC|Art:1;Skullclamp|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Oketra's Monument|Set:DMC|Art:1;Reconnaissance|Set:ACR|Art:1;Charismatic Conqueror|Set:LCC|Art:1;Furycalm Snarl|Set:TRC|Art:1;Rogue's Passage|Set:TRC|Art:1;Mondrak, Glory Dominus|Set:ONE|Art:1;Mother of Runes|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Anim Pakal, Thousandth Moon|Set:LCI|Art:1;Untimely Malfunction|Set:DSK|Art:1;Raid Bombardment|Set:WOT|Art:1;Loyal Apprentice|Set:TDC|Art:1;Impact Tremors|Set:FDN|Art:1;Secure the Wastes|Set:FRC|Art:1;Molten Gatekeeper|Set:MH3|Art:1;Skyknight Vanguard|Set:PLST|Art:1;Mountain|Set:MDD|Art:1;Krenko, Tin Street Kingpin|Set:J25|Art:1;Welcoming Vampire|Set:TDC|Art:1;Call the Coppercoats|Set:ONC|Art:1;Ragged Playmate|Set:DSK|Art:1;The Battle of Bywater|Set:LTR|Art:1;Ainok Strike Leader|Set:TDC|Art:1;Hop to It|Set:SOA|Art:1;Grand Crescendo|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Temple of Triumph|Set:SOC|Art:1",
+   "p0graveyard=",
+   "p0battlefield=Sundown Pass|Set:SOS|Art:1|Tapped;Spectator Seating|Set:MSC|Art:1|Tapped;Arabella, Abandoned Doll|Set:DSK|Art:1|IsCommander|Tapped;Plains|Set:MDD|Art:1|Tapped;Subira, Tulzidi Caravanner|Set:CMM|Art:1|Tapped;Access Tunnel|Set:PW26|Art:1|Tapped;Dolmen Gate|Set:SPG|Art:1;Mountain|Set:MDD|Art:1|Tapped;Tocasia's Welcome|Set:SOC|Art:1;Plains|Set:MDD|Art:1|Tapped;Elspeth, Sun's Champion|Set:FRC|Art:1|Counters:LOYALTY=1",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=29",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Kefka, Dancing Mad|Set:FIC|Art:1;Priest of Fell Rites|Set:FIC|Art:1;Plains|Set:MDD|Art:1;Buried Alive|Set:MH3|Art:1;Swiftfoot Boots|Set:TRC|Art:1;The Warring Triad|Set:FIC|Art:1;Path to Exile|Set:TRC|Art:1",
+   "p1library=Rogue's Passage|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Loran of the Third Path|Set:BLC|Art:1;Sacred Foundry|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Shadow, Mysterious Assassin|Set:FIC|Art:1;Animate Dead|Set:SLZ|Art:1;Shadowblood Ridge|Set:FIC|Art:1;Millikin|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Bedevil|Set:MSC|Art:1;Furycalm Snarl|Set:TRC|Art:1;Cyan, Vengeful Samurai|Set:FIC|Art:1;Aurelia, the Warleader|Set:FDN|Art:1;Clifftop Retreat|Set:TRC|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Banon, the Returners' Leader|Set:FIC|Art:1;Mog, Moogle Warrior|Set:FIC|Art:1;Teval's Judgment|Set:TDC|Art:1;Siegfried, Famed Swordsman|Set:FIC|Art:1;Accursed Marauder|Set:MH3|Art:1;Key to the City|Set:FIC|Art:1;Fetid Heath|Set:FRC|Art:1;Battlefield Forge|Set:TRC|Art:1;Shineshadow Snarl|Set:TRC|Art:1;Graven Cairns|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Laughing Mad|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Blood Crypt|Set:TRK|Art:1;Squall, SeeD Mercenary|Set:PSS5|Art:1;Twilight Diviner|Set:ECL|Art:1;Mind Stone|Set:TRC|Art:1;Foreboding Ruins|Set:TRC|Art:1;Stitch Together|Set:FIC|Art:1;Summon: Knights of Round|Set:FIN|Art:1;Summon: Esper Valigarmanda|Set:FIC|Art:1;Selfless Spirit|Set:SOC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Talisman of Conviction|Set:TRC|Art:1;Rejoin the Fight|Set:FIC|Art:1;Stitcher's Supplier|Set:FIC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Desolate Mire|Set:SOC|Art:1;Rise of the Dark Realms|Set:FIC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Mortify|Set:FIC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Godless Shrine|Set:TRK|Art:1;Celes, Rune Knight|Set:FIC|Art:1;Victimize|Set:TDC|Art:1;Karmic Guide|Set:SOC|Art:1;Luminous Broodmoth|Set:FIC|Art:1;Reanimate|Set:MAR|Art:1;Swamp|Set:MDD|Art:1;Gau, Feral Youth|Set:FIC|Art:1;Tragic Arrogance|Set:MSC|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Isolated Chapel|Set:TRC|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Crackling Doom|Set:FIC|Art:1;Path of Ancestry|Set:TRC|Art:1;Sunscorched Divide|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Nomad Outpost|Set:TRC|Art:1;Fear of Missing Out|Set:DSK|Art:1;General Leo Cristophe|Set:FIC|Art:1;Sister Hospitaller|Set:40K|Art:1",
+   "p1graveyard=Anger|Set:SLZ|Art:1;Faithless Looting|Set:SOC|Art:1;Sun Titan|Set:TRC|Art:1;Alesha, Who Laughs at Fate|Set:FDN|Art:1;Joshua, Phoenix's Dominant|Set:FIN|Art:1;Gogo, Mysterious Mime|Set:FIC|Art:1;Big Score|Set:MSC|Art:1;Plains|Set:MDD|Art:1",
+   "p1battlefield=Sulfurous Springs|Set:FRC|Art:1;Sol Ring|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Rugged Prairie|Set:SOC|Art:1;High Market|Set:SOC|Art:1;Morbid Opportunist|Set:SOC|Art:1;Meteor Golem|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Ripples of Undeath|Set:MH3|Art:1;Locke, Treasure Hunter|Set:FIC|Art:1",
+   "p1exile=",
+   "p1command=Terra, Herald of Hope|Set:FIC|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Arabella, Abandoned Doll",
+    "n": 1
+   }
+  ]
+ }
+}

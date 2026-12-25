@@ -2,3 +2,4 @@ schema = 1
 id = "ashling-the-limitless"
 name = "ashling-the-limitless"
 commanders = ["Ashling, the Limitless"]
+tags = ["battlecruiser", "big-mana", "tribal"]

@@ -2,3 +2,4 @@ schema = 1
 id = "kenrith-the-returned-king"
 name = "kenrith-the-returned-king"
 commanders = ["Kenrith, the Returned King"]
+tags = ["combo", "group-hug"]

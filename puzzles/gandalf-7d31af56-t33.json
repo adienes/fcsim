@@ -1,0 +1,1567 @@
+{
+ "id": "gandalf-7d31af56-t33",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 33,
+  "round": 9,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 47,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 32,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Rad": 1
+    },
+    "commander_damage_taken": {
+     "The Wise Mothman": 11
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 92,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 96,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 77,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 78,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 79,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 80,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 81,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 82,
+      "name": "Relic of Legends",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color.\\nTap an untapped legendary creature you control: Add one mana of any color."
+     },
+     {
+      "id": 83,
+      "name": "Raugrin Triome",
+      "types": "Land - Island Mountain Plains",
+      "text": "({T}: Add {U}, {R}, or {W}.)\\nRaugrin Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 85,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 86,
+      "name": "Jace, Telepath Unbound",
+      "types": "Legendary Planeswalker - Jace",
+      "text": "[+1]: Up to one target creature gets -2/-0 until your next turn.\\n[-3]: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.\\n[-9]: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 87,
+      "name": "Kykar, Wind's Fury",
+      "types": "Legendary Creature - Bird Wizard",
+      "text": "Flying\\nWhenever you cast a noncreature spell, create a 1/1 white Spirit creature token with flying.\\nSacrifice a Spirit: Add {R}.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Minamo, School at Water's Edge",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\n{U}, {T}: Untap target legendary permanent."
+     },
+     {
+      "id": 89,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 91,
+      "name": "Chameleon, Master of Disguise",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 95,
+      "name": "Barrin, Tolarian Archmage",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "When Barrin, Tolarian Archmage enters, return up to one other target creature or planeswalker to its owner's hand.\\nAt the beginning of your end step, if a permanent was put into your hand from the battlefield this turn, draw a card.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 97,
+      "name": "Balmor, Battlemage Captain",
+      "types": "Legendary Creature - Bird Wizard",
+      "text": "Flying\\nWhenever you cast an instant or sorcery spell, creatures you control get +1/+0 and gain trample until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Flooded Strand",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Flooded Strand: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 100,
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {W}{U}."
+     },
+     {
+      "id": 102,
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 12,
+    "mana_sources": [
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Arcane Signet: {T}: Add one mana of any color in your commander's color identity.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Relic of Legends: {T}: Add one mana of any color. / Tap an untapped untapped legendary creature you control: Add one mana of any color.",
+     "Raugrin Triome: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Kykar, Wind's Fury: Sacrifice a Spirit: Add {R}.",
+     "Minamo, School at Water's Edge: {T}: Add {U}.",
+     "Azorius Signet: {1}, {T}: Add {W}{U}.",
+     "Talisman of Progress: {T}: Add {C}. / {T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you."
+    ],
+    "graveyard": [
+     "Expressive Iteration",
+     "Misty Rainforest",
+     "Marsh Flats",
+     "Bloodstained Mire",
+     "Alania, Divergent Storm",
+     "Will of the Jeskai",
+     "Akroma's Will",
+     "City of Brass",
+     "Vivi Ornitier",
+     "Kitsa, Otterball Elite",
+     "Baral, Chief of Compliance",
+     "Vraska, Soul of Stone",
+     "Island",
+     "Sea of Clouds",
+     "Plains",
+     "Polluted Delta",
+     "Flame of Anor",
+     "Surge to Victory",
+     "Lórien Revealed",
+     "Delay",
+     "Irenicus's Vile Duplication",
+     "Venat, Heart of Hydaelyn",
+     "Plaza of Heroes",
+     "Wear // Tear",
+     "Otawara, Soaring City"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Expressive Iteration",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Misty Rainforest",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Alania, Divergent Storm",
+      "types": "Legendary Creature - Otter Wizard",
+      "mana_value": 5
+     },
+     {
+      "name": "Will of the Jeskai",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Akroma's Will",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "City of Brass",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Kitsa, Otterball Elite",
+      "types": "Legendary Creature - Otter Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Baral, Chief of Compliance",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Sea of Clouds",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Polluted Delta",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Flame of Anor",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Surge to Victory",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Delay",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Irenicus's Vile Duplication",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Venat, Heart of Hydaelyn",
+      "types": "Legendary Creature - Elder Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Plaza of Heroes",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Wear // Tear",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 43,
+    "exile": [
+     "Baral's Expertise",
+     "Ponder",
+     "Preordain",
+     "Cyclonic Rift",
+     "Time Warp"
+    ]
+   },
+   {
+    "name": "The Wise Mothman",
+    "life": 32,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 70,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Rad": 2
+    },
+    "command_zone": [
+     {
+      "id": 209,
+      "name": "The Wise Mothman",
+      "mana_cost": "{1}{B}{G}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Insect Mutant",
+      "is_commander": true,
+      "times_cast": 3,
+      "text": "Flying\\nWhenever The Wise Mothman enters or attacks, each player gets a rad counter.\\nWhenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 199,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 200,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity."
+     },
+     {
+      "id": 201,
+      "name": "Mortuary Mire",
+      "types": "Land",
+      "text": "Mortuary Mire enters tapped.\\nWhen Mortuary Mire enters, you may put target creature card from your graveyard on top of your library.\\n{T}: Add {B}.",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 203,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 204,
+      "name": "Viridescent Bog",
+      "types": "Land",
+      "text": "{1}, {T}: Add {B}{G}."
+     },
+     {
+      "id": 205,
+      "name": "Opulent Palace",
+      "types": "Land",
+      "text": "Opulent Palace enters tapped.\\n{T}: Add {B}, {G}, or {U}."
+     },
+     {
+      "id": 206,
+      "name": "Temple of Mystery",
+      "types": "Land",
+      "text": "Temple of Mystery enters tapped.\\nWhen Temple of Mystery enters, scry 1.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 207,
+      "name": "Talisman of Resilience",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {G}. Talisman of Resilience deals 1 damage to you."
+     },
+     {
+      "id": 208,
+      "name": "Talisman of Curiosity",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Talisman of Curiosity deals 1 damage to you."
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 5,
+    "mana_available": 7,
+    "graveyard": [
+     "Nature's Lore",
+     "Tainted Wood",
+     "Counterspell",
+     "Tato Farmer",
+     "Bloatfly Swarm",
+     "Agent Frank Horrigan",
+     "Reanimate",
+     "Darkwater Catacombs",
+     "Rampant Growth",
+     "Drowned Catacomb",
+     "Atomize",
+     "Nuclear Fallout",
+     "Kami of Whispered Hopes",
+     "Swamp",
+     "Path of Ancestry",
+     "Cathedral Acolyte",
+     "Infesting Radroach"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Tainted Wood",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Tato Farmer",
+      "types": "Creature - Zombie Mutant Peasant",
+      "mana_value": 3
+     },
+     {
+      "name": "Bloatfly Swarm",
+      "types": "Creature - Insect Mutant",
+      "mana_value": 4
+     },
+     {
+      "name": "Agent Frank Horrigan",
+      "types": "Legendary Creature - Mutant Warrior",
+      "mana_value": 7
+     },
+     {
+      "name": "Reanimate",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Darkwater Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Atomize",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Nuclear Fallout",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "types": "Creature - Spirit",
+      "mana_value": 3
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Cathedral Acolyte",
+      "types": "Creature - Human Cleric",
+      "mana_value": 2
+     },
+     {
+      "name": "Infesting Radroach",
+      "types": "Creature - Insect Mutant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 17
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Narset's Reversal",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 14
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "The Wise Mothman": 32
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 14,
+  "widest_choice": 22,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Activate Jace, Telepath Unbound: -3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.",
+   "Cast Surge to Victory {4}{R}{R} from graveyard"
+  ],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Activate Jace, Telepath Unbound: -3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Jace, Telepath Unbound: +1: Up to one target creature gets -2/-0 until your next turn.",
+      "kind": "activate",
+      "card_id": 438
+     },
+     {
+      "index": 1,
+      "label": "Activate Jace, Telepath Unbound: -3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.",
+      "kind": "activate",
+      "card_id": 438
+     },
+     {
+      "index": 2,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Jace, Telepath Unbound",
+    "title": "Choose targets",
+    "choices": [
+     10
+    ],
+    "labels": [
+     "Surge to Victory (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Urza's Ruinous Blast (yours, Graveyard)",
+      "id": 465,
+      "types": "Legendary Sorcery"
+     },
+     {
+      "index": 1,
+      "label": "Great Train Heist (yours, Graveyard)",
+      "id": 503,
+      "types": "Instant"
+     },
+     {
+      "index": 2,
+      "label": "Savage Beating (yours, Graveyard)",
+      "id": 473,
+      "types": "Instant"
+     },
+     {
+      "index": 3,
+      "label": "Gifts Ungiven (yours, Graveyard)",
+      "id": 425,
+      "types": "Instant"
+     },
+     {
+      "index": 4,
+      "label": "Brainsurge (yours, Graveyard)",
+      "id": 502,
+      "types": "Instant"
+     },
+     {
+      "index": 5,
+      "label": "Fact or Fiction (yours, Graveyard)",
+      "id": 497,
+      "types": "Instant"
+     },
+     {
+      "index": 6,
+      "label": "Expressive Iteration (yours, Graveyard)",
+      "id": 419,
+      "types": "Sorcery"
+     },
+     {
+      "index": 7,
+      "label": "Will of the Jeskai (yours, Graveyard)",
+      "id": 494,
+      "types": "Sorcery"
+     },
+     {
+      "index": 8,
+      "label": "Akroma's Will (yours, Graveyard)",
+      "id": 439,
+      "types": "Instant"
+     },
+     {
+      "index": 9,
+      "label": "Flame of Anor (yours, Graveyard)",
+      "id": 421,
+      "types": "Instant"
+     },
+     {
+      "index": 10,
+      "label": "Surge to Victory (yours, Graveyard)",
+      "id": 481,
+      "types": "Sorcery"
+     },
+     {
+      "index": 11,
+      "label": "Lórien Revealed (yours, Graveyard)",
+      "id": 446,
+      "types": "Sorcery"
+     },
+     {
+      "index": 12,
+      "label": "Delay (yours, Graveyard)",
+      "id": 475,
+      "types": "Instant"
+     },
+     {
+      "index": 13,
+      "label": "Irenicus's Vile Duplication (yours, Graveyard)",
+      "id": 429,
+      "types": "Sorcery"
+     },
+     {
+      "index": 14,
+      "label": "Wear // Tear (yours, Graveyard)",
+      "id": 413,
+      "types": "Instant"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Surge to Victory {4}{R}{R} from graveyard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Surge to Victory {4}{R}{R} from graveyard",
+      "kind": "cast",
+      "card_id": 481
+     },
+     {
+      "index": 1,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Surge to Victory",
+    "title": "Choose targets",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Fact or Fiction (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Urza's Ruinous Blast (yours, Graveyard)",
+      "id": 465,
+      "types": "Legendary Sorcery"
+     },
+     {
+      "index": 1,
+      "label": "Great Train Heist (yours, Graveyard)",
+      "id": 503,
+      "types": "Instant"
+     },
+     {
+      "index": 2,
+      "label": "Savage Beating (yours, Graveyard)",
+      "id": 473,
+      "types": "Instant"
+     },
+     {
+      "index": 3,
+      "label": "Gifts Ungiven (yours, Graveyard)",
+      "id": 425,
+      "types": "Instant"
+     },
+     {
+      "index": 4,
+      "label": "Brainsurge (yours, Graveyard)",
+      "id": 502,
+      "types": "Instant"
+     },
+     {
+      "index": 5,
+      "label": "Fact or Fiction (yours, Graveyard)",
+      "id": 497,
+      "types": "Instant"
+     },
+     {
+      "index": 6,
+      "label": "Expressive Iteration (yours, Graveyard)",
+      "id": 419,
+      "types": "Sorcery"
+     },
+     {
+      "index": 7,
+      "label": "Will of the Jeskai (yours, Graveyard)",
+      "id": 494,
+      "types": "Sorcery"
+     },
+     {
+      "index": 8,
+      "label": "Akroma's Will (yours, Graveyard)",
+      "id": 439,
+      "types": "Instant"
+     },
+     {
+      "index": 9,
+      "label": "Flame of Anor (yours, Graveyard)",
+      "id": 421,
+      "types": "Instant"
+     },
+     {
+      "index": 10,
+      "label": "Lórien Revealed (yours, Graveyard)",
+      "id": 446,
+      "types": "Sorcery"
+     },
+     {
+      "index": 11,
+      "label": "Delay (yours, Graveyard)",
+      "id": 475,
+      "types": "Instant"
+     },
+     {
+      "index": 12,
+      "label": "Irenicus's Vile Duplication (yours, Graveyard)",
+      "id": 429,
+      "types": "Sorcery"
+     },
+     {
+      "index": 13,
+      "label": "Wear // Tear (yours, Graveyard)",
+      "id": 413,
+      "types": "Instant"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0
+    ],
+    "labels": [
+     "Balmor, Battlemage Captain (trigger)",
+     "Kykar, Wind's Fury (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Kykar, Wind's Fury (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Balmor, Battlemage Captain (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Narset's Reversal {U}{U}",
+      "kind": "cast",
+      "card_id": 455
+     },
+     {
+      "index": 1,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 1,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_BEGIN",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21
+    ],
+    "labels": [
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+     "Attack The Wise Mothman, 32 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 13,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 15,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 16,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 17,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 19,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 21,
+      "label": "Attack The Wise Mothman, 32 life, 0 untapped creature(s)",
+      "group": 10,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Kykar, Wind's Fury 8/3 [Flying, Trample]",
+      "id": 469
+     },
+     {
+      "group": 1,
+      "label": "Gandalf, Party Guest 8/4 [Trample]",
+      "id": 100
+     },
+     {
+      "group": 2,
+      "label": "Chameleon, Master of Disguise 8/4 [Trample]",
+      "id": 499
+     },
+     {
+      "group": 3,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 828
+     },
+     {
+      "group": 4,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 832
+     },
+     {
+      "group": 5,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 836
+     },
+     {
+      "group": 6,
+      "label": "Barrin, Tolarian Archmage 7/2 [Trample]",
+      "id": 472
+     },
+     {
+      "group": 7,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 839
+     },
+     {
+      "group": 8,
+      "label": "Balmor, Battlemage Captain 6/3 [Flying, Trample]",
+      "id": 410
+     },
+     {
+      "group": 9,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 842
+     },
+     {
+      "group": 10,
+      "label": "Spirit Token 6/1 [Flying, Trample]",
+      "id": 845
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 1,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Gandalf",
+    "round": 9,
+    "turn": 33,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Minamo, School at Water's Edge: {U}, {T}: Untap target legendary permanent.",
+      "kind": "activate",
+      "card_id": 449
+     },
+     {
+      "index": 1,
+      "label": "Activate Flooded Strand: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "kind": "activate",
+      "card_id": 422
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/070a/2026-12-21_212650_forge-gandalf-the-wise-mothman-pantlaza-_3070",
+  "game": 1,
+  "seed": 3070,
+  "turn": 33,
+  "lost": []
+ },
+ "position": {
+  "round": 9,
+  "names": [
+   "Gandalf",
+   "The Wise Mothman"
+  ],
+  "board": [
+   "turn=33",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=47",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0counters=RAD=1",
+   "p0hand=Narset's Reversal|Set:TDC|Art:1",
+   "p0library=Ral, Monsoon Mage|Set:MH3|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Part the Waterveil|Set:PIO|Art:1;Big Score|Set:MSC|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Command Tower|Set:TRC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Mana Confluence|Set:EOS|Art:1;Sea Gate Restoration|Set:ZNR|Art:1;Recurring Insight|Set:MSC|Art:1;Sakashima the Impostor|Set:PLST|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Temporal Manipulation|Set:MB2|Art:1;Mana Sculpt|Set:SOS|Art:1;Wizard's Staff|Set:HOB|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Training Center|Set:TRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Hallowed Fountain|Set:TRK|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Ancestral Vision|Set:TDC|Art:1;Chart a Course|Set:FDN|Art:1;Aetherize|Set:FDN|Art:1;Exotic Orchard|Set:TRC|Art:1",
+   "p0graveyard=Island|Set:MDD|Art:1;Scalding Tarn|Set:SPG|Art:1;Spectator Seating|Set:MSC|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Arid Mesa|Set:SPG|Art:1;Great Train Heist|Set:OTJ|Art:1;Savage Beating|Set:MAR|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Wooded Foothills|Set:MH3|Art:1;Sol Ring|Set:TRC|Art:1;Gifts Ungiven|Set:2X2|Art:1;Brainsurge|Set:FRC|Art:1;Land Tax|Set:SLZ|Art:1;Steam Vents|Set:TRK|Art:1;Fact or Fiction|Set:FRC|Art:1;Mountain|Set:MDD|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Expressive Iteration|Set:MSC|Art:1;Misty Rainforest|Set:SPG|Art:1;Marsh Flats|Set:SPG|Art:1;Bloodstained Mire|Set:MH3|Art:1;Alania, Divergent Storm|Set:BLB|Art:1;Will of the Jeskai|Set:TDC|Art:1;Akroma's Will|Set:SOA|Art:1;City of Brass|Set:TMC|Art:1;Vivi Ornitier|Set:FIN|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Island|Set:MDD|Art:1;Sea of Clouds|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Polluted Delta|Set:MH3|Art:1;Flame of Anor|Set:HOC|Art:1;Surge to Victory|Set:SOC|Art:1|Id:481;Lórien Revealed|Set:HOC|Art:1;Delay|Set:TSR|Art:1;Irenicus's Vile Duplication|Set:HBG|Art:1;Venat, Heart of Hydaelyn|Set:FIN|Art:1;Plaza of Heroes|Set:MSC|Art:1;Wear // Tear|Set:PIO|Art:1;Otawara, Soaring City|Set:NEO|Art:1",
+   "p0battlefield=Sacred Foundry|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Relic of Legends|Set:MSC|Art:1;Raugrin Triome|Set:IKO|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1|Transformed|Counters:LOYALTY=4;Kykar, Wind's Fury|Set:BLC|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Chameleon, Master of Disguise|Set:MSC|Art:1;T:w_1_1_spirit_flying;T:w_1_1_spirit_flying;T:w_1_1_spirit_flying;Barrin, Tolarian Archmage|Set:J22|Art:1;T:w_1_1_spirit_flying;Balmor, Battlemage Captain|Set:FDN|Art:1;Flooded Strand|Set:MH3|Art:1;T:w_1_1_spirit_flying;Azorius Signet|Set:FRC|Art:1;T:w_1_1_spirit_flying;Talisman of Progress|Set:TRC|Art:1",
+   "p0exile=Baral's Expertise|Set:TDC|Art:1|Id:411|ExiledWith:411;Ponder|Set:TRC|Art:1|Id:461|ExiledWith:461;Preordain|Set:SOA|Art:1|Id:462|ExiledWith:462;Cyclonic Rift|Set:SOA|Art:1|Id:417|ExiledWith:417;Time Warp|Set:MSC|Art:1|ExiledWith:481",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=32",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1counters=RAD=2",
+   "p1hand=",
+   "p1library=Find // Finality|Set:M3C|Art:1;Temple of Deceit|Set:DRC|Art:1;Putrefy|Set:ECC|Art:1;Branching Evolution|Set:MH3|Art:1;Casualties of War|Set:SOC|Art:1;Temple of Malady|Set:SOC|Art:1;Overflowing Basin|Set:SOC|Art:1;Evolution Sage|Set:ECC|Art:1;Inexorable Tide|Set:FIC|Art:1;Raul, Trouble Shooter|Set:PIP|Art:1;Vexing Radgull|Set:PIP|Art:1;Talisman of Dominance|Set:TRC|Art:1;The Water Crystal|Set:FIN|Art:1;Farseek|Set:PF27|Art:1;Thrummingbird|Set:SLZ|Art:1;Forest|Set:MDD|Art:1;Hinterland Harbor|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Rampaging Yao Guai|Set:PIP|Art:1;Ripples of Potential|Set:EOC|Art:1;Strong, the Brutish Thespian|Set:PIP|Art:1;Maddening Cacophony|Set:ZNR|Art:1;Corpsejack Menace|Set:PIP|Art:1;Mesmeric Orb|Set:BRR|Art:1;Watery Grave|Set:TRK|Art:1;Forest|Set:MDD|Art:1;The Master, Transcendent|Set:PIP|Art:1;Struggle for Project Purity|Set:PIP|Art:1;Mirelurk Queen|Set:PIP|Art:1;Glowing One|Set:PIP|Art:1;Exotic Orchard|Set:TRC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Alpha Deathclaw|Set:PIP|Art:1;Mutational Advantage|Set:PIP|Art:1;Swamp|Set:MDD|Art:1;Mindcrank|Set:CLB|Art:1;Island|Set:MDD|Art:1;Contaminated Drink|Set:PIP|Art:1;Inspiring Call|Set:TLE|Art:1;Screeching Scorchbeast|Set:PIP|Art:1;Hardened Scales|Set:SOC|Art:1;Guardian Project|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Vault 12: The Necropolis|Set:PIP|Art:1;Evolution Witness|Set:MH3|Art:1;Evolving Wilds|Set:TRC|Art:1;Mariposa Military Base|Set:PIP|Art:1;Muldrotha, the Gravetide|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Power Fist|Set:PIP|Art:1;Radstorm|Set:PIP|Art:1;Island|Set:MDD|Art:1;Winding Constrictor|Set:PIP|Art:1;Hancock, Ghoulish Mayor|Set:PIP|Art:1;Sol Ring|Set:TRC|Art:1;Cultivate|Set:TRC|Art:1;Fraying Sanity|Set:PIP|Art:1;Nightkin Ambusher|Set:PIP|Art:1;Ruin Crab|Set:HBG|Art:1;Swamp|Set:MDD|Art:1;Bloodchief Ascension|Set:CMM|Art:1;Tainted Isle|Set:DSC|Art:1;Marcus, Mutant Mayor|Set:PIP|Art:1;Sunken Hollow|Set:TRC|Art:1;Syr Konrad, the Grim|Set:DSC|Art:1;Nuka-Nuke Launcher|Set:PIP|Art:1;Forest|Set:MDD|Art:1;Feral Ghoul|Set:PIP|Art:1",
+   "p1graveyard=Nature's Lore|Set:TRC|Art:1;Tainted Wood|Set:DSC|Art:1;Counterspell|Set:PF26|Art:1;Tato Farmer|Set:PIP|Art:1;Bloatfly Swarm|Set:PIP|Art:1;Agent Frank Horrigan|Set:PIP|Art:1;Reanimate|Set:MAR|Art:1;Darkwater Catacombs|Set:FIC|Art:1;Rampant Growth|Set:TRC|Art:1;Drowned Catacomb|Set:TRC|Art:1;Atomize|Set:PIP|Art:1;Nuclear Fallout|Set:PIP|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Path of Ancestry|Set:TRC|Art:1;Cathedral Acolyte|Set:PIP|Art:1;Infesting Radroach|Set:PIP|Art:1",
+   "p1battlefield=Forest|Set:MDD|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Overgrown Tomb|Set:TRK|Art:1;Command Tower|Set:TRC|Art:1;Mortuary Mire|Set:PIP|Art:1|Tapped;Breeding Pool|Set:TRK|Art:1;Island|Set:MDD|Art:1|Tapped;Viridescent Bog|Set:SOC|Art:1;Opulent Palace|Set:ECC|Art:1;Temple of Mystery|Set:TRC|Art:1|Tapped;Talisman of Resilience|Set:SOC|Art:1;Talisman of Curiosity|Set:SOC|Art:1",
+   "p1exile=",
+   "p1command=The Wise Mothman|Set:PIP|Art:1|IsCommander",
+   "p1sideboard="
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 13,
+    "of": "Gandalf, Party Guest",
+    "except": {
+     "NewName": "Chameleon, Master of Disguise",
+     "Choices": "Creature.YouCtrl+Other",
+     "SpellDescription": "You may have NICKNAME enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.",
+     "DB": "Clone"
+    }
+   }
+  ],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "The Wise Mothman",
+    "n": 11,
+    "to": 0
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "The Wise Mothman",
+    "n": 3
+   }
+  ]
+ }
+}

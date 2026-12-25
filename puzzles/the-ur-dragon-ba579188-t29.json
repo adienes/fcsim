@@ -1,0 +1,1861 @@
+{
+ "id": "the-ur-dragon-ba579188-t29",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "The Ur-Dragon",
+ "commander": [
+  "The Ur-Dragon"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 29,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "The Ur-Dragon",
+  "priority_player": "The Ur-Dragon",
+  "viewer": "The Ur-Dragon",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "The Ur-Dragon",
+    "life": 25,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 79,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 106,
+      "name": "The Ur-Dragon",
+      "mana_cost": "{4}{W}{U}{B}{R}{G}",
+      "mana_value": 9,
+      "types": "Legendary Creature - Dragon Avatar",
+      "is_commander": true,
+      "times_cast": 0,
+      "text": "Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\\nFlying\\nWhenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 96,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 97,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Dragon Token",
+      "types": "Creature - Dragon",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Reflecting Pool",
+      "types": "Land",
+      "text": "{T}: Add one mana of any type that a land you control could produce."
+     },
+     {
+      "id": 89,
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "text": "Path of Ancestry enters tapped.\\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+     },
+     {
+      "id": 90,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 91,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 92,
+      "name": "Hellkite Courser",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhen Hellkite Courser enters, you may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step.",
+      "power": 6,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Maelstrom of the Spirit Dragon",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a Dragon spell or an Omen spell.\\n{4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle."
+     },
+     {
+      "id": 94,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 95,
+      "name": "Scourge of Valkas",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever Scourge of Valkas or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.\\n{R}: Scourge of Valkas gets +1/+0 until end of turn.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 98,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 99,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 100,
+      "name": "Bladewing the Risen",
+      "types": "Legendary Creature - Zombie Dragon",
+      "text": "Flying\\nWhen Bladewing the Risen enters, you may return target Dragon permanent card from your graveyard to the battlefield.\\n{B}{R}: Dragon creatures get +1/+1 until end of turn.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Utvara Hellkite",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Reflecting Pool: {T}: Add one mana of any type that a land you control could produce.",
+     "Path of Ancestry: {T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature …",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Maelstrom of the Spirit Dragon: {T}: Add {C}. / {T}: Add one mana of any color. Spend this mana only to cast a Dragon or Omen spell.",
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Cultivate",
+     "The World Tree",
+     "Cyclonic Rift",
+     "Verdant Catacombs"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "The World Tree",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Cyclonic Rift",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Verdant Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 4
+   },
+   {
+    "name": "Eriette of",
+    "life": 38,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 80,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "The Ur-Dragon": 10
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 199,
+      "name": "Shineshadow Snarl",
+      "types": "Land",
+      "text": "As Shineshadow Snarl enters, you may reveal a Plains or Swamp card from your hand. If you don't, Shineshadow Snarl enters tapped.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "Fellwar Stone",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 203,
+      "name": "Talisman of Hierarchy",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Talisman of Hierarchy deals 1 damage to you."
+     },
+     {
+      "id": 204,
+      "name": "Lord Skitter's Blessing",
+      "types": "Enchantment",
+      "text": "When Lord Skitter's Blessing enters, create a Wicked Role token attached to target creature you control. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1. When this Aura is put into a graveyard, each opponent loses 1 life.)\\nAt the beginning of your draw step, if you control an enchanted creature, you lose 1 life and you draw an additional card."
+     },
+     {
+      "id": 205,
+      "name": "Eriette of the Charmed Apple",
+      "types": "Legendary Creature - Human Warlock",
+      "text": "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.\\nAt the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 207,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 208,
+      "name": "All That Glitters",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+      "attached_to": "Utvara Hellkite",
+      "attached_to_id": 101,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 209,
+      "name": "Heliod's Pilgrim",
+      "types": "Creature - Human Cleric",
+      "text": "When Heliod's Pilgrim enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.",
+      "power": 1,
+      "toughness": 2,
+      "sick": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Path to Exile",
+     "Angelic Gift",
+     "Spirit Link",
+     "Coercive Impetus",
+     "Songbirds' Blessing",
+     "Gift of Immortality",
+     "Parasitic Impetus",
+     "Killian, Ink Duelist"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Angelic Gift",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     },
+     {
+      "name": "Spirit Link",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     },
+     {
+      "name": "Coercive Impetus",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     },
+     {
+      "name": "Songbirds' Blessing",
+      "types": "Enchantment - Aura",
+      "mana_value": 4
+     },
+     {
+      "name": "Gift of Immortality",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     },
+     {
+      "name": "Parasitic Impetus",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     },
+     {
+      "name": "Killian, Ink Duelist",
+      "types": "Legendary Creature - Human Warlock",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 8,
+    "known_hand": [
+     "Orzhov Signet",
+     "Reprobation"
+    ]
+   },
+   {
+    "name": "Korvold",
+    "life": 37,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 77,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Eriette of the Charmed Apple": 2
+    },
+    "command_zone": [
+     {
+      "id": 311,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 2,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 302,
+      "name": "Undergrowth Stadium",
+      "types": "Land",
+      "text": "Undergrowth Stadium enters tapped unless you have two or more opponents.\\n{T}: Add {B} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 304,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 305,
+      "name": "Woodland Cemetery",
+      "types": "Land",
+      "text": "Woodland Cemetery enters tapped unless you control a Swamp or a Forest.\\n{T}: Add {B} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 306,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 307,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 308,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 309,
+      "name": "Mirkwood Bats",
+      "types": "Creature - Bat",
+      "text": "Flying\\nWhenever you create or sacrifice a token, each opponent loses 1 life.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 310,
+      "name": "Braids, Arisen Nightmare",
+      "types": "Legendary Creature - Nightmare",
+      "text": "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "sick": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Verdant Catacombs",
+     "Wooded Foothills",
+     "Forest",
+     "Vampiric Tutor",
+     "The Reaver Cleaver",
+     "Mountain",
+     "Chatterfang, Squirrel General",
+     "Assassin's Trophy",
+     "Mazirek, Kraul Death Priest",
+     "Victimize"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Verdant Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Wooded Foothills",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Vampiric Tutor",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "The Reaver Cleaver",
+      "types": "Legendary Artifact - Equipment",
+      "mana_value": 3
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Chatterfang, Squirrel General",
+      "types": "Legendary Creature - Squirrel Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "Assassin's Trophy",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Mazirek, Kraul Death Priest",
+      "types": "Legendary Creature - Insect Shaman",
+      "mana_value": 5
+     },
+     {
+      "name": "Victimize",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 10,
+    "known_hand": [
+     "Diabolic Intent",
+     "Rhythm of the Wild",
+     "Terramorphic Expanse"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ramos, Dragon Engine",
+    "mana_cost": "{6}",
+    "mana_value": 6,
+    "types": "Legendary Artifact Creature - Dragon",
+    "oracle_text": "Flying\\nWhenever you cast a spell, put a +1/+1 counter on Ramos, Dragon Engine for each of that spell's colors.\\nRemove five +1/+1 counters from Ramos: Add {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}. Activate only once each turn.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 2,
+    "name": "Ancient Copper Dragon",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Creature - Elder Dragon",
+    "oracle_text": "Flying\\nWhenever Ancient Copper Dragon deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
+    "power": 6,
+    "toughness": 5
+   },
+   {
+    "id": 3,
+    "name": "Kodama's Reach",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery - Arcane",
+    "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+   },
+   {
+    "id": 4,
+    "name": "Fellwar Stone",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Eriette of": 38,
+   "Korvold": 37
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 0,
+  "questions": 10,
+  "widest_choice": 29,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   0
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Ancient Copper Dragon {4}{R}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Ramos, Dragon Engine {6}",
+      "costs_now": "{5}",
+      "kind": "cast",
+      "card_id": 465
+     },
+     {
+      "index": 1,
+      "label": "Cast Ancient Copper Dragon {4}{R}{R}",
+      "costs_now": "{3}{R}{R}",
+      "kind": "cast",
+      "card_id": 405
+     },
+     {
+      "index": 2,
+      "label": "Cast Kodama's Reach {2}{G}",
+      "kind": "cast",
+      "card_id": 448
+     },
+     {
+      "index": 3,
+      "label": "Cast Fellwar Stone {2}",
+      "kind": "cast",
+      "card_id": 434
+     },
+     {
+      "index": 4,
+      "label": "Activate Maelstrom of the Spirit Dragon: {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+      "kind": "activate",
+      "card_id": 451
+     },
+     {
+      "index": 5,
+      "label": "Activate Scourge of Valkas: {R}: CARDNAME gets +1/+0 until end of turn.",
+      "kind": "activate",
+      "card_id": 480
+     },
+     {
+      "index": 6,
+      "label": "Activate Bladewing the Risen: {B}{R}: Dragon creatures get +1/+1 until end of turn.",
+      "kind": "activate",
+      "card_id": 413
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Korvold, 37 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 38 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Korvold, 37 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 6,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Mirkwood Bats 2/3 (Korvold's, Battlefield)",
+      "id": 755,
+      "types": "Creature - Bat",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Braids, Arisen Nightmare 3/3 (Korvold's, Battlefield)",
+      "id": 718,
+      "types": "Legendary Creature - Nightmare",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Kodama's Reach {2}{G}",
+      "kind": "cast",
+      "card_id": 448
+     },
+     {
+      "index": 1,
+      "label": "Cast Fellwar Stone {2}",
+      "kind": "cast",
+      "card_id": 434
+     },
+     {
+      "index": 2,
+      "label": "Activate Scourge of Valkas: {R}: CARDNAME gets +1/+0 until end of turn.",
+      "kind": "activate",
+      "card_id": 480
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     4,
+     13,
+     16,
+     8,
+     11,
+     19,
+     21,
+     24,
+     27
+    ],
+    "labels": [
+     "Attack Eriette of, 38 life, 1 untapped creature(s)",
+     "Attack Eriette of, 38 life, 1 untapped creature(s)",
+     "Attack Eriette of, 38 life, 1 untapped creature(s)",
+     "Attack Korvold, 26 life, 0 untapped creature(s)",
+     "Attack Korvold, 26 life, 0 untapped creature(s)",
+     "Attack Korvold, 26 life, 0 untapped creature(s)",
+     "Attack Korvold, 26 life, 0 untapped creature(s)",
+     "Attack Eriette of, 38 life, 1 untapped creature(s)",
+     "Attack Eriette of, 38 life, 1 untapped creature(s)",
+     "Attack Eriette of, 38 life, 1 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 2,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 8,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 11,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     },
+     {
+      "index": 14,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 17,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 18,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 6,
+      "defender_id": 2
+     },
+     {
+      "index": 19,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 21,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 7,
+      "defender_id": 2
+     },
+     {
+      "index": 22,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 23,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 24,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 8,
+      "defender_id": 2
+     },
+     {
+      "index": 25,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 26,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 27,
+      "label": "Attack Eriette of, 38 life, 1 untapped creature(s)",
+      "group": 9,
+      "defender_id": 2
+     },
+     {
+      "index": 28,
+      "label": "Attack Korvold, 26 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Hellkite Courser 6/5 [Flying]",
+      "id": 441
+     },
+     {
+      "group": 1,
+      "label": "Scourge of Valkas 4/4 [Flying]",
+      "id": 480
+     },
+     {
+      "group": 2,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 806
+     },
+     {
+      "group": 3,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 808
+     },
+     {
+      "group": 4,
+      "label": "Bladewing the Risen 4/4 [Flying]",
+      "id": 413
+     },
+     {
+      "group": 5,
+      "label": "Utvara Hellkite 10/10 [Flying]",
+      "id": 499
+     },
+     {
+      "group": 6,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 821
+     },
+     {
+      "group": 7,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 823
+     },
+     {
+      "group": 8,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 825
+     },
+     {
+      "group": 9,
+      "label": "Dragon Token 6/6 [Flying]",
+      "id": 827
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Scourge of Valkas: {R}: CARDNAME gets +1/+0 until end of turn.",
+      "kind": "activate",
+      "card_id": 480
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Korvold, 26 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 38 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Korvold, 26 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 6,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Dragon Token 6/6 (yours, Battlefield)",
+      "id": 839,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Mirkwood Bats 2/3 (Korvold's, Battlefield)",
+      "id": 755,
+      "types": "Creature - Bat",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Braids, Arisen Nightmare 3/3 (Korvold's, Battlefield)",
+      "id": 718,
+      "types": "Legendary Creature - Nightmare",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Scourge of Valkas: {R}: CARDNAME gets +1/+0 until end of turn.",
+      "kind": "activate",
+      "card_id": 480
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Eriette of, 38 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 38 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Korvold, 14 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 6,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (2 copies)",
+      "id": 839,
+      "types": "Creature - Dragon",
+      "copies": 2
+     },
+     {
+      "index": 10,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Mirkwood Bats 2/3 (Korvold's, Battlefield)",
+      "id": 755,
+      "types": "Creature - Bat",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Braids, Arisen Nightmare 3/3 (Korvold's, Battlefield)",
+      "id": 718,
+      "types": "Legendary Creature - Nightmare",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Eriette of, 25 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 25 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Korvold, 14 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 6,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (3 copies)",
+      "id": 839,
+      "types": "Creature - Dragon",
+      "copies": 3
+     },
+     {
+      "index": 10,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Mirkwood Bats 2/3 (Korvold's, Battlefield)",
+      "id": 755,
+      "types": "Creature - Bat",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Braids, Arisen Nightmare 3/3 (Korvold's, Battlefield)",
+      "id": 718,
+      "types": "Legendary Creature - Nightmare",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Korvold, 14 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 11 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Korvold, 14 life",
+      "id": 3,
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 6,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (4 copies)",
+      "id": 839,
+      "types": "Creature - Dragon",
+      "copies": 4
+     },
+     {
+      "index": 10,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Mirkwood Bats 2/3 (Korvold's, Battlefield)",
+      "id": 755,
+      "types": "Creature - Bat",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Braids, Arisen Nightmare 3/3 (Korvold's, Battlefield)",
+      "id": 718,
+      "types": "Legendary Creature - Nightmare",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "The Ur-Dragon",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_targets",
+    "source": "Scourge of Valkas",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Eriette of, 11 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "The Ur-Dragon (you), 25 life",
+      "id": 0,
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Eriette of, 11 life",
+      "id": 2,
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Hellkite Courser 6/5 (yours, Battlefield)",
+      "id": 441,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Scourge of Valkas 4/4 (yours, Battlefield)",
+      "id": 480,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (6 copies)",
+      "id": 806,
+      "types": "Creature - Dragon",
+      "copies": 6
+     },
+     {
+      "index": 5,
+      "label": "Bladewing the Risen 4/4 (yours, Battlefield)",
+      "id": 413,
+      "types": "Legendary Creature - Zombie Dragon",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Utvara Hellkite 10/10 (yours, Battlefield)",
+      "id": 499,
+      "types": "Creature - Dragon",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Ancient Copper Dragon 6/5 (yours, Battlefield)",
+      "id": 405,
+      "types": "Creature - Elder Dragon",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Dragon Token 6/6 (yours, Battlefield) (5 copies)",
+      "id": 839,
+      "types": "Creature - Dragon",
+      "copies": 5
+     },
+     {
+      "index": 9,
+      "label": "Eriette of the Charmed Apple 2/4 (Eriette of's, Battlefield)",
+      "id": 302,
+      "types": "Legendary Creature - Human Warlock",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Heliod's Pilgrim 1/2 (Eriette of's, Battlefield)",
+      "id": 630,
+      "types": "Creature - Human Cleric",
+      "copies": 1
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/056a/2026-12-21_203721_forge-gandalf-korvold-the-ur-dragon-erie_3056",
+  "game": 1,
+  "seed": 3056,
+  "turn": 29,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "The Ur-Dragon",
+   "Eriette of",
+   "Korvold"
+  ],
+  "board": [
+   "turn=29",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=25",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Ramos, Dragon Engine|Set:FDN|Art:1;Ancient Copper Dragon|Set:HBG|Art:1;Kodama's Reach|Set:ECC|Art:1;Fellwar Stone|Set:MBC|Art:1",
+   "p0library=Rith, Liberated Primeval|Set:DMU|Art:1;Sarkhan's Triumph|Set:DTK|Art:1;Steam Vents|Set:TRK|Art:1;Misty Rainforest|Set:SPG|Art:1;Teferi's Protection|Set:2X2|Art:1;Lathliss, Dragon Queen|Set:TDC|Art:1;Wooded Foothills|Set:MH3|Art:1;Swords to Plowshares|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1;Ancient Silver Dragon|Set:HBG|Art:1;Overgrown Tomb|Set:TRK|Art:1;Nature's Lore|Set:TRC|Art:1;Call the Spirit Dragons|Set:TDM|Art:1;Dragonlord's Servant|Set:TDC|Art:1;Sarkhan, Soul Aflame|Set:TDC|Art:1;Ketria Triome|Set:PLST|Art:1;Dragonspeaker Shaman|Set:PW25|Art:1;Sol Ring|Set:TRC|Art:1;Temur Ascendancy|Set:TDC|Art:1;Ureni of the Unwritten|Set:TDC|Art:1;Dragonlord Dromoka|Set:TDC|Art:1;Miirym, Sentinel Wyrm|Set:HBG|Art:1;Sacred Foundry|Set:TRK|Art:1;Bloodstained Mire|Set:MH3|Art:1;Scalding Tarn|Set:SPG|Art:1;Goldspan Dragon|Set:SOC|Art:1;Cavern of Souls|Set:LCI|Art:1;Stomping Ground|Set:TRK|Art:1;Urza's Incubator|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Dragon's Hoard|Set:TDC|Art:1;Arcane Signet|Set:TRC|Art:1;Rhystic Study|Set:WOT|Art:1;Farseek|Set:PF27|Art:1;Dracogenesis|Set:TDM|Art:1;Scion of the Ur-Dragon|Set:SLD|Art:1;Mox Jasper|Set:TDM|Art:1;Polluted Delta|Set:MH3|Art:1;Smothering Tithe|Set:WOT|Art:1;Herald's Horn|Set:TRC|Art:1;Balefire Dragon|Set:INR|Art:1;Atarka, World Render|Set:TDC|Art:1;Chromatic Lantern|Set:MBC|Art:1;Lightning Greaves|Set:TRC|Art:1;Tiamat|Set:AFR|Art:1;Watery Grave|Set:TRK|Art:1;Savage Ventmaw|Set:FDN|Art:1;Arid Mesa|Set:SPG|Art:1;Demonic Tutor|Set:CMM|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Heroic Intervention|Set:TRC|Art:1;Sarkhan Unbroken|Set:PIO|Art:1;Garruk's Uprising|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Old Gnawbone|Set:AFR|Art:1;Three Visits|Set:MSC|Art:1;Breeding Pool|Set:TRK|Art:1;Birds of Paradise|Set:SLZ|Art:1;Terror of the Peaks|Set:PSPL|Art:1;Windswept Heath|Set:MH3|Art:1;Silumgar, the Drifting Death|Set:PLST|Art:1;Rivaz of the Claw|Set:DMU|Art:1;Scion of Draco|Set:MH2|Art:1;Twinflame Tyrant|Set:FDN|Art:1;Plains|Set:MDD|Art:1;Temple Garden|Set:TRK|Art:1;Island|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Ancient Gold Dragon|Set:HBG|Art:1;Flooded Strand|Set:MH3|Art:1;Haven of the Spirit Dragon|Set:TDC|Art:1;Blood Crypt|Set:TRK|Art:1;Crux of Fate|Set:FIC|Art:1;Roaming Throne|Set:LCI|Art:1;Klauth, Unrivaled Ancient|Set:AFC|Art:1;Morophon, the Boundless|Set:M3C|Art:1;Path to Exile|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Dragon Tempest|Set:TDC|Art:1",
+   "p0graveyard=Cultivate|Set:TRC|Art:1;The World Tree|Set:KHM|Art:1;Cyclonic Rift|Set:SOA|Art:1;Verdant Catacombs|Set:SPG|Art:1",
+   "p0battlefield=Reflecting Pool|Set:FRC|Art:1;Path of Ancestry|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Hellkite Courser|Set:TDC|Art:1;Maelstrom of the Spirit Dragon|Set:TDM|Art:1;Forest|Set:MDD|Art:1;Scourge of Valkas|Set:PF25|Art:1;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Bladewing the Risen|Set:PLST|Art:1;Utvara Hellkite|Set:FDC|Art:1|Id:499;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying;T:r_6_6_dragon_flying",
+   "p0exile=",
+   "p0command=The Ur-Dragon|Set:PF25|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=38",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Orzhov Signet|Set:AA1|Art:1;Reprobation|Set:J21|Art:1",
+   "p1library=Plains|Set:MDD|Art:1;Isolated Chapel|Set:TRC|Art:1;Orzhov Basilica|Set:DRC|Art:1;Darksteel Mutation|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Vampiric Link|Set:PLST|Art:1;Plains|Set:MDD|Art:1;Neva, Stalked by Nightmares|Set:WOE|Art:1;Danitha Capashen, Paragon|Set:J25|Art:1;Swamp|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Anguished Unmaking|Set:TRC|Art:1;Greater Auramancy|Set:WOT|Art:1;Swamp|Set:MDD|Art:1;Hateful Eidolon|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Hall of Heliod's Generosity|Set:DSC|Art:1;Swamp|Set:MDD|Art:1;Sram, Senior Edificer|Set:SOC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Angelic Destiny|Set:SOC|Art:1;Caves of Koilos|Set:FRC|Art:1;Killian, Decisive Mentor|Set:SOC|Art:1;Ethereal Armor|Set:DSK|Art:1;Clawing Torment|Set:NEO|Art:1;Redemption Arc|Set:SOC|Art:1;Eye of Nidhogg|Set:FIC|Art:1;Ghostly Prison|Set:SOC|Art:1;Tainted Field|Set:DSC|Art:1;Sol Ring|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Transcendent Envoy|Set:SOC|Art:1;Archon of Sun's Grace|Set:SOC|Art:1;Starfield Mystic|Set:SOC|Art:1;Retether|Set:WOC|Art:1;Timely Ward|Set:DSC|Art:1;Plains|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Scriv, the Obligator|Set:SOC|Art:1;Shattered Sanctum|Set:SOS|Art:1;Plains|Set:MDD|Art:1;Resurgent Belief|Set:MH2|Art:1;Kaya's Ghostform|Set:PLST|Art:1;Swamp|Set:MDD|Art:1;Ghoulish Impetus|Set:SOC|Art:1;Ashiok's Reaper|Set:WOE|Art:1;Sheltered by Ghosts|Set:SOC|Art:1;Reliquary Tower|Set:TRC|Art:1;Ondu Spiritdancer|Set:DSC|Art:1;Changing Loyalty|Set:SOC|Art:1;Winds of Rath|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Bojuka Bog|Set:SOC|Art:1;Martial Impetus|Set:SOC|Art:1;Kor Spiritdancer|Set:SOC|Art:1;Vault of Champions|Set:TRC|Art:1;Mesa Enchantress|Set:DSC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Generous Gift|Set:SLZ|Art:1;Plains|Set:MDD|Art:1;Spirit Mantle|Set:SOC|Art:1;Pearl-Ear, Imperial Advisor|Set:SOC|Art:1;Light-Paws, Emperor's Voice|Set:NEO|Art:1;Not Dead After All|Set:WOE|Art:1;Fetid Heath|Set:FRC|Art:1;Trespasser's Curse|Set:PLST|Art:1;Sigil of the Empty Throne|Set:DSC|Art:1;Temple of Silence|Set:SOC|Art:1;Sage's Reverie|Set:SOC|Art:1;Nurgle's Rot|Set:40K|Art:1;Minion's Return|Set:THB|Art:1;Open the Armory|Set:PIO|Art:1;Sphere of Safety|Set:PIO|Art:1;Lurrus of the Dream-Den|Set:MUL|Art:1;Godless Shrine|Set:TRK|Art:1;Swamp|Set:MDD|Art:1",
+   "p1graveyard=Path to Exile|Set:TRC|Art:1;Angelic Gift|Set:J25|Art:1;Spirit Link|Set:DMR|Art:1;Coercive Impetus|Set:SOC|Art:1;Songbirds' Blessing|Set:SOC|Art:1;Gift of Immortality|Set:MSC|Art:1;Parasitic Impetus|Set:SOC|Art:1;Killian, Ink Duelist|Set:SOC|Art:1",
+   "p1battlefield=Shineshadow Snarl|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Fellwar Stone|Set:MBC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Talisman of Hierarchy|Set:TRC|Art:1;Lord Skitter's Blessing|Set:WOE|Art:1;Eriette of the Charmed Apple|Set:SOC|Art:1|IsCommander|Tapped;Swamp|Set:MDD|Art:1|Tapped;All That Glitters|Set:SLZ|Art:1|AttachedTo:499;Heliod's Pilgrim|Set:PIO|Art:1|SummonSick",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=37",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Diabolic Intent|Set:LTC|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Terramorphic Expanse|Set:TRC|Art:1",
+   "p2library=Culling Ritual|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Goldspan Dragon|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Savage Lands|Set:MSC|Art:1;Tireless Provisioner|Set:J25|Art:1;Lightning Greaves|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Phyrexian Altar|Set:SLC|Art:1;Boseiju, Who Endures|Set:NEO|Art:1;Viscera Seer|Set:SOC|Art:1;Reanimate|Set:MAR|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Mayhem Devil|Set:EOC|Art:1;Awakening Zone|Set:SOC|Art:1;Farseek|Set:PF27|Art:1;Harrow|Set:EOC|Art:1;Command Tower|Set:TRC|Art:1;Deflecting Swat|Set:TLE|Art:1;Stomping Ground|Set:TRK|Art:1;Warren Soultrader|Set:MH3|Art:1;Blood Crypt|Set:TRK|Art:1;Mahadi, Emporium Master|Set:CLB|Art:1;Springbloom Druid|Set:SOC|Art:1;Nature's Lore|Set:TRC|Art:1;Xorn|Set:AFR|Art:1;Forest|Set:MDD|Art:1;Academy Manufactor|Set:BLC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Lotus Petal|Set:MB2|Art:1;Smoldering Marsh|Set:TRC|Art:1;Professional Face-Breaker|Set:TRC|Art:1;Ruthless Technomancer|Set:J25|Art:1;Ignoble Hierarch|Set:ECC|Art:1;Crop Rotation|Set:SOA|Art:1;Swamp|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Blasphemous Act|Set:MSC|Art:1;Bloodstained Mire|Set:MH3|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Abrupt Decay|Set:MB2|Art:1;Impulsive Pilferer|Set:OTC|Art:1;Forest|Set:MDD|Art:1;Eternal Witness|Set:AA2|Art:1;Doubling Season|Set:PZA|Art:1;Bootleggers' Stash|Set:DRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Overgrown Tomb|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Deadly Dispute|Set:MSC|Art:1;Juri, Master of the Revue|Set:EOC|Art:1;Mountain|Set:MDD|Art:1;Ziatora's Proving Ground|Set:SNC|Art:1;Ragavan, Nimble Pilferer|Set:H2R|Art:1;Heroic Intervention|Set:TRC|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Goblin Bombardment|Set:MAR|Art:1;Phyrexian Tower|Set:MH3|Art:1;Revel in Riches|Set:PLST|Art:1;Demonic Tutor|Set:CMM|Art:1;Evolving Wilds|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Delighted Halfling|Set:HOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Old Gnawbone|Set:AFR|Art:1;Cultivate|Set:TRC|Art:1;Blood Artist|Set:SOC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Bojuka Bog|Set:SOC|Art:1;Reassembling Skeleton|Set:TDC|Art:1;Ziatora, the Incinerator|Set:M3C|Art:1;Birds of Paradise|Set:SLZ|Art:1;Cinder Glade|Set:MSC|Art:1;Fabled Passage|Set:TRC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Black Market Connections|Set:MSC|Art:1",
+   "p2graveyard=Verdant Catacombs|Set:SPG|Art:1;Wooded Foothills|Set:MH3|Art:1;Forest|Set:MDD|Art:1;Vampiric Tutor|Set:SOA|Art:1;The Reaver Cleaver|Set:HOC|Art:1;Mountain|Set:MDD|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Assassin's Trophy|Set:SOC|Art:1;Mazirek, Kraul Death Priest|Set:SOC|Art:1;Victimize|Set:TDC|Art:1",
+   "p2battlefield=Undergrowth Stadium|Set:TMC|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Woodland Cemetery|Set:SOC|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped;Mirkwood Bats|Set:LTR|Art:1|Tapped|SummonSick;Braids, Arisen Nightmare|Set:EOC|Art:1|Tapped|SummonSick",
+   "p2exile=",
+   "p2command=Korvold, Fae-Cursed King|Set:EOC|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 0,
+    "commander": "The Ur-Dragon",
+    "n": 10,
+    "to": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Eriette of the Charmed Apple",
+    "n": 2,
+    "to": 2
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 1,
+    "commander": "Eriette of the Charmed Apple",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 2
+   }
+  ]
+ }
+}

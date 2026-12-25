@@ -2,3 +2,4 @@ schema = 1
 id = "bello-bard-of-the-brambles"
 name = "bello-bard-of-the-brambles"
 commanders = ["Bello, Bard of the Brambles"]
+tags = ["aggro", "artifacts", "battlecruiser", "enchantress"]

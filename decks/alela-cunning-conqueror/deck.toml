@@ -2,3 +2,4 @@ schema = 1
 id = "alela-cunning-conqueror"
 name = "alela-cunning-conqueror"
 commanders = ["Alela, Cunning Conqueror"]
+tags = ["control", "spellslinger", "tokens", "tribal"]

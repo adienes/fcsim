@@ -1,0 +1,7447 @@
+{
+ "id": "animar-cfeb190f-t26",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Animar",
+ "commander": [
+  "Animar, Soul of Elements"
+ ],
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 26,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Animar",
+  "priority_player": "Animar",
+  "viewer": "Animar",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Animar",
+    "life": 19,
+    "alive": true,
+    "hand_count": 9,
+    "library_count": 60,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 182,
+      "name": "Frontier Bivouac",
+      "types": "Land",
+      "text": "Frontier Bivouac enters tapped.\\n{T}: Add {G}, {U}, or {R}."
+     },
+     {
+      "id": 183,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 184,
+      "name": "Hardened Scales",
+      "types": "Enchantment",
+      "text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+     },
+     {
+      "id": 185,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 186,
+      "name": "Animar, Soul of Elements",
+      "types": "Legendary Creature - Elemental",
+      "text": "Protection from white and from black\\nWhenever you cast a creature spell, put a +1/+1 counter on Animar, Soul of Elements.\\nCreature spells you cast cost {1} less to cast for each +1/+1 counter on Animar.",
+      "is_commander": true,
+      "power": 27,
+      "toughness": 27,
+      "keywords": [
+       "Protection from white",
+       "Protection from black",
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 26
+      }
+     },
+     {
+      "id": 188,
+      "name": "Yavimaya Coast",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you."
+     },
+     {
+      "id": 189,
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 190,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 191,
+      "name": "Peregrine Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nWhen Peregrine Drake enters, untap up to five lands.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 192,
+      "name": "Reclamation Sage",
+      "types": "Creature - Elf Shaman",
+      "text": "When Reclamation Sage enters, you may destroy target artifact or enchantment.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 193,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 194,
+      "name": "Ketria Triome",
+      "types": "Land - Forest Island Mountain",
+      "text": "({T}: Add {G}, {U}, or {R}.)\\nKetria Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 195,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 196,
+      "name": "Temur Ascendancy",
+      "types": "Enchantment",
+      "text": "Creatures you control have haste.\\nWhenever a creature you control with power 4 or greater enters, you may draw a card."
+     },
+     {
+      "id": 197,
+      "name": "Soul of the Harvest",
+      "types": "Creature - Elemental",
+      "text": "Trample\\nWhenever another nontoken creature you control enters, you may draw a card.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Ornithopter of Paradise",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Cloud of Faeries",
+      "types": "Creature - Faerie",
+      "text": "Flying\\nWhen Cloud of Faeries enters, untap up to two lands.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Cycling:2",
+       "Haste"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Ancestral Statue",
+      "types": "Artifact Creature - Golem",
+      "text": "When Ancestral Statue enters, return a nonland permanent you control to its owner's hand.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 201,
+      "name": "Primordial Sage",
+      "types": "Creature - Spirit",
+      "text": "Whenever you cast a creature spell, you may draw a card.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 202,
+      "name": "Hullbreaker Horror",
+      "types": "Creature - Kraken Horror",
+      "text": "Flash\\nThis spell can't be countered.\\nWhenever you cast a spell, choose up to one —\\n• Return target spell you don't control to its owner's hand.\\n• Return target nonland permanent to its owner's hand.",
+      "power": 7,
+      "toughness": 8,
+      "keywords": [
+       "Flash",
+       "Haste"
+      ]
+     },
+     {
+      "id": 203,
+      "name": "Mulldrifter",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Evoke:2 U",
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Frontier Bivouac: {T}: Add {G}, {U}, or {R}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Yavimaya Coast: {T}: Add {C}. / {T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you.",
+     "Elvish Mystic: {T}: Add {G}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Ketria Triome: {T}: Add {U}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Ornithopter of Paradise: {T}: Add one mana of any color."
+    ],
+    "graveyard": [
+     "Forest",
+     "Deflecting Swat",
+     "Kodama's Reach",
+     "Farseek",
+     "Forest",
+     "Forest",
+     "Mountain",
+     "Shivan Reef",
+     "Artisan of Kozilek"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Deflecting Swat",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Kodama's Reach",
+      "types": "Sorcery - Arcane",
+      "mana_value": 3
+     },
+     {
+      "name": "Farseek",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Shivan Reef",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Artisan of Kozilek",
+      "types": "Creature - Eldrazi",
+      "mana_value": 9
+     }
+    ],
+    "graveyard_count": 9,
+    "exile": [
+     "Ulamog, the Ceaseless Hunger"
+    ],
+    "known_library": [
+     {
+      "name": "Rhythm of the Wild",
+      "from_top": 1
+     },
+     {
+      "name": "Apex Devastator",
+      "from_bottom": 1
+     },
+     {
+      "name": "Birds of Paradise",
+      "from_top": 2
+     },
+     {
+      "name": "Training Center",
+      "from_bottom": 2
+     },
+     {
+      "name": "Island",
+      "from_top": 3
+     },
+     {
+      "name": "Heroic Intervention",
+      "from_bottom": 3
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_top": 4
+     },
+     {
+      "name": "Llanowar Elves",
+      "from_bottom": 4
+     },
+     {
+      "name": "Steam Vents",
+      "from_top": 5
+     },
+     {
+      "name": "Maelstrom Wanderer",
+      "from_bottom": 5
+     },
+     {
+      "name": "Mountain",
+      "from_top": 6
+     },
+     {
+      "name": "Island",
+      "from_bottom": 6
+     },
+     {
+      "name": "Ulamog, the Infinite Gyre",
+      "from_top": 7
+     },
+     {
+      "name": "Consecrated Sphinx",
+      "from_bottom": 7
+     },
+     {
+      "name": "Ulamog, the Defiler",
+      "from_top": 8
+     },
+     {
+      "name": "Delighted Halfling",
+      "from_bottom": 8
+     },
+     {
+      "name": "The Ozolith",
+      "from_top": 9
+     },
+     {
+      "name": "Breeding Pool",
+      "from_bottom": 9
+     },
+     {
+      "name": "Swiftfoot Boots",
+      "from_top": 10
+     },
+     {
+      "name": "Phyrexian Metamorph",
+      "from_bottom": 10
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "from_top": 11
+     },
+     {
+      "name": "Spire Garden",
+      "from_bottom": 11
+     },
+     {
+      "name": "Branching Evolution",
+      "from_top": 12
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 12
+     },
+     {
+      "name": "Mountain",
+      "from_top": 13
+     },
+     {
+      "name": "Sol Ring",
+      "from_bottom": 13
+     },
+     {
+      "name": "Worldly Tutor",
+      "from_top": 14
+     },
+     {
+      "name": "Rattleclaw Mystic",
+      "from_bottom": 14
+     },
+     {
+      "name": "Hinterland Harbor",
+      "from_top": 15
+     },
+     {
+      "name": "Walking Ballista",
+      "from_bottom": 15
+     },
+     {
+      "name": "Beast Whisperer",
+      "from_top": 16
+     },
+     {
+      "name": "Sakura-Tribe Elder",
+      "from_bottom": 16
+     },
+     {
+      "name": "Bloom Tender",
+      "from_top": 17
+     },
+     {
+      "name": "Rhystic Study",
+      "from_bottom": 17
+     },
+     {
+      "name": "Arcane Signet",
+      "from_top": 18
+     },
+     {
+      "name": "Spellskite",
+      "from_bottom": 18
+     },
+     {
+      "name": "An Offer You Can't Refuse",
+      "from_top": 19
+     },
+     {
+      "name": "Solemn Simulacrum",
+      "from_bottom": 19
+     },
+     {
+      "name": "Fierce Guardianship",
+      "from_top": 20
+     },
+     {
+      "name": "Blasphemous Act",
+      "from_bottom": 20
+     },
+     {
+      "name": "Rampant Growth",
+      "from_top": 21
+     },
+     {
+      "name": "Vizier of the Menagerie",
+      "from_bottom": 21
+     },
+     {
+      "name": "Forest",
+      "from_top": 22
+     },
+     {
+      "name": "The Great Henge",
+      "from_bottom": 22
+     },
+     {
+      "name": "Beast Within",
+      "from_top": 23
+     },
+     {
+      "name": "Fanatic of Rhonas",
+      "from_bottom": 23
+     },
+     {
+      "name": "Rootbound Crag",
+      "from_top": 24
+     },
+     {
+      "name": "Nulldrifter",
+      "from_bottom": 24
+     },
+     {
+      "name": "Kozilek, Butcher of Truth",
+      "from_top": 25
+     },
+     {
+      "name": "Temur Sabertooth",
+      "from_bottom": 25
+     },
+     {
+      "name": "Exotic Orchard",
+      "from_top": 26
+     },
+     {
+      "name": "Cyclonic Rift",
+      "from_bottom": 26
+     },
+     {
+      "name": "Fyndhorn Elves",
+      "from_top": 27
+     },
+     {
+      "name": "Garruk's Uprising",
+      "from_bottom": 27
+     },
+     {
+      "name": "Fierce Empath",
+      "from_top": 28
+     },
+     {
+      "name": "Misty Rainforest",
+      "from_bottom": 28
+     },
+     {
+      "name": "Surrak Dragonclaw",
+      "from_top": 29
+     },
+     {
+      "name": "Sulfur Falls",
+      "from_bottom": 29
+     },
+     {
+      "name": "Wooded Foothills",
+      "from_top": 30
+     },
+     {
+      "name": "Hydroid Krasis",
+      "from_bottom": 30
+     }
+    ]
+   },
+   {
+    "name": "Caesar",
+    "life": 32,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 310,
+      "name": "Caesar, Legion's Emperor",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Whenever you attack, you may sacrifice another creature. When you do, choose two —\\n• Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.\\n• You draw a card and you lose 1 life.\\n• Caesar, Legion's Emperor deals damage equal to the number of creature tokens you control to target opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 300,
+      "name": "Elephant Token",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 301,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 304,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 305,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 306,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 295,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 296,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 298,
+      "name": "Bastion of Remembrance",
+      "types": "Enchantment",
+      "text": "When Bastion of Remembrance enters, create a 1/1 white Human Soldier creature token.\\nWhenever a creature you control dies, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 299,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 302,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 303,
+      "name": "Smoldering Marsh",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nSmoldering Marsh enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 307,
+      "name": "Tainted Peak",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Activate only if you control a Swamp.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Evolving Wilds",
+     "Terramorphic Expanse",
+     "Ruinous Ultimatum",
+     "Lethal Scheme",
+     "Anguished Unmaking"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Evolving Wilds",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Terramorphic Expanse",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Ruinous Ultimatum",
+      "types": "Sorcery",
+      "mana_value": 7
+     },
+     {
+      "name": "Lethal Scheme",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Anguished Unmaking",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Keeper of the Accord",
+     "Captain of the Watch"
+    ],
+    "known_hand": [
+     "Assemble the Legion",
+     "Talisman of Conviction",
+     "Elspeth, Storm Slayer"
+    ]
+   },
+   {
+    "name": "Nekusar",
+    "life": 34,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 84,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 101,
+      "name": "Nekusar, the Mindrazer",
+      "mana_cost": "{2}{U}{B}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Zombie Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "At the beginning of each player's draw step, that player draws an additional card.\\nWhenever an opponent draws a card, Nekusar, the Mindrazer deals 1 damage to that player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 97,
+      "name": "Orc Army Token",
+      "types": "Creature - Orc Army",
+      "power": 1,
+      "toughness": 1,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 92,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Morphic Pool",
+      "types": "Land",
+      "text": "Morphic Pool enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you.",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Geier Reach Sanitarium",
+      "types": "Legendary Land",
+      "text": "{T}: Add {C}.\\n{2}, {T}: Each player draws a card, then discards a card.",
+      "tapped": true
+     },
+     {
+      "id": 96,
+      "name": "Thought Vessel",
+      "types": "Artifact",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 98,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 99,
+      "name": "Kami of the Crescent Moon",
+      "types": "Legendary Creature - Spirit",
+      "text": "At the beginning of each player's draw step, that player draws an additional card.",
+      "power": 1,
+      "toughness": 3,
+      "sick": true
+     },
+     {
+      "id": 100,
+      "name": "Waste Not",
+      "types": "Enchantment",
+      "text": "Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.\\nWhenever an opponent discards a land card, add {B}{B}.\\nWhenever an opponent discards a noncreature, nonland card, draw a card."
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Echo of Eons",
+     "Orcish Bowmasters",
+     "Propaganda"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Echo of Eons",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Orcish Bowmasters",
+      "types": "Creature - Orc Archer",
+      "mana_value": 2
+     },
+     {
+      "name": "Propaganda",
+      "types": "Enchantment",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 3,
+    "known_hand": [
+     "Whispering Madness",
+     "Windfall",
+     "Ghyrson Starn, Kelermorph",
+     "Wheel and Deal"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 104,
+    "name": "Lightning Greaves",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}"
+   },
+   {
+    "id": 105,
+    "name": "Reliquary Tower",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "You have no maximum hand size.\\n{T}: Add {C}."
+   },
+   {
+    "id": 106,
+    "name": "Rejuvenating Springs",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}."
+   },
+   {
+    "id": 107,
+    "name": "Command Tower",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add one mana of any color in your commander's color identity."
+   },
+   {
+    "id": 108,
+    "name": "Cinder Glade",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Mountain Forest",
+    "oracle_text": "({T}: Add {R} or {G}.)\\nCinder Glade enters tapped unless you control two or more basic lands."
+   },
+   {
+    "id": 109,
+    "name": "Counterspell",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell."
+   },
+   {
+    "id": 110,
+    "name": "Eternal Witness",
+    "mana_cost": "{1}{G}{G}",
+    "mana_value": 3,
+    "types": "Creature - Human Shaman",
+    "oracle_text": "When Eternal Witness enters, you may return target card from your graveyard to your hand.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 111,
+    "name": "Forgotten Ancient",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Creature - Elemental",
+    "oracle_text": "Whenever a player casts a spell, you may put a +1/+1 counter on Forgotten Ancient.\\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from Forgotten Ancient onto other creatures.",
+    "power": 0,
+    "toughness": 3
+   },
+   {
+    "id": 112,
+    "name": "Cultivate",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 14
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Nekusar": 34,
+   "Caesar": 32
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 61,
+  "widest_choice": 48,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Eternal Witness {1}{G}{G}",
+   "Cast Artisan of Kozilek {9}",
+   "Cast Forgotten Ancient {3}{G}",
+   "Cast Ulamog, the Infinite Gyre {11}",
+   "Cast Ulamog, the Defiler {10}"
+  ],
+  "library": "shown",
+  "runs": 13,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   1,
+   6,
+   7,
+   8
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Cast Eternal Witness {1}{G}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Reliquary Tower",
+      "kind": "play_land",
+      "card_id": 573
+     },
+     {
+      "index": 1,
+      "label": "Play Rejuvenating Springs",
+      "kind": "play_land",
+      "card_id": 572
+     },
+     {
+      "index": 2,
+      "label": "Play Command Tower",
+      "kind": "play_land",
+      "card_id": 518
+     },
+     {
+      "index": 3,
+      "label": "Play Cinder Glade",
+      "kind": "play_land",
+      "card_id": 516
+     },
+     {
+      "index": 4,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 5,
+      "label": "Cast Eternal Witness {1}{G}{G}",
+      "costs_now": "{G}{G}",
+      "kind": "cast",
+      "card_id": 526
+     },
+     {
+      "index": 6,
+      "label": "Cast Forgotten Ancient {3}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 538
+     },
+     {
+      "index": 7,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     20
+    ],
+    "labels": [
+     "Elephant Token 3/3 (Caesar's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)",
+      "id": 443,
+      "types": "Legendary Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Animar, Soul of Elements 27/27 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror",
+      "copies": 1
+     },
+     {
+      "index": 18,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 19,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 20,
+      "label": "Elephant Token 3/3 (Caesar's, Battlefield)",
+      "id": 807,
+      "types": "Creature - Elephant",
+      "copies": 1
+     },
+     {
+      "index": 21,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield) (4 copies)",
+      "id": 816,
+      "types": "Creature - Soldier",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Soul of the Harvest (trigger)",
+     "Eternal Witness (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Soul of the Harvest (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Eternal Witness (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Eternal Witness",
+    "title": "Choose targets",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Artisan of Kozilek 10/9 (yours, Graveyard)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Forest (yours, Graveyard) (3 copies)",
+      "id": 533,
+      "types": "Basic Land - Forest",
+      "copies": 3
+     },
+     {
+      "index": 1,
+      "label": "Deflecting Swat (yours, Graveyard)",
+      "id": 523,
+      "types": "Instant",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Kodama's Reach (yours, Graveyard)",
+      "id": 553,
+      "types": "Sorcery - Arcane",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Farseek (yours, Graveyard)",
+      "id": 529,
+      "types": "Sorcery",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Mountain (yours, Graveyard)",
+      "id": 561,
+      "types": "Basic Land - Mountain",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Shivan Reef (yours, Graveyard)",
+      "id": 579,
+      "types": "Land",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Artisan of Kozilek 10/9 (yours, Graveyard)",
+      "id": 508,
+      "types": "Creature - Eldrazi",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Eternal Witness",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Rejuvenating Springs"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Reliquary Tower",
+      "kind": "play_land",
+      "card_id": 573
+     },
+     {
+      "index": 1,
+      "label": "Play Rejuvenating Springs",
+      "kind": "play_land",
+      "card_id": 572
+     },
+     {
+      "index": 2,
+      "label": "Play Command Tower",
+      "kind": "play_land",
+      "card_id": 518
+     },
+     {
+      "index": 3,
+      "label": "Play Cinder Glade",
+      "kind": "play_land",
+      "card_id": 516
+     },
+     {
+      "index": 4,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 5,
+      "label": "Cast Forgotten Ancient {3}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 538
+     },
+     {
+      "index": 6,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 7,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 8,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 9,
+      "label": "Cast Artisan of Kozilek {9}",
+      "costs_now": "{0}",
+      "kind": "cast",
+      "card_id": 508
+     },
+     {
+      "index": 10,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 11,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 12,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 13,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     5
+    ],
+    "labels": [
+     "Cast Artisan of Kozilek {9}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Forgotten Ancient {3}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 538
+     },
+     {
+      "index": 2,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 3,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 4,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 5,
+      "label": "Cast Artisan of Kozilek {9}",
+      "costs_now": "{0}",
+      "kind": "cast",
+      "card_id": 508
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Hullbreaker Horror (trigger)",
+     "Artisan of Kozilek (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Artisan of Kozilek (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     21
+    ],
+    "labels": [
+     "Soldier Token 1/1 (Caesar's, Battlefield) (4 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)",
+      "id": 443,
+      "types": "Legendary Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Animar, Soul of Elements 29/29 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror",
+      "copies": 1
+     },
+     {
+      "index": 18,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 19,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman",
+      "copies": 1
+     },
+     {
+      "index": 20,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 21,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield) (4 copies)",
+      "id": 816,
+      "types": "Creature - Soldier",
+      "copies": 4
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Temur Ascendancy (trigger)",
+     "Soul of the Harvest (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Temur Ascendancy (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Soul of the Harvest (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Temur Ascendancy",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Forgotten Ancient {3}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Forgotten Ancient {3}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 538
+     },
+     {
+      "index": 2,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 3,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 4,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     22
+    ],
+    "labels": [
+     "Soldier Token 1/1 (Caesar's, Battlefield) (3 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)",
+      "id": 443,
+      "types": "Legendary Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Animar, Soul of Elements 31/31 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror",
+      "copies": 1
+     },
+     {
+      "index": 18,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 19,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman",
+      "copies": 1
+     },
+     {
+      "index": 20,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi",
+      "copies": 1
+     },
+     {
+      "index": 21,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 22,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield) (3 copies)",
+      "id": 819,
+      "types": "Creature - Soldier",
+      "copies": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Cast Ulamog, the Infinite Gyre {11}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 4,
+      "label": "Cast Ulamog, the Infinite Gyre {11}",
+      "costs_now": "{0}",
+      "kind": "cast",
+      "card_id": 597
+     },
+     {
+      "index": 5,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 6,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 7,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 8,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     3,
+     4,
+     2
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Forgotten Ancient (trigger)",
+     "Ulamog, the Infinite Gyre (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Forgotten Ancient (trigger)"
+     },
+     {
+      "index": 4,
+      "label": "Ulamog, the Infinite Gyre (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     23
+    ],
+    "labels": [
+     "Soldier Token 1/1 (Caesar's, Battlefield) (2 copies)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)",
+      "id": 443,
+      "types": "Legendary Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Animar, Soul of Elements 33/33 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror",
+      "copies": 1
+     },
+     {
+      "index": 18,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 19,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman",
+      "copies": 1
+     },
+     {
+      "index": 20,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi",
+      "copies": 1
+     },
+     {
+      "index": 21,
+      "label": "Forgotten Ancient 0/3 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 22,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 23,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield) (2 copies)",
+      "id": 820,
+      "types": "Creature - Soldier",
+      "copies": 2
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Ulamog, the Infinite Gyre",
+    "title": "Choose targets",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Mountain (Nekusar's, Battlefield)",
+      "id": 456,
+      "types": "Basic Land - Mountain",
+      "copies": 1
+     },
+     {
+      "index": 1,
+      "label": "Morphic Pool (Nekusar's, Battlefield)",
+      "id": 452,
+      "types": "Land",
+      "copies": 1
+     },
+     {
+      "index": 2,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 3,
+      "label": "Geier Reach Sanitarium (Nekusar's, Battlefield)",
+      "id": 431,
+      "types": "Legendary Land",
+      "copies": 1
+     },
+     {
+      "index": 4,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 5,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army",
+      "copies": 1
+     },
+     {
+      "index": 6,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact",
+      "copies": 1
+     },
+     {
+      "index": 7,
+      "label": "Kami of the Crescent Moon 1/3 (Nekusar's, Battlefield)",
+      "id": 443,
+      "types": "Legendary Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 8,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 9,
+      "label": "Frontier Bivouac (yours, Battlefield)",
+      "id": 539,
+      "types": "Land",
+      "copies": 1
+     },
+     {
+      "index": 10,
+      "label": "Forest (yours, Battlefield)",
+      "id": 537,
+      "types": "Basic Land - Forest",
+      "copies": 1
+     },
+     {
+      "index": 11,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 12,
+      "label": "Mountain (yours, Battlefield)",
+      "id": 559,
+      "types": "Basic Land - Mountain",
+      "copies": 1
+     },
+     {
+      "index": 13,
+      "label": "Animar, Soul of Elements 33/33 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 14,
+      "label": "Yavimaya Coast (yours, Battlefield)",
+      "id": 602,
+      "types": "Land",
+      "copies": 1
+     },
+     {
+      "index": 15,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid",
+      "copies": 1
+     },
+     {
+      "index": 16,
+      "label": "Stomping Ground (yours, Battlefield)",
+      "id": 586,
+      "types": "Land - Mountain Forest",
+      "copies": 1
+     },
+     {
+      "index": 17,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake",
+      "copies": 1
+     },
+     {
+      "index": 18,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman",
+      "copies": 1
+     },
+     {
+      "index": 19,
+      "label": "Island (yours, Battlefield) (2 copies)",
+      "id": 547,
+      "types": "Basic Land - Island",
+      "copies": 2
+     },
+     {
+      "index": 20,
+      "label": "Ketria Triome (yours, Battlefield)",
+      "id": 552,
+      "types": "Land - Forest Island Mountain",
+      "copies": 1
+     },
+     {
+      "index": 21,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 22,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 23,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter",
+      "copies": 1
+     },
+     {
+      "index": 24,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie",
+      "copies": 1
+     },
+     {
+      "index": 25,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem",
+      "copies": 1
+     },
+     {
+      "index": 26,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit",
+      "copies": 1
+     },
+     {
+      "index": 27,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror",
+      "copies": 1
+     },
+     {
+      "index": 28,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 29,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman",
+      "copies": 1
+     },
+     {
+      "index": 30,
+      "label": "Rejuvenating Springs (yours, Battlefield)",
+      "id": 572,
+      "types": "Land",
+      "copies": 1
+     },
+     {
+      "index": 31,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi",
+      "copies": 1
+     },
+     {
+      "index": 32,
+      "label": "Forgotten Ancient 0/3 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Elemental",
+      "copies": 1
+     },
+     {
+      "index": 33,
+      "label": "Swamp (Caesar's, Battlefield)",
+      "id": 778,
+      "types": "Basic Land - Swamp",
+      "copies": 1
+     },
+     {
+      "index": 34,
+      "label": "Plains (Caesar's, Battlefield) (2 copies)",
+      "id": 763,
+      "types": "Basic Land - Plains",
+      "copies": 2
+     },
+     {
+      "index": 35,
+      "label": "Mountain (Caesar's, Battlefield)",
+      "id": 756,
+      "types": "Basic Land - Mountain",
+      "copies": 1
+     },
+     {
+      "index": 36,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment",
+      "copies": 1
+     },
+     {
+      "index": 37,
+      "label": "Sacred Foundry (Caesar's, Battlefield)",
+      "id": 771,
+      "types": "Land - Mountain Plains",
+      "copies": 1
+     },
+     {
+      "index": 38,
+      "label": "Smoldering Marsh (Caesar's, Battlefield)",
+      "id": 776,
+      "types": "Land - Swamp Mountain",
+      "copies": 1
+     },
+     {
+      "index": 39,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield) (2 copies)",
+      "id": 820,
+      "types": "Creature - Soldier",
+      "copies": 2
+     },
+     {
+      "index": 40,
+      "label": "Tainted Peak (Caesar's, Battlefield)",
+      "id": 784,
+      "types": "Land",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Forgotten Ancient",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Temur Ascendancy (trigger)",
+     "Soul of the Harvest (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Temur Ascendancy (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Soul of the Harvest (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Temur Ascendancy",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     4
+    ],
+    "labels": [
+     "Cast Ulamog, the Defiler {10}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 4,
+      "label": "Cast Ulamog, the Defiler {10}",
+      "costs_now": "{0}",
+      "kind": "cast",
+      "card_id": 596
+     },
+     {
+      "index": 5,
+      "label": "Cast The Ozolith {1}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 6,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 7,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 8,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 9,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 10,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     4,
+     1,
+     3,
+     0,
+     2
+    ],
+    "labels": [
+     "Ulamog, the Defiler (trigger)",
+     "Primordial Sage (trigger)",
+     "Forgotten Ancient (trigger)",
+     "Animar, Soul of Elements (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Forgotten Ancient (trigger)"
+     },
+     {
+      "index": 4,
+      "label": "Ulamog, the Defiler (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     23
+    ],
+    "labels": [
+     "Soldier Token 1/1 (Caesar's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact"
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact"
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army"
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact"
+     },
+     {
+      "index": 4,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment"
+     },
+     {
+      "index": 5,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment"
+     },
+     {
+      "index": 6,
+      "label": "Animar, Soul of Elements 35/35 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental"
+     },
+     {
+      "index": 7,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 8,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake"
+     },
+     {
+      "index": 9,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman"
+     },
+     {
+      "index": 10,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment"
+     },
+     {
+      "index": 11,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 12,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter"
+     },
+     {
+      "index": 13,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie"
+     },
+     {
+      "index": 14,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem"
+     },
+     {
+      "index": 15,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit"
+     },
+     {
+      "index": 16,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror"
+     },
+     {
+      "index": 17,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 18,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman"
+     },
+     {
+      "index": 19,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi"
+     },
+     {
+      "index": 20,
+      "label": "Forgotten Ancient 2/5 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 21,
+      "label": "Ulamog, the Infinite Gyre 10/10 (yours, Battlefield)",
+      "id": 597,
+      "types": "Legendary Creature - Eldrazi"
+     },
+     {
+      "index": 22,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment"
+     },
+     {
+      "index": 23,
+      "label": "Soldier Token 1/1 (Caesar's, Battlefield)",
+      "id": 821,
+      "types": "Creature - Soldier"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Ulamog, the Defiler",
+    "title": "Choose targets",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Nekusar, 34 life"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Nekusar, 34 life",
+      "id": 0
+     },
+     {
+      "index": 1,
+      "label": "Caesar, 32 life",
+      "id": 3
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Forgotten Ancient",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1
+    ],
+    "labels": [
+     "Temur Ascendancy (trigger)",
+     "Soul of the Harvest (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Temur Ascendancy (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Soul of the Harvest (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Temur Ascendancy",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     6
+    ],
+    "labels": [
+     "Cast Kami of Whispered Hopes {2}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 4,
+      "label": "Cast The Ozolith {1}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 5,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 6,
+      "label": "Cast Kami of Whispered Hopes {2}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 551
+     },
+     {
+      "index": 7,
+      "label": "Cast Branching Evolution {2}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Forgotten Ancient (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Forgotten Ancient (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Orc Army Token 1/1 (Nekusar's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact"
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact"
+     },
+     {
+      "index": 2,
+      "label": "Orc Army Token 1/1 (Nekusar's, Battlefield)",
+      "id": 813,
+      "types": "Creature - Orc Army"
+     },
+     {
+      "index": 3,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact"
+     },
+     {
+      "index": 4,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment"
+     },
+     {
+      "index": 5,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment"
+     },
+     {
+      "index": 6,
+      "label": "Animar, Soul of Elements 37/37 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental"
+     },
+     {
+      "index": 7,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 8,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake"
+     },
+     {
+      "index": 9,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman"
+     },
+     {
+      "index": 10,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment"
+     },
+     {
+      "index": 11,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 12,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter"
+     },
+     {
+      "index": 13,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie"
+     },
+     {
+      "index": 14,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem"
+     },
+     {
+      "index": 15,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit"
+     },
+     {
+      "index": 16,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror"
+     },
+     {
+      "index": 17,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 18,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman"
+     },
+     {
+      "index": 19,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi"
+     },
+     {
+      "index": 20,
+      "label": "Forgotten Ancient 4/7 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 21,
+      "label": "Ulamog, the Infinite Gyre 10/10 (yours, Battlefield)",
+      "id": 597,
+      "types": "Legendary Creature - Eldrazi"
+     },
+     {
+      "index": 22,
+      "label": "Ulamog, the Defiler 18/18 (yours, Battlefield)",
+      "id": 596,
+      "types": "Legendary Creature - Eldrazi"
+     },
+     {
+      "index": 23,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Forgotten Ancient",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Cast Birds of Paradise {G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast Birds of Paradise {G}",
+      "kind": "cast",
+      "card_id": 511
+     },
+     {
+      "index": 4,
+      "label": "Cast The Ozolith {1}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 5,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 6,
+      "label": "Cast Branching Evolution {2}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 7,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "labels": [
+     "Animar, Soul of Elements (trigger)",
+     "Primordial Sage (trigger)",
+     "Forgotten Ancient (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Forgotten Ancient (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Return target nonland permanent to its owner's hand."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Hullbreaker Horror",
+    "title": "Choose targets",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Arcane Signet (Nekusar's, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Talisman of Indulgence (Nekusar's, Battlefield)",
+      "id": 489,
+      "types": "Artifact"
+     },
+     {
+      "index": 1,
+      "label": "Thought Vessel (Nekusar's, Battlefield)",
+      "id": 493,
+      "types": "Artifact"
+     },
+     {
+      "index": 2,
+      "label": "Arcane Signet (Nekusar's, Battlefield)",
+      "id": 407,
+      "types": "Artifact"
+     },
+     {
+      "index": 3,
+      "label": "Waste Not (Nekusar's, Battlefield)",
+      "id": 496,
+      "types": "Enchantment"
+     },
+     {
+      "index": 4,
+      "label": "Hardened Scales (yours, Battlefield)",
+      "id": 542,
+      "types": "Enchantment"
+     },
+     {
+      "index": 5,
+      "label": "Animar, Soul of Elements 39/39 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Elemental"
+     },
+     {
+      "index": 6,
+      "label": "Elvish Mystic 1/1 (yours, Battlefield)",
+      "id": 525,
+      "types": "Creature - Elf Druid"
+     },
+     {
+      "index": 7,
+      "label": "Peregrine Drake 2/3 (yours, Battlefield)",
+      "id": 566,
+      "types": "Creature - Drake"
+     },
+     {
+      "index": 8,
+      "label": "Reclamation Sage 2/1 (yours, Battlefield)",
+      "id": 571,
+      "types": "Creature - Elf Shaman"
+     },
+     {
+      "index": 9,
+      "label": "Temur Ascendancy (yours, Battlefield)",
+      "id": 590,
+      "types": "Enchantment"
+     },
+     {
+      "index": 10,
+      "label": "Soul of the Harvest 6/6 (yours, Battlefield)",
+      "id": 582,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 11,
+      "label": "Ornithopter of Paradise 0/2 (yours, Battlefield)",
+      "id": 565,
+      "types": "Artifact Creature - Thopter"
+     },
+     {
+      "index": 12,
+      "label": "Cloud of Faeries 1/1 (yours, Battlefield)",
+      "id": 517,
+      "types": "Creature - Faerie"
+     },
+     {
+      "index": 13,
+      "label": "Ancestral Statue 3/4 (yours, Battlefield)",
+      "id": 505,
+      "types": "Artifact Creature - Golem"
+     },
+     {
+      "index": 14,
+      "label": "Primordial Sage 4/5 (yours, Battlefield)",
+      "id": 568,
+      "types": "Creature - Spirit"
+     },
+     {
+      "index": 15,
+      "label": "Hullbreaker Horror 7/8 (yours, Battlefield)",
+      "id": 545,
+      "types": "Creature - Kraken Horror"
+     },
+     {
+      "index": 16,
+      "label": "Mulldrifter 2/2 (yours, Battlefield)",
+      "id": 563,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 17,
+      "label": "Eternal Witness 2/1 (yours, Battlefield)",
+      "id": 526,
+      "types": "Creature - Human Shaman"
+     },
+     {
+      "index": 18,
+      "label": "Artisan of Kozilek 10/9 (yours, Battlefield)",
+      "id": 508,
+      "types": "Creature - Eldrazi"
+     },
+     {
+      "index": 19,
+      "label": "Forgotten Ancient 6/9 (yours, Battlefield)",
+      "id": 538,
+      "types": "Creature - Elemental"
+     },
+     {
+      "index": 20,
+      "label": "Ulamog, the Infinite Gyre 10/10 (yours, Battlefield)",
+      "id": 597,
+      "types": "Legendary Creature - Eldrazi"
+     },
+     {
+      "index": 21,
+      "label": "Ulamog, the Defiler 18/18 (yours, Battlefield)",
+      "id": 596,
+      "types": "Legendary Creature - Eldrazi"
+     },
+     {
+      "index": 22,
+      "label": "Kami of Whispered Hopes 1/1 (yours, Battlefield)",
+      "id": 551,
+      "types": "Creature - Spirit"
+     },
+     {
+      "index": 23,
+      "label": "Bastion of Remembrance (Caesar's, Battlefield)",
+      "id": 708,
+      "types": "Enchantment"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "",
+    "title": "Choose the replacement effect to apply first",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+     },
+     {
+      "index": 1,
+      "label": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Forgotten Ancient",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "",
+    "title": "Choose the replacement effect to apply first",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+     },
+     {
+      "index": 1,
+      "label": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     7
+    ],
+    "labels": [
+     "Cast Beast Whisperer {2}{G}{G}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast The Ozolith {1}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 4,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 5,
+      "label": "Cast Branching Evolution {2}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 6,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 7,
+      "label": "Cast Beast Whisperer {2}{G}{G}",
+      "costs_now": "{G}{G}",
+      "kind": "cast",
+      "card_id": 509
+     },
+     {
+      "index": 8,
+      "label": "Cast Bloom Tender {1}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 513
+     },
+     {
+      "index": 9,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 10,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 11,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 12,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "labels": [
+     "Primordial Sage (trigger)",
+     "Animar, Soul of Elements (trigger)",
+     "Forgotten Ancient (trigger)",
+     "Hullbreaker Horror (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Animar, Soul of Elements (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Primordial Sage (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Hullbreaker Horror (trigger)"
+     },
+     {
+      "index": 3,
+      "label": "Forgotten Ancient (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_modes",
+    "source": "Hullbreaker Horror",
+    "title": "Choose modes",
+    "choices": [],
+    "labels": [],
+    "options": [
+     {
+      "index": 0,
+      "label": "Return target nonland permanent to its owner's hand."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Primordial Sage",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "",
+    "title": "Choose the replacement effect to apply first",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+     },
+     {
+      "index": 1,
+      "label": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Forgotten Ancient",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Yes: put it on the stack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "",
+    "title": "Choose the replacement effect to apply first",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Hardened Scales: If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+     },
+     {
+      "index": 1,
+      "label": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead."
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Counterspell {U}{U}",
+      "kind": "cast",
+      "card_id": 520
+     },
+     {
+      "index": 1,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Soul of the Harvest",
+    "title": "Use this optional triggered ability",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No: skip it"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes: put it on the stack"
+     },
+     {
+      "index": 1,
+      "label": "No: skip it"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     8
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Lightning Greaves {2}",
+      "kind": "cast",
+      "card_id": 555
+     },
+     {
+      "index": 1,
+      "label": "Cast Cultivate {2}{G}",
+      "kind": "cast",
+      "card_id": 521
+     },
+     {
+      "index": 2,
+      "label": "Cast Rhythm of the Wild {1}{R}{G}",
+      "kind": "cast",
+      "card_id": 575
+     },
+     {
+      "index": 3,
+      "label": "Cast The Ozolith {1}",
+      "kind": "cast",
+      "card_id": 593
+     },
+     {
+      "index": 4,
+      "label": "Cast Swiftfoot Boots {2}",
+      "kind": "cast",
+      "card_id": 589
+     },
+     {
+      "index": 5,
+      "label": "Cast Branching Evolution {2}{G}",
+      "kind": "cast",
+      "card_id": 514
+     },
+     {
+      "index": 6,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 7,
+      "label": "Cast Bloom Tender {1}{G}",
+      "costs_now": "{G}",
+      "kind": "cast",
+      "card_id": 513
+     },
+     {
+      "index": 8,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 9,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 10,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 11,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     1,
+     5,
+     8,
+     10,
+     14,
+     16,
+     19,
+     22,
+     26,
+     28,
+     31,
+     35,
+     37,
+     41,
+     44,
+     46,
+     50
+    ],
+    "labels": [
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)",
+     "Attack Caesar, 32 life, 0 untapped creature(s)",
+     "Attack Nekusar, 34 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 3
+     },
+     {
+      "index": 2,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 3
+     },
+     {
+      "index": 5,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 3
+     },
+     {
+      "index": 8,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 3
+     },
+     {
+      "index": 11,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 3
+     },
+     {
+      "index": 14,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 3
+     },
+     {
+      "index": 17,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 18,
+      "label": "Don't attack",
+      "group": 6
+     },
+     {
+      "index": 19,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 3
+     },
+     {
+      "index": 20,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 6,
+      "defender_id": 0
+     },
+     {
+      "index": 21,
+      "label": "Don't attack",
+      "group": 7
+     },
+     {
+      "index": 22,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 3
+     },
+     {
+      "index": 23,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 7,
+      "defender_id": 0
+     },
+     {
+      "index": 24,
+      "label": "Don't attack",
+      "group": 8
+     },
+     {
+      "index": 25,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 3
+     },
+     {
+      "index": 26,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 8,
+      "defender_id": 0
+     },
+     {
+      "index": 27,
+      "label": "Don't attack",
+      "group": 9
+     },
+     {
+      "index": 28,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 3
+     },
+     {
+      "index": 29,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 9,
+      "defender_id": 0
+     },
+     {
+      "index": 30,
+      "label": "Don't attack",
+      "group": 10
+     },
+     {
+      "index": 31,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 10,
+      "defender_id": 3
+     },
+     {
+      "index": 32,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 10,
+      "defender_id": 0
+     },
+     {
+      "index": 33,
+      "label": "Don't attack",
+      "group": 11
+     },
+     {
+      "index": 34,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 11,
+      "defender_id": 3
+     },
+     {
+      "index": 35,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 11,
+      "defender_id": 0
+     },
+     {
+      "index": 36,
+      "label": "Don't attack",
+      "group": 12
+     },
+     {
+      "index": 37,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 12,
+      "defender_id": 3
+     },
+     {
+      "index": 38,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 12,
+      "defender_id": 0
+     },
+     {
+      "index": 39,
+      "label": "Don't attack",
+      "group": 13
+     },
+     {
+      "index": 40,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 13,
+      "defender_id": 3
+     },
+     {
+      "index": 41,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 13,
+      "defender_id": 0
+     },
+     {
+      "index": 42,
+      "label": "Don't attack",
+      "group": 14
+     },
+     {
+      "index": 43,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 14,
+      "defender_id": 3
+     },
+     {
+      "index": 44,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 14,
+      "defender_id": 0
+     },
+     {
+      "index": 45,
+      "label": "Don't attack",
+      "group": 15
+     },
+     {
+      "index": 46,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 15,
+      "defender_id": 3
+     },
+     {
+      "index": 47,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 15,
+      "defender_id": 0
+     },
+     {
+      "index": 48,
+      "label": "Don't attack",
+      "group": 16
+     },
+     {
+      "index": 49,
+      "label": "Attack Caesar, 32 life, 0 untapped creature(s)",
+      "group": 16,
+      "defender_id": 3
+     },
+     {
+      "index": 50,
+      "label": "Attack Nekusar, 34 life, 0 untapped creature(s)",
+      "group": 16,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Animar, Soul of Elements 45/45 [Protection from white, Protection from black, Haste]",
+      "id": 201
+     },
+     {
+      "group": 1,
+      "label": "Peregrine Drake 2/3 [Flying, Haste]",
+      "id": 566
+     },
+     {
+      "group": 2,
+      "label": "Reclamation Sage 2/1 [Haste]",
+      "id": 571
+     },
+     {
+      "group": 3,
+      "label": "Soul of the Harvest 6/6 [Trample, Haste]",
+      "id": 582
+     },
+     {
+      "group": 4,
+      "label": "Ornithopter of Paradise 0/2 [Flying, Haste]",
+      "id": 565
+     },
+     {
+      "group": 5,
+      "label": "Cloud of Faeries 1/1 [Flying, Cycling:2, Haste]",
+      "id": 517
+     },
+     {
+      "group": 6,
+      "label": "Ancestral Statue 3/4 [Haste]",
+      "id": 505
+     },
+     {
+      "group": 7,
+      "label": "Primordial Sage 4/5 [Haste]",
+      "id": 568
+     },
+     {
+      "group": 8,
+      "label": "Hullbreaker Horror 7/8 [Flash, Haste]",
+      "id": 545
+     },
+     {
+      "group": 9,
+      "label": "Mulldrifter 2/2 [Flying, Evoke:2 U, Haste]",
+      "id": 563
+     },
+     {
+      "group": 10,
+      "label": "Eternal Witness 2/1 [Haste]",
+      "id": 526
+     },
+     {
+      "group": 11,
+      "label": "Artisan of Kozilek 10/9 [Annihilator:2, Haste]",
+      "id": 508
+     },
+     {
+      "group": 12,
+      "label": "Forgotten Ancient 12/15 [Haste]",
+      "id": 538
+     },
+     {
+      "group": 13,
+      "label": "Ulamog, the Infinite Gyre 10/10 [Indestructible, Annihilator:4, Haste]",
+      "id": 597
+     },
+     {
+      "group": 14,
+      "label": "Ulamog, the Defiler 18/18 [Ward:Sac<2/Permanent>, Haste, Annihilator:X]",
+      "id": 596
+     },
+     {
+      "group": 15,
+      "label": "Kami of Whispered Hopes 1/1 [Haste]",
+      "id": 551
+     },
+     {
+      "group": 16,
+      "label": "Beast Whisperer 2/3 [Haste]",
+      "id": 509
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_cards",
+    "source": "",
+    "title": "Order your simultaneous triggers: list all of them, the first to resolve first",
+    "choices": [
+     2,
+     1,
+     0
+    ],
+    "labels": [
+     "Ulamog, the Defiler (trigger)",
+     "Ulamog, the Infinite Gyre (trigger)",
+     "Artisan of Kozilek (trigger)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Artisan of Kozilek (trigger)"
+     },
+     {
+      "index": 1,
+      "label": "Ulamog, the Infinite Gyre (trigger)"
+     },
+     {
+      "index": 2,
+      "label": "Ulamog, the Defiler (trigger)"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass until the stack has resolved"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until the stack has resolved",
+      "action": "pass_stack"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Animar",
+    "round": 7,
+    "turn": 26,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Worldly Tutor {G}",
+      "kind": "cast",
+      "card_id": 601
+     },
+     {
+      "index": 1,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/gen-002/evals/stage-0/pod-0/gen-002-cand-03/2026-12-21_052423_forge-gandalf-nekusar-caesar-animar_2026",
+  "game": 2,
+  "seed": 202026,
+  "turn": 26,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Nekusar",
+   "Animar",
+   "Caesar"
+  ],
+  "board": [
+   "turn=26",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=34",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Whispering Madness|Set:C16|Art:1;Windfall|Set:SLZ|Art:1;Ghyrson Starn, Kelermorph|Set:40K|Art:1;Wheel and Deal|Set:PLST|Art:1",
+   "p0library=Sheoldred, the Apocalypse|Set:DMU|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Forced Fruition|Set:WOT|Art:1;Talisman of Creativity|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Dark Deal|Set:TLE|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Prosperity|Set:TLE|Art:1;Master of the Feast|Set:SLD|Art:1;Underworld Dreams|Set:THB|Art:1;The Locust God|Set:MOC|Art:1;Counterspell|Set:PF26|Art:1;Wheel of Fortune|Set:30A|Art:1;Arcane Denial|Set:MSC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Sulfur Falls|Set:TRC|Art:1;Island|Set:MDD|Art:1;Fate Unraveler|Set:DSC|Art:1;Negate|Set:TRC|Art:1;Talisman of Dominance|Set:TRC|Art:1;Liliana's Caress|Set:PLST|Art:1;Blood Crypt|Set:TRK|Art:1;Island|Set:MDD|Art:1;Scrawling Crawler|Set:FDN|Art:1;Fevered Visions|Set:TRC|Art:1;Font of Mythos|Set:PLST|Art:1;Winds of Change|Set:MAR|Art:1;Stormfist Crusader|Set:DSC|Art:1;Megrim|Set:DPA|Art:1;Baleful Mastery|Set:OTC|Art:1;Reliquary Tower|Set:TRC|Art:1;Jace's Archivist|Set:PLST|Art:1;Steam Vents|Set:TRK|Art:1;Teferi's Puzzle Box|Set:J22|Art:1;Dark Ritual|Set:SLZ|Art:1;Razorkin Needlehead|Set:DSK|Art:1;Swamp|Set:MDD|Art:1;Crumbling Necropolis|Set:MSC|Art:1;Xander's Lounge|Set:SNC|Art:1;Magus of the Wheel|Set:CMM|Art:1;Izzet Signet|Set:FRC|Art:1;Howling Mine|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Watery Grave|Set:TRK|Art:1;Scalding Tarn|Set:SPG|Art:1;Phyrexian Tyranny|Set:2X2|Art:1;Dimir Signet|Set:FRC|Art:1;Molten Psyche|Set:PLST|Art:1;Polluted Delta|Set:MH3|Art:1;Kederekt Parasite|Set:DSC|Art:1;Command Tower|Set:TRC|Art:1;Fierce Guardianship|Set:TLE|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Cyclonic Rift|Set:SOA|Art:1;Training Center|Set:TRC|Art:1;Nightscape Familiar|Set:DMR|Art:1;Luxury Suite|Set:MSC|Art:1;Spiteful Visions|Set:DSC|Art:1;Seizan, Perverter of Truth|Set:MUL|Art:1;Bloodstained Mire|Set:MH3|Art:1;Blasphemous Act|Set:MSC|Art:1;Psychosis Crawler|Set:FDC|Art:1;Swamp|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Island|Set:MDD|Art:1;Exotic Orchard|Set:TRC|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Drowned Catacomb|Set:TRC|Art:1;Ob Nixilis, the Hate-Twisted|Set:J22|Art:1;Lightning Greaves|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Peer into the Abyss|Set:PLST|Art:1;Terminate|Set:TRC|Art:1;Demonic Tutor|Set:CMM|Art:1;Reforge the Soul|Set:INR|Art:1;Sunken Hollow|Set:TRC|Art:1;Bojuka Bog|Set:SOC|Art:1",
+   "p0graveyard=Echo of Eons|Set:TRC|Art:1;Orcish Bowmasters|Set:HOC|Art:1;Propaganda|Set:MSC|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1|Tapped;Morphic Pool|Set:TRC|Art:1|Tapped;Talisman of Indulgence|Set:TRC|Art:1|Tapped;Geier Reach Sanitarium|Set:FDC|Art:1|Tapped;Thought Vessel|Set:TRC|Art:1|Tapped;T:b_0_0_orc_army|Counters:P1P1=1;Arcane Signet|Set:TRC|Art:1|Tapped;Kami of the Crescent Moon|Set:VOC|Art:1|SummonSick;Waste Not|Set:TMC|Art:1",
+   "p0exile=",
+   "p0command=Nekusar, the Mindrazer|Set:CMM|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=19",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Lightning Greaves|Set:TRC|Art:1;Reliquary Tower|Set:TRC|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Command Tower|Set:TRC|Art:1;Cinder Glade|Set:MSC|Art:1;Counterspell|Set:PF26|Art:1;Eternal Witness|Set:AA2|Art:1;Forgotten Ancient|Set:SOC|Art:1;Cultivate|Set:TRC|Art:1",
+   "p1library=Rhythm of the Wild|Set:PZA|Art:1;Birds of Paradise|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Scalding Tarn|Set:SPG|Art:1;Steam Vents|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Ulamog, the Infinite Gyre|Set:AA3|Art:1;Ulamog, the Defiler|Set:MH3|Art:1;The Ozolith|Set:IKO|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Branching Evolution|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Worldly Tutor|Set:TLE|Art:1;Hinterland Harbor|Set:TRC|Art:1;Beast Whisperer|Set:FDC|Art:1;Bloom Tender|Set:PF27|Art:1;Arcane Signet|Set:TRC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Fierce Guardianship|Set:TLE|Art:1;Rampant Growth|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Beast Within|Set:TRC|Art:1;Rootbound Crag|Set:MSC|Art:1;Kozilek, Butcher of Truth|Set:2X2|Art:1;Exotic Orchard|Set:TRC|Art:1;Fyndhorn Elves|Set:PF26|Art:1;Fierce Empath|Set:FDN|Art:1;Surrak Dragonclaw|Set:DMC|Art:1;Wooded Foothills|Set:MH3|Art:1;Hydroid Krasis|Set:SOC|Art:1;Sulfur Falls|Set:TRC|Art:1;Misty Rainforest|Set:SPG|Art:1;Garruk's Uprising|Set:ECC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Temur Sabertooth|Set:NCC|Art:1;Nulldrifter|Set:MH3|Art:1;Fanatic of Rhonas|Set:MH3|Art:1;The Great Henge|Set:CMM|Art:1;Vizier of the Menagerie|Set:FDN|Art:1;Blasphemous Act|Set:MSC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Spellskite|Set:CLB|Art:1;Rhystic Study|Set:WOT|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Walking Ballista|Set:FIC|Art:1;Rattleclaw Mystic|Set:PKTK|Art:1;Sol Ring|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Spire Garden|Set:TMC|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Breeding Pool|Set:TRK|Art:1;Delighted Halfling|Set:HOC|Art:1;Consecrated Sphinx|Set:PF26|Art:1;Island|Set:MDD|Art:1;Maelstrom Wanderer|Set:ECC|Art:1;Llanowar Elves|Set:SLZ|Art:1;Heroic Intervention|Set:TRC|Art:1;Training Center|Set:TRC|Art:1;Apex Devastator|Set:M3C|Art:1",
+   "p1graveyard=Forest|Set:MDD|Art:1;Deflecting Swat|Set:TLE|Art:1;Kodama's Reach|Set:ECC|Art:1;Farseek|Set:PF27|Art:1;Forest|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Shivan Reef|Set:FRC|Art:1;Artisan of Kozilek|Set:M3C|Art:1",
+   "p1battlefield=Frontier Bivouac|Set:ECC|Art:1;Forest|Set:MDD|Art:1;Hardened Scales|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Animar, Soul of Elements|Set:2X2|Art:1|IsCommander|Counters:P1P1=26;Yavimaya Coast|Set:SOC|Art:1;Elvish Mystic|Set:HOC|Art:1;Stomping Ground|Set:TRK|Art:1;Peregrine Drake|Set:DMR|Art:1;Reclamation Sage|Set:FDN|Art:1;Island|Set:MDD|Art:1;Ketria Triome|Set:PLST|Art:1;Island|Set:MDD|Art:1;Temur Ascendancy|Set:TDC|Art:1;Soul of the Harvest|Set:JMP|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Cloud of Faeries|Set:WOC|Art:1;Ancestral Statue|Set:JMP|Art:1;Primordial Sage|Set:JMP|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Mulldrifter|Set:SLZ|Art:1",
+   "p1exile=Ulamog, the Ceaseless Hunger|Set:CMM|Art:1|Id:595|ExiledWith:703",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=32",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Assemble the Legion|Set:PIO|Art:1;Talisman of Conviction|Set:TRC|Art:1;Elspeth, Storm Slayer|Set:TDM|Art:1",
+   "p2library=Lightning Greaves|Set:TRC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Mountain|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Martial Coup|Set:FRC|Art:1;Plains|Set:MDD|Art:1;Paladin Elizabeth Taggerdy|Set:PIP|Art:1;Windbrisk Heights|Set:TDC|Art:1;Impassioned Orator|Set:PIP|Art:1;Path of Ancestry|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Windcrag Siege|Set:FRC|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Isshin, Two Heavens as One|Set:NEO|Art:1;Mondrak, Glory Dominus|Set:ONE|Art:1;Nomad Outpost|Set:TRC|Art:1;Elder Arthur Maxson|Set:PIP|Art:1;Temple of Malice|Set:TRC|Art:1;Teysa Karlov|Set:CMM|Art:1;Godless Shrine|Set:TRK|Art:1;MacCready, Lamplight Mayor|Set:PIP|Art:1;Heroic Reinforcements|Set:FDN|Art:1;Anointed Procession|Set:PLST|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Entrapment Maneuver|Set:PIP|Art:1;General's Enforcer|Set:PIP|Art:1;Voice of Victory|Set:TDM|Art:1;Plains|Set:MDD|Art:1;Temple of Silence|Set:SOC|Art:1;Temple of Triumph|Set:SOC|Art:1;Warleader's Call|Set:TRC|Art:1;Battle of Hoover Dam|Set:PIP|Art:1;Wear // Tear|Set:PIO|Art:1;Path to Exile|Set:TRC|Art:1;V.A.T.S.|Set:PIP|Art:1;Black Market|Set:PIP|Art:1;Myrel, Shield of Argive|Set:BRO|Art:1;Arcane Signet|Set:TRC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Hour of Reckoning|Set:TDC|Art:1;Diamond City|Set:PIP|Art:1;Secure the Wastes|Set:FRC|Art:1;Skullclamp|Set:TRC|Art:1;Deadly Dispute|Set:MSC|Art:1;Isolated Chapel|Set:TRC|Art:1;Horn of Gondor|Set:LTR|Art:1;Command Tower|Set:TRC|Art:1;Zurgo Stormrender|Set:TDC|Art:1;Powder Ganger|Set:PIP|Art:1;Securitron Squadron|Set:PIP|Art:1;Plains|Set:MDD|Art:1;Idol of Oblivion|Set:TDC|Art:1;Plains|Set:MDD|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Fervent Charge|Set:PIP|Art:1;Blood Crypt|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Commissar Severina Raine|Set:40K|Art:1;Swamp|Set:MDD|Art:1;Adeline, Resplendent Cathar|Set:TDC|Art:1;Bone-Cairn Butcher|Set:TDM|Art:1;Exotic Orchard|Set:TRC|Art:1;Morbid Opportunist|Set:SOC|Art:1;Kellogg, Dangerous Mind|Set:PIP|Art:1;Loyal Apprentice|Set:TDC|Art:1;Anim Pakal, Thousandth Moon|Set:LCI|Art:1;Craig Boone, Novac Guard|Set:PIP|Art:1;Mountain|Set:MDD|Art:1;Intangible Virtue|Set:INR|Art:1;Kambal, Profiteering Mayor|Set:OTJ|Art:1;Colonel Autumn|Set:PIP|Art:1;Shadowblood Ridge|Set:FIC|Art:1;Impact Tremors|Set:FDN|Art:1;Desolate Mire|Set:SOC|Art:1;Tainted Field|Set:DSC|Art:1;Elas il-Kor, Sadistic Pilgrim|Set:DMU|Art:1;Zulaport Cutthroat|Set:SOC|Art:1;Blasphemous Act|Set:MSC|Art:1",
+   "p2graveyard=Evolving Wilds|Set:TRC|Art:1;Terramorphic Expanse|Set:TRC|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Lethal Scheme|Set:MSC|Art:1;Anguished Unmaking|Set:TRC|Art:1|Id:703",
+   "p2battlefield=Swamp|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Bastion of Remembrance|Set:TLE|Art:1;Sacred Foundry|Set:TRK|Art:1|Tapped;T:g_3_3_elephant;T:w_1_1_soldier;Plains|Set:MDD|Art:1|Tapped;Smoldering Marsh|Set:TRC|Art:1|Tapped;T:w_1_1_soldier;T:w_1_1_soldier;T:w_1_1_soldier;Tainted Peak|Set:DSC|Art:1|Tapped",
+   "p2exile=Keeper of the Accord|Set:PIP|Art:1|ExiledWith:595;Captain of the Watch|Set:PIP|Art:1|ExiledWith:595",
+   "p2command=Caesar, Legion's Emperor|Set:PIP|Art:1|IsCommander",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Nekusar, the Mindrazer",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Animar, Soul of Elements",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Caesar, Legion's Emperor",
+    "n": 1
+   }
+  ]
+ }
+}

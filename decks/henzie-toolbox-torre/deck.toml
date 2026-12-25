@@ -1,0 +1,5 @@
+schema = 1
+id = "henzie-toolbox-torre"
+name = "henzie-toolbox-torre"
+commanders = ["Henzie \"Toolbox\" Torre"]
+tags = ["battlecruiser", "graveyard", "midrange", "reanimator"]

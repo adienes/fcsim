@@ -1,0 +1,1136 @@
+{
+ "id": "maralen-f84a7fe0-t29",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Maralen",
+ "commander": [
+  "Maralen, Fae Ascendant"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 29,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Maralen",
+  "priority_player": "Maralen",
+  "viewer": "Maralen",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Maralen",
+    "life": 40,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 70,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Vivi Ornitier": 3
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 297,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 298,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 302,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 303,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 304,
+      "name": "Elf Warrior Token",
+      "types": "Creature - Elf Warrior",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 280,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 281,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 282,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 283,
+      "name": "Elvish Archdruid",
+      "types": "Creature - Elf Druid",
+      "text": "Other Elf creatures you control get +1/+1.\\n{T}: Add {G} for each Elf you control.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 284,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 285,
+      "name": "Maralen, Fae Ascendant",
+      "types": "Legendary Creature - Elf Faerie Noble",
+      "text": "Flying\\nWhenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.\\nOnce each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost.",
+      "is_commander": true,
+      "power": 5,
+      "toughness": 6,
+      "equipped_by": [
+       "Lightning Greaves"
+      ],
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 287,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 288,
+      "name": "Chomping Changeling",
+      "types": "Creature - Shapeshifter (All)",
+      "text": "Changeling (This card is every creature type.)\\nWhen this creature enters, destroy up to one target artifact or enchantment.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Changeling"
+      ]
+     },
+     {
+      "id": 289,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "attached_to": "Maralen, Fae Ascendant",
+      "attached_to_id": 285,
+      "keywords": [
+       "Equip:0"
+      ]
+     },
+     {
+      "id": 290,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 291,
+      "name": "Glen Elendra Guardian",
+      "types": "Creature - Faerie Wizard",
+      "text": "Flash\\nFlying\\nThis creature enters with a -1/-1 counter on it.\\n{1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flash",
+       "Flying",
+       "etbCounter:M1M1:1"
+      ]
+     },
+     {
+      "id": 292,
+      "name": "Opulent Palace",
+      "types": "Land",
+      "text": "Opulent Palace enters tapped.\\n{T}: Add {B}, {G}, or {U}."
+     },
+     {
+      "id": 293,
+      "name": "Elves of Deep Shadow",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {B}. Elves of Deep Shadow deals 1 damage to you.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 294,
+      "name": "High Perfect Morcant",
+      "types": "Legendary Creature - Elf Noble",
+      "text": "Whenever High Perfect Morcant or another Elf you control enters, each opponent blights 1. (They each put a -1/-1 counter on a creature they control.)\\nTap three untapped Elves you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 295,
+      "name": "Lathril, Blade of the Elves",
+      "types": "Legendary Creature - Elf Noble",
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 296,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 299,
+      "name": "Rhystic Study",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+     },
+     {
+      "id": 300,
+      "name": "High Fae Trickster",
+      "types": "Creature - Faerie Wizard",
+      "text": "Flash (You may cast this spell any time you could cast an instant.)\\nFlying\\nYou may cast spells as though they had flash.",
+      "power": 4,
+      "toughness": 2,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 301,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 305,
+      "name": "Herald's Horn",
+      "types": "Artifact",
+      "text": "As Herald's Horn enters, choose a creature type.\\nCreature spells you cast of the chosen type cost {1} less to cast.\\nAt the beginning of your upkeep, look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand.",
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Elf"
+     },
+     {
+      "id": 306,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 307,
+      "name": "Champions of the Perfect",
+      "types": "Creature - Elf Warrior",
+      "text": "As an additional cost to cast this spell, behold an Elf and exile it. (Exile an Elf you control or an Elf card from your hand.)\\nWhenever you cast a creature spell, draw a card.\\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.",
+      "power": 7,
+      "toughness": 7
+     },
+     {
+      "id": 308,
+      "name": "Hullbreaker Horror",
+      "types": "Creature - Kraken Horror",
+      "text": "Flash\\nThis spell can't be countered.\\nWhenever you cast a spell, choose up to one —\\n• Return target spell you don't control to its owner's hand.\\n• Return target nonland permanent to its owner's hand.",
+      "power": 7,
+      "toughness": 8,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 309,
+      "name": "Spellstutter Sprite",
+      "types": "Creature - Faerie Wizard",
+      "text": "Flash\\nFlying\\nWhen Spellstutter Sprite enters, counter target spell with mana value X or less, where X is the number of Faeries you control.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Opulent Palace: {T}: Add {B}, {G}, or {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Sol Ring: {T}: Add {C}{C}."
+    ],
+    "graveyard": [
+     "Verdant Catacombs",
+     "Assassin's Trophy",
+     "Harmonized Crescendo"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Verdant Catacombs",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Assassin's Trophy",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Harmonized Crescendo",
+      "types": "Instant",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 3
+   },
+   {
+    "name": "Giada",
+    "life": 11,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 79,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Maralen, Fae Ascendant": 5
+    },
+    "command_zone": [
+     {
+      "id": 99,
+      "name": "Giada, Font of Hope",
+      "mana_cost": "{1}{W}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Angel",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Flying, vigilance\\nEach other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.\\n{T}: Add {W}. Spend this mana only to cast an Angel spell."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 91,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Minas Tirith",
+      "types": "Legendary Land",
+      "text": "Minas Tirith enters tapped unless you control a legendary creature.\\n{T}: Add {W}.\\n{1}{W}, {T}: Draw a card. Activate only if you attacked with two or more creatures this turn.",
+      "tapped": true
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Authority of the Consuls",
+     "Bruna, the Fading Light",
+     "Exemplar of Light",
+     "Serra the Benevolent"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Authority of the Consuls",
+      "types": "Enchantment",
+      "mana_value": 1
+     },
+     {
+      "name": "Bruna, the Fading Light",
+      "types": "Legendary Creature - Angel Horror",
+      "mana_value": 7
+     },
+     {
+      "name": "Exemplar of Light",
+      "types": "Creature - Angel",
+      "mana_value": 4
+     },
+     {
+      "name": "Serra the Benevolent",
+      "types": "Legendary Planeswalker - Serra",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 4,
+    "exile": [
+     "Myriad Landscape",
+     "Plains",
+     "Youthful Valkyrie"
+    ],
+    "known_hand": [
+     "Entreat the Angels",
+     "Flare of Fortitude",
+     "Urza's Incubator",
+     "Avacyn, Angel of Hope",
+     "Herald of War",
+     "Vanquisher's Banner",
+     "Lyra Dawnbringer"
+    ]
+   },
+   {
+    "name": "Vivi Ornitier",
+    "life": 14,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 61,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 198,
+      "name": "Vivi Ornitier",
+      "mana_cost": "{1}{U}{R}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Wizard",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 177,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 178,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 179,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Ponder",
+     "Lotus Petal",
+     "Magic Damper",
+     "Serum Visions",
+     "Force of Will",
+     "Consider",
+     "Fierce Guardianship",
+     "Mystical Tutor",
+     "Arcane Denial",
+     "Strike It Rich",
+     "Lightning Bolt"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Lotus Petal",
+      "types": "Artifact",
+      "mana_value": 0
+     },
+     {
+      "name": "Magic Damper",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Serum Visions",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Force of Will",
+      "types": "Instant",
+      "mana_value": 5
+     },
+     {
+      "name": "Consider",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Fierce Guardianship",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Mystical Tutor",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Arcane Denial",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Strike It Rich",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Lightning Bolt",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 11,
+    "exile": [
+     "Grapeshot",
+     "Riverpyre Verge",
+     "Negate",
+     "Gitaxian Probe",
+     "Mountain",
+     "Cyclonic Rift",
+     "Faithless Looting",
+     "Training Center",
+     "Otawara, Soaring City",
+     "Pongify",
+     "Hexing Squelcher",
+     "Fellwar Stone",
+     "Niv-Mizzet, Visionary",
+     "Sulfur Falls",
+     "Expressive Iteration"
+    ],
+    "known_hand": [
+     "Sink into Stupor",
+     "Guttersnipe",
+     "Island"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 201,
+    "name": "Heroic Intervention",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn."
+   },
+   {
+    "id": 202,
+    "name": "Llanowar Wastes",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {B} or {G}. Llanowar Wastes deals 1 damage to you."
+   },
+   {
+    "id": 203,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   },
+   {
+    "id": 204,
+    "name": "Bitterblossom",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Kindred Enchantment - Faerie",
+    "oracle_text": "At the beginning of your upkeep, you lose 1 life and create a 1/1 black Faerie Rogue creature token with flying."
+   },
+   {
+    "id": 205,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   },
+   {
+    "id": 206,
+    "name": "Spell Stutter",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell unless its controller pays {2} plus an additional {1} for each Faerie you control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Giada": 11,
+   "Vivi Ornitier": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 0,
+  "questions": 4,
+  "widest_choice": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "proof": {
+  "plays": [],
+  "library": "any",
+  "runs": 12,
+  "opponents_questions": 0,
+  "opponents_answers": [],
+  "unheard": 0,
+  "dropped": [
+   0
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 3,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Play Forest"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Llanowar Wastes",
+      "kind": "play_land",
+      "card_id": 759
+     },
+     {
+      "index": 1,
+      "label": "Play Forest",
+      "kind": "play_land",
+      "card_id": 733
+     },
+     {
+      "index": 2,
+      "label": "Play Island",
+      "kind": "play_land",
+      "card_id": 753
+     },
+     {
+      "index": 3,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 4,
+      "label": "Cast Bitterblossom {1}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 5,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 6,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 7,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 8,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 9,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 29,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     3
+    ],
+    "labels": [
+     "Pass priority (go on to the next step)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 1,
+      "label": "Cast Bitterblossom {1}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 2,
+      "label": "Activate Lightning Greaves: Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+      "kind": "activate",
+      "card_id": 757
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     2,
+     5,
+     7,
+     11,
+     13,
+     17
+    ],
+    "labels": [
+     "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+     "Attack Giada, 11 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+     "Attack Giada, 11 life, 0 untapped creature(s)",
+     "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 2
+     },
+     {
+      "index": 3,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 4,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 5,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 2
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 7,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 2
+     },
+     {
+      "index": 9,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 10,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 11,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 2
+     },
+     {
+      "index": 12,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 13,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 14,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 2
+     },
+     {
+      "index": 15,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 16,
+      "label": "Attack Giada, 11 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     },
+     {
+      "index": 17,
+      "label": "Attack Vivi Ornitier, 14 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 2
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Maralen, Fae Ascendant 5/6 [Flying, Haste, Shroud]",
+      "id": 403
+     },
+     {
+      "group": 1,
+      "label": "Glen Elendra Guardian 3/4 [Flash, Flying, etbCounter:M1M1:1]",
+      "id": 741
+     },
+     {
+      "group": 2,
+      "label": "High Fae Trickster 4/2 [Flash, Flying]",
+      "id": 745
+     },
+     {
+      "group": 3,
+      "label": "Champions of the Perfect 7/7",
+      "id": 713
+     },
+     {
+      "group": 4,
+      "label": "Hullbreaker Horror 7/8 [Flash]",
+      "id": 637
+     },
+     {
+      "group": 5,
+      "label": "Spellstutter Sprite 1/1 [Flash, Flying]",
+      "id": 781
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 1,
+      "label": "Cast Bitterblossom {1}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 3,
+    "seat_name": "Maralen",
+    "round": 8,
+    "turn": 29,
+    "phase": "COMBAT_DECLARE_BLOCKERS",
+    "decision": "choose_action",
+    "source": "",
+    "title": "You have priority on your turn: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Pass priority"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Heroic Intervention {1}{G}",
+      "kind": "cast",
+      "card_id": 744
+     },
+     {
+      "index": 1,
+      "label": "Cast Bitterblossom {1}{B}",
+      "kind": "cast",
+      "card_id": 710
+     },
+     {
+      "index": 2,
+      "label": "Pass priority",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-screen-haiku/pairs/086b/2026-12-21_222249_forge-gandalf-maralen-giada-vivi-ornitie_3086",
+  "game": 1,
+  "seed": 3086,
+  "turn": 29,
+  "lost": []
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Giada",
+   "Vivi Ornitier",
+   "Maralen"
+  ],
+  "board": [
+   "turn=29",
+   "activeplayer=p2",
+   "activephase=MAIN1",
+   "p0life=11",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Entreat the Angels|Set:DSC|Art:1;Flare of Fortitude|Set:SDS|Art:1;Urza's Incubator|Set:MH3|Art:1;Avacyn, Angel of Hope|Set:INR|Art:1;Herald of War|Set:J25|Art:1;Vanquisher's Banner|Set:FDC|Art:1;Lyra Dawnbringer|Set:FDC|Art:1",
+   "p0library=Mind Stone|Set:TRC|Art:1;Battle Angels of Tyr|Set:CLB|Art:1;Plains|Set:MDD|Art:1;Inspiring Overseer|Set:J25|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Thraben Watcher|Set:FDC|Art:1;Sol Ring|Set:TRC|Art:1;Flawless Maneuver|Set:FRC|Art:1;Resplendent Angel|Set:LCI|Art:1;Austere Command|Set:TRC|Art:1;Path to Exile|Set:TRC|Art:1;Linvala, Keeper of Silence|Set:JMP|Art:1;Cleansing Nova|Set:MSC|Art:1;Seraph Sanctuary|Set:FDC|Art:1;Nykthos, Shrine to Nyx|Set:EA2|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Court of Grace|Set:FDC|Art:1;Oketra's Monument|Set:DMC|Art:1;Angel of Finality|Set:FDC|Art:1;Plains|Set:MDD|Art:1;Farewell|Set:FIC|Art:1;Angel of the Ruins|Set:EOC|Art:1;Angelic Accord|Set:PLST|Art:1;Firemane Commando|Set:SOC|Art:1;Dazzling Angel|Set:FDC|Art:1;Teferi's Protection|Set:2X2|Art:1;Angelic Field Marshal|Set:FDC|Art:1;Kindred Judgment|Set:FRA|Art:1;Lightning Greaves|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Bishop of Wings|Set:FDC|Art:1;Akroma's Will|Set:SOA|Art:1;Folk Hero|Set:MSC|Art:1;Land Tax|Set:SLZ|Art:1;Sunblast Angel|Set:FDC|Art:1;Plains|Set:MDD|Art:1;Pearl Medallion|Set:MH3|Art:1;War Room|Set:SOC|Art:1;Arcane Signet|Set:TRC|Art:1;Emeria, the Sky Ruin|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Luminarch Ascension|Set:A25|Art:1;Angel of Destiny|Set:PLST|Art:1;Segovian Angel|Set:FDC|Art:1;The Book of Exalted Deeds|Set:AFR|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Metropolis Reformer|Set:FDC|Art:1;Sephara, Sky's Blade|Set:FDC|Art:1;Lyra, Archangel of Dawn|Set:FRA|Art:1;Valkyrie Harbinger|Set:J25|Art:1;Bonders' Enclave|Set:EOS|Art:1;Plains|Set:MDD|Art:1;Archangel of Thune|Set:PIO|Art:1;Archangel of Tithes|Set:FDC|Art:1;Smothering Tithe|Set:WOT|Art:1;Plains|Set:MDD|Art:1;Angel of Vitality|Set:FDC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Righteous Valkyrie|Set:J25|Art:1;Plains|Set:MDD|Art:1;Emeria Shepherd|Set:FDC|Art:1;Archaeomancer's Map|Set:SOC|Art:1;Stroke of Midnight|Set:FRC|Art:1;Plains|Set:MDD|Art:1;Angel of Jubilation|Set:AVR|Art:1;Starnheim Aspirant|Set:FDC|Art:1;Gisela, the Broken Blade|Set:INR|Art:1;Path of Ancestry|Set:TRC|Art:1;Generous Gift|Set:SLZ|Art:1",
+   "p0graveyard=Authority of the Consuls|Set:FIC|Art:1;Bruna, the Fading Light|Set:INR|Art:1;Exemplar of Light|Set:FDN|Art:1;Serra the Benevolent|Set:PF25|Art:1",
+   "p0battlefield=Plains|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Minas Tirith|Set:HOC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped",
+   "p0exile=Myriad Landscape|Set:EOC|Art:1|ExiledWith:403;Plains|Set:MDD|Art:1|ExiledWith:403;Youthful Valkyrie|Set:FDN|Art:1|ExiledWith:403",
+   "p0command=Giada, Font of Hope|Set:FDN|Art:1|IsCommander",
+   "p0sideboard=",
+   "p1life=14",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Sink into Stupor|Set:MH3|Art:1;Guttersnipe|Set:SLZ|Art:1;Island|Set:MDD|Art:1",
+   "p1library=Curiosity|Set:WOT|Art:1;Mox Amber|Set:HOC|Art:1;Island|Set:MDD|Art:1;Frostboil Snarl|Set:TRC|Art:1;Gamble|Set:TLE|Art:1;Mountain|Set:MDD|Art:1;Steam Vents|Set:TRK|Art:1;Island|Set:MDD|Art:1;Cascade Bluffs|Set:SOC|Art:1;Stormcarved Coast|Set:SOS|Art:1;Fiery Islet|Set:ACR|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Brainstorm|Set:TRC|Art:1;Tandem Lookout|Set:PLST|Art:1;Island|Set:MDD|Art:1;Wizard's Staff|Set:HOB|Art:1;Scalding Tarn|Set:SPG|Art:1;Talisman of Creativity|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Windfall|Set:SLZ|Art:1;Preordain|Set:SOA|Art:1;Archmage Emeritus|Set:SOC|Art:1;Thought Vessel|Set:TRC|Art:1;Blasphemous Act|Set:MSC|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Island|Set:MDD|Art:1;Brain Freeze|Set:SOA|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Arcane Signet|Set:TRC|Art:1;Stormcatch Mentor|Set:SOC|Art:1;Opt|Set:TDC|Art:1;Sol Ring|Set:TRC|Art:1;Jeska's Will|Set:SOA|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Counterspell|Set:PF26|Art:1;Flusterstorm|Set:SOA|Art:1;Chrome Mox|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Mistrise Village|Set:TDM|Art:1;Frantic Search|Set:TRC|Art:1;Birgi, God of Storytelling|Set:KHM|Art:1;Mystic Remora|Set:TLE|Art:1;Rite of Flame|Set:YECL|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Underworld Breach|Set:PZA|Art:1;Mountain|Set:MDD|Art:1;Deflecting Swat|Set:TLE|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Swan Song|Set:EOC|Art:1;Simian Spirit Guide|Set:SLZ|Art:1;Thundering Falls|Set:MKM|Art:1;Ophidian Eye|Set:PLST|Art:1;Reliquary Tower|Set:TRC|Art:1;Izzet Signet|Set:FRC|Art:1;Snap|Set:WOC|Art:1;Force of Negation|Set:TLE|Art:1;Mountain|Set:MDD|Art:1;Coruscation Mage|Set:BLB|Art:1;Flashback|Set:SOS|Art:1",
+   "p1graveyard=Ponder|Set:TRC|Art:1;Lotus Petal|Set:MB2|Art:1;Magic Damper|Set:FIN|Art:1;Serum Visions|Set:OTC|Art:1;Force of Will|Set:SOA|Art:1|Id:628;Consider|Set:TLE|Art:1;Fierce Guardianship|Set:TLE|Art:1;Mystical Tutor|Set:TLE|Art:1;Arcane Denial|Set:MSC|Art:1;Strike It Rich|Set:H2R|Art:1;Lightning Bolt|Set:SLZ|Art:1",
+   "p1battlefield=Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1|Tapped",
+   "p1exile=Shivan Reef|Set:FRC|Art:1|ExiledWith:403;Quicksilver Elemental|Set:SLZ|Art:1|ExiledWith:628;Island|Set:MDD|Art:1|ExiledWith:403;Grapeshot|Set:MSC|Art:1|ExiledWith:403;Riverpyre Verge|Set:DFT|Art:1|ExiledWith:403;Negate|Set:TRC|Art:1|ExiledWith:403;Gitaxian Probe|Set:MB2|Art:1|ExiledWith:403;Mountain|Set:MDD|Art:1|ExiledWith:403;Cyclonic Rift|Set:SOA|Art:1|ExiledWith:403;Faithless Looting|Set:SOC|Art:1|ExiledWith:403;Training Center|Set:TRC|Art:1|ExiledWith:403;Otawara, Soaring City|Set:NEO|Art:1|ExiledWith:403;Pongify|Set:TRC|Art:1|ExiledWith:403;Hexing Squelcher|Set:ECL|Art:1|ExiledWith:403;Fellwar Stone|Set:MBC|Art:1|ExiledWith:403;Niv-Mizzet, Visionary|Set:FDN|Art:1|ExiledWith:403;Sulfur Falls|Set:TRC|Art:1|ExiledWith:403;Expressive Iteration|Set:MSC|Art:1|ExiledWith:403",
+   "p1command=Vivi Ornitier|Set:FIN|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=40",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Heroic Intervention|Set:TRC|Art:1;Llanowar Wastes|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Bitterblossom|Set:SPG|Art:1;Island|Set:MDD|Art:1;Spell Stutter|Set:WOE|Art:1",
+   "p2library=Alela, Cunning Conqueror|Set:WOC|Art:1;Swamp|Set:MDD|Art:1;Kindred Discovery|Set:MSC|Art:1;Distant Melody|Set:ECC|Art:1;Maraleaf Pixie|Set:PLST|Art:1;Reflections of Littjara|Set:TDC|Art:1;Thranduil, Sindarin Liege|Set:HOB|Art:1;Imperious Perfect|Set:FDN|Art:1;Beast Whisperer|Set:FDC|Art:1;Maskwood Nexus|Set:DRC|Art:1;Cloud of Faeries|Set:WOC|Art:1;Obyra, Dreaming Duelist|Set:WOE|Art:1;Glen Elendra's Answer|Set:ECL|Art:1;Scion of Oona|Set:WOC|Art:1;Misty Rainforest|Set:SPG|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Hinterland Harbor|Set:TRC|Art:1;Cultivate|Set:TRC|Art:1;Reclamation Sage|Set:FDN|Art:1;Fyndhorn Elves|Set:PF26|Art:1;Galadhrim Ambush|Set:LTC|Art:1;Faebloom Trick|Set:FDN|Art:1;Faerie Mastermind|Set:SOC|Art:1;Talion, the Kindly Lord|Set:WOE|Art:1;Breeding Pool|Set:TRK|Art:1;Selfless Safewright|Set:ECL|Art:1;Watery Grave|Set:TRK|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Oona, Queen of the Fae|Set:WOC|Art:1;Dreamroot Cascade|Set:SOS|Art:1;Elvish Warmaster|Set:LTC|Art:1;Rejuvenating Springs|Set:MSC|Art:1;Zagoth Triome|Set:IKO|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Priest of Titania|Set:MH3|Art:1;Overgrown Tomb|Set:TRK|Art:1;Forest|Set:MDD|Art:1;Voracious Tome-Skimmer|Set:ECL|Art:1;Springleaf Parade|Set:ECC|Art:1;Stolen by the Fae|Set:J25|Art:1;Nature's Lore|Set:TRC|Art:1;Arcane Denial|Set:MSC|Art:1;Path of Ancestry|Set:TRC|Art:1;Formidable Speaker|Set:ECL|Art:1;Polluted Delta|Set:MH3|Art:1;Eclipsed Realms|Set:ECL|Art:1;Bitterbloom Bearer|Set:ECL|Art:1;Swan Song|Set:EOC|Art:1;Command Tower|Set:TRC|Art:1;Morcant's Loyalist|Set:ECL|Art:1;Panharmonicon|Set:DRC|Art:1;Vedalken Orrery|Set:2X2|Art:1;Glen Elendra Archmage|Set:WOC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Island|Set:MDD|Art:1;Counterspell|Set:PF26|Art:1;Farseek|Set:PF27|Art:1;Exotic Orchard|Set:TRC|Art:1;Beast Within|Set:TRC|Art:1;Elvish Mystic|Set:HOC|Art:1;Tegwyll, Duke of Splendor|Set:WOC|Art:1;Rhystic Study|Set:WOT|Art:1;Bloom Tender|Set:PF27|Art:1;Trystan's Command|Set:ECL|Art:1;Leyline of Anticipation|Set:PW26|Art:1;Three Visits|Set:MSC|Art:1;Forest|Set:MDD|Art:1",
+   "p2graveyard=Verdant Catacombs|Set:SPG|Art:1;Assassin's Trophy|Set:SOC|Art:1;Harmonized Crescendo|Set:ECL|Art:1",
+   "p2battlefield=Forest|Set:MDD|Art:1;Llanowar Elves|Set:SLZ|Art:1|Tapped;Swamp|Set:MDD|Art:1;Elvish Archdruid|Set:HOC|Art:1|Tapped;Drowned Catacomb|Set:TRC|Art:1;Maralen, Fae Ascendant|Set:ECL|Art:1|IsCommander|Id:403;Forest|Set:MDD|Art:1;Chomping Changeling|Set:ECL|Art:1|Tapped;Lightning Greaves|Set:TRC|Art:1|AttachedTo:403;Island|Set:MDD|Art:1;Glen Elendra Guardian|Set:ECL|Art:1;Opulent Palace|Set:ECC|Art:1;Elves of Deep Shadow|Set:PLST|Art:1|Tapped;High Perfect Morcant|Set:ECL|Art:1|Tapped;Lathril, Blade of the Elves|Set:FDN|Art:1|Tapped;Island|Set:MDD|Art:1;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;Rhystic Study|Set:WOT|Art:1|Owner:P1;High Fae Trickster|Set:FDN|Art:1;Swamp|Set:MDD|Art:1;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;T:g_1_1_elf_warrior|Tapped;Herald's Horn|Set:TRC|Art:1|Owner:P0|ChosenType:Elf;Sol Ring|Set:TRC|Art:1;Champions of the Perfect|Set:ECL|Art:1;Hullbreaker Horror|Set:SLZ|Art:1|Owner:P1;Spellstutter Sprite|Set:J22|Art:1",
+   "p2exile=",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 2,
+    "commander": "Maralen, Fae Ascendant",
+    "n": 5,
+    "to": 0
+   },
+   {
+    "owner": 1,
+    "commander": "Vivi Ornitier",
+    "n": 3,
+    "to": 2
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Giada, Font of Hope",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Vivi Ornitier",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Maralen, Fae Ascendant",
+    "n": 1
+   }
+  ]
+ }
+}

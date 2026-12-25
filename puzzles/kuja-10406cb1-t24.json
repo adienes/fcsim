@@ -1,0 +1,886 @@
+{
+ "id": "kuja-10406cb1-t24",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kuja",
+ "commander": [
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 24,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Kuja",
+  "priority_player": "Kuja",
+  "viewer": "Kuja",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kuja",
+    "life": 62,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 83,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 197,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 199,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 200,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 201,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 202,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 206,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 210,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 193,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 194,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 195,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+     },
+     {
+      "id": 196,
+      "name": "Sulfurous Springs",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you."
+     },
+     {
+      "id": 198,
+      "name": "Graven Cairns",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
+     },
+     {
+      "id": 203,
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "text": "Path of Ancestry enters tapped.\\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+     },
+     {
+      "id": 204,
+      "name": "Rakdos Signet",
+      "types": "Artifact",
+      "text": "{1}, {T}: Add {B}{R}."
+     },
+     {
+      "id": 205,
+      "name": "Ruby Medallion",
+      "types": "Artifact",
+      "text": "Red spells you cast cost {1} less to cast."
+     },
+     {
+      "id": 207,
+      "name": "Trance Kuja, Fate Defied",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6
+     },
+     {
+      "id": 209,
+      "name": "Bojuka Bog",
+      "types": "Land",
+      "text": "Bojuka Bog enters tapped.\\nWhen Bojuka Bog enters, exile all cards from target player's graveyard.\\n{T}: Add {B}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Talisman of Indulgence: {T}: Add {C}. / {T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you.",
+     "Sulfurous Springs: {T}: Add {C}. / {T}: Add {B} or {R}. Sulfurous Springs deals 1 damage to you.",
+     "Graven Cairns: {T}: Add {C}. / {B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}.",
+     "Path of Ancestry: {T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature …",
+     "Rakdos Signet: {1}, {T}: Add {B}{R}.",
+     "Bojuka Bog: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Boltwave",
+     "Solphim, Mayhem Dominus",
+     "Seething Song",
+     "Circle of Power",
+     "Abrade"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Boltwave",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Solphim, Mayhem Dominus",
+      "types": "Legendary Creature - Phyrexian Horror",
+      "mana_value": 4
+     },
+     {
+      "name": "Seething Song",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Circle of Power",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Abrade",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 5
+   },
+   {
+    "name": "Pantlaza",
+    "life": 16,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 80,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 89,
+      "name": "Kessig Wolf Run",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{X}{R}{G}, {T}: Target creature gets +X/+0 and gains trample until end of turn.",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 93,
+      "name": "Ripjaw Raptor",
+      "types": "Creature - Dinosaur",
+      "text": "Enrage — Whenever Ripjaw Raptor is dealt damage, draw a card.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 95,
+      "name": "Pantlaza, Sun-Favored",
+      "types": "Legendary Creature - Dinosaur",
+      "text": "Whenever Pantlaza, Sun-Favored or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each turn. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)",
+      "tapped": true,
+      "is_commander": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 97,
+      "name": "Garruk's Uprising",
+      "types": "Enchantment",
+      "text": "When Garruk's Uprising enters, if you control a creature with power 4 or greater, draw a card.\\nCreatures you control have trample. (They can deal excess combat damage to the player or planeswalker they're attacking.)\\nWhenever a creature you control with power 4 or greater enters, draw a card."
+     },
+     {
+      "id": 98,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 99,
+      "name": "Kinjalli's Sunwing",
+      "types": "Creature - Dinosaur",
+      "text": "Flying\\nCreatures your opponents control enter tapped.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 100,
+      "name": "Cinder Glade",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nCinder Glade enters tapped unless you control two or more basic lands.",
+      "tapped": true
+     },
+     {
+      "id": 101,
+      "name": "Rogue's Passage",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{4}, {T}: Target creature can't be blocked this turn.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Rampant Growth",
+     "Nature's Lore",
+     "Heroic Intervention",
+     "Swords to Plowshares"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Heroic Intervention",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 4,
+    "known_hand": [
+     "Trumpeting Carnosaur",
+     "Apex Altisaur",
+     "Zacama, Primal Calamity",
+     "Thrashing Brontodon"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 103,
+    "name": "Unexpected Windfall",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, discard a card.\\nDraw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 104,
+    "name": "Collective Inferno",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Enchantment",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nAs this enchantment enters, choose a creature type.\\nDouble all damage that sources you control of the chosen type would deal."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Pantlaza": 16
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 4,
+  "widest_choice": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Collective Inferno {3}{R}{R}"
+  ],
+  "library": "any",
+  "runs": 15,
+  "opponents_questions": 1,
+  "opponents_answers": [
+   "choose_entity: 1"
+  ],
+  "unheard": 0,
+  "dropped": [
+   1,
+   2
+  ],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Collective Inferno {3}{R}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Unexpected Windfall {2}{R}{R}, Discard a card",
+      "costs_now": "{1}{R}{R}",
+      "kind": "cast",
+      "card_id": 598
+     },
+     {
+      "index": 1,
+      "label": "Cast Collective Inferno {3}{R}{R}",
+      "costs_now": "{2}{R}{R}",
+      "kind": "cast",
+      "card_id": 519
+     },
+     {
+      "index": 2,
+      "label": "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…",
+      "kind": "activate",
+      "card_id": 810
+     },
+     {
+      "index": 3,
+      "label": "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…",
+      "kind": "activate",
+      "card_id": 811
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_entity",
+    "source": "Collective Inferno",
+    "title": "Choose a Creature",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Wizard"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Wizard"
+     },
+     {
+      "index": 1,
+      "label": "Avatar"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…",
+      "kind": "activate",
+      "card_id": 810
+     },
+     {
+      "index": 1,
+      "label": "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…",
+      "kind": "activate",
+      "card_id": 811
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 5,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Map Token",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Trance Kuja, Fate Defied 4/6 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Wizard Token 0/1 (yours, Battlefield) (5 copies)",
+      "id": 803,
+      "types": "Creature - Wizard",
+      "copies": 5
+     },
+     {
+      "index": 1,
+      "label": "Trance Kuja, Fate Defied 4/6 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Map Token",
+    "title": "Yes or no",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes"
+     },
+     {
+      "index": 1,
+      "label": "No"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Activate Map Token: {1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put…",
+      "kind": "activate",
+      "card_id": 811
+     },
+     {
+      "index": 1,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 2,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 3,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "choose_targets",
+    "source": "Map Token",
+    "title": "Choose targets",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Trance Kuja, Fate Defied 5/7 (yours, Battlefield)"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Wizard Token 0/1 (yours, Battlefield) (5 copies)",
+      "id": 803,
+      "types": "Creature - Wizard",
+      "copies": 5
+     },
+     {
+      "index": 1,
+      "label": "Trance Kuja, Fate Defied 5/7 (yours, Battlefield)",
+      "id": 201,
+      "types": "Legendary Creature - Avatar Wizard",
+      "copies": 1
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "MAIN1",
+    "decision": "confirm",
+    "source": "Map Token",
+    "title": "Yes or no",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "No"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Yes"
+     },
+     {
+      "index": 1,
+      "label": "No"
+     }
+    ]
+   },
+   {
+    "seat": 1,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 24,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "decision": "declare_attackers",
+    "source": "",
+    "title": "Declare attackers: one choice for each creature that can attack",
+    "choices": [
+     0,
+     2,
+     4,
+     6,
+     9,
+     10
+    ],
+    "labels": [
+     "Don't attack",
+     "Don't attack",
+     "Don't attack",
+     "Don't attack",
+     "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+     "Don't attack"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Don't attack",
+      "group": 0
+     },
+     {
+      "index": 1,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 0,
+      "defender_id": 0
+     },
+     {
+      "index": 2,
+      "label": "Don't attack",
+      "group": 1
+     },
+     {
+      "index": 3,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 1,
+      "defender_id": 0
+     },
+     {
+      "index": 4,
+      "label": "Don't attack",
+      "group": 2
+     },
+     {
+      "index": 5,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 2,
+      "defender_id": 0
+     },
+     {
+      "index": 6,
+      "label": "Don't attack",
+      "group": 3
+     },
+     {
+      "index": 7,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 3,
+      "defender_id": 0
+     },
+     {
+      "index": 8,
+      "label": "Don't attack",
+      "group": 4
+     },
+     {
+      "index": 9,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 4,
+      "defender_id": 0
+     },
+     {
+      "index": 10,
+      "label": "Don't attack",
+      "group": 5
+     },
+     {
+      "index": 11,
+      "label": "Attack Pantlaza, 6 life, 0 untapped creature(s)",
+      "group": 5,
+      "defender_id": 0
+     }
+    ],
+    "groups": [
+     {
+      "group": 0,
+      "label": "Wizard Token 0/1",
+      "id": 803
+     },
+     {
+      "group": 1,
+      "label": "Wizard Token 0/1",
+      "id": 806
+     },
+     {
+      "group": 2,
+      "label": "Wizard Token 0/1",
+      "id": 817
+     },
+     {
+      "group": 3,
+      "label": "Wizard Token 0/1",
+      "id": 821
+     },
+     {
+      "group": 4,
+      "label": "Trance Kuja, Fate Defied 6/8",
+      "id": 201
+     },
+     {
+      "group": 5,
+      "label": "Wizard Token 0/1",
+      "id": 825
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/confirm/evals/pod-9/base/2026-12-21_123542_forge-gandalf-lathril-kuja-pantlaza_1026",
+  "game": 4,
+  "seed": 50011026,
+  "turn": 24,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Pantlaza",
+   "Kuja"
+  ],
+  "board": [
+   "turn=24",
+   "activeplayer=p1",
+   "activephase=MAIN1",
+   "p0life=16",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Trumpeting Carnosaur|Set:LCI|Art:1;Apex Altisaur|Set:LCC|Art:1;Zacama, Primal Calamity|Set:LCC|Art:1;Thrashing Brontodon|Set:FDC|Art:1",
+   "p0library=Regal Behemoth|Set:LCC|Art:1;Runic Armasaur|Set:LCC|Art:1;Savage Order|Set:REX|Art:1;Wakening Sun's Avatar|Set:LCC|Art:1;Generous Gift|Set:SLZ|Art:1;Elemental Bond|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Bonehoard Dracosaur|Set:LCI|Art:1;Thunderherd Migration|Set:LCC|Art:1;Rishkar's Expertise|Set:PW25|Art:1;Cultivate|Set:TRC|Art:1;Hulking Raptor|Set:FDC|Art:1;The Skullspore Nexus|Set:LCI|Art:1;Etali, Primal Conqueror|Set:MOM|Art:1;Arcane Signet|Set:TRC|Art:1;Fortified Village|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Etali, Primal Storm|Set:FDN|Art:1;Verdant Sun's Avatar|Set:FDC|Art:1;Unclaimed Territory|Set:MSC|Art:1;Jungle Shrine|Set:ECC|Art:1;Sunfrill Imitator|Set:LCC|Art:1;Regisaur Alpha|Set:LCC|Art:1;Sol Ring|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Temple Altisaur|Set:LCC|Art:1;Scion of Calamity|Set:LCC|Art:1;Exotic Orchard|Set:TRC|Art:1;From the Rubble|Set:LCC|Art:1;Clifftop Retreat|Set:TRC|Art:1;Curious Altisaur|Set:FDC|Art:1;Otepec Huntmaster|Set:LCC|Art:1;Marauding Raptor|Set:LCC|Art:1;Forest|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Stomping Ground|Set:TRK|Art:1;Sacred Foundry|Set:TRK|Art:1;Atzocan Seer|Set:LCC|Art:1;Temple Garden|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Ghalta, Primal Hunger|Set:FDN|Art:1;Monster Manual|Set:HBG|Art:1;Path of Ancestry|Set:TRC|Art:1;Earthshaker Dreadmaw|Set:LCI|Art:1;Forest|Set:MDD|Art:1;Wrathful Raptors|Set:LCC|Art:1;Plains|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Akroma's Will|Set:SOA|Art:1;Zetalpa, Primal Dawn|Set:TDC|Art:1;Furycalm Snarl|Set:TRC|Art:1;Secluded Courtyard|Set:MSC|Art:1;Wayward Swordtooth|Set:LCC|Art:1;Canopy Vista|Set:TRC|Art:1;Game Trail|Set:FIC|Art:1;Forest|Set:MDD|Art:1;Cavern of Souls|Set:LCI|Art:1;Farseek|Set:PF27|Art:1;Ephemerate|Set:MAR|Art:1;Evolving Wilds|Set:TRC|Art:1;Ghalta, Stampede Tyrant|Set:LCI|Art:1;Bronzebeak Foragers|Set:LCC|Art:1;Welcome to . . .|Set:REX|Art:1;Hunting Velociraptor|Set:REX|Art:1;Jetmir's Garden|Set:SNC|Art:1;Vaultborn Tyrant|Set:BIG|Art:1;Ghalta and Mavren|Set:MOM|Art:1;Chandra's Ignition|Set:FDC|Art:1;Descendants' Path|Set:TLE|Art:1;Path to Exile|Set:TRC|Art:1;Urza's Incubator|Set:MH3|Art:1;Gishath, Sun's Avatar|Set:LCI|Art:1;Mountain|Set:MDD|Art:1;Mosswort Bridge|Set:TRC|Art:1;The Great Henge|Set:CMM|Art:1;Quartzwood Crasher|Set:LCC|Art:1;Topiary Stomper|Set:J25|Art:1;Rhythm of the Wild|Set:PZA|Art:1;Command Tower|Set:TRC|Art:1;Return of the Wildspeaker|Set:ECC|Art:1",
+   "p0graveyard=Rampant Growth|Set:TRC|Art:1;Nature's Lore|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1",
+   "p0battlefield=Kessig Wolf Run|Set:TDC|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Ripjaw Raptor|Set:FDC|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Pantlaza, Sun-Favored|Set:LCC|Art:1|IsCommander|Tapped;Garruk's Uprising|Set:ECC|Art:1;Forest|Set:MDD|Art:1|Tapped;Kinjalli's Sunwing|Set:LCC|Art:1|Tapped;Cinder Glade|Set:MSC|Art:1|Tapped;Rogue's Passage|Set:TRC|Art:1|Tapped",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=62",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Unexpected Windfall|Set:PW27|Art:1;Collective Inferno|Set:ECL|Art:1",
+   "p1library=Roaming Throne|Set:LCI|Art:1;Night's Whisper|Set:TRC|Art:1;Jeska's Will|Set:SOA|Art:1;City on Fire|Set:MOM|Art:1;Big Score|Set:MSC|Art:1;Artist's Talent|Set:BLB|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Mountain|Set:MDD|Art:1;Mana Geyser|Set:SOC|Art:1;Terminate|Set:TRC|Art:1;Fellwar Stone|Set:MBC|Art:1;Coruscation Mage|Set:BLB|Art:1;Gleeful Arsonist|Set:DSC|Art:1;Swamp|Set:MDD|Art:1;Mysidian Elder|Set:FIN|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Luxury Suite|Set:MSC|Art:1;Blood Crypt|Set:TRK|Art:1;Grab the Prize|Set:DSK|Art:1;Transpose|Set:FIC|Art:1;Firebrand Archer|Set:FDN|Art:1;Mountain|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Vivi's Persistence|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Rakdos Charm|Set:EOC|Art:1;Thrill of Possibility|Set:TRC|Art:1;Command Tower|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Untimely Malfunction|Set:DSK|Art:1;Haunted Ridge|Set:FRA|Art:1;Sol Ring|Set:TRC|Art:1;Chaos Warp|Set:MBC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Dark Ritual|Set:SLZ|Art:1;Flashback|Set:SOS|Art:1;Dualcaster Mage|Set:SPG|Art:1;Vandalblast|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Bedevil|Set:MSC|Art:1;Mind Stone|Set:TRC|Art:1;Guttersnipe|Set:SLZ|Art:1;Feed the Swarm|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Sign in Blood|Set:FDC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Fiery Inscription|Set:LTR|Art:1;Queen Brahne|Set:FIN|Art:1;Blasphemous Act|Set:MSC|Art:1;Light Up the Stage|Set:DSC|Art:1;Laughing Mad|Set:FIN|Art:1;Lightning Greaves|Set:TRC|Art:1;Tainted Peak|Set:DSC|Art:1;Black Mage's Rod|Set:FIN|Art:1;Deadly Dispute|Set:MSC|Art:1;Lightning Bolt|Set:SLZ|Art:1;Demand Answers|Set:MKM|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Foreboding Ruins|Set:TRC|Art:1;Wizard's Lightning|Set:DOM|Art:1;Smoldering Marsh|Set:TRC|Art:1;Arcane Signet|Set:TRC|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Mountain|Set:MDD|Art:1;Dark Confidant|Set:FIN|Art:1;Read the Bones|Set:PIO|Art:1;Swamp|Set:MDD|Art:1;Faithless Looting|Set:SOC|Art:1;Lindblum, Industrial Regency|Set:FIN|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Blazemire Verge|Set:DSK|Art:1;Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1",
+   "p1graveyard=Boltwave|Set:FDN|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Seething Song|Set:C21|Art:1;Circle of Power|Set:FIN|Art:1;Abrade|Set:TRC|Art:1",
+   "p1battlefield=Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Sulfurous Springs|Set:FRC|Art:1;T:b_0_1_wizard_snipe;Graven Cairns|Set:FIC|Art:1;T:b_0_1_wizard_snipe;T:c_a_map_sac_explore;T:c_a_map_sac_explore;T:b_0_1_wizard_snipe;Path of Ancestry|Set:TRC|Art:1;Rakdos Signet|Set:FRC|Art:1;Ruby Medallion|Set:MH3|Art:1;T:b_0_1_wizard_snipe;Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander|Transformed;Bojuka Bog|Set:SOC|Art:1;T:b_0_1_wizard_snipe",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Pantlaza, Sun-Favored",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 2
+   }
+  ]
+ }
+}

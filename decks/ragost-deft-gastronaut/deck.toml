@@ -2,3 +2,4 @@ schema = 1
 id = "ragost-deft-gastronaut"
 name = "ragost-deft-gastronaut"
 commanders = ["Ragost, Deft Gastronaut"]
+tags = ["artifacts", "burn", "lifegain"]

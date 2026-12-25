@@ -3,3 +3,5 @@ id = "gandalf"
 name = "gandalf"
 commanders = ["Gandalf, Party Guest"]
 tags = ["combo", "extra-turns", "spellslinger"]
+# the owner's combo lines; a two-card one makes the deck Bracket 4 under the Dec 14, 2026 rules
+combos = [["Surge to Victory", "Savage Beating"], ["Alania, Divergent Storm", "Narset's Reversal", "Temporal Manipulation"]]

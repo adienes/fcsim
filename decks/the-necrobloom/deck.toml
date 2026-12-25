@@ -2,3 +2,4 @@ schema = 1
 id = "the-necrobloom"
 name = "the-necrobloom"
 commanders = ["The Necrobloom"]
+tags = ["graveyard", "lands", "midrange", "tokens"]

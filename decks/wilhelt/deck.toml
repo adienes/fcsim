@@ -2,3 +2,4 @@ schema = 1
 id = "wilhelt"
 name = "wilhelt"
 commanders = ["Wilhelt, the Rotcleaver"]
+tags = ["aristocrats", "graveyard", "tokens", "tribal"]

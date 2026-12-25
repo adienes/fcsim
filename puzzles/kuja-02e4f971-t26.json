@@ -1,0 +1,798 @@
+{
+ "id": "kuja-02e4f971-t26",
+ "scored": "won if the game is won before an opponent takes a turn",
+ "to_move": "Kuja",
+ "commander": [
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied"
+ ],
+ "shown": {
+  "hands": true,
+  "library": false
+ },
+ "view": {
+  "turn": 26,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Kuja",
+  "priority_player": "Kuja",
+  "viewer": "Kuja",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kuja",
+    "life": 13,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 84,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Isshin, Two Heavens as One": 7
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 100,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 101,
+      "name": "Bird Token",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 94,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 95,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 96,
+      "name": "Luxury Suite",
+      "types": "Land",
+      "text": "Luxury Suite enters tapped unless you have two or more opponents.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 97,
+      "name": "Trance Kuja, Fate Defied",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 6
+     },
+     {
+      "id": 99,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 102,
+      "name": "Graven Cairns",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
+     },
+     {
+      "id": 103,
+      "name": "City on Fire",
+      "types": "Enchantment",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nIf a source you control would deal damage to a permanent or player, it deals triple that damage instead.",
+      "keywords": [
+       "Convoke"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Luxury Suite: {T}: Add {B} or {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Graven Cairns: {T}: Add {C}. / {B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
+    ],
+    "graveyard": [
+     "Firebrand Archer",
+     "Mysidian Elder",
+     "Mountain",
+     "Transpose"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Firebrand Archer",
+      "types": "Creature - Human Archer",
+      "mana_value": 2
+     },
+     {
+      "name": "Mysidian Elder",
+      "types": "Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Transpose",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4
+   },
+   {
+    "name": "Isshin",
+    "life": 25,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 86,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Trance Kuja, Fate Defied": 3
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 203,
+      "name": "Gold Token",
+      "types": "Artifact - Gold",
+      "text": "Sacrifice this token: Add one mana of any color."
+     },
+     {
+      "id": 194,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 198,
+      "name": "Mardu Siegebreaker",
+      "types": "Creature - Human Warrior",
+      "text": "Deathtouch, haste\\nWhen this creature enters, exile up to one other target creature you control until this creature leaves the battlefield.\\nWhenever this creature attacks, for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent. At the beginning of your end step, sacrifice those tokens.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch",
+       "Haste"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Path of Ancestry",
+      "types": "Land",
+      "text": "Path of Ancestry enters tapped.\\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Isshin, Two Heavens as One",
+      "types": "Legendary Creature - Human Samurai",
+      "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 202,
+      "name": "Mishra, Claimed by Gix",
+      "types": "Legendary Creature - Phyrexian Human Artificer",
+      "text": "Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 204,
+      "name": "Luxury Suite",
+      "types": "Land",
+      "text": "Luxury Suite enters tapped unless you have two or more opponents.\\n{T}: Add {B} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 205,
+      "name": "Fervent Charge",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control attacks, it gets +2/+2 until end of turn."
+     },
+     {
+      "id": 206,
+      "name": "Commissar Severina Raine",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.\\nSummary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Ainok Strike Leader",
+     "Kellogg, Dangerous Mind",
+     "Curse of Opulence"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ainok Strike Leader",
+      "types": "Creature - Dog Warrior",
+      "mana_value": 2
+     },
+     {
+      "name": "Kellogg, Dangerous Mind",
+      "types": "Legendary Creature - Human Mercenary",
+      "mana_value": 3
+     },
+     {
+      "name": "Curse of Opulence",
+      "types": "Enchantment - Aura Curse",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 3
+   },
+   {
+    "name": "Vivi Ornitier",
+    "life": 22,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 81,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 294,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "tapped": true
+     },
+     {
+      "id": 295,
+      "name": "Chrome Mox",
+      "types": "Artifact",
+      "text": "Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\\n{T}: Add one mana of any of the exiled card's colors.",
+      "tapped": true,
+      "imprinted": [
+       "Gamble"
+      ]
+     },
+     {
+      "id": 296,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 298,
+      "name": "Birgi, God of Storytelling",
+      "types": "Legendary Creature - God",
+      "text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\\nCreatures you control can boast twice during each of your turns rather than once.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 299,
+      "name": "Mox Amber",
+      "types": "Legendary Artifact",
+      "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Shivan Reef",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Shivan Reef deals 1 damage to you."
+     },
+     {
+      "id": 301,
+      "name": "Vivi Ornitier",
+      "types": "Legendary Creature - Wizard",
+      "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+      "is_commander": true,
+      "power": 1,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 303,
+      "name": "Archmage Emeritus",
+      "types": "Creature - Human Wizard",
+      "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 304,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 305,
+      "name": "Storm-Kiln Artist",
+      "types": "Creature - Dwarf Shaman",
+      "text": "Storm-Kiln Artist gets +1/+0 for each artifact you control.\\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token.",
+      "power": 5,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 306,
+      "name": "Tandem Lookout",
+      "types": "Creature - Human Scout",
+      "text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Tandem Lookout is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\"",
+      "power": 2,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Soulbond"
+      ]
+     },
+     {
+      "id": 307,
+      "name": "Mistrise Village",
+      "types": "Land",
+      "text": "This land enters tapped unless you control a Mountain or a Forest.\\n{T}: Add {U}.\\n{U}, {T}: The next spell you cast this turn can't be countered.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Brainstorm",
+     "Gitaxian Probe",
+     "Flusterstorm",
+     "Blasphemous Act",
+     "Grapeshot"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Brainstorm",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Gitaxian Probe",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Flusterstorm",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Blasphemous Act",
+      "types": "Sorcery",
+      "mana_value": 9
+     },
+     {
+      "name": "Grapeshot",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Gamble"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Unexpected Windfall",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, discard a card.\\nDraw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 2,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 3,
+    "name": "Vivi's Persistence",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"\\nWhenever your commander enters or attacks, you may pay {2}. If you do, return this card from your graveyard to your hand."
+   },
+   {
+    "id": 4,
+    "name": "Fellwar Stone",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Isshin": 25,
+   "Vivi Ornitier": 22
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "widest_choice": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "proof": {
+  "plays": [
+   "Cast Vivi's Persistence {1}{R}",
+   "Cast Unexpected Windfall {2}{R}{R}, Discard a card",
+   "Cast Fellwar Stone {2}"
+  ],
+  "library": "any",
+  "runs": 63,
+  "opponents_questions": 17,
+  "opponents_answers": [
+   "choose_entity: 17"
+  ],
+  "unheard": 0,
+  "dropped": [],
+  "to_the_letter": false,
+  "line": [
+   {
+    "seat": 0,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     2
+    ],
+    "labels": [
+     "Cast Vivi's Persistence {1}{R}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 463
+     },
+     {
+      "index": 1,
+      "label": "Cast Unexpected Windfall {2}{R}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 499
+     },
+     {
+      "index": 2,
+      "label": "Cast Vivi's Persistence {1}{R}",
+      "kind": "cast",
+      "card_id": 502
+     },
+     {
+      "index": 3,
+      "label": "Cast Fellwar Stone {2}",
+      "kind": "cast",
+      "card_id": 433
+     },
+     {
+      "index": 4,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 5,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 6,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 7,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     1
+    ],
+    "labels": [
+     "Cast Unexpected Windfall {2}{R}{R}, Discard a card"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Play Mountain",
+      "kind": "play_land",
+      "card_id": 463
+     },
+     {
+      "index": 1,
+      "label": "Cast Unexpected Windfall {2}{R}{R}, Discard a card",
+      "kind": "cast",
+      "card_id": 499
+     },
+     {
+      "index": 2,
+      "label": "Cast Fellwar Stone {2}",
+      "kind": "cast",
+      "card_id": 433
+     },
+     {
+      "index": 3,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 4,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 5,
+      "label": "Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again",
+      "action": "float_mana"
+     },
+     {
+      "index": 6,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_cards",
+    "source": "Unexpected Windfall",
+    "title": "Discard 1 to pay: Discard a card",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Mountain — Basic Land - Mountain"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Mountain — Basic Land - Mountain",
+      "id": 463,
+      "mana_value": 0
+     },
+     {
+      "index": 1,
+      "label": "Fellwar Stone {2} — Artifact",
+      "id": 433,
+      "mana_value": 2
+     }
+    ]
+   },
+   {
+    "seat": 0,
+    "seat_name": "Kuja",
+    "round": 7,
+    "turn": 26,
+    "phase": "MAIN1",
+    "decision": "choose_action",
+    "source": "",
+    "title": "Your main phase, the stack is empty: choose a play or pass",
+    "choices": [
+     0
+    ],
+    "labels": [
+     "Cast Fellwar Stone {2}"
+    ],
+    "options": [
+     {
+      "index": 0,
+      "label": "Cast Fellwar Stone {2}",
+      "kind": "cast",
+      "card_id": 433
+     },
+     {
+      "index": 1,
+      "label": "Cast Ruby Medallion {2}",
+      "kind": "cast",
+      "card_id": 476
+     },
+     {
+      "index": 2,
+      "label": "Pass priority (go on to the next step)",
+      "action": "pass"
+     },
+     {
+      "index": 3,
+      "label": "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)",
+      "action": "pass_to_main2"
+     },
+     {
+      "index": 4,
+      "label": "Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)",
+      "action": "loop"
+     }
+    ]
+   }
+  ]
+ },
+ "source": {
+  "batch": "fcsim-evolve/games/evolve/v18-haiku-g3p6/confirm/evals/pod-6/best/2026-12-21_115923_forge-gandalf-vivi-ornitier-isshin-kuja_8026",
+  "game": 4,
+  "seed": 50008026,
+  "turn": 26,
+  "lost": []
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Kuja",
+   "Isshin",
+   "Vivi Ornitier"
+  ],
+  "board": [
+   "turn=26",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=13",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Unexpected Windfall|Set:PW27|Art:1;Mountain|Set:MDD|Art:1;Vivi's Persistence|Set:FIC|Art:1;Fellwar Stone|Set:MBC|Art:1",
+   "p0library=Ruby Medallion|Set:MH3|Art:1;Queen Brahne|Set:FIN|Art:1;Demand Answers|Set:MKM|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Untimely Malfunction|Set:DSK|Art:1;Gleeful Arsonist|Set:DSC|Art:1;Kefka, Dancing Mad|Set:FIC|Art:1;Cornered by Black Mages|Set:FIN|Art:1;Light Up the Stage|Set:DSC|Art:1;Command Tower|Set:TRC|Art:1;Black Mage's Rod|Set:FIN|Art:1;Chaos Warp|Set:MBC|Art:1;Faithless Looting|Set:SOC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Dark Confidant|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Deadly Dispute|Set:MSC|Art:1;Rakdos Signet|Set:FRC|Art:1;Guttersnipe|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Blood Crypt|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Roaming Throne|Set:LCI|Art:1;Swamp|Set:MDD|Art:1;Vandalblast|Set:SLZ|Art:1;Blasphemous Act|Set:MSC|Art:1;Coruscation Mage|Set:BLB|Art:1;Swamp|Set:MDD|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Night's Whisper|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Lightning Greaves|Set:TRC|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Seething Song|Set:C21|Art:1;Swamp|Set:MDD|Art:1;Lightning Bolt|Set:SLZ|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Grab the Prize|Set:DSK|Art:1;Haunted Ridge|Set:FRA|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Mountain|Set:MDD|Art:1;Collective Inferno|Set:ECL|Art:1;Fiery Inscription|Set:LTR|Art:1;Foreboding Ruins|Set:TRC|Art:1;Laughing Mad|Set:FIN|Art:1;Rakdos Charm|Set:EOC|Art:1;Circle of Power|Set:FIN|Art:1;Boltwave|Set:FDN|Art:1;Lindblum, Industrial Regency|Set:FIN|Art:1;Solphim, Mayhem Dominus|Set:ONE|Art:1;Mountain|Set:MDD|Art:1;Tainted Peak|Set:DSC|Art:1;Bedevil|Set:MSC|Art:1;Path of Ancestry|Set:TRC|Art:1;Read the Bones|Set:PIO|Art:1;Mana Geyser|Set:SOC|Art:1;Jeska's Will|Set:SOA|Art:1;Mountain|Set:MDD|Art:1;Bojuka Bog|Set:SOC|Art:1;Thrill of Possibility|Set:TRC|Art:1;Blazemire Verge|Set:DSK|Art:1;Dark Ritual|Set:SLZ|Art:1;Wizard's Lightning|Set:DOM|Art:1;Abrade|Set:TRC|Art:1;Sulfurous Springs|Set:FRC|Art:1;Swamp|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Big Score|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Black Waltz No. 3|Set:FIN|Art:1;Feed the Swarm|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Artist's Talent|Set:BLB|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Mountain|Set:MDD|Art:1;Terminate|Set:TRC|Art:1;Sign in Blood|Set:FDC|Art:1;Mind Stone|Set:TRC|Art:1;Fandaniel, Telophoroi Ascian|Set:FIC|Art:1;Flashback|Set:SOS|Art:1;Dualcaster Mage|Set:SPG|Art:1",
+   "p0graveyard=Firebrand Archer|Set:FDN|Art:1;Mysidian Elder|Set:FIN|Art:1;Mountain|Set:MDD|Art:1;Transpose|Set:FIC|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Luxury Suite|Set:MSC|Art:1;Kuja, Genome Sorcerer|Set:FIN|Art:1|IsCommander|Transformed;Swamp|Set:MDD|Art:1;T:b_0_1_wizard_snipe;T:u_2_2_bird_flying;Graven Cairns|Set:FIC|Art:1;City on Fire|Set:MOM|Art:1",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=25",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=",
+   "p1library=Breena, the Demagogue|Set:SOC|Art:1;Plains|Set:MDD|Art:1;Reconnaissance|Set:ACR|Art:1;Anim Pakal, Thousandth Moon|Set:LCI|Art:1;Krenko, Tin Street Kingpin|Set:J25|Art:1;Arcane Signet|Set:TRC|Art:1;Within Range|Set:TDC|Art:1;Lightning Greaves|Set:TRC|Art:1;Boros Signet|Set:AA1|Art:1;Plains|Set:MDD|Art:1;Firebender Ascension|Set:TLA|Art:1;Swamp|Set:MDD|Art:1;Talisman of Conviction|Set:TRC|Art:1;Farewell|Set:FIC|Art:1;Isolated Chapel|Set:TRC|Art:1;Aurelia, the Law Above|Set:MKM|Art:1;Myrel, Shield of Argive|Set:BRO|Art:1;Hanweir Garrison|Set:INR|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Nomad Outpost|Set:TRC|Art:1;Iroas, God of Victory|Set:PIO|Art:1;Flawless Maneuver|Set:FRC|Art:1;Damn|Set:AA2|Art:1;Karlach, Fury of Avernus|Set:CLB|Art:1;Audacious Thief|Set:J25|Art:1;Mountain|Set:MDD|Art:1;Chaos Warp|Set:MBC|Art:1;Mountain|Set:MDD|Art:1;Voice of Victory|Set:TDM|Art:1;Ingris Stingerquill|Set:FRA|Art:1;Clifftop Retreat|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Skyknight Vanguard|Set:PLST|Art:1;Swamp|Set:MDD|Art:1;Rising of the Day|Set:LTR|Art:1;Skullclamp|Set:TRC|Art:1;Alesha, Who Laughs at Fate|Set:FDN|Art:1;Captain Lannery Storm|Set:OTC|Art:1;Command Tower|Set:TRC|Art:1;Adeline, Resplendent Cathar|Set:TDC|Art:1;Hero of Bladehold|Set:TDC|Art:1;Aurelia, the Warleader|Set:FDN|Art:1;Despark|Set:FRC|Art:1;Caves of Koilos|Set:FRC|Art:1;Mountain|Set:MDD|Art:1;Talisman of Indulgence|Set:TRC|Art:1;Battlefield Forge|Set:TRC|Art:1;Shattered Sanctum|Set:SOS|Art:1;Anguished Unmaking|Set:TRC|Art:1;Spectator Seating|Set:MSC|Art:1;Dragonskull Summit|Set:TRC|Art:1;Ruinous Ultimatum|Set:TRC|Art:1;Vandalblast|Set:SLZ|Art:1;Sun Titan|Set:TRC|Art:1;Smoldering Marsh|Set:TRC|Art:1;Arid Mesa|Set:SPG|Art:1;Path to Exile|Set:TRC|Art:1;Zurgo Stormrender|Set:TDC|Art:1;Exotic Orchard|Set:TRC|Art:1;Blood Crypt|Set:TRK|Art:1;Vault of Champions|Set:TRC|Art:1;Sundown Pass|Set:SOS|Art:1;Swords to Plowshares|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Caesar, Legion's Emperor|Set:PIP|Art:1;Mountain|Set:MDD|Art:1;Otharri, Suns' Glory|Set:ONC|Art:1;Brutal Hordechief|Set:C16|Art:1;Etali, Primal Storm|Set:FDN|Art:1;Akroma's Will|Set:SOA|Art:1;Plains|Set:MDD|Art:1;Orzhov Signet|Set:AA1|Art:1;Swamp|Set:MDD|Art:1;Dolmen Gate|Set:SPG|Art:1;Generous Gift|Set:SLZ|Art:1;Windcrag Siege|Set:FRC|Art:1;Plains|Set:MDD|Art:1;Talisman of Hierarchy|Set:TRC|Art:1;Sword of the Animist|Set:FIC|Art:1;Boros Charm|Set:FDN|Art:1;Sol Ring|Set:TRC|Art:1;Blasphemous Act|Set:MSC|Art:1;Savai Triome|Set:IKO|Art:1;Mountain|Set:MDD|Art:1;Mardu Ascendancy|Set:KTK|Art:1;Goldspan Dragon|Set:SOC|Art:1",
+   "p1graveyard=Ainok Strike Leader|Set:TDC|Art:1;Kellogg, Dangerous Mind|Set:PIP|Art:1;Curse of Opulence|Set:TDC|Art:1",
+   "p1battlefield=Sacred Foundry|Set:TRK|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Godless Shrine|Set:TRK|Art:1|Tapped;Mountain|Set:MDD|Art:1|Tapped;Mardu Siegebreaker|Set:TDM|Art:1|Tapped;Path of Ancestry|Set:TRC|Art:1|Tapped;Isshin, Two Heavens as One|Set:NEO|Art:1|IsCommander|Tapped;Mishra, Claimed by Gix|Set:BRO|Art:1|Tapped;T:c_a_gold_sac;Luxury Suite|Set:MSC|Art:1|Tapped;Fervent Charge|Set:PIP|Art:1;Commissar Severina Raine|Set:40K|Art:1|SummonSick",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard=",
+   "p2life=22",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=",
+   "p2library=Fellwar Stone|Set:MBC|Art:1;Flashback|Set:SOS|Art:1;Negate|Set:TRC|Art:1;Serum Visions|Set:OTC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Island|Set:MDD|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Mountain|Set:MDD|Art:1;Ophidian Eye|Set:PLST|Art:1;Izzet Signet|Set:FRC|Art:1;Cascade Bluffs|Set:SOC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Frantic Search|Set:TRC|Art:1;Rite of Flame|Set:YECL|Art:1;Lightning Bolt|Set:SLZ|Art:1;Sigil of Sleep|Set:PLST|Art:1;Stormcarved Coast|Set:SOS|Art:1;Guttersnipe|Set:SLZ|Art:1;Underworld Breach|Set:PZA|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Sulfur Falls|Set:TRC|Art:1;Stormcatch Mentor|Set:SOC|Art:1;Training Center|Set:TRC|Art:1;Snap|Set:WOC|Art:1;Swan Song|Set:EOC|Art:1;Island|Set:MDD|Art:1;Force of Negation|Set:TLE|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Sink into Stupor|Set:MH3|Art:1;Hexing Squelcher|Set:ECL|Art:1;Pongify|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Ponder|Set:TRC|Art:1;Rhystic Study|Set:WOT|Art:1;Faithless Looting|Set:SOC|Art:1;Coruscation Mage|Set:BLB|Art:1;Consider|Set:TLE|Art:1;Strike It Rich|Set:H2R|Art:1;Magic Damper|Set:FIN|Art:1;Hullbreaker Horror|Set:SLZ|Art:1;Counterspell|Set:PF26|Art:1;Island|Set:MDD|Art:1;Wizard's Staff|Set:HOB|Art:1;Island|Set:MDD|Art:1;Arcane Denial|Set:MSC|Art:1;Lotus Petal|Set:MB2|Art:1;Steam Vents|Set:TRK|Art:1;Sol Ring|Set:TRC|Art:1;Thought Vessel|Set:TRC|Art:1;Opt|Set:TDC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Expressive Iteration|Set:MSC|Art:1;Island|Set:MDD|Art:1;Jeska's Will|Set:SOA|Art:1;Brain Freeze|Set:SOA|Art:1;Thundering Falls|Set:MKM|Art:1;Windfall|Set:SLZ|Art:1;Island|Set:MDD|Art:1;Quicksilver Elemental|Set:SLZ|Art:1;Force of Will|Set:SOA|Art:1;Mountain|Set:MDD|Art:1;Riverpyre Verge|Set:DFT|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1;Deflecting Swat|Set:TLE|Art:1;Fierce Guardianship|Set:TLE|Art:1;Mystic Remora|Set:TLE|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Mountain|Set:MDD|Art:1;Frostboil Snarl|Set:TRC|Art:1;Curiosity|Set:WOT|Art:1;Command Tower|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Niv-Mizzet, Visionary|Set:FDN|Art:1;Mystical Tutor|Set:TLE|Art:1;Fiery Islet|Set:ACR|Art:1;Scalding Tarn|Set:SPG|Art:1;Simian Spirit Guide|Set:SLZ|Art:1;Harmonic Prodigy|Set:SOC|Art:1;Island|Set:MDD|Art:1",
+   "p2graveyard=Brainstorm|Set:TRC|Art:1;Gitaxian Probe|Set:MB2|Art:1;Flusterstorm|Set:SOA|Art:1;Blasphemous Act|Set:MSC|Art:1;Grapeshot|Set:MSC|Art:1",
+   "p2battlefield=Otawara, Soaring City|Set:NEO|Art:1|Tapped;Chrome Mox|Set:SLZ|Art:1|Id:612|Tapped|Imprinting:631;Reliquary Tower|Set:TRC|Art:1|Tapped;Arcane Signet|Set:TRC|Art:1|Tapped;Birgi, God of Storytelling|Set:KHM|Art:1;Mox Amber|Set:HOC|Art:1|Tapped;Shivan Reef|Set:FRC|Art:1;Vivi Ornitier|Set:FIN|Art:1|IsCommander|Counters:P1P1=1;Archmage Emeritus|Set:SOC|Art:1;Island|Set:MDD|Art:1|Tapped;Storm-Kiln Artist|Set:SOC|Art:1|SummonSick;Tandem Lookout|Set:PLST|Art:1|SummonSick;Mistrise Village|Set:TDM|Art:1|Tapped",
+   "p2exile=Gamble|Set:TLE|Art:1|Id:631|ExiledWith:612",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 1,
+    "commander": "Isshin, Two Heavens as One",
+    "n": 7,
+    "to": 0
+   },
+   {
+    "owner": 0,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 3,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kuja, Genome Sorcerer",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Isshin, Two Heavens as One",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Vivi Ornitier",
+    "n": 2
+   }
+  ]
+ }
+}

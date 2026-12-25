@@ -17,10 +17,11 @@ import sys
 
 from ..agents import RunnerError
 from ..cards import CardsError
+from ..forge import ForgeError
 from ..rules import RulesError
-from . import deck, games, play, reference, shared, suites
+from . import deck, forge, games, play, reference, shared, suites
 
-_GROUPS = (reference, deck, suites, play, games)
+_GROUPS = (reference, deck, suites, play, games, forge)
 COMMANDS = {name: run for group in _GROUPS for name, run in group.COMMANDS.items()}
 
 
@@ -35,7 +36,7 @@ def parser() -> argparse.ArgumentParser:
 def error_code(error: Exception, command: str) -> str:
     """Where an error came from: the card data, the rules reference or a model where the exception says so, and
     otherwise the command that was run (a file it could not read, an argument it could not use)."""
-    return next((code for kind, code in ((CardsError, "cards_error"), (RulesError, "rules_error"), (RunnerError, "model_error"))
+    return next((code for kind, code in ((CardsError, "cards_error"), (RulesError, "rules_error"), (RunnerError, "model_error"), (ForgeError, "forge_error"))
                  if isinstance(error, kind)), f"{command}_error")
 
 
@@ -51,6 +52,6 @@ def main(argv: list[str] | None = None) -> int:
         return play.pods(args, list(argv) if argv is not None else sys.argv[1:])
     try:
         return COMMANDS[args.command](args)
-    except (CardsError, RulesError, RunnerError, ValueError, OSError) as exc:
+    except (CardsError, RulesError, RunnerError, ForgeError, ValueError, OSError) as exc:
         print(json.dumps({"error": {"code": error_code(exc, args.command), "message": str(exc)}}), file=sys.stderr)
         return 2

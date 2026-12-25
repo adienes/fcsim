@@ -1,0 +1,89 @@
+1 Alexios, Deimos of Kosmos
+1 Anguished Unmaking
+1 Arcane Signet
+1 Archon of Coronation
+1 Arid Mesa
+1 Battlefield Forge
+1 Blasphemous Act
+1 Blind Obedience
+1 Blood Crypt
+1 Bloodstained Mire
+1 Bojuka Bog
+1 Boros Charm
+1 Boros Signet
+1 Brash Taunter
+1 Breena, the Demagogue
+1 Caves of Koilos
+1 Champions of Minas Tirith
+1 Chaos Warp
+1 Clifftop Retreat
+1 Comeuppance
+1 Command Tower
+1 Court of Ambition
+1 Court of Embereth
+1 Court of Grace
+1 Court of Ire
+1 Crackling Doom
+1 Curse of Opulence
+1 Cut a Deal
+1 Damn
+1 Deflecting Palm
+1 Disrupt Decorum
+1 Dragonskull Summit
+1 Duelist's Heritage
+1 Elspeth, Sun's Champion
+1 Emberwilde Captain
+1 Esper Sentinel
+1 Exotic Orchard
+1 Fellwar Stone
+1 Generous Gift
+1 Ghostly Prison
+1 Gisela, Blade of Goldnight
+1 Godless Shrine
+1 Inkshield
+1 Isolated Chapel
+1 Kambal, Consul of Allocation
+1 Karazikar, the Eye Tyrant
+1 Kardur, Doomscourge
+1 Kazuul, Tyrant of the Cliffs
+1 Loran of the Third Path
+1 Luxury Suite
+1 Mangara, the Diplomat
+1 Marchesa's Decree
+1 Marsh Flats
+1 Michiko Konda, Truth Seeker
+4 Mountain
+1 Nelly Borca, Impulsive Accuser
+1 Nomad Outpost
+1 Orzhov Signet
+1 Path to Exile
+6 Plains
+1 Promise of Loyalty
+1 Rakdos Charm
+1 Rakdos Signet
+1 Reliquary Tower
+1 Royal Assassin
+1 Ruinous Ultimatum
+1 Sacred Foundry
+1 Savai Triome
+1 Selfless Squire
+1 Skullclamp
+1 Skyline Despot
+1 Smothering Tithe
+1 Sol Ring
+1 Spectator Seating
+1 Sulfurous Springs
+5 Swamp
+1 Swords to Plowshares
+1 Take the Bait
+1 Talisman of Conviction
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Taunt from the Rampart
+1 Teferi's Protection
+1 Teysa, Envoy of Ghosts
+1 Vault of Champions
+1 Windborn Muse
+1 Xantcha, Sleeper Agent
+
+1 Queen Marchesa

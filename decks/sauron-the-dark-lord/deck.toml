@@ -2,3 +2,4 @@ schema = 1
 id = "sauron-the-dark-lord"
 name = "sauron-the-dark-lord"
 commanders = ["Sauron, the Dark Lord"]
+tags = ["control", "graveyard", "midrange", "reanimator"]

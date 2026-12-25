@@ -2,3 +2,4 @@ schema = 1
 id = "auntie-ool-cursewretch"
 name = "auntie-ool-cursewretch"
 commanders = ["Auntie Ool, Cursewretch"]
+tags = ["control", "counters", "midrange"]
